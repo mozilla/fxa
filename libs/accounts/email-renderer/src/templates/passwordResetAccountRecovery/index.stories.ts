@@ -16,6 +16,8 @@ const data = {
   link: 'http://localhost:3030/settings',
   passwordChangeLink: 'http://localhost:3030/settings/change_password',
   productName: 'Firefox',
+  androidUrl: 'https://mzl.la/email-appdownload?utm_content=fx-connect-android',
+  iosUrl: 'https://mzl.la/email-appdownload?utm_content=fx-connect-ios',
   supportUrl: 'https://support.mozilla.org',
   cssPath: '',
   hideDeviceLink: true,

@@ -110,6 +110,8 @@ type OmitCommonLinks<T, K extends keyof T = never> = Omit<
   | 'desktopLink'
   | 'reportSignInLink'
   | 'unsubscribeUrl'
+  | 'androidUrl'
+  | 'iosUrl'
   | 'oneClickLink'
   | K
 >;
@@ -1038,6 +1040,8 @@ export class FxaMailer extends FxaEmailRenderer {
         opts.metricsEnabled,
         { email: opts.to, uid: opts.uid }
       ),
+      androidUrl: this.linkBuilder.buildAndroidLink(template, metricsEnabled),
+      iosUrl: this.linkBuilder.buildIosLink(template, metricsEnabled),
     };
     const headers = this.buildHeaders(
       { template, version },
@@ -1103,6 +1107,8 @@ export class FxaMailer extends FxaEmailRenderer {
       ),
       desktopLink: this.linkBuilder.buildDesktopLink(),
       link: this.linkBuilder.buildCadLink(template, opts.metricsEnabled),
+      androidUrl: this.linkBuilder.buildAndroidLink(template, metricsEnabled),
+      iosUrl: this.linkBuilder.buildIosLink(template, metricsEnabled),
     };
     const headers = this.buildHeaders(
       { template, version },
@@ -1732,6 +1738,8 @@ export class FxaMailer extends FxaEmailRenderer {
         metricsEnabled,
         true
       ),
+      androidUrl: this.linkBuilder.buildAndroidLink(template, metricsEnabled),
+      iosUrl: this.linkBuilder.buildIosLink(template, metricsEnabled),
     };
     const headers = this.buildHeaders(
       { template, version },
@@ -1764,6 +1772,8 @@ export class FxaMailer extends FxaEmailRenderer {
         metricsEnabled,
         true
       ),
+      androidUrl: this.linkBuilder.buildAndroidLink(template, metricsEnabled),
+      iosUrl: this.linkBuilder.buildIosLink(template, metricsEnabled),
     };
     const headers = this.buildHeaders(
       { template, version },
