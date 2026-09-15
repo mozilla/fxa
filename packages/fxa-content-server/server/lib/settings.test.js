@@ -23,6 +23,11 @@ const { modifySettingsStatic, modifyProxyRes } = proxyquire('./settings', {
     rtlLocales: [],
     '@noCallThru': true,
   },
+  '../../../../dist/libs/shared/feature-flags': {
+    featureFlags: { init: () => {}, all: () => ({}) },
+    httpSource: () => () => {},
+    '@noCallThru': true,
+  },
 });
 
 function injectedConfig(html) {
@@ -124,6 +129,11 @@ describe('settings', () => {
           rtlLocales: [],
           '@noCallThru': true,
         },
+        '../../../../dist/libs/shared/feature-flags': {
+          featureFlags: { init: () => {}, all: () => ({}) },
+          httpSource: () => () => {},
+          '@noCallThru': true,
+        },
       });
     }
 
@@ -177,6 +187,11 @@ describe('settings', () => {
         '../../../../dist/libs/shared/l10n': {
           supportedLanguages: [],
           rtlLocales: [],
+          '@noCallThru': true,
+        },
+        '../../../../dist/libs/shared/feature-flags': {
+          featureFlags: { init: () => {}, all: () => ({}) },
+          httpSource: () => () => {},
           '@noCallThru': true,
         },
       });
@@ -277,6 +292,11 @@ describe('settings', () => {
         '../../../../dist/libs/shared/l10n': {
           supportedLanguages: [],
           rtlLocales: [],
+          '@noCallThru': true,
+        },
+        '../../../../dist/libs/shared/feature-flags': {
+          featureFlags: { init: () => {}, all: () => ({}) },
+          httpSource: () => () => {},
           '@noCallThru': true,
         },
       });
