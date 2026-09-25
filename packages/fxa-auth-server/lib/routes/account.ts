@@ -48,6 +48,11 @@ import {
 import emailUtils from './utils/email';
 import requestHelper from './utils/request_helper';
 import validators from './validators';
+import { zodValidator } from './utils/zod';
+import {
+  accountStatusQuerySchema,
+  accountStatusResponseSchema,
+} from '@fxa/accounts/dto';
 import { AccountEventsManager } from '../account-events';
 import { gleanMetrics } from '../metrics/glean';
 import { AccountDeleteManager } from '../account-delete';
@@ -2739,9 +2744,10 @@ export const accountRoutes = (
           strategies: ['sessionTokenBearer', 'sessionToken'],
         },
         validate: {
-          query: {
-            uid: isA.string().min(32).max(32).regex(HEX_STRING),
-          },
+          query: zodValidator(accountStatusQuerySchema),
+        },
+        response: {
+          schema: zodValidator(accountStatusResponseSchema),
         },
       },
       handler: (request: AuthRequest) => accountHandler.status(request),

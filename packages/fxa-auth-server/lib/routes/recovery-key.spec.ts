@@ -644,13 +644,11 @@ describe('POST /recoveryKey/exists', () => {
     }
 
     it.each([undefined, null, {}])('accepts %p as the payload', (payload) => {
-      expect(validate(payload).error).toBeUndefined();
+      expect(validate(payload)).toEqual(payload);
     });
 
     it('strips the email a legacy client still sends', () => {
-      const { error, value } = validate({ email: 'user@example.com' });
-      expect(error).toBeUndefined();
-      expect(value).toEqual({});
+      expect(validate({ email: 'user@example.com' })).toEqual({});
     });
   });
 

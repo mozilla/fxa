@@ -1,0 +1,77 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+import type { z } from 'zod';
+
+type Detail = {
+  message: string;
+  path: (string | number)[];
+  type: string;
+  context: { key?: string | number; label: string };
+};
+
+// Joi-shaped so Hapi and AppError.translate produce the same errno 107/108
+// responses as the Joi routes. Messages omit input values (they may be PII).
+class ZodValidationError extends Error {
+  isJoi = true;
+  constructor(public details: Detail[]) {
+    super(details.map((d) => d.message).join('. '));
+  }
+}
+
+// On the prototype, because lib/server.js checks `__proto__.name` to log
+// response validation failures.
+ZodValidationError.prototype.name = 'ValidationError';
+
+function valueAt(input: unknown, path: PropertyKey[]): unknown {
+  let current: any = input;
+  for (const key of path) {
+    if (current === null || typeof current !== 'object') return undefined;
+    current = current[key as any];
+  }
+  return current;
+}
+
+function toDetails(error: z.ZodError, input: unknown): Detail[] {
+  return error.issues.map((issue) => {
+    const path = issue.path.filter(
+      (p): p is string | number => typeof p !== 'symbol'
+    );
+    const label = path.join('.') || 'value';
+    const missing =
+      issue.code === 'invalid_type' && valueAt(input, path) === undefined;
+    return {
+      message: missing ? `"${label}" is required` : `"${label}" is invalid`,
+      path,
+      type: missing ? 'any.required' : `zod.${issue.code}`,
+      context: { key: path[path.length - 1], label },
+    };
+  });
+}
+
+/**
+ * Wraps a Zod schema so Hapi can use it in `validate.*` and `response.schema`.
+ */
+export function zodValidator<T extends z.ZodType>(schema: T) {
+  const parse = (value: unknown): z.output<T> => {
+    const result = schema.safeParse(value);
+    if (!result.success) {
+      throw new ZodValidationError(toDetails(result.error, value));
+    }
+    return result.data;
+  };
+  // Hapi takes the return value as the validated value and a throw as failure.
+  // lib/openapi.ts reads `zodSchema` to document the route.
+  return {
+    validate: parse,
+    validateAsync: async (value: unknown) => parse(value),
+    zodSchema: schema,
+  };
+}
+
+export function isZodValidator(
+  value: unknown
+): value is ReturnType<typeof zodValidator> {
+  return !!value && typeof value === 'object' && 'zodSchema' in value;
+}

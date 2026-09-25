@@ -15,6 +15,10 @@ import AuthClient, {
 } from 'fxa-auth-client/browser';
 import type { Passkey } from 'fxa-auth-client/browser';
 import { MetricsContext } from '@fxa/shared/metrics/glean';
+import type {
+  AvatarUploadResponse,
+  DisplayNameRequest,
+} from '@fxa/accounts/dto';
 import {
   currentAccount,
   sessionToken,
@@ -109,23 +113,24 @@ function getErrno(err: unknown): number | undefined {
 /** Maps a raw attached client from auth-client to the AttachedClient shape */
 export function mapAttachedClient(c: RawAttachedClient): AttachedClient {
   return {
-    clientId: c.clientId,
+    clientId: c.clientId ?? '',
     isCurrentSession: c.isCurrentSession,
     userAgent: c.userAgent,
     deviceType: c.deviceType,
     deviceId: c.deviceId,
     name: c.name,
-    lastAccessTime: c.lastAccessTime,
-    lastAccessTimeFormatted: c.lastAccessTimeFormatted,
-    approximateLastAccessTime: c.approximateLastAccessTime,
-    approximateLastAccessTimeFormatted: c.approximateLastAccessTimeFormatted,
+    lastAccessTime: c.lastAccessTime ?? 0,
+    lastAccessTimeFormatted: c.lastAccessTimeFormatted ?? '',
+    approximateLastAccessTime: c.approximateLastAccessTime ?? null,
+    approximateLastAccessTimeFormatted:
+      c.approximateLastAccessTimeFormatted ?? null,
     location: {
       city: c.location?.city ?? null,
       country: c.location?.country ?? null,
       state: c.location?.state ?? null,
       stateCode: c.location?.stateCode ?? null,
     },
-    os: c.os,
+    os: c.os ?? null,
     sessionTokenId: c.sessionTokenId,
     refreshTokenId: c.refreshTokenId,
     scope: c.scope,
@@ -959,7 +964,7 @@ export class Account implements AccountData {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${access_token}`,
         },
-        body: JSON.stringify({ displayName }),
+        body: JSON.stringify({ displayName } satisfies DisplayNameRequest),
       })
     );
 
@@ -1309,10 +1314,14 @@ export class Account implements AccountData {
     if (!response.ok) {
       throw new Error(`${response.status}`);
     }
-    const newAvatar = (await response.json()) as Account['avatar'];
+    const newAvatar: AvatarUploadResponse = await response.json();
 
     updateExtendedAccountState({
-      avatar: { ...newAvatar, isDefault: false },
+      avatar: {
+        id: newAvatar.id ?? null,
+        url: newAvatar.url,
+        isDefault: false,
+      },
     });
 
     firefox.profileChanged({ uid: this.uid });
@@ -1470,15 +1479,17 @@ export class Account implements AccountData {
 
   async addRecoveryPhoneWithJwt(phoneNumber: string) {
     const jwt = this.getCachedJwtByScope('2fa');
-    return this.withLoadingStatus(
+    const result = await this.withLoadingStatus(
       this.authClient.recoveryPhoneCreateWithJwt(jwt, phoneNumber)
     );
+    return { ...result, nationalFormat: result.nationalFormat ?? undefined };
   }
 
   async addRecoveryPhone(phoneNumber: string) {
-    return this.withLoadingStatus(
+    const result = await this.withLoadingStatus(
       this.authClient.recoveryPhoneCreate(sessionToken()!, phoneNumber)
     );
+    return { ...result, nationalFormat: result.nationalFormat ?? undefined };
   }
 
   async changeRecoveryPhoneWithJwt(code: string) {

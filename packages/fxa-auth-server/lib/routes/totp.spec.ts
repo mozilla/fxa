@@ -89,6 +89,9 @@ function setup(results: any, errors: any, routePath: string, reqOpts: any) {
     return Promise.resolve();
   });
   db.totpToken = jest.fn(() => {
+    if (errors.totpToken) {
+      return Promise.reject(errors.totpToken);
+    }
     return Promise.resolve({
       verified: results?.totpTokenVerified || false,
       enabled: results?.totpTokenEnabled || false,
@@ -293,6 +296,37 @@ describe('totp', () => {
         expect(response).toBeTruthy();
         expect(db.totpToken).toHaveBeenCalledTimes(1);
       });
+    });
+
+    // Settings reads `verified` to show 2FA state, so pin the exact shape.
+    it('returns exists and verified for a verified token', async () => {
+      const response = await setup(
+        { db: { email: TEST_EMAIL }, totpTokenVerified: true },
+        {},
+        '/totp/exists',
+        requestOptions
+      );
+      expect(response).toEqual({ exists: true, verified: true });
+    });
+
+    it('returns verified false for an unverified token', async () => {
+      const response = await setup(
+        { db: { email: TEST_EMAIL }, totpTokenVerified: false },
+        {},
+        '/totp/exists',
+        requestOptions
+      );
+      expect(response).toEqual({ exists: true, verified: false });
+    });
+
+    it('returns exists and verified false when there is no token', async () => {
+      const response = await setup(
+        { db: { email: TEST_EMAIL } },
+        { totpToken: authErrors.totpTokenNotFound() },
+        '/totp/exists',
+        requestOptions
+      );
+      expect(response).toEqual({ exists: false, verified: false });
     });
   });
 
@@ -678,20 +712,14 @@ describe('totp', () => {
     // handler reads it. `service` must therefore be declared to reach the
     // shared completion handler (which uses it for the confirmation email).
     it('keeps an optional service in the payload under stripUnknown validation', () => {
-      const { error, value } = getPayloadSchema().validate(
-        { service: 'sync' },
-        { stripUnknown: true }
-      );
-      expect(error).toBeUndefined();
-      expect(value.service).toBe('sync');
+      const value = getPayloadSchema().validate({ service: 'sync' });
+      expect(value).toEqual({ service: 'sync' });
     });
 
     it('rejects a service that violates the service validator', () => {
-      const { error } = getPayloadSchema().validate(
-        { service: 'not a valid service!' },
-        { stripUnknown: true }
-      );
-      expect(error).toBeDefined();
+      expect(() =>
+        getPayloadSchema().validate({ service: 'not a valid service!' })
+      ).toThrow('"service" is invalid');
     });
   });
 

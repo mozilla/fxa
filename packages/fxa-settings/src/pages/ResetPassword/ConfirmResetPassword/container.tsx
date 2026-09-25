@@ -126,9 +126,12 @@ const ConfirmResetPasswordContainer = ({
 
   const checkForRecoveryKey = async (passwordForgotToken: hexstring) => {
     try {
-      const result: RecoveryKeyCheckResult =
+      const result =
         await authClient.passwordForgotRecoveryKeyStatus(passwordForgotToken);
-      return result;
+      return {
+        ...result,
+        hint: result.hint ?? undefined,
+      } satisfies RecoveryKeyCheckResult;
     } catch (error) {
       return {
         exists: undefined,

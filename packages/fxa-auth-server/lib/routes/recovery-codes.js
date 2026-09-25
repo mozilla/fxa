@@ -5,8 +5,15 @@
 'use strict';
 
 const { AppError: errors } = require('@fxa/accounts/errors');
-const isA = require('joi');
-const validators = require('./validators');
+const { zodValidator } = require('./utils/zod');
+const {
+  recoveryCodeRemainingResponseSchema,
+  recoveryCodeRequestSchema,
+  recoveryCodesExistsResponseSchema,
+  recoveryCodesRequestSchema,
+  recoveryCodesResponseSchemaFor,
+  successResponseSchema,
+} = require('@fxa/accounts/dto');
 const { Container } = require('typedi');
 const RECOVERY_CODES_DOCS =
   require('../../docs/swagger/recovery-codes-api').default;
@@ -15,8 +22,6 @@ const { recordSecurityEvent } = require('./utils/security-event');
 const { FxaMailer } = require('../senders/fxa-mailer');
 const { FxaMailerFormat } = require('../senders/fxa-mailer-format');
 
-const RECOVERY_CODE_SANE_MAX_LENGTH = 20;
-
 module.exports = (log, db, config, customs, mailer, glean, statsd) => {
   const otpUtils = require('./utils/otp').default(db, statsd);
   const codeConfig = config.recoveryCodes;
@@ -24,10 +29,8 @@ module.exports = (log, db, config, customs, mailer, glean, statsd) => {
   const backupCodeManager = Container.get(BackupCodeManager);
   const fxaMailer = Container.get(FxaMailer);
 
-  // Validate backup authentication codes
-  const recoveryCodesSchema = validators.recoveryCodes(
-    RECOVERY_CODE_COUNT,
-    RECOVERY_CODE_SANE_MAX_LENGTH
+  const recoveryCodesRequest = zodValidator(
+    recoveryCodesRequestSchema(RECOVERY_CODE_COUNT)
   );
 
   const routes = [
@@ -41,7 +44,9 @@ module.exports = (log, db, config, customs, mailer, glean, statsd) => {
           payload: false,
         },
         response: {
-          schema: recoveryCodesSchema,
+          schema: zodValidator(
+            recoveryCodesResponseSchemaFor(RECOVERY_CODE_COUNT)
+          ),
         },
       },
       async handler(request) {
@@ -91,12 +96,10 @@ module.exports = (log, db, config, customs, mailer, glean, statsd) => {
           payload: false,
         },
         validate: {
-          payload: recoveryCodesSchema,
+          payload: recoveryCodesRequest,
         },
         response: {
-          schema: isA.object({
-            success: isA.boolean(),
-          }),
+          schema: zodValidator(successResponseSchema),
         },
       },
       async handler(request) {
@@ -146,12 +149,10 @@ module.exports = (log, db, config, customs, mailer, glean, statsd) => {
           payload: false,
         },
         validate: {
-          payload: recoveryCodesSchema,
+          payload: recoveryCodesRequest,
         },
         response: {
-          schema: isA.object({
-            success: isA.boolean(),
-          }),
+          schema: zodValidator(successResponseSchema),
         },
       },
       handler: async function (request) {
@@ -174,12 +175,10 @@ module.exports = (log, db, config, customs, mailer, glean, statsd) => {
           payload: false,
         },
         validate: {
-          payload: recoveryCodesSchema,
+          payload: recoveryCodesRequest,
         },
         response: {
-          schema: isA.object({
-            success: isA.boolean(),
-          }),
+          schema: zodValidator(successResponseSchema),
         },
       },
       async handler(request) {
@@ -231,12 +230,10 @@ module.exports = (log, db, config, customs, mailer, glean, statsd) => {
           payload: false,
         },
         validate: {
-          payload: recoveryCodesSchema,
+          payload: recoveryCodesRequest,
         },
         response: {
-          schema: isA.object({
-            success: isA.boolean(),
-          }),
+          schema: zodValidator(successResponseSchema),
         },
       },
       handler: async function (request) {
@@ -262,10 +259,7 @@ module.exports = (log, db, config, customs, mailer, glean, statsd) => {
           payload: 'required',
         },
         response: {
-          schema: isA.object({
-            hasBackupCodes: isA.boolean().optional(),
-            count: isA.number().optional(),
-          }),
+          schema: zodValidator(recoveryCodesExistsResponseSchema),
         },
       },
       async handler(request) {
@@ -293,19 +287,10 @@ module.exports = (log, db, config, customs, mailer, glean, statsd) => {
           payload: 'required',
         },
         validate: {
-          payload: isA.object({
-            // Validation here is done with BASE_36 superset to be backwards compatible...
-            // Ideally all backup authentication codes are Crockford Base32.
-            code: validators.recoveryCode(
-              RECOVERY_CODE_SANE_MAX_LENGTH,
-              validators.BASE_36
-            ),
-          }),
+          payload: zodValidator(recoveryCodeRequestSchema),
         },
         response: {
-          schema: isA.object({
-            remaining: isA.number(),
-          }),
+          schema: zodValidator(recoveryCodeRemainingResponseSchema),
         },
       },
       async handler(request) {

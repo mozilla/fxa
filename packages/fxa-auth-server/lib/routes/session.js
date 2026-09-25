@@ -9,6 +9,8 @@ const isA = require('joi');
 const requestHelper = require('../routes/utils/request_helper');
 const METRICS_CONTEXT_SCHEMA = require('../metrics/context').schema;
 const validators = require('./validators');
+const { zodValidator } = require('./utils/zod');
+const { sessionStatusResponseSchema } = require('@fxa/accounts/dto');
 const SESSION_DOCS = require('../../docs/swagger/session-api').default;
 const DESCRIPTION = require('../../docs/swagger/shared/descriptions').default;
 const HEX_STRING = validators.HEX_STRING;
@@ -321,17 +323,7 @@ module.exports = function (
           strategies: ['sessionTokenBearer', 'sessionToken'],
         },
         response: {
-          schema: isA.object({
-            state: isA.string().required(),
-            uid: isA.string().regex(HEX_STRING).required(),
-            details: isA.object({
-              accountEmailVerified: isA.boolean(),
-              sessionVerificationMethod: isA.string().allow(null),
-              sessionVerified: isA.boolean(),
-              sessionVerificationMeetsMinimumAAL: isA.boolean(),
-              verified: isA.boolean(), // Deprecated!
-            }),
-          }),
+          schema: zodValidator(sessionStatusResponseSchema),
         },
       },
       handler: async function (request) {

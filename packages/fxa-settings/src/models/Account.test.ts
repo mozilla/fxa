@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { Account, getNextAvatar } from './Account';
+import { Account, getNextAvatar, mapAttachedClient } from './Account';
 import {
   sessionToken,
   sessionToken as mockSessionToken,
@@ -193,6 +193,28 @@ describe('Account', () => {
       expect(updateExtendedAccountState).toHaveBeenCalledWith(
         expect.objectContaining({ hasPassword: true })
       );
+    });
+  });
+
+  describe('addRecoveryPhone', () => {
+    let account: Account;
+    let authClient: jest.Mocked<Pick<AuthClient, 'recoveryPhoneCreate'>>;
+
+    beforeEach(() => {
+      authClient = {
+        recoveryPhoneCreate: jest
+          .fn()
+          .mockResolvedValue({ status: 'success', nationalFormat: null }),
+      } as unknown as jest.Mocked<Pick<AuthClient, 'recoveryPhoneCreate'>>;
+      (sessionToken as jest.Mock).mockReturnValue('test-token');
+      account = new Account(authClient as unknown as AuthClient);
+    });
+
+    it('returns an undefined nationalFormat when the server sends null', async () => {
+      await expect(account.addRecoveryPhone('+15555550100')).resolves.toEqual({
+        status: 'success',
+        nationalFormat: undefined,
+      });
     });
   });
 
@@ -388,6 +410,42 @@ describe('Account', () => {
 
       expect(mockAuthClient.account).not.toHaveBeenCalled();
       expect(updateExtendedAccountState).not.toHaveBeenCalled();
+    });
+  });
+});
+
+describe('mapAttachedClient', () => {
+  const wireClient = {
+    clientId: null,
+    deviceId: null,
+    sessionTokenId: 'a'.repeat(64),
+    refreshTokenId: null,
+    isCurrentSession: true,
+    deviceType: null,
+    name: null,
+    createdTime: null,
+    lastAccessTime: null,
+    scope: null,
+    userAgent: 'Firefox 140',
+  };
+
+  it('replaces the null and missing fields the server may send', () => {
+    expect(mapAttachedClient(wireClient)).toEqual({
+      clientId: '',
+      isCurrentSession: true,
+      userAgent: 'Firefox 140',
+      deviceType: null,
+      deviceId: null,
+      name: null,
+      lastAccessTime: 0,
+      lastAccessTimeFormatted: '',
+      approximateLastAccessTime: null,
+      approximateLastAccessTimeFormatted: null,
+      location: { city: null, country: null, state: null, stateCode: null },
+      os: null,
+      sessionTokenId: 'a'.repeat(64),
+      refreshTokenId: null,
+      scope: null,
     });
   });
 });

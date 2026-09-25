@@ -2072,6 +2072,58 @@ describe('/account/status', () => {
   });
 });
 
+// Firefox desktop wipes local account data when `exists` is not truthy, so
+// these pin the exact response shape.
+describe('GET /account/status', () => {
+  const uid = 'a'.repeat(32);
+
+  function setup(requestData: any) {
+    const mockDB = mocks.mockDB({
+      email: 'status@example.com',
+      uid,
+      verifierSetAt: 1_700_000_000_000,
+    });
+    const accountRoutes = makeRoutes({
+      db: mockDB,
+      log: mocks.mockLog(),
+      customs: mocks.mockCustoms(),
+    });
+    return {
+      mockDB,
+      route: getRoute(accountRoutes, '/account/status', 'GET'),
+      request: mocks.mockRequest(requestData),
+    };
+  }
+
+  it('returns exactly { exists: true } for a known uid', async () => {
+    const { route, request } = setup({ query: { uid } });
+    await runTest(route, request, (response: any) => {
+      expect(response).toEqual({ exists: true });
+    });
+  });
+
+  it('returns exactly { exists: false } for an unknown uid', async () => {
+    const { route, request, mockDB } = setup({ query: { uid } });
+    mockDB.account = jest.fn().mockRejectedValue(error.unknownAccount());
+    await runTest(route, request, (response: any) => {
+      expect(response).toEqual({ exists: false });
+    });
+  });
+
+  it('returns exists, locale and hasPassword true for a session', async () => {
+    const { route, request } = setup({
+      credentials: { uid, locale: 'en-US' },
+    });
+    await runTest(route, request, (response: any) => {
+      expect(response).toEqual({
+        exists: true,
+        locale: 'en-US',
+        hasPassword: true,
+      });
+    });
+  });
+});
+
 describe('/account/finish_setup', () => {
   function setup(options: any) {
     const config = {

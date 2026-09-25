@@ -86,7 +86,7 @@ describe.each(testVersions)(
       const response = await api.accountStatus(
         '0123456789ABCDEF0123456789ABCDEF'
       );
-      expect(response.exists).toBeFalsy();
+      expect(response.exists).toBe(false);
     });
 
     it('account status by email with existing account', async () => {
@@ -142,7 +142,7 @@ describe.each(testVersions)(
       );
       const nonExistEmail = server.uniqueEmail();
       const response = await c.api.accountStatusByEmail(nonExistEmail);
-      expect(response.exists).toBeFalsy();
+      expect(response.exists).toBe(false);
     });
 
     it('account status by email with an invalid email', async () => {

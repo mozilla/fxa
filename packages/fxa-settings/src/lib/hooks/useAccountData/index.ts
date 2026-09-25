@@ -4,6 +4,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import AuthClient from 'fxa-auth-client/browser';
+import type { AvatarResponse, ProfileResponse } from '@fxa/accounts/dto';
 import { sessionToken as getSessionToken } from '../../cache';
 import {
   AccountState,
@@ -194,8 +195,10 @@ async function fetchProfileData(
       return { displayName: null, avatar: null };
     }
 
-    const profile = await profileResponse.json();
-    const avatarData = avatarResponse.ok ? await avatarResponse.json() : null;
+    const profile: ProfileResponse = await profileResponse.json();
+    const avatarData: AvatarResponse | null = avatarResponse.ok
+      ? await avatarResponse.json()
+      : null;
     return {
       displayName: profile.displayName || null,
       avatar: profile.avatar

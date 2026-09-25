@@ -33,6 +33,7 @@
         "./libs/accounts/email-renderer/src/index.ts"
       ],
       "@fxa/accounts/email-sender": ["./libs/accounts/email-sender/src/index.ts"],
+      "@fxa/accounts/dto": ["./libs/accounts/dto/src/index.ts"],
       "@fxa/accounts/errors": ["./libs/accounts/errors/src/index.ts"],
       "@fxa/accounts/oauth": ["./libs/accounts/oauth/src/index.ts"],
       "@fxa/accounts/passkey": ["./libs/accounts/passkey/src/index.ts"],

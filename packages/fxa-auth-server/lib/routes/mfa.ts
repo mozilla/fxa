@@ -9,6 +9,12 @@ import { SecurityEvent } from 'fxa-shared/db/models/auth/security-event';
 import { Account, Email } from 'fxa-shared/db/models/auth';
 import { AuthRequest, SessionTokenAuthCredential } from '../types';
 import { recordSecurityEvent } from './utils/security-event';
+import { zodValidator } from './utils/zod';
+import {
+  mfaOtpRequestSchema,
+  mfaOtpVerifyRequestSchema,
+  mfaOtpVerifyResponseSchema,
+} from '@fxa/accounts/dto';
 import { signMfaToken } from './utils/mfa-token';
 import { ConfigType } from '../../config';
 import { OtpUtils } from './utils/otp';
@@ -260,12 +266,7 @@ export const mfaRoutes = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            action: isA
-              .string()
-              .valid(...config.mfa.actions)
-              .required(),
-          }),
+          payload: zodValidator(mfaOtpRequestSchema(config.mfa.actions)),
         },
       },
       handler: function (request: AuthRequest) {
@@ -282,21 +283,12 @@ export const mfaRoutes = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            code: isA
-              .string()
-              .length(config.mfa.otp.digits)
-              .regex(/^[0-9]+$/),
-            action: isA
-              .string()
-              .valid(...config.mfa.actions)
-              .required(),
-          }),
+          payload: zodValidator(
+            mfaOtpVerifyRequestSchema(config.mfa.actions, config.mfa.otp.digits)
+          ),
         },
         response: {
-          schema: isA.object({
-            accessToken: isA.string().required(),
-          }),
+          schema: zodValidator(mfaOtpVerifyResponseSchema),
         },
       },
       handler: function (request: AuthRequest) {

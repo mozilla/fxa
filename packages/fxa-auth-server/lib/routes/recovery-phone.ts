@@ -3,7 +3,6 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import { Request } from '@hapi/hapi';
-import * as isA from 'joi';
 
 import {
   RecoveryPhoneService,
@@ -26,7 +25,12 @@ import {
   AuthRequest,
   SessionTokenAuthCredential,
 } from '../types';
-import { E164_NUMBER, maskedPhoneNumber } from './validators';
+import { zodValidator } from './utils/zod';
+import {
+  recoveryPhoneCodeRequestSchema,
+  recoveryPhoneCreateRequestSchema,
+  recoveryPhoneGetResponseSchema,
+} from '@fxa/accounts/dto';
 import requestHelper from './utils/request_helper';
 import { AppError } from '@fxa/accounts/errors';
 import Localizer from '../l10n';
@@ -1023,9 +1027,7 @@ export const recoveryPhoneRoutes = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            phoneNumber: isA.string().regex(E164_NUMBER).required(),
-          }),
+          payload: zodValidator(recoveryPhoneCreateRequestSchema),
         },
       },
       handler: function (request: AuthRequest) {
@@ -1045,9 +1047,7 @@ export const recoveryPhoneRoutes = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            phoneNumber: isA.string().regex(E164_NUMBER).required(),
-          }),
+          payload: zodValidator(recoveryPhoneCreateRequestSchema),
         },
       },
       handler: function (request: AuthRequest) {
@@ -1085,9 +1085,7 @@ export const recoveryPhoneRoutes = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            code: isA.string().min(6).max(8),
-          }),
+          payload: zodValidator(recoveryPhoneCodeRequestSchema),
         },
       },
       handler: function (request: AuthRequest) {
@@ -1107,9 +1105,7 @@ export const recoveryPhoneRoutes = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            code: isA.string().min(6).max(8),
-          }),
+          payload: zodValidator(recoveryPhoneCodeRequestSchema),
         },
       },
       handler: function (request: AuthRequest) {
@@ -1163,9 +1159,7 @@ export const recoveryPhoneRoutes = (
           strategies: ['sessionTokenBearer', 'sessionToken'],
         },
         validate: {
-          payload: isA.object({
-            code: isA.string().min(6).max(8),
-          }),
+          payload: zodValidator(recoveryPhoneCodeRequestSchema),
         },
       },
       handler: function (request: AuthRequest) {
@@ -1252,11 +1246,7 @@ export const recoveryPhoneRoutes = (
           ],
         },
         response: {
-          schema: isA.object({
-            exists: isA.boolean().required(),
-            phoneNumber: maskedPhoneNumber,
-            nationalFormat: maskedPhoneNumber,
-          }),
+          schema: zodValidator(recoveryPhoneGetResponseSchema),
         },
       },
       handler: function (request: AuthRequest) {

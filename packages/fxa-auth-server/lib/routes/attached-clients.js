@@ -6,6 +6,11 @@
 
 const isA = require('joi');
 const validators = require('./validators');
+const { zodValidator } = require('./utils/zod');
+const {
+  attachedClientsQuerySchema,
+  attachedClientsResponseSchema,
+} = require('@fxa/accounts/dto');
 const authorizedClients = require('../oauth/authorized_clients');
 const { AppError: error } = require('@fxa/accounts/errors');
 
@@ -15,7 +20,6 @@ const DEVICES_AND_SESSIONS_DOC =
   require('../../docs/swagger/devices-and-sessions-api').default;
 
 const { ConnectedServicesFactory } = require('fxa-shared/connected-services');
-const DESCRIPTIONS = require('../../docs/swagger/shared/descriptions').default;
 
 module.exports = (log, db, devices, clientUtils) => {
   return [
@@ -28,49 +32,10 @@ module.exports = (log, db, devices, clientUtils) => {
           strategies: ['sessionTokenBearer', 'sessionToken'],
         },
         validate: {
-          query: isA.object({
-            filterIdleDevicesTimestamp: isA
-              .number()
-              .description(DESCRIPTIONS.filterIdleDevicesTimestamp)
-              .optional(),
-          }),
+          query: zodValidator(attachedClientsQuerySchema),
         },
         response: {
-          schema: isA.array().items(
-            isA.object({
-              clientId: isA.string().regex(HEX_STRING).allow(null).required(),
-              deviceId: DEVICES_SCHEMA.id.allow(null).required(),
-              sessionTokenId: isA
-                .string()
-                .regex(HEX_STRING)
-                .allow(null)
-                .required(),
-              refreshTokenId: isA
-                .string()
-                .regex(HEX_STRING)
-                .allow(null)
-                .required(),
-              isCurrentSession: isA.boolean().required(),
-              deviceType: DEVICES_SCHEMA.type.allow(null).required(),
-              name: DEVICES_SCHEMA.nameResponse
-                .allow('')
-                .allow(null)
-                .required(),
-              createdTime: isA.number().min(0).required().allow(null),
-              createdTimeFormatted: isA.string().optional().allow(''),
-              lastAccessTime: isA.number().min(0).required().allow(null),
-              lastAccessTimeFormatted: isA.string().optional().allow(''),
-              approximateLastAccessTime: isA.number().min(0).optional(),
-              approximateLastAccessTimeFormatted: isA
-                .string()
-                .optional()
-                .allow(''),
-              scope: isA.array().items(validators.scope).required().allow(null),
-              location: DEVICES_SCHEMA.location,
-              userAgent: isA.string().max(255).required().allow(''),
-              os: isA.string().max(255).allow('').allow(null),
-            })
-          ),
+          schema: zodValidator(attachedClientsResponseSchema),
         },
       },
       handler: async function (request) {

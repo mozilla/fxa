@@ -7,6 +7,7 @@
 const fs = require('fs');
 const Hapi = require('@hapi/hapi');
 const HapiSwagger = require('hapi-swagger');
+const { buildOpenApi, hideZodRoutesFromSwagger } = require('./openapi');
 const path = require('path');
 const { getRemoteAddressChain } = require('./getRemoteAddressChain');
 const userAgent = require('fxa-shared/lib/user-agent').parseToScalars;
@@ -826,6 +827,15 @@ async function create(
       options: swaggerOptions,
     },
   ]);
+
+  const openApi = buildOpenApi(routes);
+  hideZodRoutesFromSwagger(routes);
+  server.route({
+    method: 'GET',
+    path: '/openapi.json',
+    options: { auth: false },
+    handler: () => openApi,
+  });
 
   // routes should be registered after all auth strategies have initialized:
   // ref: http://hapijs.com/tutorials/auth

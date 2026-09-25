@@ -3,6 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import { useEffect, useState } from 'react';
+import type { AvatarResponse } from '@fxa/accounts/dto';
 import { useAuthClient, useConfig } from '../../models';
 import { PROFILE_OAUTH_TOKEN_TTL_SECONDS } from '../../lib/oauth';
 
@@ -62,11 +63,10 @@ export const useSigninAvatar = (sessionToken?: string) => {
           },
         });
         if (!response.ok) throw new Error('Failed to fetch avatar');
-        const data: { id: string; url: string; avatar?: string } =
-          await response.json();
+        const data: AvatarResponse = await response.json();
         if (!cancelled) {
           setAvatarData({
-            account: { avatar: { id: data.id, url: data.avatar || data.url } },
+            account: { avatar: { id: data.id ?? '', url: data.avatar ?? '' } },
           });
         }
       } catch {

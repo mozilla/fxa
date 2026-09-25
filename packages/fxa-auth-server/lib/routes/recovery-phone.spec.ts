@@ -6,7 +6,10 @@ import { Container } from 'typedi';
 import { createMock, DeepMocked } from '@golevelup/ts-jest';
 import { StatsD } from 'hot-shots';
 import { AppError } from '@fxa/accounts/errors';
-import { AccountManager, VerificationMethods } from '@fxa/shared/account/account';
+import {
+  AccountManager,
+  VerificationMethods,
+} from '@fxa/shared/account/account';
 import { AuthLogger } from '../types';
 import { installMockFxaMailer } from '../../test/fixtures/fxa-mailer';
 import {
@@ -537,19 +540,29 @@ describe('/recovery_phone', () => {
       expect(mockGlean.twoStepAuthPhoneCode.sendError).toHaveBeenCalledTimes(1);
     });
 
-    it('validates incoming phone number', () => {
-      const route = getRoute(routes, '/recovery_phone/create', 'POST');
-      const joiSchema = route.options.validate.payload;
+    describe('phone number validation', () => {
+      const validate = (payload: object) =>
+        getRoute(
+          routes,
+          '/recovery_phone/create',
+          'POST'
+        ).options.validate.payload.validate(payload);
 
-      const validNumber = joiSchema.validate({ phoneNumber: '+15550005555' });
-      const missingNumber = joiSchema.validate({});
-      const invalidNumber = joiSchema.validate({ phoneNumber: '5550005555' });
+      it('accepts an E.164 number', () => {
+        expect(validate({ phoneNumber: '+15550005555' })).toEqual({
+          phoneNumber: '+15550005555',
+        });
+      });
 
-      expect(validNumber.error).toBeUndefined();
-      expect(missingNumber.error.message).toContain('is required');
-      expect(invalidNumber.error.message).toContain(
-        'fails to match the required pattern'
-      );
+      it('reports a missing number as required', () => {
+        expect(() => validate({})).toThrow('"phoneNumber" is required');
+      });
+
+      it('rejects a number without the E.164 prefix', () => {
+        expect(() => validate({ phoneNumber: '5550005555' })).toThrow(
+          '"phoneNumber" is invalid'
+        );
+      });
     });
 
     it('requires verified session authorization', () => {

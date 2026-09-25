@@ -2,6 +2,8 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+import type { TotpExistsResponse } from '@fxa/accounts/dto';
+
 // This file contains app-wide shared interfaces and types.
 
 export interface AccountAvatar {
@@ -9,10 +11,7 @@ export interface AccountAvatar {
   url: string | null;
 }
 
-export interface AccountTotp {
-  exists: boolean;
-  verified: boolean;
-}
+export type AccountTotp = TotpExistsResponse;
 
 export interface AccountBackupCodes {
   hasBackupCodes?: boolean;
