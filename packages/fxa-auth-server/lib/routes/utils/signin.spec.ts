@@ -430,6 +430,35 @@ describe('checkCustomsAndLoadAccount', () => {
     );
   });
 
+  it('loads the account by uid when the caller is authenticated', () => {
+    customs.checkAuthenticated = jest.fn(() => Promise.resolve());
+    return checkCustomsAndLoadAccount(request, TEST_EMAIL, TEST_UID).then(
+      (res: any) => {
+        expect(res.accountRecord.uid).toBe(TEST_UID);
+        expect(db.account).toHaveBeenCalledWith(TEST_UID);
+        expect(db.accountRecord).not.toHaveBeenCalled();
+      }
+    );
+  });
+
+  it('an unblock code from an authenticated caller resets only its own blocks', () => {
+    customs.checkAuthenticated = jest.fn(() =>
+      Promise.reject(error.tooManyRequests(60, null, true))
+    );
+    request.payload.unblockCode = 'VALID';
+    db.consumeUnblockCode = jest.fn(() =>
+      Promise.resolve({ createdAt: Date.now() })
+    );
+    return checkCustomsAndLoadAccount(request, TEST_EMAIL, TEST_UID).then(
+      (res: any) => {
+        expect(res.didSigninUnblock).toBe(true);
+        expect(db.consumeUnblockCode).toHaveBeenCalledWith(TEST_UID, 'VALID');
+        expect(customs.resetV2).toHaveBeenCalledTimes(1);
+        expect(customs.resetV2).toHaveBeenCalledWith(request, TEST_EMAIL);
+      }
+    );
+  });
+
   it('a valid unblock code can bypass a customs block', () => {
     customs.check = jest.fn(() =>
       Promise.reject(error.tooManyRequests(60, null, true))

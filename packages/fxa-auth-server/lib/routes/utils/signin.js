@@ -142,6 +142,10 @@ module.exports = (
      * to the "unblock codes" feature, which allows users to bypass customs
      * checks and which requires us to load the account record for processing.
      *
+     * When `checkAuthenticatedUid` is given the caller already holds a session,
+     * so the record is loaded by uid and `email` is only the customs key. Pass
+     * an email the session owns; unblock resets clear blocks on it.
+     *
      * Returns an object with the following information about the process:
      *
      *  {
@@ -206,7 +210,9 @@ module.exports = (
           }
 
           // This requires that we load the accountRecord to learn the uid.
-          accountRecord = await db.accountRecord(email);
+          accountRecord = checkAuthenticatedUid
+            ? await db.account(checkAuthenticatedUid)
+            : await db.accountRecord(email);
           assertAccountEnabled(accountRecord);
           try {
             const code = await db.consumeUnblockCode(
@@ -249,7 +255,9 @@ module.exports = (
           // to that email. In the case where a user has changed their primary email, the `email`
           // value here is really the value used to hash the password and has no guarantee to
           // belong to the user.
-          if (request.payload.originalLoginEmail) {
+          if (checkAuthenticatedUid) {
+            accountRecord = await db.account(checkAuthenticatedUid);
+          } else if (request.payload.originalLoginEmail) {
             accountRecord = await db.accountRecord(
               request.payload.originalLoginEmail
             );

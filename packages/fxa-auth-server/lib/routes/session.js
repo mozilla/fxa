@@ -197,19 +197,16 @@ module.exports = function (
           throw error.disabledClientId(service);
         }
 
-        const account = await db.accountRecord(email);
-        if (account.uid !== sessionToken.uid) {
-          throw error.unknownAccount(email);
-        }
-
+        // Customs keys on the session's own email. The payload email is only
+        // the password salt input and may belong to someone else by now.
         const { accountRecord } = await signinUtils.checkCustomsAndLoadAccount(
           request,
-          email,
+          sessionToken.email,
           sessionToken.uid
         );
 
         // Start temporary metrics section
-        if (!account?.primaryEmail?.isVerified) {
+        if (!accountRecord?.primaryEmail?.isVerified) {
           statsd.increment(
             'session_reauth.primary_email_not_verified',
             getClientServiceTags(request)
@@ -221,7 +218,10 @@ module.exports = function (
             getClientServiceTags(request)
           );
         }
-        const requiresAal2 = await authMethods.accountRequiresAAL2(db, account);
+        const requiresAal2 = await authMethods.accountRequiresAAL2(
+          db,
+          accountRecord
+        );
         const sessionAal = sessionToken.authenticatorAssuranceLevel;
         if (requiresAal2 && sessionAal < 2) {
           statsd.increment(
