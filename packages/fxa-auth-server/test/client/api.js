@@ -1068,7 +1068,6 @@ module.exports = (config) => {
           reason: options.reason || undefined,
           originalLoginEmail: options.originalLoginEmail || undefined,
           metricsContext: options.metricsContext || undefined,
-          originalLoginEmail: options.originalLoginEmail || undefined,
         }
       );
     });
