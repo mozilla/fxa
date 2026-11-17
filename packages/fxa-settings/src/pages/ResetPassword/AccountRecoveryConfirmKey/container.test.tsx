@@ -95,8 +95,7 @@ describe('AccountRecoveryConfirmKeyContainer', () => {
 
     expect(mockPasswordForgotVerifyCode).toHaveBeenCalledWith(
       'code123',
-      'passwordForgotToken',
-      { accountResetWithRecoveryKey: true, includeRecoveryKeyPrompt: false }
+      'passwordForgotToken'
     );
     expect(mockGetRecoveryKey).toHaveBeenCalledWith(
       MOCK_RESET_TOKEN,

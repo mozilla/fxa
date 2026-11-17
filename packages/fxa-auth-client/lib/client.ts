@@ -1302,6 +1302,7 @@ export default class AuthClient {
       // This option won't work in gql
       keys?: boolean;
       sessionToken?: boolean;
+      includeRecoveryKeyPrompt?: boolean;
     } = {},
     headers?: Headers
   ) {

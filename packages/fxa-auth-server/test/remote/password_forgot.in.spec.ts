@@ -132,15 +132,46 @@ describe.each(testVersions)(
         'x-password-forgot-otp'
       );
       const result = await client.verifyPasswordForgotOtp(code, options);
-      await client.verifyPasswordResetCode(result.code, undefined, {
-        ...options,
-        includeRecoveryKeyPrompt: true,
-      });
+      await client.verifyPasswordResetCode(result.code, undefined, options);
+      await client.resetPassword(
+        'ez',
+        {},
+        {
+          ...options,
+          includeRecoveryKeyPrompt: true,
+        }
+      );
 
       const resetEmailData = await server.mailbox.waitForEmail(email);
       expect(resetEmailData.headers['x-template-name']).toBe(
         'passwordResetWithRecoveryKeyPrompt'
       );
+    });
+
+    it('accountResetWithRecoveryKey at verify_code does not suppress the reset email', async () => {
+      const email = server.uniqueEmail();
+      const client = await Client.createAndVerify(
+        server.publicUrl,
+        email,
+        'allyourbasearebelongtous',
+        server.mailbox,
+        testOptions
+      );
+
+      await client.forgotPassword();
+      const code = await server.mailbox.waitForEmailByHeader(
+        email,
+        'x-password-forgot-otp'
+      );
+      const result = await client.verifyPasswordForgotOtp(code, testOptions);
+      await client.verifyPasswordResetCode(result.code, undefined, {
+        ...testOptions,
+        accountResetWithRecoveryKey: true,
+      });
+      await client.resetPassword('ez', {}, testOptions);
+
+      const resetEmailData = await server.mailbox.waitForEmail(email);
+      expect(resetEmailData.headers['x-template-name']).toBe('passwordReset');
     });
 
     it('verify_otp reports both passkey signals false for an account without a passkey', async () => {
