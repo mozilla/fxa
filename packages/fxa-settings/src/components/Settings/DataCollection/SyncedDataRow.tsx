@@ -19,6 +19,10 @@ export const SyncedDataRow = ({
   canOpenSyncPreferences = false,
 }: SyncedDataRowProps) => {
   const ftlMsgResolver = useFtlMsgResolver();
+  const ctaText = ftlMsgResolver.getMsg(
+    'dc-synced-data-delete-button',
+    'Delete synced data'
+  );
 
   const accountAndSync = canOpenSyncPreferences ? (
     <button
@@ -38,10 +42,9 @@ export const SyncedDataRow = ({
       header={ftlMsgResolver.getMsg('dc-subheader-synced-data', 'Synced data')}
       hideHeaderValue
       route={DELETE_SYNC_DATA_PATH}
-      ctaText={ftlMsgResolver.getMsg(
-        'dc-synced-data-delete-button',
-        'Delete synced data'
-      )}
+      ctaText={ctaText}
+      // The visible text already names the row, so skip the appended heading.
+      ctaAriaLabel={ctaText}
       prefixDataTestId="synced-data"
     >
       <FtlMsg
