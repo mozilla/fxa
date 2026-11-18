@@ -4,9 +4,17 @@
 
 /**
  * The attributes we can count and block on. 'token' is a credential hash, for
- * actions checked before the account behind the credential is known.
+ * actions checked before the account behind the credential is known. 'phone'
+ * is an E.164 phone number.
  */
-export type BlockOn = 'ip' | 'email' | 'uid' | 'ip_email' | 'ip_uid' | 'token';
+export type BlockOn =
+  | 'ip'
+  | 'email'
+  | 'uid'
+  | 'ip_email'
+  | 'ip_uid'
+  | 'token'
+  | 'phone';
 
 export function isBlockOn(value: unknown): value is BlockOn {
   return (
@@ -15,7 +23,8 @@ export function isBlockOn(value: unknown): value is BlockOn {
     value === 'uid' ||
     value === 'ip_email' ||
     value === 'ip_uid' ||
-    value === 'token'
+    value === 'token' ||
+    value === 'phone'
   );
 }
 

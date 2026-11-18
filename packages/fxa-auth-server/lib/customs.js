@@ -83,6 +83,16 @@ class CustomsClient {
     await this.checkV2(request, 'checkToken', action, opts);
   }
 
+  /**
+   * Rate limits an SMS send on the destination number as well as the account.
+   * phoneNumber is the E.164 number.
+   */
+  async checkPhone(request, uid, email, action, phoneNumber) {
+    const opts = toOpts(request?.app?.clientAddress, email, uid);
+    opts.phone = phoneNumber;
+    await this.checkV2(request, 'checkPhone', action, opts, email);
+  }
+
   async flag(ip, info) {
     // noop since this is being deprecated
     return Promise.resolve();
@@ -137,6 +147,7 @@ class CustomsClient {
         ip_email: opts.ip_email,
         ip_uid: opts.ip_uid,
         token: opts.token,
+        phone: opts.phone,
       });
     } catch (err) {
       Sentry.captureException(err, {
