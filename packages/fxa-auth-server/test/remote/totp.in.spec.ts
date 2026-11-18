@@ -80,6 +80,17 @@ otplib.authenticator.options = {
   window: 10,
 };
 
+// The server accepts each TOTP time step once per account.
+const TOTP_STEP_MS = 30 * 1000;
+const currentStep = () => Math.floor(Date.now() / TOTP_STEP_MS);
+// A timer can fire a little early, so wait 100 ms past the step boundary.
+async function waitForStep(step: number) {
+  const ms = step * TOTP_STEP_MS - Date.now() + 100;
+  if (ms > 0) {
+    await new Promise((resolve) => setTimeout(resolve, ms));
+  }
+}
+
 describe.each(testVersions)(
   '#integration$tag - remote totp',
   ({ version, tag }) => {
@@ -88,6 +99,7 @@ describe.each(testVersions)(
     let email: string;
     let totpToken: any;
     let authenticator: any;
+    let setupStep: number;
 
     function verifyTOTP(c: any) {
       return c
@@ -102,6 +114,7 @@ describe.each(testVersions)(
           totpToken = result;
 
           const code = authenticator.generate();
+          setupStep = currentStep();
           return c.verifyTotpSetupCode(code);
         })
         .then(() => {
@@ -345,6 +358,7 @@ describe.each(testVersions)(
       const otpCode = await server.mailbox.waitForCode(email);
       const result = await loginClient.verifyPasswordForgotOtp(otpCode);
 
+      await waitForStep(setupStep + 1);
       const totpCode = authenticator.generate();
       await loginClient.verifyTotpCodeForPasswordReset(totpCode);
 
@@ -380,6 +394,7 @@ describe.each(testVersions)(
       const otpCode = await server.mailbox.waitForCode(email);
       const result = await loginClient.verifyPasswordForgotOtp(otpCode);
 
+      await waitForStep(setupStep + 1);
       const totpCode = authenticator.generate();
       const pwForgotToken = await tokens.PasswordForgotToken.fromHex(
         loginClient.passwordForgotToken
@@ -460,6 +475,7 @@ describe.each(testVersions)(
       });
 
       it('should verify totp code', async () => {
+        await waitForStep(setupStep + 1);
         const code = authenticator.generate();
         const response = await client.verifyTotpCode(code, {
           metricsContext,
@@ -472,6 +488,10 @@ describe.each(testVersions)(
       });
 
       it('should verify totp code from previous code window', async () => {
+        // The previous step must not be the one that setup used.
+        if (currentStep() === setupStep + 1) {
+          await waitForStep(setupStep + 2);
+        }
         const futureAuthenticator = new otplib.authenticator.Authenticator();
         futureAuthenticator.options = Object.assign({}, authenticator.options, {
           epoch: Date.now() / 1000 - 30,

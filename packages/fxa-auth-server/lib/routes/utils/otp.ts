@@ -12,6 +12,15 @@ export interface OtpDb {
 
 export type OtpOptions = { epoch?: number; step?: number; window?: number };
 
+// SET NX makes the first caller win, so a code's time step is accepted once.
+export async function claimOtpStep(
+  redis: { set(...args: any[]): Promise<string | null> },
+  key: string,
+  ttlSec: number
+) {
+  return (await redis.set(key, '1', 'EX', ttlSec, 'NX')) === 'OK';
+}
+
 export class OtpUtils {
   constructor(
     private readonly db: OtpDb,
@@ -57,12 +66,14 @@ export class OtpUtils {
     otpOptions: OtpOptions,
     type: string
   ) {
+    // Pin the time so the counter matches the step that checkDelta used.
+    const epoch = otpOptions?.epoch ?? Date.now() / 1000;
     const otpAuthenticator = new authenticator.Authenticator();
     otpAuthenticator.options = Object.assign(
       {},
       authenticator.options,
       otpOptions,
-      { secret }
+      { secret, epoch }
     );
     const valid = otpAuthenticator.check(code, secret);
     const delta = otpAuthenticator.checkDelta(code, secret);
@@ -74,8 +85,12 @@ export class OtpUtils {
       const window = otpOptions?.window ?? 1;
       this.statsd.histogram(`${type}.totp.delta_histogram`, delta + window);
     }
+    const counter =
+      delta === null
+        ? undefined
+        : Math.floor(epoch / (otpAuthenticator.options.step as number)) + delta;
     // Return delta for logging
-    return { valid, delta };
+    return { valid, delta, counter };
   }
 }
 
