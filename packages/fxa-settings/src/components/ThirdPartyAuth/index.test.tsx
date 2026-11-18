@@ -7,6 +7,7 @@ import userEvent from '@testing-library/user-event';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
 import * as ReactUtils from 'fxa-react/lib/utils';
 import { Subject } from './mocks';
+import { THIRD_PARTY_AUTH_NONCE_KEY } from '../../models/integrations/third-party-auth-callback-integration';
 
 const mockStartGoogleAuthFromIndex = jest.fn();
 const mockStartAppleAuthFromIndex = jest.fn();
@@ -59,6 +60,13 @@ jest.mock('../../lib/glean', () => {
   };
 });
 
+// The state carries the single-use nonce that the click stores in sessionStorage.
+function expectedState() {
+  const nonce = sessionStorage.getItem(THIRD_PARTY_AUTH_NONCE_KEY);
+  expect(nonce).toMatch(/^[0-9a-f]{32}$/);
+  return encodeURIComponent(`http://localhost/?flowId=123&tpaNonce=${nonce}`);
+}
+
 function renderWith(props?: any) {
   return renderWithLocalizationProvider(<Subject {...props} />);
 }
@@ -109,7 +117,7 @@ describe('ThirdPartyAuthComponent', () => {
       expect(hardNavigateSpy).toHaveBeenCalledWith(
         expect.any(String),
         expect.objectContaining({
-          state: 'http%3A%2F%2Flocalhost%2F%3FflowId%3D123',
+          state: expectedState(),
         }),
         false,
         false,
@@ -136,7 +144,7 @@ describe('ThirdPartyAuthComponent', () => {
       expect(hardNavigateSpy).toHaveBeenCalledWith(
         expect.any(String),
         expect.objectContaining({
-          state: 'http%3A%2F%2Flocalhost%2F%3FflowId%3D123',
+          state: expectedState(),
         }),
         false,
         false,

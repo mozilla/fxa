@@ -23,6 +23,7 @@ import { mockUseFxAStatus } from '../../../lib/hooks/useFxAStatus/mocks';
 import { MOCK_EMAIL, MOCK_SESSION_TOKEN } from '../../mocks';
 import { MemoryRouter } from 'react-router';
 import { GenericData } from '../../../lib/model-data';
+import { THIRD_PARTY_AUTH_NONCE_KEY } from '../../../models/integrations/third-party-auth-callback-integration';
 
 jest.mock('../../../models', () => {
   const mockAuthClient = {
@@ -85,6 +86,8 @@ jest.mock('../../../lib/hooks/useNavigateWithQuery', () => ({
   useNavigateWithQuery: () => mockNavigateWithQuery,
 }));
 
+const MOCK_NONCE = 'abc123';
+
 function mockThirdPartyAuthCallbackIntegration({
   error,
 }: { error?: string } = {}) {
@@ -94,7 +97,7 @@ function mockThirdPartyAuthCallbackIntegration({
       provider: 'google',
       error,
       state: encodeURIComponent(
-        'https://accounts.firefox.com/?flowId=aaaa&flowBeginTime=1734112296000&utm_campaign=testo'
+        `https://accounts.firefox.com/?flowId=aaaa&flowBeginTime=1734112296000&utm_campaign=testo&tpaNonce=${MOCK_NONCE}`
       ),
     })
   );
@@ -192,6 +195,7 @@ describe('ThirdPartyAuthCallback component', () => {
     );
     mockNavigateWithQuery.mockClear();
     mockCurrentAccount();
+    sessionStorage.setItem(THIRD_PARTY_AUTH_NONCE_KEY, MOCK_NONCE);
   });
 
   afterEach(() => {
@@ -244,6 +248,114 @@ describe('ThirdPartyAuthCallback component', () => {
     expect(hardNavigateSpy).toHaveBeenCalledWith(
       '/post_verify/third_party_auth/callback?flowId=aaaa&flowBeginTime=1734112296000&utm_campaign=testo'
     );
+  });
+
+  describe('state nonce', () => {
+    let mockVerifyAccountThirdParty: jest.Mock;
+    beforeEach(() => {
+      mockVerifyAccountThirdParty = jest.fn().mockResolvedValue({
+        uid: 'uid',
+        sessionToken: 'sessionToken',
+        providerUid: 'providerUid',
+        email: 'email@example.com',
+      });
+      (useAccount as jest.Mock).mockReturnValue({
+        verifyAccountThirdParty: mockVerifyAccountThirdParty,
+      });
+    });
+
+    it('does not redeem the code when no nonce is stored', async () => {
+      sessionStorage.removeItem(THIRD_PARTY_AUTH_NONCE_KEY);
+      renderWith();
+
+      await waitFor(() => {
+        expect(mockNavigateWithQuery).toHaveBeenCalledWith('/');
+      });
+      expect(mockVerifyAccountThirdParty).not.toHaveBeenCalled();
+    });
+
+    it('does not redeem the code when the stored nonce does not match', async () => {
+      sessionStorage.setItem(THIRD_PARTY_AUTH_NONCE_KEY, 'other');
+      renderWith();
+
+      await waitFor(() => {
+        expect(mockNavigateWithQuery).toHaveBeenCalledWith('/');
+      });
+      expect(mockVerifyAccountThirdParty).not.toHaveBeenCalled();
+      expect(sessionStorage.getItem(THIRD_PARTY_AUTH_NONCE_KEY)).toBeNull();
+    });
+
+    it('does not redeem the code when the state has no nonce', async () => {
+      const integration = new ModelsModule.ThirdPartyAuthCallbackIntegration(
+        new GenericData({
+          code: 'code',
+          provider: 'google',
+          state: encodeURIComponent(
+            'https://accounts.firefox.com/?flowId=aaaa'
+          ),
+        })
+      );
+      renderWith({ integration });
+
+      await waitFor(() => {
+        expect(mockNavigateWithQuery).toHaveBeenCalledWith('/');
+      });
+      expect(mockVerifyAccountThirdParty).not.toHaveBeenCalled();
+    });
+
+    it('redeems the code when the stored nonce matches, and spends it', async () => {
+      renderWith();
+
+      await waitFor(() => {
+        expect(mockVerifyAccountThirdParty).toHaveBeenCalled();
+      });
+      expect(sessionStorage.getItem(THIRD_PARTY_AUTH_NONCE_KEY)).toBeNull();
+    });
+
+    it('does not redeem a second callback with the same nonce', async () => {
+      const { unmount } = renderWith();
+      await waitFor(() => {
+        expect(mockVerifyAccountThirdParty).toHaveBeenCalledTimes(1);
+      });
+      unmount();
+
+      renderWith();
+
+      await waitFor(() => {
+        expect(mockNavigateWithQuery).toHaveBeenCalledWith('/');
+      });
+      expect(mockVerifyAccountThirdParty).toHaveBeenCalledTimes(1);
+    });
+
+    it('spends the nonce when the provider returns an error', async () => {
+      renderWith({
+        integration: mockThirdPartyAuthCallbackIntegration({
+          error: 'access_denied',
+        }),
+      });
+
+      await waitFor(() => {
+        expect(hardNavigateSpy).toHaveBeenCalled();
+      });
+      expect(sessionStorage.getItem(THIRD_PARTY_AUTH_NONCE_KEY)).toBeNull();
+    });
+
+    it('spends the nonce when the callback has no code', async () => {
+      const integration = new ModelsModule.ThirdPartyAuthCallbackIntegration(
+        new GenericData({
+          provider: 'google',
+          state: encodeURIComponent(
+            `https://accounts.firefox.com/?tpaNonce=${MOCK_NONCE}`
+          ),
+        })
+      );
+      renderWith({ integration });
+
+      await waitFor(() => {
+        expect(sessionStorage.getItem(THIRD_PARTY_AUTH_NONCE_KEY)).toBeNull();
+      });
+      expect(mockVerifyAccountThirdParty).not.toHaveBeenCalled();
+    });
   });
 
   it('redirects to signin on third party auth error', async () => {
