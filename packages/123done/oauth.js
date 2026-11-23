@@ -391,11 +391,7 @@ module.exports = function (app, db, checkAuth) {
       } else if (!oauthFlows[state]) {
         msg += ' - unknown state';
       } else if (state !== req.session.state) {
-        msg +=
-          " - state cookie doesn't match - " +
-          state +
-          ' !== ' +
-          req.session.state;
+        msg += " - state cookie doesn't match";
       }
 
       res.status(400).send(msg);
