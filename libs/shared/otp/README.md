@@ -19,7 +19,7 @@ const storageAdapter = {
 };
 
 const otpManager = new OtpManager(
-  { kind: 'example', digits: 8 },
+  { kind: 'example', digits: 8, hashKey: config.otpHashKey },
   storageAdapter
 );
 
@@ -27,6 +27,8 @@ const code = otpManager.create('acct_id_1912');
 const isCodeValid = otpManager.isValid('acct_id_1912', '577311');
 otpManager.delete('acct_id_1912');
 ```
+
+`hashKey` is the HMAC key for the stored codes. It is a secret.
 
 ## Running unit tests
 

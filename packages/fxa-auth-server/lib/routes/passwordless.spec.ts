@@ -47,11 +47,11 @@ afterAll(() => {
 // --- Module-level stubs for mocked dependencies ---
 
 let mockOtpManagerCreate: jest.Mock;
-let mockOtpManagerIsValid: jest.Mock;
+let mockOtpManagerConsume: jest.Mock;
 let mockOtpManagerDelete: jest.Mock;
 let mockOtpManager: {
   create: jest.Mock;
-  isValid: jest.Mock;
+  consume: jest.Mock;
   delete: jest.Mock;
 };
 
@@ -152,12 +152,12 @@ function makeRoutes(options: any = {}) {
 
   // Refresh per-test OtpManager stubs
   mockOtpManagerCreate = jest.fn().mockResolvedValue('123456');
-  mockOtpManagerIsValid = jest.fn().mockResolvedValue(true);
+  mockOtpManagerConsume = jest.fn().mockResolvedValue(true);
   mockOtpManagerDelete = jest.fn().mockResolvedValue(undefined);
 
   mockOtpManager = {
     create: mockOtpManagerCreate,
-    isValid: mockOtpManagerIsValid,
+    consume: mockOtpManagerConsume,
     delete: mockOtpManagerDelete,
   };
 
@@ -174,7 +174,15 @@ function makeRoutes(options: any = {}) {
   // through jest.mock() at the module level, the fresh `require` picks them
   // up automatically.
   const { passwordlessRoutes } = require('./passwordless');
-  return passwordlessRoutes(log, db, config, customs, glean, statsd, redis);
+  return passwordlessRoutes(
+    log,
+    db,
+    { otp: { hashKey: 'test-otp-hash-key' }, ...config },
+    customs,
+    glean,
+    statsd,
+    redis
+  );
 }
 
 function runTest(route: any, request: any, assertions?: (result: any) => void) {
@@ -246,7 +254,7 @@ describe('/account/passwordless/send_code', () => {
 
   afterEach(() => {
     mockOtpManagerCreate.mockClear();
-    mockOtpManagerIsValid.mockClear();
+    mockOtpManagerConsume.mockClear();
     mockOtpManagerDelete.mockClear();
   });
 
@@ -468,7 +476,7 @@ describe('/account/passwordless/confirm_code', () => {
 
   afterEach(() => {
     mockOtpManagerCreate.mockClear();
-    mockOtpManagerIsValid.mockClear();
+    mockOtpManagerConsume.mockClear();
     mockOtpManagerDelete.mockClear();
   });
 
@@ -514,15 +522,12 @@ describe('/account/passwordless/confirm_code', () => {
         'passwordlessVerifyOtpPerDay'
       );
 
-      expect(mockOtpManagerIsValid).toHaveBeenCalledTimes(1);
-      expect(mockOtpManagerIsValid).toHaveBeenNthCalledWith(
+      expect(mockOtpManagerConsume).toHaveBeenCalledTimes(1);
+      expect(mockOtpManagerConsume).toHaveBeenNthCalledWith(
         1,
         TEST_EMAIL,
         '123456'
       );
-
-      expect(mockOtpManagerDelete).toHaveBeenCalledTimes(1);
-      expect(mockOtpManagerDelete).toHaveBeenNthCalledWith(1, TEST_EMAIL);
 
       expect(mockDB.createAccount).toHaveBeenCalledTimes(1);
       expect(mockDB.createAccount).toHaveBeenNthCalledWith(
@@ -661,8 +666,8 @@ describe('/account/passwordless/confirm_code', () => {
     mockDB.sessions = jest.fn(() => Promise.resolve([{}, {}, {}]));
 
     return runTest(route, mockRequest, (result) => {
-      expect(mockOtpManagerIsValid).toHaveBeenCalledTimes(1);
-      expect(mockOtpManagerIsValid).toHaveBeenNthCalledWith(
+      expect(mockOtpManagerConsume).toHaveBeenCalledTimes(1);
+      expect(mockOtpManagerConsume).toHaveBeenNthCalledWith(
         1,
         uid,
         expect.anything()
@@ -809,14 +814,14 @@ describe('/account/passwordless/confirm_code', () => {
         verifierSetAt: 0,
       })
     );
-    mockOtpManagerIsValid.mockResolvedValue(false);
+    mockOtpManagerConsume.mockResolvedValue(false);
 
     return runTest(route, mockRequest).then(
       () => {
         throw new Error('should have thrown');
       },
       (err) => {
-        expect(mockOtpManagerIsValid).toHaveBeenCalledTimes(1);
+        expect(mockOtpManagerConsume).toHaveBeenCalledTimes(1);
         expect(mockOtpManagerDelete).toHaveBeenCalledTimes(0);
         expect(err.errno).toBe(105);
       }
@@ -862,8 +867,7 @@ describe('/account/passwordless/confirm_code', () => {
 
     return runTest(route, mockRequest).then((result: any) => {
       expect(hasTotpToken).toHaveBeenCalledTimes(1);
-      expect(mockOtpManagerIsValid).toHaveBeenCalledTimes(1);
-      expect(mockOtpManagerDelete).toHaveBeenCalledTimes(1);
+      expect(mockOtpManagerConsume).toHaveBeenCalledTimes(1);
       expect(result.uid).toBe(uid);
       expect(result.sessionToken).toBe('sessiontoken123');
       expect(result.verified).toBe(false);
@@ -983,7 +987,7 @@ describe('passwordless CMS customization', () => {
 
   afterEach(() => {
     mockOtpManagerCreate.mockClear();
-    mockOtpManagerIsValid.mockClear();
+    mockOtpManagerConsume.mockClear();
     mockOtpManagerDelete.mockClear();
   });
 
@@ -1273,7 +1277,7 @@ describe('passwordless security events', () => {
 
   afterEach(() => {
     mockOtpManagerCreate.mockClear();
-    mockOtpManagerIsValid.mockClear();
+    mockOtpManagerConsume.mockClear();
     mockOtpManagerDelete.mockClear();
   });
 
@@ -1563,7 +1567,7 @@ describe('passwordless statsd metrics', () => {
 
   afterEach(() => {
     mockOtpManagerCreate.mockClear();
-    mockOtpManagerIsValid.mockClear();
+    mockOtpManagerConsume.mockClear();
     mockOtpManagerDelete.mockClear();
   });
 
@@ -2346,7 +2350,7 @@ describe('existing passwordless accounts bypass flag and allowlist', () => {
 
   afterEach(() => {
     mockOtpManagerCreate.mockClear();
-    mockOtpManagerIsValid.mockClear();
+    mockOtpManagerConsume.mockClear();
     mockOtpManagerDelete.mockClear();
   });
 

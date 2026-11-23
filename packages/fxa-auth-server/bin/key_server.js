@@ -338,12 +338,13 @@ async function run(config) {
     ...config.redis.recoveryPhone,
   });
   const otpCodeManager = new OtpManager(
-    config.recoveryPhone.otp,
+    { ...config.recoveryPhone.otp, hashKey: config.otp.hashKey },
     recoveryPhoneRedis
   );
   const recoveryPhoneManager = new RecoveryPhoneManager(
     accountDatabase,
-    recoveryPhoneRedis
+    recoveryPhoneRedis,
+    config.otp.hashKey
   );
   const smsManager = new SmsManager(
     twilio,

@@ -39,6 +39,7 @@ describe('Config', () => {
         'production secret here'
       );
       mockEnv('SESSION_TOKEN_HANDLE_KEY', 'production secret here');
+      mockEnv('OTP_HASH_KEY', 'production secret here, 32+ bytes long');
     }
 
     it('errors when secret settings have their default values', () => {
@@ -53,6 +54,26 @@ describe('Config', () => {
       expect(() => {
         require('./index');
       }).not.toThrow();
+    });
+
+    it('errors when OTP_HASH_KEY is left at its default', () => {
+      mockOtherProductionSecrets();
+      mockEnv('MFA__JWT__KEY', MFA_JWT_KEY);
+      delete process.env.OTP_HASH_KEY;
+      expect(() => {
+        require('./index');
+      }).toThrow(/Config 'otp\.hashKey' must be set in production/);
+    });
+
+    it('errors when OTP_HASH_KEY is shorter than 32 bytes', () => {
+      mockOtherProductionSecrets();
+      mockEnv('MFA__JWT__KEY', MFA_JWT_KEY);
+      mockEnv('OTP_HASH_KEY', 'short-but-not-the-default');
+      expect(() => {
+        require('./index');
+      }).toThrow(
+        /Config 'otp\.hashKey' must be at least 32 bytes in production and stage/
+      );
     });
 
     it('errors when MFA__JWT__KEY is left at its default', () => {
@@ -137,13 +158,33 @@ describe('Config', () => {
 
     it('succeeds with a 32-byte MFA__JWT__KEY', () => {
       mockEnv('MFA__JWT__KEY', 'stage secret here, 32+ bytes long!!');
+      mockEnv('OTP_HASH_KEY', 'stage secret here, 32+ bytes long!!');
       expect(() => {
         require('./index');
       }).not.toThrow();
     });
 
+    it('errors when OTP_HASH_KEY is left at its default', () => {
+      mockEnv('MFA__JWT__KEY', 'stage secret here, 32+ bytes long!!');
+      delete process.env.OTP_HASH_KEY;
+      expect(() => {
+        require('./index');
+      }).toThrow(/Config 'otp\.hashKey' must be set in production and stage/);
+    });
+
+    it('errors when OTP_HASH_KEY is shorter than 32 bytes', () => {
+      mockEnv('MFA__JWT__KEY', 'stage secret here, 32+ bytes long!!');
+      mockEnv('OTP_HASH_KEY', 'short-but-not-the-default');
+      expect(() => {
+        require('./index');
+      }).toThrow(
+        /Config 'otp\.hashKey' must be at least 32 bytes in production and stage/
+      );
+    });
+
     it('errors when AUTH_CLOUDTASKS_USE_LOCAL_EMULATOR is set', () => {
       mockEnv('MFA__JWT__KEY', 'stage secret here, 32+ bytes long!!');
+      mockEnv('OTP_HASH_KEY', 'stage secret here, 32+ bytes long!!');
       mockEnv('AUTH_CLOUDTASKS_USE_LOCAL_EMULATOR', 'true');
       expect(() => {
         require('./index');

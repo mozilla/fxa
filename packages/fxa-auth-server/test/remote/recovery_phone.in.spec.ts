@@ -24,6 +24,7 @@ const Redis = require('ioredis');
 const { setupAccountDatabase } = require('@fxa/shared/db/mysql/account');
 const { RECOVERY_PHONE_REDIS_PREFIX } = require('@fxa/accounts/recovery-phone');
 const baseConfig = require('../../config').default.getProperties();
+const { findRecoveryPhoneCode } = require('../recovery-phone-code');
 
 const redis = new Redis({
   ...baseConfig.redis,
@@ -41,7 +42,12 @@ const redisUtil = {
     async getCode(uid: string) {
       const result = await redis.get(`${RECOVERY_PHONE_REDIS_PREFIX}:${uid}`);
       expect(result).toBeTruthy();
-      return JSON.parse(result as string).code;
+      return findRecoveryPhoneCode(
+        baseConfig.otp.hashKey,
+        uid,
+        JSON.parse(result as string).codeHash,
+        baseConfig.recoveryPhone.otp.digits
+      );
     },
     async clear(uid: string) {
       await redis.del(`${RECOVERY_PHONE_REDIS_PREFIX}:${uid}`);

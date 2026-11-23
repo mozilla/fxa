@@ -12,6 +12,7 @@ import {
 } from '@fxa/shared/db/mysql/account';
 import { Test } from '@nestjs/testing';
 import Redis from 'ioredis';
+import { hashOtpCode } from '@fxa/shared/otp';
 
 describe('RecoveryPhoneManager', () => {
   let recoveryPhoneManager: RecoveryPhoneManager;
@@ -75,6 +76,10 @@ describe('RecoveryPhoneManager', () => {
         {
           provide: 'RecoveryPhoneRedis',
           useValue: redis,
+        },
+        {
+          provide: 'RecoveryPhoneOtpHashKey',
+          useValue: 'test-otp-hash-key',
         },
       ],
     }).compile();
@@ -275,6 +280,27 @@ describe('RecoveryPhoneManager', () => {
     await expect(
       recoveryPhoneManager.getUnconfirmed(otherUid, '333333')
     ).resolves.toBeDefined();
+  });
+
+  it('stores the HMAC of the code in Redis, not the code', async () => {
+    const uid = RecoveryPhoneFactory().uid.toString('hex');
+    const code = '555555';
+    await recoveryPhoneManager.storeUnconfirmed(
+      uid,
+      code,
+      '+15005550006',
+      true
+    );
+
+    const raw = await redis.get(`${RECOVERY_PHONE_REDIS_PREFIX}:${uid}`);
+    expect(raw).not.toContain(code);
+    expect(JSON.parse(raw as string).codeHash).toBe(
+      hashOtpCode(
+        'test-otp-hash-key',
+        `${RECOVERY_PHONE_REDIS_PREFIX}:${uid}`,
+        code
+      )
+    );
   });
 
   it('should remove the stored record so the code cannot be used again', async () => {

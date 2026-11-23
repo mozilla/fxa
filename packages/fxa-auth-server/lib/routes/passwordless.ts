@@ -62,7 +62,7 @@ class OtpRedisAdapter implements OtpStorage {
   }
 
   async del(key: string) {
-    await this.redis.del(key);
+    return this.redis.del(key);
   }
 }
 
@@ -89,7 +89,11 @@ class PasswordlessHandler {
       config.passwordlessOtp.ttl
     );
     this.otpManager = new OtpManager(
-      { kind: 'passwordless', digits: config.passwordlessOtp.digits },
+      {
+        kind: 'passwordless',
+        digits: config.passwordlessOtp.digits,
+        hashKey: config.otp.hashKey,
+      },
       otpRedisAdapter
     );
     this.fxaMailer = Container.get(FxaMailer);
@@ -260,7 +264,7 @@ class PasswordlessHandler {
 
     // Verify OTP
     const otpKey = account ? account.uid : email;
-    const isValidCode = await this.otpManager.isValid(otpKey, code);
+    const isValidCode = await this.otpManager.consume(otpKey, code);
 
     if (!isValidCode) {
       this.statsd.increment(
@@ -274,9 +278,6 @@ class PasswordlessHandler {
       });
       throw error.invalidVerificationCode();
     }
-
-    // Delete OTP (single use)
-    await this.otpManager.delete(otpKey);
 
     // Check if account has 2FA (TOTP) enabled
     // If so, create an unverified session that requires TOTP verification

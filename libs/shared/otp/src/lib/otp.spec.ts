@@ -11,7 +11,7 @@ jest.mock('crypto', () => ({
   }),
 }));
 import * as crypto from 'crypto';
-import { OtpManager } from './otp';
+import { hashOtpCode, OtpManager } from './otp';
 
 const storageAdapter = (() => {
   const values: Record<string, string> = {};
@@ -21,13 +21,25 @@ const storageAdapter = (() => {
       .fn()
       .mockImplementation((key: string, val: string) => (values[key] = val)),
     get: jest.fn().mockImplementation((key: string) => values[key]),
-    del: jest.fn().mockImplementation((key: string) => delete values[key]),
+    del: jest.fn().mockImplementation((key: string) => {
+      const count = key in values ? 1 : 0;
+      delete values[key];
+      return count;
+    }),
   };
 })();
 
+describe('hashOtpCode', () => {
+  it('returns the hex HMAC-SHA256 of key and code', () => {
+    expect(hashOtpCode('k', 'otp:testo:u', '123456')).toBe(
+      'a2b6bf07f4c81b741738357ededb44f2370f3947d67b556237d2b660da35d61a'
+    );
+  });
+});
+
 describe('OtpManager', () => {
   const otpManager = new OtpManager(
-    { digits: 6, kind: 'testo' },
+    { digits: 6, kind: 'testo', hashKey: 'test-hash-key' },
     storageAdapter
   );
 
@@ -46,13 +58,14 @@ describe('OtpManager', () => {
       expect(code).toMatch(/^\d{6}$/);
     });
 
-    it('sets the value with the storage adapter', async () => {
+    it('stores the HMAC of the code, not the code', async () => {
       const code = await otpManager.create('user_1987');
       expect(storageAdapter.set).toHaveBeenCalledTimes(1);
       expect(storageAdapter.set).toHaveBeenCalledWith(
         'otp:testo:user_1987',
-        code
+        hashOtpCode('test-hash-key', 'otp:testo:user_1987', code)
       );
+      expect(storageAdapter.set.mock.calls[0][1]).not.toContain(code);
     });
   });
 
@@ -79,6 +92,30 @@ describe('OtpManager', () => {
       expect(storageAdapter.get).toHaveBeenCalledTimes(1);
       expect(storageAdapter.get).toHaveBeenCalledWith('otp:testo:cheese9001');
       expect(actual).toBe(false);
+    });
+  });
+
+  describe('consume', () => {
+    it('accepts a valid code once and rejects a second use', async () => {
+      const code = await otpManager.create('spyro');
+      expect(await otpManager.consume('spyro', code)).toBe(true);
+      expect(await otpManager.consume('spyro', code)).toBe(false);
+    });
+
+    it('does not remove the stored code when the code is wrong', async () => {
+      const code = await otpManager.create('spyro');
+      expect(await otpManager.consume('spyro', '001998')).toBe(false);
+      expect(storageAdapter.del).not.toHaveBeenCalled();
+      expect(await otpManager.consume('spyro', code)).toBe(true);
+    });
+
+    it('gives exactly one success for concurrent submissions of a valid code', async () => {
+      const code = await otpManager.create('spyro');
+      const results = await Promise.all([
+        otpManager.consume('spyro', code),
+        otpManager.consume('spyro', code),
+      ]);
+      expect(results.filter(Boolean)).toHaveLength(1);
     });
   });
 

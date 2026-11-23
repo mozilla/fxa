@@ -5,6 +5,7 @@
 import { test } from '@playwright/test';
 import { Twilio } from 'twilio';
 import Redis from 'ioredis';
+import { createHmac } from 'crypto';
 import type { Redis as RedisType } from 'ioredis';
 import { TargetName, getFromEnv, getFromEnvWithFallback } from './targets';
 
@@ -15,6 +16,31 @@ const PHONE_TAG = /#phone\b/;
 // Default test number, see Twilio test credentials phone numbers:
 // https://www.twilio.com/docs/iam/test-credentials
 export const TEST_NUMBER = '4159929960';
+
+// Same defaults as the auth server's otp.hashKey and recoveryPhone.otp.digits.
+const OTP_HASH_KEY = process.env.OTP_HASH_KEY || 'YOU MUST CHANGE ME';
+const OTP_DIGITS = Math.max(
+  Number(process.env.RECOVERY_PHONE__OTP__DIGITS || 6),
+  6
+);
+
+/**
+ * Redis holds only the HMAC of an SMS code, and Twilio test credentials send
+ * no SMS. With the known local hash key, find the code by trying each one.
+ * Keep the HMAC in sync with hashOtpCode in @fxa/shared/otp.
+ */
+function findCode(redisKey: string, codeHash: string) {
+  for (let i = 0; i < 10 ** OTP_DIGITS; i++) {
+    const code = String(i).padStart(OTP_DIGITS, '0');
+    const hash = createHmac('sha256', OTP_HASH_KEY)
+      .update(`${redisKey}:${code}`)
+      .digest('hex');
+    if (hash === codeHash) {
+      return code;
+    }
+  }
+  return undefined;
+}
 
 function wait() {
   return new Promise((r) => setTimeout(r, 500));
@@ -259,30 +285,27 @@ the serialized runner, or drop the severity label to keep it local.
     while (Date.now() < expires) {
       const valueRaw = await this.redisClient.get(redisKey);
 
-      let code: string | undefined;
+      let codeHash: string | undefined;
       if (valueRaw !== null) {
         try {
-          code = JSON.parse(valueRaw).code;
+          codeHash = JSON.parse(valueRaw).codeHash;
         } catch (err) {
           // Retry on a malformed record.
         }
       }
 
-      // If no usable record is found, wait and try again.
-      if (typeof code !== 'string') {
+      // If no usable record is found, or it is the same code as the last
+      // one, wait and try again.
+      if (typeof codeHash !== 'string' || this.uidCodes.get(uid) === codeHash) {
         await wait();
         continue;
       }
 
-      const lastCode = this.uidCodes.get(uid);
-
-      // If the code is the same as the last one, wait and try again.
-      if (lastCode === code) {
-        await wait();
-        continue;
+      const code = findCode(redisKey, codeHash);
+      if (code === undefined) {
+        throw new Error('No code matches the stored hash. Check OTP_HASH_KEY.');
       }
-
-      this.uidCodes.set(uid, code);
+      this.uidCodes.set(uid, codeHash);
       return code;
     }
 
