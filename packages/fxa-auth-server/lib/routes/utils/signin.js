@@ -156,6 +156,12 @@ module.exports = (
     async checkCustomsAndLoadAccount(request, email, checkAuthenticatedUid) {
       let accountRecord, originalError;
       let didSigninUnblock = false;
+      // The account loads from originalLoginEmail, so rate limit it too.
+      const originalLoginEmail = request.payload.originalLoginEmail;
+      const checkOriginalLoginEmail =
+        !checkAuthenticatedUid &&
+        originalLoginEmail &&
+        !emailsMatch(originalLoginEmail, email);
 
       try {
         try {
@@ -176,6 +182,9 @@ module.exports = (
             );
           } else {
             await customs.check(request, email, 'accountLogin');
+            if (checkOriginalLoginEmail) {
+              await customs.check(request, originalLoginEmail, 'accountLogin');
+            }
           }
         } catch (e) {
           originalError = e;
@@ -234,6 +243,17 @@ module.exports = (
                 // email that was used to calculate hash is different from email used to login (e.g. due to primary/secondary email swap)
                 await customs.resetV2(request, email);
               }
+              // Only the loaded account's own primary, never a caller-chosen address.
+              if (
+                checkOriginalLoginEmail &&
+                emailsMatch(
+                  originalLoginEmail,
+                  accountRecord.primaryEmail.normalizedEmail
+                ) &&
+                !emailsMatch(originalLoginEmail, accountRecord.email)
+              ) {
+                await customs.resetV2(request, originalLoginEmail);
+              }
             }
 
             await request.emitMetricsEvent(
@@ -257,10 +277,8 @@ module.exports = (
           // belong to the user.
           if (checkAuthenticatedUid) {
             accountRecord = await db.account(checkAuthenticatedUid);
-          } else if (request.payload.originalLoginEmail) {
-            accountRecord = await db.accountRecord(
-              request.payload.originalLoginEmail
-            );
+          } else if (originalLoginEmail) {
+            accountRecord = await db.accountRecord(originalLoginEmail);
           } else {
             accountRecord = await db.accountRecord(email);
           }
