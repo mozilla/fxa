@@ -464,6 +464,21 @@ describe('FxA Email Renderer', () => {
     expect(email.html).toMatchSnapshot('matches full email snapshot');
   });
 
+  it('should render renderPostAddPassword', async () => {
+    const email = await renderer.renderPostAddPassword({
+      date: 'Jan 1, 2024',
+      device: mockDevice,
+      location: mockLocation,
+      link: mockLink,
+      securitySettingsLink: mockLink,
+      reviewActivitySupportUrl: mockLinkSupport,
+      time: '12:00 PM',
+      ...defaultLayoutTemplateValues,
+    });
+    expect(email).toBeDefined();
+    expect(email.html).toMatchSnapshot('matches full email snapshot');
+  });
+
   it('should render renderPostAddRecoveryPhone', async () => {
     const email = await renderer.renderPostAddRecoveryPhone({
       date: 'Jan 1, 2024',

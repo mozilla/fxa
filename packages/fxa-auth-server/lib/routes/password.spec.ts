@@ -1170,6 +1170,44 @@ describe('/password', () => {
           tokenId: mockRequest.auth.credentials.id,
         })
       );
+      expect(mockFxaMailer.sendPostAddPasswordEmail).toHaveBeenCalledTimes(1);
+      expect(mockFxaMailer.sendPostAddPasswordEmail).toHaveBeenCalledWith(
+        expect.objectContaining({ to: TEST_EMAIL, uid })
+      );
+    });
+
+    it('should create password when the email fails to send', async () => {
+      const sendError = error.emailBouncedHard();
+      mockFxaMailer.sendPostAddPasswordEmail.mockRejectedValue(sendError);
+      const mockLog = createMock<AuthLogger>();
+      passwordRoutes = makeRoutes({
+        db: mockDB,
+        mailer: mockMailer,
+        log: mockLog,
+      });
+      const res = await runRoute(
+        passwordRoutes,
+        '/password/create',
+        mockRequest
+      );
+      expect(res).toEqual(1584397692000);
+      expect(mockFxaMailer.sendPostAddPasswordEmail).toHaveBeenCalledTimes(1);
+      expect(mockLog.error).toHaveBeenCalledWith(
+        'Password.create.sendPostAddPasswordEmail.error',
+        { err: sendError }
+      );
+    });
+
+    it('should send one email from /mfa/password/create', async () => {
+      // The MFA handler looks up the create route by its prefixed path.
+      passwordRoutes.forEach((r: any) => (r.path = `/v1${r.path}`));
+      const res = await runRoute(
+        passwordRoutes,
+        '/v1/mfa/password/create',
+        mockRequest
+      );
+      expect(res).toEqual(1584397692000);
+      expect(mockFxaMailer.sendPostAddPasswordEmail).toHaveBeenCalledTimes(1);
     });
 
     it('should fail if password already created', async () => {
@@ -1189,6 +1227,7 @@ describe('/password', () => {
       } catch (err: any) {
         expect(err.errno).toBe(206);
       }
+      expect(mockFxaMailer.sendPostAddPasswordEmail).not.toHaveBeenCalled();
     });
 
     it('should succeed if in totp verified session', async () => {

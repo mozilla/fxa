@@ -15,6 +15,7 @@ import {
   postChangePrimary,
   postAddLinkedAccount,
   postAddPasskey,
+  postAddPassword,
   postRemovePasskey,
   newDeviceLogin,
   postAddTwoStepAuthentication,
@@ -416,6 +417,42 @@ export class FxaMailer extends FxaEmailRenderer {
       opts
     );
     const rendered = await this.renderPostAddPasskey({
+      ...opts,
+      ...links,
+    });
+    return this.sendEmail(opts, headers, rendered);
+  }
+
+  async sendPostAddPasswordEmail(
+    opts: EmailSenderOpts &
+      EmailFlowParams &
+      OmitCommonLinks<TemplateData> &
+      OmitCommonLinks<postAddPassword.TemplateData>
+  ) {
+    const { template, version } = postAddPassword;
+    const { metricsEnabled } = opts;
+    const links = {
+      privacyUrl: this.linkBuilder.buildPrivacyLink(template, metricsEnabled),
+      supportUrl: this.linkBuilder.buildSupportLink(template, metricsEnabled),
+      reviewActivitySupportUrl:
+        this.linkBuilder.buildReviewActivitySupportLink(),
+      link: this.linkBuilder.buildAccountSettingsLink(
+        template,
+        metricsEnabled,
+        { email: opts.to, uid: opts.uid }
+      ),
+      securitySettingsLink: this.linkBuilder.buildSecuritySettingsLink(
+        template,
+        metricsEnabled,
+        { email: opts.to, uid: opts.uid }
+      ),
+    };
+    const headers = this.buildHeaders(
+      { template, version },
+      { 'X-Link': links.link },
+      opts
+    );
+    const rendered = await this.renderPostAddPassword({
       ...opts,
       ...links,
     });

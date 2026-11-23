@@ -1250,6 +1250,19 @@ module.exports = function (
           account: { uid },
         });
 
+        try {
+          await fxaMailer.sendPostAddPasswordEmail({
+            ...FxaMailerFormat.account(account),
+            ...(await FxaMailerFormat.metricsContext(request)),
+            ...FxaMailerFormat.localTime(request),
+            ...FxaMailerFormat.location(request),
+            ...FxaMailerFormat.device(request),
+            ...FxaMailerFormat.sync(false),
+          });
+        } catch (err) {
+          log.error('Password.create.sendPostAddPasswordEmail.error', { err });
+        }
+
         // We need to track when users with third party accounts actually set a passwords. Note that
         // this handler will exit early if the user already has a password, and this code would not
         // be reached, which ensures this event will only fire when a user is setting their linked
