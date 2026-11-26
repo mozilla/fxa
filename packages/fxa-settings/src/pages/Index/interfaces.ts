@@ -48,6 +48,7 @@ export interface LocationState {
   deleteAccountSuccess?: boolean;
   deleteSyncDataSuccess?: boolean;
   hasBounced?: boolean;
+  emailRequired?: boolean;
   localizedErrorFromLocationState?: string;
 }
 
