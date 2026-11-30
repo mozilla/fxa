@@ -35,7 +35,7 @@ module.exports = (log, db, devices, clientUtils, config) => {
       options: {
         ...DEVICES_AND_SESSIONS_DOC.ACCOUNT_ATTACHED_CLIENTS_GET,
         auth: {
-          strategies: ['sessionTokenBearer', 'sessionToken'],
+          strategies: ['verifiedSessionTokenBearer', 'verifiedSessionToken'],
         },
         validate: {
           query: zodValidator(attachedClientsQuerySchema),

@@ -507,6 +507,27 @@ describe.each(testVersions)(
           user1.api.attachedClients(unique(32).toString('hex'))
         ).rejects.toMatchObject({ code: 401, errno: 110 });
       });
+
+      it('rejects an unverified session', async () => {
+        const email = `unverifiedsession${server.uniqueEmail()}`;
+        await Client.createAndVerify(
+          server.publicUrl,
+          email,
+          'test password',
+          server.mailbox,
+          testOptions
+        );
+        const unverified = await Client.login(
+          server.publicUrl,
+          email,
+          'test password',
+          testOptions
+        );
+        await expect(unverified.attachedClients()).rejects.toMatchObject({
+          code: 400,
+          errno: 138,
+        });
+      });
     });
 
     describe('POST /account/attached_client/destroy', () => {

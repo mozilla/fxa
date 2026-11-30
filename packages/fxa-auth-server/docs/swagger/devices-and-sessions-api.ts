@@ -14,7 +14,7 @@ const ACCOUNT_ATTACHED_CLIENTS_GET = {
   description: '/account/attached_clients',
   notes: [
     swaggerText`
-      🔒 Authenticated with session token
+      🔒 Authenticated with verified session token (requires a verified account and a verified session)
 
       Returns an array listing all the clients connected to the authenticated user's account, including devices, OAuth clients, and web sessions.
 
@@ -35,6 +35,20 @@ const ACCOUNT_ATTACHED_CLIENTS_GET = {
       This endpoint returns a maximum 500 last used devices and sessions.
     `,
   ],
+  plugins: {
+    'hapi-swagger': {
+      responses: {
+        400: {
+          description: swaggerText`
+            Failing requests may be caused by the following errors (this is not an exhaustive list):
+            - \`errno: 104\` - Unverified account
+            - \`errno: 138\` - Unverified session
+            - \`errno: 222\` - Insufficient AAL
+          `,
+        },
+      },
+    },
+  },
 };
 
 const ACCOUNT_ATTACHED_OAUTH_CLIENTS_GET = {

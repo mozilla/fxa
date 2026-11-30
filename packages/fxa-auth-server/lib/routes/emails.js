@@ -1069,7 +1069,7 @@ module.exports = (
       options: {
         ...EMAILS_DOCS.RECOVERY_EMAILS_GET,
         auth: {
-          strategies: ['sessionTokenBearer', 'sessionToken'],
+          strategies: ['verifiedSessionTokenBearer', 'verifiedSessionToken'],
         },
         response: {
           schema: zodValidator(recoveryEmailsResponseSchema),

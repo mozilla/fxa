@@ -1141,6 +1141,13 @@ describe('/linked_account', () => {
       );
     });
 
+    it('requires verifiedSessionToken auth strategy', () => {
+      expect(route.options.auth.strategies).toEqual([
+        'verifiedSessionTokenBearer',
+        'verifiedSessionToken',
+      ]);
+    });
+
     it('calls deleteLinkedAccount', async () => {
       const result: any = await runTest(route, mockRequest);
       expect(mockDB.deleteLinkedAccount).toHaveBeenCalledTimes(1);

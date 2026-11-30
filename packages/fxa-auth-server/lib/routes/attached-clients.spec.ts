@@ -99,6 +99,17 @@ describe('/account/attached_clients', () => {
     route = getRoute(accountRoutes, '/account/attached_clients').handler;
   });
 
+  it('requires verifiedSessionToken auth strategy', () => {
+    const routeConfig = getRoute(
+      makeRoutes({ config, log, db }),
+      '/account/attached_clients'
+    );
+    expect(routeConfig.options.auth.strategies).toEqual([
+      'verifiedSessionTokenBearer',
+      'verifiedSessionToken',
+    ]);
+  });
+
   it('creates a merged list of all the things attached to the account', async () => {
     const now = Date.now();
     const DEVICES = [

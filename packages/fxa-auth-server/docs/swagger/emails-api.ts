@@ -98,11 +98,25 @@ const RECOVERY_EMAILS_GET = {
   description: '/recovery_emails',
   notes: [
     swaggerText`
-      🔒 Authenticated with session token
+      🔒 Authenticated with verified session token (requires a verified account and a verified session)
 
       Returns an array of objects containing details of the email addresses associated with the logged-in user. Currently, the primary email address is always the one from the \`accounts\` table.
     `,
   ],
+  plugins: {
+    'hapi-swagger': {
+      responses: {
+        400: {
+          description: swaggerText`
+            Failing requests may be caused by the following errors (this is not an exhaustive list):
+            - \`errno: 104\` - Unverified account
+            - \`errno: 138\` - Unverified session
+            - \`errno: 222\` - Insufficient AAL
+          `,
+        },
+      },
+    },
+  },
 };
 
 const RECOVERY_EMAIL_POST = {
