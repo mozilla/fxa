@@ -1,8 +1,8 @@
 {
-  "commit": "1498deb3ee26a84bd8033ed31c38f82e013d254c",
-  "summary": "Merge pull request #21838 from mozilla/dependabot/github_actions/mozilla/probe-scraper/dot-github/workflows/glean.yaml-a1b770763d69d940dc211095419dc29fe30134ef",
-  "description": "chore(deps): bump mozilla/probe-scraper/.github/workflows/glean.yaml from 7e11200a08d36ad966fe92c467f4c3737dec61a1 to a1b770763d69d940dc211095419dc29fe30134ef",
-  "timestamp": 1796047548000,
+  "commit": "f0bddf2f37637759c7b45b41038d626233713a9d",
+  "summary": "Merge pull request #21826 from mozilla/fxa-15123",
+  "description": "feat(settings): add unified footer behind the unifiedFooter flag",
+  "timestamp": 1796060297000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
