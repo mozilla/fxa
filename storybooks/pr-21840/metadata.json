@@ -1,8 +1,8 @@
 {
-  "commit": "80b6fb8f056ebc98838b58651ed26f6c24c79e65",
-  "summary": "fix(deps): keep @types/node 22 until TypeScript 5.6",
-  "description": "Because:\n\n* @types/node 26 requires TypeScript 5.6 or later, and the repo uses 5.5.3.\n* On 5.5.3, the URLSearchParams iterator type breaks, so gen-keys fails in CI.\n\nThis commit:\n\n* Sets @types/node back to ^22.13.5 in the 7 package.json files.\n* Removes @types/node 26.6.11 and undici-types 8.9.0 from yarn.lock.\n\nCloses #FXA-15023",
-  "timestamp": 1796070275000,
+  "commit": "6a9fe848901b39fc0bae7847df9ab9c1487f6b13",
+  "summary": "fix(deps): upgrade mocha to 11 for Node 26",
+  "description": "Because:\n\n* mocha 10 uses yargs 16, which Node 26 loads as ESM, so mocha crashes at start.\n\nThis commit:\n\n* Upgrades mocha to ^11.7.6 in fxa-auth-client, fxa-content-server and eslint-plugin-fxa.\n\nCloses #FXA-15023",
+  "timestamp": 1796070636000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
