@@ -63,7 +63,7 @@ async function getCartOrRedirectAction(
   searchParams?: Record<string, string | string[] | undefined>
 ): Promise<CartDTO> {
   const filteredParams = searchParams
-    ? Object.fromEntries(Object.entries(searchParams).filter(([, v]) => v != null)) as Record<string, string | string[]>
+    ? Object.fromEntries(Object.entries(searchParams).filter(([, v]) => v != null)) as Record<string, string>
     : undefined;
   const urlSearchParams = new URLSearchParams(filteredParams);
   const params = searchParams ? `?${urlSearchParams.toString()}` : '';

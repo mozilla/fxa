@@ -7,6 +7,8 @@
 'use strict';
 const { spawn } = require('child_process');
 const { simpleParser } = require('mailparser');
+// rai, a simplesmtp dependency, reads buffer.SlowBuffer, which Node 25 removed.
+require('buffer').SlowBuffer ??= Buffer;
 const simplesmtp = require('simplesmtp');
 const Redis = require('ioredis');
 const config = require('../config').default.getProperties();

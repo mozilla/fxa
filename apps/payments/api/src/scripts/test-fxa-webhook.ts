@@ -93,7 +93,7 @@ function base64url(input: string | Buffer): string {
 
 function signJwt(claims: Record<string, any>): string {
   const privateKey = crypto.createPrivateKey({
-    key: TEST_PRIVATE_JWK as crypto.JsonWebKey,
+    key: TEST_PRIVATE_JWK as crypto.webcrypto.JsonWebKey,
     format: 'jwk',
   });
 

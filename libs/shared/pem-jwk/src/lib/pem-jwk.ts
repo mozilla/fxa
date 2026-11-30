@@ -2,7 +2,10 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { createPrivateKey, createPublicKey, JsonWebKey } from 'crypto';
+import { createPrivateKey, createPublicKey, webcrypto } from 'crypto';
+
+// The shape of the crypto.JsonWebKey type that @types/node 26 removed.
+export type JsonWebKey = webcrypto.JsonWebKey & { [key: string]: unknown };
 
 export function pem2jwk(pem: string, extras?: Record<string, any>): JsonWebKey {
   if (pem.includes('PUBLIC')) {

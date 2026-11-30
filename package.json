@@ -162,7 +162,7 @@
     "zod": "^4.3.6"
   },
   "engines": {
-    "node": "^24.22.1"
+    "node": "^26.13.1"
   },
   "lint-staged": {
     "*": [
@@ -242,7 +242,7 @@
     "@types/jsonwebtoken": "8.5.1",
     "@types/mjml-browser": "^4.15.0",
     "@types/module-alias": "^2",
-    "@types/node": "^22.13.5",
+    "@types/node": "^26.6.6",
     "@types/nodemailer": "^7.0.4",
     "@types/passport": "^1.0.6",
     "@types/passport-http-bearer": "^1.0.36",

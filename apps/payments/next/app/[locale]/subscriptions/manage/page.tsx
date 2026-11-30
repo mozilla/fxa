@@ -52,7 +52,9 @@ export default async function Manage({
     const redirectToUrl = new URL(
       `${config.paymentsNextHostedUrl}/${locale}/subscriptions/landing`
     );
-    redirectToUrl.search = new URLSearchParams(resolvedSearchParams).toString();
+    redirectToUrl.search = new URLSearchParams(
+      resolvedSearchParams as Record<string, string>
+    ).toString();
     redirect(redirectToUrl.href);
   }
 
