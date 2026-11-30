@@ -10,7 +10,7 @@ You are a senior software engineer and code quality expert. Your job is to revie
 
 Run:
 ```
-git diff main...HEAD
+git diff origin/main...HEAD
 ```
 
 Read the full diff, then read any additional context from changed files as needed to make accurate judgments.

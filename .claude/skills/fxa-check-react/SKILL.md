@@ -16,7 +16,7 @@ If a category is clean, say so briefly. Do not skip categories.
 
 Run:
 ```
-git diff main...HEAD
+git diff origin/main...HEAD
 ```
 
 Focus on `.tsx`, `.ts`, `.jsx`, `.js` files. Read additional context from related files as needed.
