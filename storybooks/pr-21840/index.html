@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 8fcd4d354aa5025e0fc90e6c9619d8723d342bea</title>
+  <title>Storybooks for commit 80b6fb8f056ebc98838b58651ed26f6c24c79e65</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 8fcd4d354aa5025e0fc90e6c9619d8723d342bea</h1>
+  <h1>Storybooks for commit 80b6fb8f056ebc98838b58651ed26f6c24c79e65</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,22 +32,21 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>11/30/2026, 6:02:37 PM UTC</dd>
+    <dd>11/30/2026, 8:24:35 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>chore(deps): upgrade Node to 26.13.1 Active LTS</pre></dd>
+    <dd><pre>fix(deps): keep @types/node 22 until TypeScript 5.6</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* Node 26 is Active LTS, and Node 26 and @types/node 26 break code that works on Node 24.
+* @types/node 26 requires TypeScript 5.6 or later, and the repo uses 5.5.3.
+* On 5.5.3, the URLSearchParams iterator type breaks, so gen-keys fails in CI.
 
 This commit:
 
-* Pins Node 26.13.1 in .nvmrc, engines, CircleCI images (tag -v13), Dockerfiles and BLEnder.
-* Moves @types/node to ^26.6.6 and nan to 2.30.0 in yarn.lock.
-* Fixes the type errors from @types/node 26 on TypeScript 5.5.
-* Fixes rmdirSync recursive and the SlowBuffer use in the test mail helper.
+* Sets @types/node back to ^22.13.5 in the 7 package.json files.
+* Removes @types/node 26.6.11 and undici-types 8.9.0 from yarn.lock.
 
-Closes FXA-15023</pre></dd>
+Closes #FXA-15023</pre></dd>
   </dl>
 </body>
 </html>

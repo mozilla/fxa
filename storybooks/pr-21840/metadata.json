@@ -1,8 +1,8 @@
 {
-  "commit": "8fcd4d354aa5025e0fc90e6c9619d8723d342bea",
-  "summary": "chore(deps): upgrade Node to 26.13.1 Active LTS",
-  "description": "Because:\n\n* Node 26 is Active LTS, and Node 26 and @types/node 26 break code that works on Node 24.\n\nThis commit:\n\n* Pins Node 26.13.1 in .nvmrc, engines, CircleCI images (tag -v13), Dockerfiles and BLEnder.\n* Moves @types/node to ^26.6.6 and nan to 2.30.0 in yarn.lock.\n* Fixes the type errors from @types/node 26 on TypeScript 5.5.\n* Fixes rmdirSync recursive and the SlowBuffer use in the test mail helper.\n\nCloses FXA-15023",
-  "timestamp": 1796061757000,
+  "commit": "80b6fb8f056ebc98838b58651ed26f6c24c79e65",
+  "summary": "fix(deps): keep @types/node 22 until TypeScript 5.6",
+  "description": "Because:\n\n* @types/node 26 requires TypeScript 5.6 or later, and the repo uses 5.5.3.\n* On 5.5.3, the URLSearchParams iterator type breaks, so gen-keys fails in CI.\n\nThis commit:\n\n* Sets @types/node back to ^22.13.5 in the 7 package.json files.\n* Removes @types/node 26.6.11 and undici-types 8.9.0 from yarn.lock.\n\nCloses #FXA-15023",
+  "timestamp": 1796070275000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
