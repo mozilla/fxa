@@ -9,4 +9,4 @@ permissions: {}
 
 jobs:
   glean-probe-scraper:
-    uses: mozilla/probe-scraper/.github/workflows/glean.yaml@7e11200a08d36ad966fe92c467f4c3737dec61a1 # main
+    uses: mozilla/probe-scraper/.github/workflows/glean.yaml@a1b770763d69d940dc211095419dc29fe30134ef # main
