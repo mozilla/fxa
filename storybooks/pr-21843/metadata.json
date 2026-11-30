@@ -1,0 +1,10 @@
+{
+  "commit": "85dc6ff2dcec5a6057eabca7d18af1290f041ecd",
+  "summary": "fix(auth): reject strict-invalid emails on account and email create",
+  "description": "Because:\n\n* The server and the Settings secondary email form used a looser email rule than the signup form.\n* Existing accounts depend on the loose rule, so it cannot change globally.\n\nThis commit:\n\n* Adds isEmailStrict in @fxa/shared/email (class-validator isEmail).\n* Uses validators.strictEmail() for POST /account/create and /mfa/recovery_email.\n* Applies the strict check to passwordless only when no account exists.\n* Uses isEmailStrict in the Settings secondary email form, with a functional test.\n\nCloses FXA-15135",
+  "timestamp": 1796074202000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
