@@ -93,7 +93,7 @@ describe('/verify POST', () => {
       expect(mocks.token.verify).toHaveBeenCalledWith(TOKEN);
     });
 
-    it('logs an amplitude event', () => {
+    it('emits the verify.success metrics event', () => {
       expect(req.emitMetricsEvent).toHaveBeenCalledWith('verify.success', {
         service: 'foo',
         uid: 'bar',

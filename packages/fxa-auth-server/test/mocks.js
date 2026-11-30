@@ -19,23 +19,7 @@ const { AccountEventsManager } = require('../lib/account-events');
 const { gleanMetrics } = require('../lib/metrics/glean');
 const { ProductConfigurationManager } = require('@fxa/shared/cms');
 
-// Patch Account.metricsEnabled before loading amplitude (replicates what
-// proxyquire used to do without replacing the entire auth models module).
-// Guard: some test files mock '@fxa/shared/db/mysql/legacy/models/auth' as {} before this runs.
-const _authModels = require('@fxa/shared/db/mysql/legacy/models/auth');
-const _Account = _authModels.Account;
-let _origMetricsEnabled;
-if (_Account) {
-  _origMetricsEnabled = _Account.metricsEnabled;
-  _Account.metricsEnabled = jest.fn().mockResolvedValue(true);
-}
 const OAuthClientInfoServiceName = 'OAuthClientInfo';
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const amplitudeModule = require('../lib/metrics/amplitude');
-// Restore so other tests see the real function (or their own mock)
-if (_Account && _origMetricsEnabled) {
-  _Account.metricsEnabled = _origMetricsEnabled;
-}
 
 const CUSTOMS_METHOD_NAMES = [
   'check',
@@ -138,7 +122,6 @@ const DB_METHOD_NAMES = [
 
 const LOG_METHOD_NAMES = [
   'activityEvent',
-  'amplitudeEvent',
   'begin',
   'error',
   'flowEvent',
@@ -930,7 +913,6 @@ function mockRequest(data, errors) {
   const events = require('../lib/metrics/events')(
     data.log || module.exports.mockLog(),
     {
-      amplitude: { rawEvents: false },
       oauth: {
         clientIds: data.clientIds || {},
       },
