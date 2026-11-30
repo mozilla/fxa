@@ -67,18 +67,6 @@ resend-link-success-banner-heading = Ein neuer Link wurde an Ihre E-Mail-Adresse
 resend-success-banner-description = Fügen Sie { $accountsEmail } zu Ihren Kontakten hinzu, damit die E-Mail problemlos zugestellt wird.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Banner schließen
-brand-prelaunch-title = { -product-firefox-accounts } wird am 1. November in { -product-mozilla-accounts } umbenannt
-brand-prelaunch-subtitle = Sie melden sich weiterhin mit dem gleichen Benutzernamen und Passwort an und es gibt keine weiteren Änderungen zu den von Ihnen verwendeten Produkten.
-brand-postlaunch-title = Wir haben { -product-firefox-accounts } in { -product-mozilla-accounts } umbenannt. Sie melden sich weiterhin mit dem gleichen Benutzernamen und Passwort an und es gibt keine weiteren Änderungen zu den von Ihnen verwendeten Produkten.
-brand-learn-more = Weitere Informationen
-brand-close-banner =
-    .alt = Banner schließen
-brand-m-logo =
-    .alt = { -brand-mozilla }-m-Logo
-
-
 button-back-aria-label = Zurück
 button-back-title = Zurück
 
@@ -89,15 +77,6 @@ recovery-key-pdf-download-error = Beim Herunterladen Ihres Kontowiederherstellun
 
 button-passkey-signin = Mit Zugangsschlüssel anmelden
 button-passkey-signin-loading = Sichere Anmeldung…
-
-
-choose-newsletters-prompt-2 = Machen Sie noch mehr aus { -brand-mozilla }:
-choose-newsletters-option-latest-news =
-    .label = Erhalten Sie unsere neuesten Nachrichten und Produktupdates
-choose-newsletters-option-test-pilot =
-    .label = Vorzeitiger Zugriff, um neue Produkte zu testen
-choose-newsletters-option-reclaim-the-internet =
-    .label = Möglichkeiten zum Engagement zur Wiederherstellung des Internets
 
 
 dark-mode-toggle-light = Hell
@@ -317,11 +296,6 @@ remember-password-passkey-text = Haben Sie einen Zugangsschlüssel oder kennen S
 remember-password-signin-link = Anmelden
 
 
-primary-email-confirmation-link-reused = Primär-E-Mail-Adresse bereits bestätigt
-signin-confirmation-link-reused = Anmeldung bereits bestätigt
-confirmation-link-reused-message = Der Bestätigungslink wurde bereits verwendet. Er kann nur einmal verwendet werden.
-
-
 locale-toggle-select-label = Sprachen auswählen
 locale-toggle-browser-default = Browser-Standard
 error-bad-request = Fehlerhafte Anfrage
@@ -333,10 +307,6 @@ pair-unsupported-hint-step-close-page = Diese Seite schließen
 pair-unsupported-hint-step-app-menu = Tippen Sie auf das <b>App-Menü</b>
 pair-unsupported-hint-step-sign-in = <b>Melden Sie sich an</b> und scannen Sie anschließend den Code
 pair-unsupported-hint-learn-more-link = Weitere Informationen
-
-
-password-info-balloon-why-password-info = Sie benötigen dieses Passwort, um auf alle verschlüsselten Daten zuzugreifen, die Sie bei uns speichern.
-password-info-balloon-reset-risk-info = Ein Zurücksetzen bedeutet, dass möglicherweise Daten wie Passwörter und Lesezeichen verloren gehen.
 
 
 password-strength-long-instruction = Wählen Sie ein starkes Passwort, das Sie auf anderen Websites nicht verwendet haben. Stellen Sie sicher, dass es die Sicherheitsanforderungen erfüllt:

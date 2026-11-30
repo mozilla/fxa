@@ -67,18 +67,6 @@ resend-link-success-banner-heading = Na tvoju e-mail adresu je poslana nova pove
 resend-success-banner-description = Dodaj { $accountsEmail } svojim kontaktima kako bi se osigurala ispravna isporuka.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Zatvori natpis
-brand-prelaunch-title = { -product-firefox-accounts } će se preimenovati u { -product-mozilla-accounts } 1. studenoga
-brand-prelaunch-subtitle = I dalje ćeš se prijavljivati s istim korisničkim imenom i lozinkom i ništa se neće promijeniti u proizvodima koje koristiš.
-brand-postlaunch-title = Preimenovali smo { -product-firefox-accounts } u { -product-mozilla-accounts }. I dalje ćeš se prijavljivati s istim korisničkim imenom i lozinkom te nema drugih promjena u proizvodima koje koristiš.
-brand-learn-more = Saznaj više
-brand-close-banner =
-    .alt = Zatvori natpis
-brand-m-logo =
-    .alt = { -brand-mozilla } m logotip
-
-
 button-back-aria-label = Natrag
 button-back-title = Natrag
 
@@ -88,15 +76,6 @@ recovery-key-pdf-download-error = Žao nam je. Došlo je do greške prilikom pre
 
 button-passkey-signin = Prijavi se s lozinkom
 button-passkey-signin-loading = Sigurna prijava …
-
-
-choose-newsletters-prompt-2 = Dobij više uz { -brand-mozilla }:
-choose-newsletters-option-latest-news =
-    .label = Dobij naše najnovije vijesti i aktualiziranja proizvoda
-choose-newsletters-option-test-pilot =
-    .label = Rani pristup za testiranje novih proizvoda
-choose-newsletters-option-reclaim-the-internet =
-    .label = Upozorenja radnji za vraćanje interneta
 
 
 datablock-download =
@@ -286,19 +265,10 @@ remember-password-text = Zapamtiti tvoju lozinku?
 remember-password-signin-link = Prijavi se
 
 
-primary-email-confirmation-link-reused = Primarna e-mail adresa je već potvrđena
-signin-confirmation-link-reused = Prijava je već potvrđena
-confirmation-link-reused-message = Ta poveznica za potvrdu već je korištena i može se koristiti samo jednom.
-
-
 locale-toggle-select-label = Odaberi jezik
 locale-toggle-browser-default = Zadana postavka preglednika
 error-bad-request = Neispravan zahtjev
 error-bad-request-page-title = Loš zahtjev
-
-
-password-info-balloon-why-password-info = Ovu lozinku trebaš za pristup svim šifriranim podacima koje kod nas spremaš.
-password-info-balloon-reset-risk-info = Resetiranje znači potencijalno gubljenje podataka poput lozinki i zabilješki.
 
 
 password-strength-short-instruction = Odaberi snažnu lozinku:

@@ -67,18 +67,6 @@ resend-link-success-banner-heading = Электрондық поштаңызға
 resend-success-banner-description = Дұрыс жеткізуді қамтамасыз ету үшін контактілеріңізге { $accountsEmail } қосыңыз.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Баннерді жабу
-brand-prelaunch-title = { -product-firefox-accounts } атауы 1 қарашада { -product-mozilla-accounts } болып өзгертіледі
-brand-prelaunch-subtitle = Сіз әлі де дәл сол пайдаланушы аты мен пароліңізбен кіресіз және сіз пайдаланатын өнімдерде басқа өзгерістер болмайды.
-brand-postlaunch-title = { -product-firefox-accounts } атын { -product-mozilla-accounts } өзгерттік. Сіз әлі де дәл сол пайдаланушы аты мен пароліңізбен кіресіз және сіз пайдаланатын өнімдерде басқа өзгерістер болмайды.
-brand-learn-more = Көбірек білу
-brand-close-banner =
-    .alt = Баннерді жабу
-brand-m-logo =
-    .alt = { -brand-mozilla } m логотипі
-
-
 button-back-aria-label = Артқа
 button-back-title = Артқа
 
@@ -89,15 +77,6 @@ recovery-key-pdf-download-error = Кешіріңіз, тіркелгіні қа�
 
 button-passkey-signin = Рұқсат кілтімен кіру
 button-passkey-signin-loading = Қауіпсіз кіру…
-
-
-choose-newsletters-prompt-2 = { -brand-mozilla }-дан көбірек алыңыз:
-choose-newsletters-option-latest-news =
-    .label = Біздің соңғы жаңалықтарымыз бен өнім жаңартуларымызды алыңыз
-choose-newsletters-option-test-pilot =
-    .label = Жаңа өнімдерді сынауға ерте қол жеткізу
-choose-newsletters-option-reclaim-the-internet =
-    .label = Интернетті қалпына келтіруге арналған әрекет ескертулері
 
 
 dark-mode-toggle-light = Ашық түсті
@@ -305,6 +284,7 @@ input-phone-number-country-canada = Канада
 reset-pwd-link-damaged-header = Парольді тастау сілтемесі зақымдалған
 signin-link-damaged-header = Растау сілтемесі зақымдалған
 report-signin-link-damaged-header = Сілтеме зақымдалған
+report-signin-link-damaged-page-title = Сілтеме зақымдалғандығы туралы хабарлау
 reset-pwd-link-damaged-message = Сіз шерткен сілтемеде бірнеше таңба жоқ, және оны сіздің эл. пошта клиентіңіз зақымдаған мүмкін. Адресті тиянақты көшіріп алып, қайталап көріңіз.
 
 
@@ -316,14 +296,10 @@ remember-password-passkey-text = Қол жеткізу кілтіңіз бар �
 remember-password-signin-link = Кіру
 
 
-primary-email-confirmation-link-reused = Біріншілік эл. пошта адресі расталған болып тұр
-signin-confirmation-link-reused = Кіру расталған болып тұр
-confirmation-link-reused-message = Бұл растау сілтемесі қолданылған, және оны тек бір рет қолдануға болады.
-
-
 locale-toggle-select-label = Тілді таңдау
 locale-toggle-browser-default = Үнсіз келісім бойынша браузер
 error-bad-request = Жарамсыз сұраным
+error-bad-request-page-title = Қате сұрау
 
 
 pair-unsupported-hint-heading = Жұптауды қолданбада аяқтаңыз
@@ -331,10 +307,6 @@ pair-unsupported-hint-step-close-page = Бұл бетті жабу
 pair-unsupported-hint-step-app-menu = <b>Қолданба мәзірін</b> шертіңіз
 pair-unsupported-hint-step-sign-in = <b>Кіріңіз</b>, содан кейін кодты сканерлеңіз
 pair-unsupported-hint-learn-more-link = Көбірек білу
-
-
-password-info-balloon-why-password-info = Бізде сақтайтын кез келген шифрленген деректерге қол жеткізу үшін сізге бұл пароль керек.
-password-info-balloon-reset-risk-info = Қалпына келтіру әрекеті парольдер мен бетбелгілер сияқты деректерді жоғалту мүмкіндігін білдіреді.
 
 
 password-strength-long-instruction = Басқа сайттарда пайдаланбаған күшті парольдң таңдаңыз. Оның қауіпсіздік талаптарына сәйкес келетініне көз жеткізіңіз:
@@ -380,6 +352,9 @@ ready-continue = Жалғастыру
 sign-in-complete-header = Кіру расталды
 sign-up-complete-header = Тіркелгі расталды
 primary-email-verified-header = Біріншілік эл. пошта адресі расталды
+sign-in-complete-page-title = Кіру расталды
+sign-up-complete-page-title = Тіркелгі расталды
+primary-email-verified-page-title = Біріншілік эл. пошта адресі расталды
 
 
 flow-recovery-key-download-storage-ideas-heading-v2 = Кілтіңізді сақтайтын орындар:
@@ -631,6 +606,7 @@ modal-mfa-protected-cancel-button = Бас тарту
 modal-mfa-protected-confirm-button = Растау
 modal-mfa-protected-code-expired = Кодтың мерзімі бітті ме?
 modal-mfa-protected-resend-code-link = Жаңа кодты эл. поштамен жіберу.
+modal-mfa-protected-clock-skew-error = Құрылғыңыздың сағаты қате. Құрылғының күні мен уақытын түзетіп, қайта көріңіз.
 
 
 mvs-verify-your-email-2 = Эл. пошта адресіңізді растаңыз
@@ -919,6 +895,7 @@ security-set-password = Синхрондау және белгілі бір ті
 security-recent-activity-link = Тіркелгінің жуырдағы белсенділігін қарау
 signout-sync-header = Сессия уақыты аяқталды
 signout-sync-session-expired = Кешіріңіз, бірдеңе дұрыс болмады. Браузер мәзірінен шығып, әрекетті қайталаңыз.
+signout-sync-page-title = Сеанс мерзімі аяқталды
 
 
 tfa-row-backup-codes-title = Сақтық аутентификация кодтары
@@ -1164,14 +1141,17 @@ connect-another-device-cad-link = Басқа құрылғыны байланыс
 connect-another-device-not-now-link = Қазір емес
 connect-another-device-android-complete-setup-message = Баптауды аяқтау үшін Android үшін { -brand-firefox } ішіне кіріңіз
 connect-another-device-ios-complete-setup-message = Баптауды аяқтау үшін iOS үшін { -brand-firefox } ішіне кіріңіз
+connect-another-device-page-title = Басқа құрылғыны байланыстыру
 
 
 cookies-disabled-header = Жергілікті қойма және cookie файлдары қажет
 cookies-disabled-enable-prompt-2 = { -product-mozilla-account } тіркелгіңізге қол жеткізу үшін, браузеріңізде cookies және жергілікті қойманы іске қосыңыз. Оның нәтижесінде сессиялар арасында сізді есте сақтау сияқты мүмкіндіктер іске қосылады.
 cookies-disabled-button-try-again = Қайтадан көру
 cookies-disabled-learn-more = Көбірек білу
+cookies-disabled-page-title = Cookie файлдары мен жергілікті сақтау қоймасы қажет
 
 
+index-page-title = Кіру немесе тіркелгі жасау
 index-header = Эл. пошта адресіңізді енгізіңіз
 index-sync-header = { -product-mozilla-account } тіркелгіңізге жалғастыру
 index-sync-subheader = { -brand-firefox } қолданатын әр жерде парольдер, беттер, және бетбелгілерді синхрондаңыз.
@@ -1206,6 +1186,15 @@ inline-recovery-key-setup-download-header = Тіркелгіңізді қорғ�
 inline-recovery-key-setup-download-subheader = Оны қазір жүктеп алу және сақтау
 inline-recovery-key-setup-download-info = Бұл кілтті сенімді жерде сақтаңыз — бұл бетке кейінірек орала алмайсыз.
 inline-recovery-key-setup-hint-header = Қауіпсіздік бойынша ұсыныс
+inline-recovery-key-setup-create-page-title = Тіркелгіні қалпына келтіру кілтін жасау
+inline-recovery-key-setup-download-page-title = Тіркелгіні қалпына келтіру кілтін жүктеп алу
+inline-recovery-key-setup-hint-page-title = Қалпына келтіру кілтінің тұспалын қосу
+inline-recovery-setup-choice-page-title = Қалпына келтіру тәсілін таңдаңыз
+inline-recovery-setup-download-codes-page-title = Сақтық көшірме кодтарын сақтау
+inline-recovery-setup-confirm-code-page-title = Сақтық көшірме кодын растау
+inline-recovery-setup-phone-number-page-title = Қалпына келтіру телефонын қосу
+inline-recovery-setup-phone-code-page-title = Қалпына келтіру телефоныңызды растау
+inline-recovery-setup-complete-page-title = Екі қадамды аутентификация қосулы
 
 
 inline-totp-setup-cancel-setup-button = Баптаудан бас тарту
@@ -1225,16 +1214,20 @@ inline-totp-setup-security-code-placeholder = Аутентификация ко�
 inline-totp-setup-code-required-error = Аутентификация коды керек
 tfa-qr-code-alt = Қолдауы бар қолданбаларда екі қадамды аутентификацияны орнату үшін { $code } кодын пайдаланыңыз.
 inline-totp-setup-page-title = Екі сатылы аутентификация
+inline-totp-setup-intro-page-title = Екі қадамды аутентификацияны орнату
+inline-totp-setup-enrol-page-title = Аутентификатор қолданбасын қосу
 
 
 page-not-found-heading = Бет табылмады
 page-not-found-description = Сіз сұраған бет табылмады. Ол туралы біз хабарды алдық, және қате бола алатын сілтемелерді жөндейміз.
 page-not-found-home-button = Үй беті
+page-not-found-page-title = Бет табылмады
 
 
 pair-auth-allow-heading-text = { -brand-firefox } ішіне жаңа кірдіңіз бе?
 pair-auth-allow-confirm-button = Иә, құрылғыны растау
 pair-auth-allow-refuse-device-link = Бұл сіз болмасаңыз, <a>пароліңізді өзгертіңіз</a>
+pair-auth-allow-page-title = { -brand-firefox } кіруін мақұлдау
 
 
 pair-auth-complete-heading = Құрылғы байланыстырылды
@@ -1247,6 +1240,8 @@ pair-auth-complete-manage-devices-link = Құрылғыларды басқару
 pair-auth-complete-send-tab-heading = Сіз бірнеше бетті жіберуге дайынсыз
 pair-auth-complete-send-tab-device-connected = { $deviceOS } үшін { $deviceFamily } қосылған.
 pair-auth-complete-send-tab-benefits = Ашық беттер, парольдер және бетбелгілерді құрылғылар арасында лезде жібере аласыз.
+pair-auth-complete-page-title = Құрылғы байланыстырылды
+pair-auth-complete-send-tab-page-title = Беттерді жіберуге дайын
 
 
 auth-totp-heading-w-default-service = <span>Тіркелгі баптауларына өту үшін</span> аутентификация кодын енгізіңіз
@@ -1255,14 +1250,17 @@ auth-totp-instruction = Аутентификация қолданбаңызды 
 auth-totp-input-label = 6-цифрлық кодты енгізіңіз
 auth-totp-confirm-button = Растау
 auth-totp-code-required-error = Аутентификация коды керек
+auth-totp-page-title = Екі қадамды аутентификациямен жұптастыру
 
 
 pair-wait-for-supp-heading-text = Енді сіздің <span>басқа құрылғыңыздан</span> растау керек болып тұр
+pair-wait-for-supp-page-title = Басқа құрылғыңызда мақұлдау
 
 
 pair-failure-header-v2 = Құрылғыны жұптау сәтсіз аяқталды
 pair-failure-message-v2 = Орнатуды аяқтау мүмкін емес. Эл. поштаңызбен жүйеге кіріңіз.
 pair-failure-try-again-link = Қайтадан көру
+pair-failure-page-title = Құрылғыны жұптау сәтсіз аяқталды
 
 
 pair-sync-header = Телефонда немесе планшетте { -brand-firefox } синхрондаңыз
@@ -1296,19 +1294,25 @@ pair-download-description = Телефонда немесе планшетте {
 pair-download-step-scan-qr = <b>{ $stepNumber }-қадам</b>: Мобильді құрылғыңыздағы камерамен осы QR кодын сканерлеу арқылы { -brand-firefox } қолданбасын жүктеп алыңыз:
 pair-download-step-continue-sync = <b>{ $stepNumber }-қадам</b>: Мобильді құрылғыда { -brand-firefox } тәжірибесін синхрондау үшін "Синхрондауға жалғастыру" опциясын таңдаңыз.
 pair-continue-to-sync-button = Синхрондауға жалғастыру
+pair-choice-page-title = Басқа құрылғыны байланыстыру
+pair-choice-send-tab-page-title = Беттерді басқа құрылғыға жіберу
+pair-download-page-title = Мобильді құрылғылар үшін { -brand-firefox } жүктеп алу
 
 
 pair-success-header-2 = Құрылғы байланыстырылды
 pair-success-message-2 = Жұптау сәтті аяқталды.
 pair-success-tab-close-message = Бұл бет { -brand-firefox } арқылы автоматты түрде жабылады.
+pair-success-page-title = Құрылғы байланыстырылды
 
 
 pair-supp-allow-heading-text = <span>{ $email }</span> үшін жұптауды растаңыз
 pair-supp-allow-confirm-button = Жұптастыруды растау
 pair-supp-allow-cancel-link = Бас тарту
+pair-supp-allow-page-title = Жұптастыруды растау
 
 
 pair-wait-for-auth-heading-text = Енді сіздің <span>басқа құрылғыңыздан</span> растау керек болып тұр
+pair-wait-for-auth-page-title = Басқа құрылғыңызда мақұлдау
 
 
 pair-unsupported-header = Қолданба арқылы жұптастыру
@@ -1321,21 +1325,28 @@ pair-unsupported-connecting-mobile-instructions-v2 = Компьютеріңіз�
 pair-unsupported-learn-more-link-v2 = Көбірек білу
 pair-unsupported-desktop-firefox-fallback-header-v2 = Бірнәрсе қате кетті.
 pair-unsupported-desktop-firefox-fallback-message-v2 = Бұл бетті жауып, әрекетті қайталап көріңіз.
+pair-unsupported-desktop-non-firefox-page-title = { -brand-firefox } қажет
+pair-unsupported-system-camera-page-title = Қолданба арқылы жұптастыру
+pair-unsupported-mobile-page-title = Мобильді құрылғыңызды қосу
+pair-unsupported-desktop-firefox-fallback-page-title = Бірнәрсе қате кетті
 
 
 pair2-authority-approve-sign-in-heading = Кіруді растау керек пе?
 pair2-authority-approve-sign-in-confirm-button = Иә, кіруді растау
 pair2-authority-approve-sign-in-change-password = Сіз емессіз бе? <changePassword>Пароліңізді өзгертіңіз</changePassword>
+pair2-authority-approve-sign-in-page-title = Кіруді мақұлдау
 
 
 pair2-authority-continue-on-mobile-heading = Мобильді құрылғыңызда жалғастырыңыз
 pair2-authority-continue-on-mobile-description = Телефоныңыз немесе планшетіңізде қадамдарды орындаңыз.
 pair2-authority-continue-on-mobile-cancel-button = Бас тарту
+pair2-authority-continue-on-mobile-page-title = Мобильді құрылғыңызда жалғастырыңыз
 
 
 pair2-authority-download-firefox-heading = Синхрондау үшін { -brand-firefox } ашыңыз
 pair2-authority-download-firefox-instruction-v2 = Құрылғылар арасында синхрондауды баптау үшін осы құрылғыда { -brand-firefox } ашып, <b>firefox.com/pair</b> сайтына кіріңіз.
 pair2-authority-download-firefox-cta = { -brand-firefox } жүктеп алу
+pair2-authority-download-firefox-page-title = Синхрондау үшін { -brand-firefox } ашыңыз
 
 
 pair2-authority-scan-qr-heading = Мобильді құрылғыңызды байланыстыру үшін сканерлеңіз
@@ -1343,11 +1354,13 @@ pair2-authority-scan-qr-instruction = { -brand-firefox } бетбелгілер,
 pair2-authority-scan-qr-code-aria-label = Мобильді құрылғыңызды байланыстыру үшін QR коды
 pair2-authority-scan-qr-other-ways-link = Кірудің басқа жолдары
 pair2-authority-scan-qr-skip-button = Әзірше өткізіп жіберу
+pair2-authority-scan-qr-page-title = Мобильді құрылғыңызды байланыстыру үшін сканерлеңіз
 
 
 pair2-authority-sync-success-heading-v2 = Сіздің құрылғыңыз байланысқан
 pair2-authority-sync-success-description-v2 = Синхрондау жүріп жатыр. Синхрондалған деректеріңіздің пайда болуы үшін біраз уақыт кетуі мүмкін. Шолуды жалғастырсаңыз болады.
 pair2-authority-sync-success-sync-settings-button-v2 = Синхрондау баптауларын басқару
+pair2-authority-sync-success-page-title = Құрылғы байланыстырылды
 
 
 pair2-authority-timeout-and-cancel-timeout-heading = Әлі де құрылғыны қосқыңыз келе ме?
@@ -1356,16 +1369,20 @@ pair2-authority-timeout-and-cancel-cancelled-heading = Бас тартылған
 pair2-authority-timeout-and-cancel-canceled-description = Егер ойыңызды өзгертсеңіз немесе басқа құрылғыны қосқыңыз келсе, қайталап көріңіз.
 pair2-authority-timeout-and-cancel-try-again-button = Қайтадан көру
 pair2-authority-timeout-and-cancel-sync-settings-button = Синхрондау баптаулары
+pair2-authority-timeout-and-cancel-timeout-page-title = Байланыс уақыты біткен
+pair2-authority-timeout-and-cancel-cancelled-page-title = Жұптастыру болдырылмады
 
 
 pair2-supplicant-approve-sign-in-heading = Синхрондауға дейін соңғы қадам
 pair2-supplicant-approve-sign-in-instruction = Компьютеріңізде кіруді мақұлдаңыз.
 pair2-supplicant-approve-sign-in-cancel-button = Бас тарту
+pair2-supplicant-approve-sign-in-page-title = Синхрондауға дейін соңғы қадам
 
 
 pair2-supplicant-connect-this-device-heading = Бұл құрылғыны тіркелгіңізге байланыстыру керек пе?
 pair2-supplicant-connect-this-device-connect-button = Байланысу
 pair2-supplicant-connect-this-device-cancel-button = Бас тарту
+pair2-supplicant-connect-this-device-page-title = Бұл құрылғыны қосу
 
 
 pair2-supplicant-download-firefox-heading-v2 = Бұл құрылғыда { -brand-firefox } ашыңыз
@@ -1375,15 +1392,21 @@ pair2-supplicant-download-firefox-opening-button = { -brand-firefox } ашылу
 pair2-supplicant-download-firefox-download-button = { -brand-firefox } жүктеп алу
 pair2-supplicant-download-firefox-have-firefox-button = Менде { -brand-firefox } бар
 pair2-supplicant-download-firefox-learn-more-link = Көбірек білу
+pair2-supplicant-download-firefox-page-title = Бұл құрылғыда { -brand-firefox } ашыңыз
+
+
+pair2-supplicant-connect-hint-page-title = Жұптауды қолданбада аяқтаңыз
 
 
 pair2-supplicant-ready-to-scan-heading = Құрылғыны байланыстыру үшін
 pair2-supplicant-ready-to-scan-instruction = Компьютеріңізде { -brand-firefox } ашып, <b>firefox.com/pair</b> сайтына өтіп, осы мобильді құрылғыны байланыстыру үшін экрандағы нұсқауларды орындаңыз.
 pair2-supplicant-ready-to-scan-learn-more-link = Көбірек білу
+pair2-supplicant-ready-to-scan-page-title = Сканерлеуге дайын
 
 
 pair2-supplicant-sync-success-heading = Сіздің құрылғыңыз байланысқан
 pair2-supplicant-sync-success-description-v2 = Синхрондау жүріп жатыр. Синхрондалған деректеріңіздің пайда болуы үшін біраз уақыт кетуі мүмкін. Шолуды жалғастырсаңыз болады.
+pair2-supplicant-sync-success-page-title = Құрылғы байланыстырылды
 
 
 pair2-supplicant-timeout-and-cancel-timeout-heading = Бөлінген уақыт өтіп кеткен сияқты
@@ -1392,6 +1415,9 @@ pair2-supplicant-timeout-and-cancel-cancelled-heading = Бас тартылға�
 pair2-supplicant-timeout-and-cancel-canceled-description = Құрылғыны кез келген уақытта қосу үшін компьютеріңізден <b>firefox.com/pair</b> сайтына кіріңіз.
 pair2-supplicant-timeout-and-cancel-signed-in-heading = Бұл құрылғы кірген болып тұр
 pair2-supplicant-timeout-and-cancel-signed-in-description = Жұмыс үстелі тіркелгіңізге қосылу үшін осы құрылғыда { -brand-firefox } жүйесінен шығыңыз, содан кейін кіруді аяқтау үшін компьютеріңізде <b>firefox.com/pair</b> сайтына кіріңіз.
+pair2-supplicant-timeout-and-cancel-timeout-page-title = Байланыс уақыты біткен
+pair2-supplicant-timeout-and-cancel-cancelled-page-title = Жұптастыру болдырылмады
+pair2-supplicant-timeout-and-cancel-signed-in-page-title = Құрылғы әлдеқашан кірген
 
 
 permissions-heading = { $serviceName } келесіге қол жеткізуді қалайды:
@@ -1400,17 +1426,20 @@ permissions-label-display-name = Көрсетілетін аты
 permissions-label-avatar = Тіркелгі суреті
 permissions-continue-button = Жалғастыру
 permissions-cancel-button = Бас тарту
+permissions-page-title = Рұқсаттарды тексеру
 
 
 force-password-change-heading = Өз пароліңізді өзгертіңіз
 force-password-change-info = Біз сіздің { -product-mozilla-account } тіркелгіңізде күмәнді әрекетті анықтадық. Тіркелгіңізді қорғау үшін жаңа паролді жасаңыз. Бұл парольді барлық { -product-mozilla-account } тіркелгісі қызметтеріне қайта кіру үшін пайдаланасыз.
 force-password-change-data-info = Синхрондалған тарих, бетбелгілер, логиндер және басқа жеке деректер жоғалмайды.
+force-password-change-page-title = Пароліңізді өзгерту
 
 
 service-welcome-signup-success-banner = { -product-mozilla-account } расталды
 service-welcome-signin-success-banner = Жүйеге сәтті кірдіңіз!
 service-welcome-vpn-heading = Келесі: VPN іске қосу
 service-welcome-vpn-description = Браузеріңіздің жекелігін арттырудың тағы бір қадамы қалды. Ашық панельге өтіп, оны іске қосыңыз.
+service-welcome-vpn-page-title = VPN іске қосу
 
 
 set-password-heading-v2 = Синхрондау үшін пароль жасаңыз
@@ -1418,6 +1447,7 @@ set-password-info-v2 = Бұл сіздің деректеріңізді шифр
 
 
 set-password-passwordless-info = Бұл пароль синхрондалған деректеріңізді шифрлейді және оларды қауіпсіз сақтайды.
+set-password-page-title = Синхрондау үшін пароль жасау
 
 
 third-party-auth-callback-message = Күте тұрыңыз, сіз авторизацияланған қолданбаға қайта бағытталып жатырсыз.
@@ -1430,6 +1460,7 @@ account-recovery-confirm-key-input-label =
 account-recovery-confirm-key-hint = Сіздің сақтау туралы кеңесіңіз:
 account-recovery-confirm-key-button-2 = Жалғастыру
 account-recovery-lost-recovery-key-link-2 = Тіркелгіңізді қалпына келтіру кілтін таба алмайсыз ба?
+account-recovery-confirm-key-page-title = Парольді қалпына келтіру кілті көмегімен қалпына келтіру
 
 
 complete-reset-pw-header-v2 = Жаңа парольді жасау
@@ -1439,11 +1470,13 @@ complete-reset-pw-recovery-key-link = Тіркелгіні қалпына кел
 reset-password-complete-banner-heading = Парль тасталды
 reset-password-complete-banner-message = Жүйеге кірудің болашақ мәселелерін болдырмау үшін { -product-mozilla-account } баптауларынан тіркелгіні қалпына келтірудің жаңа кілтін жасауды ұмытпаңыз.
 complete-reset-password-desktop-relay = { -brand-firefox } сіз кіргеннен кейін электрондық пошта маскасын пайдалануға қайта жіберуге тырысады.
+complete-reset-password-page-title = Жаңа парольді жасау
 confirm-backup-code-reset-password-input-label = 10 таңбалы кодты енгізіңіз
 confirm-backup-code-reset-password-confirm-button = Растау
 confirm-backup-code-reset-password-subheader = Сақтық аутентификация кодын енгізіңіз
 confirm-backup-code-reset-password-instruction = Екі сатылы аутентификацияны орнатқан кезде сақтаған бір реттік кодтардың бірін енгізіңіз.
 confirm-backup-code-reset-password-locked-out-link = Тіркелгі бұғатталған ба?
+confirm-backup-code-reset-password-page-title = Парольді сақтық көшірме кодымен бастапқы күйге келтіру
 
 
 confirm-reset-password-with-code-heading = Эл. поштаңызды тексеріңіз
@@ -1452,6 +1485,7 @@ confirm-reset-password-code-input-group-label = 10 минут ішінде 8 т�
 confirm-reset-password-otp-submit-button = Жалғастыру
 confirm-reset-password-otp-resend-code-button = Кодты қайта жіберу
 confirm-reset-password-otp-different-account-link = Басқа тіркелгіні қолдану
+confirm-reset-password-with-code-page-title = Пароліңізді бастапқы күйге келтіру үшін эл. поштаңызды тексеріңіз
 
 
 confirm-totp-reset-password-header = Парольді тастау
@@ -1461,6 +1495,7 @@ confirm-totp-reset-password-trouble-code = Кодты енгізуде мәсе�
 confirm-totp-reset-password-confirm-button = Растау
 confirm-totp-reset-password-input-label-v2 = 6 цифрлы кодты енгізіңіз
 confirm-totp-reset-password-use-different-account = Басқа тіркелгіні қолдану
+confirm-totp-reset-password-page-title = Парольді екі қадамды аутентификациямен бастапқы күйге келтіру
 
 
 password-reset-flow-heading = Парольді тастау
@@ -1470,10 +1505,12 @@ password-reset-email-input =
     .label = Эл. поштаңызды енгізіңіз
 password-reset-submit-button-2 = Жалғастыру
 password-reset-data-recovery-warning = Паролңізді қалпына келтіру синхрондалған браузер деректерін қалпына келтіру мүмкіндігіңізге әсер етуі мүмкін. <learnMoreLink>Көбірек білу</learnMoreLink>
+password-reset-flow-page-title = Пароліңізді қалпына келтіру
 
 
 reset-password-complete-header = Пароліңіз тасталды
 reset-password-confirmed-cta = { $serviceName } қызметіне жалғастыру
+reset-password-confirmed-page-title = Парольді бастапқы күйге келтіру аяқталды
 
 
 password-reset-recovery-method-header = Парольді тастау
@@ -1488,6 +1525,7 @@ password-reset-recovery-method-code-info =
     }
 password-reset-recovery-method-send-code-error-heading = Қалпына келтіру телефон нөміріңізге код жіберу кезінде мәселе туындады
 password-reset-recovery-method-send-code-error-description = Кейінірек қайталап көріңіз немесе сақтық көшірме аутентификация кодтарын пайдаланыңыз.
+password-reset-recovery-method-page-title = Парольді қалпына келтіру әдісімен бастапқы күйге келтіру
 
 
 reset-password-recovery-phone-flow-heading = Пароліңізді қалпына келтіру
@@ -1503,6 +1541,7 @@ reset-password-recovery-phone-code-verification-error-heading = Кодыңызд
 reset-password-recovery-phone-general-error-description = Кейінірек қайталап көріңіз.
 reset-password-recovery-phone-invalid-code-error-description = Код жарамсыз немесе мерзімі өтіп кеткен.
 reset-password-recovery-phone-invalid-code-error-link = Оның орнына сақтық көшірме аутентификация кодтарын пайдалану керек пе?
+reset-password-recovery-phone-page-title = Парольді қалпына келтіру телефонымен бастапқы күйге келтіру
 reset-password-with-recovery-key-verified-page-title = Пароль тастау сәтті аяқталды
 reset-password-complete-new-password-saved = Жаңа пароль сақталды!
 reset-password-complete-recovery-key-created = Тіркелгіні қалпына келтірудің жаңа кілті жасалды. Оны қазір жүктеп алыңыз және сақтаңыз.
@@ -1510,11 +1549,13 @@ reset-password-complete-recovery-key-download-info =
     Бұл кілт парольді ұмытып қалсаңыз,
     деректерді қалпына келтіру үшін өте маңызды. <b>Оны қазір жүктеп алыңыз және қауіпсіз сақтаңыз,
     себебі бұл бетке кейінірек қайта қол жеткізе алмайсыз.</b>
+reset-password-with-recovery-key-verified-hint-page-title = Қалпына келтіру кілтінің тұспалын қосу
 
 
 server-error-heading = 500 қатесі
 server-error-description = Әттеген-ай, бірнәрсе қате кетіп қалды. Ол туралы біз хабарды алдық, және оны түзетуге кірістік.
 server-error-home-button = Үй беті
+server-error-page-title = Сервер қатесі
 
 
 error-label = Қате:
@@ -1522,8 +1563,13 @@ validating-signin = Жүйеге кіру расталуда…
 complete-signin-error-header = Растау қатесі
 signin-link-expired-header = Растау сілтемесінің мерзімі аяқталған
 signin-link-expired-message-2 = Сіз басқан сілтеменің мерзімі өтіп кеткен немесе ол бұрыннан қолданылған.
+complete-signin-error-page-title = Кіруді растау қатесі
+complete-signin-validating-page-title = Кіру расталуда
 
 
+signin-password-page-title = Пароліңізді енгізіңіз
+signin-cached-page-title = Кіру
+signin-alternative-auth-page-title = Кіру әдісін таңдау
 signin-password-needed-header-2 = Өзіңіздің <span>{ -product-mozilla-account } тіркелгіңіз</span> үшін парольді енгізіңіз
 signin-button-start-syncing = Синхрондауды бастау
 signin-subheader-without-logo-with-servicename = { $serviceName } ішіне жалғастыру
@@ -1547,11 +1593,13 @@ report-signin-body = Сіз тіркелгіңізге қатынау талаб
 report-signin-submit-button = Белсенділік туралы хабарлау
 report-signin-support-link = Бұл неліктен орын алады?
 report-signin-error = Кешіріңіз, хабарламаны жіберу кезінде мәселе туындады.
+report-signin-page-title = Рұқсатсыз кіру туралы хабарлау
 signin-bounced-header = Кешіріңіз. Біз сіздің тіркелгіңізді блоктадық.
 signin-bounced-message = { $email } адресіне жіберілген растау хаты қайтарылды, сондықтан біз сіздің { -brand-firefox } деректерін қорғау мақсатында тіркелгіңізді құлыптадық.
 signin-bounced-help = Егер ол дұрыс эл. пошта адресі болса, <linkExternal>бізге хабарлаңыз</linkExternal>, тіркелгіңіздің блоктауын алып тастауға көмектесе аламыз.
 signin-bounced-create-new-account = Ол эл. пошта адресіне енді ие емессіз бе? Жаңа тіркелгіні жасаңыз
 back = Артқа
+signin-bounced-page-title = Тіркелгі құлыпталды
 
 
 signin-passkey-fallback-header = Кіруді аяқтау
@@ -1565,6 +1613,7 @@ signin-passkey-fallback-no-prf-description = Бұл браузер немесе 
 signin-passkey-fallback-unwrap-failed-heading = Сіздің рұқса кілтіңіз синхрондаудың құлпын аша алмады
 signin-passkey-fallback-unwrap-failed-description = Бірдеңе дұрыс болмады, сондықтан бұл жолы сіздің пароліңіз керек болады.
 signin-passkey-fallback-wrap-unusable-link = Көбірек білу
+signin-passkey-fallback-page-title = Синхрондау үшін пароліңізді енгізіңіз
 
 
 signin-passwordless-code-heading = Растау кодын енгізіңіз
@@ -1592,6 +1641,8 @@ signup-passwordless-code-subheading = Бұл кодты пайдаланған �
 
 
 signin-passwordless-totp-required = Тіркелгіңізде екі сатылы аутентификация іске қосулы. Жүйеге парольмен кіріңіз.
+signin-passwordless-code-page-title = Эл. пошта кодымен кіру
+signup-passwordless-code-page-title = Эл. пошта кодымен тіркелу
 
 
 signin-recovery-method-header = Кіру
@@ -1606,6 +1657,7 @@ signin-recovery-method-code-info-v2 =
     }
 signin-recovery-method-send-code-error-heading = Қалпына келтіру телефон нөміріңізге код жіберу кезінде мәселе туындады
 signin-recovery-method-send-code-error-description = Кейінірек қайталап көріңіз немесе сақтық көшірме аутентификация кодтарын пайдаланыңыз.
+signin-recovery-method-page-title = Қалпына келтіру әдісімен кіру
 
 
 signin-recovery-code-heading = Кіру
@@ -1618,6 +1670,7 @@ signin-recovery-code-support-link = Тіркелгі бұғатталған ба
 signin-recovery-code-required-error = Сақтық аутентификация коды қажет
 signin-recovery-code-use-phone-failure = Қалпына келтіру телефон нөміріңізге код жіберу кезінде мәселе туындады
 signin-recovery-code-use-phone-failure-description = Кейінірек қайталап көріңіз.
+signin-recovery-code-page-title = Сақтық көшірме кодымен кіру
 
 
 signin-recovery-phone-flow-heading = Кіру
@@ -1634,10 +1687,12 @@ signin-recovery-phone-general-error-description = Кейінірек қайта�
 signin-recovery-phone-invalid-code-error-description = Код жарамсыз немесе мерзімі өтіп кеткен.
 signin-recovery-phone-invalid-code-error-link = Оның орнына сақтық көшірме аутентификация кодтарын пайдалану керек пе?
 signin-recovery-phone-success-message = Жүйеге сәтті кірдіңіз. Қалпына келтіру телефон нөмірін қайта пайдалансаңыз, шектеулер қолданылуы мүмкін.
+signin-recovery-phone-page-title = Қалпына келтіру телефонымен кіру
 
 
 signin-reported-header = Қырағылығыңыз үшін рахмет
 signin-reported-message = Біздің топ хабарды алды. Шағымдарыңыз алаяқтылармен күресуге көмектеседі.
+signin-reported-page-title = Кіру туралы хабарланды
 
 
 signin-token-code-heading-2 = Өзіңіздің <span>{ -product-mozilla-account } тіркелгіңіз</span> үшін растау кодын енгізіңіз
@@ -1654,6 +1709,7 @@ signin-token-code-resend-code-countdown =
 signin-token-code-required-error = Растау коды қажет
 signin-token-code-resend-error = Бірнәрсе қате кетті. Жаңа кодты жіберу мүмкін емес.
 signin-token-code-instruction-desktop-relay = { -brand-firefox } сіз кіргеннен кейін электрондық пошта маскасын пайдалануға қайта жіберуге тырысады.
+signin-token-code-page-title = Эл. пошта кодымен кіруді растау
 
 
 signin-totp-code-header = Кіру
@@ -1669,6 +1725,7 @@ signin-totp-code-other-account-link = Басқа тіркелгіні қолда
 signin-totp-code-recovery-code-link = Кодты енгізуде мәселе бар ма?
 signin-totp-code-required-error = Аутентификация коды керек
 signin-totp-code-desktop-relay = { -brand-firefox } сіз кіргеннен кейін электрондық пошта маскасын пайдалануға қайта жіберуге тырысады.
+signin-totp-code-page-title = Екі қадамды аутентификациямен кіру
 
 
 signin-unblock-header = Бұл кіруді авторизациялау
@@ -1681,8 +1738,10 @@ signin-unblock-code-incorrect-format-2 = Авторизация кодында �
 signin-unblock-resend-code-button = Кіріс немесе спам бумасында жоқ па? Қайта жіберу
 signin-unblock-support-link = Бұл неліктен орын алады?
 signin-unblock-desktop-relay = { -brand-firefox } сіз кіргеннен кейін электрондық пошта маскасын пайдалануға қайта жіберуге тырысады.
+signin-unblock-page-title = Бұл кіруді авторизациялау
 
 
+confirm-signup-code-page-title-2 = Эл. пошта адресіңізді растаңыз
 confirm-signup-code-heading-2 = Өзіңіздің <span>{ -product-mozilla-account } тіркелгіңіз</span> үшін растау кодын енгізіңіз
 confirm-signup-code-instruction-v2 = <email>{ $email }</email> адресіне жіберілген кодты 5 минут ішінде енгізіңіз.
 confirm-signup-code-input-label = 6-цифрлық кодты енгізіңіз
@@ -1705,6 +1764,7 @@ signup-relay-info = Маскамен жасырылған эл. пошталар
 signup-sync-info = { -brand-firefox } қолданатын әр жерде парольдер, бетбелгілерді және т.б. синхрондаңыз.
 signup-sync-info-with-payment = { -brand-firefox } қолданатын әр жерде парольдер, төлем әдірстері, бетбелгілерді және т.б. синхрондаңыз.
 signup-change-email-link = Эл. поштаны өзгерту
+signup-page-title = Тіркелгіңізді жасаңыз
 
 
 signup-confirmed-sync-header = Синхрондау іске қосулы
@@ -1715,8 +1775,10 @@ signup-confirmed-sync-description-v2 = Парольдер, адрестер, б�
 signup-confirmed-sync-add-device-link = Басқа құрылғыны қосу
 signup-confirmed-sync-manage-sync-button = Синхрондауды басқару
 signup-confirmed-sync-set-password-success-banner = Синхрондау паролі жасалды
+signup-confirmed-sync-page-title = Синхрондау іске қосулы
 
 
 update-firefox-heading = { -brand-firefox } жаңартуы керек
 update-firefox-description = Сіздің { -product-mozilla-account } тіркелгіңіз { -brand-firefox } бұл нұсқасында қолдау көрсетілмейтін мүмкіндіктерді пайдаланады. Жалғастыру үшін { -brand-firefox } соңғы нұсқасын жүктеп алып, орнатыңыз.
 update-firefox-download-button = Соңғы нұсқасын жүктеп алу
+update-firefox-page-title = { -brand-firefox } жаңартуы керек

@@ -103,18 +103,6 @@ resend-link-success-banner-heading = Новая ссылка была отпра
 resend-success-banner-description = Добавьте { $accountsEmail } в свои контакты, чтобы обеспечить корректную доставку писем.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Закрыть баннер
-brand-prelaunch-title = 1 ноября «{ -product-firefox-accounts }» будут переименованы в «{ -product-mozilla-accounts }».
-brand-prelaunch-subtitle = Вы по-прежнему будете входить в систему с тем же именем пользователя и паролем, и никаких других изменений в продуктах, которые вы используете, не произойдет.
-brand-postlaunch-title = Мы переименовали «{ -product-firefox-accounts }» в «{ -product-mozilla-accounts }». Вы по-прежнему будете входить в систему с тем же именем пользователя и паролем, и никаких других изменений в продуктах, которые вы используете, не произойдёт.
-brand-learn-more = Подробнее
-brand-close-banner =
-    .alt = Закрыть баннер
-brand-m-logo =
-    .alt = Логотип { -brand-mozilla } m
-
-
 button-back-aria-label = Назад
 button-back-title = Назад
 
@@ -125,15 +113,6 @@ recovery-key-pdf-download-error = К сожалению, при скачиван
 
 button-passkey-signin = Войти с ключом доступа
 button-passkey-signin-loading = Защищённый вход…
-
-
-choose-newsletters-prompt-2 = Получите больше от { -brand-mozilla }:
-choose-newsletters-option-latest-news =
-    .label = Получайте наши последние новости и обновления продуктов
-choose-newsletters-option-test-pilot =
-    .label = Ранний доступ к тестированию новых продуктов
-choose-newsletters-option-reclaim-the-internet =
-    .label = Оповещения о действиях по восстановлению доступа к Интернету
 
 
 dark-mode-toggle-light = Светлая
@@ -356,11 +335,6 @@ remember-password-passkey-text = У вас есть ключ доступа ил
 remember-password-signin-link = Войти
 
 
-primary-email-confirmation-link-reused = Основная электронная почта уже подтверждена
-signin-confirmation-link-reused = Вход уже подтверждён
-confirmation-link-reused-message = Эта ссылка для подтверждения уже была использована, и может использоваться только один раз.
-
-
 locale-toggle-select-label = Выберите язык
 locale-toggle-browser-default = Браузер по умолчанию
 error-bad-request = Неверный запрос
@@ -372,10 +346,6 @@ pair-unsupported-hint-step-close-page = Закрыть эту страницу
 pair-unsupported-hint-step-app-menu = Нажмите на <b>меню приложений</b>
 pair-unsupported-hint-step-sign-in = <b>Войдите</b>, а затем отсканируйте код
 pair-unsupported-hint-learn-more-link = Подробнее
-
-
-password-info-balloon-why-password-info = Вам нужен этот пароль для доступа к любым зашифрованным данным, которые вы храните у нас.
-password-info-balloon-reset-risk-info = Сброс означает потенциальную потерю данных, таких как пароли и закладки.
 
 
 password-strength-long-instruction = Выберите надёжный пароль, который вы не использовали на других сайтах. Убедитесь, что он соответствует требованиям безопасности:
@@ -398,7 +368,7 @@ promo-qr-mobile-heading-treatment-g = Ваш телефон мог бы испо
 promo-qr-mobile-heading-treatment-h = Спокойный веб-сёрфинг всегда с вами
 promo-qr-mobile-description-v2 = Отсканируйте, чтобы скачать мобильное приложение
 promo-qr-mobile-qr-alt =
-    .alt = QR-код, чтобы загрузить мобильное приложение { -brand-firefox }. Наведите камеру телефона на правый нижний угол экрана, чтобы отсканировать его.
+    .alt = QR-код, чтобы скачать мобильное приложение { -brand-firefox }. Наведите камеру телефона на правый нижний угол экрана, чтобы отсканировать его.
 
 
 account-recovery-notification-cta = Создать

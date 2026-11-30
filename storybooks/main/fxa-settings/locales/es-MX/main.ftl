@@ -61,28 +61,11 @@ app-logo-alt-3 =
 resend-code-success-banner-heading = Se envió un nuevo código a tu correo electrónico.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Cerrar banner
-brand-prelaunch-title = { -product-firefox-accounts } será renombrado { -product-mozilla-accounts } en el 1º de noviembre
-brand-prelaunch-subtitle = Todavía iniciaras a tu sesión con el mismo nombre de usuario y contraseña, y no hay más cambios a los productos que ya utilizas.
-brand-postlaunch-title = Hemos cambiado al nombre { -product-firefox-accounts } a { -product-mozilla-accounts }. Seguirás iniciando tu sesión con el mismo nombre de usuario y contraseña, sin ningún cambio más a los productos que utilizas.
-brand-learn-more = Aprender más
-brand-close-banner =
-    .alt = Cerrar el banner
-brand-m-logo =
-    .alt = { -brand-mozilla } logotipo m
-
-
 button-back-aria-label = Atrás
 button-back-title = Atrás
 
 
 recovery-key-pdf-download-error = Perdón, hubo un problema al descargar tu clave de recuperación de la cuenta
-
-
-choose-newsletters-prompt-2 = Obtenga más de { -brand-mozilla }:
-choose-newsletters-option-test-pilot =
-    .label = Acceso temprano a probar nuevos productos
 
 
 datablock-download =
@@ -215,16 +198,7 @@ remember-password-text = ¿Recordar tu contraseña?
 remember-password-signin-link = Iniciar sesión
 
 
-primary-email-confirmation-link-reused = El correo principal ya fue confirmado
-signin-confirmation-link-reused = Inicio de sesión ya confirmado
-confirmation-link-reused-message = Ya se ha usado ese enlace de confirmación y es de un solo uso.
-
-
 error-bad-request = Solicitud errónea
-
-
-password-info-balloon-why-password-info = Necesitas esta contraseña para acceder a los datos cifrados que almacenas con nosotros.
-password-info-balloon-reset-risk-info = Un reinicio significa la posibilidad de perder datos como contraseñas y marcadores.
 
 
 password-strength-inline-min-length = Al menos 8 carácteres

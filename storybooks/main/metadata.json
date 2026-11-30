@@ -1,8 +1,8 @@
 {
-  "commit": "cfdafdcff62dcfb8170b9c3da42a56227cf3252a",
-  "summary": "Merge pull request #21777 from mozilla/fxa-14966",
-  "description": "fix(settings): discard stale cached session on Sync sign-in",
-  "timestamp": 1795646627000,
+  "commit": "1498deb3ee26a84bd8033ed31c38f82e013d254c",
+  "summary": "Merge pull request #21838 from mozilla/dependabot/github_actions/mozilla/probe-scraper/dot-github/workflows/glean.yaml-a1b770763d69d940dc211095419dc29fe30134ef",
+  "description": "chore(deps): bump mozilla/probe-scraper/.github/workflows/glean.yaml from 7e11200a08d36ad966fe92c467f4c3737dec61a1 to a1b770763d69d940dc211095419dc29fe30134ef",
+  "timestamp": 1796047548000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

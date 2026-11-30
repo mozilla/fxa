@@ -213,18 +213,6 @@ resend-link-success-banner-heading = Na váš e‑mail bol odoslaný nový odkaz
 resend-success-banner-description = Pridajte si do svojich kontaktov adresu { $accountsEmail }. Zabezpečíte tým bezproblémové doručenie.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Zavrieť oznámenie
-brand-prelaunch-title = { -product-firefox-accounts } sa 1. novembra premenujú na { -product-mozilla-accounts }
-brand-prelaunch-subtitle = Naďalej sa budete prihlasovať pomocou rovnakého používateľského mena a hesla a v produktoch, ktoré používate, nenastanú žiadne ďalšie zmeny.
-brand-postlaunch-title = { -product-firefox-accounts } sme premenovali na { -product-mozilla-accounts }. Naďalej sa budete prihlasovať pomocou rovnakého používateľského mena a hesla a v produktoch, ktoré používate, nenastanú žiadne ďalšie zmeny.
-brand-learn-more = Ďalšie informácie
-brand-close-banner =
-    .alt = Zavrieť oznámenie
-brand-m-logo =
-    .alt = Logo { -brand-mozilla } m
-
-
 button-back-aria-label = Naspäť
 button-back-title = Naspäť
 
@@ -235,15 +223,6 @@ recovery-key-pdf-download-error = Ľutujeme, pri sťahovaní kľúča na obnoven
 
 button-passkey-signin = Prihlásiť sa pomocou prístupového kľúča
 button-passkey-signin-loading = Bezpečné prihlásenie…
-
-
-choose-newsletters-prompt-2 = Získajte viac od { -brand-mozilla(case: "gen") }:
-choose-newsletters-option-latest-news =
-    .label = Získajte naše najnovšie správy a aktualizácie produktov
-choose-newsletters-option-test-pilot =
-    .label = Prístup k ranému testovaniu nových produktov
-choose-newsletters-option-reclaim-the-internet =
-    .label = Výzvy na opätovné získanie internetu
 
 
 dark-mode-toggle-light = Svetlá
@@ -469,11 +448,6 @@ remember-password-passkey-text = Máte prístupový kľúč alebo si pamätáte 
 remember-password-signin-link = Prihlásiť sa
 
 
-primary-email-confirmation-link-reused = Hlavná e‑mailová adresa už bola overená
-signin-confirmation-link-reused = Prihlásenie je už potvrdené
-confirmation-link-reused-message = Tento potvrdzovací odkaz bol už použitý (dá sa použiť len raz).
-
-
 locale-toggle-select-label = Zvoľte jazyk
 locale-toggle-browser-default = Predvolený jazyk prehliadača
 error-bad-request = Nesprávna požiadavka
@@ -485,10 +459,6 @@ pair-unsupported-hint-step-close-page = Zavrieť túto stránku
 pair-unsupported-hint-step-app-menu = Ťuknite na <b>ponuku aplikácie</b>
 pair-unsupported-hint-step-sign-in = <b>Prihláste sa</b> a potom naskenujte kód
 pair-unsupported-hint-learn-more-link = Ďalšie informácie
-
-
-password-info-balloon-why-password-info = Toto heslo potrebujete na prístup ku všetkým zašifrovaným údajom, ktoré u nás ukladáte.
-password-info-balloon-reset-risk-info = Zmena hesla môže znamenať stratu údajov, ako sú heslá a záložky.
 
 
 password-strength-long-instruction = Zvoľte si silné heslo, ktoré ste ešte nepoužívali na iných stránkach. Uistite sa, že spĺňa bezpečnostné požiadavky:

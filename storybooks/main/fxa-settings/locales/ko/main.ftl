@@ -71,18 +71,6 @@ resend-link-success-banner-heading = 이메일로 새 링크를 발송했습니�
 resend-success-banner-description = 원활한 전송을 위해 { $accountsEmail } 주소를 연락처에 추가하세요.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = 배너 닫기
-brand-prelaunch-title = { -product-firefox-accounts }는 11월 1일에 { -product-mozilla-accounts }로 이름이 변경됩니다.
-brand-prelaunch-subtitle = 동일한 사용자 이름과 비밀번호로 계속 로그인할 수 있으며, 사용하는 제품에는 다른 변경 사항이 없습니다.
-brand-postlaunch-title = { -product-firefox-accounts }의 이름을 { -product-mozilla-accounts }으로 변경했습니다. 동일한 사용자 이름과 비밀번호로 계속 로그인할 수 있으며, 사용하는 제품에는 다른 변경 사항이 없습니다.
-brand-learn-more = 더 알아보기
-brand-close-banner =
-    .alt = 배너 닫기
-brand-m-logo =
-    .alt = { -brand-mozilla } m 로고
-
-
 button-back-aria-label = 뒤로
 button-back-title = 뒤로
 
@@ -93,15 +81,6 @@ recovery-key-pdf-download-error = 죄송합니다. 계정 복구 키를 다운�
 
 button-passkey-signin = 패스키로 로그인
 button-passkey-signin-loading = 안전하게 로그인하는 중…
-
-
-choose-newsletters-prompt-2 = { -brand-mozilla }에서 더 많은 정보를 얻으세요:
-choose-newsletters-option-latest-news =
-    .label = 최신 소식과 제품 업데이트를 받아보세요
-choose-newsletters-option-test-pilot =
-    .label = 신제품 테스트를 위한 조기 액세스
-choose-newsletters-option-reclaim-the-internet =
-    .label = 인터넷을 되찾기 위한 조치 알림
 
 
 dark-mode-toggle-light = 밝은
@@ -309,11 +288,6 @@ remember-password-passkey-text = 패스키가 있거나 비밀번호를 기억�
 remember-password-signin-link = 로그인
 
 
-primary-email-confirmation-link-reused = 기본 이메일이 이미 승인됨
-signin-confirmation-link-reused = 이 로그인은 이미 승인됨
-confirmation-link-reused-message = 이 승인 링크는 이미 사용되었고, 승인 링크는 단 한 번만 사용할 수 있습니다.
-
-
 locale-toggle-select-label = 언어 선택
 locale-toggle-browser-default = 기본 브라우저
 error-bad-request = 잘못된 요청
@@ -325,10 +299,6 @@ pair-unsupported-hint-step-close-page = 이 페이지 닫기
 pair-unsupported-hint-step-app-menu = <b>앱 메뉴</b>를 탭
 pair-unsupported-hint-step-sign-in = <b>로그인</b> 후, 코드 스캔
 pair-unsupported-hint-learn-more-link = 더 알아보기
-
-
-password-info-balloon-why-password-info = 여기에 저장한 암호화된 데이터에 접근하려면 이 비밀번호가 필요합니다.
-password-info-balloon-reset-risk-info = 재설정은 비밀번호와 북마크 같은 데이터가 손실될 수 있음을 의미합니다.
 
 
 password-strength-long-instruction = 다른 사이트에서 사용하지 않는 강력한 비밀번호를 선택하세요. 보안 요구사항을 충족하는지 확인 하세요:
@@ -1415,6 +1385,7 @@ pair2-supplicant-timeout-and-cancel-signed-in-heading = 이 기기는 이미 로
 pair2-supplicant-timeout-and-cancel-signed-in-description = 데스크톱 계정에 연결하려면, 이 기기에서 { -brand-firefox }를 로그아웃한 다음 컴퓨터에서 <b>firefox.com/pair</b>를 방문하여 로그인을 완료하세요.
 pair2-supplicant-timeout-and-cancel-timeout-page-title = 연결 시간 초과
 pair2-supplicant-timeout-and-cancel-cancelled-page-title = 페어링 취소됨
+pair2-supplicant-timeout-and-cancel-signed-in-page-title = 기기에 이미 로그인됨
 
 
 permissions-heading = { $serviceName } 접근 요청:

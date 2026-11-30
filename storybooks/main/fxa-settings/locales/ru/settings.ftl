@@ -10,29 +10,6 @@ resend-link-success-banner-heading = Новая ссылка была отпра
 # $accountsEmail is the Mozilla accounts sender email address (e.g. accounts@firefox.com)
 resend-success-banner-description = Добавьте { $accountsEmail } в свои контакты, чтобы обеспечить корректную доставку писем.
 
-## Brand Messaging component
-## Used to show in product messaging about upcoming brand changes
-
-# This aria-label applies to the dismiss/close button of the banner
-# This text is for screen-readers
-brand-banner-dismiss-button-2 =
-    .aria-label = Закрыть баннер
-# This message is displayed as the title element in the banner, prior to actually launching the new brand
-brand-prelaunch-title = 1 ноября «{ -product-firefox-accounts }» будут переименованы в «{ -product-mozilla-accounts }».
-# This message is displayed as sub title element in the banner, giving a it more context about the brand changes.
-brand-prelaunch-subtitle = Вы по-прежнему будете входить в систему с тем же именем пользователя и паролем, и никаких других изменений в продуктах, которые вы используете, не произойдет.
-# This message is displayed as title element in the banner, after the brand changes take affect letting the user know that
-# no action is required on their part
-brand-postlaunch-title = Мы переименовали «{ -product-firefox-accounts }» в «{ -product-mozilla-accounts }». Вы по-прежнему будете входить в систему с тем же именем пользователя и паролем, и никаких других изменений в продуктах, которые вы используете, не произойдёт.
-# This is an extra link element, that directs users to a page where they can learn more about the branding changes.
-brand-learn-more = Подробнее
-# Alt text for close banner image
-brand-close-banner =
-    .alt = Закрыть баннер
-# Alt text for 'm' logo in banner header
-brand-m-logo =
-    .alt = Логотип { -brand-mozilla } m
-
 ## ButtonBack component
 ## Allows users to click a back arrow to navigate to the previous page
 
@@ -58,22 +35,6 @@ button-passkey-signin = Войти с ключом доступа
 # device prompt/pop-up with authentication options (or message indicating that
 # no passkeys are available).
 button-passkey-signin-loading = Защищённый вход…
-
-## ChooseNewsletters component
-## Checklist of newsletters that the user can choose to sign up to
-
-# Prompt above a checklist of newsletters
-choose-newsletters-prompt-2 = Получите больше от { -brand-mozilla }:
-# Newsletter checklist item
-choose-newsletters-option-latest-news =
-    .label = Получайте наши последние новости и обновления продуктов
-# Newsletter checklist item
-choose-newsletters-option-test-pilot =
-    .label = Ранний доступ к тестированию новых продуктов
-# Newsletter checklist item. This for a Mozilla Foundation newsletters,
-# "Action alerts" can be interpreted as "Calls to action"
-choose-newsletters-option-reclaim-the-internet =
-    .label = Оповещения о действиях по восстановлению доступа к Интернету
 
 ## Dark mode toggle
 
@@ -390,14 +351,6 @@ remember-password-passkey-text = У вас есть ключ доступа ил
 # link navigates to the sign in page
 remember-password-signin-link = Войти
 
-## LinkUsed component
-
-# The user followed a primary email confirmation link, but that link is has been used and is no longer valid
-primary-email-confirmation-link-reused = Основная электронная почта уже подтверждена
-# The user followed a sign-in confirmation link, but that link has been used and is no longer valid
-signin-confirmation-link-reused = Вход уже подтверждён
-confirmation-link-reused-message = Эта ссылка для подтверждения уже была использована, и может использоваться только один раз.
-
 ## Locale Toggle Component
 
 locale-toggle-select-label = Выберите язык
@@ -421,12 +374,6 @@ pair-unsupported-hint-step-app-menu = Нажмите на <b>меню прило
 pair-unsupported-hint-step-sign-in = <b>Войдите</b>, а затем отсканируйте код
 # Opens a Mozilla support article about connecting a device without a QR code
 pair-unsupported-hint-learn-more-link = Подробнее
-
-## PasswordInfoBalloon
-## Balloon displayed next to password input field
-
-password-info-balloon-why-password-info = Вам нужен этот пароль для доступа к любым зашифрованным данным, которые вы храните у нас.
-password-info-balloon-reset-risk-info = Сброс означает потенциальную потерю данных, таких как пароли и закладки.
 
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
@@ -464,7 +411,7 @@ promo-qr-mobile-heading-treatment-h = Спокойный веб-сёрфинг �
 promo-qr-mobile-description-v2 = Отсканируйте, чтобы скачать мобильное приложение
 # Note that for RTL languages, this should be translated as "the lower-left corner of your screen," instead of "the lower-right corner."
 promo-qr-mobile-qr-alt =
-    .alt = QR-код, чтобы загрузить мобильное приложение { -brand-firefox }. Наведите камеру телефона на правый нижний угол экрана, чтобы отсканировать его.
+    .alt = QR-код, чтобы скачать мобильное приложение { -brand-firefox }. Наведите камеру телефона на правый нижний угол экрана, чтобы отсканировать его.
 
 ## Notification Promo Banner component
 

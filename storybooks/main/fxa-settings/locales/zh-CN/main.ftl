@@ -66,18 +66,6 @@ resend-link-success-banner-heading = 已向您的邮箱发送新链接。
 resend-success-banner-description = 建议将 { $accountsEmail } 添加到您的通讯录以确保顺畅接收。
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = 关闭横幅
-brand-prelaunch-title = 11 月 1 日起，{ -product-firefox-accounts }将更名为 { -product-mozilla-accounts }
-brand-prelaunch-subtitle = 您仍将使用原有的用户名和密码，所使用的产品内容也不会有其他变化。
-brand-postlaunch-title = 我们已将 { -product-firefox-accounts }更名为 { -product-mozilla-accounts }。您仍将使用原有的用户名和密码，所使用的产品内容也不会有其他变化。
-brand-learn-more = 详细了解
-brand-close-banner =
-    .alt = 关闭提示
-brand-m-logo =
-    .alt = { -brand-mozilla } 的“m”字徽标
-
-
 button-back-aria-label = 返回
 button-back-title = 返回
 
@@ -87,15 +75,6 @@ recovery-key-pdf-download-error = 很抱歉，下载您的账户恢复密钥时�
 
 button-passkey-signin = 使用通行密钥登录
 button-passkey-signin-loading = 正在安全登录…
-
-
-choose-newsletters-prompt-2 = 接收 { -brand-mozilla } 的更多消息：
-choose-newsletters-option-latest-news =
-    .label = 获取最新消息和产品动态
-choose-newsletters-option-test-pilot =
-    .label = 抢先体验新产品
-choose-newsletters-option-reclaim-the-internet =
-    .label = 重领互联网的行动号召
 
 
 dark-mode-toggle-light = 明亮
@@ -292,18 +271,9 @@ remember-password-text = 想起密码了？
 remember-password-signin-link = 登录
 
 
-primary-email-confirmation-link-reused = 主邮箱地址已经确认
-signin-confirmation-link-reused = 登录已确认
-confirmation-link-reused-message = 此确认链接已被使用，并只能使用一次。
-
-
 locale-toggle-select-label = 选择语言
 locale-toggle-browser-default = 浏览器默认值
 error-bad-request = 错误请求
-
-
-password-info-balloon-why-password-info = 需要使用此密码才能访问您存储在我们服务器上的加密数据。
-password-info-balloon-reset-risk-info = 重置后可能会丢失密码、书签等数据。
 
 
 password-strength-long-instruction = 请使用您没有在其它网站使用过的强密码。确保其符合安全要求：

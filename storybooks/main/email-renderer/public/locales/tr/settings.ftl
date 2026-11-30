@@ -10,29 +10,6 @@ resend-link-success-banner-heading = E-postanıza yeni bir bağlantı gönderild
 # $accountsEmail is the Mozilla accounts sender email address (e.g. accounts@firefox.com)
 resend-success-banner-description = Sorunsuz ulaşması için { $accountsEmail } adresini kişi listenize ekleyebilirsiniz.
 
-## Brand Messaging component
-## Used to show in product messaging about upcoming brand changes
-
-# This aria-label applies to the dismiss/close button of the banner
-# This text is for screen-readers
-brand-banner-dismiss-button-2 =
-    .aria-label = Duyuruyu kapat
-# This message is displayed as the title element in the banner, prior to actually launching the new brand
-brand-prelaunch-title = { -product-firefox-accounts }nın adı 1 Kasım’da { -product-mozilla-accounts } olarak değiştirilecek
-# This message is displayed as sub title element in the banner, giving a it more context about the brand changes.
-brand-prelaunch-subtitle = Aynı kullanıcı adı ve parolanızı kullanmaya devam edeceksiniz. Kullandığınız ürünlerde başka hiçbir değişiklik olmayacak.
-# This message is displayed as title element in the banner, after the brand changes take affect letting the user know that
-# no action is required on their part
-brand-postlaunch-title = “{ -product-firefox-accounts }”nın adını “{ -product-mozilla-accounts }” olarak değiştirdik. Aynı kullanıcı adı ve parolanızı kullanmaya devam edebilirsiniz. Kullandığınız ürünlerde herhangi bir değişiklik olmayacak.
-# This is an extra link element, that directs users to a page where they can learn more about the branding changes.
-brand-learn-more = Daha fazla bilgi alın
-# Alt text for close banner image
-brand-close-banner =
-    .alt = Duyuruyu kapat
-# Alt text for 'm' logo in banner header
-brand-m-logo =
-    .alt = { -brand-mozilla } m logosu
-
 ## ButtonBack component
 ## Allows users to click a back arrow to navigate to the previous page
 
@@ -58,22 +35,6 @@ button-passkey-signin = Geçiş anahtarıyla giriş yap
 # device prompt/pop-up with authentication options (or message indicating that
 # no passkeys are available).
 button-passkey-signin-loading = Güvenli giriş yapılıyor…
-
-## ChooseNewsletters component
-## Checklist of newsletters that the user can choose to sign up to
-
-# Prompt above a checklist of newsletters
-choose-newsletters-prompt-2 = { -brand-mozilla } bültenlerine kaydolun:
-# Newsletter checklist item
-choose-newsletters-option-latest-news =
-    .label = En son haberlerden ve ürün güncellemelerinden haberdar olun
-# Newsletter checklist item
-choose-newsletters-option-test-pilot =
-    .label = Yeni ürünleri test etmek için erken erişim
-# Newsletter checklist item. This for a Mozilla Foundation newsletters,
-# "Action alerts" can be interpreted as "Calls to action"
-choose-newsletters-option-reclaim-the-internet =
-    .label = İnternete sahip çıkmak için harekete geçme çağrıları
 
 ## Dark mode toggle
 
@@ -384,20 +345,15 @@ remember-password-passkey-text = Geçiş anahtarınız var mı veya parolanızı
 # link navigates to the sign in page
 remember-password-signin-link = Giriş yap
 
-## LinkUsed component
-
-# The user followed a primary email confirmation link, but that link is has been used and is no longer valid
-primary-email-confirmation-link-reused = Ana e-posta zaten onaylanmış
-# The user followed a sign-in confirmation link, but that link has been used and is no longer valid
-signin-confirmation-link-reused = Giriş zaten onaylanmış
-confirmation-link-reused-message = Bu onay bağlantısı daha önce kullanılmış ve yeniden kullanılamaz.
-
 ## Locale Toggle Component
 
 locale-toggle-select-label = Dil seçin
 locale-toggle-browser-default = Tarayıcı varsayılanı
 # Users will see this heading when the URL or network request is malformed, e.g. a query parameter is required and is invalid
 error-bad-request = Hatalı istek
+# Browser tab title for the page shown when the URL or network request is malformed, e.g. a required query parameter is invalid.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+error-bad-request-page-title = Hatalı istek
 
 ## PairUnsupportedHint - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device when they open the pairing link
@@ -409,12 +365,6 @@ pair-unsupported-hint-step-close-page = Bu sayfayı kapatın
 pair-unsupported-hint-step-app-menu = <b>Uygulama menüsüne</b> dokunun
 # Opens a Mozilla support article about connecting a device without a QR code
 pair-unsupported-hint-learn-more-link = Daha fazla bilgi al
-
-## PasswordInfoBalloon
-## Balloon displayed next to password input field
-
-password-info-balloon-why-password-info = Bizde depolanan şifrelenmiş verilerinize erişmek için bu parolaya ihtiyacınız olacak.
-password-info-balloon-reset-risk-info = Sıfırlama yaparsanız parolalar ve yer imleri gibi verileriniz kaybolabilir.
 
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
@@ -482,6 +432,15 @@ ready-continue = Devam et
 sign-in-complete-header = Giriş onaylandı
 sign-up-complete-header = Hesap onaylandı
 primary-email-verified-header = Ana e-posta onaylandı
+# Browser tab title for the page confirming the user’s sign-in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+sign-in-complete-page-title = Giriş onaylandı
+# Browser tab title for the page confirming the user’s new account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+sign-up-complete-page-title = Hesap onaylandı
+# Browser tab title for the page confirming the user’s primary email address.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+primary-email-verified-page-title = Ana e-posta onaylandı
 
 ## Users see this view when they are generating a new account recovery key
 ## This screen displays the generated key and allows users to download or copy the key
@@ -862,6 +821,8 @@ modal-mfa-protected-confirm-button = Onayla
 modal-mfa-protected-code-expired = Kodun süresi mi doldu?
 # Link to resend a new code to the user's email.
 modal-mfa-protected-resend-code-link = E-posta ile yeni kod gönder.
+# Error shown when the code is correct but the device clock is too far ahead of the server time.
+modal-mfa-protected-clock-skew-error = Cihazınızın saati yanlış. Cihazınızın tarih ve saatini düzeltip yeniden deneyin.
 
 ## Modal Verify Session
 
@@ -882,6 +843,7 @@ nav-security = Güvenlik
 nav-connected-services = Bağlı hizmetler
 nav-data-collection = Veri toplanması ve kullanımı
 nav-paid-subs = Ücretli abonelikler
+nav-email-prefs = E-posta tercihleri
 
 ## Page2faChange
 
@@ -1224,6 +1186,9 @@ security-set-password = Eşitleme yapmak ve belirli hesap güvenlik özellikleri
 security-recent-activity-link = Son hesap etkinliklerini görüntüle
 signout-sync-header = Oturumun süresi doldu
 signout-sync-session-expired = Bir şeyler yanlış gitti. Lütfen tarayıcı menüsünden çıkış yapıp yeniden deneyin.
+# Browser tab title for the page telling the user their session expired and they need to sign out from the browser menu.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signout-sync-page-title = Oturumun süresi doldu
 
 ## SubRow component
 
@@ -1568,6 +1533,9 @@ connect-another-device-not-now-link = Şimdi değil
 connect-another-device-android-complete-setup-message = Kurulumu tamamlamak için Android için { -brand-firefox }’a giriş yapın
 # This is a message for Firefox iOS users, prompting them to complete the process of connecting another device by signing into Firefox for iOS
 connect-another-device-ios-complete-setup-message = Kurulumu tamamlamak için iOS için { -brand-firefox }’a giriş yapın
+# Browser tab title for the page that invites the user to connect another device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+connect-another-device-page-title = Başka bir cihaz bağla
 
 ## Cookies disabled page
 ## Users will see this page if they have local storage or cookies disabled.
@@ -1578,9 +1546,15 @@ cookies-disabled-enable-prompt-2 = { -product-mozilla-account }nıza erişmek i�
 cookies-disabled-button-try-again = Tekrar dene
 # An external link going to: https://support.mozilla.org/kb/cookies-information-websites-store-on-your-computer
 cookies-disabled-learn-more = Daha fazla bilgi al
+# Browser tab title for the page shown when cookies or local storage are disabled in the browser.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+cookies-disabled-page-title = Çerezler ve yerel depolama gereklidir
 
 ## Index / home page
 
+# Browser tab title for the page where the user enters their email to sign in or create an account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+index-page-title = Giriş yapın veya hesap açın
 index-header = E-posta adresinizi yazın
 index-sync-header = { -product-mozilla-account }nıza devam edin
 index-sync-subheader = { -brand-firefox }’u kullandığınız her yerde parolalarınızı, sekmelerinizi ve yer imlerinizi eşitleyin.
@@ -1600,6 +1574,10 @@ index-email-bounced = Onay e-postanız geri döndü. E-posta adresinizi yanlış
 
 ## Page offering to store a passkey so that later Firefox Sync sign-ins skip the password.
 
+# Browser tab title.
+inline-passwordless-sync-setup-page-title = Bir dahaki sefere parolayı atlamak ister misiniz?
+# Success banner after signing in.
+inline-passwordless-sync-setup-success-banner-v2 = Giriş yaptınız ve eşitleme açık
 inline-passwordless-sync-setup-heading = Bir dahaki sefere parolayı atlamak ister misiniz?
 inline-passwordless-sync-setup-description = Daha hızlı giriş yapmak için bu geçiş anahtarını kullanın.
 inline-passwordless-sync-setup-enable-button = Geçiş anahtarını etkinleştir
@@ -1615,6 +1593,27 @@ inline-recovery-key-setup-download-header = Hesabınızın güvenliğini sağlay
 inline-recovery-key-setup-download-subheader = Hemen indirip saklayın
 inline-recovery-key-setup-download-info = Bu anahtarı unutmayacağınız bir yerde saklayın. Daha sonra bu sayfaya geri dönemeyeceksiniz.
 inline-recovery-key-setup-hint-header = Güvenlik önerisi
+# Browser tab title for the page where the user creates an account recovery key.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-key-setup-create-page-title = Hesap kurtarma anahtarı oluştur
+# Browser tab title for the page where the user downloads their account recovery key.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-key-setup-download-page-title = Hesap kurtarma anahtarını indir
+# Browser tab title for the page where the user adds a hint for their account recovery key.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-key-setup-hint-page-title = Kurtarma anahtarı ipucu ekle
+# Browser tab title for the page where the user chooses a recovery method during two-step authentication setup.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-choice-page-title = Kurtarma yöntemi seç
+# Browser tab title for the page where the user saves their backup authentication codes.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-download-codes-page-title = Yedek kodlarınızı kaydedin
+# Browser tab title for the page where the user enters a phone number to use as a recovery phone.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-phone-number-page-title = Kurtarma telefonu ekle
+# Browser tab title for the page where the user enters the code sent to their recovery phone to confirm it.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-phone-code-page-title = Kurtarma telefonunu doğrula
 
 ## InlineTotpSetup page
 ## TOTP (time-based one-time password) is a form of two-factor authentication (2FA).

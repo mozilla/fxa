@@ -67,18 +67,6 @@ resend-link-success-banner-heading = Anfonwyd dolen newydd i'ch e-bost.
 resend-success-banner-description = Ychwanegu { $accountsEmail } i'ch cysylltiadau i sicrhau anfon llwyddiannus.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Caewch y faner
-brand-prelaunch-title = Bydd { -product-firefox-accounts } yn cael ei ailenwi yn { -product-mozilla-accounts } ar Dachwedd 1
-brand-prelaunch-subtitle = Byddwch yn dal i fewngofnodi gyda'r un enw defnyddiwr a chyfrinair, ac nid oes unrhyw newidiadau eraill i'r cynnyrch rydych chi'n eu defnyddio.
-brand-postlaunch-title = Rydym wedi ailenwi { -product-firefox-accounts } i { -product-mozilla-accounts }. Byddwch yn dal i fewngofnodi gyda'r un enw defnyddiwr a chyfrinair, ac nid oes unrhyw newidiadau eraill i'r cynnyrch rydych chi'n eu defnyddio.
-brand-learn-more = Dysgu rhagor
-brand-close-banner =
-    .alt = Caewch y Faner
-brand-m-logo =
-    .alt = Logo m { -brand-mozilla }
-
-
 button-back-aria-label = Nôl
 button-back-title = Nôl
 
@@ -89,15 +77,6 @@ recovery-key-pdf-download-error = Mae'n ddrwg gennym, roedd problem wrth lwytho 
 
 button-passkey-signin = Mewngofnodwch gyda chyfrinallwedd
 button-passkey-signin-loading = Wrthi'n mewngofnodi'n ddiogel…
-
-
-choose-newsletters-prompt-2 = Cael mwy gan { -brand-mozilla }:
-choose-newsletters-option-latest-news =
-    .label = Cael ein newyddion diweddaraf a diweddariadau cynnyrch
-choose-newsletters-option-test-pilot =
-    .label = Mynediad cynnar i brofi cynnyrch newydd
-choose-newsletters-option-reclaim-the-internet =
-    .label = Rhybuddion gweithredu i adennill y rhyngrwyd
 
 
 dark-mode-toggle-light = Golau
@@ -329,11 +308,6 @@ remember-password-passkey-text = Oes gennych chi gyfrinallwedd neu'n cofio'ch cy
 remember-password-signin-link = Mewngofnodi
 
 
-primary-email-confirmation-link-reused = Mae'r prif e-bost wedi ei ddilysu eisoes
-signin-confirmation-link-reused = Mae'r mewngofnod eisoes wedi ei gadarnhau
-confirmation-link-reused-message = Mae'r ddolen cadarnhau honno wedi ei defnyddio eisoes a dim ond unwaith mae modd ie defnyddio.
-
-
 locale-toggle-select-label = Dewiswch iaith
 locale-toggle-browser-default = Rhagosodiad y porwr
 error-bad-request = Cais Gwael
@@ -345,10 +319,6 @@ pair-unsupported-hint-step-close-page = Cau'r dudalen hon
 pair-unsupported-hint-step-app-menu = Tapiwch y <b>dewislen ap</b>
 pair-unsupported-hint-step-sign-in = <b>Mewngofnodwch</b>, yna sganiwch y cod
 pair-unsupported-hint-learn-more-link = Dysgu rhagor
-
-
-password-info-balloon-why-password-info = Mae angen y cyfrinair hwn arnoch i gael mynediad at unrhyw ddata wedi'i amgryptio rydych yn ei storio gyda ni.
-password-info-balloon-reset-risk-info = Mae ailosod yn golygu o bosibl golli data fel cyfrineiriau a nodau tudalen.
 
 
 password-strength-long-instruction = Dewiswch gyfrinair cryf nad ydych wedi'i ddefnyddio ar wefannau eraill. Gwnewch yn siŵr ei fod yn bodloni'r gofynion diogelwch:

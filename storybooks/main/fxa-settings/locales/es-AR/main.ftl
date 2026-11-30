@@ -67,18 +67,6 @@ resend-link-success-banner-heading = Se envió un nuevo enlace a tu correo elect
 resend-success-banner-description = Agregá { $accountsEmail } a tus contactos para asegurar una entrega sin problemas.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Cerrar banner
-brand-prelaunch-title = { -product-firefox-accounts } pasará a llamarse { -product-mozilla-accounts } el 1 de noviembre
-brand-prelaunch-subtitle = Seguirás iniciando sesión con el mismo nombre de usuario y contraseña, y no hay otros cambios en los productos que usás.
-brand-postlaunch-title = Cambiamos el nombre de { -product-firefox-accounts } a { -product-mozilla-accounts }. Seguirás iniciando sesión con el mismo nombre de usuario y contraseña, y no hay otros cambios en los productos que usás.
-brand-learn-more = Conocer más
-brand-close-banner =
-    .alt = Cerrar banner
-brand-m-logo =
-    .alt = Logotipo de { -brand-mozilla } m
-
-
 button-back-aria-label = Atrás
 button-back-title = Atrás
 
@@ -89,15 +77,6 @@ recovery-key-pdf-download-error = Disculpá, hubo un problema al actualizar la c
 
 button-passkey-signin = Iniciar sesión con clave de acceso
 button-passkey-signin-loading = Iniciar sesión de forma segura…
-
-
-choose-newsletters-prompt-2 = Obtené más de { -brand-mozilla }:
-choose-newsletters-option-latest-news =
-    .label = Recibí nuestras últimas noticias y actualizaciones de productos
-choose-newsletters-option-test-pilot =
-    .label = Acceso anticipado para probar nuevos productos
-choose-newsletters-option-reclaim-the-internet =
-    .label = Alertas de acción para recuperar Internet
 
 
 dark-mode-toggle-light = Claro
@@ -317,11 +296,6 @@ remember-password-passkey-text = ¿Tenés una clave de acceso o recordás tu con
 remember-password-signin-link = Iniciar sesión
 
 
-primary-email-confirmation-link-reused = Correo electrónico principal ya fue confirmado
-signin-confirmation-link-reused = Inicio de sesión ya confirmado
-confirmation-link-reused-message = Ese enlace de confirmación ya fue utilizado y se puede usar una sola vez.
-
-
 locale-toggle-select-label = Seleccionar idioma
 locale-toggle-browser-default = Predeterminado del navegador
 error-bad-request = Solicitud errónea
@@ -333,10 +307,6 @@ pair-unsupported-hint-step-close-page = Cerrar esta página
 pair-unsupported-hint-step-app-menu = Tocá el <b>menú de la aplicación</b>
 pair-unsupported-hint-step-sign-in = <b>Iniciá sesión</b> y escaneá el código
 pair-unsupported-hint-learn-more-link = Conocer más
-
-
-password-info-balloon-why-password-info = Necesitás esta contraseña para acceder a cualquier dato cifrado que almacenés con nosotros.
-password-info-balloon-reset-risk-info = Un reinicio significa la posibilidad de perder datos como contraseñas y marcadores.
 
 
 password-strength-long-instruction = Elegí una contraseña segura que no hayás usado en otros sitios. Asegurate de que cumpla con los requisitos de seguridad:
@@ -1594,7 +1564,7 @@ complete-signin-error-page-title = Error de confirmación de inicio de sesión
 complete-signin-validating-page-title = Confirmando inicio de sesión
 
 
-signin-password-page-title = Ingrese su contraseña
+signin-password-page-title = Ingresá tu contraseña
 signin-cached-page-title = Iniciar sesión
 signin-alternative-auth-page-title = Elegir un método de inicio de sesión
 signin-password-needed-header-2 = Ingresá la contraseña <span>para tu { -product-mozilla-account }</span>

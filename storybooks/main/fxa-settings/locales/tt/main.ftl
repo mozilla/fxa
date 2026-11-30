@@ -57,24 +57,8 @@ app-logo-alt-3 =
 resend-success-banner-description = Тартмагызга килеп җитсен өчен, { $accountsEmail } адресын контактларыгызга өстәгез.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Баннерны ябу
-brand-learn-more = Күбрәк белү
-brand-close-banner =
-    .alt = Баннерны ябу
-brand-m-logo =
-    .alt = { -brand-mozilla } m логотибы
-
-
 button-back-aria-label = Кире
 button-back-title = Кире
-
-
-choose-newsletters-prompt-2 = { -brand-mozilla } хәбәрләренә язылыгыз:
-choose-newsletters-option-latest-news =
-    .label = Иң соңгы яңалыкларыбыз һәм продукт яңартуларыбыз турында хәбәрдар булыгыз
-choose-newsletters-option-test-pilot =
-    .label = Яңа продуктларны иртәрәк сынап карау мөмкинлеге
 
 
 dark-mode-toggle-light = Ачык
@@ -188,10 +172,6 @@ link-expired-new-link-button = Яңа сылтама алу
 
 remember-password-text = Серсүзегез исегездәме?
 remember-password-signin-link = Керү
-
-
-primary-email-confirmation-link-reused = Беренчел эл. почта адресы расланды инде
-signin-confirmation-link-reused = Керү расланды инде
 
 
 error-bad-request = Яраксыз сорау

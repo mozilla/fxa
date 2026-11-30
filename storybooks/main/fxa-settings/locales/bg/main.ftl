@@ -14,9 +14,6 @@
 
 
 
-brand-learn-more = Научете повече
-
-
 ready-continue = Продължаване
 
 

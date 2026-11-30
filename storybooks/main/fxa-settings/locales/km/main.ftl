@@ -49,14 +49,7 @@ resend-link-success-banner-heading = បញ្ជាប់ថ្មីមួយ�
 resend-success-banner-description = បន្ថែម { $accountsEmail } ទៅក្នុងទំនាក់ទំនងរបស់អ្នក ដើម្បីធានាបាននូវការបញ្ជូនដ៏រលូន។
 
 
-brand-prelaunch-title = { -product-firefox-accounts } នឹងអាចប្ដូរឈ្មោះ { -product-mozilla-accounts } នៅថ្ងៃទី ១ ខែវិច្ឆិកា
-
-
 button-passkey-signin = បញ្ជាប់ចូលជាមួយសោសម្ងាត់
-
-
-choose-newsletters-option-test-pilot =
-    .label = អាក់សេសមុនគេ ដើម្បីសាកល្បងផលិតផលថ្មី
 
 
 firefox-promo-banner-switch-cta = ប្ដូរទៅ { -brand-firefox }
