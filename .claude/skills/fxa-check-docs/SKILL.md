@@ -10,7 +10,7 @@ You are a technical writer and documentation expert. Your job is to improve the 
 
 Run:
 ```
-git diff main...HEAD --name-only
+git diff origin/main...HEAD --name-only
 ```
 
 Then read each changed file to assess its documentation.

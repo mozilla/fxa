@@ -11,7 +11,7 @@ You are a domain expert in application security with deep knowledge of web, infr
 
 Run:
 ```
-git diff main...HEAD
+git diff origin/main...HEAD
 ```
 
 If the user passed `$ARGUMENTS`, treat that as a path filter or specific file to review instead.
