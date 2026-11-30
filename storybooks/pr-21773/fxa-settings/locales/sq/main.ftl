@@ -48,7 +48,6 @@ app-footer-terms-of-service = Kushte Shërbimi
 
 
 app-default-title-2 = { -product-mozilla-accounts }
-app-page-title-2 = { $title } | { -product-mozilla-accounts }
 
 
 link-sr-new-window = Hapet në dritare të re
@@ -67,18 +66,6 @@ resend-link-success-banner-heading = Te email-i juaj u dërgua një lidhje e re.
 resend-success-banner-description = Shtoni te kontaktet tuaja { $accountsEmail }, që të sigurohet dërgim i rrjedhshëm.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Mbylle banderolën
-brand-prelaunch-title = Më 1 nëntor { -product-firefox-accounts } do të riemërtohen { -product-mozilla-accounts }
-brand-prelaunch-subtitle = Do të bëni hyrjen me të njëjtin emër përdoruesi dhe fjalëkalim dhe s’do të ketë ndryshime të tjera te produktet që përdorni.
-brand-postlaunch-title = I riemërtuam { -product-firefox-accounts } si { -product-mozilla-accounts }. Prapë do të bëni hyrjen me të njëjtin emër përdoruesi dhe fjalëkalim dhe s’ka ndryshime të tjera te produktet që përdorni.
-brand-learn-more = Mësoni më tepër
-brand-close-banner =
-    .alt = Mbylle Banderolën
-brand-m-logo =
-    .alt = Stemë { -brand-mozilla } m
-
-
 button-back-aria-label = Mbrapsht
 button-back-title = Mbrapsht
 
@@ -88,15 +75,6 @@ recovery-key-pdf-download-error = Na ndjeni, pati një problem me shkarkimin e k
 
 button-passkey-signin = Hyni me kyçkalim
 button-passkey-signin-loading = Po hyhet në mënyrë të siguruar…
-
-
-choose-newsletters-prompt-2 = Merrni më tepër nga { -brand-mozilla }:
-choose-newsletters-option-latest-news =
-    .label = Merrni lajmet dhe përditësimet tona më të reja rreth produktesh
-choose-newsletters-option-test-pilot =
-    .label = Mundësi për të testuar që herët produkte të reja
-choose-newsletters-option-reclaim-the-internet =
-    .label = Thirrje për veprim për të rifituar internetin
 
 
 datablock-download =
@@ -286,18 +264,9 @@ remember-password-text = E mbani mend fjalëkalimin tuaj?
 remember-password-signin-link = Hyni
 
 
-primary-email-confirmation-link-reused = Email-i parësor tashmë i verifikuar
-signin-confirmation-link-reused = Hyrje tashmë e ripohuar
-confirmation-link-reused-message = Ajo lidhje ripohimi qe përdorur tashmë dhe mund të përdoret vetëm një herë.
-
-
 locale-toggle-select-label = Përzgjidhni gjuhë
 locale-toggle-browser-default = Parazgjedhje shfletuesi
 error-bad-request = Kërkesë e Gabuar
-
-
-password-info-balloon-why-password-info = Ky fjalëkalim ju duhet për të hyrë në çfarëdo të dhënash të fshehtëzuara që depozitoni me ne.
-password-info-balloon-reset-risk-info = Ricaktimi do të thotë humbje potenciale të dhënash të tilla si fjalëkalime dhe faqerojtës.
 
 
 password-strength-long-instruction = Zgjidhni një fjalëkalim të fuqishëm që s’e keni përdorur në sajte të tjerë. Sigurohuni se plotëson domosdoshmëritë për sigurinë.
@@ -1378,7 +1347,6 @@ signin-unblock-support-link = Pse ndodh kjo?
 signin-unblock-desktop-relay = Pasi të bëni hyrjen në llogari, { -brand-firefox }-i do të provojë t’ju dërgojë një maskë email për ta përdorur.
 
 
-confirm-signup-code-page-title = Jepni kodin e ripohimit
 confirm-signup-code-heading-2 = Jepni kod ripohimi <span>për { -product-mozilla-account } tuajën</span>
 confirm-signup-code-instruction-v2 = Jepni brenda 5 minutash kodin që u dërgua te <email>{ $email }</email>.
 confirm-signup-code-input-label = Jepni kodin 6-shifror

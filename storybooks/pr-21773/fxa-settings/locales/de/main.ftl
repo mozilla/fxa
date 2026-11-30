@@ -48,7 +48,7 @@ app-footer-terms-of-service = Nutzungsbedingungen
 
 
 app-default-title-2 = { -product-mozilla-accounts }
-app-page-title-2 = { $title } | { -product-mozilla-accounts }
+app-page-title-3 = { $title } – { -product-mozilla-accounts }
 
 
 link-sr-new-window = Öffnet in neuem Fenster
@@ -67,18 +67,6 @@ resend-link-success-banner-heading = Ein neuer Link wurde an Ihre E-Mail-Adresse
 resend-success-banner-description = Fügen Sie { $accountsEmail } zu Ihren Kontakten hinzu, damit die E-Mail problemlos zugestellt wird.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Banner schließen
-brand-prelaunch-title = { -product-firefox-accounts } wird am 1. November in { -product-mozilla-accounts } umbenannt
-brand-prelaunch-subtitle = Sie melden sich weiterhin mit dem gleichen Benutzernamen und Passwort an und es gibt keine weiteren Änderungen zu den von Ihnen verwendeten Produkten.
-brand-postlaunch-title = Wir haben { -product-firefox-accounts } in { -product-mozilla-accounts } umbenannt. Sie melden sich weiterhin mit dem gleichen Benutzernamen und Passwort an und es gibt keine weiteren Änderungen zu den von Ihnen verwendeten Produkten.
-brand-learn-more = Weitere Informationen
-brand-close-banner =
-    .alt = Banner schließen
-brand-m-logo =
-    .alt = { -brand-mozilla }-m-Logo
-
-
 button-back-aria-label = Zurück
 button-back-title = Zurück
 
@@ -89,15 +77,6 @@ recovery-key-pdf-download-error = Beim Herunterladen Ihres Kontowiederherstellun
 
 button-passkey-signin = Mit Zugangsschlüssel anmelden
 button-passkey-signin-loading = Sichere Anmeldung…
-
-
-choose-newsletters-prompt-2 = Machen Sie noch mehr aus { -brand-mozilla }:
-choose-newsletters-option-latest-news =
-    .label = Erhalten Sie unsere neuesten Nachrichten und Produktupdates
-choose-newsletters-option-test-pilot =
-    .label = Vorzeitiger Zugriff, um neue Produkte zu testen
-choose-newsletters-option-reclaim-the-internet =
-    .label = Möglichkeiten zum Engagement zur Wiederherstellung des Internets
 
 
 dark-mode-toggle-light = Hell
@@ -305,6 +284,7 @@ input-phone-number-country-canada = Kanada
 reset-pwd-link-damaged-header = Link zum Zurücksetzen des Passworts beschädigt
 signin-link-damaged-header = Bestätigungslink beschädigt
 report-signin-link-damaged-header = Link beschädigt
+report-signin-link-damaged-page-title = Link als beschädigt melden
 reset-pwd-link-damaged-message = Der Link, den Sie angeklickt haben, war unvollständig und könnte durch Ihr E-Mail-Programm beschädigt worden sein. Achten Sie darauf, dass die Adresse korrekt kopiert wird und versuchen Sie es erneut.
 
 
@@ -316,14 +296,10 @@ remember-password-passkey-text = Haben Sie einen Zugangsschlüssel oder kennen S
 remember-password-signin-link = Anmelden
 
 
-primary-email-confirmation-link-reused = Primär-E-Mail-Adresse bereits bestätigt
-signin-confirmation-link-reused = Anmeldung bereits bestätigt
-confirmation-link-reused-message = Der Bestätigungslink wurde bereits verwendet. Er kann nur einmal verwendet werden.
-
-
 locale-toggle-select-label = Sprachen auswählen
 locale-toggle-browser-default = Browser-Standard
 error-bad-request = Fehlerhafte Anfrage
+error-bad-request-page-title = Ungültige Anfrage
 
 
 pair-unsupported-hint-heading = Kopplung in der App abschließen
@@ -331,10 +307,6 @@ pair-unsupported-hint-step-close-page = Diese Seite schließen
 pair-unsupported-hint-step-app-menu = Tippen Sie auf das <b>App-Menü</b>
 pair-unsupported-hint-step-sign-in = <b>Melden Sie sich an</b> und scannen Sie anschließend den Code
 pair-unsupported-hint-learn-more-link = Weitere Informationen
-
-
-password-info-balloon-why-password-info = Sie benötigen dieses Passwort, um auf alle verschlüsselten Daten zuzugreifen, die Sie bei uns speichern.
-password-info-balloon-reset-risk-info = Ein Zurücksetzen bedeutet, dass möglicherweise Daten wie Passwörter und Lesezeichen verloren gehen.
 
 
 password-strength-long-instruction = Wählen Sie ein starkes Passwort, das Sie auf anderen Websites nicht verwendet haben. Stellen Sie sicher, dass es die Sicherheitsanforderungen erfüllt:
@@ -380,6 +352,9 @@ ready-continue = Weiter
 sign-in-complete-header = Anmeldung bestätigt
 sign-up-complete-header = Konto bestätigt
 primary-email-verified-header = Primär-E-Mail-Adresse bestätigt
+sign-in-complete-page-title = Anmeldung bestätigt
+sign-up-complete-page-title = Konto bestätigt
+primary-email-verified-page-title = Primär-E-Mail-Adresse bestätigt
 
 
 flow-recovery-key-download-storage-ideas-heading-v2 = Orte zum Speichern Ihres Schlüssels:
@@ -627,6 +602,7 @@ modal-mfa-protected-cancel-button = Abbrechen
 modal-mfa-protected-confirm-button = Bestätigen
 modal-mfa-protected-code-expired = Code abgelaufen?
 modal-mfa-protected-resend-code-link = Neuen Code per E-Mail senden.
+modal-mfa-protected-clock-skew-error = Die Uhrzeit Ihres Geräts stimmt nicht. Korrigieren Sie Datum und Uhrzeit auf Ihrem Gerät und versuchen Sie es erneut.
 
 
 mvs-verify-your-email-2 = Ihre E-Mail-Adresse bestätigen
@@ -915,6 +891,7 @@ security-set-password = Legen Sie ein Passwort fest, um bestimmte Kontosicherhei
 security-recent-activity-link = Letzte Kontoaktivität ansehen
 signout-sync-header = Sitzung abgelaufen
 signout-sync-session-expired = Entschuldigung, etwas ist schiefgegangen. Bitte melden Sie sich über das Browser-Menü ab und versuchen Sie es erneut.
+signout-sync-page-title = Sitzung abgelaufen
 
 
 tfa-row-backup-codes-title = Sicherungs-Authentifizierungscodes
@@ -1161,14 +1138,17 @@ connect-another-device-cad-link = Weiteres Gerät verbinden
 connect-another-device-not-now-link = Nicht jetzt
 connect-another-device-android-complete-setup-message = Melden Sie sich mit { -brand-firefox } für Android an, um die Einrichtung abzuschließen
 connect-another-device-ios-complete-setup-message = Melden Sie sich mit { -brand-firefox } für iOS an, um die Einrichtung abzuschließen
+connect-another-device-page-title = Weiteres Gerät verbinden
 
 
 cookies-disabled-header = Local Storage und Cookies sind erforderlich
 cookies-disabled-enable-prompt-2 = Bitte aktivieren Sie Cookies und Local Storage in Ihrem Browser, um auf Ihr { -product-mozilla-account } zuzugreifen. Dies aktiviert Funktionen wie die Wiedererkennung über Sitzungen hinweg.
 cookies-disabled-button-try-again = Erneut versuchen
 cookies-disabled-learn-more = Weitere Informationen
+cookies-disabled-page-title = Cookies und Local Storage erforderlich
 
 
+index-page-title = Anmelden oder Konto erstellen
 index-header = E-Mail-Adresse eingeben
 index-sync-header = Weiter zu Ihrem { -product-mozilla-account }
 index-sync-subheader = Synchronisieren Sie Ihre Passwörter, Tabs und Lesezeichen überall dort, wo Sie { -brand-firefox } verwenden.
@@ -1203,6 +1183,15 @@ inline-recovery-key-setup-download-header = Sichern Sie Ihr Konto
 inline-recovery-key-setup-download-subheader = Jetzt herunterladen und speichern
 inline-recovery-key-setup-download-info = Speichern Sie diesen Schlüssel an einem Ort, an den Sie sich erinnern können – Sie können diese Seite später nicht wieder aufrufen.
 inline-recovery-key-setup-hint-header = Sicherheitsempfehlung
+inline-recovery-key-setup-create-page-title = Kontowiederherstellungsschlüssel erstellen
+inline-recovery-key-setup-download-page-title = Ihren Kontowiederherstellungsschlüssel herunterladen
+inline-recovery-key-setup-hint-page-title = Hinweis zum Wiederherstellungsschlüssel hinzufügen
+inline-recovery-setup-choice-page-title = Eine Kontowiederherstellungsmethode wählen
+inline-recovery-setup-download-codes-page-title = Wiederherstellungscodes speichern
+inline-recovery-setup-confirm-code-page-title = Einen Wiederherstellungscode bestätigen
+inline-recovery-setup-phone-number-page-title = Telefonnummer zur Kontowiederherstellung hinzufügen
+inline-recovery-setup-phone-code-page-title = Telefonnummer bestätigen
+inline-recovery-setup-complete-page-title = Zwei-Schritt-Authentifizierung aktiviert
 
 
 inline-totp-setup-cancel-setup-button = Einrichtung abbrechen
@@ -1222,16 +1211,20 @@ inline-totp-setup-security-code-placeholder = Authentifizierungscode
 inline-totp-setup-code-required-error = Authentifizierungscode erforderlich
 tfa-qr-code-alt = Verwenden Sie den Code { $code } zum Einrichten der Zwei-Schritt-Authentifizierung in unterstützten Anwendungen.
 inline-totp-setup-page-title = Zwei-Schritt-Authentifizierung
+inline-totp-setup-intro-page-title = Zwei-Schritt-Authentifizierung einrichten
+inline-totp-setup-enrol-page-title = Authentifizierungs-App verbinden
 
 
 page-not-found-heading = Seite nicht gefunden
 page-not-found-description = Die angeforderte Seite wurde nicht gefunden. Wir wurden informiert und werden alle möglicherweise defekten Links reparieren.
 page-not-found-home-button = Startseite
+page-not-found-page-title = Seite nicht gefunden
 
 
 pair-auth-allow-heading-text = Haben Sie sich gerade bei { -brand-firefox } angemeldet?
 pair-auth-allow-confirm-button = Ja, Gerät freischalten
 pair-auth-allow-refuse-device-link = Wenn Sie das nicht waren, <a>ändern Sie Ihr Passwort</a>
+pair-auth-allow-page-title = { -brand-firefox }-Anmeldung bestätigen
 
 
 pair-auth-complete-heading = Gerät verbunden
@@ -1244,6 +1237,8 @@ pair-auth-complete-manage-devices-link = Geräte verwalten
 pair-auth-complete-send-tab-heading = Sie sind bereit, einige Tabs zu senden
 pair-auth-complete-send-tab-device-connected = { $deviceFamily } für { $deviceOS } ist verbunden.
 pair-auth-complete-send-tab-benefits = Sie können sofort offene Tabs, Passwörter und Lesezeichen zwischen Geräten senden.
+pair-auth-complete-page-title = Gerät verbunden
+pair-auth-complete-send-tab-page-title = Tabs können gesendet werden
 
 
 auth-totp-heading-w-default-service = Geben Sie den Authentifizierungscode ein, <span>um mit den Kontoeinstellungen fortzufahren</span>
@@ -1252,14 +1247,17 @@ auth-totp-instruction = Öffnen Sie Ihre Authentifizierungs-App und geben Sie de
 auth-totp-input-label = 6-stelligen Code eingeben
 auth-totp-confirm-button = Bestätigen
 auth-totp-code-required-error = Authentifizierungscode erforderlich
+auth-totp-page-title = Mit Zwei-Schritt-Authentifizierung koppeln
 
 
 pair-wait-for-supp-heading-text = Freischaltung ist jetzt erforderlich <span>von Ihrem anderen Gerät</span>
+pair-wait-for-supp-page-title = Auf anderem Gerät bestätigen
 
 
 pair-failure-header-v2 = Kopplung des Geräts fehlgeschlagen
 pair-failure-message-v2 = Die Einrichtung konnte nicht abgeschlossen werden. Bitte melden Sie sich mit Ihrer E-Mail-Adresse an.
 pair-failure-try-again-link = Erneut versuchen
+pair-failure-page-title = Kopplung des Geräts fehlgeschlagen
 
 
 pair-sync-header = Synchronisieren Sie { -brand-firefox } auf Ihrem Handy oder Tablet
@@ -1293,19 +1291,25 @@ pair-download-description = Um { -brand-firefox } auf Ihrem Mobiltelefon oder Ta
 pair-download-step-scan-qr = <b>Schritt { $stepNumber }</b>: Laden Sie { -brand-firefox } herunter, indem Sie diesen QR-Code mit der Kamera Ihres Mobilgeräts scannen:
 pair-download-step-continue-sync = <b>Schritt { $stepNumber }</b>: Wählen Sie „Weiter zur Synchronisierung“, um Ihr { -brand-firefox }-Erlebnis auf Ihrem Mobilgerät zu synchronisieren.
 pair-continue-to-sync-button = Weiter zur Synchronisierung
+pair-choice-page-title = Weiteres Gerät verbinden
+pair-choice-send-tab-page-title = Tabs an anderes Gerät senden
+pair-download-page-title = { -brand-firefox } für Mobilgeräte herunterladen
 
 
 pair-success-header-2 = Gerät verbunden
 pair-success-message-2 = Kopplung erfolgreich.
 pair-success-tab-close-message = Dieser Tab wird von { -brand-firefox } automatisch geschlossen.
+pair-success-page-title = Gerät verbunden
 
 
 pair-supp-allow-heading-text = Bestätigen Sie die Kopplung <span>für { $email }</span>
 pair-supp-allow-confirm-button = Kopplung bestätigen
 pair-supp-allow-cancel-link = Abbrechen
+pair-supp-allow-page-title = Kopplung bestätigen
 
 
 pair-wait-for-auth-heading-text = Freischaltung ist jetzt erforderlich <span>von Ihrem anderen Gerät</span>
+pair-wait-for-auth-page-title = Auf anderem Gerät bestätigen
 
 
 pair-unsupported-header = Über eine App koppeln
@@ -1318,21 +1322,28 @@ pair-unsupported-connecting-mobile-instructions-v2 = Öffnen Sie { -brand-firefo
 pair-unsupported-learn-more-link-v2 = Weitere Informationen
 pair-unsupported-desktop-firefox-fallback-header-v2 = Hoppla, etwas ist schiefgegangen!
 pair-unsupported-desktop-firefox-fallback-message-v2 = Bitte schließen Sie diesen Tab und versuchen Sie es erneut.
+pair-unsupported-desktop-non-firefox-page-title = { -brand-firefox } benötigt
+pair-unsupported-system-camera-page-title = Über eine App koppeln
+pair-unsupported-mobile-page-title = Verbinden Sie Ihr mobiles Gerät
+pair-unsupported-desktop-firefox-fallback-page-title = Etwas ist schiefgegangen
 
 
 pair2-authority-approve-sign-in-heading = Anmeldung annehmen?
 pair2-authority-approve-sign-in-confirm-button = Ja, Anmeldung annehmen
 pair2-authority-approve-sign-in-change-password = Sind Sie das nicht? <changePassword>Ändern Sie Ihr Passwort</changePassword>
+pair2-authority-approve-sign-in-page-title = Anmeldung bestätigen
 
 
 pair2-authority-continue-on-mobile-heading = Auf Ihrem Mobilgerät weitermachen
 pair2-authority-continue-on-mobile-description = Befolgen Sie die Schritte auf Ihrem Handy oder Tablet.
 pair2-authority-continue-on-mobile-cancel-button = Abbrechen
+pair2-authority-continue-on-mobile-page-title = Auf Ihrem Mobilgerät weitermachen
 
 
 pair2-authority-download-firefox-heading = { -brand-firefox } zum Synchronisieren öffnen
 pair2-authority-download-firefox-instruction-v2 = Öffnen Sie { -brand-firefox } auf diesem Gerät und rufen Sie <b>firefox.com/pair</b> auf, um die geräteübergreifende Synchronisierung einzurichten.
 pair2-authority-download-firefox-cta = { -brand-firefox } herunterladen
+pair2-authority-download-firefox-page-title = { -brand-firefox } zum Synchronisieren öffnen
 
 
 pair2-authority-scan-qr-heading = Zum Verbinden mit Ihrem Mobilgerät scannen
@@ -1340,11 +1351,13 @@ pair2-authority-scan-qr-instruction = Scannen Sie den QR-Code mit Ihrem Handy od
 pair2-authority-scan-qr-code-aria-label = QR-Code zum Verbinden Ihres Mobilgeräts
 pair2-authority-scan-qr-other-ways-link = Andere Anmeldemöglichkeiten
 pair2-authority-scan-qr-skip-button = Vorerst überspringen
+pair2-authority-scan-qr-page-title = Zum Verbinden mit Ihrem Mobilgerät scannen
 
 
 pair2-authority-sync-success-heading-v2 = Ihr Gerät ist verbunden
 pair2-authority-sync-success-description-v2 = Die Synchronisierung wird durchgeführt. Es kann eine Weile dauern, bis Ihre synchronisierten Daten angezeigt werden. Surfen Sie weiter.
 pair2-authority-sync-success-sync-settings-button-v2 = Synchronisations-Einstellungen verwalten
+pair2-authority-sync-success-page-title = Gerät verbunden
 
 
 pair2-authority-timeout-and-cancel-timeout-heading = Möchten Sie trotzdem ein Gerät verbinden?
@@ -1353,16 +1366,20 @@ pair2-authority-timeout-and-cancel-cancelled-heading = Abgebrochen
 pair2-authority-timeout-and-cancel-canceled-description = Wenn Sie Ihre Meinung ändern oder ein anderes Gerät verbinden möchten, versuchen Sie es erneut.
 pair2-authority-timeout-and-cancel-try-again-button = Erneut versuchen
 pair2-authority-timeout-and-cancel-sync-settings-button = Synchronisationseinstellungen
+pair2-authority-timeout-and-cancel-timeout-page-title = Verbindung unterbrochen, keine Antwort
+pair2-authority-timeout-and-cancel-cancelled-page-title = Kopplung abgebrochen
 
 
 pair2-supplicant-approve-sign-in-heading = Ein letzter Schritt zur Synchronisation
 pair2-supplicant-approve-sign-in-instruction = Gestatten Sie die Anmeldung auf Ihrem Computer.
 pair2-supplicant-approve-sign-in-cancel-button = Abbrechen
+pair2-supplicant-approve-sign-in-page-title = Ein letzter Schritt zur Synchronisation
 
 
 pair2-supplicant-connect-this-device-heading = Dieses Gerät mit Ihrem Konto verbinden?
 pair2-supplicant-connect-this-device-connect-button = Verbinden
 pair2-supplicant-connect-this-device-cancel-button = Abbrechen
+pair2-supplicant-connect-this-device-page-title = Dieses Gerät verbinden
 
 
 pair2-supplicant-download-firefox-heading-v2 = { -brand-firefox } auf diesem Gerät öffnen
@@ -1372,15 +1389,21 @@ pair2-supplicant-download-firefox-opening-button = { -brand-firefox } wird geöf
 pair2-supplicant-download-firefox-download-button = { -brand-firefox } herunterladen
 pair2-supplicant-download-firefox-have-firefox-button = { -brand-firefox } ist bereits installiert
 pair2-supplicant-download-firefox-learn-more-link = Weitere Informationen
+pair2-supplicant-download-firefox-page-title = { -brand-firefox } auf diesem Gerät öffnen
+
+
+pair2-supplicant-connect-hint-page-title = Kopplung in der App abschließen
 
 
 pair2-supplicant-ready-to-scan-heading = Um ein Gerät zu verbinden
 pair2-supplicant-ready-to-scan-instruction = Öffnen Sie auf Ihrem Computer { -brand-firefox } und besuchen Sie <b>firefox.com/pair</b> und befolgen Sie die Anweisungen auf dem Bildschirm, um das Mobilgerät zu verbinden.
 pair2-supplicant-ready-to-scan-learn-more-link = Weitere Informationen
+pair2-supplicant-ready-to-scan-page-title = Bereit zum Scannen
 
 
 pair2-supplicant-sync-success-heading = Ihr Gerät ist verbunden
 pair2-supplicant-sync-success-description-v2 = Die Synchronisierung wird durchgeführt. Es kann eine Weile dauern, bis Ihre synchronisierten Daten angezeigt werden. Surfen Sie weiter.
+pair2-supplicant-sync-success-page-title = Gerät verbunden
 
 
 pair2-supplicant-timeout-and-cancel-timeout-heading = Zeitüberschreitung
@@ -1389,6 +1412,9 @@ pair2-supplicant-timeout-and-cancel-cancelled-heading = Abgebrochen
 pair2-supplicant-timeout-and-cancel-canceled-description = Um jederzeit ein Gerät zu verbinden, besuchen Sie <b>firefox.com/pair</b> auf Ihrem Computer.
 pair2-supplicant-timeout-and-cancel-signed-in-heading = Dieses Gerät ist bereits angemeldet
 pair2-supplicant-timeout-and-cancel-signed-in-description = Um eine Verbindung mit Ihrem Desktop-Konto herzustellen, melden Sie sich auf diesem Gerät bei { -brand-firefox } ab und besuchen Sie dann <b>firefox.com/pair</b> auf Ihrem Computer, um die Anmeldung abzuschließen.
+pair2-supplicant-timeout-and-cancel-timeout-page-title = Verbindung unterbrochen, keine Antwort
+pair2-supplicant-timeout-and-cancel-cancelled-page-title = Kopplung abgebrochen
+pair2-supplicant-timeout-and-cancel-signed-in-page-title = Gerät bereits angemeldet
 
 
 permissions-heading = { $serviceName } möchte Zugriff auf:
@@ -1397,17 +1423,20 @@ permissions-label-display-name = Anzeigename
 permissions-label-avatar = Kontobild
 permissions-continue-button = Weiter
 permissions-cancel-button = Abbrechen
+permissions-page-title = Zugriffsrechte prüfen
 
 
 force-password-change-heading = Bitte ändern Sie Ihr Passwort
 force-password-change-info = Wir haben verdächtige Aktivitäten in Ihrem { -product-mozilla-account } festgestellt. Erstellen Sie zum Schutz Ihres Kontos bitte ein neues Passwort. Mit diesem Passwort können Sie sich wieder bei allen Diensten Ihres { -product-mozilla-account } anmelden.
 force-password-change-data-info = Synchronisierter Chronik, Lesezeichen, Zugangsdaten und andere persönliche Daten gehen nicht verloren.
+force-password-change-page-title = Ändern Sie Ihr Passwort
 
 
 service-welcome-signup-success-banner = { -product-mozilla-account } bestätigt
 service-welcome-signin-success-banner = Erfolgreich angemeldet!
 service-welcome-vpn-heading = Nächster Schritt: VPN aktivieren
 service-welcome-vpn-description = Noch ein Schritt, um die Privatsphäre Ihres Browsers zu schützen. Verwenden Sie das offene Panel und schalten Sie das VPN ein.
+service-welcome-vpn-page-title = VPN aktivieren
 
 
 set-password-heading-v2 = Passwort zum Synchronisieren erstellen
@@ -1415,6 +1444,7 @@ set-password-info-v2 = Dadurch werden Ihre Daten verschlüsselt. Es muss sich vo
 
 
 set-password-passwordless-info = Dieses Passwort verschlüsselt Ihre synchronisierten Daten und speichert sie sicher.
+set-password-page-title = Passwort für die Synchronisierung erstellen
 
 
 third-party-auth-callback-message = Bitte warten Sie, Sie werden zur autorisierten Anwendung weitergeleitet.
@@ -1427,6 +1457,7 @@ account-recovery-confirm-key-input-label =
 account-recovery-confirm-key-hint = Ihr Speicherhinweis ist:
 account-recovery-confirm-key-button-2 = Weiter
 account-recovery-lost-recovery-key-link-2 = Können Sie Ihren Kontowiederherstellungsschlüssel nicht finden?
+account-recovery-confirm-key-page-title = Passwort mit Wiederherstellungsschlüssel zurücksetzen
 
 
 complete-reset-pw-header-v2 = Neues Passwort erstellen
@@ -1436,11 +1467,13 @@ complete-reset-pw-recovery-key-link = Kontowiederherstellungsschlüssel verwende
 reset-password-complete-banner-heading = Ihr Passwort wurde zurückgesetzt.
 reset-password-complete-banner-message = Vergessen Sie nicht, einen neuen Kontowiederherstellungsschlüssel aus Ihren { -product-mozilla-account }-Einstellungen zu erzeugen, um zukünftige Anmeldeprobleme zu vermeiden.
 complete-reset-password-desktop-relay = { -brand-firefox } wird versuchen, Ihnen nach der Anmeldung erneut eine Gelegenheit zu geben, eine E-Mail-Maske zu verwenden.
+complete-reset-password-page-title = Neues Passwort erstellen
 confirm-backup-code-reset-password-input-label = 10-stelligen Code eingeben
 confirm-backup-code-reset-password-confirm-button = Bestätigen
 confirm-backup-code-reset-password-subheader = Sicherungs-Authentifizierungscode eingeben
 confirm-backup-code-reset-password-instruction = Geben Sie einen der Einmalcodes ein, die Sie beim Einrichten der Zwei-Schritt-Authentifizierung gespeichert haben.
 confirm-backup-code-reset-password-locked-out-link = Haben Sie sich ausgesperrt?
+confirm-backup-code-reset-password-page-title = Passwort per Wiederherstellungscode zurücksetzen
 
 
 confirm-reset-password-with-code-heading = Rufen Sie jetzt Ihre E-Mails ab.
@@ -1449,6 +1482,7 @@ confirm-reset-password-code-input-group-label = Geben Sie innerhalb von 10 Minut
 confirm-reset-password-otp-submit-button = Weiter
 confirm-reset-password-otp-resend-code-button = Code erneut senden
 confirm-reset-password-otp-different-account-link = Ein anderes Konto verwenden
+confirm-reset-password-with-code-page-title = Sehen Sie in Ihren E-Mails nach, um Ihr Passwort zurückzusetzen
 
 
 confirm-totp-reset-password-header = Setzen Sie Ihr Passwort zurück
@@ -1458,6 +1492,7 @@ confirm-totp-reset-password-trouble-code = Probleme bei der Codeeingabe?
 confirm-totp-reset-password-confirm-button = Bestätigen
 confirm-totp-reset-password-input-label-v2 = 6-stelligen Code eingeben
 confirm-totp-reset-password-use-different-account = Ein anderes Konto verwenden
+confirm-totp-reset-password-page-title = Passwort per Zwei-Schritt-Authentifizierung zurücksetzen
 
 
 password-reset-flow-heading = Setzen Sie Ihr Passwort zurück
@@ -1467,10 +1502,12 @@ password-reset-email-input =
     .label = E-Mail-Adresse eingeben
 password-reset-submit-button-2 = Weiter
 password-reset-data-recovery-warning = Das Zurücksetzen Ihres Passworts kann sich darauf auswirken, ob Sie synchronisierte Browser-Daten wiederherstellen können. <learnMoreLink>Weitere Informationen</learnMoreLink>
+password-reset-flow-page-title = Passwort zurücksetzen
 
 
 reset-password-complete-header = Ihr Passwort wurde zurückgesetzt.
 reset-password-confirmed-cta = Weiter zu { $serviceName }
+reset-password-confirmed-page-title = Passwort erfolgreich zurückgesetzt
 
 
 password-reset-recovery-method-header = Setzen Sie Ihr Passwort zurück
@@ -1485,6 +1522,7 @@ password-reset-recovery-method-code-info =
     }
 password-reset-recovery-method-send-code-error-heading = Beim Senden eines Codes an Ihre Telefonnummer zur Wiederherstellung ist ein Fehler aufgetreten
 password-reset-recovery-method-send-code-error-description = Bitte versuchen Sie es später erneut oder verwenden Sie Ihre Sicherungs-Authentifizierungscodes.
+password-reset-recovery-method-page-title = Passwort per Wiederherstellungsmethode zurücksetzen
 
 
 reset-password-recovery-phone-flow-heading = Setzen Sie Ihr Passwort zurück
@@ -1500,15 +1538,18 @@ reset-password-recovery-phone-code-verification-error-heading = Beim Bestätigen
 reset-password-recovery-phone-general-error-description = Bitte versuchen Sie es später erneut.
 reset-password-recovery-phone-invalid-code-error-description = Der Code ist ungültig oder abgelaufen.
 reset-password-recovery-phone-invalid-code-error-link = Stattdessen Sicherungs-Authentifizierungscodes verwenden?
+reset-password-recovery-phone-page-title = Passwort per Telefonnummer zurücksetzen
 reset-password-with-recovery-key-verified-page-title = Passwort erfolgreich zurückgesetzt
 reset-password-complete-new-password-saved = Neues Passwort gespeichert!
 reset-password-complete-recovery-key-created = Neuer Kontowiederherstellungsschlüssel erstellt. Jetzt herunterladen und speichern.
 reset-password-complete-recovery-key-download-info = Dieser Schlüssel wird für die Datenwiederherstellung benötigt, wenn Sie Ihr Passwort vergessen haben. <b>Laden Sie ihn jetzt herunter und speichern Sie ihn sicher, da Sie später nicht mehr auf diese Seite zugreifen können.</b>
+reset-password-with-recovery-key-verified-hint-page-title = Hinweis zum Wiederherstellungsschlüssel hinzufügen
 
 
 server-error-heading = Fehler 500
 server-error-description = Oje, etwas ist schiefgegangen. Wir wurden darüber informiert und arbeiten an einer Lösung.
 server-error-home-button = Startseite
+server-error-page-title = Server-Fehler
 
 
 error-label = Fehler:
@@ -1516,8 +1557,13 @@ validating-signin = Anmeldung wird bestätigt…
 complete-signin-error-header = Fehler bei der Bestätigung
 signin-link-expired-header = Bestätigungslink abgelaufen
 signin-link-expired-message-2 = Der Link, den Sie angeklickt haben, ist abgelaufen oder wurde bereits verwendet.
+complete-signin-error-page-title = Anmeldung konnte nicht bestätigt werden
+complete-signin-validating-page-title = Anmeldung wird bestätigt
 
 
+signin-password-page-title = Geben Sie Ihr Passwort ein
+signin-cached-page-title = Anmelden
+signin-alternative-auth-page-title = Anmeldemethode auswählen
 signin-password-needed-header-2 = Geben Sie Ihr Passwort <span>für Ihr { -product-mozilla-account } ein</span>
 signin-button-start-syncing = Mit Synchronisierung beginnen
 signin-subheader-without-logo-with-servicename = Weiter zu { $serviceName }
@@ -1541,11 +1587,13 @@ report-signin-body = Sie haben eine E-Mail über einen Zugriffsversuch auf Ihr K
 report-signin-submit-button = Aktivität melden
 report-signin-support-link = Warum geschieht dies?
 report-signin-error = Beim Senden der Meldung ist ein Problem aufgetreten.
+report-signin-page-title = Unbefugte Anmeldung melden
 signin-bounced-header = Leider ist Ihr Konto gesperrt.
 signin-bounced-message = Die an { $email } geschickte Bestätigungs-E-Mail wurde zurückgeschickt und wir haben Ihr Konto zum Schutz Ihrer { -brand-firefox }-Daten gesperrt.
 signin-bounced-help = Wenn dies eine gültige E-Mail-Adresse ist, <linkExternal>sagen Sie uns Bescheid</linkExternal>, damit wir beim Entsperren Ihres Kontos helfen können.
 signin-bounced-create-new-account = Ist das nicht mehr Ihre E-Mail-Adresse? Erstellen Sie ein neues Konto
 back = Zurück
+signin-bounced-page-title = Konto gesperrt
 
 
 signin-passkey-fallback-header = Anmeldung abschließen
@@ -1559,6 +1607,7 @@ signin-passkey-fallback-no-prf-description = Dieser Browser oder dieses Gerät k
 signin-passkey-fallback-unwrap-failed-heading = Der Zugangsschlüssel konnte die Synchronisierung nicht entsperren
 signin-passkey-fallback-unwrap-failed-description = Da etwas schiefgegangen ist, müssen Sie dieses Mal Ihr Passwort eingeben.
 signin-passkey-fallback-wrap-unusable-link = Weitere Informationen
+signin-passkey-fallback-page-title = Geben Sie zum Synchronisieren Ihr Passwort ein
 
 
 signin-passwordless-code-heading = Bestätigungscode eingeben
@@ -1586,6 +1635,8 @@ signup-passwordless-code-subheading = Die Registrierung dauert nur einen Schritt
 
 
 signin-passwordless-totp-required = Die Zwei-Schritt-Authentifizierung ist für Ihr Konto aktiviert. Bitte melden Sie sich mit Ihrem Passwort an.
+signin-passwordless-code-page-title = Mit E-Mail-Code anmelden
+signup-passwordless-code-page-title = Mit E-Mail-Code registrieren
 
 
 signin-recovery-method-header = Anmelden
@@ -1600,6 +1651,7 @@ signin-recovery-method-code-info-v2 =
     }
 signin-recovery-method-send-code-error-heading = Beim Senden eines Codes an Ihre Telefonnummer zur Wiederherstellung ist ein Fehler aufgetreten
 signin-recovery-method-send-code-error-description = Bitte versuchen Sie es später erneut oder verwenden Sie Ihre Sicherungs-Authentifizierungscodes.
+signin-recovery-method-page-title = Mit Wiederherstellungsmethode anmelden
 
 
 signin-recovery-code-heading = Anmelden
@@ -1612,6 +1664,7 @@ signin-recovery-code-support-link = Haben Sie sich ausgesperrt?
 signin-recovery-code-required-error = Sicherungs-Authentifizierungscode erforderlich
 signin-recovery-code-use-phone-failure = Beim Senden eines Codes an Ihre Telefonnummer zur Wiederherstellung ist ein Fehler aufgetreten
 signin-recovery-code-use-phone-failure-description = Bitte versuchen Sie es später erneut.
+signin-recovery-code-page-title = Mit Wiederherstellungscode anmelden
 
 
 signin-recovery-phone-flow-heading = Anmelden
@@ -1628,10 +1681,12 @@ signin-recovery-phone-general-error-description = Bitte versuchen Sie es später
 signin-recovery-phone-invalid-code-error-description = Der Code ist ungültig oder abgelaufen.
 signin-recovery-phone-invalid-code-error-link = Stattdessen Sicherungs-Authentifizierungscodes verwenden?
 signin-recovery-phone-success-message = Erfolgreich angemeldet. Es gelten möglicherweise Beschränkungen, wenn Sie Ihre Telefonnummer erneut verwenden.
+signin-recovery-phone-page-title = Mit Wiederherstellungsnummer anmelden
 
 
 signin-reported-header = Vielen Dank für Ihre Wachsamkeit
 signin-reported-message = Unser Team wurde benachrichtigt. Meldungen wie diese helfen uns bei der Abwehr von Eindringlingen.
+signin-reported-page-title = Anmeldeversuch gemeldet
 
 
 signin-token-code-heading-2 = Geben Sie den Bestätigungscode <span>für Ihr { -product-mozilla-account }</span> ein
@@ -1648,6 +1703,7 @@ signin-token-code-resend-code-countdown =
 signin-token-code-required-error = Bestätigungscode erforderlich
 signin-token-code-resend-error = Etwas ist schief gelaufen. Es konnte kein neuer Code gesendet werden.
 signin-token-code-instruction-desktop-relay = { -brand-firefox } wird versuchen, Sie nach der Anmeldung zurückzugeben, um eine E-Mail-Maske zu verwenden.
+signin-token-code-page-title = Anmeldung per E-Mail-Code bestätigen
 
 
 signin-totp-code-header = Anmelden
@@ -1663,6 +1719,7 @@ signin-totp-code-other-account-link = Ein anderes Konto verwenden
 signin-totp-code-recovery-code-link = Probleme bei der Codeeingabe?
 signin-totp-code-required-error = Authentifizierungscode erforderlich
 signin-totp-code-desktop-relay = { -brand-firefox } wird versuchen, Sie nach der Anmeldung zurückzugeben, um eine E-Mail-Maske zu verwenden.
+signin-totp-code-page-title = Anmelden mit Zwei-Schritt-Authentifizierung
 
 
 signin-unblock-header = Diese Anmeldung autorisieren
@@ -1675,9 +1732,10 @@ signin-unblock-code-incorrect-format-2 = Der Autorisierungscode darf nur Buchsta
 signin-unblock-resend-code-button = Weder in Ihrem Posteingang noch im Spam-Ordner? Erneut senden
 signin-unblock-support-link = Warum geschieht dies?
 signin-unblock-desktop-relay = { -brand-firefox } wird versuchen, Sie nach der Anmeldung zurückzugeben, um eine E-Mail-Maske zu verwenden.
+signin-unblock-page-title = Diese Anmeldung autorisieren
 
 
-confirm-signup-code-page-title = Bestätigungscode eingeben
+confirm-signup-code-page-title-2 = Ihre E-Mail-Adresse bestätigen
 confirm-signup-code-heading-2 = Geben Sie den Bestätigungscode <span>für Ihr { -product-mozilla-account }</span> ein
 confirm-signup-code-instruction-v2 = Geben Sie innerhalb von fünf Minuten den Code ein, der an <email>{ $email }</email> gesendet wurde.
 confirm-signup-code-input-label = 6-stelligen Code eingeben
@@ -1700,6 +1758,7 @@ signup-relay-info = Sie benötigen ein Passwort, um Ihre maskierten E-Mail-Adres
 signup-sync-info = Synchronisieren Sie Ihre Passwörter, Lesezeichen und mehr überall dort, wo Sie { -brand-firefox } verwenden.
 signup-sync-info-with-payment = Synchronisieren Sie Ihre Passwörter, Zahlungsmethoden, Lesezeichen und mehr überall dort, wo Sie { -brand-firefox } verwenden.
 signup-change-email-link = E-Mail-Adresse ändern
+signup-page-title = Konto erstellen
 
 
 signup-confirmed-sync-header = Sync ist aktiviert
@@ -1710,8 +1769,10 @@ signup-confirmed-sync-description-v2 = Ihre Passwörter, Adressen, Lesezeichen, 
 signup-confirmed-sync-add-device-link = Weiteres Gerät hinzufügen
 signup-confirmed-sync-manage-sync-button = Synchronisierung verwalten
 signup-confirmed-sync-set-password-success-banner = Sync-Passwort erstellt
+signup-confirmed-sync-page-title = Sync ist aktiviert
 
 
 update-firefox-heading = { -brand-firefox } Update erforderlich
 update-firefox-description = Ihr { -product-mozilla-account } verwendet Funktionen, die in Ihrer Version von { -brand-firefox } nicht unterstützt werden. Bitte laden Sie die neueste Version von { -brand-firefox } herunter und installieren Sie diese, um fortzufahren.
 update-firefox-download-button = Neueste Version herunterladen
+update-firefox-page-title = { -brand-firefox } muss aktualisiert werden

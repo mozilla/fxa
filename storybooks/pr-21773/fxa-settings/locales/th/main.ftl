@@ -48,7 +48,6 @@ app-footer-terms-of-service = เงื่อนไขการให้บร�
 
 
 app-default-title-2 = { -product-mozilla-accounts }
-app-page-title-2 = { $title } | { -product-mozilla-accounts }
 
 
 link-sr-new-window = เปิดในหน้าต่างใหม่
@@ -67,18 +66,6 @@ resend-link-success-banner-heading = ลิงก์ใหม่ถูกส่�
 resend-success-banner-description = เพิ่ม { $accountsEmail } ในรายชื่อติดต่อของคุณเพื่อให้แน่ใจว่ามีการส่งมอบอย่างราบรื่น
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = ปิดแบนเนอร์
-brand-prelaunch-title = { -product-firefox-accounts } จะถูกเปลี่ยนชื่อเป็น { -product-mozilla-accounts } ในวันที่ 1 พ.ย. นี้
-brand-prelaunch-subtitle = คุณจะยังลงชื่อเข้าด้วยชื่อผู้ใช้และรหัสผ่านเดียวกันอยู่ และจะไม่มีการเปลี่ยนแปลงอื่นใดกับผลิตภัณฑ์ที่คุณใช้
-brand-postlaunch-title = เราได้เปลี่ยนชื่อ{ -product-firefox-accounts } เป็น{ -product-mozilla-accounts } แล้ว คุณจะยังลงชื่อเข้าด้วยชื่อผู้ใช้และรหัสผ่านเดียวกันอยู่ และจะไม่มีการเปลี่ยนแปลงอื่นใดกับผลิตภัณฑ์ที่คุณใช้
-brand-learn-more = เรียนรู้เพิ่มเติม
-brand-close-banner =
-    .alt = ปิดแบนเนอร์
-brand-m-logo =
-    .alt = โลโก้รูปตัว m ของ { -brand-mozilla }
-
-
 button-back-aria-label = ย้อนกลับ
 button-back-title = ย้อนกลับ
 
@@ -88,15 +75,6 @@ recovery-key-pdf-download-error = ขออภัย เกิดปัญหา
 
 button-passkey-signin = ลงชื่อเข้าด้วยพาสคีย์
 button-passkey-signin-loading = กำลังลงชื่อเข้าอย่างปลอดภัย…
-
-
-choose-newsletters-prompt-2 = รับประโยชน์เพิ่มเติมจาก { -brand-mozilla }:
-choose-newsletters-option-latest-news =
-    .label = รับข่าวสารล่าสุดและข้อมูลอัปเดตผลิตภัณฑ์จากเรา
-choose-newsletters-option-test-pilot =
-    .label = ทดสอบผลิตภัณฑ์ใหม่ๆ ก่อนใคร
-choose-newsletters-option-reclaim-the-internet =
-    .label = โฆษณากระตุ้นการตัดสินใจเพื่อร่วมปฏิรูปอินเทอร์เน็ต
 
 
 dark-mode-toggle-light = สว่าง
@@ -282,18 +260,9 @@ remember-password-text = จำรหัสผ่านของคุณได�
 remember-password-signin-link = ลงชื่อเข้าใช้
 
 
-primary-email-confirmation-link-reused = ยืนยันอีเมลหลักไปแล้ว
-signin-confirmation-link-reused = ยืนยันการลงชื่อเข้าไปแล้ว
-confirmation-link-reused-message = ลิงก์ยืนยันนั้นถูกใช้ไปแล้ว และสามารถใช้ได้แค่ครั้งเดียว
-
-
 locale-toggle-select-label = เลือกภาษา
 locale-toggle-browser-default = ค่าเริ่มต้นของเบราว์เซอร์
 error-bad-request = คำขอไม่ถูกต้อง
-
-
-password-info-balloon-why-password-info = คุณต้องใช้รหัสผ่านนี้เพื่อเข้าถึงข้อมูลที่เข้ารหัสใดๆ ที่คุณเก็บไว้กับเรา
-password-info-balloon-reset-risk-info = การตั้งรหัสผ่านใหม่อาจทำให้สูญเสียข้อมูล เช่น รหัสผ่าน ที่คั่นหน้า
 
 
 password-strength-long-instruction = เลือกใช้รหัสผ่านที่ปลอดภัยและไม่เคยใช้ในไซต์อื่นมาก่อน ตรวจสอบให้แน่ใจว่าตรงตามข้อกำหนดด้านความปลอดภัย:
@@ -1406,7 +1375,6 @@ signin-unblock-support-link = ทำไมถึงเกิดเหตุก�
 signin-unblock-desktop-relay = { -brand-firefox } จะลองนำคุณกลับไปเพื่อใช้ตัวปกปิดอีเมลหลังจากที่คุณลงชื่อเข้า
 
 
-confirm-signup-code-page-title = ใส่รหัสยืนยัน
 confirm-signup-code-heading-2 = ใส่รหัสยืนยัน<span>สำหรับ{ -product-mozilla-account } ของคุณ</span>
 confirm-signup-code-instruction-v2 = ป้อนรหัสที่ถูกส่งไปยัง <email>{ $email }</email> ภายใน 5 นาที
 confirm-signup-code-input-label = ใส่รหัส 6 หลัก

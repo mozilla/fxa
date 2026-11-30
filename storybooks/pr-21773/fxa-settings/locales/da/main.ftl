@@ -48,7 +48,6 @@ app-footer-terms-of-service = Tjenestevilkår
 
 
 app-default-title-2 = { -product-mozilla-accounts }
-app-page-title-2 = { $title } | { -product-mozilla-accounts }
 
 
 link-sr-new-window = Åbner i et nyt vindue
@@ -67,18 +66,6 @@ resend-link-success-banner-heading = Et nyt link blev sendt til din mailadresse.
 resend-success-banner-description = Føj mailadressen { $accountsEmail } til dine kontakter for at sikre en problemfri levering.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Luk banner
-brand-prelaunch-title = { -product-firefox-accounts } ændrer navn til { -product-mozilla-accounts } den 1. november
-brand-prelaunch-subtitle = Du skal stadig logge ind med samme brugernavn og adgangskode, og der er ingen andre ændringer af de produkter, du bruger.
-brand-postlaunch-title = Vi har ændret navnet { -product-firefox-accounts } til { -product-mozilla-accounts }. Du skal stadig logge ind med samme brugernavn og adgangskode, og der er ingen andre ændringer af de produkter, du bruger.
-brand-learn-more = Læs mere
-brand-close-banner =
-    .alt = Luk banner
-brand-m-logo =
-    .alt = { -brand-mozilla } m-logo
-
-
 button-back-aria-label = Tilbage
 button-back-title = Tilbage
 
@@ -89,15 +76,6 @@ recovery-key-pdf-download-error = Der opstod desværre et problem med at hente d
 
 button-passkey-signin = log ind med adgangsnøgle
 button-passkey-signin-loading = Logger sikkert ind…
-
-
-choose-newsletters-prompt-2 = Få mere fra { -brand-mozilla }:
-choose-newsletters-option-latest-news =
-    .label = Få vores seneste nyheder og produktopdateringer
-choose-newsletters-option-test-pilot =
-    .label = Tidlig adgang til at teste nye produkter
-choose-newsletters-option-reclaim-the-internet =
-    .label = Opfordringer til handling for at tage kontrollen over internettet tilbage
 
 
 dark-mode-toggle-light = Lyst
@@ -316,11 +294,6 @@ remember-password-passkey-text = Har du en adgangsnøgle, eller kan du huske din
 remember-password-signin-link = Log ind
 
 
-primary-email-confirmation-link-reused = Primær mailadresse allerede bekræftet
-signin-confirmation-link-reused = Login er allerede bekræftet
-confirmation-link-reused-message = Det bekræftelseslink er allerede blevet brugt, og det kan kun bruges én gang.
-
-
 locale-toggle-select-label = Vælg sprog
 locale-toggle-browser-default = Browser-standard
 error-bad-request = Ugyldig forespørgsel
@@ -331,10 +304,6 @@ pair-unsupported-hint-step-close-page = Luk denne side
 pair-unsupported-hint-step-app-menu = Tryk på <b>appmenuen</b>
 pair-unsupported-hint-step-sign-in = <b>Log ind</b>,  og skan derefter koden
 pair-unsupported-hint-learn-more-link = Læs mere
-
-
-password-info-balloon-why-password-info = Du skal bruge denne adgangskode for at få adgang til de krypterede data, du gemmer hos os.
-password-info-balloon-reset-risk-info = En nulstilling kan medføre tab af data som fx adgangskoder og bogmærker.
 
 
 password-strength-long-instruction = Vælg en stærk adgangskode, du ikke har brugt på andre websteder. Sørg for, at den opfylder sikkerhedskravene:
@@ -1147,7 +1116,7 @@ passkey-authentication-error-security = Adgangsnøgler kan ikke bruges på denne
 passkey-authentication-error-invalid-state = Noget gik galt med din adgangsnøgle. Prøv igen, eller brug en anden loginmetode.
 passkey-authentication-error-not-readable = Vi kunne ikke få adgang til godkendelsesfunktionen. Prøv igen, eller vælg en anden loginmetode.
 passkey-authentication-error-unexpected = Noget gik galt. Prøv igen, eller vælg en anden loginmetode.
-passkey-authentication-error-not-found = Adgangsnøglen genkendes ikke. Brug en anden login-metode.
+passkey-authentication-error-not-found = Adgangsnøglen genkendes ikke. Brug en anden loginmetode.
 
 
 connect-another-device-signed-in-header = Du er logget ind på { -brand-firefox }
@@ -1341,6 +1310,7 @@ pair2-authority-scan-qr-instruction = Skan QR-koden med din telefon eller tablet
 pair2-authority-scan-qr-code-aria-label = QR-kode til at forbinde din mobile enhed
 pair2-authority-scan-qr-other-ways-link = Andre måder at logge ind på
 pair2-authority-scan-qr-skip-button = Hop over indtil videre
+pair2-authority-scan-qr-page-title = Skan for at forbinde din mobile enhed
 
 
 pair2-authority-sync-success-heading-v2 = Din enhed er forbundet
@@ -1681,7 +1651,6 @@ signin-unblock-support-link = Hvorfor sker dette?
 signin-unblock-desktop-relay = { -brand-firefox } vil forsøge at sende dig tilbage, så du kan bruge en mail-maske, når du har logget ind.
 
 
-confirm-signup-code-page-title = Indtast bekræftelseskode
 confirm-signup-code-heading-2 = Indtast bekræftelseskoden <span>til din { -product-mozilla-account }</span>
 confirm-signup-code-instruction-v2 = Indtast koden, der blev sendt til <email>{ $email }</email>, indenfor fem minutter.
 confirm-signup-code-input-label = Indtast sekscifret kode

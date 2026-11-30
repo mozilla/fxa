@@ -28,7 +28,6 @@ app-footer-terms-of-service = Cundiziuns d'utilisaziun
 
 
 app-default-title-2 = { -product-mozilla-accounts }
-app-page-title-2 = { $title } | { -product-mozilla-accounts }
 
 
 link-sr-new-window = S'avra en ina nova fanestra
@@ -47,32 +46,11 @@ resend-link-success-banner-heading = Ina nova colliaziun è vegnida tramessa a t
 resend-success-banner-description = Agiuntescha { $accountsEmail } a tes contacts per far la segira ch’ils e-mails da quest speditur arrivian.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Serrar la bandiera
-brand-prelaunch-title = Ils { -product-firefox-accounts } vegnan a partir da l'emprim da november numnads { -product-mozilla-accounts }
-brand-prelaunch-subtitle = Ti vegns vinavant a pudair t'annunziar cun il medem num d'utilisader e pled-clav ed i na dat naginas autras midadas che concernan ils products che ti utiliseschas.
-brand-postlaunch-title = Nus numnain ils { -product-firefox-accounts } ussa { -product-mozilla-accounts }. Ti vegns vinavant a pudair t'annunziar cun il medem num d'utilisader e pled-clav ed i na dat naginas autras midadas che concernan ils products che ti utiliseschas.
-brand-learn-more = Ulteriuras infurmaziuns
-brand-close-banner =
-    .alt = Serrar la bandiera
-brand-m-logo =
-    .alt = Logo cun il m da { -brand-mozilla }
-
-
 button-back-aria-label = Enavos
 button-back-title = Enavos
 
 
 recovery-key-pdf-download-error = Perstgisa, igl ha dà in problem cun telechargiar tia clav da recuperaziun dal conto.
-
-
-choose-newsletters-prompt-2 = Va per dapli da { -brand-mozilla }:
-choose-newsletters-option-latest-news =
-    .label = Retschaiva nossas ultimas novitads ed actualitads da products
-choose-newsletters-option-test-pilot =
-    .label = Access anticipà per testar novs products
-choose-newsletters-option-reclaim-the-internet =
-    .label = Invitaziuns ad acziuns per deliberar l’internet
 
 
 datablock-download =
@@ -226,16 +204,7 @@ remember-password-text = Tegnair endament tes pled-clav?
 remember-password-signin-link = S’annunziar
 
 
-primary-email-confirmation-link-reused = L'adressa dad e-mail principala è gia confermada
-signin-confirmation-link-reused = L'annunzia è gia confermada
-confirmation-link-reused-message = Questa colliaziun da conferma è gia vegnida utilisada e po mo vegnir duvrada ina giada.
-
-
 error-bad-request = Dumonda nuncorrecta
-
-
-password-info-balloon-why-password-info = Ti dovras quest pled-clav per acceder a las datas criptadas che nus memorisain per tai.
-password-info-balloon-reset-risk-info = Ina reinizialisaziun po avair per consequenza che ti perdas datas sco ils pleds-clav ed ils segnapaginas.
 
 
 password-strength-inline-min-length = Almain 8 caracters
@@ -1073,7 +1042,6 @@ signin-unblock-support-link = Pertge capita quai?
 signin-unblock-desktop-relay = { -brand-firefox } vegn ad empruvar da ta renviar danovamain a la pagina per utilisar in alias dad e-mail suenter l’annunzia.
 
 
-confirm-signup-code-page-title = Endatescha il code da conferma
 confirm-signup-code-heading-2 = Endatescha il code da conferma <span>per tes { -product-mozilla-account }</span>
 confirm-signup-code-input-label = Endatescha il code da 6 cifras
 confirm-signup-code-confirm-button = Confermar

@@ -52,7 +52,6 @@ app-footer-terms-of-service = Hizmet Koşulları
 
 
 app-default-title-2 = { -product-mozilla-accounts }
-app-page-title-2 = { $title } | { -product-mozilla-accounts }
 
 
 link-sr-new-window = Yeni pencerede açılır
@@ -71,18 +70,6 @@ resend-link-success-banner-heading = E-postanıza yeni bir bağlantı gönderild
 resend-success-banner-description = Sorunsuz ulaşması için { $accountsEmail } adresini kişi listenize ekleyebilirsiniz.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Duyuruyu kapat
-brand-prelaunch-title = { -product-firefox-accounts }nın adı 1 Kasım’da { -product-mozilla-accounts } olarak değiştirilecek
-brand-prelaunch-subtitle = Aynı kullanıcı adı ve parolanızı kullanmaya devam edeceksiniz. Kullandığınız ürünlerde başka hiçbir değişiklik olmayacak.
-brand-postlaunch-title = “{ -product-firefox-accounts }”nın adını “{ -product-mozilla-accounts }” olarak değiştirdik. Aynı kullanıcı adı ve parolanızı kullanmaya devam edebilirsiniz. Kullandığınız ürünlerde herhangi bir değişiklik olmayacak.
-brand-learn-more = Daha fazla bilgi alın
-brand-close-banner =
-    .alt = Duyuruyu kapat
-brand-m-logo =
-    .alt = { -brand-mozilla } m logosu
-
-
 button-back-aria-label = Geri
 button-back-title = Geri
 
@@ -93,15 +80,6 @@ recovery-key-pdf-download-error = Hesap kurtarma anahtarınız indirilirken bir 
 
 button-passkey-signin = Geçiş anahtarıyla giriş yap
 button-passkey-signin-loading = Güvenli giriş yapılıyor…
-
-
-choose-newsletters-prompt-2 = { -brand-mozilla } bültenlerine kaydolun:
-choose-newsletters-option-latest-news =
-    .label = En son haberlerden ve ürün güncellemelerinden haberdar olun
-choose-newsletters-option-test-pilot =
-    .label = Yeni ürünleri test etmek için erken erişim
-choose-newsletters-option-reclaim-the-internet =
-    .label = İnternete sahip çıkmak için harekete geçme çağrıları
 
 
 dark-mode-toggle-light = Açık
@@ -320,23 +298,15 @@ remember-password-passkey-text = Geçiş anahtarınız var mı veya parolanızı
 remember-password-signin-link = Giriş yap
 
 
-primary-email-confirmation-link-reused = Ana e-posta zaten onaylanmış
-signin-confirmation-link-reused = Giriş zaten onaylanmış
-confirmation-link-reused-message = Bu onay bağlantısı daha önce kullanılmış ve yeniden kullanılamaz.
-
-
 locale-toggle-select-label = Dil seçin
 locale-toggle-browser-default = Tarayıcı varsayılanı
 error-bad-request = Hatalı istek
+error-bad-request-page-title = Hatalı istek
 
 
 pair-unsupported-hint-step-close-page = Bu sayfayı kapatın
 pair-unsupported-hint-step-app-menu = <b>Uygulama menüsüne</b> dokunun
 pair-unsupported-hint-learn-more-link = Daha fazla bilgi al
-
-
-password-info-balloon-why-password-info = Bizde depolanan şifrelenmiş verilerinize erişmek için bu parolaya ihtiyacınız olacak.
-password-info-balloon-reset-risk-info = Sıfırlama yaparsanız parolalar ve yer imleri gibi verileriniz kaybolabilir.
 
 
 password-strength-long-instruction = Başka sitelerde kullanmadığınız, güçlü bir parola seçin. Güvenlik gereksinimlerini karşıladığından emin olun:
@@ -382,6 +352,9 @@ ready-continue = Devam et
 sign-in-complete-header = Giriş onaylandı
 sign-up-complete-header = Hesap onaylandı
 primary-email-verified-header = Ana e-posta onaylandı
+sign-in-complete-page-title = Giriş onaylandı
+sign-up-complete-page-title = Hesap onaylandı
+primary-email-verified-page-title = Ana e-posta onaylandı
 
 
 flow-recovery-key-download-storage-ideas-heading-v2 = Anahtarınızı saklayabileceğiniz yerler:
@@ -631,6 +604,7 @@ modal-mfa-protected-cancel-button = Vazgeç
 modal-mfa-protected-confirm-button = Onayla
 modal-mfa-protected-code-expired = Kodun süresi mi doldu?
 modal-mfa-protected-resend-code-link = E-posta ile yeni kod gönder.
+modal-mfa-protected-clock-skew-error = Cihazınızın saati yanlış. Cihazınızın tarih ve saatini düzeltip yeniden deneyin.
 
 
 mvs-verify-your-email-2 = E-postanızı onaylayın
@@ -646,6 +620,7 @@ nav-security = Güvenlik
 nav-connected-services = Bağlı hizmetler
 nav-data-collection = Veri toplanması ve kullanımı
 nav-paid-subs = Ücretli abonelikler
+nav-email-prefs = E-posta tercihleri
 
 
 page-2fa-change-title = İki aşamalı doğrulamayı değiştir
@@ -915,6 +890,7 @@ security-set-password = Eşitleme yapmak ve belirli hesap güvenlik özellikleri
 security-recent-activity-link = Son hesap etkinliklerini görüntüle
 signout-sync-header = Oturumun süresi doldu
 signout-sync-session-expired = Bir şeyler yanlış gitti. Lütfen tarayıcı menüsünden çıkış yapıp yeniden deneyin.
+signout-sync-page-title = Oturumun süresi doldu
 
 
 tfa-row-backup-codes-title = Yedek kimlik doğrulama kodları
@@ -1140,14 +1116,17 @@ connect-another-device-cad-link = Başka bir cihaz bağla
 connect-another-device-not-now-link = Şimdi değil
 connect-another-device-android-complete-setup-message = Kurulumu tamamlamak için Android için { -brand-firefox }’a giriş yapın
 connect-another-device-ios-complete-setup-message = Kurulumu tamamlamak için iOS için { -brand-firefox }’a giriş yapın
+connect-another-device-page-title = Başka bir cihaz bağla
 
 
 cookies-disabled-header = Yerel depolama ve çerezler gereklidir
 cookies-disabled-enable-prompt-2 = { -product-mozilla-account }nıza erişmek için lütfen tarayıcınızda çerezleri ve yerel depolamayı etkinleştirin. Bu sayede oturumlar arasında sizi hatırlama gibi işlevleri kullanabileceğiz.
 cookies-disabled-button-try-again = Tekrar dene
 cookies-disabled-learn-more = Daha fazla bilgi al
+cookies-disabled-page-title = Çerezler ve yerel depolama gereklidir
 
 
+index-page-title = Giriş yapın veya hesap açın
 index-header = E-posta adresinizi yazın
 index-sync-header = { -product-mozilla-account }nıza devam edin
 index-sync-subheader = { -brand-firefox }’u kullandığınız her yerde parolalarınızı, sekmelerinizi ve yer imlerinizi eşitleyin.
@@ -1163,6 +1142,8 @@ index-account-delete-success = Hesap başarıyla silindi
 index-email-bounced = Onay e-postanız geri döndü. E-posta adresinizi yanlış yazmış olabilir misiniz?
 
 
+inline-passwordless-sync-setup-page-title = Bir dahaki sefere parolayı atlamak ister misiniz?
+inline-passwordless-sync-setup-success-banner-v2 = Giriş yaptınız ve eşitleme açık
 inline-passwordless-sync-setup-heading = Bir dahaki sefere parolayı atlamak ister misiniz?
 inline-passwordless-sync-setup-description = Daha hızlı giriş yapmak için bu geçiş anahtarını kullanın.
 inline-passwordless-sync-setup-enable-button = Geçiş anahtarını etkinleştir
@@ -1176,6 +1157,13 @@ inline-recovery-key-setup-download-header = Hesabınızın güvenliğini sağlay
 inline-recovery-key-setup-download-subheader = Hemen indirip saklayın
 inline-recovery-key-setup-download-info = Bu anahtarı unutmayacağınız bir yerde saklayın. Daha sonra bu sayfaya geri dönemeyeceksiniz.
 inline-recovery-key-setup-hint-header = Güvenlik önerisi
+inline-recovery-key-setup-create-page-title = Hesap kurtarma anahtarı oluştur
+inline-recovery-key-setup-download-page-title = Hesap kurtarma anahtarını indir
+inline-recovery-key-setup-hint-page-title = Kurtarma anahtarı ipucu ekle
+inline-recovery-setup-choice-page-title = Kurtarma yöntemi seç
+inline-recovery-setup-download-codes-page-title = Yedek kodlarınızı kaydedin
+inline-recovery-setup-phone-number-page-title = Kurtarma telefonu ekle
+inline-recovery-setup-phone-code-page-title = Kurtarma telefonunu doğrula
 
 
 inline-totp-setup-cancel-setup-button = Kurulumu iptal et
@@ -1622,7 +1610,6 @@ signin-unblock-support-link = Neden böyle bir şey oldu?
 signin-unblock-desktop-relay = { -brand-firefox }, giriş yaptıktan sonra sizi e-posta maskesi kullanmaya yönlendirecektir.
 
 
-confirm-signup-code-page-title = Onay kodunu girin
 confirm-signup-code-heading-2 = <span>{ -product-mozilla-account }</span> onay kodunuzu yazın
 confirm-signup-code-instruction-v2 = <email>{ $email }</email> adresine gönderdiğimiz kodu 5 dakika içinde girin.
 confirm-signup-code-input-label = 6 basamaklı kodu girin

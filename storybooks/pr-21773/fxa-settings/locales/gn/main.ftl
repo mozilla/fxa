@@ -48,7 +48,6 @@ app-footer-terms-of-service = Mba’epytyvõrã ñemboguata
 
 
 app-default-title-2 = { -product-mozilla-accounts }
-app-page-title-2 = { $title } | { -product-mozilla-accounts }
 
 
 link-sr-new-window = Oñembojuruja ovetã pyahúpe
@@ -67,18 +66,6 @@ resend-link-success-banner-heading = Oñemondo juajuha ne ñanduti vevépe.
 resend-success-banner-description = Embojuaju { $accountsEmail } ne ñomongetahápe og̃uahẽ hag̃ua apañuai’ỹre.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Emboty banner
-brand-prelaunch-title = { -product-firefox-accounts } hérata { -product-mozilla-accounts }  1 jasypateĩ guive
-brand-prelaunch-subtitle = Emoñepyrũta gueteri tembiapo nde poruhára réra ha ñe’ẽñemi eiporumeméva ndive, ha naiñambuéi apopyre eiporuvavoi.
-brand-postlaunch-title = Romoambue { -product-firefox-accounts } mba’ete réra ko’ág̃a guive { -product-mozilla-accounts }. Emoñepyrũjeýta tembiapo nde poruhára réra ha ñe’ẽñemi eiporúva ndive, ha naiñambuéi apopyre eiporúva.
-brand-learn-more = Kuaave
-brand-close-banner =
-    .alt = Emboty Banner
-brand-m-logo =
-    .alt = { -brand-mozilla } m ra’ãnga’i
-
-
 button-back-aria-label = Tapykue
 button-back-title = Tapykue
 
@@ -89,15 +76,6 @@ recovery-key-pdf-download-error = Ore ñyro, oĩ apañuái hekopyahúvo ne mba�
 
 button-passkey-signin = Eikekuaa ñe’ẽñemi reheve
 button-passkey-signin-loading = Eikekuaa tekorosãme…
-
-
-choose-newsletters-prompt-2 = Eguerekove { -brand-mozilla }-gui:
-choose-newsletters-option-latest-news =
-    .label = Og̃uahẽta marandu ha mbohekopyahu apopyre rehegua
-choose-newsletters-option-test-pilot =
-    .label = Eike pya’e eiporu hag̃ua apopyre pyahu
-choose-newsletters-option-reclaim-the-internet =
-    .label = Nehenói tembiaporã Ñanduti mopu’ãjeyrã
 
 
 dark-mode-toggle-light = Tesakã
@@ -316,11 +294,6 @@ remember-password-passkey-text = ¿Erekópa ñe’ẽ ñemi térã nemandu’a n
 remember-password-signin-link = Eñepyrũ tembiapo
 
 
-primary-email-confirmation-link-reused = Ñanduti veve tuichavéva moneĩmbyre
-signin-confirmation-link-reused = Tembiapo ñepyrũ moneĩmbyre
-confirmation-link-reused-message = Ojeporúma pe joajuha ñemoneĩrãva ha peteĩjeýnte ikatu eiporu.
-
-
 locale-toggle-select-label = Eiporavo ñe’ẽ
 locale-toggle-browser-default = Kundahára ypyguáva
 error-bad-request = Mba’ejerure ojavýva
@@ -331,10 +304,6 @@ pair-unsupported-hint-step-close-page = Emboty ko kuatiarogue
 pair-unsupported-hint-step-app-menu = Eikutu <b>tembiporu’i poravoha</b>
 pair-unsupported-hint-step-sign-in = <b>Eike</b> ha emoha’ãnga ayvu
 pair-unsupported-hint-learn-more-link = Eikuaave
-
-
-password-info-balloon-why-password-info = Eikotevẽ ñe’ẽñemi eike hag̃ua oimeraẽva mba’ekuaarã ipapapýva embyatýva orendive.
-password-info-balloon-reset-risk-info = Ñemoñepyrũjey he’ise okañykuaaha mba’ekuaarã ikatúva ñe’ẽñemi ha techaukaha.
 
 
 password-strength-long-instruction = Eiporavo ñe’ẽñemi hekorosãva eiporu’ỹva ambue tendápe. Ehecha omoañetépa ojejeruréva tekorosãrã:
@@ -1507,6 +1476,7 @@ signin-link-expired-header = Juajuha ñemoneĩha ndoikovéima
 signin-link-expired-message-2 = Pe juajuha eikutuva’ekue ndoikovéima térã ojeporúma.
 
 
+signin-cached-page-title = Eñemboheraguapy
 signin-password-needed-header-2 = Ehai ñe’ẽñemi <span>ne { -product-mozilla-account }</span> peg̃uarã
 signin-button-start-syncing = Eñepyrũ ñembojuehe
 signin-subheader-without-logo-with-servicename = Eku’ejey { $serviceName }
@@ -1664,9 +1634,10 @@ signin-unblock-code-incorrect-format-2 = Pe ayvu ñemoneĩrã orekova’erã tai
 signin-unblock-resend-code-button = ¿Ndaipóri ñe’ẽmondo g̃uahẽhápe térã spam marandurendápe? Emondojey
 signin-unblock-support-link = ¿Mba’ére oiko ko’ãva?
 signin-unblock-desktop-relay = { -brand-firefox } orahaukajeýta eimehápe eiporu hag̃ua ñanduti veve rovamo’ãha eñepyrũ rire tembiapo.
+signin-unblock-page-title = Emoneĩ ko jeike
 
 
-confirm-signup-code-page-title = Emoinge ayvu jehechajeyrã
+confirm-signup-code-page-title-2 = Emoneĩ ne ñanduti veve
 confirm-signup-code-heading-2 = Emoinge ayvu ñemoneĩrã <span>ne { -product-mozilla-account }</span> peg̃uarã
 confirm-signup-code-instruction-v2 = Ehai ayvu jehechajeyrã 5 aravo’i oútavape oñemondóva <email>{ $email }</email>.
 confirm-signup-code-input-label = Emoinge ayvu 6 taíva
@@ -1689,6 +1660,7 @@ signup-relay-info = Tekotevẽ ñe’ẽñemi eñangareko hag̃ua tekorosãme ñ
 signup-sync-info = Embojuehe ñe’ẽñemi, techaukaha ha hetave oimeraẽ tenda eiporuhápe { -brand-firefox }.
 signup-sync-info-with-payment = Embojuehe ñe’ẽñemi, jepagarã, techaukaha ha hetave oimeraẽ tenda eiporuhápe { -brand-firefox }.
 signup-change-email-link = Emoambue  ñanduti veve
+signup-page-title = Amoheñóita che mba’ete
 
 
 signup-confirmed-sync-header = Ñembojuehe hendyhína
@@ -1699,6 +1671,7 @@ signup-confirmed-sync-description-v2 = Ñe’ẽñemi, kundaharape, techaukaha, 
 signup-confirmed-sync-add-device-link = Embojuaju ambue mba’e’oka
 signup-confirmed-sync-manage-sync-button = Eñangareko ñembojuehére
 signup-confirmed-sync-set-password-success-banner = Ñe’ẽñemi ñembojuehe moheñoipyre
+signup-confirmed-sync-page-title = Ñembojuehe hendyhína
 
 
 update-firefox-heading = Tekotevẽ { -brand-firefox } mbohekopyahu

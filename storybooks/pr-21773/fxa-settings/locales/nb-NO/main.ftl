@@ -52,7 +52,6 @@ app-footer-terms-of-service = Bruksvilkår
 
 
 app-default-title-2 = { -product-mozilla-accounts }
-app-page-title-2 = { $title } | { -product-mozilla-accounts }
 
 
 link-sr-new-window = Blir åpnet i et nytt vindu
@@ -71,18 +70,6 @@ resend-link-success-banner-heading = En ny lenke ble sendt til e-posten din.
 resend-success-banner-description = Legg til { $accountsEmail } i kontaktene dine for å sikre en problemfri levering.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Lukk banner
-brand-prelaunch-title = { -product-firefox-accounts } vil bli omdøpt til { -product-mozilla-accounts } 1. november
-brand-prelaunch-subtitle = Du vil fortsatt logge inn med samme brukernavn og passord, og det er ingen andre endringer i produktene du bruker.
-brand-postlaunch-title = Vi har endret navn på { -product-firefox-accounts } til { -product-mozilla-accounts }. Du vil fortsatt logge på med samme brukernavn og passord, og det er ingen andre endringer i produktene du bruker.
-brand-learn-more = Les mer
-brand-close-banner =
-    .alt = Lukk banner
-brand-m-logo =
-    .alt = { -brand-mozilla } m-logo
-
-
 button-back-aria-label = Tilbake
 button-back-title = Tilbake
 
@@ -93,15 +80,6 @@ recovery-key-pdf-download-error = Beklager, det oppstod et problem da kontogjeno
 
 button-passkey-signin = Logg inn med passnøkkel
 button-passkey-signin-loading = Logger inn sikkert …
-
-
-choose-newsletters-prompt-2 = Få mer fra { -brand-mozilla }:
-choose-newsletters-option-latest-news =
-    .label = Få våre siste nyheter og produktoppdateringer
-choose-newsletters-option-test-pilot =
-    .label = Tidlig tilgang til å teste nye produkter
-choose-newsletters-option-reclaim-the-internet =
-    .label = Handlingsvarsler for å vinne tilbake internett
 
 
 dark-mode-toggle-light = Lyst
@@ -320,11 +298,6 @@ remember-password-passkey-text = Har du en passnøkkel, eller husker du passorde
 remember-password-signin-link = Logg inn
 
 
-primary-email-confirmation-link-reused = Primær e-post allerede bekreftet
-signin-confirmation-link-reused = Innlogging allerede bekreftet
-confirmation-link-reused-message = Den bekreftelseslenken ble allerede brukt, og kan bare brukes én gang.
-
-
 locale-toggle-select-label = Velg språk
 locale-toggle-browser-default = Nettleser-standard
 error-bad-request = Ugyldig forespørsel
@@ -335,10 +308,6 @@ pair-unsupported-hint-step-close-page = Lukk denne siden
 pair-unsupported-hint-step-app-menu = Trykk på <b>appmenyen</b>
 pair-unsupported-hint-step-sign-in = <b>Logg inn</b>, og skann deretter koden
 pair-unsupported-hint-learn-more-link = Les mer
-
-
-password-info-balloon-why-password-info = Du trenger dette passordet for å få tilgang til krypterte data du lagrer hos oss.
-password-info-balloon-reset-risk-info = En tilbakestilling betyr potensielt tap av data som passord og bokmerker.
 
 
 password-strength-long-instruction = Velg et sterkt passord du ikke har brukt på andre nettsteder. Sørg for at det oppfyller sikkerhetskravene:
@@ -1673,7 +1642,6 @@ signin-unblock-support-link = Hvorfor skjer dette?
 signin-unblock-desktop-relay = { -brand-firefox } vil prøve å sende deg tilbake til å bruke et e-postalias etter at du har logget inn.
 
 
-confirm-signup-code-page-title = Skriv inn bekreftelseskode
 confirm-signup-code-heading-2 = Skriv inn bekreftelseskoden <span>for { -product-mozilla-account }en din</span>
 confirm-signup-code-instruction-v2 = Skriv inn koden som ble sendt til <email>{ $email }</email> innen 5 minutter.
 confirm-signup-code-input-label = Skriv inn 6-sifret kode

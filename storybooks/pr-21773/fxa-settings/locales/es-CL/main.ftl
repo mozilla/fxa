@@ -48,7 +48,6 @@ app-footer-terms-of-service = Términos del servicio
 
 
 app-default-title-2 = { -product-mozilla-accounts }
-app-page-title-2 = { $title } | { -product-mozilla-accounts }
 
 
 link-sr-new-window = Abre en una nueva ventana
@@ -67,18 +66,6 @@ resend-link-success-banner-heading = Un nuevo enlace fue enviado a tu correo ele
 resend-success-banner-description = Añade { $accountsEmail } a tus contactos para asegurar la recepción.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Cerrar anuncio
-brand-prelaunch-title = { -product-firefox-accounts } pasará a llamarse { -product-mozilla-accounts } el 1 de noviembre
-brand-prelaunch-subtitle = Seguirás conectándote con el mismo nombre de usuario y contraseña, y no hay otros cambios en los productos que usas.
-brand-postlaunch-title = Cambiamos el nombre de { -product-firefox-accounts } a { -product-mozilla-accounts }. Seguirás conectándote con el mismo nombre de usuario y contraseña, y no hay otros cambios en los productos que usas.
-brand-learn-more = Aprender más
-brand-close-banner =
-    .alt = Cerrar anuncio
-brand-m-logo =
-    .alt = Logotipo de { -brand-mozilla } m
-
-
 button-back-aria-label = Atrás
 button-back-title = Atrás
 
@@ -89,15 +76,6 @@ recovery-key-pdf-download-error = Lo sentimos, hubo un problema al descargar tu 
 
 button-passkey-signin = Conectarse con llave de acceso
 button-passkey-signin-loading = Conectándose de forma segura…
-
-
-choose-newsletters-prompt-2 = Obtén más de { -brand-mozilla }:
-choose-newsletters-option-latest-news =
-    .label = Obtén nuestras últimas noticias y actualizaciones de productos
-choose-newsletters-option-test-pilot =
-    .label = Acceso anticipado para probar nuevos productos
-choose-newsletters-option-reclaim-the-internet =
-    .label = Alertas de acción para recuperar Internet
 
 
 dark-mode-toggle-light = Claro
@@ -316,11 +294,6 @@ remember-password-passkey-text = ¿Tienes una llave de acceso o recuerdas tu con
 remember-password-signin-link = Conectarse
 
 
-primary-email-confirmation-link-reused = Correo primario ya verificado
-signin-confirmation-link-reused = Conexión ya confirmada
-confirmation-link-reused-message = Ese enlace de confirmación ya fue usado, y solo puede ser usado una vez.
-
-
 locale-toggle-select-label = Seleccionar idioma
 locale-toggle-browser-default = Predeterminado del navegador
 error-bad-request = Solicitud errónea
@@ -331,10 +304,6 @@ pair-unsupported-hint-step-close-page = Cerrar esta página
 pair-unsupported-hint-step-app-menu = Toca el <b>menú de la aplicación</b>
 pair-unsupported-hint-step-sign-in = <b>Conéctate</b> y luego escanea el código
 pair-unsupported-hint-learn-more-link = Aprender más
-
-
-password-info-balloon-why-password-info = Necesitas esta contraseña para acceder a los datos cifrados que almacenas con nosotros.
-password-info-balloon-reset-risk-info = Un reinicio significa la posibilidad de perder datos como contraseñas y marcadores.
 
 
 password-strength-long-instruction = Elige una contraseña segura que no hayas usado en otros sitios. Asegúrate de que cumpla con los requisitos de seguridad:
@@ -1678,7 +1647,6 @@ signin-unblock-support-link = ¿Por qué sucede esto?
 signin-unblock-desktop-relay = { -brand-firefox } intentará regresarte a la pestaña de origen para que hagas uso de una máscara de correo electrónico después de conectarte.
 
 
-confirm-signup-code-page-title = Ingresar código de confirmación
 confirm-signup-code-heading-2 = Ingresa el código de confirmación <span>para tu { -product-mozilla-account }</span>
 confirm-signup-code-instruction-v2 = Ingresa el código que fue enviado a <email>{ $email }</email> dentro de los próximos 5 minutos.
 confirm-signup-code-input-label = Ingresa el código de 6 dígitos

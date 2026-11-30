@@ -33,7 +33,6 @@ app-footer-terms-of-service = Умовы абслугоўвання
 
 
 app-default-title-2 = { -product-mozilla-accounts }
-app-page-title-2 = { $title } | { -product-mozilla-accounts }
 
 
 link-sr-new-window = Адкрыць у новым акне
@@ -47,28 +46,11 @@ app-logo-alt-3 =
 
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Закрыць банер
-brand-prelaunch-title = { -product-firefox-accounts } будуць перайменаваны ва { -product-mozilla-accounts } 1 лістапада
-brand-prelaunch-subtitle = Вы па-ранейшаму будзеце ўваходзіць у сістэму з тым жа імем карыстальніка і паролем, і ніякіх іншых змен у прадуктах, якімі вы карыстаецеся, не будзе.
-brand-postlaunch-title = Мы перайменавалі { -product-firefox-accounts } ва { -product-mozilla-accounts }. Вы па-ранейшаму будзеце ўваходзіць у сістэму з тым жа імем карыстальніка і паролем, і ніякіх іншых змен у прадуктах, якімі вы карыстаецеся, не будзе.
-brand-learn-more = Падрабязней
-brand-close-banner =
-    .alt = Закрыць банер
-brand-m-logo =
-    .alt = Лагатып { -brand-mozilla } m
-
-
 button-back-aria-label = Назад
 button-back-title = Назад
 
 
 recovery-key-pdf-download-error = На жаль, узнікла праблема пры сцягванні ключа аднаўлення ўліковага запісу.
-
-
-choose-newsletters-prompt-2 = Атрымайце больш ад { -brand-mozilla }:
-choose-newsletters-option-test-pilot =
-    .label = Ранні доступ да тэставання новых прадуктаў
 
 
 datablock-download =
@@ -171,16 +153,7 @@ remember-password-text = Памятаеце пароль?
 remember-password-signin-link = Увайсці
 
 
-primary-email-confirmation-link-reused = Асноўны адрас электроннай пошты ўжо пацверджаны
-signin-confirmation-link-reused = Уваход у сістэму ўжо пацверджаны
-confirmation-link-reused-message = Гэта спасылка для пацвярджэння ўжо была выкарыстана, і можа выкарыстоўвацца толькі адзін раз.
-
-
 error-bad-request = Дрэнны запыт
-
-
-password-info-balloon-why-password-info = Вам патрэбны гэты пароль для доступу да любых зашыфраваных звестак, якія вы захоўваеце ў нас.
-password-info-balloon-reset-risk-info = Скід азначае патэнцыйную страту такіх звестак, як паролі ці закладкі.
 
 
 password-strength-inline-not-email = Не ваш адрас электроннай пошты
@@ -832,7 +805,6 @@ signin-unblock-support-link = Чаму гэта адбываецца?
 signin-unblock-desktop-relay = { -brand-firefox } паспрабуе адаслаць вас назад на выкарыстанне маскі электроннай пошты пасля ўваходу.
 
 
-confirm-signup-code-page-title = Увядзіце код пацвярджэння
 confirm-signup-code-heading-2 = Увядзіце код пацвярджэння <span>для свайго { -product-mozilla-account }</span>
 confirm-signup-code-input-label = Увядзіце 6-значны код
 confirm-signup-code-confirm-button = Сцвердзіць

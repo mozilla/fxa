@@ -52,7 +52,7 @@ app-footer-terms-of-service = شرایط ارائهٔ خدمات
 
 
 app-default-title-2 = { -product-mozilla-accounts }
-app-page-title-2 = { $title } | { -product-mozilla-accounts }
+app-page-title-3 = { $title } – { -product-mozilla-accounts }
 
 
 link-sr-new-window = باز کردن در یک پنجره جدید
@@ -71,18 +71,6 @@ resend-link-success-banner-heading = یک پیوند جدید به رایانا�
 resend-success-banner-description = { $accountsEmail } را به مخاطبین خود اضافه کنید تا از تحویل روان رایانامه‌ها اطمینان حاصل کنید.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = بستن بنر
-brand-prelaunch-title = { -product-firefox-accounts } در تاریخ ۱ نوامبر به { -product-mozilla-accounts } تغییر نام خواهد یافت.
-brand-prelaunch-subtitle = شما همچنان با همان نام‌کاربری و گذرواژه وارد حساب خود خواهید شد و هیچ تغییر دیگری در محصولات استفاده‌ شده شما وجود نخواهد داشت.
-brand-postlaunch-title = ما نام { -product-firefox-accounts } را به { -product-mozilla-accounts } تغییر داده‌ایم. شما همچنان با همان نام‌کاربری و گذرواژه وارد حساب خود خواهید شد و هیچ تغییر دیگری در محصولات استفاده‌ شده شما وجود نخواهد داشت.
-brand-learn-more = بیشتر بدانید
-brand-close-banner =
-    .alt = بستن بنر
-brand-m-logo =
-    .alt = آرم { -brand-mozilla } m
-
-
 button-back-aria-label = بازگشت
 button-back-title = بازگشت
 
@@ -93,15 +81,6 @@ recovery-key-pdf-download-error = متاسفیم، مشکلی در بارگیر�
 
 button-passkey-signin = ورود با کلید عبور
 button-passkey-signin-loading = در حال ورود امن…
-
-
-choose-newsletters-prompt-2 = بیشتر از { -brand-mozilla } دریافت کنید:
-choose-newsletters-option-latest-news =
-    .label = اخبار و به‌روزرسانی‌های محصول جدید ما
-choose-newsletters-option-test-pilot =
-    .label = دسترسی اولیه به آزمایش محصولات جدید
-choose-newsletters-option-reclaim-the-internet =
-    .label = هشدارهای عملی برای بازپس‌گیری اینترنت
 
 
 dark-mode-toggle-light = روشن
@@ -320,11 +299,6 @@ remember-password-passkey-text = کلید عبور دارید یا گذرواژ�
 remember-password-signin-link = ورود
 
 
-primary-email-confirmation-link-reused = رایانامهٔ اصلی قبلاً تأیید شده است
-signin-confirmation-link-reused = ورود قبلاً تأیید شده است
-confirmation-link-reused-message = این پیوند تأیید قبلاً استفاده شده و فقط یک بار قابل استفاده است.
-
-
 locale-toggle-select-label = انتخاب زبان
 locale-toggle-browser-default = پیش‌فرض مرورگر
 error-bad-request = درخواست نامعتبر
@@ -335,10 +309,6 @@ pair-unsupported-hint-step-close-page = این صفحه را ببندید
 pair-unsupported-hint-step-app-menu = روی <b>منوی برنامه</b> بزنید
 pair-unsupported-hint-step-sign-in = <b>وارد شوید</b> و سپس کد را پویش کنید
 pair-unsupported-hint-learn-more-link = بیشتر بدانید
-
-
-password-info-balloon-why-password-info = برای دسترسی به هر دادهٔ رمزگذاری‌شده‌ای که نزد ما نگه می‌دارید، به این گذرواژه نیاز دارید.
-password-info-balloon-reset-risk-info = بازنشانی ممکن است به از دست رفتن داده‌هایی مثل گذرواژه‌ها و نشانک‌ها منجر شود.
 
 
 password-strength-long-instruction = گذرواژهٔ قوی‌ای انتخاب کنید که در وبگاه‌های دیگر از آن استفاده نکرده‌اید. مطمئن شوید که الزامات امنیتی زیر را رعایت می‌کند:
@@ -1668,7 +1638,6 @@ signin-unblock-support-link = چرا این اتفاق می‌افتد؟
 signin-unblock-desktop-relay = پس از ورود، { -brand-firefox } تلاش می‌کند شما را برگرداند تا از رایانامهٔ پوششی استفاده کنید.
 
 
-confirm-signup-code-page-title = کد تأیید را وارد کنید
 confirm-signup-code-heading-2 = کد تأیید را وارد کنید <span>برای { -product-mozilla-account }</span>
 confirm-signup-code-instruction-v2 = کدی را که به <email>{ $email }</email> فرستاده شده، ظرف ۵ دقیقه وارد کنید.
 confirm-signup-code-input-label = کد ۶ رقمی را وارد کنید

@@ -41,7 +41,6 @@ app-footer-terms-of-service = サービス利用規約
 
 
 app-default-title-2 = { -product-mozilla-accounts }
-app-page-title-2 = { $title } | { -product-mozilla-accounts }
 
 
 link-sr-new-window = 新しいウィンドウで開く
@@ -60,18 +59,6 @@ resend-link-success-banner-heading = 新しいリンクをメールに送信し�
 resend-success-banner-description = 確実に受信できるよう { $accountsEmail } を連絡先に追加しておいてください。
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = バナーを閉じる
-brand-prelaunch-title = { -product-firefox-accounts }が 11 月 1 日から { -product-mozilla-accounts }に名称変更されます
-brand-prelaunch-subtitle = これまでと同じユーザー名とパスワードでログインできます。ご使用の製品にその他の変更はありません。
-brand-postlaunch-title = { -product-firefox-accounts }を { -product-mozilla-accounts }に名称変更しました。これまでと同じユーザー名とパスワードでログインできます。ご使用の製品にその他の変更はありません。
-brand-learn-more = 詳細情報
-brand-close-banner =
-    .alt = バナーを閉じる
-brand-m-logo =
-    .alt = { -brand-mozilla } m ロゴ
-
-
 button-back-aria-label = 戻る
 button-back-title = 戻る
 
@@ -80,15 +67,6 @@ recovery-key-pdf-download-error = 申し訳ありませんが、アカウント�
 
 
 button-passkey-signin = パスキーでログイン
-
-
-choose-newsletters-prompt-2 = { -brand-mozilla } からの詳細:
-choose-newsletters-option-latest-news =
-    .label = 最新ニュースと製品アップデートを入手
-choose-newsletters-option-test-pilot =
-    .label = 新製品をテストするための早期アクセス
-choose-newsletters-option-reclaim-the-internet =
-    .label = インターネットを取り戻すために行動を起こしましょう
 
 
 datablock-download =
@@ -238,18 +216,9 @@ remember-password-text = パスワードを思い出しましたか？
 remember-password-signin-link = ログイン
 
 
-primary-email-confirmation-link-reused = 優先メールアドレスは既に確認されています
-signin-confirmation-link-reused = ログインは既に確認されています
-confirmation-link-reused-message = 確認リンクは一度のみ使用でき、このリンクは既に使用されています。
-
-
 locale-toggle-select-label = 言語を選択
 locale-toggle-browser-default = ブラウザーの設定に従う
 error-bad-request = 不正なリクエスト
-
-
-password-info-balloon-why-password-info = このパスワードは、格納されたアカウント情報の暗号化されたデータにアクセスするために必要です。
-password-info-balloon-reset-risk-info = リセットすることにより、パスワードやブックマークなどのデータが失われる可能性があります。
 
 
 password-strength-long-instruction = 他のサイトで使用したことのない強固なパスワードを選択してください。次のセキュリティ要件を満たしていることを確認してください:
@@ -1111,7 +1080,6 @@ signin-unblock-resend-code-button = 受信トレイや迷惑メールフォル�
 signin-unblock-support-link = このような問題が起きた理由
 
 
-confirm-signup-code-page-title = 確認コードの入力
 confirm-signup-code-heading-2 = <span>{ -product-mozilla-account }</span> の確認コードを入力してください
 confirm-signup-code-instruction-v2 = 5 分以内に <email>{ $email }</email> 宛に送信されたコードを入力してください。
 confirm-signup-code-input-label = 6 桁のコードを入力してください
