@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit ce6934da36440e0b03323f72031c298876d8eecb</title>
+  <title>Storybooks for commit 5111b9a3659983eeecbb3503da7fddc63346fa19</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,13 +23,13 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit ce6934da36440e0b03323f72031c298876d8eecb</h1>
+  <h1>Storybooks for commit 5111b9a3659983eeecbb3503da7fddc63346fa19</h1>
   <ul>
     <li><a href="./fxa-settings/">fxa-settings</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>11/26/2026, 11:03:45 PM UTC</dd>
+    <dd>11/30/2026, 6:07:04 PM UTC</dd>
     <dt>Summary</dt>
     <dd><pre>fix(settings): let existing accounts with local-part-dot emails sign in</pre></dd>
     <dt>Description</dt>
@@ -40,7 +40,7 @@
 This commit:
 * Adds isSigninEmail: isEmail, or isEmailValid plus isEmail without local-part dots
 * Uses it in the email-first gate, SigninQueryParams and IsEmailOrEmpty
-* Keeps strict isEmail for new accounts on email-first and Signin
+* Keeps strict isEmail for new accounts; Signin returns them to email-first with the email-required tooltip
 * Adds validator, query-param model and container tests
 
 Closes #FXA-15134</pre></dd>

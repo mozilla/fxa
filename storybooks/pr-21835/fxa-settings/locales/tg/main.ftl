@@ -66,32 +66,11 @@ resend-link-success-banner-heading = Пайванди нав ба почтаи �
 resend-success-banner-description = Барои таъмин кардани интиқоли мунтазами паёмҳои электронӣ, «{ $accountsEmail }»-ро ба тамосҳои худ илова намоед.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Пӯшидани баннер
-brand-prelaunch-title = Дар санаи 1-уми ноябри соли ҷорӣ номи маҳсули «{ -product-firefox-accounts }» ба номи «{ -product-mozilla-accounts }» иваз карда мешавад
-brand-prelaunch-subtitle = Шумо ҳамоно бо ҳамон номи корбар ва ниҳонвожаи худ ворид мешавед, ва ягон тағйироти дигар дар маҳсулоте, ки шумо истифода мебаред, пешбинӣ нашудааст.
-brand-postlaunch-title = Мо номи маҳсули «{ -product-firefox-accounts }»-ро ба номи «{ -product-mozilla-accounts }» иваз кардем. Шумо ҳамоно бо ҳамон номи корбар ва ниҳонвожаи худ ворид мешавед, ва ягон тағйироти дигар дар маҳсулоте, ки шумо истифода мебаред, пешбинӣ нашудааст.
-brand-learn-more = Маълумоти бештар
-brand-close-banner =
-    .alt = Пӯшидани баннер
-brand-m-logo =
-    .alt = Тамғаи «m - { -brand-mozilla }»
-
-
 button-back-aria-label = Ба қафо
 button-back-title = Ба қафо
 
 
 recovery-key-pdf-download-error = Мутаассифона, ҳангоми боргирӣ кардани калиди барқарорсозии ҳисоби шумо мушкилие ба миён омад.
-
-
-choose-newsletters-prompt-2 = Аз «{ -brand-mozilla }» ҳарчи бештар ба даст оред:
-choose-newsletters-option-latest-news =
-    .label = Хабарҳо ва навигариҳои охирини маҳсулоти моро қабул намоед
-choose-newsletters-option-test-pilot =
-    .label = Дастрасии пешакӣ барои озмоиши маҳсулоти нав
-choose-newsletters-option-reclaim-the-internet =
-    .label = Огоҳиҳои фаврӣ барои барқарорсозии дастрасӣ ба Интернет
 
 
 datablock-download =
@@ -260,9 +239,6 @@ report-signin-link-damaged-header = Пайванд вайрон шуд
 
 
 remember-password-signin-link = Ворид шудан
-
-
-primary-email-confirmation-link-reused = Почтаи электронии асосӣ алакай тасдиқ карда шуд
 
 
 password-strength-inline-passwords-match = Ниҳонвожаҳо мувофиқат мекунанд

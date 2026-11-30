@@ -66,11 +66,6 @@ reset-pwd-link-damaged-header = Titzolïx ruwäch ri man ütz ta ruximonel ewan 
 reset-pwd-link-damaged-message = K'a k'o na taq tz'ib' nrajo' ri ximonel xapïtz' ruma ri' toq rik'in jub'a' xq'at ruma ri ataqoya'l richin winäq. Tachajij ruwachib'enik ri ochochib'äl richin natojtob'ej chik.
 
 
-primary-email-confirmation-link-reused = Xjikib'äx yan ri nab'ey taqoya'l
-signin-confirmation-link-reused = Xjikib'äx yan rutikirisaxik molojri'ïl
-confirmation-link-reused-message = Chi ri ruximonel jikib'anïk xokisäx yan, xa xe tikirel nokisäx jun mul.
-
-
 ready-use-service = Wakami yatikïr chik nawokisaj { $serviceName }
 ready-account-ready = ¡Ütz chik ri rub'i' ataqoya'l!
 ready-continue = Titikïr chik el

@@ -104,18 +104,6 @@ resend-link-success-banner-heading = Új hivatkozás lett küldve az e-mail-cím
 resend-success-banner-description = Adja hozzá az { $accountsEmail } címet a névjegyei közé, a sima kézbesítés érdekében.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Banner bezárása
-brand-prelaunch-title = A { -product-firefox-accounts } új neve { -product-mozilla-accounts } lesz november 1-jén
-brand-prelaunch-subtitle = Továbbra is ugyanazzal a felhasználónévvel és jelszóval fog bejelentkezni, és nincs más változás a használt termékekben.
-brand-postlaunch-title = Átneveztük a { -product-firefox-accounts }at { -product-mozilla-accounts }ra. Továbbra is ugyanazzal a felhasználónévvel és jelszóval fog bejelentkezni, és nincs más változás a használt termékekben.
-brand-learn-more = További tudnivalók
-brand-close-banner =
-    .alt = Banner bezárása
-brand-m-logo =
-    .alt = { -brand-mozilla } m logó
-
-
 button-back-aria-label = Vissza
 button-back-title = Vissza
 
@@ -126,15 +114,6 @@ recovery-key-pdf-download-error = Sajnos probléma merült fel a fiók-helyreál
 
 button-passkey-signin = Jelentkezzen be jelkulcs segítségével
 button-passkey-signin-loading = Biztonságos bejelentkezés…
-
-
-choose-newsletters-prompt-2 = Kapjon többet a { -brand-mozilla(ending: "accented") }ból:
-choose-newsletters-option-latest-news =
-    .label = Iratkozzon fel a legfrissebb híreinkre és termékeinkre
-choose-newsletters-option-test-pilot =
-    .label = Korai hozzáférés az új termékek teszteléséhez
-choose-newsletters-option-reclaim-the-internet =
-    .label = Felhívások az internet visszaszerzésére
 
 
 dark-mode-toggle-light = Világos
@@ -354,11 +333,6 @@ remember-password-passkey-text = Van jelkulcsa, vagy emlékszik a jelszavára?
 remember-password-signin-link = Bejelentkezés
 
 
-primary-email-confirmation-link-reused = Az elsődleges e-mail már meg lett erősítve
-signin-confirmation-link-reused = A bejelentkezés már meg lett erősítve
-confirmation-link-reused-message = A megerősítési hivatkozás már volt használva, és csak egyszer használható.
-
-
 locale-toggle-select-label = Válasszon nyelvet
 locale-toggle-browser-default = Böngésző alapértelmezése
 error-bad-request = Hibás kérés
@@ -370,10 +344,6 @@ pair-unsupported-hint-step-close-page = Oldal bezárása
 pair-unsupported-hint-step-app-menu = Koppintson az <b>alkalmazásmenüre</b>
 pair-unsupported-hint-step-sign-in = <b>Jelentkezzen be</b>, majd olvassa le a kódot
 pair-unsupported-hint-learn-more-link = További tudnivalók
-
-
-password-info-balloon-why-password-info = Erre a jelszóra van szüksége a nálunk tárolt titkosított adatok eléréséhez.
-password-info-balloon-reset-risk-info = Az alaphelyzetbe állítás azt jelenti, hogy elvesztheti az adatait, például a jelszavait és könyvjelzőit.
 
 
 password-strength-long-instruction = Válasszon erős jelszót, melyet más oldalakon nem használt. Győződjön meg róla, hogy megfelel a biztonsági követelményeknek:

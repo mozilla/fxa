@@ -71,18 +71,6 @@ resend-link-success-banner-heading = Lotura berri bat bidali da zure helbide ele
 resend-success-banner-description = Gehitu { $accountsEmail } zure kontaktuetara arazorik gabeko bidalketarako.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Itxi iragarki-banda
-brand-prelaunch-title = { -product-firefox-accounts } berrizendatuko da azaroaren batean { -product-mozilla-accounts }
-brand-prelaunch-subtitle = Erabiltzaile-izen eta pasahitz berarekin hasiko duzu saioa oraindik, eta ez dago beste aldaketarik erabiltzen dituzun produktuetan.
-brand-postlaunch-title = { -product-firefox-accounts } { -product-mozilla-accounts } izena jarri diegu. Erabiltzaile-izen eta pasahitz berarekin hasiko duzu saioa oraindik, eta ez dago beste aldaketarik erabiltzen dituzun produktuetan.
-brand-learn-more = Argibide gehiago
-brand-close-banner =
-    .alt = Itxi pankarta
-brand-m-logo =
-    .alt = { -brand-mozilla } logoa
-
-
 button-back-aria-label = Atzera
 button-back-title = Atzera
 
@@ -93,15 +81,6 @@ recovery-key-pdf-download-error = Arazo bat izan da kontua berreskuratzeko gakoa
 
 button-passkey-signin = Hasi saioa sarbide-gakoa erabilita
 button-passkey-signin-loading = Modu seguruan saioa hasten…
-
-
-choose-newsletters-prompt-2 = Lortu gehiago { -brand-mozilla }-tik:
-choose-newsletters-option-latest-news =
-    .label = Lortu gure azken berriak eta produktuen eguneraketak
-choose-newsletters-option-test-pilot =
-    .label = Produktu berriak probatzeko sarbidea goiztiarra
-choose-newsletters-option-reclaim-the-internet =
-    .label = Ekintza alertak Internet berreskuratzeko
 
 
 dark-mode-toggle-light = Argia
@@ -321,11 +300,6 @@ remember-password-passkey-text = Sarbide-gakoa duzu edo pasahitza gogoratzen duz
 remember-password-signin-link = Hasi saioa
 
 
-primary-email-confirmation-link-reused = Helbide elektroniko nagusia dagoeneko berretsita
-signin-confirmation-link-reused = Saio-hasiera dagoeneko berretsita
-confirmation-link-reused-message = Berrespen-lotura hori erabilita dago eta behin bakarrik erabil daiteke.
-
-
 locale-toggle-select-label = Hautatu hizkuntza
 locale-toggle-browser-default = Nabigatzailearen lehenetsia
 error-bad-request = Eskaera okerra
@@ -337,10 +311,6 @@ pair-unsupported-hint-step-close-page = Itxi orri hau
 pair-unsupported-hint-step-app-menu = Sakatu <b>aplikazio-menua</b>
 pair-unsupported-hint-step-sign-in = <b>Hasi saioa</b>, gero eskaneatu kodea
 pair-unsupported-hint-learn-more-link = Argibide gehiago
-
-
-password-info-balloon-why-password-info = Pasahitz hau behar duzu gurekin gordetzen dituzun datu enkriptatuak atzitzeko.
-password-info-balloon-reset-risk-info = Berrezartze batek pasahitzak eta laster-markak bezalako datuak galdu ahal izatea esan nahi du.
 
 
 password-strength-long-instruction = Hautatu aurretik beste guneetan erabili ez duzun pasahitz sendo bat. Ziurtatu segurtasun-eskakizunak betetzen dituela:

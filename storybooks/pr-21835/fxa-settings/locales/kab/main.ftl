@@ -57,20 +57,8 @@ app-logo-alt-3 =
 resend-success-banner-description = Rnu { $accountsEmail } ɣer yinermisen-ik akken ad tḍemneḍ armas yelhan n yiznan.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Mdel aɣarrac
-brand-learn-more = Issin ugar
-brand-close-banner =
-    .alt = Mdel aɣarrac
-brand-m-logo =
-    .alt = alugu n { -brand-mozilla } m
-
-
 button-back-aria-label = Uɣal
 button-back-title = Uɣal
-
-
-choose-newsletters-prompt-2 = Awi ugar seg { -brand-mozilla }:
 
 
 datablock-download =
@@ -171,11 +159,6 @@ link-expired-new-link-button = Awi aseɣwen amaynut
 
 remember-password-text = Cfu ɣef awal uffir?
 remember-password-signin-link = Kcem
-
-
-primary-email-confirmation-link-reused = Imayl amezwaru ittwasentem yakan
-signin-confirmation-link-reused = Tuqqna tettwasentem yakan
-confirmation-link-reused-message = Aseɣwen n usentem yettwaseqdec yakan, tzemreḍ kan ad tesqedceḍ yiwet n tikkelt.
 
 
 error-bad-request = Yir tuttra

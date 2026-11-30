@@ -70,18 +70,6 @@ resend-link-success-banner-heading = ਤੁਹਾਡੀ ਈਮੇਲ ਉੱਤ�
 resend-success-banner-description = ਸੁਚਾਰੂ ਡਿਲਵਰੀ ਯਕੀਨੀ ਬਣਾਉਣ ਵਾਸਤੇ { $accountsEmail } ਨੂੰ ਆਪਣੇ ਸੰਪਰਕਾਂ ਵਿੱਚ ਜੋੜੋ।
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = ਬੈਨਰ ਬੰਦ ਕਰੋ
-brand-prelaunch-title = 1 ਨਵੰਬਰ ਨੂੰ { -product-firefox-accounts } ਦਾ ਨਾਂ ਬਦਲ ਕੇ { -product-mozilla-accounts } ਕੀਤਾ ਜਾਵੇਗਾ
-brand-prelaunch-subtitle = ਤੁਸੀਂ ਹਾਲੇ ਵੀ ਉਸੇ ਵਰਤੋਂਕਾਰ-ਨਾਂ ਅਤੇ ਪਾਸਵਰਡ ਨੂੰ ਸਾਈਨ ਇਨ ਕਰਨ ਲਈ ਵਰਤੋਂਗੇ ਅਤੇ ਤੁਹਾਡੇ ਵਲੋਂ ਵਰਤੇ ਜਾਂਦੇ ਉਤਪਾਦਾਂ ਵਿੱਚ ਹੋਰ ਕੋਈ ਤਬਦੀਲੀ ਨਹੀਂ ਆਵੇਗੀ।
-brand-postlaunch-title = { -product-firefox-accounts } ਖਾਤਿਆਂ ਦਾ ਨਾਂ ਬਦਲ ਕੇ { -product-mozilla-accounts } ਖਾਤੇ ਕਰ ਦਿੱਤਾ ਹੈ। ਤੁਸੀਂ ਹਾਲੇ ਵੀ ਉਸੇ ਵਰਤੋਂਕਾਰ-ਨਾਂ ਅਤੇ ਪਾਸਵਰਡ ਨੂੰ ਸਾਈਨ ਇਨ ਕਰਨ ਲਈ ਵਰਤੋਂਗੇ ਅਤੇ ਤੁਹਾਡੇ ਵਲੋਂ ਵਰਤੇ ਜਾਂਦੇ ਉਤਪਾਦਾਂ ਵਿੱਚ ਹੋਰ ਕੋਈ ਤਬਦੀਲੀ ਨਹੀਂ ਆਵੇਗੀ।
-brand-learn-more = ਹੋਰ ਜਾਣੋ
-brand-close-banner =
-    .alt = ਬੈਨਰ ਬੰਦ ਕਰੋ
-brand-m-logo =
-    .alt = { -brand-mozilla } m ਲੋਗੋ
-
-
 button-back-aria-label = ਪਿੱਛੇ
 button-back-title = ਪਿੱਛੇ
 
@@ -92,15 +80,6 @@ recovery-key-pdf-download-error = ਅਫ਼ਸੋਸ, ਤੁਹਾਡੀ ਖਾ�
 
 button-passkey-signin = ਪਾਸ-ਕੀ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ
 button-passkey-signin-loading = ਸੁਰੱਖਿਅਤ ਢੰਗ ਨਾਲ ਸਾਈਨ ਇਨ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…
-
-
-choose-newsletters-prompt-2 = { -brand-mozilla } ਤੋਂ ਹੋਰ ਲਵੋ:
-choose-newsletters-option-latest-news =
-    .label = ਸਾਡੀਆਂ ਨਵੀਆਂ ਖ਼ਬਰਾਂ ਅਤੇ ਉਤਪਾਦ ਅੱਪਡੇਟ ਲਵੋ
-choose-newsletters-option-test-pilot =
-    .label = ਨਵੇਂ ਉਤਪਾਦਾਂ ਨੂੰ ਟੈਸਟ ਕਰਨ ਲਈ ਛੇਤੀ ਪਹੁੰਚ
-choose-newsletters-option-reclaim-the-internet =
-    .label = ਇੰਟਰਨੈੱਟ ਉੱਤੇ ਦਾਅਵਾ ਕਰਨ ਲਈ ਕਾਰਵਾਈ ਚੇਤਾਵਨੀਆਂ
 
 
 dark-mode-toggle-light = ਹਲਕਾ
@@ -307,11 +286,6 @@ remember-password-text = ਤੁਹਾਡੇ ਪਾਸਵਰਡ ਨੂੰ ਯਾ�
 remember-password-signin-link = ਸਾਈਨ ਇਨ
 
 
-primary-email-confirmation-link-reused = ਮੁੱਢਲਾ ਈਮੇਲ ਪਹਿਲਾਂ ਹੀ ਤਸਦੀਕ ਕੀਤਾ ਹੈ
-signin-confirmation-link-reused = ਸਾਈਨ-ਇਨ ਨੂੰ ਪਹਿਲਾਂ ਹੀ ਤਸਦੀਕ ਕੀਤਾ ਹੈ
-confirmation-link-reused-message = ਇਹ ਪੁਸ਼ਟੀ ਲਿੰਕ ਪਹਿਲਾਂ ਹੀ ਵਰਤਿਆ ਗਿਆ ਸੀ, ਅਤੇ ਸਿਰਫ਼ ਇੱਕ ਵਾਰ ਹੀ ਵਰਤਿਆ ਜਾ ਸਕਦਾ ਹੈ।
-
-
 locale-toggle-select-label = ਭਾਸ਼ਾ ਨੂੰ ਚੁਣੋ
 locale-toggle-browser-default = ਬਰਾਊਜ਼ਰ ਮੂਲ
 error-bad-request = ਖ਼ਰਾਬ ਬੇਨਤੀ
@@ -321,10 +295,6 @@ error-bad-request-page-title = ਖ਼ਰਾਬ ਬੇਨਤੀ
 pair-unsupported-hint-heading = ਐਪ ਵਿੱਚ ਪੇਅਰ ਕਰਨ ਨੂੰ ਪੂਰਾ ਕਰੋ
 pair-unsupported-hint-step-close-page = ਇਸ ਸਫ਼ੇ ਨੂੰ ਬੰਦ ਕਰੋ
 pair-unsupported-hint-learn-more-link = ਹੋਰ ਜਾਣੋ
-
-
-password-info-balloon-why-password-info = ਸਾਡੇ ਕੋਲ ਸੰਭਾਲੇ ਹੋਏ ਤੁਹਾਡੇ ਕਿਸੇ ਵੀ ਇੰਕ੍ਰਿਪਟ ਹੋਏ ਡਾਟੇ ਨੂੰ ਵਰਤਣ ਲਈ ਤੁਹਾਨੂੰ ਇਹ ਪਾਸਵਰਡ ਚਾਹੀਦਾ ਹੈ।
-password-info-balloon-reset-risk-info = ਮੁੜ-ਸੈੱਟ ਕਰਨ ਦਾ ਅਰਥ ਹੈ ਕਿ ਪਾਸਵਰਡ ਤੇ ਬੁੱਕਮਾਰਕਾਂ ਵਰਗੇ ਡੇਟੇ ਨੂੰ ਸੰਭਾਵਿਤ ਤੌਰ ਉੱਤੇ ਗੁਆ ਦੇਣਾ।
 
 
 password-strength-short-instruction = ਕੋਈ ਮਜ਼ਬੂਤ ਪਾਸਵਰਡ ਚੁਣੋ:

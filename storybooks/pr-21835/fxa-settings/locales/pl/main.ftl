@@ -219,18 +219,6 @@ resend-link-success-banner-heading = Nowy odnośnik został wysłany na Twój ad
 resend-success-banner-description = Dodaj { $accountsEmail } do kontaktów, aby zapewnić odbiór wiadomości.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Zamknij komunikat
-brand-prelaunch-title = 1 listopada nazwa „{ -product-firefox-accounts(capitalization: "lower", case: "nom") }” zostanie zmieniona na „{ -product-mozilla-accounts(capitalization: "lower", case: "nom") }”
-brand-prelaunch-subtitle = Nadal będziesz się logować przy użyciu tej samej nazwy użytkownika i hasła i nie będzie żadnych innych zmian w produktach, z których korzystasz.
-brand-postlaunch-title = Zmieniliśmy nazwę „{ -product-firefox-accounts(capitalization: "lower", case: "nom") }” na „{ -product-mozilla-accounts(capitalization: "lower", case: "nom") }”. Nadal będziesz się logować przy użyciu tej samej nazwy użytkownika i hasła i nie będzie żadnych innych zmian w produktach, z których korzystasz.
-brand-learn-more = Więcej informacji
-brand-close-banner =
-    .alt = Zamknij komunikat
-brand-m-logo =
-    .alt = Logo „m” { -brand-mozilla(case: "gen") }
-
-
 button-back-aria-label = Wstecz
 button-back-title = Wstecz
 
@@ -241,15 +229,6 @@ recovery-key-pdf-download-error = Przepraszamy, wystąpił problem podczas pobie
 
 button-passkey-signin = Zaloguj się za pomocą klucza dostępu
 button-passkey-signin-loading = Bezpieczne logowanie…
-
-
-choose-newsletters-prompt-2 = Więcej od { -brand-mozilla(case: "gen") }:
-choose-newsletters-option-latest-news =
-    .label = Najnowsze aktualności i informacje o produktach
-choose-newsletters-option-test-pilot =
-    .label = Wczesny dostęp do testowania nowych produktów
-choose-newsletters-option-reclaim-the-internet =
-    .label = Wezwania do działań mających na celu odzyskanie Internetu
 
 
 datablock-download =
@@ -443,18 +422,9 @@ remember-password-text = Pamiętasz hasło?
 remember-password-signin-link = Zaloguj się
 
 
-primary-email-confirmation-link-reused = Główny adres e-mail został już potwierdzony
-signin-confirmation-link-reused = Już potwierdzono logowanie
-confirmation-link-reused-message = Ten odnośnik potwierdzenia został już użyty, a może być używany tylko raz.
-
-
 locale-toggle-select-label = Wybierz język
 locale-toggle-browser-default = Domyślny język przeglądarki
 error-bad-request = Błędne żądanie
-
-
-password-info-balloon-why-password-info = To hasło jest potrzebne, aby uzyskać dostęp do wszystkich zaszyfrowanych danych przechowywanych u nas.
-password-info-balloon-reset-risk-info = Zmiana hasła oznacza, że możliwa jest utrata danych, takich jak hasła i zakładki.
 
 
 password-strength-long-instruction = Wybierz silne hasło, którego wcześniej nie używano na innych witrynach. Upewnij się, że spełnia ono wymagania bezpieczeństwa:
