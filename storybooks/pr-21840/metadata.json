@@ -1,0 +1,13 @@
+{
+  "commit": "8fcd4d354aa5025e0fc90e6c9619d8723d342bea",
+  "summary": "chore(deps): upgrade Node to 26.13.1 Active LTS",
+  "description": "Because:\n\n* Node 26 is Active LTS, and Node 26 and @types/node 26 break code that works on Node 24.\n\nThis commit:\n\n* Pins Node 26.13.1 in .nvmrc, engines, CircleCI images (tag -v13), Dockerfiles and BLEnder.\n* Moves @types/node to ^26.6.6 and nan to 2.30.0 in yarn.lock.\n* Fixes the type errors from @types/node 26 on TypeScript 5.5.\n* Fixes rmdirSync recursive and the SlowBuffer use in the test mail helper.\n\nCloses FXA-15023",
+  "timestamp": 1796061757000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel",
+    "fxa-react",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
