@@ -1,8 +1,8 @@
 {
-  "commit": "da7f8ca0fc94d6b53e55216c96642f19f936f267",
-  "summary": "Merge pull request #21837 from mozilla/dependabot/github_actions/codeql-action-d394343f9a",
-  "description": "chore(deps): bump the codeql-action group with 3 updates",
-  "timestamp": 1796060323000,
+  "commit": "9a55a325e5e9bd02971592625ffe276669e02447",
+  "summary": "Merge pull request #21834 from mozilla/fxa-14985",
+  "description": "feat(auth): localize passkey default names by transport",
+  "timestamp": 1796067077000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
