@@ -67,18 +67,6 @@ resend-link-success-banner-heading = 已將新鏈結寄送到您的信箱。
 resend-success-banner-description = 請將 { $accountsEmail } 加到通訊錄以確保收信正常。
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = 關閉橫幅
-brand-prelaunch-title = 11 月 1 日起，{ -product-firefox-accounts }將更名為 { -product-mozilla-accounts }
-brand-prelaunch-subtitle = 您仍可使用相同的帳號與密碼登入，能使用的產品服務內容也維持不變。
-brand-postlaunch-title = 我們已將 { -product-firefox-accounts }更名為 { -product-mozilla-accounts }。您仍可使用相同的帳號與密碼登入，能使用的產品服務內容也維持不變。
-brand-learn-more = 更多資訊
-brand-close-banner =
-    .alt = 關閉橫幅
-brand-m-logo =
-    .alt = { -brand-mozilla } m 標誌
-
-
 button-back-aria-label = 上一頁
 button-back-title = 上一頁
 
@@ -89,15 +77,6 @@ recovery-key-pdf-download-error = 很抱歉，下載帳號救援金鑰時發生�
 
 button-passkey-signin = 使用 Passkey 登入
 button-passkey-signin-loading = 正在安全地登入…
-
-
-choose-newsletters-prompt-2 = 獲得 { -brand-mozilla } 的更多消息：
-choose-newsletters-option-latest-news =
-    .label = 獲得我們的最新消息與最新產品資訊
-choose-newsletters-option-test-pilot =
-    .label = 搶先體驗最新產品
-choose-newsletters-option-reclaim-the-internet =
-    .label = 採取行動奪回網路環境
 
 
 dark-mode-toggle-light = 亮色
@@ -305,11 +284,6 @@ remember-password-passkey-text = 之前打過 Passkey，或還記得密碼嗎？
 remember-password-signin-link = 登入
 
 
-primary-email-confirmation-link-reused = 主要電子郵件地址已經驗證過了
-signin-confirmation-link-reused = 已確認過此次登入
-confirmation-link-reused-message = 該確認鏈結只能使用一次，已經被使用過了。
-
-
 locale-toggle-select-label = 選擇語言
 locale-toggle-browser-default = 瀏覽器預設值
 error-bad-request = 請求錯誤
@@ -321,10 +295,6 @@ pair-unsupported-hint-step-close-page = 關閉此分頁
 pair-unsupported-hint-step-app-menu = 點擊<b>應用程式選單</b>
 pair-unsupported-hint-step-sign-in = <b>登入</b>，然後掃描 QR Code
 pair-unsupported-hint-learn-more-link = 更多資訊
-
-
-password-info-balloon-why-password-info = 需要使用此密碼才能存取所有您儲存在我們這的加密資料。
-password-info-balloon-reset-risk-info = 進行重設，可能會失去網頁密碼、書籤等資料。
 
 
 password-strength-long-instruction = 請使用您從未使用過的、足夠強大的密碼。密碼應符合下列安全性要求：

@@ -67,18 +67,6 @@ resend-link-success-banner-heading = Un nove ligamine ha essite inviate a tu ema
 resend-success-banner-description = Adde { $accountsEmail } a tu contactos pro assecurar le livration.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Clauder bandiera
-brand-prelaunch-title = Le { -product-firefox-accounts } sera renominate { -product-mozilla-accounts } desde le 1 de novembre
-brand-prelaunch-subtitle = Tu ancora accedera con le mesme nomine de usator e contrasigno, e il non ha alcun altere cambiamentos al productos que tu usa.
-brand-postlaunch-title = Nos ha renominate { -product-firefox-accounts } a { -product-mozilla-accounts }. Tu ancora accedera con le mesme nomine de usator e contrasigno, e il non ha alcun altere cambiamentos al productos que tu usa.
-brand-learn-more = Pro saper plus
-brand-close-banner =
-    .alt = Clauder bandiera
-brand-m-logo =
-    .alt = Logo con le m de  { -brand-mozilla }
-
-
 button-back-aria-label = Retro
 button-back-title = Retro
 
@@ -89,15 +77,6 @@ recovery-key-pdf-download-error = Desolate, il habeva un problema discargante tu
 
 button-passkey-signin = Accede con clave-contrasigno
 button-passkey-signin-loading = Accedente con securitate…
-
-
-choose-newsletters-prompt-2 = Obtene plus de { -brand-mozilla }:
-choose-newsletters-option-latest-news =
-    .label = Recipe le ultime actualisationes de tu novas e productos
-choose-newsletters-option-test-pilot =
-    .label = Accesso precoce pro verificar nove productos
-choose-newsletters-option-reclaim-the-internet =
-    .label = Avisos de action pro reprender le controlo de internet
 
 
 dark-mode-toggle-light = Clar
@@ -317,11 +296,6 @@ remember-password-passkey-text = Ha tu un clave-contrasigno o te memora tu de tu
 remember-password-signin-link = Aperir session
 
 
-primary-email-confirmation-link-reused = Email primari ja confirmate
-signin-confirmation-link-reused = Session ja confirmate
-confirmation-link-reused-message = Ille ligamine de confirmation ha ja essite usate, e pote esser usate solmente un vice.
-
-
 locale-toggle-select-label = Eliger le lingua
 locale-toggle-browser-default = Navigator predefinite
 error-bad-request = Mal requesta
@@ -333,10 +307,6 @@ pair-unsupported-hint-step-close-page = Clauder iste pagina
 pair-unsupported-hint-step-app-menu = Tocca le <b>menu del applicationes</b>
 pair-unsupported-hint-step-sign-in = <b>Accede</b>, pois scande le codice
 pair-unsupported-hint-learn-more-link = Pro saper plus
-
-
-password-info-balloon-why-password-info = Te besonia iste contrasigno pro acceder ulle datos cryptate que tu immagazina con nos.
-password-info-balloon-reset-risk-info = Un remontage significa potentialmente perder datos como contrasignos e marcapaginas.
 
 
 password-strength-long-instruction = Elige un contrasigno complexe que tu non ha usate sur altere sitos.

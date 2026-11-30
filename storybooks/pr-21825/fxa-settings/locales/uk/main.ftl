@@ -177,32 +177,11 @@ resend-link-success-banner-heading = Нове посилання надісла�
 resend-success-banner-description = Додайте { $accountsEmail } до своїх контактів, щоб гарантовано отримувати повідомлення.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Закрити банер
-brand-prelaunch-title = 1 листопада { -product-firefox-accounts } буде перейменовано на { -product-mozilla-accounts(capitalization: "upper") }
-brand-prelaunch-subtitle = Ви й надалі можете використовувати те саме ім'я користувача та пароль, а продукти, якими ви користуєтеся, не змінюватимуться.
-brand-postlaunch-title = Ми змінили назву { -product-firefox-accounts } на { -product-mozilla-accounts(capitalization: "upper") }. Ви й надалі можете використовувати те саме ім'я користувача та пароль, а продукти, якими ви користуєтеся, не змінюватимуться.
-brand-learn-more = Докладніше
-brand-close-banner =
-    .alt = Закрити банер
-brand-m-logo =
-    .alt = Логотип m { -brand-mozilla }
-
-
 button-back-aria-label = Назад
 button-back-title = Назад
 
 
 recovery-key-pdf-download-error = На жаль, виникла проблема із завантаженням ключа відновлення облікового запису.
-
-
-choose-newsletters-prompt-2 = Отримайте більше від { -brand-mozilla }:
-choose-newsletters-option-latest-news =
-    .label = Отримуйте наші останні новини та оновлення продуктів
-choose-newsletters-option-test-pilot =
-    .label = Ранній доступ до тестування нових продуктів
-choose-newsletters-option-reclaim-the-internet =
-    .label = Сповіщення про дії для відновлення доступу до інтернету
 
 
 datablock-download =
@@ -360,16 +339,7 @@ remember-password-text = Пам'ятаєте свій пароль?
 remember-password-signin-link = Увійти
 
 
-primary-email-confirmation-link-reused = Основна адреса електронної пошти вже підтверджена
-signin-confirmation-link-reused = Вхід вже підтверджений
-confirmation-link-reused-message = Це посилання для підтвердження вже було використане, і може використовуватись лише один раз.
-
-
 error-bad-request = Неправильний запит
-
-
-password-info-balloon-why-password-info = Пароль потрібен для доступу до збережених зашифрованих даних.
-password-info-balloon-reset-risk-info = Скидання пароля може призвести до втрати даних, як-от паролів і закладок.
 
 
 password-strength-inline-min-length = Принаймні 8 символів

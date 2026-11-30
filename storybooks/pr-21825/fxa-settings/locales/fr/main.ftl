@@ -83,18 +83,6 @@ resend-link-success-banner-heading = Un nouveau lien a été envoyé à votre ad
 resend-success-banner-description = Ajoutez { $accountsEmail } à vos contacts pour assurer la bonne réception des messages.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Fermer la bannière
-brand-prelaunch-title = Les { -product-firefox-accounts } seront renommés { -product-mozilla-accounts } le 1er novembre
-brand-prelaunch-subtitle = Vous pourrez toujours vous connecter avec le même nom d’utilisateur et le même mot de passe, et il n’y aura aucun autre changement concernant les produits que vous utilisez.
-brand-postlaunch-title = Nous avons renommé les { -product-firefox-accounts } en { -product-mozilla-accounts }. Vous pourrez toujours vous connecter avec le même nom d’utilisateur et le même mot de passe, et il n’y aura aucun autre changement concernant les produits que vous utilisez.
-brand-learn-more = En savoir plus
-brand-close-banner =
-    .alt = Fermer la bannière
-brand-m-logo =
-    .alt = Logo { -brand-mozilla } m
-
-
 button-back-aria-label = Retour
 button-back-title = Retour
 
@@ -105,15 +93,6 @@ recovery-key-pdf-download-error = Un problème est survenu lors du téléchargem
 
 button-passkey-signin = Se connecter avec une clé d’accès
 button-passkey-signin-loading = Connexion sécurisée…
-
-
-choose-newsletters-prompt-2 = Recevez plus d’informations de la part de { -brand-mozilla } :
-choose-newsletters-option-latest-news =
-    .label = Recevoir nos dernières actualités et actualités produit
-choose-newsletters-option-test-pilot =
-    .label = Accès en avant-première pour tester de nouveaux produits
-choose-newsletters-option-reclaim-the-internet =
-    .label = Actions pour reprendre le contrôle d’Internet
 
 
 dark-mode-toggle-light = Clair
@@ -333,11 +312,6 @@ remember-password-passkey-text = Vous avez une clé d’accès ou vous souvenez 
 remember-password-signin-link = Connectez-vous
 
 
-primary-email-confirmation-link-reused = Adresse e-mail principale déjà confirmée
-signin-confirmation-link-reused = Connexion déjà confirmée
-confirmation-link-reused-message = Ce lien de confirmation a déjà été utilisé et ne peut être utilisé qu’une seule fois.
-
-
 locale-toggle-select-label = Choisir la langue
 locale-toggle-browser-default = Navigateur par défaut
 error-bad-request = Requête incorrecte
@@ -349,10 +323,6 @@ pair-unsupported-hint-step-close-page = Fermer cette page
 pair-unsupported-hint-step-app-menu = Appuyez sur le <b>menu de l’application</b>
 pair-unsupported-hint-step-sign-in = <b>Connectez-vous</b>, puis scannez le code
 pair-unsupported-hint-learn-more-link = En savoir plus
-
-
-password-info-balloon-why-password-info = Vous avez besoin de ce mot de passe pour accéder aux données chiffrées que vous stockez chez nous.
-password-info-balloon-reset-risk-info = Une réinitialisation implique potentiellement la perte de données telles que les mots de passe et les marque-pages.
 
 
 password-strength-long-instruction = Choisissez un mot de passe compliqué que vous n’avez pas utilisé sur d’autres sites. Assurez-vous qu’il répond aux exigences de sécurité :
@@ -1438,7 +1408,7 @@ pair2-supplicant-connect-hint-page-title = Terminez l’association dans l’app
 pair2-supplicant-ready-to-scan-heading = Comment connecter un appareil
 pair2-supplicant-ready-to-scan-instruction = Sur votre ordinateur, ouvrez { -brand-firefox } et consultez <b>firefox.com/pair</b> puis suivez les instructions à l’écran pour connecter cet appareil mobile.
 pair2-supplicant-ready-to-scan-learn-more-link = En savoir plus
-pair2-supplicant-ready-to-scan-page-title = Prêt·e à scanner
+pair2-supplicant-ready-to-scan-page-title = Prêt pour le scan
 
 
 pair2-supplicant-sync-success-heading = Votre appareil est connecté

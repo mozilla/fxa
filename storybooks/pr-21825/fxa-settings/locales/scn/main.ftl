@@ -63,32 +63,11 @@ resend-link-success-banner-heading = Mannammu na lijami nova ô to nnirizzu di p
 resend-success-banner-description = Junci { $accountsEmail } ê to cuntatti pi nun aviri prubblemi câ cunzigna.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Chiuji bannera
-brand-prelaunch-title = I { -product-firefox-accounts } addivèntanu { -product-mozilla-accounts } dû 1ᵘ di nuvèmmiru
-brand-prelaunch-subtitle = Trasi sempri cû stissu nomu utenti e a stissa chiavi, e nun cc’è nuḍḍu autru canciamentu nnî prudutti chi usi.
-brand-postlaunch-title = Canciamu u nomu dî { -product-firefox-accounts } a { -product-mozilla-accounts }. Trasi sempri cû stissu nomu utenti e a stissa chiavi, e nun cc’è nuḍḍu autru canciamentu nnî prudutti chi usi.
-brand-learn-more = Cchiù nfurmazzioni
-brand-close-banner =
-    .alt = Chiuji bannera
-brand-m-logo =
-    .alt = Mercu di { -brand-mozilla } m
-
-
 button-back-aria-label = Nn’arrè
 button-back-title = Nn’arrè
 
 
 recovery-key-pdf-download-error = Ni dispiaci, cci fu un prubblema nnô scarricamentu dâ to chiavi di ricùpiru dû cuntu.
-
-
-choose-newsletters-prompt-2 = Ricivi cchiù assai di { -brand-mozilla }:
-choose-newsletters-option-latest-news =
-    .label = Ricivi l’ùrtimi nutizzi e attualizzi ncapu ê prudutti
-choose-newsletters-option-test-pilot =
-    .label = Accessu ’n antiprima pi pruvari i prudutti novi
-choose-newsletters-option-reclaim-the-internet =
-    .label = Abbisi di azzioni pi pigghiàriti arrè u cuntrollu dâ riti
 
 
 datablock-download =
@@ -248,16 +227,7 @@ remember-password-text = Ti ricordi a to chiavi?
 remember-password-signin-link = Trasi
 
 
-primary-email-confirmation-link-reused = U nnirizzu di posta elittrònica primariu già fu cunfirmatu
-signin-confirmation-link-reused = A trasuta già fu cunfirmata
-confirmation-link-reused-message = Sta lijami di cunferma fu già usata, e po èssiri usata na vota sula.
-
-
 error-bad-request = Dumanna nun vàlita
-
-
-password-info-balloon-why-password-info = Ti serbi sta chiavi pi accèdiri a tutti i dati crittati chi sarbi cu nuiautri.
-password-info-balloon-reset-risk-info = Risittari u cuntu veni a diri chi putissi pèrdiri dati a tipu chiavi e nzingalibbra.
 
 
 password-strength-inline-min-length = Armenu 8 caràttari

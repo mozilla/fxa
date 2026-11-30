@@ -50,25 +50,11 @@ resend-link-success-banner-heading = താങ്ങളുടെ ഇതപാല
 resend-success-banner-description = തടസ്സമില്ലാത്ത വിതരണത്തിനു് { $accountsEmail }-നെ താങ്ങളുടെ വിളിപ്പട്ടികയിലോട്ടു് ചേൎക്കുക
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = പടക്കൊടി അടയ്ക്കുക
-brand-prelaunch-title = നവമ്പർ ഒന്നാംതീയതിക്കു് { -product-firefox-accounts }-ന്റെ പേരു് { -product-mozilla-accounts }-ആയി തീരും.
-brand-prelaunch-subtitle = താങ്ങൾ അതേ ഒളിവാക്കും ഉപയോക്തൃപ്പേരുകൊണ്ടു് പ്രവേശിക്കും, താങ്ങളൾ ഉപയോഗിക്കുന്ന ഉൽപ്പന്നങ്ങളിൽ ഒരു മാറ്റാവുമുണ്ടാവത്തില്ല.
-brand-learn-more = കൂടുതല്‍ അറിയുക
-brand-close-banner =
-    .alt = പടക്കൊടി അടയ്ക്കുക
-brand-m-logo =
-    .alt = { -brand-mozilla } m അടയാളം
-
-
 button-back-aria-label = പുറകോട്ടു്
 button-back-title = പുറകോട്ടു്
 
 
 recovery-key-pdf-download-error = അക്കൌണ്ടു് വീണ്ടെടുപ്പു് സങ്കേതം ഇറക്കിവയ്ക്കുന്നതിലു് എന്തോ കുഴപ്പമുണ്ടായി.
-
-
-choose-newsletters-prompt-2 = { -brand-mozilla }-ൽ നിന്നു് ഇനിയും നേടുക
 
 
 datablock-download =
@@ -190,10 +176,6 @@ link-expired-new-link-button = പുതിയ കണ്ണിക്കായി
 
 remember-password-text = ഒളിവാക്കു് ഓൎമ്മയുണ്ടോ?
 remember-password-signin-link = പ്രവേശിക്കുക
-
-
-primary-email-confirmation-link-reused = പ്രാഥമിക ഇതപാൽ മുൻപേ ഉറപ്പിച്ചതാണു്
-signin-confirmation-link-reused = പ്രവേശനം ഉറപ്പിച്ചു
 
 
 error-bad-request = കേടായ അഭ്യൎത്ഥനം

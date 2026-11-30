@@ -67,18 +67,6 @@ resend-link-success-banner-heading = Nowy wótkaz jo se pósłał na wašu e-mai
 resend-success-banner-description = Pśidajśo swójim kontaktam { $accountsEmail }, aby dodaśe bźez problemow zawěsćił.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Chórgoj zacyniś
-brand-prelaunch-title = { -product-firefox-accounts } se 1. nowembra do { -product-mozilla-accounts } pśemjenijo
-brand-prelaunch-subtitle = Pśizjawijośo se ze samskim wužywaŕskim mjenim a gronidłom a njebudu dalšne změny na produktach, kótarež wužywaśo.
-brand-postlaunch-title = Smy { -product-firefox-accounts } do { -product-mozilla-accounts } pśemjenili. Pśizjawijośo se ze samskim wužywaŕskim mjenim a gronidłom a njebudu dalšne změny na produktach, kótarež wužywaśo.
-brand-learn-more = Dalšne informacije
-brand-close-banner =
-    .alt = Chórgoj zacyniś
-brand-m-logo =
-    .alt = Logo m { -brand-mozilla }
-
-
 button-back-aria-label = Slědk
 button-back-title = Slědk
 
@@ -89,15 +77,6 @@ recovery-key-pdf-download-error = Bóžko jo pśi ześěgowanju kontowego wótno
 
 button-passkey-signin = Z gronidłowym klucom pśizjawiś
 button-passkey-signin-loading = Pśizjawja se wěsće…
-
-
-choose-newsletters-prompt-2 = Wobstarajśo se wěcej wót { -brand-mozilla }:
-choose-newsletters-option-latest-news =
-    .label = Wobstarajśo se nejnowše nowosći  a produktowe aktualizacije
-choose-newsletters-option-test-pilot =
-    .label = Docasny pśistup, aby nowe produkty testował
-choose-newsletters-option-reclaim-the-internet =
-    .label = Napominanja k akciji, aby internet slědk dostał
 
 
 dark-mode-toggle-light = Swětły
@@ -323,11 +302,6 @@ remember-password-passkey-text = Maśo gronidłowy kluc abo wěsćo swójo groni
 remember-password-signin-link = Pśizjawiś
 
 
-primary-email-confirmation-link-reused = Primarna e-mailowa adresa jo južo wokšuśona
-signin-confirmation-link-reused = Pśizjawjenje jo se južo wobkšuśiło
-confirmation-link-reused-message = Toś ten wobkšuśeński wótkaz jo se južo wužył a dajo se jano jaden raz wužywaś.
-
-
 locale-toggle-select-label = Rěc wubraś
 locale-toggle-browser-default = Standard wobglědowaka
 error-bad-request = Špatne napšašowanje
@@ -339,10 +313,6 @@ pair-unsupported-hint-step-close-page = Toś ten bok zacyniś
 pair-unsupported-hint-step-app-menu = Pótusniśo <b>meni nałoženja</b>
 pair-unsupported-hint-step-sign-in = <b>Pśizjawśo se</b> a scannujśo pón kode
 pair-unsupported-hint-learn-more-link = Dalšne informacije
-
-
-password-info-balloon-why-password-info = Trjebaśo toś to gronidł za pśistup k skoděrowanym datam, kótarež pla nas składujośo.
-password-info-balloon-reset-risk-info = Slědkstajenje groni, až se snaź daty ako gronidła a cytańske znamjenja zgubiju.
 
 
 password-strength-long-instruction = Wubjeŕśo mócne gronidło, kótarež njejsćo wužył na drugich sedłach. Źiwajśo na to, až wěstotnym pominanjam wótpowědujo:

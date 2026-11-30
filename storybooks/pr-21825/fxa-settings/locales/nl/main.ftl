@@ -67,18 +67,6 @@ resend-link-success-banner-heading = Er is een nieuwe koppeling naar uw e-mailad
 resend-success-banner-description = Voeg { $accountsEmail } toe aan uw contacten om een probleemloze levering te garanderen.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Banner sluiten
-brand-prelaunch-title = { -product-firefox-accounts } wordt op 1 november omgedoopt naar { -product-mozilla-accounts }
-brand-prelaunch-subtitle = U meldt nog steeds aan met dezelfde gebruikersnaam en hetzelfde wachtwoord, en er zijn geen andere wijzigingen in de producten die u gebruikt.
-brand-postlaunch-title = We hebben { -product-firefox-accounts } hernoemd naar { -product-mozilla-accounts }. U meldt nog steeds aan met dezelfde gebruikersnaam en hetzelfde wachtwoord, en er zijn geen andere wijzigingen in de producten die u gebruikt.
-brand-learn-more = Meer info
-brand-close-banner =
-    .alt = Banner sluiten
-brand-m-logo =
-    .alt = { -brand-mozilla } m-logo
-
-
 button-back-aria-label = Terug
 button-back-title = Terug
 
@@ -89,15 +77,6 @@ recovery-key-pdf-download-error = Sorry, er is een probleem opgetreden bij het d
 
 button-passkey-signin = Aanmelden met wachtwoordsleutel
 button-passkey-signin-loading = Veilig aanmelden…
-
-
-choose-newsletters-prompt-2 = Meer van { -brand-mozilla }:
-choose-newsletters-option-latest-news =
-    .label = Ontvang ons laatste nieuws en productupdates
-choose-newsletters-option-test-pilot =
-    .label = Vroege toegang om nieuwe producten te testen
-choose-newsletters-option-reclaim-the-internet =
-    .label = Actiewaarschuwingen om het internet terug te eisen
 
 
 dark-mode-toggle-light = Licht
@@ -317,11 +296,6 @@ remember-password-passkey-text = Hebt u een wachtwoordsleutel of weet u uw wacht
 remember-password-signin-link = Aanmelden
 
 
-primary-email-confirmation-link-reused = Primair e-mailadres al bevestigd
-signin-confirmation-link-reused = Aanmelding is al bevestigd
-confirmation-link-reused-message = Die bevestigingskoppeling is al gebruikt, en kan maar één keer worden gebruikt.
-
-
 locale-toggle-select-label = Taal selecteren
 locale-toggle-browser-default = Browserstandaard
 error-bad-request = Ongeldige aanvraag
@@ -333,10 +307,6 @@ pair-unsupported-hint-step-close-page = Deze pagina sluiten
 pair-unsupported-hint-step-app-menu = Tik op het <b>app-menu</b>
 pair-unsupported-hint-step-sign-in = <b>Aanmelden</b> en scan de code
 pair-unsupported-hint-learn-more-link = Meer info
-
-
-password-info-balloon-why-password-info = U hebt dit wachtwoord nodig om toegang te verkrijgen tot alle versleutelde gegevens die u bij ons opslaat.
-password-info-balloon-reset-risk-info = Een herinitialisatie betekent mogelijk verlies van gegevens, zoals wachtwoorden en bladwijzers.
 
 
 password-strength-long-instruction = Kies een sterk wachtwoord dat u niet op andere websites hebt gebruikt. Zorg ervoor dat het aan de beveiligingsvereisten voldoet:

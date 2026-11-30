@@ -187,18 +187,6 @@ resend-link-success-banner-heading = Na vaš e-poštni naslov je bila poslana no
 resend-success-banner-description = Dodajte { $accountsEmail } med stike, da zagotovite nemoteno dostavo.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Zapri pasico
-brand-prelaunch-title = { -product-firefox-accounts(zacetnica: "velika") } se bodo s 1. novembrom preimenovali v { -product-mozilla-accounts(sklon: "tozilnik") }
-brand-prelaunch-subtitle = Še vedno se boste prijavljali z istim uporabniškim imenom in geslom, izdelki, ki jih uporabljate, pa se ne bodo spremenili.
-brand-postlaunch-title = { -product-firefox-accounts(sklon: "tozilnik") } smo preimenovali v { -product-mozilla-accounts(sklon: "tozilnik") }. Prijavite se lahko z istim uporabniškim imenom in geslom kot doslej, prav tako pa se niso spremenili izdelki, ki jih uporabljate.
-brand-learn-more = Več o tem
-brand-close-banner =
-    .alt = Zapri pasico
-brand-m-logo =
-    .alt = Logotip { -brand-mozilla(sklon: "rodilnik") } "m"
-
-
 button-back-aria-label = Nazaj
 button-back-title = Nazaj
 
@@ -209,15 +197,6 @@ recovery-key-pdf-download-error = Pri prenosu ključa za obnovitev računa je pr
 
 button-passkey-signin = Prijava s ključem za dostop
 button-passkey-signin-loading = Varno prijavljanje …
-
-
-choose-newsletters-prompt-2 = Izkoristite { -brand-mozilla(sklon: "tozilnik") }:
-choose-newsletters-option-latest-news =
-    .label = Bodite na tekočem z našimi novicami in posodobitvami izdelkov
-choose-newsletters-option-test-pilot =
-    .label = Zgodnji dostop za preizkušanje novih izdelkov
-choose-newsletters-option-reclaim-the-internet =
-    .label = Pozivi k ukrepanju za povrnitev interneta
 
 
 dark-mode-toggle-light = Svetla
@@ -443,11 +422,6 @@ remember-password-passkey-text = Imate ključ za dostop ali se spomnite gesla?
 remember-password-signin-link = Prijava
 
 
-primary-email-confirmation-link-reused = Glavni e-poštni naslov je že potrjen
-signin-confirmation-link-reused = Prijava je že potrjena
-confirmation-link-reused-message = Ta potrditvena povezava je bila že uporabljena, uporabiti pa jo je mogoče le enkrat.
-
-
 locale-toggle-select-label = Izberi jezik
 locale-toggle-browser-default = Privzeti v brskalniku
 error-bad-request = Zahteva z napako
@@ -459,10 +433,6 @@ pair-unsupported-hint-step-close-page = Zapri to stran
 pair-unsupported-hint-step-app-menu = Tapnite <b>meni aplikacij</b>
 pair-unsupported-hint-step-sign-in = <b>Prijavite se</b> in preberite kodo
 pair-unsupported-hint-learn-more-link = Več o tem
-
-
-password-info-balloon-why-password-info = To geslo potrebujete za dostop do šifriranih podatkov, ki jih shranjujete pri nas.
-password-info-balloon-reset-risk-info = Ponastavitev lahko povzroči izgubo podatkov, kot so gesla in zaznamki.
 
 
 password-strength-long-instruction = Izberite močno geslo, ki ga ne uporabljate na drugih spletnih mestih. Zagotovite, da ustreza varnostnim zahtevam:

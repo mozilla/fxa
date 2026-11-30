@@ -74,16 +74,6 @@ resend-link-success-banner-heading = S'ha enviat un enllaç nou al vostre correu
 resend-success-banner-description = Afegiu { $accountsEmail } als vostres contactes per a garantir un lliurament sense problemes.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Tanca el bàner
-brand-prelaunch-title = Els { -product-firefox-accounts } canviaran el nom a { -product-mozilla-accounts } l'1 de novembre
-brand-learn-more = Més informació
-brand-close-banner =
-    .alt = Tanca el bàner
-brand-m-logo =
-    .alt = Logotip m de { -brand-mozilla }
-
-
 button-back-aria-label = Enrere
 button-back-title = Enrere
 
@@ -92,9 +82,6 @@ recovery-key-download-button-v4 = Baixa i continua
 
 
 button-passkey-signin-loading = S'està iniciant la sessió de manera segura…
-
-
-choose-newsletters-prompt-2 = Obteniu més de { -brand-mozilla }:
 
 
 dark-mode-toggle-light = Clar
@@ -262,9 +249,6 @@ link-expired-new-link-button = Rebeu un enllaç nou
 
 
 remember-password-signin-link = Inicia la sessió
-
-
-primary-email-confirmation-link-reused = Ja s’ha confirmat l’adreça electrònica principal
 
 
 locale-toggle-select-label = Trieu una llengua

@@ -29,26 +29,7 @@ app-logo-alt-3 =
 
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Pechar o cartel
-brand-prelaunch-title = { -product-firefox-accounts } pasará a chamarse { -product-mozilla-accounts } o 1 de novembro.
-brand-prelaunch-subtitle = Seguirá iniciando sesión co mesmo nome de usuario e contrasinal, e non haberá outros cambios nos servizos que está a utilizar.
-brand-postlaunch-title = Cambiamos o nome de { -product-firefox-accounts } a { -product-mozilla-accounts }. Seguirá iniciando sesión co mesmo nome de usuario e contrasinal e non haberá outros cambios nos servizos que está a utilizar.
-brand-learn-more = Máis información.
-brand-close-banner =
-    .alt = Pechar o cartel.
-brand-m-logo =
-    .alt = Logotipo do m de { -brand-mozilla }
-
-
 recovery-key-pdf-download-error = Produciuse un problema ao descargar a chave de recuperación da súa conta.
-
-
-choose-newsletters-prompt-2 = Obteña máis de { -brand-mozilla }:
-choose-newsletters-option-test-pilot =
-    .label = Acceso anticipado para probar novos produtos
-choose-newsletters-option-reclaim-the-internet =
-    .label = Alertas de acción para recuperar Internet
 
 
 datablock-download =
@@ -115,15 +96,7 @@ report-signin-link-damaged-header = A ligazón está danada
 reset-pwd-link-damaged-message = Á ligazón que premeu faltábanlle caracteres, pode que o seu cliente de correo electrónico a rompese. Probe a copiar o enderezo de novo, con coidado.
 
 
-primary-email-confirmation-link-reused = O correo electrónico principal xa está confirmado
-signin-confirmation-link-reused = Xa se confirmou o inicio de sesión
-confirmation-link-reused-message = Esa ligazón de confirmación xa se usou e só pode usarse unha vez.
-
-
 error-bad-request = Solicitude incorrecta
-
-
-password-info-balloon-why-password-info = Necesita este contrasinal para acceder aos datos cifrados que almacene connosco.
 
 
 avatar-your-avatar =

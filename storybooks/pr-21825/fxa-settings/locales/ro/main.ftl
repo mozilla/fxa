@@ -104,18 +104,6 @@ resend-link-success-banner-heading = Ți-am trimis un link nou pe adresa ta de e
 resend-success-banner-description = Adaugă { $accountsEmail } la contacte ca să te asiguri de o livrare fără probleme.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Închide bannerul
-brand-prelaunch-title = { -product-firefox-accounts } va fi redenumit { -product-mozilla-accounts } începând cu 1 nov
-brand-prelaunch-subtitle = Te vei autentifica în cont cu același nume de utilizator și aceeași parolă și nu mai sunt alte modificări aduse produselor pe care le utilizezi.
-brand-postlaunch-title = Am redenumit { -product-firefox-accounts } cu { -product-mozilla-accounts }. Te vei autentifica în continuare în cont cu același nume de utilizator și aceeași adresă și nu mai sunt alte modificări aduse produselor pe care le utilizezi.
-brand-learn-more = Află mai multe
-brand-close-banner =
-    .alt = Închide bannerul
-brand-m-logo =
-    .alt = Logo { -brand-mozilla } m
-
-
 button-back-aria-label = Înapoi
 button-back-title = Înapoi
 
@@ -126,15 +114,6 @@ recovery-key-pdf-download-error = Ne pare rău, a apărut o problemă la descăr
 
 button-passkey-signin = Autentificare cu cheie de acces
 button-passkey-signin-loading = Autentificare securizată…
-
-
-choose-newsletters-prompt-2 = Obține mai multe de la { -brand-mozilla }:
-choose-newsletters-option-latest-news =
-    .label = Obține cele mai recente știri și actualizări de produse
-choose-newsletters-option-test-pilot =
-    .label = Acces timpuriu pentru a testa produse noi
-choose-newsletters-option-reclaim-the-internet =
-    .label = Alerte de acțiune pentru revendicarea internetului
 
 
 dark-mode-toggle-light = Luminos
@@ -356,11 +335,6 @@ remember-password-passkey-text = Ai o cheie de acces sau îți amintești parola
 remember-password-signin-link = Intră în cont
 
 
-primary-email-confirmation-link-reused = Adresă de e-mail primară deja confirmată
-signin-confirmation-link-reused = Autentificare deja confirmată
-confirmation-link-reused-message = Linkul de confirmare a fost deja folosit și nu poate fi reutilizat.
-
-
 locale-toggle-select-label = Selectează limba
 locale-toggle-browser-default = Implicit în browser
 error-bad-request = Cerere nereușită
@@ -371,10 +345,6 @@ pair-unsupported-hint-step-close-page = Închide această pagină
 pair-unsupported-hint-step-app-menu = Atinge <b>meniul aplicației</b>
 pair-unsupported-hint-step-sign-in = <b>Intră în cont</b> și apoi scanează codul
 pair-unsupported-hint-learn-more-link = Află mai multe
-
-
-password-info-balloon-why-password-info = Ai nevoie de această parolă pentru a accesa orice date criptate pe care le stochezi la noi.
-password-info-balloon-reset-risk-info = O resetare înseamnă pierderea potențială a unor date precum parole și marcaje.
 
 
 password-strength-long-instruction = Alege o parolă puternică pe care nu ai mai folosit-o pe alte site-uri. Asigură-te că îndeplinește cerințele de securitate:

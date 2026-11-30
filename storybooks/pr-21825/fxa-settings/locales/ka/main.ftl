@@ -103,20 +103,6 @@ resend-link-success-banner-heading = ახალი ბმული გამ�
 resend-success-banner-description = დაამატეთ { $accountsEmail } ნაცნობ მისამართებში შეტყობინებების შეუფერხებლად მიღებისთვის.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = სარკმლის დახურვა
-brand-prelaunch-title = { -product-firefox-accounts(case: "dat") } სახელი შეეცვლება და ერქმევა { -product-mozilla-accounts } 1 ნოემბრიდან.
-brand-prelaunch-subtitle = კვლავ შეგეძლებათ შეხვიდეთ მომხმარებლის იმავე სახელითა და პაროლით, სხვა ცვლილება არ შეეხება პროდუქტებს, რომელთაც იყენებთ.
-brand-postlaunch-title =
-    { -product-firefox-accounts(case: "dat") } სახელი შეეცვლება და ერქმევა { -product-mozilla-accounts }.
-    კვლავ შეგეძლებათ შეხვიდეთ მომხმარებლის იმავე სახელითა და პაროლით, სხვა ცვლილება არ შეეხება პროდუქტებს, რომელთაც იყენებთ.
-brand-learn-more = ვრცლად
-brand-close-banner =
-    .alt = სარკმლის დახურვა
-brand-m-logo =
-    .alt = { -brand-mozilla }-m-ლოგო
-
-
 button-back-aria-label = უკან
 button-back-title = უკან
 
@@ -127,15 +113,6 @@ recovery-key-pdf-download-error = სამწუხაროდ, ხარვ�
 
 button-passkey-signin = შესვლა საშვით
 button-passkey-signin-loading = უსაფრთხო შესვლა…
-
-
-choose-newsletters-prompt-2 = მიიღეთ მეტი { -brand-mozilla }-სგან:
-choose-newsletters-option-latest-news =
-    .label = გაეცანით ჩვენს ბოლო სიახლეებსა და განახლებულ პროდუქტებს.
-choose-newsletters-option-test-pilot =
-    .label = ადრეული წვდომა ახალი პროდუქტების გამოსაცდელად
-choose-newsletters-option-reclaim-the-internet =
-    .label = სამოქმედო ცნობები ინტერნეტის დასაბრუნებლად
 
 
 dark-mode-toggle-light = ნათელი
@@ -355,11 +332,6 @@ remember-password-passkey-text = გაქვთ საშვი, თუ გა�
 remember-password-signin-link = შესვლა
 
 
-primary-email-confirmation-link-reused = მთავარი ელფოსტა უკვე დამოწმებულია
-signin-confirmation-link-reused = შესვლა უკვე დამოწმებულია
-confirmation-link-reused-message = დადასტურების ბმული უკვე გამოყენებულია, მისი გამოყენება მხოლოდ ერთხელ შეიძლება.
-
-
 locale-toggle-select-label = ენის არჩევა
 locale-toggle-browser-default = ბრაუზერის ნაგულისხმევი
 error-bad-request = გაუმართავი მოთხოვნა
@@ -371,10 +343,6 @@ pair-unsupported-hint-step-close-page = გვერდის დახურვ
 pair-unsupported-hint-step-app-menu = შეეხეთ <b>აპის მენიუს</b>
 pair-unsupported-hint-step-sign-in = <b>შედით</b>, შემდეგ კი წააკითხეთ კოდი
 pair-unsupported-hint-learn-more-link = ვრცლად
-
-
-password-info-balloon-why-password-info = პაროლი გესაჭიროებათ იმ დაშიფრულ მონაცემებთან წვდომისთვის, რომელთაც ჩვენთან ინახავთ.
-password-info-balloon-reset-risk-info = განულების შედეგად, სავარაუდოდ, დაკარგავთ შენახულ მონაცემებს, მათ შორის პაროლებსა და სანიშნებს.
 
 
 password-strength-long-instruction = აირჩიეთ ძლიერი პაროლი, რომელიც არ გამოგიყენებიათ სხვა საიტებზე. დარწმუნდით, რომ აკმაყოფილებს უსაფრთხოების მოთხოვნებს:

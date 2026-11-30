@@ -135,18 +135,6 @@ resend-link-success-banner-heading = Ένας νέος σύνδεσμος στά
 resend-success-banner-description = Προσθέστε το { $accountsEmail } στις επαφές σας για να εξασφαλίσετε την ομαλή παράδοση.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Κλείσιμο μηνύματος
-brand-prelaunch-title = Οι { -product-firefox-accounts(capitalization: "lower", case: "nom") } θα γίνουν { -product-mozilla-accounts(capitalization: "lower", case: "nom") } την 1η Νοεμβρίου
-brand-prelaunch-subtitle = Θα συνεχίσετε να συνδέεστε με το ίδιο όνομα χρήστη και κωδικό πρόσβασης και δεν θα γίνουν άλλες αλλαγές στα προϊόντα που χρησιμοποιείτε.
-brand-postlaunch-title = Έχουμε μετονομάσει τους { -product-firefox-accounts(capitalization: "lower", case: "acc") } σε { -product-mozilla-accounts(capitalization: "lower", case: "acc") }. Θα συνεχίσετε να συνδέεστε με το ίδιο όνομα χρήστη και κωδικό πρόσβασης και δεν θα γίνουν άλλες αλλαγές στα προϊόντα που χρησιμοποιείτε.
-brand-learn-more = Μάθετε περισσότερα
-brand-close-banner =
-    .alt = Κλείσιμο μηνύματος
-brand-m-logo =
-    .alt = Λογότυπο «m» της { -brand-mozilla }
-
-
 button-back-aria-label = Πίσω
 button-back-title = Πίσω
 
@@ -157,15 +145,6 @@ recovery-key-pdf-download-error = Δυστυχώς, προέκυψε πρόβλ�
 
 button-passkey-signin = Σύνδεση με κλειδί πρόσβασης
 button-passkey-signin-loading = Ασφαλής σύνδεση…
-
-
-choose-newsletters-prompt-2 = Περισσότερα από τη { -brand-mozilla }:
-choose-newsletters-option-latest-news =
-    .label = Λάβετε τα τελευταία νέα και ενημερώσεις προϊόντων
-choose-newsletters-option-test-pilot =
-    .label = Πρώιμη πρόσβαση σε δοκιμές νέων προϊόντων
-choose-newsletters-option-reclaim-the-internet =
-    .label = Ειδοποιήσεις για δράσεις που αφορούν την ανάκτηση του ελέγχου του διαδικτύου
 
 
 dark-mode-toggle-light = Ανοιχτόχρωμο
@@ -384,11 +363,6 @@ remember-password-passkey-text = Έχετε κλειδί πρόσβασης ή �
 remember-password-signin-link = Σύνδεση
 
 
-primary-email-confirmation-link-reused = Το κύριο email έχει ήδη επιβεβαιωθεί
-signin-confirmation-link-reused = Η σύνδεση έχει ήδη επιβεβαιωθεί
-confirmation-link-reused-message = Αυτός ο σύνδεσμος επιβεβαίωσης έχει ήδη χρησιμοποιηθεί και μπορεί να χρησιμοποιηθεί μόνο μία φορά.
-
-
 locale-toggle-select-label = Επιλογή γλώσσας
 locale-toggle-browser-default = Προεπιλογή προγράμματος περιήγησης
 error-bad-request = Εσφαλμένο αίτημα
@@ -400,10 +374,6 @@ pair-unsupported-hint-step-close-page = Κλείσιμο αυτής της σε�
 pair-unsupported-hint-step-app-menu = Πατήστε το <b>μενού εφαρμογής</b>
 pair-unsupported-hint-step-sign-in = <b>Συνδεθείτε</b> και σαρώστε τον κωδικό
 pair-unsupported-hint-learn-more-link = Μάθετε περισσότερα
-
-
-password-info-balloon-why-password-info = Χρειάζεστε αυτόν τον κωδικό πρόσβασης για την πρόσβαση σε τυχόν κρυπτογραφημένα δεδομένα που έχετε αποθηκεύσει σε εμάς.
-password-info-balloon-reset-risk-info = Η επαναφορά κωδικού πρόσβασης σημαίνει πιθανή απώλεια δεδομένων, όπως κωδικών πρόσβασης και σελιδοδεικτών.
 
 
 password-strength-long-instruction = Επιλέξτε έναν ισχυρό κωδικό πρόσβασης που δεν έχετε χρησιμοποιήσει σε άλλους ιστοτόπους. Βεβαιωθείτε ότι πληροί τις απαιτήσεις ασφαλείας:
@@ -991,6 +961,7 @@ security-set-password = Ορίστε έναν κωδικό πρόσβασης γ
 security-recent-activity-link = Προβολή πρόσφατης δραστηριότητας λογαριασμού
 signout-sync-header = Η συνεδρία έληξε
 signout-sync-session-expired = Δυστυχώς, κάτι πήγε στραβά. Αποσυνδεθείτε από το μενού του προγράμματος περιήγησης και δοκιμάστε ξανά.
+signout-sync-page-title = Η συνεδρία έληξε
 
 
 tfa-row-backup-codes-title = Εφεδρικοί κωδικοί ταυτοποίησης
@@ -1349,6 +1320,7 @@ pair-wait-for-supp-heading-text = Απαιτείται τώρα έγκριση <
 pair-failure-header-v2 = Η σύζευξη συσκευής απέτυχε
 pair-failure-message-v2 = Δεν ήταν δυνατή η ολοκλήρωση της ρύθμισης. Συνδεθείτε με το email σας.
 pair-failure-try-again-link = Δοκιμή ξανά
+pair-failure-page-title = Η σύζευξη συσκευής απέτυχε
 
 
 pair-sync-header = Συγχρονίστε το { -brand-firefox } στο τηλέφωνο ή το tablet σας
@@ -1523,6 +1495,7 @@ set-password-info-v2 = Αυτός κρυπτογραφεί τα δεδομένα
 
 
 set-password-passwordless-info = Αυτός ο κωδικός πρόσβασης κρυπτογραφεί και τα προστατεύει τα συγχρονισμένα δεδομένα σας.
+set-password-page-title = Δημιουργία κωδικού πρόσβασης για συγχρονισμό
 
 
 third-party-auth-callback-message = Περιμένετε, ανακατευθύνεστε στην εξουσιοδοτημένη εφαρμογή.

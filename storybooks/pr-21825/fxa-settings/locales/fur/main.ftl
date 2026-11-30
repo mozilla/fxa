@@ -62,32 +62,11 @@ resend-link-success-banner-heading = Al è stât inviât un gnûf colegament ae 
 resend-success-banner-description = Zonte { $accountsEmail } ai tiei contats par garantî une consegne cence fastidis.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Siere strisson
-brand-prelaunch-title = I { -product-firefox-accounts } a cambiaran non in { -product-mozilla-accounts } dal 1ⁿ di Novembar
-brand-prelaunch-subtitle = Dut câs tu jentrarâs cul stes non utent e password e no saran fatis altris modifichis ai prodots che tu dopris.
-brand-postlaunch-title = O vin cambiât non ai { -product-firefox-accounts } in { -product-mozilla-accounts }. Dut câs tu jentrarâs cul stes non e password e no saran fatis altris modifichis ai prodots che tu dopris.
-brand-learn-more = Plui informazions
-brand-close-banner =
-    .alt = Siere strisson
-brand-m-logo =
-    .alt = Logo cu la m di  { -brand-mozilla }
-
-
 button-back-aria-label = Indaûr
 button-back-title = Indaûr
 
 
 recovery-key-pdf-download-error = Nus displâs, al è vignût fûr un probleme tal discjariâ la tô clâf di recupar dal account.
-
-
-choose-newsletters-prompt-2 = Oten di plui di { -brand-mozilla }:
-choose-newsletters-option-latest-news =
-    .label = Ricêf lis ultimis notiziis e i inzornaments sui prodots
-choose-newsletters-option-test-pilot =
-    .label = Acès in anteprime par provâ gnûfs prodots
-choose-newsletters-option-reclaim-the-internet =
-    .label = Avîs ae azion par tornâ a cjapâ in man il control di internet
 
 
 datablock-download =
@@ -271,18 +250,9 @@ remember-password-text = Visâsi la password?
 remember-password-signin-link = Jentre
 
 
-primary-email-confirmation-link-reused = E-mail primarie za confermade
-signin-confirmation-link-reused = Acès za confermât
-confirmation-link-reused-message = Chel colegament di conferme al è za stât doprât e al è pussibil doprâlu dome une volte.
-
-
 locale-toggle-select-label = Selezione lenghe
 locale-toggle-browser-default = Predefinide dal navigadôr
 error-bad-request = Richieste sbaliade
-
-
-password-info-balloon-why-password-info = Ti covente cheste password par acedi ai dâts cifrâts che o salvìn par te.
-password-info-balloon-reset-risk-info = Un ripristinament al podarès compuartâ la pierdite di dâts come passwords e segnelibris.
 
 
 password-strength-long-instruction = Sielç une password complicade che no tu âs doprât in altris sîts. Verifiche che a sedin sodisfats i recuisîts di sigurece:
