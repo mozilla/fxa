@@ -1,0 +1,10 @@
+{
+  "commit": "0b6e2d1ef9426b483d199226dd4449d172b0fb2f",
+  "summary": "fix(settings): round input corners in nova to match the wrapper",
+  "description": "Because:\n\n* In the nova design, the autofill background of the input showed\n  past the rounded corners of the field and covered its border.\n\nThis commit:\n\n* Gives the InputText input the same nova radius as its wrapper.\n\nCloses FXA-15131",
+  "timestamp": 1796072506000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
