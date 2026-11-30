@@ -8,7 +8,7 @@ const convict = require('convict');
 const fs = require('fs');
 const path = require('path');
 
-// Every content-server process (server, grunt, webpack) loads this file
+// Every content-server process loads this file
 // first, so register the @fxa/* aliases here. They resolve to the compiled
 // libs in the repo root dist/.
 {
@@ -916,7 +916,7 @@ const conf = (module.exports = convict({
     format: Boolean,
   },
   static_directory: {
-    default: 'dist',
+    default: 'app',
     doc: 'Directory that static files are served from.',
     env: 'STATIC_DIRECTORY',
     format: String,

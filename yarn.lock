@@ -29578,15 +29578,10 @@ __metadata:
     fxa-profile-server: "workspace:*"
     fxa-react: "workspace:*"
     fxa-settings: "workspace:*"
-    grunt: "npm:^1.6.1"
-    grunt-contrib-clean: "npm:^2.0.1"
-    grunt-contrib-copy: "npm:1.0.0"
-    grunt-contrib-htmlmin: "npm:3.1.0"
     helmet: "npm:^8.0.0"
     hot-shots: "npm:^10.2.1"
     http-proxy-middleware: "npm:^2.0.12"
     joi: "npm:^17.13.9"
-    load-grunt-tasks: "npm:^5.1.0"
     mocha: "npm:^11.7.6"
     morgan: "npm:^1.11.0"
     mozlog: "npm:^3.0.2"
@@ -30885,18 +30880,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"grunt-contrib-clean@npm:^2.0.1":
-  version: 2.0.1
-  resolution: "grunt-contrib-clean@npm:2.0.1"
-  dependencies:
-    async: "npm:^3.2.3"
-    rimraf: "npm:^2.6.2"
-  peerDependencies:
-    grunt: ">=0.4.5"
-  checksum: 10c0/3c68a89e12ad9c07aed7500e7ac94208ed82d0eca132ee4c3bcf1021d3250e4ca21dbf2ad6062439c4d4666bff3ea4751b5ca9fc91a049d3918e284422e59694
-  languageName: node
-  linkType: hard
-
 "grunt-contrib-concat@npm:^2.1.0":
   version: 2.1.0
   resolution: "grunt-contrib-concat@npm:2.1.0"
@@ -30916,17 +30899,6 @@ __metadata:
     chalk: "npm:^1.1.1"
     file-sync-cmp: "npm:^0.1.0"
   checksum: 10c0/bb0b8337672c533027ddd2564dcb263cdf15765b1670d1550f09e6a11d39d35b9eb143f26283d82d7a8f1de8b79f4f0e94289e841da8fda8a0b9641ef96da6b9
-  languageName: node
-  linkType: hard
-
-"grunt-contrib-htmlmin@npm:3.1.0":
-  version: 3.1.0
-  resolution: "grunt-contrib-htmlmin@npm:3.1.0"
-  dependencies:
-    chalk: "npm:^2.4.2"
-    html-minifier: "npm:^4.0.0"
-    pretty-bytes: "npm:^5.1.0"
-  checksum: 10c0/7da7ae101a290ea66124938ec7c7571626e34b0aebee57464a9e872131b041491dc3abcf961a24aa959715facb20cf92f84713453048a02c64c826fc957e2ab9
   languageName: node
   linkType: hard
 
@@ -41753,7 +41725,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"pretty-bytes@npm:^5.1.0, pretty-bytes@npm:^5.3.0, pretty-bytes@npm:^5.4.1":
+"pretty-bytes@npm:^5.3.0, pretty-bytes@npm:^5.4.1":
   version: 5.6.0
   resolution: "pretty-bytes@npm:5.6.0"
   checksum: 10c0/f69f494dcc1adda98dbe0e4a36d301e8be8ff99bfde7a637b2ee2820e7cb583b0fc0f3a63b0e3752c01501185a5cf38602c7be60da41bdf84ef5b70e89c370f3
@@ -43343,7 +43315,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"rimraf@npm:^2.2.8, rimraf@npm:^2.5.2, rimraf@npm:^2.6.2":
+"rimraf@npm:^2.2.8, rimraf@npm:^2.5.2":
   version: 2.7.1
   resolution: "rimraf@npm:2.7.1"
   dependencies:
