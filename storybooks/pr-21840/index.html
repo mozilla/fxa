@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 6a9fe848901b39fc0bae7847df9ab9c1487f6b13</title>
+  <title>Storybooks for commit a42e7b95ba17bd9e58c95158fadbd13f436f6367</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 6a9fe848901b39fc0bae7847df9ab9c1487f6b13</h1>
+  <h1>Storybooks for commit a42e7b95ba17bd9e58c95158fadbd13f436f6367</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,17 +32,17 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>11/30/2026, 8:30:36 PM UTC</dd>
+    <dd>11/30/2026, 8:39:13 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>fix(deps): upgrade mocha to 11 for Node 26</pre></dd>
+    <dd><pre>fix(payments-api): restore crypto.JsonWebKey cast for @types/node 22</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* mocha 10 uses yargs 16, which Node 26 loads as ESM, so mocha crashes at start.
+* The webcrypto.JsonWebKey cast needs @types/node 26, so the payments-api build fails with @types/node 22.
 
 This commit:
 
-* Upgrades mocha to ^11.7.6 in fxa-auth-client, fxa-content-server and eslint-plugin-fxa.
+* Restores the crypto.JsonWebKey cast in test-fxa-webhook.ts.
 
 Closes #FXA-15023</pre></dd>
   </dl>
