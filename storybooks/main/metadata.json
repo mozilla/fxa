@@ -1,8 +1,8 @@
 {
-  "commit": "f0bddf2f37637759c7b45b41038d626233713a9d",
-  "summary": "Merge pull request #21826 from mozilla/fxa-15123",
-  "description": "feat(settings): add unified footer behind the unifiedFooter flag",
-  "timestamp": 1796060297000,
+  "commit": "da7f8ca0fc94d6b53e55216c96642f19f936f267",
+  "summary": "Merge pull request #21837 from mozilla/dependabot/github_actions/codeql-action-d394343f9a",
+  "description": "chore(deps): bump the codeql-action group with 3 updates",
+  "timestamp": 1796060323000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
