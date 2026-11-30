@@ -699,6 +699,11 @@ export class AccountHandler {
           account: accountRecord,
         });
         // originalLoginEmail marks the retry with the signup email salt: return 103, not 120.
+        if (originalLoginEmail) {
+          this.statsd.increment('account.password.signupSaltRetry.failed', {
+            route: 'login',
+          });
+        }
         throw error.incorrectPassword(
           accountRecord.email,
           originalLoginEmail ? accountRecord.email : email
@@ -2032,6 +2037,11 @@ export class AccountHandler {
         request
       );
       if (!isMatchingPassword) {
+        if (originalLoginEmail) {
+          this.statsd.increment('account.password.signupSaltRetry.failed', {
+            route: 'destroy',
+          });
+        }
         throw error.incorrectPassword(
           accountRecord.email,
           originalLoginEmail ? accountRecord.email : emailAddress
