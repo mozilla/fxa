@@ -1,8 +1,8 @@
 {
-  "commit": "8267ac241930b3c79ef31ea9a1c7e17839086d17",
-  "summary": "Merge pull request #21890 from mozilla/blender/security-bump-jws",
-  "description": "chore(deps): bump jws to >=4.0.1",
-  "timestamp": 1796154124000,
+  "commit": "ef80c7075921b1bbe0a0d59d9c7305a98b5e6499",
+  "summary": "Merge pull request #21876 from mozilla/dependabot/npm_and_yarn/flatted-3.5.1",
+  "description": "chore(deps): bump flatted from 3.3.3 to 3.5.1",
+  "timestamp": 1796154416000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
