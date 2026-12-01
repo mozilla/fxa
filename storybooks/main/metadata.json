@@ -1,8 +1,8 @@
 {
-  "commit": "d9b7929383fc0f1c7a45a21261f6976ac17b2751",
-  "summary": "Merge pull request #21825 from mozilla/FXA-15002",
-  "description": "feat(settings): animate the Nova auth-flow illustrations",
-  "timestamp": 1796160489000,
+  "commit": "c9ff74d2c155a81fdfffc82de1fc6c94483294f4",
+  "summary": "Merge pull request #21841 from mozilla/FXA-15015",
+  "description": "fix(auth): count failed signup-salt password retries",
+  "timestamp": 1796160746000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
