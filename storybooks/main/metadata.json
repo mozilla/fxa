@@ -1,8 +1,8 @@
 {
-  "commit": "8d2af511ae6c87b2aca8f825b9d246b29fa8e18a",
-  "summary": "Merge pull request #21849 from mozilla/dependabot/npm_and_yarn/react-router-7.18.5",
-  "description": "chore(deps): bump react-router from 7.18.0 to 7.18.5",
-  "timestamp": 1796139122000,
+  "commit": "fc35dd5b2225d6e3f63dcf18b83d6544c73f4c23",
+  "summary": "Merge pull request #21856 from mozilla/FXA-15144",
+  "description": "chore(deps): remove duplicate react-router entries from yarn.lock",
+  "timestamp": 1796143696000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
