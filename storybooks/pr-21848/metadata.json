@@ -1,0 +1,13 @@
+{
+  "commit": "912ffb8cc281ea578473355a5589332f4c50a7be",
+  "summary": "chore(deps): update yarn.lock for react-router 7.18.5 in fxa-settings",
+  "description": "Because:\n\n* The Dependabot bump did not update yarn.lock, so yarn install --immutable failed in CI.\n\nThis commit:\n\n* Adds the react-router 7.18.5 resolution to yarn.lock.",
+  "timestamp": 1796137856000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel",
+    "fxa-react",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
