@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 3a4ba0c959f898f44499facd3993e361350f8e52</title>
+  <title>Storybooks for commit cb8dfac5321dc8315085556128b9e28d319b8ad3</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,33 +23,26 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 3a4ba0c959f898f44499facd3993e361350f8e52</h1>
+  <h1>Storybooks for commit cb8dfac5321dc8315085556128b9e28d319b8ad3</h1>
   <ul>
     <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>11/25/2026, 2:58:01 PM UTC</dd>
+    <dd>12/1/2026, 8:05:47 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>fix(admin): run disable matching accounts as a background job</pre></dd>
+    <dd><pre>perf(admin): drop the accounts join from the disable matching scan</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-- &quot;Disable matching accounts&quot; scanned every account inside the request, so
-  it hit the 30s gateway timeout and returned a 504.
+- The accounts join on each of about 25,000 id ranges was the largest cost of a full scan.
+- An account disabled during the scan could get a second disable event.
 
 This commit:
 
-- Runs the scan as a background job, one at a time, with one Redis lock
-  for both blocklist pages and a status key for each page.
-- Scans `emails` in id ranges, filters domains in SQL, and stops at the
-  first error.
-- Refreshes the owner-checked lock on each progress save, and stops the
-  scan when the refresh fails.
-- Has the panel follow a running scan on load, poll its status, and ignore
-  a second start.
-
-Closes: FXA-15088</pre></dd>
+- Reads each id range from `emails` only and filters matches in JS.
+- Checks the matched uids on the primary for a primary email and an enabled account.
+- Adds an `onlyIfEnabled` option to `disable()`, which the scan uses.</pre></dd>
   </dl>
 </body>
 </html>
