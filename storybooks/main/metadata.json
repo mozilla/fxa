@@ -1,8 +1,8 @@
 {
-  "commit": "8605e5131239814dc575dc1fc26caa6530f28990",
-  "summary": "Merge pull request #21842 from mozilla/fxa-15131",
-  "description": "fix(settings): round input corners in nova to match the wrapper",
-  "timestamp": 1796151753000,
+  "commit": "0441d91e71f2a212962fa787ed730b3afe134a32",
+  "summary": "Merge pull request #21835 from mozilla/fxa-15134",
+  "description": "fix(settings): let existing accounts with local-part-dot emails sign in",
+  "timestamp": 1796153155000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
