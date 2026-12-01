@@ -1,0 +1,13 @@
+{
+  "commit": "24138edf85f22d569173509be74adbda94926164",
+  "summary": "chore(deps): bump immutable from 5.1.3 to 5.2.1",
+  "description": "Bumps [immutable](https://github.com/immutable-js/immutable-js) from 5.1.3 to 5.2.1.\n- [Release notes](https://github.com/immutable-js/immutable-js/releases)\n- [Changelog](https://github.com/immutable-js/immutable-js/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/immutable-js/immutable-js/compare/v5.1.3...v5.2.1)\n\n---\nupdated-dependencies:\n- dependency-name: immutable\n  dependency-version: 5.2.1\n  dependency-type: indirect\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+  "timestamp": 1796147256000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel",
+    "fxa-react",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
