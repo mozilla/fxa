@@ -2340,6 +2340,10 @@ describe('/account/login', () => {
       ).rejects.toMatchObject({
         errno: error.ERRNO.INCORRECT_PASSWORD,
       });
+      expect(statsd.increment).toHaveBeenCalledWith(
+        'account.password.signupSaltRetry.failed',
+        { route: 'login' }
+      );
     });
 
     it('does not reuse the consumed unblock code on the signup-email retry', async () => {
@@ -4258,6 +4262,10 @@ describe('/account/destroy', () => {
         errno: error.ERRNO.INCORRECT_PASSWORD,
       });
       expect(mockAccountQuickDelete).not.toHaveBeenCalled();
+      expect(statsd.increment).toHaveBeenCalledWith(
+        'account.password.signupSaltRetry.failed',
+        { route: 'destroy' }
+      );
     });
 
     it('accepts originalLoginEmail in the payload schema', () => {
