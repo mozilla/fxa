@@ -5,7 +5,7 @@
 import { Test } from '@nestjs/testing';
 
 import { ClickHouseClient } from './clickhouse.client';
-import { EVENTS_TABLE, NOTIFICATIONS_TABLE } from './metering.constants';
+import { NOTIFICATIONS_TABLE } from './metering.constants';
 import { ClickHouseError } from './metering.error';
 import { MeteringMetricsRepository } from './metering-metrics.repository';
 
@@ -31,59 +31,6 @@ describe('MeteringMetricsRepository', () => {
     }).compile();
 
     repository = moduleRef.get(MeteringMetricsRepository);
-  });
-
-  describe('findActiveSubjectCount', () => {
-    it('binds the meter and the time range', async () => {
-      clickHouseClient.query.mockResolvedValue([]);
-
-      await repository.findActiveSubjectCount(range);
-
-      expect(clickHouseClient.query).toHaveBeenCalledWith(
-        expect.objectContaining({
-          params: {
-            clientId: 'vpn',
-            slug: 'tokens',
-            from: '2026-05-01 00:00:00.000',
-            to: '2026-05-15 12:00:00.000',
-          },
-        })
-      );
-    });
-
-    it('estimates the distinct subjects with events in the range', async () => {
-      clickHouseClient.query.mockResolvedValue([]);
-
-      await repository.findActiveSubjectCount(range);
-
-      const { sql } = clickHouseClient.query.mock.calls[0][0];
-      expect(sql).toContain('uniq(subject)');
-      expect(sql).toContain(`FROM ${EVENTS_TABLE}`);
-      expect(sql).toContain("event_time >= {from:DateTime64(3, 'UTC')}");
-      expect(sql).toContain("event_time < {to:DateTime64(3, 'UTC')}");
-    });
-
-    it('returns the subject count', async () => {
-      clickHouseClient.query.mockResolvedValue([{ subject_count: 42 }]);
-
-      await expect(repository.findActiveSubjectCount(range)).resolves.toBe(42);
-    });
-
-    it('returns zero when ClickHouse returns no row', async () => {
-      clickHouseClient.query.mockResolvedValue([]);
-
-      await expect(repository.findActiveSubjectCount(range)).resolves.toBe(0);
-    });
-
-    it('propagates a ClickHouse failure', async () => {
-      clickHouseClient.query.mockRejectedValue(
-        new ClickHouseError('query', new Error('timeout'))
-      );
-
-      await expect(repository.findActiveSubjectCount(range)).rejects.toThrow(
-        ClickHouseError
-      );
-    });
   });
 
   describe('findNotifiedSubjectCounts', () => {

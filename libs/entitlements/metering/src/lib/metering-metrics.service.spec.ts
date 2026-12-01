@@ -30,10 +30,7 @@ describe('MeteringMetricsService', () => {
     Pick<MeteringConfigurationManager, 'getMeterResultUtil'>
   >;
   let meteringMetricsManager: jest.Mocked<
-    Pick<
-      MeteringMetricsManager,
-      'findActiveSubjectCount' | 'findNotifiedSubjectCounts'
-    >
+    Pick<MeteringMetricsManager, 'findNotifiedSubjectCounts'>
   >;
   let meteringSweepManager: jest.Mocked<
     Pick<MeteringSweepManager, 'findSweptMeters'>
@@ -68,7 +65,6 @@ describe('MeteringMetricsService', () => {
       getMeterResultUtil: jest.fn().mockResolvedValue(utilFor(meter())),
     };
     meteringMetricsManager = {
-      findActiveSubjectCount: jest.fn().mockResolvedValue(42),
       findNotifiedSubjectCounts: jest.fn().mockResolvedValue([
         { threshold: 80, subjectCount: 12 },
         { threshold: 100, subjectCount: 3 },
@@ -95,21 +91,6 @@ describe('MeteringMetricsService', () => {
     }).compile();
 
     service = moduleRef.get(MeteringMetricsService);
-  });
-
-  describe('subjects today', () => {
-    it('counts the subjects with usage since midnight UTC', async () => {
-      await service.report(params, NOW);
-
-      expect(
-        meteringMetricsManager.findActiveSubjectCount
-      ).toHaveBeenCalledWith({
-        clientId: CLIENT_ID,
-        slug: SLUG,
-        from: new Date('2026-05-15T00:00:00.000Z'),
-        to: new Date('2026-05-16T00:00:00.000Z'),
-      });
-    });
   });
 
   describe('subjects notified', () => {
@@ -227,9 +208,6 @@ describe('MeteringMetricsService', () => {
       await service.report(params, NOW);
 
       expect(
-        meteringMetricsManager.findActiveSubjectCount
-      ).not.toHaveBeenCalled();
-      expect(
         meteringMetricsManager.findNotifiedSubjectCounts
       ).not.toHaveBeenCalled();
     });
@@ -247,14 +225,6 @@ describe('MeteringMetricsService', () => {
 
       expect(gaugesNamed('metering.metrics.meter_limit')).toEqual([
         ['metering.metrics.meter_limit', 100, { ...TAGS, unit: 'tokens' }],
-      ]);
-    });
-
-    it('reports how many subjects have usage today', async () => {
-      await service.report(params, NOW);
-
-      expect(gaugesNamed('metering.metrics.active_subjects_today')).toEqual([
-        ['metering.metrics.active_subjects_today', 42, TAGS],
       ]);
     });
 
@@ -279,12 +249,12 @@ describe('MeteringMetricsService', () => {
       await service.report(params, NOW);
       await service.report({ clientId: 'relay', slug: SLUG }, NOW);
 
-      expect(gaugesNamed('metering.metrics.active_subjects_today')).toEqual([
-        ['metering.metrics.active_subjects_today', 42, TAGS],
+      expect(gaugesNamed('metering.metrics.meter_limit')).toEqual([
+        ['metering.metrics.meter_limit', 100, { ...TAGS, unit: 'tokens' }],
         [
-          'metering.metrics.active_subjects_today',
-          42,
-          { clientId: 'relay', slug: SLUG },
+          'metering.metrics.meter_limit',
+          100,
+          { clientId: 'relay', slug: SLUG, unit: 'tokens' },
         ],
       ]);
     });
@@ -314,7 +284,7 @@ describe('MeteringMetricsService', () => {
     });
 
     it('rethrows when a ClickHouse query fails', async () => {
-      meteringMetricsManager.findActiveSubjectCount.mockRejectedValue(
+      meteringMetricsManager.findNotifiedSubjectCounts.mockRejectedValue(
         new ClickHouseError('query', new Error('timeout'))
       );
 
@@ -370,7 +340,7 @@ describe('MeteringMetricsService', () => {
     });
 
     it('records the duration of a meter that failed', async () => {
-      meteringMetricsManager.findActiveSubjectCount.mockRejectedValue(
+      meteringMetricsManager.findNotifiedSubjectCounts.mockRejectedValue(
         new ClickHouseError('query', new Error('timeout'))
       );
 
@@ -394,7 +364,7 @@ describe('MeteringMetricsService', () => {
       await service.reportAll(NOW);
 
       const reported =
-        meteringMetricsManager.findActiveSubjectCount.mock.calls.map(
+        meteringMetricsManager.findNotifiedSubjectCounts.mock.calls.map(
           ([countParams]) => [countParams.clientId, countParams.slug]
         );
       expect(reported).toEqual([
@@ -444,21 +414,19 @@ describe('MeteringMetricsService', () => {
           params,
           { clientId: 'relay', slug: SLUG },
         ]);
-        meteringMetricsManager.findActiveSubjectCount
-          .mockRejectedValueOnce(
-            new ClickHouseError('query', new Error('down'))
-          )
-          .mockResolvedValueOnce(42);
+        meteringMetricsManager.findNotifiedSubjectCounts.mockRejectedValueOnce(
+          new ClickHouseError('query', new Error('down'))
+        );
       });
 
       it('keeps reporting the next meter', async () => {
         await service.reportAll(NOW);
 
-        expect(gaugesNamed('metering.metrics.active_subjects_today')).toEqual([
+        expect(gaugesNamed('metering.metrics.meter_limit')).toEqual([
           [
-            'metering.metrics.active_subjects_today',
-            42,
-            { clientId: 'relay', slug: SLUG },
+            'metering.metrics.meter_limit',
+            100,
+            { clientId: 'relay', slug: SLUG, unit: 'tokens' },
           ],
         ]);
       });

@@ -6,17 +6,13 @@ import { ClickHouseClient } from './clickhouse.client';
 import {
   anchoredClock,
   DAY_MS,
-  HOUR_MS,
   integrationClickHouseClient,
   truncateMeteringTables,
 } from '../testing';
-import { MeteringEventsManager } from './metering-events.manager';
-import { MeteringEventsRepository } from './metering-events.repository';
 import { MeteringMetricsManager } from './metering-metrics.manager';
 import { MeteringMetricsRepository } from './metering-metrics.repository';
 import { MeteringSweepManager } from './metering-sweep.manager';
 import { MeteringSweepRepository } from './metering-sweep.repository';
-import { hashEventId } from './utils/hashEventId';
 
 const { at } = anchoredClock();
 
@@ -31,20 +27,7 @@ const describeClickHouse =
 describeClickHouse('MeteringMetricsManager against a real ClickHouse', () => {
   let client: ClickHouseClient;
   let manager: MeteringMetricsManager;
-  let events: MeteringEventsManager;
   let sweep: MeteringSweepManager;
-
-  function event(id: string, subject: string, eventTime: Date, slug = SLUG) {
-    return {
-      eventIdHash: hashEventId(id),
-      clientId: CLIENT_ID,
-      slug,
-      subject,
-      amount: 1,
-      eventTime,
-      ingestedAt: eventTime,
-    };
-  }
 
   function notification(
     subject: string,
@@ -73,43 +56,11 @@ describeClickHouse('MeteringMetricsManager against a real ClickHouse', () => {
   beforeAll(() => {
     client = integrationClickHouseClient();
     manager = new MeteringMetricsManager(new MeteringMetricsRepository(client));
-    events = new MeteringEventsManager(new MeteringEventsRepository(client));
     sweep = new MeteringSweepManager(new MeteringSweepRepository(client));
   });
 
   beforeEach(async () => {
     await truncateMeteringTables(client);
-  });
-
-  describe('findActiveSubjectCount', () => {
-    it('returns zero when there are no events', async () => {
-      await expect(manager.findActiveSubjectCount(range)).resolves.toBe(0);
-    });
-
-    it('counts each subject once however many events it has', async () => {
-      await events.insertEvents([
-        event('e1', 'user-1', at(-HOUR_MS)),
-        event('e2', 'user-1', at(0)),
-        event('e3', 'user-2', at(0)),
-      ]);
-
-      await expect(manager.findActiveSubjectCount(range)).resolves.toBe(2);
-    });
-
-    it('leaves out events outside the range', async () => {
-      await events.insertEvents([
-        event('e1', 'user-1', at(-2 * DAY_MS)),
-        event('e2', 'user-2', at(2 * DAY_MS)),
-      ]);
-
-      await expect(manager.findActiveSubjectCount(range)).resolves.toBe(0);
-    });
-
-    it('leaves out events for another meter', async () => {
-      await events.insertEvents([event('e1', 'user-1', at(0), 'bandwidth')]);
-
-      await expect(manager.findActiveSubjectCount(range)).resolves.toBe(0);
-    });
   });
 
   describe('findNotifiedSubjectCounts', () => {

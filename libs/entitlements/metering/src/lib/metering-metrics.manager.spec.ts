@@ -11,10 +11,7 @@ import { MeteringMetricsRepository } from './metering-metrics.repository';
 describe('MeteringMetricsManager', () => {
   let manager: MeteringMetricsManager;
   let meteringMetricsRepository: jest.Mocked<
-    Pick<
-      MeteringMetricsRepository,
-      'findActiveSubjectCount' | 'findNotifiedSubjectCounts'
-    >
+    Pick<MeteringMetricsRepository, 'findNotifiedSubjectCounts'>
   >;
 
   const range = {
@@ -26,7 +23,6 @@ describe('MeteringMetricsManager', () => {
 
   beforeEach(async () => {
     meteringMetricsRepository = {
-      findActiveSubjectCount: jest.fn().mockResolvedValue(0),
       findNotifiedSubjectCounts: jest.fn().mockResolvedValue([]),
     };
 
@@ -41,24 +37,6 @@ describe('MeteringMetricsManager', () => {
     }).compile();
 
     manager = moduleRef.get(MeteringMetricsManager);
-  });
-
-  describe('findActiveSubjectCount', () => {
-    it('returns the subject count from the repository', async () => {
-      meteringMetricsRepository.findActiveSubjectCount.mockResolvedValue(42);
-
-      await expect(manager.findActiveSubjectCount(range)).resolves.toBe(42);
-    });
-
-    it('propagates a repository failure', async () => {
-      meteringMetricsRepository.findActiveSubjectCount.mockRejectedValue(
-        new ClickHouseError('query', new Error('timeout'))
-      );
-
-      await expect(manager.findActiveSubjectCount(range)).rejects.toThrow(
-        ClickHouseError
-      );
-    });
   });
 
   describe('findNotifiedSubjectCounts', () => {

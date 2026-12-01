@@ -5,7 +5,6 @@
 import { Injectable } from '@nestjs/common';
 
 import type {
-  FindActiveSubjectCountParams,
   FindNotifiedSubjectCountsParams,
   NotifiedSubjectCount,
 } from './metering.types';
@@ -16,12 +15,6 @@ export class MeteringMetricsManager {
   constructor(
     private readonly meteringMetricsRepository: MeteringMetricsRepository
   ) {}
-
-  async findActiveSubjectCount(
-    params: FindActiveSubjectCountParams
-  ): Promise<number> {
-    return this.meteringMetricsRepository.findActiveSubjectCount(params);
-  }
 
   async findNotifiedSubjectCounts(
     params: FindNotifiedSubjectCountsParams
