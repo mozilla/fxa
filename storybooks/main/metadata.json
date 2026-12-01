@@ -1,8 +1,8 @@
 {
-  "commit": "04aca79e36059d01ee37edc8616c87d4947c8991",
-  "summary": "Merge pull request #21878 from mozilla/blender/security-bump-moment",
-  "description": "chore(deps): bump moment to >=2.31.0",
-  "timestamp": 1796153285000,
+  "commit": "a55b19b8ce7d7eef958c5372f8431af3a20235eb",
+  "summary": "Merge pull request #21879 from mozilla/fxa-15151",
+  "description": "fix(settings): match Nova promo close button end offset to top offset",
+  "timestamp": 1796153473000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
