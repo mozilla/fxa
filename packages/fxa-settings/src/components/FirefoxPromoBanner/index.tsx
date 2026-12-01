@@ -161,7 +161,7 @@ export const FirefoxPromoBannerView = ({
           aria-label="Dismiss banner"
           data-testid="firefox-promo-dismiss"
           onClick={onDismiss}
-          className="absolute top-3 end-1 p-2 nova:rounded-full nova:transition-colors nova:hover:bg-hover-tint nova:active:bg-hover-tint nova:focus-visible:focus-ring"
+          className="absolute top-3 end-1 nova:end-3 p-2 nova:rounded-full nova:transition-colors nova:hover:bg-hover-tint nova:active:bg-hover-tint nova:focus-visible:focus-ring"
         >
           <IconClose
             className="text-black dark:text-grey-100 nova:text-default w-4 h-4"
