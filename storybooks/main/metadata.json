@@ -1,8 +1,8 @@
 {
-  "commit": "be583e18f6e16f947051ea0ed92812b32ec40482",
-  "summary": "Merge pull request #21886 from mozilla/dependabot/npm_and_yarn/http-proxy-middleware-2.0.12",
-  "description": "chore(deps): bump http-proxy-middleware from 2.0.10 to 2.0.12",
-  "timestamp": 1796156185000,
+  "commit": "e890e315ceb44070dcb2a1a9755aa9b21b3f2c68",
+  "summary": "Merge pull request #21892 from mozilla/fxa-15153",
+  "description": "fix(auth): retry the ejs.min.js download in install-ejs.sh",
+  "timestamp": 1796157716000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
