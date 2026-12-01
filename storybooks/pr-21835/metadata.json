@@ -1,8 +1,8 @@
 {
-  "commit": "5111b9a3659983eeecbb3503da7fddc63346fa19",
+  "commit": "a6925247f1f761a52f566428ac8d2fd3d5c31586",
   "summary": "fix(settings): let existing accounts with local-part-dot emails sign in",
   "description": "Because:\n* Sign-in rejected existing accounts whose email fails isEmail only on\n  local-part dots (e.g. first.last.@gmail.com), locking those users out\n\nThis commit:\n* Adds isSigninEmail: isEmail, or isEmailValid plus isEmail without local-part dots\n* Uses it in the email-first gate, SigninQueryParams and IsEmailOrEmpty\n* Keeps strict isEmail for new accounts; Signin returns them to email-first with the email-required tooltip\n* Adds validator, query-param model and container tests\n\nCloses #FXA-15134",
-  "timestamp": 1796062024000,
+  "timestamp": 1796152311000,
   "storybooks": [
     "fxa-settings"
   ],

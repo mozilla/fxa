@@ -1993,7 +1993,7 @@ pair2-authority-download-firefox-instruction-v2 = Chcete-li nastavit synchroniza
 pair2-authority-download-firefox-cta = Stáhnout { -brand-firefox }
 # Browser tab title for the page telling the user to open { -brand-firefox } on this device to start syncing.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
-pair2-authority-download-firefox-page-title = Otevřete { -brand-firefox(case: "acc") } pro synchronizaci
+pair2-authority-download-firefox-page-title = Otevřete { -brand-firefox(case: "acc") } a synchronizujte
 
 ## ScanQR page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their computer. It shows a QR code that they scan with
@@ -2100,7 +2100,7 @@ pair2-supplicant-download-firefox-have-firefox-button = Již mám { -brand-firef
 pair2-supplicant-download-firefox-learn-more-link = Zjistit více
 # Browser tab title for the page shown on the mobile device asking the user to open { -brand-firefox } on it to continue pairing.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
-pair2-supplicant-download-firefox-page-title = Otevřít { -brand-firefox } na tomto zařízení
+pair2-supplicant-download-firefox-page-title = Spustíte { -brand-firefox(case: "acc") } v tomto zařízení
 
 ## PairConnectHint page - Part of the desktop-to-mobile pairing flow
 
