@@ -1,0 +1,13 @@
+{
+  "commit": "b3dd63b5f4f1e33322907af8fc217cf65b38a664",
+  "summary": "chore(deps): bump launch-editor to >=2.14.2",
+  "description": "Resolves Dependabot alert #1028. The bump installs the highest\nversion satisfying the dependency range; the title uses >=<min> when the\nadvisory provides a minimum patched version — see the lockfile diff for the exact resolved version.\nCreated by BLEnder (https://github.com/mozilla/blender)",
+  "timestamp": 1796146007000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel",
+    "fxa-react",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
