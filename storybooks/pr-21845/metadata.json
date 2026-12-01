@@ -1,0 +1,13 @@
+{
+  "commit": "da5f4db29ee66e8973e06820ade3633ce1817dbd",
+  "summary": "feat(channel-server): add the pairing channel server to the stack",
+  "description": "Because:\n\n- The pairing channel server is a separate Rust service, so the local stack and CI pair through production and cannot exercise server changes such as session resume.\n\nThis commit:\n\n- Adds packages/fxa-channel-server, a Node/TypeScript port of the Rust channelserver, including resume of a dropped participant (channelserver 1.6.0).\n- Runs it as the channel-server pm2 app on port 8040, from source in local development and from a compiled build in deployed environments.\n- Points the content server's dev config at it instead of production, and starts it with the functional-test stack in CI.\n- Uses the stack's test GeoIP database, and registers the service with the start banner, port lists and Backstage catalog.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+  "timestamp": 1796088562000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel",
+    "fxa-react",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
