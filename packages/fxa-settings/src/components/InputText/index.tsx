@@ -208,10 +208,11 @@ export const InputText = ({
           defaultValue={value === undefined ? defaultValue : undefined}
           className={classNames(
             inputOnlyClassName,
-            'pb-1 pt-5 px-3 font-body rounded text-start bg-transparent dark:text-grey-10 nova:text-input',
+            'pb-1 pt-5 px-3 font-body rounded text-start bg-transparent dark:text-grey-10 nova:text-input nova:rounded-xl',
             // password specific width is to accomodate password manager icons
             // that are otherwise hidden and inaccessible under the visibility icon
-            isPasswordInput ? 'w-[90%]' : 'w-full',
+            // nova: 3.375rem is the eye button plus a 15px gap, so the gaps on each side of the icon match
+            isPasswordInput ? 'w-[90%] nova:w-[calc(100%-3.375rem)]' : 'w-full',
             focused
               ? 'outline-none border-none placeholder-grey-500 dark:placeholder-grey-400'
               : '',
