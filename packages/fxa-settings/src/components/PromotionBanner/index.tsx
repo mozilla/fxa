@@ -150,7 +150,7 @@ const PromotionBanner = ({
             setIsClosing(true);
             setTimeout(() => setVisible(false), 300);
           }}
-          className="absolute top-3 end-1 p-2 nova:rounded-full nova:transition-colors nova:hover:bg-hover-tint nova:active:bg-hover-tint nova:focus-visible:focus-ring"
+          className="absolute top-3 end-1 nova:end-3 p-2 nova:rounded-full nova:transition-colors nova:hover:bg-hover-tint nova:active:bg-hover-tint nova:focus-visible:focus-ring"
           data-glean-id={`account_banner_${metricsKey}_dismiss`}
         >
           <IconClose
