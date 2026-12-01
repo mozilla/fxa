@@ -1,0 +1,13 @@
+{
+  "commit": "b2b51ce0085715f632948c6a8028acb7d1a9f87a",
+  "summary": "chore(deps): bump jws to >=4.0.1",
+  "description": "Resolves Dependabot alert #445. The bump installs the highest\nversion satisfying the dependency range; the title uses >=<min> when the\nadvisory provides a minimum patched version — see the lockfile diff for the exact resolved version.\nCreated by BLEnder (https://github.com/mozilla/blender)",
+  "timestamp": 1796151502000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel",
+    "fxa-react",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
