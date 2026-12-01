@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit a42e7b95ba17bd9e58c95158fadbd13f436f6367</title>
+  <title>Storybooks for commit 4f1f3eb5b51dc4048580133de9b1af9070493a99</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit a42e7b95ba17bd9e58c95158fadbd13f436f6367</h1>
+  <h1>Storybooks for commit 4f1f3eb5b51dc4048580133de9b1af9070493a99</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,17 +32,21 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>11/30/2026, 8:39:13 PM UTC</dd>
+    <dd>12/1/2026, 2:14:43 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>fix(payments-api): restore crypto.JsonWebKey cast for @types/node 22</pre></dd>
+    <dd><pre>chore(deps): upgrade Node to 26.13.1 Active LTS</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* The webcrypto.JsonWebKey cast needs @types/node 26, so the payments-api build fails with @types/node 22.
+* Node 26 is Active LTS, and it breaks code and dependencies that work on Node 24.
+* @types/node 26 needs TypeScript 5.6 or later, and the repo uses 5.5.3.
 
 This commit:
 
-* Restores the crypto.JsonWebKey cast in test-fxa-webhook.ts.
+* Pins Node 26.13.1 in .nvmrc, engines, CircleCI images (tag -v13), Dockerfiles and BLEnder.
+* Updates nan to 2.30.0 and mocha to ^11.7.6, and keeps @types/node at ^22.13.5.
+* Adds type changes that compile on @types/node 22 and prepare for 26.
+* Fixes rmdirSync recursive and the SlowBuffer use in the test mail helper.
 
 Closes #FXA-15023</pre></dd>
   </dl>
