@@ -1,8 +1,8 @@
 {
-  "commit": "ff36dc91b6c6df2723704b13f0867e1df29f2d5d",
-  "summary": "Merge pull request #21891 from mozilla/blender/security-bump-websocket-driver",
-  "description": "chore(deps): bump websocket-driver to >=0.8.0",
-  "timestamp": 1796154820000,
+  "commit": "be583e18f6e16f947051ea0ed92812b32ec40482",
+  "summary": "Merge pull request #21886 from mozilla/dependabot/npm_and_yarn/http-proxy-middleware-2.0.12",
+  "description": "chore(deps): bump http-proxy-middleware from 2.0.10 to 2.0.12",
+  "timestamp": 1796156185000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
