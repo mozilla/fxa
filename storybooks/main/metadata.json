@@ -1,8 +1,8 @@
 {
-  "commit": "ec105fb5ab8f8ce62dce3d3b678aa19e13106643",
-  "summary": "Merge pull request #21893 from mozilla/fxa-15152",
-  "description": "fix(recovery-phone): skip Twilio Lookup in test credential mode",
-  "timestamp": 1796159170000,
+  "commit": "d9b7929383fc0f1c7a45a21261f6976ac17b2751",
+  "summary": "Merge pull request #21825 from mozilla/FXA-15002",
+  "description": "feat(settings): animate the Nova auth-flow illustrations",
+  "timestamp": 1796160489000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
