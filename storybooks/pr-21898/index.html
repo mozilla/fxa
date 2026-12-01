@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 561b89ffcbc4d50930939be987cbf28f3cd03164</title>
+  <title>Storybooks for commit 461083bfa8166e15a8cb1b9d15d0fc199d436dc5</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,13 +23,13 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 561b89ffcbc4d50930939be987cbf28f3cd03164</h1>
+  <h1>Storybooks for commit 461083bfa8166e15a8cb1b9d15d0fc199d436dc5</h1>
   <ul>
     <li><a href="./fxa-settings/">fxa-settings</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/1/2026, 8:41:39 PM UTC</dd>
+    <dd>12/1/2026, 10:04:15 PM UTC</dd>
     <dt>Summary</dt>
     <dd><pre>feat(settings): finalize delete Sync data copy, alerts and l10n</pre></dd>
     <dt>Description</dt>
@@ -43,15 +43,16 @@
 
 This commit:
 
-- Add .ftl entries and final Figma copy for the row, page, both steps,
-  the result alerts and the email-first banner, with &quot;Step N of 2&quot; labels.
+- Add .ftl entries and final copy, and match both steps to the latest
+  design: step label as header, every device listed unchecked.
 - Retry each sign-out once, treating an already-gone device as signed out,
   and show a yellow alert with a Retry link if any still fail.
 - Warn in Settings and on email-first when any sync device stays signed
   in, adding AlertBarInfo.warning(); the secondary email notice uses it.
 - Add isFirefoxDesktopFromFxaStatus, which checks the fxa_status client
   ID cached on the channel, and use it for the Account and sync link.
-- Make FxAStatusResponse.multiService optional, since mobile never sends it.
+- Make FxAStatusResponse.multiService optional, and fill device icons
+  with currentColor so they show in dark mode.
 
 Closes #FXA-15112</pre></dd>
   </dl>
