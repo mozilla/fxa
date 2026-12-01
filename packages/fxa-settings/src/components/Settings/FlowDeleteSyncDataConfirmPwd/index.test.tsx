@@ -51,6 +51,16 @@ const submitPassword = async (user: ReturnType<typeof userEvent.setup>) => {
 describe('FlowDeleteSyncDataConfirmPwd', () => {
   beforeEach(() => jest.clearAllMocks());
 
+  it('focuses the step heading', () => {
+    renderStep();
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: 'Re-enter your password for security',
+      })
+    ).toHaveFocus();
+  });
+
   it('reauthenticates the session and continues', async () => {
     mockAuthClient.sessionReauth.mockResolvedValue({});
     const { navigateForward, user } = renderStep();

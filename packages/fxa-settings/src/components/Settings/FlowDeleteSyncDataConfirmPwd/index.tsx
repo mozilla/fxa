@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { FtlMsg } from 'fxa-react/lib/utils';
 import { AuthUiErrors } from '../../../lib/auth-errors/auth-errors';
@@ -40,6 +40,9 @@ export const FlowDeleteSyncDataConfirmPwd = ({
   const [errorText, setErrorText] = useState<string>();
   const [localizedBannerError, setLocalizedBannerError] = useState<string>();
   const [isLoading, setIsLoading] = useState(false);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => headingRef.current?.focus(), []);
 
   const { formState, handleSubmit, register } = useForm<FormData>({
     mode: 'all',
@@ -72,7 +75,10 @@ export const FlowDeleteSyncDataConfirmPwd = ({
 
   return (
     <FlowContainer
-      title={localizedPageTitle}
+      title={ftlMsgResolver.getMsg('delete-sync-data-step-1', 'Step 1 of 2')}
+      headTitle={localizedPageTitle}
+      titleTag="p"
+      titleAriaHidden
       onBackButtonClick={navigateBackward}
       {...{ localizedBackButtonTitle }}
     >
@@ -86,9 +92,13 @@ export const FlowDeleteSyncDataConfirmPwd = ({
         )}
         <PasswordImage />
         <FtlMsg id="delete-sync-data-confirm-pwd-heading">
-          <h2 className="font-heading text-xl">
+          <h1
+            ref={headingRef}
+            tabIndex={-1}
+            className="font-heading text-xl focus:outline-none"
+          >
             Re-enter your password for security
-          </h2>
+          </h1>
         </FtlMsg>
         <form onSubmit={handleSubmit(reauth)}>
           <InputPassword

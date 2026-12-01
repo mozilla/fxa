@@ -6,13 +6,13 @@ import React from 'react';
 import { Meta, StoryObj } from '@storybook/react';
 import { action } from '@storybook/addon-actions';
 import { withLocalization, withLocation } from 'fxa-react/lib/storybooks';
-import { FlowDeleteSyncDataDevices, SyncDevice } from '.';
+import { FlowDeleteSyncDataDevices, SyncCapableDevice } from '.';
 import { AppContext } from '../../../models';
 import { mockAppContext } from '../../../models/mocks';
 import SettingsLayout from '../SettingsLayout';
 import {
-  MOCK_MANY_SYNC_DEVICES,
-  MOCK_SYNC_DEVICES,
+  MOCK_MANY_SYNC_CAPABLE_DEVICES,
+  MOCK_SYNC_CAPABLE_DEVICES,
 } from '../DataCollection/mocks';
 
 export default {
@@ -23,7 +23,7 @@ export default {
 
 type Story = StoryObj<typeof FlowDeleteSyncDataDevices>;
 
-const storyWithDevices = (devices: SyncDevice[]) => () => (
+const storyWithDevices = (devices: SyncCapableDevice[]) => () => (
   <AppContext.Provider value={mockAppContext()}>
     <SettingsLayout>
       <FlowDeleteSyncDataDevices
@@ -40,15 +40,15 @@ const storyWithDevices = (devices: SyncDevice[]) => () => (
 
 export const ThreeDevices: Story = {
   name: 'With 3 devices',
-  render: storyWithDevices(MOCK_SYNC_DEVICES),
+  render: storyWithDevices(MOCK_SYNC_CAPABLE_DEVICES),
 };
 
 export const OneDevice: Story = {
   name: 'With 1 device',
-  render: storyWithDevices(MOCK_SYNC_DEVICES.slice(0, 1)),
+  render: storyWithDevices(MOCK_SYNC_CAPABLE_DEVICES.slice(0, 1)),
 };
 
 export const ManyDevices: Story = {
   name: 'With 12 devices',
-  render: storyWithDevices(MOCK_MANY_SYNC_DEVICES),
+  render: storyWithDevices(MOCK_MANY_SYNC_CAPABLE_DEVICES),
 };

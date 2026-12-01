@@ -71,6 +71,8 @@ jest.mock('../../lib/channels/firefox', () => ({
   ...jest.requireActual('../../lib/channels/firefox'),
   firefox: {
     requestSignedInUser: jest.fn(),
+    addEventListener: jest.fn(),
+    removeEventListener: jest.fn(),
   },
 }));
 

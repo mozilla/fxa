@@ -10,8 +10,9 @@ import { useAccount } from '../../../models';
 import { setEnabled } from '../../../lib/metrics';
 import UnitRow from '../UnitRow';
 import { FtlMsg } from 'fxa-react/lib/utils';
-import { Devices, detectDevice } from '../../../lib/utilities';
-import { getSyncDevices } from '../PageDeleteSyncData/utils';
+import { useLatestFxaStatus } from '../../../lib/hooks';
+import { isFirefoxDesktopFromFxaStatus } from '../../../lib/utilities';
+import { getSyncCapableDevices } from '../PageDeleteSyncData/utils';
 import SyncedDataRow from './SyncedDataRow';
 
 export const DataCollection = forwardRef<HTMLDivElement>((_, ref) => {
@@ -20,10 +21,11 @@ export const DataCollection = forwardRef<HTMLDivElement>((_, ref) => {
   const showSyncedDataRow =
     !!config.featureFlags?.syncDataDeletionEnabled &&
     account.hasPassword &&
-    getSyncDevices(account.attachedClients).length > 0;
+    getSyncCapableDevices(account.attachedClients).length > 0;
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const alertBar = useAlertBar();
   const ftlMsgResolver = useFtlMsgResolver();
+  const latestFxaStatus = useLatestFxaStatus();
 
   const localizedHeader = (
     <FtlMsg id="dc-heading">Data Collection and Use</FtlMsg>
@@ -131,9 +133,9 @@ export const DataCollection = forwardRef<HTMLDivElement>((_, ref) => {
           <>
             <hr className="unit-row-hr" />
             <SyncedDataRow
-              canOpenSyncPreferences={
-                detectDevice() === Devices.FIREFOX_DESKTOP
-              }
+              canOpenSyncPreferences={isFirefoxDesktopFromFxaStatus(
+                latestFxaStatus
+              )}
             />
           </>
         )}

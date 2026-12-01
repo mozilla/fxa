@@ -64,7 +64,8 @@ test.describe('severity-2 #smoke', () => {
     await deleteSyncData.deleteButton.click();
 
     await expect(settings.settingsHeading).toBeVisible();
-    await expect(settings.alertBarPanel).toHaveClass(/success/);
+    // This device stays signed in and keeps syncing.
+    await expect(settings.alertBarPanel).toHaveClass(/warning/);
   });
 
   test('deletes synced data and signs out of this device', async ({
@@ -87,7 +88,7 @@ test.describe('severity-2 #smoke', () => {
     await settings.confirmMfaGuard(credentials.email);
     await deleteSyncData.fillOutPassword(credentials.password);
 
-    await deleteSyncData.signOutAllCheckbox.check();
+    await deleteSyncData.checkAllDevices();
     await expect(deleteSyncData.deleteButton).toHaveText('Delete and sign out');
     await deleteSyncData.deleteButton.click();
 

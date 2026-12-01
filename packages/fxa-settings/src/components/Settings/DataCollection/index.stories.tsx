@@ -27,7 +27,7 @@ const accountWithoutMetrics = {
   attachedClients: [],
 } as unknown as Account;
 
-const accountWithSyncDevices = {
+const accountWithSyncCapableDevices = {
   metricsEnabled: true,
   hasPassword: true,
   attachedClients: MOCK_SYNC_CLIENTS,
@@ -56,8 +56,8 @@ export const CollectionOff = storyWithContext(accountWithoutMetrics);
 
 type Story = StoryObj<typeof DataCollection>;
 
-// The "Account and sync" link is active when viewed in Firefox Desktop.
+// The "Account and sync" link is active only once Firefox Desktop answers fxa_status, so it is plain text here.
 export const SyncedData: Story = {
   name: 'Synced data row',
-  render: storyWithContext(accountWithSyncDevices),
+  render: storyWithContext(accountWithSyncCapableDevices),
 };

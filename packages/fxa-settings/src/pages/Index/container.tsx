@@ -116,6 +116,7 @@ const IndexContainer = ({
     prefillEmail,
     deleteAccountSuccess,
     deleteSyncDataSuccess,
+    deleteSyncDataDevicesStillSignedIn,
     hasBounced,
   } = location.state || {};
 
@@ -524,12 +525,23 @@ const IndexContainer = ({
 
   useEffect(() => {
     if (deleteSyncDataSuccess) {
-      // TODO FXA-15112: final copy and .ftl string.
       setSuccessBannerMessage(
-        'Deleting synced data from Mozilla’s servers. This may take some time.'
+        deleteSyncDataDevicesStillSignedIn
+          ? ftlMsgResolver.getMsg(
+              'index-delete-sync-data-success-still-signed-in',
+              'Your synced data has been deleted from Mozilla’s servers. Data will sync back wherever you’re still signed in.'
+            )
+          : ftlMsgResolver.getMsg(
+              'index-delete-sync-data-success',
+              'Your synced data has been deleted from Mozilla’s servers.'
+            )
       );
     }
-  }, [deleteSyncDataSuccess]);
+  }, [
+    ftlMsgResolver,
+    deleteSyncDataSuccess,
+    deleteSyncDataDevicesStillSignedIn,
+  ]);
 
   const initialPrefill = prefillEmail || suggestedEmail;
   const isMobile = isMobileDevice();
@@ -552,6 +564,9 @@ const IndexContainer = ({
         setTooltipErrorMessage,
         errorBannerMessage,
         successBannerMessage,
+        successBannerType: deleteSyncDataDevicesStillSignedIn
+          ? 'warning'
+          : 'success',
         tooltipErrorMessage,
         flowQueryParams,
         isMobile,

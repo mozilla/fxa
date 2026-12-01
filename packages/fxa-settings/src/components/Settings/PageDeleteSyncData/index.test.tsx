@@ -67,15 +67,22 @@ jest.mock('../../../lib/glean', () => ({
 
 jest.mock('../../../models/AlertBarInfo');
 
+const mockFlushGlean = jest.fn().mockResolvedValue(undefined);
+jest.mock('../../../lib/glean/flush', () => ({
+  flushGlean: () => mockFlushGlean(),
+}));
+
 const [currentDevice, phone, workLaptop] = MOCK_SYNC_CLIENTS;
 
-const renderPage = () => {
+const renderPage = (attachedClients = MOCK_SYNC_CLIENTS) => {
   const account = {
     ...MOCK_ACCOUNT,
-    attachedClients: MOCK_SYNC_CLIENTS,
+    attachedClients,
     deleteSyncData: jest.fn().mockResolvedValue(undefined),
     disconnectClient: jest.fn().mockResolvedValue(undefined),
+    refresh: jest.fn().mockResolvedValue(undefined),
   } as unknown as Account & {
+    refresh: jest.MockedFunction<Account['refresh']>;
     deleteSyncData: jest.MockedFunction<Account['deleteSyncData']>;
     disconnectClient: jest.MockedFunction<Account['disconnectClient']>;
   };
@@ -105,10 +112,43 @@ const passPasswordStep = async (user: ReturnType<typeof userEvent.setup>) => {
   await screen.findByRole('heading', { name: 'Delete synced data?' });
 };
 
+const checkAllDevices = async (user: ReturnType<typeof userEvent.setup>) => {
+  for (const box of screen.getAllByRole('checkbox')) {
+    await user.click(box);
+  }
+};
+
+const STILL_SIGNED_IN =
+  'Your synced data has been deleted from Mozilla’s servers. Data will sync back wherever you’re still signed in.';
+
+const SIGN_OUT_ERROR =
+  'Your synced data has been deleted from Mozilla’s servers. We couldn’t sign out of some devices. Try again later.';
+
 describe('PageDeleteSyncData', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     mockHandleMfaError.mockReturnValue(false);
+  });
+
+  it('labels each step without making the label a heading', async () => {
+    const { user } = renderPage();
+    expect(screen.getByText('Step 1 of 2').tagName).toBe('P');
+    await passPasswordStep(user);
+    expect(screen.getByText('Step 2 of 2').tagName).toBe('P');
+  });
+
+  // The ProgressBar's accessible name already reads "Step N of 2".
+  it('hides the step label from screen readers', async () => {
+    const { user } = renderPage();
+    expect(screen.getByText('Step 1 of 2')).toHaveAttribute(
+      'aria-hidden',
+      'true'
+    );
+    await passPasswordStep(user);
+    expect(screen.getByText('Step 2 of 2')).toHaveAttribute(
+      'aria-hidden',
+      'true'
+    );
   });
 
   it('deletes without signing any devices out', async () => {
@@ -119,9 +159,15 @@ describe('PageDeleteSyncData', () => {
 
     await user.click(screen.getByRole('button', { name: 'Delete' }));
 
-    await waitFor(() => expect(alertBar.success).toHaveBeenCalledTimes(1));
+    await waitFor(() =>
+      expect(alertBar.warning).toHaveBeenCalledWith(
+        'Your synced data has been deleted from Mozilla’s servers. Data will sync back wherever you’re still signed in.'
+      )
+    );
+    expect(alertBar.success).not.toHaveBeenCalled();
     expect(account.deleteSyncData).toHaveBeenCalledTimes(1);
     expect(account.disconnectClient).not.toHaveBeenCalled();
+    expect(account.refresh).not.toHaveBeenCalled();
     expect(GleanMetrics.deleteSyncData.success).toHaveBeenCalledTimes(1);
     expect(mockNavigateWithQuery).toHaveBeenCalledWith(
       '/settings#data-collection',
@@ -138,13 +184,78 @@ describe('PageDeleteSyncData', () => {
       screen.getByRole('button', { name: 'Delete and sign out' })
     );
 
-    await waitFor(() => expect(alertBar.success).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(alertBar.warning).toHaveBeenCalledTimes(1));
+    expect(alertBar.warning).toHaveBeenCalledWith(STILL_SIGNED_IN);
     expect(account.disconnectClient).toHaveBeenCalledTimes(1);
     expect(account.disconnectClient).toHaveBeenCalledWith(workLaptop);
     expect(GleanMetrics.accountPref.deviceSignout).toHaveBeenCalledWith({
       event: { reason: 'sync_data_deletion' },
     });
     expect(mockSetSigningOut).not.toHaveBeenCalled();
+  });
+
+  it('shows a success alert once every device is signed out', async () => {
+    const { alertBar, user } = renderPage([phone, workLaptop]);
+    await passPasswordStep(user);
+
+    await checkAllDevices(user);
+    await user.click(
+      screen.getByRole('button', { name: 'Delete and sign out' })
+    );
+
+    await waitFor(() =>
+      expect(alertBar.success).toHaveBeenCalledWith(
+        'Your synced data has been deleted from Mozilla’s servers.'
+      )
+    );
+    expect(alertBar.warning).not.toHaveBeenCalled();
+  });
+
+  it('retries a failed sign-out once', async () => {
+    const { account, alertBar, user } = renderPage([phone, workLaptop]);
+    account.disconnectClient.mockRejectedValueOnce(new Error('nope'));
+    await passPasswordStep(user);
+
+    await user.click(screen.getByRole('checkbox', { name: 'Work laptop' }));
+    await user.click(
+      screen.getByRole('button', { name: 'Delete and sign out' })
+    );
+
+    await waitFor(() => expect(alertBar.warning).toHaveBeenCalledTimes(1));
+    expect(alertBar.warning).toHaveBeenCalledWith(STILL_SIGNED_IN);
+    expect(account.disconnectClient).toHaveBeenCalledTimes(2);
+    expect(account.disconnectClient).toHaveBeenNthCalledWith(2, workLaptop);
+    expect(GleanMetrics.deleteSyncData.error).not.toHaveBeenCalled();
+  });
+
+  it('refetches the device list after signing devices out', async () => {
+    const { account, alertBar, user } = renderPage();
+    await passPasswordStep(user);
+    await user.click(screen.getByRole('checkbox', { name: 'Work laptop' }));
+    await user.click(
+      screen.getByRole('button', { name: 'Delete and sign out' })
+    );
+
+    await waitFor(() => expect(alertBar.warning).toHaveBeenCalledTimes(1));
+    expect(alertBar.warning).toHaveBeenCalledWith(STILL_SIGNED_IN);
+    expect(account.refresh).toHaveBeenCalledWith('clients');
+  });
+
+  it('still shows the sign-out alert when refetching the device list fails', async () => {
+    const { account, alertBar, user } = renderPage();
+    account.disconnectClient.mockRejectedValue(new Error('nope'));
+    account.refresh.mockRejectedValue(new Error('offline'));
+    await passPasswordStep(user);
+    await user.click(screen.getByRole('checkbox', { name: 'Work laptop' }));
+    await user.click(
+      screen.getByRole('button', { name: 'Delete and sign out' })
+    );
+
+    await waitFor(() => expect(alertBar.warning).toHaveBeenCalledTimes(1));
+    expect(alertBar.warning).toHaveBeenCalledWith(SIGN_OUT_ERROR);
+    expect(GleanMetrics.deleteSyncData.error).toHaveBeenCalledWith({
+      event: { reason: 'sign_out_failed' },
+    });
   });
 
   it('signs no devices out when the delete fails', async () => {
@@ -191,7 +302,9 @@ describe('PageDeleteSyncData', () => {
 
   it('reports a sign-out failure after a successful delete', async () => {
     const { account, alertBar, user } = renderPage();
-    account.disconnectClient.mockRejectedValueOnce(new Error('nope'));
+    account.disconnectClient.mockImplementation(async (client) => {
+      if (client === phone) throw new Error('nope');
+    });
     await passPasswordStep(user);
 
     await user.click(screen.getByRole('checkbox', { name: 'Laurel’s iPhone' }));
@@ -200,11 +313,10 @@ describe('PageDeleteSyncData', () => {
       screen.getByRole('button', { name: 'Delete and sign out' })
     );
 
-    await waitFor(() => expect(alertBar.error).toHaveBeenCalledTimes(1));
-    expect(alertBar.error).toHaveBeenCalledWith(
-      expect.stringContaining('problem signing you out')
-    );
-    expect(account.disconnectClient).toHaveBeenCalledTimes(2);
+    await waitFor(() => expect(alertBar.warning).toHaveBeenCalledTimes(1));
+    expect(alertBar.warning).toHaveBeenCalledWith(SIGN_OUT_ERROR);
+    expect(alertBar.error).not.toHaveBeenCalled();
+    expect(account.disconnectClient).toHaveBeenCalledTimes(3);
     expect(account.disconnectClient).toHaveBeenCalledWith(phone);
     expect(account.disconnectClient).toHaveBeenCalledWith(workLaptop);
     expect(GleanMetrics.deleteSyncData.success).toHaveBeenCalledTimes(1);
@@ -217,16 +329,17 @@ describe('PageDeleteSyncData', () => {
     const { account, alertBar, user } = renderPage();
     await passPasswordStep(user);
 
-    await user.click(
-      screen.getByRole('checkbox', { name: 'Sign out of Firefox' })
-    );
+    await checkAllDevices(user);
     await user.click(
       screen.getByRole('button', { name: 'Delete and sign out' })
     );
 
     await waitFor(() =>
       expect(mockNavigate).toHaveBeenCalledWith('/', {
-        state: { deleteSyncDataSuccess: true },
+        state: {
+          deleteSyncDataSuccess: true,
+          deleteSyncDataDevicesStillSignedIn: false,
+        },
       })
     );
     expect(mockNavigateWithQuery).not.toHaveBeenCalled();
@@ -235,9 +348,34 @@ describe('PageDeleteSyncData', () => {
     expect(mockFxaLogout).toHaveBeenCalledWith({ uid: MOCK_ACCOUNT.uid });
     expect(mockClearTokens).toHaveBeenCalledWith('session-token');
     expect(mockClearOtpRequests).toHaveBeenCalledWith('session-token');
+    expect(mockFlushGlean).toHaveBeenCalledTimes(1);
+    expect(account.refresh).not.toHaveBeenCalled();
     expect(mockSetSigningOut).toHaveBeenCalledWith(true);
     expect(mockClearSignedInAccountUid).toHaveBeenCalledTimes(1);
     expect(alertBar.success).not.toHaveBeenCalled();
+  });
+
+  it('tells email-first when other devices stay signed in', async () => {
+    const { user } = renderPage();
+    await passPasswordStep(user);
+
+    await user.click(
+      screen.getByRole('checkbox', {
+        name: 'Laurel’s MacBook Pro (this device)',
+      })
+    );
+    await user.click(
+      screen.getByRole('button', { name: 'Delete and sign out' })
+    );
+
+    await waitFor(() =>
+      expect(mockNavigate).toHaveBeenCalledWith('/', {
+        state: {
+          deleteSyncDataSuccess: true,
+          deleteSyncDataDevicesStillSignedIn: true,
+        },
+      })
+    );
   });
 
   it('reports a failure when signing out this device fails', async () => {
@@ -247,17 +385,13 @@ describe('PageDeleteSyncData', () => {
     });
     await passPasswordStep(user);
 
-    await user.click(
-      screen.getByRole('checkbox', { name: 'Sign out of Firefox' })
-    );
+    await checkAllDevices(user);
     await user.click(
       screen.getByRole('button', { name: 'Delete and sign out' })
     );
 
-    await waitFor(() => expect(alertBar.error).toHaveBeenCalledTimes(1));
-    expect(alertBar.error).toHaveBeenCalledWith(
-      expect.stringContaining('problem signing you out')
-    );
+    await waitFor(() => expect(alertBar.warning).toHaveBeenCalledTimes(1));
+    expect(alertBar.warning).toHaveBeenCalledWith(SIGN_OUT_ERROR);
     expect(GleanMetrics.deleteSyncData.error).toHaveBeenCalledWith({
       event: { reason: 'sign_out_failed' },
     });
@@ -272,17 +406,18 @@ describe('PageDeleteSyncData', () => {
 
   it('stays signed in on this device when another sign-out fails', async () => {
     const { account, alertBar, user } = renderPage();
-    account.disconnectClient.mockRejectedValueOnce(new Error('nope'));
+    account.disconnectClient.mockImplementation(async (client) => {
+      if (client === phone) throw new Error('nope');
+    });
     await passPasswordStep(user);
 
-    await user.click(
-      screen.getByRole('checkbox', { name: 'Sign out of Firefox' })
-    );
+    await checkAllDevices(user);
     await user.click(
       screen.getByRole('button', { name: 'Delete and sign out' })
     );
 
-    await waitFor(() => expect(alertBar.error).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(alertBar.warning).toHaveBeenCalledTimes(1));
+    expect(alertBar.warning).toHaveBeenCalledWith(SIGN_OUT_ERROR);
     expect(account.disconnectClient).not.toHaveBeenCalledWith(currentDevice);
     expect(mockFxaLogout).not.toHaveBeenCalled();
     expect(mockSetSigningOut).not.toHaveBeenCalled();

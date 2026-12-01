@@ -20,6 +20,7 @@ describe('AlertBarInfo', () => {
     ['error() without a gleanId', () => alertBar.error('message')],
     ['success()', () => alertBar.success('message')],
     ['info()', () => alertBar.info('message')],
+    ['warning()', () => alertBar.warning('message')],
   ])('clears an earlier gleanId on %s', (_, show) => {
     show();
     expect(alertGleanId()).toBeUndefined();

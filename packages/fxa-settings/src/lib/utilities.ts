@@ -9,6 +9,7 @@ import type { NavigateFunction, NavigateOptions } from 'react-router';
 import { SEND_TAB_ENTRYPOINTS } from '../constants';
 import { Constants } from './constants';
 import type { FxAStatusResponse } from './channels/firefox';
+import { OAuthNativeClients } from '@fxa/accounts/oauth';
 
 // Various utilities that don't fit in a standalone lib
 
@@ -389,6 +390,17 @@ export function detectV2PairingType(
     return 'desktop';
   }
   return 'unsupported';
+}
+
+/**
+ * Whether the browser that answered fxa_status is Firefox Desktop, which sends
+ * its OAuth client ID. As of Dec 1 2026 Firefox for Android and iOS send none,
+ * and Thunderbird sends its own.
+ */
+export function isFirefoxDesktopFromFxaStatus(
+  fxaStatus?: Pick<FxAStatusResponse, 'clientId'>
+): boolean {
+  return fxaStatus?.clientId === OAuthNativeClients.FirefoxDesktop;
 }
 
 export function detectDevice(): Devices {

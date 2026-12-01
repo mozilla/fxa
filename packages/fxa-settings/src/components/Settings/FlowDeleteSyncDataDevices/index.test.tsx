@@ -3,13 +3,16 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import React from 'react';
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithRouter } from '../../../models/mocks';
 import { FlowDeleteSyncDataDevices } from '.';
-import { MOCK_SYNC_CLIENTS, MOCK_SYNC_DEVICES } from '../DataCollection/mocks';
+import {
+  MOCK_SYNC_CLIENTS,
+  MOCK_SYNC_CAPABLE_DEVICES,
+} from '../DataCollection/mocks';
 
-const renderStep = (devices = MOCK_SYNC_DEVICES, isLoading = false) => {
+const renderStep = (devices = MOCK_SYNC_CAPABLE_DEVICES, isLoading = false) => {
   const onConfirm = jest.fn();
   const onCancel = jest.fn();
   renderWithRouter(
@@ -26,7 +29,7 @@ const renderStep = (devices = MOCK_SYNC_DEVICES, isLoading = false) => {
 
 describe('FlowDeleteSyncDataDevices', () => {
   it('disables the confirm button while loading', async () => {
-    const { onConfirm, user } = renderStep(MOCK_SYNC_DEVICES, true);
+    const { onConfirm, user } = renderStep(MOCK_SYNC_CAPABLE_DEVICES, true);
     // The spinner's "Loading…" label joins the button name while it runs.
     const button = screen.getByRole('button', { name: /^Delete/ });
     expect(button).toBeDisabled();
@@ -39,97 +42,65 @@ describe('FlowDeleteSyncDataDevices', () => {
     expect(onConfirm).not.toHaveBeenCalled();
   });
 
-  it('describes the sign-out checkbox with the resume-syncing note', () => {
+  it('lists every device, unchecked, with no select-all', () => {
+    renderStep();
+    const boxes = screen.getAllByRole('checkbox');
+    expect(boxes).toHaveLength(MOCK_SYNC_CAPABLE_DEVICES.length);
+    for (const box of boxes) {
+      expect(box).not.toBeChecked();
+    }
+    expect(
+      screen.queryByRole('checkbox', { name: 'Sign out of Firefox' })
+    ).not.toBeInTheDocument();
+  });
+
+  it('focuses the step heading', () => {
     renderStep();
     expect(
-      screen.getByRole('checkbox', { name: 'Sign out of Firefox' })
-    ).toHaveAccessibleDescription(
-      'Syncing will resume wherever you’re signed in.'
-    );
+      screen.getByRole('heading', { level: 1, name: 'Delete synced data?' })
+    ).toHaveFocus();
   });
 
-  it('hides the resume-syncing note once every device is checked', async () => {
-    const { user } = renderStep();
-    const signOutAll = screen.getByRole('checkbox', {
-      name: 'Sign out of Firefox',
+  it('groups the device checkboxes under the sign-out legend', () => {
+    renderStep();
+    const group = screen.getByRole('group', {
+      name: 'Sign out to stop syncing data',
     });
-
-    await user.click(signOutAll);
-
     expect(
-      screen.queryByText('Syncing will resume wherever you’re signed in.')
-    ).not.toBeInTheDocument();
-    expect(signOutAll).not.toHaveAttribute('aria-describedby');
-
-    await user.click(screen.getByRole('checkbox', { name: 'Work laptop' }));
-    expect(
-      screen.getByText('Syncing will resume wherever you’re signed in.')
-    ).toBeVisible();
+      within(group).getByRole('checkbox', { name: 'Work laptop' })
+    ).not.toHaveAccessibleDescription();
   });
 
-  it('shows the device list expanded and labels the toggle for collapsing', async () => {
-    const { user } = renderStep();
-    const toggle = screen.getByRole('button', { name: 'Hide devices' });
-    expect(toggle).toHaveAttribute('aria-expanded', 'true');
-    screen.getByRole('checkbox', { name: 'Work laptop' });
-
-    await user.click(toggle);
-    expect(
-      screen.getByRole('button', { name: 'Show devices' })
-    ).toHaveAttribute('aria-expanded', 'false');
-  });
-
-  it('starts with no devices selected and deletes without signing out', async () => {
+  it('deletes without signing out when nothing is checked', async () => {
     const { onConfirm, user } = renderStep();
-
-    expect(
-      screen.getByRole('checkbox', {
-        name: 'Sign out of Firefox',
-      })
-    ).not.toBeChecked();
-
     await user.click(screen.getByRole('button', { name: 'Delete' }));
     expect(onConfirm).toHaveBeenCalledWith([]);
+  });
+
+  it('shows "Sign out" only beside checked devices', async () => {
+    const { user } = renderStep();
+    expect(screen.queryByText('Sign out')).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('checkbox', { name: 'Work laptop' }));
+
+    expect(screen.getAllByText('Sign out')).toHaveLength(1);
+    expect(screen.queryByText('Stay signed in')).not.toBeInTheDocument();
   });
 
   it('signs out the devices the user checks', async () => {
     const { onConfirm, user } = renderStep();
 
     screen.getByText('Laurel’s MacBook Pro (this device)');
-    const workLaptop = screen.getByRole('checkbox', { name: 'Work laptop' });
-    expect(workLaptop).toHaveAccessibleDescription('Stay signed in');
-
-    await user.click(workLaptop);
-    expect(workLaptop).toHaveAccessibleDescription('Sign out');
-    expect(
-      screen.getByRole('checkbox', {
-        name: 'Sign out of Firefox',
-      })
-    ).toBePartiallyChecked();
-
+    await user.click(screen.getByRole('checkbox', { name: 'Work laptop' }));
     await user.click(
       screen.getByRole('button', { name: 'Delete and sign out' })
     );
     expect(onConfirm).toHaveBeenCalledWith([MOCK_SYNC_CLIENTS[2]]);
   });
 
-  it('selects every device from the sign-out-all checkbox', async () => {
-    const { onConfirm, user } = renderStep();
-
-    await user.click(
-      screen.getByRole('checkbox', {
-        name: 'Sign out of Firefox',
-      })
-    );
-    await user.click(
-      screen.getByRole('button', { name: 'Delete and sign out' })
-    );
-    expect(onConfirm).toHaveBeenCalledWith(MOCK_SYNC_CLIENTS);
-  });
-
   it('labels a device with no name as unknown', () => {
-    renderStep([{ ...MOCK_SYNC_DEVICES[0], name: null }]);
-    screen.getByRole('checkbox', { name: 'unknown (this device)' });
+    renderStep([{ ...MOCK_SYNC_CAPABLE_DEVICES[0], name: null }]);
+    screen.getByRole('checkbox', { name: 'Unknown device (this device)' });
   });
 
   it('cancels without confirming', async () => {

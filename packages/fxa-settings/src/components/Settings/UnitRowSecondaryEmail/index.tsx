@@ -167,7 +167,7 @@ export const UnitRowSecondaryEmail = () => {
         <ModalVerifySession
           onDismiss={() => {
             setQueuedAction(undefined);
-            alertBar.info(
+            alertBar.warning(
               l10n.getString(
                 'se-verify-session-3',
                 null,

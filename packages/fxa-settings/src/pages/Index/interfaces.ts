@@ -47,6 +47,8 @@ export interface LocationState {
   prefillEmail?: string;
   deleteAccountSuccess?: boolean;
   deleteSyncDataSuccess?: boolean;
+  /** Set with deleteSyncDataSuccess when a sync-capable device wasn't signed out. */
+  deleteSyncDataDevicesStillSignedIn?: boolean;
   hasBounced?: boolean;
   localizedErrorFromLocationState?: string;
 }
@@ -60,6 +62,7 @@ export interface IndexProps extends LocationState {
   setTooltipErrorMessage: React.Dispatch<React.SetStateAction<string>>;
   errorBannerMessage?: string;
   successBannerMessage?: string;
+  successBannerType?: 'success' | 'warning';
   tooltipErrorMessage?: string;
   flowQueryParams?: QueryParams;
   isMobile: boolean;

@@ -36,6 +36,7 @@ export const Index = ({
   prefillEmail,
   errorBannerMessage,
   successBannerMessage,
+  successBannerType = 'success',
   tooltipErrorMessage,
   setErrorBannerMessage,
   setSuccessBannerMessage,
@@ -225,7 +226,7 @@ export const Index = ({
       )}
       {successBannerMessage && (
         <Banner
-          type="success"
+          type={successBannerType}
           content={{ localizedHeading: successBannerMessage }}
         />
       )}
