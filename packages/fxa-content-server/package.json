@@ -52,7 +52,7 @@
     "http-proxy-middleware": "^2.0.10",
     "joi": "^17.13.9",
     "load-grunt-tasks": "^5.1.0",
-    "mocha": "^10.4.0",
+    "mocha": "^11.7.6",
     "morgan": "^1.11.0",
     "mozlog": "^3.0.2",
     "on-headers": "1.1.0",

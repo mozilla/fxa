@@ -5,7 +5,7 @@
 # By running a yarn install inside the same base container that we use in our CI, we can
 # ensure the same checksums are created correctly.
 #
-FROM cimg/node:24.22.1
+FROM cimg/node:26.13.1
 
 COPY . .
 RUN sudo yarn cache clear --all

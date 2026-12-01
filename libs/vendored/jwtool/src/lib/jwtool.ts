@@ -5,7 +5,7 @@
 import * as crypto from 'crypto';
 import * as fs from 'fs';
 
-import { jwk2pem, pem2jwk } from '@fxa/shared/pem-jwk';
+import { JsonWebKey, jwk2pem, pem2jwk } from '@fxa/shared/pem-jwk';
 
 const JWT_STRING = /^([a-zA-Z0-9\-_]+)\.([a-zA-Z0-9\-_]+)\.([a-zA-Z0-9\-_]+)$/;
 
@@ -14,7 +14,7 @@ function base64url(str: string | Buffer): string {
   return base64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
 }
 
-function sign(jwt: crypto.JsonWebKey, pem: string): string {
+function sign(jwt: JsonWebKey, pem: string): string {
   const header = base64url(JSON.stringify(jwt.header));
   const payload = base64url(JSON.stringify(jwt.payload));
   const signed = header + '.' + payload;
@@ -60,10 +60,10 @@ function addExtras(obj: any, extras: any) {
 }
 
 class JWK {
-  protected jwk: crypto.JsonWebKey;
+  protected jwk: JsonWebKey;
   protected pem: string;
 
-  constructor(jwk: crypto.JsonWebKey, pem?: string) {
+  constructor(jwk: JsonWebKey, pem?: string) {
     this.jwk = jwk || (pem && pem2jwk(pem));
     this.pem = pem || jwk2pem(jwk);
   }
