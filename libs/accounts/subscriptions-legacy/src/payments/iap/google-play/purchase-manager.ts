@@ -25,6 +25,12 @@ import {
 import { NotificationType, PurchaseQueryError } from './types';
 
 import { Logger } from 'mozlog';
+import type { StatsD } from 'hot-shots';
+import {
+  classifyGoogleIapCallError,
+  IAP_CALL_SUCCESS,
+  recordIapCall,
+} from '@fxa/payments/iap';
 
 const REPLACED_PURCHASE_USERID_PLACEHOLDER = 'invalid';
 
@@ -39,7 +45,8 @@ export class PurchaseManager {
   constructor(
     protected purchasesDbRef: CollectionReference,
     protected playDeveloperApiClient: androidpublisher_v3.Androidpublisher,
-    protected log: Logger
+    protected log: Logger,
+    protected statsd: StatsD
   ) {}
 
   /*
@@ -56,6 +63,7 @@ export class PurchaseManager {
     triggerNotificationType?: NotificationType
   ): Promise<PlayStoreSubscriptionPurchase> {
     // STEP 1. Query Play Developer API to verify the purchase token
+    const startTime = Date.now();
     const apiResponse = await new Promise((resolve, reject) => {
       this.playDeveloperApiClient.purchases.subscriptions.get(
         {
@@ -69,6 +77,7 @@ export class PurchaseManager {
           } else {
             resolve(result.data);
           }
+          this.recordPlayApiCall(err, startTime);
         }
       );
     });
@@ -167,6 +176,7 @@ export class PurchaseManager {
       }
     } else {
       // Purchase record not found in Firestore. We'll try to fetch purchase detail from Play Developer API to backfill the missing cache
+      const startTime = Date.now();
       const apiResponse = await new Promise((resolve, reject) => {
         this.playDeveloperApiClient.purchases.subscriptions.get(
           {
@@ -189,6 +199,7 @@ export class PurchaseManager {
             } else {
               resolve(result.data);
             }
+            this.recordPlayApiCall(err, startTime);
           }
         );
       });
@@ -219,6 +230,15 @@ export class PurchaseManager {
         }
       }
     }
+  }
+
+  private recordPlayApiCall(err: unknown, startTime: number): void {
+    recordIapCall(
+      this.statsd,
+      'google',
+      err ? classifyGoogleIapCallError(err) : IAP_CALL_SUCCESS,
+      Date.now() - startTime
+    );
   }
 
   private convertPlayAPIErrorToLibraryError(playError: any): Error {

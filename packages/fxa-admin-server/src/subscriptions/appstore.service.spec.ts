@@ -4,7 +4,7 @@
 
 import { Provider } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
-import { MockConfig, MockLogService } from '../mocks';
+import { MockConfig, MockLogService, MockMetricsFactory } from '../mocks';
 import {
   AppStoreHelperService,
   AppStorePurchaseManagerService,
@@ -17,7 +17,12 @@ describe('AppStoreHelperService', () => {
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [AppStoreHelperService, MockConfig, MockLogService],
+      providers: [
+        AppStoreHelperService,
+        MockConfig,
+        MockLogService,
+        MockMetricsFactory,
+      ],
     }).compile();
 
     service = module.get<AppStoreHelperService>(AppStoreHelperService);
@@ -38,6 +43,7 @@ describe('PurchaseManagerService', () => {
         AppStoreHelperService,
         MockConfig,
         MockLogService,
+        MockMetricsFactory,
         FirestoreFactory,
       ],
     }).compile();

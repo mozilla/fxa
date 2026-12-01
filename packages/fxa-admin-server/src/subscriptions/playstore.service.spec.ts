@@ -4,7 +4,12 @@
 
 import { Provider } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
-import { MockConfig, MockFirestoreFactory, MockLogService } from '../mocks';
+import {
+  MockConfig,
+  MockFirestoreFactory,
+  MockLogService,
+  MockMetricsFactory,
+} from '../mocks';
 import {
   PlayStorePurchaseManagerService,
   PlayStoreService,
@@ -21,6 +26,7 @@ describe('PurchaseManagerService', () => {
         MockConfig,
         MockFirestoreFactory,
         MockLogService,
+        MockMetricsFactory,
       ],
     }).compile();
 
@@ -43,6 +49,7 @@ describe('UserManagerService', () => {
         PlayStoreUserManagerService,
         MockConfig,
         MockLogService,
+        MockMetricsFactory,
         PlayStorePurchaseManagerService,
         MockFirestoreFactory,
       ],

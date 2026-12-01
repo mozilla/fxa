@@ -4,6 +4,7 @@
 
 import { createMock } from '@golevelup/ts-jest';
 import { Container } from 'typedi';
+import { StatsD } from 'hot-shots';
 
 import { AuthFirestore, AuthLogger, AppConfig } from '../../../types';
 import { PlayBilling } from '.';
@@ -38,6 +39,7 @@ describe('PlayBilling', () => {
     Container.set(AuthFirestore, firestore);
     Container.set(AuthLogger, log);
     Container.set(AppConfig, mockConfig);
+    Container.set(StatsD, { increment: jest.fn(), timing: jest.fn() });
     Container.remove(PlayBilling);
   });
 

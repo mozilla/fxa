@@ -3,6 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import { Test } from '@nestjs/testing';
+import { MockStatsDProvider } from '@fxa/shared/metrics/statsd';
 import { faker } from '@faker-js/faker';
 import { AppleIapStoreManager } from './apple-iap-store.manager';
 import { AppleIapClient } from './apple-iap.client';
@@ -34,6 +35,7 @@ describe('AppleIapStoreManager', () => {
       providers: [
         AppleIapStoreManager,
         AppleIapClient,
+        MockStatsDProvider,
         MockAppleIapClientConfigProvider,
         {
           provide: FirestoreService,
