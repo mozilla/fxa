@@ -1,0 +1,10 @@
+{
+  "commit": "050c5cc48c966e1b8c2dd1cbb24c28b470cc78dd",
+  "summary": "fix(payments-cart): cancel subscriptions left active after failed PayPal checkout",
+  "description": "Because:\n- A $0 draft invoice becomes paid on finalization; however, voiding them caused an error that prevented clean up\n\nThis commit:\n- Cancels new subscription on failed checkout\n- Finalizes draft invoices to prevent voiding a paid invoice that caused error and prevented cleanup\n- Suppresses the cancellation email (as they never received Welcome email)\n- Updates tests\n\nCloses PAY-3917",
+  "timestamp": 1796144351000,
+  "storybooks": [
+    "fxa-admin-panel"
+  ],
+  "deployDir": "deploy/"
+}
