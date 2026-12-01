@@ -27,7 +27,7 @@
     "lint": "yarn glean-lint && eslint . --ext .js,.ts",
     "install-ejs": "./scripts/install-ejs.sh",
     "gen-keys": "node -r ts-node/register -r tsconfig-paths/register ./scripts/gen_keys.js; node -r ts-node/register -r tsconfig-paths/register ./scripts/oauth_gen_keys.js; node -r ts-node/register -r tsconfig-paths/register ./scripts/gen_vapid_keys.js",
-    "emails-scss": "node -r ts-node/register/transpile-only -r tsconfig-paths/register ./lib/senders/emails/sass-compile-files.ts",
+    "emails-scss": "rm -rf lib/senders/emails/css && node -r ts-node/register/transpile-only -r tsconfig-paths/register ./lib/senders/emails/sass-compile-files.ts",
     "write-emails": "yarn emails-scss && node -r ts-node/register/transpile-only -r tsconfig-paths/register ./scripts/write-emails-to-disk.js",
     "format": "prettier --write --config ../../_dev/.prettierrc '**'",
     "start": "yarn check:mysql && pm2 start pm2.config.js",

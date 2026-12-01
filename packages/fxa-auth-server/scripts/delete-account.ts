@@ -206,7 +206,8 @@ DB.connect(config).then(async (db: any) => {
       console.log('    uid:', account.uid);
       console.log('    email:', account.email);
       const rl = readline.createInterface({
-        input: process.stdin,
+        // TS 5.5 lacks AsyncIteratorObject, so @types/node 26 rejects process.stdin here.
+        input: process.stdin as any,
         output: process.stdout,
       });
       await new Promise((resolve, reject) => {

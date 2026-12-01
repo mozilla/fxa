@@ -25,11 +25,10 @@ import cp from 'child_process';
 import crypto from 'crypto';
 import fs from 'fs';
 
-import { pem2jwk } from '@fxa/shared/pem-jwk';
+import { JsonWebKey, pem2jwk } from '@fxa/shared/pem-jwk';
 
 import Config from '../config';
 
-import type { JsonWebKey } from 'crypto';
 const pubKeyFile = Config.get('publicKeyFile');
 const secretKeyFile = Config.get('secretKeyFile');
 

@@ -16,6 +16,15 @@
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "ES2021",
+    "lib": [
+      "ES2021",
+      "ES2022.Array",
+      "DOM",
+      "DOM.Iterable",
+      "DOM.AsyncIterable",
+      "WebWorker.ImportScripts",
+      "ScriptHost"
+    ],
     "module": "esnext",
     "strict": true,
     "resolveJsonModule": true,

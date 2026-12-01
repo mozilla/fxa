@@ -179,14 +179,16 @@ export async function createDialect(
     await pool.promise().query("SET SESSION sql_mode = '" + mode + "'");
   }
 
+  // TS 5.5 lacks AsyncIteratorObject, so @types/node 26 stream types do not match kysely's.
+  const kyselyPool = pool as unknown as MysqlPool;
   const dialect = new MysqlDialect({
-    pool,
+    pool: kyselyPool,
   });
 
   // Important! Exposing the underlying pool, because
   // Kysely is not automatically disposing it.
   return {
     dialect,
-    pool,
+    pool: kyselyPool,
   };
 }

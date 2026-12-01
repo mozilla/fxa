@@ -122,7 +122,7 @@ exports.generatePrivateKey = function generatePrivateKey() {
   const PEM_ENCODING = {
     type: 'pkcs1',
     format: 'pem',
-  };
+  } as const;
   const kp = crypto.generateKeyPairSync('rsa' as any, {
     modulusLength: 256 * 8,
     publicKeyEncoding: PEM_ENCODING,
