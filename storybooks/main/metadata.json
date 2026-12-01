@@ -1,8 +1,8 @@
 {
-  "commit": "515ff5426d12c4e6b750467959305092a8e295cd",
-  "summary": "Merge pull request #21852 from mozilla/fxa-15143",
-  "description": "fix(functional-tests): scope settings helpLink to the header",
-  "timestamp": 1796137041000,
+  "commit": "134886008add830c2c05d97cc8b7da33dcfdbff3",
+  "summary": "Merge pull request #21840 from mozilla/fxa-15023",
+  "description": "chore(deps): upgrade Node to 26.13.1 Active LTS",
+  "timestamp": 1796137207000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
