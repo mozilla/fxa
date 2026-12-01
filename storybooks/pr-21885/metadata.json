@@ -1,0 +1,13 @@
+{
+  "commit": "5faf3ec0aed6dbf20fde9fd4be46b7d5d27cbed6",
+  "summary": "chore(deps): bump mjml to >=5.0.0-alpha.9",
+  "description": "Resolves Dependabot alert #763. The bump installs the highest\nversion satisfying the dependency range; the title uses >=<min> when the\nadvisory provides a minimum patched version — see the lockfile diff for the exact resolved version.\nCreated by BLEnder (https://github.com/mozilla/blender)",
+  "timestamp": 1796149891000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel",
+    "fxa-react",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
