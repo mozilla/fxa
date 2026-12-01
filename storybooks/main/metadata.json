@@ -1,8 +1,8 @@
 {
-  "commit": "134886008add830c2c05d97cc8b7da33dcfdbff3",
-  "summary": "Merge pull request #21840 from mozilla/fxa-15023",
-  "description": "chore(deps): upgrade Node to 26.13.1 Active LTS",
-  "timestamp": 1796137207000,
+  "commit": "8d2af511ae6c87b2aca8f825b9d246b29fa8e18a",
+  "summary": "Merge pull request #21849 from mozilla/dependabot/npm_and_yarn/react-router-7.18.5",
+  "description": "chore(deps): bump react-router from 7.18.0 to 7.18.5",
+  "timestamp": 1796139122000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
