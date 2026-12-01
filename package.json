@@ -85,7 +85,7 @@
     "@sentry/nextjs": "^10.78.0",
     "@sentry/node": "^10.78.0",
     "@sentry/opentelemetry": "^10.78.0",
-    "@simplewebauthn/server": "^13.2.2",
+    "@simplewebauthn/server": "^13.3.2",
     "@smithy/smithy-client": "^4.5.0",
     "@stripe/react-stripe-js": "^3.9.2",
     "@stripe/stripe-js": "^4.9.0",
