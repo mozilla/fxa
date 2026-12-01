@@ -38,6 +38,7 @@
   },
   "scripts": {
     "lint": "eslint .",
+    "test-unit": "JEST_JUNIT_OUTPUT_FILE=../../artifacts/tests/$npm_package_name/123done-jest-unit-results.xml npx jest --ci --reporters=default --reporters=jest-junit",
     "start": "pm2 start pm2.config.js",
     "stop": "pm2 stop pm2.config.js",
     "restart": "pm2 restart pm2.config.js",

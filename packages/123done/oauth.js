@@ -262,7 +262,11 @@ module.exports = function (app, db, checkAuth) {
       }
       return res.redirect(redirectURI);
     } else if (req.query.error) {
-      return res.status(400).send(req.query.error);
+      // Plain text, so a reflected error value cannot run as script.
+      return res
+        .status(400)
+        .set('Content-Type', 'text/plain')
+        .send(req.query.error);
     }
 
     // If this wasn't already done above, do it now.
