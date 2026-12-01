@@ -1,8 +1,8 @@
 {
-  "commit": "7c102e21a531f43f4112433ea19d2fdc273e5377",
-  "summary": "pr feedback",
-  "description": "",
-  "timestamp": 1796150798000,
+  "commit": "ca59fb4dcdf09b3ee8d8c91e1bc51a198a70407c",
+  "summary": "feat(channel-server): add the pairing channel server to the stack",
+  "description": "Because:\n\n- The pairing channel server is a separate Rust service, so the local stack and CI pair through production and cannot exercise server changes such as session resume.\n\nThis commit:\n\n- Adds packages/fxa-channel-server, a Node/TypeScript port of the Rust channelserver, including resume of a dropped participant (channelserver 1.6.0).\n- Runs it as the channel-server pm2 app on port 8040, from source in local development and from a compiled build in deployed environments.\n- Points the content server's dev config at it instead of production, and starts it with the functional-test stack in CI.\n- Uses the stack's test GeoIP database, and registers the service with the start banner, port lists and Backstage catalog.\n- Starts the cloud tasks emulator with its renamed queue flag.",
+  "timestamp": 1796158065000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
