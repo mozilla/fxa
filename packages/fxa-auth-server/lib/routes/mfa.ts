@@ -4,13 +4,14 @@
 
 import { Container } from 'typedi';
 import { StatsD } from 'hot-shots';
+import { Redis } from 'ioredis';
+import { OtpManager, OtpStorage } from '@fxa/shared/otp';
 import { SecurityEvent } from '@fxa/shared/db/mysql/legacy/models/auth/security-event';
 import { Account, Email } from '@fxa/shared/db/mysql/legacy/models/auth';
 import { AuthRequest, SessionTokenAuthCredential } from '../types';
 import { recordSecurityEvent } from './utils/security-event';
 import { signMfaToken } from './utils/mfa-token';
 import { ConfigType } from '../../config';
-import { OtpUtils } from './utils/otp';
 import { AppError } from '@fxa/accounts/errors';
 import { FxaMailer } from '../senders/fxa-mailer';
 import { FxaMailerFormat } from '../senders/fxa-mailer-format';
@@ -53,6 +54,25 @@ interface DB {
   securityEvent: (arg: SecurityEvent) => Promise<void>;
 }
 
+class OtpRedisAdapter implements OtpStorage {
+  constructor(
+    private redis: Redis,
+    private ttl: number
+  ) {}
+
+  async set(key: string, value: string) {
+    await this.redis.set(key, value, 'EX', this.ttl);
+  }
+
+  async get(key: string) {
+    return this.redis.get(key);
+  }
+
+  async del(key: string) {
+    return this.redis.del(key);
+  }
+}
+
 const toPascal = (str) =>
   str.replace(/(^|_)(\w)/g, (_, __, c) => c.toUpperCase());
 
@@ -61,7 +81,8 @@ class MfaHandler {
   constructor(
     private readonly config: ConfigType,
     private readonly db: DB,
-    private readonly otpUtils: OtpUtils,
+    private readonly otpManager: OtpManager,
+    private readonly otpTtl: number,
     private readonly customs: Customs,
     private readonly mailer: Mailer,
     private readonly statsd: StatsD
@@ -85,16 +106,11 @@ class MfaHandler {
 
     let success = false;
     try {
-      const secret = `${account.uid}-${account.emailCode}-${sessionTokenId}-${action}`;
-      const options = this.config.mfa.otp;
-      const code = await this.otpUtils.generateOtpCode(secret, options);
-
-      // Convert seconds to minutes. The step is a time interval in seconds, and
-      // the window is the the number of intervals the code is valid for.
-      // For example if the step is 1 second, and the interval is 30, the code
-      // is valid for 30s.
-      // For specifics see: https://www.npmjs.com/package/otplib
-      const expirationTime = (options.step * options.window) / 60;
+      // A new code replaces the earlier code for the same session and action.
+      const code = await this.otpManager.create(
+        `${uid}:${sessionTokenId}:${action}`
+      );
+      const expirationTime = this.otpTtl / 60;
       await this.fxaMailer.sendVerifyAccountChangeEmail({
         ...FxaMailerFormat.account(account),
         ...(await FxaMailerFormat.metricsContext(request)),
@@ -159,25 +175,10 @@ class MfaHandler {
 
     let success = false;
     try {
-      // This is a sign in attempt. This will check the code, and if valid, mark the
-      // session token verified. This session will have a security level that allows
-      // the user to remove totp devices.
-
-      // TODO: Confirm otp code sent.
-      // success = await this.confirmCode(uid, code);
-      const secret = `${account.uid}-${account.emailCode}-${sessionTokenId}-${action}`;
-      const type = `mfa___${action}`;
-      const options = this.config.mfa.otp;
-      const { valid, delta } = this.otpUtils.verifyOtpCode(
-        code,
-        secret,
-        options,
-        type
+      success = await this.otpManager.consume(
+        `${uid}:${sessionTokenId}:${action}`,
+        code
       );
-
-      if (valid && delta != null) {
-        success = true;
-      }
     } catch (error) {
       // TODO: Handle specific OTP verification errors
 
@@ -235,7 +236,8 @@ export const mfaRoutes = (
   log: any,
   mailer: any,
   statsd: any,
-  config: ConfigType
+  config: ConfigType,
+  authServerCacheRedis: Redis
 ) => {
   const featureEnabledCheck = () => {
     if (!config.mfa.enabled) {
@@ -244,12 +246,21 @@ export const mfaRoutes = (
     return true;
   };
 
-  const otpUtils = Container.get(OtpUtils);
+  const otpTtl = config.mfa.otp.step * config.mfa.otp.window;
+  const otpManager = new OtpManager(
+    {
+      kind: 'mfa',
+      digits: config.mfa.otp.digits,
+      hashKey: config.otp.hashKey,
+    },
+    new OtpRedisAdapter(authServerCacheRedis, otpTtl)
+  );
 
   const otpHandler = new MfaHandler(
     config,
     db,
-    otpUtils,
+    otpManager,
+    otpTtl,
     customs,
     mailer,
     statsd

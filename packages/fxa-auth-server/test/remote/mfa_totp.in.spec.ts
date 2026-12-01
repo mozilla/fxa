@@ -7,6 +7,7 @@ import {
   TestServerInstance,
 } from '../support/helpers/test-server';
 import crypto from 'crypto';
+import { AppError } from '@fxa/accounts/errors';
 
 const Client = require('../client')();
 const otplib = require('otplib');
@@ -205,6 +206,31 @@ describe.each(testVersions)(
       expect(email2.headers['x-template-name']).toBe(
         'postChangeTwoStepAuthentication'
       );
+    });
+
+    it('should reject a reused MFA OTP code', async () => {
+      const sessionToken = await mfaClient.api.Token.SessionToken.fromHex(
+        mfaClient.sessionToken
+      );
+      await mfaClient.api.doRequest(
+        'POST',
+        `${mfaClient.api.baseURL}/mfa/otp/request`,
+        sessionToken,
+        { action: '2fa' }
+      );
+      const code = await server.mailbox.waitForMfaCode(mfaClient.email);
+      const verify = () =>
+        mfaClient.api.doRequest(
+          'POST',
+          `${mfaClient.api.baseURL}/mfa/otp/verify`,
+          sessionToken,
+          { action: '2fa', code }
+        );
+
+      await expect(verify()).resolves.toHaveProperty('accessToken');
+      await expect(verify()).rejects.toMatchObject({
+        errno: AppError.ERRNO.INVALID_EXPIRED_OTP_CODE,
+      });
     });
   }
 );
