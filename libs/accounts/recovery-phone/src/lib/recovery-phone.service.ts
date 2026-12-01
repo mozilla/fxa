@@ -684,6 +684,16 @@ export class RecoveryPhoneService {
   private async getPhoneNumberLookupData(
     phoneNumber: string
   ): Promise<PhoneNumberLookupData> {
+    // Test credentials share one Lookup rate limit across parallel CI runs.
+    // Settings masks the number from nationalFormat, so give US numbers Twilio's format.
+    if (this.twilioConfig.credentialMode === 'test') {
+      const us = /^\+1(\d{3})(\d{3})(\d{4})$/.exec(phoneNumber);
+      return {
+        phoneNumber,
+        ...(us && { nationalFormat: `(${us[1]}) ${us[2]}-${us[3]}` }),
+      } as PhoneNumberLookupData;
+    }
+
     // If this was for a setup operation. Register the phone number to the uid.
     const lookupData: PhoneNumberLookupData = await (async () => {
       try {
