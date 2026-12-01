@@ -1,0 +1,13 @@
+{
+  "commit": "6fb3f4bcd46ebbe4bbef479eda8c291ee561ea19",
+  "summary": "chore(deps): bump yauzl from 3.2.0 to 3.4.0",
+  "description": "Bumps [yauzl](https://github.com/thejoshwolfe/yauzl) from 3.2.0 to 3.4.0.\n- [Commits](https://github.com/thejoshwolfe/yauzl/compare/3.2.0...3.4.0)\n\n---\nupdated-dependencies:\n- dependency-name: yauzl\n  dependency-version: 3.4.0\n  dependency-type: indirect\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+  "timestamp": 1796147313000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel",
+    "fxa-react",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
