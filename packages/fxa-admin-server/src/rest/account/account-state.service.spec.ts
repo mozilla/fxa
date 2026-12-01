@@ -14,22 +14,34 @@ jest.mock('@sentry/node', () => ({ captureException: jest.fn() }));
 
 const uid = (i: number) => i.toString(16).padStart(32, '0');
 
+type Query = {
+  select: jest.Mock;
+  join: jest.Mock;
+  where: jest.Mock;
+  whereIn: jest.Mock;
+  whereNull: jest.Mock;
+  whereRaw: jest.Mock;
+};
+
 describe('AccountStateService', () => {
   const req = { headers: {}, ip: '127.0.0.1' } as unknown as Request;
-  let scans: Array<{
-    select: jest.Mock;
-    join: jest.Mock;
-    where: jest.Mock;
-    whereNull: jest.Mock;
-    whereRaw: jest.Mock;
-  }>;
+  const scanOnly = { onlyIfEnabled: true };
+  let scans: Query[];
+  let checks: Query[];
   let service: AccountStateService;
   let disable: jest.SpyInstance;
 
-  // The first knex('emails') call answers the max id; each later one is a
-  // range scan that resolves to the next list of primary emails.
-  const givenEmails = (maxId: number | null, ...ranges: string[][]) => {
+  // The first knex('emails') call answers the max id. Later calls are range
+  // scans, which resolve to the next list of primary emails, or checks, which
+  // resolve to the asked-for uids minus the emails in `gone`.
+  const givenEmails = (
+    maxId: number | null,
+    ranges: string[][] = [],
+    gone: string[] = []
+  ) => {
     scans = [];
+    checks = [];
+    const all: Array<{ uid: Buffer; normalizedEmail: string }> = [];
     let asked = false;
     const knex = jest.fn(() => {
       if (!asked) {
@@ -39,20 +51,36 @@ describe('AccountStateService', () => {
           first: jest.fn().mockResolvedValue({ maxId }),
         };
       }
-      const rows = (ranges.shift() ?? []).map((email, i) => ({
-        uid: Buffer.from(uid(scans.length * 100 + i + 1), 'hex'),
-        normalizedEmail: email,
-      }));
-      const scan = {
+      const query: Query & { then: (resolve: (v: unknown) => void) => void } = {
         select: jest.fn().mockReturnThis(),
         join: jest.fn().mockReturnThis(),
         where: jest.fn().mockReturnThis(),
+        whereIn: jest.fn().mockReturnThis(),
         whereNull: jest.fn().mockReturnThis(),
         whereRaw: jest.fn().mockReturnThis(),
-        then: (resolve: (v: unknown) => void) => resolve(rows),
+        then: (resolve) => {
+          if (query.whereIn.mock.calls.length) {
+            checks.push(query);
+            const asked: Buffer[] = query.whereIn.mock.calls[0][1];
+            resolve(
+              all.filter(
+                (row) =>
+                  asked.some((u) => u.equals(row.uid)) &&
+                  !gone.includes(row.normalizedEmail)
+              )
+            );
+            return;
+          }
+          const rows = (ranges.shift() ?? []).map((email, i) => ({
+            uid: Buffer.from(uid(scans.length * 100 + i + 1), 'hex'),
+            normalizedEmail: email,
+          }));
+          scans.push(query);
+          all.push(...rows);
+          resolve(rows);
+        },
       };
-      scans.push(scan);
-      return scan;
+      return query;
     });
     service = new AccountStateService(
       createMock<DatabaseService>({
@@ -95,7 +123,7 @@ describe('AccountStateService', () => {
   });
 
   it('reports progress after each disabled account and each range', async () => {
-    givenEmails(15_000, ['a@evil.com'], ['b@evil.com']);
+    givenEmails(15_000, [['a@evil.com'], ['b@evil.com']]);
     const onProgress = jest.fn().mockResolvedValue(undefined);
 
     await service.disableMatching({ test: () => true }, req, onProgress);
@@ -109,7 +137,7 @@ describe('AccountStateService', () => {
   });
 
   it('stops the scan when progress reporting fails', async () => {
-    givenEmails(1, ['a@evil.com', 'b@evil.com']);
+    givenEmails(1, [['a@evil.com', 'b@evil.com']]);
     const onProgress = jest
       .fn()
       .mockRejectedValueOnce(new Error('The scan lost its lock'));
@@ -120,26 +148,64 @@ describe('AccountStateService', () => {
     expect(disable).toHaveBeenCalledTimes(1);
   });
 
-  it('reads the primary email of enabled accounts only', async () => {
-    givenEmails(1, ['changed@evil.com']);
+  it('reads primary emails in the range without joining accounts', async () => {
+    givenEmails(1, [['a@evil.com']]);
 
     await service.disableMatching({ test: () => true }, req);
 
-    expect(scans[0].join).toHaveBeenCalledWith(
-      'accounts',
-      'accounts.uid',
-      'emails.uid'
-    );
     expect(scans[0].select).toHaveBeenCalledWith(
       'emails.uid',
       'emails.normalizedEmail'
     );
     expect(scans[0].where).toHaveBeenCalledWith('emails.isPrimary', true);
-    expect(scans[0].whereNull).toHaveBeenCalledWith('accounts.disabledAt');
+    expect(scans[0].join).not.toHaveBeenCalled();
+    expect(scans[0].whereNull).not.toHaveBeenCalled();
+  });
+
+  it('checks the matches of a range against primary emails of enabled accounts', async () => {
+    givenEmails(1, [['a@evil.com', 'b@example.com']]);
+
+    await service.disableMatching(
+      { test: (email) => email.endsWith('@evil.com') },
+      req
+    );
+
+    expect(checks).toHaveLength(1);
+    expect(checks[0].join).toHaveBeenCalledWith(
+      'accounts',
+      'accounts.uid',
+      'emails.uid'
+    );
+    expect(checks[0].whereIn).toHaveBeenCalledWith('emails.uid', [
+      Buffer.from(uid(1), 'hex'),
+    ]);
+    expect(checks[0].where).toHaveBeenCalledWith('emails.isPrimary', true);
+    expect(checks[0].whereNull).toHaveBeenCalledWith('accounts.disabledAt');
+  });
+
+  it('skips a match that the check no longer returns', async () => {
+    givenEmails(1, [['a@evil.com', 'b@evil.com']], ['a@evil.com']);
+
+    await expect(
+      service.disableMatching({ test: () => true }, req)
+    ).resolves.toBe(1);
+    expect(disable.mock.calls).toEqual([[uid(2), req, scanOnly]]);
+  });
+
+  it('runs no check for a range without matches', async () => {
+    givenEmails(1, [['a@example.com']]);
+
+    await service.disableMatching(
+      { test: (email) => email.endsWith('@evil.com') },
+      req
+    );
+
+    expect(checks).toHaveLength(0);
+    expect(disable).not.toHaveBeenCalled();
   });
 
   it('filters domains in SQL and disables every row that comes back', async () => {
-    givenEmails(1, ['a@evil.com', 'b@spam.net']);
+    givenEmails(1, [['a@evil.com', 'b@spam.net']]);
 
     await expect(
       service.disableMatching({ domains: ['evil.com', 'spam.net'] }, req)
@@ -149,12 +215,23 @@ describe('AccountStateService', () => {
       "SUBSTRING_INDEX(emails.normalizedEmail, '@', -1) IN (?, ?)",
       ['evil.com', 'spam.net']
     );
-    expect(disable).toHaveBeenCalledWith(uid(1), req);
-    expect(disable).toHaveBeenCalledWith(uid(2), req);
+    expect(disable.mock.calls).toEqual([
+      [uid(1), req, scanOnly],
+      [uid(2), req, scanOnly],
+    ]);
+  });
+
+  it('skips a row whose domain is not an entry', async () => {
+    givenEmails(1, [['a@sub.evil.com']]);
+
+    await expect(
+      service.disableMatching({ domains: ['evil.com'] }, req)
+    ).resolves.toBe(0);
+    expect(disable).not.toHaveBeenCalled();
   });
 
   it('disables only the rows that pass a predicate', async () => {
-    givenEmails(1, ['a@evil.com', 'b@example.com', 'c@evil.com']);
+    givenEmails(1, [['a@evil.com', 'b@example.com', 'c@evil.com']]);
 
     await expect(
       service.disableMatching(
@@ -165,13 +242,13 @@ describe('AccountStateService', () => {
 
     expect(scans[0].whereRaw).not.toHaveBeenCalled();
     expect(disable.mock.calls).toEqual([
-      [uid(1), req],
-      [uid(3), req],
+      [uid(1), req, scanOnly],
+      [uid(3), req, scanOnly],
     ]);
   });
 
   it('does not count an account that the update did not change', async () => {
-    givenEmails(1, ['a@evil.com', 'b@evil.com']);
+    givenEmails(1, [['a@evil.com', 'b@evil.com']]);
     disable.mockResolvedValueOnce(false);
 
     await expect(
@@ -180,7 +257,7 @@ describe('AccountStateService', () => {
   });
 
   it('stops at the first account that fails to disable', async () => {
-    givenEmails(1, ['a@evil.com', 'b@evil.com', 'c@evil.com']);
+    givenEmails(1, [['a@evil.com', 'b@evil.com', 'c@evil.com']]);
     disable
       .mockResolvedValueOnce(true)
       .mockRejectedValueOnce(new Error('ER_LOCK_WAIT_TIMEOUT'));
@@ -198,5 +275,48 @@ describe('AccountStateService', () => {
       service.disableMatching({ test: () => true }, req)
     ).resolves.toBe(0);
     expect(scans).toHaveLength(0);
+  });
+
+  describe('disable', () => {
+    let update: { where: jest.Mock; whereNull: jest.Mock; then: jest.Mock };
+
+    beforeEach(() => {
+      update = {
+        where: jest.fn().mockReturnThis(),
+        whereNull: jest.fn().mockReturnThis(),
+        then: jest.fn((resolve) => resolve(1)),
+      };
+      service = new AccountStateService(
+        {
+          revokeAccountTokens: jest.fn().mockResolvedValue(undefined),
+          account: { query: () => ({ update: () => update }) },
+        } as unknown as DatabaseService,
+        createMock<ConfigService>(),
+        createMock<NotifierService>(),
+        createMock<ProfileClient>()
+      );
+      jest.spyOn(service, 'recordStateChange').mockResolvedValue(undefined);
+    });
+
+    it('updates only an enabled account when onlyIfEnabled is set', async () => {
+      await service.disable(uid(1), req, { onlyIfEnabled: true });
+
+      expect(update.whereNull).toHaveBeenCalledWith('disabledAt');
+    });
+
+    it('updates the account whatever its state by default', async () => {
+      await service.disable(uid(1), req);
+
+      expect(update.whereNull).not.toHaveBeenCalled();
+    });
+
+    it('returns false and records no event when the update changes no row', async () => {
+      update.then.mockImplementation((resolve) => resolve(0));
+
+      await expect(
+        service.disable(uid(1), req, { onlyIfEnabled: true })
+      ).resolves.toBe(false);
+      expect(service.recordStateChange).not.toHaveBeenCalled();
+    });
   });
 });

@@ -30,6 +30,16 @@ export type DisableMatchingProgress = Pick<
 /** The parts of a request that a security event records. A background scan outlives the request itself. */
 export type RequestOrigin = Pick<Request, 'headers' | 'ip'>;
 
+type EmailRow = { uid: Buffer; normalizedEmail: string };
+
+function matches(match: AccountMatch, normalizedEmail: string) {
+  return 'domains' in match
+    ? match.domains.includes(
+        normalizedEmail.slice(normalizedEmail.lastIndexOf('@') + 1)
+      )
+    : match.test(normalizedEmail);
+}
+
 @Injectable()
 export class AccountStateService {
   constructor(
@@ -39,16 +49,25 @@ export class AccountStateService {
     @Inject(ProfileClient) private profileClient: ProfileClient
   ) {}
 
-  public async disable(uid: string, req: RequestOrigin) {
+  /** `onlyIfEnabled` skips an account that is already disabled, so a race writes no second event. */
+  public async disable(
+    uid: string,
+    req: RequestOrigin,
+    { onlyIfEnabled = false } = {}
+  ) {
     const uidBuffer = uuidTransformer.to(uid);
     // Revoke before flagging: a revocation failure then leaves the account
     // enabled and retryable, rather than disabled with live credentials
     // that a later enable would reactivate.
     await this.db.revokeAccountTokens(uid);
-    const result = await this.db.account
+    const update = this.db.account
       .query()
       .update({ disabledAt: Date.now() })
       .where('uid', uidBuffer);
+    if (onlyIfEnabled) {
+      update.whereNull('disabledAt');
+    }
+    const result = await update;
     if (!result) {
       return false;
     }
@@ -75,27 +94,46 @@ export class AccountStateService {
     for (let from = 0; from < total; from += SCAN_RANGE) {
       const to = Math.min(from + SCAN_RANGE, total);
       // accounts.normalizedEmail keeps the signup email after a primary email change.
-      const query = this.db
+      const range = this.db
         .knex('emails')
         .select('emails.uid', 'emails.normalizedEmail')
-        .join('accounts', 'accounts.uid', 'emails.uid')
         .where('emails.id', '>', from)
         .where('emails.id', '<=', to)
-        .where('emails.isPrimary', true)
-        .whereNull('accounts.disabledAt');
+        .where('emails.isPrimary', true);
       if ('domains' in match) {
         const placeholders = match.domains.map(() => '?').join(', ');
-        query.whereRaw(
+        range.whereRaw(
           `SUBSTRING_INDEX(emails.normalizedEmail, '@', -1) IN (${placeholders})`,
           match.domains
         );
       }
-      const rows: Array<{ uid: Buffer; normalizedEmail: string }> = await query;
-      for (const row of rows) {
-        if ('test' in match && !match.test(row.normalizedEmail)) {
+      const found: EmailRow[] = await range;
+      const candidates = found.filter((row) =>
+        matches(match, row.normalizedEmail)
+      );
+      // The range read skips the accounts join, the largest scan cost; this
+      // check reads only the matches, and confirms each is primary and enabled.
+      const current: EmailRow[] = candidates.length
+        ? await this.db
+            .knex('emails')
+            .select('emails.uid', 'emails.normalizedEmail')
+            .join('accounts', 'accounts.uid', 'emails.uid')
+            .whereIn(
+              'emails.uid',
+              candidates.map((row) => row.uid)
+            )
+            .where('emails.isPrimary', true)
+            .whereNull('accounts.disabledAt')
+        : [];
+      for (const row of current) {
+        if (!matches(match, row.normalizedEmail)) {
           continue;
         }
-        if (await this.disable(uuidTransformer.from(row.uid), req)) {
+        if (
+          await this.disable(uuidTransformer.from(row.uid), req, {
+            onlyIfEnabled: true,
+          })
+        ) {
           disabled++;
           await onProgress?.({ scanned: from, total, disabled });
         }
