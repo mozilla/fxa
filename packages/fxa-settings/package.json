@@ -139,7 +139,7 @@
     "base32-encode": "^2.0.0",
     "bfj": "^9.1.1",
     "browserify-zlib": "^0.2.0",
-    "browserslist": "^4.28.4",
+    "browserslist": "^4.28.7",
     "case-sensitive-paths-webpack-plugin": "^2.4.0",
     "classnames": "^2.5.1",
     "crypto-browserify": "^3.12.0",
