@@ -1,0 +1,13 @@
+{
+  "commit": "fbe25168aefaf2584b0634a004b089d4223678df",
+  "summary": "chore(deps): bump diff from 4.0.2 to 4.0.4",
+  "description": "Bumps [diff](https://github.com/kpdecker/jsdiff) from 4.0.2 to 4.0.4.\n- [Changelog](https://github.com/kpdecker/jsdiff/blob/master/release-notes.md)\n- [Commits](https://github.com/kpdecker/jsdiff/compare/v4.0.2...v4.0.4)\n\n---\nupdated-dependencies:\n- dependency-name: diff\n  dependency-version: 4.0.4\n  dependency-type: indirect\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+  "timestamp": 1796137533000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel",
+    "fxa-react",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
