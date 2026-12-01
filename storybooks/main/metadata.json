@@ -1,8 +1,8 @@
 {
-  "commit": "810e23173d29f5505dcb4b55e6232caee55e3563",
-  "summary": "Merge pull request #21872 from mozilla/dependabot/npm_and_yarn/browserslist-4.28.7",
-  "description": "chore(deps): bump browserslist from 4.28.4 to 4.28.7",
-  "timestamp": 1796151178000,
+  "commit": "8605e5131239814dc575dc1fc26caa6530f28990",
+  "summary": "Merge pull request #21842 from mozilla/fxa-15131",
+  "description": "fix(settings): round input corners in nova to match the wrapper",
+  "timestamp": 1796151753000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
