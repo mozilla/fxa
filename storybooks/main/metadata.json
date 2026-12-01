@@ -1,8 +1,8 @@
 {
-  "commit": "4472fe98ff9409c058dab85c3f3c6e3f65e21430",
-  "summary": "Merge pull request #21867 from mozilla/dependabot/npm_and_yarn/baseline-browser-mapping-2.11.41",
-  "description": "chore(deps): bump baseline-browser-mapping from 2.10.43 to 2.11.41",
-  "timestamp": 1796149600000,
+  "commit": "810e23173d29f5505dcb4b55e6232caee55e3563",
+  "summary": "Merge pull request #21872 from mozilla/dependabot/npm_and_yarn/browserslist-4.28.7",
+  "description": "chore(deps): bump browserslist from 4.28.4 to 4.28.7",
+  "timestamp": 1796151178000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
