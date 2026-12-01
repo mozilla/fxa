@@ -1,0 +1,13 @@
+{
+  "commit": "0a513077f1b81b6fb9b2083907d4aa25bdd92dde",
+  "summary": "chore(deps-dev): bump ws from 8.21.0 to 8.23.0",
+  "description": "Bumps [ws](https://github.com/websockets/ws) from 8.21.0 to 8.23.0.\n- [Release notes](https://github.com/websockets/ws/releases)\n- [Commits](https://github.com/websockets/ws/compare/8.21.0...8.23.0)\n\n---\nupdated-dependencies:\n- dependency-name: ws\n  dependency-version: 8.23.0\n  dependency-type: direct:development\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+  "timestamp": 1796149741000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel",
+    "fxa-react",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
