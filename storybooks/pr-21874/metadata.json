@@ -1,0 +1,13 @@
+{
+  "commit": "c876b1e0d81cdebe596fe6d1c57063ee6aa9e12a",
+  "summary": "chore(deps): bump protobufjs from 7.5.8 to 7.6.6",
+  "description": "Bumps [protobufjs](https://github.com/protobufjs/protobuf.js) from 7.5.8 to 7.6.6.\n- [Release notes](https://github.com/protobufjs/protobuf.js/releases)\n- [Changelog](https://github.com/protobufjs/protobuf.js/blob/protobufjs-v7.6.6/CHANGELOG.md)\n- [Commits](https://github.com/protobufjs/protobuf.js/compare/protobufjs-v7.5.8...protobufjs-v7.6.6)\n\n---\nupdated-dependencies:\n- dependency-name: protobufjs\n  dependency-version: 7.6.6\n  dependency-type: indirect\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+  "timestamp": 1796147309000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel",
+    "fxa-react",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
