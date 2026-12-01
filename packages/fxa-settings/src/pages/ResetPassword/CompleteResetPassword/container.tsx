@@ -243,8 +243,7 @@ const CompleteResetPasswordContainer = ({
   ): Promise<AccountResetData> => {
     const { accountResetToken } = await authClient.passwordForgotVerifyCode(
       code,
-      token,
-      { accountResetWithRecoveryKey: false, includeRecoveryKeyPrompt }
+      token
     );
     const { v1, v2Payload } = await getNewPasswordCredentials(
       emailToUse,
@@ -255,7 +254,7 @@ const CompleteResetPasswordContainer = ({
       v1.authPW,
       accountResetToken,
       v2Payload,
-      { sessionToken: true, keys: true }
+      { sessionToken: true, keys: true, includeRecoveryKeyPrompt }
     );
 
     return {

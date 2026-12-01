@@ -140,6 +140,8 @@ totpCreate                            : ip                : 100         : 24 hou
 #
 recoveryPhoneSendSetupCode            : ip_uid            : 9           : 24 hours        : 24 hours    : block
 recoveryPhoneSendSetupCode            : ip                : 100         : 24 hours        : 15 minutes  : ban
+recoveryPhoneSendSetupCode            : phone             : 5           : 24 hours        : 24 hours    : block
+recoveryPhoneSendSetupCode            : uid               : 10          : 24 hours        : 24 hours    : block
 
 #
 # Recovery Phone Signin Code
@@ -148,6 +150,16 @@ recoveryPhoneSendSetupCode            : ip                : 100         : 24 hou
 #
 recoveryPhoneSendSigninCode           : ip_uid            : 6           : 24 hours        : 24 hours    : block
 recoveryPhoneSendSigninCode           : ip                : 100         : 24 hours        : 15 minutes  : ban
+recoveryPhoneSendSigninCode           : phone             : 10          : 24 hours        : 24 hours    : block
+recoveryPhoneSendSigninCode           : uid               : 10          : 24 hours        : 24 hours    : block
+
+#
+# Recovery Phone Reset Password Code
+# This happens when a user resets their password and confirms with their recovery phone.
+#
+recoveryPhoneSendResetPasswordCode    : ip_uid            : 6           : 24 hours        : 24 hours    : block
+recoveryPhoneSendResetPasswordCode    : ip                : 100         : 24 hours        : 15 minutes  : ban
+recoveryPhoneSendResetPasswordCode    : phone             : 10          : 24 hours        : 24 hours    : block
 
 #
 # MFA Dialogs

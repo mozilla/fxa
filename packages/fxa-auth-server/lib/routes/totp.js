@@ -21,6 +21,7 @@ const {
 } = require('@fxa/accounts/recovery-phone');
 const { BackupCodeManager } = require('@fxa/accounts/two-factor');
 const { recordSecurityEvent } = require('./utils/security-event');
+const { claimOtpStep } = require('./utils/otp');
 const { markNewDeviceEmailSent } = require('./utils/new-device-email-sent');
 const { FxaMailer } = require('../senders/fxa-mailer');
 const { FxaMailerFormat } = require('../senders/fxa-mailer-format');
@@ -58,6 +59,18 @@ module.exports = (
   statsd
 ) => {
   const otpUtils = require('../../lib/routes/utils/otp').default(db, statsd);
+
+  // A valid code is accepted once per uid: the key outlives the whole window.
+  async function claimValidTotpCode(uid, { valid, counter }) {
+    return (
+      valid &&
+      claimOtpStep(
+        authServerCacheRedis,
+        `totp:used:${uid}:${counter}`,
+        config.step * (2 * config.window + 1)
+      )
+    );
+  }
 
   // Currently, QR codes are rendered with the highest possible
   // error correction, which should in theory allow clients to
@@ -179,11 +192,9 @@ module.exports = (
     };
 
     // validate the incoming code
-    const { valid: isValidCode } = otpUtils.verifyOtpCode(
-      code,
-      newSharedSecret,
-      otpOptions,
-      'totp.verify'
+    const isValidCode = await claimValidTotpCode(
+      uid,
+      otpUtils.verifyOtpCode(code, newSharedSecret, otpOptions, 'totp.verify')
     );
 
     if (!isValidCode) {
@@ -501,12 +512,14 @@ module.exports = (
           window: config.window,
         };
 
-        const { valid: isValidCode, delta } = otpUtils.verifyOtpCode(
+        const result = otpUtils.verifyOtpCode(
           code,
           sharedSecret,
           otpOptions,
           'totp.setup.verify'
         );
+        const { delta } = result;
+        const isValidCode = await claimValidTotpCode(uid, result);
 
         if (!isValidCode) {
           glean.twoFactorAuth.setupInvalidCodeError(request, { uid });
@@ -776,11 +789,14 @@ module.exports = (
             window: config.window,
           };
 
-          const { valid: isValidCode } = otpUtils.verifyOtpCode(
-            code,
-            sharedSecret,
-            otpOptions,
-            'totp.verify'
+          const isValidCode = await claimValidTotpCode(
+            passwordForgotToken.uid,
+            otpUtils.verifyOtpCode(
+              code,
+              sharedSecret,
+              otpOptions,
+              'totp.verify'
+            )
           );
 
           if (isValidCode) {
@@ -946,11 +962,14 @@ module.exports = (
           window: config.window,
         };
 
-        const { valid: isValidCode } = otpUtils.verifyOtpCode(
-          code,
-          sharedSecret,
-          otpOptions,
-          'session.verify'
+        const isValidCode = await claimValidTotpCode(
+          uid,
+          otpUtils.verifyOtpCode(
+            code,
+            sharedSecret,
+            otpOptions,
+            'session.verify'
+          )
         );
 
         // This endpoint now only handles session/login verification using DB secret

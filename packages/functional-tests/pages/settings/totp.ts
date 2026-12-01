@@ -117,7 +117,10 @@ export class TotpPage extends SettingsLayout {
    * @param credentials
    * @returns
    */
-  async setUp2faAppWithQrCode(credentials: Credentials): Promise<string> {
+  async setUp2faAppWithQrCode(
+    credentials: Credentials,
+    stateKey?: string
+  ): Promise<string> {
     await expect(this.twoStepAuthenticationHeading).toBeVisible();
     await expect(this.setup2faAppHeading).toBeVisible();
     await expect(this.step1QRCode).toBeVisible();
@@ -149,13 +152,16 @@ export class TotpPage extends SettingsLayout {
     }
     credentials.secret = secret;
 
-    const code = await getTotpCode(secret);
+    const code = await getTotpCode(secret, stateKey);
     await this.step1AuthenticationCodeTextbox.fill(code);
     await this.step1SubmitButton.click();
     return secret;
   }
 
-  async setUp2faAppWithManualCode(credentials: Credentials): Promise<string> {
+  async setUp2faAppWithManualCode(
+    credentials: Credentials,
+    stateKey?: string
+  ): Promise<string> {
     await expect(this.twoStepAuthenticationHeading).toBeVisible();
     await expect(this.setup2faAppHeading).toBeVisible();
 
@@ -163,7 +169,7 @@ export class TotpPage extends SettingsLayout {
     const secret = (await this.step1ManualCode.innerText())?.replace(/\s/g, '');
     credentials.secret = secret;
 
-    const code = await getTotpCode(secret);
+    const code = await getTotpCode(secret, stateKey);
     await this.step1AuthenticationCodeTextbox.fill(code);
     await this.step1SubmitButton.click();
     return secret;
@@ -214,9 +220,10 @@ export class TotpPage extends SettingsLayout {
   }
 
   async setUpTwoStepAuthWithManualCodeAndBackupCodesChoice(
-    credentials: Credentials
+    credentials: Credentials,
+    stateKey?: string
   ): Promise<TotpCredentials> {
-    const secret = await this.setUp2faAppWithManualCode(credentials);
+    const secret = await this.setUp2faAppWithManualCode(credentials, stateKey);
     await this.chooseBackupCodesOption();
     const recoveryCodes = await this.backupCodesDownloadStep();
     await this.confirmBackupCodeStep(recoveryCodes[0]);

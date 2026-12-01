@@ -12,6 +12,8 @@ import {
   IntegrationType,
 } from './integration';
 
+export const THIRD_PARTY_AUTH_NONCE_KEY = 'thirdPartyAuthNonce';
+
 export function isThirdPartyAuthCallbackIntegration(
   integration: null | Integration
 ): integration is ThirdPartyAuthCallbackIntegration {
@@ -55,14 +57,21 @@ export class ThirdPartyAuthCallbackIntegration extends GenericIntegration<
   }
 
   getFxAParams() {
-    const state = this.data.state;
-    if (state) {
-      const decodedState = decodeURIComponent(state);
-      const url = new URL(decodedState);
-      return url.search;
+    const url = this.getStateUrl();
+    if (!url) {
+      return '';
     }
+    url.searchParams.delete('tpaNonce');
+    return url.search;
+  }
 
-    return '';
+  getStateNonce() {
+    return this.getStateUrl()?.searchParams.get('tpaNonce') ?? undefined;
+  }
+
+  private getStateUrl() {
+    const state = this.data.state;
+    return state ? new URL(decodeURIComponent(state)) : undefined;
   }
 
   getError() {

@@ -35,7 +35,7 @@ test.describe('severity-2 #smoke', () => {
       await settings.signOut();
 
       // signin with _new_ 2fa
-      const code = await getTotpCode(newSecret);
+      const code = await getTotpCode(newSecret, credentials.email);
       await signin.emailFirstSignin(credentials);
       await page.waitForURL(/signin_totp_code/);
       await signinTotpCode.fillOutCodeForm(code);
@@ -63,7 +63,7 @@ test.describe('severity-2 #smoke', () => {
       await settings.signOut();
 
       // attempt signin with _old_ 2fa (should fail)
-      const oldSecretCode = await getTotpCode(oldSecret);
+      const oldSecretCode = await getTotpCode(oldSecret, credentials.email);
       await signin.emailFirstSignin(credentials);
       await page.waitForURL(/signin_totp_code/);
       await signinTotpCode.fillOutCodeForm(oldSecretCode);
@@ -188,7 +188,10 @@ const addThenChange2FA = async ({
   await settings.totp.addButton.click();
   await settings.confirmMfaGuard(credentials.email);
   const { recoveryCodes, secret } =
-    await totp.setUpTwoStepAuthWithManualCodeAndBackupCodesChoice(credentials);
+    await totp.setUpTwoStepAuthWithManualCodeAndBackupCodesChoice(
+      credentials,
+      credentials.email
+    );
 
   await assertEnabled(true);
 
@@ -198,7 +201,10 @@ const addThenChange2FA = async ({
 
   // changing doesn't do anything special or require saving backup codes
   // just call straight to the setup method
-  const newSecret = await totp.setUp2faAppWithQrCode(credentials);
+  const newSecret = await totp.setUp2faAppWithQrCode(
+    credentials,
+    credentials.email
+  );
 
   await assertEnabled(false);
 

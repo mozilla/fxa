@@ -57,7 +57,7 @@ describe('rate-limit', () => {
     expect(rateLimit.supportsAction('foo')).toBeTruthy();
   });
 
-  it.each(['token', 'ip_uid'] as const)(
+  it.each(['token', 'ip_uid', 'phone'] as const)(
     'short circuits on a ban held against %s',
     async (blockingOn) => {
       const blockedValue = 'a'.repeat(64);
@@ -104,6 +104,7 @@ describe('rate-limit', () => {
           'testUid:uid:1:1s:1s:block',
           'testIpUid:ip_uid:1:1s:1s:block',
           'testToken:token:1:1s:1s:block',
+          'testPhone:phone:1:1s:1s:block',
         ]),
       },
       redis,
@@ -132,6 +133,10 @@ describe('rate-limit', () => {
 
     await expect(rateLimit.check('testToken', {})).rejects.toThrow(
       `A rule for the 'testToken' action requires that 'token' is provided as an option.`
+    );
+
+    await expect(rateLimit.check('testPhone', {})).rejects.toThrow(
+      `A rule for the 'testPhone' action requires that 'phone' is provided as an option.`
     );
   });
 
@@ -667,13 +672,14 @@ describe('rate-limit', () => {
         test        : ip_email           :  100         : 10 seconds            : 1 Month        : block
         test        : ip_uid             :  100         : 10 seconds            : 1 Month        : block
         test        : token              :  5           : 10 seconds            : 1 Month        : block
+        test        : phone              :  3           : 10 seconds            : 1 Month        : block
         testBan     : ip                 :  100         : 10 seconds            : 1 Month        : ban
         testReport  : ip                 :  10          : 10 seconds            : 1 Month        : report
       `);
       let rules = ruleSet['test'];
 
       expect(rules).toBeDefined();
-      expect(rules.length).toEqual(6);
+      expect(rules.length).toEqual(7);
 
       expect(rules[0]).toBeDefined();
       expect(rules[0].maxAttempts).toEqual(1);
@@ -716,6 +722,13 @@ describe('rate-limit', () => {
       expect(rules[5].blockDurationInSeconds).toEqual(2592000);
       expect(rules[5].blockPolicy).toEqual('block');
 
+      expect(rules[6]).toBeDefined();
+      expect(rules[6].maxAttempts).toEqual(3);
+      expect(rules[6].blockingOn).toEqual('phone');
+      expect(rules[6].windowDurationInSeconds).toEqual(10);
+      expect(rules[6].blockDurationInSeconds).toEqual(2592000);
+      expect(rules[6].blockPolicy).toEqual('block');
+
       rules = ruleSet['testBan'];
       expect(rules[0].maxAttempts).toEqual(100);
       expect(rules[0].blockingOn).toEqual('ip');
@@ -742,7 +755,7 @@ describe('rate-limit', () => {
       ).toThrow(/Invalid configuration! Duplicates detected:/);
     });
 
-    it.each(['ip', 'email', 'uid', 'ip_email', 'ip_uid', 'token'])(
+    it.each(['ip', 'email', 'uid', 'ip_email', 'ip_uid', 'token', 'phone'])(
       'accepts %s as a blockOn',
       (blockOn) => {
         expect(() =>
@@ -753,7 +766,7 @@ describe('rate-limit', () => {
 
     it('rejects an unknown blockOn', () => {
       expect(() => parseConfigRules('test:sessionId:1:1s:1s:block')).toThrow(
-        /Blocking on must be ip, email, uid, ip_email, ip_uid, or token/
+        /Blocking on must be ip, email, uid, ip_email, ip_uid, token, or phone/
       );
     });
 

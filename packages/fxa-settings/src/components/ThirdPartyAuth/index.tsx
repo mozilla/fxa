@@ -11,6 +11,7 @@ import { ReactComponent as AppleLogoBoxBlack } from './apple-logo-cropped-black.
 import { ReactComponent as AppleLogoBoxWhite } from './apple-logo-cropped-white.svg';
 
 import { useConfig } from '../../models';
+import { THIRD_PARTY_AUTH_NONCE_KEY } from '../../models/integrations/third-party-auth-callback-integration';
 import { useMetrics } from '../../lib/metrics';
 import GleanMetrics from '../../lib/glean';
 import { QueryParams } from '../..';
@@ -154,8 +155,14 @@ const ThirdPartySignInButton = ({
     // Wait for all Glean events to be sent before navigating away.
     await GleanMetrics.isDone();
 
+    // Single-use nonce that ties the callback to a flow this tab started.
+    const nonce = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) =>
+      b.toString(16).padStart(2, '0')
+    ).join('');
+    sessionStorage.setItem(THIRD_PARTY_AUTH_NONCE_KEY, nonce);
+
     const params = {
-      state: getState(flowQueryParams),
+      state: getState(flowQueryParams, nonce),
       client_id: clientId,
       scope,
       redirect_uri: redirectUri,
@@ -220,7 +227,7 @@ function deleteParams(searchParams: URLSearchParams, paramsToDelete: string[]) {
   return searchParams;
 }
 
-function getState(flowQueryParams: QueryParams | undefined) {
+function getState(flowQueryParams: QueryParams | undefined, nonce: string) {
   // We stash the originating location in the state oauth param
   // because we will need it to use it to reconstruct the redirect URL for RP
   const params = new URLSearchParams(window.location.search);
@@ -245,6 +252,7 @@ function getState(flowQueryParams: QueryParams | undefined) {
     'forceExperimentGroup',
     'showReactApp',
   ]);
+  filteredParams.set('tpaNonce', nonce);
   // we won't need these params that are used for internal backbone/react navigation
   return encodeURIComponent(
     `${window.location.origin}${

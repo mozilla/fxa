@@ -15,7 +15,9 @@ describe('models/integrations/third-party-auth-callback-integration', function (
     data.set('code', 'test-code');
     data.set('provider', 'apple');
     data.set('error', 'access_denied');
-    const state = encodeURIComponent('https://example.com?param=value');
+    const state = encodeURIComponent(
+      'https://example.com?param=value&tpaNonce=abc123'
+    );
     data.set('state', state);
     model = new ThirdPartyAuthCallbackIntegration(data);
   });
@@ -35,6 +37,15 @@ describe('models/integrations/third-party-auth-callback-integration', function (
   it('should return FxA params from state', () => {
     const fxaParams = model.getFxAParams();
     expect(fxaParams).toBe('?param=value');
+  });
+
+  it('should return the nonce from state', () => {
+    expect(model.getStateNonce()).toBe('abc123');
+  });
+
+  it('should return no nonce when state has none', () => {
+    data.set('state', encodeURIComponent('https://example.com?param=value'));
+    expect(model.getStateNonce()).toBeUndefined();
   });
 
   it('should return error if exists', () => {

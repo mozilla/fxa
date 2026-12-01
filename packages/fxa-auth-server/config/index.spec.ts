@@ -205,6 +205,42 @@ describe('Config', () => {
       expect(shippedRules).not.toThrow();
     });
 
+    it.each([
+      'recoveryPhoneSendSetupCode',
+      'recoveryPhoneSendSigninCode',
+      'recoveryPhoneSendResetPasswordCode',
+    ])('limits %s on the destination phone number', (action) => {
+      expect(shippedRules()[action]).toContainEqual(
+        expect.objectContaining({ blockingOn: 'phone', blockPolicy: 'block' })
+      );
+    });
+
+    it('limits recoveryPhoneSendResetPasswordCode on ip_uid, ip and phone', () => {
+      expect(shippedRules()['recoveryPhoneSendResetPasswordCode']).toEqual([
+        {
+          blockingOn: 'ip_uid',
+          maxAttempts: 6,
+          windowDurationInSeconds: 86400,
+          blockDurationInSeconds: 86400,
+          blockPolicy: 'block',
+        },
+        {
+          blockingOn: 'ip',
+          maxAttempts: 100,
+          windowDurationInSeconds: 86400,
+          blockDurationInSeconds: 900,
+          blockPolicy: 'ban',
+        },
+        {
+          blockingOn: 'phone',
+          maxAttempts: 10,
+          windowDurationInSeconds: 86400,
+          blockDurationInSeconds: 86400,
+          blockPolicy: 'block',
+        },
+      ]);
+    });
+
     it('limits tokenExchange on both the token hash and the ip', () => {
       expect(shippedRules()['tokenExchange']).toEqual([
         {

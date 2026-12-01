@@ -20,7 +20,7 @@ Where a 'section' is separated by ':' and leading and trailing whitespace within
 Note that comments can be added by starting a line with '#'.
 
 - action - this is the user action being checked. e.g. loginAttempt.
-- blockOn - this is the property we are checking. Options are ip, email, ip_email, ip_uid, uid, and token.
+- blockOn - this is the property we are checking. Options are ip, email, ip_email, ip_uid, uid, token, and phone.
 - maxAttempts - the number of tries until the rule is considered violated and block (or ban) occurs
 - windowDuration - this the time span over which actions are counted. Once the window ends, actions are allowed again.
 - blockDuration - this is how long the block (or ban) lasts. Note that while active, attempts are being not counted!
@@ -34,6 +34,7 @@ Note that comments can be added by starting a line with '#'.
 - uid - The user's account id. This can be useful from stopping a user that has logged in from doing something malicious, like trying to mine data.
 - ip_uid - The user's IP with the user's uid appended. This is useful for ensuring that one user can be impacted by another user's experience.
 - token - The hash of a credential the caller presented. This is useful for actions that must be checked before the account behind the credential is known.
+- phone - An E.164 phone number. This is useful for limiting SMS sends to one number across accounts and IPs.
 
 ### The 'default' Rule
 
