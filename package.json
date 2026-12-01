@@ -309,7 +309,7 @@
   "resolutions": {
     "adm-zip": "0.6.1",
     "@faker-js/faker": "10.5.0",
-    "qs": "6.16.0",
+    "qs": "6.16.1",
     "asn1.js": ">=5.4.1",
     "axios": "^1.13.4",
     "css-minimizer-webpack-plugin": ">=4 <5",
