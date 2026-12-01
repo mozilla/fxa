@@ -1,0 +1,13 @@
+{
+  "commit": "904f7cd1a028da2c09bc9cb9096bb7e3d5f85ddf",
+  "summary": "chore(deps): bump @simplewebauthn/server to 13.3.3, dedupe @peculiar",
+  "description": "Because:\n\n- 13.3.2 fixes GHSA-6hxq-p678-4hr2, but a plain bump left two copies of\n  @peculiar/asn1-schema, breaking passkey verification\n\nThis commit:\n\n- Bumps @simplewebauthn/server to ^13.3.2 (resolves to 13.3.3)\n- Dedupes @peculiar/* so asn1-schema resolves to a single 2.11.1\n\nCloses #FXA-15154",
+  "timestamp": 1796161229000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel",
+    "fxa-react",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
