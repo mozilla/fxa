@@ -1,8 +1,8 @@
 {
-  "commit": "a63773148edcd7d6f9216862c92b789de1406471",
+  "commit": "227c6095499c916ebb719c347439136008c4f402",
   "summary": "chore(deps): bump browserslist from 4.28.4 to 4.28.7",
   "description": "Bumps [browserslist](https://github.com/browserslist/browserslist) from 4.28.4 to 4.28.7.\n- [Release notes](https://github.com/browserslist/browserslist/releases)\n- [Changelog](https://github.com/browserslist/browserslist/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/browserslist/browserslist/compare/4.28.4...4.28.7)\n\n---\nupdated-dependencies:\n- dependency-name: browserslist\n  dependency-version: 4.28.7\n  dependency-type: direct:production\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
-  "timestamp": 1796147258000,
+  "timestamp": 1796149939000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
