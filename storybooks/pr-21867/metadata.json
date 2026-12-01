@@ -1,0 +1,13 @@
+{
+  "commit": "7b54ef5b9064629258bf7ad8b7da9974f69fb255",
+  "summary": "chore(deps): bump baseline-browser-mapping from 2.10.43 to 2.11.41",
+  "description": "Bumps [baseline-browser-mapping](https://github.com/web-platform-dx/baseline-browser-mapping) from 2.10.43 to 2.11.41.\n- [Release notes](https://github.com/web-platform-dx/baseline-browser-mapping/releases)\n- [Commits](https://github.com/web-platform-dx/baseline-browser-mapping/compare/v2.10.43...v2.11.41)\n\n---\nupdated-dependencies:\n- dependency-name: baseline-browser-mapping\n  dependency-version: 2.11.41\n  dependency-type: indirect\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+  "timestamp": 1796147214000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel",
+    "fxa-react",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
