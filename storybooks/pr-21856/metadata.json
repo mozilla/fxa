@@ -1,0 +1,13 @@
+{
+  "commit": "cb99fc1c863027ea4e134602de5572ceb934f199",
+  "summary": "chore(deps): remove duplicate react-router entries from yarn.lock",
+  "description": "Because:\n\n- Consecutive react-router bumps left three identical 7.18.5 entries, so\n  yarn install rewrites yarn.lock after every pull.\n\nThis commit:\n\n- Removes the two duplicate react-router@npm:7.18.5 blocks.\n\nCloses #FXA-15144",
+  "timestamp": 1796143275000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel",
+    "fxa-react",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
