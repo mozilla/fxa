@@ -1,0 +1,10 @@
+{
+  "commit": "69b1e46c64c190a2ca84be57a2ace4dc118557cc",
+  "summary": "fix(settings): match Nova promo close button end offset to top offset",
+  "description": "Because:\n\n- With Nova on, the promo close button sat 4px from the end edge and 12px from the top edge.\n\nThis commit:\n\n- Adds nova:end-3 to the close button in FirefoxPromoBanner and PromotionBanner, so the end offset equals the top offset.\n- Keeps end-1 when Nova is off.\n\nCloses FXA-15151",
+  "timestamp": 1796148748000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
