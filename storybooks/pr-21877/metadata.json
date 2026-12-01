@@ -1,0 +1,13 @@
+{
+  "commit": "ba07fcf599a11b3b2d902a570e61d49725fc5f17",
+  "summary": "chore(deps): bump svgo to >=2.8.4",
+  "description": "Resolves Dependabot alert #916. The bump installs the highest\nversion satisfying the dependency range; the title uses >=<min> when the\nadvisory provides a minimum patched version — see the lockfile diff for the exact resolved version.\nCreated by BLEnder (https://github.com/mozilla/blender)",
+  "timestamp": 1796147540000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel",
+    "fxa-react",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
