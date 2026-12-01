@@ -2,6 +2,8 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+import { isEmail } from 'class-validator';
+
 // Mozmail.com is the Firefox Relay email mask, we prohibit creating accounts with it
 const emailMaskRegex = /@([a-zA-Z0-9.-]+\.)?(mozmail|relay\.firefox)\.(com)$/i;
 
@@ -62,6 +64,11 @@ export function isEmailValid(email: string): boolean {
   // the auth server. :-/
 
   return emailRegex.test(email);
+}
+
+// Signup form rule. Use it only on create: some existing accounts fail it.
+export function isEmailStrict(email: string): boolean {
+  return isEmail(email);
 }
 
 /**

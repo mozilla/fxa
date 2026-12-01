@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { isEmailValid } from './helpers';
+import { isEmailStrict, isEmailValid } from './helpers';
 
 describe('isEmailValid', () => {
   it('returns true for valid email', () => {
@@ -67,4 +67,24 @@ describe('isEmailValid', () => {
   it('returns false if email address contains a single quote', () => {
     expect(isEmailValid('a’b@example.com')).toBe(false);
   });
+});
+
+describe('isEmailStrict', () => {
+  it.each([
+    'first.last.@example.com',
+    '.first@example.com',
+    'fi..rst@example.com',
+    'first@example.123',
+    'first@example.c',
+  ])('returns false for %s, which isEmailValid accepts', (email) => {
+    expect(isEmailValid(email)).toBe(true);
+    expect(isEmailStrict(email)).toBe(false);
+  });
+
+  it.each(['user@example.com', 'a+b@example.co.uk', 'tim@tim-example.net'])(
+    'returns true for %s',
+    (email) => {
+      expect(isEmailStrict(email)).toBe(true);
+    }
+  );
 });

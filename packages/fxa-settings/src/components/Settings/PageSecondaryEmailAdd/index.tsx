@@ -10,7 +10,7 @@ import { logViewEvent, usePageViewEvent } from '../../../lib/metrics';
 import { SETTINGS_PATH } from '../../../constants';
 import InputText from '../../InputText';
 import FlowContainer from '../FlowContainer';
-import { isEmailMask, isEmailValid } from '@fxa/shared/email';
+import { isEmailMask, isEmailStrict } from '@fxa/shared/email';
 import { useAccount, useAlertBar } from 'fxa-settings/src/models';
 import { MfaGuard } from '../MfaGuard';
 import { useMfaErrorHandler } from '../../../lib/hooks';
@@ -86,7 +86,7 @@ export const PageSecondaryEmailAdd = () => {
   const checkEmail = useCallback(
     (ev: ChangeEvent<HTMLInputElement>) => {
       const email = inputRefDOM.current?.value || '';
-      const isValid = isEmailValid(email);
+      const isValid = isEmailStrict(email);
 
       setSaveBtnDisabled(!isValid);
       setEmail(inputRefDOM.current?.value);

@@ -2323,7 +2323,7 @@ export const accountRoutes = (
           payload: isA
             .object({
               email: validators
-                .email()
+                .strictEmail()
                 .required()
                 .description(DESCRIPTION.email),
               authPW: validators.authPW.description(DESCRIPTION.authPW),

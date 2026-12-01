@@ -23,6 +23,8 @@ function hexString(bytes: number) {
 }
 
 const TEST_EMAIL = 'test@example.com';
+// Passes validators.email() but fails the strict signup check.
+const GAP_EMAIL = 'fi..rst@example.com';
 
 // Suppress moment-timezone warnings caused by swapped args in
 // constructLocalTimeAndDateStrings (acceptLanguage passed as timeZone).
@@ -302,6 +304,35 @@ describe('/account/passwordless/send_code', () => {
     (DomainBlocklist.findMatchingDomain as jest.Mock).mockResolvedValue(null);
   });
 
+  it('does not send a code for a new account when the email fails the strict check', async () => {
+    mockRequest.payload.email = GAP_EMAIL;
+    mockDB.accountRecord = jest.fn(() =>
+      Promise.reject(error.unknownAccount())
+    );
+
+    await expect(runTest(route, mockRequest)).rejects.toMatchObject({
+      errno: error.ERRNO.INVALID_PARAMETER,
+    });
+    expect(mockOtpManagerCreate).toHaveBeenCalledTimes(0);
+  });
+
+  it('sends a code for an existing account whose email fails the strict check', async () => {
+    mockRequest.payload.email = GAP_EMAIL;
+    mockDB.accountRecord = jest.fn(() =>
+      Promise.resolve({
+        uid,
+        email: GAP_EMAIL,
+        primaryEmail: { email: GAP_EMAIL, isVerified: true },
+        verifierSetAt: 0,
+        emails: [{ email: GAP_EMAIL, isPrimary: true }],
+      })
+    );
+
+    await runTest(route, mockRequest);
+
+    expect(mockOtpManagerCreate).toHaveBeenCalledTimes(1);
+  });
+
   it('should send OTP for existing passwordless account', () => {
     mockDB.accountRecord = jest.fn(() =>
       Promise.resolve({
@@ -557,6 +588,47 @@ describe('/account/passwordless/confirm_code', () => {
     );
     expect(mockDB.createAccount).toHaveBeenCalledTimes(0);
     (DomainBlocklist.findMatchingDomain as jest.Mock).mockResolvedValue(null);
+  });
+
+  it('does not create a new account when the email fails the strict check', async () => {
+    mockRequest.payload.email = GAP_EMAIL;
+    mockDB.accountRecord = jest.fn(() =>
+      Promise.reject(error.unknownAccount())
+    );
+    mockDB.createAccount = jest.fn();
+
+    await expect(runTest(route, mockRequest)).rejects.toMatchObject({
+      errno: error.ERRNO.INVALID_PARAMETER,
+    });
+    expect(mockDB.createAccount).toHaveBeenCalledTimes(0);
+  });
+
+  it('signs in an existing account whose email fails the strict check', async () => {
+    mockRequest.payload.email = GAP_EMAIL;
+    mockDB.accountRecord = jest.fn(() =>
+      Promise.resolve({
+        uid,
+        email: GAP_EMAIL,
+        primaryEmail: { email: GAP_EMAIL, isVerified: true },
+        emailCode: hexString(16),
+        verifierSetAt: 0,
+      })
+    );
+    mockDB.createSessionToken = jest.fn(() =>
+      Promise.resolve({
+        data: 'sessiontoken123',
+        emailVerified: true,
+        tokenVerified: true,
+        lastAuthAt: () => 1234567890,
+      })
+    );
+
+    const result: any = await runTest(route, mockRequest);
+
+    expect(mockDB.createAccount).toHaveBeenCalledTimes(0);
+    expect(mockDB.createSessionToken).toHaveBeenCalledTimes(1);
+    expect(result.uid).toBe(uid);
+    expect(result.isNewAccount).toBe(false);
   });
 
   it('should create session for existing account with valid code', () => {
@@ -1850,6 +1922,18 @@ describe('/account/passwordless/resend_code', () => {
     expect(mockOtpManagerDelete).toHaveBeenCalledTimes(0);
     expect(mockOtpManagerCreate).toHaveBeenCalledTimes(0);
     (DomainBlocklist.findMatchingDomain as jest.Mock).mockResolvedValue(null);
+  });
+
+  it('blocks resend for a new account when the email fails the strict check', async () => {
+    mockRequest.payload.email = GAP_EMAIL;
+    mockDB.accountRecord = jest.fn(() =>
+      Promise.reject(error.unknownAccount())
+    );
+
+    await expect(runTest(route, mockRequest)).rejects.toMatchObject({
+      errno: error.ERRNO.INVALID_PARAMETER,
+    });
+    expect(mockOtpManagerCreate).toHaveBeenCalledTimes(0);
   });
 
   it('does not check the blocklist when resending for an existing account', async () => {

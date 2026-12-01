@@ -8,6 +8,7 @@
 const { URL } = require('url');
 const punycode = require('punycode.js');
 const isA = require('joi');
+const { isEmailStrict } = require('@fxa/shared/email');
 const { VALID_SCOPE_VALUE } = require('@fxa/accounts/oauth');
 const {
   MozillaSubscriptionTypes,
@@ -119,6 +120,16 @@ module.exports.email = function () {
     });
 
   return email;
+};
+
+// For a new account or address only: some existing accounts fail this check.
+module.exports.strictEmail = function () {
+  return module.exports.email().custom((value) => {
+    if (!isEmailStrict(value)) {
+      throw new Error('Not a valid email address');
+    }
+    return value;
+  });
 };
 
 module.exports.service = isA

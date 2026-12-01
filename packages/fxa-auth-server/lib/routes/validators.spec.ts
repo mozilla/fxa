@@ -148,6 +148,36 @@ describe('lib/routes/validators:', () => {
     ).toBe(false);
   });
 
+  describe('validators.strictEmail:', () => {
+    const GAP_EMAILS = [
+      'first.last.@example.com',
+      '.first@example.com',
+      'fi..rst@example.com',
+      'first@example.123',
+      'first@example.c',
+    ];
+
+    it.each(GAP_EMAILS)(
+      'rejects %s, which validators.email accepts',
+      (email) => {
+        expect(validators.email().validate(email).error).toBeUndefined();
+        expect(validators.strictEmail().validate(email).error).toBeDefined();
+      }
+    );
+
+    it('accepts a normal address', () => {
+      expect(
+        validators.strictEmail().validate('user@example.com').error
+      ).toBeUndefined();
+    });
+
+    it('keeps the rules of validators.email', () => {
+      expect(
+        validators.strictEmail().validate('Δ٢@example.com').error
+      ).toBeDefined();
+    });
+  });
+
   describe('validators.redirectTo without base hostname:', () => {
     const v = validators.redirectTo();
 

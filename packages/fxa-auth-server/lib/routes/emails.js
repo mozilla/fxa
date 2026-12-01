@@ -1108,7 +1108,7 @@ module.exports = (
         validate: {
           payload: isA.object({
             email: validators
-              .email()
+              .strictEmail()
               .required()
               .description(DESCRIPTION.emailAdd),
           }),
@@ -1305,7 +1305,7 @@ module.exports = (
         validate: {
           payload: isA.object({
             email: validators
-              .email()
+              .strictEmail()
               .required()
               .description(DESCRIPTION.emailSecondaryVerify),
             code: isA
@@ -1332,7 +1332,7 @@ module.exports = (
         validate: {
           payload: isA.object({
             email: validators
-              .email()
+              .strictEmail()
               .required()
               .description(DESCRIPTION.emailSecondaryVerify),
           }),
