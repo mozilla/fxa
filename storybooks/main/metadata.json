@@ -1,8 +1,8 @@
 {
-  "commit": "9a55a325e5e9bd02971592625ffe276669e02447",
-  "summary": "Merge pull request #21834 from mozilla/fxa-14985",
-  "description": "feat(auth): localize passkey default names by transport",
-  "timestamp": 1796067077000,
+  "commit": "6686ba62ad2fed170f85672739e9307f57a7c071",
+  "summary": "Merge pull request #21847 from mozilla/dependabot/github_actions/slackapi/slack-github-action-4.1.0",
+  "description": "chore(deps): bump slackapi/slack-github-action from 3.0.3 to 4.1.0",
+  "timestamp": 1796134240000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
