@@ -1047,7 +1047,23 @@ describe('RecoveryPhoneService', () => {
       expect(mockRecoveryPhoneManager.registerPhoneNumber).toHaveBeenCalledWith(
         uid,
         phoneNumber,
-        { phoneNumber }
+        { phoneNumber, nationalFormat: '(500) 555-1234' }
+      );
+    });
+
+    it('stores no national format for a non-US number in test credential mode', async () => {
+      mockTwilioConfig.credentialMode = 'test';
+      mockRecoveryPhoneManager.getUnconfirmed.mockResolvedValue({
+        isSetup: true,
+        phoneNumber: '+447700900123',
+      });
+
+      await service.confirmSetupCode(uid, code);
+
+      expect(mockRecoveryPhoneManager.registerPhoneNumber).toHaveBeenCalledWith(
+        uid,
+        '+447700900123',
+        { phoneNumber: '+447700900123' }
       );
     });
 
@@ -1064,7 +1080,7 @@ describe('RecoveryPhoneService', () => {
       expect(mockRecoveryPhoneManager.changePhoneNumber).toHaveBeenCalledWith(
         uid,
         phoneNumber,
-        { phoneNumber }
+        { phoneNumber, nationalFormat: '(500) 555-1234' }
       );
     });
 
