@@ -1,8 +1,8 @@
 {
-  "commit": "fc35dd5b2225d6e3f63dcf18b83d6544c73f4c23",
-  "summary": "Merge pull request #21856 from mozilla/FXA-15144",
-  "description": "chore(deps): remove duplicate react-router entries from yarn.lock",
-  "timestamp": 1796143696000,
+  "commit": "63a979677b8e22f9bd0189d02cf34156042d9288",
+  "summary": "Merge pull request #21828 from mozilla/agent-5b9c85",
+  "description": "fix(shared-db): look up blocked domains by key, not a table scan",
+  "timestamp": 1796144435000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
