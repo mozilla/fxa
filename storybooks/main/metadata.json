@@ -1,8 +1,8 @@
 {
-  "commit": "ef80c7075921b1bbe0a0d59d9c7305a98b5e6499",
-  "summary": "Merge pull request #21876 from mozilla/dependabot/npm_and_yarn/flatted-3.5.1",
-  "description": "chore(deps): bump flatted from 3.3.3 to 3.5.1",
-  "timestamp": 1796154416000,
+  "commit": "ff36dc91b6c6df2723704b13f0867e1df29f2d5d",
+  "summary": "Merge pull request #21891 from mozilla/blender/security-bump-websocket-driver",
+  "description": "chore(deps): bump websocket-driver to >=0.8.0",
+  "timestamp": 1796154820000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
