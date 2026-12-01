@@ -684,6 +684,11 @@ export class RecoveryPhoneService {
   private async getPhoneNumberLookupData(
     phoneNumber: string
   ): Promise<PhoneNumberLookupData> {
+    // Test credentials share one Lookup rate limit across parallel CI runs.
+    if (this.twilioConfig.credentialMode === 'test') {
+      return { phoneNumber } as PhoneNumberLookupData;
+    }
+
     // If this was for a setup operation. Register the phone number to the uid.
     const lookupData: PhoneNumberLookupData = await (async () => {
       try {
