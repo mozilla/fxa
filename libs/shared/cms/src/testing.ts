@@ -11,7 +11,6 @@ export * from './lib/queries/free-trial/factories';
 export * from './lib/queries/iap-offerings-by-storeids/factories';
 export * from './lib/queries/legal-terms/factories';
 export * from './lib/queries/locales/factories';
-export * from './lib/queries/meter/factories';
 export * from './lib/queries/offering/factories';
 export * from './lib/queries/page-content-by-price-ids/factories';
 export * from './lib/queries/page-content-for-offering/factories';
