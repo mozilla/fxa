@@ -1,8 +1,8 @@
 {
-  "commit": "c9ff74d2c155a81fdfffc82de1fc6c94483294f4",
-  "summary": "Merge pull request #21841 from mozilla/FXA-15015",
-  "description": "fix(auth): count failed signup-salt password retries",
-  "timestamp": 1796160746000,
+  "commit": "7d175e8a4d3582a44d5aa5ef066f1346b5297122",
+  "summary": "Merge pull request #21894 from mozilla/blender/security-bump-tar",
+  "description": "chore(deps): bump tar to >=8.0.0",
+  "timestamp": 1796161679000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
