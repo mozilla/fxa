@@ -1,8 +1,8 @@
 {
-  "commit": "0137043a1962c10d93e3e8fbc3f43ec73169e733",
-  "summary": "Merge pull request #21863 from mozilla/blender/security-bump-qs",
-  "description": "chore(deps): bump qs to >=6.16.1",
-  "timestamp": 1796147023000,
+  "commit": "137a22ccdc0774d57f471f669b64fed5af891fba",
+  "summary": "Merge pull request #21861 from mozilla/blender/security-bump-postcss-selector-parser",
+  "description": "chore(deps): bump postcss-selector-parser to >=6.1.5",
+  "timestamp": 1796147058000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
