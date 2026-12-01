@@ -1,8 +1,8 @@
 {
-  "commit": "4b2b021be4eca2edd3542d5b2d15c47c903ed4f3",
-  "summary": "Merge pull request #21846 from mozilla/dependabot/github_actions/mozilla/probe-scraper/dot-github/workflows/glean.yaml-df34c8f66d7ab416a924247d386f10b4600bc53a",
-  "description": "chore(deps): bump mozilla/probe-scraper/.github/workflows/glean.yaml from a1b770763d69d940dc211095419dc29fe30134ef to df34c8f66d7ab416a924247d386f10b4600bc53a",
-  "timestamp": 1796134262000,
+  "commit": "515ff5426d12c4e6b750467959305092a8e295cd",
+  "summary": "Merge pull request #21852 from mozilla/fxa-15143",
+  "description": "fix(functional-tests): scope settings helpLink to the header",
+  "timestamp": 1796137041000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
