@@ -1,0 +1,13 @@
+{
+  "commit": "a64cd6893a3f64eafb88459eeb2f35f499381e0b",
+  "summary": "chore(deps): bump tar to >=8.0.0",
+  "description": "Resolves Dependabot alert #1146. The bump installs the highest\nversion satisfying the dependency range; the title uses >=<min> when the\nadvisory provides a minimum patched version — see the lockfile diff for the exact resolved version.\nCreated by BLEnder (https://github.com/mozilla/blender)",
+  "timestamp": 1796156786000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel",
+    "fxa-react",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
