@@ -1,8 +1,8 @@
 {
-  "commit": "63a979677b8e22f9bd0189d02cf34156042d9288",
-  "summary": "Merge pull request #21828 from mozilla/agent-5b9c85",
-  "description": "fix(shared-db): look up blocked domains by key, not a table scan",
-  "timestamp": 1796144435000,
+  "commit": "0d7852fc4af4b5ae067c0dc64980da581beb83b8",
+  "summary": "Merge pull request #21857 from mozilla/dependabot/npm_and_yarn/postcss-selector-parser-6.1.6",
+  "description": "chore(deps): bump postcss-selector-parser from 6.1.2 to 6.1.6",
+  "timestamp": 1796145622000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
