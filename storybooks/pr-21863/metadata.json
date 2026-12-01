@@ -1,0 +1,13 @@
+{
+  "commit": "7df686daed273bdb3f71676786067cbcd6ac0509",
+  "summary": "chore(deps): bump qs to >=6.16.1",
+  "description": "Resolves Dependabot alert #1055. The bump installs the highest\nversion satisfying the dependency range; the title uses >=<min> when the\nadvisory provides a minimum patched version — see the lockfile diff for the exact resolved version.\nCreated by BLEnder (https://github.com/mozilla/blender)",
+  "timestamp": 1796145995000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel",
+    "fxa-react",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
