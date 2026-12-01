@@ -15,6 +15,7 @@ spec:
     - ./packages/fxa-admin-panel/backstage.yaml
     - ./packages/fxa-admin-server/backstage.yaml
     - ./packages/fxa-auth-server/backstage.yaml
+    - ./packages/fxa-channel-server/backstage.yaml
     - ./packages/fxa-content-server/backstage.yaml
     - ./packages/fxa-event-broker/backstage.yaml
     - ./packages/fxa-profile-server/backstage.yaml

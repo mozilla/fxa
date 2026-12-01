@@ -79,6 +79,7 @@ service_url() {
     fxa-settings)       echo "http://localhost:3000/settings/static/js/bundle.js" ;;
     fxa-auth-server)    echo "http://localhost:9000/__heartbeat__" ;;
     fxa-profile-server) echo "http://localhost:1111/__heartbeat__" ;;
+    fxa-channel-server) echo "http://localhost:8040/__heartbeat__" ;;
     fxa-admin-server)   echo "http://localhost:8090/__heartbeat__" ;;
     fxa-admin-panel)    echo "http://localhost:8091" ;;
     # One nx project runs two pm2 apps: 123done (trusted) and 321done (untrusted).

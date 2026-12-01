@@ -1,0 +1,17 @@
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: fxa-channel-server
+  description: WebSocket relay that carries the encrypted device pairing channel between two Firefox instances.
+  annotations:
+    circleci.com/project-slug: github/mozilla/fxa
+  tags:
+    - typescript
+    - node
+    - websocket
+spec:
+  type: service
+  lifecycle: experimental
+  owner: fxa-devs
+  system: mozilla-accounts

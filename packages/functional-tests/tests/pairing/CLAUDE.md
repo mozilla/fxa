@@ -24,10 +24,12 @@ target but `local`, since both halves run on this machine. The web-only specs
 (`pairingFlow.spec.ts`, `pairChoice.spec.ts`, `pairingFlowNegative.spec.ts`)
 need no mobile device and are unaffected.
 
-The channel server is separate from the FxA stack and defaults to production
-(`wss://channelserver.services.mozilla.com`) even locally, so both sides need
-outbound network to it. The OAuth/account side can be the local stack via the
-mobile app's FxA-server override.
+The local stack, CI included, runs its own channel server
+(`packages/fxa-channel-server`, the `channel-server` pm2 app on
+`ws://localhost:8040`) and the content server advertises it; other targets use
+production (`wss://channelserver.services.mozilla.com`). The
+OAuth/account side can be the local stack via the mobile app's FxA-server
+override.
 
 ## Prerequisites
 

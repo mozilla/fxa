@@ -26,6 +26,10 @@ apps.push({
     APPLE_AUTH_AUTHORIZATION_ENDPOINT: 'http://localhost:9300/authorize',
     APPLE_AUTH_REDIRECT_URI:
       'http://localhost:3030/post_verify/third_party_auth/callback',
+    // The stack's own pairing channel server (packages/fxa-channel-server)
+    // instead of production.
+    PAIRING_SERVER_BASE_URI:
+      process.env.PAIRING_SERVER_BASE_URI || 'ws://localhost:8040',
     PATH,
     SENTRY_ENV: 'local',
     SENTRY_DSN: process.env.SENTRY_DSN_CONTENT,

@@ -40,6 +40,7 @@ _Note:_ This list must mirror `.gitignore`. If there is a discrepancy, `.gitigno
   - `fxa-auth-server` — Core auth API (SRP/OAuth/sessions); talks to MySQL/Redis.
   - `fxa-settings` — React UI for sign-in/settings; uses `fxa-auth-client` (REST).
   - `fxa-profile-server` — User profile API.
+  - `fxa-channel-server` — WebSocket relay for the device pairing channel.
 
 - **Shared libraries (`libs/*`):**
   - `libs/shared/*` — errors, logging (mozlog), metrics/telemetry, experiments/feature flags, l10n, types.
