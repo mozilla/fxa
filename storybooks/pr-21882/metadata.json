@@ -1,0 +1,13 @@
+{
+  "commit": "d2ccbe6a08f77d6851654df43338862570232129",
+  "summary": "chore(deps-dev): bump postcss from 8.5.12 to 8.5.23",
+  "description": "Bumps [postcss](https://github.com/postcss/postcss) from 8.5.12 to 8.5.23.\n- [Release notes](https://github.com/postcss/postcss/releases)\n- [Changelog](https://github.com/postcss/postcss/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/postcss/postcss/compare/8.5.12...8.5.23)\n\n---\nupdated-dependencies:\n- dependency-name: postcss\n  dependency-version: 8.5.23\n  dependency-type: direct:development\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+  "timestamp": 1796149812000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel",
+    "fxa-react",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
