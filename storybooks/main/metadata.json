@@ -1,8 +1,8 @@
 {
-  "commit": "84524480e0226111b191a1ae9953f35f1dcf1b05",
-  "summary": "Merge pull request #21860 from mozilla/blender/security-bump-undici",
-  "description": "chore(deps): bump undici to >=7.30.1",
-  "timestamp": 1796146927000,
+  "commit": "0137043a1962c10d93e3e8fbc3f43ec73169e733",
+  "summary": "Merge pull request #21863 from mozilla/blender/security-bump-qs",
+  "description": "chore(deps): bump qs to >=6.16.1",
+  "timestamp": 1796147023000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
