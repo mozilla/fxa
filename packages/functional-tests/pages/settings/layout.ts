@@ -11,7 +11,7 @@ export abstract class SettingsLayout extends BaseLayout {
   }
 
   get helpLink() {
-    return this.page.getByRole('link', { name: 'Help' });
+    return this.page.getByTestId('header').getByRole('link', { name: 'Help' });
   }
 
   get bentoDropDownMenu() {
