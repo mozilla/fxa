@@ -328,6 +328,9 @@ signin-link-damaged-header = Bekræftelseslink beskadiget
 # The user followed a link to report an invalid signin attempt that was received by email
 # but the link was damaged (for example mistyped or broken by the email client).
 report-signin-link-damaged-header = Link beskadiget
+# Browser tab title for the page shown when the user followed a link to report an unauthorized sign-in, but the link was damaged.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+report-signin-link-damaged-page-title = Linket til at rapportere med beskadiget
 # The user followed a link received by email, but the link was damaged.
 reset-pwd-link-damaged-message = Linket, du klikkede på, manglede tegn og kan være blevet ødelagt af dit mailprogram. Kopier adressen, og prøv igen.
 
@@ -351,6 +354,9 @@ locale-toggle-select-label = Vælg sprog
 locale-toggle-browser-default = Browser-standard
 # Users will see this heading when the URL or network request is malformed, e.g. a query parameter is required and is invalid
 error-bad-request = Ugyldig forespørgsel
+# Browser tab title for the page shown when the URL or network request is malformed, e.g. a required query parameter is invalid.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+error-bad-request-page-title = Ugyldig forespørgsel
 
 ## PairUnsupportedHint - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device when they open the pairing link
@@ -432,6 +438,15 @@ ready-continue = Fortsæt
 sign-in-complete-header = Login er bekræftet
 sign-up-complete-header = Konto bekræftet
 primary-email-verified-header = Primær mailadresse bekræftet
+# Browser tab title for the page confirming the user’s sign-in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+sign-in-complete-page-title = Login er bekræftet
+# Browser tab title for the page confirming the user’s new account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+sign-up-complete-page-title = Konto bekræftet
+# Browser tab title for the page confirming the user’s primary email address.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+primary-email-verified-page-title = Primær mailadresse bekræftet
 
 ## Users see this view when they are generating a new account recovery key
 ## This screen displays the generated key and allows users to download or copy the key
@@ -812,6 +827,8 @@ modal-mfa-protected-confirm-button = Bekræft
 modal-mfa-protected-code-expired = Er koden udløbet?
 # Link to resend a new code to the user's email.
 modal-mfa-protected-resend-code-link = Send en ny kode.
+# Error shown when the code is correct but the device clock is too far ahead of the server time.
+modal-mfa-protected-clock-skew-error = Dit enheds ur er forkert. Ret enhedens dato og klokkeslæt, og prøv så igen.
 
 ## Modal Verify Session
 
@@ -1181,6 +1198,9 @@ security-set-password = Opret en adgangskode for at synkronisere og bruge visse 
 security-recent-activity-link = Se seneste kontoaktivitet
 signout-sync-header = Sessionen er udløbet
 signout-sync-session-expired = Noget gik galt. Log ud via browser-menuen og prøv igen.
+# Browser tab title for the page telling the user their session expired and they need to sign out from the browser menu.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signout-sync-page-title = Sessionen er udløbet
 
 ## SubRow component
 
@@ -1561,6 +1581,9 @@ connect-another-device-not-now-link = Ikke nu
 connect-another-device-android-complete-setup-message = Log ind på { -brand-firefox } til Android for at færdiggøre opsætningen
 # This is a message for Firefox iOS users, prompting them to complete the process of connecting another device by signing into Firefox for iOS
 connect-another-device-ios-complete-setup-message = Log ind på { -brand-firefox } til iOS for at færdiggøre opsætningen
+# Browser tab title for the page that invites the user to connect another device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+connect-another-device-page-title = Forbind en anden enhed
 
 ## Cookies disabled page
 ## Users will see this page if they have local storage or cookies disabled.
@@ -1571,9 +1594,15 @@ cookies-disabled-enable-prompt-2 = Du skal aktivere cookies og lokalt lager i di
 cookies-disabled-button-try-again = Prøv igen
 # An external link going to: https://support.mozilla.org/kb/cookies-information-websites-store-on-your-computer
 cookies-disabled-learn-more = Læs mere
+# Browser tab title for the page shown when cookies or local storage are disabled in the browser.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+cookies-disabled-page-title = Cookies og lokalt lager er påkrævet
 
 ## Index / home page
 
+# Browser tab title for the page where the user enters their email to sign in or create an account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+index-page-title = Log ind eller opret en konto
 index-header = Indtast din mailadresse
 index-sync-header = Fortsæt til { -product-mozilla-account }
 index-sync-subheader = Synkroniser dine adgangskoder, faneblade og bogmærker overalt, hvor du bruger { -brand-firefox }.
@@ -1621,6 +1650,33 @@ inline-recovery-key-setup-download-header = Beskyt din konto
 inline-recovery-key-setup-download-subheader = Hent og gem den nu
 inline-recovery-key-setup-download-info = Gem denne nøgle et sted, du vil huske - du kan ikke vende tilbage til denne side senere.
 inline-recovery-key-setup-hint-header = Sikkerhedsanbefaling
+# Browser tab title for the page where the user creates an account recovery key.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-key-setup-create-page-title = Opret en genoprettelsesnøgle til kontoen
+# Browser tab title for the page where the user downloads their account recovery key.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-key-setup-download-page-title = Hent din genoprettelsesnøgle til kontoen
+# Browser tab title for the page where the user adds a hint for their account recovery key.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-key-setup-hint-page-title = Tilføj huskeregel genoprettelsesnøgle
+# Browser tab title for the page where the user chooses a recovery method during two-step authentication setup.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-choice-page-title = Vælg en genoprettelsesmetode
+# Browser tab title for the page where the user saves their backup authentication codes.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-download-codes-page-title = Gen dine reserve-godkendelseskoder
+# Browser tab title for the page where the user confirms one of their backup authentication codes.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-confirm-code-page-title = Bekræft en reserve-godkendelseskode
+# Browser tab title for the page where the user enters a phone number to use as a recovery phone.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-phone-number-page-title = Tilføj et telefonnummer til genoprettelse
+# Browser tab title for the page where the user enters the code sent to their recovery phone to confirm it.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-phone-code-page-title = Bekræft dit telefonnummer til genoprettelse
+# Browser tab title for the page confirming that two-step authentication is now on for the account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-complete-page-title = Totrinsgodkendelse slået til
 
 ## InlineTotpSetup page
 ## TOTP (time-based one-time password) is a form of two-factor authentication (2FA).
@@ -1656,6 +1712,12 @@ inline-totp-setup-security-code-placeholder = Godkendelseskode
 inline-totp-setup-code-required-error = Godkendelseskode påkrævet
 tfa-qr-code-alt = Brug koden { $code } til at opsætte totrinsgodkendelse i understøttede applikationer.
 inline-totp-setup-page-title = Totrinsgodkendelse
+# Browser tab title for the first page of two-step authentication setup, which introduces the feature.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-totp-setup-intro-page-title = Opsæt totrinsgodkendelse
+# Browser tab title for the page where the user connects an authenticator app to their account during two-step authentication setup.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-totp-setup-enrol-page-title = Opret forbindelse til din godkendelsesapp
 
 ## PageNotFound page
 ## Shown when the requested page does not exist
@@ -1663,6 +1725,9 @@ inline-totp-setup-page-title = Totrinsgodkendelse
 page-not-found-heading = Siden blev ikke fundet
 page-not-found-description = Den ønskede side blev ikke fundet. Vi har fået besked og vil rette links, der ikke virker.
 page-not-found-home-button = Hjem
+# Browser tab title for the page shown when the requested page does not exist.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+page-not-found-page-title = Siden blev ikke fundet
 
 ## AuthAllow page - Part of the device pairing flow
 
@@ -1673,6 +1738,9 @@ pair-auth-allow-confirm-button = Ja, godkend enhed
 # "If this wasn't you" means "If it wasn't you that just signed in to Firefox"
 # The text with the <link> tags links to a `reset password` page
 pair-auth-allow-refuse-device-link = Hvis det ikke var dig, så <a>skift din adgangskode</a>
+# Browser tab title for the page where the user approves a { -brand-firefox } sign-in on a new device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-auth-allow-page-title = Godkend login til { -brand-firefox }
 
 ## PairAuthComplete page - part of the device pairing flow
 
@@ -1694,6 +1762,12 @@ pair-auth-complete-send-tab-heading = Du er klar til at sende nogle faneblade
 # Variable { $deviceOS } is an operating system short name, for example "iOS", "Android"
 pair-auth-complete-send-tab-device-connected = { $deviceFamily } til { $deviceOS } er forbundet.
 pair-auth-complete-send-tab-benefits = Du kan frit sende åbne faneblade, adgangskoder og bogmærker mellem enheder med det samme.
+# Browser tab title for the page shown when a device has been connected after pairing.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-auth-complete-page-title = Enhed forbundet
+# Browser tab title for the page shown when a device has been connected after pairing started from a send tab button.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-auth-complete-send-tab-page-title = Klar til at sende faneblade
 
 ## AuthTotp page
 ## TOTP (time-based one-time password) is a form of two-factor authentication (2FA).
@@ -1712,6 +1786,9 @@ auth-totp-input-label = Indtast sekscifret kode
 auth-totp-confirm-button = Bekræft
 # Error displayed in a tooltip when the form is submitted without a code
 auth-totp-code-required-error = Godkendelseskode påkrævet
+# Browser tab title for the page where the user enters a two-step authentication code to continue pairing a device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+auth-totp-page-title = Par med totrinsgodkendelse
 
 ## WaitForSupp page - Part of the devide pairing flow
 ## Users see this page when they have started to pair a second (or more) device to their account
@@ -1720,6 +1797,9 @@ auth-totp-code-required-error = Godkendelseskode påkrævet
 # The "other device" is non-specific and could be a desktop computer, laptop, tablet, mobile phone, etc.
 # Strings within the <span> elements appear as a subheading.
 pair-wait-for-supp-heading-text = Godkendelse er nu påkrævet <span>fra din anden enhed</span>
+# Browser tab title for the page that asks the user to approve device pairing on their other device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-wait-for-supp-page-title = Godkend på din anden enhed
 
 ## PairFailure - a view which displays on failure of the device pairing process
 
@@ -1727,6 +1807,9 @@ pair-wait-for-supp-heading-text = Godkendelse er nu påkrævet <span>fra din and
 pair-failure-header-v2 = Parring af enheder mislykkedes
 pair-failure-message-v2 = Opsætningen kunne ikke fuldføres. Log ind med din mailadresse.
 pair-failure-try-again-link = Prøv igen
+# Browser tab title for the page shown when device pairing fails.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-failure-page-title = Parring af enheder mislykkedes
 
 ## Pair index page
 
@@ -1786,12 +1869,24 @@ pair-download-step-scan-qr = <b>Trin { $stepNumber }</b>: Hent { -brand-firefox 
 pair-download-step-continue-sync = <b>Trin { $stepNumber }</b>: Vælg "Fortsæt for at synkronisere" for at synkronisere alt det, du bruger { -brand-firefox } til på din mobile enhed.
 # Button on the download screen that opens about:preferences for pairing
 pair-continue-to-sync-button = Fortsæt for at synkronisere
+# Browser tab title for the page where the user chooses how to connect another device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-choice-page-title = Forbind en anden enhed
+# Browser tab title for the page where the user chooses how to set up another device to send tabs to.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-choice-send-tab-page-title = Send faneblade til en anden enhed
+# Browser tab title for the page that explains how to download { -brand-firefox } on a mobile device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-download-page-title = Hent { -brand-firefox } til mobilen
 
 ## PairSuccess - a view which displays  on successful completion of the device pairing process
 
 pair-success-header-2 = Enhed forbundet
 pair-success-message-2 = Parring lykkedes.
 pair-success-tab-close-message = Dette faneblad bliver automatisk lukket af { -brand-firefox }.
+# Browser tab title for the page shown when a device has been paired successfully.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-success-page-title = Enhed forbundet
 
 ## SuppAllow page - Part of the device pairing flow
 ## Users see this page when they have started to pair a second (or more) device to their account
@@ -1802,6 +1897,9 @@ pair-success-tab-close-message = Dette faneblad bliver automatisk lukket af { -b
 pair-supp-allow-heading-text = Bekræft parring <span>for { $email }</span>
 pair-supp-allow-confirm-button = Bekræft parring
 pair-supp-allow-cancel-link = Annuller
+# Browser tab title for the page where the user confirms pairing a device with their account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-supp-allow-page-title = Bekræft parring
 
 ## WaitForAuth page - Part of the devide pairing flow
 ## Users see this page when they have started to pair a second (or more) device to their account
@@ -1810,6 +1908,9 @@ pair-supp-allow-cancel-link = Annuller
 # The "other device" is non-specific and could be a desktop computer, laptop, tablet, mobile phone, etc.
 # Strings within the <span> elements appear as a subheading.
 pair-wait-for-auth-heading-text = Godkendelse er nu påkrævet <span>fra din anden enhed</span>
+# Browser tab title for the page that asks the user to approve device pairing on their other device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-wait-for-auth-page-title = Godkend på din anden enhed
 
 ## PairUnsupported - a view which is shown when the user tries to scan the pairing QR code any way other than through a Firefox app
 
@@ -1833,6 +1934,18 @@ pair-unsupported-learn-more-link-v2 = Læs mere
 # Matches the legacy Backbone "Oops! Something went wrong." message.
 pair-unsupported-desktop-firefox-fallback-header-v2 = Hov, noget gik galt.
 pair-unsupported-desktop-firefox-fallback-message-v2 = Luk dette faneblad og prøv igen.
+# Browser tab title for the page shown to a desktop user who is not using { -brand-firefox } and must switch browsers to pair a device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-unsupported-desktop-non-firefox-page-title = { -brand-firefox } påkrævet
+# Browser tab title for the page shown when a mobile user scans the pairing code with the system camera and must pair from within a { -brand-firefox } app instead.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-unsupported-system-camera-page-title = Parring ved hjælp af en app
+# Browser tab title for the page that explains how to connect a mobile device by starting from { -brand-firefox } on a computer.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-unsupported-mobile-page-title = Forbind din mobile enhed
+# Browser tab title for the page shown to a desktop { -brand-firefox } user when something went wrong and device pairing cannot continue.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-unsupported-desktop-firefox-fallback-page-title = Noget gik galt
 
 ## ApproveSignIn page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their computer, which is already signed in, after their
@@ -1847,6 +1960,9 @@ pair2-authority-approve-sign-in-confirm-button = Ja, godkend login
 # "Not you?" asks whether someone other than the user started this sign-in.
 # The text inside <changePassword> links to the page for changing the password.
 pair2-authority-approve-sign-in-change-password = Var det ikke dig? <changePassword>Skift din adgangskode</changePassword>
+# Browser tab title for the page where the user approves a sign-in requested from their mobile device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-approve-sign-in-page-title = Godkend login
 
 ## ContinueOnMobile page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their computer after scanning the pairing QR code with
@@ -1857,6 +1973,9 @@ pair2-authority-continue-on-mobile-heading = Fortsæt på din mobile enhed
 pair2-authority-continue-on-mobile-description = Følg trinnene på din telefon eller tablet.
 # Dismisses the pairing attempt
 pair2-authority-continue-on-mobile-cancel-button = Annuller
+# Browser tab title for the page telling the user to continue connecting their device on their mobile device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-continue-on-mobile-page-title = Fortsæt på din mobile enhed
 
 ## DownloadFirefox page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their computer when Firefox is needed to continue pairing.
@@ -1868,6 +1987,9 @@ pair2-authority-download-firefox-heading = Åbn { -brand-firefox } for at synkro
 pair2-authority-download-firefox-instruction-v2 = For at opsætte synkronisering på tværs af enheder, åbn { -brand-firefox } på denne enhed og besøg <b>firefox.com/pair</b>.
 # Links out to the Firefox download page
 pair2-authority-download-firefox-cta = Hent { -brand-firefox }
+# Browser tab title for the page telling the user to open { -brand-firefox } on this device to start syncing.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-download-firefox-page-title = Åbn { -brand-firefox } for at synkronisere
 
 ## ScanQR page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their computer. It shows a QR code that they scan with
@@ -1895,6 +2017,9 @@ pair2-authority-sync-success-heading-v2 = Din enhed er forbundet
 pair2-authority-sync-success-description-v2 = Synkronisering er i gang. Det kan tage et stykke tid, før dine synkroniserede data vises. Du er velkommen til at fortsætte med at browse.
 # Opens the browser settings that control what is synced
 pair2-authority-sync-success-sync-settings-button-v2 = Håndter indstillinger for synkronisering
+# Browser tab title for the page shown when a mobile device has been connected and syncing has started.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-sync-success-page-title = Enhed forbundet
 
 ## TimeoutAndCancel page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their computer when pairing stopped without succeeding,
@@ -1911,6 +2036,12 @@ pair2-authority-timeout-and-cancel-canceled-description = Hvis du ombestemmer di
 pair2-authority-timeout-and-cancel-try-again-button = Prøv igen
 # Takes the user to their Sync settings. "Sync" names the Firefox feature here, not the action.
 pair2-authority-timeout-and-cancel-sync-settings-button = Indstillinger for synkronisering
+# Browser tab title for the page shown on the computer when the device pairing attempt timed out.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-timeout-and-cancel-timeout-page-title = Forbindelsens tidsfrist udløb
+# Browser tab title for the page shown on the computer when the device pairing attempt was cancelled.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-timeout-and-cancel-cancelled-page-title = Parring annulleret
 
 ## ApproveSignIn page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device after scanning the pairing QR code
@@ -1922,6 +2053,9 @@ pair2-supplicant-approve-sign-in-heading = Et sidste trin til synkronisering
 pair2-supplicant-approve-sign-in-instruction = Godkend login på din computer.
 # Dismisses the pairing attempt
 pair2-supplicant-approve-sign-in-cancel-button = Annuller
+# Browser tab title for the page shown on the mobile device while the user approves the sign-in on their computer. "sync" is a verb, referring to syncing data between the user’s devices.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-approve-sign-in-page-title = Et sidste trin til synkronisering
 
 ## ConnectThisDevice page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device after scanning the pairing QR code
@@ -1936,6 +2070,9 @@ pair2-supplicant-connect-this-device-heading = Forbind denne enhed til din konto
 pair2-supplicant-connect-this-device-connect-button = Opret forbindelse
 # Dismisses the pairing attempt
 pair2-supplicant-connect-this-device-cancel-button = Annuller
+# Browser tab title for the page shown on the mobile device where the user confirms connecting it to their account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-connect-this-device-page-title = Opret forbindelse til denne enhed
 
 ## DownloadFirefox page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device when pairing reaches a browser that is
@@ -1957,6 +2094,15 @@ pair2-supplicant-download-firefox-download-button = Hent { -brand-firefox }
 pair2-supplicant-download-firefox-have-firefox-button = Jeg har allerede { -brand-firefox }
 # Opens a page explaining what sync does
 pair2-supplicant-download-firefox-learn-more-link = Læs mere
+# Browser tab title for the page shown on the mobile device asking the user to open { -brand-firefox } on it to continue pairing.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-download-firefox-page-title = Åbn { -brand-firefox } på denne enhed
+
+## PairConnectHint page - Part of the desktop-to-mobile pairing flow
+
+# Browser tab title for the page shown on the mobile device telling the user to finish pairing in the { -brand-firefox } app.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-connect-hint-page-title = Afslut parring i appen
 
 ## ReadyToScan page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device before pairing starts. It tells them
@@ -1969,6 +2115,9 @@ pair2-supplicant-ready-to-scan-heading = Sådan forbinder du en enhed
 pair2-supplicant-ready-to-scan-instruction = Åbn { -brand-firefox } på din computer, gå til <b>firefox.com/pair</b>, og følg vejledningen på skærmen for at forbinde denne mobile enhed.
 # Opens a Mozilla support article about setting up sync
 pair2-supplicant-ready-to-scan-learn-more-link = Læs mere
+# Browser tab title for the page shown on the mobile device before pairing starts, telling the user to open firefox.com/pair on their computer.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-ready-to-scan-page-title = Klar til at skanne
 
 ## SyncSuccess page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device once pairing has completed: the device
@@ -1977,6 +2126,9 @@ pair2-supplicant-ready-to-scan-learn-more-link = Læs mere
 pair2-supplicant-sync-success-heading = Din enhed er forbundet
 # "Syncing" here means copying data between the user's devices
 pair2-supplicant-sync-success-description-v2 = Synkronisering er i gang. Det kan tage et stykke tid, før dine synkroniserede data vises. Du er velkommen til at fortsætte med at browse.
+# Browser tab title for the page shown on the mobile device when it has been connected and syncing has started.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-sync-success-page-title = Enhed forbundet
 
 ## TimeoutAndCancel page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device when pairing ends without connecting,
@@ -1996,6 +2148,15 @@ pair2-supplicant-timeout-and-cancel-canceled-description = For at forbinde en en
 pair2-supplicant-timeout-and-cancel-signed-in-heading = Denne enhed er allerede logget ind
 # "firefox.com/pair" is a URL and should not be translated
 pair2-supplicant-timeout-and-cancel-signed-in-description = For at oprette forbindelse til din konto på din computer, skal du logge ud af { -brand-firefox } på denne enhed, og besøge <b>firefox.com/pair</b> på din computer for at færdiggøre log ind.
+# Browser tab title for the page shown on the mobile device when the device pairing attempt timed out.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-timeout-and-cancel-timeout-page-title = Forbindelsens tidsfrist udløb
+# Browser tab title for the page shown on the mobile device when the device pairing attempt was cancelled.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-timeout-and-cancel-cancelled-page-title = Parring annulleret
+# Browser tab title for the page shown on the mobile device when it is already signed in to an account and cannot be paired.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-timeout-and-cancel-signed-in-page-title = Enhed er allerede logget ind
 
 ## Permissions page
 ## Users see this page during sign-in or sign-up when a relying party is not a
@@ -2010,6 +2171,9 @@ permissions-label-display-name = Vist navn
 permissions-label-avatar = Kontobillede
 permissions-continue-button = Fortsæt
 permissions-cancel-button = Annuller
+# Browser tab title for the page where the user reviews the profile information an app or service is asking to access.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+permissions-page-title = Gennemgå tilladelser
 
 ## ForcePasswordChange page
 ## Users are sent here when suspicious activity on the account requires a new password before they can continue.
@@ -2017,6 +2181,9 @@ permissions-cancel-button = Annuller
 force-password-change-heading = Skift din adgangskode
 force-password-change-info = Vi har konstateret mistænkelig adfærd på din { -product-mozilla-account }. Opret en ny adgangskode for at beskytte din konto. Du skal bruge adgangskoden til at logge ind på alle dine { -product-mozilla-account }-tjenester.
 force-password-change-data-info = Synkroniseret historik, bogmærker, logins og andre personlige data vil ikke gå tabt.
+# Browser tab title for the page where the user must change their password because of suspicious activity on their account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+force-password-change-page-title = Skift din adgangskode
 
 ## ServiceWelcome page
 ## Shown to users after signup/signin for services like VPN
@@ -2026,6 +2193,9 @@ service-welcome-signin-success-banner = Du er logget ind!
 # In this context, "VPN" is a VPN service built into the Firefox browser, and generally isn't localized differently than "VPN"
 service-welcome-vpn-heading = Næste: Slå VPN til
 service-welcome-vpn-description = Endnu et skridt til at beskytte dit privatliv. Gå til det åbne panel, og slå den til.
+# Browser tab title for the page telling the user to turn on VPN as their next step after signing up or signing in. "VPN" is a VPN service built into the Firefox browser.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+service-welcome-vpn-page-title = Slå VPN til
 
 ## SetPassword page
 ## Third party auth users that do not have a password set yet are prompted for a
@@ -2038,6 +2208,9 @@ set-password-info-v2 = Dette krypterer dine data. Den skal være forskellig fra 
 ## Users who signed in via passwordless OTP and need to create a password for Sync
 
 set-password-passwordless-info = Denne adgangskode krypterer dine synkroniserede data og holder dem sikre.
+# Browser tab title for the page where the user creates a password so they can sync.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+set-password-page-title = Opret en adgangskode for at synkronisere
 
 ## ThirdPartyAuthCallback Page
 ## This page is called after a user completes the third party authentication flow from Google or Apple.
@@ -2058,6 +2231,9 @@ account-recovery-confirm-key-hint = Din huskeregel er:
 account-recovery-confirm-key-button-2 = Fortsæt
 # Link that leads to the password reset page (without recovery code)
 account-recovery-lost-recovery-key-link-2 = Kan du ikke finde din genoprettelsesnøgle til kontoen?
+# Browser tab title for the page where the user enters their account recovery key to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+account-recovery-confirm-key-page-title = Nulstil adgangskode med genoprettelsesnøgle
 
 ## CompleteResetPassword component
 ## User followed a password reset link and is now prompted to create a new password
@@ -2079,12 +2255,18 @@ reset-password-complete-banner-message = Glem ikke at oprette en ny genoprettels
 # tab. Firefox will attempt to send the user back to their original tab to use an email mask after
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
 complete-reset-password-desktop-relay = { -brand-firefox } vil forsøge at sende dig tilbage, så du kan bruge en mail-maske, når du har logget ind.
+# Browser tab title for the page where the user creates a new password while resetting it.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+complete-reset-password-page-title = Opret en ny adgangskode
 confirm-backup-code-reset-password-input-label = Indtast koden på ti tegn
 confirm-backup-code-reset-password-confirm-button = Bekræft
 confirm-backup-code-reset-password-subheader = Indtast reserve-godkendelseskode
 confirm-backup-code-reset-password-instruction = Indtast en af engangskoderne, du gemte, da du opsatte totrinsgodkendelse.
 # Link out to support article: https://support.mozilla.org/kb/what-if-im-locked-out-two-step-authentication
 confirm-backup-code-reset-password-locked-out-link = Er du blevet låst ude?
+# Browser tab title for the page where the user enters a backup authentication code to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+confirm-backup-code-reset-password-page-title = Nulstil adgangskode med en reserve-godkendelseskode
 
 ## Confirm Reset Password With Code
 
@@ -2102,6 +2284,9 @@ confirm-reset-password-otp-submit-button = Fortsæt
 confirm-reset-password-otp-resend-code-button = Send kode igen
 # Link to cancel the password reset and sign in with a different account
 confirm-reset-password-otp-different-account-link = Brug en anden konto
+# Browser tab title for the page where the user enters the confirmation code emailed to them to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+confirm-reset-password-with-code-page-title = Tjek din mail for at nulstille din adgangskode
 
 ## PasswordResetConfirmTotp Page
 
@@ -2112,6 +2297,9 @@ confirm-totp-reset-password-trouble-code = Har du problemer med at indtaste kode
 confirm-totp-reset-password-confirm-button = Bekræft
 confirm-totp-reset-password-input-label-v2 = Indtast sekscifret kode
 confirm-totp-reset-password-use-different-account = Brug en anden konto
+# Browser tab title for the page where the user enters a two-step authentication code to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+confirm-totp-reset-password-page-title = Nulstil adgangskode med totrinsgodkendelse
 
 ## ResetPassword start page
 
@@ -2124,12 +2312,18 @@ password-reset-email-input =
 password-reset-submit-button-2 = Fortsæt
 # Small print below the Continue button. <learnMoreLink> links to a support article about password resets.
 password-reset-data-recovery-warning = Nulstilling af din adgangskode kan påvirke, om du kan gendanne synkroniserede browserdata. <learnMoreLink>Læs mere</learnMoreLink>
+# Browser tab title for the page where the user starts a password reset by entering their email.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+password-reset-flow-page-title = Nulstil din adgangskode
 
 ## ResetPasswordConfirmed
 
 reset-password-complete-header = Din adgangskode er blevet nulstillet
 # $serviceName is a product name such as Monitor, Relay
 reset-password-confirmed-cta = Fortsæt til { $serviceName }
+# Browser tab title for the page confirming that the user’s password was reset.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+reset-password-confirmed-page-title = Nulstilling af adgangskode fuldført
 
 ## Reset password recovery method page
 ## This page is shown to users when they are having trouble resetting their
@@ -2149,6 +2343,9 @@ password-reset-recovery-method-code-info =
 # Shown when a backend service fails and a code cannot be sent to the user's recovery phone.
 password-reset-recovery-method-send-code-error-heading = Der opstod et problem under afsendelse af en kode til dit telefonnummer til genoprettelse
 password-reset-recovery-method-send-code-error-description = Prøv igen senere eller brug dine reserve-godkendelseskoder.
+# Browser tab title for the page where the user chooses a recovery method to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+password-reset-recovery-method-page-title = Nulstil adgangskode med en genoprettelsesmetode
 
 ## ResetPasswordRecoveryPhone page
 
@@ -2170,6 +2367,9 @@ reset-password-recovery-phone-code-verification-error-heading = Der opstod et pr
 reset-password-recovery-phone-general-error-description = Prøv igen senere.
 reset-password-recovery-phone-invalid-code-error-description = Koden er ugyldig eller udløbet.
 reset-password-recovery-phone-invalid-code-error-link = Brug reserve-godkendelseskoder i stedet?
+# Browser tab title for the page where the user enters a code sent to their recovery phone to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+reset-password-recovery-phone-page-title = Nulstil adgangskode med telefonnummer til genoprettelse
 reset-password-with-recovery-key-verified-page-title = Adgangskoden er blevet nulstillet
 reset-password-complete-new-password-saved = Ny adgangskode gemt!
 reset-password-complete-recovery-key-created = Ny genoprettelsesnøgle til kontoen oprettet. Hent og gem den nu.
@@ -2177,6 +2377,9 @@ reset-password-complete-recovery-key-download-info =
     Denne nøgle er nødvendig for
     gendannelse af data, hvis du glemmer din adgangskode. <b>Hent og gem den sikkert nu,
     da du ikke kan få adgang til denne side igen senere.</b>
+# Browser tab title for the page where the user adds a hint for their new account recovery key.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+reset-password-with-recovery-key-verified-hint-page-title = Tilføj huskeregel genoprettelsesnøgle
 
 ## ServerError page
 ## Shown when the server fails to handle a request
@@ -2184,6 +2387,9 @@ reset-password-complete-recovery-key-download-info =
 server-error-heading = Fejl 500
 server-error-description = Åh nej, noget gik galt. Vi har fået besked, og vil gå i gang med at finde en løsning.
 server-error-home-button = Hjem
+# Browser tab title for the page shown when the server fails to handle a request.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+server-error-page-title = Serverfejl
 
 ## CompleteSignin component
 
@@ -2196,9 +2402,24 @@ complete-signin-error-header = Bekræftelsesfejl
 # The user followed a signin confirmation link, but that link is expired and no longer valid
 signin-link-expired-header = Bekræftelseslinket er udløbet
 signin-link-expired-message-2 = Linket, du klikkede på, er udløbet eller er allerede blevet brugt.
+# Browser tab title for the page shown when something went wrong while confirming a sign-in from an emailed link.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+complete-signin-error-page-title = Login-bekræftelsesfejl
+# Browser tab title for the page shown while a sign-in is being confirmed from an emailed link.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+complete-signin-validating-page-title = Bekræfter login
 
 ## Signin page
 
+# Browser tab title for the page where the user enters their password to sign in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-password-page-title = Indtast din adgangskode
+# Browser tab title for the sign-in page shown when the user already has a saved session on this device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-cached-page-title = Log ind
+# Browser tab title for the page where the user picks how to sign in when their account has no password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-alternative-auth-page-title = Vælg en loginmetode
 # Strings within the <span> elements appear as a subheading.
 signin-password-needed-header-2 = Indtast adgangskoden <span>til din { -product-mozilla-account }</span>
 # Submit button label when the sign-in turns Sync on (user was sent here to set up Sync, e.g. from pairing)
@@ -2235,6 +2456,9 @@ report-signin-body = Du har modtaget en mail vedrørende forsøg på at få adga
 report-signin-submit-button = Rapportér aktivitet
 report-signin-support-link = Hvorfor sker dette?
 report-signin-error = Der opstod desværre et problem under indsendelsen af rapporten.
+# Browser tab title for the page where the user can report a sign-in attempt to their account that they did not make.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+report-signin-page-title = Rapportér uautoriseret login
 signin-bounced-header = Vi har låst din konto.
 # $email (string) - The user's email.
 signin-bounced-message = Bekræftelsesmailen, vi sendte til{ $email }, kom retur, så vi har låst din konto for at beskytte dine { -brand-firefox }-data.
@@ -2242,6 +2466,9 @@ signin-bounced-message = Bekræftelsesmailen, vi sendte til{ $email }, kom retur
 signin-bounced-help = Hvis det er en gyldig mailadresse, <linkExternal>så fortæl os det</linkExternal>. Så kan vi hjælpe med at låse din konto op.
 signin-bounced-create-new-account = Er du ikke længere ejer af mailadressen? Opret en ny konto
 back = Tilbage
+# Browser tab title for the page telling the user their account is locked because a confirmation email sent to them was returned.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-bounced-page-title = Konto låst
 
 ## SigninPasskeyFallback page
 ## Users who authenticate with a passkey to access Sync must also enter their password.
@@ -2262,6 +2489,9 @@ signin-passkey-fallback-unwrap-failed-heading = Din adgangsnøgle kunne ikke lå
 signin-passkey-fallback-unwrap-failed-description = Noget gik galt, så du skal bruge din adgangskode denne gang.
 # Link in a banner explaining why a passkey couldn’t be used to sign in to sync. Opens a support article about troubleshooting passkeys.
 signin-passkey-fallback-wrap-unusable-link = Læs mere
+# Browser tab title for the page where the user enters their password after using a passkey to sign in, so they can sync.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-passkey-fallback-page-title = Indtast din adgangskode for at synkronisere
 
 ## SigninPasswordlessCode page
 ## Users are prompted to enter a code sent to their email for passwordless authentication.
@@ -2303,6 +2533,12 @@ signup-passwordless-code-subheading = Du kan tilmelde dig i et enkelt trin, når
 # Shown when a user with 2FA enabled tries to use passwordless flow
 # They are redirected to password signin instead
 signin-passwordless-totp-required = Totrinsgodkendelse er aktiveret på din konto. Log ind med din adgangskode.
+# Browser tab title for the page where the user enters the confirmation code emailed to them to sign in to their account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-passwordless-code-page-title = Log ind med kode fra mail
+# Browser tab title for the page where the user enters the confirmation code emailed to them to sign up for an account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signup-passwordless-code-page-title = Tilmeld dig med kode fra mail
 
 ## Signin recovery method page
 ## This page is shown to users when they are having trouble signing in with
@@ -2322,6 +2558,9 @@ signin-recovery-method-code-info-v2 =
 # Shown when a backend service fails and a code cannot be sent to the user's recovery phone.
 signin-recovery-method-send-code-error-heading = Der opstod et problem under afsendelse af en kode til dit telefonnummer til genoprettelse
 signin-recovery-method-send-code-error-description = Prøv igen senere eller brug dine reserve-godkendelseskoder.
+# Browser tab title for the page where the user chooses a recovery method to sign in when they cannot use their authenticator app.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-recovery-method-page-title = Log ind med en genoprettelsesmetode
 
 ## SigninRecoveryCode page
 ## Users are prompted to enter a backup authentication code
@@ -2348,6 +2587,9 @@ signin-recovery-code-required-error = Reserve-godkendelseskode påkrævet
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
 signin-recovery-code-use-phone-failure = Der opstod et problem under afsendelse af en kode til dit telefonnummer til genoprettelse
 signin-recovery-code-use-phone-failure-description = Prøv igen senere.
+# Browser tab title for the page where the user enters a backup authentication code to sign in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-recovery-code-page-title = Log ind med en reserve-godkendelseskode
 
 ## SigninRecoveryPhone page
 
@@ -2372,11 +2614,17 @@ signin-recovery-phone-invalid-code-error-link = Brug reserve-godkendelseskoder i
 # "Limits" refers to potential restrictions on how often a recovery phone number can be used for signing in within a given time period.
 # If limits are reached, users may have to use an alternate two-step authentication method or wait until the restriction period is over.
 signin-recovery-phone-success-message = Du er logget ind. Der kan være begrænsninger, hvis du bruger dit telefonnummer til genoprettelse igen.
+# Browser tab title for the page where the user enters a code sent to their recovery phone to sign in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-recovery-phone-page-title = Login med telefonnummer til genoprettelse
 
 ## Signin reported page: this page is shown when a user receives an email notifying them of a new account signin, and the user clicks a button indicating that the signin was not them so that we know it was someone trying to break into their account.
 
 signin-reported-header = Det er godt, at du er opmærksom!
 signin-reported-message = Vores team har fået besked. Rapporter som denne hjælper os med at afværge ubudne gæster.
+# Browser tab title for the page confirming the user reported a sign-in attempt that was not them.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-reported-page-title = login rapporteret
 
 ## SigninTokenCode page
 ## Users see this page during the signin process. In this instance, the confirmation code is
@@ -2408,6 +2656,9 @@ signin-token-code-resend-error = Noget gik galt. En ny kode kunne ikke sendes.
 # tab. Firefox will attempt to send the user back to their original tab to use an email mask after
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
 signin-token-code-instruction-desktop-relay = { -brand-firefox } vil forsøge at sende dig tilbage, så du kan bruge en mail-maske, når du har logget ind.
+# Browser tab title for the page where the user enters the confirmation code emailed to them to confirm a sign-in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-token-code-page-title = Bekræft login med kode fra mail
 
 ## SigninTOTPCode page
 ## TOTP (time-based one-time password) is a form of two-factor authentication (2FA).
@@ -2432,6 +2683,9 @@ signin-totp-code-required-error = Godkendelseskode påkrævet
 # tab. Firefox will attempt to send the user back to their original tab to use an email mask after
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
 signin-totp-code-desktop-relay = { -brand-firefox } vil forsøge at sende dig tilbage, så du kan bruge en mail-maske, når du har logget ind.
+# Browser tab title for the page where the user enters a two-step authentication code from their authenticator app to sign in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-totp-code-page-title = Log ind med totrinsgodkendelse
 
 ## Signin Unblock Page
 ## Page shown when signin has been blocked by rate limiting (too many requests)
@@ -2451,10 +2705,16 @@ signin-unblock-support-link = Hvorfor sker dette?
 # tab. Firefox will attempt to send the user back to their original tab to use an email mask after
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
 signin-unblock-desktop-relay = { -brand-firefox } vil forsøge at sende dig tilbage, så du kan bruge en mail-maske, når du har logget ind.
+# Browser tab title for the page where the user enters the authorization code emailed to them to approve a blocked sign-in attempt.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-unblock-page-title = Godkend dette login
 
 ## ConfirmSignupCode page
 ## Users see this page after they have initiated account sign up,
 
+# Browser tab title for the page where the user enters the confirmation code emailed to them to finish signing up.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+confirm-signup-code-page-title-2 = Bekræft din mailadresse
 # String within the <span> element appears on a separate line
 # If more appropriate in a locale, the string within the <span>, "for your { -product-mozilla-account }"
 # can stand alone as "{ -product-mozilla-account }"
@@ -2492,6 +2752,9 @@ signup-sync-info = Synkroniser dine adgangskoder, bogmærker og mere overalt, hv
 signup-sync-info-with-payment = Synkroniser dine adgangskoder, betalingsmetoder, bogmærker og mere overalt, hvor du bruger { -brand-firefox }.
 # Clicking on this link returns the user to the beginning of the flow so they can enter a new email address
 signup-change-email-link = Skift mailadresse
+# Browser tab title for the page where the user creates a password to sign up for an account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signup-page-title = Opret din konto
 
 ## SignupConfirmedSync page
 ## Shown to users when they finish confirming their account through Sync
@@ -2505,6 +2768,9 @@ signup-confirmed-sync-description-v2 = Dine adgangskoder, adresser, bogmærker, 
 signup-confirmed-sync-add-device-link = Tilføj en ny enhed
 signup-confirmed-sync-manage-sync-button = Håndter synkronisering
 signup-confirmed-sync-set-password-success-banner = Adgangskode til synkronisering oprettet
+# Browser tab title for the page confirming that sync is turned on after the user confirmed their account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signup-confirmed-sync-page-title = Synkronisering er slået til
 
 ## UpdateFirefox page
 ## Shown when the browser is too old to use a Mozilla account
@@ -2512,3 +2778,6 @@ signup-confirmed-sync-set-password-success-banner = Adgangskode til synkroniseri
 update-firefox-heading = { -brand-firefox }-opdatering påkrævet
 update-firefox-description = Din { -product-mozilla-account } gør brug af funktioner, der ikke understøttes i din version af { -brand-firefox }. Hent og installer den seneste version af { -brand-firefox } for at fortsætte.
 update-firefox-download-button = Hent seneste
+# Browser tab title for the page shown when the browser is too old to use a Mozilla account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+update-firefox-page-title = { -brand-firefox }-opdatering påkrævet
