@@ -1,0 +1,10 @@
+{
+  "commit": "6dedfd7f3b66a1cd790e91abda5932ce197b78df",
+  "summary": "fix(settings): select nav items on click and URL hash, not on scroll",
+  "description": "Because:\n\n* The nav highlight followed the section in view and jumped on scroll.\n\nThis commit:\n\n* Selects the nav item from the URL hash on load, else Profile.\n* Selects the nav item that the user clicks.\n* Removes the IntersectionObserver and the section refs it used.\n\nCloses FXA-14977",
+  "timestamp": 1796171511000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
