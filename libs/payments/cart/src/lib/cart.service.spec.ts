@@ -530,7 +530,190 @@ describe('CartService', () => {
       );
     });
 
-    it('does not cancel the subscription when the invoice is voidable (relies on invoice void to expire)', async () => {
+    it.each(['active', 'past_due', 'trialing'] as const)(
+      'voids the invoice and cancels a %s send-invoice subscription with suppression metadata',
+      async (status) => {
+        const mockCustomer = StripeResponseFactory(StripeCustomerFactory());
+        const mockInvoice = StripeResponseFactory(
+          StripeInvoiceFactory({ status: 'open' })
+        );
+        const mockSubscription = StripeResponseFactory(
+          StripeSubscriptionFactory({
+            customer: mockCustomer.id,
+            latest_invoice: mockInvoice.id,
+            collection_method: 'send_invoice',
+            status,
+          })
+        );
+        const mockCart = ResultCartFactory({
+          state: CartState.PROCESSING,
+          stripeSubscriptionId: mockSubscription.id,
+          stripeCustomerId: mockCustomer.id,
+          eligibilityStatus: CartEligibilityStatus.CREATE,
+          stripeIntentId: null,
+        });
+
+        jest
+          .spyOn(cartManager, 'fetchCartById')
+          .mockRejectedValueOnce(new Error('test'))
+          .mockResolvedValue(mockCart);
+        jest.spyOn(cartManager, 'finishErrorCart').mockResolvedValue();
+        jest.spyOn(asyncLocalStorage, 'getStore').mockReturnValue(
+          CartStoreFactory({
+            checkout: { subscriptionId: mockSubscription.id },
+          })
+        );
+        jest
+          .spyOn(subscriptionManager, 'retrieve')
+          .mockResolvedValue(mockSubscription);
+        jest.spyOn(invoiceManager, 'retrieve').mockResolvedValue(mockInvoice);
+        jest.spyOn(invoiceManager, 'void').mockResolvedValue(mockInvoice);
+        jest
+          .spyOn(subscriptionManager, 'update')
+          .mockResolvedValue(mockSubscription);
+        jest
+          .spyOn(subscriptionManager, 'cancel')
+          .mockResolvedValue(mockSubscription);
+
+        await expect(
+          cartService.finalizeProcessingCart(mockCart.id)
+        ).rejects.toThrow(Error);
+
+        expect(invoiceManager.void).toHaveBeenCalledWith(mockInvoice.id);
+        expect(subscriptionManager.update).toHaveBeenCalledWith(
+          mockSubscription.id,
+          {
+            metadata: {
+              suppress_cancellation_email: 'true',
+            },
+          }
+        );
+        expect(subscriptionManager.cancel).toHaveBeenCalledWith(
+          mockSubscription.id,
+          {
+            cancellation_details: {
+              comment: 'Automatic Cancellation: Cart checkout failed.',
+            },
+          }
+        );
+      }
+    );
+
+    it('finalizes a zero-total draft invoice and cancels the trialing subscription without voiding', async () => {
+      const mockCustomer = StripeResponseFactory(StripeCustomerFactory());
+      const mockInvoice = StripeResponseFactory(
+        StripeInvoiceFactory({ status: 'draft', total: 0 })
+      );
+      const mockFinalizedInvoice = StripeResponseFactory(
+        StripeInvoiceFactory({
+          ...mockInvoice,
+          status: 'paid',
+          total: 0,
+          auto_advance: false,
+        })
+      );
+      const mockSubscription = StripeResponseFactory(
+        StripeSubscriptionFactory({
+          customer: mockCustomer.id,
+          latest_invoice: mockInvoice.id,
+          collection_method: 'send_invoice',
+          status: 'trialing',
+        })
+      );
+      const mockCart = ResultCartFactory({
+        state: CartState.PROCESSING,
+        stripeSubscriptionId: mockSubscription.id,
+        stripeCustomerId: mockCustomer.id,
+        eligibilityStatus: CartEligibilityStatus.CREATE,
+        stripeIntentId: null,
+      });
+
+      jest
+        .spyOn(cartManager, 'fetchCartById')
+        .mockRejectedValueOnce(new Error('test'))
+        .mockResolvedValue(mockCart);
+      jest.spyOn(cartManager, 'finishErrorCart').mockResolvedValue();
+      jest
+        .spyOn(subscriptionManager, 'retrieve')
+        .mockResolvedValue(mockSubscription);
+      jest.spyOn(invoiceManager, 'retrieve').mockResolvedValue(mockInvoice);
+      jest
+        .spyOn(invoiceManager, 'safeFinalizeWithoutAutoAdvance')
+        .mockResolvedValue(mockFinalizedInvoice);
+      jest.spyOn(invoiceManager, 'void');
+      jest
+        .spyOn(subscriptionManager, 'update')
+        .mockResolvedValue(mockSubscription);
+      jest
+        .spyOn(subscriptionManager, 'cancel')
+        .mockResolvedValue(mockSubscription);
+
+      await expect(
+        cartService.finalizeProcessingCart(mockCart.id)
+      ).rejects.toThrow(Error);
+
+      expect(
+        invoiceManager.safeFinalizeWithoutAutoAdvance
+      ).toHaveBeenCalledWith(mockInvoice.id);
+      expect(invoiceManager.void).not.toHaveBeenCalled();
+      expect(subscriptionManager.cancel).toHaveBeenCalledWith(
+        mockSubscription.id,
+        {
+          cancellation_details: {
+            comment: 'Automatic Cancellation: Cart checkout failed.',
+          },
+        }
+      );
+    });
+
+    it('does not void or cancel when an open invoice has a recorded PayPal transaction', async () => {
+      const mockCustomer = StripeResponseFactory(StripeCustomerFactory());
+      const mockInvoice = StripeResponseFactory(
+        StripeInvoiceFactory({
+          status: 'open',
+          total: 1000,
+          metadata: { paypalTransactionId: 'mock-paypal-transaction-id' },
+        })
+      );
+      const mockSubscription = StripeResponseFactory(
+        StripeSubscriptionFactory({
+          customer: mockCustomer.id,
+          latest_invoice: mockInvoice.id,
+          collection_method: 'send_invoice',
+          status: 'active',
+        })
+      );
+      const mockCart = ResultCartFactory({
+        state: CartState.PROCESSING,
+        stripeSubscriptionId: mockSubscription.id,
+        stripeCustomerId: mockCustomer.id,
+        eligibilityStatus: CartEligibilityStatus.CREATE,
+        stripeIntentId: null,
+      });
+
+      jest
+        .spyOn(cartManager, 'fetchCartById')
+        .mockRejectedValueOnce(new Error('test'))
+        .mockResolvedValue(mockCart);
+      jest.spyOn(cartManager, 'finishErrorCart').mockResolvedValue();
+      jest
+        .spyOn(subscriptionManager, 'retrieve')
+        .mockResolvedValue(mockSubscription);
+      jest.spyOn(invoiceManager, 'retrieve').mockResolvedValue(mockInvoice);
+      jest.spyOn(invoiceManager, 'void');
+      jest.spyOn(subscriptionManager, 'update');
+      jest.spyOn(subscriptionManager, 'cancel');
+
+      await expect(
+        cartService.finalizeProcessingCart(mockCart.id)
+      ).rejects.toThrow(Error);
+
+      expect(invoiceManager.void).not.toHaveBeenCalled();
+      expect(subscriptionManager.update).not.toHaveBeenCalled();
+      expect(subscriptionManager.cancel).not.toHaveBeenCalled();
+    });
+
+    it('voids the invoice without cancelling an active subscription created by a different checkout attempt', async () => {
       const mockCustomer = StripeResponseFactory(StripeCustomerFactory());
       const mockInvoice = StripeResponseFactory(
         StripeInvoiceFactory({ status: 'open' })
@@ -539,6 +722,50 @@ describe('CartService', () => {
         StripeSubscriptionFactory({
           customer: mockCustomer.id,
           latest_invoice: mockInvoice.id,
+          collection_method: 'send_invoice',
+          status: 'active',
+        })
+      );
+      const mockCart = ResultCartFactory({
+        state: CartState.PROCESSING,
+        stripeSubscriptionId: mockSubscription.id,
+        stripeCustomerId: mockCustomer.id,
+        eligibilityStatus: CartEligibilityStatus.CREATE,
+        stripeIntentId: null,
+      });
+
+      jest
+        .spyOn(cartManager, 'fetchCartById')
+        .mockRejectedValueOnce(new Error('test'))
+        .mockResolvedValue(mockCart);
+      jest.spyOn(cartManager, 'finishErrorCart').mockResolvedValue();
+      jest
+        .spyOn(subscriptionManager, 'retrieve')
+        .mockResolvedValue(mockSubscription);
+      jest.spyOn(invoiceManager, 'retrieve').mockResolvedValue(mockInvoice);
+      jest.spyOn(invoiceManager, 'void').mockResolvedValue(mockInvoice);
+      jest.spyOn(subscriptionManager, 'update');
+      jest.spyOn(subscriptionManager, 'cancel');
+
+      await expect(
+        cartService.finalizeProcessingCart(mockCart.id)
+      ).rejects.toThrow(Error);
+
+      expect(invoiceManager.void).toHaveBeenCalledWith(mockInvoice.id);
+      expect(subscriptionManager.update).not.toHaveBeenCalled();
+      expect(subscriptionManager.cancel).not.toHaveBeenCalled();
+    });
+
+    it('voids the invoice without cancelling an incomplete subscription', async () => {
+      const mockCustomer = StripeResponseFactory(StripeCustomerFactory());
+      const mockInvoice = StripeResponseFactory(
+        StripeInvoiceFactory({ status: 'open' })
+      );
+      const mockSubscription = StripeResponseFactory(
+        StripeSubscriptionFactory({
+          customer: mockCustomer.id,
+          latest_invoice: mockInvoice.id,
+          status: 'incomplete',
         })
       );
       const mockCart = ResultCartFactory({
@@ -558,6 +785,9 @@ describe('CartService', () => {
         .mockResolvedValue(mockSubscription);
       jest.spyOn(invoiceManager, 'retrieve').mockResolvedValue(mockInvoice);
       jest.spyOn(invoiceManager, 'void').mockResolvedValue(mockInvoice);
+      jest
+        .spyOn(paymentIntentManager, 'retrieve')
+        .mockResolvedValue(mockPaymentIntent);
       jest
         .spyOn(subscriptionManager, 'update')
         .mockResolvedValue(mockSubscription);
@@ -596,6 +826,7 @@ describe('CartService', () => {
         StripeSubscriptionFactory({
           customer: mockCustomer.id,
           latest_invoice: mockInvoice.id,
+          status: 'incomplete',
         })
       );
       const mockCart = ResultCartFactory({
@@ -641,6 +872,7 @@ describe('CartService', () => {
         StripeSubscriptionFactory({
           customer: mockCustomer.id,
           latest_invoice: mockInvoice.id,
+          status: 'incomplete',
         })
       );
       const mockCart = ResultCartFactory({
@@ -677,6 +909,7 @@ describe('CartService', () => {
         StripeSubscriptionFactory({
           customer: mockCustomer.id,
           latest_invoice: null,
+          status: 'incomplete',
         })
       );
       const mockCart = ResultCartFactory({
@@ -721,6 +954,7 @@ describe('CartService', () => {
         StripeSubscriptionFactory({
           customer: mockCustomer.id,
           latest_invoice: null,
+          status: 'incomplete',
         })
       );
       const mockPreviousSubscription = StripeResponseFactory(
