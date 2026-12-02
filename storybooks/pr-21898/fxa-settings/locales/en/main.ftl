@@ -890,7 +890,7 @@ delete-sync-data-back-button-title = Back to settings
 delete-sync-data-success = Your synced data has been deleted from { -brand-mozilla }’s servers.
 delete-sync-data-success-still-signed-in = Your synced data has been deleted from { -brand-mozilla }’s servers. Data will sync back wherever you’re still signed in.
 delete-sync-data-error = We couldn’t delete your synced data from { -brand-mozilla }’s servers. Try again later.
-delete-sync-data-sign-out-error = Your synced data has been deleted from { -brand-mozilla }’s servers. We couldn’t sign out of some devices. <retryLink>Retry</retryLink>
+delete-sync-data-sign-out-error = Your synced data has been deleted from { -brand-mozilla }’s servers. We couldn’t sign out of some devices. Try again later.
 
 
 display-name-page-title =
