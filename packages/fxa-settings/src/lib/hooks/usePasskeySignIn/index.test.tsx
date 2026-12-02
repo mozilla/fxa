@@ -16,6 +16,7 @@ import {
 import { getCredential, isWebAuthnSupported } from '../../passkeys/webauthn';
 import { storeAccountData } from '../../storage-utils';
 import { AuthUiErrors } from '../../auth-errors/auth-errors';
+import { PASSKEY_TROUBLESHOOT_URL } from '../../passkeys/constants';
 import GleanMetrics from '../../glean';
 import { queryParamsToMetricsContext } from '../../metrics';
 import type { QueryParams } from '../../..';
@@ -264,8 +265,8 @@ describe('usePasskeySignIn', () => {
     expect(spies.beginPasskeyAuthentication).not.toHaveBeenCalled();
     expect(result.current.banner).toBeDefined();
     expect(spies.ftlMsgResolver.getMsg).toHaveBeenCalledWith(
-      'passkey-authentication-error-not-supported-v2',
-      'Your browser or device doesn’t support passkeys.'
+      'passkey-authentication-error-not-supported-v3',
+      'Your browser or device may not support passkeys.'
     );
   });
 
@@ -575,8 +576,8 @@ describe('usePasskeySignIn', () => {
     expect(result.current.banner).toBeDefined();
     expect(spies.completePasskeyAuthentication).not.toHaveBeenCalled();
     expect(spies.ftlMsgResolver.getMsg).toHaveBeenCalledWith(
-      'passkey-authentication-error-unexpected',
-      expect.stringContaining('Something went wrong')
+      'passkey-authentication-trouble-heading',
+      'Couldn’t sign in with a passkey'
     );
     expect(Sentry.captureException as jest.Mock).toHaveBeenCalledWith(
       expect.objectContaining({ message: 'passkey-signin error' }),
@@ -596,8 +597,8 @@ describe('usePasskeySignIn', () => {
 
     expect(result.current.banner).toBeDefined();
     expect(spies.ftlMsgResolver.getMsg).toHaveBeenCalledWith(
-      'passkey-authentication-error-unexpected',
-      expect.stringContaining('Something went wrong')
+      'passkey-authentication-trouble-heading',
+      'Couldn’t sign in with a passkey'
     );
     expect(Sentry.captureException as jest.Mock).toHaveBeenCalledWith(
       expect.objectContaining({ message: 'passkey-signin error' }),
@@ -619,8 +620,8 @@ describe('usePasskeySignIn', () => {
     expect(storeAccountData).not.toHaveBeenCalled();
     expect(handleNavigation).not.toHaveBeenCalled();
     expect(spies.ftlMsgResolver.getMsg).toHaveBeenCalledWith(
-      'passkey-authentication-error-unexpected',
-      expect.stringContaining('Something went wrong')
+      'passkey-authentication-trouble-heading',
+      'Couldn’t sign in with a passkey'
     );
     expect(Sentry.captureException as jest.Mock).toHaveBeenCalledWith(
       expect.objectContaining({ message: 'passkey-signin error' }),
@@ -631,7 +632,7 @@ describe('usePasskeySignIn', () => {
   it('surfaces a banner when handleNavigation returns an error', async () => {
     const navError = new Error('OAuth completion failed');
     (handleNavigation as jest.Mock).mockResolvedValue({ error: navError });
-    const { args, spies } = buildArgs();
+    const { args } = buildArgs();
 
     const { result } = renderHook(() => usePasskeySignIn(args), { wrapper });
 
@@ -639,11 +640,10 @@ describe('usePasskeySignIn', () => {
       await result.current.onClick();
     });
 
-    expect(result.current.banner).toBeDefined();
-    expect(spies.ftlMsgResolver.getMsg).toHaveBeenCalledWith(
-      'passkey-authentication-error-unexpected',
-      expect.stringContaining('Something went wrong')
-    );
+    expect(result.current.banner?.content).toEqual({
+      localizedHeading: 'Couldn’t sign in with a passkey',
+      localizedDescription: 'Try again or use another sign-in option.',
+    });
     expect(Sentry.captureException as jest.Mock).toHaveBeenCalledWith(
       expect.objectContaining({ message: 'passkey-signin nav error' }),
       { tags: { errno: 'none' } }
@@ -750,8 +750,8 @@ describe('usePasskeySignIn', () => {
 
     expect(result.current.banner).toBeDefined();
     expect(spies.ftlMsgResolver.getMsg).toHaveBeenCalledWith(
-      'passkey-authentication-error-not-found',
-      expect.stringContaining('Passkey not recognized')
+      'passkey-authentication-error-not-found-v2',
+      'Passkey not recognized. Try signing in with a different method.'
     );
     // Should NOT be reported to Sentry — it's an expected divergence between
     // server state and authenticator state.
@@ -772,12 +772,14 @@ describe('usePasskeySignIn', () => {
         { retryAfter: 'in 15 minutes' },
       ],
       undefined,
+      undefined,
     ],
     [
       'THROTTLED without retry-after',
       { errno: AuthUiErrors.THROTTLED.errno },
       'throttled',
       ['auth-error-114-generic', AuthUiErrors.THROTTLED.message],
+      undefined,
       undefined,
     ],
     [
@@ -786,30 +788,33 @@ describe('usePasskeySignIn', () => {
       'request_blocked',
       ['auth-error-125', AuthUiErrors.REQUEST_BLOCKED.message],
       undefined,
+      undefined,
     ],
     [
       'PASSKEY_AUHENTICATION_FAILED',
       { errno: AuthUiErrors.PASSKEY_AUHENTICATION_FAILED.errno },
       'authentication_failed',
       [
-        'passkey-authentication-error-unexpected',
-        'Something went wrong. Try again or choose another sign-in method.',
+        'passkey-authentication-trouble-heading',
+        'Couldn’t sign in with a passkey',
       ],
       'passkey_signin_error',
+      'Try again or use another sign-in option.',
     ],
     [
       'PASSKEY_CHALLENGE_EXPIRED',
       { errno: AuthUiErrors.PASSKEY_CHALLENGE_EXPIRED.errno },
       'challenge_expired',
       [
-        'passkey-authentication-error-unexpected',
-        'Something went wrong. Try again or choose another sign-in method.',
+        'passkey-authentication-trouble-heading',
+        'Couldn’t sign in with a passkey',
       ],
       'passkey_signin_error',
+      'Try again or use another sign-in option.',
     ],
   ])(
     'on %s reports its reason, shows its banner and skips Sentry',
-    async (_name, error, reason, getMsgArgs, gleanId) => {
+    async (_name, error, reason, getMsgArgs, gleanId, description) => {
       const { args, spies } = buildArgs({ surface: 'login' });
       spies.completePasskeyAuthentication.mockRejectedValueOnce(error);
 
@@ -825,7 +830,18 @@ describe('usePasskeySignIn', () => {
       // The getMsg mock returns its fallback, so the heading is that fallback.
       expect(result.current.banner).toEqual({
         type: 'error',
-        content: { localizedHeading: getMsgArgs[1] },
+        content: {
+          localizedHeading: getMsgArgs[1],
+          ...(description && { localizedDescription: description }),
+        },
+        // The sign-in failure banner adds the troubleshooting link; rate limits don't.
+        ...(description && {
+          link: {
+            url: PASSKEY_TROUBLESHOOT_URL,
+            localizedText: 'How to use passkeys',
+            onClick: expect.any(Function),
+          },
+        }),
         gleanId,
       });
       expect(Sentry.captureException as jest.Mock).not.toHaveBeenCalled();

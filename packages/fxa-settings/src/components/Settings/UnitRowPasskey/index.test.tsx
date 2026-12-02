@@ -194,7 +194,7 @@ describe('UnitRowPasskey', () => {
     const { container } = renderWithLocalizationProvider(<>{alertContent}</>);
     expect(
       within(container).getByText(
-        'Your browser or device doesn’t support passkeys.'
+        'Your browser or device may not support passkeys.'
       )
     ).toBeInTheDocument();
     expect(

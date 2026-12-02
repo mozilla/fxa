@@ -645,7 +645,7 @@ test.describe('severity-1 #smoke', () => {
         async () => {
           // Tampered assertion → passkeyAuthenticationFailed → generic banner.
           await expect(page.getByRole('alert')).toContainText(
-            /Something went wrong/i
+            /Couldn’t sign in with a passkey/i
           );
         }
       );

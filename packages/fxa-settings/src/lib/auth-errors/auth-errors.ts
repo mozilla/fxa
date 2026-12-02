@@ -356,7 +356,8 @@ const ERRORS = {
   },
   PASSKEY_LIMIT_REACHED: {
     errno: ERRNO.PASSKEY_LIMIT_REACHED,
-    message: 'Passkey limit reached',
+    message: 'Passkey limit reached. Delete one to create another.',
+    version: 2,
   },
   PASSKEY_AUHENTICATION_FAILED: {
     errno: ERRNO.PASSKEY_AUTHENTICATION_FAILED,
