@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit d75b6f58e12eab29d7fb5342b296d1e804446963</title>
+  <title>Storybooks for commit 7717d70288459b15a26b674a3175006f86a11463</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,13 +23,13 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit d75b6f58e12eab29d7fb5342b296d1e804446963</h1>
+  <h1>Storybooks for commit 7717d70288459b15a26b674a3175006f86a11463</h1>
   <ul>
     <li><a href="./fxa-settings/">fxa-settings</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/2/2026, 12:05:33 AM UTC</dd>
+    <dd>12/2/2026, 1:19:53 AM UTC</dd>
     <dt>Summary</dt>
     <dd><pre>feat(settings): finalize delete Sync data copy, alerts and l10n</pre></dd>
     <dt>Description</dt>
@@ -45,12 +45,12 @@ This commit:
 
 - Add .ftl entries and final copy, and match both steps to the latest
   design, focusing each step&#039;s h1 and describing device checkboxes.
-- Retry each sign-out once, treating an already-gone device as signed out,
-  and show a yellow alert with a Retry link if any still fail.
+- Retry each sign-out once, finishing refresh token revocation for an
+  already-deleted device, and show a yellow alert with a Retry link.
 - Warn in Settings and on email-first when any sync-capable device stays
   signed in, adding AlertBarInfo.warning() and stories for each outcome.
-- Add isFirefoxDesktopFromFxaStatus, which checks the fxa_status client
-  ID cached on the channel, and use it for the Account and sync link.
+- Add isFirefoxDesktopFromFxaStatus and useLatestFxaStatus, and use them
+  so the Account and sync link updates when Firefox Desktop answers.
 - Make FxAStatusResponse.multiService optional, and fill device icons
   with currentColor so they show in dark mode.
 
