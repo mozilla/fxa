@@ -1,8 +1,8 @@
 {
-  "commit": "dc10bafa8b2403836397b122bd095cb3a48e3742",
-  "summary": "Merge pull request #21845 from mozilla/port-channel-server",
-  "description": "feat(channel-server): add the pairing channel server to the stack",
-  "timestamp": 1796233704000,
+  "commit": "38265db303a6fae84b4220544a583b6d8f283cbe",
+  "summary": "Merge pull request #21898 from mozilla/FXA-15112",
+  "description": "feat(settings): finalize delete Sync data copy, alerts and l10n",
+  "timestamp": 1796236439000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
