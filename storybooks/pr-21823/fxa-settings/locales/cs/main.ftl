@@ -353,18 +353,6 @@ resend-link-success-banner-heading = Na váš e-mail byl odeslán nový odkaz.
 resend-success-banner-description = Pro jistotu si přidejte adresu { $accountsEmail } do svých kontaktů.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Zavřít oznámení
-brand-prelaunch-title = { -product-firefox-accounts } bude 1. listopadu přejmenován na { -product-mozilla-accounts }
-brand-prelaunch-subtitle = Stále se budete přihlašovat stejným uživatelským jménem a heslem a nedojde k žádným dalším změnám v používaných produktech.
-brand-postlaunch-title = Přejmenovali jsme { -product-firefox-accounts } na { -product-mozilla-accounts }. Stále se budete přihlašovat pod stejným uživatelským jménem a heslem a nedojde k žádným dalším změnám v používaných produktech.
-brand-learn-more = Zjistit více
-brand-close-banner =
-    .alt = Zavřít oznámení
-brand-m-logo =
-    .alt = Logo { -brand-mozilla } m
-
-
 button-back-aria-label = Zpět
 button-back-title = Zpět
 
@@ -375,15 +363,6 @@ recovery-key-pdf-download-error = Je nám líto, ale při stahování klíče pr
 
 button-passkey-signin = Přihlaste se pomocí přístupového klíče
 button-passkey-signin-loading = Bezpečné přihlašování…
-
-
-choose-newsletters-prompt-2 = Získejte více od { -brand-mozilla(case: "gen") }:
-choose-newsletters-option-latest-news =
-    .label = Získejte naše nejnovější zprávy a aktualizace produktů
-choose-newsletters-option-test-pilot =
-    .label = Brzký přístup k testování nových produktů
-choose-newsletters-option-reclaim-the-internet =
-    .label = Výzvy na opětovné získání internetu
 
 
 dark-mode-toggle-light = Světlý
@@ -606,11 +585,6 @@ remember-password-passkey-text = Máte přístupový kód nebo si pamatujete hes
 remember-password-signin-link = Přihlásit se
 
 
-primary-email-confirmation-link-reused = Hlavní adresa už byla ověřena
-signin-confirmation-link-reused = Přihlášení už bylo potvrzeno
-confirmation-link-reused-message = Každý potvrzovací odkaz lze použít pouze jednou a tento už byl použit.
-
-
 locale-toggle-select-label = Vyberte jazyk
 locale-toggle-browser-default = Předvolený jazyk prohlížeče
 error-bad-request = Špatný požadavek
@@ -622,10 +596,6 @@ pair-unsupported-hint-step-close-page = Zavřít tuto stránku
 pair-unsupported-hint-step-app-menu = Klepněte na <b>nabídku aplikace</b>
 pair-unsupported-hint-step-sign-in = <b>Přihlaste se</b>, a poté naskenujte kód
 pair-unsupported-hint-learn-more-link = Zjistit více
-
-
-password-info-balloon-why-password-info = Toto heslo potřebujete pro přístup ke všem zašifrovaným datům, která u nás ukládáte.
-password-info-balloon-reset-risk-info = Reset znamená potenciální ztrátu dat, jako jsou hesla a záložky.
 
 
 password-strength-long-instruction = Zvolte si silné heslo, které jste na jiných stránkách ještě nepoužívali. Ujistěte se, že splňuje bezpečnostní požadavky:
@@ -1664,7 +1634,7 @@ pair2-authority-continue-on-mobile-page-title = Pokračujte na svém mobilním z
 pair2-authority-download-firefox-heading = Otevřete { -brand-firefox(case: "acc") } pro synchronizaci
 pair2-authority-download-firefox-instruction-v2 = Chcete-li nastavit synchronizaci mezi zařízeními, spusťte na tomto zařízení { -brand-firefox(case: "acc") } a přejděte na <b>firefox.com/pair</b>.
 pair2-authority-download-firefox-cta = Stáhnout { -brand-firefox }
-pair2-authority-download-firefox-page-title = Otevřete { -brand-firefox(case: "acc") } pro synchronizaci
+pair2-authority-download-firefox-page-title = Otevřete { -brand-firefox(case: "acc") } a synchronizujte
 
 
 pair2-authority-scan-qr-heading = Naskenujte a připojte své mobilní zařízení
@@ -1710,7 +1680,7 @@ pair2-supplicant-download-firefox-opening-button = Spouští se { -brand-firefox
 pair2-supplicant-download-firefox-download-button = Stáhnout { -brand-firefox }
 pair2-supplicant-download-firefox-have-firefox-button = Již mám { -brand-firefox }
 pair2-supplicant-download-firefox-learn-more-link = Zjistit více
-pair2-supplicant-download-firefox-page-title = Otevřít { -brand-firefox } na tomto zařízení
+pair2-supplicant-download-firefox-page-title = Spustíte { -brand-firefox(case: "acc") } v tomto zařízení
 
 
 pair2-supplicant-connect-hint-page-title = Dokončení párování v aplikaci
@@ -1960,7 +1930,7 @@ signup-passwordless-code-subheading = Při použití tohoto kódu stačí k regi
 
 signin-passwordless-totp-required = U vašeho účtu je zapnuto dvoufázové ověřování. Přihlaste se, prosím, pomocí svého hesla.
 signin-passwordless-code-page-title = Přihlášení e-mailovým kódem
-signup-passwordless-code-page-title = Zaregistrujte se pomocí e-mailového kódu
+signup-passwordless-code-page-title = Registrace e-mailovým kódem
 
 
 signin-recovery-method-header = Přihlásit se
@@ -1976,7 +1946,7 @@ signin-recovery-method-code-info-v2 =
     }
 signin-recovery-method-send-code-error-heading = Nepodařilo se odeslat kód na vaše telefonní číslo
 signin-recovery-method-send-code-error-description = Zkuste to prosím později nebo použijte záložní ověřovací kódy.
-signin-recovery-method-page-title = Přihlaste se pomocí metody obnovení
+signin-recovery-method-page-title = Přihlášení pomocí obnovení přístupu
 
 
 signin-recovery-code-heading = Přihlásit se
@@ -1989,7 +1959,7 @@ signin-recovery-code-support-link = Ztratili jste přístup?
 signin-recovery-code-required-error = Je vyžadován záložní ověřovací kód
 signin-recovery-code-use-phone-failure = Došlo k problému s odesláním kódu do telefonu pro obnovení
 signin-recovery-code-use-phone-failure-description = Zkuste to prosím později.
-signin-recovery-code-page-title = Přihlaste se pomocí záložního kódu
+signin-recovery-code-page-title = Přihlášení záložním kódem
 
 
 signin-recovery-phone-flow-heading = Přihlásit se
@@ -2006,12 +1976,12 @@ signin-recovery-phone-general-error-description = Prosím zopakujte pokus pozdě
 signin-recovery-phone-invalid-code-error-description = Kód je neplatný nebo jeho platnost vypršela.
 signin-recovery-phone-invalid-code-error-link = Chcete místo toho použít záložní ověřovací kódy?
 signin-recovery-phone-success-message = Přihlášení bylo úspěšné. Při opětovném použití svého telefonu pro obnovení mohou platit omezení.
-signin-recovery-phone-page-title = Přihlaste se pomocí telefonního čísla pro obnovení
+signin-recovery-phone-page-title = Přihlášení přes telefon pro obnovení
 
 
 signin-reported-header = Děkujeme za vaši ostražitost
 signin-reported-message = Náš tým byl upozorněn. Zprávy jako tato nám pomáhají odrážet útočníky.
-signin-reported-page-title = Přihlášení bylo nahlášeno
+signin-reported-page-title = Nahlášené přihlášení
 
 
 signin-token-code-heading-2 = Zadejte potvrzovací kód<span> pro váš { -product-mozilla-account(capitalization: "lower", case: "acc") }</span>
@@ -2030,7 +2000,7 @@ signin-token-code-resend-code-countdown =
 signin-token-code-required-error = Je vyžadován potvrzovací kód
 signin-token-code-resend-error = Něco se pokazilo. Nový kód se nepodařilo odeslat.
 signin-token-code-instruction-desktop-relay = { -brand-firefox } se vás pokusí po přihlášení přesměrovat na e-mailovou masku.
-signin-token-code-page-title = Potvrďte přihlášení e-mailovým kódem
+signin-token-code-page-title = Potvrzení přihlášení kódem z e-mailu
 
 
 signin-totp-code-header = Přihlásit se
@@ -2046,7 +2016,7 @@ signin-totp-code-other-account-link = Použít jiný účet
 signin-totp-code-recovery-code-link = Problém se zadáváním kódu?
 signin-totp-code-required-error = Je vyžadován ověřovací kód
 signin-totp-code-desktop-relay = { -brand-firefox } se vás pokusí po přihlášení přesměrovat na e-mailovou masku.
-signin-totp-code-page-title = Přihlaste se pomocí dvoufázového ověření
+signin-totp-code-page-title = Přihlášení s dvoufázovým ověřováním
 
 
 signin-unblock-header = Autorizovat toto přihlášení
@@ -2059,10 +2029,10 @@ signin-unblock-code-incorrect-format-2 = Autorizační kód může obsahovat pou
 signin-unblock-resend-code-button = Žádný email jste neobdrželi? Znovu odeslat
 signin-unblock-support-link = Proč se to stalo?
 signin-unblock-desktop-relay = { -brand-firefox } se vás pokusí po přihlášení přesměrovat na e-mailovou masku.
-signin-unblock-page-title = Autorizovat toto přihlášení
+signin-unblock-page-title = Schválit přihlášení
 
 
-confirm-signup-code-page-title-2 = Potvrďte svou e-mailovou adresu
+confirm-signup-code-page-title-2 = Potvrzení e-mailové adresy
 confirm-signup-code-heading-2 = Zadejte potvrzovací kód<span>pro svůj { -product-mozilla-account(capitalization: "lower", case: "acc") }</span>
 confirm-signup-code-instruction-v2 = Vložte během 5 minut kód, který vám byl zaslán na <email>{ $email }</email>.
 confirm-signup-code-input-label = Zadejte šestimístný kód
@@ -2087,7 +2057,7 @@ signup-relay-info = Heslo je potřeba pro bezpečnou správu e-mailových masek 
 signup-sync-info = Synchronizujte svá hesla, záložky a další data všude, kde používáte { -brand-firefox }.
 signup-sync-info-with-payment = Synchronizujte svá hesla, platební metody, záložky a další svá data všude, kde používáte { -brand-firefox }.
 signup-change-email-link = Změna e-mailu
-signup-page-title = Vytvořte si účet
+signup-page-title = Vytvoření účtu
 
 
 signup-confirmed-sync-header = Synchronizace je zapnuta
@@ -2098,7 +2068,7 @@ signup-confirmed-sync-description-v2 = Vaše hesla, adresy, záložky, historie 
 signup-confirmed-sync-add-device-link = Přidat další zařízení
 signup-confirmed-sync-manage-sync-button = Správa synchronizace
 signup-confirmed-sync-set-password-success-banner = Heslo pro synchronizaci vytvořeno
-signup-confirmed-sync-page-title = Synchronizace je zapnuta
+signup-confirmed-sync-page-title = Synchronizace zapnuta
 
 
 update-firefox-heading = Je potřeba aktualizovat { -brand-firefox(case: "acc") }

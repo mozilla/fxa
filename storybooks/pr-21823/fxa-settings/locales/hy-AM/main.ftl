@@ -35,9 +35,6 @@ app-loading-spinner-aria-label-loading = Բեռնում…
 
 
 
-brand-learn-more = Իմանալ ավելին
-
-
 datablock-download =
     .message = Ներբեռնված
 datablock-copy =

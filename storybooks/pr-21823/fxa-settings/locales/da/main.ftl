@@ -48,6 +48,7 @@ app-footer-terms-of-service = Tjenestevilkår
 
 
 app-default-title-2 = { -product-mozilla-accounts }
+app-page-title-3 = { $title } – { -product-mozilla-accounts }
 
 
 link-sr-new-window = Åbner i et nyt vindue
@@ -66,18 +67,6 @@ resend-link-success-banner-heading = Et nyt link blev sendt til din mailadresse.
 resend-success-banner-description = Føj mailadressen { $accountsEmail } til dine kontakter for at sikre en problemfri levering.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Luk banner
-brand-prelaunch-title = { -product-firefox-accounts } ændrer navn til { -product-mozilla-accounts } den 1. november
-brand-prelaunch-subtitle = Du skal stadig logge ind med samme brugernavn og adgangskode, og der er ingen andre ændringer af de produkter, du bruger.
-brand-postlaunch-title = Vi har ændret navnet { -product-firefox-accounts } til { -product-mozilla-accounts }. Du skal stadig logge ind med samme brugernavn og adgangskode, og der er ingen andre ændringer af de produkter, du bruger.
-brand-learn-more = Læs mere
-brand-close-banner =
-    .alt = Luk banner
-brand-m-logo =
-    .alt = { -brand-mozilla } m-logo
-
-
 button-back-aria-label = Tilbage
 button-back-title = Tilbage
 
@@ -88,15 +77,6 @@ recovery-key-pdf-download-error = Der opstod desværre et problem med at hente d
 
 button-passkey-signin = log ind med adgangsnøgle
 button-passkey-signin-loading = Logger sikkert ind…
-
-
-choose-newsletters-prompt-2 = Få mere fra { -brand-mozilla }:
-choose-newsletters-option-latest-news =
-    .label = Få vores seneste nyheder og produktopdateringer
-choose-newsletters-option-test-pilot =
-    .label = Tidlig adgang til at teste nye produkter
-choose-newsletters-option-reclaim-the-internet =
-    .label = Opfordringer til handling for at tage kontrollen over internettet tilbage
 
 
 dark-mode-toggle-light = Lyst
@@ -304,6 +284,7 @@ input-phone-number-country-canada = Canada
 reset-pwd-link-damaged-header = Link til nulstilling af adgangskode beskadiget
 signin-link-damaged-header = Bekræftelseslink beskadiget
 report-signin-link-damaged-header = Link beskadiget
+report-signin-link-damaged-page-title = Linket til at rapportere med beskadiget
 reset-pwd-link-damaged-message = Linket, du klikkede på, manglede tegn og kan være blevet ødelagt af dit mailprogram. Kopier adressen, og prøv igen.
 
 
@@ -315,14 +296,10 @@ remember-password-passkey-text = Har du en adgangsnøgle, eller kan du huske din
 remember-password-signin-link = Log ind
 
 
-primary-email-confirmation-link-reused = Primær mailadresse allerede bekræftet
-signin-confirmation-link-reused = Login er allerede bekræftet
-confirmation-link-reused-message = Det bekræftelseslink er allerede blevet brugt, og det kan kun bruges én gang.
-
-
 locale-toggle-select-label = Vælg sprog
 locale-toggle-browser-default = Browser-standard
 error-bad-request = Ugyldig forespørgsel
+error-bad-request-page-title = Ugyldig forespørgsel
 
 
 pair-unsupported-hint-heading = Afslut parring i appen
@@ -330,10 +307,6 @@ pair-unsupported-hint-step-close-page = Luk denne side
 pair-unsupported-hint-step-app-menu = Tryk på <b>appmenuen</b>
 pair-unsupported-hint-step-sign-in = <b>Log ind</b>,  og skan derefter koden
 pair-unsupported-hint-learn-more-link = Læs mere
-
-
-password-info-balloon-why-password-info = Du skal bruge denne adgangskode for at få adgang til de krypterede data, du gemmer hos os.
-password-info-balloon-reset-risk-info = En nulstilling kan medføre tab af data som fx adgangskoder og bogmærker.
 
 
 password-strength-long-instruction = Vælg en stærk adgangskode, du ikke har brugt på andre websteder. Sørg for, at den opfylder sikkerhedskravene:
@@ -379,6 +352,9 @@ ready-continue = Fortsæt
 sign-in-complete-header = Login er bekræftet
 sign-up-complete-header = Konto bekræftet
 primary-email-verified-header = Primær mailadresse bekræftet
+sign-in-complete-page-title = Login er bekræftet
+sign-up-complete-page-title = Konto bekræftet
+primary-email-verified-page-title = Primær mailadresse bekræftet
 
 
 flow-recovery-key-download-storage-ideas-heading-v2 = Steder du kan gemme din nøgle:
@@ -628,6 +604,7 @@ modal-mfa-protected-cancel-button = Annuller
 modal-mfa-protected-confirm-button = Bekræft
 modal-mfa-protected-code-expired = Er koden udløbet?
 modal-mfa-protected-resend-code-link = Send en ny kode.
+modal-mfa-protected-clock-skew-error = Dit enheds ur er forkert. Ret enhedens dato og klokkeslæt, og prøv så igen.
 
 
 mvs-verify-your-email-2 = Bekræft din mailadresse
@@ -916,6 +893,7 @@ security-set-password = Opret en adgangskode for at synkronisere og bruge visse 
 security-recent-activity-link = Se seneste kontoaktivitet
 signout-sync-header = Sessionen er udløbet
 signout-sync-session-expired = Noget gik galt. Log ud via browser-menuen og prøv igen.
+signout-sync-page-title = Sessionen er udløbet
 
 
 tfa-row-backup-codes-title = Reserve-godkendelseskoder
@@ -1146,7 +1124,7 @@ passkey-authentication-error-security = Adgangsnøgler kan ikke bruges på denne
 passkey-authentication-error-invalid-state = Noget gik galt med din adgangsnøgle. Prøv igen, eller brug en anden loginmetode.
 passkey-authentication-error-not-readable = Vi kunne ikke få adgang til godkendelsesfunktionen. Prøv igen, eller vælg en anden loginmetode.
 passkey-authentication-error-unexpected = Noget gik galt. Prøv igen, eller vælg en anden loginmetode.
-passkey-authentication-error-not-found = Adgangsnøglen genkendes ikke. Brug en anden login-metode.
+passkey-authentication-error-not-found = Adgangsnøglen genkendes ikke. Brug en anden loginmetode.
 
 
 connect-another-device-signed-in-header = Du er logget ind på { -brand-firefox }
@@ -1161,14 +1139,17 @@ connect-another-device-cad-link = Opret forbindelse til en ny enhed
 connect-another-device-not-now-link = Ikke nu
 connect-another-device-android-complete-setup-message = Log ind på { -brand-firefox } til Android for at færdiggøre opsætningen
 connect-another-device-ios-complete-setup-message = Log ind på { -brand-firefox } til iOS for at færdiggøre opsætningen
+connect-another-device-page-title = Forbind en anden enhed
 
 
 cookies-disabled-header = Lokalt lager og cookies er påkrævet
 cookies-disabled-enable-prompt-2 = Du skal aktivere cookies og lokalt lager i din browser for at tilgå din { -product-mozilla-account }. Dette vil aktivere funktioner som fx at huske dig mellem sessioner.
 cookies-disabled-button-try-again = Prøv igen
 cookies-disabled-learn-more = Læs mere
+cookies-disabled-page-title = Cookies og lokalt lager er påkrævet
 
 
+index-page-title = Log ind eller opret en konto
 index-header = Indtast din mailadresse
 index-sync-header = Fortsæt til { -product-mozilla-account }
 index-sync-subheader = Synkroniser dine adgangskoder, faneblade og bogmærker overalt, hvor du bruger { -brand-firefox }.
@@ -1203,6 +1184,15 @@ inline-recovery-key-setup-download-header = Beskyt din konto
 inline-recovery-key-setup-download-subheader = Hent og gem den nu
 inline-recovery-key-setup-download-info = Gem denne nøgle et sted, du vil huske - du kan ikke vende tilbage til denne side senere.
 inline-recovery-key-setup-hint-header = Sikkerhedsanbefaling
+inline-recovery-key-setup-create-page-title = Opret en genoprettelsesnøgle til kontoen
+inline-recovery-key-setup-download-page-title = Hent din genoprettelsesnøgle til kontoen
+inline-recovery-key-setup-hint-page-title = Tilføj huskeregel genoprettelsesnøgle
+inline-recovery-setup-choice-page-title = Vælg en genoprettelsesmetode
+inline-recovery-setup-download-codes-page-title = Gen dine reserve-godkendelseskoder
+inline-recovery-setup-confirm-code-page-title = Bekræft en reserve-godkendelseskode
+inline-recovery-setup-phone-number-page-title = Tilføj et telefonnummer til genoprettelse
+inline-recovery-setup-phone-code-page-title = Bekræft dit telefonnummer til genoprettelse
+inline-recovery-setup-complete-page-title = Totrinsgodkendelse slået til
 
 
 inline-totp-setup-cancel-setup-button = Annuller opsætning
@@ -1222,16 +1212,20 @@ inline-totp-setup-security-code-placeholder = Godkendelseskode
 inline-totp-setup-code-required-error = Godkendelseskode påkrævet
 tfa-qr-code-alt = Brug koden { $code } til at opsætte totrinsgodkendelse i understøttede applikationer.
 inline-totp-setup-page-title = Totrinsgodkendelse
+inline-totp-setup-intro-page-title = Opsæt totrinsgodkendelse
+inline-totp-setup-enrol-page-title = Opret forbindelse til din godkendelsesapp
 
 
 page-not-found-heading = Siden blev ikke fundet
 page-not-found-description = Den ønskede side blev ikke fundet. Vi har fået besked og vil rette links, der ikke virker.
 page-not-found-home-button = Hjem
+page-not-found-page-title = Siden blev ikke fundet
 
 
 pair-auth-allow-heading-text = Har du lige logget ind på { -brand-firefox }?
 pair-auth-allow-confirm-button = Ja, godkend enhed
 pair-auth-allow-refuse-device-link = Hvis det ikke var dig, så <a>skift din adgangskode</a>
+pair-auth-allow-page-title = Godkend login til { -brand-firefox }
 
 
 pair-auth-complete-heading = Enhed forbundet
@@ -1244,6 +1238,8 @@ pair-auth-complete-manage-devices-link = Håndter enheder
 pair-auth-complete-send-tab-heading = Du er klar til at sende nogle faneblade
 pair-auth-complete-send-tab-device-connected = { $deviceFamily } til { $deviceOS } er forbundet.
 pair-auth-complete-send-tab-benefits = Du kan frit sende åbne faneblade, adgangskoder og bogmærker mellem enheder med det samme.
+pair-auth-complete-page-title = Enhed forbundet
+pair-auth-complete-send-tab-page-title = Klar til at sende faneblade
 
 
 auth-totp-heading-w-default-service = Indtast godkendelseskoden <span>for at fortsætte til kontoindstillingerne</span>
@@ -1252,14 +1248,17 @@ auth-totp-instruction = Åbn din godkendelsesapp og indtast den angivne godkende
 auth-totp-input-label = Indtast sekscifret kode
 auth-totp-confirm-button = Bekræft
 auth-totp-code-required-error = Godkendelseskode påkrævet
+auth-totp-page-title = Par med totrinsgodkendelse
 
 
 pair-wait-for-supp-heading-text = Godkendelse er nu påkrævet <span>fra din anden enhed</span>
+pair-wait-for-supp-page-title = Godkend på din anden enhed
 
 
 pair-failure-header-v2 = Parring af enheder mislykkedes
 pair-failure-message-v2 = Opsætningen kunne ikke fuldføres. Log ind med din mailadresse.
 pair-failure-try-again-link = Prøv igen
+pair-failure-page-title = Parring af enheder mislykkedes
 
 
 pair-sync-header = Synkroniser { -brand-firefox } på din telefon eller tablet
@@ -1293,19 +1292,25 @@ pair-download-description = For at synkronisere { -brand-firefox } på din telef
 pair-download-step-scan-qr = <b>Trin { $stepNumber }</b>: Hent { -brand-firefox } ved at skanne denne QR-kode med kameraet på din mobile enhed:
 pair-download-step-continue-sync = <b>Trin { $stepNumber }</b>: Vælg "Fortsæt for at synkronisere" for at synkronisere alt det, du bruger { -brand-firefox } til på din mobile enhed.
 pair-continue-to-sync-button = Fortsæt for at synkronisere
+pair-choice-page-title = Forbind en anden enhed
+pair-choice-send-tab-page-title = Send faneblade til en anden enhed
+pair-download-page-title = Hent { -brand-firefox } til mobilen
 
 
 pair-success-header-2 = Enhed forbundet
 pair-success-message-2 = Parring lykkedes.
 pair-success-tab-close-message = Dette faneblad bliver automatisk lukket af { -brand-firefox }.
+pair-success-page-title = Enhed forbundet
 
 
 pair-supp-allow-heading-text = Bekræft parring <span>for { $email }</span>
 pair-supp-allow-confirm-button = Bekræft parring
 pair-supp-allow-cancel-link = Annuller
+pair-supp-allow-page-title = Bekræft parring
 
 
 pair-wait-for-auth-heading-text = Godkendelse er nu påkrævet <span>fra din anden enhed</span>
+pair-wait-for-auth-page-title = Godkend på din anden enhed
 
 
 pair-unsupported-header = Parring ved hjælp af en app
@@ -1318,21 +1323,28 @@ pair-unsupported-connecting-mobile-instructions-v2 = Åbn { -brand-firefox } på
 pair-unsupported-learn-more-link-v2 = Læs mere
 pair-unsupported-desktop-firefox-fallback-header-v2 = Hov, noget gik galt.
 pair-unsupported-desktop-firefox-fallback-message-v2 = Luk dette faneblad og prøv igen.
+pair-unsupported-desktop-non-firefox-page-title = { -brand-firefox } påkrævet
+pair-unsupported-system-camera-page-title = Parring ved hjælp af en app
+pair-unsupported-mobile-page-title = Forbind din mobile enhed
+pair-unsupported-desktop-firefox-fallback-page-title = Noget gik galt
 
 
 pair2-authority-approve-sign-in-heading = Godkend login?
 pair2-authority-approve-sign-in-confirm-button = Ja, godkend login
 pair2-authority-approve-sign-in-change-password = Var det ikke dig? <changePassword>Skift din adgangskode</changePassword>
+pair2-authority-approve-sign-in-page-title = Godkend login
 
 
 pair2-authority-continue-on-mobile-heading = Fortsæt på din mobile enhed
 pair2-authority-continue-on-mobile-description = Følg trinnene på din telefon eller tablet.
 pair2-authority-continue-on-mobile-cancel-button = Annuller
+pair2-authority-continue-on-mobile-page-title = Fortsæt på din mobile enhed
 
 
 pair2-authority-download-firefox-heading = Åbn { -brand-firefox } for at synkronisere
 pair2-authority-download-firefox-instruction-v2 = For at opsætte synkronisering på tværs af enheder, åbn { -brand-firefox } på denne enhed og besøg <b>firefox.com/pair</b>.
 pair2-authority-download-firefox-cta = Hent { -brand-firefox }
+pair2-authority-download-firefox-page-title = Åbn { -brand-firefox } for at synkronisere
 
 
 pair2-authority-scan-qr-heading = Skan for at forbinde din mobile enhed
@@ -1346,6 +1358,7 @@ pair2-authority-scan-qr-page-title = Skan for at forbinde din mobile enhed
 pair2-authority-sync-success-heading-v2 = Din enhed er forbundet
 pair2-authority-sync-success-description-v2 = Synkronisering er i gang. Det kan tage et stykke tid, før dine synkroniserede data vises. Du er velkommen til at fortsætte med at browse.
 pair2-authority-sync-success-sync-settings-button-v2 = Håndter indstillinger for synkronisering
+pair2-authority-sync-success-page-title = Enhed forbundet
 
 
 pair2-authority-timeout-and-cancel-timeout-heading = Vil du stadig forbinde en enhed?
@@ -1354,16 +1367,20 @@ pair2-authority-timeout-and-cancel-cancelled-heading = Annulleret
 pair2-authority-timeout-and-cancel-canceled-description = Hvis du ombestemmer dig eller ønsker at forbinde en anden enhed, så prøv igen.
 pair2-authority-timeout-and-cancel-try-again-button = Prøv igen
 pair2-authority-timeout-and-cancel-sync-settings-button = Indstillinger for synkronisering
+pair2-authority-timeout-and-cancel-timeout-page-title = Forbindelsens tidsfrist udløb
+pair2-authority-timeout-and-cancel-cancelled-page-title = Parring annulleret
 
 
 pair2-supplicant-approve-sign-in-heading = Et sidste trin til synkronisering
 pair2-supplicant-approve-sign-in-instruction = Godkend login på din computer.
 pair2-supplicant-approve-sign-in-cancel-button = Annuller
+pair2-supplicant-approve-sign-in-page-title = Et sidste trin til synkronisering
 
 
 pair2-supplicant-connect-this-device-heading = Forbind denne enhed til din konto?
 pair2-supplicant-connect-this-device-connect-button = Opret forbindelse
 pair2-supplicant-connect-this-device-cancel-button = Annuller
+pair2-supplicant-connect-this-device-page-title = Opret forbindelse til denne enhed
 
 
 pair2-supplicant-download-firefox-heading-v2 = Åbn { -brand-firefox } på denne enhed
@@ -1373,15 +1390,21 @@ pair2-supplicant-download-firefox-opening-button = Åbner { -brand-firefox }…
 pair2-supplicant-download-firefox-download-button = Hent { -brand-firefox }
 pair2-supplicant-download-firefox-have-firefox-button = Jeg har allerede { -brand-firefox }
 pair2-supplicant-download-firefox-learn-more-link = Læs mere
+pair2-supplicant-download-firefox-page-title = Åbn { -brand-firefox } på denne enhed
+
+
+pair2-supplicant-connect-hint-page-title = Afslut parring i appen
 
 
 pair2-supplicant-ready-to-scan-heading = Sådan forbinder du en enhed
 pair2-supplicant-ready-to-scan-instruction = Åbn { -brand-firefox } på din computer, gå til <b>firefox.com/pair</b>, og følg vejledningen på skærmen for at forbinde denne mobile enhed.
 pair2-supplicant-ready-to-scan-learn-more-link = Læs mere
+pair2-supplicant-ready-to-scan-page-title = Klar til at skanne
 
 
 pair2-supplicant-sync-success-heading = Din enhed er forbundet
 pair2-supplicant-sync-success-description-v2 = Synkronisering er i gang. Det kan tage et stykke tid, før dine synkroniserede data vises. Du er velkommen til at fortsætte med at browse.
+pair2-supplicant-sync-success-page-title = Enhed forbundet
 
 
 pair2-supplicant-timeout-and-cancel-timeout-heading = Det ser ud til, at tidsfristen udløb
@@ -1390,6 +1413,9 @@ pair2-supplicant-timeout-and-cancel-cancelled-heading = Annulleret
 pair2-supplicant-timeout-and-cancel-canceled-description = For at forbinde en enhed når som helst, besøg <b>firefox.com/pair</b> på din computer.
 pair2-supplicant-timeout-and-cancel-signed-in-heading = Denne enhed er allerede logget ind
 pair2-supplicant-timeout-and-cancel-signed-in-description = For at oprette forbindelse til din konto på din computer, skal du logge ud af { -brand-firefox } på denne enhed, og besøge <b>firefox.com/pair</b> på din computer for at færdiggøre log ind.
+pair2-supplicant-timeout-and-cancel-timeout-page-title = Forbindelsens tidsfrist udløb
+pair2-supplicant-timeout-and-cancel-cancelled-page-title = Parring annulleret
+pair2-supplicant-timeout-and-cancel-signed-in-page-title = Enhed er allerede logget ind
 
 
 permissions-heading = { $serviceName } ønsker adgang til:
@@ -1398,17 +1424,20 @@ permissions-label-display-name = Vist navn
 permissions-label-avatar = Kontobillede
 permissions-continue-button = Fortsæt
 permissions-cancel-button = Annuller
+permissions-page-title = Gennemgå tilladelser
 
 
 force-password-change-heading = Skift din adgangskode
 force-password-change-info = Vi har konstateret mistænkelig adfærd på din { -product-mozilla-account }. Opret en ny adgangskode for at beskytte din konto. Du skal bruge adgangskoden til at logge ind på alle dine { -product-mozilla-account }-tjenester.
 force-password-change-data-info = Synkroniseret historik, bogmærker, logins og andre personlige data vil ikke gå tabt.
+force-password-change-page-title = Skift din adgangskode
 
 
 service-welcome-signup-success-banner = { -product-mozilla-account } bekræftet
 service-welcome-signin-success-banner = Du er logget ind!
 service-welcome-vpn-heading = Næste: Slå VPN til
 service-welcome-vpn-description = Endnu et skridt til at beskytte dit privatliv. Gå til det åbne panel, og slå den til.
+service-welcome-vpn-page-title = Slå VPN til
 
 
 set-password-heading-v2 = Opret adgangskode for at synkronisere
@@ -1416,6 +1445,7 @@ set-password-info-v2 = Dette krypterer dine data. Den skal være forskellig fra 
 
 
 set-password-passwordless-info = Denne adgangskode krypterer dine synkroniserede data og holder dem sikre.
+set-password-page-title = Opret en adgangskode for at synkronisere
 
 
 third-party-auth-callback-message = Vent venligst, du bliver omdirigeret til den godkendte applikation.
@@ -1428,6 +1458,7 @@ account-recovery-confirm-key-input-label =
 account-recovery-confirm-key-hint = Din huskeregel er:
 account-recovery-confirm-key-button-2 = Fortsæt
 account-recovery-lost-recovery-key-link-2 = Kan du ikke finde din genoprettelsesnøgle til kontoen?
+account-recovery-confirm-key-page-title = Nulstil adgangskode med genoprettelsesnøgle
 
 
 complete-reset-pw-header-v2 = Opret en ny adgangskode
@@ -1437,11 +1468,13 @@ complete-reset-pw-recovery-key-link = Brug en genoprettelsesnøgle til kontoen
 reset-password-complete-banner-heading = Din adgangskode er blevet nulstillet.
 reset-password-complete-banner-message = Glem ikke at oprette en ny genoprettelsesnøgle til kontoen fra { -product-mozilla-account }-indstillingerne for at forhindre fremtidige login-problemer.
 complete-reset-password-desktop-relay = { -brand-firefox } vil forsøge at sende dig tilbage, så du kan bruge en mail-maske, når du har logget ind.
+complete-reset-password-page-title = Opret en ny adgangskode
 confirm-backup-code-reset-password-input-label = Indtast koden på ti tegn
 confirm-backup-code-reset-password-confirm-button = Bekræft
 confirm-backup-code-reset-password-subheader = Indtast reserve-godkendelseskode
 confirm-backup-code-reset-password-instruction = Indtast en af engangskoderne, du gemte, da du opsatte totrinsgodkendelse.
 confirm-backup-code-reset-password-locked-out-link = Er du blevet låst ude?
+confirm-backup-code-reset-password-page-title = Nulstil adgangskode med en reserve-godkendelseskode
 
 
 confirm-reset-password-with-code-heading = Tjek din mail
@@ -1450,6 +1483,7 @@ confirm-reset-password-code-input-group-label = Indtast ottecifret kode indenfor
 confirm-reset-password-otp-submit-button = Fortsæt
 confirm-reset-password-otp-resend-code-button = Send kode igen
 confirm-reset-password-otp-different-account-link = Brug en anden konto
+confirm-reset-password-with-code-page-title = Tjek din mail for at nulstille din adgangskode
 
 
 confirm-totp-reset-password-header = Nulstil din adgangskode
@@ -1459,6 +1493,7 @@ confirm-totp-reset-password-trouble-code = Har du problemer med at indtaste kode
 confirm-totp-reset-password-confirm-button = Bekræft
 confirm-totp-reset-password-input-label-v2 = Indtast sekscifret kode
 confirm-totp-reset-password-use-different-account = Brug en anden konto
+confirm-totp-reset-password-page-title = Nulstil adgangskode med totrinsgodkendelse
 
 
 password-reset-flow-heading = Nulstil din adgangskode
@@ -1468,10 +1503,12 @@ password-reset-email-input =
     .label = Indtast din mailadresse
 password-reset-submit-button-2 = Fortsæt
 password-reset-data-recovery-warning = Nulstilling af din adgangskode kan påvirke, om du kan gendanne synkroniserede browserdata. <learnMoreLink>Læs mere</learnMoreLink>
+password-reset-flow-page-title = Nulstil din adgangskode
 
 
 reset-password-complete-header = Din adgangskode er blevet nulstillet
 reset-password-confirmed-cta = Fortsæt til { $serviceName }
+reset-password-confirmed-page-title = Nulstilling af adgangskode fuldført
 
 
 password-reset-recovery-method-header = Nulstil din adgangskode
@@ -1486,6 +1523,7 @@ password-reset-recovery-method-code-info =
     }
 password-reset-recovery-method-send-code-error-heading = Der opstod et problem under afsendelse af en kode til dit telefonnummer til genoprettelse
 password-reset-recovery-method-send-code-error-description = Prøv igen senere eller brug dine reserve-godkendelseskoder.
+password-reset-recovery-method-page-title = Nulstil adgangskode med en genoprettelsesmetode
 
 
 reset-password-recovery-phone-flow-heading = Nulstil din adgangskode
@@ -1501,6 +1539,7 @@ reset-password-recovery-phone-code-verification-error-heading = Der opstod et pr
 reset-password-recovery-phone-general-error-description = Prøv igen senere.
 reset-password-recovery-phone-invalid-code-error-description = Koden er ugyldig eller udløbet.
 reset-password-recovery-phone-invalid-code-error-link = Brug reserve-godkendelseskoder i stedet?
+reset-password-recovery-phone-page-title = Nulstil adgangskode med telefonnummer til genoprettelse
 reset-password-with-recovery-key-verified-page-title = Adgangskoden er blevet nulstillet
 reset-password-complete-new-password-saved = Ny adgangskode gemt!
 reset-password-complete-recovery-key-created = Ny genoprettelsesnøgle til kontoen oprettet. Hent og gem den nu.
@@ -1508,11 +1547,13 @@ reset-password-complete-recovery-key-download-info =
     Denne nøgle er nødvendig for
     gendannelse af data, hvis du glemmer din adgangskode. <b>Hent og gem den sikkert nu,
     da du ikke kan få adgang til denne side igen senere.</b>
+reset-password-with-recovery-key-verified-hint-page-title = Tilføj huskeregel genoprettelsesnøgle
 
 
 server-error-heading = Fejl 500
 server-error-description = Åh nej, noget gik galt. Vi har fået besked, og vil gå i gang med at finde en løsning.
 server-error-home-button = Hjem
+server-error-page-title = Serverfejl
 
 
 error-label = Fejl:
@@ -1520,8 +1561,13 @@ validating-signin = Validerer login…
 complete-signin-error-header = Bekræftelsesfejl
 signin-link-expired-header = Bekræftelseslinket er udløbet
 signin-link-expired-message-2 = Linket, du klikkede på, er udløbet eller er allerede blevet brugt.
+complete-signin-error-page-title = Login-bekræftelsesfejl
+complete-signin-validating-page-title = Bekræfter login
 
 
+signin-password-page-title = Indtast din adgangskode
+signin-cached-page-title = Log ind
+signin-alternative-auth-page-title = Vælg en loginmetode
 signin-password-needed-header-2 = Indtast adgangskoden <span>til din { -product-mozilla-account }</span>
 signin-button-start-syncing = Start synkronisering
 signin-subheader-without-logo-with-servicename = Fortsæt til { $serviceName }
@@ -1545,11 +1591,13 @@ report-signin-body = Du har modtaget en mail vedrørende forsøg på at få adga
 report-signin-submit-button = Rapportér aktivitet
 report-signin-support-link = Hvorfor sker dette?
 report-signin-error = Der opstod desværre et problem under indsendelsen af rapporten.
+report-signin-page-title = Rapportér uautoriseret login
 signin-bounced-header = Vi har låst din konto.
 signin-bounced-message = Bekræftelsesmailen, vi sendte til{ $email }, kom retur, så vi har låst din konto for at beskytte dine { -brand-firefox }-data.
 signin-bounced-help = Hvis det er en gyldig mailadresse, <linkExternal>så fortæl os det</linkExternal>. Så kan vi hjælpe med at låse din konto op.
 signin-bounced-create-new-account = Er du ikke længere ejer af mailadressen? Opret en ny konto
 back = Tilbage
+signin-bounced-page-title = Konto låst
 
 
 signin-passkey-fallback-header = Færdiggør login
@@ -1563,6 +1611,7 @@ signin-passkey-fallback-no-prf-description = Denne browser eller enhed kan ikke 
 signin-passkey-fallback-unwrap-failed-heading = Din adgangsnøgle kunne ikke låse synkroniseringen op
 signin-passkey-fallback-unwrap-failed-description = Noget gik galt, så du skal bruge din adgangskode denne gang.
 signin-passkey-fallback-wrap-unusable-link = Læs mere
+signin-passkey-fallback-page-title = Indtast din adgangskode for at synkronisere
 
 
 signin-passwordless-code-heading = Indtast bekræftelseskode
@@ -1590,6 +1639,8 @@ signup-passwordless-code-subheading = Du kan tilmelde dig i et enkelt trin, når
 
 
 signin-passwordless-totp-required = Totrinsgodkendelse er aktiveret på din konto. Log ind med din adgangskode.
+signin-passwordless-code-page-title = Log ind med kode fra mail
+signup-passwordless-code-page-title = Tilmeld dig med kode fra mail
 
 
 signin-recovery-method-header = Log ind
@@ -1604,6 +1655,7 @@ signin-recovery-method-code-info-v2 =
     }
 signin-recovery-method-send-code-error-heading = Der opstod et problem under afsendelse af en kode til dit telefonnummer til genoprettelse
 signin-recovery-method-send-code-error-description = Prøv igen senere eller brug dine reserve-godkendelseskoder.
+signin-recovery-method-page-title = Log ind med en genoprettelsesmetode
 
 
 signin-recovery-code-heading = Log ind
@@ -1616,6 +1668,7 @@ signin-recovery-code-support-link = Er du blevet låst ude?
 signin-recovery-code-required-error = Reserve-godkendelseskode påkrævet
 signin-recovery-code-use-phone-failure = Der opstod et problem under afsendelse af en kode til dit telefonnummer til genoprettelse
 signin-recovery-code-use-phone-failure-description = Prøv igen senere.
+signin-recovery-code-page-title = Log ind med en reserve-godkendelseskode
 
 
 signin-recovery-phone-flow-heading = Log ind
@@ -1632,10 +1685,12 @@ signin-recovery-phone-general-error-description = Prøv igen senere.
 signin-recovery-phone-invalid-code-error-description = Koden er ugyldig eller udløbet.
 signin-recovery-phone-invalid-code-error-link = Brug reserve-godkendelseskoder i stedet?
 signin-recovery-phone-success-message = Du er logget ind. Der kan være begrænsninger, hvis du bruger dit telefonnummer til genoprettelse igen.
+signin-recovery-phone-page-title = Login med telefonnummer til genoprettelse
 
 
 signin-reported-header = Det er godt, at du er opmærksom!
 signin-reported-message = Vores team har fået besked. Rapporter som denne hjælper os med at afværge ubudne gæster.
+signin-reported-page-title = login rapporteret
 
 
 signin-token-code-heading-2 = Indtast bekræftelseskoden<span> til din { -product-mozilla-account }</span>
@@ -1652,6 +1707,7 @@ signin-token-code-resend-code-countdown =
 signin-token-code-required-error = Bekræftelseskode påkrævet
 signin-token-code-resend-error = Noget gik galt. En ny kode kunne ikke sendes.
 signin-token-code-instruction-desktop-relay = { -brand-firefox } vil forsøge at sende dig tilbage, så du kan bruge en mail-maske, når du har logget ind.
+signin-token-code-page-title = Bekræft login med kode fra mail
 
 
 signin-totp-code-header = Log ind
@@ -1667,6 +1723,7 @@ signin-totp-code-other-account-link = Brug en anden konto
 signin-totp-code-recovery-code-link = Har du problemer med at indtaste koden?
 signin-totp-code-required-error = Godkendelseskode påkrævet
 signin-totp-code-desktop-relay = { -brand-firefox } vil forsøge at sende dig tilbage, så du kan bruge en mail-maske, når du har logget ind.
+signin-totp-code-page-title = Log ind med totrinsgodkendelse
 
 
 signin-unblock-header = Godkend dette login
@@ -1679,8 +1736,10 @@ signin-unblock-code-incorrect-format-2 = Godkendelseskoden kan kun indeholde bog
 signin-unblock-resend-code-button = Er den ikke i indbakken eller spam-mappen? Send igen
 signin-unblock-support-link = Hvorfor sker dette?
 signin-unblock-desktop-relay = { -brand-firefox } vil forsøge at sende dig tilbage, så du kan bruge en mail-maske, når du har logget ind.
+signin-unblock-page-title = Godkend dette login
 
 
+confirm-signup-code-page-title-2 = Bekræft din mailadresse
 confirm-signup-code-heading-2 = Indtast bekræftelseskoden <span>til din { -product-mozilla-account }</span>
 confirm-signup-code-instruction-v2 = Indtast koden, der blev sendt til <email>{ $email }</email>, indenfor fem minutter.
 confirm-signup-code-input-label = Indtast sekscifret kode
@@ -1703,6 +1762,7 @@ signup-relay-info = En adgangskode er nødvendig for at kunne håndtere dine mas
 signup-sync-info = Synkroniser dine adgangskoder, bogmærker og mere overalt, hvor du bruger { -brand-firefox }.
 signup-sync-info-with-payment = Synkroniser dine adgangskoder, betalingsmetoder, bogmærker og mere overalt, hvor du bruger { -brand-firefox }.
 signup-change-email-link = Skift mailadresse
+signup-page-title = Opret din konto
 
 
 signup-confirmed-sync-header = Synkronisering er slået til
@@ -1713,8 +1773,10 @@ signup-confirmed-sync-description-v2 = Dine adgangskoder, adresser, bogmærker, 
 signup-confirmed-sync-add-device-link = Tilføj en ny enhed
 signup-confirmed-sync-manage-sync-button = Håndter synkronisering
 signup-confirmed-sync-set-password-success-banner = Adgangskode til synkronisering oprettet
+signup-confirmed-sync-page-title = Synkronisering er slået til
 
 
 update-firefox-heading = { -brand-firefox }-opdatering påkrævet
 update-firefox-description = Din { -product-mozilla-account } gør brug af funktioner, der ikke understøttes i din version af { -brand-firefox }. Hent og installer den seneste version af { -brand-firefox } for at fortsætte.
 update-firefox-download-button = Hent seneste
+update-firefox-page-title = { -brand-firefox }-opdatering påkrævet

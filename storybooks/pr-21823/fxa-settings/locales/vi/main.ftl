@@ -67,18 +67,6 @@ resend-link-success-banner-heading = Một liên kết mới đã được gửi
 resend-success-banner-description = Thêm { $accountsEmail } vào liên hệ của bạn để đảm bảo quá trình gửi diễn ra suôn sẻ.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Đóng biểu ngữ
-brand-prelaunch-title = { -product-firefox-accounts } sẽ được đổi tên thành { -product-mozilla-accounts } vào ngày 1 tháng 11
-brand-prelaunch-subtitle = Bạn sẽ vẫn đăng nhập với tên người dùng và mật khẩu hiện tại và không có thay đổi nào khác đối với các sản phẩm bạn sử dụng.
-brand-postlaunch-title = Chúng tôi đã đổi tên { -product-firefox-accounts } thành { -product-mozilla-accounts }. Bạn sẽ vẫn đăng nhập với tên người dùng và mật khẩu hiện tại và không có thay đổi nào khác đối với các sản phẩm bạn sử dụng.
-brand-learn-more = Tìm hiểu thêm
-brand-close-banner =
-    .alt = Đóng biểu ngữ
-brand-m-logo =
-    .alt = Logo m của { -brand-mozilla }
-
-
 button-back-aria-label = Quay lại
 button-back-title = Quay lại
 
@@ -89,15 +77,6 @@ recovery-key-pdf-download-error = Rất tiếc, đã xảy ra sự cố khi tả
 
 button-passkey-signin = Đăng nhập bằng passkey
 button-passkey-signin-loading = Đang đăng nhập an toàn…
-
-
-choose-newsletters-prompt-2 = Nhận thêm từ { -brand-mozilla }:
-choose-newsletters-option-latest-news =
-    .label = Nhận tin tức và cập nhật sản phẩm mới nhất của chúng tôi
-choose-newsletters-option-test-pilot =
-    .label = Truy cập sớm để kiểm tra sản phẩm mới
-choose-newsletters-option-reclaim-the-internet =
-    .label = Cảnh báo hành động để lấy lại môi trường trực tuyến
 
 
 dark-mode-toggle-light = Sáng
@@ -304,11 +283,6 @@ remember-password-passkey-text = Bạn có passkey hoặc nhớ mật khẩu c�
 remember-password-signin-link = Đăng nhập
 
 
-primary-email-confirmation-link-reused = Email chính đã được xác minh trước đó
-signin-confirmation-link-reused = Đăng nhập đã được xác nhận trước đó
-confirmation-link-reused-message = Liên kết xác nhận đó đã được sử dụng và chỉ có thể được sử dụng một lần.
-
-
 locale-toggle-select-label = Chọn ngôn ngữ
 locale-toggle-browser-default = Trình duyệt mặc định
 error-bad-request = Yêu cầu không hợp lệ
@@ -319,10 +293,6 @@ pair-unsupported-hint-step-close-page = Đóng trang này
 pair-unsupported-hint-step-app-menu = Nhấn vào <b>menu ứng dụng</b>
 pair-unsupported-hint-step-sign-in = <b>Đăng nhập</b>, sau đó quét mã
 pair-unsupported-hint-learn-more-link = Tìm hiểu thêm
-
-
-password-info-balloon-why-password-info = Bạn cần mật khẩu này để truy cập mọi dữ liệu được mã hóa mà bạn lưu trữ với chúng tôi.
-password-info-balloon-reset-risk-info = Đặt lại có nghĩa là có khả năng mất dữ liệu như mật khẩu và dấu trang.
 
 
 password-strength-long-instruction = Chọn một mật khẩu mạnh mà bạn chưa từng sử dụng trên các trang web khác. Đảm bảo nó đáp ứng các yêu cầu bảo mật:

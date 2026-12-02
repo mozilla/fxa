@@ -67,18 +67,6 @@ resend-link-success-banner-heading = Nowy wotkaz je so na wašu e-mejlowu adresu
 resend-success-banner-description = Přidajće swojim kontaktam { $accountsEmail }, zo byšće dodaće bjez problemow zawěsćił.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Chorhoj začinić
-brand-prelaunch-title = { -product-firefox-accounts } so 1. nowembra do { -product-mozilla-accounts } přemjenuje
-brand-prelaunch-subtitle = Přizjewiće so ze samsnym wužiwarskim mjenom a hesłom a njebudu dalše změny na produktach, kotrež wužiwaće.
-brand-postlaunch-title = Smy { -product-firefox-accounts } do { -product-mozilla-accounts } přemjenowali. Přizjewiće so ze samsnym wužiwarskim mjenom a hesłom a njebudu dalše změny na produktach, kotrež wužiwaće.
-brand-learn-more = Dalše informacije
-brand-close-banner =
-    .alt = Chorhoj začinić
-brand-m-logo =
-    .alt = Logo m { -brand-mozilla }
-
-
 button-back-aria-label = Wróćo
 button-back-title = Wróćo
 
@@ -89,15 +77,6 @@ recovery-key-pdf-download-error = Bohužel je při sćahowanju  kontoweho wobnow
 
 button-passkey-signin = Z hesłowym klučom přizjewić
 button-passkey-signin-loading = Přizjewja so wěsće…
-
-
-choose-newsletters-prompt-2 = Wobstarajće sej wjace wot { -brand-mozilla }:
-choose-newsletters-option-latest-news =
-    .label = Wobstarajće sej najnowše nowinki  a produktowe aktualizacije
-choose-newsletters-option-test-pilot =
-    .label = Dočasny přistup, zo byšće nowe produkty testował
-choose-newsletters-option-reclaim-the-internet =
-    .label = Namołwy k akciji, zo byšće internet wróćo dóstał
 
 
 dark-mode-toggle-light = Swětły
@@ -323,11 +302,6 @@ remember-password-passkey-text = Maće hesłowy kluč abo wěsće swoje hesło?
 remember-password-signin-link = Přizjewić
 
 
-primary-email-confirmation-link-reused = Primarna e-mejlowa adresa je hižo wokrućena
-signin-confirmation-link-reused = Přizjewjenje je so hižo wobkrućiło
-confirmation-link-reused-message = Tutón wobkrućenski wotkaz je so hižo wužił a da so jenož jónkróć wužiwać.
-
-
 locale-toggle-select-label = Rěč wubrać
 locale-toggle-browser-default = Standard wobhladowaka
 error-bad-request = Špatne naprašowanje
@@ -339,10 +313,6 @@ pair-unsupported-hint-step-close-page = Tutu stronu začinić
 pair-unsupported-hint-step-app-menu = Podótkńće so <b>nałoženskeho menija</b>
 pair-unsupported-hint-step-sign-in = <b>Přizjewće so</b> a skenujće potom kode
 pair-unsupported-hint-learn-more-link = Dalše informacije
-
-
-password-info-balloon-why-password-info = Trjebaće tute hesło za přistup k zaklučowanym datam, kotrež pola nas składujeće.
-password-info-balloon-reset-risk-info = Wróćostajenje rěka, zo so snano daty kaž hesła a zapołožki zhubja.
 
 
 password-strength-long-instruction = Wubjerće mócne hesło, kotrež njejsće na druhich sydłach wužił. Dźiwajće na to, zo wěstotnym žadanjam wotpowěduje:

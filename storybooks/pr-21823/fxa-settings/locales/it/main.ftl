@@ -83,18 +83,6 @@ resend-link-success-banner-heading = È stato inviato un nuovo link al tuo indir
 resend-success-banner-description = Aggiungi { $accountsEmail } ai tuoi contatti per garantire una consegna senza problemi.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Chiudi banner
-brand-prelaunch-title = Gli { -product-firefox-accounts } cambieranno nome in { -product-mozilla-accounts } dal 1° novembre
-brand-prelaunch-subtitle = Continuerai ad accedere con lo stesso nome utente e password e non ci saranno altre modifiche ai prodotti che utilizzi.
-brand-postlaunch-title = Abbiamo cambiato il nome degli { -product-firefox-accounts } in { -product-mozilla-accounts }. Continuerai ad accedere con lo stesso nome utente e password e non ci saranno altre modifiche ai prodotti che utilizzi.
-brand-learn-more = Ulteriori informazioni
-brand-close-banner =
-    .alt = Chiudi banner
-brand-m-logo =
-    .alt = Logo con la m di { -brand-mozilla }
-
-
 button-back-aria-label = Indietro
 button-back-title = Indietro
 
@@ -105,15 +93,6 @@ recovery-key-pdf-download-error = Siamo spiacenti, si è verificato un problema 
 
 button-passkey-signin = Accedi con passkey
 button-passkey-signin-loading = Accesso sicuro in corso…
-
-
-choose-newsletters-prompt-2 = Ottieni di più da { -brand-mozilla }:
-choose-newsletters-option-latest-news =
-    .label = Ricevi le ultime notizie e gli aggiornamenti sui prodotti
-choose-newsletters-option-test-pilot =
-    .label = Accesso in anteprima per testare nuovi prodotti
-choose-newsletters-option-reclaim-the-internet =
-    .label = Inviti all’azione per riprendere il controllo di Internet
 
 
 dark-mode-toggle-light = Chiaro
@@ -333,11 +312,6 @@ remember-password-passkey-text = Hai una passkey o ricordi la password?
 remember-password-signin-link = Accedi
 
 
-primary-email-confirmation-link-reused = L’indirizzo email principale è già stato confermato
-signin-confirmation-link-reused = L’accesso è già stato confermato
-confirmation-link-reused-message = Questo link di conferma è già stato utilizzato (e può essere utilizzato una sola volta).
-
-
 locale-toggle-select-label = Scegli lingua
 locale-toggle-browser-default = Predefinita del browser
 error-bad-request = Richiesta non valida
@@ -349,10 +323,6 @@ pair-unsupported-hint-step-close-page = Chiudi questa pagina
 pair-unsupported-hint-step-app-menu = Tocca il <b>menu dell’app</b>
 pair-unsupported-hint-step-sign-in = <b>Accedi</b>, quindi scansiona il codice
 pair-unsupported-hint-learn-more-link = Ulteriori informazioni
-
-
-password-info-balloon-why-password-info = Questa password è necessaria per accedere ai dati crittati che salviamo per te.
-password-info-balloon-reset-risk-info = Un ripristino potrebbe comportare la perdita di dati come password e segnalibri.
 
 
 password-strength-long-instruction = Scegli una password complessa che non hai utilizzato su altri siti. Assicurati che soddisfi i requisiti di sicurezza:

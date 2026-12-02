@@ -66,18 +66,6 @@ resend-link-success-banner-heading = Uusi linkki lähetettiin sähköpostiisi.
 resend-success-banner-description = Lisää { $accountsEmail } yhteystietoihisi varmistaaksesi sujuvan toimituksen.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Sulje ilmoitus
-brand-prelaunch-title = { -product-firefox-accounts } saa uuden nimen 1. marraskuuta: { -product-mozilla-accounts }
-brand-prelaunch-subtitle = Kirjaudut edelleen sisään samalla käyttäjätunnuksella ja salasanalla, eikä käyttämiisi tuotteisiin tapahdu muita muutoksia.
-brand-postlaunch-title = Olemme nimenneet { -product-firefox-accounts } uudelleen: { -product-mozilla-accounts }. Kirjaudut edelleen sisään samalla käyttäjätunnuksella ja salasanalla, eikä käyttämiisi tuotteisiin tapahdu muita muutoksia.
-brand-learn-more = Lue lisää
-brand-close-banner =
-    .alt = Sulje ilmoitus
-brand-m-logo =
-    .alt = { -brand-mozilla }n m-logo
-
-
 button-back-aria-label = Takaisin
 button-back-title = Takaisin
 
@@ -88,15 +76,6 @@ recovery-key-pdf-download-error = Valitettavasti tilin palautusavaimen lataamise
 
 button-passkey-signin = Kirjaudu sisään todentamisavaimella
 button-passkey-signin-loading = Kirjaudutaan turvallisesti…
-
-
-choose-newsletters-prompt-2 = Lisää { -brand-mozilla }lta:
-choose-newsletters-option-latest-news =
-    .label = Vastaanota viimeisimmät uutiset ja tuotepäivitykset
-choose-newsletters-option-test-pilot =
-    .label = Varhainen pääsy uusien tuotteiden testaamiseen
-choose-newsletters-option-reclaim-the-internet =
-    .label = Kutsut Internetin kunnostamiseksi
 
 
 dark-mode-toggle-light = Vaalea
@@ -292,18 +271,9 @@ remember-password-text = Muistatko salasanasi?
 remember-password-signin-link = Kirjaudu sisään
 
 
-primary-email-confirmation-link-reused = Ensisijainen sähköposti on jo vahvistettu
-signin-confirmation-link-reused = Kirjautuminen on jo vahvistettu
-confirmation-link-reused-message = Tämä vahvistuslinkki on jo käytetty, ja linkkiä voi käyttää vain kerran.
-
-
 locale-toggle-select-label = Valitse kieli
 locale-toggle-browser-default = Selaimen oletus
 error-bad-request = Virheellinen pyyntö
-
-
-password-info-balloon-why-password-info = Tarvitset tämän salasanan käsitelläksesi palveluumme tallentamiasi salattuja tietojasi.
-password-info-balloon-reset-risk-info = Nollauksen seurauksena saatat menettää salasanojen ja kirjanmerkkien kaltaiset tiedot.
 
 
 password-strength-long-instruction = Valitse vahva salasana, jota et ole käyttänyt muilla sivustoilla. Varmista, että se täyttää turvallisuusvaatimukset:

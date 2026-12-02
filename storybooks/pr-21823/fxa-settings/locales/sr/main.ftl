@@ -66,18 +66,6 @@ resend-link-success-banner-heading = Нова веза је послата на 
 resend-success-banner-description = Додајте { $accountsEmail } у своје контакте како бисте осигурали несметану доставу.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Затвори врпцу
-brand-prelaunch-title = { -product-firefox-accounts } ће бити преименован у { -product-mozilla-accounts } 1. новембра
-brand-prelaunch-subtitle = И даље ћете се пријављивати истим корисничким именом и лозинком, а нема других измена у производима које користите.
-brand-postlaunch-title = Преименовали смо { -product-firefox-accounts } у { -product-mozilla-accounts }. И даље ћете се пријављивати истим корисничким именом и лозинком, а нема других измена у производима које користите.
-brand-learn-more = Сазнајте више
-brand-close-banner =
-    .alt = Затвори врпцу
-brand-m-logo =
-    .alt = { -brand-mozilla } m логотип
-
-
 button-back-aria-label = Назад
 button-back-title = Назад
 
@@ -87,15 +75,6 @@ recovery-key-pdf-download-error = Нажалост, дошло је до про�
 
 button-passkey-signin = Пријави се приступним кључем
 button-passkey-signin-loading = Безбедно пријављивање…
-
-
-choose-newsletters-prompt-2 = Добијајте више од { -brand-mozilla }:
-choose-newsletters-option-latest-news =
-    .label = Примајте наше најновије вести и ажурирања производа
-choose-newsletters-option-test-pilot =
-    .label = Рани приступ за тестирање нових производа
-choose-newsletters-option-reclaim-the-internet =
-    .label = Обавештења о акцијама за повратак интернета
 
 
 dark-mode-toggle-light = Светла
@@ -296,18 +275,9 @@ remember-password-text = Запамтити вашу лозинку?
 remember-password-signin-link = Пријави ме
 
 
-primary-email-confirmation-link-reused = Примарна адреса е-поште је већ потврђена
-signin-confirmation-link-reused = Пријава је већ потврђена
-confirmation-link-reused-message = Ова веза за потврду је већ искоришћена, може се искористити само једном.
-
-
 locale-toggle-select-label = Изаберите језик
 locale-toggle-browser-default = Подразумевано у прегледнику
 error-bad-request = Лош захтев
-
-
-password-info-balloon-why-password-info = Потребна вам је ова лозинка да приступите вашим шифрованим подацима који се чувају код нас.
-password-info-balloon-reset-risk-info = Ресетовањем можете да изгубите податке као што су лозинке и обележивачи.
 
 
 password-strength-long-instruction = Изаберите јаку лозинку коју нисте користили на другим страницама. Уверите се да испуњава безбедносне захтеве:

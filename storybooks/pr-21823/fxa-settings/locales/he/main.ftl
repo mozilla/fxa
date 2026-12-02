@@ -75,16 +75,6 @@ resend-link-success-banner-heading = קישור חדש נשלח לדוא״ל ש�
 resend-success-banner-description = מומלץ להוסיף את { $accountsEmail } לרשימת אנשי הקשר שלך כדי לוודא העברה חלקה.
 
 
-brand-prelaunch-title = { -product-firefox-accounts } ישונו ל{ -product-mozilla-accounts } ב־1 בנובמבר
-brand-prelaunch-subtitle = הכניסה לחשבון עדיין תהיה עם אותם פרטי שם משתמש וססמה, ואין שינויים אחרים במוצרים שבהם אתם משתמשים.
-brand-postlaunch-title = שינינו את { -product-firefox-accounts } ל{ -product-mozilla-accounts }. הכניסה לחשבון עדיין תהיה עם אותם פרטי שם משתמש וססמה, ואין שינויים אחרים במוצרים שבהם אתם משתמשים.
-brand-learn-more = מידע נוסף
-brand-close-banner =
-    .alt = סגירת באנר
-brand-m-logo =
-    .alt = סמל ה־m של { -brand-mozilla }
-
-
 button-back-aria-label = חזרה
 button-back-title = חזרה
 
@@ -95,13 +85,6 @@ recovery-key-pdf-download-error = אירעה שגיאה בהורדת מפתח ש
 
 button-passkey-signin = כניסה באמצעות מפתח גישה
 button-passkey-signin-loading = בתהליך התחברות מאובטחת…
-
-
-choose-newsletters-prompt-2 = קבלו יותר מ־{ -brand-mozilla }:
-choose-newsletters-option-latest-news =
-    .label = קבלת חדשות ועדכונים למוצרים שלנו
-choose-newsletters-option-test-pilot =
-    .label = גישה מוקדמת לבדיקת מוצרים חדשים
 
 
 dark-mode-toggle-light = בהיר
@@ -313,11 +296,6 @@ remember-password-passkey-text = יש לך מפתח גישה או שנזכרת �
 remember-password-signin-link = כניסה
 
 
-primary-email-confirmation-link-reused = כתובת הדוא״ל הראשית כבר עברה אימות
-signin-confirmation-link-reused = ההתחברות כבר אושרה
-confirmation-link-reused-message = נעשה שימוש קודם בקישור האימות, וניתן להשתמש בו רק פעם אחת.
-
-
 locale-toggle-select-label = בחירת שפה
 locale-toggle-browser-default = ברירת המחדל של הדפדפן
 error-bad-request = בקשה שגויה
@@ -329,10 +307,6 @@ pair-unsupported-hint-step-close-page = סגירת דף זה
 pair-unsupported-hint-step-app-menu = יש להקיש על <b>תפריט היישומון</b>
 pair-unsupported-hint-step-sign-in = <b>יש להתחבר</b>, ולאחר מכן לסרוק את הקוד
 pair-unsupported-hint-learn-more-link = מידע נוסף
-
-
-password-info-balloon-why-password-info = יש לך צורך בססמה זו כדי לגשת לכל מידע מוצפן שבחרת לאחסן אצלנו.
-password-info-balloon-reset-risk-info = איפוס פירושו פוטנציאל לאבד נתונים כמו ססמאות וסימניות.
 
 
 password-strength-long-instruction = יש לבחור בססמה חזקה שלא השתמשת בה באתרים אחרים. יש לוודא כי עומדת בדרישות האבטחה:

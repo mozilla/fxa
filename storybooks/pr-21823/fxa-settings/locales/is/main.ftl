@@ -46,32 +46,11 @@ resend-link-success-banner-heading = Nýr tengill var sendur á tölvupóstfangi
 resend-success-banner-description = Bættu { $accountsEmail } við tengiliðina þína til að tryggja hnökralausa afhendingu.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Loka borða
-brand-prelaunch-title = { -product-firefox-accounts } verða endurnefndir { -product-mozilla-accounts } þann 1. nóvember
-brand-prelaunch-subtitle = Þú munt samt skrá þig inn með sama notandanafni og lykilorði og það eru engar aðrar breytingar á hugbúnaðnum sem þú notar.
-brand-postlaunch-title = Við höfum endurnefnt { -product-firefox-accounts }-reikninga sem { -product-mozilla-accounts }-reikninga. Þú munt samt skrá þig inn með sama notandanafni og lykilorði og það eru engar aðrar breytingar á hugbúnaðnum sem þú notar.
-brand-learn-more = Kanna nánar
-brand-close-banner =
-    .alt = Loka borða
-brand-m-logo =
-    .alt = { -brand-mozilla } m-táknmerki
-
-
 button-back-aria-label = Til baka
 button-back-title = Til baka
 
 
 recovery-key-pdf-download-error = Því miður kom upp vandamál við að sækja endurheimtulykilinn þinn.
-
-
-choose-newsletters-prompt-2 = Fáðu meira frá { -brand-mozilla }:
-choose-newsletters-option-latest-news =
-    .label = Fáðu nýjustu fréttir af okkur og upplýsingar um hugbúnað
-choose-newsletters-option-test-pilot =
-    .label = Snemmbúinn aðgangur til að prófa nýjan hugbúnað
-choose-newsletters-option-reclaim-the-internet =
-    .label = Aðvaranir um aðgerðir til að endurheimta internetið
 
 
 datablock-download =
@@ -229,16 +208,7 @@ remember-password-text = Muna lykilorðið þitt?
 remember-password-signin-link = Skrá inn
 
 
-primary-email-confirmation-link-reused = Aðallykilorð hefur þegar verið staðfest
-signin-confirmation-link-reused = Innskráning hefur þegar verið staðfest
-confirmation-link-reused-message = Þessi staðfestingartengill hefur þegar verið notaður, og er aðeins hægt að nota einu sinni.
-
-
 error-bad-request = Röng beiðni
-
-
-password-info-balloon-why-password-info = Þú þarft þetta lykilorð til að fá aðgang að dulrituðu gögnum sem þú geymir hjá okkur.
-password-info-balloon-reset-risk-info = Endurstilling þýðir að mögulega tapast gögn eins og lykilorð og bókamerki.
 
 
 password-strength-inline-min-length = Að minnsta kosti 8 stafir
