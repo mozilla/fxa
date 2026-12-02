@@ -1,0 +1,10 @@
+{
+  "commit": "4210f9c341cbc56280b8675b89de26093de7b8a5",
+  "summary": "fix(settings): use 16px inline padding on Nova nav items",
+  "description": "Because:\n\n* UX asked for 16px inline padding on the Nova nav items\n\nThis commit:\n\n* Uses the button padding inline token for the nav item padding",
+  "timestamp": 1796170742000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
