@@ -1,8 +1,8 @@
 {
-  "commit": "6eb03ca8ac179e1620f913151988fc0fc5e5b36b",
-  "summary": "Merge pull request #21823 from mozilla/worktree-passkey-wrap-single-layer",
-  "description": "feat(passkeys): wrap kB in one AES-GCM layer, dropping HPKE",
-  "timestamp": 1796228924000,
+  "commit": "61937219217072130fc523f6dfa74fd34711e4b6",
+  "summary": "Merge pull request #21756 from mozilla/worktree-FXA-14155",
+  "description": "docs(adr): freeze the passkey wrap format at v1",
+  "timestamp": 1796229005000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
