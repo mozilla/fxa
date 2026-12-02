@@ -1075,6 +1075,8 @@ passkey-sub-row-created-date = Created: { $createdDate }
 passkey-sub-row-last-used-date = Last used: { $lastUsedDate }
 
 passkey-sub-row-delete-title = Delete passkey
+passkey-sub-row-delete-label = Delete { $nickname }
+passkey-sub-row-remove-button = Remove
 passkey-delete-modal-heading = Delete your passkey?
 passkey-delete-modal-content-v3 = This passkey will be removed from your account. You’ll need to sign in using a password, another passkey, or linked account.
 passkey-delete-modal-cancel-button = Cancel
@@ -1083,6 +1085,7 @@ passkey-delete-success = Passkey deleted
 passkey-delete-error = There was a problem deleting your passkey. Try again in a few minutes.
 
 passkey-sub-row-rename-title = Rename passkey
+passkey-sub-row-rename-label = Rename { $nickname }
 passkey-rename-modal-heading = Rename passkey
 passkey-rename-modal-description = Enter a new name for this passkey.
 passkey-rename-input-label = Passkey name
@@ -1114,6 +1117,7 @@ passkey-row-header = Passkeys
 passkey-row-enabled = Enabled
 passkey-row-not-set = Not set
 passkey-row-action-create = Create
+passkey-row-action-create-label = Create passkey
 passkey-row-description = Make sign in easier and more secure by using your phone or other supported device to get into your account.
 passkey-row-info-link-2 = Learn more
 passkey-row-max-limit-banner =

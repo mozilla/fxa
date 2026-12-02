@@ -1,8 +1,8 @@
 {
-  "commit": "c1ff588ba6495c9c1d9fef25abe6b2532c5a8b3d",
+  "commit": "08c0a7d8cad5cf83bef47bfefb47bbc2526c1867",
   "summary": "chore(content-server): remove grunt and the dist/ build",
   "description": "Because:\n\n* Grunt only copied static files into dist/, which the server can serve in place\n\nThis commit:\n\n* Serves root static files from app/ and settings assets from fxa-settings/build\n* Reads the settings index from fxa-settings/build/<static_settings_directory>\n* Starts the server with node directly in start-production and run_remote_dev.sh\n* Removes the Gruntfile, grunttasks/, run_locally.js, copy-dev-build and grunt deps\n* Drops the dist static_directory overrides from production.json and docker-compose\n\nCloses #FXA-14923",
-  "timestamp": 1796167100000,
+  "timestamp": 1796229063000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
