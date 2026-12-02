@@ -119,27 +119,6 @@ export class MultipleEligilityContentOfferingResultsError extends QueriesUtilErr
   }
 }
 
-export class MeterNotFoundError extends QueriesUtilError {
-  constructor(slug: string) {
-    super('Meter not found', { slug });
-    this.name = 'MeterNotFoundError';
-  }
-}
-
-export class MeterInvalidNotificationThresholdError extends QueriesUtilError {
-  constructor(slug: string, value: number) {
-    super('Notification threshold must be between 0 and 100', { slug, value });
-    this.name = 'MeterInvalidNotificationThresholdError';
-  }
-}
-
-export class MeterInvalidWindowError extends QueriesUtilError {
-  constructor(slug: string, reason: string) {
-    super('Meter window configuration is invalid', { slug, reason });
-    this.name = 'MeterInvalidWindowError';
-  }
-}
-
 export class CmsValidationError extends CMSError {
   constructor(
     public readonly model: string,
