@@ -1,8 +1,8 @@
 {
-  "commit": "684e7a2c2492366ddf0e7ad4ea719a600362d9e6",
-  "summary": "Merge pull request #21902 from mozilla/nova-light-mode-only",
-  "description": "fix(settings): default Nova theme preference to light",
-  "timestamp": 1796229583000,
+  "commit": "5a9c3226cda5200ed822f37dbb134f7062c5e820",
+  "summary": "Merge pull request #21858 from mozilla/PAY-3917",
+  "description": "fix(payments-cart): cancel subscriptions left active after failed PayPal checkout",
+  "timestamp": 1796231425000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
