@@ -1,8 +1,8 @@
 {
-  "commit": "48050519f14ba7d0be2f2360d7853341250e58f9",
-  "summary": "Merge pull request #21793 from mozilla/admin-disable-matching-job",
-  "description": "fix(admin): run disable matching accounts as a background job",
-  "timestamp": 1796227299000,
+  "commit": "2cbcd96ae2e91a5a397fc748ac623eb5cbeb7cc1",
+  "summary": "Merge pull request #21877 from mozilla/blender/security-bump-svgo",
+  "description": "chore(deps): bump svgo to >=2.8.4",
+  "timestamp": 1796227485000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
