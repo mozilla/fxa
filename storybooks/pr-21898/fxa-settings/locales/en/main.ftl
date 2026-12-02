@@ -534,7 +534,7 @@ dc-learn-more = Learn more
 
 
 dc-subheader-synced-data = Synced data
-dc-synced-data-content = Delete synced data stored on { -brand-mozilla }’s servers. This won’t automatically delete data on your devices or turn off syncing. To manage what syncs on this device, go to <accountSettingsLink>Account and sync</accountSettingsLink> in { -brand-firefox } Settings.
+dc-synced-data-content = Delete synced data stored on { -brand-mozilla }’s servers. This won’t automatically delete data on your devices or turn off syncing. To manage what syncs on this device, <accountSettingsLink>go to Account and sync</accountSettingsLink> in { -brand-firefox } Settings.
 dc-synced-data-delete-button = Delete synced data
 
 
