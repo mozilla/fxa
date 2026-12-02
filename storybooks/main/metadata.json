@@ -1,8 +1,8 @@
 {
-  "commit": "375f58087685679d16a4b21c0b927fdaf0d0de5a",
-  "summary": "Merge pull request #21899 from mozilla/fxa-15154",
-  "description": "chore(deps): bump @simplewebauthn/server to 13.3.3, dedupe @peculiar",
-  "timestamp": 1796228442000,
+  "commit": "6eb03ca8ac179e1620f913151988fc0fc5e5b36b",
+  "summary": "Merge pull request #21823 from mozilla/worktree-passkey-wrap-single-layer",
+  "description": "feat(passkeys): wrap kB in one AES-GCM layer, dropping HPKE",
+  "timestamp": 1796228924000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
