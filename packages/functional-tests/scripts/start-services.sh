@@ -24,6 +24,7 @@ NODE_OPTIONS="--max-old-space-size=7168" NODE_ENV=test npx nx run-many \
     fxa-admin-panel \
     fxa-admin-server \
     fxa-auth-server \
+    fxa-channel-server \
     fxa-content-server \
     fxa-profile-server \
     fxa-settings
@@ -48,6 +49,7 @@ NODE_OPTIONS="--max-old-space-size=7168" NODE_ENV=test npx nx run-many \
     fxa-admin-panel \
     fxa-admin-server \
     fxa-auth-server \
+    fxa-channel-server \
     fxa-content-server \
     fxa-profile-server \
     fxa-settings \

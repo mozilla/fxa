@@ -1,0 +1,46 @@
+{
+  "name": "fxa-channel-server",
+  "version": "0.0.0",
+  "private": true,
+  "description": "WebSocket message relay server for device pairing.",
+  "scripts": {
+    "lint": "eslint .",
+    "build": "tsc && tsc-alias",
+    "start": "pm2 start pm2.config.js",
+    "stop": "pm2 stop pm2.config.js",
+    "restart": "pm2 restart pm2.config.js",
+    "delete": "pm2 delete pm2.config.js",
+    "test": "yarn test-unit",
+    "test-unit": "JEST_JUNIT_OUTPUT_FILE=../../artifacts/tests/$npm_package_name/fxa-channel-server-jest-unit-results.xml NODE_ENV=test npx jest --coverage --reporters=default --reporters=jest-junit",
+    "format": "prettier --write --config ../../_dev/.prettierrc '**'"
+  },
+  "dependencies": {
+    "@maxmind/geoip2-node": "^5.0.0",
+    "hot-shots": "^10.2.1",
+    "mozlog": "^3.0.2",
+    "ws": "^8.21.0"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.18.1",
+    "eslint": "^8.57.1",
+    "jest-junit": "^16.0.0",
+    "pm2": "^7.0.0",
+    "prettier": "^3.5.3",
+    "ts-jest": "^29.1.1",
+    "tsc-alias": "^1.8.8",
+    "typescript": "5.5.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mozilla/fxa.git"
+  },
+  "bugs": "https://github.com/mozilla/fxa/issues",
+  "homepage": "https://github.com/mozilla/fxa/tree/main/packages/fxa-channel-server",
+  "license": "MPL-2.0",
+  "nx": {
+    "tags": [
+      "scope:server",
+      "type:core"
+    ]
+  }
+}

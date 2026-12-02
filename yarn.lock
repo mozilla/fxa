@@ -9672,6 +9672,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@maxmind/geoip2-node@npm:^5.0.0":
+  version: 5.0.0
+  resolution: "@maxmind/geoip2-node@npm:5.0.0"
+  dependencies:
+    ip6addr: "npm:^0.2.5"
+    maxmind: "npm:^4.2.0"
+  checksum: 10c0/10f6c936b45632210210750b839578c610a3ceba06aff5db2a3d9da68b51b986caa7e700c78ab2ea02524b3793e4f21daee7ecfde1dc242241291e43833b7087
+  languageName: node
+  linkType: hard
+
 "@mdx-js/react@npm:^3.0.0":
   version: 3.1.1
   resolution: "@mdx-js/react@npm:3.1.1"
@@ -29531,6 +29541,25 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"fxa-channel-server@workspace:packages/fxa-channel-server":
+  version: 0.0.0-use.local
+  resolution: "fxa-channel-server@workspace:packages/fxa-channel-server"
+  dependencies:
+    "@maxmind/geoip2-node": "npm:^5.0.0"
+    "@types/ws": "npm:^8.18.1"
+    eslint: "npm:^8.57.1"
+    hot-shots: "npm:^10.2.1"
+    jest-junit: "npm:^16.0.0"
+    mozlog: "npm:^3.0.2"
+    pm2: "npm:^7.0.0"
+    prettier: "npm:^3.5.3"
+    ts-jest: "npm:^29.1.1"
+    tsc-alias: "npm:^1.8.8"
+    typescript: "npm:5.5.3"
+    ws: "npm:^8.21.0"
+  languageName: unknown
+  linkType: soft
+
 "fxa-content-server@workspace:*, fxa-content-server@workspace:packages/fxa-content-server":
   version: 0.0.0-use.local
   resolution: "fxa-content-server@workspace:packages/fxa-content-server"
@@ -32332,6 +32361,16 @@ __metadata:
   version: 4.3.0
   resolution: "ip-regex@npm:4.3.0"
   checksum: 10c0/f9ef1f5d0df05b9133a882974e572ae525ccd205260cb103dae337f1fc7451ed783391acc6ad688e56dd2598f769e8e72ecbb650ec34763396af822a91768562
+  languageName: node
+  linkType: hard
+
+"ip6addr@npm:^0.2.5":
+  version: 0.2.5
+  resolution: "ip6addr@npm:0.2.5"
+  dependencies:
+    assert-plus: "npm:^1.0.0"
+    jsprim: "npm:^2.0.2"
+  checksum: 10c0/aaa16f844d57d2c8afca375dabb42a62e6990ea044e397bf50e18bea8b445ae0978df6fae5898c898edfd6b58cc3d3c557f405a34792739be912cd303563a916
   languageName: node
   linkType: hard
 
@@ -36748,6 +36787,16 @@ __metadata:
   version: 4.0.0
   resolution: "mathml-tag-names@npm:4.0.0"
   checksum: 10c0/2e928554c61b5e502ee551a23bb4157b99ffd042578e28fb4038ee67d19ea2b1a79c34a3c2ab1611437f668f6b29436e1c8f6fdc20eaf3c88d511ce5b8954fe8
+  languageName: node
+  linkType: hard
+
+"maxmind@npm:^4.2.0":
+  version: 4.3.29
+  resolution: "maxmind@npm:4.3.29"
+  dependencies:
+    mmdb-lib: "npm:2.2.1"
+    tiny-lru: "npm:11.3.4"
+  checksum: 10c0/fe378cbb291a1624cc34367f71560a92d5a4bfbe7027c642bde7d32361ca057b37ffea11da032a819b5028707e8d08d24a6b1172aa3962a760ee36c5264db96a
   languageName: node
   linkType: hard
 
@@ -46646,6 +46695,13 @@ __metadata:
   version: 11.3.2
   resolution: "tiny-lru@npm:11.3.2"
   checksum: 10c0/17d81229f8355dd006d0c2a50b3da50c07be21bb5cfd97995f1f5f21d5fd8f258628821b6a7e9238b181c11f143e0b03493a8f63248c2ec2a2cd72272c928a05
+  languageName: node
+  linkType: hard
+
+"tiny-lru@npm:11.3.4":
+  version: 11.3.4
+  resolution: "tiny-lru@npm:11.3.4"
+  checksum: 10c0/f4839fe83e2b8ae41e992bfa9b9fdcb1f30743d68a46d35d210d1cacc1cbd49049c1e51e37d5880c92491b820409e292e1c1307cb5b0793c5eb31572be48605d
   languageName: node
   linkType: hard
 

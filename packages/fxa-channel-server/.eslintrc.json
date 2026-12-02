@@ -1,0 +1,6 @@
+{
+  "extends": ["plugin:fxa/server"],
+  "plugins": ["fxa"],
+  "ignorePatterns": ["dist"],
+  "root": true
+}

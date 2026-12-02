@@ -50,6 +50,7 @@ ALL_PORTS=(
   1111   # Profile server
   1112   # Profile static
   1113   # Profile worker
+  8040   # Pairing channel server
 )
 
 RED='\033[0;31m'
