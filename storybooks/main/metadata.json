@@ -1,8 +1,8 @@
 {
-  "commit": "7d175e8a4d3582a44d5aa5ef066f1346b5297122",
-  "summary": "Merge pull request #21894 from mozilla/blender/security-bump-tar",
-  "description": "chore(deps): bump tar to >=8.0.0",
-  "timestamp": 1796161679000,
+  "commit": "a5716578f3aa032f7fdd5f2e64bb4462a27ad60d",
+  "summary": "Merge pull request #21773 from mozilla/fxa-13707",
+  "description": "fix(settings): improve passkey and Settings row accessibility",
+  "timestamp": 1796172686000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
