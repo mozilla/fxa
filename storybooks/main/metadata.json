@@ -1,8 +1,8 @@
 {
-  "commit": "282b74f38eff17779c966ed2d4bbe4584e01fb38",
-  "summary": "Merge pull request #21859 from mozilla/pay-3825",
-  "description": "feat(payments): count Google and Apple IAP calls in StatsD",
-  "timestamp": 1796222558000,
+  "commit": "4d809d85fa59d3b04efe6f03a379e86e8c27b04b",
+  "summary": "Merge pull request #21903 from mozilla/dependabot/github_actions/codeql-action-a27e76e64f",
+  "description": "chore(deps): bump the codeql-action group with 3 updates",
+  "timestamp": 1796223836000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
