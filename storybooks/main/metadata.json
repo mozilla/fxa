@@ -1,8 +1,8 @@
 {
-  "commit": "61937219217072130fc523f6dfa74fd34711e4b6",
-  "summary": "Merge pull request #21756 from mozilla/worktree-FXA-14155",
-  "description": "docs(adr): freeze the passkey wrap format at v1",
-  "timestamp": 1796229005000,
+  "commit": "684e7a2c2492366ddf0e7ad4ea719a600362d9e6",
+  "summary": "Merge pull request #21902 from mozilla/nova-light-mode-only",
+  "description": "fix(settings): default Nova theme preference to light",
+  "timestamp": 1796229583000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
