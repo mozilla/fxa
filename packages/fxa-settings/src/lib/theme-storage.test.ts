@@ -65,16 +65,16 @@ describe('theme-storage', () => {
       delete document.documentElement.dataset.theme;
     });
 
-    it('returns system when nothing is stored', () => {
-      expect(getStoredTheme()).toBe('system');
+    it('returns light when nothing is stored', () => {
+      expect(getStoredTheme()).toBe('light');
     });
 
-    it('returns the stored theme over the system default', () => {
+    it('returns the stored theme over the light default', () => {
       setStoredTheme('dark');
       expect(getStoredTheme()).toBe('dark');
     });
 
-    it('returns system when localStorage is unavailable', () => {
+    it('returns light when localStorage is unavailable', () => {
       jest.isolateModules(() => {
         jest.doMock('./storage', () => ({
           __esModule: true,
@@ -89,7 +89,7 @@ describe('theme-storage', () => {
         }));
 
         const { getStoredTheme } = require('./theme-storage');
-        expect(getStoredTheme()).toBe('system');
+        expect(getStoredTheme()).toBe('light');
       });
     });
   });
