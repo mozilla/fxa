@@ -1,8 +1,8 @@
 {
-  "commit": "ba24ce6ba9bf0ddc7cc2305618ae0db649515d28",
-  "summary": "Merge pull request #21905 from mozilla/FXA-15006",
-  "description": "feat(admin-panel): show Sync-capable devices for sync data deletion",
-  "timestamp": 1796232223000,
+  "commit": "be1009d49bc9c31d0f7dbd93140f4dbe011a1331",
+  "summary": "Merge pull request #21463 from mozilla/fxa-12838",
+  "description": "test(auth): cover SES bounce shapes and the EmailBounce model",
+  "timestamp": 1796232381000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
