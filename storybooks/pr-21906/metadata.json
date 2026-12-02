@@ -1,0 +1,11 @@
+{
+  "commit": "482fa22834b29a940d6e8bc2abb1f512fe303062",
+  "summary": "fix(emails): restore app store badges in new mailer emails",
+  "description": "Because:\n\n- The migration to the new email library dropped androidUrl and iosUrl from\n  the links built by sendPostVerifyEmail, the CAD reminder senders, and\n  sendPasswordResetAccountRecoveryEmail. The appBadges partial only renders a\n  badge when its URL is present, so the Google Play and App Store buttons\n  disappeared from every migrated email and the email install funnel went to\n  zero.\n- buildAndroidLink and buildIosLink existed but were never called, and they\n  returned the bare config URL without the UTM params the legacy mailer added.\n- Both URLs were optional in the appBadges template type, so nothing caught\n  the omission at compile time.\n\nThis commit:\n\n- Supplies androidUrl and iosUrl in all four appBadges senders.\n- Adds UTM params to buildAndroidLink and buildIosLink with connect-android\n  and connect-ios content, matching the legacy _generateUTMLink behavior.\n- Requires androidUrl and iosUrl in the appBadges template type and hides\n  them from mailer callers via OmitCommonLinks.\n- Passes the same URLs in the badge template stories so Storybook matches\n  what the mailer sends.\n- Covers the restored links in the link builder, renderer, and mailer specs.\n\nFixes FXA-14219",
+  "timestamp": 1796246331000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel"
+  ],
+  "deployDir": "deploy/"
+}
