@@ -1,8 +1,8 @@
 {
-  "commit": "4d809d85fa59d3b04efe6f03a379e86e8c27b04b",
-  "summary": "Merge pull request #21903 from mozilla/dependabot/github_actions/codeql-action-a27e76e64f",
-  "description": "chore(deps): bump the codeql-action group with 3 updates",
-  "timestamp": 1796223836000,
+  "commit": "48050519f14ba7d0be2f2360d7853341250e58f9",
+  "summary": "Merge pull request #21793 from mozilla/admin-disable-matching-job",
+  "description": "fix(admin): run disable matching accounts as a background job",
+  "timestamp": 1796227299000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
