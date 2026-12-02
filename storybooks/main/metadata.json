@@ -1,8 +1,8 @@
 {
-  "commit": "2cbcd96ae2e91a5a397fc748ac623eb5cbeb7cc1",
-  "summary": "Merge pull request #21877 from mozilla/blender/security-bump-svgo",
-  "description": "chore(deps): bump svgo to >=2.8.4",
-  "timestamp": 1796227485000,
+  "commit": "cd0d62468b6b030d9e7b2740adb744d6a4123078",
+  "summary": "Merge pull request #21889 from mozilla/blender/security-bump-webpack",
+  "description": "chore(deps): bump webpack to >=5.104.1",
+  "timestamp": 1796227592000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
