@@ -19,3 +19,12 @@ export const Default: Story = {
 };
 
 export const None: Story = { args: { services: [] } };
+
+export const NotSyncCapable: Story = {
+  args: {
+    services: mockAccount.attachedClients?.map((c) => ({
+      ...c,
+      isSyncCapable: false,
+    })),
+  },
+};

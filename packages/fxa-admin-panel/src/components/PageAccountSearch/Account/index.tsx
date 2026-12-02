@@ -18,6 +18,7 @@ import Guard from '../../Guard';
 import Subscription from '../Subscription';
 import { ConnectedServices } from '../ConnectedServices';
 import { AccountAuthorizations } from '../AccountAuthorizations';
+import { SyncDataDeletion } from '../SyncDataDeletion';
 import { TableRowYHeader, TableYHeaders } from '../../TableYHeaders';
 import { TableRowXHeader, TableXHeaders } from '../../TableXHeaders';
 import EmailBounces from '../EmailBounces';
@@ -565,6 +566,9 @@ export const Account = ({
         <Guard features={[AdminPanelFeature.ConnectedServices]}>
           <h3 className="header-lg">Connected Services</h3>
           <ConnectedServices services={attachedClients} />
+
+          <h3 className="header-lg">Sync Data Deletion</h3>
+          <SyncDataDeletion clients={attachedClients} />
 
           <details>
             <summary className="hover:cursor-pointer text-violet-900 font-semibold">
