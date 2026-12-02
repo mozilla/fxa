@@ -1,0 +1,10 @@
+{
+  "commit": "0e7c4a831fe462108317d68cd0f6e6da8135568a",
+  "summary": "fix(settings): default Nova theme preference to light",
+  "description": "Because:\n\n* Nova ships in light mode first and shouldn't follow the OS theme until dark mode ships\n\nThis commit:\n\n* Returns 'light' from getStoredTheme when no preference is stored, under Nova too\n* Updates theme-storage tests to expect the light default",
+  "timestamp": 1796173124000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
