@@ -1,8 +1,8 @@
 {
-  "commit": "25a165ca265a19201d97a2ad28bea306ef4e34d1",
-  "summary": "Merge pull request #21900 from mozilla/agent-bc7a07",
-  "description": "fix(settings): use 16px inline padding on Nova nav items",
-  "timestamp": 1796172949000,
+  "commit": "282b74f38eff17779c966ed2d4bbe4584e01fb38",
+  "summary": "Merge pull request #21859 from mozilla/pay-3825",
+  "description": "feat(payments): count Google and Apple IAP calls in StatsD",
+  "timestamp": 1796222558000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
