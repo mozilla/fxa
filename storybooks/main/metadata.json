@@ -1,8 +1,8 @@
 {
-  "commit": "5a9c3226cda5200ed822f37dbb134f7062c5e820",
-  "summary": "Merge pull request #21858 from mozilla/PAY-3917",
-  "description": "fix(payments-cart): cancel subscriptions left active after failed PayPal checkout",
-  "timestamp": 1796231425000,
+  "commit": "ba24ce6ba9bf0ddc7cc2305618ae0db649515d28",
+  "summary": "Merge pull request #21905 from mozilla/FXA-15006",
+  "description": "feat(admin-panel): show Sync-capable devices for sync data deletion",
+  "timestamp": 1796232223000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
