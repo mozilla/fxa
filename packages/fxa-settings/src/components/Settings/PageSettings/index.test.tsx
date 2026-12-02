@@ -60,15 +60,6 @@ jest.mock('../ProductPromo', () => ({
   getProductPromoData: () => mockGetProductPromoData(),
 }));
 
-beforeEach(() => {
-  const mockIntersectionObserver = jest.fn();
-  mockIntersectionObserver.mockReturnValue({
-    observe: () => null,
-    disconnect: () => null,
-  });
-  window.IntersectionObserver = mockIntersectionObserver;
-});
-
 describe('PageSettings', () => {
   beforeEach(() => {
     jest.clearAllMocks();
