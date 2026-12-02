@@ -3,7 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import { AttachedClient } from '../../../models';
-import { getSyncDevices } from '../PageDeleteSyncData/utils';
+import { getSyncCapableDevices } from '../PageDeleteSyncData/utils';
 
 const baseClient = {
   isSyncCapable: true,
@@ -58,7 +58,8 @@ export const MOCK_SYNC_CLIENTS: AttachedClient[] = [
   },
 ];
 
-export const MOCK_SYNC_DEVICES = getSyncDevices(MOCK_SYNC_CLIENTS);
+export const MOCK_SYNC_CAPABLE_DEVICES =
+  getSyncCapableDevices(MOCK_SYNC_CLIENTS);
 
 const MANY_DEVICE_NAMES: Array<[string, string]> = [
   ['Laurel’s MacBook Pro', 'desktop'],
@@ -75,7 +76,7 @@ const MANY_DEVICE_NAMES: Array<[string, string]> = [
   ['Backup Android', 'mobile'],
 ];
 
-export const MOCK_MANY_SYNC_DEVICES = getSyncDevices(
+export const MOCK_MANY_SYNC_CAPABLE_DEVICES = getSyncCapableDevices(
   MANY_DEVICE_NAMES.map(([name, deviceType], i) => ({
     ...MOCK_SYNC_CLIENTS[2],
     deviceId: `device-${i}`,

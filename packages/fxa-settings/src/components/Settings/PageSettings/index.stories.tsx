@@ -76,7 +76,7 @@ export const PartiallyFilledOut = storyWithContext(
 
 const defaultConfig = getDefault();
 
-// The "Synced data" row's "Account and sync" link is active when viewed in Firefox Desktop.
+// The "Synced data" row's "Account and sync" link is active only once Firefox Desktop answers fxa_status, so it is plain text here.
 export const CompletelyFilledOut = storyWithContext(
   completelyFilledOutAccount,
   'completely filled out',

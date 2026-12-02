@@ -62,6 +62,21 @@ describe('Index page', () => {
     );
   });
 
+  it('renders a warning success banner when asked to', () => {
+    renderWithLocalizationProvider(
+      <Subject
+        initialSuccessBanner="Data will sync back wherever you’re still signed in."
+        initialSuccessBannerType="warning"
+      />
+    );
+    const banner = screen.getByRole('status');
+    expect(banner).toHaveTextContent(
+      'Data will sync back wherever you’re still signed in.'
+    );
+    // Banner types share a role and hide their icons, so the style is the signal.
+    expect(banner).toHaveClass('bg-warning');
+  });
+
   it('renders as expected when sync', () => {
     renderWithLocalizationProvider(
       <Subject

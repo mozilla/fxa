@@ -15,7 +15,7 @@ import {
 } from '../../models';
 import { mockAppContext } from '../../models/mocks';
 import type AuthClient from 'fxa-auth-client/browser';
-import { IndexIntegration } from './interfaces';
+import { IndexIntegration, IndexProps } from './interfaces';
 import Index from '.';
 import { MOCK_CLIENT_ID } from '../mocks';
 import { Constants } from '../../lib/constants';
@@ -136,6 +136,7 @@ export const Subject = ({
   prefillEmail,
   initialErrorBanner = '',
   initialSuccessBanner = '',
+  initialSuccessBannerType,
   initialTooltipMessage = '',
   isMobile = false,
   supportsKeysOptionalLogin = false,
@@ -146,6 +147,7 @@ export const Subject = ({
   prefillEmail?: string;
   initialErrorBanner?: string;
   initialSuccessBanner?: string;
+  initialSuccessBannerType?: IndexProps['successBannerType'];
   initialTooltipMessage?: string;
   isMobile?: boolean;
   supportsKeysOptionalLogin?: boolean;
@@ -199,6 +201,7 @@ export const Subject = ({
             serviceName,
             errorBannerMessage,
             successBannerMessage,
+            successBannerType: initialSuccessBannerType,
             tooltipErrorMessage,
             setErrorBannerMessage,
             setSuccessBannerMessage,

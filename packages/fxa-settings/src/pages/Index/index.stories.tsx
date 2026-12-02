@@ -42,6 +42,7 @@ const storyWithProps = ({
 }: Partial<IndexProps> & {
   initialErrorBanner?: string;
   initialSuccessBanner?: string;
+  initialSuccessBannerType?: IndexProps['successBannerType'];
   initialTooltipMessage?: string;
   supportsKeysOptionalLogin?: boolean;
 } = {}) => {
@@ -138,6 +139,17 @@ export const WithCmsWithSharedFallback = storyWithProps({
 export const WithSuccessBanner = storyWithProps({
   initialSuccessBanner:
     'Container can pass a success message - Mainly used for successful account deletion',
+});
+
+export const WithDeleteSyncDataSuccessBanner = storyWithProps({
+  initialSuccessBanner:
+    'Your synced data has been deleted from Mozilla’s servers.',
+});
+
+export const WithDeleteSyncDataDevicesStillSignedInBanner = storyWithProps({
+  initialSuccessBanner:
+    'Your synced data has been deleted from Mozilla’s servers. Data will sync back wherever you’re still signed in.',
+  initialSuccessBannerType: 'warning',
 });
 
 export const WithErrorBanner = storyWithProps({

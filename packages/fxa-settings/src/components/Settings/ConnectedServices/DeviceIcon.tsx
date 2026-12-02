@@ -9,8 +9,8 @@ import { ReactComponent as MobileIcon } from './mobile.svg';
 import { ReactComponent as TabletIcon } from './tablet.svg';
 
 /**
- * The icon for a device's attached client. Under Nova, render it inside a
- * `mono-icon` element so it follows the text color in dark mode.
+ * The icon for a device's attached client. It is filled with the current text
+ * color, so it follows light and dark mode.
  */
 export const DeviceIcon = ({
   name,

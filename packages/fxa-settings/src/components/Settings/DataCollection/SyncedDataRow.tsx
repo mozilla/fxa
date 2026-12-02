@@ -31,10 +31,10 @@ export const SyncedDataRow = ({
       onClick={() => firefox.fxaOpenSyncPreferences()}
       data-testid="synced-data-open-sync-preferences"
     >
-      Account and sync
+      go to Account and sync
     </button>
   ) : (
-    <span>Account and sync</span>
+    <span>go to Account and sync</span>
   );
 
   return (
@@ -52,9 +52,10 @@ export const SyncedDataRow = ({
         elems={{ accountSettingsLink: accountAndSync }}
       >
         <p>
-          Delete synced data stored on Mozilla’s servers. This won’t delete data
-          on your devices or turn off syncing. To manage what syncs on this
-          device, go to {accountAndSync} in Firefox Settings.
+          Delete synced data stored on Mozilla’s servers. This won’t
+          automatically delete data on your devices or turn off syncing. To
+          manage what syncs on this device, {accountAndSync} in Firefox
+          Settings.
         </p>
       </FtlMsg>
       <LinkExternal

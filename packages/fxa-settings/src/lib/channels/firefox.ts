@@ -86,7 +86,8 @@ type FxAStatusRequest = {
 export type FxAStatusResponse = {
   capabilities: {
     engines: string[];
-    multiService: boolean;
+    // Only Firefox Desktop sends this.
+    multiService?: boolean;
     pairing?: boolean;
     pairingVersion?: number;
     choose_what_to_sync?: boolean;
@@ -311,6 +312,11 @@ export class Firefox extends EventTarget {
    * user agent it sends.
    */
   canApprovePairing?: boolean;
+  /**
+   * The browser's latest fxa_status answer, minus `signedInUser`, which depends
+   * on the request and carries a session token. Undefined until one arrives.
+   */
+  latestFxaStatus?: Pick<FxAStatusResponse, 'clientId' | 'capabilities'>;
   constructor() {
     super();
     this.id = 'account_updates';
@@ -358,6 +364,10 @@ export class Firefox extends EventTarget {
           const responseData = message.data || message.params;
           if (message.command === FirefoxCommand.FxAStatus) {
             this.canApprovePairing = !!responseData?.capabilities?.pairing;
+            this.latestFxaStatus = {
+              clientId: responseData?.clientId,
+              capabilities: responseData?.capabilities,
+            };
           }
           this.dispatchEvent(
             new CustomEvent(message.command, { detail: responseData })

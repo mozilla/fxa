@@ -7,6 +7,7 @@ import {
   constructHrefWithUtm,
   deepMerge,
   detectV2PairingType,
+  isFirefoxDesktopFromFxaStatus,
   formatRecoveryKey,
   formatSecret,
   isBase32Crockford,
@@ -30,6 +31,7 @@ import { MAC_FIREFOX_UA, WINDOWS_FIREFOX_UA } from './test-utils';
 import { SEND_TAB_ENTRYPOINTS } from '../constants';
 import { Constants } from './constants';
 import { mockUseFxAStatus } from './hooks/useFxAStatus/mocks';
+import { OAuthNativeClients } from '@fxa/accounts/oauth';
 
 describe('deepMerge', () => {
   it('recursively merges multiple objects', () => {
@@ -328,6 +330,24 @@ describe('isMobileOrTabletDevice', () => {
   ])('returns false for $device', ({ userAgent, platform, maxTouchPoints }) => {
     setNavigator({ userAgent, platform, maxTouchPoints });
     expect(isMobileOrTabletDevice()).toBe(false);
+  });
+});
+
+describe('isFirefoxDesktopFromFxaStatus', () => {
+  it('is true for the Firefox Desktop client ID', () => {
+    expect(
+      isFirefoxDesktopFromFxaStatus({
+        clientId: OAuthNativeClients.FirefoxDesktop,
+      })
+    ).toBe(true);
+  });
+
+  it.each([
+    ['Firefox for Android and iOS, which send no client ID', {}],
+    ['Thunderbird', { clientId: OAuthNativeClients.Thunderbird }],
+    ['no fxa_status answer', undefined],
+  ])('is false for %s', (_, fxaStatus) => {
+    expect(isFirefoxDesktopFromFxaStatus(fxaStatus)).toBe(false);
   });
 });
 

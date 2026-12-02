@@ -389,7 +389,7 @@ describe('IndexContainer', () => {
 
     await waitFor(() => {
       expect(currentIndexProps?.successBannerMessage).toBe(
-        'Deleting synced data from Mozilla’s servers. This may take some time.'
+        'Your synced data has been deleted from Mozilla’s servers.'
       );
     });
     expect(accountStatusByEmail).not.toHaveBeenCalled();
@@ -411,9 +411,34 @@ describe('IndexContainer', () => {
     );
     await waitFor(() => {
       expect(currentIndexProps?.successBannerMessage).toBe(
-        'Deleting synced data from Mozilla’s servers. This may take some time.'
+        'Your synced data has been deleted from Mozilla’s servers.'
       );
     });
+    expect(currentIndexProps?.successBannerType).toBe('success');
+  });
+
+  it('warns on the synced data deleted banner when devices stay signed in', async () => {
+    mockLocationState = {
+      deleteSyncDataSuccess: true,
+      deleteSyncDataDevicesStillSignedIn: true,
+    };
+    renderWithLocalizationProvider(
+      <MemoryRouter>
+        <IndexContainer
+          {...{
+            integration,
+            serviceName: MozServices.Default,
+            useFxAStatusResult: mockUseFxAStatusResult,
+          }}
+        />
+      </MemoryRouter>
+    );
+    await waitFor(() => {
+      expect(currentIndexProps?.successBannerMessage).toBe(
+        'Your synced data has been deleted from Mozilla’s servers. Data will sync back wherever you’re still signed in.'
+      );
+    });
+    expect(currentIndexProps?.successBannerType).toBe('warning');
   });
 
   it('replaces the account deleted banner with a submit error banner', async () => {
