@@ -59,6 +59,7 @@ const ConnectedService = ({
   createdTimeFormatted,
   deviceId,
   deviceType,
+  isSyncCapable,
   lastAccessTime,
   lastAccessTimeFormatted,
   location,
@@ -82,6 +83,11 @@ const ConnectedService = ({
             >
               {kind.label}
             </span>
+            {isSyncCapable && (
+              <span className="inline-block ml-1 px-2 py-0.5 rounded text-xs bg-violet-50 text-violet-900">
+                Sync-capable
+              </span>
+            )}
           </>
         }
         testId={testId('client')}
