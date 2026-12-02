@@ -27,7 +27,9 @@ import {
 } from '../../../lib/passkeys/prf-fallback';
 import {
   handleWebAuthnError,
-  WebAuthnErrorType,
+  REGISTRATION_CANCELED,
+  REGISTRATION_SERVER_ERRORS,
+  WebAuthnErrorCategory,
 } from '../../../lib/passkeys/webauthn-errors';
 import { isOfflineOrTimedOut } from '../../../lib/passkeys/fetch-errors';
 import { MfaGuard } from '../MfaGuard';
@@ -42,8 +44,7 @@ import {
 } from '../../../lib/error-utils';
 import { AuthUiErrorNos } from '../../../lib/auth-errors/auth-errors';
 import {
-  passkeyCanceledOrTimedOutMessage,
-  passkeyCouldNotCompleteMessage,
+  passkeyRegistrationErrorMessage,
   unsupportedPasskeyMessage,
 } from '../../../lib/passkeys/unsupported-message';
 
@@ -124,9 +125,11 @@ export const PagePasskeyAdd = () => {
     // alert/navigate.
     userCanceled.current = true;
     abortController.current?.abort();
-    alertBar.error(
-      passkeyCanceledOrTimedOutMessage(),
-      undefined,
+    alertBar.warning(
+      passkeyRegistrationErrorMessage(
+        REGISTRATION_CANCELED,
+        'account_pref_passkey_create_canceled_learn_more'
+      ),
       'account_pref_passkey_create_canceled'
     );
     navigateToSettings();
@@ -213,8 +216,8 @@ export const PagePasskeyAdd = () => {
           });
           latest.current.alertBar.error(
             latest.current.ftlMsgResolver.getMsg(
-              'page-passkey-add-error-system-v2',
-              'There was a problem creating your passkey. Try again later.'
+              'page-passkey-add-error-system-v3',
+              'Passkey setup couldn’t be completed. Try again later.'
             )
           );
           latest.current.navigateToSettings();
@@ -262,40 +265,26 @@ export const PagePasskeyAdd = () => {
           GleanMetrics.accountPref.passkeyCreateSubmitFrontendError({
             event: { reason: categorized.gleanReason },
           });
-          if (categorized.errorType === WebAuthnErrorType.NotSupported) {
-            // NotSupportedError at this stage means the ceremony was refused
-            // (e.g., algorithm/attestation mismatch, requireResidentKey on a non-RK authenticator, etc.),
-            // not that the browser doesn't support WebAuthn at all — the MfaGuard's pre-check would have caught that.
+          const canceled =
+            categorized.category === WebAuthnErrorCategory.UserAction;
+          const message = passkeyRegistrationErrorMessage(
+            categorized,
+            canceled
+              ? 'account_pref_passkey_create_canceled_learn_more'
+              : 'account_pref_passkey_create_failed_learn_more'
+          );
+          if (canceled) {
+            latest.current.alertBar.warning(
+              message,
+              'account_pref_passkey_create_canceled'
+            );
+          } else {
             latest.current.alertBar.error(
-              passkeyCouldNotCompleteMessage(),
+              message,
               undefined,
               'account_pref_passkey_create_failed'
             );
-            latest.current.navigateToSettings();
-            return;
           }
-          if (
-            categorized.errorType === WebAuthnErrorType.Abort ||
-            categorized.errorType === WebAuthnErrorType.Timeout
-          ) {
-            // FXA-13805/13806: timeouts and aborts share the cancel/timeout
-            // banner (per Figma). NotAllowedError is excluded — WebAuthn
-            // conflates cancel with UV failure under that name, so it falls
-            // through to the generic categorizer below.
-            latest.current.alertBar.error(
-              passkeyCanceledOrTimedOutMessage(),
-              undefined,
-              'account_pref_passkey_create_canceled'
-            );
-            latest.current.navigateToSettings();
-            return;
-          }
-          latest.current.alertBar.error(
-            latest.current.ftlMsgResolver.getMsg(
-              categorized.ftlId,
-              categorized.fallbackText
-            )
-          );
           latest.current.navigateToSettings();
           return;
         }
@@ -305,6 +294,7 @@ export const PagePasskeyAdd = () => {
         // throw on cancel instead of a DOMException — those bypass
         // the WebAuthn branch above.
         const errno = (error as HandledError)?.errno;
+        const serverMessage = errno && REGISTRATION_SERVER_ERRORS[errno];
         const isKnownAuthError = !!(errno && AuthUiErrorNos[errno]);
         const offlineOrTimedOut = isOfflineOrTimedOut(error);
 
@@ -316,7 +306,14 @@ export const PagePasskeyAdd = () => {
           },
         });
 
-        if (isKnownAuthError) {
+        if (serverMessage) {
+          latest.current.alertBar.error(
+            passkeyRegistrationErrorMessage(
+              serverMessage,
+              'account_pref_passkey_create_failed_learn_more'
+            )
+          );
+        } else if (isKnownAuthError) {
           latest.current.alertBar.error(
             getLocalizedErrorMessage(
               latest.current.ftlMsgResolver,
@@ -327,8 +324,8 @@ export const PagePasskeyAdd = () => {
           if (!offlineOrTimedOut) Sentry.captureException(error);
           latest.current.alertBar.error(
             latest.current.ftlMsgResolver.getMsg(
-              'page-passkey-add-error-system-v2',
-              'There was a problem creating your passkey. Try again later.'
+              'page-passkey-add-error-system-v3',
+              'Passkey setup couldn’t be completed. Try again later.'
             )
           );
         }

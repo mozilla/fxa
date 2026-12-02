@@ -37,7 +37,6 @@ describe('categorizeWebAuthnError — user-action errors (no Sentry)', () => {
         expect(result.errorType).toBe(errorType);
         expect(result.logToSentry).toBe(false);
         expect(result.ftlId).toContain(operation);
-        expect(result.ftlId).toMatch(/passkey-.+-error-.+/);
         expect(result.fallbackText).toMatch(/passkey/i);
       }
     );
@@ -136,7 +135,7 @@ describe('categorizeWebAuthnError — unexpected errors (Sentry enabled)', () =>
       expect(result.errorType).toBe(WebAuthnErrorType.Unknown);
       expect(result.logToSentry).toBe(true);
       expect(result.ftlId).toContain(operation);
-      expect(result.fallbackText).toMatch(/try|went wrong/i);
+      expect(result.fallbackText).toMatch(/couldn’t/i);
     }
   );
 
@@ -148,7 +147,7 @@ describe('categorizeWebAuthnError — unexpected errors (Sentry enabled)', () =>
     );
     expect(reg.ftlId).toContain('registration');
     expect(reg.ftlId).toContain('constraint');
-    expect(auth.ftlId).toContain('unexpected');
+    expect(auth.ftlId).toBe('passkey-authentication-trouble-heading');
   });
 });
 
@@ -183,7 +182,7 @@ describe('fallbackText matches FTL strings', () => {
   const ftlMessages = new Map<string, string>();
   for (const line of ftlContent.split('\n')) {
     const match = line.match(
-      /^(passkey-(?:registration|authentication)-error-\S+)\s*=\s*(.+)$/
+      /^(passkey-(?:registration|authentication)-\S+)\s*=\s*(.+)$/
     );
     if (match) {
       ftlMessages.set(match[1], match[2].trim());
@@ -194,10 +193,47 @@ describe('fallbackText matches FTL strings', () => {
 
   describe.each(OPERATIONS)('operation: %s', (operation) => {
     test.each(entries)('%s fallbackText matches FTL', (_, entry) => {
-      const ftlValue = ftlMessages.get(entry.ftlId[operation]);
+      const { ftlId, fallbackText } = entry.message[operation];
+      const ftlValue = ftlMessages.get(ftlId);
       expect(ftlValue).toBeDefined();
-      expect(entry.fallbackText[operation]).toBe(ftlValue);
+      expect(fallbackText).toBe(ftlValue);
     });
+  });
+});
+
+describe('categorizeWebAuthnError — learnMore link', () => {
+  const cases: [string, WebAuthnOperation, boolean][] = [
+    ['NotAllowedError', 'registration', true],
+    ['AbortError', 'registration', false],
+    ['TimeoutError', 'registration', false],
+    ['NotSupportedError', 'registration', true],
+    ['InvalidStateError', 'registration', true],
+    ['ConstraintError', 'registration', true],
+    ['NotReadableError', 'registration', false],
+    ['SecurityError', 'registration', true],
+    ['DataError', 'registration', true],
+    ['NotSupportedError', 'authentication', true],
+    ['NotReadableError', 'authentication', true],
+    ['UnknownError', 'authentication', true],
+    ['InvalidStateError', 'authentication', true],
+    ['SecurityError', 'authentication', true],
+    ['DataError', 'authentication', true],
+    ['TimeoutError', 'authentication', false],
+  ];
+
+  it.each(cases)('%s on %s → learnMore %s', (name, operation, expected) => {
+    expect(categorizeWebAuthnError(dom(name), operation).learnMore).toBe(
+      expected
+    );
+  });
+
+  it('links the duplicate-aware registration message', () => {
+    const result = categorizeWebAuthnError(
+      dom('NotAllowedError'),
+      'registration',
+      { hadExcludeCredentials: true }
+    );
+    expect(result.learnMore).toBe(true);
   });
 });
 
@@ -244,7 +280,7 @@ describe('handleWebAuthnError', () => {
       { hadExcludeCredentials: true }
     );
     expect(result.ftlId).toBe(
-      'passkey-registration-error-not-allowed-existing'
+      'passkey-registration-error-not-allowed-existing-v2'
     );
     // NotSupported would route PagePasskeyAdd to its could-not-complete banner.
     expect(result.errorType).toBe(WebAuthnErrorType.NotAllowed);
@@ -264,7 +300,7 @@ describe('categorizeWebAuthnError — UnknownError with existing passkeys', () =
       { hadExcludeCredentials: true }
     );
     expect(result.ftlId).toBe(
-      'passkey-registration-error-not-allowed-existing'
+      'passkey-registration-error-not-allowed-existing-v2'
     );
   });
 
@@ -277,7 +313,7 @@ describe('categorizeWebAuthnError — UnknownError with existing passkeys', () =
       'registration',
       { hadExcludeCredentials: true }
     );
-    expect(result.ftlId).toBe('passkey-registration-error-unexpected');
+    expect(result.ftlId).toBe('passkey-registration-error-try-again');
   });
 });
 

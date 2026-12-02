@@ -51,10 +51,10 @@ export class AlertBarInfo {
     this.show();
   }
 
-  warning(message: string | ReactNode) {
+  warning(message: string | ReactNode, gleanId?: string) {
     this.setType('warning');
     this.setContent(message);
-    alertGleanId(undefined);
+    alertGleanId(gleanId);
     this.show();
   }
 
