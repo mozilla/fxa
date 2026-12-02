@@ -1,8 +1,8 @@
 {
-  "commit": "cd0d62468b6b030d9e7b2740adb744d6a4123078",
-  "summary": "Merge pull request #21889 from mozilla/blender/security-bump-webpack",
-  "description": "chore(deps): bump webpack to >=5.104.1",
-  "timestamp": 1796227592000,
+  "commit": "375f58087685679d16a4b21c0b927fdaf0d0de5a",
+  "summary": "Merge pull request #21899 from mozilla/fxa-15154",
+  "description": "chore(deps): bump @simplewebauthn/server to 13.3.3, dedupe @peculiar",
+  "timestamp": 1796228442000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
