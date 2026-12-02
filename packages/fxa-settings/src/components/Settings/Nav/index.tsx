@@ -26,7 +26,7 @@ const navItemClasses =
   'inline-block py-1 px-2 hover:bg-grey-100 dark:hover:bg-grey-600 rounded-sm focus-visible-default';
 // Nova page-nav button: full-width pill; the selected item is filled.
 const novaNavItemClasses =
-  'nova:block nova:p-3 nova:rounded-full nova:font-normal nova:hover:bg-nav-hover nova:active:bg-nav-active nova:[&.nav-active]:bg-nav-selected nova:[&.nav-active]:text-nav-selected nova:[&.nav-active]:font-semibold nova:transition-colors';
+  'nova:block nova:py-3 nova:px-4 nova:rounded-full nova:font-normal nova:hover:bg-nav-hover nova:active:bg-nav-active nova:[&.nav-active]:bg-nav-selected nova:[&.nav-active]:text-nav-selected nova:[&.nav-active]:font-semibold nova:transition-colors';
 
 // Update the active nav class when this percentage of a section is shown on screen
 const STANDARD_SECTION_THRESHOLD = 0.8;
