@@ -1,8 +1,8 @@
 {
-  "commit": "be1009d49bc9c31d0f7dbd93140f4dbe011a1331",
-  "summary": "Merge pull request #21463 from mozilla/fxa-12838",
-  "description": "test(auth): cover SES bounce shapes and the EmailBounce model",
-  "timestamp": 1796232381000,
+  "commit": "dc10bafa8b2403836397b122bd095cb3a48e3742",
+  "summary": "Merge pull request #21845 from mozilla/port-channel-server",
+  "description": "feat(channel-server): add the pairing channel server to the stack",
+  "timestamp": 1796233704000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
