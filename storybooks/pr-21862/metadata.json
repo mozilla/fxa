@@ -1,0 +1,13 @@
+{
+  "commit": "0b5a910466ffc990c0f5cdbf187e212de3aee728",
+  "summary": "chore(deps): bump ip-address to >=10.7.4",
+  "description": "Resolves Dependabot alert #1034. The bump installs the highest\nversion satisfying the dependency range; the title uses >=<min> when the\nadvisory provides a minimum patched version — see the lockfile diff for the exact resolved version.\nCreated by BLEnder (https://github.com/mozilla/blender)",
+  "timestamp": 1796226755000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel",
+    "fxa-react",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
