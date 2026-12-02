@@ -9,6 +9,13 @@ import {
 } from 'app-store-server-api';
 import { AppStoreHelperError } from './types/errors';
 import { Logger } from 'mozlog';
+import type { StatsD } from 'hot-shots';
+import {
+  classifyAppleIapCallError,
+  IAP_CALL_SUCCESS,
+  type IapCallOutcome,
+  recordIapCall,
+} from '@fxa/payments/iap';
 
 export type AppStoreHelperConfig = {
   subscriptions: {
@@ -28,7 +35,8 @@ export class AppStoreHelper {
 
   constructor(
     protected config: AppStoreHelperConfig,
-    protected log: Logger
+    protected log: Logger,
+    protected statsd: StatsD
   ) {
     const {
       subscriptions: { appStore },
@@ -83,6 +91,22 @@ export class AppStoreHelper {
     originalTransactionId: string
   ): Promise<StatusResponse> {
     const apiClient = this.clientByBundleId(bundleId);
-    return apiClient.getSubscriptionStatuses(originalTransactionId);
+    const startTime = Date.now();
+    let response: StatusResponse;
+    try {
+      response = await apiClient.getSubscriptionStatuses(originalTransactionId);
+    } catch (e) {
+      this.recordAppStoreApiCall(classifyAppleIapCallError(e), startTime);
+      throw e;
+    }
+    this.recordAppStoreApiCall(IAP_CALL_SUCCESS, startTime);
+    return response;
+  }
+
+  private recordAppStoreApiCall(
+    outcome: IapCallOutcome,
+    startTime: number
+  ): void {
+    recordIapCall(this.statsd, 'apple', outcome, Date.now() - startTime);
   }
 }

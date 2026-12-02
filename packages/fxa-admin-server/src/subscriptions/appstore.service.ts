@@ -5,6 +5,7 @@
 import { MozLoggerService } from '@fxa/shared/mozlog';
 import { Firestore } from '@google-cloud/firestore';
 import { Inject, Injectable } from '@nestjs/common';
+import { StatsD } from 'hot-shots';
 import { ConfigService } from '@nestjs/config';
 import { AppStoreHelper } from '@fxa/accounts/subscriptions-legacy/payments/iap/apple-app-store/app-store-helper';
 import { PurchaseManager } from '@fxa/accounts/subscriptions-legacy/payments/iap/apple-app-store/purchase-manager';
@@ -16,9 +17,13 @@ import { AppConfig } from '../config';
  */
 @Injectable()
 export class AppStoreHelperService extends AppStoreHelper {
-  constructor(configService: ConfigService, logger: MozLoggerService) {
+  constructor(
+    configService: ConfigService,
+    logger: MozLoggerService,
+    @Inject('METRICS') metrics: StatsD
+  ) {
     const config = { subscriptions: configService.get('subscriptions') };
-    super(config, logger);
+    super(config, logger, metrics);
   }
 }
 

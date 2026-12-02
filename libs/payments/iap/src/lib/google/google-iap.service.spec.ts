@@ -3,6 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import { Test } from '@nestjs/testing';
+import { MockStatsDProvider } from '@fxa/shared/metrics/statsd';
 import { GoogleIapPurchaseManager } from './google-iap-purchase.manager';
 import { GoogleIapService } from './google-iap.service';
 import { MockGoogleIapClientConfigProvider } from './google-iap.client.config';
@@ -36,6 +37,7 @@ describe('GoogleIapService', () => {
         GoogleIapService,
         GoogleIapPurchaseManager,
         GoogleIapClient,
+        MockStatsDProvider,
         {
           provide: FirestoreService,
           useValue: {

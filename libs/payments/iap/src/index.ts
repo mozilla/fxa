@@ -12,3 +12,4 @@ export * from './lib/apple/apple-iap.error';
 export * from './lib/apple/subscription-purchase';
 export * from './lib/google/google-iap.client';
 export * from './lib/apple/apple-iap.client.config';
+export * from './lib/iap-call-metrics';

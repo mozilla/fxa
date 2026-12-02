@@ -2,7 +2,8 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
+import { StatsDService, type StatsD } from '@fxa/shared/metrics/statsd';
 import { GoogleIapClientConfig } from './google-iap.client.config';
 import {
   androidpublisher,
@@ -15,12 +16,20 @@ import {
   GoogleIapSubscriptionNotFoundError,
   GoogleIapSubscriptionPurchaseTokenInvalidError,
 } from './google-iap.error';
+import {
+  classifyGoogleIapCallError,
+  IAP_CALL_SUCCESS,
+  recordIapCall,
+} from '../iap-call-metrics';
 
 @Injectable()
 export class GoogleIapClient {
   playDeveloperApiClient: androidpublisher_v3.Androidpublisher;
 
-  constructor(config: GoogleIapClientConfig) {
+  constructor(
+    config: GoogleIapClientConfig,
+    @Inject(StatsDService) public statsd: StatsD
+  ) {
     const authConfig = {
       email: config.email,
       scopes: ['https://www.googleapis.com/auth/androidpublisher'],
@@ -39,6 +48,8 @@ export class GoogleIapClient {
     sku: string,
     purchaseToken: string
   ) {
+    const startTime = Date.now();
+    let subscription: androidpublisher_v3.Schema$SubscriptionPurchase;
     try {
       const apiResponse =
         await this.playDeveloperApiClient.purchases.subscriptions.get({
@@ -46,9 +57,14 @@ export class GoogleIapClient {
           subscriptionId: sku,
           token: purchaseToken,
         });
-
-      return apiResponse.data;
+      subscription = apiResponse.data;
     } catch (e) {
+      recordIapCall(
+        this.statsd,
+        'google',
+        classifyGoogleIapCallError(e),
+        Date.now() - startTime
+      );
       if (e instanceof Error && 'code' in e && e.code === 404) {
         throw new GoogleIapSubscriptionNotFoundError(packageName, sku, purchaseToken, e);
       }
@@ -58,6 +74,14 @@ export class GoogleIapClient {
 
       throw this.convertError(e);
     }
+
+    recordIapCall(
+      this.statsd,
+      'google',
+      IAP_CALL_SUCCESS,
+      Date.now() - startTime
+    );
+    return subscription;
   }
 
   private convertError(e: unknown) {
