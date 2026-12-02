@@ -541,6 +541,11 @@ dc-opt-in-out-error-2 = Sorry, there was a problem changing your data collection
 dc-learn-more = Learn more
 
 
+dc-subheader-synced-data = Synced data
+dc-synced-data-content = Delete synced data stored on { -brand-mozilla }’s servers. This won’t automatically delete data on your devices or turn off syncing. To manage what syncs on this device, <accountSettingsLink>go to Account and sync</accountSettingsLink> in { -brand-firefox } Settings.
+dc-synced-data-delete-button = Delete synced data
+
+
 drop-down-menu-title-2 = { -product-mozilla-account } menu
 drop-down-menu-signed-in-as-v2 = Signed in as
 drop-down-menu-sign-out = Sign out
@@ -549,6 +554,24 @@ drop-down-menu-sign-out-error-2 = Sorry, there was a problem signing you out
 
 
 flow-container-back = Back
+
+
+delete-sync-data-step-1 = Step 1 of 2
+delete-sync-data-confirm-pwd-heading = Re-enter your password for security
+delete-sync-data-confirm-pwd-input-label = Enter your password
+delete-sync-data-confirm-pwd-submit-button = Continue
+
+
+delete-sync-data-step-2 = Step 2 of 2
+delete-sync-data-heading = Delete synced data?
+delete-sync-data-content = This deletes your synced data from { -brand-mozilla }’s servers, not your devices. If syncing is on, your data will sync back to { -brand-mozilla }’s servers. Syncing will continue wherever you’re signed in.
+delete-sync-data-this-device = { $deviceName } (this device)
+delete-sync-data-unknown-device = Unknown device
+delete-sync-data-sign-out-heading = Sign out to stop syncing data
+delete-sync-data-sign-out-badge = Sign out
+delete-sync-data-cancel = Cancel
+delete-sync-data-delete = Delete
+delete-sync-data-delete-and-sign-out = Delete and sign out
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Re-enter your password for security
@@ -868,6 +891,14 @@ delete-account-password-input =
 delete-account-cancel-button = Cancel
 delete-account-delete-button-2 = Delete
 
+
+
+delete-sync-data-page-title = Delete synced data
+delete-sync-data-back-button-title = Back to settings
+delete-sync-data-success = Your synced data has been deleted from { -brand-mozilla }’s servers.
+delete-sync-data-success-still-signed-in = Your synced data has been deleted from { -brand-mozilla }’s servers. Data will sync back wherever you’re still signed in.
+delete-sync-data-error = We couldn’t delete your synced data from { -brand-mozilla }’s servers. Try again later.
+delete-sync-data-sign-out-error = Your synced data has been deleted from { -brand-mozilla }’s servers. We couldn’t sign out of some devices. Try again later.
 
 
 display-name-page-title =
@@ -1352,6 +1383,8 @@ index-account-info = A { -product-mozilla-account } also unlocks access to more 
 index-email-input =
   .label = Enter your email
 index-account-delete-success = Account deleted successfully
+index-delete-sync-data-success = Your synced data has been deleted from { -brand-mozilla }’s servers.
+index-delete-sync-data-success-still-signed-in = Your synced data has been deleted from { -brand-mozilla }’s servers. Data will sync back wherever you’re still signed in.
 index-email-bounced = Your confirmation email was just returned. Mistyped email?
 
 
