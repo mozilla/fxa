@@ -1,8 +1,8 @@
 {
-  "commit": "a5716578f3aa032f7fdd5f2e64bb4462a27ad60d",
-  "summary": "Merge pull request #21773 from mozilla/fxa-13707",
-  "description": "fix(settings): improve passkey and Settings row accessibility",
-  "timestamp": 1796172686000,
+  "commit": "25a165ca265a19201d97a2ad28bea306ef4e34d1",
+  "summary": "Merge pull request #21900 from mozilla/agent-bc7a07",
+  "description": "fix(settings): use 16px inline padding on Nova nav items",
+  "timestamp": 1796172949000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
