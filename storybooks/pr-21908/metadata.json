@@ -1,0 +1,13 @@
+{
+  "commit": "3329b0b641fe0709fcaae4980f256bfa3e6a3875",
+  "summary": "chore(deps): bump multer to >=2.5.0",
+  "description": "Resolves Dependabot alert #1048. The bump installs the highest\nversion satisfying the dependency range; the title uses >=<min> when the\nadvisory provides a minimum patched version — see the lockfile diff for the exact resolved version.\nCreated by BLEnder (https://github.com/mozilla/blender)",
+  "timestamp": 1796260015000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel",
+    "fxa-react",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
