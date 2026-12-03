@@ -122,6 +122,21 @@ firefox-promo-banner-switch-heading = Spěšnje přeńć. Lochko so zažiwić.
 firefox-promo-banner-switch-description = Hdyž k { -brand-firefox } přeńdźeće, móžeće swoje zapołožki, hesła, historiju a wjace sobu přinjesć, zo byšće móhł njepřestawajcy dale přehladować.
 firefox-promo-banner-switch-cta = K { -brand-firefox } přeńć
 
+## Footer
+
+# Accessible name of the navigation landmark that holds the footer links
+footer-nav-label = Noha
+# Link to the Mozilla accounts help site
+footer-help-link = Pomoc
+# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
+footer-preferences-button = Rěč a drasta
+# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
+footer-preferences-button-language = Rěč
+# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+footer-preferences-button-theme = Drasta
+# Label for the group of theme choices: System, Light, Dark
+footer-theme-legend = Drasta
+
 ## FormPasswordInlineCriteria
 
 form-password-with-inline-criteria-signup-new-password-label =

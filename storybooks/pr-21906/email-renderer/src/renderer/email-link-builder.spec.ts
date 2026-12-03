@@ -248,6 +248,11 @@ describe('EmailLinkBuilder', () => {
       const link = linkBuilder.buildAndroidLink('postVerify', false);
       expect(link).toEqual(mockConfig.androidUrl);
     });
+
+    it('returns an empty string when androidUrl is not configured', () => {
+      const builder = new EmailLinkBuilder({ ...mockConfig, androidUrl: '' });
+      expect(builder.buildAndroidLink('postVerify', true)).toEqual('');
+    });
   });
   describe('buildIosLink', () => {
     it('can build link', () => {
@@ -260,6 +265,11 @@ describe('EmailLinkBuilder', () => {
     it('can build without utm', () => {
       const link = linkBuilder.buildIosLink('postVerify', false);
       expect(link).toEqual(mockConfig.iosUrl);
+    });
+
+    it('returns an empty string when iosUrl is not configured', () => {
+      const builder = new EmailLinkBuilder({ ...mockConfig, iosUrl: '' });
+      expect(builder.buildIosLink('postVerify', true)).toEqual('');
     });
   });
 

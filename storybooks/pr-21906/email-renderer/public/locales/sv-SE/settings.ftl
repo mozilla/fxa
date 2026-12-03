@@ -116,6 +116,21 @@ firefox-promo-banner-switch-heading = Byt snabbt, lätt att komma igång.
 firefox-promo-banner-switch-description = När du byter till { -brand-firefox } kan du ta med dina bokmärken, lösenord, historik och mer så att du kan börja surfa utan att missa något.
 firefox-promo-banner-switch-cta = Byt till { -brand-firefox }
 
+## Footer
+
+# Accessible name of the navigation landmark that holds the footer links
+footer-nav-label = Sidfot
+# Link to the Mozilla accounts help site
+footer-help-link = Hjälp
+# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
+footer-preferences-button = Språk och tema
+# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
+footer-preferences-button-language = Språk
+# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+footer-preferences-button-theme = Tema
+# Label for the group of theme choices: System, Light, Dark
+footer-theme-legend = Tema
+
 ## FormPasswordInlineCriteria
 
 form-password-with-inline-criteria-signup-new-password-label =

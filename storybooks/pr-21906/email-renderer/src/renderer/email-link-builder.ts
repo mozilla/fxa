@@ -284,14 +284,35 @@ export class EmailLinkBuilder {
   }
 
   buildAndroidLink(templateName: string, metricsEnabled: boolean): string {
-    const url = new URL(this.config.androidUrl);
-    this.addUTMParams(url, templateName, metricsEnabled, 'connect-android');
-    return url.toString();
+    return this.buildStoreLink(
+      this.config.androidUrl,
+      templateName,
+      metricsEnabled,
+      'connect-android'
+    );
   }
 
   buildIosLink(templateName: string, metricsEnabled: boolean): string {
-    const url = new URL(this.config.iosUrl);
-    this.addUTMParams(url, templateName, metricsEnabled, 'connect-ios');
+    return this.buildStoreLink(
+      this.config.iosUrl,
+      templateName,
+      metricsEnabled,
+      'connect-ios'
+    );
+  }
+
+  // An empty store URL disables that badge; the appBadges partial omits it.
+  private buildStoreLink(
+    storeUrl: string,
+    templateName: string,
+    metricsEnabled: boolean,
+    utmContent: string
+  ): string {
+    if (!storeUrl) {
+      return '';
+    }
+    const url = new URL(storeUrl);
+    this.addUTMParams(url, templateName, metricsEnabled, utmContent);
     return url.toString();
   }
 
