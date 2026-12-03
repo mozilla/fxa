@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Storybooks for commit de198da9a5bb5d574788ee222220300b08400c55</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.6;
+    }
+    h1 { font-size: 1.5rem; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 0.75rem 0; }
+    a { color: #0969da; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    dl { margin-top: 2rem; }
+    dt { font-weight: 600; margin-top: 1rem; color: #333; }
+    dd { margin: 0.25rem 0 0 0; color: #666; }
+    pre { margin: 0; white-space: pre-wrap; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <h1>Storybooks for commit de198da9a5bb5d574788ee222220300b08400c55</h1>
+  <ul>
+    <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
+<li><a href="./fxa-settings/">fxa-settings</a></li>
+  </ul>
+  <dl>
+    <dt>Date</dt>
+    <dd>12/3/2026, 6:34:05 PM UTC</dd>
+    <dt>Summary</dt>
+    <dd><pre>feat(auth): record a security event on Sync device disconnect</pre></dd>
+    <dt>Description</dt>
+    <dd><pre>Because:
+- The Sync disconnect survey reason reaches only Glean, so the server records no security event.
+
+This commit:
+- Adds the account.sync_disconnected event name and fxa patch 204 to 205.
+- Accepts an optional reason on POST /account/attached_client/destroy.
+- Records the event with the reason, and the device for suspicious or lost.
+- Sends the survey reason from Settings through fxa-auth-client.
+
+Closes FXA-13659</pre></dd>
+  </dl>
+</body>
+</html>
