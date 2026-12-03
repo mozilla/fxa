@@ -1,8 +1,8 @@
 {
-  "commit": "5a69f2a299fc71e4339c8554944b483ee3907b6b",
-  "summary": "Merge pull request #21901 from mozilla/fxa-14977",
-  "description": "fix(settings): select nav items on click and URL hash, not on scroll",
-  "timestamp": 1796317229000,
+  "commit": "fa9f539e2ec32168a08a1d78d008d370f3c90714",
+  "summary": "Merge pull request #21906 from mozilla/FXA-14219-v2",
+  "description": "fix(emails): restore app store badges in new mailer emails",
+  "timestamp": 1796320567000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

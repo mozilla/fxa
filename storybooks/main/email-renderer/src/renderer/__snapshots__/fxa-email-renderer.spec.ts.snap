@@ -293,10 +293,12 @@ exports[`FxA Email Renderer should render renderCadReminderFirst: matches full e
     <style type="text/css">
       @media only screen and (min-width:480px) {
         .mj-column-per-100 { width:100% !important; max-width: 100%; }
+.mj-column-per-50 { width:50% !important; max-width: 50%; }
       }
     </style>
     <style media="screen and (min-width:480px)">
       .moz-text-html .mj-column-per-100 { width:100% !important; max-width: 100%; }
+.moz-text-html .mj-column-per-50 { width:50% !important; max-width: 50%; }
     </style>
     
     
@@ -510,7 +512,67 @@ exports[`FxA Email Renderer should render renderCadReminderFirst: matches full e
                 <!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td class="app-badges-outlook" style="width:600px;" ><![endif]-->
             
       <div class="mj-column-per-100 mj-outlook-group-fix app-badges" style="font-size:0;line-height:0;text-align:left;display:inline-block;width:100%;direction:ltr;">
-        <!--[if mso | IE]><table border="0" cellpadding="0" cellspacing="0" role="presentation" ><tr></tr></table><![endif]-->
+        <!--[if mso | IE]><table border="0" cellpadding="0" cellspacing="0" role="presentation" ><tr><td style="vertical-align:top;width:300px;" ><![endif]-->
+                
+      <div class="mj-column-per-50 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:50%;">
+        
+      <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align:top;" width="100%">
+        <tbody>
+          
+              <tr>
+                <td align="center" class="app-badge app-badge-ios" style="font-size:0px;padding:10px 25px;word-break:break-word;">
+                  
+      <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:collapse;border-spacing:0px;">
+        <tbody>
+          <tr>
+            <td style="width:152px;">
+              
+        <a href="https://app.adjust.com/mock-ios" target="_blank" data-l10n-id="body-ios-badge" data-l10n-args="{&quot;productName&quot;:&quot;Firefox&quot;}"><img alt="Download Firefox on the App Store" src="https://cdn.accounts.firefox.com/product-icons/apple-app-store.png" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="152" height="auto" data-l10n-name="apple-app-badge"></a>
+      
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    
+                </td>
+              </tr>
+            
+        </tbody>
+      </table>
+    
+      </div>
+    
+              <!--[if mso | IE]></td><td style="vertical-align:top;width:300px;" ><![endif]-->
+                
+      <div class="mj-column-per-50 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:50%;">
+        
+      <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align:top;" width="100%">
+        <tbody>
+          
+              <tr>
+                <td align="center" class="app-badge app-badge-android" style="font-size:0px;padding:10px 25px;word-break:break-word;">
+                  
+      <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:collapse;border-spacing:0px;">
+        <tbody>
+          <tr>
+            <td style="width:152px;">
+              
+        <a href="https://app.adjust.com/mock-android" target="_blank" data-l10n-id="body-android-badge" data-l10n-args="{&quot;productName&quot;:&quot;Firefox&quot;}"><img alt="Download Firefox on Google Play" src="https://cdn.accounts.firefox.com/product-icons/google-play.png" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="152" height="auto" data-l10n-name="google-play-badge"></a>
+      
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    
+                </td>
+              </tr>
+            
+        </tbody>
+      </table>
+    
+      </div>
+    
+              <!--[if mso | IE]></td></tr></table><![endif]-->
       </div>
     
           <!--[if mso | IE]></td></tr></table><![endif]-->
@@ -714,10 +776,12 @@ exports[`FxA Email Renderer should render renderCadReminderSecond: matches full 
     <style type="text/css">
       @media only screen and (min-width:480px) {
         .mj-column-per-100 { width:100% !important; max-width: 100%; }
+.mj-column-per-50 { width:50% !important; max-width: 50%; }
       }
     </style>
     <style media="screen and (min-width:480px)">
       .moz-text-html .mj-column-per-100 { width:100% !important; max-width: 100%; }
+.moz-text-html .mj-column-per-50 { width:50% !important; max-width: 50%; }
     </style>
     
     
@@ -969,7 +1033,67 @@ exports[`FxA Email Renderer should render renderCadReminderSecond: matches full 
                 <!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td class="app-badges-outlook" style="width:600px;" ><![endif]-->
             
       <div class="mj-column-per-100 mj-outlook-group-fix app-badges" style="font-size:0;line-height:0;text-align:left;display:inline-block;width:100%;direction:ltr;">
-        <!--[if mso | IE]><table border="0" cellpadding="0" cellspacing="0" role="presentation" ><tr></tr></table><![endif]-->
+        <!--[if mso | IE]><table border="0" cellpadding="0" cellspacing="0" role="presentation" ><tr><td style="vertical-align:top;width:300px;" ><![endif]-->
+                
+      <div class="mj-column-per-50 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:50%;">
+        
+      <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align:top;" width="100%">
+        <tbody>
+          
+              <tr>
+                <td align="center" class="app-badge app-badge-ios" style="font-size:0px;padding:10px 25px;word-break:break-word;">
+                  
+      <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:collapse;border-spacing:0px;">
+        <tbody>
+          <tr>
+            <td style="width:152px;">
+              
+        <a href="https://app.adjust.com/mock-ios" target="_blank" data-l10n-id="body-ios-badge" data-l10n-args="{&quot;productName&quot;:&quot;Firefox&quot;}"><img alt="Download Firefox on the App Store" src="https://cdn.accounts.firefox.com/product-icons/apple-app-store.png" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="152" height="auto" data-l10n-name="apple-app-badge"></a>
+      
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    
+                </td>
+              </tr>
+            
+        </tbody>
+      </table>
+    
+      </div>
+    
+              <!--[if mso | IE]></td><td style="vertical-align:top;width:300px;" ><![endif]-->
+                
+      <div class="mj-column-per-50 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:50%;">
+        
+      <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align:top;" width="100%">
+        <tbody>
+          
+              <tr>
+                <td align="center" class="app-badge app-badge-android" style="font-size:0px;padding:10px 25px;word-break:break-word;">
+                  
+      <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:collapse;border-spacing:0px;">
+        <tbody>
+          <tr>
+            <td style="width:152px;">
+              
+        <a href="https://app.adjust.com/mock-android" target="_blank" data-l10n-id="body-android-badge" data-l10n-args="{&quot;productName&quot;:&quot;Firefox&quot;}"><img alt="Download Firefox on Google Play" src="https://cdn.accounts.firefox.com/product-icons/google-play.png" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="152" height="auto" data-l10n-name="google-play-badge"></a>
+      
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    
+                </td>
+              </tr>
+            
+        </tbody>
+      </table>
+    
+      </div>
+    
+              <!--[if mso | IE]></td></tr></table><![endif]-->
       </div>
     
           <!--[if mso | IE]></td></tr></table><![endif]-->
@@ -5177,10 +5301,12 @@ exports[`FxA Email Renderer should render renderPasswordResetAccountRecovery: ma
     <style type="text/css">
       @media only screen and (min-width:480px) {
         .mj-column-per-100 { width:100% !important; max-width: 100%; }
+.mj-column-per-50 { width:50% !important; max-width: 50%; }
       }
     </style>
     <style media="screen and (min-width:480px)">
       .moz-text-html .mj-column-per-100 { width:100% !important; max-width: 100%; }
+.moz-text-html .mj-column-per-50 { width:50% !important; max-width: 50%; }
     </style>
     
     
@@ -5464,7 +5590,67 @@ exports[`FxA Email Renderer should render renderPasswordResetAccountRecovery: ma
                 <!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td class="app-badges-outlook" style="width:600px;" ><![endif]-->
             
       <div class="mj-column-per-100 mj-outlook-group-fix app-badges" style="font-size:0;line-height:0;text-align:left;display:inline-block;width:100%;direction:ltr;">
-        <!--[if mso | IE]><table border="0" cellpadding="0" cellspacing="0" role="presentation" ><tr></tr></table><![endif]-->
+        <!--[if mso | IE]><table border="0" cellpadding="0" cellspacing="0" role="presentation" ><tr><td style="vertical-align:top;width:300px;" ><![endif]-->
+                
+      <div class="mj-column-per-50 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:50%;">
+        
+      <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align:top;" width="100%">
+        <tbody>
+          
+              <tr>
+                <td align="center" class="app-badge app-badge-ios" style="font-size:0px;padding:10px 25px;word-break:break-word;">
+                  
+      <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:collapse;border-spacing:0px;">
+        <tbody>
+          <tr>
+            <td style="width:152px;">
+              
+        <a href="https://app.adjust.com/mock-ios" target="_blank" data-l10n-id="body-ios-badge" data-l10n-args="{&quot;productName&quot;:&quot;Sync&quot;}"><img alt="Download Sync on the App Store" src="https://cdn.accounts.firefox.com/product-icons/apple-app-store.png" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="152" height="auto" data-l10n-name="apple-app-badge"></a>
+      
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    
+                </td>
+              </tr>
+            
+        </tbody>
+      </table>
+    
+      </div>
+    
+              <!--[if mso | IE]></td><td style="vertical-align:top;width:300px;" ><![endif]-->
+                
+      <div class="mj-column-per-50 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:50%;">
+        
+      <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align:top;" width="100%">
+        <tbody>
+          
+              <tr>
+                <td align="center" class="app-badge app-badge-android" style="font-size:0px;padding:10px 25px;word-break:break-word;">
+                  
+      <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:collapse;border-spacing:0px;">
+        <tbody>
+          <tr>
+            <td style="width:152px;">
+              
+        <a href="https://app.adjust.com/mock-android" target="_blank" data-l10n-id="body-android-badge" data-l10n-args="{&quot;productName&quot;:&quot;Sync&quot;}"><img alt="Download Sync on Google Play" src="https://cdn.accounts.firefox.com/product-icons/google-play.png" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="152" height="auto" data-l10n-name="google-play-badge"></a>
+      
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    
+                </td>
+              </tr>
+            
+        </tbody>
+      </table>
+    
+      </div>
+    
+              <!--[if mso | IE]></td></tr></table><![endif]-->
       </div>
     
           <!--[if mso | IE]></td></tr></table><![endif]-->
@@ -16429,10 +16615,12 @@ exports[`FxA Email Renderer should render renderPostVerify: matches full email s
     <style type="text/css">
       @media only screen and (min-width:480px) {
         .mj-column-per-100 { width:100% !important; max-width: 100%; }
+.mj-column-per-50 { width:50% !important; max-width: 50%; }
       }
     </style>
     <style media="screen and (min-width:480px)">
       .moz-text-html .mj-column-per-100 { width:100% !important; max-width: 100%; }
+.moz-text-html .mj-column-per-50 { width:50% !important; max-width: 50%; }
     </style>
     
     
@@ -16675,7 +16863,67 @@ exports[`FxA Email Renderer should render renderPostVerify: matches full email s
                 <!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td class="app-badges-outlook" style="width:600px;" ><![endif]-->
             
       <div class="mj-column-per-100 mj-outlook-group-fix app-badges" style="font-size:0;line-height:0;text-align:left;display:inline-block;width:100%;direction:ltr;">
-        <!--[if mso | IE]><table border="0" cellpadding="0" cellspacing="0" role="presentation" ><tr></tr></table><![endif]-->
+        <!--[if mso | IE]><table border="0" cellpadding="0" cellspacing="0" role="presentation" ><tr><td style="vertical-align:top;width:300px;" ><![endif]-->
+                
+      <div class="mj-column-per-50 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:50%;">
+        
+      <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align:top;" width="100%">
+        <tbody>
+          
+              <tr>
+                <td align="center" class="app-badge app-badge-ios" style="font-size:0px;padding:10px 25px;word-break:break-word;">
+                  
+      <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:collapse;border-spacing:0px;">
+        <tbody>
+          <tr>
+            <td style="width:152px;">
+              
+        <a href="https://app.adjust.com/mock-ios" target="_blank" data-l10n-id="body-ios-badge" data-l10n-args="{&quot;productName&quot;:&quot;Firefox&quot;}"><img alt="Download Firefox on the App Store" src="https://cdn.accounts.firefox.com/product-icons/apple-app-store.png" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="152" height="auto" data-l10n-name="apple-app-badge"></a>
+      
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    
+                </td>
+              </tr>
+            
+        </tbody>
+      </table>
+    
+      </div>
+    
+              <!--[if mso | IE]></td><td style="vertical-align:top;width:300px;" ><![endif]-->
+                
+      <div class="mj-column-per-50 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:50%;">
+        
+      <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align:top;" width="100%">
+        <tbody>
+          
+              <tr>
+                <td align="center" class="app-badge app-badge-android" style="font-size:0px;padding:10px 25px;word-break:break-word;">
+                  
+      <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:collapse;border-spacing:0px;">
+        <tbody>
+          <tr>
+            <td style="width:152px;">
+              
+        <a href="https://app.adjust.com/mock-android" target="_blank" data-l10n-id="body-android-badge" data-l10n-args="{&quot;productName&quot;:&quot;Firefox&quot;}"><img alt="Download Firefox on Google Play" src="https://cdn.accounts.firefox.com/product-icons/google-play.png" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="152" height="auto" data-l10n-name="google-play-badge"></a>
+      
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    
+                </td>
+              </tr>
+            
+        </tbody>
+      </table>
+    
+      </div>
+    
+              <!--[if mso | IE]></td></tr></table><![endif]-->
       </div>
     
           <!--[if mso | IE]></td></tr></table><![endif]-->
