@@ -2,7 +2,9 @@
 # turned on in CI.
 
 FROM node:26.13.1-bookworm-slim AS fxa-base
-RUN set -x \
+# Node 26 images ship no yarn; yarn 1 hands off to the repo's yarnPath, as the Node 24 image did.
+RUN npm install -g yarn@1.22.22 \
+    && set -x \
     && addgroup --gid 10001 app \
     && adduser --disabled-password \
     --gecos '' \
