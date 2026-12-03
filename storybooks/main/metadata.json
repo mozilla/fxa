@@ -1,8 +1,8 @@
 {
-  "commit": "90f55fd31d529a38dae7372aa85d4806b31f99ee",
-  "summary": "Merge pull request #21862 from mozilla/blender/security-bump-ip-address",
-  "description": "chore(deps): bump ip-address to >=10.7.4",
-  "timestamp": 1796321143000,
+  "commit": "7d3f8fca29c27334f1c091464c436728c08e58ea",
+  "summary": "Merge pull request #21915 from mozilla/fxa-15176",
+  "description": "fix(settings): use 8px vertical spacing in settings rows",
+  "timestamp": 1796329569000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
