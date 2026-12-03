@@ -15,9 +15,19 @@ import { SigninPage } from '../../pages/signin';
 // the current session is also a stub: it was registered on the sign-up
 // session, not the one this browser signed in with, so signing it out does
 // not end the browser's session. The UI path is what's under test.
-async function stubSyncData(page: Page, { isCurrentSession = false } = {}) {
+async function stubSyncData(
+  page: Page,
+  target: BaseTarget,
+  { isCurrentSession = false } = {}
+) {
   await page.route('**/v1/account/attached_clients', async (route) => {
-    const response = await route.fetch();
+    // route.fetch() skips the context route that adds the WAF bypass header.
+    const response = await route.fetch({
+      headers: {
+        ...route.request().headers(),
+        ...Object.fromEntries(target.ciHeader ?? []),
+      },
+    });
     const clients: Array<Record<string, unknown>> = await response.json();
     await route.fulfill({
       response,
@@ -52,7 +62,7 @@ test.describe('severity-2 #smoke', () => {
     testAccountTracker,
   }) => {
     const credentials = await testAccountTracker.signUp();
-    await stubSyncData(page);
+    await stubSyncData(page, target);
     await signInAccount(target, page, settings, signin, credentials);
 
     await settings.goto();
@@ -74,7 +84,7 @@ test.describe('severity-2 #smoke', () => {
     testAccountTracker,
   }) => {
     const credentials = await testAccountTracker.signUp();
-    await stubSyncData(page, { isCurrentSession: true });
+    await stubSyncData(page, target, { isCurrentSession: true });
     await signInAccount(target, page, settings, signin, credentials);
 
     // Firefox opens Settings with these; they must not follow the user to
