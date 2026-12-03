@@ -122,7 +122,7 @@ export const UnitRowPasskey = () => {
           supported device to get into your account.
         </p>
       </FtlMsg>
-      {learnMoreLink}
+      <div className="mt-2">{learnMoreLink}</div>
     </UnitRow>
   );
 };
