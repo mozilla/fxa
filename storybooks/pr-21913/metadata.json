@@ -1,8 +1,8 @@
 {
-  "commit": "bd7c2bb852bff7256f0616bab1b9f8f1ddb48050",
+  "commit": "059010abe7c930d3c8ab554e1ceb623d6cdbffc4",
   "summary": "feat(auth): record a security event on Sync device disconnect",
   "description": "Because:\n- The Sync disconnect survey reason reaches only Glean, so the server records no security event.\n\nThis commit:\n- Adds the account.sync_disconnected event name and fxa patch 204 to 205.\n- Accepts an optional reason on POST /account/attached_client/destroy.\n- Records the event with the reason, and the device for suspicious or lost.\n- Sends the survey reason from Settings through fxa-auth-client.\n\nCloses FXA-13659",
-  "timestamp": 1796324941000,
+  "timestamp": 1796326180000,
   "storybooks": [
     "fxa-admin-panel",
     "fxa-settings"
