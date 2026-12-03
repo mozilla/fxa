@@ -1,8 +1,8 @@
 {
-  "commit": "b4525a3471bd4ebad78729e33f839f6ee5629ec9",
-  "summary": "Merge pull request #21913 from mozilla/fxa-13659",
-  "description": "feat(auth): record a security event on Sync device disconnect",
-  "timestamp": 1796329751000,
+  "commit": "e2e82836a84b9891e1a7401682e031cecdb34c79",
+  "summary": "Merge pull request #21916 from mozilla/fxa-15178",
+  "description": "fix(settings): set Nova nav links to 40px min height",
+  "timestamp": 1796329921000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
