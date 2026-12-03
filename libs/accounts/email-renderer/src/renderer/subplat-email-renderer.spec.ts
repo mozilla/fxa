@@ -176,8 +176,6 @@ describe('SubPlat Email Renderer — Lifecycle emails', () => {
         playStoreLink:
           'https://play.google.com/store/apps/details?id=org.mozilla.firefox.vpn',
         appStoreLink: 'https://apps.apple.com/us/app/mozilla-vpn/id1489407738',
-        iosUrl: undefined,
-        androidUrl: undefined,
       },
       defaultSubscriptionLayoutValues
     );
