@@ -199,7 +199,7 @@ test.describe('severity-1 #smoke', () => {
       await passwordInput.fill(testAccountTracker.generatePassword());
       await page.getByTestId('continue-button').click();
 
-      await expect(signin.tooltip).toHaveText('Incorrect password');
+      await expect(signin.errorBanner).toHaveText('Incorrect password');
       await expect(page.getByText('Incorrect email case')).toBeHidden();
 
       await passwordInput.fill(account.password);

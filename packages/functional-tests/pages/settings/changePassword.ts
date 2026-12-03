@@ -54,8 +54,8 @@ export class ChangePasswordPage extends SettingsLayout {
     return this.page.getByTestId('nav-link-reset-password');
   }
 
-  get tooltip() {
-    return this.page.getByTestId('tooltip');
+  get errorBanner() {
+    return this.page.getByRole('alert');
   }
 
   async fillOutChangePassword(

@@ -362,7 +362,7 @@ describe('FlowRecoveryKeyConfirmPwd', () => {
       });
     });
 
-    it('shows INCORRECT_EMAIL_CASE as the incorrect-password tooltip', async () => {
+    it('shows INCORRECT_EMAIL_CASE as the incorrect-password banner', async () => {
       const user = userEvent.setup();
       mockReauthError(AuthUiErrors.INCORRECT_EMAIL_CASE);
       renderFlowPage(accountWithoutKey);
@@ -375,7 +375,7 @@ describe('FlowRecoveryKeyConfirmPwd', () => {
         screen.getByRole('button', { name: 'Create account recovery key' })
       );
 
-      expect(await screen.findByTestId('tooltip')).toHaveTextContent(
+      expect(await screen.findByRole('alert')).toHaveTextContent(
         'Incorrect password'
       );
     });

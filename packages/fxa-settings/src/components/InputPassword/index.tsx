@@ -33,10 +33,9 @@ export const InputPassword = ({
   id,
   name,
   prefixDataTestId = '',
-  tooltipPosition,
-  anchorPosition,
   enterKeyHint,
   onKeyDown,
+  ariaDescribedBy,
 }: InputPasswordProps) => {
   const ftlMsgResolver = useFtlMsgResolver();
 
@@ -77,7 +76,6 @@ export const InputPassword = ({
         type={visible ? 'text' : 'password'}
         autoComplete="off"
         spellCheck={false}
-        aria-describedby=""
         isPasswordInput={true}
         {...{
           inputRefDOM,
@@ -96,10 +94,9 @@ export const InputPassword = ({
           id,
           name,
           prefixDataTestId,
-          tooltipPosition,
-          anchorPosition,
           enterKeyHint,
           onKeyDown,
+          ariaDescribedBy,
         }}
       ></InputText>
       <button

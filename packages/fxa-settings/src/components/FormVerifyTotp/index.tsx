@@ -117,7 +117,6 @@ const FormVerifyTotp = ({
         onChange={handleChange}
         maxLength={codeLength}
         className="text-start"
-        anchorPosition="start"
         prefixDataTestId={inputPrefixDataTestId}
         autoComplete="one-time-code"
         spellCheck={false}

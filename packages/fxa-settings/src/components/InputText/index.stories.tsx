@@ -4,6 +4,7 @@
 
 import { Meta } from '@storybook/react';
 import InputText from '.';
+import Banner from '../Banner';
 import { withLocalization } from 'fxa-react/lib/storybooks';
 
 export default {
@@ -21,11 +22,7 @@ export default {
 
 export const TypeText = () => (
   <>
-    <InputText
-      label="Default label (with error tooltip)"
-      placeholder="Here’s a suggestion"
-      errorText="This is some error text"
-    />
+    <InputText label="Default label" placeholder="Here’s a suggestion" />
     <InputText
       label="Label with value"
       placeholder="Here’s a suggestion"
@@ -91,5 +88,19 @@ export const TypeTel = () => (
 export const TypeUrl = () => (
   <>
     <InputText type="url" label="Link to your alt account" />
+  </>
+);
+
+export const WithErrorBanner = () => (
+  <>
+    <Banner
+      type="error"
+      content={{ localizedHeading: 'This is some error text' }}
+    />
+    <InputText
+      label="Default label"
+      placeholder="Here’s a suggestion"
+      errorText="This is some error text"
+    />
   </>
 );

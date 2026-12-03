@@ -84,4 +84,17 @@ describe('InputText', () => {
       'off'
     );
   });
+
+  it('marks the input invalid without a tooltip when it has errorText', () => {
+    renderWithLocalizationProvider(
+      <InputText {...{ label, errorText: 'Incorrect password' }} />
+    );
+    expect(screen.getByRole('textbox')).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.queryByText('Incorrect password')).not.toBeInTheDocument();
+  });
+
+  it('does not set aria-invalid without errors', () => {
+    renderWithLocalizationProvider(<InputText {...{ label }} />);
+    expect(screen.getByRole('textbox')).not.toHaveAttribute('aria-invalid');
+  });
 });

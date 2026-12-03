@@ -40,8 +40,8 @@ export class DeleteAccountPage extends SettingsLayout {
     return this.page.getByRole('button', { name: 'Delete' });
   }
 
-  get tooltip() {
-    return this.page.getByTestId('tooltip');
+  get errorBanner() {
+    return this.page.getByRole('alert');
   }
 
   async checkAllBoxes() {

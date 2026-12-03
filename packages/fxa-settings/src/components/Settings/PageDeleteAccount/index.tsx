@@ -8,6 +8,7 @@ import { useForm } from 'react-hook-form';
 import { useNavigateWithQuery } from '../../../lib/hooks';
 import { useAccount, useAlertBar } from '../../../models';
 import InputPassword from '../../InputPassword';
+import Banner from '../../Banner';
 import FlowContainer from '../FlowContainer';
 import VerifiedSessionGuard from '../VerifiedSessionGuard';
 import { LINK, SETTINGS_PATH } from '../../../constants';
@@ -288,6 +289,13 @@ export const PageDeleteAccount = () => {
         {confirmed && (
           <form onSubmit={handleSubmit(onFormSubmit)}>
             <div className="mt-4 mb-6" data-testid="delete-account-input">
+              {errorText && (
+                <Banner
+                  type="error"
+                  bannerId="delete-account-password-error"
+                  content={{ localizedHeading: errorText }}
+                />
+              )}
               <Localized
                 id="delete-account-password-input"
                 attrs={{ label: true }}
@@ -304,6 +312,9 @@ export const PageDeleteAccount = () => {
                     required: true,
                     minLength: 8,
                   })}
+                  ariaDescribedBy={
+                    errorText ? 'delete-account-password-error' : undefined
+                  }
                   {...{ errorText }}
                 />
               </Localized>

@@ -319,6 +319,23 @@ describe('Index page', () => {
       jest.spyOn(utils, 'hardNavigate').mockImplementation(() => {});
     });
 
+    it('shows the email field error in its own banner and describes the input with it', async () => {
+      renderWithLocalizationProvider(
+        <Subject
+          initialErrorBanner={bannerError}
+          initialTooltipMessage={tooltipError}
+        />
+      );
+
+      await waitFor(() => {
+        expect(screen.getAllByRole('alert')).toHaveLength(2);
+      });
+      expect(screen.getByText(bannerError)).toBeInTheDocument();
+      expect(
+        screen.getByLabelText('Enter your email')
+      ).toHaveAccessibleDescription(new RegExp(tooltipError));
+    });
+
     it('keeps the success banner while the user types an email', async () => {
       renderWithLocalizationProvider(
         <Subject initialSuccessBanner={successMessage} />

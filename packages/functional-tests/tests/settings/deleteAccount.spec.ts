@@ -97,7 +97,10 @@ test.describe('severity-1 #smoke', () => {
     await deleteAccount.passwordTextbox.fill('incorrect password');
     await deleteAccount.deleteButton.click();
 
-    await expect(deleteAccount.tooltip).toHaveText('Incorrect password');
+    await expect(deleteAccount.errorBanner).toHaveText('Incorrect password');
+    await expect(deleteAccount.passwordTextbox).toHaveAccessibleDescription(
+      /Incorrect password/
+    );
   });
 
   for (const version of [1, 2] as const) {
@@ -119,7 +122,7 @@ test.describe('severity-1 #smoke', () => {
       await settings.deleteAccountButton.click();
       await deleteAccount.deleteAccount(testAccountTracker.generatePassword());
 
-      await expect(deleteAccount.tooltip).toHaveText('Incorrect password');
+      await expect(deleteAccount.errorBanner).toHaveText('Incorrect password');
       await expect(page.getByText('Incorrect email case')).toBeHidden();
 
       await deleteAccount.passwordTextbox.fill(account.password);

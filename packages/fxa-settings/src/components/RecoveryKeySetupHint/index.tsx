@@ -131,6 +131,13 @@ export const RecoveryKeySetupHint = ({
           content={{ localizedHeading: localizedErrorMessage }}
         />
       )}
+      {hintError && (
+        <Banner
+          type="error"
+          bannerId="recovery-key-hint-error"
+          content={{ localizedHeading: hintError }}
+        />
+      )}
       <LightbulbImage />
       <FtlMsg id="flow-recovery-key-hint-header-v2">
         <h2 className="font-heading text-xl mb-4">
@@ -158,6 +165,7 @@ export const RecoveryKeySetupHint = ({
               isSubmitDisabled && setIsSubmitDisabled(false);
             }}
             maxLength={MAX_HINT_LENGTH}
+            ariaDescribedBy={hintError ? 'recovery-key-hint-error' : undefined}
             {...{ errorText: hintError }}
           />
         </FtlMsg>

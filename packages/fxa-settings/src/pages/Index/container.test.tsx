@@ -1336,6 +1336,81 @@ describe('IndexContainer', () => {
         });
       });
 
+      it('clears an earlier banner error when an email mask sets the field error', async () => {
+        mockLocationState = {
+          localizedErrorFromLocationState: 'Login cancelled',
+        };
+        mockUseAuthClient.mockReturnValue({
+          accountStatusByEmail: jest.fn().mockResolvedValue({
+            exists: false,
+            hasLinkedAccount: false,
+            hasPassword: false,
+          }),
+        });
+        renderWithLocalizationProvider(
+          <IndexContainer
+            {...{
+              integration,
+              serviceName: MozServices.Default,
+              useFxAStatusResult: mockUseFxAStatusResult,
+            }}
+          />
+        );
+        await waitFor(() => {
+          expect(currentIndexProps?.errorBannerMessage).toBe('Login cancelled');
+        });
+
+        await currentIndexProps?.processEmailSubmission(
+          'test@relay.firefox.com'
+        );
+        await waitFor(() => {
+          expect(currentIndexProps?.tooltipErrorMessage).toEqual(
+            AuthUiErrors.EMAIL_MASK_NEW_ACCOUNT.message
+          );
+        });
+        expect(currentIndexProps?.errorBannerMessage).toBe('');
+      });
+
+      it('clears an earlier field error when a later submit sets a general error', async () => {
+        const accountStatusByEmail = jest.fn().mockResolvedValue({
+          exists: false,
+          hasLinkedAccount: false,
+          hasPassword: false,
+        });
+        mockUseAuthClient.mockReturnValue({ accountStatusByEmail });
+        renderWithLocalizationProvider(
+          <IndexContainer
+            {...{
+              integration,
+              serviceName: MozServices.Default,
+              useFxAStatusResult: mockUseFxAStatusResult,
+            }}
+          />
+        );
+        await waitFor(() => {
+          expect(currentIndexProps?.processEmailSubmission).toBeDefined();
+        });
+
+        await act(async () => {
+          await currentIndexProps?.processEmailSubmission(
+            'test@relay.firefox.com'
+          );
+        });
+        expect(currentIndexProps?.tooltipErrorMessage).toEqual(
+          AuthUiErrors.EMAIL_MASK_NEW_ACCOUNT.message
+        );
+
+        accountStatusByEmail.mockRejectedValue(AuthUiErrors.REQUEST_BLOCKED);
+        await act(async () => {
+          await currentIndexProps?.processEmailSubmission(MOCK_EMAIL);
+        });
+
+        expect(currentIndexProps?.errorBannerMessage).toBe(
+          AuthUiErrors.REQUEST_BLOCKED.message
+        );
+        expect(currentIndexProps?.tooltipErrorMessage).toBe('');
+      });
+
       it('when called with a firefox.com email', async () => {
         mockUseAuthClient.mockReturnValue({
           accountStatusByEmail: jest.fn().mockResolvedValue({

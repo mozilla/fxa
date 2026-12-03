@@ -39,9 +39,9 @@ export abstract class BaseTokenCodePage extends BaseLayout {
     return this.page.getByText(/Invalid two-step authentication code/);
   }
 
-  get tooltip() {
+  get errorBanner() {
     this.checkPath();
-    return this.page.locator('.tooltip');
+    return this.page.getByRole('alert');
   }
 
   /**

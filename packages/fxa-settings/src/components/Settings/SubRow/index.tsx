@@ -653,6 +653,14 @@ const PasskeyRenameModal = ({
             className="mx-4"
           />
         )}
+        {formState.errors.name?.message && (
+          <Banner
+            type="error"
+            bannerId="passkey-rename-name-error"
+            content={{ localizedDescription: formState.errors.name.message }}
+            className="mx-4"
+          />
+        )}
         <div className="mx-4">
           <InputText
             name="name"
@@ -665,7 +673,11 @@ const PasskeyRenameModal = ({
             prefixDataTestId="passkey-rename"
             hasErrors={!!formState.errors.name}
             errorText={formState.errors.name?.message}
-            tooltipPosition="bottom"
+            ariaDescribedBy={
+              formState.errors.name?.message
+                ? 'passkey-rename-name-error'
+                : undefined
+            }
             onChange={() => {
               // Clear validation + submit errors as soon as the user edits.
               if (formState.errors.name) {

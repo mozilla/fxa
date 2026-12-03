@@ -156,8 +156,8 @@ export const WithErrorBanner = storyWithProps({
   initialErrorBanner: 'Container can pass an error message',
 });
 
-export const WithErrorTooltip = storyWithProps({
-  initialTooltipMessage: 'Container can pass a tooltip error',
+export const WithFieldError = storyWithProps({
+  initialTooltipMessage: 'Valid email required',
 });
 
 // Passkey button renders beneath the email field. Click to drive the

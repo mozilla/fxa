@@ -16,6 +16,16 @@ it('renders as expected', () => {
   expect(screen.getByTestId('input-label')).toHaveTextContent(label);
 });
 
+it('passes ariaDescribedBy to the input', () => {
+  renderWithLocalizationProvider(
+    <InputPassword {...{ label }} ariaDescribedBy="password-error" />
+  );
+  expect(screen.getByLabelText(label)).toHaveAttribute(
+    'aria-describedby',
+    'password-error'
+  );
+});
+
 it('can be disabled', () => {
   renderWithLocalizationProvider(<InputPassword {...{ label }} disabled />);
   expect(screen.getByTestId('input-field')).toBeDisabled();

@@ -183,7 +183,7 @@ test.describe('severity-1 #smoke', () => {
         testAccountTracker.generatePassword()
       );
 
-      await expect(recoveryKey.tooltip).toHaveText('Incorrect password');
+      await expect(recoveryKey.errorBanner).toHaveText('Incorrect password');
       await expect(page.getByText('Incorrect email case')).toBeHidden();
 
       await recoveryKey.fillOutConfirmPasswordForm(account.password);

@@ -134,7 +134,7 @@ describe('ModalVerifySession', () => {
     await user.click(screen.getByTestId('modal-verify-session-submit'));
 
     await waitFor(() => {
-      expect(screen.getByTestId('tooltip').textContent).toContain(
+      expect(screen.getByRole('alert').textContent).toContain(
         AuthUiErrors.INVALID_EXPIRED_OTP_CODE.message
       );
     });
