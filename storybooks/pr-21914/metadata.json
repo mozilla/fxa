@@ -1,0 +1,10 @@
+{
+  "commit": "e4a62703a7c2a9306f65102d784ab5052213198d",
+  "summary": "fix(settings): move the back arrow inside the card",
+  "description": "Because:\n\n* The Back arrow sat outside the card on tablet and wider screens.\n* Its color came from the CMS background through a contrast check.\n\nThis commit:\n\n* Renders ButtonBack inline before the title at every width.\n* Uses text-deemphasized with a neutral hover, and removes cmsBackground.\n* Removes cmsBackground from the three Signin recovery pages.\n* Replaces the CMS background stories and adds a ButtonBack test.\n\nCloses FXA-14976",
+  "timestamp": 1796323748000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
