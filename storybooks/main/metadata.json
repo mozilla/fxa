@@ -1,8 +1,8 @@
 {
-  "commit": "7d3f8fca29c27334f1c091464c436728c08e58ea",
-  "summary": "Merge pull request #21915 from mozilla/fxa-15176",
-  "description": "fix(settings): use 8px vertical spacing in settings rows",
-  "timestamp": 1796329569000,
+  "commit": "b4525a3471bd4ebad78729e33f839f6ee5629ec9",
+  "summary": "Merge pull request #21913 from mozilla/fxa-13659",
+  "description": "feat(auth): record a security event on Sync device disconnect",
+  "timestamp": 1796329751000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
