@@ -164,6 +164,67 @@ describe.each(testVersions)(
       }
     });
 
+    it('contract: GET /account/status returns exists for an existing account', async () => {
+      const c = await Client.create(
+        server.publicUrl,
+        server.uniqueEmail(),
+        'password',
+        testOptions
+      );
+      expect(await c.api.accountStatus(c.uid)).toEqual({ exists: true });
+    });
+
+    it('contract: GET /account/status returns exists false for a missing account', async () => {
+      const api = new Client.Api(server.publicUrl, testOptions);
+      expect(
+        await api.accountStatus('0123456789ABCDEF0123456789ABCDEF')
+      ).toEqual({ exists: false });
+    });
+
+    it('contract: GET /account/status with a session token returns exists, locale and hasPassword', async () => {
+      const c = await Client.create(
+        server.publicUrl,
+        server.uniqueEmail(),
+        'password',
+        { ...testOptions, lang: 'en-US' }
+      );
+      expect(await c.api.accountStatus(c.uid, c.sessionToken)).toEqual({
+        exists: true,
+        locale: 'en-US',
+        hasPassword: true,
+      });
+    });
+
+    it('contract: POST /account/status returns exists for an existing account', async () => {
+      const email = server.uniqueEmail();
+      await Client.create(server.publicUrl, email, 'password', testOptions);
+      const api = new Client.Api(server.publicUrl, testOptions);
+      expect(await api.accountStatusByEmail(email)).toEqual({ exists: true });
+    });
+
+    it('contract: POST /account/status returns exists false for a missing account', async () => {
+      const api = new Client.Api(server.publicUrl, testOptions);
+      expect(await api.accountStatusByEmail(server.uniqueEmail())).toEqual({
+        exists: false,
+      });
+    });
+
+    it('contract: POST /account/status with thirdPartyAuthStatus returns the sign-in flags', async () => {
+      const email = server.uniqueEmail();
+      await Client.create(server.publicUrl, email, 'password', testOptions);
+      const api = new Client.Api(server.publicUrl, testOptions);
+      expect(
+        await api.accountStatusByEmail(email, { thirdPartyAuthStatus: true })
+      ).toEqual({
+        exists: true,
+        hasLinkedAccount: false,
+        hasPassword: true,
+        hasPasskey: false,
+        // The value depends on the passwordlessOtp config.
+        passwordlessSupported: expect.any(Boolean),
+      });
+    });
+
     it('account status rejects unicode email address', async () => {
       const email = server.uniqueUnicodeEmail();
 
