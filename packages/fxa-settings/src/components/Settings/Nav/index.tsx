@@ -32,7 +32,7 @@ const navItemClasses =
   'inline-block py-1 px-2 hover:bg-grey-100 dark:hover:bg-grey-600 rounded-sm focus-visible-default';
 // Nova page-nav button: full-width pill; the selected item is filled.
 const novaNavItemClasses =
-  'nova:block nova:py-3 nova:px-4 nova:rounded-full nova:font-normal nova:hover:bg-nav-hover nova:active:bg-nav-active nova:[&.nav-active]:bg-nav-selected nova:[&.nav-active]:text-nav-selected nova:[&.nav-active]:font-semibold nova:transition-colors';
+  'nova:flex nova:items-center nova:min-h-10 nova:py-0.5 nova:px-4 nova:rounded-full nova:font-normal nova:hover:bg-nav-hover nova:active:bg-nav-active nova:[&.nav-active]:bg-nav-selected nova:[&.nav-active]:text-nav-selected nova:[&.nav-active]:font-semibold nova:transition-colors';
 
 export const Nav = () => {
   const account = useAccount();
@@ -156,7 +156,7 @@ export const Nav = () => {
           >
             <Localized id="nav-paid-subs">Paid Subscriptions</Localized>
             <OpenExternal
-              className="inline-block w-3 h-3 ml-1 nova:ml-0 nova:ms-2"
+              className="inline-block w-3 h-3 ml-1 nova:ml-0 nova:ms-2 nova:shrink-0"
               aria-hidden="true"
             />
           </LinkExternal>
@@ -174,7 +174,7 @@ export const Nav = () => {
             >
               <Localized id="nav-email-prefs">Email Preferences</Localized>
               <OpenExternal
-                className="inline-block w-3 h-3 ms-1 transform rtl:-scale-x-1 nova:ms-2"
+                className="inline-block w-3 h-3 ms-1 transform rtl:-scale-x-1 nova:ms-2 nova:shrink-0"
                 aria-hidden="true"
               />
             </LinkExternal>

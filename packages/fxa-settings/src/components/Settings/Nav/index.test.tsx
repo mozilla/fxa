@@ -19,9 +19,9 @@ const account = {
   linkedAccounts: [],
 } as unknown as Account;
 
-const renderNav = () =>
+const renderNav = (navAccount = account) =>
   renderWithLocalizationProvider(
-    <AppContext.Provider value={{ account, config: getDefault() }}>
+    <AppContext.Provider value={{ account: navAccount, config: getDefault() }}>
       <Nav />
     </AppContext.Provider>
   );
@@ -186,6 +186,34 @@ describe('Nav', () => {
       '#data-collection'
     );
   });
+
+  it.each([
+    'nav-link-profile',
+    'nav-link-security',
+    'nav-link-connected-services',
+    'nav-link-linked-accounts',
+    'nav-link-data-collection',
+    'nav-link-subscriptions',
+    'nav-link-newsletters',
+  ])('gives %s the Nova minimum height', (testId) => {
+    renderNav({
+      ...account,
+      linkedAccounts: [{ providerId: 1 }],
+    } as unknown as Account);
+
+    expect(screen.getByTestId(testId)).toHaveClass('nova:min-h-10');
+  });
+
+  it.each(['nav-link-subscriptions', 'nav-link-newsletters'])(
+    'keeps the %s external-link icon from shrinking in Nova',
+    (testId) => {
+      renderNav();
+
+      expect(screen.getByTestId(testId).querySelector('svg')).toHaveClass(
+        'nova:shrink-0'
+      );
+    }
+  );
 
   it('renders as expected without newsletters link', () => {
     const config = Object.assign({}, getDefault(), {
