@@ -90,6 +90,8 @@ export const ConnectedServices = forwardRef<
     null
   );
   const [reason, setReason] = useState<string>('');
+  // Kept apart from reason, which a dismiss of the sign-out modal clears.
+  const [adviceReason, setAdviceReason] = useState<string>('');
   const [isRefreshingClients, setIsRefreshingClients] = useState(false);
 
   const clearDisconnectingState = useCallback(
@@ -122,11 +124,11 @@ export const ConnectedServices = forwardRef<
         if (hasMultipleSessions) {
           await Promise.all(
             clientsWithMatchingName.map(
-              async (c) => await account.disconnectClient(c)
+              async (c) => await account.disconnectClient(c, reasonValue)
             )
           );
         } else {
-          await account.disconnectClient(client);
+          await account.disconnectClient(client, reasonValue);
         }
 
         // TODO: Add `timing.clients.disconnect` flow timing event as seen in
@@ -142,6 +144,7 @@ export const ConnectedServices = forwardRef<
         } else if (reason === 'suspicious' || reason === 'lost') {
           // Wait to clear disconnecting state till the advice modal has been shown
           hideConfirmDisconnectModal();
+          setAdviceReason(reason);
           revealAdviceModal();
         } else {
           const name = client.name || 'unknown';
@@ -300,7 +303,7 @@ export const ConnectedServices = forwardRef<
             onError={(error) => clearDisconnectingState(undefined, error)}
           >
             <Modal
-              onDismiss={hideConfirmDisconnectModal}
+              onDismiss={() => clearDisconnectingState()}
               onConfirm={onConfirmDisconnect}
               confirmBtnClassName="cta-primary cta-base-p"
               confirmText={l10n.getString(
@@ -449,7 +452,7 @@ export const ConnectedServices = forwardRef<
             headerId="connected-services-advice-modal-header"
             descId="connected-services-advice-modal-description"
           >
-            {reason === 'lost' ? (
+            {adviceReason === 'lost' ? (
               <>
                 <Localized id="cs-disconnect-lost-advice-heading">
                   <h2

@@ -154,6 +154,51 @@ describe.each(testVersions)(
       expect(allClients[0].sessionTokenHandle).not.toBe(mySessionTokenId);
     });
 
+    it('records the Sync disconnect reason as a security event', async () => {
+      const email = server.uniqueEmail();
+      const password = 'test password';
+      const client = await Client.createAndVerify(
+        server.publicUrl,
+        email,
+        password,
+        server.mailbox,
+        testOptions
+      );
+      const addDevice = async (name: string) => {
+        const other = await Client.login(
+          server.publicUrl,
+          email,
+          password,
+          testOptions
+        );
+        return other.updateDevice({ name, type: 'mobile' });
+      };
+      const lost = await addDevice('lost phone');
+      const old = await addDevice('old phone');
+      const unsurveyed = await addDevice('no survey');
+
+      await client.destroyAttachedClient({ deviceId: lost.id, reason: 'lost' });
+      await client.destroyAttachedClient({ deviceId: old.id, reason: 'old' });
+      await client.destroyAttachedClient({ deviceId: unsurveyed.id });
+
+      const disconnects = (await client.securityEvents())
+        .filter((e: any) => e.name === 'account.sync_disconnected')
+        .map((e: any) => {
+          const { reason, device } = JSON.parse(e.additionalInfo);
+          return { reason, device };
+        });
+      expect(disconnects).toHaveLength(2);
+      expect(disconnects).toEqual(
+        expect.arrayContaining([
+          {
+            reason: 'lost',
+            device: { id: lost.id, name: 'lost phone', type: 'mobile' },
+          },
+          { reason: 'old', device: undefined },
+        ])
+      );
+    });
+
     it('correctly deletes by sessionTokenHandle', async () => {
       const email = server.uniqueEmail();
       const password = 'test password';

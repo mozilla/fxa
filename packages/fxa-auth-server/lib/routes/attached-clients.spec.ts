@@ -21,6 +21,10 @@ const mockAuthorizedClients: any = {
 };
 
 jest.mock('../oauth/authorized_clients', () => mockAuthorizedClients);
+jest.mock('./utils/security-event', () => ({
+  recordSecurityEvent: jest.fn(),
+}));
+const { recordSecurityEvent } = require('./utils/security-event');
 
 function makeRoutes(options: any = {}) {
   const config = options.config || {};
@@ -486,6 +490,65 @@ describe('/account/attached_client/destroy', () => {
     expect(devices.destroy).toHaveBeenCalledTimes(1);
     expect(devices.destroy).toHaveBeenCalledWith(request, deviceId);
     expect(db.deleteSessionToken).toHaveBeenCalledTimes(0);
+  });
+
+  it('records the disconnect reason without the device', async () => {
+    request.payload = { deviceId: newId(), reason: 'old' };
+
+    await route(request);
+
+    expect(recordSecurityEvent).toHaveBeenCalledWith(
+      'account.sync_disconnected',
+      { db, request, additionalInfo: { reason: 'old' } }
+    );
+  });
+
+  it.each(['suspicious', 'lost'])(
+    'records the device when the reason is %s',
+    async (reason) => {
+      const deviceId = newId();
+      request.app.devices = Promise.resolve([
+        { id: deviceId, name: 'My Phone', type: 'mobile' },
+      ]);
+      request.payload = { deviceId, reason };
+
+      await route(request);
+
+      expect(recordSecurityEvent).toHaveBeenCalledWith(
+        'account.sync_disconnected',
+        {
+          db,
+          request,
+          additionalInfo: {
+            reason,
+            device: { id: deviceId, name: 'My Phone', type: 'mobile' },
+          },
+        }
+      );
+    }
+  );
+
+  it('records no event without a reason', async () => {
+    request.payload = { deviceId: newId() };
+
+    await route(request);
+
+    expect(recordSecurityEvent).not.toHaveBeenCalled();
+  });
+
+  it('rejects an unknown reason', () => {
+    const { payload } = getRoute(
+      accountRoutes,
+      '/account/attached_client/destroy'
+    ).options.validate;
+    const deviceId = crypto.randomBytes(16).toString('hex');
+
+    expect(payload.validate({ deviceId, reason: 'other' }).error?.message).toBe(
+      '"reason" must be one of [suspicious, lost, old, duplicate, no, no-reason]'
+    );
+    expect(
+      payload.validate({ deviceId, reason: 'lost' }).error
+    ).toBeUndefined();
   });
 
   it('checks that sessionTokenHandle matches device record, if given', async () => {
