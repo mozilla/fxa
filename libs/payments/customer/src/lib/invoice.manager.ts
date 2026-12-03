@@ -202,9 +202,9 @@ export class InvoiceManager {
     const upcomingInvoice = await this.stripeClient.invoicesCreatePreview({
       customer: customer.id,
       subscription: subscription.id,
-      subscription_details: {
-        cancel_at_period_end: false,
-      },
+      ...(subscription.cancel_at_period_end
+        ? { subscription_details: { cancel_at_period_end: false } }
+        : {}),
       ...(excludeDiscounts ? { discounts: '' } : {}),
     });
 

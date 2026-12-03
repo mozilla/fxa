@@ -316,9 +316,40 @@ describe('InvoiceManager', () => {
   });
 
   describe('previewUpcomingSubscription', () => {
-    it('returns upcoming invoice for a subscription', async () => {
+    it('omits the cancel override when the subscription is not set to cancel', async () => {
       const mockCustomer = StripeCustomerFactory({ currency: 'usd' });
-      const mockSubscription = StripeSubscriptionFactory();
+      const mockSubscription = StripeSubscriptionFactory({
+        cancel_at_period_end: false,
+      });
+      const mockUpcomingInvoice = StripeResponseFactory(
+        StripeUpcomingInvoiceFactory()
+      );
+      const mockPreviewUpcomingInvoice = InvoicePreviewFactory();
+
+      const spy = jest
+        .spyOn(stripeClient, 'invoicesCreatePreview')
+        .mockResolvedValue(mockUpcomingInvoice);
+
+      mockedStripeInvoiceToFirstInvoicePreviewDTO.mockReturnValue(
+        mockPreviewUpcomingInvoice
+      );
+
+      const result = await invoiceManager.previewUpcomingSubscription({
+        customer: mockCustomer,
+        subscription: mockSubscription,
+      });
+      expect(result).toEqual(mockPreviewUpcomingInvoice);
+      expect(spy).toHaveBeenCalledWith({
+        customer: mockCustomer.id,
+        subscription: mockSubscription.id,
+      });
+    });
+
+    it('previews as renewing when the subscription is set to cancel at period end', async () => {
+      const mockCustomer = StripeCustomerFactory({ currency: 'usd' });
+      const mockSubscription = StripeSubscriptionFactory({
+        cancel_at_period_end: true,
+      });
       const mockUpcomingInvoice = StripeResponseFactory(
         StripeUpcomingInvoiceFactory()
       );
@@ -371,9 +402,6 @@ describe('InvoiceManager', () => {
       expect(spy).toHaveBeenCalledWith({
         customer: mockCustomer.id,
         subscription: mockSubscription.id,
-        subscription_details: {
-          cancel_at_period_end: false,
-        },
         discounts: '',
       });
     });
