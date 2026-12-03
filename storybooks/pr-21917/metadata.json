@@ -1,0 +1,10 @@
+{
+  "commit": "75ceb7782f7bc6d1490c119e2e81f7933928b949",
+  "summary": "fix(settings): show field validation errors in Banner, not Tooltip",
+  "description": "Because:\n\n* Field error tooltips clip on mobile and fail dark-mode contrast\n* Pages already show other errors in a Banner\n\nThis commit:\n\n* Removes the Tooltip render path and its props from InputText\n* Sets aria-invalid on the input when it has an error\n* Shows field errors in an error Banner in every caller\n* Points functional-tests error locators at the Banner alert\n\nCloses FXA-14975",
+  "timestamp": 1796325601000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
