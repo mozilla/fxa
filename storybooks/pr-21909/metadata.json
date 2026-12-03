@@ -1,0 +1,13 @@
+{
+  "commit": "351d559f00b9279a3d70e5996787b4f0f4b34bc6",
+  "summary": "chore(deps): bump http-proxy-middleware to >=3.0.7",
+  "description": "Resolves Dependabot alert #755. The bump installs the highest\nversion satisfying the dependency range; the title uses >=<min> when the\nadvisory provides a minimum patched version — see the lockfile diff for the exact resolved version.\nCreated by BLEnder (https://github.com/mozilla/blender)",
+  "timestamp": 1796261848000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel",
+    "fxa-react",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
