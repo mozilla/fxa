@@ -1,8 +1,8 @@
 {
-  "commit": "d4e159a749038f755d29e87c50b3f36565bd7343",
-  "summary": "Merge pull request #21909 from mozilla/blender/security-bump-http-proxy-middleware",
-  "description": "chore(deps): bump http-proxy-middleware to >=3.0.7",
-  "timestamp": 1796311509000,
+  "commit": "a7a5a3e82d959de54b56a340f03ce9d6eee7b363",
+  "summary": "Merge pull request #21911 from mozilla/fxa-15181",
+  "description": "fix(docker): install yarn in the fxa-mono image on Node 26",
+  "timestamp": 1796316421000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
