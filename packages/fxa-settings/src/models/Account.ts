@@ -781,7 +781,7 @@ export class Account implements AccountData {
     firefox.profileChanged({ uid: this.uid });
   }
 
-  async disconnectClient(client: AttachedClient) {
+  async disconnectClient(client: AttachedClient, reason?: string) {
     const token = sessionToken();
     if (!token) throw AuthUiErrors.INVALID_TOKEN;
 
@@ -791,6 +791,7 @@ export class Account implements AccountData {
         deviceId: client.deviceId,
         sessionTokenHandle: client.sessionTokenHandle,
         refreshTokenId: client.refreshTokenId,
+        reason,
       })
     );
 

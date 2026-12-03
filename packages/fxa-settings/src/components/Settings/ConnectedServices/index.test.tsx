@@ -340,10 +340,56 @@ describe('Connected Services', () => {
     await chooseRadioByLabel('Lost or stolen');
     await clickConfirmDisconnectButton();
     expect(screen.queryByTestId('lost-device-desc')).toBeInTheDocument();
+    expect(account.disconnectClient).toHaveBeenCalledWith(
+      expect.objectContaining({ deviceId: expect.any(String) }),
+      'lost'
+    );
     expect(logViewEvent).toHaveBeenCalledWith(
       'settings.clients.disconnect',
       'submit.lost'
     );
+  });
+
+  it('sends "no-reason" after a chosen reason is dismissed', async () => {
+    renderWithRouter(
+      <AppContext.Provider value={mockAppContext({ account, session })}>
+        <ConnectedServices />
+      </AppContext.Provider>
+    );
+    await clickFirstSignOutButton();
+    await chooseRadioByLabel('Lost or stolen');
+    fireEvent.click(screen.getByTitle('Close'));
+    await clickFirstSignOutButton();
+    await clickConfirmDisconnectButton();
+    expect(account.disconnectClient).toHaveBeenCalledWith(
+      expect.objectContaining({ deviceId: expect.any(String) }),
+      'no-reason'
+    );
+  });
+
+  it('shows the "lost" advice when the modal is dismissed while the disconnect is pending', async () => {
+    let resolveDisconnect: (value: boolean) => void = () => {};
+    const account = {
+      attachedClients: MOCK_SERVICES,
+      disconnectClient: jest.fn(
+        () => new Promise((resolve) => (resolveDisconnect = resolve))
+      ),
+    } as unknown as Account;
+    renderWithRouter(
+      <AppContext.Provider value={mockAppContext({ account, session })}>
+        <ConnectedServices />
+      </AppContext.Provider>
+    );
+    await clickFirstSignOutButton();
+    await chooseRadioByLabel('Lost or stolen');
+    await clickConfirmDisconnectButton();
+    fireEvent.click(screen.getByTitle('Close'));
+    await act(async () => resolveDisconnect(true));
+    expect(
+      screen.getByRole('heading', {
+        name: 'Lost or stolen device disconnected',
+      })
+    ).toBeInTheDocument();
   });
 
   it('renders "suspicious" modal when user has selected "suspicious" option in survey modal and emits metrics events', async () => {
@@ -470,6 +516,10 @@ describe('Connected Services', () => {
     );
 
     expect(account.disconnectClient).toHaveBeenCalledTimes(1);
+    expect(account.disconnectClient).toHaveBeenCalledWith(
+      expect.anything(),
+      'no-reason'
+    );
   });
 
   it('on disconnect, with more than one empty client name', async () => {

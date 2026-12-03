@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { Account, getNextAvatar } from './Account';
+import { Account, AttachedClient, getNextAvatar } from './Account';
 import {
   sessionToken,
   sessionToken as mockSessionToken,
@@ -221,6 +221,30 @@ describe('Account', () => {
       (JwtTokenCache.hasToken as jest.Mock).mockReturnValue(false);
       await expect(account.deleteSyncData()).rejects.toThrow();
       expect(authClient.destroySyncData).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('disconnectClient', () => {
+    it('sends the disconnect reason to the server', async () => {
+      const authClient = {
+        attachedClientDestroy: jest.fn().mockResolvedValue({}),
+      };
+      (sessionToken as jest.Mock).mockReturnValue('tok');
+      (getFullAccountData as jest.Mock).mockReturnValue({
+        uid: 'uid',
+        attachedClients: [],
+      });
+      const account = new Account(authClient as unknown as AuthClient);
+
+      await account.disconnectClient(
+        { deviceId: 'device-id' } as AttachedClient,
+        'lost'
+      );
+
+      expect(authClient.attachedClientDestroy).toHaveBeenCalledWith(
+        'tok',
+        expect.objectContaining({ deviceId: 'device-id', reason: 'lost' })
+      );
     });
   });
 

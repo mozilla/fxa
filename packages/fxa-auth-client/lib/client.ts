@@ -2328,6 +2328,7 @@ export default class AuthClient {
         deviceId: clientInfo.deviceId,
         refreshTokenId: clientInfo.refreshTokenId,
         sessionTokenHandle: clientInfo.sessionTokenHandle,
+        reason: clientInfo.reason,
       },
       headers
     );

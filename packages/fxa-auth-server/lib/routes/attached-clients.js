@@ -19,6 +19,17 @@ const {
 } = require('@fxa/accounts/connected-services');
 const DESCRIPTIONS = require('../../docs/swagger/shared/descriptions').default;
 const { computeSessionTokenHandle } = require('./utils/session-token-handle');
+const { recordSecurityEvent } = require('./utils/security-event');
+
+// Values of the Sync disconnect survey in Settings > Connected Services.
+const DISCONNECT_REASONS = [
+  'suspicious',
+  'lost',
+  'old',
+  'duplicate',
+  'no',
+  'no-reason',
+];
 
 module.exports = (log, db, devices, clientUtils, config) => {
   const sessionTokenHandleKey = config.sessionTokenHandle.key;
@@ -228,6 +239,10 @@ module.exports = (log, db, devices, clientUtils, config) => {
                 .optional(),
               refreshTokenId: validators.refreshToken.allow(null).optional(),
               deviceId: DEVICES_SCHEMA.id.allow(null).optional(),
+              reason: isA
+                .string()
+                .valid(...DISCONNECT_REASONS)
+                .optional(),
             })
             .or('clientId', 'sessionTokenHandle', 'refreshTokenId', 'deviceId')
             .with('refreshTokenId', ['clientId']),
@@ -270,6 +285,25 @@ module.exports = (log, db, devices, clientUtils, config) => {
             throw error.invalidRequestParameter(
               'refreshTokenId did not match device record'
             );
+          }
+          if (payload.reason) {
+            const additionalInfo = { reason: payload.reason };
+            if (payload.reason === 'suspicious' || payload.reason === 'lost') {
+              // Listed before the destroy, so it still holds the device.
+              const device = (await request.app.devices).find(
+                (d) => d && d.id === payload.deviceId
+              );
+              additionalInfo.device = {
+                id: payload.deviceId,
+                name: device?.name,
+                type: device?.type,
+              };
+            }
+            await recordSecurityEvent('account.sync_disconnected', {
+              db,
+              request,
+              additionalInfo,
+            });
           }
         } else if (payload.refreshTokenId) {
           // We've got device-less refreshToken. There should be no sessionToken.
