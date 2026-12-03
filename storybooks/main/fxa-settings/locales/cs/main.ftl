@@ -421,6 +421,14 @@ firefox-promo-banner-switch-description = Když přejdete na { -brand-firefox },
 firefox-promo-banner-switch-cta = Přejít na { -brand-firefox(case: "acc") }
 
 
+footer-nav-label = Patička
+footer-help-link = Nápověda
+footer-preferences-button = Jazyk a vzhled
+footer-preferences-button-language = Jazyk
+footer-preferences-button-theme = Vzhled
+footer-theme-legend = Vzhled
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Heslo
 form-password-with-inline-criteria-signup-confirm-password-label =

@@ -137,6 +137,13 @@ firefox-promo-banner-switch-description = בעת המעבר ל־{ -brand-firefox
 firefox-promo-banner-switch-cta = מעבר ל־{ -brand-firefox }
 
 
+footer-help-link = עזרה
+footer-preferences-button = שפה וערכת נושא
+footer-preferences-button-language = שפה
+footer-preferences-button-theme = ערכת נושא
+footer-theme-legend = ערכת נושא
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = ססמה
 form-password-with-inline-criteria-signup-confirm-password-label =

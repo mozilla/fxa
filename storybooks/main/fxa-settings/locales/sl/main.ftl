@@ -258,6 +258,14 @@ firefox-promo-banner-switch-description = Ko preklopite na { -brand-firefox }, l
 firefox-promo-banner-switch-cta = Preklopi na { -brand-firefox(sklon: "tozilnik") }
 
 
+footer-nav-label = Noga
+footer-help-link = Pomoč
+footer-preferences-button = Jezik in tema
+footer-preferences-button-language = Jezik
+footer-preferences-button-theme = Tema
+footer-theme-legend = Tema
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Geslo
 form-password-with-inline-criteria-signup-confirm-password-label =

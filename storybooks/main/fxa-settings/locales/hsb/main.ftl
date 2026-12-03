@@ -138,6 +138,14 @@ firefox-promo-banner-switch-description = Hdyž k { -brand-firefox } přeńdźe�
 firefox-promo-banner-switch-cta = K { -brand-firefox } přeńć
 
 
+footer-nav-label = Noha
+footer-help-link = Pomoc
+footer-preferences-button = Rěč a drasta
+footer-preferences-button-language = Rěč
+footer-preferences-button-theme = Drasta
+footer-theme-legend = Drasta
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Hesło
 form-password-with-inline-criteria-signup-confirm-password-label =

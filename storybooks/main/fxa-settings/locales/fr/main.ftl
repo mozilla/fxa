@@ -148,6 +148,14 @@ firefox-promo-banner-switch-description = Lorsque vous passez à { -brand-firefo
 firefox-promo-banner-switch-cta = Passer à { -brand-firefox }
 
 
+footer-nav-label = Pied de page
+footer-help-link = Aide
+footer-preferences-button = Langue et thème
+footer-preferences-button-language = Langue
+footer-preferences-button-theme = Thème
+footer-theme-legend = Thème
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Mot de passe
 form-password-with-inline-criteria-signup-confirm-password-label =

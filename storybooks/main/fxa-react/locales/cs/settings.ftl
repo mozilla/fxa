@@ -119,6 +119,21 @@ firefox-promo-banner-switch-heading = Rychlé přepnutí. Snadné zapojení.
 firefox-promo-banner-switch-description = Když přejdete na { -brand-firefox }, můžete si přenést své záložky, hesla, historii a další údaje, abyste mohli pokračovat v prohlížení webu bez problémů.
 firefox-promo-banner-switch-cta = Přejít na { -brand-firefox(case: "acc") }
 
+## Footer
+
+# Accessible name of the navigation landmark that holds the footer links
+footer-nav-label = Patička
+# Link to the Mozilla accounts help site
+footer-help-link = Nápověda
+# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
+footer-preferences-button = Jazyk a vzhled
+# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
+footer-preferences-button-language = Jazyk
+# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+footer-preferences-button-theme = Vzhled
+# Label for the group of theme choices: System, Light, Dark
+footer-theme-legend = Vzhled
+
 ## FormPasswordInlineCriteria
 
 form-password-with-inline-criteria-signup-new-password-label =

@@ -272,6 +272,14 @@ device-info-browser-device = { $browserName } na urządzeniu { $deviceName }
 device-info-ip-address = Adres IP: { $ipAddress }
 
 
+footer-nav-label = Stopka
+footer-help-link = Pomoc
+footer-preferences-button = Język i motyw
+footer-preferences-button-language = Język
+footer-preferences-button-theme = Motyw
+footer-theme-legend = Motyw
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Hasło
 form-password-with-inline-criteria-signup-confirm-password-label =

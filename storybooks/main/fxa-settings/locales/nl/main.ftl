@@ -132,6 +132,14 @@ firefox-promo-banner-switch-description = Wanneer u naar { -brand-firefox } over
 firefox-promo-banner-switch-cta = Overstappen naar { -brand-firefox }
 
 
+footer-nav-label = Footer
+footer-help-link = Help
+footer-preferences-button = Taal en thema
+footer-preferences-button-language = Taal
+footer-preferences-button-theme = Thema
+footer-theme-legend = Thema
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Wachtwoord
 form-password-with-inline-criteria-signup-confirm-password-label =

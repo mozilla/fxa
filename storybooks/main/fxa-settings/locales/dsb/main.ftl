@@ -138,6 +138,14 @@ firefox-promo-banner-switch-description = Gaž k { -brand-firefox } pśejźośo,
 firefox-promo-banner-switch-cta = K { -brand-firefox } pśejś
 
 
+footer-nav-label = Noga
+footer-help-link = Pomoc
+footer-preferences-button = Rěc a drastwa
+footer-preferences-button-language = Rěc
+footer-preferences-button-theme = Drastwa
+footer-theme-legend = Drastwa
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Gronidło
 form-password-with-inline-criteria-signup-confirm-password-label =

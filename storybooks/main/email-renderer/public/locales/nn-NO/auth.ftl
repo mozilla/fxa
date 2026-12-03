@@ -30,6 +30,12 @@ recovery-phone-reset-password-sms-body = { $code } er gjenopprettingskoden din f
 # Messages should be limited to one segment
 # $code  - 6 digit code used to sign in with a recovery phone as backup for account password reset
 recovery-phone-reset-password-short-body = { -brand-mozilla }-kode: { $code }
+# Default name given to a newly added passkey, shown in the user's list of passkeys in account settings. Users can rename it.
+# If the user already has a passkey with this name, a number is appended (e.g. “Passkey 2”).
+passkey-default-name = Passnøkkel
+# Default name given to a newly added hardware security key (such as a USB or NFC key used to sign in), shown in the user's list of passkeys in account settings. Users can rename it.
+# If the user already has a key with this name, a number is appended (e.g. “Security key 2”).
+passkey-default-name-security-key = SIkkerheitsnøkkel
 subplat-header-mozilla-logo-2 = <img data-l10n-name="subplat-mozilla-logo" alt="{ -brand-mozilla } logo">
 subplat-footer-mozilla-logo-2 = <img data-l10n-name="mozilla-logo-footer" alt="{ -brand-mozilla } logo">
 subplat-automated-email = Dette er ei automatisk e-postmelding: Dersom du har motteke denne e-posten ved en feil, treng du ikkje å gjera noko.
@@ -260,14 +266,14 @@ subscriptionAccountDeletion-content-cancelled-2 = Du har nyleg sletta { -product
 subscriptionAccountReminderFirst-subject = Påminning: Fullfør oppretting av kontoen din
 subscriptionAccountReminderFirst-title = Du har ikkje tilgang til abonnementet ditt enno
 subscriptionAccountReminderFirst-content-info-3 = For nokre dager sidan oppretta du ein { -product-mozilla-account }, men stadfesta han aldri. Vi håpar du fullfører konfigureringa av kontoen din, slik at du kan bruke det nye abonnementet ditt.
-subscriptionAccountReminderFirst-content-select-2 = Vel «Opprett passord» for å setje opp eit nytt passord og fullfør stadfestinga av kontoen din.
-subscriptionAccountReminderFirst-action = Opprett passord
+subscriptionAccountReminderFirst-content-select-2 = Vel «Lag passord» for å setje opp eit nytt passord og fullfør stadfestinga av kontoen din.
+subscriptionAccountReminderFirst-action = Lag passord
 subscriptionAccountReminderFirst-action-plaintext = { subscriptionAccountReminderFirst-action }:
 subscriptionAccountReminderSecond-subject = Siste påminning: Konfigurer kontoen din
 subscriptionAccountReminderSecond-title-2 = Velkomen til { -brand-mozilla }!
 subscriptionAccountReminderSecond-content-info-3 = For nokre dager sidan oppretta du ein { -product-mozilla-account }, men stadfesta han aldri. Vi håpar du fullfører konfigureringa av kontoen din, slik at du kan bruke det nye abonnementet ditt.
-subscriptionAccountReminderSecond-content-select-2 = Vel «Opprett passord» for å setje opp eit nytt passord og fullfør stadfestinga av kontoen din.
-subscriptionAccountReminderSecond-action = Opprett passord
+subscriptionAccountReminderSecond-content-select-2 = Vel «Lag passord» for å setje opp eit nytt passord og fullfør stadfestinga av kontoen din.
+subscriptionAccountReminderSecond-action = Lag passord
 subscriptionAccountReminderSecond-action-plaintext = { subscriptionAccountReminderSecond-action }:
 # Variables
 #   $productName (String) - The name of the subscribed product, e.g. Mozilla VPN

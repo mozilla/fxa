@@ -171,6 +171,14 @@ firefox-promo-banner-switch-description = При переходе на { -brand-
 firefox-promo-banner-switch-cta = Перейти на { -brand-firefox }
 
 
+footer-nav-label = Нижний колонтитул
+footer-help-link = Справка
+footer-preferences-button = Язык и тема
+footer-preferences-button-language = Язык
+footer-preferences-button-theme = Тема
+footer-theme-legend = Тема
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Пароль
 form-password-with-inline-criteria-signup-confirm-password-label =

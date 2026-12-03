@@ -169,6 +169,14 @@ firefox-promo-banner-switch-description = Ha a { -brand-firefox }ra vált, akkor
 firefox-promo-banner-switch-cta = Váltás erre: { -brand-firefox }
 
 
+footer-nav-label = Lábléc
+footer-help-link = Súgó
+footer-preferences-button = Nyelv és téma
+footer-preferences-button-language = Nyelv
+footer-preferences-button-theme = Téma
+footer-theme-legend = Téma
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Jelszó
 form-password-with-inline-criteria-signup-confirm-password-label =

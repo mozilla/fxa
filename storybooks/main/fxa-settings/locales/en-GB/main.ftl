@@ -132,6 +132,14 @@ firefox-promo-banner-switch-description = When you switch to { -brand-firefox },
 firefox-promo-banner-switch-cta = Switch to { -brand-firefox }
 
 
+footer-nav-label = Footer
+footer-help-link = Help
+footer-preferences-button = Language and theme
+footer-preferences-button-language = Language
+footer-preferences-button-theme = Theme
+footer-theme-legend = Theme
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Password
 form-password-with-inline-criteria-signup-confirm-password-label =

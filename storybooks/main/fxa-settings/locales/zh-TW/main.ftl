@@ -120,6 +120,14 @@ firefox-promo-banner-switch-description = 改用 { -brand-firefox } 時，還是
 firefox-promo-banner-switch-cta = 改用 { -brand-firefox }
 
 
+footer-nav-label = 頁尾
+footer-help-link = 說明
+footer-preferences-button = 語言與佈景主題
+footer-preferences-button-language = 語言
+footer-preferences-button-theme = 佈景主題
+footer-theme-legend = 佈景主題
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = 密碼
 form-password-with-inline-criteria-signup-confirm-password-label =

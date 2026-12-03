@@ -104,6 +104,21 @@ firefox-promo-banner-switch-heading = 快速切換、容易適應。
 firefox-promo-banner-switch-description = 改用 { -brand-firefox } 時，還是可以將書籤、密碼、瀏覽紀錄等資料帶過來，上網不漏拍。
 firefox-promo-banner-switch-cta = 改用 { -brand-firefox }
 
+## Footer
+
+# Accessible name of the navigation landmark that holds the footer links
+footer-nav-label = 頁尾
+# Link to the Mozilla accounts help site
+footer-help-link = 說明
+# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
+footer-preferences-button = 語言與佈景主題
+# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
+footer-preferences-button-language = 語言
+# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+footer-preferences-button-theme = 佈景主題
+# Label for the group of theme choices: System, Light, Dark
+footer-theme-legend = 佈景主題
+
 ## FormPasswordInlineCriteria
 
 form-password-with-inline-criteria-signup-new-password-label =

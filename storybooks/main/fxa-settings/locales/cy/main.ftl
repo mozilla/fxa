@@ -144,6 +144,14 @@ firefox-promo-banner-switch-description = Pan fyddwch yn newid i { -brand-firefo
 firefox-promo-banner-switch-cta = Newid i { -brand-firefox }
 
 
+footer-nav-label = Troedyn
+footer-help-link = Cymorth
+footer-preferences-button = Iaith a thema
+footer-preferences-button-language = Iaith
+footer-preferences-button-theme = Thema
+footer-theme-legend = Thema
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Cyfrinair
 form-password-with-inline-criteria-signup-confirm-password-label =

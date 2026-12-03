@@ -1,8 +1,8 @@
 {
-  "commit": "38265db303a6fae84b4220544a583b6d8f283cbe",
-  "summary": "Merge pull request #21898 from mozilla/FXA-15112",
-  "description": "feat(settings): finalize delete Sync data copy, alerts and l10n",
-  "timestamp": 1796236439000,
+  "commit": "753ccf92f7aed5e20bbbf8650826763a51ca5c3a",
+  "summary": "Merge pull request #21474 from mozilla/dependabot/npm_and_yarn/apollo/client-4.3.0",
+  "description": "chore(deps): bump @apollo/client from 3.13.8 to 4.3.0",
+  "timestamp": 1796306246000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

@@ -116,6 +116,21 @@ firefox-promo-banner-switch-heading = C’est rapide et la configuration est fac
 firefox-promo-banner-switch-description = Lorsque vous passez à { -brand-firefox }, vous pouvez emporter vos marque-pages, mots de passe, historique et plus encore pour naviguer sans perdre le fil.
 firefox-promo-banner-switch-cta = Passer à { -brand-firefox }
 
+## Footer
+
+# Accessible name of the navigation landmark that holds the footer links
+footer-nav-label = Pied de page
+# Link to the Mozilla accounts help site
+footer-help-link = Aide
+# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
+footer-preferences-button = Langue et thème
+# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
+footer-preferences-button-language = Langue
+# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+footer-preferences-button-theme = Thème
+# Label for the group of theme choices: System, Light, Dark
+footer-theme-legend = Thème
+
 ## FormPasswordInlineCriteria
 
 form-password-with-inline-criteria-signup-new-password-label =

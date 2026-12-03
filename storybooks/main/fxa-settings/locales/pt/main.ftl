@@ -71,18 +71,6 @@ resend-link-success-banner-heading = Foi enviada uma nova ligação para o seu e
 resend-success-banner-description = Adicione { $accountsEmail } aos seus contactos para garantir uma entrega sem problemas.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Fechar faixa
-brand-prelaunch-title = { -product-firefox-accounts } será renomeada { -product-mozilla-accounts } no dia 1 de novembro
-brand-prelaunch-subtitle = Irá continuar a iniciar sessão com o mesmo nome de utilizador e palavra-passe, e não existem outras alterações nos produtos que utiliza.
-brand-postlaunch-title = Nós renomeámos as { -product-firefox-accounts } para { -product-mozilla-accounts }. Irá continuar a iniciar sessão com o mesmo nome de utilizador e palavra-passe, e não existem outras alterações nos produtos que utiliza.
-brand-learn-more = Saber mais
-brand-close-banner =
-    .alt = Fechar faixa
-brand-m-logo =
-    .alt = Logótipo m da { -brand-mozilla }
-
-
 button-back-aria-label = Retroceder
 button-back-title = Retroceder
 
@@ -93,15 +81,6 @@ recovery-key-pdf-download-error = Pedimos desculpa, mas ocorreu um problema ao t
 
 button-passkey-signin = Iniciar sessão com chave-passe
 button-passkey-signin-loading = A iniciar sessão com segurança…
-
-
-choose-newsletters-prompt-2 = Obtenha mais da { -brand-mozilla }:
-choose-newsletters-option-latest-news =
-    .label = Obtenha as nossas notícias e atualizações de produtos mais recentes
-choose-newsletters-option-test-pilot =
-    .label = Acesso antecipado para testar novos produtos
-choose-newsletters-option-reclaim-the-internet =
-    .label = Alertas de ação para recuperar a Internet
 
 
 dark-mode-toggle-light = Claro
@@ -321,11 +300,6 @@ remember-password-passkey-text = Tem uma chave-passe ou lembra-se da sua palavra
 remember-password-signin-link = Iniciar sessão
 
 
-primary-email-confirmation-link-reused = O e-mail primário já foi confirmado
-signin-confirmation-link-reused = O início de sessão já foi confirmado
-confirmation-link-reused-message = A ligação de confirmação já foi utilizada e só pode ser utilizada uma vez.
-
-
 locale-toggle-select-label = Selecionar idioma
 locale-toggle-browser-default = Predefinição do navegador
 error-bad-request = Pedido inválido
@@ -337,10 +311,6 @@ pair-unsupported-hint-step-close-page = Fechar esta página
 pair-unsupported-hint-step-app-menu = Toque no <b>menu da aplicação</b>
 pair-unsupported-hint-step-sign-in = <b>Inicie sessão</b>, depois digitalize o código
 pair-unsupported-hint-learn-more-link = Saber mais
-
-
-password-info-balloon-why-password-info = Precisa desta palavra-passe para aceder a quaisquer dados encriptados guardados connosco.
-password-info-balloon-reset-risk-info = Uma reposição significa a perda potencial de dados, tais como palavras-passe e marcadores.
 
 
 password-strength-long-instruction = Escolha uma palavra-passe forte que não tenha utilizado noutros sites. Certifique-se que cumpre os requisitos de segurança:

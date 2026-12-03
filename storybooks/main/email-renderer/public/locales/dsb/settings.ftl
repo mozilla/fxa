@@ -122,6 +122,21 @@ firefox-promo-banner-switch-heading = Malsnje pśejś. Lažko se zažywiś.
 firefox-promo-banner-switch-description = Gaž k { -brand-firefox } pśejźośo, móžośo swóje cytańske znamjenja, gronidła, historiju a wěcej sobu pśinjasć, aby mógł njepśestawajucy dalej pśeglědowaś.
 firefox-promo-banner-switch-cta = K { -brand-firefox } pśejś
 
+## Footer
+
+# Accessible name of the navigation landmark that holds the footer links
+footer-nav-label = Noga
+# Link to the Mozilla accounts help site
+footer-help-link = Pomoc
+# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
+footer-preferences-button = Rěc a drastwa
+# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
+footer-preferences-button-language = Rěc
+# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+footer-preferences-button-theme = Drastwa
+# Label for the group of theme choices: System, Light, Dark
+footer-theme-legend = Drastwa
+
 ## FormPasswordInlineCriteria
 
 form-password-with-inline-criteria-signup-new-password-label =

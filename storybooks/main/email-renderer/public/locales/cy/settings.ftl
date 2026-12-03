@@ -128,6 +128,21 @@ firefox-promo-banner-switch-heading = Cyflym i newid. Hawdd i ymgartrefu.
 firefox-promo-banner-switch-description = Pan fyddwch yn newid i { -brand-firefox }, gallwch ddod â'ch nodau tudalen, cyfrineiriau, hanes a mwy er mwyn i chi allu pori heb golli dim.
 firefox-promo-banner-switch-cta = Newid i { -brand-firefox }
 
+## Footer
+
+# Accessible name of the navigation landmark that holds the footer links
+footer-nav-label = Troedyn
+# Link to the Mozilla accounts help site
+footer-help-link = Cymorth
+# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
+footer-preferences-button = Iaith a thema
+# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
+footer-preferences-button-language = Iaith
+# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+footer-preferences-button-theme = Thema
+# Label for the group of theme choices: System, Light, Dark
+footer-theme-legend = Thema
+
 ## FormPasswordInlineCriteria
 
 form-password-with-inline-criteria-signup-new-password-label =

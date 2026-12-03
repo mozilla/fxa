@@ -113,6 +113,19 @@ firefox-promo-banner-mobile-cta = חיבור מכשיר
 firefox-promo-banner-switch-description = בעת המעבר ל־{ -brand-firefox }, ניתן להביא את הסימניות, הססמאות, ההיסטוריה שלך ועוד, כך שאפשר לגלוש בלי לפספס פעימה.
 firefox-promo-banner-switch-cta = מעבר ל־{ -brand-firefox }
 
+## Footer
+
+# Link to the Mozilla accounts help site
+footer-help-link = עזרה
+# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
+footer-preferences-button = שפה וערכת נושא
+# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
+footer-preferences-button-language = שפה
+# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+footer-preferences-button-theme = ערכת נושא
+# Label for the group of theme choices: System, Light, Dark
+footer-theme-legend = ערכת נושא
+
 ## FormPasswordInlineCriteria
 
 form-password-with-inline-criteria-signup-new-password-label =
