@@ -1,8 +1,8 @@
 {
-  "commit": "fa9f539e2ec32168a08a1d78d008d370f3c90714",
-  "summary": "Merge pull request #21906 from mozilla/FXA-14219-v2",
-  "description": "fix(emails): restore app store badges in new mailer emails",
-  "timestamp": 1796320567000,
+  "commit": "90f55fd31d529a38dae7372aa85d4806b31f99ee",
+  "summary": "Merge pull request #21862 from mozilla/blender/security-bump-ip-address",
+  "description": "chore(deps): bump ip-address to >=10.7.4",
+  "timestamp": 1796321143000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
