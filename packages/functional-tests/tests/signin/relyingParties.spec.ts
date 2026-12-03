@@ -30,6 +30,7 @@ test.describe('severity-1 #smoke', () => {
   });
 
   test('disconnect RP', async ({
+    page,
     pages: { relier, settings, signin },
     testAccountTracker,
   }) => {
@@ -51,6 +52,12 @@ test.describe('severity-1 #smoke', () => {
     // Sign out of 123Done
     const rp = services.find((service) => service.name.includes('123'));
     await rp?.signout();
+    await expect(page.getByTestId('nav-link-connected-services')).toHaveClass(
+      /(^|\s)nav-active(\s|$)/
+    );
+    await expect(page.getByTestId('nav-link-profile')).not.toHaveClass(
+      /(^|\s)nav-active(\s|$)/
+    );
 
     await expect(settings.alertBar).toBeVisible();
 

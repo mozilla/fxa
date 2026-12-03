@@ -196,27 +196,11 @@ export const PageSettings = ({
     account.hasPassword &&
     !recoveryKey.exists;
 
-  // Scroll to effect
-  const profileRef = useRef<HTMLDivElement>(null);
-  const securityRef = useRef<HTMLDivElement>(null);
-  const connectedServicesRef = useRef<HTMLDivElement>(null);
-  const linkedAccountsRef = useRef<HTMLDivElement>(null);
-  const dataCollectionRef = useRef<HTMLDivElement>(null);
-
   return (
     <div id="fxa-settings" className="flex">
       <Head />
       <div className="hidden desktop:block desktop:flex-2">
-        <SideBar
-          {...{
-            profileRef,
-            securityRef,
-            connectedServicesRef,
-            linkedAccountsRef,
-            dataCollectionRef,
-            vpnPromo,
-          }}
-        />
+        <SideBar {...{ vpnPromo }} />
       </div>
       <div className="flex flex-col flex-7 max-w-full gap-8 mt-10">
         {eligibleForFirefoxPromo && (
@@ -224,10 +208,9 @@ export const PageSettings = ({
         )}
         {eligibleForRecoveryPhonePromo && <RecoveryPhonePromoBanner />}
         {eligibleForRecoveryKeyPromo && <AccountRecoveryKeyPromoBanner />}
-        <Profile ref={profileRef} />
-        <Security ref={securityRef} />
+        <Profile />
+        <Security />
         <ConnectedServices
-          ref={connectedServicesRef}
           showConnectDeviceButton={
             browserCanPair &&
             isPairingSupported({
@@ -236,8 +219,8 @@ export const PageSettings = ({
             })
           }
         />
-        <LinkedAccounts ref={linkedAccountsRef} />
-        <DataCollection ref={dataCollectionRef} />
+        <LinkedAccounts />
+        <DataCollection />
         <div className="flex mx-4 tablet:mx-0" id="delete-account">
           <Localized id="delete-account-link">
             <Link
