@@ -148,7 +148,7 @@ export const UnitRowRecoveryKey = () => {
       }}
     >
       <FtlMsg id="rk-content-explain">
-        <p className="text-sm mt-3">
+        <p className="text-sm mt-2">
           Restore your information when you forget your password.
         </p>
       </FtlMsg>

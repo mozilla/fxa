@@ -79,7 +79,7 @@ export const Security = forwardRef<HTMLDivElement>((_, ref) => {
               passwordCreated > 0 && <PwdDate {...{ passwordCreated }} />
             ) : (
               <Localized id="security-set-password">
-                <p className="text-sm mt-3">
+                <p className="text-sm mt-2">
                   Set a password to sync and use certain account security
                   features.
                 </p>
