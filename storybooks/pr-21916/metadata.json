@@ -1,8 +1,8 @@
 {
-  "commit": "c844e4492b06f1671115a08e20fdc9fe7b314970",
+  "commit": "74e43c946708c0d6cc2b42a8ee6702c8a473db8a",
   "summary": "fix(settings): set Nova nav links to 40px min height",
   "description": "Because:\n\n- Nova Settings nav links rendered 48px tall; Figma shows 40px.\n\nThis commit:\n\n- Gives novaNavItemClasses a 40px min height with the label centered.\n- Uses 2px block padding so the 33px mobile line also stays at 40px.\n- Keeps the external-link icons from shrinking in the new flex row.\n\nCloses FXA-15178",
-  "timestamp": 1796325069000,
+  "timestamp": 1796326094000,
   "storybooks": [
     "fxa-settings"
   ],
