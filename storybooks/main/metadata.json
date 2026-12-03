@@ -1,8 +1,8 @@
 {
-  "commit": "753ccf92f7aed5e20bbbf8650826763a51ca5c3a",
-  "summary": "Merge pull request #21474 from mozilla/dependabot/npm_and_yarn/apollo/client-4.3.0",
-  "description": "chore(deps): bump @apollo/client from 3.13.8 to 4.3.0",
-  "timestamp": 1796306246000,
+  "commit": "d4e159a749038f755d29e87c50b3f36565bd7343",
+  "summary": "Merge pull request #21909 from mozilla/blender/security-bump-http-proxy-middleware",
+  "description": "chore(deps): bump http-proxy-middleware to >=3.0.7",
+  "timestamp": 1796311509000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

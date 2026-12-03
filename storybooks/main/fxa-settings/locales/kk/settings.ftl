@@ -116,6 +116,21 @@ firefox-promo-banner-switch-heading = Жылдам ауысу. Оңай орна
 firefox-promo-banner-switch-description = { -brand-firefox } ішіне ауысқан кезде, бетбелгілер, парольдер, шолу тарихы және т.б. алып жүре аласыз, осылайша сіз еш кедергісіз шолуды бастай аласыз.
 firefox-promo-banner-switch-cta = { -brand-firefox } ішіне ауысу
 
+## Footer
+
+# Accessible name of the navigation landmark that holds the footer links
+footer-nav-label = Төменгі колонтитул
+# Link to the Mozilla accounts help site
+footer-help-link = Көмек
+# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
+footer-preferences-button = Тіл және тема
+# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
+footer-preferences-button-language = Тіл
+# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+footer-preferences-button-theme = Тема
+# Label for the group of theme choices: System, Light, Dark
+footer-theme-legend = Тема
+
 ## FormPasswordInlineCriteria
 
 form-password-with-inline-criteria-signup-new-password-label =
