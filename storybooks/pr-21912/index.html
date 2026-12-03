@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Storybooks for commit af923ea828a4478cf058789fbd24bbd452777796</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.6;
+    }
+    h1 { font-size: 1.5rem; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 0.75rem 0; }
+    a { color: #0969da; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    dl { margin-top: 2rem; }
+    dt { font-weight: 600; margin-top: 1rem; color: #333; }
+    dd { margin: 0.25rem 0 0 0; color: #666; }
+    pre { margin: 0; white-space: pre-wrap; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <h1>Storybooks for commit af923ea828a4478cf058789fbd24bbd452777796</h1>
+  <ul>
+    <li><a href="./fxa-settings/">fxa-settings</a></li>
+  </ul>
+  <dl>
+    <dt>Date</dt>
+    <dd>12/3/2026, 6:22:21 PM UTC</dd>
+    <dt>Summary</dt>
+    <dd><pre>fix(settings): record totpVerifiedAt after passkey sign-in and 2FA setup</pre></dd>
+    <dt>Description</dt>
+    <dd><pre>Because:
+
+* The pairing TOTP gate asked for a code again right after passkey
+  sign-in or TOTP setup, because only a TOTP code set totpVerifiedAt.
+
+This commit:
+
+* Records totpVerifiedAt after passkey sign-in on a TOTP account.
+* Records it after inline and Settings TOTP setup succeed.
+* Updates the totpVerifiedAt and pairing gate doc comments.
+
+Closes FXA-15185</pre></dd>
+  </dl>
+</body>
+</html>
