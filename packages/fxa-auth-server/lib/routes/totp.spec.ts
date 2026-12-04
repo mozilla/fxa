@@ -97,6 +97,9 @@ function setup(results: any, errors: any, routePath: string, reqOpts: any) {
     return Promise.resolve();
   });
   db.totpToken = jest.fn(() => {
+    if (errors.totpToken) {
+      return Promise.reject(errors.totpToken);
+    }
     return Promise.resolve({
       verified: results?.totpTokenVerified || false,
       enabled: results?.totpTokenEnabled || false,
@@ -310,6 +313,53 @@ describe('totp', () => {
         expect(db.totpToken).toHaveBeenCalledTimes(1);
       });
     });
+
+    it('contract: GET /totp/exists accepts session and passwordForgot tokens', () => {
+      const route = getRoute(
+        makeRoutes({ db: mocks.mockDB() }),
+        '/totp/exists'
+      );
+      expect(route.options.auth.strategies).toEqual([
+        'multiStrategySessionTokenBearer',
+        'multiStrategyPasswordForgotTokenBearer',
+        'multiStrategySessionToken',
+        'multiStrategyPasswordForgotToken',
+      ]);
+    });
+
+    const tokenCredentials = [
+      { token: 'sessionToken', credentials: { uid: 'uid', id: sessionId } },
+      {
+        token: 'passwordForgotToken',
+        credentials: { uid: 'uid', id: 'pfid', passCode: 'code', tries: 3 },
+      },
+    ];
+
+    it.each(tokenCredentials)(
+      'contract: GET /totp/exists returns exists and verified with a $token',
+      async ({ credentials }) => {
+        const response = await setup(
+          { db: { email: TEST_EMAIL }, totpTokenVerified: true },
+          {},
+          '/totp/exists',
+          { ...requestOptions, credentials }
+        );
+        expect(response).toEqual({ exists: true, verified: true });
+      }
+    );
+
+    it.each(tokenCredentials)(
+      'contract: GET /totp/exists returns exists false with a $token and no TOTP',
+      async ({ credentials }) => {
+        const response = await setup(
+          { db: { email: TEST_EMAIL } },
+          { totpToken: authErrors.totpTokenNotFound() },
+          '/totp/exists',
+          { ...requestOptions, credentials }
+        );
+        expect(response).toEqual({ exists: false, verified: false });
+      }
+    );
   });
 
   // Note: this endpoint only verifies sessions; setup flow is covered by /mfa/totp/setup/* tests.
