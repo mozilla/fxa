@@ -1,8 +1,8 @@
 {
-  "commit": "897f6f615b6080d796bd5bba55d963b2997e20e8",
-  "summary": "Merge pull request #21926 from mozilla/fxa-15241",
-  "description": "feat(auth): replace hapi-swagger with one /swagger.json generator",
-  "timestamp": 1796407104000,
+  "commit": "eef5be2bd09893af0d780238f62fcf1d41a75ebe",
+  "summary": "Merge pull request #21843 from mozilla/fxa-15135",
+  "description": "fix(auth): reject strict-invalid emails on account and email create",
+  "timestamp": 1796426568000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

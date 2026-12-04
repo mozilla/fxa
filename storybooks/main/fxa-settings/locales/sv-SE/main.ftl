@@ -472,7 +472,7 @@ dc-learn-more = Läs mer
 
 
 dc-subheader-synced-data = Synkroniserad data
-dc-synced-data-content = Ta bort synkroniserad data lagrad på { -brand-mozilla }s servrar. Detta tar inte automatiskt bort data på dina enheter eller stänger av synkronisering. För att hantera vad som synkroniseras på den här enheten, <accountSettingsLink>gå till Konto och synkronisera</accountSettingsLink> i { -brand-firefox }-inställningarna.
+dc-synced-data-content = Ta bort synkroniserade data som lagras på { -brand-mozilla }:s servrar. Det här tar inte automatiskt bort data från dina enheter eller inaktiverar synkroniseringen. Om du vill hantera vad som synkroniseras på den här enheten kan du <accountSettingsLink>gå till Konto och synkronisering</accountSettingsLink> i inställningarna för { -brand-firefox }.
 dc-synced-data-delete-button = Ta bort synkroniserad data
 drop-down-menu-title-2 = { -product-mozilla-account }-meny
 drop-down-menu-signed-in-as-v2 = Inloggad som
@@ -484,14 +484,14 @@ flow-container-back = Tillbaka
 
 
 delete-sync-data-step-1 = Steg 1 av 2
-delete-sync-data-confirm-pwd-heading = Ange ditt lösenord igen för säkerhet
+delete-sync-data-confirm-pwd-heading = Bekräfta ditt lösenord av säkerhetsskäl
 delete-sync-data-confirm-pwd-input-label = Ange ditt lösenord
 delete-sync-data-confirm-pwd-submit-button = Fortsätt
 
 
 delete-sync-data-step-2 = Steg 2 av 2
 delete-sync-data-heading = Ta bort synkroniserad data?
-delete-sync-data-content = Detta tar bort din synkroniserade data från { -brand-mozilla }s servrar, inte dina enheter. Om synkronisering är på synkroniseras din data tillbaka till { -brand-mozilla }:s servrar. Synkroniseringen fortsätter överallt där du är inloggad.
+delete-sync-data-content = Det här tar bort dina synkroniserade data från { -brand-mozilla }:s servrar, men inte från dina enheter. Om synkronisering är aktiverad synkroniseras dina data tillbaka till { -brand-mozilla }:s servrar. Synkroniseringen fortsätter på alla enheter där du är inloggad.
 delete-sync-data-this-device = { $deviceName } (denna enhet)
 delete-sync-data-unknown-device = Okänd enhet
 delete-sync-data-sign-out-heading = Logga ut för att stoppa synkronisering av data
@@ -764,10 +764,10 @@ delete-account-delete-button-2 = Ta bort
 
 delete-sync-data-page-title = Ta bort synkroniserad data
 delete-sync-data-back-button-title = Tillbaka till inställningar
-delete-sync-data-success = Din synkroniserade data har tagits bort från { -brand-mozilla }s servrar.
-delete-sync-data-success-still-signed-in = Din synkroniserade data har tagits bort från { -brand-mozilla }s servrar. Data synkroniseras tillbaka var du fortfarande är inloggad.
-delete-sync-data-error = Vi kunde inte ta bort din synkroniserade data från { -brand-mozilla }s servrar. Försök igen senare.
-delete-sync-data-sign-out-error = Din synkroniserade data har tagits bort från { -brand-mozilla }s servrar. Vi kunde inte logga ut från vissa enheter. Försök igen senare.
+delete-sync-data-success = Din synkroniserade data har tagits bort från { -brand-mozilla }:s servrar.
+delete-sync-data-success-still-signed-in = Dina synkroniserade data har tagits bort från { -brand-mozilla }:s servrar. De synkroniseras igen på alla enheter där du fortfarande är inloggad.
+delete-sync-data-error = Det gick inte att ta bort dina synkroniserade data från { -brand-mozilla }:s servrar. Försök igen senare.
+delete-sync-data-sign-out-error = Dina synkroniserade data har tagits bort från { -brand-mozilla }:s servrar. Det gick inte att logga ut från vissa enheter. Försök igen senare.
 
 
 display-name-page-title =
@@ -997,7 +997,7 @@ passkey-row-header = Lösenordsnycklar
 passkey-row-enabled = Aktiverad
 passkey-row-not-set = Inte inställd
 passkey-row-action-create = Skapa
-passkey-row-action-create-label = Skapa lösenord
+passkey-row-action-create-label = Skapa lösenordsnyckel
 passkey-row-description = Gör inloggningen enklare och säkrare genom att använda din telefon eller annan enhet som stöds för att komma in på ditt konto.
 passkey-row-info-link-2 = Läs mer
 passkey-row-max-limit-banner =
@@ -1205,8 +1205,8 @@ index-account-info = Ett { -product-mozilla-account } låser också upp åtkomst
 index-email-input =
     .label = Ange din e-postadress
 index-account-delete-success = Kontot har tagits bort
-index-delete-sync-data-success = Din synkroniserade data har tagits bort från { -brand-mozilla }s servrar.
-index-delete-sync-data-success-still-signed-in = Din synkroniserade data har tagits bort från { -brand-mozilla }s servrar. Data synkroniseras tillbaka var du fortfarande är inloggad.
+index-delete-sync-data-success = Dina synkroniserade data har tagits bort från { -brand-mozilla }:s servrar.
+index-delete-sync-data-success-still-signed-in = Dina synkroniserade data har tagits bort från { -brand-mozilla }:s servrar. De synkroniseras tillbaka på enheter där du fortfarande är inloggad.
 index-email-bounced = Ditt bekräftelsemejl har just returnerats. Har du skrivit fel e-post?
 
 
