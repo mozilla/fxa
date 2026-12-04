@@ -65,7 +65,7 @@ To reduce documentation needs and address that auth-server will not be reasonabl
 
 ### Evolve/improve our ad-hoc application architecture with docs, tools, etc.
 
-Our existing ad-hoc structure typically involves a few chosen libraries and a basic directory structure. Error handling differs in several of the back-end services, while validation is always provided by the `joi` library. To document our ad-hoc application architecture we would first need to make clear choices about what libraries we use and how their use should be structured in the application. We could then write tooling and documentation around these choices.
+Our existing ad-hoc structure typically involves a few chosen libraries and a basic directory structure. Error handling differs in several of the back-end services, while validation is always provided by the `joi` library. [ADR-0054](0054-zod-dto-contracts.md) proposes an exception for the auth-server routes that `fxa-settings` calls: they move to Zod, and the exception applies when those routes migrate. To document our ad-hoc application architecture we would first need to make clear choices about what libraries we use and how their use should be structured in the application. We could then write tooling and documentation around these choices.
 
 - Pros:
   - Could be easier to convert our existing backend services as they will likely be closer in libs/structure to the choosen structure if desired.
