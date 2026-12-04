@@ -56,6 +56,12 @@ exports.scope = Joi.extend({
   },
 }).scope();
 
+// For responses only. The request limit doesn't apply to a stored scope, which
+// can accumulate service scopes through token exchange. The DB column bounds
+// what's stored; a limit here could only fail a response after its tokens were
+// written.
+exports.responseScope = Joi.string().allow('');
+
 exports.redirectUri = Joi.string()
   .max(256)
   .regex(/^[a-zA-Z0-9\-_\/.:?=&]+$/);
