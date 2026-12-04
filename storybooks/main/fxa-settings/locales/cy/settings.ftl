@@ -635,8 +635,8 @@ dc-learn-more = Dysgu rhagor
 
 dc-subheader-synced-data = Data wedi'i gydweddu
 # <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
-dc-synced-data-content = Dileu data cysoni sydd wedi'i storio ar weinyddion { -brand-mozilla }. Ni fydd hyn yn dileu data ar eich dyfeisiau yn awtomatig nac yn diffodd cysoni. I reoli'r hyn sy'n cysoni ar y ddyfais hon, <accountSettingsLink> ewch i Account a chysoni</accountSettingsLink> yng Ngosodiadau { -brand-firefox }.
-dc-synced-data-delete-button = Dileu data wedi'i gysoni
+dc-synced-data-content = Dileu data cydweddu sydd wedi'i gadw ar weinyddion { -brand-mozilla }. Fydd hyn ddim yn dileu data ar eich dyfeisiau yn awtomatig nac yn diffodd cydweddu. I reoli'r hyn sy'n cydweddu ar y ddyfais hon, <accountSettingsLink> ewch i'ch Cyfrif a chydweddu</accountSettingsLink> yng Ngosodiadau { -brand-firefox }.
+dc-synced-data-delete-button = Dileu data wedi'i gydweddu
 drop-down-menu-title-2 = Dewislen cyfrif { -product-mozilla-account }
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -658,14 +658,14 @@ delete-sync-data-confirm-pwd-submit-button = Parhau
 ## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
 
 delete-sync-data-step-2 = Cam 2 o 2
-delete-sync-data-heading = Dileu data cysoni?
-delete-sync-data-content = Mae hyn yn dileu eich data cysoni o weinyddion { -brand-mozilla }, nid eich dyfeisiau. Os yw cysoni ymlaen, bydd eich data yn cysoni yn ôl i weinyddion { -brand-mozilla }. Bydd cysoni'n parhau lle bynnag yr ydych wedi mewngofnodi.
+delete-sync-data-heading = Dileu data cydweddu?
+delete-sync-data-content = Mae hyn yn dileu eich data cydweddu o weinyddion { -brand-mozilla }, ond nid eich dyfeisiau. Os yw cydweddu ymlaen, bydd eich data yn cydweddu yn ôl i weinyddion { -brand-mozilla }. Bydd cydweddu'n parhau lle bynnag rydych wedi mewngofnodi.
 # $deviceName (String) - the name of the device the user is currently using
 delete-sync-data-this-device = { $deviceName } (y ddyfais hon)
 # Shown in place of a device name when the device didn't report one
 delete-sync-data-unknown-device = Dyfais anhysbys
 # Heading above the list of devices the user can choose to sign out of
-delete-sync-data-sign-out-heading = Allgofnodwch i roi'r gorau i gysoni data
+delete-sync-data-sign-out-heading = Allgofnodwch i roi'r gorau i gydweddu data
 # Shown beside a device the user checked to sign out of
 delete-sync-data-sign-out-badge = Allgofnodi
 delete-sync-data-cancel = Diddymu
@@ -1045,14 +1045,14 @@ delete-account-delete-button-2 = Dileu
 ## Delete synced data flow
 ## Reached from the "Synced data" row in Settings > Data Collection and Use.
 
-delete-sync-data-page-title = Dileu data wedi'i gysoni
+delete-sync-data-page-title = Dileu data wedi'i gydweddu
 delete-sync-data-back-button-title = Nôl i'r gosodiadau
 # Shown in Settings after the user deletes their synced data and signs out of every device
-delete-sync-data-success = Mae eich data cysoni wedi'i ddileu o weinyddion { -brand-mozilla }.
+delete-sync-data-success = Mae eich data cydweddu wedi'i ddileu o weinyddion { -brand-mozilla }.
 # Shown in Settings after the user deletes their synced data but stays signed in on at least one device
-delete-sync-data-success-still-signed-in = Mae eich data cysoni wedi'i ddileu o weinyddion { -brand-mozilla }. Bydd data yn cysoni yn ôl lle bynnag yr ydych wedi mewngofnodi o hyd.
-delete-sync-data-error = Ni allem ddileu eich data cysoni o weinyddion { -brand-mozilla }. Ceisiwch eto yn nes ymlaen.
-delete-sync-data-sign-out-error = Mae eich data cysoni wedi'i ddileu o weinyddion { -brand-mozilla }. Ni allem allgofnodi o rai dyfeisiau. Ceisiwch eto yn nes ymlaen.
+delete-sync-data-success-still-signed-in = Mae eich data cydweddu wedi'i ddileu o weinyddion { -brand-mozilla }. Bydd data yn cydweddu yn ôl lle bynnag  rydych dal wedi mewngofnodi.
+delete-sync-data-error = Doedd dim modd dileu eich data cydweddu o weinyddion { -brand-mozilla }. Ceisiwch eto yn nes ymlaen.
+delete-sync-data-sign-out-error = Mae eich data cydweddu wedi'i ddileu o weinyddion { -brand-mozilla }. Doedd dim modd allgofnodi o rai dyfeisiau. Ceisiwch eto yn nes ymlaen.
 
 ## Display name page
 
@@ -1385,7 +1385,7 @@ passkey-row-enabled = Galluogwyd
 passkey-row-not-set = Heb ei Osod
 passkey-row-action-create = Creu
 # Screen reader label for the button that creates a passkey. Must start with the passkey-row-action-create text.
-passkey-row-action-create-label = Creu cyfrinair
+passkey-row-action-create-label = Creu cyfrinallwedd
 passkey-row-description = Gwnewch fewngofnodi'n haws ac yn fwy diogel trwy ddefnyddio'ch ffôn neu ddyfais arall sy'n cael ei gefnogi i fynd i'ch cyfrif.
 # External link to a support article about passkeys.
 passkey-row-info-link-2 = Dysgu rhagor
@@ -1711,9 +1711,9 @@ index-email-input =
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
 index-account-delete-success = Cyfrif wedi ei ddileu'n llwyddiannus
 # When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
-index-delete-sync-data-success = Mae eich data cysoni wedi'i ddileu o weinyddion { -brand-mozilla }.
+index-delete-sync-data-success = Mae eich data cydweddu wedi'i ddileu o weinyddion { -brand-mozilla }.
 # Like index-delete-sync-data-success, shown when the user kept at least one other syncing device signed in
-index-delete-sync-data-success-still-signed-in = Mae eich data cysoni wedi'i ddileu o weinyddion { -brand-mozilla }. Bydd data yn cysoni yn ôl lle bynnag yr ydych wedi mewngofnodi o hyd.
+index-delete-sync-data-success-still-signed-in = Mae eich data cydweddu wedi'i ddileu o weinyddion { -brand-mozilla }. Bydd data yn cydweddu yn ôl lle bynnag yr ydych dal wedi mewngofnodi.
 # Displayed when users try to sign up for an account and their confirmation code email bounces
 index-email-bounced = Dychwelwyd eich e-bost cadarnhau. E-bost wedi'i gamdeipio?
 

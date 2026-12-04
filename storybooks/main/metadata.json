@@ -1,8 +1,8 @@
 {
-  "commit": "5d136017355e7f1f992acc92a2d5e9eb6f0ddc14",
-  "summary": "Merge pull request #21914 from mozilla/fxa-14976",
-  "description": "fix(settings): move the back arrow inside the card",
-  "timestamp": 1796394016000,
+  "commit": "ba1207ffdbdf2e3d49783a1c12e9525650a45a22",
+  "summary": "Merge pull request #21917 from mozilla/fxa-14975",
+  "description": "fix(settings): show field validation errors in Banner, not Tooltip",
+  "timestamp": 1796396024000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

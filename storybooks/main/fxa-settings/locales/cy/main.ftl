@@ -482,8 +482,8 @@ dc-learn-more = Dysgu rhagor
 
 
 dc-subheader-synced-data = Data wedi'i gydweddu
-dc-synced-data-content = Dileu data cysoni sydd wedi'i storio ar weinyddion { -brand-mozilla }. Ni fydd hyn yn dileu data ar eich dyfeisiau yn awtomatig nac yn diffodd cysoni. I reoli'r hyn sy'n cysoni ar y ddyfais hon, <accountSettingsLink> ewch i Account a chysoni</accountSettingsLink> yng Ngosodiadau { -brand-firefox }.
-dc-synced-data-delete-button = Dileu data wedi'i gysoni
+dc-synced-data-content = Dileu data cydweddu sydd wedi'i gadw ar weinyddion { -brand-mozilla }. Fydd hyn ddim yn dileu data ar eich dyfeisiau yn awtomatig nac yn diffodd cydweddu. I reoli'r hyn sy'n cydweddu ar y ddyfais hon, <accountSettingsLink> ewch i'ch Cyfrif a chydweddu</accountSettingsLink> yng Ngosodiadau { -brand-firefox }.
+dc-synced-data-delete-button = Dileu data wedi'i gydweddu
 drop-down-menu-title-2 = Dewislen cyfrif { -product-mozilla-account }
 drop-down-menu-signed-in-as-v2 = Mewngofnodwyd fel
 drop-down-menu-sign-out = Allgofnodi
@@ -500,11 +500,11 @@ delete-sync-data-confirm-pwd-submit-button = Parhau
 
 
 delete-sync-data-step-2 = Cam 2 o 2
-delete-sync-data-heading = Dileu data cysoni?
-delete-sync-data-content = Mae hyn yn dileu eich data cysoni o weinyddion { -brand-mozilla }, nid eich dyfeisiau. Os yw cysoni ymlaen, bydd eich data yn cysoni yn ôl i weinyddion { -brand-mozilla }. Bydd cysoni'n parhau lle bynnag yr ydych wedi mewngofnodi.
+delete-sync-data-heading = Dileu data cydweddu?
+delete-sync-data-content = Mae hyn yn dileu eich data cydweddu o weinyddion { -brand-mozilla }, ond nid eich dyfeisiau. Os yw cydweddu ymlaen, bydd eich data yn cydweddu yn ôl i weinyddion { -brand-mozilla }. Bydd cydweddu'n parhau lle bynnag rydych wedi mewngofnodi.
 delete-sync-data-this-device = { $deviceName } (y ddyfais hon)
 delete-sync-data-unknown-device = Dyfais anhysbys
-delete-sync-data-sign-out-heading = Allgofnodwch i roi'r gorau i gysoni data
+delete-sync-data-sign-out-heading = Allgofnodwch i roi'r gorau i gydweddu data
 delete-sync-data-sign-out-badge = Allgofnodi
 delete-sync-data-cancel = Diddymu
 delete-sync-data-delete = Dileu
@@ -780,12 +780,12 @@ delete-account-cancel-button = Diddymu
 delete-account-delete-button-2 = Dileu
 
 
-delete-sync-data-page-title = Dileu data wedi'i gysoni
+delete-sync-data-page-title = Dileu data wedi'i gydweddu
 delete-sync-data-back-button-title = Nôl i'r gosodiadau
-delete-sync-data-success = Mae eich data cysoni wedi'i ddileu o weinyddion { -brand-mozilla }.
-delete-sync-data-success-still-signed-in = Mae eich data cysoni wedi'i ddileu o weinyddion { -brand-mozilla }. Bydd data yn cysoni yn ôl lle bynnag yr ydych wedi mewngofnodi o hyd.
-delete-sync-data-error = Ni allem ddileu eich data cysoni o weinyddion { -brand-mozilla }. Ceisiwch eto yn nes ymlaen.
-delete-sync-data-sign-out-error = Mae eich data cysoni wedi'i ddileu o weinyddion { -brand-mozilla }. Ni allem allgofnodi o rai dyfeisiau. Ceisiwch eto yn nes ymlaen.
+delete-sync-data-success = Mae eich data cydweddu wedi'i ddileu o weinyddion { -brand-mozilla }.
+delete-sync-data-success-still-signed-in = Mae eich data cydweddu wedi'i ddileu o weinyddion { -brand-mozilla }. Bydd data yn cydweddu yn ôl lle bynnag  rydych dal wedi mewngofnodi.
+delete-sync-data-error = Doedd dim modd dileu eich data cydweddu o weinyddion { -brand-mozilla }. Ceisiwch eto yn nes ymlaen.
+delete-sync-data-sign-out-error = Mae eich data cydweddu wedi'i ddileu o weinyddion { -brand-mozilla }. Doedd dim modd allgofnodi o rai dyfeisiau. Ceisiwch eto yn nes ymlaen.
 
 
 display-name-page-title =
@@ -1019,7 +1019,7 @@ passkey-row-header = Cyfrinallweddi
 passkey-row-enabled = Galluogwyd
 passkey-row-not-set = Heb ei Osod
 passkey-row-action-create = Creu
-passkey-row-action-create-label = Creu cyfrinair
+passkey-row-action-create-label = Creu cyfrinallwedd
 passkey-row-description = Gwnewch fewngofnodi'n haws ac yn fwy diogel trwy ddefnyddio'ch ffôn neu ddyfais arall sy'n cael ei gefnogi i fynd i'ch cyfrif.
 passkey-row-info-link-2 = Dysgu rhagor
 passkey-row-max-limit-banner =
@@ -1228,8 +1228,8 @@ index-account-info = Mae { -product-mozilla-account } hefyd yn datgloi mynediad 
 index-email-input =
     .label = Rhowch eich e-bost
 index-account-delete-success = Cyfrif wedi ei ddileu'n llwyddiannus
-index-delete-sync-data-success = Mae eich data cysoni wedi'i ddileu o weinyddion { -brand-mozilla }.
-index-delete-sync-data-success-still-signed-in = Mae eich data cysoni wedi'i ddileu o weinyddion { -brand-mozilla }. Bydd data yn cysoni yn ôl lle bynnag yr ydych wedi mewngofnodi o hyd.
+index-delete-sync-data-success = Mae eich data cydweddu wedi'i ddileu o weinyddion { -brand-mozilla }.
+index-delete-sync-data-success-still-signed-in = Mae eich data cydweddu wedi'i ddileu o weinyddion { -brand-mozilla }. Bydd data yn cydweddu yn ôl lle bynnag yr ydych dal wedi mewngofnodi.
 index-email-bounced = Dychwelwyd eich e-bost cadarnhau. E-bost wedi'i gamdeipio?
 
 
