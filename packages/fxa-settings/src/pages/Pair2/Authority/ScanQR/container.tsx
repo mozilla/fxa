@@ -20,6 +20,7 @@ import {
 import GleanMetrics from '../../../../lib/glean';
 import firefox from '../../../../lib/channels/firefox';
 import { Constants } from '../../../../lib/constants';
+import { detectDevice } from '../../../../lib/utilities';
 import { hardNavigate } from 'fxa-react/lib/utils';
 import LoadingSpinner from 'fxa-react/components/LoadingSpinner';
 import { getPairingAccount } from '../../../../lib/pairing/pairing-account';
@@ -120,6 +121,19 @@ const ScanQRContainer = ({
       return;
     }
     if (!canApprove) {
+      // /pair and /connect_another_device check the capability before sending
+      // a browser here, so this is an entry point that does not.
+      Sentry.captureMessage(
+        'Pairing scan_qr reached by a browser that cannot approve',
+        {
+          tags: { area: 'pairing' },
+          extra: {
+            userAgent: navigator.userAgent,
+            device: detectDevice(),
+            capabilities: fxaStatusResult.fxaStatus?.capabilities,
+          },
+        }
+      );
       navigateWithQuery('/pair/unsupported', { replace: true });
       return;
     }

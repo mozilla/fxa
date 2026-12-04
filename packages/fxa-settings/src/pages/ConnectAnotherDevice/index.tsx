@@ -233,23 +233,19 @@ const ConnectAnotherDevice = ({
           : undefined;
         // The browser has to support pairing at all; which version it gets is
         // the same gate as /pair, see isPairingV2Enabled.
+        // `v=2` is an escape hatch that forces the v2 flow. Useful initially
+        // for testing, probably won't stick around forever...
         if (
           fxaStatus.fxaStatus?.capabilities?.pairing === true &&
-          isPairingV2Enabled({
-            pairing: config.pairing,
-            device,
-            userAgent: navigator.userAgent,
-            browserPairingVersion:
-              fxaStatus.fxaStatus.capabilities.pairingVersion,
-          })
+          (searchParams.get('v') === '2' ||
+            isPairingV2Enabled({
+              pairing: config.pairing,
+              device,
+              userAgent: navigator.userAgent,
+              browserPairingVersion:
+                fxaStatus.fxaStatus.capabilities.pairingVersion,
+            }))
         ) {
-          goToScanQr(pairReason);
-          return;
-        }
-
-        // Escape hatch. Allow the query params to force a v2 pairing flow. Useuful initially for testing, probably
-        // won't stick around forever...
-        if (searchParams.get('v') === '2') {
           goToScanQr(pairReason);
           return;
         }

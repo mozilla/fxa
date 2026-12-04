@@ -437,6 +437,19 @@ describe('ConnectAnotherDevice', () => {
       expect(mockNavigate).not.toHaveBeenCalled();
     });
 
+    it('does not let the v=2 query param force the v2 flow on a browser with pairing disabled', async () => {
+      renderPairingEligible(
+        { pairing: false, pairingVersion: 2 },
+        FXA_PAIRING_V2,
+        `${MOCK_PAIRING_ELIGIBLE_ROUTE}&v=2`
+      );
+
+      await waitFor(() =>
+        expect(mockNavigate).toHaveBeenCalledWith(`${MOCK_PAIR_PATH}&v=2`)
+      );
+      expect(hardNavigate).not.toHaveBeenCalled();
+    });
+
     it('renders the loading spinner while the browser capabilities are unresolved', async () => {
       renderPairingEligible(
         { overrides: { fxaStatus: undefined } },

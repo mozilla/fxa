@@ -1440,6 +1440,50 @@ describe('Pair', () => {
       expect(mockNavigate).not.toHaveBeenCalledWith('/pair/unsupported');
     });
 
+    // Firefox for Android with "Desktop site" on: a desktop user agent (the
+    // suite's default) whose fxa_status carries no `pairing` capability.
+    describe('when a desktop user agent reports no pairing capability', () => {
+      const mobileProps = {
+        fxaStatusResult: mockUseFxAStatus({
+          pairingEnabled: false,
+          pairingVersion: 2,
+        }),
+      };
+
+      it('takes the supplicant flow for a scanned channel', async () => {
+        setPairingHash(V2_HASH);
+        renderWithRouter(<Pair {...mobileProps} />, {}, v2AppContext());
+
+        await waitFor(() =>
+          expect(mockNavigate).toHaveBeenCalledWith(
+            '/pair/supplicant/connect_this_device',
+            {
+              state: { channelId: 'chan-1', channelKey: 'key-1', version: '2' },
+            }
+          )
+        );
+      });
+
+      it('goes to /pair/unsupported rather than the QR scanner without one', async () => {
+        const hardNavigateSpy = jest
+          .spyOn(ReactUtils, 'hardNavigate')
+          .mockImplementation(() => {});
+        renderWithRouter(
+          <Pair
+            fxaStatusResult={withSignedInUser(mobileProps.fxaStatusResult)}
+          />,
+          {},
+          v2AppContext()
+        );
+
+        await waitFor(() =>
+          expect(mockNavigate).toHaveBeenCalledWith('/pair/unsupported')
+        );
+        expect(hardNavigateSpy).not.toHaveBeenCalled();
+        expect(firefox.requestSignedInUser).not.toHaveBeenCalled();
+      });
+    });
+
     // Only desktop can be the authority, and it reaches /pair without a
     // channel because it is the side that mints one.
     it('reloads into the QR scanner when the hash carries no pairing channel', async () => {

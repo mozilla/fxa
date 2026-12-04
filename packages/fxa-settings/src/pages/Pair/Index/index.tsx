@@ -194,7 +194,16 @@ const Pair = ({
     []
   );
 
-  const device = deviceProp ?? detectDevice();
+  const detectedDevice = deviceProp ?? detectDevice();
+  // Firefox for Android with "Desktop site" on sends a desktop user agent, but
+  // answers fxa_status without the `pairing` capability. It is a phone, so it
+  // takes the supplicant routes below and never the authority's.
+  const device =
+    detectedDevice === Devices.FIREFOX_DESKTOP &&
+    fxaStatusResult.fxaStatusState === 'answered' &&
+    !fxaStatusResult.fxaStatus?.capabilities.pairing
+      ? Devices.FIREFOX_ANDROID
+      : detectedDevice;
   const isFirefoxDesktop = device === Devices.FIREFOX_DESKTOP;
   const isFirefoxMobile =
     device === Devices.FIREFOX_IOS || device === Devices.FIREFOX_ANDROID;

@@ -186,7 +186,10 @@ describe('Pair2/Authority/ScanQR container', () => {
     // Firefox for Android asking for the desktop site sends a desktop user
     // agent, but answers fxa_status without `pairing` and rejects
     // fxaccounts:pair_oauth_finish, so a QR shown there can never be approved.
-    it('sends a signed-in browser that cannot approve a pairing to /pair/unsupported without a channel', async () => {
+    it('reports a signed-in browser that cannot approve a pairing and sends it to /pair/unsupported without a channel', async () => {
+      const captureMessage = jest
+        .spyOn(Sentry, 'captureMessage')
+        .mockImplementation(() => '');
       renderContainer(integration, {
         ...mockUseFxAStatus({ pairingEnabled: false, pairingVersion: 2 }),
         fxaStatus: {
@@ -199,6 +202,15 @@ describe('Pair2/Authority/ScanQR container', () => {
       await waitFor(() =>
         expect(mockNavigate).toHaveBeenCalledWith('/pair/unsupported', {
           replace: true,
+        })
+      );
+      expect(captureMessage).toHaveBeenCalledWith(
+        'Pairing scan_qr reached by a browser that cannot approve',
+        expect.objectContaining({
+          extra: expect.objectContaining({
+            userAgent: navigator.userAgent,
+            capabilities: expect.objectContaining({ pairing: false }),
+          }),
         })
       );
       expect(integration.createChannel).not.toHaveBeenCalled();
