@@ -624,6 +624,10 @@ dc-learn-more = Подробнее
 
 ## Synced data row
 
+dc-subheader-synced-data = Синхронизированные данные
+# <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
+dc-synced-data-content = Удалять синхронизированные данные, хранящиеся на серверах { -brand-mozilla }. Это не приведет к автоматическому удалению данных на ваших устройствах или отключению синхронизации. Чтобы управлять тем, что синхронизируется на этом устройстве, <accountSettingsLink>перейдите в раздел «Аккаунт» и синхронизируйте</accountSettingsLink> в настройках { -brand-firefox }.
+dc-synced-data-delete-button = Удалить синхронизированные данные
 drop-down-menu-title-2 = Меню { -product-mozilla-account(case: "genitive") }
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -634,6 +638,21 @@ drop-down-menu-sign-out-error-2 = К сожалению, при выходе в�
 ## Flow Container
 
 flow-container-back = Назад
+
+## Delete synced data flow, step 1: confirm password
+
+delete-sync-data-step-1 = Шаг 1 из 2
+delete-sync-data-confirm-pwd-heading = Повторно введите пароль для безопасности
+delete-sync-data-confirm-pwd-input-label = Введите пароль
+delete-sync-data-confirm-pwd-submit-button = Продолжить
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = Шаг 2 из 2
+delete-sync-data-heading = Удалить синхронизированные данные?
+delete-sync-data-content = Это приведет к удалению ваших синхронизированных данных с серверов { -brand-mozilla }, а не с ваших устройств. Если синхронизация включена, ваши данные будут синхронизироваться с серверами { -brand-mozilla }. Синхронизация будет продолжена, где бы вы ни вошли.
+# $deviceName (String) - the name of the device the user is currently using
+delete-sync-data-this-device = { $deviceName } (это устройство)
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
