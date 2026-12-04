@@ -508,6 +508,9 @@ dc-opt-in-out-error-2 = К сожалению, при изменении ваш�
 dc-learn-more = Подробнее
 
 
+dc-subheader-synced-data = Синхронизированные данные
+dc-synced-data-content = Удалять синхронизированные данные, хранящиеся на серверах { -brand-mozilla }. Это не приведет к автоматическому удалению данных на ваших устройствах или отключению синхронизации. Чтобы управлять тем, что синхронизируется на этом устройстве, <accountSettingsLink>перейдите в раздел «Аккаунт» и синхронизируйте</accountSettingsLink> в настройках { -brand-firefox }.
+dc-synced-data-delete-button = Удалить синхронизированные данные
 drop-down-menu-title-2 = Меню { -product-mozilla-account(case: "genitive") }
 drop-down-menu-signed-in-as-v2 = Вы вошли как
 drop-down-menu-sign-out = Выйти
@@ -515,6 +518,18 @@ drop-down-menu-sign-out-error-2 = К сожалению, при выходе в�
 
 
 flow-container-back = Назад
+
+
+delete-sync-data-step-1 = Шаг 1 из 2
+delete-sync-data-confirm-pwd-heading = Повторно введите пароль для безопасности
+delete-sync-data-confirm-pwd-input-label = Введите пароль
+delete-sync-data-confirm-pwd-submit-button = Продолжить
+
+
+delete-sync-data-step-2 = Шаг 2 из 2
+delete-sync-data-heading = Удалить синхронизированные данные?
+delete-sync-data-content = Это приведет к удалению ваших синхронизированных данных с серверов { -brand-mozilla }, а не с ваших устройств. Если синхронизация включена, ваши данные будут синхронизироваться с серверами { -brand-mozilla }. Синхронизация будет продолжена, где бы вы ни вошли.
+delete-sync-data-this-device = { $deviceName } (это устройство)
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Повторно введите пароль для безопасности

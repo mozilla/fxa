@@ -1,8 +1,8 @@
 {
-  "commit": "94bb95cc3c9b8db6484199575648dc4d076ce591",
-  "summary": "Merge pull request #21927 from mozilla/agent-f2ccb4",
-  "description": "chore(deps): upgrade jose to v6",
-  "timestamp": 1796404561000,
+  "commit": "a2876a359fd6b2c98394079bf9bf58bd67f54f04",
+  "summary": "Merge pull request #21924 from mozilla/fix-delete-sync-data-smoke-stub",
+  "description": "fix(functional-tests): send WAF header from delete Sync data stub",
+  "timestamp": 1796406323000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
