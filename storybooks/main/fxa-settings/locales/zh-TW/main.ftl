@@ -455,6 +455,9 @@ dc-opt-in-out-error-2 = 很抱歉，更改您的資料收集偏好設定時發�
 dc-learn-more = 了解更多
 
 
+dc-subheader-synced-data = 同步資料
+dc-synced-data-content = 刪除儲存在 { -brand-mozilla } 伺服器上的同步資料。此操作不會刪除您裝置上的資料，也不會關閉同步功能。若要管理此裝置要同步的內容，請前往 { -brand-firefox } 設定中的<accountSettingsLink>帳號與同步</accountSettingsLink>。
+dc-synced-data-delete-button = 刪除同步的資料
 drop-down-menu-title-2 = { -product-mozilla-account } 選單
 drop-down-menu-signed-in-as-v2 = 已登入為
 drop-down-menu-sign-out = 登出
@@ -462,6 +465,15 @@ drop-down-menu-sign-out-error-2 = 很抱歉，將您登出時發生問題
 
 
 flow-container-back = 上一頁
+
+
+delete-sync-data-step-1 = 第 1 步，共 2 步
+delete-sync-data-confirm-pwd-heading = 為了保護帳號安全，請重新輸入密碼
+delete-sync-data-confirm-pwd-input-label = 請輸入您的密碼
+delete-sync-data-confirm-pwd-submit-button = 繼續
+
+
+delete-sync-data-step-2 = 第 2 步，共 2 步
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = 為了保護帳號安全，請重新輸入密碼

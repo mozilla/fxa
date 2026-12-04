@@ -482,6 +482,17 @@ drop-down-menu-sign-out-error-2 = Desolate, problema durante tu disconnexion
 flow-container-back = Retro
 
 
+delete-sync-data-step-1 = Passo 1de 2
+delete-sync-data-confirm-pwd-heading = Re-insere tu contrasigno pro securitate
+delete-sync-data-confirm-pwd-input-label = Insere tu contrasigno
+delete-sync-data-confirm-pwd-submit-button = Continuar
+
+
+delete-sync-data-step-2 = Passo 2 de 2
+delete-sync-data-cancel = Cancellar
+delete-sync-data-delete = Deler
+
+
 flow-recovery-key-confirm-pwd-heading-v2 = Re-insere tu contrasigno pro securitate
 flow-recovery-key-confirm-pwd-input-label = Insere tu contrasigno
 flow-recovery-key-confirm-pwd-submit-button = Crear clave de recuperation del conto
@@ -930,6 +941,7 @@ tfa-row-backup-phone-sim-swap-risk-link = Saper plus re risco de excambio de SIM
 passkey-sub-row-created-date = Create le: { $createdDate }
 passkey-sub-row-last-used-date = Usate le ultime vice le: { $lastUsedDate }
 passkey-sub-row-delete-title = Deler clave-contrasigno
+passkey-sub-row-remove-button = Remover
 passkey-delete-modal-heading = Deler tu clave-contrasigno?
 passkey-delete-modal-content-v3 = Iste clave-contrasigno sera removite de tu conto. Tu debera acceder usante un contrasigno, un altere clave-contrasigno, o un conto ligate.
 passkey-delete-modal-cancel-button = Cancellar

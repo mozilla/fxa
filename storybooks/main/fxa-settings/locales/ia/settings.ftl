@@ -636,6 +636,19 @@ drop-down-menu-sign-out-error-2 = Desolate, problema durante tu disconnexion
 
 flow-container-back = Retro
 
+## Delete synced data flow, step 1: confirm password
+
+delete-sync-data-step-1 = Passo 1de 2
+delete-sync-data-confirm-pwd-heading = Re-insere tu contrasigno pro securitate
+delete-sync-data-confirm-pwd-input-label = Insere tu contrasigno
+delete-sync-data-confirm-pwd-submit-button = Continuar
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = Passo 2 de 2
+delete-sync-data-cancel = Cancellar
+delete-sync-data-delete = Deler
+
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
 ## This screen asks the user to confirm their password before generating a new key
@@ -1271,6 +1284,8 @@ passkey-sub-row-created-date = Create le: { $createdDate }
 #   $lastUsedDate (String) - a localized date string
 passkey-sub-row-last-used-date = Usate le ultime vice le: { $lastUsedDate }
 passkey-sub-row-delete-title = Deler clave-contrasigno
+# Button to remove a passkey from the user's account, shown on narrow screens
+passkey-sub-row-remove-button = Remover
 passkey-delete-modal-heading = Deler tu clave-contrasigno?
 passkey-delete-modal-content-v3 = Iste clave-contrasigno sera removite de tu conto. Tu debera acceder usante un contrasigno, un altere clave-contrasigno, o un conto ligate.
 passkey-delete-modal-cancel-button = Cancellar

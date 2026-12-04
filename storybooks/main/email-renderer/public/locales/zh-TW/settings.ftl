@@ -607,6 +607,10 @@ dc-learn-more = 了解更多
 
 ## Synced data row
 
+dc-subheader-synced-data = 同步資料
+# <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
+dc-synced-data-content = 刪除儲存在 { -brand-mozilla } 伺服器上的同步資料。此操作不會刪除您裝置上的資料，也不會關閉同步功能。若要管理此裝置要同步的內容，請前往 { -brand-firefox } 設定中的<accountSettingsLink>帳號與同步</accountSettingsLink>。
+dc-synced-data-delete-button = 刪除同步的資料
 drop-down-menu-title-2 = { -product-mozilla-account } 選單
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -617,6 +621,17 @@ drop-down-menu-sign-out-error-2 = 很抱歉，將您登出時發生問題
 ## Flow Container
 
 flow-container-back = 上一頁
+
+## Delete synced data flow, step 1: confirm password
+
+delete-sync-data-step-1 = 第 1 步，共 2 步
+delete-sync-data-confirm-pwd-heading = 為了保護帳號安全，請重新輸入密碼
+delete-sync-data-confirm-pwd-input-label = 請輸入您的密碼
+delete-sync-data-confirm-pwd-submit-button = 繼續
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = 第 2 步，共 2 步
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
