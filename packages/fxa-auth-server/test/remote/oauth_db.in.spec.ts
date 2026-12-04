@@ -147,6 +147,63 @@ describe('db', () => {
     });
   });
 
+  describe('long scope storage', () => {
+    const clientId = buf(randomString(8));
+    const userId = buf(randomString(16));
+    // Desktop's full set of browser scopes.
+    const longScope = [
+      'profile:write',
+      'https://identity.mozilla.com/account/subscriptions',
+      ...['oldsync', 'relay', 'vpn', 'smartwindow', 'monitor'].map(
+        (s) => `https://identity.mozilla.com/apps/${s}`
+      ),
+    ].join(' ');
+
+    beforeAll(async () => {
+      await db.registerClient({
+        id: clientId,
+        name: 'longScopeStorageTest',
+        hashedSecret: randomString(32),
+        imageUri: 'https://example.domain/logo',
+        redirectUri: 'https://example.domain/return?foo=bar',
+        trusted: true,
+      });
+    });
+
+    afterAll(async () => {
+      await db.removeClient(clientId);
+    });
+
+    it.each([
+      [
+        'code',
+        async () => {
+          const code = await db.generateCode({
+            clientId,
+            userId,
+            scope: ScopeSet.fromString(longScope),
+            authAt: 0,
+          });
+          return (await db.getCode(code)).scope;
+        },
+      ],
+      [
+        'refresh token',
+        async () => {
+          const rt = await db.generateRefreshToken({
+            clientId,
+            userId,
+            scope: ScopeSet.fromString(longScope),
+          });
+          return (await db.getRefreshToken(encrypt.hash(rt.token))).scope;
+        },
+      ],
+    ])('stores a %s scope longer than 256 characters', async (_name, store) => {
+      expect(longScope.length).toBeGreaterThan(256);
+      expect((await store()).toString()).toBe(longScope);
+    });
+  });
+
   describe('removePublicAndCanGrantTokens', () => {
     async function testRemovalWithClient(clientOptions: any = {}) {
       const clientId = buf(randomString(8));
