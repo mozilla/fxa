@@ -455,6 +455,9 @@ dc-opt-in-out-error-2 = 很抱歉，更改您的資料收集偏好設定時發�
 dc-learn-more = 了解更多
 
 
+dc-subheader-synced-data = 同步資料
+dc-synced-data-content = 刪除儲存在 { -brand-mozilla } 伺服器上的同步資料。此操作不會刪除您裝置上的資料，也不會關閉同步功能。若要管理此裝置要同步的內容，請前往 { -brand-firefox } 設定中的<accountSettingsLink>帳號與同步</accountSettingsLink>。
+dc-synced-data-delete-button = 刪除同步的資料
 drop-down-menu-title-2 = { -product-mozilla-account } 選單
 drop-down-menu-signed-in-as-v2 = 已登入為
 drop-down-menu-sign-out = 登出
@@ -462,6 +465,24 @@ drop-down-menu-sign-out-error-2 = 很抱歉，將您登出時發生問題
 
 
 flow-container-back = 上一頁
+
+
+delete-sync-data-step-1 = 第 1 步，共 2 步
+delete-sync-data-confirm-pwd-heading = 為了保護帳號安全，請重新輸入密碼
+delete-sync-data-confirm-pwd-input-label = 請輸入您的密碼
+delete-sync-data-confirm-pwd-submit-button = 繼續
+
+
+delete-sync-data-step-2 = 第 2 步，共 2 步
+delete-sync-data-heading = 真的要刪除同步的資料嗎？
+delete-sync-data-content = 這個動作只會刪除 { -brand-mozilla } 伺服器上的同步資料，而不會刪除您裝置上的資料。若同步功能仍開啟，您的資料會再次同步至 { -brand-mozilla } 的伺服器。所有已登入的裝置都會維持同步。
+delete-sync-data-this-device = { $deviceName }（此裝置）
+delete-sync-data-unknown-device = 未知裝置
+delete-sync-data-sign-out-heading = 登出即可停止同步資料
+delete-sync-data-sign-out-badge = 登出
+delete-sync-data-cancel = 取消
+delete-sync-data-delete = 刪除
+delete-sync-data-delete-and-sign-out = 刪除並登出
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = 為了保護帳號安全，請重新輸入密碼
@@ -717,6 +738,14 @@ delete-account-cancel-button = 取消
 delete-account-delete-button-2 = 刪除
 
 
+delete-sync-data-page-title = 刪除同步的資料
+delete-sync-data-back-button-title = 回到設定
+delete-sync-data-success = 已從 { -brand-mozilla } 的伺服器刪除您同步的資料。
+delete-sync-data-success-still-signed-in = 已從 { -brand-mozilla } 的伺服器刪除您的同步資料。若您保持登入，資料仍會同步回伺服器。
+delete-sync-data-error = 無法從 { -brand-mozilla } 的伺服器刪除您的同步資料，請稍後再試。
+delete-sync-data-sign-out-error = 已從 { -brand-mozilla } 的伺服器刪除您的同步資料，但無法登出部分裝置，請稍後再試。
+
+
 display-name-page-title =
     .title = 顯示名稱
 display-name-input =
@@ -900,6 +929,8 @@ tfa-row-backup-phone-sim-swap-risk-link = 了解 SIM 卡替換攻擊的風險
 passkey-sub-row-created-date = 建立於：{ $createdDate }
 passkey-sub-row-last-used-date = 最後使用於：{ $lastUsedDate }
 passkey-sub-row-delete-title = 刪除 Passkey
+passkey-sub-row-delete-label = 刪除「{ $nickname }」
+passkey-sub-row-remove-button = 移除
 passkey-delete-modal-heading = 要刪除您的 Passkey 嗎？
 passkey-delete-modal-content-v3 = 將從您的帳號中移除這把 Passkey。您未來必須改用密碼、另一把 Passkey 或連結的帳號登入。
 passkey-delete-modal-cancel-button = 取消
@@ -907,6 +938,7 @@ passkey-delete-modal-confirm-button = 刪除 Passkey
 passkey-delete-success = 已刪除 Passkey
 passkey-delete-error = 刪除您的 Passkey 時遇到問題，請稍候幾分鐘再試一次。
 passkey-sub-row-rename-title = 重新命名 Passkey
+passkey-sub-row-rename-label = 重新命名「{ $nickname }」
 passkey-rename-modal-heading = 重新命名 Passkey
 passkey-rename-modal-description = 請輸入這把 Passkey 的新名稱。
 passkey-rename-input-label = Passkey 名稱
@@ -937,6 +969,7 @@ passkey-row-header = Passkey
 passkey-row-enabled = 已啟用
 passkey-row-not-set = 未設定
 passkey-row-action-create = 建立
+passkey-row-action-create-label = 建立 Passkey
 passkey-row-description = 使用您的手機或其他支援的裝置來登入帳號，讓登入過程更簡單、更安全。
 passkey-row-info-link-2 = 更多資訊
 passkey-row-max-limit-banner = 您已建立全部 { $count } 把 Passkey，刪除後即可建立新的 Passkey。
@@ -1131,6 +1164,8 @@ index-account-info = 註冊 { -product-mozilla-account }，即可使用 { -brand
 index-email-input =
     .label = 輸入您的電子郵件地址
 index-account-delete-success = 已成功刪除帳號
+index-delete-sync-data-success = 已從 { -brand-mozilla } 的伺服器刪除您同步的資料。
+index-delete-sync-data-success-still-signed-in = 已從 { -brand-mozilla } 的伺服器刪除您的同步資料。若您保持登入，資料仍會同步回伺服器。
 index-email-bounced = 您的確認信被退了，是不是輸錯電子郵件地址了？
 
 
