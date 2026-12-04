@@ -9,6 +9,9 @@ import { IntegrationType } from '../../models/integrations';
 import { PromoQrMobile } from '.';
 import AppLayout from '../AppLayout/storybook';
 import { NimbusContext } from '../../models/contexts/NimbusContext';
+import { AppContext } from '../../models';
+import { mockAppContext } from '../../models/mocks';
+import { getDefault } from '../../lib/config';
 
 export default {
   title: 'Components/PromoQrMobile',
@@ -67,6 +70,22 @@ export const WithCardAppLayout = () => (
     {withBranch('treatment-a', <PromoQrMobile integration={webIntegration} />)}
   </MemoryRouter>
 );
+
+export const WithUnifiedFooter = () => {
+  const config = getDefault();
+  return (
+    <AppContext.Provider
+      value={mockAppContext({
+        config: {
+          ...config,
+          featureFlags: { ...config.featureFlags, unifiedFooter: true },
+        },
+      })}
+    >
+      <WithCardAppLayout />
+    </AppContext.Provider>
+  );
+};
 
 export const DesktopSync = () => (
   <MemoryRouter initialEntries={['/']}>

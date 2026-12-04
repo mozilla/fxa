@@ -5,7 +5,8 @@
 import { screen } from '@testing-library/react';
 import { PromoQrMobile, PromoQrMobileIntegration } from '.';
 import { IntegrationType } from '../../models/integrations';
-import { renderWithRouter } from '../../models/mocks';
+import { mockAppContext, renderWithRouter } from '../../models/mocks';
+import { getDefault } from '../../lib/config';
 import GleanMetrics from '../../lib/glean';
 import {
   NimbusContext,
@@ -254,6 +255,36 @@ describe('PromoQrMobile', () => {
     });
   });
 
+  describe('bottom offset', () => {
+    function renderWithUnifiedFooter(unifiedFooter: boolean) {
+      const config = getDefault();
+      renderWithRouter(
+        <PromoQrMobile integration={webIntegration} />,
+        { route: '/' },
+        mockAppContext({
+          config: {
+            ...config,
+            featureFlags: { ...config.featureFlags, unifiedFooter },
+          },
+        })
+      );
+    }
+
+    it('sits above the unified footer when the flag is on', () => {
+      renderWithUnifiedFooter(true);
+      const aside = screen.getByRole('complementary');
+      expect(aside).toHaveClass('desktop:bottom-24');
+      expect(aside).not.toHaveClass('desktop:bottom-8');
+    });
+
+    it('keeps the original offset when the flag is off', () => {
+      renderWithUnifiedFooter(false);
+      const aside = screen.getByRole('complementary');
+      expect(aside).toHaveClass('desktop:bottom-8');
+      expect(aside).not.toHaveClass('desktop:bottom-24');
+    });
+  });
+
   describe('content', () => {
     it('renders the control heading, the CTA, and the QR code', () => {
       renderAtRoute('/', webIntegration);
@@ -377,6 +408,7 @@ describe('PromoQrMobile', () => {
     });
 
     it.each([
+      // eslint-disable-next-line no-script-url
       'javascript:alert(1)',
       'data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=',
       'not-a-url',

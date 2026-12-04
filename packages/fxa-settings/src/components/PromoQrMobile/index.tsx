@@ -10,7 +10,11 @@ import foxTailSrc from './fox-tail.svg';
 import { Integration, isWebIntegration } from '../../models/integrations';
 import GleanMetrics from '../../lib/glean';
 import { isValidCmsUrl } from '../../lib/utilities';
-import { useExperiments, useFtlMsgResolver } from '../../models/hooks';
+import {
+  useConfig,
+  useExperiments,
+  useFtlMsgResolver,
+} from '../../models/hooks';
 import { useNimbusContext } from '../../models/contexts/NimbusContext';
 import { DEFAULT_PROMO, resolveBranch } from './branches';
 
@@ -54,6 +58,7 @@ export const PromoQrMobile = ({
   const location = useLocation();
   const hasLoggedView = useRef(false);
   const ftlMsgResolver = useFtlMsgResolver();
+  const config = useConfig();
   const experiments = useExperiments();
   const { loading: nimbusLoading } = useNimbusContext();
 
@@ -98,9 +103,15 @@ export const PromoQrMobile = ({
   if (!visible || loading) return <></>;
 
   const heading = ftlMsgResolver.getMsg(promo.ftlId, promo.heading);
+  // Clear the unified footer's preferences button.
+  const bottomOffset = config.featureFlags?.unifiedFooter
+    ? 'desktop:bottom-24'
+    : 'desktop:bottom-8';
 
   return (
-    <aside className="hidden desktop:fixed desktop:flex desktop:flex-col desktop:items-center desktop:bottom-8 desktop:end-12 w-60 gap-3">
+    <aside
+      className={`hidden desktop:fixed desktop:flex desktop:flex-col desktop:items-center ${bottomOffset} desktop:end-12 w-60 gap-3`}
+    >
       <div className="py-2 text-center">
         <h2 className="text-sm font-heading leading-snug text-grey-900 dark:text-white nova:text-default">
           {heading}
