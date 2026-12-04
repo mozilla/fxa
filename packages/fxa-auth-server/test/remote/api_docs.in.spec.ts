@@ -126,6 +126,18 @@ describe('#integration - remote /swagger.json', () => {
     );
   });
 
+  it('documents the Zod response of GET /totp/exists', () => {
+    const op = doc.paths['/totp/exists'].get;
+    expect(resolveRef(op.responses['200'].schema)).toMatchObject({
+      type: 'object',
+      required: ['exists', 'verified'],
+      properties: {
+        exists: { type: 'boolean' },
+        verified: { type: 'boolean' },
+      },
+    });
+  });
+
   it('includes documented error responses from plugins', () => {
     expect(doc.paths['/account/create'].post.responses['400']).toEqual({
       description:

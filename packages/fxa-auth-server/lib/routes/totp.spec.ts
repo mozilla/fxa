@@ -4,6 +4,7 @@
 
 import { Container } from 'typedi';
 import { AppError as authErrors } from '@fxa/accounts/errors';
+import { totpExistsResponseSchema } from '@fxa/accounts/dto';
 import {
   RecoveryPhoneService,
   RecoveryNumberNotExistsError,
@@ -325,6 +326,16 @@ describe('totp', () => {
         'multiStrategySessionToken',
         'multiStrategyPasswordForgotToken',
       ]);
+    });
+
+    it('contract: GET /totp/exists validates its response with the shared DTO', () => {
+      const route = getRoute(
+        makeRoutes({ db: mocks.mockDB() }),
+        '/totp/exists'
+      );
+      expect(route.options.response.schema.zodSchema).toBe(
+        totpExistsResponseSchema
+      );
     });
 
     const tokenCredentials = [

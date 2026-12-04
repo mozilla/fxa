@@ -7,6 +7,8 @@
 const { AppError: errors } = require('@fxa/accounts/errors');
 const validators = require('./validators');
 const isA = require('joi');
+const { totpExistsResponseSchema } = require('@fxa/accounts/dto');
+const { zodValidator } = require('./utils/zod');
 const otplib = require('otplib');
 const qrcode = require('qrcode');
 const { promisify } = require('util');
@@ -711,10 +713,7 @@ module.exports = (
           ],
         },
         response: {
-          schema: isA.object({
-            exists: isA.boolean(),
-            verified: isA.boolean(),
-          }),
+          schema: zodValidator(totpExistsResponseSchema),
         },
       },
       handler: async function (request) {

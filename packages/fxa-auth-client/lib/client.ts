@@ -10,6 +10,7 @@ import { SaltVersion, createSaltV2 } from './salt';
 import { base64UrlToUint8, uint8ToBase64Url } from './utils';
 import * as Sentry from '@sentry/browser';
 import { MetricsContext } from '@fxa/shared/metrics/glean';
+import type { TotpExistsResponse } from '@fxa/accounts/dto';
 
 enum ERRORS {
   INCORRECT_PASSWORD = 103,
@@ -2696,14 +2697,14 @@ export default class AuthClient {
   async checkTotpTokenExists(
     sessionToken: hexstring,
     headers?: Headers
-  ): Promise<{ exists: boolean; verified: boolean }> {
+  ): Promise<TotpExistsResponse> {
     return this.sessionGet('/totp/exists', sessionToken, headers);
   }
 
   async checkTotpTokenExistsWithPasswordForgotToken(
     token: hexstring,
     headers?: Headers
-  ): Promise<{ exists: boolean; verified: boolean }> {
+  ): Promise<TotpExistsResponse> {
     return this.authedRequest(
       'GET',
       '/totp/exists',
