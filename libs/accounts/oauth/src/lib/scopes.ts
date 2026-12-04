@@ -78,6 +78,7 @@ const MAX_SHORT_SCOPE_COMPONENTS = 32;
 class ScopeSet {
   private _scopesToImplicants: { [key: string]: Set<string> };
   private _implicantsToScopes: { [key: string]: Set<string> };
+  private _uncollapsed: Set<string>;
 
   constructor(scopes: string[] = []) {
     // To support efficient lookups, we store the set of scopes and
@@ -96,10 +97,28 @@ class ScopeSet {
     // of the scopes that it implies.
     this._implicantsToScopes = {};
 
+    // Every value as given, including ones collapsed into a broader scope,
+    // so the set can be reported back the way it was requested.
+    this._uncollapsed = new Set();
+
     // Creating `ScopeSet` instances is then a simple matter of building
     // up that bi-directional mapping, one scope value at a time.
     for (const s of scopes) {
       this._addScope(s, new Set(getImplicantValues(s)));
+      this._uncollapsed.add(s);
+    }
+  }
+
+  /*
+   * Record another set's uncollapsed values that this `ScopeSet` still
+   * contains. Call it after this set's scopes are in place.
+   *
+   */
+  _addUncollapsed(other: ScopeSet) {
+    for (const value of other._uncollapsed) {
+      if (this.contains(value)) {
+        this._uncollapsed.add(value);
+      }
     }
   }
 
@@ -277,6 +296,24 @@ class ScopeSet {
   }
 
   /**
+   * Get the scope strings in this `ScopeSet` as they were given, without
+   * collapsing values implied by a broader one.
+   *
+   * `getScopeValues()` reports `profile profile:uid profile:write` as just
+   * `profile:write`; this reports all three. A value stays only while the
+   * set still contains it, so `filtered()` and `difference()` drop values
+   * no remaining scope implies.
+   *
+   */
+  getUncollapsedScopeValues() {
+    return [...this._uncollapsed];
+  }
+
+  toUncollapsedString() {
+    return this.getUncollapsedScopeValues().join(' ');
+  }
+
+  /**
    * Get the list of all scope strings that imply a scope in this `ScopeSet`.
    *
    * This can be useful to reduce the operation of scope checking to
@@ -312,9 +349,11 @@ class ScopeSet {
    *
    */
   add(other: Coerceable) {
-    coerce(other)._iterScopes((scope, implicants) => {
+    other = coerce(other);
+    other._iterScopes((scope, implicants) => {
       this._addScope(scope, implicants);
     });
+    this._addUncollapsed(other);
   }
 
   /**
@@ -387,6 +426,7 @@ class ScopeSet {
         result._addScope(scope, implicants);
       }
     });
+    result._addUncollapsed(this);
     return result;
   }
 
@@ -408,6 +448,7 @@ class ScopeSet {
         result._addScope(scope, implicants);
       }
     });
+    result._addUncollapsed(this);
     return result;
   }
 
@@ -428,6 +469,8 @@ class ScopeSet {
     other._iterScopes((scope, implicants) => {
       result._addScope(scope, implicants);
     });
+    result._addUncollapsed(this);
+    result._addUncollapsed(other);
     return result;
   }
 }

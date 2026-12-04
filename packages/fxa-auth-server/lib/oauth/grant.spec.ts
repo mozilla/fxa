@@ -606,6 +606,14 @@ describe('generateTokens', () => {
     expect('id_token' in result).toBe(false);
   });
 
+  it('should return scopes as requested rather than collapsed', async () => {
+    const requested = ScopeSet.fromString('profile profile:uid profile:write');
+    mockAccessToken.scope = requested;
+    requestedGrant.scope = requested;
+    const result = await generateTokens(requestedGrant);
+    expect(result.scope).toBe('profile profile:uid profile:write');
+  });
+
   it('should generate a JWT access token if enabled, client_id allowed, and direct Stripe access enabled', async () => {
     const clientId = '9876543210';
 
@@ -649,7 +657,9 @@ describe('generateTokens', () => {
     const result = await generateTokens(requestedGrant);
 
     expect(result.access_token).toBe('signed jwt access token');
-    expect(mockCapabilityService.subscriptionCapabilities).not.toHaveBeenCalled();
+    expect(
+      mockCapabilityService.subscriptionCapabilities
+    ).not.toHaveBeenCalled();
     expect(mockJWTAccessToken.create).toHaveBeenCalledWith(
       mockAccessToken,
       requestedGrant

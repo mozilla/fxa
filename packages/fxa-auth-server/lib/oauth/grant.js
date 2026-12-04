@@ -272,7 +272,7 @@ module.exports.generateTokens = async function generateTokens(grant) {
   const result = {
     access_token: access.jwt_token || access.token.toString('hex'),
     token_type: access.type,
-    scope: access.scope.toString(),
+    scope: access.scope.toUncollapsedString(),
   };
   result.expires_in =
     grant.ttl || Math.floor((access.expiresAt - Date.now()) / 1000);

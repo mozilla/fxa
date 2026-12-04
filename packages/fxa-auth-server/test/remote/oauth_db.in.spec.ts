@@ -147,6 +147,72 @@ describe('db', () => {
     });
   });
 
+  describe('code and refresh token scope storage', () => {
+    const clientId = buf(randomString(8));
+    const userId = buf(randomString(16));
+    const uncollapsed = 'profile profile:uid profile:write';
+    const longScope = [
+      'profile',
+      'profile:uid',
+      'profile:write',
+      'https://identity.mozilla.com/account/subscriptions',
+      ...['oldsync', 'relay', 'vpn', 'smartwindow', 'monitor'].map(
+        (s) => `https://identity.mozilla.com/apps/${s}`
+      ),
+    ].join(' ');
+
+    beforeAll(async () => {
+      expect(longScope.length).toBeGreaterThan(256);
+      await db.registerClient({
+        id: clientId,
+        name: 'scopeStorageTest',
+        hashedSecret: randomString(32),
+        imageUri: 'https://example.domain/logo',
+        redirectUri: 'https://example.domain/return?foo=bar',
+        trusted: true,
+      });
+    });
+
+    afterAll(async () => {
+      await db.removeClient(clientId);
+    });
+
+    async function storeCode(scope: string) {
+      const code = await db.generateCode({
+        clientId,
+        userId,
+        scope: ScopeSet.fromString(scope),
+        authAt: 0,
+      });
+      return (await db.getCode(code)).scope;
+    }
+
+    async function storeRefreshToken(scope: string) {
+      const rt = await db.generateRefreshToken({
+        clientId,
+        userId,
+        scope: ScopeSet.fromString(scope),
+      });
+      return (await db.getRefreshToken(encrypt.hash(rt.token))).scope;
+    }
+
+    describe.each([
+      ['code', storeCode],
+      ['refresh token', storeRefreshToken],
+    ])('%s', (_name, store) => {
+      it('stores scopes as requested rather than collapsed', async () => {
+        const scope = await store(uncollapsed);
+        expect(scope.toString()).toBe('profile:write');
+        expect(scope.toUncollapsedString()).toBe(uncollapsed);
+      });
+
+      it('stores a scope longer than 256 characters', async () => {
+        const scope = await store(longScope);
+        expect(scope.toUncollapsedString()).toBe(longScope);
+      });
+    });
+  });
+
   describe('removePublicAndCanGrantTokens', () => {
     async function testRemovalWithClient(clientOptions: any = {}) {
       const clientId = buf(randomString(8));

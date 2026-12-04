@@ -200,7 +200,7 @@ module.exports = ({
       // was resolved server-side from `service=`. Today only Firefox (via
       // fxaOAuthLogin) consumes this field downstream; other RPs may
       // ignore it. Always non-empty after grant validation.
-      scope: grant.scope.toString(),
+      scope: grant.scope.toUncollapsedString(),
     };
   }
 

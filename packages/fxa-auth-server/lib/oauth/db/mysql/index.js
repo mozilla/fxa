@@ -14,6 +14,13 @@ const { StatsD } = require('hot-shots');
 
 const REQUIRED_SQL_MODES = ['STRICT_ALL_TABLES', 'NO_ENGINE_SUBSTITUTION'];
 
+// Codes and refresh tokens store every scope value as requested, so the token
+// response can echo them back instead of the collapsed set. Tests pass plain
+// strings, which are stored as-is.
+function scopeForStorage(scope) {
+  return typeof scope === 'string' ? scope : scope.toUncollapsedString();
+}
+
 const QUERY_GET_LOCK = 'SELECT GET_LOCK(?, ?) AS acquired';
 const QUERY_RELEASE_LOCK = 'SELECT RELEASE_LOCK(?)';
 const QUERY_CLIENT_REGISTER =
@@ -420,7 +427,7 @@ class MysqlStore extends MysqlOAuthShared {
     return this._write(QUERY_CODE_INSERT, [
       codeObj.clientId,
       codeObj.userId,
-      codeObj.scope.toString(),
+      scopeForStorage(codeObj.scope),
       codeObj.authAt,
       codeObj.amr ? codeObj.amr.join(',') : null,
       codeObj.aal || null,
@@ -588,7 +595,7 @@ class MysqlStore extends MysqlOAuthShared {
     return this._write(QUERY_REFRESH_TOKEN_INSERT, [
       t.clientId,
       t.userId,
-      t.scope.toString(),
+      scopeForStorage(t.scope),
       tokenId,
       t.profileChangedAt,
     ]).then(function () {

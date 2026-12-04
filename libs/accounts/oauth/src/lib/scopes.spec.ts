@@ -345,6 +345,84 @@ describe('oauth/scopes', () => {
     });
   });
 
+  describe('uncollapsed scope values', () => {
+    it('keeps values implied by a broader one', () => {
+      const s = scopes.fromString('profile profile:uid profile:write');
+      expect(s.toString()).toEqual('profile:write');
+      expect(s.toUncollapsedString()).toEqual(
+        'profile profile:uid profile:write'
+      );
+    });
+
+    it('drops duplicates', () => {
+      expect(
+        scopes.fromString('profile profile').toUncollapsedString()
+      ).toEqual('profile');
+    });
+
+    it('round-trips through fromString', () => {
+      const value = 'profile profile:uid profile:write';
+      expect(
+        scopes
+          .fromString(scopes.fromString(value).toUncollapsedString())
+          .toUncollapsedString()
+      ).toEqual(value);
+    });
+
+    it('keeps both sides through union', () => {
+      const vpn = 'https://identity.mozilla.com/apps/vpn';
+      expect(
+        scopes
+          .fromString('profile profile:write')
+          .union(scopes.fromString(vpn))
+          .toUncollapsedString()
+      ).toEqual(`profile profile:write ${vpn}`);
+    });
+
+    it('keeps values passed to add', () => {
+      const s = scopes.fromString('profile:write');
+      s.add(['profile']);
+      expect(s.toUncollapsedString()).toEqual('profile:write profile');
+    });
+
+    // [A, B, C] => "A.difference(B) uncollapsed is C"
+    it.each([
+      ['profile profile:write foo', 'foo', 'profile profile:write'],
+      ['profile profile:write foo', 'profile:write', 'foo'],
+      // `profile` survives and still implies `profile:uid`.
+      ['profile profile:uid', 'profile:uid', 'profile profile:uid'],
+    ])(
+      'scopes "%s" and "%s" difference to uncollapsed "%s"',
+      (s1, s2, result) => {
+        expect(
+          scopes
+            .fromString(s1)
+            .difference(scopes.fromString(s2))
+            .toUncollapsedString()
+        ).toEqual(result);
+      }
+    );
+
+    it('does not revive a value removed by difference on a later union', () => {
+      expect(
+        scopes
+          .fromString('profile:uid foo')
+          .difference(scopes.fromString('profile:uid'))
+          .union(scopes.fromString('profile'))
+          .toUncollapsedString()
+      ).toEqual('foo profile');
+    });
+
+    it('drops values removed by filtered', () => {
+      expect(
+        scopes
+          .fromString('profile:email profile:display_name clients')
+          .filtered(scopes.fromString('profile'))
+          .toUncollapsedString()
+      ).toEqual('profile:email profile:display_name');
+    });
+  });
+
   describe('a ScopeSet from a second copy of this module', () => {
     let other!: typeof scopes;
     jest.isolateModules(() => {
