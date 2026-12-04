@@ -21,6 +21,9 @@ test.describe('severity-2 #smoke', () => {
 
       // Verify the error
       await expect(page.getByText('Incorrect password')).toBeVisible();
+      await expect(signin.passwordTextbox).toHaveAccessibleDescription(
+        /Incorrect password/
+      );
 
       //Click forgot password link
       await signin.forgotPasswordLink.click();

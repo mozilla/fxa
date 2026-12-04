@@ -19,6 +19,7 @@
 import { CollectionReference } from '@google-cloud/firestore';
 import { androidpublisher_v3 } from 'googleapis';
 import Container from 'typedi';
+import { StatsD } from 'hot-shots';
 import { AuthLogger } from '../../../types';
 import { PurchaseManager as PurchaseManagerBase } from '@fxa/accounts/subscriptions-legacy/payments/iap/google-play/purchase-manager';
 import {
@@ -42,7 +43,12 @@ export class PurchaseManager extends PurchaseManagerBase {
     purchasesDbRef: CollectionReference,
     playDeveloperApiClient: androidpublisher_v3.Androidpublisher
   ) {
-    super(purchasesDbRef, playDeveloperApiClient, Container.get(AuthLogger));
+    super(
+      purchasesDbRef,
+      playDeveloperApiClient,
+      Container.get(AuthLogger),
+      Container.get(StatsD)
+    );
   }
 
   /*

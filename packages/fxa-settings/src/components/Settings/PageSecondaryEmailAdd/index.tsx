@@ -9,6 +9,7 @@ import { useNavigateWithQuery } from '../../../lib/hooks';
 import { logViewEvent, usePageViewEvent } from '../../../lib/metrics';
 import { SETTINGS_PATH } from '../../../constants';
 import InputText from '../../InputText';
+import Banner from '../../Banner';
 import FlowContainer from '../FlowContainer';
 import { isEmailMask, isEmailStrict } from '@fxa/shared/email';
 import { useAccount, useAlertBar } from 'fxa-settings/src/models';
@@ -120,6 +121,13 @@ export const PageSecondaryEmailAdd = () => {
           }}
         >
           <div className="mt-4 mb-6" data-testid="secondary-email-input">
+            {errorText && (
+              <Banner
+                type="error"
+                bannerId="secondary-email-add-error"
+                content={{ localizedHeading: errorText }}
+              />
+            )}
             <FtlMsg
               id="add-secondary-email-enter-address"
               attrs={{ label: true }}
@@ -129,6 +137,9 @@ export const PageSecondaryEmailAdd = () => {
                 type="email"
                 onChange={checkEmail}
                 inputRefDOM={inputRefDOM}
+                ariaDescribedBy={
+                  errorText ? 'secondary-email-add-error' : undefined
+                }
                 {...{ errorText }}
               />
             </FtlMsg>

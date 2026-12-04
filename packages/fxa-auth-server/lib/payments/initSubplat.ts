@@ -99,8 +99,8 @@ export async function initSubplat({
     logger
   );
   const strapiClient = new StrapiClient(config.cms.strapiClient, firestore, winstonLogger(loggerName));
-  const googleIapClient = new GoogleIapClient(googleClientConfig);
-  const appleIapClient = new AppleIapClient(appleClientConfig);
+  const googleIapClient = new GoogleIapClient(googleClientConfig, statsd);
+  const appleIapClient = new AppleIapClient(appleClientConfig, statsd);
   const profileClient = new ProfileClient(
     legacyLog,
     statsd,

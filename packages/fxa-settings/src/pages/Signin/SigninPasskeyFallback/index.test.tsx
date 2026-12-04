@@ -78,7 +78,7 @@ describe('SigninPasskeyFallback', () => {
     const continueButton = () =>
       screen.getByRole('button', { name: 'Continue' });
 
-    it('shows a validation tooltip and does not call onContinue when submitted empty', async () => {
+    it('shows a validation error and does not call onContinue when submitted empty', async () => {
       const user = userEvent.setup();
       const onContinue = jest.fn().mockResolvedValue(undefined);
       renderWithRouter(
@@ -88,7 +88,7 @@ describe('SigninPasskeyFallback', () => {
         />
       );
       await user.click(continueButton());
-      expect(await screen.findByTestId('tooltip')).toHaveTextContent(
+      expect(await screen.findByRole('alert')).toHaveTextContent(
         'Valid password required'
       );
       expect(onContinue).not.toHaveBeenCalled();
@@ -104,7 +104,7 @@ describe('SigninPasskeyFallback', () => {
         errno: AuthUiErrors.INCORRECT_EMAIL_CASE.errno,
       },
     ])(
-      'shows an incorrect-password error in the field tooltip, not the banner, for $name',
+      'shows an incorrect-password error in a banner and marks the field invalid for $name',
       async ({ errno }) => {
         const user = userEvent.setup();
         const onContinue = jest
@@ -118,10 +118,10 @@ describe('SigninPasskeyFallback', () => {
         );
         await user.type(passwordField(), 'wrong-password');
         await user.click(continueButton());
-        expect(await screen.findByTestId('tooltip')).toHaveTextContent(
+        expect(await screen.findByRole('alert')).toHaveTextContent(
           'Incorrect password'
         );
-        expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+        expect(passwordField()).toHaveAttribute('aria-invalid', 'true');
       }
     );
 
@@ -136,14 +136,14 @@ describe('SigninPasskeyFallback', () => {
       );
       await user.type(passwordField(), 'wrong-password');
       await user.click(continueButton());
-      await screen.findByTestId('tooltip');
+      await screen.findByRole('alert');
       expect(continueButton()).toBeDisabled();
 
       await user.type(passwordField(), '!');
       expect(continueButton()).toBeEnabled();
     });
 
-    it('clears the tooltip when the password is edited', async () => {
+    it('clears the error banner when the password is edited', async () => {
       const user = userEvent.setup();
       const onContinue = jest.fn().mockResolvedValue(incorrectPassword);
       renderWithRouter(
@@ -154,10 +154,10 @@ describe('SigninPasskeyFallback', () => {
       );
       await user.type(passwordField(), 'wrong-password');
       await user.click(continueButton());
-      expect(await screen.findByTestId('tooltip')).toBeInTheDocument();
+      expect(await screen.findByRole('alert')).toBeInTheDocument();
 
       await user.type(passwordField(), '!');
-      expect(screen.queryByTestId('tooltip')).not.toBeInTheDocument();
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     });
 
     it('does not resubmit the same password until it is edited', async () => {
@@ -171,7 +171,7 @@ describe('SigninPasskeyFallback', () => {
       );
       await user.type(passwordField(), 'wrong-password');
       await user.click(continueButton());
-      await screen.findByTestId('tooltip');
+      await screen.findByRole('alert');
 
       await user.click(continueButton());
       expect(onContinue).toHaveBeenCalledTimes(1);
@@ -194,8 +194,36 @@ describe('SigninPasskeyFallback', () => {
       expect(await screen.findByRole('alert')).toHaveTextContent(
         'Something went wrong'
       );
-      expect(screen.queryByTestId('tooltip')).not.toBeInTheDocument();
+      expect(passwordField()).not.toHaveAttribute('aria-invalid');
       expect(continueButton()).toBeEnabled();
+    });
+
+    it('replaces an earlier submit error with the empty-password error', async () => {
+      const user = userEvent.setup();
+      const onContinue = jest.fn().mockResolvedValue({
+        errno: AuthUiErrors.UNEXPECTED_ERROR.errno,
+        localizedErrorMessage: 'Something went wrong',
+      });
+      renderWithRouter(
+        <SigninPasskeyFallback
+          email="user@example.com"
+          onContinue={onContinue}
+        />
+      );
+      await user.type(passwordField(), 'some-password');
+      await user.click(continueButton());
+      await screen.findByText('Something went wrong');
+
+      await user.clear(passwordField());
+      await user.click(continueButton());
+      await waitFor(() => {
+        expect(screen.getByRole('alert')).toHaveTextContent(
+          'Valid password required'
+        );
+      });
+      expect(passwordField()).toHaveAccessibleDescription(
+        /Valid password required/
+      );
     });
   });
 

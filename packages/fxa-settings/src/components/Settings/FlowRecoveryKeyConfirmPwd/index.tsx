@@ -169,6 +169,13 @@ export const FlowRecoveryKeyConfirmPwd = ({
             content={{ localizedHeading: localizedErrorBannerMessage }}
           />
         )}
+        {errorText && (
+          <Banner
+            type="error"
+            bannerId="recovery-key-password-error"
+            content={{ localizedHeading: errorText }}
+          />
+        )}
         <PasswordImage />
 
         <FtlMsg id="flow-recovery-key-confirm-pwd-heading-v2">
@@ -194,6 +201,9 @@ export const FlowRecoveryKeyConfirmPwd = ({
             registration={register('password', {
               required: true,
             })}
+            ariaDescribedBy={
+              errorText ? 'recovery-key-password-error' : undefined
+            }
             {...{ errorText }}
           />
           {actionType === RecoveryKeyAction.Create && (

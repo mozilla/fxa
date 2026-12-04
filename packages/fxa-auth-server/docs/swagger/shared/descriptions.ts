@@ -135,7 +135,11 @@ const DESCRIPTIONS = {
     'The idempotency key transmitted during the request, if any. For more information, see [Stripe docs](https://stripe.com/docs/error-low-level#idempotency)',
   idToken:
     'OpenID Connect identity token, provisioned if the authorization was requested with `openid` scope.',
+  ignoredResetEmailFlag:
+    'Ignored. Accepted so that older clients do not get an error. `/account/reset` sends the password reset email.',
   imageUri: 'A url to a logo or image that represents the client.',
+  includeRecoveryKeyPrompt:
+    'If true, the password reset email asks the user to create an account recovery key.',
   indexQuery:
     'The index of the most recently seen command item. Only commands enqueued after the given index will be returned.',
   indexSchema:

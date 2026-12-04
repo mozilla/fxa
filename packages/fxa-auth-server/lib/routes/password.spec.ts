@@ -611,7 +611,7 @@ describe('/password', () => {
       };
     }
 
-    it('sends the password reset email by default', () => {
+    it('verifies the code and returns an accountResetToken', () => {
       const {
         uid,
         accountResetToken,
@@ -656,49 +656,21 @@ describe('/password', () => {
         expect(args[0].uid).toBe(uid);
         expect(args[1].id).toBe(accountResetToken.id);
         expect(args[1].uid).toBe(uid);
-
-        expect(mockFxaMailer.sendPasswordResetEmail).toHaveBeenCalledTimes(1);
-        const passwordResetArgs =
-          mockFxaMailer.sendPasswordResetEmail.mock.calls[0];
-        expect(passwordResetArgs[0].uid).toBe(uid);
-        expect(passwordResetArgs[0].deviceId).toBe('wibble');
-        expect(
-          mockFxaMailer.sendPasswordResetWithRecoveryKeyPromptEmail
-        ).not.toHaveBeenCalled();
       });
     });
 
-    it('sends the recovery key prompt email when includeRecoveryKeyPrompt is true', async () => {
-      const { uid, mockMailer, run } = setupVerifyCode({
-        includeRecoveryKeyPrompt: true,
-      });
-      await run();
+    it.each([
+      {},
+      { includeRecoveryKeyPrompt: true },
+      { accountResetWithRecoveryKey: true },
+      { accountResetWithRecoveryKey: false, includeRecoveryKeyPrompt: false },
+    ])('sends no password reset email for payload %j', async (payload) => {
+      await setupVerifyCode(payload).run();
 
-      expect(
-        mockFxaMailer.sendPasswordResetWithRecoveryKeyPromptEmail
-      ).toHaveBeenCalledTimes(1);
-      expect(
-        mockFxaMailer.sendPasswordResetWithRecoveryKeyPromptEmail
-      ).toHaveBeenNthCalledWith(
-        1,
-        expect.objectContaining({ to: TEST_EMAIL, uid, deviceId: 'wibble' })
-      );
       expect(mockFxaMailer.sendPasswordResetEmail).not.toHaveBeenCalled();
-      expect(
-        mockMailer.sendPasswordResetWithRecoveryKeyPromptEmail
-      ).not.toHaveBeenCalled();
-    });
-
-    it('sends no email when accountResetWithRecoveryKey is true', async () => {
-      await setupVerifyCode({
-        accountResetWithRecoveryKey: true,
-        includeRecoveryKeyPrompt: true,
-      }).run();
-
       expect(
         mockFxaMailer.sendPasswordResetWithRecoveryKeyPromptEmail
       ).not.toHaveBeenCalled();
-      expect(mockFxaMailer.sendPasswordResetEmail).not.toHaveBeenCalled();
     });
   });
 

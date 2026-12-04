@@ -38,19 +38,24 @@ const configWithoutNewsletterLink = {
 const storyWithContext = (
   account: Partial<Account>,
   storyName?: string,
-  config?: Config
+  config?: Config,
+  hash = ''
 ) => {
   const context = config
     ? { account: account as Account, config: config }
     : { account: account as Account };
 
-  const story = () => (
-    <MemoryRouter>
-      <AppContext.Provider value={mockAppContext(context)}>
-        <Nav />
-      </AppContext.Provider>
-    </MemoryRouter>
-  );
+  const story = () => {
+    // Nav reads the selected item from the URL hash on mount.
+    window.location.hash = hash;
+    return (
+      <MemoryRouter>
+        <AppContext.Provider value={mockAppContext(context)}>
+          <Nav />
+        </AppContext.Provider>
+      </MemoryRouter>
+    );
+  };
   if (storyName) story.storyName = storyName;
   return story;
 };
@@ -60,6 +65,13 @@ export const Basic = storyWithContext(account);
 export const WithLinkedAccounts = storyWithContext(
   accountWithLinkedAccounts,
   'with linked accounts'
+);
+
+export const WithSecuritySelected = storyWithContext(
+  account,
+  'with Security selected from the URL hash',
+  undefined,
+  '#security'
 );
 
 export const WithoutNewsletterLink = storyWithContext(

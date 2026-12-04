@@ -1175,8 +1175,14 @@ module.exports = function (
               .regex(HEX_STRING)
               .required()
               .description(DESCRIPTION.codeRecovery),
-            accountResetWithRecoveryKey: isA.boolean().optional(),
-            includeRecoveryKeyPrompt: isA.boolean().optional(),
+            accountResetWithRecoveryKey: isA
+              .boolean()
+              .optional()
+              .description(DESCRIPTION.ignoredResetEmailFlag),
+            includeRecoveryKeyPrompt: isA
+              .boolean()
+              .optional()
+              .description(DESCRIPTION.ignoredResetEmailFlag),
           }),
         },
         response: {
@@ -1188,12 +1194,7 @@ module.exports = function (
       handler: async function (request: AuthRequest) {
         log.begin('Password.forgotVerify', request);
         const passwordForgotToken = request.auth.credentials as any;
-        const { code, accountResetWithRecoveryKey, includeRecoveryKeyPrompt } =
-          request.payload as {
-            code: string;
-            accountResetWithRecoveryKey?: boolean;
-            includeRecoveryKeyPrompt?: boolean;
-          };
+        const { code } = request.payload as { code: string };
 
         await Promise.all([
           request.emitMetricsEvent('password.forgot.verify_code.start'),
@@ -1219,34 +1220,10 @@ module.exports = function (
           });
         }
 
-        const [, account] = await Promise.all([
-          request.propagateMetricsContext(
-            passwordForgotToken,
-            accountResetToken
-          ),
-          db.account(passwordForgotToken.uid),
-        ]);
-
-        // To prevent multiple password change emails being sent to a user,
-        // we check for a flag to see if this is a reset using an account recovery key.
-        // If it is, then the notification email will be sent in `/account/reset`
-        if (!accountResetWithRecoveryKey) {
-          const emailOptions = {
-            ...FxaMailerFormat.account(account),
-            ...(await FxaMailerFormat.metricsContext(request)),
-            ...FxaMailerFormat.localTime(request),
-            ...FxaMailerFormat.location(request),
-            ...FxaMailerFormat.device(request),
-            ...FxaMailerFormat.sync(false),
-          };
-          if (includeRecoveryKeyPrompt) {
-            await fxaMailer.sendPasswordResetWithRecoveryKeyPromptEmail(
-              emailOptions
-            );
-          } else {
-            await fxaMailer.sendPasswordResetEmail(emailOptions);
-          }
-        }
+        await request.propagateMetricsContext(
+          passwordForgotToken,
+          accountResetToken
+        );
 
         await request.emitMetricsEvent('password.forgot.verify_code.completed');
 

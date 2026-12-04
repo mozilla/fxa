@@ -59,6 +59,7 @@ export const mockAccount: Account = {
       clientId: '5882386c6d801776',
       deviceId: 'device-1',
       sessionTokenId: 'session-1',
+      isSyncCapable: true,
       deviceType: 'desktop',
       name: 'Firefox on macOS',
       scope: ['profile', 'https://identity.mozilla.com/apps/oldsync'],

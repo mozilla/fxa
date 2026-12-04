@@ -25,8 +25,14 @@ export class DeleteSyncDataPage extends SettingsLayout {
     return this.page.getByRole('heading', { name: 'Delete synced data?' });
   }
 
-  get signOutAllCheckbox() {
-    return this.page.getByRole('checkbox', { name: 'Sign out of Firefox' });
+  get deviceCheckboxes() {
+    return this.page.getByTestId('delete-sync-data-sign-out-device');
+  }
+
+  async checkAllDevices() {
+    for (const box of await this.deviceCheckboxes.all()) {
+      await box.check();
+    }
   }
 
   get cancelButton() {

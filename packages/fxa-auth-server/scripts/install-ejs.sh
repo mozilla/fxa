@@ -15,4 +15,4 @@ ejs_version=3.1.10
 
 # Download it from github
 # Use --noproxy to avoid yarn/npm proxy env vars causing 504 gateway timeouts
-curl -fL --noproxy '*' https://github.com/mde/ejs/releases/download/v$ejs_version/ejs.min.js -o ./vendor/ejs.js
+curl -fL --retry 3 --retry-delay 2 --retry-all-errors --noproxy '*' https://github.com/mde/ejs/releases/download/v$ejs_version/ejs.min.js -o ./vendor/ejs.js

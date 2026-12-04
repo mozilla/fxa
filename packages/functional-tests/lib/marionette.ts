@@ -74,7 +74,7 @@ export class MarionetteClient {
       this.sock.setTimeout(15000);
 
       this.sock.on('data', (chunk) => {
-        this.buffer = Buffer.concat([this.buffer, chunk]);
+        this.buffer = Buffer.concat([this.buffer, chunk as Buffer]);
         this.tryDeliverPacket();
       });
 

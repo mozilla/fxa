@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import classNames from 'classnames';
 import LinkExternal from 'fxa-react/components/LinkExternal';
 import { ReactComponent as OpenExternalLegacy } from './open-external.svg';
@@ -13,42 +13,57 @@ import { withNova } from '../../../lib/nova';
 
 const OpenExternal = withNova(OpenExternalLegacy, ExternalLink);
 
-export interface NavRefProps {
-  profileRef?: React.MutableRefObject<HTMLDivElement | null>;
-  securityRef?: React.MutableRefObject<HTMLDivElement | null>;
-  connectedServicesRef?: React.MutableRefObject<HTMLDivElement | null>;
-  linkedAccountsRef?: React.MutableRefObject<HTMLDivElement | null>;
-  dataCollectionRef?: React.MutableRefObject<HTMLDivElement | null>;
-}
+const sectionIds = [
+  'profile',
+  'security',
+  'connected-services',
+  'linked-accounts',
+  'data-collection',
+];
+
+const sectionIdFromHash = (hasLinkedAccounts: boolean) => {
+  const hashId = window.location.hash.slice(1);
+  const isRendered = hasLinkedAccounts || hashId !== 'linked-accounts';
+  return sectionIds.includes(hashId) && isRendered ? hashId : 'profile';
+};
 
 const navActiveClass = 'nav-active';
 const navItemClasses =
   'inline-block py-1 px-2 hover:bg-grey-100 dark:hover:bg-grey-600 rounded-sm focus-visible-default';
 // Nova page-nav button: full-width pill; the selected item is filled.
 const novaNavItemClasses =
-  'nova:block nova:p-3 nova:rounded-full nova:font-normal nova:hover:bg-nav-hover nova:active:bg-nav-active nova:[&.nav-active]:bg-nav-selected nova:[&.nav-active]:text-nav-selected nova:[&.nav-active]:font-semibold nova:transition-colors';
+  'nova:flex nova:items-center nova:min-h-10 nova:py-0.5 nova:px-4 nova:rounded-full nova:font-normal nova:hover:bg-nav-hover nova:active:bg-nav-active nova:[&.nav-active]:bg-nav-selected nova:[&.nav-active]:text-nav-selected nova:[&.nav-active]:font-semibold nova:transition-colors';
 
-// Update the active nav class when this percentage of a section is shown on screen
-const STANDARD_SECTION_THRESHOLD = 0.8;
-const LONG_SECTION_THRESHOLD = 0.3;
-
-export const Nav = ({
-  profileRef,
-  securityRef,
-  connectedServicesRef,
-  linkedAccountsRef,
-  dataCollectionRef,
-}: NavRefProps) => {
+export const Nav = () => {
   const account = useAccount();
   const config = useConfig();
-  const profileLinkRef = useRef<HTMLAnchorElement>(null);
-  const securityLinkRef = useRef<HTMLAnchorElement>(null);
-  const connectedServicesLinkRef = useRef<HTMLAnchorElement>(null);
-  const linkedAccountsLinkRef = useRef<HTMLAnchorElement>(null);
-  const dataCollectionLinkRef = useRef<HTMLAnchorElement>(null);
+  const hasLinkedAccounts = account.linkedAccounts.length > 0;
+  const [selectedId, setSelectedId] = useState(() =>
+    sectionIdFromHash(hasLinkedAccounts)
+  );
+
+  // Browser Back and Forward change the hash without a click.
+  useEffect(() => {
+    const onHashChange = () =>
+      setSelectedId(sectionIdFromHash(hasLinkedAccounts));
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, [hasLinkedAccounts]);
+
+  // Unlinking the last linked account removes its link while it is selected.
+  const activeId =
+    selectedId === 'linked-accounts' && !hasLinkedAccounts
+      ? 'profile'
+      : selectedId;
+
+  const sectionLinkProps = (id: string) => ({
+    className: classNames(navItemClasses, novaNavItemClasses, {
+      [navActiveClass]: activeId === id,
+    }),
+    onClick: () => setSelectedId(id),
+  });
 
   const primaryEmail = account.primaryEmail.email;
-  const hasLinkedAccounts = account.linkedAccounts.length > 0;
   const marketingCommPrefLink =
     config.marketingEmailPreferencesUrl &&
     `${config.marketingEmailPreferencesUrl}?email=${encodeURIComponent(
@@ -58,93 +73,6 @@ export const Nav = ({
     ?.paymentsNextSubscriptionManagement
     ? `${config.servers.paymentsNext.url}/subscriptions/landing?entrypoint=internal_nav`
     : '/subscriptions';
-
-  useEffect(() => {
-    let observer: IntersectionObserver | null = null;
-    if (
-      profileRef?.current &&
-      profileLinkRef.current &&
-      securityRef?.current &&
-      securityLinkRef.current &&
-      connectedServicesRef?.current &&
-      connectedServicesLinkRef.current &&
-      dataCollectionRef?.current &&
-      dataCollectionLinkRef.current
-    ) {
-      const options = {
-        // Run the callback function when these thresholds are passed per section.
-        // Add 0.01 so the threshold can be checked after the callback and class added.
-        // Subtract .01 so the class is removed after the threshold has passed.
-        threshold: [
-          LONG_SECTION_THRESHOLD + 0.01,
-          LONG_SECTION_THRESHOLD - 0.01,
-          STANDARD_SECTION_THRESHOLD + 0.01,
-          STANDARD_SECTION_THRESHOLD - 0.01,
-        ],
-      };
-      observer = new IntersectionObserver((entries, observer) => {
-        entries.forEach((entry) => {
-          // Sections must have an ID beginning with "name-section" where "name" matches
-          // the nav link href. e.g. <a href="security" should have a corresponding
-          // section ID, id="security-section". They also must have a section ref.
-          const anchorId = entry.target.id.substring(
-            0,
-            entry.target.id.indexOf('-section')
-          );
-
-          let navLink: HTMLAnchorElement | null;
-          let sectionThreshold = STANDARD_SECTION_THRESHOLD;
-          switch (anchorId) {
-            case 'profile':
-              navLink = profileLinkRef.current;
-              break;
-            case 'security':
-              navLink = securityLinkRef.current;
-              break;
-            case 'connected-services':
-              navLink = connectedServicesLinkRef.current;
-              sectionThreshold = LONG_SECTION_THRESHOLD;
-              break;
-            case 'linked-accounts':
-              navLink = linkedAccountsLinkRef.current;
-              break;
-            case 'data-collection':
-              navLink = dataCollectionLinkRef.current;
-              break;
-            default:
-              navLink = profileLinkRef.current;
-          }
-
-          if (
-            entry.isIntersecting &&
-            entry.intersectionRatio > sectionThreshold
-          ) {
-            if (!navLink?.classList.contains(navActiveClass)) {
-              navLink?.classList.add(navActiveClass);
-            }
-          } else if (navLink?.classList.contains(navActiveClass)) {
-            navLink.classList.remove(navActiveClass);
-          }
-        });
-      }, options);
-      observer.observe(profileRef.current);
-      observer.observe(securityRef.current);
-      observer.observe(connectedServicesRef.current);
-      observer.observe(dataCollectionRef.current);
-      if (linkedAccountsRef?.current) {
-        observer.observe(linkedAccountsRef.current);
-      }
-    }
-    return () => {
-      observer?.disconnect();
-    };
-  }, [
-    profileRef,
-    securityRef,
-    connectedServicesRef,
-    dataCollectionRef,
-    linkedAccountsRef,
-  ]);
 
   return (
     <nav
@@ -162,12 +90,7 @@ export const Nav = ({
                 <a
                   data-testid="nav-link-profile"
                   href="#profile"
-                  ref={profileLinkRef}
-                  className={classNames(
-                    navActiveClass,
-                    navItemClasses,
-                    novaNavItemClasses
-                  )}
+                  {...sectionLinkProps('profile')}
                 >
                   Profile
                 </a>
@@ -178,8 +101,7 @@ export const Nav = ({
                 <a
                   href="#security"
                   data-testid="nav-link-security"
-                  className={classNames(navItemClasses, novaNavItemClasses)}
-                  ref={securityLinkRef}
+                  {...sectionLinkProps('security')}
                 >
                   Security
                 </a>
@@ -190,8 +112,7 @@ export const Nav = ({
                 <a
                   href="#connected-services"
                   data-testid="nav-link-connected-services"
-                  className={classNames(navItemClasses, novaNavItemClasses)}
-                  ref={connectedServicesLinkRef}
+                  {...sectionLinkProps('connected-services')}
                 >
                   Connected Services
                 </a>
@@ -203,8 +124,7 @@ export const Nav = ({
                   <a
                     href="#linked-accounts"
                     data-testid="nav-link-linked-accounts"
-                    className={classNames(navItemClasses, novaNavItemClasses)}
-                    ref={linkedAccountsLinkRef}
+                    {...sectionLinkProps('linked-accounts')}
                   >
                     Linked Accounts
                   </a>
@@ -216,8 +136,7 @@ export const Nav = ({
                 <a
                   href="#data-collection"
                   data-testid="nav-link-data-collection"
-                  className={classNames(navItemClasses, novaNavItemClasses)}
-                  ref={dataCollectionLinkRef}
+                  {...sectionLinkProps('data-collection')}
                 >
                   Data Collection and Use
                 </a>
@@ -237,7 +156,7 @@ export const Nav = ({
           >
             <Localized id="nav-paid-subs">Paid Subscriptions</Localized>
             <OpenExternal
-              className="inline-block w-3 h-3 ml-1 nova:ml-0 nova:ms-2"
+              className="inline-block w-3 h-3 ml-1 nova:ml-0 nova:ms-2 nova:shrink-0"
               aria-hidden="true"
             />
           </LinkExternal>
@@ -255,7 +174,7 @@ export const Nav = ({
             >
               <Localized id="nav-email-prefs">Email Preferences</Localized>
               <OpenExternal
-                className="inline-block w-3 h-3 ms-1 transform rtl:-scale-x-1 nova:ms-2"
+                className="inline-block w-3 h-3 ms-1 transform rtl:-scale-x-1 nova:ms-2 nova:shrink-0"
                 aria-hidden="true"
               />
             </LinkExternal>

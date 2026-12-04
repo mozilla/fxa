@@ -19,9 +19,6 @@ const data = {
     'https://play.google.com/store/apps/details?id=org.mozilla.firefox',
   appStoreLink:
     'https://apps.apple.com/us/app/firefox-private-safe-browser/id989804926',
-  // Forces fallbacks to be used in appBadges partial
-  iosUrl: undefined,
-  androidUrl: undefined,
   cssPath: '',
   hideDeviceLink: true,
   onDesktopOrTabletDevice: true,

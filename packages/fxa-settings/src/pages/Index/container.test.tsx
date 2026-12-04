@@ -32,6 +32,7 @@ import { GenericData, ModelValidationErrors } from '../../lib/model-data';
 import { mockUseFxAStatus } from '../../lib/hooks/useFxAStatus/mocks';
 import { firefox } from '../../lib/channels/firefox';
 import * as storageUtils from '../../lib/storage-utils';
+import { OAuthWebIntegration } from '../../models/integrations/oauth-web-integration';
 
 let mockLocationState = {};
 let mockNavigate = jest.fn();
@@ -124,6 +125,8 @@ function mockIndexModule() {
     return <div>email-first mock</div>;
   });
 }
+
+const LEGACY_VALID_EMAIL = 'first.last.@gmail.com';
 
 describe('IndexContainer', () => {
   let mockUseValidatedQueryParams: jest.Mock;
@@ -312,6 +315,30 @@ describe('IndexContainer', () => {
     });
   });
 
+  it('shows the email-required tooltip for a legacy email when location state has emailRequired', async () => {
+    mockLocationState = {
+      prefillEmail: LEGACY_VALID_EMAIL,
+      emailRequired: true,
+    };
+    renderWithLocalizationProvider(
+      <MemoryRouter>
+        <IndexContainer
+          {...{
+            integration,
+            serviceName: MozServices.Default,
+            useFxAStatusResult: mockUseFxAStatusResult,
+          }}
+        />
+      </MemoryRouter>
+    );
+    await waitFor(() => {
+      expect(currentIndexProps?.tooltipErrorMessage).toBe(
+        AuthUiErrors.EMAIL_REQUIRED.message
+      );
+    });
+    expect(currentIndexProps?.prefillEmail).toBe(LEGACY_VALID_EMAIL);
+  });
+
   it('should display error banner when localizedErrorFromLocationState is provided', async () => {
     const errorMessage = 'Login cancelled';
     mockLocationState = { localizedErrorFromLocationState: errorMessage };
@@ -362,7 +389,7 @@ describe('IndexContainer', () => {
 
     await waitFor(() => {
       expect(currentIndexProps?.successBannerMessage).toBe(
-        'Deleting synced data from Mozilla’s servers. This may take some time.'
+        'Your synced data has been deleted from Mozilla’s servers.'
       );
     });
     expect(accountStatusByEmail).not.toHaveBeenCalled();
@@ -384,9 +411,34 @@ describe('IndexContainer', () => {
     );
     await waitFor(() => {
       expect(currentIndexProps?.successBannerMessage).toBe(
-        'Deleting synced data from Mozilla’s servers. This may take some time.'
+        'Your synced data has been deleted from Mozilla’s servers.'
       );
     });
+    expect(currentIndexProps?.successBannerType).toBe('success');
+  });
+
+  it('warns on the synced data deleted banner when devices stay signed in', async () => {
+    mockLocationState = {
+      deleteSyncDataSuccess: true,
+      deleteSyncDataDevicesStillSignedIn: true,
+    };
+    renderWithLocalizationProvider(
+      <MemoryRouter>
+        <IndexContainer
+          {...{
+            integration,
+            serviceName: MozServices.Default,
+            useFxAStatusResult: mockUseFxAStatusResult,
+          }}
+        />
+      </MemoryRouter>
+    );
+    await waitFor(() => {
+      expect(currentIndexProps?.successBannerMessage).toBe(
+        'Your synced data has been deleted from Mozilla’s servers. Data will sync back wherever you’re still signed in.'
+      );
+    });
+    expect(currentIndexProps?.successBannerType).toBe('warning');
   });
 
   it('replaces the account deleted banner with a submit error banner', async () => {
@@ -621,6 +673,55 @@ describe('IndexContainer', () => {
           // no can_link_account check performed for non-browser services
           canLinkAccountOk: undefined,
         },
+      });
+    });
+
+    describe('OAuth web login_hint that only passes the legacy email rule', () => {
+      afterEach(() => {
+        window.history.replaceState({}, '', '/');
+      });
+
+      it('auto-submits an existing account to /oauth/signin', async () => {
+        const { useValidatedQueryParams: actualHook } = jest.requireActual(
+          '../../lib/hooks/useValidate'
+        );
+        mockUseValidatedQueryParams.mockImplementation(actualHook);
+        window.history.replaceState(
+          {},
+          '',
+          `/?login_hint=${encodeURIComponent(LEGACY_VALID_EMAIL)}`
+        );
+        integration = new OAuthWebIntegration(
+          new GenericData({
+            client_id: '3c49430b43dfba77',
+            scope: 'profile',
+            login_hint: LEGACY_VALID_EMAIL,
+          }),
+          new GenericData({}),
+          {
+            scopedKeysEnabled: true,
+            scopedKeysValidation: {},
+            isPromptNoneEnabled: true,
+            isPromptNoneEnabledClientIds: [],
+          }
+        );
+        expect(integration.type).toEqual(IntegrationType.OAuthWeb);
+
+        renderIndex();
+
+        await waitFor(() => {
+          expect(mockNavigate).toHaveBeenCalledTimes(1);
+        });
+        const [calledUrl, options] = mockNavigate.mock.calls[0];
+        expect(calledUrl).toMatch(/^\/oauth\/signin/);
+        expect(options).toEqual({
+          state: {
+            email: LEGACY_VALID_EMAIL,
+            hasLinkedAccount: false,
+            hasPassword: true,
+            canLinkAccountOk: undefined,
+          },
+        });
       });
     });
 
@@ -1096,15 +1197,84 @@ describe('IndexContainer', () => {
       });
     });
 
+    describe('legacy-valid email', () => {
+      let accountStatusByEmail: jest.MockedFunction<
+        AuthClient['accountStatusByEmail']
+      >;
+
+      async function submitLegacyValidEmail(exists: boolean) {
+        accountStatusByEmail = jest.fn().mockResolvedValue({
+          exists,
+          hasLinkedAccount: false,
+          hasPassword: exists,
+        });
+        mockUseAuthClient.mockReturnValue({ accountStatusByEmail });
+
+        renderWithLocalizationProvider(
+          <IndexContainer
+            {...{
+              integration,
+              serviceName: MozServices.Default,
+              useFxAStatusResult: mockUseFxAStatusResult,
+            }}
+          />
+        );
+
+        await waitFor(() => {
+          expect(currentIndexProps?.processEmailSubmission).toBeDefined();
+        });
+        await act(async () => {
+          await currentIndexProps?.processEmailSubmission(LEGACY_VALID_EMAIL);
+        });
+      }
+
+      it('sends an existing account to /signin', async () => {
+        await submitLegacyValidEmail(true);
+
+        expect(accountStatusByEmail).toHaveBeenCalledTimes(1);
+        expect(accountStatusByEmail).toHaveBeenCalledWith(LEGACY_VALID_EMAIL, {
+          thirdPartyAuthStatus: true,
+          clientId: undefined,
+          service: MozServices.Default,
+        });
+        expect(mockNavigate).toHaveBeenCalledTimes(1);
+        const [calledUrl, options] = mockNavigate.mock.calls[0];
+        expect(calledUrl).toMatch(/\/signin$/);
+        expect(options).toEqual({
+          state: {
+            email: LEGACY_VALID_EMAIL,
+            hasLinkedAccount: false,
+            hasPassword: true,
+          },
+        });
+        expect(gleanSubmitSuccessSpy).toHaveBeenCalledTimes(1);
+        expect(gleanSubmitSuccessSpy).toHaveBeenCalledWith({
+          event: { reason: 'login' },
+        });
+      });
+
+      it('shows the email-required tooltip and does not go to /signup when no account exists', async () => {
+        await submitLegacyValidEmail(false);
+
+        expect(mockNavigate).not.toHaveBeenCalled();
+        expect(currentIndexProps?.tooltipErrorMessage).toEqual(
+          AuthUiErrors.EMAIL_REQUIRED.message
+        );
+        expect(gleanSubmitFailSpy).toHaveBeenCalledTimes(1);
+        expect(gleanSubmitFailSpy).toHaveBeenCalledWith({
+          event: { reason: 'registration' },
+        });
+      });
+    });
+
     describe('errors', () => {
       it('when called with an invalid email', async () => {
-        mockUseAuthClient.mockReturnValue({
-          accountStatusByEmail: jest.fn().mockResolvedValue({
-            exists: false,
-            hasLinkedAccount: false,
-            hasPassword: false,
-          }),
+        const accountStatusByEmail = jest.fn().mockResolvedValue({
+          exists: false,
+          hasLinkedAccount: false,
+          hasPassword: false,
         });
+        mockUseAuthClient.mockReturnValue({ accountStatusByEmail });
         renderWithLocalizationProvider(
           <IndexContainer
             {...{
@@ -1126,6 +1296,7 @@ describe('IndexContainer', () => {
           );
         });
 
+        expect(accountStatusByEmail).not.toHaveBeenCalled();
         expect(gleanSubmitFailSpy).not.toHaveBeenCalled();
       });
 
@@ -1163,6 +1334,81 @@ describe('IndexContainer', () => {
         expect(gleanSubmitFailSpy).toHaveBeenCalledWith({
           event: { reason: 'registration' },
         });
+      });
+
+      it('clears an earlier banner error when an email mask sets the field error', async () => {
+        mockLocationState = {
+          localizedErrorFromLocationState: 'Login cancelled',
+        };
+        mockUseAuthClient.mockReturnValue({
+          accountStatusByEmail: jest.fn().mockResolvedValue({
+            exists: false,
+            hasLinkedAccount: false,
+            hasPassword: false,
+          }),
+        });
+        renderWithLocalizationProvider(
+          <IndexContainer
+            {...{
+              integration,
+              serviceName: MozServices.Default,
+              useFxAStatusResult: mockUseFxAStatusResult,
+            }}
+          />
+        );
+        await waitFor(() => {
+          expect(currentIndexProps?.errorBannerMessage).toBe('Login cancelled');
+        });
+
+        await currentIndexProps?.processEmailSubmission(
+          'test@relay.firefox.com'
+        );
+        await waitFor(() => {
+          expect(currentIndexProps?.tooltipErrorMessage).toEqual(
+            AuthUiErrors.EMAIL_MASK_NEW_ACCOUNT.message
+          );
+        });
+        expect(currentIndexProps?.errorBannerMessage).toBe('');
+      });
+
+      it('clears an earlier field error when a later submit sets a general error', async () => {
+        const accountStatusByEmail = jest.fn().mockResolvedValue({
+          exists: false,
+          hasLinkedAccount: false,
+          hasPassword: false,
+        });
+        mockUseAuthClient.mockReturnValue({ accountStatusByEmail });
+        renderWithLocalizationProvider(
+          <IndexContainer
+            {...{
+              integration,
+              serviceName: MozServices.Default,
+              useFxAStatusResult: mockUseFxAStatusResult,
+            }}
+          />
+        );
+        await waitFor(() => {
+          expect(currentIndexProps?.processEmailSubmission).toBeDefined();
+        });
+
+        await act(async () => {
+          await currentIndexProps?.processEmailSubmission(
+            'test@relay.firefox.com'
+          );
+        });
+        expect(currentIndexProps?.tooltipErrorMessage).toEqual(
+          AuthUiErrors.EMAIL_MASK_NEW_ACCOUNT.message
+        );
+
+        accountStatusByEmail.mockRejectedValue(AuthUiErrors.REQUEST_BLOCKED);
+        await act(async () => {
+          await currentIndexProps?.processEmailSubmission(MOCK_EMAIL);
+        });
+
+        expect(currentIndexProps?.errorBannerMessage).toBe(
+          AuthUiErrors.REQUEST_BLOCKED.message
+        );
+        expect(currentIndexProps?.tooltipErrorMessage).toBe('');
       });
 
       it('when called with a firefox.com email', async () => {

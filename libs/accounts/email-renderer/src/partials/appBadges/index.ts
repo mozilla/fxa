@@ -7,8 +7,8 @@ export type TemplateData = {
   productName: string; // Not passed as template data?
   hideDeviceLink?: boolean; // Not passed as template data?
   onDesktopOrTabletDevice?: boolean; // Not passed as template data?
-  iosUrl?: string;
-  androidUrl?: string;
+  iosUrl: string;
+  androidUrl: string;
   desktopLink?: string;
   link?: string;
   supportUrl?: string;

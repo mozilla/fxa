@@ -223,3 +223,19 @@ it('renders as expected with no connected services', async () => {
 
   screen.getByText('This account has no connected services.');
 });
+
+it('labels a Sync-capable service', () => {
+  render(
+    <ConnectedServices
+      services={[{ ...CONNECTED_SERVICES[0], isSyncCapable: true }]}
+    />
+  );
+
+  screen.getByText('Sync-capable');
+});
+
+it('does not label a service that is not Sync-capable', () => {
+  render(<ConnectedServices services={[CONNECTED_SERVICES[0]]} />);
+
+  expect(screen.queryByText('Sync-capable')).not.toBeInTheDocument();
+});

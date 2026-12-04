@@ -699,6 +699,11 @@ export class AccountHandler {
           account: accountRecord,
         });
         // originalLoginEmail marks the retry with the signup email salt: return 103, not 120.
+        if (originalLoginEmail) {
+          this.statsd.increment('account.password.signupSaltRetry.failed', {
+            route: 'login',
+          });
+        }
         throw error.incorrectPassword(
           accountRecord.email,
           originalLoginEmail ? accountRecord.email : email
@@ -1560,6 +1565,7 @@ export class AccountHandler {
       recoveryKeyId,
       wrapKbVersion2,
       isFirefoxMobileClient,
+      includeRecoveryKeyPrompt,
     } = request.payload as any;
     let wrapKb = (request.payload as any).wrapKb;
     let account: any,
@@ -1723,6 +1729,15 @@ export class AccountHandler {
     };
 
     const recoveryKeyDeleteAndEmailNotification = async () => {
+      const emailOptions = {
+        ...FxaMailerFormat.account(account),
+        ...(await FxaMailerFormat.metricsContext(request)),
+        ...FxaMailerFormat.localTime(request),
+        ...FxaMailerFormat.location(request),
+        ...FxaMailerFormat.device(request),
+        ...FxaMailerFormat.sync(false),
+      };
+
       // If the password was reset with an account recovery key, then we explicitly delete the
       // account recovery key and send an email that the account was reset with it.
       if (recoveryKeyId) {
@@ -1736,24 +1751,32 @@ export class AccountHandler {
         // only some branches trips TS7030 now that the untyped old-mailer
         // fallback, which widened the return type to `any`, is gone.
         if (hasTotpToken || isFirefoxMobileClient) {
-          await this.fxaMailer.sendPasswordResetWithRecoveryKeyPromptEmail({
-            ...FxaMailerFormat.account(account),
-            ...(await FxaMailerFormat.metricsContext(request)),
-            ...FxaMailerFormat.localTime(request),
-            ...FxaMailerFormat.location(request),
-            ...FxaMailerFormat.device(request),
-            ...FxaMailerFormat.sync(false),
-          });
+          await this.fxaMailer.sendPasswordResetWithRecoveryKeyPromptEmail(
+            emailOptions
+          );
         } else {
           await this.fxaMailer.sendPasswordResetAccountRecoveryEmail({
-            ...FxaMailerFormat.account(account),
-            ...(await FxaMailerFormat.metricsContext(request)),
-            ...FxaMailerFormat.localTime(request),
-            ...FxaMailerFormat.location(request),
-            ...FxaMailerFormat.device(request),
-            ...FxaMailerFormat.sync(false),
+            ...emailOptions,
             productName: 'Firefox',
           });
+        }
+      } else if (includeRecoveryKeyPrompt) {
+        try {
+          await this.fxaMailer.sendPasswordResetWithRecoveryKeyPromptEmail(
+            emailOptions
+          );
+        } catch (err) {
+          // The reset is already committed, so do not fail the request.
+          this.log.error('mailer.sendPasswordResetWithRecoveryKeyPromptEmail', {
+            err,
+          });
+        }
+      } else {
+        try {
+          await this.fxaMailer.sendPasswordResetEmail(emailOptions);
+        } catch (err) {
+          // The reset is already committed, so do not fail the request.
+          this.log.error('mailer.sendPasswordResetEmail', { err });
         }
       }
     };
@@ -2032,6 +2055,11 @@ export class AccountHandler {
         request
       );
       if (!isMatchingPassword) {
+        if (originalLoginEmail) {
+          this.statsd.increment('account.password.signupSaltRetry.failed', {
+            route: 'destroy',
+          });
+        }
         throw error.incorrectPassword(
           accountRecord.email,
           originalLoginEmail ? accountRecord.email : emailAddress
@@ -2610,6 +2638,10 @@ export const accountRoutes = (
                 .boolean()
                 .optional()
                 .description(DESCRIPTION.isFirefoxMobileClient),
+              includeRecoveryKeyPrompt: isA
+                .boolean()
+                .optional()
+                .description(DESCRIPTION.includeRecoveryKeyPrompt),
             })
             .custom((value, helper) => {
               if (value.authPWVersion2 && !value.wrapKb) {

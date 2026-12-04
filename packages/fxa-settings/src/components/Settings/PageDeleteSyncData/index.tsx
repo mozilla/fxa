@@ -14,6 +14,7 @@ import {
 } from '../../../lib/cache';
 import firefox from '../../../lib/channels/firefox';
 import GleanMetrics from '../../../lib/glean';
+import { flushGlean } from '../../../lib/glean/flush';
 import { useGleanView } from '../../../lib/glean/useGleanView';
 import { useMfaErrorHandler, useNavigateWithQuery } from '../../../lib/hooks';
 import { MfaReason } from '../../../lib/types';
@@ -26,9 +27,13 @@ import {
 import { MfaGuard } from '../MfaGuard';
 import FlowDeleteSyncDataConfirmPwd from '../FlowDeleteSyncDataConfirmPwd';
 import FlowDeleteSyncDataDevices, {
-  SyncDevice,
+  SyncCapableDevice,
 } from '../FlowDeleteSyncDataDevices';
-import { getSyncDevices } from './utils';
+import {
+  disconnectWithRetry,
+  getSyncCapableDevices,
+  leavesDevicesSignedIn,
+} from './utils';
 
 export const MfaGuardPageDeleteSyncData = () => (
   <MfaGuard requiredScope="sync_data" reason={MfaReason.deleteSyncData}>
@@ -36,17 +41,9 @@ export const MfaGuardPageDeleteSyncData = () => (
   </MfaGuard>
 );
 
-// TODO FXA-15112: final copy and .ftl strings for these three messages.
-const SUCCESS_MESSAGE =
-  'Deleting synced data from Mozilla’s servers. This may take some time.';
-const DELETE_ERROR_MESSAGE =
-  'We couldn’t delete your synced data from Mozilla’s servers. Try again later.';
-const SIGN_OUT_ERROR_MESSAGE =
-  'Your sync data was successfully deleted from Mozilla’s servers but there was a problem signing you out of all your devices. Please try again later.';
-
 export type PageDeleteSyncDataProps = {
   /** Defaults to the account's sync-capable attached clients. */
-  syncCapableDevices?: SyncDevice[];
+  syncCapableDevices?: SyncCapableDevice[];
 };
 
 export const PageDeleteSyncData = ({
@@ -64,7 +61,8 @@ export const PageDeleteSyncData = ({
   useGleanView(GleanMetrics.deleteSyncData.passwordView, currentStep === 1);
   useGleanView(GleanMetrics.deleteSyncData.devicesView, currentStep === 2);
 
-  const devices = syncCapableDevices ?? getSyncDevices(account.attachedClients);
+  const devices =
+    syncCapableDevices ?? getSyncCapableDevices(account.attachedClients);
 
   const localizedPageTitle = ftlMsgResolver.getMsg(
     'delete-sync-data-page-title',
@@ -75,11 +73,28 @@ export const PageDeleteSyncData = ({
     'Back to settings'
   );
 
+  const localizedSuccess = ftlMsgResolver.getMsg(
+    'delete-sync-data-success',
+    'Your synced data has been deleted from Mozilla’s servers.'
+  );
+  const localizedSuccessStillSignedIn = ftlMsgResolver.getMsg(
+    'delete-sync-data-success-still-signed-in',
+    'Your synced data has been deleted from Mozilla’s servers. Data will sync back wherever you’re still signed in.'
+  );
+  const localizedSignOutError = ftlMsgResolver.getMsg(
+    'delete-sync-data-sign-out-error',
+    'Your synced data has been deleted from Mozilla’s servers. We couldn’t sign out of some devices. Try again later.'
+  );
+  const localizedDeleteError = ftlMsgResolver.getMsg(
+    'delete-sync-data-error',
+    'We couldn’t delete your synced data from Mozilla’s servers. Try again later.'
+  );
+
   const goHome = () =>
     navigateWithQuery(`${SETTINGS_PATH}#data-collection`, { replace: true });
 
   const signOut = async (client: AttachedClient) => {
-    await account.disconnectClient(client);
+    await disconnectWithRetry((c) => account.disconnectClient(c), client);
     GleanMetrics.accountPref.deviceSignout({
       event: { reason: 'sync_data_deletion' },
     });
@@ -107,13 +122,14 @@ export const PageDeleteSyncData = ({
         GleanMetrics.deleteSyncData.error({
           event: { reason: 'delete_failed' },
         });
-        alertBar.error(DELETE_ERROR_MESSAGE);
+        alertBar.error(localizedDeleteError);
       }
       setIsLoading(false);
       return;
     }
     GleanMetrics.deleteSyncData.success();
 
+    const devicesStillSignedIn = leavesDevicesSignedIn(devices, signOutClients);
     const current = signOutClients.find((c) => c.isCurrentSession);
     const others = signOutClients.filter((c) => c !== current);
 
@@ -123,32 +139,50 @@ export const PageDeleteSyncData = ({
     if (!signOutFailed && current) {
       try {
         await signOut(current);
-        const token = sessionToken();
-        // The browser holds this session too and decides what to do on logout;
-        // mobile dismisses the Settings web view instead of showing email-first.
-        firefox.fxaLogout({ uid: account.uid });
-        if (token) {
-          JwtTokenCache.clearTokens(token);
-          MfaOtpRequestCache.clear(token);
-        }
-        setSigningOut(true);
-        clearSignedInAccountUid();
-        // Drops `email` from the query; email-first would otherwise resubmit
-        // the account that was just signed out.
-        navigate('/', { state: { deleteSyncDataSuccess: true } });
-        return;
       } catch {
         signOutFailed = true;
       }
+    }
+
+    if (!signOutFailed && current) {
+      const token = sessionToken();
+      // Mobile dismisses the Settings web view on logout, dropping queued pings.
+      await flushGlean();
+      // The browser holds this session too and decides what to do on logout;
+      // mobile dismisses the Settings web view instead of showing email-first.
+      firefox.fxaLogout({ uid: account.uid });
+      if (token) {
+        JwtTokenCache.clearTokens(token);
+        MfaOtpRequestCache.clear(token);
+      }
+      setSigningOut(true);
+      clearSignedInAccountUid();
+      // Drops `email` from the query; email-first would otherwise resubmit
+      // the account that was just signed out.
+      navigate('/', {
+        state: {
+          deleteSyncDataSuccess: true,
+          deleteSyncDataDevicesStillSignedIn: devicesStillSignedIn,
+        },
+      });
+      return;
+    }
+
+    if (signOutClients.length > 0) {
+      // disconnectClient's cache update can drop devices still signed in, and
+      // Settings and this flow read that list. The alerts show either way.
+      await account.refresh('clients').catch(() => {});
     }
 
     if (signOutFailed) {
       GleanMetrics.deleteSyncData.error({
         event: { reason: 'sign_out_failed' },
       });
-      alertBar.error(SIGN_OUT_ERROR_MESSAGE);
+      alertBar.warning(localizedSignOutError);
+    } else if (devicesStillSignedIn) {
+      alertBar.warning(localizedSuccessStillSignedIn);
     } else {
-      alertBar.success(SUCCESS_MESSAGE);
+      alertBar.success(localizedSuccess);
     }
     goHome();
   };

@@ -265,6 +265,11 @@ module.exports = function (
         );
         if (!match) {
           // originalLoginEmail marks the retry with the signup email salt: return 103, not 120.
+          if (originalLoginEmail) {
+            statsd.increment('account.password.signupSaltRetry.failed', {
+              route: 'reauth',
+            });
+          }
           throw error.incorrectPassword(
             accountRecord.email,
             originalLoginEmail ? accountRecord.email : email

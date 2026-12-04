@@ -169,13 +169,13 @@ export const UnitRowTwoStepAuth = () => {
           </FtlMsg>
         ) : (
           <FtlMsg id="tfa-row-disabled-description-v2">
-            <p className="text-sm mt-3">
+            <p className="text-sm mt-2">
               Help secure your account by using a third-party authenticator app
               as a second step to sign in.
             </p>
           </FtlMsg>
         )}
-        {howThisProtectsYourAccountLink}
+        <div className="mt-2">{howThisProtectsYourAccountLink}</div>
         {disable2FAModalRevealed && (
           <MfaGuard
             requiredScope={'2fa'}

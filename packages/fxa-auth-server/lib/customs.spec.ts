@@ -49,6 +49,15 @@ describe('Customs', () => {
     expect(
       await customs.checkToken(request, 'tokenExchange', 'a'.repeat(64))
     ).toBeUndefined();
+    expect(
+      await customs.checkPhone(
+        request,
+        uid,
+        email,
+        'recoveryPhoneSendSigninCode',
+        'b'.repeat(64)
+      )
+    ).toBeUndefined();
     expect(await customs.reset(request, email)).toBeUndefined();
     expect(customs.v2Enabled()).toBe(false);
   });
@@ -312,6 +321,43 @@ describe('Customs', () => {
       expect(err.output.statusCode).toBe(429);
       expect(err.output.payload.retryAfter).toBe(900000);
       expect(err.output.headers['retry-after']).toBe('900');
+    });
+
+    it('checks a phone number alongside the account on checkPhone', async () => {
+      const phoneNumber = '+12025550100';
+      mockRateLimit.check = jest.fn(async () => Promise.resolve(null));
+
+      await customs.checkPhone(
+        request,
+        uid,
+        email,
+        'recoveryPhoneSendSigninCode',
+        phoneNumber
+      );
+
+      expect(mockRateLimit.check).toHaveBeenCalledWith(
+        'recoveryPhoneSendSigninCode',
+        { ip, email, uid, ip_email, ip_uid, phone: phoneNumber }
+      );
+    });
+
+    it('throws a 429 when checkPhone is blocked', async () => {
+      mockRateLimit.check = jest.fn(async () =>
+        Promise.resolve({ retryAfter: 86400000, reason: 'too-many-attempts' })
+      );
+
+      const err: any = await customs
+        .checkPhone(
+          request,
+          uid,
+          email,
+          'recoveryPhoneSendSigninCode',
+          'b'.repeat(64)
+        )
+        .catch((e: any) => e);
+
+      expect(err.errno).toBe(114);
+      expect(err.output.statusCode).toBe(429);
     });
 
     it('unblocks the normalized email and ip_email on reset', async () => {

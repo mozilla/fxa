@@ -44,12 +44,12 @@ cat <<EOF
    Required: v$REQUIRED_NODE_VERSION   (from .nvmrc)
    Current:  v$CURRENT_NODE_VERSION
 
-   This repo recently moved to Node 24 LTS. To switch:
+   This repo recently moved to Node 26 LTS. To switch:
 
      nvm install \$(cat .nvmrc)
      nvm use
 
-   If you don't use nvm, install Node 24 from https://nodejs.org/
+   If you don't use nvm, install Node 26 from https://nodejs.org/
    and re-run this command.
 ##############################################################
 

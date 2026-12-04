@@ -9,6 +9,7 @@ export * from './useEscKeydownEffect';
 export * from './useFocusOnTriggeringElementOnClose';
 export * from './useFxAStatus';
 export * from './useGeoEligibilityCheck';
+export * from './useLatestFxaStatus';
 export * from './useLocaleManager';
 export * from './useLocalStorageSync';
 export * from './useMfaErrorHandler';

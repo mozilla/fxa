@@ -4,6 +4,7 @@
 
 import { createMock } from '@golevelup/ts-jest';
 import { Container } from 'typedi';
+import { StatsD } from 'hot-shots';
 
 import { AuthLogger, AppConfig } from '../../../types';
 
@@ -21,6 +22,9 @@ jest.mock('app-store-server-api', () => {
 
 // Must require after jest.mock
 const { AppStoreHelper } = require('./app-store-helper');
+const { AppStoreError } = jest.requireActual<
+  typeof import('app-store-server-api')
+>('app-store-server-api');
 
 const mockBundleIdWithUnderscores = 'org_mozilla_ios_FirefoxVPN';
 const mockBundleId = mockBundleIdWithUnderscores.replace(/_/g, '.');
@@ -42,10 +46,13 @@ const mockConfig = {
 describe('AppStoreHelper', () => {
   let appStoreHelper: any;
   let log: any;
+  let mockStatsd: jest.Mocked<Pick<StatsD, 'increment' | 'timing'>>;
 
   beforeEach(() => {
     log = createMock<AuthLogger>();
+    mockStatsd = { increment: jest.fn(), timing: jest.fn() };
     Container.set(AuthLogger, log);
+    Container.set(StatsD, mockStatsd);
     Container.set(AppConfig, mockConfig);
     appStoreHelper = Container.get(AppStoreHelper);
   });
@@ -129,6 +136,48 @@ describe('AppStoreHelper', () => {
       expect(
         mockAppStoreServerAPI.getSubscriptionStatuses
       ).toHaveBeenCalledWith(mockOriginalTransactionId);
+    });
+
+    it('counts a successful App Store Server API call', async () => {
+      appStoreHelper.appStoreServerApiClients[mockBundleId] = {
+        getSubscriptionStatuses: jest.fn().mockResolvedValue({ data: [] }),
+      };
+      await appStoreHelper.getSubscriptionStatuses(mockBundleId, '100000000');
+      expect(mockStatsd.increment).toHaveBeenCalledTimes(1);
+      expect(mockStatsd.increment).toHaveBeenCalledWith('apple_iap_call', {
+        error: 'false',
+        reason: 'success',
+      });
+      expect(mockStatsd.timing).toHaveBeenCalledTimes(1);
+      expect(mockStatsd.timing).toHaveBeenCalledWith(
+        'apple_iap_request',
+        expect.any(Number),
+        { error: 'false' }
+      );
+    });
+
+    it('counts an App Store server error and rethrows it unchanged', async () => {
+      const appStoreError = new AppStoreError(
+        5000000,
+        'An unknown error occurred.'
+      );
+      appStoreHelper.appStoreServerApiClients[mockBundleId] = {
+        getSubscriptionStatuses: jest.fn().mockRejectedValue(appStoreError),
+      };
+      await expect(
+        appStoreHelper.getSubscriptionStatuses(mockBundleId, '100000000')
+      ).rejects.toBe(appStoreError);
+      expect(mockStatsd.increment).toHaveBeenCalledTimes(1);
+      expect(mockStatsd.increment).toHaveBeenCalledWith('apple_iap_call', {
+        error: 'true',
+        reason: 'unavailable',
+      });
+      expect(mockStatsd.timing).toHaveBeenCalledTimes(1);
+      expect(mockStatsd.timing).toHaveBeenCalledWith(
+        'apple_iap_request',
+        expect.any(Number),
+        { error: 'true' }
+      );
     });
   });
 });

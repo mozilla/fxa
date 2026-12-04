@@ -129,7 +129,7 @@ describe('PageSecondaryEmailAdd', () => {
       }
     );
 
-    it('should display tooltip error when using email mask', async () => {
+    it('should display a banner error when using email mask', async () => {
       renderWithRouter(
         <AppContext.Provider value={mockAppContext({ account })}>
           <MfaContext.Provider value="email">
@@ -145,7 +145,7 @@ describe('PageSecondaryEmailAdd', () => {
         fireEvent.click(screen.getByTestId('save-button'));
       });
 
-      expect(screen.queryByTestId('tooltip')).toBeInTheDocument();
+      expect(screen.queryByRole('alert')).toBeInTheDocument();
       expect(
         screen.queryByText('Email masks can’t be used as a secondary email')
       ).toBeInTheDocument();
@@ -153,7 +153,7 @@ describe('PageSecondaryEmailAdd', () => {
   });
 
   describe('createSecondaryEmailCode', () => {
-    it('displays an error message in the tooltip', async () => {
+    it('displays an error message in a banner', async () => {
       const error: any = new Error('Email Address already added');
       error.errno = AuthUiErrors.EMAIL_PRIMARY_EXISTS.errno;
       const account = {
@@ -173,7 +173,7 @@ describe('PageSecondaryEmailAdd', () => {
         fireEvent.click(screen.getByTestId('save-button'));
       });
 
-      expect(screen.queryByTestId('tooltip')).toBeInTheDocument();
+      expect(screen.queryByRole('alert')).toBeInTheDocument();
 
       expect(
         screen.queryByText(AuthUiErrors.EMAIL_PRIMARY_EXISTS.message)

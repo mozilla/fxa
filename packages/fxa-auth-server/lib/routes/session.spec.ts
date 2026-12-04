@@ -426,6 +426,7 @@ describe('/session/reauth', () => {
     db: any,
     mailer: any,
     signinUtils: any,
+    statsd: any,
     routes: any,
     route: any,
     request: any,
@@ -433,6 +434,7 @@ describe('/session/reauth', () => {
 
   beforeEach(() => {
     log = createMock<AuthLogger>();
+    statsd = createMock<StatsD>();
     config = {};
     customs = {
       checkAuthenticated: () => {
@@ -448,7 +450,15 @@ describe('/session/reauth', () => {
     mocks.mockOAuthClientInfo();
     signinUtils = require('./utils/signin')(log, config, customs, db, mailer);
     SessionToken = require('../tokens/index')(log, config).SessionToken;
-    routes = makeRoutes({ log, config, customs, db, mailer, signinUtils });
+    routes = makeRoutes({
+      log,
+      config,
+      customs,
+      db,
+      mailer,
+      signinUtils,
+      statsd,
+    });
     route = getRoute(routes, '/session/reauth');
     request = mocks.mockRequest({
       log: log,
@@ -721,6 +731,10 @@ describe('/session/reauth', () => {
     await expect(runTest(route, request)).rejects.toMatchObject({
       errno: error.ERRNO.INCORRECT_PASSWORD,
     });
+    expect(statsd.increment).toHaveBeenCalledWith(
+      'account.password.signupSaltRetry.failed',
+      { route: 'reauth' }
+    );
   });
 
   it('can refuse reauth for selected OAuth clients', async () => {

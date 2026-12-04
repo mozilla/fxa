@@ -22,6 +22,17 @@ describe('SigninQueryParams checks', function () {
     expect(validate('email=test%2Btest-gmail.com').isValid).toBeFalsy(); // missing @
   });
 
+  it('accepts an email with a dot before the @', () => {
+    expect(validate('email=first.last.%40gmail.com').isValid).toBe(true);
+  });
+
+  it.each([
+    ['a space in the local part', 'email=first%20last%40gmail.com'],
+    ['no TLD', 'email=user%40localhost'],
+  ])('rejects an email with %s', (_shape, query) => {
+    expect(validate(query).isValid).toBe(false);
+  });
+
   it('checks redirect uri', () => {
     expect(
       validate('redirect_to=https://localhost:3030/app?foo=bar').isValid

@@ -21,6 +21,11 @@ describe('lib/senders/fxa-mailer', () => {
       | 'buildPasswordChangeLink'
       | 'buildAccountSettingsLink'
       | 'buildMozillaSupportUrl'
+      | 'buildPasswordChangeRequiredLink'
+      | 'buildCadLink'
+      | 'buildDesktopLink'
+      | 'buildAndroidLink'
+      | 'buildIosLink'
     >
   >;
   let mockAccountEventsManager: jest.Mocked<
@@ -52,6 +57,13 @@ describe('lib/senders/fxa-mailer', () => {
       buildMozillaSupportUrl: jest
         .fn()
         .mockReturnValue('https://mozilla.support'),
+      buildPasswordChangeRequiredLink: jest
+        .fn()
+        .mockReturnValue('https://password-change-required.link'),
+      buildCadLink: jest.fn().mockReturnValue('https://cad.link'),
+      buildDesktopLink: jest.fn().mockReturnValue('https://desktop.link'),
+      buildAndroidLink: jest.fn().mockReturnValue('https://android.link'),
+      buildIosLink: jest.fn().mockReturnValue('https://ios.link'),
     };
 
     mockAccountEventsManager = {
@@ -255,5 +267,86 @@ describe('lib/senders/fxa-mailer', () => {
       );
       expect(mockAccountEventsManager.recordEmailEvent).not.toHaveBeenCalled();
     });
+  });
+
+  describe('app store badge links', () => {
+    const baseOpts = {
+      to: 'user@example.com',
+      uid: 'test-uid',
+      metricsEnabled: true,
+      acceptLanguage: 'en',
+      timeZone: 'America/New_York',
+      date: 'January 1, 2026',
+      time: '10:00 AM',
+      device: { uaBrowser: 'Firefox', uaOS: 'Mac OS X' },
+      location: { city: 'San Francisco', stateCode: 'CA', country: 'USA' },
+      onDesktopOrTabletDevice: true,
+      productName: 'Firefox',
+      sync: false,
+    };
+
+    type Method = jest.FunctionPropertyNames<FxaMailer>;
+
+    function stubRender(method: Method, template: string) {
+      return jest.spyOn(fxaMailer, method).mockResolvedValue({
+        language: 'en',
+        template,
+        version: 1,
+        subject: 'subject',
+        html: '<html>test</html>',
+        text: 'test',
+        preview: 'preview',
+      });
+    }
+
+    // These templates include the appBadges partial, which only renders the
+    // Google Play / App Store buttons when androidUrl and iosUrl are supplied.
+    it.each<{ sendMethod: Method; renderMethod: Method; template: string }>([
+      {
+        sendMethod: 'sendPostVerifyEmail',
+        renderMethod: 'renderPostVerify',
+        template: 'postVerify',
+      },
+      {
+        sendMethod: 'sendCadReminderFirstEmail',
+        renderMethod: 'renderCadReminderFirst',
+        template: 'cadReminderFirst',
+      },
+      {
+        sendMethod: 'sendCadReminderSecondEmail',
+        renderMethod: 'renderCadReminderSecond',
+        template: 'cadReminderSecond',
+      },
+      {
+        sendMethod: 'sendPasswordResetAccountRecoveryEmail',
+        renderMethod: 'renderPasswordResetAccountRecovery',
+        template: 'passwordResetAccountRecovery',
+      },
+    ])(
+      '$sendMethod supplies androidUrl and iosUrl to $renderMethod',
+      async ({ sendMethod, renderMethod, template }) => {
+        const render = stubRender(renderMethod, template);
+
+        const send = fxaMailer[sendMethod] as (
+          opts: typeof baseOpts
+        ) => Promise<unknown>;
+        await send.call(fxaMailer, baseOpts);
+
+        expect(render).toHaveBeenCalledWith(
+          expect.objectContaining({
+            androidUrl: 'https://android.link',
+            iosUrl: 'https://ios.link',
+          })
+        );
+        expect(mockLinkBuilder.buildAndroidLink).toHaveBeenCalledWith(
+          template,
+          true
+        );
+        expect(mockLinkBuilder.buildIosLink).toHaveBeenCalledWith(
+          template,
+          true
+        );
+      }
+    );
   });
 });

@@ -80,6 +80,9 @@ jest.mock('../../lib/oauth/hooks', () => ({
   useFinishOAuthFlowHandler: jest.fn(),
 }));
 
+const actualUseValidatedQueryParams = UseValidateModule.useValidatedQueryParams;
+const LEGACY_VALID_EMAIL = 'first.last.@gmail.com';
+
 let integration: Integration;
 
 function mockSyncDesktopV3Integration() {
@@ -1875,6 +1878,40 @@ describe('signin container', () => {
         OAuthNativeSyncQueryParameters,
         true,
         false
+      );
+    });
+  });
+
+  describe('email that only passes the legacy rule', () => {
+    function validateQueryParamsFromUrl(url: string) {
+      window.history.replaceState({}, '', url);
+      jest
+        .spyOn(UseValidateModule, 'useValidatedQueryParams')
+        .mockImplementation(actualUseValidatedQueryParams);
+    }
+
+    afterEach(() => {
+      window.history.replaceState({}, '', '/');
+    });
+
+    it('sends the email back to email-first instead of /signup when no account exists', async () => {
+      mockAuthClient.accountStatusByEmail = jest
+        .fn()
+        .mockResolvedValue({ exists: false });
+      validateQueryParamsFromUrl(
+        `/signin?email=${encodeURIComponent(LEGACY_VALID_EMAIL)}`
+      );
+
+      render();
+
+      await waitFor(() => {
+        expect(mockNavigate).toHaveBeenCalledWith('/', {
+          state: { prefillEmail: LEGACY_VALID_EMAIL, emailRequired: true },
+        });
+      });
+      expect(mockAuthClient.accountStatusByEmail).toHaveBeenCalledWith(
+        LEGACY_VALID_EMAIL,
+        { thirdPartyAuthStatus: true, service: MozServices.Default }
       );
     });
   });

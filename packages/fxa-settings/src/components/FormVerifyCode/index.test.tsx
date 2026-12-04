@@ -29,6 +29,20 @@ describe('FormVerifyCode component', () => {
     screen.getByRole('button', { name: 'Check that code' });
   });
 
+  it('shows the code error in a banner and marks the input invalid', () => {
+    renderWithLocalizationProvider(<Subject codeErrorMessage="Invalid code" />);
+    expect(screen.getByRole('alert')).toHaveTextContent('Invalid code');
+    expect(screen.getByRole('textbox')).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByRole('textbox')).toHaveAccessibleDescription(
+      /Invalid code/
+    );
+  });
+
+  it('does not describe the input when there is no code error', () => {
+    renderWithLocalizationProvider(<Subject />);
+    expect(screen.getByRole('textbox')).not.toHaveAttribute('aria-describedby');
+  });
+
   it('submits when a valid code is pasted', async () => {
     const user = userEvent.setup();
     const verifyCode = jest.fn();
@@ -83,7 +97,7 @@ describe('FormVerifyCode component', () => {
     expect(input).not.toHaveFocus();
     // Validation errors render async; a short wait is enough, there is no delayed timer.
     await expect(
-      screen.findByTestId('tooltip', undefined, { timeout: 100 })
+      screen.findByRole('alert', undefined, { timeout: 100 })
     ).rejects.toThrow(/Unable to find/);
   });
 

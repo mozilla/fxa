@@ -18,5 +18,9 @@ index-email-input =
   .label = Enter your email
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
 index-account-delete-success = Account deleted successfully
+# When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
+index-delete-sync-data-success = Your synced data has been deleted from { -brand-mozilla }’s servers.
+# Like index-delete-sync-data-success, shown when the user kept at least one other syncing device signed in
+index-delete-sync-data-success-still-signed-in = Your synced data has been deleted from { -brand-mozilla }’s servers. Data will sync back wherever you’re still signed in.
 # Displayed when users try to sign up for an account and their confirmation code email bounces
 index-email-bounced = Your confirmation email was just returned. Mistyped email?

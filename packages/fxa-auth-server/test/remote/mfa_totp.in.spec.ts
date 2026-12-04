@@ -2,7 +2,10 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { createTestServer, TestServerInstance } from '../support/helpers/test-server';
+import {
+  createTestServer,
+  TestServerInstance,
+} from '../support/helpers/test-server';
 import crypto from 'crypto';
 
 const Client = require('../client')();
@@ -184,6 +187,10 @@ describe.each(testVersions)(
         {},
         otplib.authenticator.options,
         { secret: startRes.secret }
+      );
+      // Setup used this time step, and the server accepts each step once.
+      await new Promise((resolve) =>
+        setTimeout(resolve, replaceAuthenticator.timeRemaining() * 1000 + 100)
       );
       const code = replaceAuthenticator.generate();
       const confirmRes = await mfaClient.api.doRequestWithBearerToken(

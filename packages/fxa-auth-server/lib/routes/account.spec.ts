@@ -674,6 +674,49 @@ describe('/account/reset', () => {
     });
   });
 
+  describe('reset account without account recovery key', () => {
+    it('sends the password reset email', async () => {
+      await runTest(route, mockRequest);
+
+      expect(fxaMailer.sendPasswordResetEmail).toHaveBeenCalledTimes(1);
+      expect(fxaMailer.sendPasswordResetEmail).toHaveBeenCalledWith(
+        expect.objectContaining({ to: TEST_EMAIL, uid })
+      );
+      expect(
+        fxaMailer.sendPasswordResetWithRecoveryKeyPromptEmail
+      ).not.toHaveBeenCalled();
+      expect(
+        fxaMailer.sendPasswordResetAccountRecoveryEmail
+      ).not.toHaveBeenCalled();
+    });
+
+    it('resolves and logs the error when the password reset email fails', async () => {
+      const err = new Error('mailer down');
+      fxaMailer.sendPasswordResetEmail.mockRejectedValueOnce(err);
+
+      await runTest(route, mockRequest);
+
+      expect(mockDB.resetAccount).toHaveBeenCalledTimes(1);
+      expect(mockLog.error).toHaveBeenCalledWith(
+        'mailer.sendPasswordResetEmail',
+        { err }
+      );
+    });
+
+    it('sends the recovery key prompt email when includeRecoveryKeyPrompt is true', async () => {
+      mockRequest.payload.includeRecoveryKeyPrompt = true;
+      await runTest(route, mockRequest);
+
+      expect(
+        fxaMailer.sendPasswordResetWithRecoveryKeyPromptEmail
+      ).toHaveBeenCalledTimes(1);
+      expect(
+        fxaMailer.sendPasswordResetWithRecoveryKeyPromptEmail
+      ).toHaveBeenCalledWith(expect.objectContaining({ to: TEST_EMAIL, uid }));
+      expect(fxaMailer.sendPasswordResetEmail).not.toHaveBeenCalled();
+    });
+  });
+
   it('should reset account', () => {
     return runTest(route, mockRequest, (res: any) => {
       expect(mockDB.resetAccount).toHaveBeenCalledTimes(1);
@@ -2322,6 +2365,10 @@ describe('/account/login', () => {
       ).rejects.toMatchObject({
         errno: error.ERRNO.INCORRECT_PASSWORD,
       });
+      expect(statsd.increment).toHaveBeenCalledWith(
+        'account.password.signupSaltRetry.failed',
+        { route: 'login' }
+      );
     });
 
     it('does not reuse the consumed unblock code on the signup-email retry', async () => {
@@ -4240,6 +4287,10 @@ describe('/account/destroy', () => {
         errno: error.ERRNO.INCORRECT_PASSWORD,
       });
       expect(mockAccountQuickDelete).not.toHaveBeenCalled();
+      expect(statsd.increment).toHaveBeenCalledWith(
+        'account.password.signupSaltRetry.failed',
+        { route: 'destroy' }
+      );
     });
 
     it('accepts originalLoginEmail in the payload schema', () => {

@@ -427,6 +427,8 @@ module.exports = (config) => {
           {
             authPW: authPW.toString('hex'),
             sessionToken: options.sessionToken,
+            includeRecoveryKeyPrompt:
+              options.includeRecoveryKeyPrompt || undefined,
           },
           headers
         );

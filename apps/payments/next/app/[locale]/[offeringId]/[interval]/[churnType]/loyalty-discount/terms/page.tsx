@@ -27,7 +27,9 @@ export default async function ChurnTerms({
   const l10n = getApp().getL10n(acceptLanguage, locale);
 
   const resolvedSearchParams = await searchParams;
-  const urlSearchParams = new URLSearchParams(resolvedSearchParams);
+  const urlSearchParams = new URLSearchParams(
+    resolvedSearchParams as Record<string, string>
+  );
   const searchParamsString = urlSearchParams.toString()
     ? `?${urlSearchParams.toString()}`
     : '';

@@ -228,14 +228,31 @@ describe('CompleteResetPasswordContainer', () => {
         expect.stringMatching(/^[0-9a-f]{64}$/),
         MOCK_RESET_TOKEN,
         {},
-        { sessionToken: true, keys: true }
+        { sessionToken: true, keys: true, includeRecoveryKeyPrompt: false }
       );
     });
     expect(mockAuthClient.passwordForgotVerifyCode).toHaveBeenCalledWith(
       '1234567890',
-      'tok',
-      { accountResetWithRecoveryKey: false, includeRecoveryKeyPrompt: false }
+      'tok'
     );
+  });
+
+  it('asks for the recovery key prompt email for a Sync user', async () => {
+    mockLocationState = {
+      ...RESET_WITHOUT_KEY_STATE,
+      estimatedSyncDeviceCount: 2,
+    };
+    renderComponent();
+    await submitNewPassword();
+
+    await waitFor(() => {
+      expect(mockAuthClient.accountResetAuthPW).toHaveBeenCalledWith(
+        expect.stringMatching(/^[0-9a-f]{64}$/),
+        MOCK_RESET_TOKEN,
+        {},
+        { sessionToken: true, keys: true, includeRecoveryKeyPrompt: true }
+      );
+    });
   });
 
   describe('with key stretching v2', () => {
@@ -273,7 +290,7 @@ describe('CompleteResetPasswordContainer', () => {
             wrapKbVersion2: MOCK_WRAP_KB_V2,
             clientSalt: MOCK_CLIENT_SALT,
           },
-          { sessionToken: true, keys: true }
+          { sessionToken: true, keys: true, includeRecoveryKeyPrompt: false }
         );
       });
     });

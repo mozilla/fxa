@@ -425,6 +425,7 @@ export class RateLimit {
       check('uid', opts.uid),
       check('ip_uid', opts.ip_uid),
       check('token', opts.token),
+      check('phone', opts.phone),
     ]);
     return bans;
   }

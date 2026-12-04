@@ -582,7 +582,7 @@ describe('Firefox fxaStatus', () => {
 
 // The browser's own word is the only way to tell Firefox for Android in
 // desktop mode from a desktop: it leaves `pairing` out of its capabilities.
-describe('Firefox canApprovePairing', () => {
+describe('Firefox fxa_status answer', () => {
   const answerFxaStatus = (capabilities: Record<string, unknown>) =>
     window.dispatchEvent(
       new CustomEvent('WebChannelMessageToContent', {
@@ -610,6 +610,15 @@ describe('Firefox canApprovePairing', () => {
     const ff = new Firefox();
     answerFxaStatus({ engines: [], pairingVersion: 2 });
     expect(ff.canApprovePairing).toBe(false);
+  });
+
+  it('keeps the latest fxa_status answer without the signed-in user', () => {
+    const ff = new Firefox();
+    answerFxaStatus({ engines: ['tabs'] });
+    expect(ff.latestFxaStatus).toEqual({
+      clientId: undefined,
+      capabilities: { engines: ['tabs'] },
+    });
   });
 });
 

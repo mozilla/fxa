@@ -9,5 +9,13 @@
     // (excluded here), so revert it to keep emit for prod files unchanged.
     "moduleDetection": "auto"
   },
-  "exclude": ["node_modules", "dist", "test", "**/*.spec.ts"]
+  // sass-compile-files.ts is frozen and runs only through ts-node transpile-only;
+  // its rmdirSync options fail the @types/node 26 check.
+  "exclude": [
+    "node_modules",
+    "dist",
+    "test",
+    "**/*.spec.ts",
+    "lib/senders/emails/sass-compile-files.ts"
+  ]
 }

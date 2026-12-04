@@ -63,7 +63,9 @@ async function getCartOrRedirectAction(
   searchParams?: Record<string, string | string[] | undefined>
 ): Promise<CartDTO> {
   const filteredParams = searchParams
-    ? Object.fromEntries(Object.entries(searchParams).filter(([, v]) => v != null)) as Record<string, string | string[]>
+    ? (Object.fromEntries(
+        Object.entries(searchParams).filter(([, v]) => v != null)
+      ) as Record<string, string>)
     : undefined;
   const urlSearchParams = new URLSearchParams(filteredParams);
   const params = searchParams ? `?${urlSearchParams.toString()}` : '';
@@ -74,9 +76,8 @@ async function getCartOrRedirectAction(
     });
   } catch (error) {
     if (error.name === 'CartUidMismatchError') {
-      const [, locale, offeringId, interval] = sanitizePathname(
-        currentPathname
-      ).split('/');
+      const [, locale, offeringId, interval] =
+        sanitizePathname(currentPathname).split('/');
       const redirectSearchParams = { ...(searchParams ?? {}) };
       delete redirectSearchParams.cartId;
       delete redirectSearchParams.cartVersion;

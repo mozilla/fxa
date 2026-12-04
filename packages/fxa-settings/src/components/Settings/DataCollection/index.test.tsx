@@ -3,6 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import { act, fireEvent, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { DataCollection } from '.';
 import {
   mockAppContext,
@@ -13,6 +14,8 @@ import { Account, AppContext } from '../../../models';
 import { SettingsContext } from '../../../models/contexts/SettingsContext';
 import { getDefault } from '../../../lib/config';
 import { MOCK_SYNC_CLIENTS } from './mocks';
+import firefox from '../../../lib/channels/firefox';
+import { OAuthNativeClients } from '@fxa/accounts/oauth';
 
 const account = {
   displayName: 'jrgm',
@@ -211,6 +214,50 @@ describe('DataCollection', () => {
       expect(
         screen.queryByRole('heading', { level: 3, name: 'Synced data' })
       ).not.toBeInTheDocument();
+    });
+
+    describe('Account and sync link', () => {
+      const answerFxaStatus = (clientId?: string) => {
+        firefox.latestFxaStatus = {
+          clientId,
+          capabilities: { engines: [] },
+        };
+      };
+
+      afterEach(() => {
+        firefox.latestFxaStatus = undefined;
+      });
+
+      it('opens Sync preferences when Firefox Desktop answered fxa_status', async () => {
+        const openSyncPreferences = jest
+          .spyOn(firefox, 'fxaOpenSyncPreferences')
+          .mockImplementation(() => {});
+        answerFxaStatus(OAuthNativeClients.FirefoxDesktop);
+        renderWithFlag(true);
+
+        await userEvent.click(
+          screen.getByRole('button', { name: 'go to Account and sync' })
+        );
+
+        expect(openSyncPreferences).toHaveBeenCalledTimes(1);
+        openSyncPreferences.mockRestore();
+      });
+
+      it('is plain text when Firefox for Android or iOS answered fxa_status', () => {
+        answerFxaStatus(undefined);
+        renderWithFlag(true);
+        expect(
+          screen.queryByRole('button', { name: 'go to Account and sync' })
+        ).not.toBeInTheDocument();
+        expect(screen.getByText('go to Account and sync')).toBeInTheDocument();
+      });
+
+      it('is plain text when no browser answered fxa_status', () => {
+        renderWithFlag(true);
+        expect(
+          screen.queryByRole('button', { name: 'go to Account and sync' })
+        ).not.toBeInTheDocument();
+      });
     });
 
     it('hides the row when the feature flag is off', () => {

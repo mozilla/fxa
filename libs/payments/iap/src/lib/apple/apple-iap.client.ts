@@ -2,7 +2,8 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
+import { StatsDService, type StatsD } from '@fxa/shared/metrics/statsd';
 import {
   AppleIapClientBundleError,
   AppleIapClientBundleUnknownError,
@@ -20,14 +21,12 @@ import {
   AppleIapClientConfig,
   AppleIapClientConfigCredential,
 } from './apple-iap.client.config';
-
-/**
- * Apple's error codes are range-structured, so 5xxxxxx identifies a failure on
- * Apple's side rather than a problem with our request.
- * See https://developer.apple.com/documentation/appstoreserverapi/error-codes
- */
-const isAppStoreServerErrorCode = (errorCode: number) =>
-  Math.floor(errorCode / 1_000_000) === 5;
+import {
+  classifyAppleIapCallError,
+  IAP_CALL_SUCCESS,
+  isAppStoreServerErrorCode,
+  recordIapCall,
+} from '../iap-call-metrics';
 
 @Injectable()
 export class AppleIapClient {
@@ -37,7 +36,10 @@ export class AppleIapClient {
     AppleIapClientConfigCredential
   >();
 
-  constructor(private config: AppleIapClientConfig) {
+  constructor(
+    private config: AppleIapClientConfig,
+    @Inject(StatsDService) public statsd: StatsD
+  ) {
     for (const credential of config.credentials) {
       this.credentialsByBundleId.set(credential.bundleId, credential);
       this.clientByBundleId(credential.bundleId);
@@ -48,12 +50,34 @@ export class AppleIapClient {
     bundleId: string,
     originalTransactionId: string
   ): Promise<StatusResponse> {
+    let apiClient: AppStoreServerAPI;
     try {
-      const apiClient = this.clientByBundleId(bundleId);
-      return await apiClient.getSubscriptionStatuses(originalTransactionId);
+      apiClient = this.clientByBundleId(bundleId);
     } catch (e) {
       throw this.convertError(e);
     }
+
+    const startTime = Date.now();
+    let response: StatusResponse;
+    try {
+      response = await apiClient.getSubscriptionStatuses(originalTransactionId);
+    } catch (e) {
+      recordIapCall(
+        this.statsd,
+        'apple',
+        classifyAppleIapCallError(e),
+        Date.now() - startTime
+      );
+      throw this.convertError(e);
+    }
+
+    recordIapCall(
+      this.statsd,
+      'apple',
+      IAP_CALL_SUCCESS,
+      Date.now() - startTime
+    );
+    return response;
   }
 
   /**

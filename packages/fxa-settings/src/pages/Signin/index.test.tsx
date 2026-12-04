@@ -454,7 +454,7 @@ describe('Signin component', () => {
       });
 
       describe('signInWithPassword', () => {
-        it('renders tooltip on empty field submission, clears onchange', async () => {
+        it('renders an error banner on empty field submission, clears onchange', async () => {
           const beginSigninHandler = jest.fn();
           render({ beginSigninHandler });
           await submit();
@@ -997,7 +997,7 @@ describe('Signin component', () => {
           expect(GleanMetrics.login.error).toHaveBeenCalledTimes(1);
         });
 
-        it('shows INCORRECT_EMAIL_CASE as the incorrect-password tooltip, not a banner', async () => {
+        it('shows INCORRECT_EMAIL_CASE as the incorrect-password field error', async () => {
           const beginSigninHandler = jest.fn().mockReturnValueOnce(
             createBeginSigninResponseError({
               errno: AuthUiErrors.INCORRECT_EMAIL_CASE.errno,
@@ -1007,10 +1007,13 @@ describe('Signin component', () => {
 
           await enterPasswordAndSubmit();
 
-          expect(await screen.findByTestId('tooltip')).toHaveTextContent(
+          expect(await screen.findByRole('alert')).toHaveTextContent(
             'Incorrect password'
           );
-          expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+          expect(screen.getByLabelText(/Password/)).toHaveAttribute(
+            'aria-invalid',
+            'true'
+          );
         });
       });
 

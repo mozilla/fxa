@@ -26,6 +26,7 @@ import {
   getSubplatInterval,
   SetupIntentManager,
   PromotionCodeError,
+  STRIPE_INVOICE_METADATA,
   STRIPE_SUBSCRIPTION_METADATA,
   SubPlatPaymentMethodType,
 } from '@fxa/payments/customer';
@@ -36,6 +37,7 @@ import {
 import {
   AccountCustomerManager,
   AccountCustomerNotFoundError,
+  ACTIVE_SUBSCRIPTION_STATUSES,
   type StripeCustomer,
   type StripeSubscription,
 } from '@fxa/payments/stripe';
@@ -246,17 +248,24 @@ export class CartService {
         if (subscriptionId) {
           const subscription =
             await this.subscriptionManager.retrieve(subscriptionId);
-          const invoice = subscription.latest_invoice
+          let invoice = subscription.latest_invoice
             ? await this.invoiceManager.retrieve(subscription.latest_invoice)
             : undefined;
+          // Finalizing a $0 draft moves it straight to paid, which cannot be voided
+          if (invoice?.status === 'draft') {
+            invoice = await this.invoiceManager.safeFinalizeWithoutAutoAdvance(
+              invoice.id
+            );
+          }
           if (invoice) {
-            switch (invoice.status) {
-              case 'draft':
-                await this.invoiceManager.safeFinalizeWithoutAutoAdvance(
-                  invoice.id
-                );
-                await this.invoiceManager.void(invoice.id);
-                break;
+            // A PayPal transaction id means money was captured even if Stripe
+            // has not yet recorded the invoice as paid
+            const invoiceStatus = invoice.metadata?.[
+              STRIPE_INVOICE_METADATA.PaypalTransactionId
+            ]
+              ? 'paid'
+              : invoice.status;
+            switch (invoiceStatus) {
               case 'open':
               case 'uncollectible':
                 await this.invoiceManager.void(invoice.id);
@@ -312,9 +321,22 @@ export class CartService {
 
           const isZeroPaidInvoice =
             invoice?.status === 'paid' && invoice.total === 0;
+          // Card subscriptions start incomplete and expire once their first
+          // invoice is voided. PayPal (send_invoice) subscriptions start
+          // active, so they must be cancelled explicitly.
+          const isActiveSubscription = ACTIVE_SUBSCRIPTION_STATUSES.includes(
+            subscription.status
+          );
+          // Another request on the same cart can fail while the creating
+          // attempt is still collecting payment
+          const isCreatedByThisAttempt =
+            store?.checkout.subscriptionId === subscriptionId;
 
           if (cart.eligibilityStatus === CartEligibilityStatus.CREATE) {
-            if (isZeroPaidInvoice) {
+            if (
+              isZeroPaidInvoice ||
+              (isActiveSubscription && isCreatedByThisAttempt)
+            ) {
               try {
                 await this.subscriptionManager.update(subscriptionId, {
                   metadata: {

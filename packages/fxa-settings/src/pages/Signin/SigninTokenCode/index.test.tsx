@@ -356,7 +356,7 @@ describe('SigninTokenCode page', () => {
         screen.getByRole('button', { name: 'Email new code.' })
       ).toBeDisabled();
     });
-    it('on other error, renders expected default error message in tooltip', async () => {
+    it('on other error, renders expected default error message in the error banner', async () => {
       session = {
         verifySession: jest
           .fn()
@@ -364,7 +364,7 @@ describe('SigninTokenCode page', () => {
       } as unknown as Session;
       render();
       await submitCode();
-      expect(await screen.findByTestId('tooltip')).toHaveTextContent(
+      expect(await screen.findByRole('alert')).toHaveTextContent(
         'Invalid or expired confirmation code'
       );
       expect(GleanMetrics.loginConfirmation.submit).toHaveBeenCalledTimes(1);

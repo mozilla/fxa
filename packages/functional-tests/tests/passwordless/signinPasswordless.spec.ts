@@ -666,10 +666,9 @@ test.describe('severity-1 #smoke', () => {
         // Enter an invalid 6-digit code
         await signinPasswordlessCode.fillOutCodeForm('123456');
 
-        // Should show error message (tooltip or error text)
-        await expect(
-          page.getByTestId('tooltip').or(page.getByText(/invalid|incorrect/i))
-        ).toBeVisible();
+        await expect(page.getByRole('alert')).toContainText(
+          /invalid|incorrect/i
+        );
 
         await gleanEventsHelper.waitForEvent('reg_otp_submit_frontend_error');
         gleanEventsHelper.assertEventOrder([

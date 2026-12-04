@@ -27,7 +27,10 @@ import {
 } from '../../../lib/storage-utils';
 import { QueryParams } from '../../..';
 import { queryParamsToMetricsContext } from '../../../lib/metrics';
-import { isThirdPartyAuthCallbackIntegration } from '../../../models/integrations/third-party-auth-callback-integration';
+import {
+  isThirdPartyAuthCallbackIntegration,
+  THIRD_PARTY_AUTH_NONCE_KEY,
+} from '../../../models/integrations/third-party-auth-callback-integration';
 import VerificationMethods from '../../../constants/verification-methods';
 import VerificationReasons from '../../../constants/verification-reasons';
 import { currentAccount } from '../../../lib/cache';
@@ -170,7 +173,16 @@ const ThirdPartyAuthCallback = ({
     const { code: thirdPartyOAuthCode, provider } =
       integration.thirdPartyAuthParams();
 
+    // Redeem only a code from a flow this tab started (login CSRF).
+    const nonce = sessionStorage.getItem(THIRD_PARTY_AUTH_NONCE_KEY);
+    sessionStorage.removeItem(THIRD_PARTY_AUTH_NONCE_KEY);
+
     if (!thirdPartyOAuthCode) {
+      return;
+    }
+
+    if (!nonce || nonce !== integration.getStateNonce()) {
+      navigateWithQuery('/');
       return;
     }
 
@@ -255,6 +267,7 @@ const ThirdPartyAuthCallback = ({
       isVerifyThirdPartyAuth.current = true;
 
       if (integration.getError()) {
+        sessionStorage.removeItem(THIRD_PARTY_AUTH_NONCE_KEY);
         const fxaParams = integration.getFxAParams();
         return hardNavigate(`/${fxaParams.toString()}`);
       }

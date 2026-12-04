@@ -482,7 +482,7 @@ describe('PageSigninRecoveryCode', () => {
       button.click();
       expect(mockSubmitRecoveryCode).not.toHaveBeenCalled();
     });
-    it('shows an error tooltip when invalid code error response on submit', async () => {
+    it('shows an error banner when invalid code error response on submit', async () => {
       const user = userEvent.setup();
       const mockSubmitRecoveryCodeWithError = jest.fn().mockResolvedValueOnce({
         error: { errno: AuthUiErrors.INVALID_RECOVERY_CODE.errno },
@@ -504,8 +504,9 @@ describe('PageSigninRecoveryCode', () => {
       expect(button).toBeEnabled();
       await user.click(button);
       await waitFor(() => {
-        const tooltip = screen.getByTestId('tooltip');
-        expect(tooltip).toHaveTextContent('Invalid backup authentication code');
+        expect(screen.getByRole('alert')).toHaveTextContent(
+          'Invalid backup authentication code'
+        );
       });
     });
     it('shows an error banner for an OAuth error', async () => {
@@ -560,8 +561,7 @@ describe('PageSigninRecoveryCode', () => {
       expect(button).toBeEnabled();
       await user.click(button);
       await waitFor(() => {
-        const tooltip = screen.queryByTestId('tooltip');
-        expect(tooltip).not.toBeInTheDocument();
+        expect(input).not.toHaveAttribute('aria-invalid');
         screen.getByText('Unexpected error');
       });
     });

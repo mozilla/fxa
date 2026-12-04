@@ -375,8 +375,6 @@ export const FormPasswordWithInlineCriteria = ({
                   validate: (value: string) =>
                     value === getValues().newPassword,
                 })}
-                anchorPosition="end"
-                tooltipPosition="bottom"
                 prefixDataTestId="verify-password"
                 aria-describedby="repeat-password-information"
               />

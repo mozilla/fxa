@@ -167,7 +167,7 @@ export const UnitRowSecondaryEmail = () => {
         <ModalVerifySession
           onDismiss={() => {
             setQueuedAction(undefined);
-            alertBar.info(
+            alertBar.warning(
               l10n.getString(
                 'se-verify-session-3',
                 null,
@@ -282,7 +282,7 @@ export const UnitRowSecondaryEmail = () => {
                   ),
                 }}
               >
-                <p className="text-xs mt-3 text-deemphasized">
+                <p className="text-xs mt-2 text-deemphasized">
                   Confirmation needed.{' '}
                   <button
                     className="link-blue"
@@ -415,7 +415,7 @@ export const UnitRowSecondaryEmail = () => {
 const SecondaryEmailDefaultContent = () => (
   <div data-testid="secondary-email-default-content">
     <Localized id="se-default-content">
-      <p className="text-sm mt-3">
+      <p className="text-sm mt-2">
         Access your account if you can’t log in to your primary email.
       </p>
     </Localized>

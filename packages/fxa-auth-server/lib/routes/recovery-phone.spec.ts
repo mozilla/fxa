@@ -6,7 +6,10 @@ import { Container } from 'typedi';
 import { createMock, DeepMocked } from '@golevelup/ts-jest';
 import { StatsD } from 'hot-shots';
 import { AppError } from '@fxa/accounts/errors';
-import { AccountManager, VerificationMethods } from '@fxa/shared/account/account';
+import {
+  AccountManager,
+  VerificationMethods,
+} from '@fxa/shared/account/account';
 import { AuthLogger } from '../types';
 import { installMockFxaMailer } from '../../test/fixtures/fxa-mailer';
 import {
@@ -37,6 +40,7 @@ describe('/recovery_phone', () => {
   const mockCustoms = {
     check: jest.fn(),
     checkAuthenticated: jest.fn(),
+    checkPhone: jest.fn(),
   };
   const mockStatsd: DeepMocked<StatsD> = createMock<StatsD>();
   const mockGlean = {
@@ -122,7 +126,85 @@ describe('/recovery_phone', () => {
     return await route.handler(request);
   }
 
+  it.each([
+    '/recovery_phone/signin/send_code',
+    '/recovery_phone/reset_password/send_code',
+    '/recovery_phone/create',
+  ])(
+    'sends no sms when the phone number is rate limited on %s',
+    async (path) => {
+      mockRecoveryPhoneService.hasConfirmed = jest
+        .fn()
+        .mockResolvedValue({ exists: true, phoneNumber });
+      mockRecoveryPhoneService.sendCode = jest.fn();
+      mockRecoveryPhoneService.setupPhoneNumber = jest.fn();
+      mockCustoms.checkPhone.mockRejectedValueOnce(
+        AppError.tooManyRequests(86400000)
+      );
+
+      await expect(
+        makeRequest({
+          method: 'POST',
+          path,
+          credentials: { uid, email },
+          payload: { phoneNumber },
+        })
+      ).rejects.toMatchObject({ errno: 114 });
+      expect(mockRecoveryPhoneService.sendCode).not.toHaveBeenCalled();
+      expect(mockRecoveryPhoneService.setupPhoneNumber).not.toHaveBeenCalled();
+    }
+  );
+
+  it.each([
+    '/recovery_phone/signin/send_code',
+    '/recovery_phone/reset_password/send_code',
+  ])(
+    'rejects without a confirmed phone and sends no sms on %s',
+    async (path) => {
+      mockRecoveryPhoneService.hasConfirmed = jest
+        .fn()
+        .mockResolvedValue({ exists: false });
+      mockRecoveryPhoneService.sendCode = jest.fn();
+
+      await expect(
+        makeRequest({ method: 'POST', path, credentials: { uid, email } })
+      ).rejects.toMatchObject({
+        errno: AppError.recoveryPhoneNumberDoesNotExist().errno,
+      });
+      expect(mockCustoms.checkPhone).not.toHaveBeenCalled();
+      expect(mockRecoveryPhoneService.sendCode).not.toHaveBeenCalled();
+    }
+  );
+
+  it.each([
+    ['/recovery_phone/signin/send_code', 'sendSigninCode'],
+    ['/recovery_phone/reset_password/send_code', 'sendResetPasswordCode'],
+  ])(
+    'wraps a hasConfirmed rejection in backendServiceFailure on %s',
+    async (path, operation) => {
+      mockRecoveryPhoneService.hasConfirmed = jest
+        .fn()
+        .mockRejectedValue(new Error('BOOM'));
+      mockRecoveryPhoneService.sendCode = jest.fn();
+
+      await expect(
+        makeRequest({ method: 'POST', path, credentials: { uid, email } })
+      ).rejects.toMatchObject({
+        errno: AppError.backendServiceFailure().errno,
+        output: { payload: { operation } },
+      });
+      expect(mockCustoms.checkPhone).not.toHaveBeenCalled();
+      expect(mockRecoveryPhoneService.sendCode).not.toHaveBeenCalled();
+    }
+  );
+
   describe('POST /recovery_phone/signin/send_code', () => {
+    beforeEach(() => {
+      mockRecoveryPhoneService.hasConfirmed = jest
+        .fn()
+        .mockResolvedValue({ exists: true, phoneNumber });
+    });
+
     it('sends recovery phone code', async () => {
       mockRecoveryPhoneService.sendCode = jest.fn().mockReturnValue(true);
 
@@ -144,13 +226,14 @@ describe('/recovery_phone', () => {
       expect(mockGlean.twoStepAuthPhoneCode.sent).toHaveBeenCalledTimes(1);
       expect(mockGlean.twoStepAuthPhoneCode.sendError).toHaveBeenCalledTimes(0);
 
-      expect(mockCustoms.checkAuthenticated).toHaveBeenCalledTimes(1);
-      expect(mockCustoms.checkAuthenticated).toHaveBeenNthCalledWith(
+      expect(mockCustoms.checkPhone).toHaveBeenCalledTimes(1);
+      expect(mockCustoms.checkPhone).toHaveBeenNthCalledWith(
         1,
         expect.anything(),
         uid,
         email,
-        'recoveryPhoneSendSigninCode'
+        'recoveryPhoneSendSigninCode',
+        phoneNumber
       );
 
       expect(
@@ -243,6 +326,12 @@ describe('/recovery_phone', () => {
   });
 
   describe('POST /recovery_phone/reset_password/send_code', () => {
+    beforeEach(() => {
+      mockRecoveryPhoneService.hasConfirmed = jest
+        .fn()
+        .mockResolvedValue({ exists: true, phoneNumber });
+    });
+
     it('sends recovery phone code', async () => {
       mockRecoveryPhoneService.sendCode = jest.fn().mockReturnValue(true);
 
@@ -272,13 +361,14 @@ describe('/recovery_phone', () => {
         mockGlean.resetPassword.recoveryPhoneCodeSendError
       ).toHaveBeenCalledTimes(0);
 
-      expect(mockCustoms.checkAuthenticated).toHaveBeenCalledTimes(1);
-      expect(mockCustoms.checkAuthenticated).toHaveBeenNthCalledWith(
+      expect(mockCustoms.checkPhone).toHaveBeenCalledTimes(1);
+      expect(mockCustoms.checkPhone).toHaveBeenNthCalledWith(
         1,
         expect.anything(),
         uid,
         email,
-        'recoveryPhoneSendResetPasswordCode'
+        'recoveryPhoneSendResetPasswordCode',
+        phoneNumber
       );
 
       expect(
@@ -422,13 +512,14 @@ describe('/recovery_phone', () => {
       expect(mockGlean.twoStepAuthPhoneCode.sent).toHaveBeenCalledTimes(1);
       expect(mockGlean.twoStepAuthPhoneCode.sendError).toHaveBeenCalledTimes(0);
 
-      expect(mockCustoms.checkAuthenticated).toHaveBeenCalledTimes(1);
-      expect(mockCustoms.checkAuthenticated).toHaveBeenNthCalledWith(
+      expect(mockCustoms.checkPhone).toHaveBeenCalledTimes(1);
+      expect(mockCustoms.checkPhone).toHaveBeenNthCalledWith(
         1,
         expect.anything(),
         uid,
         email,
-        'recoveryPhoneSendSetupCode'
+        'recoveryPhoneSendSetupCode',
+        phoneNumber
       );
       expect(mockStatsd.increment).toHaveBeenCalledTimes(1);
       expect(mockStatsd.increment).toHaveBeenCalledWith(

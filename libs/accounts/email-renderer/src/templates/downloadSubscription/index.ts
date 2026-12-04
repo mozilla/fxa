@@ -6,7 +6,10 @@ import { TemplateData as AppBadgesTemplateData } from '../../partials/appBadges'
 import { TemplateData as IconTemplateData } from '../../partials/icon';
 import { TemplateData as SubscriptionSupportTemplateData } from '../../partials/subscriptionSupport';
 
-export type TemplateData = AppBadgesTemplateData &
+export type TemplateData = Omit<
+  AppBadgesTemplateData,
+  'iosUrl' | 'androidUrl'
+> &
   IconTemplateData &
   SubscriptionSupportTemplateData & {
     icon: string;
@@ -15,8 +18,6 @@ export type TemplateData = AppBadgesTemplateData &
     subscriptionSupportUrl: string;
     playStoreLink: string;
     appStoreLink: string;
-    iosUrl: undefined;
-    androidUrl: undefined;
   };
 
 export const template = 'downloadSubscription';

@@ -163,6 +163,13 @@ export const PageSecondaryEmailVerify = () => {
               }}
             />
           )}
+          {errorText && (
+            <Banner
+              type="error"
+              bannerId="secondary-email-verify-code-error"
+              content={{ localizedHeading: errorText }}
+            />
+          )}
           <Localized
             id="verify-secondary-email-please-enter-code-2"
             vars={{ email: email }}
@@ -191,6 +198,9 @@ export const PageSecondaryEmailVerify = () => {
                   pattern: /^\s*[0-9]{6}\s*$/,
                 })}
                 prefixDataTestId="verification-code"
+                ariaDescribedBy={
+                  errorText ? 'secondary-email-verify-code-error' : undefined
+                }
                 {...{ errorText }}
               ></InputText>
             </Localized>

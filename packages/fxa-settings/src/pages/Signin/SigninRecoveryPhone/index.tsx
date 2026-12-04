@@ -176,9 +176,7 @@ const SigninRecoveryPhone = ({
       title={localizedPageTitle}
     >
       <div className="relative flex items-center">
-        <ButtonBack
-          cmsBackground={cmsInfo?.shared.backgrounds?.defaultLayout}
-        />
+        <ButtonBack />
         <FtlMsg id="signin-recovery-phone-flow-heading">
           <HeadingPrimary marginClass="">Sign in</HeadingPrimary>
         </FtlMsg>

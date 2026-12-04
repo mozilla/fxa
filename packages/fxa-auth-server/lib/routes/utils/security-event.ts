@@ -15,6 +15,7 @@ type RecordSecurityEventOpts = {
   // session token id. Without it the stored proc cannot find the pending
   // tokenVerificationId and marks the row verified.
   tokenId?: string;
+  additionalInfo?: Record<string, unknown>;
   [key: string]: any;
 };
 
@@ -45,6 +46,7 @@ export async function recordSecurityEvent(
     ipAddr: opts?.request?.app?.clientAddress,
     tokenId: opts?.tokenId ?? opts?.request?.auth?.credentials?.id,
     additionalInfo: {
+      ...opts.additionalInfo,
       userAgent: opts?.request.headers['user-agent'],
       location: opts?.request.app.geo.location,
       ...(clientId && { client_id: clientId }),

@@ -10,6 +10,7 @@ import { useAccount, useAuthClient, useSession } from '../../../models';
 import { Localized, useLocalization } from '@fluent/react';
 import { AuthUiErrors } from 'fxa-settings/src/lib/auth-errors/auth-errors';
 import { getErrorFtlId } from '../../../lib/error-utils';
+import Banner from '../../Banner';
 
 type ModalProps = {
   onDismiss: () => void;
@@ -144,6 +145,13 @@ export const ModalVerifySession = ({
           </Localized>
 
           <div className="mt-4 mb-6">
+            {errorText && (
+              <Banner
+                type="error"
+                bannerId="verify-session-code-error"
+                content={{ localizedHeading: errorText }}
+              />
+            )}
             <InputText
               label={l10n.getString(
                 'mvs-enter-verification-code-2',
@@ -160,6 +168,9 @@ export const ModalVerifySession = ({
                 pattern: /^\s*[0-9]{6}\s*$/,
               })}
               prefixDataTestId="verification-code"
+              ariaDescribedBy={
+                errorText ? 'verify-session-code-error' : undefined
+              }
               {...{ errorText }}
             ></InputText>
           </div>

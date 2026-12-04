@@ -24,6 +24,8 @@ const mockLinkPasswordChange =
 const mockLinkRevokeAccountRecovery =
   'http://localhost:3030/mock-revoke-account-recovery-link';
 const mockCssPath = '';
+const mockAndroidUrl = 'https://app.adjust.com/mock-android';
+const mockIosUrl = 'https://app.adjust.com/mock-ios';
 
 const mockEmail = 'mock-email@mozilla.com';
 
@@ -75,10 +77,28 @@ describe('FxA Email Renderer', () => {
       cssPath: mockCssPath,
       hideDeviceLink: false,
       onDesktopOrTabletDevice: false,
+      androidUrl: mockAndroidUrl,
+      iosUrl: mockIosUrl,
       ...defaultLayoutTemplateValues,
     });
     expect(email).toBeDefined();
     expect(email.html).toMatchSnapshot('matches full email snapshot');
+  });
+
+  it('should render the app store badges in renderCadReminderFirst', async () => {
+    const email = await renderer.renderCadReminderFirst({
+      link: mockLink,
+      oneClickLink: mockLinkOneClick,
+      productName: 'Firefox',
+      cssPath: mockCssPath,
+      hideDeviceLink: false,
+      onDesktopOrTabletDevice: false,
+      androidUrl: mockAndroidUrl,
+      iosUrl: mockIosUrl,
+      ...defaultLayoutTemplateValues,
+    });
+    expect(email.html).toContain(mockAndroidUrl);
+    expect(email.html).toContain(mockIosUrl);
   });
 
   it('should render renderCadReminderSecond', async () => {
@@ -89,10 +109,28 @@ describe('FxA Email Renderer', () => {
       cssPath: mockCssPath,
       hideDeviceLink: false,
       onDesktopOrTabletDevice: false,
+      androidUrl: mockAndroidUrl,
+      iosUrl: mockIosUrl,
       ...defaultLayoutTemplateValues,
     });
     expect(email).toBeDefined();
     expect(email.html).toMatchSnapshot('matches full email snapshot');
+  });
+
+  it('should render the app store badges in renderCadReminderSecond', async () => {
+    const email = await renderer.renderCadReminderSecond({
+      link: mockLink,
+      oneClickLink: mockLinkOneClick,
+      productName: 'Firefox',
+      cssPath: mockCssPath,
+      hideDeviceLink: false,
+      onDesktopOrTabletDevice: false,
+      androidUrl: mockAndroidUrl,
+      iosUrl: mockIosUrl,
+      ...defaultLayoutTemplateValues,
+    });
+    expect(email.html).toContain(mockAndroidUrl);
+    expect(email.html).toContain(mockIosUrl);
   });
 
   it('should render renderInactiveAccountFinalWarning', async () => {
@@ -291,10 +329,32 @@ describe('FxA Email Renderer', () => {
       cssPath: mockCssPath,
       hideDeviceLink: false,
       onDesktopOrTabletDevice: false,
+      androidUrl: mockAndroidUrl,
+      iosUrl: mockIosUrl,
       ...defaultLayoutTemplateValues,
     });
     expect(email).toBeDefined();
     expect(email.html).toMatchSnapshot('matches full email snapshot');
+  });
+
+  it('should render the app store badges in renderPasswordResetAccountRecovery', async () => {
+    const email = await renderer.renderPasswordResetAccountRecovery({
+      date: 'Jan 1, 2024',
+      time: '12:00 PM',
+      device: mockDevice,
+      location: mockLocation,
+      link: mockLink,
+      passwordChangeLink: mockLinkPasswordChange,
+      productName: 'Sync',
+      cssPath: mockCssPath,
+      hideDeviceLink: false,
+      onDesktopOrTabletDevice: false,
+      androidUrl: mockAndroidUrl,
+      iosUrl: mockIosUrl,
+      ...defaultLayoutTemplateValues,
+    });
+    expect(email.html).toContain(mockAndroidUrl);
+    expect(email.html).toContain(mockIosUrl);
   });
 
   it('should render renderPasswordResetRecoveryPhone', async () => {
@@ -640,10 +700,28 @@ describe('FxA Email Renderer', () => {
       productName: 'Firefox',
       cssPath: mockCssPath,
       hideDeviceLink: false,
+      androidUrl: mockAndroidUrl,
+      iosUrl: mockIosUrl,
       ...defaultLayoutTemplateValues,
     });
     expect(email).toBeDefined();
     expect(email.html).toMatchSnapshot('matches full email snapshot');
+  });
+
+  it('should render the app store badges in renderPostVerify', async () => {
+    const email = await renderer.renderPostVerify({
+      link: mockLink,
+      desktopLink: mockLink,
+      onDesktopOrTabletDevice: true,
+      productName: 'Firefox',
+      cssPath: mockCssPath,
+      hideDeviceLink: false,
+      androidUrl: mockAndroidUrl,
+      iosUrl: mockIosUrl,
+      ...defaultLayoutTemplateValues,
+    });
+    expect(email.html).toContain(mockAndroidUrl);
+    expect(email.html).toContain(mockIosUrl);
   });
 
   it('should render renderPostVerifySecondary', async () => {

@@ -36,6 +36,7 @@ export const Index = ({
   prefillEmail,
   errorBannerMessage,
   successBannerMessage,
+  successBannerType = 'success',
   tooltipErrorMessage,
   setErrorBannerMessage,
   setSuccessBannerMessage,
@@ -223,9 +224,16 @@ export const Index = ({
           content={{ localizedHeading: errorBannerMessage }}
         />
       )}
+      {tooltipErrorMessage && (
+        <Banner
+          type="error"
+          bannerId="index-email-error"
+          content={{ localizedHeading: tooltipErrorMessage }}
+        />
+      )}
       {successBannerMessage && (
         <Banner
-          type="success"
+          type={successBannerType}
           content={{ localizedHeading: successBannerMessage }}
         />
       )}
@@ -239,6 +247,9 @@ export const Index = ({
             registration={register('email')}
             inputRefDOM={emailInputRef}
             errorText={tooltipErrorMessage}
+            ariaDescribedBy={
+              tooltipErrorMessage ? 'index-email-error' : undefined
+            }
             onChange={handleInputChange}
             autoCapitalize="off"
             autoComplete="email"

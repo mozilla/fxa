@@ -87,6 +87,7 @@ export const EVENT_NAMES = {
   'account.passkey.verification_success': 68,
   'account.passkey.verification_failure': 69,
   'account.sync_data_deleted': 70,
+  'account.sync_disconnected': 71,
 } as const satisfies Record<string, number>;
 
 export type SecurityEventNames = keyof typeof EVENT_NAMES;

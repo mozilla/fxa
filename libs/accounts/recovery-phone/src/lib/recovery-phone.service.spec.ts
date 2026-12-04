@@ -1023,4 +1023,83 @@ describe('RecoveryPhoneService', () => {
       expect(result).toBe(false);
     });
   });
+
+  describe('phone number lookup by credential mode', () => {
+    beforeEach(() => {
+      mockRecoveryPhoneManager.getUnconfirmed.mockResolvedValue({
+        isSetup: true,
+        phoneNumber,
+      });
+      mockRecoveryPhoneManager.registerPhoneNumber.mockResolvedValue(true);
+      mockRecoveryPhoneManager.changePhoneNumber.mockResolvedValue(true);
+    });
+
+    it('skips the lookup on confirmSetupCode in test credential mode', async () => {
+      mockTwilioConfig.credentialMode = 'test';
+      mockSmsManager.phoneNumberLookup.mockRejectedValue(
+        new Error('Twilio 20429: Too many requests')
+      );
+
+      const result = await service.confirmSetupCode(uid, code);
+
+      expect(result).toBe(true);
+      expect(mockSmsManager.phoneNumberLookup).not.toHaveBeenCalled();
+      expect(mockRecoveryPhoneManager.registerPhoneNumber).toHaveBeenCalledWith(
+        uid,
+        phoneNumber,
+        { phoneNumber, nationalFormat: '(500) 555-1234' }
+      );
+    });
+
+    it('stores no national format for a non-US number in test credential mode', async () => {
+      mockTwilioConfig.credentialMode = 'test';
+      mockRecoveryPhoneManager.getUnconfirmed.mockResolvedValue({
+        isSetup: true,
+        phoneNumber: '+447700900123',
+      });
+
+      await service.confirmSetupCode(uid, code);
+
+      expect(mockRecoveryPhoneManager.registerPhoneNumber).toHaveBeenCalledWith(
+        uid,
+        '+447700900123',
+        { phoneNumber: '+447700900123' }
+      );
+    });
+
+    it('skips the lookup on changePhoneNumber in test credential mode', async () => {
+      mockTwilioConfig.credentialMode = 'test';
+      mockSmsManager.phoneNumberLookup.mockRejectedValue(
+        new Error('Twilio 20429: Too many requests')
+      );
+
+      const result = await service.changePhoneNumber(uid, code);
+
+      expect(result).toBe(true);
+      expect(mockSmsManager.phoneNumberLookup).not.toHaveBeenCalled();
+      expect(mockRecoveryPhoneManager.changePhoneNumber).toHaveBeenCalledWith(
+        uid,
+        phoneNumber,
+        { phoneNumber, nationalFormat: '(500) 555-1234' }
+      );
+    });
+
+    it('calls the lookup once on confirmSetupCode in default credential mode', async () => {
+      await service.confirmSetupCode(uid, code);
+
+      expect(mockSmsManager.phoneNumberLookup).toHaveBeenCalledTimes(1);
+      expect(mockSmsManager.phoneNumberLookup).toHaveBeenCalledWith(
+        phoneNumber
+      );
+    });
+
+    it('calls the lookup once on changePhoneNumber in default credential mode', async () => {
+      await service.changePhoneNumber(uid, code);
+
+      expect(mockSmsManager.phoneNumberLookup).toHaveBeenCalledTimes(1);
+      expect(mockSmsManager.phoneNumberLookup).toHaveBeenCalledWith(
+        phoneNumber
+      );
+    });
+  });
 });

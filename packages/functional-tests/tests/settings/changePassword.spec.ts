@@ -20,7 +20,7 @@ test.describe('severity-1 #smoke', () => {
       await signInAccount(target, page, settings, signin, credentials);
       const newPassword = testAccountTracker.generatePassword();
 
-      // Enter incorrect old password and verify the tooltip error
+      // Enter incorrect old password and verify the banner error
       await settings.password.changeButton.click();
 
       await settings.confirmMfaGuard(credentials.email);
@@ -30,7 +30,10 @@ test.describe('severity-1 #smoke', () => {
         newPassword
       );
 
-      await expect(changePassword.tooltip).toHaveText('Incorrect password');
+      await expect(changePassword.errorBanner).toHaveText('Incorrect password');
+      await expect(
+        changePassword.currentPasswordTextbox
+      ).toHaveAccessibleDescription(/Incorrect password/);
       await gleanEventsHelper.waitForEvent(
         'account_pref_change_password_error'
       );
@@ -59,7 +62,9 @@ test.describe('severity-1 #smoke', () => {
           testAccountTracker.generatePassword()
         );
 
-        await expect(changePassword.tooltip).toHaveText('Incorrect password');
+        await expect(changePassword.errorBanner).toHaveText(
+          'Incorrect password'
+        );
         await expect(page.getByText('Incorrect email case')).toBeHidden();
 
         await settings.goto();

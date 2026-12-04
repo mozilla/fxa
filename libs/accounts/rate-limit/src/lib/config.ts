@@ -86,10 +86,12 @@ export function parseConfigRules(
       );
     }
     if (
-      !/^ip$|^uid$|^email$|^ip_email$|^ip_uid$|^token$/.test(rule.blockingOn)
+      !/^ip$|^uid$|^email$|^ip_email$|^ip_uid$|^token$|^phone$/.test(
+        rule.blockingOn
+      )
     ) {
       throw new InvalidRule(
-        `Blocking on must be ip, email, uid, ip_email, ip_uid, or token.`,
+        `Blocking on must be ip, email, uid, ip_email, ip_uid, token, or phone.`,
         line
       );
     }
