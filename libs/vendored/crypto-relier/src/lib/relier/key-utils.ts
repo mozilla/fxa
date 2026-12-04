@@ -8,7 +8,6 @@ import {
   exportJWK,
   generateKeyPair,
 } from 'jose';
-import type { KeyLike } from 'jose';
 
 /**
  * Scoped key utilities
@@ -19,7 +18,7 @@ export class KeyUtils {
   /**
    * @constructor
    */
-  constructor(public keystore: KeyLike | Uint8Array | null = null) {}
+  constructor(public keystore: CryptoKey | Uint8Array | null = null) {}
   /**
    * @method createApplicationKeyPair
    * @desc Returns a JWK public key
