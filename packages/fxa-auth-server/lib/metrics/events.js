@@ -81,8 +81,6 @@ function shouldLogFlowEvent(event, service) {
 }
 
 module.exports = (log, config, glean) => {
-  const amplitude = require('./amplitude')(log, config);
-
   return {
     /**
      * Asynchronously emit a flow event and/or an activity event.
@@ -112,8 +110,6 @@ module.exports = (log, config, glean) => {
         return;
       }
 
-      let isFlowCompleteSignal = false;
-
       if (ACTIVITY_EVENTS.has(event)) {
         emitActivityEvent(event, request, data);
       }
@@ -124,19 +120,11 @@ module.exports = (log, config, glean) => {
         metricsContext = await emitFlowEvent(event, request, data);
       }
 
-      if (metricsContext) {
-        isFlowCompleteSignal = event === metricsContext.flowCompleteSignal;
-      } else {
-        metricsContext = request.gatherMetricsContext({});
-      }
-
-      await amplitude(event, request, data, metricsContext);
-      if (isFlowCompleteSignal) {
+      if (metricsContext && event === metricsContext.flowCompleteSignal) {
         log.flowEvent({
           ...metricsContext,
           event: 'flow.complete',
         });
-        await amplitude('flow.complete', request, data, metricsContext);
 
         if (metricsContext.flowType === 'login') {
           glean.login.complete(request, {

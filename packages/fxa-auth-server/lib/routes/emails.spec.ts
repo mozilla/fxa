@@ -841,10 +841,6 @@ describe('/recovery_email/verify_code', () => {
           flowId: undefined,
         });
 
-        expect(mockLog.amplitudeEvent).toHaveBeenCalledTimes(1);
-        args = mockLog.amplitudeEvent.mock.calls[0];
-        expect(args[0].event_type).toBe('fxa_reg - email_confirmed');
-
         expect(mockLog.flowEvent).toHaveBeenCalledTimes(2);
         expect(mockLog.flowEvent).toHaveBeenNthCalledWith(
           1,
@@ -873,15 +869,11 @@ describe('/recovery_email/verify_code', () => {
       mockRequest.payload.newsletters = ['test-pilot', 'firefox-pilot'];
       return runTest(route, mockRequest, (response: any) => {
         expect(mockLog.notifyAttachedServices).toHaveBeenCalledTimes(1);
-        let args = mockLog.notifyAttachedServices.mock.calls[0];
+        const args = mockLog.notifyAttachedServices.mock.calls[0];
         expect(args[0]).toBe('verified');
         expect(args[2].uid).toBe(uid);
         expect(args[2].newsletters).toEqual(['test-pilot', 'firefox-pilot']);
         expect(args[2].service).toBe('sync');
-
-        expect(mockLog.amplitudeEvent).toHaveBeenCalledTimes(1);
-        args = mockLog.amplitudeEvent.mock.calls[0];
-        expect(args[0].event_type).toBe('fxa_reg - email_confirmed');
 
         expect(JSON.stringify(response)).toBe('{}');
       });
