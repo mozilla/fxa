@@ -1,0 +1,13 @@
+{
+  "commit": "865acbefcbad28eb3ce4cbcf9636a9137595502f",
+  "summary": "chore(deps): upgrade jose to v6",
+  "description": "Because:\n\n* FxA used jose 5 while its other dependencies used jose 6\n\nThis commit:\n\n* Upgrades FxA's own jose to ^6.2.19 and dedupes the 6.x copies\n* Replaces the removed KeyLike type with CryptoKey in crypto-relier",
+  "timestamp": 1796403184000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel",
+    "fxa-react",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
