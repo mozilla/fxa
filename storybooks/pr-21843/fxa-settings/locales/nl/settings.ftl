@@ -116,6 +116,21 @@ firefox-promo-banner-switch-heading = Snel om te schakelen. Snel gewend.
 firefox-promo-banner-switch-description = Wanneer u naar { -brand-firefox } overschakelt, kunt u uw bladwijzers, wachtwoorden, geschiedenis en meer meenemen, zodat u naadloos kunt surfen.
 firefox-promo-banner-switch-cta = Overstappen naar { -brand-firefox }
 
+## Footer
+
+# Accessible name of the navigation landmark that holds the footer links
+footer-nav-label = Footer
+# Link to the Mozilla accounts help site
+footer-help-link = Help
+# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
+footer-preferences-button = Taal en thema
+# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
+footer-preferences-button-language = Taal
+# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+footer-preferences-button-theme = Thema
+# Label for the group of theme choices: System, Light, Dark
+footer-theme-legend = Thema
+
 ## FormPasswordInlineCriteria
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -605,6 +620,9 @@ dc-opt-out-success-2 = Afmelden succesvol. { -product-mozilla-accounts } stuurt 
 dc-opt-in-success-2 = Bedankt! Door deze gegevens te delen helpt u ons { -product-mozilla-accounts } te verbeteren.
 dc-opt-in-out-error-2 = Sorry, er is een probleem opgetreden bij het wijzigen van uw voorkeur voor gegevensverzameling
 dc-learn-more = Meer info
+
+## Synced data row
+
 drop-down-menu-title-2 = { -product-mozilla-account }-menu
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)

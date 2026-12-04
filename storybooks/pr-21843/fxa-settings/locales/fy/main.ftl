@@ -67,18 +67,6 @@ resend-link-success-banner-heading = Der is in nije keppeling nei jo e-mailadres
 resend-success-banner-description = Foegje { $accountsEmail } ta oan jo kontakten om in levering sûnder problemen te garandearjen.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Banner slute
-brand-prelaunch-title = { -product-firefox-accounts } wurdt op 1 novimber omneamd nei { -product-mozilla-accounts }
-brand-prelaunch-subtitle = Jo melde noch hieltyd oan mei deselde brûkersnamme en itselde wachtwurd, en der binne gjin oare wizigingen yn de produkten dy’t jo brûke.
-brand-postlaunch-title = Wy hawwe { -product-firefox-accounts } omneamd nei { -product-mozilla-accounts }. Jo melde noch hieltyd oan mei deselde brûkersnamme en itselde wachtwurd, en der binne gjin oare wizigingen yn de produkten dy’t jo brûke.
-brand-learn-more = Mear ynfo
-brand-close-banner =
-    .alt = Banner slute
-brand-m-logo =
-    .alt = { -brand-mozilla } m-logo
-
-
 button-back-aria-label = Tebek
 button-back-title = Tebek
 
@@ -89,15 +77,6 @@ recovery-key-pdf-download-error = Sorry, der is in probleem bard by it downloade
 
 button-passkey-signin = Oanmelde mei passkey
 button-passkey-signin-loading = Feilich oanmelde…
-
-
-choose-newsletters-prompt-2 = Mear fan { -brand-mozilla }:
-choose-newsletters-option-latest-news =
-    .label = Untfang ús lêste nijs en produktupdates
-choose-newsletters-option-test-pilot =
-    .label = Iere tagong om nije produkten te testen
-choose-newsletters-option-reclaim-the-internet =
-    .label = Aksjewarskôgingen om it ynternet werom te easken
 
 
 dark-mode-toggle-light = Ljocht
@@ -151,6 +130,14 @@ firefox-promo-banner-mobile-cta = In apparaat ferbine
 firefox-promo-banner-switch-heading = Fluch om te wikseljen. Maklik om yn te setten.
 firefox-promo-banner-switch-description = As jo nei { -brand-firefox }, oerskeakelje kinne jo jo blêdwizers, wachtwurden, skiednis en mear meinimme, sadat jo sûnder problemen sneupe kinne.
 firefox-promo-banner-switch-cta = Oerstappe nei { -brand-firefox }
+
+
+footer-nav-label = Footer
+footer-help-link = Help
+footer-preferences-button = Taal en tema
+footer-preferences-button-language = Taal
+footer-preferences-button-theme = Tema
+footer-theme-legend = Tema
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -317,11 +304,6 @@ remember-password-passkey-text = Hawwe jo in wachtwurdwurdkaai of witte jo jo wa
 remember-password-signin-link = Oanmelde
 
 
-primary-email-confirmation-link-reused = Primêr e-mailadres al befêstige
-signin-confirmation-link-reused = Oanmelding is al befêstige
-confirmation-link-reused-message = Dy befêstigingskeppeling is al brûkt en kin mar ien kear brûkt wurde.
-
-
 locale-toggle-select-label = Taal selektearje
 locale-toggle-browser-default = Browserstandert
 error-bad-request = Unjildige oanfraach
@@ -333,10 +315,6 @@ pair-unsupported-hint-step-close-page = Dizze side slute
 pair-unsupported-hint-step-app-menu = Tik op it <b>app-menu</b>
 pair-unsupported-hint-step-sign-in = <b>Oanmelde</b> en scan de koade
 pair-unsupported-hint-learn-more-link = Mear ynfo
-
-
-password-info-balloon-why-password-info = Jo hawwe dit wachtwurd nedich om tagong te krijen ta alle fersifere gegevens dy’t jo by ús bewarje.
-password-info-balloon-reset-risk-info = In nije inisjalisaasje betsjut mooglik ferlies fan gegevens, lykas wachtwurden en blêdwizers.
 
 
 password-strength-long-instruction = Kies in sterk wachtwurd dat jo net op oare websites brûkt hawwe. Soargje derfoar dat it foldocht oan de befeiligingseasken:

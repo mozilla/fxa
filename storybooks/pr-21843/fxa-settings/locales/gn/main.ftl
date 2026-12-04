@@ -455,6 +455,8 @@ dc-opt-out-success-2 = Esẽ porã. { -product-mozilla-accounts } nomondomo’ã
 dc-opt-in-success-2 = ¡Aguyje! Emoherakuãvo ko’ã mba’ekuaarã ore pytyvõta { -product-mozilla-accounts } oiko porãvévo.
 dc-opt-in-out-error-2 = Ore ñyrõ, iñapañuái emoambuévo mba’ekuaarã ñembyaty eguerohoryvéva
 dc-learn-more = Kuaave
+
+
 drop-down-menu-title-2 = { -product-mozilla-account } poravorã
 drop-down-menu-signed-in-as-v2 = Eike peteĩramo
 drop-down-menu-sign-out = Ñesẽ

@@ -132,6 +132,14 @@ firefox-promo-banner-switch-description = Wanneer u naar { -brand-firefox } over
 firefox-promo-banner-switch-cta = Overstappen naar { -brand-firefox }
 
 
+footer-nav-label = Footer
+footer-help-link = Help
+footer-preferences-button = Taal en thema
+footer-preferences-button-language = Taal
+footer-preferences-button-theme = Thema
+footer-theme-legend = Thema
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Wachtwoord
 form-password-with-inline-criteria-signup-confirm-password-label =
@@ -461,6 +469,8 @@ dc-opt-out-success-2 = Afmelden succesvol. { -product-mozilla-accounts } stuurt 
 dc-opt-in-success-2 = Bedankt! Door deze gegevens te delen helpt u ons { -product-mozilla-accounts } te verbeteren.
 dc-opt-in-out-error-2 = Sorry, er is een probleem opgetreden bij het wijzigen van uw voorkeur voor gegevensverzameling
 dc-learn-more = Meer info
+
+
 drop-down-menu-title-2 = { -product-mozilla-account }-menu
 drop-down-menu-signed-in-as-v2 = Aangemeld als
 drop-down-menu-sign-out = Afmelden

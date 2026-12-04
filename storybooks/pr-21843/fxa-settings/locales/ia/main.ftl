@@ -132,6 +132,14 @@ firefox-promo-banner-switch-description = Quando tu passa a { -brand-firefox }, 
 firefox-promo-banner-switch-cta = Passar a { -brand-firefox }
 
 
+footer-nav-label = Pede de pagina
+footer-help-link = Guida
+footer-preferences-button = Lingua e thema
+footer-preferences-button-language = Lingua
+footer-preferences-button-theme = Thema
+footer-theme-legend = Thema
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Contrasigno
 form-password-with-inline-criteria-signup-confirm-password-label =
@@ -463,6 +471,8 @@ dc-opt-out-success-2 = Refusate con successo. { -product-mozilla-accounts } non 
 dc-opt-in-success-2 = Gratias! Compartir iste datos adjuta nos meliorar { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = Desolate, problema a cambiar tu preferentias de recolta de datos
 dc-learn-more = Pro saper plus
+
+
 drop-down-menu-title-2 = Menu de { -product-mozilla-account }
 drop-down-menu-signed-in-as-v2 = In session como
 drop-down-menu-sign-out = Clauder session

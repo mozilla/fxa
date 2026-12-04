@@ -401,6 +401,8 @@ dc-opt-out-success-2 = Poistuminen onnistui. { -product-mozilla-accounts } ei l�
 dc-opt-in-success-2 = Kiitos! T채m채n tiedon jakaminen auttaa parantamaan { -product-mozilla-accounts } -palvelua.
 dc-opt-in-out-error-2 = Valitettavasti tiedonkeruuasetusten muuttamisen yhteydess채 ilmeni ongelma
 dc-learn-more = Lue lis채채
+
+
 drop-down-menu-title-2 = { -product-mozilla-account }en valikko
 drop-down-menu-signed-in-as-v2 = Kirjauduttu tunnuksella
 drop-down-menu-sign-out = Kirjaudu ulos

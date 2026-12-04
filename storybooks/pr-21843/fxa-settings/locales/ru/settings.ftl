@@ -119,6 +119,21 @@ firefox-promo-banner-switch-heading = Быстро переключается. �
 firefox-promo-banner-switch-description = При переходе на { -brand-firefox }, вы можете перенести свои закладки, пароли, историю и многое другое, чтобы начать сёрфинг, не теряя ни секунды.
 firefox-promo-banner-switch-cta = Перейти на { -brand-firefox }
 
+## Footer
+
+# Accessible name of the navigation landmark that holds the footer links
+footer-nav-label = Нижний колонтитул
+# Link to the Mozilla accounts help site
+footer-help-link = Справка
+# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
+footer-preferences-button = Язык и тема
+# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
+footer-preferences-button-language = Язык
+# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+footer-preferences-button-theme = Тема
+# Label for the group of theme choices: System, Light, Dark
+footer-theme-legend = Тема
+
 ## FormPasswordInlineCriteria
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -606,6 +621,9 @@ dc-opt-out-success-2 = Отказ подтверждён. { -product-mozilla-acc
 dc-opt-in-success-2 = Спасибо! Отправка этих данных поможет нам улучшить { -product-mozilla-accounts(case: "nominative") }.
 dc-opt-in-out-error-2 = К сожалению, при изменении вашей настройки сбора данных возникла проблема
 dc-learn-more = Подробнее
+
+## Synced data row
+
 drop-down-menu-title-2 = Меню { -product-mozilla-account(case: "genitive") }
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)

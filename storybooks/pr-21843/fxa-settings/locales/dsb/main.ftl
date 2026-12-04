@@ -138,6 +138,14 @@ firefox-promo-banner-switch-description = Gaž k { -brand-firefox } pśejźośo,
 firefox-promo-banner-switch-cta = K { -brand-firefox } pśejś
 
 
+footer-nav-label = Noga
+footer-help-link = Pomoc
+footer-preferences-button = Rěc a drastwa
+footer-preferences-button-language = Rěc
+footer-preferences-button-theme = Drastwa
+footer-theme-legend = Drastwa
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Gronidło
 form-password-with-inline-criteria-signup-confirm-password-label =
@@ -467,6 +475,8 @@ dc-opt-out-success-2 = Wótzjawjenje wuspěšne. { -product-mozilla-accounts } n
 dc-opt-in-success-2 = Wjeliki źěk! Źělenje toś tych datow nam pomaga, { -product-mozilla-accounts(capitalization: "lower", case: "acc") } pólěpšyś.
 dc-opt-in-out-error-2 = Bóžko jo pśi změnjanju wašogo nastajenja datoweje zběrki problem nastał
 dc-learn-more = Dalšne informacije
+
+
 drop-down-menu-title-2 = Meni { -product-mozilla-account(capitalization: "lower", case: "gen") }
 drop-down-menu-signed-in-as-v2 = Pśizjawjony ako
 drop-down-menu-sign-out = Wótzjawiś

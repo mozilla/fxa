@@ -116,6 +116,21 @@ firefox-promo-banner-switch-heading = სწრაფი გადართვ�
 firefox-promo-banner-switch-description = როცა { -brand-firefox }-ზე გადახვალთ, შეგეძლებათ თან წაიყოლოთ თქვენი სანიშნები, პაროლები, ისტორია და სხვ., რომ შეუფერხებლად დაიწყოთ გვერდების მონახულება.
 firefox-promo-banner-switch-cta = გადასვლა { -brand-firefox }-ზე
 
+## Footer
+
+# Accessible name of the navigation landmark that holds the footer links
+footer-nav-label = ბოლოსართი
+# Link to the Mozilla accounts help site
+footer-help-link = დახმარება
+# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
+footer-preferences-button = ენა და იერსახე
+# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
+footer-preferences-button-language = ენა
+# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+footer-preferences-button-theme = იერსახე
+# Label for the group of theme choices: System, Light, Dark
+footer-theme-legend = იერსახე
+
 ## FormPasswordInlineCriteria
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -605,6 +620,13 @@ dc-opt-out-success-2 = უარი მიღებულია. { -product-mozi
 dc-opt-in-success-2 = გმადლობთ! ამ მონაცემების გაზიარება მეტად წაადგება { -product-mozilla-accounts(case: "gen") } გაუმჯობესებას.
 dc-opt-in-out-error-2 = სამწუხაროდ, ხარვეზი წარმოიშვა მონაცემთა აღრიცხვის პარამეტრის ცვლილებისას
 dc-learn-more = ვრცლად
+
+## Synced data row
+
+dc-subheader-synced-data = დასინქ. მონაცემები
+# <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
+dc-synced-data-content = { -brand-mozilla }-ს სერვერებზე შენახული დასინქრონებული მონაცემების წაშლა. ეს თავისთავად არ წაშლის მონაცემებს თქვენს მოწყობილობებზე და არ გამოთიშავს დასინქრონებას. ამ მოწყობილობაზე სინქრონიზაციის სამართავად <accountSettingsLink>იხილეთ ანგარიშზე და დასინქრონება</accountSettingsLink> { -brand-firefox }-ის პარამეტრებში.
+dc-synced-data-delete-button = დასინქ. მონაცემების წაშლა
 drop-down-menu-title-2 = { -product-mozilla-account(case: "gen") } მენიუ
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -615,6 +637,30 @@ drop-down-menu-sign-out-error-2 = სამწუხაროდ, ხარვ�
 ## Flow Container
 
 flow-container-back = უკან
+
+## Delete synced data flow, step 1: confirm password
+
+delete-sync-data-step-1 = ნაბიჯი 1, სულ 2
+delete-sync-data-confirm-pwd-heading = კვლავ მიუთითეთ პარული უსაფრთხოებისთვის
+delete-sync-data-confirm-pwd-input-label = შეიყვანეთ თქვენი პაროლი
+delete-sync-data-confirm-pwd-submit-button = განაგრძეთ
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = ნაბიჯი 2, სულ 2
+delete-sync-data-heading = წაიშალოს დასინქ. მონაცემები?
+delete-sync-data-content = შედეგად, თქვენი დასინქრონებული მონაცემები წაიშლება { -brand-mozilla }-ს სერვერებიდან, მაგრამ არა – თქვენი მოწყობილობებიდან. თუ სინქრონიზაცია ჩართულია, თქვენი მონაცემები კვლავ დასინქრონდება { -brand-mozilla }-ს სერვერებზე. დასინქრონება გაგრძელდება ყველგან, სადაც კი შესული ხართ ანგარიშით.
+# $deviceName (String) - the name of the device the user is currently using
+delete-sync-data-this-device = { $deviceName } (ეს მოწყობილობა)
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = გაურკვეველი მოწყობილობა
+# Heading above the list of devices the user can choose to sign out of
+delete-sync-data-sign-out-heading = გამოსვლა სინქრონიზაციის შესაწყვეტად
+# Shown beside a device the user checked to sign out of
+delete-sync-data-sign-out-badge = გამოსვლა
+delete-sync-data-cancel = გაუქმება
+delete-sync-data-delete = წაშლა
+delete-sync-data-delete-and-sign-out = წაშლა და გამოსვლა
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -978,6 +1024,18 @@ delete-account-password-input =
 delete-account-cancel-button = გაუქმება
 delete-account-delete-button-2 = წაშლა
 
+## Delete synced data flow
+## Reached from the "Synced data" row in Settings > Data Collection and Use.
+
+delete-sync-data-page-title = დასინქ. მონაცემების წაშლა
+delete-sync-data-back-button-title = პარამეტრებზე დაბრუნება
+# Shown in Settings after the user deletes their synced data and signs out of every device
+delete-sync-data-success = თქვენი დასინქრონებული მონაცემები წაშლილია { -brand-mozilla }-ს სერვერებიდან.
+# Shown in Settings after the user deletes their synced data but stays signed in on at least one device
+delete-sync-data-success-still-signed-in = თქვენი დასინქრონებული მონაცემები წაშლილია { -brand-mozilla }-ს სერვერებიდან. მონაცემები კვლავ დასინქრონდება ყველგან, სადაც ჯერ კიდევ შესული ხართ ანგარიშზე.
+delete-sync-data-error = ვერ წაიშალა თქვენი დასინქრონებული მონაცემები { -brand-mozilla }-ს სერვერებიდან. კვლავ სცადეთ მოგვიანებით.
+delete-sync-data-sign-out-error = თქვენი დასინქრონებული მონაცემები წაშლილია { -brand-mozilla }-ს სერვერებიდან. ზოგიერთი მოწყობილობაზე ანგარიშიდან გამოსვლა ვერ მოხერხდა. კვლავ სცადეთ მოგვიანებით.
+
 ## Display name page
 
 display-name-page-title =
@@ -1251,6 +1309,12 @@ passkey-sub-row-created-date = შექმნილი: { $createdDate }
 #   $lastUsedDate (String) - a localized date string
 passkey-sub-row-last-used-date = ბოლო გამოყენება: { $lastUsedDate }
 passkey-sub-row-delete-title = საშვის წაშლა
+# Screen reader label for the icon button that deletes a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-delete-label = წაიშალოს { $nickname }
+# Button to remove a passkey from the user's account, shown on narrow screens
+passkey-sub-row-remove-button = მოცილება
 passkey-delete-modal-heading = წაიშალოს საშვი?
 passkey-delete-modal-content-v3 = ეს საშვი ამოიშლება თქვენი ანგარიშიდან. დაგჭირდებათ ანგარიშზე შესვლა სხვა პაროლით, სხვა საშვით ან მიბმული ანგარიშით.
 passkey-delete-modal-cancel-button = გაუქმება
@@ -1258,6 +1322,10 @@ passkey-delete-modal-confirm-button = საშვის წაშლა
 passkey-delete-success = საშვი წაიშალა
 passkey-delete-error = ხარვეზი წარმოიშვა პროფილის საშვის წაშლისას. კვლავ სცადეთ რამდენიმე წუთში.
 passkey-sub-row-rename-title = საშვის გადარქმევა
+# Screen reader label for the icon button that renames a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-rename-label = გადაერქვას { $nickname }
 passkey-rename-modal-heading = საშვის გადარქმევა
 passkey-rename-modal-description = მიუთითეთ ახალი სახელი ამ საშვისთვის.
 passkey-rename-input-label = საშვის სახელი
@@ -1294,6 +1362,8 @@ passkey-row-header = საშვები
 passkey-row-enabled = ჩართულია
 passkey-row-not-set = არაა დაყენებული
 passkey-row-action-create = შექმნა
+# Screen reader label for the button that creates a passkey. Must start with the passkey-row-action-create text.
+passkey-row-action-create-label = საშვის შექმნა
 passkey-row-description = შედით მეტად იოლად და დაცულად თქვენი ტელეფონით ან სხვა მხარდაჭერილი მოწყობილობით ანგარიშზე.
 # External link to a support article about passkeys.
 passkey-row-info-link-2 = ვრცლად
@@ -1616,6 +1686,10 @@ index-email-input =
     .label = შეიყვანეთ თქვენი ელფოსტა
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
 index-account-delete-success = ანგარიში წარმატებით წაიშალა
+# When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
+index-delete-sync-data-success = თქვენი დასინქრონებული მონაცემები წაშლილია { -brand-mozilla }-ს სერვერებიდან.
+# Like index-delete-sync-data-success, shown when the user kept at least one other syncing device signed in
+index-delete-sync-data-success-still-signed-in = თქვენი დასინქრონებული მონაცემები წაშლილია { -brand-mozilla }-ს სერვერებიდან. მონაცემები კვლავ დასინქრონდება ყველგან, სადაც ჯერ კიდევ შესული ხართ ანგარიშზე.
 # Displayed when users try to sign up for an account and their confirmation code email bounces
 index-email-bounced = დადასტურების გამოგზავნილი წერილი ელფოსტაზე უარყოფილია. მისამართი მცდარბეჭდილი ხომ არაა?
 

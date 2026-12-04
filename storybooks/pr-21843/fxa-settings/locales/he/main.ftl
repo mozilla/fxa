@@ -137,6 +137,13 @@ firefox-promo-banner-switch-description = בעת המעבר ל־{ -brand-firefox
 firefox-promo-banner-switch-cta = מעבר ל־{ -brand-firefox }
 
 
+footer-help-link = עזרה
+footer-preferences-button = שפה וערכת נושא
+footer-preferences-button-language = שפה
+footer-preferences-button-theme = ערכת נושא
+footer-theme-legend = ערכת נושא
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = ססמה
 form-password-with-inline-criteria-signup-confirm-password-label =
@@ -457,6 +464,8 @@ dc-opt-out-success-2 = ביטול ההצטרפות הצליח. { -product-mozill
 dc-opt-in-success-2 = תודה! שיתוף הנתונים האלה עוזר לנו לשפר את { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = הייתה בעיה בשינוי העדפת איסוף הנתונים שלך, עמך הסליחה
 dc-learn-more = מידע נוסף
+
+
 drop-down-menu-title-2 = תפריט { -product-mozilla-account(case: "a") }
 drop-down-menu-signed-in-as-v2 = מחובר בתור
 drop-down-menu-sign-out = התנתקות

@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 4c5114eb6bb22d56c5809bfbdaa92955e219f155</title>
+  <title>Storybooks for commit e8f597dc596f3601e01771fea7e6a88b2f8c2bcb</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,29 +23,15 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 4c5114eb6bb22d56c5809bfbdaa92955e219f155</h1>
+  <h1>Storybooks for commit e8f597dc596f3601e01771fea7e6a88b2f8c2bcb</h1>
   <ul>
     <li><a href="./fxa-settings/">fxa-settings</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/1/2026, 8:23:46 PM UTC</dd>
+    <dd>12/4/2026, 3:05:40 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>fix(auth): reject strict-invalid emails on account and email create</pre></dd>
-    <dt>Description</dt>
-    <dd><pre>Because:
-
-* The server and the Settings secondary email form used a looser email rule than the signup form.
-* Existing accounts depend on the loose rule, so it cannot change globally.
-
-This commit:
-
-* Adds isEmailStrict in @fxa/shared/email (class-validator isEmail).
-* Uses validators.strictEmail() for POST /account/create and /mfa/recovery_email.
-* Applies the strict check to passwordless only when no account exists.
-* Uses isEmailStrict in the Settings secondary email form, with a functional test.
-
-Closes FXA-15135</pre></dd>
+    <dd><pre>Merge main into fxa-15135</pre></dd>
   </dl>
 </body>
 </html>

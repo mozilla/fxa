@@ -67,18 +67,6 @@ resend-link-success-banner-heading = En ny länk skickades till din e-post.
 resend-success-banner-description = Lägg till { $accountsEmail } till dina kontakter för att säkerställa en smidig leverans.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Stäng banner
-brand-prelaunch-title = { -product-firefox-accounts } kommer att döpas om till { -product-mozilla-accounts } den 1 november
-brand-prelaunch-subtitle = Du kommer fortfarande att logga in med samma användarnamn och lösenord, och det finns inga andra ändringar av de produkter du använder.
-brand-postlaunch-title = Vi har bytt namn på { -product-firefox-accounts } till { -product-mozilla-accounts }. Du kommer fortfarande att logga in med samma användarnamn och lösenord, och det finns inga andra ändringar av de produkter du använder.
-brand-learn-more = Läs mer
-brand-close-banner =
-    .alt = Stäng banner
-brand-m-logo =
-    .alt = { -brand-mozilla } m logotyp
-
-
 button-back-aria-label = Tillbaka
 button-back-title = Tillbaka
 
@@ -89,15 +77,6 @@ recovery-key-pdf-download-error = Det gick tyvärr inte att ladda ned din konto�
 
 button-passkey-signin = Logga in med lösenord
 button-passkey-signin-loading = Säker inloggning…
-
-
-choose-newsletters-prompt-2 = Få mer från { -brand-mozilla }:
-choose-newsletters-option-latest-news =
-    .label = Få våra senaste nyheter och produktuppdateringar
-choose-newsletters-option-test-pilot =
-    .label = Tidig tillgång till att testa nya produkter
-choose-newsletters-option-reclaim-the-internet =
-    .label = Åtgärdsvarningar för att återta internet
 
 
 dark-mode-toggle-light = Ljust
@@ -151,6 +130,14 @@ firefox-promo-banner-mobile-cta = Anslut en enhet
 firefox-promo-banner-switch-heading = Byt snabbt, lätt att komma igång.
 firefox-promo-banner-switch-description = När du byter till { -brand-firefox } kan du ta med dina bokmärken, lösenord, historik och mer så att du kan börja surfa utan att missa något.
 firefox-promo-banner-switch-cta = Byt till { -brand-firefox }
+
+
+footer-nav-label = Sidfot
+footer-help-link = Hjälp
+footer-preferences-button = Språk och tema
+footer-preferences-button-language = Språk
+footer-preferences-button-theme = Tema
+footer-theme-legend = Tema
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -317,11 +304,6 @@ remember-password-passkey-text = Har du en lösenordsnyckel eller kom ihåg ditt
 remember-password-signin-link = Logga in
 
 
-primary-email-confirmation-link-reused = Primär e-postadress redan bekräftad
-signin-confirmation-link-reused = Inloggning redan bekräftad
-confirmation-link-reused-message = Den bekräftelselänken har redan använts och kan bara användas en gång.
-
-
 locale-toggle-select-label = Välj språk
 locale-toggle-browser-default = Webbläsares standard
 error-bad-request = Felaktig begäran
@@ -333,10 +315,6 @@ pair-unsupported-hint-step-close-page = Stäng denna sida
 pair-unsupported-hint-step-app-menu = Tryck på <b>appmenyn</b>
 pair-unsupported-hint-step-sign-in = <b>Logga in</b> och skanna sedan koden
 pair-unsupported-hint-learn-more-link = Läs mer
-
-
-password-info-balloon-why-password-info = Du behöver detta lösenord för att komma åt krypterad data som du lagrar hos oss.
-password-info-balloon-reset-risk-info = En återställning innebär att data som lösenord och bokmärken kan förloras.
 
 
 password-strength-long-instruction = Välj ett starkt lösenord som du inte har använt på andra webbplatser. Se till att det uppfyller säkerhetskraven:

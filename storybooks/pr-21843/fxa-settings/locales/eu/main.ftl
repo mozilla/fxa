@@ -136,6 +136,14 @@ firefox-promo-banner-switch-description = { -brand-firefox }(e)ra aldatzean, zur
 firefox-promo-banner-switch-cta = Aldatu { -brand-firefox }(e)ra
 
 
+footer-nav-label = Oina
+footer-help-link = Laguntza
+footer-preferences-button = Hizkuntza eta itxura
+footer-preferences-button-language = Hizkuntza
+footer-preferences-button-theme = Itxura
+footer-theme-legend = Itxura
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Pasahitza
 form-password-with-inline-criteria-signup-confirm-password-label =
@@ -471,6 +479,8 @@ dc-opt-out-success-2 = Aukeratu arrakastaz. { -product-mozilla-accounts }k ez du
 dc-opt-in-success-2 = Eskerrik asko! Datu hauek partekatzeak { -product-mozilla-accounts } hobetzen laguntzen digu.
 dc-opt-in-out-error-2 = Barkatu, arazo bat izan da zure datuak biltzeko hobespenak aldatzean
 dc-learn-more = Argibide gehiago
+
+
 drop-down-menu-title-2 = { -product-mozilla-account } menua
 drop-down-menu-signed-in-as-v2 = Saioa hasita:
 drop-down-menu-sign-out = Amaitu saioa

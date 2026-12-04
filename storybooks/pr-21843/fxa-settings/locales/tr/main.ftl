@@ -135,6 +135,10 @@ firefox-promo-banner-switch-description = { -brand-firefox }’a geçtiğinizde 
 firefox-promo-banner-switch-cta = { -brand-firefox }’a geçin
 
 
+footer-help-link = Yardım
+footer-preferences-button-language = Dil
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Parola
 form-password-with-inline-criteria-signup-confirm-password-label =
@@ -461,6 +465,8 @@ dc-opt-out-success-2 = Ayrılma işlemi başarılı. { -product-mozilla-accounts
 dc-opt-in-success-2 = Teşekkürler! Bu verileri paylaşmanız { -product-mozilla-accounts }nı geliştirmemize yardımcı oluyor.
 dc-opt-in-out-error-2 = Üzgünüz, veri toplama tercihiniz değiştirilirken bir sorun oluştu
 dc-learn-more = Daha fazla bilgi al
+
+
 drop-down-menu-title-2 = { -product-mozilla-account } menüsü
 drop-down-menu-signed-in-as-v2 = Giriş yapan kullanıcı
 drop-down-menu-sign-out = Çıkış yap

@@ -377,6 +377,8 @@ dc-opt-out-success-2 = Disativazion lade a bon fin. { -product-mozilla-accounts 
 dc-opt-in-success-2 = Graciis! La condivision di chescj dâts nus jude a miorâ i { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = Nus displâs, al è vignût fûr un probleme tal cambiâ lis preferencis relativis ae racuelte dai dâts
 dc-learn-more = Plui informazions
+
+
 drop-down-menu-title-2 = Menù { -product-mozilla-account }
 drop-down-menu-signed-in-as-v2 = Jentrât come
 drop-down-menu-sign-out = Disconet

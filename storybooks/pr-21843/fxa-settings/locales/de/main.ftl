@@ -132,6 +132,14 @@ firefox-promo-banner-switch-description = Wenn Sie zu { -brand-firefox } wechsel
 firefox-promo-banner-switch-cta = Zu { -brand-firefox } wechseln
 
 
+footer-nav-label = Fußbereich
+footer-help-link = Hilfe
+footer-preferences-button = Sprache und Theme
+footer-preferences-button-language = Sprache
+footer-preferences-button-theme = Theme
+footer-theme-legend = Theme
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Passwort
 form-password-with-inline-criteria-signup-confirm-password-label =
@@ -459,6 +467,11 @@ dc-opt-out-success-2 = Widerspruch erfolgreich. { -product-mozilla-accounts } se
 dc-opt-in-success-2 = Vielen Dank! Die Weitergabe dieser Daten hilft uns, { -product-mozilla-accounts } zu verbessern.
 dc-opt-in-out-error-2 = Entschuldigung, beim Ändern Ihrer Präferenzen zur Datensammlung ist ein Fehler aufgetreten.
 dc-learn-more = Weitere Informationen
+
+
+dc-subheader-synced-data = Synchronisierte Daten
+dc-synced-data-content = Löschen Sie synchronisierte Daten, die auf { -brand-mozilla }s Servern gespeichert sind. Dadurch werden nicht automatisch Daten auf Ihren Geräten gelöscht und die Synchronisation deaktiviert. Um zu verwalten, was auf diesem Gerät synchronisiert wird, <accountSettingsLink>Gehen Sie in den { -brand-firefox }-Einstellungen zu Konto- und Synchronisierung</accountSettingsLink>.
+dc-synced-data-delete-button = Synchronisierte Daten löschen
 drop-down-menu-title-2 = { -product-mozilla-account }-Menü
 drop-down-menu-signed-in-as-v2 = Angemeldet als
 drop-down-menu-sign-out = Abmelden
@@ -466,6 +479,24 @@ drop-down-menu-sign-out-error-2 = Beim Abmelden ist ein Fehler aufgetreten.
 
 
 flow-container-back = Zurück
+
+
+delete-sync-data-step-1 = Schritt 1 von 2
+delete-sync-data-confirm-pwd-heading = Geben Sie Ihr Passwort aus Sicherheitsgründen erneut ein
+delete-sync-data-confirm-pwd-input-label = Geben Sie Ihr Passwort ein
+delete-sync-data-confirm-pwd-submit-button = Weiter
+
+
+delete-sync-data-step-2 = Schritt 2 von 2
+delete-sync-data-heading = Synchronisierte Daten löschen?
+delete-sync-data-content = Dadurch werden Ihre synchronisierten Daten von den Servern von { -brand-mozilla } gelöscht, nicht jedoch von Ihren Geräten. Ist die Synchronisierung aktiviert, werden Ihre Daten erneut mit den Servern von { -brand-mozilla } synchronisiert. Auf allen Geräten, auf denen Sie angemeldet sind, wird die Synchronisierung fortgesetzt.
+delete-sync-data-this-device = { $deviceName } (dieses Gerät)
+delete-sync-data-unknown-device = Unbekanntes Gerät
+delete-sync-data-sign-out-heading = Abmelden, um die Synchronisierung zu beenden
+delete-sync-data-sign-out-badge = Abmelden
+delete-sync-data-cancel = Abbrechen
+delete-sync-data-delete = Löschen
+delete-sync-data-delete-and-sign-out = Löschen und abmelden
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Geben Sie Ihr Passwort aus Sicherheitsgründen erneut ein
@@ -729,6 +760,14 @@ delete-account-cancel-button = Abbrechen
 delete-account-delete-button-2 = Löschen
 
 
+delete-sync-data-page-title = Synchronisierte Daten löschen
+delete-sync-data-back-button-title = Zurück zu den Einstellungen
+delete-sync-data-success = Ihre synchronisierten Daten wurden von den Servern von { -brand-mozilla } gelöscht.
+delete-sync-data-success-still-signed-in = Ihre synchronisierten Daten wurden von den Servern von { -brand-mozilla } gelöscht. Auf Geräten, auf denen Sie noch angemeldet sind, werden die Daten erneut synchronisiert.
+delete-sync-data-error = Ihre synchronisierten Daten konnten nicht von den Servern von { -brand-mozilla } gelöscht werden. Versuchen Sie es später noch einmal.
+delete-sync-data-sign-out-error = Ihre synchronisierten Daten wurden von den Servern von { -brand-mozilla } gelöscht. Auf einigen Geräten war die Abmeldung nicht möglich. Versuchen Sie es später noch einmal.
+
+
 display-name-page-title =
     .title = Anzeigename
 display-name-input =
@@ -916,6 +955,8 @@ tfa-row-backup-phone-sim-swap-risk-link = Weitere Informationen über die Risike
 passkey-sub-row-created-date = Erstellt: { $createdDate }
 passkey-sub-row-last-used-date = Zuletzt verwendet: { $lastUsedDate }
 passkey-sub-row-delete-title = Zugangsschlüssel löschen
+passkey-sub-row-delete-label = { $nickname } löschen
+passkey-sub-row-remove-button = Entfernen
 passkey-delete-modal-heading = Ihren Zugangsschlüssel löschen?
 passkey-delete-modal-content-v3 = Dieser Zugangsschlüssel wird von Ihrem Konto entfernt. Sie müssen sich mit einem Passwort, einem anderen Zugangsschlüssel oder einem verknüpften Konto anmelden.
 passkey-delete-modal-cancel-button = Abbrechen
@@ -923,6 +964,7 @@ passkey-delete-modal-confirm-button = Zugangsschlüssel löschen
 passkey-delete-success = Zugangsschlüssel gelöscht
 passkey-delete-error = Beim Löschen Ihres Zugangsschlüssels ist ein Problem aufgetreten. Versuchen Sie es in ein paar Minuten erneut.
 passkey-sub-row-rename-title = Zugangsschlüssel umbenennen
+passkey-sub-row-rename-label = { $nickname } umbenennen
 passkey-rename-modal-heading = Zugangsschlüssel umbenennen
 passkey-rename-modal-description = Geben Sie einen neuen Namen für diesen Zugangsschlüssel ein.
 passkey-rename-input-label = Name des Zugangsschlüssels
@@ -953,6 +995,7 @@ passkey-row-header = Zugangsschlüssel
 passkey-row-enabled = Aktiviert
 passkey-row-not-set = Nicht festgelegt
 passkey-row-action-create = Erstellen
+passkey-row-action-create-label = Zugangsschlüssel erstellen
 passkey-row-description = Machen Sie die Anmeldung einfacher und sicherer, indem Sie Ihr Mobiltelefon oder ein anderes unterstütztes Gerät zur Anmeldung bei Ihrem Konto verwenden.
 passkey-row-info-link-2 = Weitere Informationen
 passkey-row-max-limit-banner =
@@ -1161,6 +1204,8 @@ index-account-info = Ein { -product-mozilla-account } schaltet auch den Zugriff 
 index-email-input =
     .label = E-Mail-Adresse eingeben
 index-account-delete-success = Konto erfolgreich gelöscht
+index-delete-sync-data-success = Ihre synchronisierten Daten wurden von den Servern von { -brand-mozilla } gelöscht.
+index-delete-sync-data-success-still-signed-in = Ihre synchronisierten Daten wurden von den Servern von { -brand-mozilla } gelöscht. Auf Geräten, auf denen Sie noch angemeldet sind, werden die Daten erneut synchronisiert.
 index-email-bounced = Ihre Bestätigungs-E-Mail kam gerade zurück. Stimmt Ihre E-Mail-Adresse?
 
 

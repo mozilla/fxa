@@ -120,6 +120,14 @@ firefox-promo-banner-switch-description = 改用 { -brand-firefox } 時，還是
 firefox-promo-banner-switch-cta = 改用 { -brand-firefox }
 
 
+footer-nav-label = 頁尾
+footer-help-link = 說明
+footer-preferences-button = 語言與佈景主題
+footer-preferences-button-language = 語言
+footer-preferences-button-theme = 佈景主題
+footer-theme-legend = 佈景主題
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = 密碼
 form-password-with-inline-criteria-signup-confirm-password-label =
@@ -445,6 +453,8 @@ dc-opt-out-success-2 = 成功退出。{ -product-mozilla-accounts }將不再傳�
 dc-opt-in-success-2 = 感謝您！分享此資料可協助我們改進 { -product-mozilla-accounts }。
 dc-opt-in-out-error-2 = 很抱歉，更改您的資料收集偏好設定時發生問題
 dc-learn-more = 了解更多
+
+
 drop-down-menu-title-2 = { -product-mozilla-account } 選單
 drop-down-menu-signed-in-as-v2 = 已登入為
 drop-down-menu-sign-out = 登出

@@ -496,6 +496,8 @@ dc-opt-out-success-2 = Dezactivare realizată cu succes. { -product-mozilla-acco
 dc-opt-in-success-2 = Îți mulțumim! Partajarea acestor date ne ajută să îmbunătățim { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = Ne pare rău, a apărut o problemă la modificarea preferințelor de colectare a datelor
 dc-learn-more = Află mai multe
+
+
 drop-down-menu-title-2 = Meniu { -product-mozilla-account }
 drop-down-menu-signed-in-as-v2 = Autentificat(ă) ca
 drop-down-menu-sign-out = Ieși din cont
