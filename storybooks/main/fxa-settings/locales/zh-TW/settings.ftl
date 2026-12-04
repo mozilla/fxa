@@ -632,6 +632,19 @@ delete-sync-data-confirm-pwd-submit-button = 繼續
 ## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
 
 delete-sync-data-step-2 = 第 2 步，共 2 步
+delete-sync-data-heading = 真的要刪除同步的資料嗎？
+delete-sync-data-content = 這個動作只會刪除 { -brand-mozilla } 伺服器上的同步資料，而不會刪除您裝置上的資料。若同步功能仍開啟，您的資料會再次同步至 { -brand-mozilla } 的伺服器。所有已登入的裝置都會維持同步。
+# $deviceName (String) - the name of the device the user is currently using
+delete-sync-data-this-device = { $deviceName }（此裝置）
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = 未知裝置
+# Heading above the list of devices the user can choose to sign out of
+delete-sync-data-sign-out-heading = 登出即可停止同步資料
+# Shown beside a device the user checked to sign out of
+delete-sync-data-sign-out-badge = 登出
+delete-sync-data-cancel = 取消
+delete-sync-data-delete = 刪除
+delete-sync-data-delete-and-sign-out = 刪除並登出
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -987,6 +1000,18 @@ delete-account-password-input =
 delete-account-cancel-button = 取消
 delete-account-delete-button-2 = 刪除
 
+## Delete synced data flow
+## Reached from the "Synced data" row in Settings > Data Collection and Use.
+
+delete-sync-data-page-title = 刪除同步的資料
+delete-sync-data-back-button-title = 回到設定
+# Shown in Settings after the user deletes their synced data and signs out of every device
+delete-sync-data-success = 已從 { -brand-mozilla } 的伺服器刪除您同步的資料。
+# Shown in Settings after the user deletes their synced data but stays signed in on at least one device
+delete-sync-data-success-still-signed-in = 已從 { -brand-mozilla } 的伺服器刪除您的同步資料。若您保持登入，資料仍會同步回伺服器。
+delete-sync-data-error = 無法從 { -brand-mozilla } 的伺服器刪除您的同步資料，請稍後再試。
+delete-sync-data-sign-out-error = 已從 { -brand-mozilla } 的伺服器刪除您的同步資料，但無法登出部分裝置，請稍後再試。
+
 ## Display name page
 
 display-name-page-title =
@@ -1256,6 +1281,12 @@ passkey-sub-row-created-date = 建立於：{ $createdDate }
 #   $lastUsedDate (String) - a localized date string
 passkey-sub-row-last-used-date = 最後使用於：{ $lastUsedDate }
 passkey-sub-row-delete-title = 刪除 Passkey
+# Screen reader label for the icon button that deletes a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-delete-label = 刪除「{ $nickname }」
+# Button to remove a passkey from the user's account, shown on narrow screens
+passkey-sub-row-remove-button = 移除
 passkey-delete-modal-heading = 要刪除您的 Passkey 嗎？
 passkey-delete-modal-content-v3 = 將從您的帳號中移除這把 Passkey。您未來必須改用密碼、另一把 Passkey 或連結的帳號登入。
 passkey-delete-modal-cancel-button = 取消
@@ -1263,6 +1294,10 @@ passkey-delete-modal-confirm-button = 刪除 Passkey
 passkey-delete-success = 已刪除 Passkey
 passkey-delete-error = 刪除您的 Passkey 時遇到問題，請稍候幾分鐘再試一次。
 passkey-sub-row-rename-title = 重新命名 Passkey
+# Screen reader label for the icon button that renames a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-rename-label = 重新命名「{ $nickname }」
 passkey-rename-modal-heading = 重新命名 Passkey
 passkey-rename-modal-description = 請輸入這把 Passkey 的新名稱。
 passkey-rename-input-label = Passkey 名稱
@@ -1299,6 +1334,8 @@ passkey-row-header = Passkey
 passkey-row-enabled = 已啟用
 passkey-row-not-set = 未設定
 passkey-row-action-create = 建立
+# Screen reader label for the button that creates a passkey. Must start with the passkey-row-action-create text.
+passkey-row-action-create-label = 建立 Passkey
 passkey-row-description = 使用您的手機或其他支援的裝置來登入帳號，讓登入過程更簡單、更安全。
 # External link to a support article about passkeys.
 passkey-row-info-link-2 = 更多資訊
@@ -1609,6 +1646,10 @@ index-email-input =
     .label = 輸入您的電子郵件地址
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
 index-account-delete-success = 已成功刪除帳號
+# When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
+index-delete-sync-data-success = 已從 { -brand-mozilla } 的伺服器刪除您同步的資料。
+# Like index-delete-sync-data-success, shown when the user kept at least one other syncing device signed in
+index-delete-sync-data-success-still-signed-in = 已從 { -brand-mozilla } 的伺服器刪除您的同步資料。若您保持登入，資料仍會同步回伺服器。
 # Displayed when users try to sign up for an account and their confirmation code email bounces
 index-email-bounced = 您的確認信被退了，是不是輸錯電子郵件地址了？
 

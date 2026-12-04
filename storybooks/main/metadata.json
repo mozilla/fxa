@@ -1,8 +1,8 @@
 {
-  "commit": "cde0d1cb55631e79b10aa5a4c5890090a3142098",
-  "summary": "Merge pull request #21918 from mozilla/FXA-15194",
-  "description": "chore(backstage): remove unused Backstage metadata",
-  "timestamp": 1796398371000,
+  "commit": "748a4fca405b45a79091e9a8be5fba1c8984a5ec",
+  "summary": "Merge pull request #21922 from mozilla/fxa-15196",
+  "description": "test(auth): add Firefox contract tests for account and session routes",
+  "timestamp": 1796403809000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
