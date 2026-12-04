@@ -10,7 +10,6 @@ Static server that hosts [Firefox Account sign up](https://accounts.firefox.com)
 - [Testing](#testing)
   - [Functional Tests](#functional-tests)
   - [Unit Tests](#unit-tests)
-- [Grunt Commands](#grunt-commands)
 - [Servers](#servers)
 - [License](#license)
 
@@ -33,6 +32,17 @@ Please note that fxa-local-dev is the preferred way of contributing to Firefox A
 ### Changes to stylesheets, scripts and templates
 
 Any changes made to the css resources, scripts or the template files will automatically be reflected on page refresh.
+
+### Production mode
+
+`yarn start-production` is a local convenience for running the server with the production config. Deployed environments run `node server/bin/fxa-content-server.js` directly. It serves Settings from `packages/fxa-settings/build`. A prod build loads its assets from the CDN, so to test local Settings changes, build a dev bundle and point the server at it:
+
+```sh
+PUBLIC_URL=/settings/dev nx build-react-dev fxa-settings
+STATIC_SETTINGS_DIRECTORY=dev yarn start-production
+```
+
+It uses port 3030, so stop the dev server first (`yarn pm2 stop content`). `yarn stop` doesn't stop it; use Ctrl-C.
 
 ---
 
@@ -71,22 +81,6 @@ to run with. After installing `xvfb-run` the functional tests can be run with:
 ```sh
 xvfb-run -s "-screen 0 1920x1200x16" yarn test-functional
 ```
-
----
-
-## Grunt Commands
-
-[Grunt](http://gruntjs.com/) is used to run common tasks to build, test, and run local servers.
-
-| TASK                  | DESCRIPTION                                                                                                                |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `grunt build`         | build production resources. See [task source](grunttasks/build.js) for more documentation                                  |
-| `grunt clean`         | remove any built production resources.                                                                                     |
-| `grunt server`        | run a local server running on port 3030 with development resources.                                                        |
-| `grunt server:dist`   | run a local server running on port 3030 with production resources. Production resources will be built as part of the task. |
-| `grunt test`          | run local Intern tests.                                                                                                    |
-| `grunt version`       | stamp a new minor version. Updates the version number and creates a new CHANGELOG.md.                                      |
-| `grunt version:patch` | stamp a new patch version. Updates the version number and creates a new CHANGELOG.md.                                      |
 
 ---
 
