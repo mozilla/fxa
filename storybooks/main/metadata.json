@@ -1,8 +1,8 @@
 {
-  "commit": "a2876a359fd6b2c98394079bf9bf58bd67f54f04",
-  "summary": "Merge pull request #21924 from mozilla/fix-delete-sync-data-smoke-stub",
-  "description": "fix(functional-tests): send WAF header from delete Sync data stub",
-  "timestamp": 1796406323000,
+  "commit": "897f6f615b6080d796bd5bba55d963b2997e20e8",
+  "summary": "Merge pull request #21926 from mozilla/fxa-15241",
+  "description": "feat(auth): replace hapi-swagger with one /swagger.json generator",
+  "timestamp": 1796407104000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

@@ -653,6 +653,15 @@ delete-sync-data-heading = Удалить синхронизированные �
 delete-sync-data-content = Это приведет к удалению ваших синхронизированных данных с серверов { -brand-mozilla }, а не с ваших устройств. Если синхронизация включена, ваши данные будут синхронизироваться с серверами { -brand-mozilla }. Синхронизация будет продолжена, где бы вы ни вошли.
 # $deviceName (String) - the name of the device the user is currently using
 delete-sync-data-this-device = { $deviceName } (это устройство)
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = Неизвестное устройство
+# Heading above the list of devices the user can choose to sign out of
+delete-sync-data-sign-out-heading = Выйдите, чтобы прекратить синхронизацию данных
+# Shown beside a device the user checked to sign out of
+delete-sync-data-sign-out-badge = Выйти
+delete-sync-data-cancel = Отмена
+delete-sync-data-delete = Удалить
+delete-sync-data-delete-and-sign-out = Удалить и выйти
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -1018,6 +1027,18 @@ delete-account-password-input =
 delete-account-cancel-button = Отмена
 delete-account-delete-button-2 = Удалить
 
+## Delete synced data flow
+## Reached from the "Synced data" row in Settings > Data Collection and Use.
+
+delete-sync-data-page-title = Удалить синхронизированные данные
+delete-sync-data-back-button-title = Вернуться в настройки
+# Shown in Settings after the user deletes their synced data and signs out of every device
+delete-sync-data-success = Ваши синхронизированные данные были удалены с серверов { -brand-mozilla }.
+# Shown in Settings after the user deletes their synced data but stays signed in on at least one device
+delete-sync-data-success-still-signed-in = Ваши синхронизированные данные были удалены с серверов { -brand-mozilla }. Данные будут синхронизироваться везде, где вы всё ещё залогинены.
+delete-sync-data-error = Мы не смогли удалить ваши синхронизированные данные с серверов { -brand-mozilla }. Подождите некоторое время и попробуйте снова.
+delete-sync-data-sign-out-error = Ваши синхронизированные данные были удалены с серверов { -brand-mozilla }. Мы не смогли выйти из некоторых устройств. Подождите некоторое время и попробуйте снова.
+
 ## Display name page
 
 display-name-page-title =
@@ -1292,6 +1313,12 @@ passkey-sub-row-created-date = Создан: { $createdDate }
 #   $lastUsedDate (String) - a localized date string
 passkey-sub-row-last-used-date = Последнее использование: { $lastUsedDate }
 passkey-sub-row-delete-title = Удалить ключ доступа
+# Screen reader label for the icon button that deletes a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-delete-label = Удалить { $nickname }
+# Button to remove a passkey from the user's account, shown on narrow screens
+passkey-sub-row-remove-button = Удалить
 passkey-delete-modal-heading = Удалить ваш ключ доступа?
 passkey-delete-modal-content-v3 = Этот ключ доступа будет удалён из вашего аккаунта. Вам нужно войти, используя пароль, другой ключ доступа или связанный аккаунт.
 passkey-delete-modal-cancel-button = Отмена
@@ -1299,6 +1326,10 @@ passkey-delete-modal-confirm-button = Удалить ключ доступа
 passkey-delete-success = Ключ доступа удалён
 passkey-delete-error = При удалении вашего ключа доступа произошла ошибка. Попробуйте снова через несколько минут.
 passkey-sub-row-rename-title = Переименовать ключ доступа
+# Screen reader label for the icon button that renames a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-rename-label = Переименовать { $nickname }
 passkey-rename-modal-heading = Переименовать ключ доступа
 passkey-rename-modal-description = Введите новое имя для этого ключа доступа.
 passkey-rename-input-label = Имя ключа доступа
@@ -1335,6 +1366,8 @@ passkey-row-header = Ключи доступа
 passkey-row-enabled = Включён
 passkey-row-not-set = Не настроен
 passkey-row-action-create = Создать
+# Screen reader label for the button that creates a passkey. Must start with the passkey-row-action-create text.
+passkey-row-action-create-label = Создать ключ доступа
 passkey-row-description = Сделайте вход проще и безопаснее, используя телефон или другое поддерживаемое устройство для входа в свой аккаунт.
 # External link to a support article about passkeys.
 passkey-row-info-link-2 = Подробнее
@@ -1658,6 +1691,10 @@ index-email-input =
     .label = Введите ваш адрес эл. почты
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
 index-account-delete-success = Аккаунт успешно удалён
+# When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
+index-delete-sync-data-success = Ваши синхронизированные данные были удалены с серверов { -brand-mozilla }.
+# Like index-delete-sync-data-success, shown when the user kept at least one other syncing device signed in
+index-delete-sync-data-success-still-signed-in = Ваши синхронизированные данные были удалены с серверов { -brand-mozilla }. Данные будут синхронизироваться везде, где вы всё ещё залогинены.
 # Displayed when users try to sign up for an account and their confirmation code email bounces
 index-email-bounced = Ваше письмо для подтверждения только что вернулось. Опечатка в электронной почте?
 
