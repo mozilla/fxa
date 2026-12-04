@@ -20,6 +20,7 @@ const { configureSentry } = require('./sentry');
 const { resolveClientTags } = require('./metrics/client-tags');
 const { swaggerOptions } = require('../docs/swagger/swagger-options');
 const { buildSwagger } = require('./api-docs');
+const { assertNoMixedValidators } = require('./routes/utils/zod');
 const { Account } = require('@fxa/shared/db/mysql/legacy/models/auth');
 const { determineLocale } = require('../../../libs/shared/l10n/src');
 const { logErrorWithGlean } = require('./metrics/glean');
@@ -802,6 +803,7 @@ async function create(
   // routes should be registered after all auth strategies have initialized:
   // ref: http://hapijs.com/tutorials/auth
 
+  assertNoMixedValidators(routes);
   server.route(routes);
 
   // Built on the first request, after every route is registered.

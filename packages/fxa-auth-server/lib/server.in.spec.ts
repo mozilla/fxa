@@ -5,6 +5,7 @@
 import { Account } from '@fxa/shared/db/mysql/legacy/models/auth/account';
 import { createMock } from '@golevelup/ts-jest';
 import Joi from 'joi';
+import { z } from 'zod';
 import { AuthLogger } from './types';
 
 const mockScope = {
@@ -24,6 +25,7 @@ const knownIpLocation = require('../test/known-ip-location');
 const mocks = require('../test/mocks');
 const server = require('./server');
 const oauthValidators = require('./oauth/validators');
+const { zodValidator } = require('./routes/utils/zod');
 
 const glean = mocks.mockGlean();
 const customs = mocks.mockCustoms();
@@ -208,6 +210,30 @@ describe('lib/server', () => {
       log = createMock<AuthLogger>();
       routes = getRoutes();
       statsd = { timing: jest.fn(), increment: jest.fn() };
+    });
+
+    it('fails to create a server with a route that mixes Joi and Zod', async () => {
+      routes.push({
+        path: '/mixed',
+        method: 'POST',
+        options: {
+          validate: { payload: Joi.object({}) },
+          response: { schema: zodValidator(z.strictObject({})) },
+        },
+        handler: () => ({}),
+      });
+      await expect(
+        server.create(
+          log,
+          error,
+          config,
+          routes,
+          mocks.mockDB(),
+          statsd,
+          glean,
+          customs
+        )
+      ).rejects.toThrow('POST /mixed mixes Joi and Zod validators');
     });
 
     describe('create:', () => {
@@ -769,6 +795,25 @@ describe('lib/server', () => {
           });
         });
 
+        describe('Zod response validation error on a 500:', () => {
+          beforeEach(async () => {
+            response = { exists: 'yes' };
+            await instance.inject({ method: 'GET', url: '/zod/response' });
+          });
+
+          it('logs the failed paths like a Joi route', () => {
+            expect(log.error).toHaveBeenCalledWith(
+              'oauth.token.validationError.debug',
+              {
+                path: '/zod/response',
+                method: 'get',
+                grantType: undefined,
+                failedPaths: [{ path: 'exists', type: 'zod.invalid_type' }],
+              }
+            );
+          });
+        });
+
         describe('authenticated request, session token not expired:', () => {
           beforeEach(async () => {
             response = 'ok';
@@ -1034,6 +1079,18 @@ describe('lib/server', () => {
           config: {
             response: {
               schema: Joi.object({ access_token: Joi.string().max(4) }),
+            },
+          },
+          handler() {
+            return response;
+          },
+        },
+        {
+          path: '/zod/response',
+          method: 'GET',
+          config: {
+            response: {
+              schema: zodValidator(z.strictObject({ exists: z.boolean() })),
             },
           },
           handler() {
