@@ -180,9 +180,7 @@ const SigninRecoveryChoice = ({
       loading={loading}
     >
       <div className="relative flex items-center mb-5">
-        <ButtonBack
-          cmsBackground={cmsInfo?.shared.backgrounds?.defaultLayout}
-        />
+        <ButtonBack />
         <FtlMsg id="signin-recovery-method-header">
           <HeadingPrimary marginClass="">Sign in</HeadingPrimary>
         </FtlMsg>
