@@ -611,6 +611,8 @@ dc-opt-out-success-2 = Odhlásenie bolo úspešné. { -product-mozilla-accounts 
 dc-opt-in-success-2 = Vďaka! Zdieľanie týchto údajov nám pomáha zlepšovať { -product-mozilla-accounts(capitalization: "lower", case: "acc") }.
 dc-opt-in-out-error-2 = Ľutujeme, pri zmene predvoľby zhromažďovania údajov sa vyskytol problém
 dc-learn-more = Ďalšie informácie
+
+
 drop-down-menu-title-2 = Ponuka { -product-mozilla-account(capitalization: "lower", case: "gen") }
 drop-down-menu-signed-in-as-v2 = Prihlásený ako
 drop-down-menu-sign-out = Odhlásiť sa

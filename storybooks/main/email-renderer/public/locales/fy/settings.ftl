@@ -116,6 +116,21 @@ firefox-promo-banner-switch-heading = Fluch om te wikseljen. Maklik om yn te set
 firefox-promo-banner-switch-description = As jo nei { -brand-firefox }, oerskeakelje kinne jo jo blêdwizers, wachtwurden, skiednis en mear meinimme, sadat jo sûnder problemen sneupe kinne.
 firefox-promo-banner-switch-cta = Oerstappe nei { -brand-firefox }
 
+## Footer
+
+# Accessible name of the navigation landmark that holds the footer links
+footer-nav-label = Footer
+# Link to the Mozilla accounts help site
+footer-help-link = Help
+# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
+footer-preferences-button = Taal en tema
+# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
+footer-preferences-button-language = Taal
+# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+footer-preferences-button-theme = Tema
+# Label for the group of theme choices: System, Light, Dark
+footer-theme-legend = Tema
+
 ## FormPasswordInlineCriteria
 
 form-password-with-inline-criteria-signup-new-password-label =

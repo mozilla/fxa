@@ -471,6 +471,8 @@ dc-opt-out-success-2 = Бас тарту сәтті болды. { -product-mozil
 dc-opt-in-success-2 = Рахмет! Бұл деректермен бөлісу { -product-mozilla-accounts } қызметін жақсартуға көмектеседі.
 dc-opt-in-out-error-2 = Кешіріңіз, деректерді жинау параметрін өзгерту кезінде мәселе орын алды
 dc-learn-more = Көбірек білу
+
+
 drop-down-menu-title-2 = { -product-mozilla-account } мәзірі
 drop-down-menu-signed-in-as-v2 = Кім ретінде кірген
 drop-down-menu-sign-out = Шығу

@@ -622,6 +622,9 @@ dc-opt-out-success-2 = Бас тарту сәтті болды. { -product-mozil
 dc-opt-in-success-2 = Рахмет! Бұл деректермен бөлісу { -product-mozilla-accounts } қызметін жақсартуға көмектеседі.
 dc-opt-in-out-error-2 = Кешіріңіз, деректерді жинау параметрін өзгерту кезінде мәселе орын алды
 dc-learn-more = Көбірек білу
+
+## Synced data row
+
 drop-down-menu-title-2 = { -product-mozilla-account } мәзірі
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)

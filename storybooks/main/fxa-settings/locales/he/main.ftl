@@ -464,6 +464,8 @@ dc-opt-out-success-2 = ביטול ההצטרפות הצליח. { -product-mozill
 dc-opt-in-success-2 = תודה! שיתוף הנתונים האלה עוזר לנו לשפר את { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = הייתה בעיה בשינוי העדפת איסוף הנתונים שלך, עמך הסליחה
 dc-learn-more = מידע נוסף
+
+
 drop-down-menu-title-2 = תפריט { -product-mozilla-account(case: "a") }
 drop-down-menu-signed-in-as-v2 = מחובר בתור
 drop-down-menu-sign-out = התנתקות

@@ -689,6 +689,13 @@ dc-opt-in-success-2 = Thanks! Sharing this data helps us improve { -product-mozi
 dc-opt-in-out-error-2 = Sorry, there was a problem changing your data collection preference
 dc-learn-more = Learn more
 
+## Synced data row
+
+dc-subheader-synced-data = Synced data
+# <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
+dc-synced-data-content = Delete synced data stored on { -brand-mozilla }’s servers. This won’t automatically delete data on your devices or turn off syncing. To manage what syncs on this device, <accountSettingsLink>go to Account and sync</accountSettingsLink> in { -brand-firefox } Settings.
+dc-synced-data-delete-button = Delete synced data
+
 # DropDownAvatarMenu component
 
 drop-down-menu-title-2 = { -product-mozilla-account } menu
@@ -702,6 +709,30 @@ drop-down-menu-sign-out-error-2 = Sorry, there was a problem signing you out
 ## Flow Container
 
 flow-container-back = Back
+
+## Delete synced data flow, step 1: confirm password
+
+delete-sync-data-step-1 = Step 1 of 2
+delete-sync-data-confirm-pwd-heading = Re-enter your password for security
+delete-sync-data-confirm-pwd-input-label = Enter your password
+delete-sync-data-confirm-pwd-submit-button = Continue
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = Step 2 of 2
+delete-sync-data-heading = Delete synced data?
+delete-sync-data-content = This deletes your synced data from { -brand-mozilla }’s servers, not your devices. If syncing is on, your data will sync back to { -brand-mozilla }’s servers. Syncing will continue wherever you’re signed in.
+# $deviceName (String) - the name of the device the user is currently using
+delete-sync-data-this-device = { $deviceName } (this device)
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = Unknown device
+# Heading above the list of devices the user can choose to sign out of
+delete-sync-data-sign-out-heading = Sign out to stop syncing data
+# Shown beside a device the user checked to sign out of
+delete-sync-data-sign-out-badge = Sign out
+delete-sync-data-cancel = Cancel
+delete-sync-data-delete = Delete
+delete-sync-data-delete-and-sign-out = Delete and sign out
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -1135,6 +1166,18 @@ delete-account-delete-button-2 = Delete
 
 ##
 
+## Delete synced data flow
+## Reached from the "Synced data" row in Settings > Data Collection and Use.
+
+delete-sync-data-page-title = Delete synced data
+delete-sync-data-back-button-title = Back to settings
+# Shown in Settings after the user deletes their synced data and signs out of every device
+delete-sync-data-success = Your synced data has been deleted from { -brand-mozilla }’s servers.
+# Shown in Settings after the user deletes their synced data but stays signed in on at least one device
+delete-sync-data-success-still-signed-in = Your synced data has been deleted from { -brand-mozilla }’s servers. Data will sync back wherever you’re still signed in.
+delete-sync-data-error = We couldn’t delete your synced data from { -brand-mozilla }’s servers. Try again later.
+delete-sync-data-sign-out-error = Your synced data has been deleted from { -brand-mozilla }’s servers. We couldn’t sign out of some devices. Try again later.
+
 ## Display name page
 
 display-name-page-title =
@@ -1430,6 +1473,12 @@ passkey-sub-row-created-date = Created: { $createdDate }
 passkey-sub-row-last-used-date = Last used: { $lastUsedDate }
 
 passkey-sub-row-delete-title = Delete passkey
+# Screen reader label for the icon button that deletes a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-delete-label = Delete { $nickname }
+# Button to remove a passkey from the user's account, shown on narrow screens
+passkey-sub-row-remove-button = Remove
 passkey-delete-modal-heading = Delete your passkey?
 passkey-delete-modal-content-v3 = This passkey will be removed from your account. You’ll need to sign in using a password, another passkey, or linked account.
 passkey-delete-modal-cancel-button = Cancel
@@ -1438,6 +1487,10 @@ passkey-delete-success = Passkey deleted
 passkey-delete-error = There was a problem deleting your passkey. Try again in a few minutes.
 
 passkey-sub-row-rename-title = Rename passkey
+# Screen reader label for the icon button that renames a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-rename-label = Rename { $nickname }
 passkey-rename-modal-heading = Rename passkey
 passkey-rename-modal-description = Enter a new name for this passkey.
 passkey-rename-input-label = Passkey name
@@ -1476,6 +1529,8 @@ passkey-row-header = Passkeys
 passkey-row-enabled = Enabled
 passkey-row-not-set = Not set
 passkey-row-action-create = Create
+# Screen reader label for the button that creates a passkey. Must start with the passkey-row-action-create text.
+passkey-row-action-create-label = Create passkey
 passkey-row-description = Make sign in easier and more secure by using your phone or other supported device to get into your account.
 # External link to a support article about passkeys.
 passkey-row-info-link-2 = Learn more
@@ -1830,6 +1885,10 @@ index-email-input =
   .label = Enter your email
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
 index-account-delete-success = Account deleted successfully
+# When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
+index-delete-sync-data-success = Your synced data has been deleted from { -brand-mozilla }’s servers.
+# Like index-delete-sync-data-success, shown when the user kept at least one other syncing device signed in
+index-delete-sync-data-success-still-signed-in = Your synced data has been deleted from { -brand-mozilla }’s servers. Data will sync back wherever you’re still signed in.
 # Displayed when users try to sign up for an account and their confirmation code email bounces
 index-email-bounced = Your confirmation email was just returned. Mistyped email?
 

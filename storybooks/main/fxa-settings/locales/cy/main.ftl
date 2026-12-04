@@ -479,6 +479,11 @@ dc-opt-out-success-2 = Rydych wedi dewis peidio cael eich cynnwys yn llwyddiannu
 dc-opt-in-success-2 = Diolch! Mae rhannu'r data hwn yn ein helpu i wella { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = Ymddiheuriadau, bu anhawster wrth newid eich dewisiadau casglu data.
 dc-learn-more = Dysgu rhagor
+
+
+dc-subheader-synced-data = Data wedi'i gydweddu
+dc-synced-data-content = Dileu data cysoni sydd wedi'i storio ar weinyddion { -brand-mozilla }. Ni fydd hyn yn dileu data ar eich dyfeisiau yn awtomatig nac yn diffodd cysoni. I reoli'r hyn sy'n cysoni ar y ddyfais hon, <accountSettingsLink> ewch i Account a chysoni</accountSettingsLink> yng Ngosodiadau { -brand-firefox }.
+dc-synced-data-delete-button = Dileu data wedi'i gysoni
 drop-down-menu-title-2 = Dewislen cyfrif { -product-mozilla-account }
 drop-down-menu-signed-in-as-v2 = Mewngofnodwyd fel
 drop-down-menu-sign-out = Allgofnodi
@@ -486,6 +491,24 @@ drop-down-menu-sign-out-error-2 = Ymddiheuriadau, bu anhawster wrth i chi allgof
 
 
 flow-container-back = Nôl
+
+
+delete-sync-data-step-1 = Cam 1 o 2
+delete-sync-data-confirm-pwd-heading = Rhowch eich cyfrinair eto er eich diogelwch
+delete-sync-data-confirm-pwd-input-label = Rhowch eich cyfrinair
+delete-sync-data-confirm-pwd-submit-button = Parhau
+
+
+delete-sync-data-step-2 = Cam 2 o 2
+delete-sync-data-heading = Dileu data cysoni?
+delete-sync-data-content = Mae hyn yn dileu eich data cysoni o weinyddion { -brand-mozilla }, nid eich dyfeisiau. Os yw cysoni ymlaen, bydd eich data yn cysoni yn ôl i weinyddion { -brand-mozilla }. Bydd cysoni'n parhau lle bynnag yr ydych wedi mewngofnodi.
+delete-sync-data-this-device = { $deviceName } (y ddyfais hon)
+delete-sync-data-unknown-device = Dyfais anhysbys
+delete-sync-data-sign-out-heading = Allgofnodwch i roi'r gorau i gysoni data
+delete-sync-data-sign-out-badge = Allgofnodi
+delete-sync-data-cancel = Diddymu
+delete-sync-data-delete = Dileu
+delete-sync-data-delete-and-sign-out = Dileu ac allgofnodi
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Rhowch eich cyfrinair eto er eich diogelwch
@@ -757,6 +780,14 @@ delete-account-cancel-button = Diddymu
 delete-account-delete-button-2 = Dileu
 
 
+delete-sync-data-page-title = Dileu data wedi'i gysoni
+delete-sync-data-back-button-title = Nôl i'r gosodiadau
+delete-sync-data-success = Mae eich data cysoni wedi'i ddileu o weinyddion { -brand-mozilla }.
+delete-sync-data-success-still-signed-in = Mae eich data cysoni wedi'i ddileu o weinyddion { -brand-mozilla }. Bydd data yn cysoni yn ôl lle bynnag yr ydych wedi mewngofnodi o hyd.
+delete-sync-data-error = Ni allem ddileu eich data cysoni o weinyddion { -brand-mozilla }. Ceisiwch eto yn nes ymlaen.
+delete-sync-data-sign-out-error = Mae eich data cysoni wedi'i ddileu o weinyddion { -brand-mozilla }. Ni allem allgofnodi o rai dyfeisiau. Ceisiwch eto yn nes ymlaen.
+
+
 display-name-page-title =
     .title = Enw dangos
 display-name-input =
@@ -948,6 +979,8 @@ tfa-row-backup-phone-sim-swap-risk-link = Gwybodaeth am risg cyfnewid SIM
 passkey-sub-row-created-date = Wedi'i greu: { $createdDate }
 passkey-sub-row-last-used-date = Defnyddiwyd ddiwethaf: { $lastUsedDate }
 passkey-sub-row-delete-title = Dileu cyfrinallwedd
+passkey-sub-row-delete-label = Dileu { $nickname }
+passkey-sub-row-remove-button = Tynnu
 passkey-delete-modal-heading = Dileu eich cyfrinallwedd?
 passkey-delete-modal-content-v3 = Bydd y cyfrinallwedd hwn yn cael ei dynnu o'ch cyfrif. Bydd angen i chi fewngofnodi gan ddefnyddio cyfrinair, cyfrinallwedd arall, neu gyfrif cysylltiedig.
 passkey-delete-modal-cancel-button = Diddymu
@@ -955,6 +988,7 @@ passkey-delete-modal-confirm-button = Dileu cyfrinallwedd
 passkey-delete-success = Cyfrinallwedd wedi'i ddileu
 passkey-delete-error = Bu problem wrth ddileu'ch cyfrinallwedd. Ceisiwch eto mewn ychydig funudau.
 passkey-sub-row-rename-title = Ailenwi'r cyfrinallwedd
+passkey-sub-row-rename-label = Ailenwi { $nickname }
 passkey-rename-modal-heading = Ailenwi'r cyfrinallwedd
 passkey-rename-modal-description = Rhowch enw newydd ar gyfer y cyfrinallwedd hwn.
 passkey-rename-input-label = Enw cyfrinallwedd
@@ -985,6 +1019,7 @@ passkey-row-header = Cyfrinallweddi
 passkey-row-enabled = Galluogwyd
 passkey-row-not-set = Heb ei Osod
 passkey-row-action-create = Creu
+passkey-row-action-create-label = Creu cyfrinair
 passkey-row-description = Gwnewch fewngofnodi'n haws ac yn fwy diogel trwy ddefnyddio'ch ffôn neu ddyfais arall sy'n cael ei gefnogi i fynd i'ch cyfrif.
 passkey-row-info-link-2 = Dysgu rhagor
 passkey-row-max-limit-banner =
@@ -1193,6 +1228,8 @@ index-account-info = Mae { -product-mozilla-account } hefyd yn datgloi mynediad 
 index-email-input =
     .label = Rhowch eich e-bost
 index-account-delete-success = Cyfrif wedi ei ddileu'n llwyddiannus
+index-delete-sync-data-success = Mae eich data cysoni wedi'i ddileu o weinyddion { -brand-mozilla }.
+index-delete-sync-data-success-still-signed-in = Mae eich data cysoni wedi'i ddileu o weinyddion { -brand-mozilla }. Bydd data yn cysoni yn ôl lle bynnag yr ydych wedi mewngofnodi o hyd.
 index-email-bounced = Dychwelwyd eich e-bost cadarnhau. E-bost wedi'i gamdeipio?
 
 

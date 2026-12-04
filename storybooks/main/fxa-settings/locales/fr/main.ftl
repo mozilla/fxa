@@ -481,6 +481,11 @@ dc-opt-out-success-2 = Désactivation réussie. Les { -product-mozilla-accounts 
 dc-opt-in-success-2 = Merci ! Le partage de ces données nous aide à améliorer les { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = Un problème est survenu lors de la modification de vos préférences en matière de collecte de données
 dc-learn-more = En savoir plus
+
+
+dc-subheader-synced-data = Données synchronisées
+dc-synced-data-content = Supprimez les données synchronisées stockées sur les serveurs de { -brand-mozilla }. Cette action ne supprimera pas automatiquement les données sur vos appareils et ne désactivera pas la synchronisation. Pour gérer ce qui est synchronisé sur cet appareil, <accountSettingsLink>accéder à Compte et synchronisation</accountSettingsLink> dans les paramètres de { -brand-firefox }.
+dc-synced-data-delete-button = Supprimer les données synchronisées
 drop-down-menu-title-2 = Menu { -product-mozilla-account(capitalization: "uppercase") }
 drop-down-menu-signed-in-as-v2 = Connecté·e en tant que
 drop-down-menu-sign-out = Déconnexion
@@ -488,6 +493,24 @@ drop-down-menu-sign-out-error-2 = Un problème est survenu lors de votre déconn
 
 
 flow-container-back = Retour
+
+
+delete-sync-data-step-1 = Étape 1 sur 2
+delete-sync-data-confirm-pwd-heading = Saisissez à nouveau votre mot de passe par sécurité
+delete-sync-data-confirm-pwd-input-label = Saisissez votre mot de passe
+delete-sync-data-confirm-pwd-submit-button = Continuer
+
+
+delete-sync-data-step-2 = Étape 2 sur 2
+delete-sync-data-heading = Supprimer les données synchronisées ?
+delete-sync-data-content = Cette action supprimera vos données synchronisées des serveurs de { -brand-mozilla }, et non de vos appareils. Si la synchronisation est activée, vos données seront synchronisées à nouveau avec les serveurs de { -brand-mozilla }. La synchronisation se poursuivra partout où vous êtes connecté·e.
+delete-sync-data-this-device = { $deviceName } (cet appareil)
+delete-sync-data-unknown-device = Périphérique inconnu
+delete-sync-data-sign-out-heading = Déconnectez-vous pour arrêter la synchronisation des données
+delete-sync-data-sign-out-badge = Déconnexion
+delete-sync-data-cancel = Annuler
+delete-sync-data-delete = Supprimer
+delete-sync-data-delete-and-sign-out = Supprimer et déconnecter
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Saisissez à nouveau votre mot de passe par sécurité
@@ -751,6 +774,14 @@ delete-account-cancel-button = Annuler
 delete-account-delete-button-2 = Supprimer
 
 
+delete-sync-data-page-title = Supprimer les données synchronisées
+delete-sync-data-back-button-title = Retour aux paramètres
+delete-sync-data-success = Vos données synchronisées ont été supprimées des serveurs de { -brand-mozilla }.
+delete-sync-data-success-still-signed-in = Vos données synchronisées ont été supprimées des serveurs de { -brand-mozilla }. Les données seront synchronisées partout où vous êtes encore connecté·e.
+delete-sync-data-error = Nous n’avons pas pu supprimer vos données synchronisées des serveurs de { -brand-mozilla }. Réessayer plus tard.
+delete-sync-data-sign-out-error = Vos données synchronisées ont été supprimées des serveurs de { -brand-mozilla }. Nous n’avons pas pu nous déconnecter de certains appareils. Réessayer plus tard.
+
+
 display-name-page-title =
     .title = Nom d’affichage
 display-name-input =
@@ -938,6 +969,8 @@ tfa-row-backup-phone-sim-swap-risk-link = En savoir plus sur le risque lié à l
 passkey-sub-row-created-date = Créée le : { $createdDate }
 passkey-sub-row-last-used-date = Dernière utilisation : { $lastUsedDate }
 passkey-sub-row-delete-title = Supprimer la clé d’accès
+passkey-sub-row-delete-label = Supprimer { $nickname }
+passkey-sub-row-remove-button = Supprimer
 passkey-delete-modal-heading = Supprimer votre clé d’accès ?
 passkey-delete-modal-content-v3 = Cette clé d’accès sera supprimée de votre compte. Vous devrez vous connecter à l’aide d’un mot de passe, d’une autre clé d’accès ou d’un compte lié.
 passkey-delete-modal-cancel-button = Annuler
@@ -945,6 +978,7 @@ passkey-delete-modal-confirm-button = Supprimer la clé d’accès
 passkey-delete-success = Clé d’accès supprimée
 passkey-delete-error = Un problème est survenu lors de la suppression de votre clé d’accès. Réessayez dans quelques minutes.
 passkey-sub-row-rename-title = Renommer la clé d’accès
+passkey-sub-row-rename-label = Renommer { $nickname }
 passkey-rename-modal-heading = Renommer la clé d’accès
 passkey-rename-modal-description = Saisissez un nouveau nom pour cette clé d’accès.
 passkey-rename-input-label = Nom de la clé
@@ -975,6 +1009,7 @@ passkey-row-header = Clés d’accès
 passkey-row-enabled = Activée
 passkey-row-not-set = Non définie
 passkey-row-action-create = Créer
+passkey-row-action-create-label = Créer la clé
 passkey-row-description = Simplifiez et sécurisez la connexion en utilisant votre téléphone ou un autre appareil pris en charge pour accéder à votre compte.
 passkey-row-info-link-2 = En savoir plus
 passkey-row-max-limit-banner =
@@ -1179,6 +1214,8 @@ index-account-info = Un { -product-mozilla-account } donne également accès à 
 index-email-input =
     .label = Saisissez votre adresse e-mail
 index-account-delete-success = Le compte a été supprimé
+index-delete-sync-data-success = Vos données synchronisées ont été supprimées des serveurs de { -brand-mozilla }.
+index-delete-sync-data-success-still-signed-in = Vos données synchronisées ont été supprimées des serveurs de { -brand-mozilla }. Les données seront synchronisées partout où vous êtes encore connecté·e.
 index-email-bounced = Votre message de confirmation nous a été renvoyé. Vérifiez que votre adresse e-mail est correcte.
 
 

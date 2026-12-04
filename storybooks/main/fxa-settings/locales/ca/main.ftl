@@ -341,6 +341,8 @@ dc-heading = Ús i recollida de dades
 dc-subheader-moz-accounts = { -product-mozilla-accounts(capitalization: "uppercase") }
 dc-subheader-ff-browser = Navegador { -brand-firefox }
 dc-learn-more = Més informació
+
+
 drop-down-menu-sign-out = Tanca la sessió
 
 

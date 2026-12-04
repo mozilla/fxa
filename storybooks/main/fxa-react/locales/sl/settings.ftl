@@ -626,6 +626,13 @@ dc-opt-out-success-2 = Odjava je uspela. { -product-mozilla-accounts } { -brand-
 dc-opt-in-success-2 = Hvala! Z deljenjem teh podatkov nam pomagate izboljševati { -product-mozilla-accounts(sklon: "tozilnik") }.
 dc-opt-in-out-error-2 = Oprostite, pri spreminjanju nastavitve o zbiranju podatkov je prišlo do težave
 dc-learn-more = Več o tem
+
+## Synced data row
+
+dc-subheader-synced-data = Sinhronizirani podatki
+# <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
+dc-synced-data-content = Izbriši sinhronizirane podatke, shranjene v strežnikih { -brand-mozilla }. To ne bo samodejno izbrisalo podatkov v vaših napravah ali izključilo sinhronizacije. Če želite upravljati, kaj se sinhronizira v tej napravi, <accountSettingsLink>odprite Račun in sinhronizacija</accountSettingsLink> v nastavitvah { -brand-firefox }.
+dc-synced-data-delete-button = Izbriši sinhronizirane podatke
 drop-down-menu-title-2 = Meni { -product-mozilla-account(sklon: "rodilnik") }
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -636,6 +643,30 @@ drop-down-menu-sign-out-error-2 = Oprostite, prišlo je do težave pri odjavljan
 ## Flow Container
 
 flow-container-back = Nazaj
+
+## Delete synced data flow, step 1: confirm password
+
+delete-sync-data-step-1 = Korak 1 od 2
+delete-sync-data-confirm-pwd-heading = Iz varnostnih razlogov znova vnesite geslo
+delete-sync-data-confirm-pwd-input-label = Vnesite svoje geslo
+delete-sync-data-confirm-pwd-submit-button = Nadaljuj
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = Korak 2 od 2
+delete-sync-data-heading = Izbrišem sinhronizirane podatke?
+delete-sync-data-content = S tem boste izbrisali sinhronizirane podatke iz strežnikov { -brand-mozilla } in ne iz naprav. Če je sinhronizacija vklopljena, se bodo vaši podatki sinhronizirali nazaj v strežnike { -brand-mozilla }. Sinhronizacija se bo nadaljevala, kjerkoli ste prijavljeni.
+# $deviceName (String) - the name of the device the user is currently using
+delete-sync-data-this-device = { $deviceName } (na tej napravi)
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = Neznana naprava
+# Heading above the list of devices the user can choose to sign out of
+delete-sync-data-sign-out-heading = Odjavite se, če želite ustaviti sinhronizacijo
+# Shown beside a device the user checked to sign out of
+delete-sync-data-sign-out-badge = Odjava
+delete-sync-data-cancel = Prekliči
+delete-sync-data-delete = Izbriši
+delete-sync-data-delete-and-sign-out = Izbrišite in se odjavite
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -1003,6 +1034,18 @@ delete-account-password-input =
 delete-account-cancel-button = Prekliči
 delete-account-delete-button-2 = Izbriši
 
+## Delete synced data flow
+## Reached from the "Synced data" row in Settings > Data Collection and Use.
+
+delete-sync-data-page-title = Izbriši sinhronizirane podatke
+delete-sync-data-back-button-title = Nazaj na nastavitve
+# Shown in Settings after the user deletes their synced data and signs out of every device
+delete-sync-data-success = Vaši sinhronizirani podatki so bili izbrisani iz strežnikov { -brand-mozilla }.
+# Shown in Settings after the user deletes their synced data but stays signed in on at least one device
+delete-sync-data-success-still-signed-in = Vaši sinhronizirani podatki so bili izbrisani iz strežnikov { -brand-mozilla }. Podatki se bodo sinhronizirali nazaj, kjerkoli ste še prijavljeni.
+delete-sync-data-error = Sinhroniziranih podatkov iz strežnikov podjetja { -brand-mozilla } ni bilo mogoče izbrisati. Poskusite znova pozneje.
+delete-sync-data-sign-out-error = Vaši sinhronizirani podatki so bili izbrisani iz strežnikov { -brand-mozilla }. Iz nekaterih naprav se ni bilo mogoče odjaviti. Poskusite znova pozneje.
+
 ## Display name page
 
 display-name-page-title =
@@ -1278,6 +1321,12 @@ passkey-sub-row-created-date = Ustvarjen: { $createdDate }
 #   $lastUsedDate (String) - a localized date string
 passkey-sub-row-last-used-date = Nazadnje uporabljen: { $lastUsedDate }
 passkey-sub-row-delete-title = Izbriši ključ za dostop
+# Screen reader label for the icon button that deletes a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-delete-label = Izbriši { $nickname }
+# Button to remove a passkey from the user's account, shown on narrow screens
+passkey-sub-row-remove-button = Odstrani
 passkey-delete-modal-heading = Želite izbrisati svoj ključ za dostop?
 passkey-delete-modal-content-v3 = To geslo bo odstranjeno iz vašega računa. Prijaviti se boste morali z geslom, drugim ključem ali povezanim računom.
 passkey-delete-modal-cancel-button = Prekliči
@@ -1285,6 +1334,10 @@ passkey-delete-modal-confirm-button = Izbriši ključ za dostop
 passkey-delete-success = Ključ za dostop izbrisan
 passkey-delete-error = Pri brisanju ključa za dostop je prišlo do težave. Poskusite znova čez nekaj minut.
 passkey-sub-row-rename-title = Preimenuj ključ za dostop
+# Screen reader label for the icon button that renames a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-rename-label = Preimenuj { $nickname }
 passkey-rename-modal-heading = Preimenuj ključ za dostop
 passkey-rename-modal-description = Vnesite novo ime za ta ključ za dostop.
 passkey-rename-input-label = Ime ključa za dostop
@@ -1321,6 +1374,8 @@ passkey-row-header = Ključi za dostop
 passkey-row-enabled = Omogočeni
 passkey-row-not-set = Niso nastavljeni
 passkey-row-action-create = Ustvari
+# Screen reader label for the button that creates a passkey. Must start with the passkey-row-action-create text.
+passkey-row-action-create-label = Ustvari geslo
 passkey-row-description = Naredite prijavo preprostejšo in varnejšo z dostopom do računa s telefonom ali drugo podprto napravo.
 # External link to a support article about passkeys.
 passkey-row-info-link-2 = Več o tem
@@ -1647,6 +1702,10 @@ index-email-input =
     .label = Vnesite e-poštni naslov
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
 index-account-delete-success = Račun je bil uspešno izbrisan
+# When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
+index-delete-sync-data-success = Vaši sinhronizirani podatki so bili izbrisani iz strežnikov { -brand-mozilla }.
+# Like index-delete-sync-data-success, shown when the user kept at least one other syncing device signed in
+index-delete-sync-data-success-still-signed-in = Vaši sinhronizirani podatki so bili izbrisani iz strežnikov { -brand-mozilla }. Podatki se bodo sinhronizirali nazaj, kjerkoli ste še prijavljeni.
 # Displayed when users try to sign up for an account and their confirmation code email bounces
 index-email-bounced = Vaša potrditvena e-pošta se je pravkar vrnila. Ste se zatipkali v e-poštnem naslovu?
 

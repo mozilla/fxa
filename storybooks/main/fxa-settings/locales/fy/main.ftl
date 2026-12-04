@@ -132,6 +132,14 @@ firefox-promo-banner-switch-description = As jo nei { -brand-firefox }, oerskeak
 firefox-promo-banner-switch-cta = Oerstappe nei { -brand-firefox }
 
 
+footer-nav-label = Footer
+footer-help-link = Help
+footer-preferences-button = Taal en tema
+footer-preferences-button-language = Taal
+footer-preferences-button-theme = Tema
+footer-theme-legend = Tema
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Wachtwurd
 form-password-with-inline-criteria-signup-confirm-password-label =

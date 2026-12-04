@@ -453,6 +453,8 @@ dc-opt-out-success-2 = Salida exitosa. { -product-mozilla-accounts } no enviará
 dc-opt-in-success-2 = ¡Gracias! Compartir estos datos nos ayuda a mejorar { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = Lo sentimos, hubo un problema al cambiar tu preferencia de recopilación de datos
 dc-learn-more = Aprender más
+
+
 drop-down-menu-title-2 = Menú de { -product-mozilla-account }
 drop-down-menu-signed-in-as-v2 = Conectado como
 drop-down-menu-sign-out = Salir

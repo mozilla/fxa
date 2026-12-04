@@ -86,6 +86,9 @@ cs-sign-out-button = సైన్ అవుట్ చేయండి
 
 dc-heading = డేటా సేకరణ మరియు ఉపయోగం
 dc-learn-more = ఇంకా తెలుసుకోండి
+
+## Synced data row
+
 drop-down-menu-sign-out = నిష్క్రమించు
 drop-down-menu-sign-out-error-2 = క్షమించండి, మిమ్మల్ని సైన్ అవుట్ చేయడంలో సమస్య ఉంది
 

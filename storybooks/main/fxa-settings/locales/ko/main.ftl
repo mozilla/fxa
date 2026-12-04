@@ -451,6 +451,8 @@ dc-opt-out-success-2 = 동의 철회에 성공했습니다. { -product-mozilla-a
 dc-opt-in-success-2 = 감사합니다! 이 데이터를 공유하면 { -product-mozilla-accounts }를 개선하는 데 도움이 됩니다.
 dc-opt-in-out-error-2 = 데이터 수집 설정을 변경하는 중 문제가 발생했습니다.
 dc-learn-more = 자세히 알아보기
+
+
 drop-down-menu-title-2 = { -product-mozilla-account } 메뉴
 drop-down-menu-signed-in-as-v2 = 로그인 됨
 drop-down-menu-sign-out = 로그아웃

@@ -506,6 +506,8 @@ dc-opt-out-success-2 = Отказ подтверждён. { -product-mozilla-acc
 dc-opt-in-success-2 = Спасибо! Отправка этих данных поможет нам улучшить { -product-mozilla-accounts(case: "nominative") }.
 dc-opt-in-out-error-2 = К сожалению, при изменении вашей настройки сбора данных возникла проблема
 dc-learn-more = Подробнее
+
+
 drop-down-menu-title-2 = Меню { -product-mozilla-account(case: "genitive") }
 drop-down-menu-signed-in-as-v2 = Вы вошли как
 drop-down-menu-sign-out = Выйти

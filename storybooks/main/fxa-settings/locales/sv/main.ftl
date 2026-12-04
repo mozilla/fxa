@@ -132,6 +132,14 @@ firefox-promo-banner-switch-description = När du byter till { -brand-firefox } 
 firefox-promo-banner-switch-cta = Byt till { -brand-firefox }
 
 
+footer-nav-label = Sidfot
+footer-help-link = Hjälp
+footer-preferences-button = Språk och tema
+footer-preferences-button-language = Språk
+footer-preferences-button-theme = Tema
+footer-theme-legend = Tema
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Lösenord
 form-password-with-inline-criteria-signup-confirm-password-label =

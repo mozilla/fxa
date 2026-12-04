@@ -453,6 +453,8 @@ dc-opt-out-success-2 = 成功退出。{ -product-mozilla-accounts }將不再傳�
 dc-opt-in-success-2 = 感謝您！分享此資料可協助我們改進 { -product-mozilla-accounts }。
 dc-opt-in-out-error-2 = 很抱歉，更改您的資料收集偏好設定時發生問題
 dc-learn-more = 了解更多
+
+
 drop-down-menu-title-2 = { -product-mozilla-account } 選單
 drop-down-menu-signed-in-as-v2 = 已登入為
 drop-down-menu-sign-out = 登出

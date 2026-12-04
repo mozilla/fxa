@@ -385,6 +385,8 @@ dc-opt-out-success-2 = Desactivación correcta. { -product-mozilla-accounts } no
 dc-opt-in-success-2 = ¡Gracias! Compartir estos datos nos ayuda a mejorar { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = Lo sentimos, ha surgido un problema al cambiar tu preferencia de recolección de datos
 dc-learn-more = Saber más
+
+
 drop-down-menu-title-2 = menú { -product-mozilla-account }
 drop-down-menu-signed-in-as-v2 = Sesión iniciada como
 drop-down-menu-sign-out = Cerrar sesión

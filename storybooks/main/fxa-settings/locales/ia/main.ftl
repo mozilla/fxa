@@ -471,6 +471,8 @@ dc-opt-out-success-2 = Refusate con successo. { -product-mozilla-accounts } non 
 dc-opt-in-success-2 = Gratias! Compartir iste datos adjuta nos meliorar { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = Desolate, problema a cambiar tu preferentias de recolta de datos
 dc-learn-more = Pro saper plus
+
+
 drop-down-menu-title-2 = Menu de { -product-mozilla-account }
 drop-down-menu-signed-in-as-v2 = In session como
 drop-down-menu-sign-out = Clauder session

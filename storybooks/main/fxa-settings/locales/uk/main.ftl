@@ -459,6 +459,8 @@ dc-opt-out-success-2 = Відмова пройшла успішно. { -product-
 dc-opt-in-success-2 = Дякуємо! Надсилання цих даних допомагає нам вдосконалювати { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = Перепрошуємо, виникла проблема зі зміною параметрів збору даних
 dc-learn-more = Докладніше
+
+
 drop-down-menu-title-2 = Меню { -product-mozilla-account(case: "gen") }
 drop-down-menu-signed-in-as-v2 = Вхід виконано
 drop-down-menu-sign-out = Вийти

@@ -469,6 +469,11 @@ dc-opt-out-success-2 = Valet lyckades. { -product-mozilla-accounts } skickar int
 dc-opt-in-success-2 = Tack! Att dela denna data hjälper oss att förbättra { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = Tyvärr, det uppstod ett problem med att ändra din inställning för datainsamling
 dc-learn-more = Läs mer
+
+
+dc-subheader-synced-data = Synkroniserad data
+dc-synced-data-content = Ta bort synkroniserad data lagrad på { -brand-mozilla }s servrar. Detta tar inte automatiskt bort data på dina enheter eller stänger av synkronisering. För att hantera vad som synkroniseras på den här enheten, <accountSettingsLink>gå till Konto och synkronisera</accountSettingsLink> i { -brand-firefox }-inställningarna.
+dc-synced-data-delete-button = Ta bort synkroniserad data
 drop-down-menu-title-2 = { -product-mozilla-account }-meny
 drop-down-menu-signed-in-as-v2 = Inloggad som
 drop-down-menu-sign-out = Logga ut
@@ -476,6 +481,24 @@ drop-down-menu-sign-out-error-2 = Tyvärr, det gick inte att logga ut dig
 
 
 flow-container-back = Tillbaka
+
+
+delete-sync-data-step-1 = Steg 1 av 2
+delete-sync-data-confirm-pwd-heading = Ange ditt lösenord igen för säkerhet
+delete-sync-data-confirm-pwd-input-label = Ange ditt lösenord
+delete-sync-data-confirm-pwd-submit-button = Fortsätt
+
+
+delete-sync-data-step-2 = Steg 2 av 2
+delete-sync-data-heading = Ta bort synkroniserad data?
+delete-sync-data-content = Detta tar bort din synkroniserade data från { -brand-mozilla }s servrar, inte dina enheter. Om synkronisering är på synkroniseras din data tillbaka till { -brand-mozilla }:s servrar. Synkroniseringen fortsätter överallt där du är inloggad.
+delete-sync-data-this-device = { $deviceName } (denna enhet)
+delete-sync-data-unknown-device = Okänd enhet
+delete-sync-data-sign-out-heading = Logga ut för att stoppa synkronisering av data
+delete-sync-data-sign-out-badge = Logga ut
+delete-sync-data-cancel = Avbryt
+delete-sync-data-delete = Ta bort
+delete-sync-data-delete-and-sign-out = Ta bort och logga ut
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Ange ditt lösenord igen för säkerhet
@@ -739,6 +762,14 @@ delete-account-cancel-button = Avbryt
 delete-account-delete-button-2 = Ta bort
 
 
+delete-sync-data-page-title = Ta bort synkroniserad data
+delete-sync-data-back-button-title = Tillbaka till inställningar
+delete-sync-data-success = Din synkroniserade data har tagits bort från { -brand-mozilla }s servrar.
+delete-sync-data-success-still-signed-in = Din synkroniserade data har tagits bort från { -brand-mozilla }s servrar. Data synkroniseras tillbaka var du fortfarande är inloggad.
+delete-sync-data-error = Vi kunde inte ta bort din synkroniserade data från { -brand-mozilla }s servrar. Försök igen senare.
+delete-sync-data-sign-out-error = Din synkroniserade data har tagits bort från { -brand-mozilla }s servrar. Vi kunde inte logga ut från vissa enheter. Försök igen senare.
+
+
 display-name-page-title =
     .title = Visningsnamn
 display-name-input =
@@ -926,6 +957,8 @@ tfa-row-backup-phone-sim-swap-risk-link = Lär dig mer om SIM-bytesattack
 passkey-sub-row-created-date = Skapad: { $createdDate }
 passkey-sub-row-last-used-date = Senast använd: { $lastUsedDate }
 passkey-sub-row-delete-title = Ta bort lösenordsnyckel
+passkey-sub-row-delete-label = Ta bort { $nickname }
+passkey-sub-row-remove-button = Ta bort
 passkey-delete-modal-heading = Ta bort din lösenordsnyckel?
 passkey-delete-modal-content-v3 = Denna lösenordsnyckel tas bort från ditt konto. Du måste logga in med ett lösenord, en annan lösenordsnyckel eller länkat konto.
 passkey-delete-modal-cancel-button = Avbryt
@@ -933,6 +966,7 @@ passkey-delete-modal-confirm-button = Ta bort lösenordsnyckel
 passkey-delete-success = Lösenordsnyckel borttagen
 passkey-delete-error = Det gick inte att ta bort din lösenordsnyckel. Försök igen om några minuter.
 passkey-sub-row-rename-title = Byt namn på lösenordsnyckel
+passkey-sub-row-rename-label = Byt namn på { $nickname }
 passkey-rename-modal-heading = Byt namn på lösenordsnyckel
 passkey-rename-modal-description = Ange ett nytt namn på lösenordsnyckeln.
 passkey-rename-input-label = Namn på lösenordsnyckel
@@ -963,6 +997,7 @@ passkey-row-header = Lösenordsnycklar
 passkey-row-enabled = Aktiverad
 passkey-row-not-set = Inte inställd
 passkey-row-action-create = Skapa
+passkey-row-action-create-label = Skapa lösenord
 passkey-row-description = Gör inloggningen enklare och säkrare genom att använda din telefon eller annan enhet som stöds för att komma in på ditt konto.
 passkey-row-info-link-2 = Läs mer
 passkey-row-max-limit-banner =
@@ -1170,6 +1205,8 @@ index-account-info = Ett { -product-mozilla-account } låser också upp åtkomst
 index-email-input =
     .label = Ange din e-postadress
 index-account-delete-success = Kontot har tagits bort
+index-delete-sync-data-success = Din synkroniserade data har tagits bort från { -brand-mozilla }s servrar.
+index-delete-sync-data-success-still-signed-in = Din synkroniserade data har tagits bort från { -brand-mozilla }s servrar. Data synkroniseras tillbaka var du fortfarande är inloggad.
 index-email-bounced = Ditt bekräftelsemejl har just returnerats. Har du skrivit fel e-post?
 
 

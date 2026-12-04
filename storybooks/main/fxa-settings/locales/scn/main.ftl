@@ -343,6 +343,8 @@ dc-opt-out-success-2 = Sdisattivatu. { -product-mozilla-accounts } nun manna cch
 dc-opt-in-success-2 = Grazzi! Spàrtiri sti dati n’ajuta a fari megghiu { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = Ni dispiaci, cci fu un prubblema mentri chi canciava i to prifirenzi ncapu â ricota dî dati.
 dc-learn-more = Cchiù nfurmazzioni
+
+
 drop-down-menu-title-2 = Minù di { -product-mozilla-account }
 drop-down-menu-signed-in-as-v2 = Trasisti comu
 drop-down-menu-sign-out = Nesci

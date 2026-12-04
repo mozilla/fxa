@@ -116,6 +116,21 @@ firefox-promo-banner-switch-heading = Aldatzeko azkarra. Bertan gelditzeko erraz
 firefox-promo-banner-switch-description = { -brand-firefox }(e)ra aldatzean, zure laster-markak, pasahitzak, historia eta gehiago ekar ditzakezu, eta nabigatzen jarraitu erritmoa moteldu gabe.
 firefox-promo-banner-switch-cta = Aldatu { -brand-firefox }(e)ra
 
+## Footer
+
+# Accessible name of the navigation landmark that holds the footer links
+footer-nav-label = Oina
+# Link to the Mozilla accounts help site
+footer-help-link = Laguntza
+# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
+footer-preferences-button = Hizkuntza eta itxura
+# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
+footer-preferences-button-language = Hizkuntza
+# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+footer-preferences-button-theme = Itxura
+# Label for the group of theme choices: System, Light, Dark
+footer-theme-legend = Itxura
+
 ## FormPasswordInlineCriteria
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -611,6 +626,9 @@ dc-opt-out-success-2 = Aukeratu arrakastaz. { -product-mozilla-accounts }k ez du
 dc-opt-in-success-2 = Eskerrik asko! Datu hauek partekatzeak { -product-mozilla-accounts } hobetzen laguntzen digu.
 dc-opt-in-out-error-2 = Barkatu, arazo bat izan da zure datuak biltzeko hobespenak aldatzean
 dc-learn-more = Argibide gehiago
+
+## Synced data row
+
 drop-down-menu-title-2 = { -product-mozilla-account } menua
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)

@@ -391,6 +391,8 @@ dc-opt-out-success-2 = Lënie jashtë e suksesshme. { -product-mozilla-accounts 
 dc-opt-in-success-2 = Faleminderit! Ndarja e këtyre të dhënave na ndihmon të përmirësojmë { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = Na ndjeni, pati një problem në ndryshimin e parapëlqimit tuaj për grumbullim të dhënash
 dc-learn-more = Mësoni më tepër
+
+
 drop-down-menu-title-2 = Menu { -product-mozilla-account }
 drop-down-menu-signed-in-as-v2 = Futur si
 drop-down-menu-sign-out = Dilni

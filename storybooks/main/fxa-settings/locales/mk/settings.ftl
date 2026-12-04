@@ -65,7 +65,7 @@ cs-disconnect-lost-advice-heading = Изгубениот или украдени
 cs-disconnect-suspicious-advice-heading = Сомнителниот уред е исклучен
 cs-sign-out-button = Одјавете се
 
-## Data collection section
+## Synced data row
 
 drop-down-menu-sign-out = Одјави се
 
