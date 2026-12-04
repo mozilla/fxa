@@ -402,6 +402,13 @@ const Signin = ({
           link={localizedBannerErrorLink}
         />
       )}
+      {passwordTooltipErrorText && (
+        <Banner
+          type="error"
+          bannerId="signin-password-error"
+          content={{ localizedHeading: passwordTooltipErrorText }}
+        />
+      )}
       <SigninUserLockup
         {...{
           email,
@@ -414,11 +421,12 @@ const Signin = ({
         <input type="email" className="hidden" value={email} disabled />
 
         <InputPassword
-          anchorPosition="start"
           className="mb-5"
           label={localizedPasswordFormLabel}
           errorText={passwordTooltipErrorText}
-          tooltipPosition="bottom"
+          ariaDescribedBy={
+            passwordTooltipErrorText ? 'signin-password-error' : undefined
+          }
           required
           autoFocus
           onChange={() => {

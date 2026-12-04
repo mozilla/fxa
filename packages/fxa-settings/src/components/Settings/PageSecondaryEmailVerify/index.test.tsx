@@ -196,7 +196,7 @@ describe('PageSecondaryEmailVerify', () => {
     await user.click(screen.getByTestId('secondary-email-verify-submit'));
 
     await waitFor(() => {
-      expect(screen.getByTestId('tooltip').textContent).toContain(
+      expect(screen.getByRole('alert').textContent).toContain(
         AuthUiErrors.INVALID_VERIFICATION_CODE.message
       );
     });

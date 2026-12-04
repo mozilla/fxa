@@ -54,8 +54,8 @@ export class SigninPage extends PasskeyPage {
     return this.page.getByRole('textbox', { name: 'password' });
   }
 
-  get tooltip() {
-    return this.page.getByTestId('tooltip');
+  get errorBanner() {
+    return this.page.getByRole('alert');
   }
 
   get signInButton() {

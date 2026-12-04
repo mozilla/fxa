@@ -302,9 +302,11 @@ const IndexContainer = ({
         case AuthUiErrors.DIFFERENT_EMAIL_REQUIRED_FIREFOX_DOMAIN.errno:
         case AuthUiErrors.INVALID_EMAIL_DOMAIN.errno:
           setTooltipErrorMessage(localizedError);
+          setErrorBannerMessage('');
           break;
         default:
           setErrorBannerMessage(localizedError);
+          setTooltipErrorMessage('');
           setSuccessBannerMessage('');
       }
     },

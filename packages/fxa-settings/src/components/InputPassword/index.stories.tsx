@@ -5,6 +5,7 @@
 import { Meta } from '@storybook/react';
 import { withLocalization } from 'fxa-react/lib/storybooks';
 import InputPassword from '.';
+import Banner from '../Banner';
 import { SubjectWithPairedInputs } from './mocks';
 
 export default {
@@ -35,24 +36,12 @@ export const Default = () => (
   </>
 );
 
-export const WithErrorTooltip = () => (
+export const WithErrorBanner = () => (
   <>
+    <Banner type="error" content={{ localizedHeading: 'Incorrect password' }} />
     <InputPassword
       label="Looks like you don’t know how to password"
-      hasErrors
-      errorText="Default: centered on top"
-    />
-    <InputPassword
-      label="Still no good"
-      hasErrors
-      errorText="Anchored at the start, check me out in RTL"
-      anchorPosition="start"
-    />
-    <InputPassword
-      label="You might need some practice."
-      hasErrors
-      errorText="On the bottom"
-      tooltipPosition="bottom"
+      errorText="Incorrect password"
     />
     <p className="text-sm italic mt-10">
       <strong>Tip:</strong> Type in the password field to see/use the visibility

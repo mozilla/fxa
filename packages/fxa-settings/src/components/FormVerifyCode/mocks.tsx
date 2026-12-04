@@ -16,8 +16,11 @@ export const Subject = ({
   formAttributes: customFormAttributes,
   isThrottled,
   disabled,
+  codeErrorMessage: initialCodeErrorMessage = '',
 }: Partial<FormVerifyCodeProps> & { formAttributes?: FormAttributes }) => {
-  const [codeErrorMessage, setCodeErrorMessage] = useState<string>('');
+  const [codeErrorMessage, setCodeErrorMessage] = useState<string>(
+    initialCodeErrorMessage
+  );
 
   const formAttributes: FormAttributes = customFormAttributes || {
     inputFtlId: 'demo-input-label-id',

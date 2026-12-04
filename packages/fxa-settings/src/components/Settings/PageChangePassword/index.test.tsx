@@ -183,8 +183,8 @@ describe('PageChangePassword', () => {
       fireEvent.click(screen.getByTestId('save-password-button'));
     });
 
-    expect(screen.getByTestId('tooltip')).toBeInTheDocument();
-    expect(screen.getByTestId('tooltip')).toHaveTextContent(
+    expect(screen.getByRole('alert')).toBeInTheDocument();
+    expect(screen.getByRole('alert')).toHaveTextContent(
       'new password must be different'
     );
   });
@@ -193,7 +193,7 @@ describe('PageChangePassword', () => {
     { name: 'INCORRECT_PASSWORD', error: AuthUiErrors.INCORRECT_PASSWORD },
     { name: 'INCORRECT_EMAIL_CASE', error: AuthUiErrors.INCORRECT_EMAIL_CASE },
   ])(
-    'shows an incorrect password error message in tooltip for $name',
+    'shows an incorrect password error message in a banner for $name',
     async ({ error }) => {
       const mockAccount = {
         primaryEmail: {
@@ -203,10 +203,8 @@ describe('PageChangePassword', () => {
       } as unknown as Account;
       await render(mockAccount);
       await changePassword();
-      expect(screen.getByTestId('tooltip')).toBeInTheDocument();
-      expect(screen.getByTestId('tooltip')).toHaveTextContent(
-        'Incorrect password'
-      );
+      expect(screen.getByRole('alert')).toBeInTheDocument();
+      expect(screen.getByRole('alert')).toHaveTextContent('Incorrect password');
     }
   );
 
@@ -260,7 +258,7 @@ describe('PageChangePassword', () => {
       await act(async () => {
         fireEvent.click(screen.getByTestId('save-password-button'));
       });
-      expect(screen.getByTestId('tooltip')).toBeInTheDocument();
+      expect(screen.getByRole('alert')).toBeInTheDocument();
       expect(
         GleanMetrics.accountPref.changePasswordFormSubmit
       ).not.toHaveBeenCalled();

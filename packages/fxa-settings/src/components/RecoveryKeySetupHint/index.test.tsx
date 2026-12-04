@@ -139,7 +139,25 @@ describe('RecoveryKeySetupHint', () => {
       expect(navigateForward).not.toHaveBeenCalled();
       // displays an error banner
       screen.getByText('Unexpected error');
+      expect(textInput).not.toHaveAttribute('aria-describedby');
     });
+  });
+
+  it('shows an invalid hint in the error banner and describes the input with it', async () => {
+    const user = userEvent.setup();
+    renderWithContext(updateHintWithSuccess);
+    const textInput = screen.getByRole('textbox', {
+      name: 'Enter a hint (optional)',
+    });
+    const hintWithControlChar = 'hint\u0007';
+    await user.type(textInput, hintWithControlChar);
+    await user.click(screen.getByRole('button', { name: 'Finish' }));
+    const errorText = /cannot contain unsafe unicode characters/;
+    await waitFor(() => {
+      expect(screen.getByRole('alert')).toHaveTextContent(errorText);
+    });
+    expect(textInput).toHaveAccessibleDescription(errorText);
+    expect(updateHintWithSuccess).not.toHaveBeenCalled();
   });
 
   it('navigates the user forward on submit without saving a hint, if the user has not entered one', async () => {

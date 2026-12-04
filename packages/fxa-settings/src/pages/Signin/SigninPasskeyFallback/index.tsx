@@ -146,12 +146,21 @@ const SigninPasskeyFallback = ({
     'signin-passkey-fallback-page-title',
     'Enter your password to sync'
   );
+  const passwordErrorText =
+    passwordTooltipErrorText || formState.errors.password?.message;
 
   return (
     <AppLayout cmsInfo={cmsInfo} title={localizedPageTitle}>
       {wrapUnusableBanner && <Banner {...wrapUnusableBanner} />}
-      {bannerErrorText && (
+      {bannerErrorText && !passwordErrorText && (
         <Banner type="error" content={{ localizedHeading: bannerErrorText }} />
+      )}
+      {passwordErrorText && (
+        <Banner
+          type="error"
+          bannerId="passkey-fallback-password-error"
+          content={{ localizedHeading: passwordErrorText }}
+        />
       )}
 
       <FtlMsg id="signin-passkey-fallback-header">
@@ -200,11 +209,10 @@ const SigninPasskeyFallback = ({
           <InputPassword
             label="Password"
             className="mb-6"
-            errorText={
-              passwordTooltipErrorText || formState.errors.password?.message
+            errorText={passwordErrorText}
+            ariaDescribedBy={
+              passwordErrorText ? 'passkey-fallback-password-error' : undefined
             }
-            anchorPosition="start"
-            tooltipPosition="bottom"
             autoFocus
             onChange={() => setPasswordTooltipErrorText('')}
             registration={register('password', {

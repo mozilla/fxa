@@ -313,7 +313,7 @@ describe('SigninPasswordlessCode page', () => {
       );
       await user.click(screen.getByRole('button', { name: 'Confirm' }));
 
-      await screen.findByTestId('tooltip');
+      await screen.findByRole('alert');
       expect(passkeyButton()).toBeEnabled();
     });
   });
@@ -701,7 +701,7 @@ describe('SigninPasswordlessCode page', () => {
       ).toBeDisabled();
     });
 
-    it('on invalid code error, renders error message in tooltip', async () => {
+    it('on invalid code error, renders error message in the error banner', async () => {
       mockAuthClient.passwordlessConfirmCode = jest
         .fn()
         .mockRejectedValue(AuthUiErrors.INVALID_VERIFICATION_CODE);
@@ -709,7 +709,7 @@ describe('SigninPasswordlessCode page', () => {
       render();
       await submitCode();
 
-      expect(await screen.findByTestId('tooltip')).toHaveTextContent(
+      expect(await screen.findByRole('alert')).toHaveTextContent(
         /Invalid confirmation code/
       );
     });

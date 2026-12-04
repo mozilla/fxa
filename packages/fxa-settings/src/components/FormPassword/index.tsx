@@ -12,6 +12,7 @@ import { ReactComponent as CriticalFill } from '../Icons/nova/critical-fill.min.
 import { UseFormReturn, ValidateResult } from 'react-hook-form';
 import LinkExternal from 'fxa-react/components/LinkExternal';
 import InputPassword from '../InputPassword';
+import Banner from '../Banner';
 import PasswordValidator from '../../lib/password-validator';
 import { SETTINGS_PATH } from '../../constants';
 import { logViewEvent, settingsViewName } from '../../lib/metrics';
@@ -184,12 +185,29 @@ export const FormPassword = ({
       </Localized>
 
       <div className="my-6">
+        {currentPasswordErrorText && (
+          <Banner
+            type="error"
+            bannerId="current-password-error"
+            content={{ localizedHeading: currentPasswordErrorText }}
+          />
+        )}
+        {newPasswordErrorText && (
+          <Banner
+            type="error"
+            bannerId="new-password-error"
+            content={{ localizedHeading: newPasswordErrorText }}
+          />
+        )}
         {setCurrentPasswordErrorText && (
           <Localized id="pw-change-current-password" attrs={{ label: true }}>
             <InputPassword
               label="Enter current password"
               className="mb-2"
               errorText={currentPasswordErrorText}
+              ariaDescribedBy={
+                currentPasswordErrorText ? 'current-password-error' : undefined
+              }
               onChange={() => {
                 if (currentPasswordErrorText) {
                   setCurrentPasswordErrorText(undefined);
@@ -209,6 +227,9 @@ export const FormPassword = ({
             label="Enter new password"
             className="mb-2"
             errorText={newPasswordErrorText}
+            ariaDescribedBy={
+              newPasswordErrorText ? 'new-password-error' : undefined
+            }
             onFocusCb={
               onFocusMetricsEvent || onFirstFocus ? onFocus : undefined
             }

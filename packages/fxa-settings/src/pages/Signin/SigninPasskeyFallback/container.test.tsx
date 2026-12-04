@@ -310,17 +310,19 @@ describe('SigninPasskeyFallback container', () => {
       });
     });
 
-    it('shows the incorrect-password error in the field tooltip and disables Continue', async () => {
+    it('shows the incorrect-password error in the error banner, describes the field with it and disables Continue', async () => {
       mockSessionReauth.mockRejectedValueOnce({
         errno: AuthUiErrors.INCORRECT_PASSWORD.errno,
         message: 'Incorrect password',
       });
-      const { getByTestId, findByTestId, queryByRole } = render();
+      const { getByTestId, getByRole, getByLabelText } = render();
       submitPassword(getByTestId);
-      expect(await findByTestId('tooltip')).toHaveTextContent(
+      await waitFor(() => {
+        expect(getByRole('alert')).toHaveTextContent(/Incorrect password/i);
+      });
+      expect(getByLabelText('Password')).toHaveAccessibleDescription(
         /Incorrect password/i
       );
-      expect(queryByRole('alert')).not.toBeInTheDocument();
       expect(getByTestId('continue-button')).toBeDisabled();
     });
 
@@ -329,20 +331,20 @@ describe('SigninPasskeyFallback container', () => {
         errno: AuthUiErrors.UNEXPECTED_ERROR.errno,
         message: 'Unexpected error',
       });
-      const { getByTestId, findByRole, queryByTestId } = render();
+      const { getByTestId, findByRole, getByLabelText } = render();
       submitPassword(getByTestId);
       expect(await findByRole('alert')).toBeInTheDocument();
-      expect(queryByTestId('tooltip')).not.toBeInTheDocument();
+      expect(getByLabelText('Password')).not.toHaveAttribute('aria-invalid');
     });
 
     it('shows a banner when handleNavigation returns an error', async () => {
       mockHandleNavigation.mockResolvedValueOnce({
         error: { errno: 999, message: 'Nav broke' },
       });
-      const { getByTestId, findByRole, queryByTestId } = render();
+      const { getByTestId, findByRole, getByLabelText } = render();
       submitPassword(getByTestId);
       expect(await findByRole('alert')).toBeInTheDocument();
-      expect(queryByTestId('tooltip')).not.toBeInTheDocument();
+      expect(getByLabelText('Password')).not.toHaveAttribute('aria-invalid');
     });
   });
 

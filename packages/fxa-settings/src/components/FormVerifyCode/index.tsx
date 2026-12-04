@@ -11,6 +11,7 @@ import { REACT_ENTRYPOINT } from '../../constants';
 import { useFtlMsgResolver } from '../../models';
 import { GleanClickEventDataAttrs } from '../../lib/types';
 import CmsButtonWithFallback, { CmsButtonType } from '../CmsButtonWithFallback';
+import Banner from '../Banner';
 
 export enum InputModeEnum {
   text = 'text',
@@ -148,6 +149,13 @@ const FormVerifyCode = ({
 
   return (
     <form noValidate {...{ className }} onSubmit={handleSubmit(onSubmit)}>
+      {codeErrorMessage && (
+        <Banner
+          type="error"
+          bannerId="verify-code-error"
+          content={{ localizedHeading: codeErrorMessage }}
+        />
+      )}
       {/* Using `type="text" inputmode="numeric"` shows the numeric keyboard on mobile
       and strips out whitespace on desktop, but does not add an incrementer. */}
       <InputText
@@ -177,12 +185,11 @@ const FormVerifyCode = ({
         pattern={formAttributes.pattern}
         maxLength={formAttributes.maxLength}
         className="text-start"
-        anchorPosition="start"
         autoComplete={formAttributes.autoComplete ?? 'off'}
         spellCheck={false}
         prefixDataTestId={viewName}
-        tooltipPosition="bottom"
         registration={register('code', { required: true })}
+        ariaDescribedBy={codeErrorMessage ? 'verify-code-error' : undefined}
       />
 
       <FtlMsg id={formAttributes.submitButtonFtlId}>

@@ -40,8 +40,8 @@ export class RecoveryKeyPage extends SettingsLayout {
     return this.page.getByRole('textbox', { name: 'password' });
   }
 
-  get tooltip() {
-    return this.page.getByTestId('tooltip');
+  get errorBanner() {
+    return this.page.getByRole('alert');
   }
 
   get createKeyButton() {

@@ -207,7 +207,7 @@ describe('PageDeleteAccount', () => {
     { name: 'INCORRECT_PASSWORD', error: AuthUiErrors.INCORRECT_PASSWORD },
     { name: 'INCORRECT_EMAIL_CASE', error: AuthUiErrors.INCORRECT_EMAIL_CASE },
   ])(
-    'shows an incorrect password error in the tooltip for $name',
+    'shows an incorrect password error in a banner for $name',
     async ({ error }) => {
       mockDestroy.mockRejectedValueOnce(error);
       renderWithRouter(
@@ -221,7 +221,7 @@ describe('PageDeleteAccount', () => {
       await user.type(screen.getByLabelText('Enter password'), 'hunter67');
       await user.click(screen.getByRole('button', { name: 'Delete' }));
 
-      expect(await screen.findByTestId('tooltip')).toHaveTextContent(
+      expect(await screen.findByRole('alert')).toHaveTextContent(
         'Incorrect password'
       );
     }

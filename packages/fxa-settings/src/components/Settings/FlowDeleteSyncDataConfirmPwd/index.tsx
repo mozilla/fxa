@@ -90,6 +90,13 @@ export const FlowDeleteSyncDataConfirmPwd = ({
             content={{ localizedHeading: localizedBannerError }}
           />
         )}
+        {errorText && (
+          <Banner
+            type="error"
+            bannerId="delete-sync-data-password-error"
+            content={{ localizedHeading: errorText }}
+          />
+        )}
         <PasswordImage />
         <FtlMsg id="delete-sync-data-confirm-pwd-heading">
           <h1
@@ -108,6 +115,9 @@ export const FlowDeleteSyncDataConfirmPwd = ({
             )}
             onChange={() => errorText && setErrorText(undefined)}
             registration={register('password', { required: true })}
+            ariaDescribedBy={
+              errorText ? 'delete-sync-data-password-error' : undefined
+            }
             {...{ errorText }}
           />
           <FtlMsg id="delete-sync-data-confirm-pwd-submit-button">

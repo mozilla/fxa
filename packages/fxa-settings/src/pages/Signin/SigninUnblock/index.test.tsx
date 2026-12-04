@@ -264,7 +264,7 @@ describe('SigninUnblock', () => {
       expect(GleanMetrics.login.submit).toHaveBeenCalledTimes(1);
       expect(GleanMetrics.login.success).not.toHaveBeenCalled();
       expect(mockUseNavigate).not.toHaveBeenCalled();
-      expect(screen.getByTestId('tooltip')).toHaveTextContent(
+      expect(screen.getByRole('alert')).toHaveTextContent(
         'Invalid authorization code'
       );
     });

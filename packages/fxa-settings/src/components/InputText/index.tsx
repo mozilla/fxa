@@ -11,7 +11,6 @@ import React, {
   useRef,
 } from 'react';
 import classNames from 'classnames';
-import { Tooltip } from '../Tooltip';
 import { UseFormRegisterReturn } from 'react-hook-form';
 
 export type InputTextProps = {
@@ -41,7 +40,6 @@ export type InputTextProps = {
   autoFocus?: boolean;
   maxLength?: number;
   pattern?: string;
-  anchorPosition?: 'start' | 'middle' | 'end';
   spellCheck?: boolean;
   // https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofilling-form-controls:-the-autocomplete-attribute
   autoComplete?:
@@ -55,7 +53,6 @@ export type InputTextProps = {
   enterKeyHint?: React.InputHTMLAttributes<HTMLInputElement>['enterKeyHint'];
   onKeyDown?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
   required?: boolean;
-  tooltipPosition?: 'top' | 'bottom';
   isPasswordInput?: boolean;
   ariaDescribedBy?: string;
   autoCapitalize?: 'off' | 'sentences' | 'words' | 'characters';
@@ -86,14 +83,12 @@ export const InputText = ({
   autoFocus,
   maxLength,
   pattern,
-  anchorPosition,
   spellCheck,
   autoComplete,
   inputMode,
   enterKeyHint,
   onKeyDown,
   required,
-  tooltipPosition,
   isPasswordInput = false,
   ariaDescribedBy,
   autoCapitalize,
@@ -229,6 +224,7 @@ export const InputText = ({
           }}
           ref={combinedRef}
           aria-describedby={ariaDescribedBy}
+          aria-invalid={hasErrors || !!errorText || undefined}
           onBlur={(e) => {
             registration?.onBlur(e);
             onBlur(e);
@@ -254,15 +250,6 @@ export const InputText = ({
           }}
         />
       </span>
-      {errorText && (
-        <Tooltip
-          type="error"
-          anchorPosition={anchorPosition || 'start'}
-          position={tooltipPosition}
-          className="-mb-px"
-          message={errorText}
-        />
-      )}
       {children}
     </label>
   );
