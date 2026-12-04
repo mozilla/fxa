@@ -1,8 +1,8 @@
 {
-  "commit": "748a4fca405b45a79091e9a8be5fba1c8984a5ec",
-  "summary": "Merge pull request #21922 from mozilla/fxa-15196",
-  "description": "test(auth): add Firefox contract tests for account and session routes",
-  "timestamp": 1796403809000,
+  "commit": "579e67fc6a773d55a70938d2df41e0c06bfbd6a6",
+  "summary": "Merge pull request #21921 from mozilla/fxa-15221",
+  "description": "test(auth): add Firefox contract tests for OAuth, key and profile routes",
+  "timestamp": 1796403858000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
