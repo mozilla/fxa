@@ -1,0 +1,13 @@
+{
+  "commit": "066b35f52ce134bab543fc13872a53e082bc0a7f",
+  "summary": "chore(metrics): remove the Amplitude emitters",
+  "description": "Because:\n\n- Amplitude is being decommissioned; the only remaining consumer of the\n  `amplitudeEvent` log lines is the Shredder deletion path, which\n  DENG-11729 is moving to the accounts DB mirror.\n- Every emitter was a pure sink: flow events, activity events and Glean\n  `login.complete` never read anything back from it.\n\nThis commit:\n\n- Deletes `@fxa/shared/metrics/amplitude` and both servers' `amplitude.js`.\n- Removes `log.amplitudeEvent`, the mailer's `email.*` Amplitude events, and\n  the `amplitude` convict blocks in auth-server and content-server.\n- Drops the dead `gatherMetricsContext({})` branch in `metrics/events.js`\n  that only fed Amplitude.\n- Keeps `emitFlowEvent`, `flow.complete` and the flow-completion state\n  machine untouched.\n\nCloses #FXA-13382",
+  "timestamp": 1796402289000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel",
+    "fxa-react",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}

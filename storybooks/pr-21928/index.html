@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Storybooks for commit 066b35f52ce134bab543fc13872a53e082bc0a7f</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.6;
+    }
+    h1 { font-size: 1.5rem; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 0.75rem 0; }
+    a { color: #0969da; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    dl { margin-top: 2rem; }
+    dt { font-weight: 600; margin-top: 1rem; color: #333; }
+    dd { margin: 0.25rem 0 0 0; color: #666; }
+    pre { margin: 0; white-space: pre-wrap; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <h1>Storybooks for commit 066b35f52ce134bab543fc13872a53e082bc0a7f</h1>
+  <ul>
+    <li><a href="./email-renderer/">email-renderer</a></li>
+<li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
+<li><a href="./fxa-react/">fxa-react</a></li>
+<li><a href="./fxa-settings/">fxa-settings</a></li>
+  </ul>
+  <dl>
+    <dt>Date</dt>
+    <dd>12/4/2026, 4:38:09 PM UTC</dd>
+    <dt>Summary</dt>
+    <dd><pre>chore(metrics): remove the Amplitude emitters</pre></dd>
+    <dt>Description</dt>
+    <dd><pre>Because:
+
+- Amplitude is being decommissioned; the only remaining consumer of the
+  `amplitudeEvent` log lines is the Shredder deletion path, which
+  DENG-11729 is moving to the accounts DB mirror.
+- Every emitter was a pure sink: flow events, activity events and Glean
+  `login.complete` never read anything back from it.
+
+This commit:
+
+- Deletes `@fxa/shared/metrics/amplitude` and both servers&#039; `amplitude.js`.
+- Removes `log.amplitudeEvent`, the mailer&#039;s `email.*` Amplitude events, and
+  the `amplitude` convict blocks in auth-server and content-server.
+- Drops the dead `gatherMetricsContext({})` branch in `metrics/events.js`
+  that only fed Amplitude.
+- Keeps `emitFlowEvent`, `flow.complete` and the flow-completion state
+  machine untouched.
+
+Closes #FXA-13382</pre></dd>
+  </dl>
+</body>
+</html>
