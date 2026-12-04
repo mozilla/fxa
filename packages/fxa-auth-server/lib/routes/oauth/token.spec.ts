@@ -195,6 +195,29 @@ beforeAll(() => {
   tokenRoutes = tokenRouteFactory(tokenRoutesArgMocks);
 });
 
+describe('token response schemas', () => {
+  // Stored scopes can outgrow the 256-char request limit through token exchange.
+  const scope = Array.from(
+    { length: 12 },
+    (_, i) => `https://identity.mozilla.com/apps/test-${i}`
+  ).join(' ');
+
+  it.each([
+    ['/token', 0],
+    ['/oauth/token', 1],
+  ])('%s accepts a scope string over 256 chars', (_path, index) => {
+    expect(scope.length).toBeGreaterThan(256);
+    const { error } = tokenRoutes[index].config.response.schema.validate({
+      access_token: 'a'.repeat(64),
+      refresh_token: 'b'.repeat(64),
+      scope,
+      token_type: 'bearer',
+      expires_in: 3600,
+    });
+    expect(error).toBeUndefined();
+  });
+});
+
 describe('/token POST', () => {
   let route: any;
 
