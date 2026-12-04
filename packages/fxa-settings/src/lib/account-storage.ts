@@ -25,7 +25,7 @@ export interface UnifiedAccountData {
   verified: boolean;
   metricsEnabled: boolean;
   sessionVerified: boolean;
-  /** When this browser last verified a TOTP code for the account, in ms. */
+  /** When this browser last reached AAL2 by TOTP code, TOTP setup or passkey, in ms. */
   totpVerifiedAt?: number;
 
   // Profile data
@@ -246,8 +246,13 @@ export function setSessionVerified(verified: boolean, uid?: string): void {
   updateAccountData({ sessionVerified: verified }, uid);
 }
 
+/** Marks a fresh second factor, so the pairing TOTP gate can skip its prompt. */
 export function recordTotpVerified(uid?: string): void {
-  updateAccountData({ totpVerifiedAt: Date.now() }, uid);
+  try {
+    updateAccountData({ totpVerifiedAt: Date.now() }, uid);
+  } catch {
+    // Only a hint for the pairing gate, so a storage failure must not fail the caller's flow.
+  }
 }
 
 export function getExtendedAccountState(uid?: string): ExtendedAccountState {

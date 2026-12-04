@@ -14,8 +14,14 @@ import {
   MOCK_BACKUP_CODES,
   MOCK_FULL_PHONE_NUMBER,
 } from '../../../pages/mocks';
+import { recordTotpVerified } from '../../../lib/account-storage';
 
 // Component mocks (expose only minimal UI) ───────────────────────────────────
+
+jest.mock('../../../lib/account-storage', () => ({
+  ...jest.requireActual('../../../lib/account-storage'),
+  recordTotpVerified: jest.fn(),
+}));
 
 // Auth app verification
 jest.mock('../FlowSetup2faApp', () => (props: any) => (
@@ -181,12 +187,19 @@ describe('Page2faSetup', () => {
   describe('backup‑code flow (no phone available)', () => {
     it('progresses through download & confirm and navigates home', async () => {
       const account = {
+        uid: 'uid-123',
         recoveryPhone: { available: false },
         refresh: jest.fn().mockResolvedValue(undefined),
         verifyTotpSetupCodeWithJwt: jest.fn(),
         completeTotpSetupWithJwt: jest.fn(),
         setRecoveryCodesWithJwt: jest.fn(),
       } as unknown as Account;
+      // Account.uid reads storage on each access, so it can change during the await.
+      (account.completeTotpSetupWithJwt as jest.Mock).mockImplementation(
+        async () => {
+          (account as { uid: string }).uid = 'other-uid';
+        }
+      );
       mockUseTotpSetup.mockReturnValue({
         totpInfo: baseTotpInfo,
         loading: false,
@@ -222,6 +235,36 @@ describe('Page2faSetup', () => {
         expect(account.completeTotpSetupWithJwt).toHaveBeenCalled();
         expect(mockNavigateWithQuery).toHaveBeenCalled(); // navigated home
       });
+      expect(recordTotpVerified).toHaveBeenCalledWith('uid-123');
+    });
+
+    it('does not record a TOTP verification when completion fails', async () => {
+      const account = {
+        uid: 'uid-123',
+        recoveryPhone: { available: false },
+        refresh: jest.fn().mockResolvedValue(undefined),
+        verifyTotpSetupCodeWithJwt: jest.fn(),
+        completeTotpSetupWithJwt: jest
+          .fn()
+          .mockRejectedValue(new Error('server error')),
+        setRecoveryCodesWithJwt: jest.fn(),
+      } as unknown as Account;
+      mockUseTotpSetup.mockReturnValue({
+        totpInfo: baseTotpInfo,
+        loading: false,
+        error: null,
+      });
+
+      renderWithAccount(account);
+
+      fireEvent.click(await screen.findByText('verify'));
+      fireEvent.click(await screen.findByText('continue'));
+      fireEvent.click(await screen.findByText('confirm-code'));
+
+      await waitFor(() =>
+        expect(account.completeTotpSetupWithJwt).toHaveBeenCalled()
+      );
+      expect(recordTotpVerified).not.toHaveBeenCalled();
     });
   });
 

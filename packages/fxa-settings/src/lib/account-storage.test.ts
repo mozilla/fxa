@@ -15,6 +15,7 @@ import {
   isSignedIn,
   getSessionVerified,
   setSessionVerified,
+  recordTotpVerified,
   getFullAccountData,
   UnifiedAccountData,
 } from './account-storage';
@@ -168,6 +169,17 @@ describe('account-storage', () => {
     mockStore({ [UID]: base });
     setSessionVerified(false);
     expect(savedAccount().sessionVerified).toBe(false);
+  });
+
+  it('recordTotpVerified ignores a storage write error', () => {
+    mockStore({ [UID]: base });
+    store.set.mockImplementation(() => {
+      throw new Error('QuotaExceededError');
+    });
+    expect(() => recordTotpVerified(UID)).not.toThrow();
+    expect(store.set).toHaveBeenCalledWith('accounts', {
+      [UID]: { ...base, totpVerifiedAt: expect.any(Number) },
+    });
   });
 
   it('getFullAccountData derives primaryEmail', () => {
