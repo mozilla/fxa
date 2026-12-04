@@ -1,0 +1,11 @@
+{
+  "commit": "5167d0e617ae5589f947da4caa1a82fc073eb1d2",
+  "summary": "feat(auth): add accounts dto lib and port GET /totp/exists to Zod",
+  "description": "Because:\n\n* Auth server and client API types have no shared source.\n* Routes can use only Joi, so no route can move to Zod.\n\nThis commit:\n\n* Adds the @fxa/accounts/dto lib with the /totp/exists response schema\n* Adds a Hapi adapter for Zod with Joi-shaped validation errors\n* Fails server startup when a route mixes Joi and Zod\n* Moves the /totp/exists response schema to Zod\n* Types the auth-client /totp/exists methods with the shared DTO\n\nCloses FXA-15198",
+  "timestamp": 1796409558000,
+  "storybooks": [
+    "fxa-admin-panel",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
