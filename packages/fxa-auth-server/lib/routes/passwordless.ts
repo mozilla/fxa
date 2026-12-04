@@ -30,7 +30,7 @@ import {
   PASSWORDLESS_SEND_OTP_SIGNIN,
   PASSWORDLESS_SEND_OTP_SIGNUP,
 } from './utils/passwordless';
-import { normalizeEmail } from '@fxa/shared/email';
+import { isEmailStrict, normalizeEmail } from '@fxa/shared/email';
 import { RelyingPartyConfigurationManager } from '@fxa/shared/cms';
 import {
   checkBlocklists,
@@ -190,7 +190,7 @@ class PasswordlessHandler {
     );
 
     if (isNewAccount) {
-      await this.checkBlocklists(email);
+      await this.checkNewAccountEmail(email);
     }
 
     return this.generateAndSendOtp(
@@ -218,8 +218,11 @@ class PasswordlessHandler {
     );
   }
 
-  /** Normalize the email and run the shared blocklist check. */
-  private async checkBlocklists(email: string): Promise<void> {
+  /** Reject a new-account email that fails the strict check or a blocklist. */
+  private async checkNewAccountEmail(email: string): Promise<void> {
+    if (!isEmailStrict(email)) {
+      throw error.invalidRequestParameter({ keys: ['email'] });
+    }
     await checkBlocklists(normalizeEmail(email), this.log, this.statsd);
   }
 
@@ -425,7 +428,7 @@ class PasswordlessHandler {
     );
 
     if (isNewAccount) {
-      await this.checkBlocklists(email);
+      await this.checkNewAccountEmail(email);
     }
 
     // Delete existing code before sending a new one
@@ -551,7 +554,7 @@ class PasswordlessHandler {
     request: AuthRequest
   ): Promise<any> {
     // Chokepoint: block creation regardless of which OTP path was used.
-    await this.checkBlocklists(email);
+    await this.checkNewAccountEmail(email);
 
     const emailCode = await random.hex(16);
     const authSalt = await random.hex(32);

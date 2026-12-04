@@ -1138,6 +1138,33 @@ describe('/recovery_email', () => {
       });
     });
   });
+
+  describe.each([
+    ['/mfa/recovery_email', {}],
+    ['/mfa/recovery_email/secondary/verify_code', { code: '123456' }],
+    ['/mfa/recovery_email/secondary/resend_code', {}],
+  ])('%s payload schema', (path, extra) => {
+    it.each([
+      'first.last.@example.com',
+      '.first@example.com',
+      'first@example.c',
+    ])('rejects %s', (email) => {
+      route = getRoute(accountRoutes, path, 'POST');
+      expect(
+        route.options.validate.payload.validate({ email, ...extra }).error
+      ).toBeDefined();
+    });
+
+    it('accepts a normal address', () => {
+      route = getRoute(accountRoutes, path, 'POST');
+      expect(
+        route.options.validate.payload.validate({
+          email: TEST_EMAIL_ADDITIONAL,
+          ...extra,
+        }).error
+      ).toBeUndefined();
+    });
+  });
 });
 
 describe('/mfa/recovery_email/secondary/resend_code', () => {

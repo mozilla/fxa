@@ -1533,6 +1533,31 @@ describe('/account/create', () => {
       })
     );
   });
+
+  it.each([
+    'first.last.@example.com',
+    'fi..rst@example.com',
+    'first@example.123',
+  ])('rejects %s in the payload schema', (email) => {
+    const { route } = setup();
+    const { error: validationError } = (
+      route.options as any
+    ).validate.payload.validate({ email, authPW: new Array(65).join('f') });
+
+    expect(validationError).toBeDefined();
+  });
+
+  it('accepts a normal address in the payload schema', () => {
+    const { route } = setup();
+    const { error: validationError } = (
+      route.options as any
+    ).validate.payload.validate({
+      email: 'user@example.com',
+      authPW: new Array(65).join('f'),
+    });
+
+    expect(validationError).toBeUndefined();
+  });
 });
 
 describe('/account/status', () => {

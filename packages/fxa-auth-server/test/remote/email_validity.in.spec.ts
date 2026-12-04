@@ -2,7 +2,10 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { createTestServer, TestServerInstance } from '../support/helpers/test-server';
+import {
+  createTestServer,
+  TestServerInstance,
+} from '../support/helpers/test-server';
 import { AuthServerError } from '../support/helpers/test-utils';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -50,6 +53,12 @@ describe.each(testVersions)(
         'me@example-.com',
         'me@example.-com',
         '\uD83D\uDCA9@unicodepooforyou.com',
+        'first.last.@example.com',
+        '.first@example.com',
+        'fi..rst@example.com',
+        'first@example.123',
+        'first@example.c',
+        '#!?-@t-e-s-assert.c-o-m',
       ];
 
       await Promise.all(
@@ -72,7 +81,7 @@ describe.each(testVersions)(
       const emails = [
         'tim@tim-example.net',
         'a+b+c@example.com',
-        '#!?-@t-e-s-assert.c-o-m',
+        '#!?-@t-e-s-assert.com',
         `test@${String.fromCharCode(5678)}.com`,
       ];
 
@@ -80,9 +89,9 @@ describe.each(testVersions)(
         emails.map((email) =>
           Client.create(server.publicUrl, email, pwd, testOptions).then(
             (c: any) => c.destroyAccount(),
-            () => {
-              fail(
-                `Email address ${email} should have been allowed, but it wasn't`
+            (err: AuthServerError) => {
+              throw new Error(
+                `Email address ${email} should have been allowed: ${err.message}`
               );
             }
           )
