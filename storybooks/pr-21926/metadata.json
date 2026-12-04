@@ -1,8 +1,8 @@
 {
-  "commit": "2c3ad44386b600566d9cf76d48271a210066e49f",
+  "commit": "c9b606f01e1c732774201ef7bc4f5affb250db64",
   "summary": "feat(auth): replace hapi-swagger with one /swagger.json generator",
   "description": "Because:\n\n* hapi-swagger reads only Joi, so a Zod route breaks /swagger.json.\n\nThis commit:\n\n* Adds lib/api-docs.ts, one Swagger 2.0 generator for Joi and Zod routes.\n* Serves GET /swagger.json from it and removes hapi-swagger.\n* Adds joi-to-json and zod to auth-server dependencies.\n\nCloses FXA-15241",
-  "timestamp": 1796399477000,
+  "timestamp": 1796400543000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
