@@ -6,7 +6,6 @@
 
 const fs = require('fs');
 const Hapi = require('@hapi/hapi');
-const HapiSwagger = require('hapi-swagger');
 const path = require('path');
 const { getRemoteAddressChain } = require('./getRemoteAddressChain');
 const userAgent = require('@fxa/shared/user-agent').parseToScalars;
@@ -20,6 +19,7 @@ const Sentry = require('@sentry/node');
 const { configureSentry } = require('./sentry');
 const { resolveClientTags } = require('./metrics/client-tags');
 const { swaggerOptions } = require('../docs/swagger/swagger-options');
+const { buildSwagger } = require('./api-docs');
 const { Account } = require('@fxa/shared/db/mysql/legacy/models/auth');
 const { determineLocale } = require('../../../libs/shared/l10n/src');
 const { logErrorWithGlean } = require('./metrics/glean');
@@ -799,18 +799,32 @@ async function create(
     'verified-session-token-bearer'
   );
 
-  // register all plugins and Swagger configuration
-  await server.register([
-    {
-      plugin: HapiSwagger,
-      options: swaggerOptions,
-    },
-  ]);
-
   // routes should be registered after all auth strategies have initialized:
   // ref: http://hapijs.com/tutorials/auth
 
   server.route(routes);
+
+  // Built on the first request, after every route is registered.
+  let apiDocs;
+  server.route({
+    method: 'GET',
+    path: '/swagger.json',
+    options: { auth: false },
+    handler: (request) => {
+      if (!apiDocs) {
+        const { document, failures } = buildSwagger(
+          server.table(),
+          swaggerOptions,
+          request.info.host
+        );
+        if (failures.length) {
+          log.warn('apiDocs.failures', { count: failures.length, failures });
+        }
+        apiDocs = document;
+      }
+      return { ...apiDocs, host: request.info.host };
+    },
+  });
   return server;
 }
 

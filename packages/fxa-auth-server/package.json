@@ -83,11 +83,11 @@
     "google-auth-library": "^9.14.0",
     "googleapis": "^144.0.0",
     "hapi-auth-jwt2": "^11.0.0",
-    "hapi-swagger": "^17.3.0",
     "hot-shots": "^10.2.1",
     "i18n-iso-countries": "^7.14.0",
     "ioredis": "^5.11.1",
     "joi": "^17.13.9",
+    "joi-to-json": "^5.0.6",
     "jose": "^6.2.19",
     "jsonwebtoken": "^9.0.3",
     "jwks-rsa": "^3.1.0",
@@ -109,7 +109,8 @@
     "redlock": "^5.0.0-beta.2",
     "uuid": "^13.0.2",
     "verror": "^1.10.1",
-    "web-push": "3.4.4"
+    "web-push": "3.4.4",
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@golevelup/ts-jest": "^0.5.0",
