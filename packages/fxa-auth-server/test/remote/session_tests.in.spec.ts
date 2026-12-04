@@ -10,8 +10,11 @@ import {
 const Client = require('../client')();
 
 let server: TestServerInstance;
+let tokens: any;
 
 beforeAll(async () => {
+  const config = require('../../config').default.getProperties();
+  tokens = require('../../lib/tokens')({ trace: () => {} }, config);
   server = await createTestServer({
     configOverrides: {
       signinConfirmation: {
@@ -161,6 +164,28 @@ describe.each(testVersions)(
           expect(err.message).toBe('Invalid session token');
         }
       });
+      it.each([
+        { body: 'an empty body', payload: {} },
+        { body: 'an unknown key', payload: { unknownKey: true } },
+      ])(
+        'contract: POST /session/destroy succeeds with $body',
+        async ({ payload }) => {
+          const client = await Client.create(
+            server.publicUrl,
+            server.uniqueEmail(),
+            'foobar',
+            testOptions
+          );
+          const token = await tokens.SessionToken.fromHex(client.sessionToken);
+          const response = await client.api.doRequest(
+            'POST',
+            `${client.api.baseURL}/session/destroy`,
+            token,
+            payload
+          );
+          expect(response).toEqual({});
+        }
+      );
     });
 
     describe('duplicate', () => {
@@ -406,6 +431,25 @@ describe.each(testVersions)(
             verified: false,
           },
         });
+      });
+
+      it('contract: GET /session/status returns state, uid and details', async () => {
+        const c = await Client.createAndVerify(
+          server.publicUrl,
+          server.uniqueEmail(),
+          'testx',
+          server.mailbox,
+          testOptions
+        );
+        const status = await c.api.sessionStatus(c.sessionToken);
+        expect(Object.keys(status).sort()).toEqual(['details', 'state', 'uid']);
+        expect(Object.keys(status.details).sort()).toEqual([
+          'accountEmailVerified',
+          'sessionVerificationMeetsMinimumAAL',
+          'sessionVerificationMethod',
+          'sessionVerified',
+          'verified',
+        ]);
       });
 
       it('errors with invalid token', async () => {

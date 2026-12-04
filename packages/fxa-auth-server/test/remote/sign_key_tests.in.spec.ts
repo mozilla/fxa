@@ -9,6 +9,7 @@ import {
 } from '../support/helpers/test-server';
 
 const superagent = require('superagent');
+const Client = require('../client')();
 
 let server: TestServerInstance;
 
@@ -31,5 +32,23 @@ describe('#integration - remote sign key', () => {
     );
     expect(res.statusCode).toBe(200);
     expect(res.body.keys.length).toBe(2);
+  });
+});
+
+describe('#integration - Firefox contract: GET /account/keys', () => {
+  it('contract: GET /account/keys returns bundle', async () => {
+    const client = await Client.createAndVerify(
+      server.publicUrl,
+      server.uniqueEmail(),
+      'test password',
+      server.mailbox,
+      { version: 'V2', keys: true }
+    );
+
+    const res = await client.api.accountKeys(client.keyFetchTokenVersion2);
+
+    expect(Object.keys(res)).toEqual(['bundle']);
+    // Firefox reads 64 bytes of wrapped keys plus a 32-byte MAC.
+    expect(res.bundle).toMatch(/^[0-9a-f]{192}$/);
   });
 });

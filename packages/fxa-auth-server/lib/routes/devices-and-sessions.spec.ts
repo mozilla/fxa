@@ -1810,3 +1810,170 @@ describe('/account/devices', () => {
     });
   });
 });
+
+describe('Firefox device contracts', () => {
+  // Matches the route validate options in lib/server.js.
+  const VALIDATE_OPTIONS = { stripUnknown: true };
+  const wireKeys = (value: object) =>
+    Object.keys(JSON.parse(JSON.stringify(value))).sort();
+  const uid = hexString(16);
+  const deviceId = hexString(16);
+  const targetId = hexString(16);
+
+  it.each([
+    ['/account/device', { name: 'contract device', type: 'desktop' }],
+    ['/account/device/destroy', { id: deviceId }],
+    [
+      '/account/devices/invoke_command',
+      { target: targetId, command: 'contract-command', payload: {} },
+    ],
+    [
+      '/account/devices/notify',
+      {
+        to: 'all',
+        payload: {
+          version: 1,
+          command: 'sync:collection_changed',
+          data: { collections: ['clients'] },
+        },
+      },
+    ],
+  ])('contract: POST %s accepts an unknown key', (path, payload) => {
+    const route = getRoute(makeRoutes(), path);
+
+    const { error, value } = route.options.validate.payload.validate(
+      { ...payload, unknownFirefoxKey: 'ignored' },
+      VALIDATE_OPTIONS
+    );
+
+    expect(error).toBeUndefined();
+    expect(value).toEqual(payload);
+  });
+
+  it('contract: GET /account/device/commands accepts index and limit as strings', () => {
+    const route = getRoute(makeRoutes(), '/account/device/commands');
+
+    const { error, value } = route.options.validate.query.validate(
+      { index: '3', limit: '10' },
+      VALIDATE_OPTIONS
+    );
+
+    expect(error).toBeUndefined();
+    expect(value).toEqual({ index: 3, limit: 10 });
+  });
+
+  it('contract: POST /account/device returns the device fields', async () => {
+    const mockDevices = mocks.mockDevices();
+    mockDevices.upsert = jest.fn(async () => ({
+      id: deviceId,
+      createdAt: Date.now(),
+      name: 'contract device',
+      type: 'desktop',
+    }));
+    const route = getRoute(
+      makeRoutes({ devices: mockDevices }),
+      '/account/device'
+    );
+    const request = mocks.mockRequest({
+      credentials: {
+        uid,
+        id: hexString(16),
+        deviceCallbackURL: '',
+        deviceCallbackPublicKey: '',
+        deviceCallbackAuthKey: '',
+      },
+      payload: { name: 'contract device', type: 'desktop' },
+    });
+
+    const device = await runTest(route, request);
+
+    expect(wireKeys(device)).toEqual([
+      'availableCommands',
+      'createdAt',
+      'id',
+      'name',
+      'pushAuthKey',
+      'pushCallback',
+      'pushEndpointExpired',
+      'pushPublicKey',
+      'type',
+    ]);
+    expect(typeof device.pushEndpointExpired).toBe('boolean');
+    expect(device.availableCommands).toEqual({});
+  });
+
+  it('contract: GET /account/devices returns location, pushEndpointExpired and isCurrentDevice on every device', async () => {
+    const sessionTokenId = hexString(16);
+    const dbDevice = (id: string, tokenId: string) => ({
+      id,
+      sessionTokenId: tokenId,
+      lastAccessTime: Date.now(),
+      name: 'contract device',
+      type: 'desktop',
+      pushCallback: null,
+      pushPublicKey: null,
+      pushAuthKey: null,
+      pushEndpointExpired: false,
+      availableCommands: {},
+    });
+    const route = getRoute(makeRoutes(), '/account/devices');
+    const request = mocks.mockRequest({
+      credentials: { uid, id: sessionTokenId },
+      devices: [
+        dbDevice(deviceId, sessionTokenId),
+        dbDevice(targetId, hexString(16)),
+      ],
+      query: {},
+    });
+
+    const devices = await runTest(route, request);
+
+    expect(devices).toHaveLength(2);
+    for (const device of devices) {
+      expect(wireKeys(device)).toEqual([
+        'availableCommands',
+        'id',
+        'isCurrentDevice',
+        'lastAccessTime',
+        'lastAccessTimeFormatted',
+        'location',
+        'name',
+        'pushAuthKey',
+        'pushCallback',
+        'pushEndpointExpired',
+        'pushPublicKey',
+        'type',
+      ]);
+      expect(device.location).toEqual({});
+      expect(typeof device.pushEndpointExpired).toBe('boolean');
+      expect(typeof device.isCurrentDevice).toBe('boolean');
+    }
+    expect(devices.map((d: any) => d.isCurrentDevice)).toEqual([true, false]);
+  });
+
+  it('contract: POST /account/devices/invoke_command returns enqueued and notified', async () => {
+    const route = getRoute(
+      makeRoutes({
+        db: mocks.mockDB({
+          devices: [{ id: targetId, availableCommands: { cmd: 'data' } }],
+        }),
+        customs: mocks.mockCustoms(),
+        push: mocks.mockPush(),
+        pushbox: mocks.mockPushbox({
+          store: jest.fn(async () => ({ index: 1 })),
+        }),
+      }),
+      '/account/devices/invoke_command'
+    );
+    const request = mocks.mockRequest({
+      credentials: { uid, deviceId },
+      payload: { target: targetId, command: 'cmd', payload: {} },
+    });
+
+    const response = await runTest(route, request);
+
+    expect(wireKeys(response)).toEqual(['enqueued', 'notified']);
+    expect(response.enqueued).toBe(true);
+    expect(response.notified).toBe(true);
+  });
+});
