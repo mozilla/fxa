@@ -1,8 +1,8 @@
 {
-  "commit": "b357da0d2ea37e8b8cc6e0cdec99cf81e522b791",
+  "commit": "5b3c7cc90a8f38f49ec38db34f95bb903698a598",
   "summary": "fix(passkey): return 400 for unverifiable passkey registrations",
   "description": "Because:\n\n- A malformed or placeholder passkey attestation is bad client input, but it returned a 500 and went to Sentry.\n\nThis commit:\n\n- Makes AppError.passkeyRegistrationFailed a 400 Bad Request, with errno 228 kept.\n- Logs passkey.registration.verificationError with log.warn in place of Sentry, and keeps the metric.\n- Updates the docblock and the specs to match.\n\nCloses FXA-15251",
-  "timestamp": 1796422925000,
+  "timestamp": 1796430497000,
   "storybooks": [
     "fxa-admin-panel",
     "fxa-settings"
