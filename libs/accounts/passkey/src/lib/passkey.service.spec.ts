@@ -37,7 +37,10 @@ jest.mock('@sentry/nestjs', () => ({
 }));
 
 import * as webauthnAdapter from './webauthn-adapter';
-import { UserVerificationRequiredError } from './webauthn-adapter';
+import {
+  RegistrationVerificationError,
+  UserVerificationRequiredError,
+} from './webauthn-adapter';
 
 const mockCaptureException = Sentry.captureException as jest.Mock;
 
@@ -397,13 +400,13 @@ describe('PasskeyService', () => {
       ).rejects.toMatchObject({
         errno: 228,
         message: 'Passkey registration failed',
-        code: 500,
+        output: { statusCode: 400 },
       });
     });
 
-    it('throws passkeyRegistrationFailed AppError when adapter throws', async () => {
+    it('throws passkeyRegistrationFailed AppError when adapter throws RegistrationVerificationError', async () => {
       mockVerifyWebauthnRegistrationResponse.mockRejectedValue(
-        new Error('Invalid attestation format')
+        new RegistrationVerificationError('Invalid attestation format')
       );
       await expect(
         service.createPasskeyFromRegistrationResponse(
@@ -415,12 +418,14 @@ describe('PasskeyService', () => {
       ).rejects.toMatchObject({
         errno: 228,
         message: 'Passkey registration failed',
-        code: 500,
+        output: { statusCode: 400 },
       });
     });
 
-    it('captures an unexpected verification error in Sentry and increments the verificationError metric', async () => {
-      const err = new Error('Invalid attestation format');
+    it('logs a RegistrationVerificationError as a warning, skips Sentry, and increments the verificationError metric', async () => {
+      const err = new RegistrationVerificationError(
+        'Invalid attestation format'
+      );
       mockVerifyWebauthnRegistrationResponse.mockRejectedValue(err);
       await expect(
         service.createPasskeyFromRegistrationResponse(
@@ -430,11 +435,30 @@ describe('PasskeyService', () => {
           MOCK_DEFAULT_NAMES
         )
       ).rejects.toThrow();
-      expect(mockCaptureException).toHaveBeenCalledWith(err);
+      expect(mockCaptureException).not.toHaveBeenCalled();
+      expect(mockLogger.warn).toHaveBeenCalledWith(
+        'passkey.registration.verificationError',
+        { uid: MOCK_UID, error: 'Invalid attestation format' }
+      );
       expect(mockMetrics.increment).toHaveBeenCalledWith(
         'passkey.registration.failed',
         { reason: 'verificationError' }
       );
+    });
+
+    it('reports any other adapter error to Sentry and rethrows it unchanged', async () => {
+      const err = new TypeError('Cannot read properties of undefined');
+      mockVerifyWebauthnRegistrationResponse.mockRejectedValue(err);
+      await expect(
+        service.createPasskeyFromRegistrationResponse(
+          MOCK_UID,
+          mockResponse,
+          MOCK_CHALLENGE,
+          MOCK_DEFAULT_NAMES
+        )
+      ).rejects.toBe(err);
+      expect(mockCaptureException).toHaveBeenCalledWith(err);
+      expect(mockLogger.warn).not.toHaveBeenCalled();
     });
 
     it('throws passkeyUserVerificationRequired AppError when the authenticator does not verify the user', async () => {

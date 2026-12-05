@@ -1822,8 +1822,8 @@ export class AppError extends Error {
 
   static passkeyRegistrationFailed(message?: string) {
     return new AppError({
-      code: 500,
-      error: 'Internal Server Error',
+      code: 400,
+      error: 'Bad Request',
       errno: ERRNO.PASSKEY_REGISTRATION_FAILED,
       message: message || 'Passkey registration failed',
     });
