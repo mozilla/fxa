@@ -36,6 +36,7 @@ import {
   AuthenticationVerificationResult,
   generateWebauthnAuthenticationOptions,
   verifyWebauthnAuthenticationResponse,
+  RegistrationVerificationError,
   UserVerificationRequiredError,
   shouldRequestPrfAtAuth,
 } from './webauthn-adapter';
@@ -227,8 +228,9 @@ export class PasskeyService {
    * @returns The newly created passkey record as stored in the database.
    * @throws {AppError} passkeyChallengeNotFound if the challenge has expired,
    *   was already consumed, or never existed.
-   * @throws {AppError} passkeyRegistrationFailed if attestation verification
-   *   fails or the verified flag is false.
+   * @throws {AppError} passkeyRegistrationFailed (400) if attestation
+   *   verification fails or the verified flag is false. Any other error is
+   *   reported to Sentry and rethrown.
    */
   async createPasskeyFromRegistrationResponse(
     uid: string,
@@ -263,11 +265,18 @@ export class PasskeyService {
         });
         throw AppError.passkeyUserVerificationRequired();
       }
+      if (err instanceof RegistrationVerificationError) {
+        this.log?.warn('passkey.registration.verificationError', {
+          uid,
+          error: err.message,
+        });
+        this.metrics.increment('passkey.registration.failed', {
+          reason: 'verificationError',
+        });
+        throw AppError.passkeyRegistrationFailed();
+      }
       Sentry.captureException(err);
-      this.metrics.increment('passkey.registration.failed', {
-        reason: 'verificationError',
-      });
-      throw AppError.passkeyRegistrationFailed();
+      throw err;
     }
 
     if (!result.verified) {
