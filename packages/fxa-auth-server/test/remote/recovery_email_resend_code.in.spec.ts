@@ -127,13 +127,10 @@ describe.each(testVersions)(
 
       client.options = { ...client.options, email: secondEmail };
 
-      try {
-        await client.requestVerifyEmail();
-        fail('Should not have succeeded in sending verification code');
-      } catch (err: any) {
-        expect(err.code).toBe(400);
-        expect(err.errno).toBe(150);
-      }
+      await expect(client.requestVerifyEmail()).rejects.toMatchObject({
+        code: 400,
+        errno: 150,
+      });
     });
 
     it('should be able to upgrade unverified session to verified session', async () => {

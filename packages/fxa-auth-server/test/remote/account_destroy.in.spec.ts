@@ -6,7 +6,6 @@ import {
   createTestServer,
   TestServerInstance,
 } from '../support/helpers/test-server';
-import { AuthServerError } from '../support/helpers/test-utils';
 import crypto from 'crypto';
 import { AppError } from '@fxa/accounts/errors';
 import * as otplib from 'otplib';
@@ -110,12 +109,7 @@ describe.each(testVersions)(
         'hex'
       );
 
-      try {
-        await c.destroyAccount();
-        fail('should not be able to destroy account with invalid password');
-      } catch (err: unknown) {
-        expect((err as AuthServerError).errno).toBe(103);
-      }
+      await expect(c.destroyAccount()).rejects.toMatchObject({ errno: 103 });
     });
 
     it('cannot delete account without verifying TOTP', async () => {
@@ -140,14 +134,9 @@ describe.each(testVersions)(
       const res = await client.emailStatus();
       expect(res.sessionVerified).toBe(false);
 
-      try {
-        await client.destroyAccount();
-        fail('Should not be able to destroy account without verifying totp');
-      } catch (err: unknown) {
-        expect((err as AuthServerError).errno).toBe(
-          AppError.ERRNO.INSUFFICIENT_AAL
-        );
-      }
+      await expect(client.destroyAccount()).rejects.toMatchObject({
+        errno: AppError.ERRNO.INSUFFICIENT_AAL,
+      });
     });
 
     it('cannot delete account with TOTP by supplying email otp code', async () => {
@@ -202,14 +191,9 @@ describe.each(testVersions)(
 
       // Destroying the account should not work either; the session is still
       // unverified and totp has not been provided.
-      try {
-        await client.destroyAccount();
-        fail('Should not be able to destroy account without verifying totp');
-      } catch (error: unknown) {
-        expect((error as AuthServerError).errno).toBe(
-          AppError.ERRNO.INSUFFICIENT_AAL
-        );
-      }
+      await expect(client.destroyAccount()).rejects.toMatchObject({
+        errno: AppError.ERRNO.INSUFFICIENT_AAL,
+      });
     });
 
     it('cannot delete without verifying session', async () => {
@@ -229,12 +213,9 @@ describe.each(testVersions)(
         verificationMethod: 'email-2fa',
       });
 
-      try {
-        await client.destroyAccount();
-        fail('Should not be able allowed to destroy account.');
-      } catch (err: unknown) {
-        expect((err as AuthServerError).message).toBe('Unconfirmed session');
-      }
+      await expect(client.destroyAccount()).rejects.toMatchObject({
+        message: 'Unconfirmed session',
+      });
     });
 
     it('cannot delete without verifying account', async () => {
@@ -251,12 +232,9 @@ describe.each(testVersions)(
         password,
         testOptions
       );
-      try {
-        await client.destroyAccount();
-        fail('Should not be able allowed to destroy account.');
-      } catch (err: unknown) {
-        expect((err as AuthServerError).message).toBe('Unconfirmed session');
-      }
+      await expect(client.destroyAccount()).rejects.toMatchObject({
+        message: 'Unconfirmed session',
+      });
     });
   }
 );

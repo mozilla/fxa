@@ -247,16 +247,11 @@ describe.each(testVersions)(
 
       it('fails create when email is user primary email', async () => {
         const mfaJwt = await generateMfaJwt(client);
-        try {
-          await client.createEmail(mfaJwt, email);
-          fail('should have thrown');
-        } catch (err: any) {
-          expect(err.errno).toBe(139);
-          expect(err.code).toBe(400);
-          expect(err.message).toBe(
-            'Can not add secondary email that is same as your primary'
-          );
-        }
+        await expect(client.createEmail(mfaJwt, email)).rejects.toMatchObject({
+          errno: 139,
+          code: 400,
+          message: 'Can not add secondary email that is same as your primary',
+        });
       });
 
       it('fails create when email exists in user emails', async () => {
@@ -278,14 +273,13 @@ describe.each(testVersions)(
         );
         expect(res).toBeTruthy();
 
-        try {
-          await client.createEmail(mfaJwt, secondEmail);
-          fail('should have thrown');
-        } catch (err: any) {
-          expect(err.errno).toBe(189);
-          expect(err.code).toBe(400);
-          expect(err.message).toBe('This email already exists on your account');
-        }
+        await expect(
+          client.createEmail(mfaJwt, secondEmail)
+        ).rejects.toMatchObject({
+          errno: 189,
+          code: 400,
+          message: 'This email already exists on your account',
+        });
       });
 
       it('fails create when verified secondary email exists in other user account', async () => {
@@ -318,14 +312,13 @@ describe.each(testVersions)(
         expect(res).toBeTruthy();
 
         const mfaJwt = await generateMfaJwt(client);
-        try {
-          await client.createEmail(mfaJwt, anotherUserSecondEmail);
-          fail('should have thrown');
-        } catch (err: any) {
-          expect(err.errno).toBe(136);
-          expect(err.code).toBe(400);
-          expect(err.message).toBe('Email already exists');
-        }
+        await expect(
+          client.createEmail(mfaJwt, anotherUserSecondEmail)
+        ).rejects.toMatchObject({
+          errno: 136,
+          code: 400,
+          message: 'Email already exists',
+        });
       });
 
       it('fails for unverified session', async () => {
@@ -339,13 +332,9 @@ describe.each(testVersions)(
         expect(res[0].verified).toBe(true);
 
         const mfaJwt = await generateMfaJwt(client);
-        try {
-          await client.createEmail(mfaJwt, secondEmail);
-          fail('Should not have created email');
-        } catch (err: any) {
-          expect(err.code).toBe(400);
-          expect(err.errno).toBe(138);
-        }
+        await expect(
+          client.createEmail(mfaJwt, secondEmail)
+        ).rejects.toMatchObject({ code: 400, errno: 138 });
       });
 
       it('fails create when email is another users verified primary', async () => {
@@ -359,14 +348,13 @@ describe.each(testVersions)(
         );
 
         const mfaJwt = await generateMfaJwt(client);
-        try {
-          await client.createEmail(mfaJwt, anotherUserEmail);
-          fail('should have thrown');
-        } catch (err: any) {
-          expect(err.errno).toBe(140);
-          expect(err.code).toBe(400);
-          expect(err.message).toBe('Email already exists');
-        }
+        await expect(
+          client.createEmail(mfaJwt, anotherUserEmail)
+        ).rejects.toMatchObject({
+          errno: 140,
+          code: 400,
+          message: 'Email already exists',
+        });
       });
     });
 
@@ -444,14 +432,11 @@ describe.each(testVersions)(
       });
 
       it('fails on delete primary account email', async () => {
-        try {
-          await client.deleteEmail(mfaJwt, email);
-          fail('should have thrown');
-        } catch (err: any) {
-          expect(err.errno).toBe(137);
-          expect(err.code).toBe(400);
-          expect(err.message).toBe('Can not delete primary email');
-        }
+        await expect(client.deleteEmail(mfaJwt, email)).rejects.toMatchObject({
+          errno: 137,
+          code: 400,
+          message: 'Can not delete primary email',
+        });
       });
 
       it('fails for unverified session', async () => {
@@ -464,13 +449,9 @@ describe.each(testVersions)(
         expect(res[1].verified).toBe(true);
 
         const unverifiedJwt = await generateMfaJwt(client);
-        try {
-          await client.deleteEmail(unverifiedJwt, secondEmail);
-          fail('Should not have deleted email');
-        } catch (err: any) {
-          expect(err.code).toBe(400);
-          expect(err.errno).toBe(138);
-        }
+        await expect(
+          client.deleteEmail(unverifiedJwt, secondEmail)
+        ).rejects.toMatchObject({ code: 400, errno: 138 });
       });
     });
 
@@ -731,24 +712,18 @@ describe.each(testVersions)(
 
       it('fails to initiate account reset with unverified secondary email', async () => {
         client.email = secondEmail;
-        try {
-          await client.forgotPassword();
-          fail('should not have been able to initiate reset password');
-        } catch (err: any) {
-          expect(err.code).toBe(400);
-          expect(err.errno).toBe(102);
-        }
+        await expect(client.forgotPassword()).rejects.toMatchObject({
+          code: 400,
+          errno: 102,
+        });
       });
 
       it('returns account unknown error when using unknown email', async () => {
         client.email = 'unknown@email.com';
-        try {
-          await client.forgotPassword();
-          fail('should not have been able to initiate reset password');
-        } catch (err: any) {
-          expect(err.code).toBe(400);
-          expect(err.errno).toBe(102);
-        }
+        await expect(client.forgotPassword()).rejects.toMatchObject({
+          code: 400,
+          errno: 102,
+        });
       });
     });
 
@@ -786,18 +761,9 @@ describe.each(testVersions)(
       });
 
       it('fails to login', async () => {
-        try {
-          await Client.login(
-            server.publicUrl,
-            secondEmail,
-            password,
-            testOptions
-          );
-          fail('should not have been able to login');
-        } catch (err: any) {
-          expect(err.code).toBe(400);
-          expect(err.errno).toBe(142);
-        }
+        await expect(
+          Client.login(server.publicUrl, secondEmail, password, testOptions)
+        ).rejects.toMatchObject({ code: 400, errno: 142 });
       });
     });
 
@@ -830,18 +796,9 @@ describe.each(testVersions)(
       });
 
       it('cannot be used to create a new account', async () => {
-        try {
-          await Client.create(
-            server.publicUrl,
-            secondEmail,
-            password,
-            testOptions
-          );
-          fail('should have thrown');
-        } catch (err: any) {
-          expect(err.errno).toBe(144);
-          expect(err.code).toBe(400);
-        }
+        await expect(
+          Client.create(server.publicUrl, secondEmail, password, testOptions)
+        ).rejects.toMatchObject({ errno: 144, code: 400 });
       });
     });
 
@@ -885,17 +842,9 @@ describe.each(testVersions)(
       });
 
       it('does not verify on random email code', async () => {
-        try {
-          await client.verifySecondaryEmailWithCode(
-            mfaJwt,
-            '123123',
-            secondEmail
-          );
-          fail('should have failed');
-        } catch (err: any) {
-          expect(err.errno).toBe(105);
-          expect(err.code).toBe(400);
-        }
+        await expect(
+          client.verifySecondaryEmailWithCode(mfaJwt, '123123', secondEmail)
+        ).rejects.toMatchObject({ errno: 105, code: 400 });
       });
     });
 

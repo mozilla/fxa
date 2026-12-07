@@ -6,7 +6,6 @@ import {
   getSharedTestServer,
   TestServerInstance,
 } from '../support/helpers/test-server';
-import { AuthServerError } from '../support/helpers/test-utils';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const Client = require('../client')();
@@ -71,14 +70,10 @@ describe.each(testVersions)(
         'password',
         { ...testOptions, lang: 'en-US' }
       );
-      try {
-        await c.api.accountStatus();
-        fail('should get an error');
-      } catch (e: unknown) {
-        const err = e as AuthServerError;
-        expect(err.code).toBe(400);
-        expect(err.errno).toBe(108);
-      }
+      await expect(c.api.accountStatus()).rejects.toMatchObject({
+        code: 400,
+        errno: 108,
+      });
     });
 
     it('account status with non-existing account', async () => {
@@ -153,15 +148,13 @@ describe.each(testVersions)(
         'password',
         testOptions
       );
-      try {
-        await c.api.accountStatusByEmail('notAnEmail');
-        fail('should not have successful request');
-      } catch (e: unknown) {
-        const err = e as AuthServerError;
-        expect(err.code).toBe(400);
-        expect(err.errno).toBe(107);
-        expect(err.message).toBe('Invalid parameter in request body');
-      }
+      await expect(
+        c.api.accountStatusByEmail('notAnEmail')
+      ).rejects.toMatchObject({
+        code: 400,
+        errno: 107,
+        message: 'Invalid parameter in request body',
+      });
     });
 
     it('contract: GET /account/status returns exists for an existing account', async () => {

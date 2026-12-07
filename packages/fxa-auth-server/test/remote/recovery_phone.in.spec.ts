@@ -212,12 +212,9 @@ describe('#integration - recovery phone', () => {
     if (skipIfNoTwilio()) return;
 
     const invalidNumber = '+1234567890';
-    try {
-      await client.recoveryPhoneCreate(invalidNumber);
-      fail('should have thrown');
-    } catch (err: any) {
-      expect(err.message).toBe('Invalid phone number');
-    }
+    await expect(
+      client.recoveryPhoneCreate(invalidNumber)
+    ).rejects.toMatchObject({ message: 'Invalid phone number' });
   });
 
   it('can recreate recovery phone number', async () => {
@@ -233,12 +230,9 @@ describe('#integration - recovery phone', () => {
 
     await client.recoveryPhoneCreate(phoneNumber);
 
-    try {
-      await client.recoveryPhoneSendCode();
-      fail('should have thrown');
-    } catch (err: any) {
-      expect(err.message).toBe('Recovery phone number does not exist');
-    }
+    await expect(client.recoveryPhoneSendCode()).rejects.toMatchObject({
+      message: 'Recovery phone number does not exist',
+    });
   });
 
   it('fails to register the same phone number again', async () => {
@@ -248,14 +242,14 @@ describe('#integration - recovery phone', () => {
     const code = await redisUtil.recoveryPhone.getCode(client.uid);
     await client.recoveryPhoneConfirmSetup(code);
 
-    try {
-      await client.recoveryPhoneCreate(phoneNumber);
-      const code2 = await redisUtil.recoveryPhone.getCode(client.uid);
-      await client.recoveryPhoneConfirmSetup(code2);
-      fail('should have thrown');
-    } catch (err: any) {
-      expect(err.message).toBe('Recovery phone number already exists');
-    }
+    await expect(
+      client
+        .recoveryPhoneCreate(phoneNumber)
+        .then(() => redisUtil.recoveryPhone.getCode(client.uid))
+        .then((code2) => client.recoveryPhoneConfirmSetup(code2))
+    ).rejects.toMatchObject({
+      message: 'Recovery phone number already exists',
+    });
   });
 
   it('fails to use the same code again', async () => {
@@ -265,12 +259,9 @@ describe('#integration - recovery phone', () => {
     const code = await redisUtil.recoveryPhone.getCode(client.uid);
     await client.recoveryPhoneConfirmSetup(code);
 
-    try {
-      await client.recoveryPhoneConfirmSetup(code);
-      fail('should have thrown');
-    } catch (err: any) {
-      expect(err.message).toBe('Invalid or expired confirmation code');
-    }
+    await expect(client.recoveryPhoneConfirmSetup(code)).rejects.toMatchObject({
+      message: 'Invalid or expired confirmation code',
+    });
   });
 });
 
@@ -296,28 +287,25 @@ describe('#integration - recovery phone - feature flag check', () => {
   it('returns feature not enabled error', async () => {
     if (!isTwilioConfiguredForTest) return;
 
-    try {
-      const email = server.uniqueEmail();
-      const client = await Client.createAndVerify(
-        server.publicUrl,
-        email,
-        'topsecretz',
-        server.mailbox,
-        { version: 'V2' }
-      );
-      client.totpAuthenticator = new otplib.authenticator.Authenticator();
-      const totpResult = await client.createTotpToken();
-      client.totpAuthenticator.options = {
-        secret: totpResult.secret,
-        crypto: crypto,
-      };
-      await client.verifyTotpSetupCode(client.totpAuthenticator.generate());
-      await client.completeTotpSetup();
-      await client.recoveryPhoneCreate('+14159929960');
-      fail('Should have received an error');
-    } catch (err: any) {
-      expect(err.message).toBe('Feature not enabled');
-    }
+    const email = server.uniqueEmail();
+    const client = await Client.createAndVerify(
+      server.publicUrl,
+      email,
+      'topsecretz',
+      server.mailbox,
+      { version: 'V2' }
+    );
+    client.totpAuthenticator = new otplib.authenticator.Authenticator();
+    const totpResult = await client.createTotpToken();
+    client.totpAuthenticator.options = {
+      secret: totpResult.secret,
+      crypto: crypto,
+    };
+    await client.verifyTotpSetupCode(client.totpAuthenticator.generate());
+    await client.completeTotpSetup();
+    await expect(client.recoveryPhoneCreate(phoneNumber)).rejects.toMatchObject(
+      { message: 'Feature not enabled' }
+    );
   });
 });
 
