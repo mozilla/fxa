@@ -136,7 +136,7 @@ const InputPhoneNumber = ({
 
   return (
     <div className="flex">
-      <div className="relative inline-block w-[60px] me-2">
+      <div className="relative inline-block w-[60px] nova:w-[68px] nova:shrink-0 me-2">
         <FtlMsg id="input-phone-number-country-list-aria-label">
           <label id="countryLabel" className="sr-only">
             Select country
@@ -151,7 +151,7 @@ const InputPhoneNumber = ({
            */
           className="
             w-full h-full
-            px-2
+            px-2 nova:px-3
             border border-grey-200 nova:border-interactive rounded-md nova:rounded-xl
             bg-transparent text-transparent
             focus:border-blue-400 focus:outline-none focus:shadow-input-blue-focus
@@ -173,7 +173,7 @@ const InputPhoneNumber = ({
         <span
           aria-hidden
           className={`
-              absolute start-1 top-1/2 -translate-y-1/2
+              absolute start-1 nova:start-2 top-1/2 -translate-y-1/2
               w-6 h-4 bg-no-repeat bg-[length:1.5rem_1rem]
               pointer-events-none
               ${selectedCountry.classNameFlag}
@@ -184,7 +184,7 @@ const InputPhoneNumber = ({
         <svg
           aria-hidden
           viewBox="0 0 8 5"
-          className="absolute end-1.5 top-1/2 -translate-y-1/2 w-2.5 h-2.5
+          className="absolute end-1.5 nova:end-2.5 top-1/2 -translate-y-1/2 w-2.5 h-2.5
                    fill-current text-current pointer-events-none
                    [forced-colors:active]:text-[ButtonText]"
         >
