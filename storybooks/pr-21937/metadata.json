@@ -1,0 +1,13 @@
+{
+  "commit": "02d86be2c8089fc58d0a5f6449681f372486b2af",
+  "summary": "chore(deps): bump websocket-driver from 0.8.2 to 0.8.3",
+  "description": "Bumps [websocket-driver](https://github.com/faye/websocket-driver-node) from 0.8.2 to 0.8.3.\n- [Changelog](https://github.com/faye/websocket-driver-node/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/faye/websocket-driver-node/compare/0.8.2...0.8.3)\n\n---\nupdated-dependencies:\n- dependency-name: websocket-driver\n  dependency-version: 0.8.3\n  dependency-type: indirect\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+  "timestamp": 1796666596000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel",
+    "fxa-react",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
