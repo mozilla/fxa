@@ -34,6 +34,7 @@ location-banner-currency-change = Cambio de moneda no admitido. Para continuar, 
 upgrade-page-payment-information = Información de pago
 # $nextInvoiceDate (number) - The date of the next invoice
 upgrade-page-acknowledgment = Tu plan cambiará de inmediato y se te cobrará hoy un importe prorrateado para el resto de este ciclo de facturación. A partir del { $nextInvoiceDate } se te cobrará el importe completo.
+upgrade-page-acknowledgment-from-trial = Al cambiar de plan, tu prueba gratuita activa finalizará de inmediato y se te cobrará hoy el nuevo plan.
 
 ## Authentication Error page
 
@@ -41,6 +42,7 @@ auth-error-page-title = No hemos podido iniciar la sesión
 checkout-error-boundary-retry-button = Volver a intentarlo
 checkout-error-boundary-basic-error-message = Algo salió mal. Inténtalo de nuevo o <contactSupportLink>contacta con el servicio de asistencia</contactSupportLink>.
 amex-logo-alt-text = Logo de { -brand-amex }
+diners-logo-alt-text2 = Logo { -brand-diners }
 discover-logo-alt-text = Logo de { -brand-discover }
 jcb-logo-alt-text = Logo de { -brand-jcb }
 mastercard-logo-alt-text = Logo de { -brand-mastercard }
@@ -67,6 +69,7 @@ checkout-error-contact-support = Por favor contacta con el servicio de asistenci
 cart-error-currency-not-determined = No hemos podido determinar la moneda para esta compra, por favor vuelve a intentarlo.
 checkout-processing-general-error = Ha ocurrido un error inesperado al procesar el pago, por favor prueba de nuevo.
 cart-total-mismatch-error = El importe de la factura ha cambiado. Por favor, vuelve a intentarlo.
+cart-free-trial-mismatch-error = No se cumplen las condiciones para acceder a la prueba gratuita. Vuelve a intentarlo.
 
 ## Error pages - Payment method failure messages
 
@@ -78,6 +81,7 @@ intent-payment-error-generic = Ha ocurrido un error inesperado al procesar el pa
 intent-payment-error-insufficient-funds = Parece que tu tarjeta no tiene fondos suficientes. Prueba con otra tarjeta.
 general-paypal-error = Ha ocurrido un error inesperado al procesar el pago, por favor prueba de nuevo.
 paypal-active-subscription-no-billing-agreement-error = Parece que hubo un problema al facturar tu cuenta { -brand-paypal }. Vuelve a activar los pagos automáticos de tu suscripción.
+new-account-prepaid-card-free-trial-not-allowed = No se puede utilizar una tarjeta de prepago para activar una prueba gratis en una cuenta nueva  Por favor, utiliza un método de pago diferente.
 
 ## Processing page and Needs Input page - /checkout and /upgrade
 ## Common strings used in multiple pages
@@ -110,10 +114,14 @@ next-payment-confirmation-cc-card-ending-in = Tarjeta que termina en { $last4 }
 
 ## Not found page
 
+not-found-title-subscriptions = Suscripción no encontrada
+not-found-description-subscriptions = No hemos encontrado un suscripción a tu nombre. Vuelve a intentarlo o contacta con el servicio de asistencia.
 not-found-button-back-to-subscriptions = Volver a suscripciones
 
 ## Error page - churn cancel flow
 
+churn-cancel-flow-error-offer-expired-title = Esta oferta ha caducado
+churn-cancel-flow-error-offer-expired-message = En este momento no hay descuentos disponibles para esta suscripción. Si quieres, puedes continuar con la cancelación.
 churn-cancel-flow-error-button-continue-to-cancel = Continuar para cancelar
 churn-cancel-flow-error-page-button-back-to-subscriptions = Volver a suscripciones
 
