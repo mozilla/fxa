@@ -414,6 +414,7 @@ describe('/authorization POST consent write', () => {
     const app = opts.app ?? {};
     const clientId = opts.clientId ?? CLIENT_ID;
     let routes: any;
+    let result: any;
     await jest.isolateModulesAsync(async () => {
       jest.doMock('../../oauth/assertion', () =>
         jest.fn(async () => ({ uid: UID_HEX }))
@@ -442,14 +443,22 @@ describe('/authorization POST consent write', () => {
         statsd: opts.statsd,
         authServerCacheRedis: opts.authServerCacheRedis,
       });
-      await routes[1].config.handler({
+      result = await routes[1].config.handler({
         headers: {},
         app,
         payload: buildPayload({ client_id: clientId, ...opts.payload }),
       });
     });
-    return { app };
+    return { app, result };
   }
+
+  it("returns the grant's scope as the response scope", async () => {
+    const { result } = await runHandler({
+      oauthDB: buildOauthDB(),
+      payload: { scope: 'profile profile:uid profile:write' },
+    });
+    expect(result.scope).toBe('profile profile:uid profile:write');
+  });
 
   describe('step-up telemetry', () => {
     const buildGlean = () => ({

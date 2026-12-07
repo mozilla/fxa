@@ -195,6 +195,27 @@ beforeAll(() => {
   tokenRoutes = tokenRouteFactory(tokenRoutesArgMocks);
 });
 
+const SCOPE_URL_PREFIX = 'https://identity.mozilla.com/apps/';
+const scopeOfLength = (length: number) =>
+  SCOPE_URL_PREFIX + 'a'.repeat(length - SCOPE_URL_PREFIX.length);
+
+describe('token response schemas', () => {
+  it.each(['/token', '/oauth/token'])(
+    '%s response accepts a 512-char scope',
+    (path) => {
+      const route = tokenRoutes.find((r: any) => r.path === path);
+      const { error } = route.config.response.schema.validate({
+        access_token: 'a'.repeat(64),
+        refresh_token: 'b'.repeat(64),
+        scope: scopeOfLength(512),
+        token_type: 'bearer',
+        expires_in: 3600,
+      });
+      expect(error).toBeUndefined();
+    }
+  );
+});
+
 describe('/token POST', () => {
   let route: any;
 
@@ -573,6 +594,24 @@ describe('token exchange grant_type', () => {
       joiRequired(res.error, 'scope');
     });
 
+    const exchangeWithScope = (scope: string) =>
+      v({
+        client_id: CLIENT_ID,
+        grant_type: GRANT_TOKEN_EXCHANGE,
+        subject_token: REFRESH_TOKEN,
+        subject_token_type: SUBJECT_TOKEN_TYPE_REFRESH,
+        scope,
+      });
+
+    it('accepts a 512-char scope', () => {
+      expect(exchangeWithScope(scopeOfLength(512)).error).toBeUndefined();
+    });
+
+    it('rejects a 513-char scope', () => {
+      const { error } = exchangeWithScope(scopeOfLength(513));
+      expect(error.message).toContain('scope');
+    });
+
     it('forbids subject_token for other grant types', () => {
       const res = v({
         client_id: CLIENT_ID,
@@ -756,6 +795,61 @@ describe('token exchange grant_type', () => {
       expect(result.scope).toContain(OAUTH_SCOPE_OLD_SYNC);
       expect(result.scope).toContain(OAUTH_SCOPE_RELAY);
       expect(hex(removedTokenId)).toBe('1234567890abcdef');
+    });
+
+    it('rejects a combined scope over the limit before minting or revoking', async () => {
+      const generateTokens = jest.fn();
+      const removeRefreshToken = jest.fn();
+      jest.resetModules();
+      jest.doMock('../../oauth/assertion', () => async () => true);
+      jest.doMock('../../oauth/client', () => ({
+        authenticateClient: (_: any, params: any) => ({
+          id: buf(params.client_id),
+          canGrant: true,
+          publicClient: true,
+        }),
+        clientAuthValidators:
+          tokenRoutesDepMocks['../../oauth/client'].clientAuthValidators,
+      }));
+      jest.doMock('../../oauth/grant', () => ({
+        generateTokens,
+        validateRequestedGrant: () => ({ offline: true, scope: 'testo' }),
+      }));
+      jest.doMock('../../oauth/util', () => ({
+        makeAssertionJWT: async () => ({}),
+      }));
+      const routes = require('./token')({
+        ...tokenRoutesArgMocks,
+        oauthDB: {
+          ...tokenRoutesArgMocks.oauthDB,
+          async getRefreshToken() {
+            return {
+              userId: buf(UID),
+              clientId: buf(FIREFOX_IOS_CLIENT_ID),
+              tokenId: buf('1234567890abcdef'),
+              scope: ScopeSet.fromString(scopeOfLength(500)),
+              profileChangedAt: Date.now(),
+            };
+          },
+          removeRefreshToken,
+        },
+      });
+
+      await expect(
+        routes[0].config.handler({
+          app: {},
+          headers: {},
+          payload: {
+            grant_type: GRANT_TOKEN_EXCHANGE,
+            subject_token: REFRESH_TOKEN,
+            subject_token_type: SUBJECT_TOKEN_TYPE_REFRESH,
+            scope: OAUTH_SCOPE_RELAY,
+          },
+          emitMetricsEvent: () => {},
+        })
+      ).rejects.toMatchObject({ errno: 114 });
+      expect(generateTokens).not.toHaveBeenCalled();
+      expect(removeRefreshToken).not.toHaveBeenCalled();
     });
   });
 

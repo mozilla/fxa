@@ -204,6 +204,56 @@ describe('db', () => {
     });
   });
 
+  describe('code and refresh token implied scope storage', () => {
+    const clientId = buf(randomString(8));
+    const userId = buf(randomString(16));
+    const uncollapsed = 'profile profile:uid profile:write';
+
+    beforeAll(async () => {
+      await db.registerClient({
+        id: clientId,
+        name: 'scopeStorageTest',
+        hashedSecret: randomString(32),
+        imageUri: 'https://example.domain/logo',
+        redirectUri: 'https://example.domain/return?foo=bar',
+        trusted: true,
+      });
+    });
+
+    afterAll(async () => {
+      await db.removeClient(clientId);
+    });
+
+    async function storeCode(scope: string) {
+      const code = await db.generateCode({
+        clientId,
+        userId,
+        scope: ScopeSet.fromString(scope),
+        authAt: 0,
+      });
+      return (await db.getCode(code)).scope;
+    }
+
+    async function storeRefreshToken(scope: string) {
+      const rt = await db.generateRefreshToken({
+        clientId,
+        userId,
+        scope: ScopeSet.fromString(scope),
+      });
+      return (await db.getRefreshToken(encrypt.hash(rt.token))).scope;
+    }
+
+    describe.each([
+      ['code', storeCode],
+      ['refresh token', storeRefreshToken],
+    ])('%s', (_name, store) => {
+      it('stores scopes as requested rather than collapsed', async () => {
+        const scope = await store(uncollapsed);
+        expect(scope.toString()).toBe(uncollapsed);
+      });
+    });
+  });
+
   describe('removePublicAndCanGrantTokens', () => {
     async function testRemovalWithClient(clientOptions: any = {}) {
       const clientId = buf(randomString(8));
