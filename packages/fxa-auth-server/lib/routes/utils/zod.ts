@@ -33,6 +33,16 @@ function valueAt(input: unknown, path: PropertyKey[]): unknown {
   return current;
 }
 
+// Joi's label format: users[0].secret
+function labelOf(path: (string | number)[]): string {
+  return path
+    .map((segment, i) => {
+      if (typeof segment === 'number') return `[${segment}]`;
+      return i === 0 ? segment : `.${segment}`;
+    })
+    .join('');
+}
+
 function toDetails(error: z.ZodError, input: unknown): Detail[] {
   return error.issues.flatMap((issue): Detail | Detail[] => {
     const path = issue.path.filter(
@@ -41,7 +51,7 @@ function toDetails(error: z.ZodError, input: unknown): Detail[] {
     // Zod puts undeclared keys in `keys`; Joi gives one detail per key.
     if (issue.code === 'unrecognized_keys') {
       return issue.keys.map((key) => {
-        const label = [...path, key].join('.');
+        const label = labelOf([...path, key]);
         return {
           message: `"${label}" is not allowed`,
           path: [...path, key],
@@ -50,7 +60,7 @@ function toDetails(error: z.ZodError, input: unknown): Detail[] {
         };
       });
     }
-    const label = path.join('.') || 'value';
+    const label = labelOf(path) || 'value';
     // Zod reports an omitted enum or literal as invalid_value.
     const missing =
       (issue.code === 'invalid_type' || issue.code === 'invalid_value') &&

@@ -235,6 +235,14 @@ describe('zodValidator parity with Joi', () => {
 });
 
 describe('zodValidator errors', () => {
+  const errorOf = (validate: () => unknown) => {
+    try {
+      validate();
+    } catch (err) {
+      return err as any;
+    }
+  };
+
   it('name ValidationError on the prototype, which lib/server.js logs', () => {
     let caught: unknown;
     try {
@@ -282,13 +290,6 @@ describe('zodValidator errors', () => {
 
   it('names each undeclared key like Joi', () => {
     const value = { user: { id: 1, secret: 'x', token: 'y' } };
-    const errorOf = (validate: () => unknown) => {
-      try {
-        validate();
-      } catch (err) {
-        return err as any;
-      }
-    };
     const joi = errorOf(() =>
       Joi.assert(
         value,
@@ -309,6 +310,33 @@ describe('zodValidator errors', () => {
       message: d.message,
     });
     expect(zod.details.map(shape)).toEqual(joi.details.map(shape));
+  });
+
+  it('labels array items like Joi', () => {
+    const value = { users: [{ secret: 'x' }] };
+    const joi = errorOf(() =>
+      Joi.assert(
+        value,
+        Joi.object({
+          users: Joi.array().items(
+            Joi.object({ name: Joi.string().required() })
+          ),
+        }),
+        { abortEarly: false }
+      )
+    );
+    const zod = errorOf(() =>
+      zodValidator(
+        z.strictObject({ users: z.array(z.strictObject({ name: z.string() })) })
+      ).validate(value, { abortEarly: false })
+    );
+    const messages = (err: any) =>
+      err.details.map((d: any) => d.message).sort();
+    expect(messages(zod)).toEqual(messages(joi));
+    expect(messages(zod)).toEqual([
+      '"users[0].name" is required',
+      '"users[0].secret" is not allowed',
+    ]);
   });
 });
 
