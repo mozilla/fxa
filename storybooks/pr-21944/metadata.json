@@ -1,8 +1,8 @@
 {
-  "commit": "cef737f1feb0dea473aac321c2550268f4173225",
+  "commit": "cf41360a33fd1601f748fde8d1f741f413ac8ab1",
   "summary": "fix(settings): add label padding to BoxButton without an icon",
   "description": "Because:\n\n* The Nova BoxButton without an icon is not optically aligned\n\nThis commit:\n\n* Adds 4px inline-start label padding to that variant, Nova only\n\nCloses FXA-15265",
-  "timestamp": 1796676697000,
+  "timestamp": 1796677606000,
   "storybooks": [
     "fxa-settings"
   ],
