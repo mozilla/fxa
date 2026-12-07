@@ -1,0 +1,12 @@
+{
+  "commit": "61b637eb78fe9141159e18e544fe4341615356a2",
+  "summary": "fix(settings): apply Nova card, FormChoice and status icon styles",
+  "description": "Because:\n\n* Nova design review found style gaps in cards, FormChoice and icons\n\nThis commit:\n\n* Uses the visual picker listbox tokens for Nova FormChoice\n* Uses the large radius on Nova auth cards and the QR promo\n* Drops the top margin of a banner that opens a card\n* Insets the mobile VPN promo to match the cards\n* Shows the filled success check for the Enabled status\n\nCloses FXA-15226, FXA-15270, FXA-15271, FXA-15247, FXA-15248",
+  "timestamp": 1796686946000,
+  "storybooks": [
+    "fxa-admin-panel",
+    "fxa-react",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
