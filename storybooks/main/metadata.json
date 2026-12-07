@@ -1,8 +1,8 @@
 {
-  "commit": "bb8356ff5fe3d4b6a8e2ca1b8cb6768c4f7bfb56",
-  "summary": "Merge pull request #21945 from mozilla/fxa-15163",
-  "description": "fix(auth): replace undefined fail() in remote integration specs",
-  "timestamp": 1796680860000,
+  "commit": "06f2b94032d70334c65d7e39d6c71de503ab0bcd",
+  "summary": "Merge pull request #21947 from mozilla/agent-f347e1",
+  "description": "",
+  "timestamp": 1796683552000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
