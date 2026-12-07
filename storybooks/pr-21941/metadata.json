@@ -1,8 +1,8 @@
 {
-  "commit": "f070167c10a286145ee395fc60a89fe216215462",
-  "summary": "feat(db-migrations): widen refreshTokens.scope to 1024 chars",
-  "description": "Because:\n\n* Token exchange can grow a refresh token's scope past 256 chars\n* Storing scopes as requested, rather than collapsed, makes them longer\n\nThis commit:\n\n* Widens refreshTokens.scope to VARCHAR(1024) in place\n* Updates the oauth test schema to match\n\nCloses #FXA-15263",
-  "timestamp": 1796662191000,
+  "commit": "99f53e29837a9b250972a4800b0d82dc3e744537",
+  "summary": "feat(db-migrations): widen oauth scope columns to 1024 chars",
+  "description": "Because:\n\n* OAuth requests will accept scopes up to 1024 chars\n* Token exchange can grow a refresh token's scope past 256 chars\n\nThis commit:\n\n* Widens refreshTokens.scope and codes.scope to VARCHAR(1024) in place\n* Updates the oauth test schemas to match\n\nCloses #FXA-15263",
+  "timestamp": 1796684513000,
   "storybooks": [
     "fxa-admin-panel"
   ],
