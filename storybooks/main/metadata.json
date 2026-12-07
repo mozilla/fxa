@@ -1,8 +1,8 @@
 {
-  "commit": "ca3d020bb150cd477cfa374608bd8e2e41bd0d85",
-  "summary": "Merge pull request #21939 from mozilla/blender/security-bump-websocket-driver",
-  "description": "chore(deps): bump websocket-driver to >=0.8.3",
-  "timestamp": 1796669106000,
+  "commit": "b06b4faa800782679f3ad9b28d32881acd1eb3f3",
+  "summary": "Merge pull request #21944 from mozilla/agent-6a38e4",
+  "description": "fix(settings): add label padding to BoxButton without an icon",
+  "timestamp": 1796679264000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

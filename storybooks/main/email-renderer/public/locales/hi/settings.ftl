@@ -53,6 +53,9 @@ cs-sign-out-button = साइन आउट करें
 dc-subheader-moz-accounts = { -product-mozilla-accounts }
 dc-subheader-ff-browser = { -brand-firefox } ब्राउज़र
 dc-learn-more = अधिक जानें
+
+## Synced data row
+
 drop-down-menu-title-2 = { -product-mozilla-account } मेन्यू
 
 ## HeaderLockup component, the header in account settings
