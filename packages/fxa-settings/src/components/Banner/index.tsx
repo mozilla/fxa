@@ -54,6 +54,8 @@ export const Banner = ({
         ready
           ? classNames(
               'my-4 flex flex-row no-wrap items-center px-4 py-3 gap-3.5 rounded-md border border-transparent text-sm text-grey-700 nova:text-default',
+              // No top margin when the banner opens a card or a header-less flow.
+              'nova:[.card>&:first-child]:mt-0 nova:[.flow-container-body:first-child>&:first-child]:mt-0',
               // Nova message bar: neutral body, status tint on a start-edge icon strip.
               'nova:relative nova:overflow-hidden nova:items-start nova:justify-start nova:text-start nova:gap-3 nova:p-3 nova:ps-16 nova:rounded-xl nova:border-deemphasized nova:bg-box nova:bg-none',
               'nova:before:absolute nova:before:inset-y-0 nova:before:start-0 nova:before:w-12',

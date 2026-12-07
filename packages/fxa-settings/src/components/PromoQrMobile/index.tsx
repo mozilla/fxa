@@ -116,7 +116,7 @@ export const PromoQrMobile = ({
           aria-hidden="true"
           className="absolute bottom-[5px] end-[-5px] h-[140px] select-none"
         />
-        <div className="relative rounded-xl bg-white p-4 shadow-card-grey-drop">
+        <div className="relative rounded-xl nova:rounded-2xl bg-white p-4 shadow-card-grey-drop">
           <div className="w-[104px] h-[104px] overflow-hidden">
             <FtlMsg id="promo-qr-mobile-qr-alt" attrs={{ alt: true }}>
               <img
