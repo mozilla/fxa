@@ -7,7 +7,15 @@ import * as Sentry from '@sentry/node';
 import type { StatsD } from 'hot-shots';
 import type { ILogger } from '@fxa/shared/log';
 import { LUA_SCRIPTS } from './lua-scripts';
-import { packSessionToken, RedisShared, unpackSessionTokens } from './redis';
+import {
+  mergeSessionTokenStores,
+  packSessionToken,
+  RedisShared,
+  sessionTokenHashFields,
+  SessionTokenStorageMode,
+  unpackSessionTokenHash,
+  unpackSessionTokens,
+} from './redis';
 
 jest.mock('@sentry/node', () => ({ captureException: jest.fn() }));
 
@@ -29,10 +37,20 @@ jest.mock('ioredis', () =>
       set,
       exec,
     };
+    const mainTx = {
+      hsetnx: jest.fn(),
+      del: jest.fn(),
+      exec: jest.fn(() => Promise.resolve([])),
+    };
     const redis = {
       on: jest.fn(),
       get: jest.fn(),
       set: jest.fn(),
+      hgetall: jest.fn(() => Promise.resolve({})),
+      hset: jest.fn(() => Promise.resolve(1)),
+      hdel: jest.fn(() => Promise.resolve(0)),
+      multi: jest.fn(() => mainTx),
+      mainTx,
       del: jest.fn(() => Promise.resolve(1)),
       quit: jest.fn(() => Promise.resolve('OK')),
       duplicate: jest.fn(() => pruneClient),
@@ -634,6 +652,294 @@ describe('RedisShared', () => {
 
       expect(await shared.claimLastAccessTimeWrite('t1', 300)).toBe(false);
     });
+  });
+});
+
+describe('RedisShared session token storage modes', () => {
+  type MainMock = {
+    get: jest.Mock;
+    hgetall: jest.Mock;
+    hset: jest.Mock;
+    hdel: jest.Mock;
+    del: jest.Mock;
+    mainTx: { hsetnx: jest.Mock; del: jest.Mock; exec: jest.Mock };
+  };
+  const newShared = (storageMode?: SessionTokenStorageMode) => {
+    const metrics = { increment: jest.fn(), histogram: jest.fn() };
+    const log = { error: jest.fn() };
+    const shared = new RedisShared(
+      { host: 'localhost', port: 6379, storageMode },
+      log as unknown as ILogger,
+      metrics as unknown as StatsD
+    );
+    const main = shared.redis as unknown as MainMock;
+    return { shared, main, blob: pruneClientOf(shared), metrics, log };
+  };
+  const touch = { id: 't1', lastAccessTime: 5, uaBrowser: 'Firefox' };
+  const hashTouch = ['sessionTokens:uid', 't1', '["Firefox"]', 't1:t', '5'];
+
+  describe('touchSessionToken', () => {
+    it.each<[SessionTokenStorageMode | undefined, boolean, boolean]>([
+      ['blob', false, true],
+      [undefined, true, true],
+      ['dualWrite', true, true],
+      ['hash', true, false],
+      ['migrate', true, false],
+    ])('in %s mode writes hash=%s blob=%s', async (mode, hash, blob) => {
+      const { shared, main, blob: blobClient } = newShared(mode);
+
+      await shared.touchSessionToken('uid', touch);
+
+      expect(main.hset.mock.calls).toEqual(hash ? [hashTouch] : []);
+      expect(blobClient.tx.set).toHaveBeenCalledTimes(blob ? 1 : 0);
+    });
+
+    it('still writes the blob in dualWrite when the hash write fails', async () => {
+      const { shared, main, blob, metrics } = newShared('dualWrite');
+      main.hset.mockRejectedValue(new Error('boom'));
+
+      await expect(shared.touchSessionToken('uid', touch)).resolves.toBe('OK');
+
+      expect(blob.tx.set).toHaveBeenCalledTimes(1);
+      expect(metrics.increment).toHaveBeenCalledWith(
+        'redis.touchSessionToken.hash.error'
+      );
+    });
+
+    it('rejects in hash mode when the hash write fails', async () => {
+      const { shared, main } = newShared('hash');
+      main.hset.mockRejectedValue(new Error('boom'));
+
+      await expect(shared.touchSessionToken('uid', touch)).rejects.toThrow(
+        'boom'
+      );
+    });
+  });
+
+  describe('getSessionTokens', () => {
+    const blobValue = JSON.stringify({
+      t1: [1, ['Indy'], 'Chrome'],
+      t2: [2, null, 'Safari'],
+    });
+    const hashValue = { t1: '["Firefox"]', 't1:t': '5' };
+
+    it('reads only the blob in blob mode', async () => {
+      const { shared, main } = newShared('blob');
+      main.get.mockResolvedValue(blobValue);
+
+      const tokens = await shared.getSessionTokens('uid');
+
+      expect(main.hgetall).not.toHaveBeenCalled();
+      expect(tokens['t1']).toEqual({
+        lastAccessTime: 1,
+        location: { city: 'Indy' },
+        uaBrowser: 'Chrome',
+      });
+    });
+
+    it.each<SessionTokenStorageMode>(['dualWrite', 'hash', 'migrate'])(
+      'lays the hash over the blob in %s mode',
+      async (mode) => {
+        const { shared, main, metrics } = newShared(mode);
+        main.get.mockResolvedValue(blobValue);
+        main.hgetall.mockResolvedValue(hashValue);
+
+        expect(await shared.getSessionTokens('uid')).toEqual({
+          t1: {
+            lastAccessTime: 5,
+            location: { city: 'Indy' },
+            uaBrowser: 'Firefox',
+          },
+          t2: { lastAccessTime: 2, location: null, uaBrowser: 'Safari' },
+        });
+        expect(main.hgetall).toHaveBeenCalledWith('sessionTokens:uid');
+        expect(metrics.increment).toHaveBeenCalledWith(
+          'redis.getSessionTokens.legacyBlob'
+        );
+      }
+    );
+
+    it('does not count a legacy blob when there is none', async () => {
+      const { shared, main, metrics } = newShared('hash');
+      main.get.mockResolvedValue(null);
+      main.hgetall.mockResolvedValue(hashValue);
+
+      expect(await shared.getSessionTokens('uid')).toEqual({
+        t1: { lastAccessTime: 5, uaBrowser: 'Firefox' },
+      });
+      expect(metrics.increment).not.toHaveBeenCalledWith(
+        'redis.getSessionTokens.legacyBlob'
+      );
+    });
+
+    it('returns the hash tokens when the blob is unparseable', async () => {
+      const { shared, main } = newShared('hash');
+      main.get.mockResolvedValue('not json');
+      main.hgetall.mockResolvedValue(hashValue);
+
+      expect(await shared.getSessionTokens('uid')).toEqual({
+        t1: { lastAccessTime: 5, uaBrowser: 'Firefox' },
+      });
+      expect(main.del).toHaveBeenCalledWith('uid');
+    });
+
+    it.each<SessionTokenStorageMode>(['dualWrite', 'hash'])(
+      'leaves the blob in place in %s mode',
+      async (mode) => {
+        const { shared, main } = newShared(mode);
+        main.get.mockResolvedValue(blobValue);
+
+        await shared.getSessionTokens('uid');
+
+        expect(main.mainTx.exec).not.toHaveBeenCalled();
+      }
+    );
+
+    it('moves the blob into the hash in migrate mode', async () => {
+      const { shared, main, metrics } = newShared('migrate');
+      main.get.mockResolvedValue(blobValue);
+
+      await shared.getSessionTokens('uid');
+      await Promise.resolve();
+
+      const key = 'sessionTokens:uid';
+      expect(main.mainTx.hsetnx.mock.calls).toEqual([
+        [key, 't1', '["Chrome"]'],
+        [key, 't1:t', '1'],
+        [key, 't1:l', '["Indy"]'],
+        [key, 't2', '["Safari"]'],
+        [key, 't2:t', '2'],
+      ]);
+      expect(main.mainTx.del).toHaveBeenCalledWith('uid');
+      expect(main.mainTx.exec).toHaveBeenCalledTimes(1);
+      expect(metrics.increment).toHaveBeenCalledWith(
+        'redis.getSessionTokens.legacyBlob.migrated'
+      );
+    });
+  });
+
+  describe('pruneSessionTokens', () => {
+    it.each<SessionTokenStorageMode>(['blob', 'dualWrite', 'hash', 'migrate'])(
+      'prunes the hash and the blob in %s mode',
+      async (mode) => {
+        const { shared, main, blob } = newShared(mode);
+        blob.get.mockResolvedValue(JSON.stringify({ t1: [1], t2: [2] }));
+
+        await shared.pruneSessionTokens('uid', ['t1']);
+
+        expect(main.hdel).toHaveBeenCalledWith(
+          'sessionTokens:uid',
+          't1',
+          't1:t',
+          't1:l'
+        );
+        expect(blob.tx.set).toHaveBeenCalledWith(
+          'uid',
+          JSON.stringify({ t2: [2] })
+        );
+      }
+    );
+
+    it('still prunes the blob and rejects when the hash prune fails', async () => {
+      const { shared, main, blob, metrics } = newShared();
+      blob.get.mockResolvedValue(JSON.stringify({ t1: [1], t2: [2] }));
+      main.hdel.mockRejectedValue(new Error('boom'));
+
+      await expect(shared.pruneSessionTokens('uid', ['t1'])).rejects.toThrow(
+        'boom'
+      );
+
+      expect(blob.tx.set).toHaveBeenCalledTimes(1);
+      expect(metrics.increment).toHaveBeenCalledWith(
+        'redis.pruneSessionTokens.hash.error'
+      );
+    });
+  });
+
+  it('deleteSessionTokens deletes both keys', async () => {
+    const { shared, main } = newShared();
+
+    await shared.deleteSessionTokens('uid');
+
+    expect(main.del).toHaveBeenCalledWith('uid', 'sessionTokens:uid');
+  });
+});
+
+describe('sessionTokenHashFields', () => {
+  it('gives a lastAccessTime-only touch one field', () => {
+    expect(sessionTokenHashFields({ id: 't1', lastAccessTime: 5 })).toEqual([
+      't1:t',
+      '5',
+    ]);
+  });
+
+  it('splits a full touch into UA, lastAccessTime and location', () => {
+    expect(
+      sessionTokenHashFields({
+        id: 't1',
+        lastAccessTime: 5,
+        location: { city: 'Indy', countryCode: 'US' },
+        uaBrowser: 'Firefox',
+        uaOS: 'mac',
+      })
+    ).toEqual([
+      't1',
+      '["Firefox",null,"mac"]',
+      't1:t',
+      '5',
+      't1:l',
+      '["Indy",null,null,null,"US"]',
+    ]);
+  });
+
+  it('writes no location field when the touch has no location', () => {
+    expect(
+      sessionTokenHashFields({ id: 't1', location: null, uaBrowser: 'x' })
+    ).toEqual(['t1', '["x"]']);
+  });
+
+  it('round-trips through unpackSessionTokenHash', () => {
+    const token = {
+      lastAccessTime: 5,
+      location: { city: 'Indy', countryCode: 'US' },
+      uaBrowser: 'Firefox',
+      uaFormFactor: 'phone',
+    };
+    const fields = sessionTokenHashFields({ id: 't1', ...token });
+    const hash: Record<string, string> = {};
+    for (let i = 0; i < fields.length; i += 2) {
+      hash[fields[i]] = fields[i + 1];
+    }
+
+    expect(unpackSessionTokenHash(hash)).toEqual({ t1: token });
+  });
+});
+
+describe('unpackSessionTokenHash', () => {
+  it('skips a field that does not parse and keeps the rest of the token', () => {
+    expect(unpackSessionTokenHash({ t1: 'not json', 't1:t': '5' })).toEqual({
+      t1: { lastAccessTime: 5 },
+    });
+  });
+});
+
+describe('mergeSessionTokenStores', () => {
+  it('keeps the later lastAccessTime when the blob is newer', () => {
+    expect(
+      mergeSessionTokenStores(
+        { t1: { lastAccessTime: 9, uaBrowser: 'Chrome' } },
+        { t1: { lastAccessTime: 5, uaBrowser: 'Firefox' } }
+      )
+    ).toEqual({ t1: { lastAccessTime: 9, uaBrowser: 'Firefox' } });
+  });
+
+  it('keeps tokens that only one store holds', () => {
+    expect(
+      mergeSessionTokenStores(
+        { t1: { lastAccessTime: 1 } },
+        { t2: { lastAccessTime: 2 } }
+      )
+    ).toEqual({ t1: { lastAccessTime: 1 }, t2: { lastAccessTime: 2 } });
   });
 });
 

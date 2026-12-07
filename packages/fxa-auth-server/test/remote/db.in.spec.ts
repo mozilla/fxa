@@ -143,7 +143,7 @@ beforeEach(async () => {
   await db.createEmail(account.uid, emailData);
 
   // Ensure redis is empty for the uid
-  await redis.del(account.uid);
+  await redis.deleteSessionTokens(account.uid);
 });
 
 describe('#integration - remote db', () => {

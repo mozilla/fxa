@@ -236,6 +236,12 @@ export function makeRedisConfig() {
         format: Boolean,
         env: 'SESSION_TOKENS_TOUCH_SERVER_SIDE',
       },
+      storageMode: {
+        default: 'dualWrite',
+        doc: 'Where cached session tokens live. blob: one JSON string per account. dualWrite: write the per-account hash and the blob, read the hash and fall back to the blob. hash: write only the hash, still read both. migrate: as hash, and a read moves a blob into the hash and deletes it. Leave dualWrite only once a rollback would land on a release that reads the hash. Never go from migrate back to blob or dualWrite.',
+        format: ['blob', 'dualWrite', 'hash', 'migrate'],
+        env: 'SESSION_TOKENS_STORAGE_MODE',
+      },
     },
     email: {
       enabled: {

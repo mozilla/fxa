@@ -26,7 +26,10 @@ export type Config = {
   timeoutMs?: number;
   pruneSessionTokensServerSide?: boolean;
   touchSessionTokenServerSide?: boolean;
+  storageMode?: SessionTokenStorageMode;
 } & RedisOptions;
+
+export type SessionTokenStorageMode = 'blob' | 'dualWrite' | 'hash' | 'migrate';
 
 interface ICustomRedisCache {
   getAccessToken(uid: string): Promise<any>;
@@ -129,6 +132,103 @@ export function unpackSessionTokens(value: string | null) {
   return result;
 }
 
+const SESSION_TOKEN_UA_PROPERTIES = SESSION_TOKEN_PROPERTIES.slice(2);
+
+const sessionTokenHashKey = (uid: string) => `sessionTokens:${uid}`;
+
+/**
+ * Hash fields for one session-token update, as a flat [field, value, ...]
+ * list: `<id>` holds the packed UA, `<id>:t` lastAccessTime and `<id>:l` the
+ * packed location. A part the update does not carry gets no field, so its
+ * stored value is kept.
+ */
+export function sessionTokenHashFields(update: Record<string, unknown>) {
+  const { id, lastAccessTime, location } = update;
+  const pack = (keys: string[], source: Record<string, unknown>) =>
+    packArray(
+      keys.map((key) => {
+        const value = source[key];
+        return value == null || value === false ? undefined : value;
+      })
+    );
+  const fields: string[] = [];
+  const ua = pack(SESSION_TOKEN_UA_PROPERTIES, update);
+  if (ua.length) {
+    fields.push(`${id}`, JSON.stringify(ua));
+  }
+  if (lastAccessTime) {
+    fields.push(`${id}:t`, `${lastAccessTime}`);
+  }
+  if (location !== null && typeof location === 'object') {
+    const packed = pack(
+      SESSION_TOKEN_LOCATION_PROPERTIES,
+      location as Record<string, unknown>
+    );
+    if (packed.length) {
+      fields.push(`${id}:l`, JSON.stringify(packed));
+    }
+  }
+  return fields;
+}
+
+/**
+ * Expands a session-token hash into `{ [tokenId]: token }`. Null entries and
+ * fields that do not parse are left out, so they never mask a blob value.
+ */
+export function unpackSessionTokenHash(hash: Record<string, string>) {
+  const tokens: Record<string, Record<string, unknown>> = {};
+  const unpack = (keys: string[], value: string) => {
+    const result: Record<string, unknown> = {};
+    const values = JSON.parse(value);
+    keys.forEach((key, i) => {
+      if (values[i] != null) result[key] = values[i];
+    });
+    return result;
+  };
+  for (const [field, value] of Object.entries(hash)) {
+    const [id, part] = field.split(':');
+    const token = (tokens[id] ??= {});
+    try {
+      if (part === 't') {
+        token.lastAccessTime = Number(value);
+      } else if (part === 'l') {
+        token.location = unpack(SESSION_TOKEN_LOCATION_PROPERTIES, value);
+      } else {
+        Object.assign(token, unpack(SESSION_TOKEN_UA_PROPERTIES, value));
+      }
+    } catch {
+      // The other fields of the token are still usable.
+    }
+  }
+  return tokens;
+}
+
+/**
+ * Lays hash tokens over blob tokens, property by property, keeping the later
+ * lastAccessTime of the two.
+ */
+export function mergeSessionTokenStores(
+  blobTokens: Record<string, unknown>,
+  hashTokens: Record<string, Record<string, unknown>>
+) {
+  const result: Record<string, unknown> = { ...blobTokens };
+  for (const [id, token] of Object.entries(hashTokens)) {
+    const old = blobTokens[id];
+    const base: Record<string, unknown> =
+      old !== null && typeof old === 'object'
+        ? (old as Record<string, unknown>)
+        : {};
+    const merged = { ...base, ...token };
+    if (
+      (base['lastAccessTime'] as number) > (token['lastAccessTime'] as number)
+    ) {
+      merged['lastAccessTime'] = base['lastAccessTime'];
+    }
+    result[id] = merged;
+  }
+  return result;
+}
+
 // Type guard for ICustomRedisCache
 function isCustomRedisCache(redis: any): redis is Redis & ICustomRedisCache {
   if (
@@ -165,6 +265,9 @@ export class RedisShared {
   }
   protected get timeoutMs() {
     return this.config.timeoutMs || 1000;
+  }
+  protected get storageMode(): SessionTokenStorageMode {
+    return this.config.storageMode ?? 'dualWrite';
   }
 
   constructor(
@@ -335,8 +438,54 @@ export class RedisShared {
     }
   }
 
+  /** Removes the session token cache of an account, in both formats. */
+  async deleteSessionTokens(uid: string) {
+    return this.redis.del(uid, sessionTokenHashKey(uid));
+  }
+
   async pruneSessionTokens(uid: string, tokenIds: string[] = []) {
     this.metrics?.increment('redis.pruneSessionTokens');
+    // Both stores are pruned in every storage mode, so a mode change or a
+    // rollback never finds entries the other format left behind.
+    const [hash, blob] = await Promise.allSettled([
+      this.pruneSessionTokenHash(uid, tokenIds),
+      this.pruneSessionTokenBlob(uid, tokenIds),
+    ]);
+    if (blob.status === 'rejected') {
+      throw blob.reason;
+    }
+    if (hash.status === 'rejected') {
+      throw hash.reason;
+    }
+    return blob.value;
+  }
+
+  private async pruneSessionTokenHash(uid: string, tokenIds: string[]) {
+    if (tokenIds.length === 0) {
+      return 0;
+    }
+    try {
+      const p1 = this.redis.hdel(
+        sessionTokenHashKey(uid),
+        ...tokenIds.flatMap((id) => [id, `${id}:t`, `${id}:l`])
+      );
+      // See claimLastAccessTimeWrite: the cancel promise must not reject.
+      const p2 = this.rejectInMs(
+        p1.catch(() => undefined),
+        this.timeoutMs
+      );
+      return await Promise.race([p1, p2]);
+    } catch (error) {
+      this.metrics?.increment('redis.pruneSessionTokens.hash.error');
+      this.log?.error('RedisShared', {
+        msg: 'RedisShared: pruneSessionTokens failed on the hash',
+        error,
+      });
+      throw error;
+    }
+  }
+
+  private async pruneSessionTokenBlob(uid: string, tokenIds: string[]) {
     if (this.config.pruneSessionTokensServerSide === false) {
       return this.pruneSessionTokensWithLua(uid, tokenIds);
     }
@@ -473,13 +622,21 @@ export class RedisShared {
     this.metrics?.increment('redis.getSessionTokens');
     const span = tracer.startSpan('redis.getSessionTokens');
     try {
-      const p1 = this.redis.get(uid);
+      const mode = this.storageMode;
+      const p1 = Promise.all([
+        this.redis.get(uid),
+        mode === 'blob' ? {} : this.redis.hgetall(sessionTokenHashKey(uid)),
+      ]);
       // See claimLastAccessTimeWrite: the cancel promise must not reject.
       const p2 = this.rejectInMs(
         p1.catch(() => undefined),
         this.timeoutMs
       );
-      const value = (await Promise.race([p1, p2])) as string | null;
+      const [value, hash] = (await Promise.race([p1, p2])) as [
+        string | null,
+        Record<string, string>,
+      ];
+      const hashTokens = unpackSessionTokenHash(hash);
 
       if (value && value.length > 0) {
         span.setAttribute('redis.getSessionTokens.tokens.length', value.length);
@@ -489,9 +646,18 @@ export class RedisShared {
         );
       }
       try {
-        const result = unpackSessionTokens(value);
+        const blobTokens = unpackSessionTokens(value);
         this.metrics?.increment('redis.getSessionTokens.unpack.success');
-        return result;
+        if (mode === 'blob') {
+          return blobTokens;
+        }
+        if (value) {
+          this.metrics?.increment('redis.getSessionTokens.legacyBlob');
+          if (mode === 'migrate') {
+            this.migrateSessionTokenBlob(uid, blobTokens);
+          }
+        }
+        return mergeSessionTokenStores(blobTokens, hashTokens);
       } catch (e) {
         this.metrics?.increment('redis.getSessionTokens.unpack.err');
         this.log?.error('RedisShared', {
@@ -499,7 +665,7 @@ export class RedisShared {
           error: e,
         });
         this.redis.del(uid).catch(() => {});
-        return {};
+        return hashTokens;
       }
     } catch (e) {
       this.metrics?.increment('redis.getSessionTokens.error');
@@ -510,6 +676,38 @@ export class RedisShared {
     } finally {
       span.end();
     }
+  }
+
+  // Not awaited by the read that triggers it. HSETNX keeps what the hash
+  // already holds, and the blob goes in the same transaction as the copy.
+  private migrateSessionTokenBlob(
+    uid: string,
+    blobTokens: Record<string, unknown>
+  ) {
+    const key = sessionTokenHashKey(uid);
+    const tx = this.redis.multi();
+    for (const [id, token] of Object.entries(blobTokens)) {
+      if (token === null || typeof token !== 'object') {
+        continue;
+      }
+      const fields = sessionTokenHashFields({ ...token, id });
+      for (let i = 0; i < fields.length; i += 2) {
+        tx.hsetnx(key, fields[i], fields[i + 1]);
+      }
+    }
+    tx.del(uid);
+    tx.exec().then(
+      () => {
+        this.metrics?.increment('redis.getSessionTokens.legacyBlob.migrated');
+      },
+      (error) => {
+        this.metrics?.increment('redis.getSessionTokens.legacyBlob.error');
+        this.log?.error('RedisShared', {
+          msg: 'RedisShared: session token blob migration failed',
+          error,
+        });
+      }
+    );
   }
 
   async getAccessTokens(uid: Buffer | string) {
@@ -587,6 +785,51 @@ export class RedisShared {
     // remove keys with null values
     const json = JSON.stringify(token, (k, v) => (v == null ? undefined : v));
     span.setAttribute('redis.touchSessionToken.json.size', json.length);
+    const mode = this.storageMode;
+    try {
+      if (mode === 'blob') {
+        return await this.touchSessionTokenBlob(uid, json);
+      }
+      const hashWrite = this.touchSessionTokenHash(uid, JSON.parse(json));
+      if (mode !== 'dualWrite') {
+        return await hashWrite;
+      }
+      // The blob is what a rolled-back release reads, so its outcome is the
+      // one reported. A failed hash write is counted and does not reject.
+      const [result] = await Promise.all([
+        this.touchSessionTokenBlob(uid, json),
+        hashWrite.catch((error) => {
+          this.metrics?.increment('redis.touchSessionToken.hash.error');
+          this.log?.error('RedisShared', {
+            msg: 'RedisShared: touchSessionToken failed on the hash',
+            error,
+          });
+        }),
+      ]);
+      return result;
+    } finally {
+      span.end();
+    }
+  }
+
+  private async touchSessionTokenHash(
+    uid: string,
+    update: Record<string, unknown>
+  ) {
+    const fields = sessionTokenHashFields(update);
+    if (fields.length === 0) {
+      return 0;
+    }
+    const p1 = this.redis.hset(sessionTokenHashKey(uid), ...fields);
+    // See claimLastAccessTimeWrite: the cancel promise must not reject.
+    const p2 = this.resolveInMs(
+      p1.catch(() => undefined),
+      this.timeoutMs
+    );
+    return Promise.race([p1, p2]);
+  }
+
+  private async touchSessionTokenBlob(uid: string, json: string) {
     if (this.config.touchSessionTokenServerSide === false) {
       const p1 = this.redis.touchSessionToken(uid, json);
       // See claimLastAccessTimeWrite: the cancel promise must not reject.
@@ -594,20 +837,14 @@ export class RedisShared {
         p1.catch(() => undefined),
         this.timeoutMs
       );
-      try {
-        return await Promise.race([p1, p2]);
-      } finally {
-        span.end();
-      }
+      return Promise.race([p1, p2]);
     }
     const p1 = this.touchQueue.then(() =>
       this.touchSessionTokenInTransaction(uid, JSON.parse(json))
     );
     this.touchQueue = p1.catch(() => undefined);
     const p2 = this.resolveInMs(this.touchQueue, this.timeoutMs);
-    const value = await Promise.race([p1, p2]);
-    span.end();
-    return value;
+    return Promise.race([p1, p2]);
   }
 
   private async touchSessionTokenInTransaction(

@@ -1015,7 +1015,7 @@ export const createDB = (
       // telemetry deletion request ping needs to be sent here.
       submitServerDeletionRequest(uid);
       if (this.redis) {
-        await this.redis.del(uid);
+        await this.redis.deleteSessionTokens(uid);
       }
       // reason is a bounded enum, so it is safe to use as a metric tag.
       this.metrics?.increment('db.account.delete', {
@@ -1100,7 +1100,7 @@ export const createDB = (
 
       log.trace('DB.resetAccount', { uid });
       if (this.redis && keepSessions !== true) {
-        await this.redis.del(uid);
+        await this.redis.deleteSessionTokens(uid);
       }
       data.verifierSetAt = Date.now();
 

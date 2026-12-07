@@ -254,7 +254,7 @@ describe('#integration - scripts/prune-tokens', () => {
 
     afterAll(async () => {
       await clearDb();
-      await redis.del(uid.toString('hex'));
+      await redis.deleteSessionTokens(uid.toString('hex'));
     });
 
     it('prunes tokens', async () => {
@@ -315,7 +315,7 @@ describe('#integration - scripts/prune-tokens', () => {
 
     beforeEach(async () => {
       await clearDb();
-      await redis.del(uid.toString('hex'));
+      await redis.deleteSessionTokens(uid.toString('hex'));
       tokens = [];
       devices = [];
 
@@ -352,7 +352,7 @@ describe('#integration - scripts/prune-tokens', () => {
 
     afterEach(async () => {
       await clearDb();
-      await redis.del(uid.toString('hex'));
+      await redis.deleteSessionTokens(uid.toString('hex'));
     });
 
     async function testScript(
