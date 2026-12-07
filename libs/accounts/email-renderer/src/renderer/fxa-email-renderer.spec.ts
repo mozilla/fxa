@@ -101,6 +101,22 @@ describe('FxA Email Renderer', () => {
     expect(email.html).toContain(mockIosUrl);
   });
 
+  // Unlike a snapshot, `-u` can't rewrite this, so inlining can't regress silently.
+  it('inlines the primary button background from the template CSS in renderCadReminderFirst', async () => {
+    const email = await renderer.renderCadReminderFirst({
+      link: mockLink,
+      oneClickLink: mockLinkOneClick,
+      productName: 'Firefox',
+      cssPath: mockCssPath,
+      hideDeviceLink: false,
+      onDesktopOrTabletDevice: false,
+      androidUrl: mockAndroidUrl,
+      iosUrl: mockIosUrl,
+      ...defaultLayoutTemplateValues,
+    });
+    expect(email.html).toMatch(/background:\s*#0060df/);
+  });
+
   it('should render renderCadReminderSecond', async () => {
     const email = await renderer.renderCadReminderSecond({
       link: mockLink,
