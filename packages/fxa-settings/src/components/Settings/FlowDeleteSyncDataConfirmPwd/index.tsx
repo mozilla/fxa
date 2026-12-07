@@ -22,6 +22,12 @@ export type FlowDeleteSyncDataConfirmPwdProps = {
   localizedPageTitle: string;
   navigateBackward: () => void;
   navigateForward: () => void;
+  /** Replaces the default reauthentication. A rejection shows as the step's error. */
+  reauth?: (password: string) => Promise<void>;
+  /** For a flow where this step is not one of two numbered steps. */
+  hideSteps?: boolean;
+  /** Shows above the form, for example the reason why the flow is at this step again. */
+  localizedNotice?: string;
 };
 
 /**
@@ -34,6 +40,9 @@ export const FlowDeleteSyncDataConfirmPwd = ({
   localizedPageTitle,
   navigateBackward,
   navigateForward,
+  reauth,
+  hideSteps = false,
+  localizedNotice,
 }: FlowDeleteSyncDataConfirmPwdProps) => {
   const authClient = useAuthClient();
   const ftlMsgResolver = useFtlMsgResolver();
@@ -50,17 +59,21 @@ export const FlowDeleteSyncDataConfirmPwd = ({
   });
   const { isDirty } = formState;
 
-  const reauth = async ({ password }: FormData) => {
+  const onSubmit = async ({ password }: FormData) => {
     setIsLoading(true);
     setLocalizedBannerError(undefined);
     try {
-      const token = sessionToken()!;
-      await authClient.sessionReauth(
-        token,
-        await authClient.accountEmails(token),
-        password,
-        { reason: 'sync_data' }
-      );
+      if (reauth) {
+        await reauth(password);
+      } else {
+        const token = sessionToken()!;
+        await authClient.sessionReauth(
+          token,
+          await authClient.accountEmails(token),
+          password,
+          { reason: 'sync_data' }
+        );
+      }
       navigateForward();
     } catch (err) {
       const localizedError = getLocalizedErrorMessage(ftlMsgResolver, err);
@@ -75,15 +88,22 @@ export const FlowDeleteSyncDataConfirmPwd = ({
 
   return (
     <FlowContainer
-      title={ftlMsgResolver.getMsg('delete-sync-data-step-1', 'Step 1 of 2')}
+      title={
+        hideSteps
+          ? localizedPageTitle
+          : ftlMsgResolver.getMsg('delete-sync-data-step-1', 'Step 1 of 2')
+      }
       headTitle={localizedPageTitle}
       titleTag="p"
-      titleAriaHidden
+      titleAriaHidden={!hideSteps}
       onBackButtonClick={navigateBackward}
       {...{ localizedBackButtonTitle }}
     >
       <div className="w-full flex flex-col gap-4">
-        <ProgressBar currentStep={1} numberOfSteps={2} />
+        {!hideSteps && <ProgressBar currentStep={1} numberOfSteps={2} />}
+        {localizedNotice && (
+          <Banner type="info" content={{ localizedHeading: localizedNotice }} />
+        )}
         {localizedBannerError && (
           <Banner
             type="error"
@@ -107,7 +127,7 @@ export const FlowDeleteSyncDataConfirmPwd = ({
             Re-enter your password for security
           </h1>
         </FtlMsg>
-        <form onSubmit={handleSubmit(reauth)}>
+        <form onSubmit={handleSubmit(onSubmit)}>
           <InputPassword
             label={ftlMsgResolver.getMsg(
               'delete-sync-data-confirm-pwd-input-label',

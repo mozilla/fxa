@@ -163,7 +163,8 @@ describe('DataCollection', () => {
     const renderWithFlag = (
       syncDataDeletionEnabled: boolean,
       attachedClients = MOCK_SYNC_CLIENTS,
-      hasPassword = true
+      hasPassword = true,
+      syncDataManagementEnabled = false
     ) => {
       const defaultConfig = getDefault();
       const config = {
@@ -171,6 +172,7 @@ describe('DataCollection', () => {
         featureFlags: {
           ...defaultConfig.featureFlags,
           syncDataDeletionEnabled,
+          syncDataManagementEnabled,
         },
       };
       renderWithRouter(
@@ -197,6 +199,23 @@ describe('DataCollection', () => {
       expect(
         screen.getByRole('link', { name: 'Delete synced data' })
       ).toHaveAttribute('href', '/settings/delete_sync_data');
+    });
+
+    it('links only to the manage page when the management feature flag is on', () => {
+      renderWithFlag(true, MOCK_SYNC_CLIENTS, true, true);
+      expect(
+        screen.getByRole('link', { name: 'Manage synced data' })
+      ).toHaveAttribute('href', '/settings/sync_data');
+      expect(
+        screen.queryByRole('link', { name: 'Delete synced data' })
+      ).not.toBeInTheDocument();
+    });
+
+    it('has no link to the manage page when the management feature flag is off', () => {
+      renderWithFlag(true);
+      expect(
+        screen.queryByRole('link', { name: /Manage synced data/ })
+      ).not.toBeInTheDocument();
     });
 
     it('hides the row when no attached client can sync', () => {

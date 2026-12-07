@@ -42,13 +42,18 @@ const config = {
   },
 };
 
-const storyWithContext = (account: Partial<Account>) => () => (
-  <AppContext.Provider
-    value={mockAppContext({ account: account as Account, config })}
-  >
-    <DataCollection />
-  </AppContext.Provider>
-);
+const storyWithContext =
+  (account: Partial<Account>, storyConfig = config) =>
+  () => (
+    <AppContext.Provider
+      value={mockAppContext({
+        account: account as Account,
+        config: storyConfig,
+      })}
+    >
+      <DataCollection />
+    </AppContext.Provider>
+  );
 
 export const CollectionOn = storyWithContext(accountWithMetrics);
 
@@ -60,4 +65,12 @@ type Story = StoryObj<typeof DataCollection>;
 export const SyncedData: Story = {
   name: 'Synced data row',
   render: storyWithContext(accountWithSyncCapableDevices),
+};
+
+export const SyncedDataWithManage: Story = {
+  name: 'Synced data row with the manage link',
+  render: storyWithContext(accountWithSyncCapableDevices, {
+    ...config,
+    featureFlags: { ...config.featureFlags, syncDataManagementEnabled: true },
+  }),
 };

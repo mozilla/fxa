@@ -10,6 +10,7 @@ import { sortAndFilterConnectedClients } from '../ConnectedServices';
 import type { SyncCapableDevice } from '../FlowDeleteSyncDataDevices';
 
 export const DELETE_SYNC_DATA_PATH = `${SETTINGS_PATH}/delete_sync_data`;
+export const SYNC_DATA_PATH = `${SETTINGS_PATH}/sync_data`;
 
 /**
  * One row per device name, like Connected Services, keeping names where any

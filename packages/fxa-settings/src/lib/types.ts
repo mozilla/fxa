@@ -39,6 +39,7 @@ export enum MfaReason {
   createPasskey = 'create passkey',
   removePasskey = 'remove passkey',
   deleteSyncData = 'delete sync data',
+  manageSyncData = 'manage sync data',
   test = 'test',
 }
 

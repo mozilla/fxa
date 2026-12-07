@@ -32,6 +32,8 @@ type ModalProps = {
   confirmBtnGleanDataAttrs?: GleanClickEventDataAttrs;
   'data-testid'?: string;
   isLoading?: boolean;
+  /** Disables the close button, for an action that must finish first. */
+  dismissDisabled?: boolean;
 };
 
 export const Modal = ({
@@ -49,6 +51,7 @@ export const Modal = ({
   confirmBtnGleanDataAttrs,
   'data-testid': testid = 'modal',
   isLoading = false,
+  dismissDisabled = false,
 }: ModalProps) => {
   const modalInsideRef = useClickOutsideEffect<HTMLDivElement>(onDismiss);
   const tabFenceRef = useChangeFocusEffect();
@@ -86,7 +89,8 @@ export const Modal = ({
                 data-testid="modal-dismiss"
                 onClick={(event) => onDismiss()}
                 title={ftlMsgResolver.getMsg('modal-close-title', 'Close')}
-                className="rounded focus-visible-default nova:rounded-full nova:transition-colors nova:hover:bg-button-hover nova:active:bg-button-active"
+                disabled={dismissDisabled}
+                className="rounded focus-visible-default nova:rounded-full nova:transition-colors nova:hover:bg-button-hover nova:active:bg-button-active disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <CloseIcon className="w-4 h-4 m-3 fill-current" />
               </button>

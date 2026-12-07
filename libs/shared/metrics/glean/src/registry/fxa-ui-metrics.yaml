@@ -5046,6 +5046,100 @@ delete_sync_data:
           when data was deleted but a device could not be signed out
         type: string
 
+sync_data_manage:
+  view:
+    type: event
+    description: |
+      View of the list of synced data types on the Manage synced data page
+      in Settings, after the MFA guard and the password step
+    send_in_pings:
+      - events
+    notification_emails:
+      - vzare@mozilla.com
+      - fxa-staff@mozilla.com
+    bugs:
+      - https://mozilla-hub.atlassian.net/browse/FXA-14947
+    data_reviews:
+      - https://bugzilla.mozilla.org/show_bug.cgi?id=1830504
+      - https://bugzilla.mozilla.org/show_bug.cgi?id=1844121
+    expires: never
+    data_sensitivity:
+      - interaction
+  collection_view:
+    type: event
+    description: |
+      View of the items of one type of synced data on the Manage synced data
+      page
+    send_in_pings:
+      - events
+    notification_emails:
+      - vzare@mozilla.com
+      - fxa-staff@mozilla.com
+    bugs:
+      - https://mozilla-hub.atlassian.net/browse/FXA-14947
+    data_reviews:
+      - https://bugzilla.mozilla.org/show_bug.cgi?id=1830504
+      - https://bugzilla.mozilla.org/show_bug.cgi?id=1844121
+    expires: never
+    data_sensitivity:
+      - interaction
+    extra_keys:
+      reason:
+        description: |
+          The name of the type of synced data, for example 'bookmarks'.
+          'other' replaces a name that the page does not know.
+        type: string
+  delete_success:
+    type: event
+    description: |
+      A delete of items or of one type of synced data succeeded on the
+      Manage synced data page
+    send_in_pings:
+      - events
+    notification_emails:
+      - vzare@mozilla.com
+      - fxa-staff@mozilla.com
+    bugs:
+      - https://mozilla-hub.atlassian.net/browse/FXA-14947
+    data_reviews:
+      - https://bugzilla.mozilla.org/show_bug.cgi?id=1830504
+      - https://bugzilla.mozilla.org/show_bug.cgi?id=1844121
+    expires: never
+    data_sensitivity:
+      - interaction
+    extra_keys:
+      reason:
+        description: |
+          'items' or 'collection', then '_' and the name of the type of
+          synced data, for example 'items_bookmarks'. 'other' replaces a name
+          that the page does not know. Never a record id or content.
+        type: string
+  delete_error:
+    type: event
+    description: |
+      A delete of items or of one type of synced data failed on the Manage
+      synced data page
+    send_in_pings:
+      - events
+    notification_emails:
+      - vzare@mozilla.com
+      - fxa-staff@mozilla.com
+    bugs:
+      - https://mozilla-hub.atlassian.net/browse/FXA-14947
+    data_reviews:
+      - https://bugzilla.mozilla.org/show_bug.cgi?id=1830504
+      - https://bugzilla.mozilla.org/show_bug.cgi?id=1844121
+    expires: never
+    data_sensitivity:
+      - interaction
+    extra_keys:
+      reason:
+        description: |
+          'items' or 'collection', then '_' and the name of the type of
+          synced data, for example 'items_bookmarks'. 'other' replaces a name
+          that the page does not know. Never a record id or content.
+        type: string
+
 error:
   view:
     type: event

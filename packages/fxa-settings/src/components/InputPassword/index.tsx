@@ -11,8 +11,8 @@ import { ReactComponent as ShowPassword } from '../Icons/nova/show-password.min.
 import { ReactComponent as ShowPasswordSlash } from '../Icons/nova/show-password-slash.min.svg';
 import { withNova } from '../../lib/nova';
 
-const OpenEye = withNova(OpenEyeLegacy, ShowPassword);
-const ClosedEye = withNova(ClosedEyeLegacy, ShowPasswordSlash);
+export const OpenEye = withNova(OpenEyeLegacy, ShowPassword);
+export const ClosedEye = withNova(ClosedEyeLegacy, ShowPasswordSlash);
 
 export type InputPasswordProps = Omit<InputTextProps, 'type'>;
 

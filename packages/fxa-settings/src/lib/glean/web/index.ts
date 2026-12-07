@@ -381,6 +381,13 @@ export const eventsMap = {
     error: 'delete_sync_data_error',
   },
 
+  syncDataManage: {
+    view: 'sync_data_manage_view',
+    collectionView: 'sync_data_manage_collection_view',
+    deleteSuccess: 'sync_data_manage_delete_success',
+    deleteError: 'sync_data_manage_delete_error',
+  },
+
   passwordlessReg: {
     view: 'reg_otp_view',
     engage: 'reg_otp_engage',

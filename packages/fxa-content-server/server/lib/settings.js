@@ -148,6 +148,9 @@ const settingsConfig = {
     passwordlessEnabled: config.get('featureFlags.passwordlessEnabled'),
     novaDesignSystem: config.get('featureFlags.novaDesignSystem'),
     syncDataDeletionEnabled: config.get('featureFlags.syncDataDeletionEnabled'),
+    syncDataManagementEnabled: config.get(
+      'featureFlags.syncDataManagementEnabled'
+    ),
   },
   darkMode: {
     enabled: config.get('darkMode.enabled'),

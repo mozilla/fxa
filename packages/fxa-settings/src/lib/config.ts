@@ -135,6 +135,7 @@ export interface Config {
     passwordlessEnabled?: boolean;
     novaDesignSystem?: boolean;
     syncDataDeletionEnabled?: boolean;
+    syncDataManagementEnabled?: boolean;
   };
   darkMode?: {
     enabled?: boolean;

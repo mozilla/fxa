@@ -14,7 +14,7 @@ import {
   mockSession,
   mockAuthClient,
 } from '../../models/mocks';
-import { Config } from '../../lib/config';
+import { Config, getDefault } from '../../lib/config';
 import { SETTINGS_PATH } from '../../constants';
 import AppLocalizationProvider from 'fxa-react/lib/AppLocalizationProvider';
 import * as utils from 'fxa-react/lib/utils';
@@ -640,6 +640,43 @@ describe('Settings App', () => {
         expect(await findByTestId('mfa-guard')).toBeInTheDocument();
       }
     );
+  });
+
+  describe('sync_data route', () => {
+    const renderAtSyncData = (syncDataManagementEnabled: boolean) => {
+      const defaultConfig = getDefault();
+      const config = {
+        ...defaultConfig,
+        featureFlags: {
+          ...defaultConfig.featureFlags,
+          syncDataManagementEnabled,
+        },
+      };
+      return renderWithRouter(
+        <AppContext.Provider
+          value={mockAppContext({ session: mockSession(true), config })}
+        >
+          <Subject />
+        </AppContext.Provider>,
+        { route: SETTINGS_PATH + '/sync_data' }
+      );
+    };
+
+    it('renders the page with MFA guard when the feature flag is on', async () => {
+      const { findByTestId } = renderAtSyncData(true);
+      expect(await findByTestId('mfa-guard')).toBeInTheDocument();
+    });
+
+    it('leaves the app for the 404 page when the feature flag is off', async () => {
+      const hardNavigateSpy = jest
+        .spyOn(utils, 'hardNavigate')
+        .mockImplementation(() => {});
+      renderAtSyncData(false);
+      await waitFor(() =>
+        expect(hardNavigateSpy).toHaveBeenCalledWith('/404', {}, false, true)
+      );
+      hardNavigateSpy.mockRestore();
+    });
   });
 
   describe('prevents access to certain routes when account has no password', () => {

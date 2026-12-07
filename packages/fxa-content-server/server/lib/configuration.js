@@ -220,6 +220,12 @@ const conf = (module.exports = convict({
       format: Boolean,
       env: 'FEATURE_FLAGS_SYNC_DATA_DELETION_ENABLED',
     },
+    syncDataManagementEnabled: {
+      default: false,
+      doc: 'Enables the "Manage synced data" page in Settings. Needs the auth-server syncDataManagement switch on too.',
+      format: Boolean,
+      env: 'FEATURE_FLAGS_SYNC_DATA_MANAGEMENT_ENABLED',
+    },
   },
   passkeys: {
     maxPerUser: {

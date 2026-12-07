@@ -3654,6 +3654,109 @@ export default class AuthClient {
   }
 
   /**
+   * Lists the account's Sync collections. Needs the same token and session
+   * as `destroySyncData`, like the other `syncData*` methods, and the password
+   * re-entry must be at most 15 minutes old (else errno 237).
+   *
+   * @param clientState - base64url of the first 16 bytes of SHA-256(kB). The
+   *   server answers errno 107 with `reason: 'sync_key_mismatch'` when Sync
+   *   storage holds a different key.
+   */
+  async syncDataCollections(
+    jwt: string,
+    clientState: string,
+    headers?: Headers
+  ): Promise<{
+    collections: Array<{
+      name: string;
+      modified: number;
+      count: number;
+      usageKb: number;
+    }>;
+  }> {
+    return this.jwtPost(
+      '/account/sync_data/collections',
+      jwt,
+      { clientState },
+      headers
+    );
+  }
+
+  /**
+   * Reads encrypted records from one Sync collection, newest first.
+   *
+   * `lastModified` is the last modified time of the collection. Errno 203 with
+   * `reason: 'too_large'` means the page was over 4 MB; ask for a smaller `limit`.
+   */
+  async syncDataRecords(
+    jwt: string,
+    params: {
+      clientState: string;
+      collection: string;
+      limit?: number;
+      offset?: string;
+      ids?: string[];
+    },
+    headers?: Headers
+  ): Promise<{
+    records: Array<{ id: string; modified: number; payload: string }>;
+    nextOffset?: string;
+    lastModified?: number;
+  }> {
+    return this.jwtPost('/account/sync_data/records', jwt, params, headers);
+  }
+
+  /**
+   * Writes tombstones, or a bookmark folder, to `history`, `passwords`,
+   * `addresses`, `creditcards`, `forms` or `bookmarks`. A payload is at most
+   * 512 bytes, or 256 KB in `bookmarks`; the request is at most 512 KB.
+   * The server accepts only tombstones outside `bookmarks`, at most 20
+   * other records per request in `bookmarks`, and no duplicate ids.
+   *
+   * @param params.ifUnmodifiedSince - `lastModified` from `syncDataRecords`
+   *   or from the previous write. The server answers errno 107 with
+   *   `reason: 'sync_conflict'` when the collection changed after it; read
+   *   the collection again and retry.
+   * @returns `lastModified` is the modified time of this write, when Sync
+   *   storage reports one.
+   */
+  async syncDataWriteRecords(
+    jwt: string,
+    params: {
+      clientState: string;
+      collection: string;
+      records: Array<{ id: string; payload: string }>;
+      ifUnmodifiedSince?: number;
+    },
+    headers?: Headers
+  ): Promise<{
+    success: string[];
+    failed: Record<string, string>;
+    lastModified?: number;
+  }> {
+    return this.jwtPost(
+      '/account/sync_data/records/write',
+      jwt,
+      params,
+      headers
+    );
+  }
+
+  /** Deletes the server copy of one Sync collection, except `crypto`, `meta` and `clients`. */
+  async syncDataDestroyCollection(
+    jwt: string,
+    params: { clientState: string; collection: string },
+    headers?: Headers
+  ): Promise<{ deleted: boolean }> {
+    return this.jwtPost(
+      '/account/sync_data/collection/destroy',
+      jwt,
+      params,
+      headers
+    );
+  }
+
+  /**
    * Fetches the wrap envelope for one passkey, so the client can unseal `kB`
    * without a password.
    *

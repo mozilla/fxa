@@ -284,6 +284,66 @@ const ACCOUNT_SYNC_DATA_DESTROY_POST = {
   },
 };
 
+const syncDataManageDocs = (path: string, note: string) => ({
+  ...TAGS_ACCOUNT,
+  description: path,
+  notes: [
+    swaggerText`
+      🔒 Authenticated with an MFA token scoped \`mfa:sync_data\`, on a session that has re-entered its password via \`/session/reauth\` in the last 15 minutes
+
+      ${note}
+
+      \`clientState\` is the base64url of the first 16 bytes of SHA-256(kB). Record payloads are Sync ciphertext; the server never decrypts them.
+    `,
+  ],
+  plugins: {
+    'hapi-swagger': {
+      responses: {
+        400: {
+          description: swaggerText`
+            Failing requests may be caused by the following errors (this is not an exhaustive list):
+            - \`errno: 107\` with \`reason: sync_key_mismatch\` - \`clientState\` is not the Sync key that Sync storage holds for the account, for example after a password reset
+            - \`errno: 107\` with \`reason: sync_conflict\` - the collection changed after \`ifUnmodifiedSince\`; read it again and retry
+          `,
+        },
+        401: {
+          description: swaggerText`
+            Failing requests may be caused by the following errors (this is not an exhaustive list):
+            - \`errno: 223\` - Invalid MFA token
+            - \`errno: 237\` - The session has not re-entered its password in the last 15 minutes
+          `,
+        },
+        500: {
+          description: swaggerText`
+            Failing requests may be caused by the following errors (this is not an exhaustive list):
+            - \`errno: 203\` - Backend service failure (tokenserver or syncstorage). \`reason: too_large\` means the Sync storage response was over 4 MB; ask for a smaller \`limit\`
+          `,
+        },
+      },
+    },
+  },
+});
+
+const ACCOUNT_SYNC_DATA_COLLECTIONS_POST = syncDataManageDocs(
+  '/account/sync_data/collections',
+  "Lists the account's Sync collections with the last modified time, record count and size in KB. The list is empty when the account has no Sync data."
+);
+
+const ACCOUNT_SYNC_DATA_RECORDS_POST = syncDataManageDocs(
+  '/account/sync_data/records',
+  'Reads encrypted records from one Sync collection, newest first. Pass `nextOffset` from the response as `offset` to read the next page. `lastModified` is the last modified time of the collection. Collection names are lowercase; `meta` is refused.'
+);
+
+const ACCOUNT_SYNC_DATA_RECORDS_WRITE_POST = syncDataManageDocs(
+  '/account/sync_data/records/write',
+  'Writes encrypted records to one of the collections `history`, `passwords`, `addresses`, `creditcards`, `forms` and `bookmarks`. The settings page uses it to write tombstones and to rewrite a bookmark folder. A payload is the Sync envelope `{"ciphertext":<base64>,"IV":<base64 of 16 bytes>,"hmac":<64 lowercase hex>}` with no other keys or whitespace, of at most 512 bytes, or 256 KB in `bookmarks`; the request body is at most 512 KB. Outside `bookmarks` the ciphertext must have the length of the encrypted tombstone `{"id":<id>,"deleted":true}` for the record id; in `bookmarks` at most 20 records per request may have another length. Record ids must be unique in one request. With `ifUnmodifiedSince` (the `lastModified` of a read or of the previous write), the write fails when the collection changed after that time. The response has `lastModified` when Sync storage reports the modified time of the write.'
+);
+
+const ACCOUNT_SYNC_DATA_COLLECTION_DESTROY_POST = syncDataManageDocs(
+  '/account/sync_data/collection/destroy',
+  'Deletes one Sync collection from the Sync storage service. Devices that still hold the data upload it again. Collection names are lowercase; `crypto`, `meta` and `clients` are refused.'
+);
+
 const ACCOUNT_METRICS_OPT_POST = {
   ...TAGS_ACCOUNT,
   description: '/account/metrics_opt',
@@ -308,6 +368,10 @@ const API_DOCS = {
   ACCOUNT_STATUS_GET,
   ACCOUNT_STATUS_POST,
   ACCOUNT_SYNC_DATA_DESTROY_POST,
+  ACCOUNT_SYNC_DATA_COLLECTIONS_POST,
+  ACCOUNT_SYNC_DATA_RECORDS_POST,
+  ACCOUNT_SYNC_DATA_RECORDS_WRITE_POST,
+  ACCOUNT_SYNC_DATA_COLLECTION_DESTROY_POST,
 };
 
 export default API_DOCS;

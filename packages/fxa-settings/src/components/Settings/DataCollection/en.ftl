@@ -16,3 +16,7 @@ dc-subheader-synced-data = Synced data
 # <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
 dc-synced-data-content = Delete synced data stored on { -brand-mozilla }’s servers. This won’t automatically delete data on your devices or turn off syncing. To manage what syncs on this device, <accountSettingsLink>go to Account and sync</accountSettingsLink> in { -brand-firefox } Settings.
 dc-synced-data-delete-button = Delete synced data
+dc-synced-data-manage-button = Manage synced data
+# Shows in place of dc-synced-data-content when the row links to the Manage synced data page.
+# <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
+dc-synced-data-manage-content = View or delete synced data stored on { -brand-mozilla }’s servers. To manage what syncs on this device, <accountSettingsLink>go to Account and sync</accountSettingsLink> in { -brand-firefox } Settings.

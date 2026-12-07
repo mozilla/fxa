@@ -97,7 +97,13 @@ async function configureSentry(server, config, processName = 'key_server') {
           ip_address: request.app?.clientAddress || UNKNOWN,
         });
         Sentry.setExtra('acceptLanguage', request.app?.acceptLanguage || {});
-        Sentry.setExtra('request_payload', filterExtras(request.payload || {}));
+        // These payloads are the Sync key id and encrypted Sync records.
+        Sentry.setExtra(
+          'request_payload',
+          request.route.path.includes('/account/sync_data/')
+            ? '[Filtered]'
+            : filterExtras(request.payload || {})
+        );
         Sentry.setExtra('request_headers', filterExtras(request.headers || {}));
         Sentry.setExtra('request_params', filterExtras(request.params || {}));
         return h.continue;

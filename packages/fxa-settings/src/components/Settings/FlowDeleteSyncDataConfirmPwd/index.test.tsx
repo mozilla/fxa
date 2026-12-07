@@ -24,7 +24,9 @@ const mockAuthClient = {
   sessionReauth: jest.fn(),
 };
 
-const renderStep = () => {
+const renderStep = (
+  props: Partial<React.ComponentProps<typeof FlowDeleteSyncDataConfirmPwd>> = {}
+) => {
   const navigateForward = jest.fn();
   renderWithRouter(
     <AppContext.Provider
@@ -37,6 +39,7 @@ const renderStep = () => {
         localizedPageTitle="Delete synced data"
         navigateBackward={jest.fn()}
         {...{ navigateForward }}
+        {...props}
       />
     </AppContext.Provider>
   );
@@ -98,6 +101,43 @@ describe('FlowDeleteSyncDataConfirmPwd', () => {
 
     await screen.findByText('Unexpected error');
     expect(navigateForward).not.toHaveBeenCalled();
+  });
+
+  describe('with a reauth prop', () => {
+    it('calls it with the password in place of the default reauthentication', async () => {
+      const reauth = jest.fn().mockResolvedValue(undefined);
+      const { navigateForward, user } = renderStep({ reauth });
+
+      await submitPassword(user);
+
+      await waitFor(() => expect(navigateForward).toHaveBeenCalled());
+      expect(reauth).toHaveBeenCalledWith('hunter22');
+      expect(mockAuthClient.sessionReauth).not.toHaveBeenCalled();
+    });
+
+    it('shows its rejection as the step error and stays on the step', async () => {
+      const reauth = jest
+        .fn()
+        .mockRejectedValue(AuthUiErrors.INCORRECT_PASSWORD);
+      const { navigateForward, user } = renderStep({ reauth });
+
+      await submitPassword(user);
+
+      await screen.findByText('Incorrect password');
+      expect(navigateForward).not.toHaveBeenCalled();
+    });
+  });
+
+  it('shows the page title in place of the step count with hideSteps', () => {
+    renderStep({ hideSteps: true });
+    expect(screen.getByText('Delete synced data')).toBeInTheDocument();
+    expect(screen.queryByText('Step 1 of 2')).not.toBeInTheDocument();
+    expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
+  });
+
+  it('shows the notice above the form', () => {
+    renderStep({ localizedNotice: 'This page locked.' });
+    expect(screen.getByText('This page locked.')).toBeInTheDocument();
   });
 
   it('shows a banner when the email lookup fails, and lets the user retry', async () => {

@@ -18,6 +18,7 @@ import * as dtmDesktop from './web/dtmDesktop';
 import * as firefoxPromo from './web/firefoxPromo';
 import * as pairing from './web/pairing';
 import * as recoveryKey from './web/recoveryKey';
+import * as syncDataManage from './web/syncDataManage';
 
 // Settings, CAD and DTM events, split out so sign-in routes do not bundle them.
 export const recordLazyEventMetric = (
@@ -319,6 +320,24 @@ export const recordLazyEventMetric = (
       break;
     case 'delete_sync_data_error':
       deleteSyncData.error.record({
+        reason: gleanPingMetrics?.event?.['reason'] || '',
+      });
+      break;
+    case 'sync_data_manage_view':
+      syncDataManage.view.record();
+      break;
+    case 'sync_data_manage_collection_view':
+      syncDataManage.collectionView.record({
+        reason: gleanPingMetrics?.event?.['reason'] || '',
+      });
+      break;
+    case 'sync_data_manage_delete_success':
+      syncDataManage.deleteSuccess.record({
+        reason: gleanPingMetrics?.event?.['reason'] || '',
+      });
+      break;
+    case 'sync_data_manage_delete_error':
+      syncDataManage.deleteError.record({
         reason: gleanPingMetrics?.event?.['reason'] || '',
       });
       break;

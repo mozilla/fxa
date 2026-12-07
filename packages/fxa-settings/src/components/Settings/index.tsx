@@ -68,6 +68,11 @@ const MfaGuardPageDeleteSyncData = lazy(() =>
     default: m.MfaGuardPageDeleteSyncData,
   }))
 );
+const MfaGuardPageSyncData = lazy(() =>
+  import('./PageSyncData').then((m) => ({
+    default: m.MfaGuardPageSyncData,
+  }))
+);
 const PageMfaGuardRecoveryPhoneRemove = lazy(() =>
   import('./PageRecoveryPhoneRemove').then((m) => ({
     default: m.PageMfaGuardRecoveryPhoneRemove,
@@ -291,6 +296,9 @@ export const Settings = ({
                 path="delete_sync_data"
                 element={<MfaGuardPageDeleteSyncData />}
               />
+            )}
+            {config.featureFlags?.syncDataManagementEnabled && (
+              <Route path="sync_data" element={<MfaGuardPageSyncData />} />
             )}
           </>
         ) : (

@@ -2434,6 +2434,14 @@ const convictConf = convict({
       format: Boolean,
     },
   },
+  syncDataManagement: {
+    enabled: {
+      default: false,
+      doc: 'Enable the /account/sync_data routes that list, read, write and delete Sync collections for the settings page.',
+      env: 'SYNC_DATA_MANAGEMENT__ENABLED',
+      format: Boolean,
+    },
+  },
   support: {
     secretBearerToken: {
       default: 'YOU MUST CHANGE ME',

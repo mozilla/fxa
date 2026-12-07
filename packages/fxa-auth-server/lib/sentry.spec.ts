@@ -171,6 +171,32 @@ describe('Sentry', () => {
     expect(throws).toBe(false);
   });
 
+  describe('request_payload extra', () => {
+    const payloadExtra = async (path: string, payload: object) => {
+      await configureSentry(server, config);
+      server.route({ method: 'POST', path, handler: () => ({}) });
+      await server.inject({ method: 'POST', url: path, payload });
+      return mockSetExtra.mock.calls.find(
+        ([name]) => name === 'request_payload'
+      )?.[1];
+    };
+
+    it('drops the whole payload of the Sync data routes', async () => {
+      await expect(
+        payloadExtra('/v1/account/sync_data/records/write', {
+          clientState: 'AAAAAAAAAAAAAAAAAAAAAA',
+          records: [{ id: 'rec1', payload: 'ciphertext' }],
+        })
+      ).resolves.toBe('[Filtered]');
+    });
+
+    it('keeps the filtered payload of other routes', async () => {
+      await expect(
+        payloadExtra('/v1/account/status', { uid: 'abc', authPW: 'secret123' })
+      ).resolves.toEqual({ uid: 'abc', authPW: '[Filtered]' });
+    });
+  });
+
   it('captures internal validation error', async () => {
     await configureSentry(server, config);
     const err = error.internalValidationError('internalError', {

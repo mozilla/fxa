@@ -72,7 +72,8 @@
     "passkeyPasswordlessSyncEnabled": true,
     "passwordlessEnabled": true,
     "novaDesignSystem": true,
-    "syncDataDeletionEnabled": true
+    "syncDataDeletionEnabled": true,
+    "syncDataManagementEnabled": true
   },
   "darkMode": {
     "enabled": true

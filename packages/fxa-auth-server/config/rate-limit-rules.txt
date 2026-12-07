@@ -244,6 +244,13 @@ passkeyWrapsDelete                     : uid               : 30          : 24 ho
 syncDataDestroy                        : ip_uid            : 5           : 15 minutes      : 15 minutes  : block
 syncDataDestroy                        : uid               : 10          : 24 hours        : 24 hours    : block
 
+# Sync data viewer in Settings. One page view reads the collection list, crypto/keys, and several pages of records.
+syncDataRead                           : ip_uid            : 300         : 15 minutes      : 15 minutes  : block
+syncDataRead                           : uid               : 2000        : 24 hours        : 24 hours    : block
+# Item deletes (tombstone writes) and collection deletes from the same page.
+syncDataWrite                          : ip_uid            : 60          : 15 minutes      : 15 minutes  : block
+syncDataWrite                          : uid               : 300         : 24 hours        : 24 hours    : block
+
 #
 # Passwordless Authentication OTP Limits
 # Controls the rate at which passwordless OTP codes can be sent and verified

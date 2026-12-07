@@ -470,6 +470,10 @@
   "syncDataDeletion": {
     "enabled": true
   },
+  "syncDataManagement": {
+    "enabled": true
+  },
+  "syncTokenserverUrl": "http://localhost:8000/1.0/sync/1.5",
   "passkeys": {
     "enabled": true,
     "registrationEnabled": true,

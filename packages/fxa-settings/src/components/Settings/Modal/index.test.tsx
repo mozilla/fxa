@@ -165,3 +165,13 @@ it('shifts focus to the tab fence when opened', () => {
   );
   expect(document.activeElement).toBe(screen.getByTestId('modal-tab-fence'));
 });
+
+it('disables the close button when dismissDisabled is set', () => {
+  renderWithRouter(
+    <Modal headerId="h" descId="d" onDismiss={jest.fn()} dismissDisabled>
+      <div id="h">Header</div>
+      <div id="d">Description</div>
+    </Modal>
+  );
+  expect(screen.getByTitle('Close')).toBeDisabled();
+});

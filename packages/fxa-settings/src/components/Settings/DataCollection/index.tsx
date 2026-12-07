@@ -136,6 +136,7 @@ export const DataCollection = forwardRef<HTMLDivElement>((_, ref) => {
               canOpenSyncPreferences={isFirefoxDesktopFromFxaStatus(
                 latestFxaStatus
               )}
+              canManage={!!config.featureFlags?.syncDataManagementEnabled}
             />
           </>
         )}

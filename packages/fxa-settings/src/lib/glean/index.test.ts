@@ -286,6 +286,7 @@ describe('lib/glean', () => {
           'firefoxPromo',
           'deleteAccount',
           'deleteSyncData',
+          'syncDataManage',
           'dtmDesktop',
           'dtmMobile',
           'recoveryKey',
@@ -2084,6 +2085,20 @@ describe('lib/glean', () => {
         await GleanMetrics.isDone();
         sinon.assert.calledWith(setEventNameStub, 'delete_sync_data_error');
         sinon.assert.calledWith(setEventReasonStub, 'sign_out_failed');
+      });
+    });
+
+    describe('syncDataManage', () => {
+      it('submits the delete kind and the collection name as the reason', async () => {
+        GleanMetrics.syncDataManage.deleteSuccess({
+          event: { reason: 'items_bookmarks' },
+        });
+        await GleanMetrics.isDone();
+        sinon.assert.calledWith(
+          setEventNameStub,
+          'sync_data_manage_delete_success'
+        );
+        sinon.assert.calledWith(setEventReasonStub, 'items_bookmarks');
       });
     });
 

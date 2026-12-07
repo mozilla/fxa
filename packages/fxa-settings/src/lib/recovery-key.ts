@@ -73,12 +73,17 @@ export async function createRecoveryKeyWithReauth(
   return recoveryKey;
 }
 
-async function reauthForKeys(
-  authClient: RecoveryKeyAuthClient,
+/** Reauthenticates the session and returns what `accountKeys` needs to fetch kB. */
+export async function reauthForKeys(
+  authClient: Pick<
+    AuthClient,
+    'accountEmails' | 'sessionReauth' | 'sessionReauthWithAuthPW'
+  >,
   sessionToken: string,
-  credentials: ReauthCredentials
+  credentials: ReauthCredentials,
+  reason = 'recovery_key'
 ) {
-  const options = { keys: true, reason: 'recovery_key' };
+  const options = { keys: true, reason };
   const { keyFetchToken, unwrapBKey } =
     'password' in credentials
       ? await authClient.sessionReauth(
