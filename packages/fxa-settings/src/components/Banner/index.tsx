@@ -46,7 +46,7 @@ export const Banner = ({
     }
   }, [gleanId]);
 
-  const iconClassName = `shrink-0 ${iconAlignClassName} nova:absolute nova:top-3.5 nova:start-4`;
+  const iconClassName = `shrink-0 ${iconAlignClassName} nova:absolute nova:top-3.5 nova:start-3`;
   return (
     <div
       id={bannerId || ''}
@@ -55,8 +55,8 @@ export const Banner = ({
           ? classNames(
               'my-4 flex flex-row no-wrap items-center px-4 py-3 gap-3.5 rounded-md border border-transparent text-sm text-grey-700 nova:text-default',
               // Nova message bar: neutral body, status tint on a start-edge icon strip.
-              'nova:relative nova:overflow-hidden nova:items-start nova:justify-start nova:text-start nova:gap-3 nova:p-3 nova:ps-16 nova:rounded-xl nova:border-deemphasized nova:bg-box nova:bg-none',
-              'nova:before:absolute nova:before:inset-y-0 nova:before:start-0 nova:before:w-12',
+              'nova:relative nova:overflow-hidden nova:items-start nova:justify-start nova:text-start nova:gap-3 nova:p-3 nova:ps-14 nova:rounded-xl nova:border-deemphasized nova:bg-box nova:bg-none',
+              'nova:before:absolute nova:before:inset-y-0 nova:before:start-0 nova:before:w-10',
               className,
               textAlignClassName,
               textAlignClassName === 'text-center' && 'justify-center',
@@ -84,14 +84,11 @@ export const Banner = ({
         <>
           {/* Icon fills use 'currentColor' (from text color) for better accessibility in HCM mode */}
           {type === 'error' && (
-            <ErrorIcon
-              className={`${iconClassName} nova:text-icon-critical`}
-              aria-hidden
-            />
+            <ErrorIcon className={iconClassName} aria-hidden />
           )}
           {type === 'info' && (
             <InfoIcon
-              className={`${iconClassName} nova:text-icon-information ${isFancy ? 'hidden nova:block' : ''}`}
+              className={`${iconClassName} ${isFancy ? 'hidden nova:block' : ''}`}
               aria-hidden
             />
           )}
@@ -104,14 +101,14 @@ export const Banner = ({
           )}
           {type === 'success' && (
             <CheckmarkCircleOutlineCurrentIcon
-              className={`${iconClassName} nova:text-icon-success`}
+              className={iconClassName}
               mode="success"
               ariaHidden
             />
           )}
           {type === 'warning' && (
             <WarningIcon
-              className={`${iconClassName} nova:text-icon-warning`}
+              className={iconClassName}
               mode="attention"
               ariaHidden
             />
@@ -174,7 +171,7 @@ export const Banner = ({
                   'hover:bg-gradient-to-tr hover:from-blue-700/10 hover:to-purple-600/10 focus:bg-gradient-to-tr focus:from-blue-800/10 focus:to-purple-700/10',
                 type === 'success' && 'hover:bg-green-400 focus:bg-green-500',
                 type === 'warning' && 'hover:bg-orange-100 focus:bg-orange-200',
-                'nova:hover:bg-button-hover nova:hover:bg-none nova:focus:bg-button-hover nova:focus:bg-none nova:transition-colors'
+                'nova:rounded-full nova:hover:bg-button-hover nova:hover:bg-none nova:focus:bg-button-hover nova:focus:bg-none nova:active:bg-button-active nova:transition-colors'
               )}
               type="button"
               onClick={dismissButton.action}
