@@ -1,8 +1,8 @@
 {
-  "commit": "01bdbc6349dc8163b72e437e7e9e28ec8641fbc3",
-  "summary": "Merge pull request #21934 from mozilla/dependabot/github_actions/mozilla/probe-scraper/dot-github/workflows/glean.yaml-b6baf1a9e4297efd45506771205618bbc3c37277",
-  "description": "chore(deps): bump mozilla/probe-scraper/.github/workflows/glean.yaml from df34c8f66d7ab416a924247d386f10b4600bc53a to b6baf1a9e4297efd45506771205618bbc3c37277",
-  "timestamp": 1796666306000,
+  "commit": "1dca59846f3703f29a45aa4a4102a4e75b03a4e7",
+  "summary": "Merge pull request #21930 from mozilla/agent-904199",
+  "description": "docs(adr): set the status of decided ADRs",
+  "timestamp": 1796666464000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
