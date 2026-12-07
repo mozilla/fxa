@@ -86,6 +86,7 @@ app-footer-terms-of-service = Condiții de utilizare a serviciilor
 
 
 app-default-title-2 = { -product-mozilla-accounts }
+app-page-title-3 = { $title } – { -product-mozilla-accounts }
 
 
 link-sr-new-window = Se deschide în fereastră nouă
@@ -170,6 +171,14 @@ firefox-promo-banner-mobile-cta = Conectează un dispozitiv
 firefox-promo-banner-switch-heading = Schimbare rapidă. Acomodare ușoară.
 firefox-promo-banner-switch-description = Când treci la { -brand-firefox }, poți să-ți iei marcajele, parolele, istoricul și multe altele, astfel încât să poți începe navigarea fără probleme.
 firefox-promo-banner-switch-cta = Treci pe { -brand-firefox }
+
+
+footer-nav-label = Subsol
+footer-help-link = Ajutor
+footer-preferences-button = Limbă și temă
+footer-preferences-button-language = Limbă
+footer-preferences-button-theme = Temă
+footer-theme-legend = Temă
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -324,6 +333,7 @@ input-phone-number-country-canada = Canada
 reset-pwd-link-damaged-header = Link de resetare a parolei corupt
 signin-link-damaged-header = Link de confirmare corupt
 report-signin-link-damaged-header = Link corupt
+report-signin-link-damaged-page-title = Raportează un link deteriorat
 reset-pwd-link-damaged-message = Linkul pe care ai dat clic avea caractere lipsă și este posibil să fi fost corupt de către clientul de e-mail. Copiază adresa cu grijă și încearcă din nou.
 
 
@@ -338,6 +348,7 @@ remember-password-signin-link = Intră în cont
 locale-toggle-select-label = Selectează limba
 locale-toggle-browser-default = Implicit în browser
 error-bad-request = Cerere nereușită
+error-bad-request-page-title = Cerere nereușită
 
 
 pair-unsupported-hint-heading = Finalizează asocierea în aplicație
@@ -390,6 +401,9 @@ ready-continue = Continuă
 sign-in-complete-header = Autentificare confirmată
 sign-up-complete-header = Cont confirmat
 primary-email-verified-header = Adresă de e-mail primară confirmată
+sign-in-complete-page-title = Autentificare confirmată
+sign-up-complete-page-title = Cont confirmat
+primary-email-verified-page-title = Adresă de e-mail primară confirmată
 
 
 flow-recovery-key-download-storage-ideas-heading-v2 = Locuri unde poți păstra cheia:
@@ -498,6 +512,9 @@ dc-opt-in-out-error-2 = Ne pare rău, a apărut o problemă la modificarea prefe
 dc-learn-more = Află mai multe
 
 
+dc-subheader-synced-data = Date sincronizate
+dc-synced-data-content = Șterge datele sincronizate stocate pe serverele { -brand-mozilla }. Acțiunea nu va șterge automat datele de pe dispozitivele tale și nici nu va dezactiva sincronizarea. Pentru a gestiona ce se sincronizează pe acest dispozitiv, <accountSettingsLink>mergi în Cont și sincronizare</accountSettingsLink> din setările { -brand-firefox }.
+dc-synced-data-delete-button = Șterge datele sincronizate
 drop-down-menu-title-2 = Meniu { -product-mozilla-account }
 drop-down-menu-signed-in-as-v2 = Autentificat(ă) ca
 drop-down-menu-sign-out = Ieși din cont
@@ -505,6 +522,24 @@ drop-down-menu-sign-out-error-2 = Ne pare rău, a apărut o problemă la deconec
 
 
 flow-container-back = Înapoi
+
+
+delete-sync-data-step-1 = Pasul 1 din 2
+delete-sync-data-confirm-pwd-heading = Reintrodu parola pentru securitate
+delete-sync-data-confirm-pwd-input-label = Introdu parola
+delete-sync-data-confirm-pwd-submit-button = Continuă
+
+
+delete-sync-data-step-2 = Pasul 2 din 2
+delete-sync-data-heading = Ștergi datele sincronizate?
+delete-sync-data-content = Acțiunea va șterge datele sincronizate de pe serverele { -brand-mozilla }, nu și de pe dispozitivele tale. Dacă sincronizarea este activată, datele vor fi sincronizate din nou cu serverele { -brand-mozilla }. Sincronizarea va continua pe toate dispozitivele pe care ești autentificat(ă).
+delete-sync-data-this-device = { $deviceName } (acest dispozitiv)
+delete-sync-data-unknown-device = Dispozitiv necunoscut
+delete-sync-data-sign-out-heading = Ieși din cont pentru a opri sincronizarea datelor
+delete-sync-data-sign-out-badge = Ieși din cont
+delete-sync-data-cancel = Anulează
+delete-sync-data-delete = Șterge
+delete-sync-data-delete-and-sign-out = Șterge și ieși din cont
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Reintrodu parola pentru securitate
@@ -643,6 +678,7 @@ modal-mfa-protected-cancel-button = Anulează
 modal-mfa-protected-confirm-button = Confirmă
 modal-mfa-protected-code-expired = Cod expirat?
 modal-mfa-protected-resend-code-link = Trimite un cod nou prin e-mail.
+modal-mfa-protected-clock-skew-error = Ceasul dispozitivului este greșit. Corectează data și ora dispozitivului, apoi încearcă iar.
 
 
 mvs-verify-your-email-2 = Confirmă adresa de e-mail
@@ -767,6 +803,14 @@ delete-account-password-input =
     .label = Introdu parola
 delete-account-cancel-button = Anulează
 delete-account-delete-button-2 = Șterge
+
+
+delete-sync-data-page-title = Șterge datele sincronizate
+delete-sync-data-back-button-title = Înapoi la setări
+delete-sync-data-success = Datele sincronizate au fost șterse de pe serverele { -brand-mozilla }.
+delete-sync-data-success-still-signed-in = Datele sincronizate au fost șterse de pe serverele { -brand-mozilla }. Datele se vor sincroniza din nou pe toate dispozitivele pe care ești încă autentificat(ă).
+delete-sync-data-error = Nu am putut șterge datele sincronizate de pe serverele { -brand-mozilla }. Încearcă din nou mai târziu.
+delete-sync-data-sign-out-error = Datele sincronizate au fost șterse de pe serverele { -brand-mozilla }. Nu am putut să ne deconectăm de pe unele dispozitive. Încearcă din nou mai târziu.
 
 
 display-name-page-title =
@@ -931,6 +975,7 @@ security-set-password = Setează o parolă pentru sincronizare și folosirea anu
 security-recent-activity-link = Vezi activitatea recentă din cont
 signout-sync-header = Sesiune expirată
 signout-sync-session-expired = Ne pare rău, ceva nu a mers. Te rugăm să ieși din cont, din meniul browserului, și să încerci din nou.
+signout-sync-page-title = Sesiunea a expirat
 
 
 tfa-row-backup-codes-title = Coduri de autentificare de rezervă
@@ -956,6 +1001,8 @@ tfa-row-backup-phone-sim-swap-risk-link = Află despre riscul de schimbare a car
 passkey-sub-row-created-date = Creat la: { $createdDate }
 passkey-sub-row-last-used-date = Ultima utilizare: { $lastUsedDate }
 passkey-sub-row-delete-title = Șterge cheia de acces
+passkey-sub-row-delete-label = Șterge { $nickname }
+passkey-sub-row-remove-button = Elimină
 passkey-delete-modal-heading = Ștergi cheia de acces?
 passkey-delete-modal-content-v3 = Cheia de acces va fi eliminată din cont. Va trebui să te conectezi folosind o parolă, o altă cheie de acces sau un cont asociat.
 passkey-delete-modal-cancel-button = Anulează
@@ -963,6 +1010,7 @@ passkey-delete-modal-confirm-button = Șterge cheia de acces
 passkey-delete-success = Cheia de acces a fost ștearsă
 passkey-delete-error = A apărut o problemă la ștergerea cheii. Încearcă din nou peste câteva minute.
 passkey-sub-row-rename-title = Redenumește cheia de acces
+passkey-sub-row-rename-label = Redenumește { $nickname }
 passkey-rename-modal-heading = Redenumește cheia de acces
 passkey-rename-modal-description = Introdu o denumire nouă pentru această cheie de acces.
 passkey-rename-input-label = Denumire cheie de acces
@@ -993,6 +1041,7 @@ passkey-row-header = Chei de acces
 passkey-row-enabled = Activată
 passkey-row-not-set = Nu este setată
 passkey-row-action-create = Creează
+passkey-row-action-create-label = Creează o cheie de acces
 passkey-row-description = Simplifică intrarea în cont și securizeaz-o folosindu-ți telefonul sau alt dispozitiv acceptat ca să intri în cont.
 passkey-row-info-link-2 = Află mai multe
 passkey-row-max-limit-banner =
@@ -1179,14 +1228,17 @@ connect-another-device-cad-link = Conectează alt dispozitiv
 connect-another-device-not-now-link = Nu acum
 connect-another-device-android-complete-setup-message = Autentifică-te în { -brand-firefox } pentru Android pentru a finaliza configurarea
 connect-another-device-ios-complete-setup-message = Autentifică-te în { -brand-firefox } pentru iOS pentru a finaliza configurarea
+connect-another-device-page-title = Conectează alt dispozitiv
 
 
 cookies-disabled-header = Necesită stocare locală și cookie-uri
 cookies-disabled-enable-prompt-2 = Te rugăm să activezi în browser cookie-urile și stocarea locală pentru a acces la { -product-mozilla-account }. Astfel, va fi activată funcționalitatea de a ține minte contul între sesiuni.
 cookies-disabled-button-try-again = Încearcă din nou
 cookies-disabled-learn-more = Află mai multe
+cookies-disabled-page-title = Sunt necesare cookie-urile și stocarea locală
 
 
+index-page-title = Intră în cont sau fă-ți un cont
 index-header = Introdu adresa ta de e-mail
 index-sync-header = Continuă spre { -product-mozilla-account }
 index-sync-subheader = Sincronizează-ți parolele, filele și marcajele oriunde folosești { -brand-firefox }.
@@ -1199,6 +1251,8 @@ index-account-info = Un { -product-mozilla-account } îți deblochează și acce
 index-email-input =
     .label = Introdu adresa ta de e-mail
 index-account-delete-success = Cont șters cu succes
+index-delete-sync-data-success = Datele sincronizate au fost șterse de pe serverele { -brand-mozilla }.
+index-delete-sync-data-success-still-signed-in = Datele sincronizate au fost șterse de pe serverele { -brand-mozilla }. Datele se vor sincroniza din nou pe toate dispozitivele pe care ești încă autentificat(ă).
 index-email-bounced = Mesajul de confirmare pe e-mail tocmai a fost returnat. Ai scris corect adresa?
 
 
@@ -1221,6 +1275,15 @@ inline-recovery-key-setup-download-header = Securizează-ți contul
 inline-recovery-key-setup-download-subheader = Descarcă și salveaz-o acum
 inline-recovery-key-setup-download-info = Păstrează această cheie într-un loc pe care să îl ții minte — nu vei putea reveni la această pagină mai târziu.
 inline-recovery-key-setup-hint-header = Recomandare de securitate
+inline-recovery-key-setup-create-page-title = Creează o cheie de recuperare a contului
+inline-recovery-key-setup-download-page-title = Descarcă cheia de recuperare a contului
+inline-recovery-key-setup-hint-page-title = Adaugă un pont pentru cheia de recuperare
+inline-recovery-setup-choice-page-title = Alege o metodă de recuperare
+inline-recovery-setup-download-codes-page-title = Salvează-ți codurile de rezervă
+inline-recovery-setup-confirm-code-page-title = Confirmă un cod de rezervă
+inline-recovery-setup-phone-number-page-title = Adaugă un număr de telefon de recuperare
+inline-recovery-setup-phone-code-page-title = Confirmă-ți numărul de telefon de recuperare
+inline-recovery-setup-complete-page-title = Autentificarea în doi pași este activată
 
 
 inline-totp-setup-cancel-setup-button = Anulează configurarea
@@ -1240,16 +1303,20 @@ inline-totp-setup-security-code-placeholder = Cod de autentificare
 inline-totp-setup-code-required-error = Necesită cod de autentificare
 tfa-qr-code-alt = Folosește codul { $code } și configurează autentificarea în doi pași în aplicațiile acceptate.
 inline-totp-setup-page-title = Autentificare în doi pași
+inline-totp-setup-intro-page-title = Configurează autentificarea în doi pași
+inline-totp-setup-enrol-page-title = Conectează aplicația de autentificare
 
 
 page-not-found-heading = Pagina nu a fost găsită
 page-not-found-description = Pagina pe care ai solicitat-o nu a fost găsită. Am fost anunțați și vom repara orice linkuri care ar putea fi defecte.
 page-not-found-home-button = Acasă
+page-not-found-page-title = Pagina nu a fost găsită
 
 
 pair-auth-allow-heading-text = Tocmai te-ai autentificat în { -brand-firefox }?
 pair-auth-allow-confirm-button = Da, aprobă dispozitivul
 pair-auth-allow-refuse-device-link = Dacă nu ai fost tu, <a>schimbă-ți parola</a>
+pair-auth-allow-page-title = Aprobă autentificarea în { -brand-firefox }
 
 
 pair-auth-complete-heading = Dispozitiv conectat
@@ -1262,6 +1329,8 @@ pair-auth-complete-manage-devices-link = Gestionează dispozitivele
 pair-auth-complete-send-tab-heading = Ești gata să trimiți niște file
 pair-auth-complete-send-tab-device-connected = { $deviceFamily } pentru { $deviceOS } este conectat.
 pair-auth-complete-send-tab-benefits = Poți trimite instant file deschise, parole și marcaje între dispozitive.
+pair-auth-complete-page-title = Dispozitiv conectat
+pair-auth-complete-send-tab-page-title = Gata pentru trimitere de file
 
 
 auth-totp-heading-w-default-service = Introdu codul de autentificare <span>pentru a continua cu setările contului</span>
@@ -1270,14 +1339,17 @@ auth-totp-instruction = Deschide aplicația de autentificare și introdu codul d
 auth-totp-input-label = Introdu codul de 6 cifre
 auth-totp-confirm-button = Confirmă
 auth-totp-code-required-error = Necesită cod de autentificare
+auth-totp-page-title = Asociază cu autentificarea în doi pași
 
 
 pair-wait-for-supp-heading-text = Acum este necesară aprobarea <span>de pe celălalt dispozitiv</span>
+pair-wait-for-supp-page-title = Aprobă pe celălalt dispozitiv
 
 
 pair-failure-header-v2 = Asociere dispozitive eșuată
 pair-failure-message-v2 = Configurarea nu a putut fi finalizată. Te rugăm să te autentifici cu adresa de e-mail.
 pair-failure-try-again-link = Încearcă din nou
+pair-failure-page-title = Asocierea dispozitivelor a eșuat
 
 
 pair-sync-header = Sincronizează { -brand-firefox } pe telefon sau tabletă
@@ -1311,19 +1383,25 @@ pair-download-description = Pentru a sincroniza { -brand-firefox } pe telefon sa
 pair-download-step-scan-qr = <b>Pasul { $stepNumber }</b>: Descarcă { -brand-firefox } scanând acest cod QR cu camera dispozitivului mobil:
 pair-download-step-continue-sync = <b>Pasul { $stepNumber }</b>: Selectează „Continuă cu sincronizarea” pentru sincronizarea experienței tale { -brand-firefox } pe dispozitivul mobil.
 pair-continue-to-sync-button = Continuă cu sincronizarea
+pair-choice-page-title = Conectează alt dispozitiv
+pair-choice-send-tab-page-title = Trimite file spre alt dispozitiv
+pair-download-page-title = Descarcă { -brand-firefox } pentru dispozitive mobile
 
 
 pair-success-header-2 = Dispozitiv conectat
 pair-success-message-2 = Asociere reușită.
 pair-success-tab-close-message = Fila va fi închisă automat de { -brand-firefox }.
+pair-success-page-title = Dispozitiv conectat
 
 
 pair-supp-allow-heading-text = Confirmă asocierea <span>pentru { $email }</span>
 pair-supp-allow-confirm-button = Confirmă asocierea
 pair-supp-allow-cancel-link = Anulează
+pair-supp-allow-page-title = Confirmă asocierea
 
 
 pair-wait-for-auth-heading-text = Acum este necesară aprobarea <span>de pe celălalt dispozitiv</span>
+pair-wait-for-auth-page-title = Aprobă pe celălalt dispozitiv
 
 
 pair-unsupported-header = Asociere folosind o aplicație
@@ -1336,21 +1414,28 @@ pair-unsupported-connecting-mobile-instructions-v2 = Deschide { -brand-firefox }
 pair-unsupported-learn-more-link-v2 = Află mai multe
 pair-unsupported-desktop-firefox-fallback-header-v2 = Ups! Ceva nu a funcționat.
 pair-unsupported-desktop-firefox-fallback-message-v2 = Te rugăm să închizi această filă și să încerci din nou.
+pair-unsupported-desktop-non-firefox-page-title = Necesită { -brand-firefox }
+pair-unsupported-system-camera-page-title = Asociază folosind o aplicație
+pair-unsupported-mobile-page-title = Conectează-ți dispozitivul mobil
+pair-unsupported-desktop-firefox-fallback-page-title = Ceva nu a mers bine
 
 
 pair2-authority-approve-sign-in-heading = Aprobi conectarea?
 pair2-authority-approve-sign-in-confirm-button = Da, aprobă conectarea
 pair2-authority-approve-sign-in-change-password = Nu ești tu? <changePassword>Schimbă-ți parola</changePassword>
+pair2-authority-approve-sign-in-page-title = Aprobă autentificarea
 
 
 pair2-authority-continue-on-mobile-heading = Continuă pe dispozitivul mobil
 pair2-authority-continue-on-mobile-description = Urmează pașii de pe telefon sau tabletă.
 pair2-authority-continue-on-mobile-cancel-button = Anulează
+pair2-authority-continue-on-mobile-page-title = Continuă pe dispozitivul mobil
 
 
 pair2-authority-download-firefox-heading = Deschide { -brand-firefox } pentru sincronizare
 pair2-authority-download-firefox-instruction-v2 = Pentru a configura sincronizarea pe toate dispozitivele, deschide { -brand-firefox } pe acest dispozitiv și accesează<b>firefox.com/pair</b>.
 pair2-authority-download-firefox-cta = Descarcă { -brand-firefox }
+pair2-authority-download-firefox-page-title = Deschide { -brand-firefox } pentru sincronizare
 
 
 pair2-authority-scan-qr-heading = Scanează pentru conectarea dispozitivului mobil
@@ -1358,11 +1443,13 @@ pair2-authority-scan-qr-instruction = Scanează codul QR cu telefonul sau tablet
 pair2-authority-scan-qr-code-aria-label = Cod QR pentru conectarea dispozitivului mobil
 pair2-authority-scan-qr-other-ways-link = Alte modalități de autentificare
 pair2-authority-scan-qr-skip-button = Treci peste deocamdată
+pair2-authority-scan-qr-page-title = Scanează pentru conectarea dispozitivului mobil
 
 
 pair2-authority-sync-success-heading-v2 = Dispozitivul este conectat
 pair2-authority-sync-success-description-v2 = Sincronizarea este în curs. Poate dura puțin până când apar datele sincronizate. Între timp, poți naviga în continuare.
 pair2-authority-sync-success-sync-settings-button-v2 = Gestionează setările de sincronizare
+pair2-authority-sync-success-page-title = Dispozitiv conectat
 
 
 pair2-authority-timeout-and-cancel-timeout-heading = Încă vrei să conectezi un dispozitiv?
@@ -1371,16 +1458,20 @@ pair2-authority-timeout-and-cancel-cancelled-heading = Anulat
 pair2-authority-timeout-and-cancel-canceled-description = Dacă te-ai răzgândit sau dorești să conectezi un alt dispozitiv, încercă din nou.
 pair2-authority-timeout-and-cancel-try-again-button = Încearcă din nou
 pair2-authority-timeout-and-cancel-sync-settings-button = Setări de sincronizare
+pair2-authority-timeout-and-cancel-timeout-page-title = Timpul de conectare a expirat
+pair2-authority-timeout-and-cancel-cancelled-page-title = Asociere anulată
 
 
 pair2-supplicant-approve-sign-in-heading = Un ultim pas pentru sincronizare
 pair2-supplicant-approve-sign-in-instruction = Aprobă autentificarea pe calculator.
 pair2-supplicant-approve-sign-in-cancel-button = Anulează
+pair2-supplicant-approve-sign-in-page-title = Un ultim pas pentru sincronizare
 
 
 pair2-supplicant-connect-this-device-heading = Conectezi acest dispozitiv la contul tău?
 pair2-supplicant-connect-this-device-connect-button = Conectează
 pair2-supplicant-connect-this-device-cancel-button = Anulează
+pair2-supplicant-connect-this-device-page-title = Conectează acest dispozitiv
 
 
 pair2-supplicant-download-firefox-heading-v2 = Deschide { -brand-firefox } pe acest dispozitiv
@@ -1390,15 +1481,21 @@ pair2-supplicant-download-firefox-opening-button = Se deschide { -brand-firefox 
 pair2-supplicant-download-firefox-download-button = Descarcă { -brand-firefox }
 pair2-supplicant-download-firefox-have-firefox-button = Am deja { -brand-firefox }
 pair2-supplicant-download-firefox-learn-more-link = Află mai multe
+pair2-supplicant-download-firefox-page-title = Deschide { -brand-firefox } pe acest dispozitiv
+
+
+pair2-supplicant-connect-hint-page-title = Finalizează asocierea în aplicație
 
 
 pair2-supplicant-ready-to-scan-heading = Pentru a conecta un dispozitiv
 pair2-supplicant-ready-to-scan-instruction = Pe calculator, deschide { -brand-firefox } și accesează <b>firefox.com/pair</b> și urmează instrucțiunile de pe ecran pentru a conecta acest dispozitiv mobil.
 pair2-supplicant-ready-to-scan-learn-more-link = Află mai multe
+pair2-supplicant-ready-to-scan-page-title = Gata de scanare
 
 
 pair2-supplicant-sync-success-heading = Dispozitivul tău este conectat
 pair2-supplicant-sync-success-description-v2 = Sincronizarea este în curs. Poate dura puțin până când apar datele sincronizate. Între timp, poți naviga în continuare.
+pair2-supplicant-sync-success-page-title = Dispozitiv conectat
 
 
 pair2-supplicant-timeout-and-cancel-timeout-heading = Se pare că timpul de conectare a expirat
@@ -1407,6 +1504,9 @@ pair2-supplicant-timeout-and-cancel-cancelled-heading = Anulat
 pair2-supplicant-timeout-and-cancel-canceled-description = Pentru a conecta un dispozitiv oricând, accesează <b>firefox.com/pair</b> pe calculator.
 pair2-supplicant-timeout-and-cancel-signed-in-heading = Deja ești autentificat(ă) pe acest dispozitiv
 pair2-supplicant-timeout-and-cancel-signed-in-description = Pentru autentificarea în contul de pe calculator, ieși din contul { -brand-firefox } de pe acest dispozitiv, apoi intră pe <b>firefox.com/pair</b> de pe calculator ca să finalizezi autentificarea.
+pair2-supplicant-timeout-and-cancel-timeout-page-title = Timpul de conectare a expirat
+pair2-supplicant-timeout-and-cancel-cancelled-page-title = Asociere anulată
+pair2-supplicant-timeout-and-cancel-signed-in-page-title = Dispozitiv deja conectat
 
 
 permissions-heading = { $serviceName } vrea acces la:
@@ -1415,17 +1515,20 @@ permissions-label-display-name = Nume afișat
 permissions-label-avatar = Imaginea contului
 permissions-continue-button = Continuă
 permissions-cancel-button = Anulează
+permissions-page-title = Revizuiește permisiunile
 
 
 force-password-change-heading = Te rugăm să îți schimbi parola
 force-password-change-info = Am detectat un comportament suspect în { -product-mozilla-account }. Pentru a-ți proteja contul, te rugăm să creezi o parolă nouă. O vei folosi pentru a te conecta din nou la toate serviciile { -product-mozilla-account }.
 force-password-change-data-info = Istoricul, marcajele, datele de autentificare și alte date personale sincronizate nu se vor pierde.
+force-password-change-page-title = Schimbă-ți parola
 
 
 service-welcome-signup-success-banner = { -product-mozilla-account } confirmat
 service-welcome-signin-success-banner = Autentificare reușită!
 service-welcome-vpn-heading = Apoi: Activează VPN-ul
 service-welcome-vpn-description = Încă un pas pentru a îmbunătăți confidențialitatea browserului tău. Accesează panoul deschis și activează-l.
+service-welcome-vpn-page-title = Activează VPN-ul
 
 
 set-password-heading-v2 = Creează o parolă pentru sincronizare
@@ -1433,6 +1536,7 @@ set-password-info-v2 = Îți criptează datele. Trebuie să fie diferită de par
 
 
 set-password-passwordless-info = Această parolă îți criptează datele sincronizate și le păstrează în siguranță.
+set-password-page-title = Creează o parolă pentru sincronizare
 
 
 third-party-auth-callback-message = Te rugăm să aștepți, ești redirecționat(ă) către aplicația autorizată.
@@ -1445,6 +1549,7 @@ account-recovery-confirm-key-input-label =
 account-recovery-confirm-key-hint = Sugestia ta de stocare:
 account-recovery-confirm-key-button-2 = Continuă
 account-recovery-lost-recovery-key-link-2 = Nu găsești cheia de recuperare a contului?
+account-recovery-confirm-key-page-title = Resetează parola cu cheia de recuperare
 
 
 complete-reset-pw-header-v2 = Creează o parolă nouă
@@ -1454,11 +1559,13 @@ complete-reset-pw-recovery-key-link = Folosește cheia de recuperare a contului
 reset-password-complete-banner-heading = Parola a fost resetată.
 reset-password-complete-banner-message = Nu uita să generezi o cheie nouă de recuperare a contului din setările { -product-mozilla-account } pentru a preveni viitoare probleme la intrarea în cont.
 complete-reset-password-desktop-relay = { -brand-firefox } va încerca să te trimită înapoi ca să folosești o mască de e-mail după ce intri în cont.
+complete-reset-password-page-title = Creează o parolă nouă
 confirm-backup-code-reset-password-input-label = Introdu codul de 10 caractere
 confirm-backup-code-reset-password-confirm-button = Confirmă
 confirm-backup-code-reset-password-subheader = Introdu codul de autentificare de rezervă
 confirm-backup-code-reset-password-instruction = Introdu unul dintre codurile de unică folosință pe care le-ai salvat când ai configurat autentificarea în doi pași.
 confirm-backup-code-reset-password-locked-out-link = Ți-ai blocat accesul la cont?
+confirm-backup-code-reset-password-page-title = Resetează parola cu un cod de rezervă
 
 
 confirm-reset-password-with-code-heading = Verifică-ți e-mailul
@@ -1467,6 +1574,7 @@ confirm-reset-password-code-input-group-label = Introdu în 10 minute codul din 
 confirm-reset-password-otp-submit-button = Continuă
 confirm-reset-password-otp-resend-code-button = Retrimite codul
 confirm-reset-password-otp-different-account-link = Folosește alt cont
+confirm-reset-password-with-code-page-title = Verifică-ți e-mailul pentru resetarea parolei
 
 
 confirm-totp-reset-password-header = Resetează-ți parola
@@ -1476,6 +1584,7 @@ confirm-totp-reset-password-trouble-code = Ai probleme cu introducerea codului?
 confirm-totp-reset-password-confirm-button = Confirmă
 confirm-totp-reset-password-input-label-v2 = Introdu codul de 6 cifre
 confirm-totp-reset-password-use-different-account = Folosește alt cont
+confirm-totp-reset-password-page-title = Resetează parola prin autentificare în doi pași
 
 
 password-reset-flow-heading = Resetează-ți parola
@@ -1485,10 +1594,12 @@ password-reset-email-input =
     .label = Introdu adresa de e-mail
 password-reset-submit-button-2 = Continuă
 password-reset-data-recovery-warning = Resetarea parolei poate afecta recuperarea datelor sincronizate din browser. <learnMoreLink>Află mai multe</learnMoreLink>
+password-reset-flow-page-title = Resetează-ți parola
 
 
 reset-password-complete-header = Parola a fost resetată
 reset-password-confirmed-cta = Continuă cu { $serviceName }
+reset-password-confirmed-page-title = Resetarea parolei a fost finalizată
 
 
 password-reset-recovery-method-header = Resetează-ți parola
@@ -1504,6 +1615,7 @@ password-reset-recovery-method-code-info =
     }
 password-reset-recovery-method-send-code-error-heading = A apărut o problemă la trimiterea unui cod către numărul tău de telefon de recuperare
 password-reset-recovery-method-send-code-error-description = Te rugăm să încerci din nou mai târziu sau să folosești codurile de autentificare de rezervă.
+password-reset-recovery-method-page-title = Resetează-ți parola cu o metodă de recuperare
 
 
 reset-password-recovery-phone-flow-heading = Resetează-ți parola
@@ -1519,6 +1631,7 @@ reset-password-recovery-phone-code-verification-error-heading = A apărut o prob
 reset-password-recovery-phone-general-error-description = Te rugăm să încerci din nou mai târziu.
 reset-password-recovery-phone-invalid-code-error-description = Codul este nevalid sau expirat.
 reset-password-recovery-phone-invalid-code-error-link = Folosești în schimb coduri de autentificare de rezervă?
+reset-password-recovery-phone-page-title = Resetează-ți parola cu numărul de telefon de recuperare
 reset-password-with-recovery-key-verified-page-title = Parolă resetată cu succes
 reset-password-complete-new-password-saved = Parolă nouă salvată!
 reset-password-complete-recovery-key-created = Cheia nouă de recuperare a contului a fost creată. Descarc-o și salveaz-o acum.
@@ -1526,11 +1639,13 @@ reset-password-complete-recovery-key-download-info =
     Cheia este esențială pentru
     recuperarea datelor în caz că uiți parola. <b>Descarc-o acum și salveaz-o în siguranță
     pentru că nu vei mai avea acces mai târziu la această pagină.</b>
+reset-password-with-recovery-key-verified-hint-page-title = Adaugă un pont pentru cheia de recuperare
 
 
 server-error-heading = Eroare 500
 server-error-description = Vai, ceva nu a funcționat! Am fost anunțați și vom lucra la o soluție.
 server-error-home-button = Acasă
+server-error-page-title = Eroare de server
 
 
 error-label = Eroare:
@@ -1538,8 +1653,13 @@ validating-signin = Se validează autentificarea în cont…
 complete-signin-error-header = Eroare de confirmare
 signin-link-expired-header = Link de confirmare expirat
 signin-link-expired-message-2 = Linkul pe care ai dat clic a expirat sau a fost deja utilizat.
+complete-signin-error-page-title = Eroare de confirmare a autentificării
+complete-signin-validating-page-title = Se confirmă autentificarea
 
 
+signin-password-page-title = Introdu parola
+signin-cached-page-title = Intră în cont
+signin-alternative-auth-page-title = Alege o metodă de autentificare
 signin-password-needed-header-2 = Introdu parola <span> pentru contul { -product-mozilla-account }</span>
 signin-button-start-syncing = Începe sincronizarea
 signin-subheader-without-logo-with-servicename = Continuă cu { $serviceName }
@@ -1563,11 +1683,13 @@ report-signin-body = Ai primit un mesaj pe e-mail cu privire la o tentativă de 
 report-signin-submit-button = Raportează activitatea
 report-signin-support-link = De ce s-a întâmplat asta?
 report-signin-error = Ne pare rău, a apărut o problemă la trimiterea raportului.
+report-signin-page-title = Raportează o autentificare neautorizată
 signin-bounced-header = Ne pare rău. Ți-am blocat contul.
 signin-bounced-message = Mesajul de confirmare trimis pe e-mail la { $email } a fost returnat și ți-am blocat contul pentru a-ți proteja datele { -brand-firefox }.
 signin-bounced-help = Dacă este o adresă de e-mail validă, <linkExternal>anunță-ne</linkExternal> și te putem ajuta să-ți deblochezi contul.
 signin-bounced-create-new-account = Nu mai deții adresa de e-mail? Creează un cont nou
 back = Înapoi
+signin-bounced-page-title = Cont blocat
 
 
 signin-passkey-fallback-header = Finalizează autentificarea
@@ -1581,6 +1703,7 @@ signin-passkey-fallback-no-prf-description = Browserul sau dispozitivul nu îți
 signin-passkey-fallback-unwrap-failed-heading = Cheia de acces nu a putut debloca sincronizarea
 signin-passkey-fallback-unwrap-failed-description = Ceva nu a mers bine, așa că vei avea nevoie de parolă de data aceasta.
 signin-passkey-fallback-wrap-unusable-link = Află mai multe
+signin-passkey-fallback-page-title = Introdu parola pentru sincronizare
 
 
 signin-passwordless-code-heading = Introdu codul de confirmare
@@ -1610,6 +1733,8 @@ signup-passwordless-code-subheading = Îți faci cont dintr-un singur pas când 
 
 
 signin-passwordless-totp-required = Ai activată autentificarea în doi pași în cont. Te rugăm să te conectezi cu parola.
+signin-passwordless-code-page-title = Intră în cont cu un cod pe e-mail
+signup-passwordless-code-page-title = Fă-ți un cont cu un cod pe e-mail
 
 
 signin-recovery-method-header = Intră în cont
@@ -1625,6 +1750,7 @@ signin-recovery-method-code-info-v2 =
     }
 signin-recovery-method-send-code-error-heading = A apărut o problemă la trimiterea unui cod către numărul tău de telefon de recuperare
 signin-recovery-method-send-code-error-description = Te rugăm să încerci din nou mai târziu sau să folosești codurile de autentificare de rezervă.
+signin-recovery-method-page-title = Intră în cont cu o metodă de recuperare
 
 
 signin-recovery-code-heading = Intră în cont
@@ -1637,6 +1763,7 @@ signin-recovery-code-support-link = Ți-ai blocat accesul la cont?
 signin-recovery-code-required-error = Necesită cod de autentificare de rezervă
 signin-recovery-code-use-phone-failure = A apărut o problemă la trimiterea unui cod către numărul tău de telefon de recuperare
 signin-recovery-code-use-phone-failure-description = Te rugăm să încerci din nou mai târziu.
+signin-recovery-code-page-title = Intră în cont cu un cod de rezervă
 
 
 signin-recovery-phone-flow-heading = Intră în cont
@@ -1653,10 +1780,12 @@ signin-recovery-phone-general-error-description = Te rugăm să încerci din nou
 signin-recovery-phone-invalid-code-error-description = Codul este nevalid sau expirat.
 signin-recovery-phone-invalid-code-error-link = Folosești în schimb coduri de autentificare de rezervă?
 signin-recovery-phone-success-message = Autentificare cu succes. Este posibil să se aplice limite dacă îți folosești iar numărul de telefon de recuperare.
+signin-recovery-phone-page-title = Intră în cont cu un număr de telefon de recuperare
 
 
 signin-reported-header = Îți mulțumim pentru vigilență
 signin-reported-message = Echipa noastră a fost notificată. Raporturi precum acestea ne ajută să ținem departe intrușii.
+signin-reported-page-title = Autentificare raportată
 
 
 signin-token-code-heading-2 = Introdu codul de confirmare<span> pentru contul { -product-mozilla-account }</span>
@@ -1674,6 +1803,7 @@ signin-token-code-resend-code-countdown =
 signin-token-code-required-error = Necesită cod de confirmare
 signin-token-code-resend-error = Ceva nu a mers bine. Nu s-a putut trimite un cod nou.
 signin-token-code-instruction-desktop-relay = { -brand-firefox } va încerca să te trimită înapoi ca să folosești o mască de e-mail după ce intri în cont.
+signin-token-code-page-title = Confirmă autentificarea cu un cod pe e-mail
 
 
 signin-totp-code-header = Intră în cont
@@ -1689,6 +1819,7 @@ signin-totp-code-other-account-link = Folosește un alt cont
 signin-totp-code-recovery-code-link = Ai probleme cu introducerea codului?
 signin-totp-code-required-error = Necesită cod de autentificare
 signin-totp-code-desktop-relay = { -brand-firefox } va încerca să te trimită înapoi ca să folosești o mască de e-mail după ce intri în cont.
+signin-totp-code-page-title = Intră în cont prin autentificare în doi pași
 
 
 signin-unblock-header = Autorizează această autentificare
@@ -1701,8 +1832,10 @@ signin-unblock-code-incorrect-format-2 = Codul de autorizare poate conține doar
 signin-unblock-resend-code-button = Nu e în căsuța poștală sau în dosarul de spam? Retrimite
 signin-unblock-support-link = De ce s-a întâmplat asta?
 signin-unblock-desktop-relay = { -brand-firefox } va încerca să te trimită înapoi ca să folosești o mască de e-mail după ce intri în cont.
+signin-unblock-page-title = Autorizează această autentificare
 
 
+confirm-signup-code-page-title-2 = Confirmă adresa de e-mail
 confirm-signup-code-heading-2 = Introdu codul de confirmare <span>pentru contul { -product-mozilla-account }</span>
 confirm-signup-code-instruction-v2 = Introdu în 5 minute codul trimis la <email>{ $email }</email>.
 confirm-signup-code-input-label = Introdu codul de 6 cifre
@@ -1726,6 +1859,7 @@ signup-relay-info = Necesită parolă pentru gestionarea în siguranță a adres
 signup-sync-info = Sincronizează-ți parolele, marcajele și multe altele oriunde folosești { -brand-firefox }.
 signup-sync-info-with-payment = Sincronizează-ți parolele, metodele de plată, marcajele și multe altele oriunde folosești { -brand-firefox }.
 signup-change-email-link = Schimbă e-mailul
+signup-page-title = Creează-ți contul
 
 
 signup-confirmed-sync-header = Sincronizarea este activată
@@ -1736,8 +1870,10 @@ signup-confirmed-sync-description-v2 = Parolele, adresele, marcajele, istoricul 
 signup-confirmed-sync-add-device-link = Adaugă alt dispozitiv
 signup-confirmed-sync-manage-sync-button = Gestionează sincronizarea
 signup-confirmed-sync-set-password-success-banner = Parola de sincronizare a fost creată
+signup-confirmed-sync-page-title = Sincronizarea este activată
 
 
 update-firefox-heading = { -brand-firefox } trebuie actualizat
 update-firefox-description = { -product-mozilla-account } utilizează funcționalități care nu au suport în versiunea ta de { -brand-firefox }. Te rugăm să descarci și să instalezi cea mai recentă versiune de { -brand-firefox } pentru a continua.
 update-firefox-download-button = Descarcă cea mai recentă versiune
+update-firefox-page-title = { -brand-firefox } trebuie actualizat

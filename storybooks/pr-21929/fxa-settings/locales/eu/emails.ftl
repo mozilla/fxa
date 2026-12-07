@@ -34,7 +34,7 @@ ios-download-plaintext = Jaitsi { $productName } App Store-n
 #  $productName (String) - The name of the product to be downloaded, e.g. Mozilla VPN, or Firefox
 another-device-plaintext = Instalatu { $productName } beste gailu batean
 automated-email-change-2 = Ekintza hau egin ez baduzu, <a data-l10n-name="passwordChangeLink">aldatu pasahitza</a> berehala.
-automated-email-support = Informazio gehiago lortzeko, joan<a data-l10n-name="supportLink">{ -brand-mozilla } Laguntza</a>ra.
+automated-email-support = Informazio gehiago lortzeko, bisitatu <a data-l10n-name="supportLink">{ -brand-mozilla } Laguntza</a>.
 # After the colon, there's a link to https://accounts.firefox.com/settings/change_password
 automated-email-change-plaintext-2 = Zuk ez baduzu egin, alda ezazu zure pasahitza orain
 #  After the colon, there's a link to https://support.mozilla.org/kb/im-having-problems-my-firefox-account
@@ -71,7 +71,7 @@ automatedEmailRecoveryKey-origin-device-OS-version-only = Eskaera hau { $uaOS } 
 automatedEmailRecoveryKey-origin-device-OS-only = Eskaera hau { $uaOS }-tik etorri da.
 automatedEmailRecoveryKey-delete-key-change-pwd = Zu ez bazara, <a data-l10n-name="revokeAccountRecoveryLink">ezabatu gako berria</a> eta <a data-l10n-name="passwordChangeLink"> aldatu zure pasahitza</a>.
 automatedEmailRecoveryKey-change-pwd-only = Hau ez bazara, <a data-l10n-name="passwordChangeLink">aldatu pasahitza</a>.
-automatedEmailRecoveryKey-more-info = Informazio gehiago lortzeko, joan <a data-l10n-name="supportLink">{ -brand-mozilla } Laguntza</a>ra.
+automatedEmailRecoveryKey-more-info = Informazio gehiago lortzeko, bisitatu <a data-l10n-name="supportLink">{ -brand-mozilla } Laguntza</a>.
 # Colon is followed by user device info on a separate line (e.g., "Firefox Nightly on Mac OSX 10.11")
 automatedEmailRecoveryKey-origin-plaintext = Eskaera hemendik etorri da:
 # Colon is followed by a URL to the account recovery key section of account settings

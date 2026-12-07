@@ -1,8 +1,8 @@
 {
-  "commit": "b9dc4b60fb3e8033ab0acda2ebe36fa6ede1b358",
-  "summary": "feat(auth): add accounts dto lib and port GET /totp/exists to Zod",
-  "description": "Because:\n\n* Auth server and client API types have no shared source.\n* Routes can use only Joi, so no route can move to Zod.\n\nThis commit:\n\n* Adds the @fxa/accounts/dto lib with the /totp/exists response schema\n* Adds a Hapi adapter for Zod with Joi-shaped validation errors\n* Fails server startup when a route mixes Joi and Zod\n* Moves the /totp/exists response schema to Zod\n* Types the auth-client /totp/exists methods with the shared DTO\n\nCloses FXA-15198",
-  "timestamp": 1796411422000,
+  "commit": "1b9e5be1f0faa373444bc45a70fe92922ef8a549",
+  "summary": "fix(auth): name each undeclared key in Zod validation details",
+  "description": "Because:\n\n* Zod puts undeclared keys in `issue.keys`, so the detail had an empty\n  path and the 500 log could not show which response field leaked.\n\nThis commit:\n\n* Emits one `object.unknown` detail per undeclared key, as Joi does.\n* Adds a spec that compares the details with the Joi details.\n\nCloses #FXA-15198",
+  "timestamp": 1796667594000,
   "storybooks": [
     "fxa-admin-panel",
     "fxa-settings"

@@ -473,6 +473,9 @@ dc-opt-in-out-error-2 = Desolate, problema a cambiar tu preferentias de recolta 
 dc-learn-more = Pro saper plus
 
 
+dc-subheader-synced-data = Datos synchronisate
+dc-synced-data-content = Deler datos synchronisate immagazinate sur servitores de { -brand-mozilla }. Isto non delera automaticamente datos sur tu apparatos, ni disactivara le synchronisation. Pro gerer que synchronisationes sur iste apparato, <accountSettingsLink>ir a Conto e synchronisation</accountSettingsLink> in { -brand-firefox } Configuration.
+dc-synced-data-delete-button = Deler datos synchronisate
 drop-down-menu-title-2 = Menu de { -product-mozilla-account }
 drop-down-menu-signed-in-as-v2 = In session como
 drop-down-menu-sign-out = Clauder session
@@ -489,6 +492,9 @@ delete-sync-data-confirm-pwd-submit-button = Continuar
 
 
 delete-sync-data-step-2 = Passo 2 de 2
+delete-sync-data-heading = Deler datos synchronisate?
+delete-sync-data-content = Isto dele tu datos synchronisate del servitores de { -brand-mozilla }, non de tu apparatos. Si le synchronisation es active, tu datos se synchronisara retro al servitores de { -brand-mozilla }. Le synchronisation continuara ubicunque tu ha accedite.
+delete-sync-data-sign-out-badge = Clauder session
 delete-sync-data-cancel = Cancellar
 delete-sync-data-delete = Deler
 
@@ -754,6 +760,10 @@ delete-account-cancel-button = Cancellar
 delete-account-delete-button-2 = Deler
 
 
+delete-sync-data-page-title = Deler datos synchronisate
+delete-sync-data-back-button-title = Retornar al configuration
+
+
 display-name-page-title =
     .title = Nomine a monstrar
 display-name-input =
@@ -979,6 +989,7 @@ passkey-row-header = Claves-contrasigno
 passkey-row-enabled = Activate
 passkey-row-not-set = Non definite
 passkey-row-action-create = Crear
+passkey-row-action-create-label = Crear clave-contrasigno
 passkey-row-description = Rende tu accesso plus facile e plus secur usante tu telephono o altere apparato supportate pro acceder in tu conto.
 passkey-row-info-link-2 = Pro saper plus
 passkey-row-max-limit-banner =

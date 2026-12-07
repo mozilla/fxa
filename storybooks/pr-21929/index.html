@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit b9dc4b60fb3e8033ab0acda2ebe36fa6ede1b358</title>
+  <title>Storybooks for commit 1b9e5be1f0faa373444bc45a70fe92922ef8a549</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,31 +23,28 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit b9dc4b60fb3e8033ab0acda2ebe36fa6ede1b358</h1>
+  <h1>Storybooks for commit 1b9e5be1f0faa373444bc45a70fe92922ef8a549</h1>
   <ul>
     <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
 <li><a href="./fxa-settings/">fxa-settings</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/4/2026, 7:10:22 PM UTC</dd>
+    <dd>12/7/2026, 6:19:54 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>feat(auth): add accounts dto lib and port GET /totp/exists to Zod</pre></dd>
+    <dd><pre>fix(auth): name each undeclared key in Zod validation details</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* Auth server and client API types have no shared source.
-* Routes can use only Joi, so no route can move to Zod.
+* Zod puts undeclared keys in `issue.keys`, so the detail had an empty
+  path and the 500 log could not show which response field leaked.
 
 This commit:
 
-* Adds the @fxa/accounts/dto lib with the /totp/exists response schema
-* Adds a Hapi adapter for Zod with Joi-shaped validation errors
-* Fails server startup when a route mixes Joi and Zod
-* Moves the /totp/exists response schema to Zod
-* Types the auth-client /totp/exists methods with the shared DTO
+* Emits one `object.unknown` detail per undeclared key, as Joi does.
+* Adds a spec that compares the details with the Joi details.
 
-Closes FXA-15198</pre></dd>
+Closes #FXA-15198</pre></dd>
   </dl>
 </body>
 </html>

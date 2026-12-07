@@ -625,6 +625,10 @@ dc-learn-more = Pro saper plus
 
 ## Synced data row
 
+dc-subheader-synced-data = Datos synchronisate
+# <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
+dc-synced-data-content = Deler datos synchronisate immagazinate sur servitores de { -brand-mozilla }. Isto non delera automaticamente datos sur tu apparatos, ni disactivara le synchronisation. Pro gerer que synchronisationes sur iste apparato, <accountSettingsLink>ir a Conto e synchronisation</accountSettingsLink> in { -brand-firefox } Configuration.
+dc-synced-data-delete-button = Deler datos synchronisate
 drop-down-menu-title-2 = Menu de { -product-mozilla-account }
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -646,6 +650,10 @@ delete-sync-data-confirm-pwd-submit-button = Continuar
 ## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
 
 delete-sync-data-step-2 = Passo 2 de 2
+delete-sync-data-heading = Deler datos synchronisate?
+delete-sync-data-content = Isto dele tu datos synchronisate del servitores de { -brand-mozilla }, non de tu apparatos. Si le synchronisation es active, tu datos se synchronisara retro al servitores de { -brand-mozilla }. Le synchronisation continuara ubicunque tu ha accedite.
+# Shown beside a device the user checked to sign out of
+delete-sync-data-sign-out-badge = Clauder session
 delete-sync-data-cancel = Cancellar
 delete-sync-data-delete = Deler
 
@@ -1011,6 +1019,12 @@ delete-account-password-input =
 delete-account-cancel-button = Cancellar
 delete-account-delete-button-2 = Deler
 
+## Delete synced data flow
+## Reached from the "Synced data" row in Settings > Data Collection and Use.
+
+delete-sync-data-page-title = Deler datos synchronisate
+delete-sync-data-back-button-title = Retornar al configuration
+
 ## Display name page
 
 display-name-page-title =
@@ -1329,6 +1343,8 @@ passkey-row-header = Claves-contrasigno
 passkey-row-enabled = Activate
 passkey-row-not-set = Non definite
 passkey-row-action-create = Crear
+# Screen reader label for the button that creates a passkey. Must start with the passkey-row-action-create text.
+passkey-row-action-create-label = Crear clave-contrasigno
 passkey-row-description = Rende tu accesso plus facile e plus secur usante tu telephono o altere apparato supportate pro acceder in tu conto.
 # External link to a support article about passkeys.
 passkey-row-info-link-2 = Pro saper plus
