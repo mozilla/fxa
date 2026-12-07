@@ -1,8 +1,8 @@
 {
-  "commit": "b06b4faa800782679f3ad9b28d32881acd1eb3f3",
-  "summary": "Merge pull request #21944 from mozilla/agent-6a38e4",
-  "description": "fix(settings): add label padding to BoxButton without an icon",
-  "timestamp": 1796679264000,
+  "commit": "bb8356ff5fe3d4b6a8e2ca1b8cb6768c4f7bfb56",
+  "summary": "Merge pull request #21945 from mozilla/fxa-15163",
+  "description": "fix(auth): replace undefined fail() in remote integration specs",
+  "timestamp": 1796680860000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
