@@ -473,6 +473,8 @@ dc-opt-in-out-error-2 = Desolate, problema a cambiar tu preferentias de recolta 
 dc-learn-more = Pro saper plus
 
 
+dc-subheader-synced-data = Datos synchronisate
+dc-synced-data-content = Deler datos synchronisate immagazinate sur servitores de { -brand-mozilla }. Isto non delera automaticamente datos sur tu apparatos, ni disactivara le synchronisation. Pro gerer que synchronisationes sur iste apparato, <accountSettingsLink>ir a Conto e synchronisation</accountSettingsLink> in { -brand-firefox } Configuration.
 drop-down-menu-title-2 = Menu de { -product-mozilla-account }
 drop-down-menu-signed-in-as-v2 = In session como
 drop-down-menu-sign-out = Clauder session

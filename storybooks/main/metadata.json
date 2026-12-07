@@ -1,8 +1,8 @@
 {
-  "commit": "eef5be2bd09893af0d780238f62fcf1d41a75ebe",
-  "summary": "Merge pull request #21843 from mozilla/fxa-15135",
-  "description": "fix(auth): reject strict-invalid emails on account and email create",
-  "timestamp": 1796426568000,
+  "commit": "01bdbc6349dc8163b72e437e7e9e28ec8641fbc3",
+  "summary": "Merge pull request #21934 from mozilla/dependabot/github_actions/mozilla/probe-scraper/dot-github/workflows/glean.yaml-b6baf1a9e4297efd45506771205618bbc3c37277",
+  "description": "chore(deps): bump mozilla/probe-scraper/.github/workflows/glean.yaml from df34c8f66d7ab416a924247d386f10b4600bc53a to b6baf1a9e4297efd45506771205618bbc3c37277",
+  "timestamp": 1796666306000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

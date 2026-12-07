@@ -466,6 +466,9 @@ dc-opt-in-out-error-2 = הייתה בעיה בשינוי העדפת איסוף �
 dc-learn-more = מידע נוסף
 
 
+dc-subheader-synced-data = נתונים מסונכרנים
+dc-synced-data-content = מחיקת נתונים מסונכרנים המאוחסנים בשרתים של { -brand-mozilla }. פעולה זו לא תמחק אוטומטית נתונים במכשירים שלך או תבטל את הסנכרון. כדי לנהל את הפריטים המסונכרנים במכשיר זה, <accountSettingsLink>יש לעבור אל חשבון וסנכרון</accountSettingsLink> בהגדרות של { -brand-firefox }.
+dc-synced-data-delete-button = מחיקת נתונים מסונכרנים
 drop-down-menu-title-2 = תפריט { -product-mozilla-account(case: "a") }
 drop-down-menu-signed-in-as-v2 = מחובר בתור
 drop-down-menu-sign-out = התנתקות
@@ -473,6 +476,24 @@ drop-down-menu-sign-out-error-2 = הייתה בעיה בהתנתקות מהחש�
 
 
 flow-container-back = חזרה
+
+
+delete-sync-data-step-1 = שלב 1 מתוך 2
+delete-sync-data-confirm-pwd-heading = נא להכניס מחדש את הססמה שלך לצורך אבטחה
+delete-sync-data-confirm-pwd-input-label = נא להכניס את הססמה שלך
+delete-sync-data-confirm-pwd-submit-button = המשך
+
+
+delete-sync-data-step-2 = שלב 2 מתוך 2
+delete-sync-data-heading = למחוק את הנתונים המסונכרנים?
+delete-sync-data-content = פעולה זו מוחקת את הנתונים המסונכרנים שלך משרתי { -brand-mozilla }, ולא מהמכשירים שלך. אם הסנכרון מופעל, הנתונים שלך יסונכרנו בחזרה לשרתי { -brand-mozilla }. הסנכרון יימשך בכל מקום שבו החשבון שלך מחובר.
+delete-sync-data-this-device = ‏{ $deviceName } (מכשיר זה)
+delete-sync-data-unknown-device = מכשיר לא ידוע
+delete-sync-data-sign-out-heading = התנתקות להפסקת סנכרון הנתונים
+delete-sync-data-sign-out-badge = התנתקות
+delete-sync-data-cancel = ביטול
+delete-sync-data-delete = מחיקה
+delete-sync-data-delete-and-sign-out = מחיקה והתנתקות
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = נא להכניס מחדש את הססמה שלך לצורך אבטחה
@@ -722,6 +743,14 @@ delete-account-cancel-button = ביטול
 delete-account-delete-button-2 = מחיקה
 
 
+delete-sync-data-page-title = מחיקת נתונים מסונכרנים
+delete-sync-data-back-button-title = חזרה להגדרות
+delete-sync-data-success = הנתונים המסונכרנים שלך נמחקו משרתי { -brand-mozilla }.
+delete-sync-data-success-still-signed-in = הנתונים המסונכרנים שלך נמחקו משרתי { -brand-mozilla }. הנתונים יסונכרנו בחזרה בכל מקום שבו החשבון שלך עדיין מחובר.
+delete-sync-data-error = לא הצלחנו למחוק את הנתונים המסונכרנים שלך משרתי { -brand-mozilla }. נא לנסות שוב מאוחר יותר.
+delete-sync-data-sign-out-error = הנתונים המסונכרנים שלך נמחקו משרתי { -brand-mozilla }. לא הצלחנו להתנתק מחלק מהמכשירים. נא לנסות שוב מאוחר יותר.
+
+
 display-name-page-title =
     .title = שם תצוגה
 display-name-input =
@@ -899,6 +928,8 @@ tfa-row-backup-phone-sim-swap-risk-link = מידע נוסף על סיכון בה
 passkey-sub-row-created-date = תאריך יצירה: { $createdDate }
 passkey-sub-row-last-used-date = בשימוש אחרון: { $lastUsedDate }
 passkey-sub-row-delete-title = מחיקת מפתח גישה
+passkey-sub-row-delete-label = מחיקת { $nickname }
+passkey-sub-row-remove-button = הסרה
 passkey-delete-modal-heading = למחוק את מפתח הגישה שלך?
 passkey-delete-modal-content-v3 = מפתח גישה זה יימחק מהחשבון שלך. יהיה עליך להתחבר באמצעות ססמה, מפתח גישה נוסף או חשבון מקושר.
 passkey-delete-modal-cancel-button = ביטול
@@ -906,6 +937,7 @@ passkey-delete-modal-confirm-button = מחיקת מפתח גישה
 passkey-delete-success = מפתח הגישה נמחק
 passkey-delete-error = הייתה בעיה במחיקת מפתח הגישה שלך. נא לנסות שוב בעוד מספר דקות.
 passkey-sub-row-rename-title = שינוי שם מפתח גישה
+passkey-sub-row-rename-label = שינוי השם של { $nickname }
 passkey-rename-modal-heading = שינוי שם מפתח גישה
 passkey-rename-modal-description = נא להכניס שם חדש עבור מפתח גישה זה.
 passkey-rename-input-label = שם מפתח גישה
@@ -936,6 +968,7 @@ passkey-row-header = מפתחות גישה
 passkey-row-enabled = מופעל
 passkey-row-not-set = לא מוגדר
 passkey-row-action-create = יצירה
+passkey-row-action-create-label = יצירת מפתח גישה
 passkey-row-description = ניתן להפוך את ההתחברות לקלה ובטוחה יותר על־ידי שימוש בטלפון שלך או במכשיר נתמך אחר כדי להיכנס לחשבון שלך.
 passkey-row-info-link-2 = מידע נוסף
 passkey-row-max-limit-banner =
@@ -1129,6 +1162,8 @@ index-account-info = { -product-mozilla-account(case: "a") } גם פותח גי�
 index-email-input =
     .label = נא להכניס את כתובת הדוא״ל שלך
 index-account-delete-success = החשבון נמחק בהצלחה
+index-delete-sync-data-success = הנתונים המסונכרנים שלך נמחקו משרתי { -brand-mozilla }.
+index-delete-sync-data-success-still-signed-in = הנתונים המסונכרנים שלך נמחקו משרתי { -brand-mozilla }. הנתונים יסונכרנו בחזרה בכל מקום שבו החשבון שלך עדיין מחובר.
 index-email-bounced = הודעת האימות שלך לא הגיעה ליעדה. האם כתובת הדוא״ל הוקלדה בצורה שגויה?
 
 

@@ -625,6 +625,9 @@ dc-learn-more = Pro saper plus
 
 ## Synced data row
 
+dc-subheader-synced-data = Datos synchronisate
+# <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
+dc-synced-data-content = Deler datos synchronisate immagazinate sur servitores de { -brand-mozilla }. Isto non delera automaticamente datos sur tu apparatos, ni disactivara le synchronisation. Pro gerer que synchronisationes sur iste apparato, <accountSettingsLink>ir a Conto e synchronisation</accountSettingsLink> in { -brand-firefox } Configuration.
 drop-down-menu-title-2 = Menu de { -product-mozilla-account }
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)

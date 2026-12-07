@@ -470,8 +470,8 @@ dc-learn-more = Conocer más
 
 
 dc-subheader-synced-data = Datos sincronizados
-dc-synced-data-content = Eliminar datos sincronizados almacenados en los servidores de { -brand-mozilla }. Esto no eliminará automáticamente los datos en sus dispositivos ni desactivará la sincronización. Para administrar lo que se sincroniza en este dispositivo, <accountSettingsLink>vaya a Cuenta y sincronización</accountSettingsLink> en la configuración de { -brand-firefox }.
-dc-synced-data-delete-button = Eliminar datos sincronizados
+dc-synced-data-content = Eliminar datos sincronizados almacenados en los servidores de { -brand-mozilla }. Esto no eliminará automáticamente los datos en tus dispositivos ni desactivará la sincronización. Para administrar lo que se sincroniza en este dispositivo, <accountSettingsLink>andá a Cuenta y sincronización</accountSettingsLink> en la configuración de { -brand-firefox }.
+dc-synced-data-delete-button = Borrar datos sincronizados
 drop-down-menu-title-2 = Menú de { -product-mozilla-account }
 drop-down-menu-signed-in-as-v2 = Ingresado como
 drop-down-menu-sign-out = Cerrar la sesión
@@ -489,7 +489,7 @@ delete-sync-data-confirm-pwd-submit-button = Continuar
 
 delete-sync-data-step-2 = Paso 2 de 2
 delete-sync-data-heading = ¿Borrar datos sincronizados?
-delete-sync-data-content = Esto elimina los datos sincronizados de los servidores de { -brand-mozilla }, no de sus dispositivos. Si la sincronización está activada, sus datos se sincronizarán nuevamente con los servidores de { -brand-mozilla }. La sincronización continuará dondequiera que hayas iniciado sesión.
+delete-sync-data-content = Esto elimina los datos sincronizados de los servidores de { -brand-mozilla }, no de tus dispositivos. Si la sincronización está activada, los datos se sincronizarán nuevamente con los servidores de { -brand-mozilla }. La sincronización continuará dondequiera que hayas iniciado sesión.
 delete-sync-data-this-device = { $deviceName } (este dispositivo)
 delete-sync-data-unknown-device = Dispositivo desconocido
 delete-sync-data-sign-out-heading = Cerrar sesión para dejar de sincronizar datos
@@ -760,12 +760,12 @@ delete-account-cancel-button = Cancelar
 delete-account-delete-button-2 = Eliminar
 
 
-delete-sync-data-page-title = Eliminar datos sincronizados
+delete-sync-data-page-title = Borrar datos sincronizados
 delete-sync-data-back-button-title = Volver a ajustes
-delete-sync-data-success = Tus datos sincronizados fueron eliminados de los servidores de { -brand-mozilla }.
-delete-sync-data-success-still-signed-in = Tus datos sincronizados fueron eliminados de los servidores de { -brand-mozilla }. Los datos se sincronizarán dondequiera que todavía haya iniciado sesión.
-delete-sync-data-error = No pudimos eliminar los datos sincronizados de los servidores de { -brand-mozilla }. Probá de nuevo más tarde.
-delete-sync-data-sign-out-error = Tus datos sincronizados fueron eliminados de los servidores de { -brand-mozilla }. No pudimos cerrar la sesión en algunos dispositivos. Probá de nuevo más tarde.
+delete-sync-data-success = Tus datos sincronizados fueron borrados de los servidores de { -brand-mozilla }.
+delete-sync-data-success-still-signed-in = Tus datos sincronizados fueron borrados de los servidores de { -brand-mozilla }. Los datos se volverán a sincronizar dondequiera que todavía hayas iniciado sesión.
+delete-sync-data-error = No pudimos borrar los datos sincronizados de los servidores de { -brand-mozilla }. Probá de nuevo más tarde.
+delete-sync-data-sign-out-error = Tus datos sincronizados fueron borrados de los servidores de { -brand-mozilla }. No pudimos cerrar la sesión en algunos dispositivos. Probá de nuevo más tarde.
 
 
 display-name-page-title =
@@ -955,7 +955,7 @@ tfa-row-backup-phone-sim-swap-risk-link = Más información sobre el riesgo de i
 passkey-sub-row-created-date = Creada: { $createdDate }
 passkey-sub-row-last-used-date = Último uso: { $lastUsedDate }
 passkey-sub-row-delete-title = Borrar clave de acceso
-passkey-sub-row-delete-label = Eliminar { $nickname }
+passkey-sub-row-delete-label = Borrar { $nickname }
 passkey-sub-row-remove-button = Eliminar
 passkey-delete-modal-heading = ¿Borrar la clave de acceso?
 passkey-delete-modal-content-v3 = Esta clave de acceso será eliminada de la cuenta. Habrá que iniciar sesión con una contraseña, otra clave de acceso o una cuenta vinculada.
@@ -1204,8 +1204,8 @@ index-account-info = Una { -product-mozilla-account } también desbloquea el acc
 index-email-input =
     .label = Ingresá tu correo electrónico
 index-account-delete-success = La cuenta se eliminó sin problemas
-index-delete-sync-data-success = Tus datos sincronizados fueron eliminados de los servidores de { -brand-mozilla }.
-index-delete-sync-data-success-still-signed-in = Tus datos sincronizados fueron eliminados de los servidores de { -brand-mozilla }. Los datos se sincronizarán dondequiera que todavía haya iniciado sesión.
+index-delete-sync-data-success = Tus datos sincronizados fueron borrados de los servidores de { -brand-mozilla }.
+index-delete-sync-data-success-still-signed-in = Tus datos sincronizados fueron borrados de los servidores de { -brand-mozilla }. Los datos se volverán a sincronizar dondequiera que todavía hayas iniciado sesión.
 index-email-bounced = El correo electrónico de confirmación fue devuelto. ¿Habrá algún error en la dirección?
 
 
@@ -1734,7 +1734,7 @@ signin-recovery-phone-page-title = Iniciar sesión con el teléfono de recuperac
 
 signin-reported-header = Gracias por la vigilancia
 signin-reported-message = Nuestro equipo fue notificado. Informes como este nos ayudan a defendernos de los intrusos.
-signin-reported-page-title = Inicio informado
+signin-reported-page-title = Inicio de sesión informado
 
 
 signin-token-code-heading-2 = Ingresá el código de confirmación <span>para tu { -product-mozilla-account }</span>

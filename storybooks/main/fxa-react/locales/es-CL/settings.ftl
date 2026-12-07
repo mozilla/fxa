@@ -116,6 +116,21 @@ firefox-promo-banner-switch-heading = Cambio rápido. Fácil adaptación.
 firefox-promo-banner-switch-description = Cuando cambias a { -brand-firefox }, puedes conservar tus marcadores, contraseñas, historial y más para que puedas navegar sin perder el ritmo.
 firefox-promo-banner-switch-cta = Cambiate a { -brand-firefox }
 
+## Footer
+
+# Accessible name of the navigation landmark that holds the footer links
+footer-nav-label = Pie de página
+# Link to the Mozilla accounts help site
+footer-help-link = Ayuda
+# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
+footer-preferences-button = Idioma y tema
+# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
+footer-preferences-button-language = Idioma
+# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+footer-preferences-button-theme = Tema
+# Label for the group of theme choices: System, Light, Dark
+footer-theme-legend = Tema
+
 ## FormPasswordInlineCriteria
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -328,6 +343,9 @@ signin-link-damaged-header = Enlace de confirmación dañado
 # The user followed a link to report an invalid signin attempt that was received by email
 # but the link was damaged (for example mistyped or broken by the email client).
 report-signin-link-damaged-header = Enlace dañado
+# Browser tab title for the page shown when the user followed a link to report an unauthorized sign-in, but the link was damaged.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+report-signin-link-damaged-page-title = Reportar enlace dañado
 # The user followed a link received by email, but the link was damaged.
 reset-pwd-link-damaged-message = Al enlace que cliqueaste le faltan caracteres, y puede que haya sido corrompido por tu cliente de correo. Copia la dirección cuidadosamente, y vuelve a intentarlo.
 
@@ -351,6 +369,9 @@ locale-toggle-select-label = Seleccionar idioma
 locale-toggle-browser-default = Predeterminado del navegador
 # Users will see this heading when the URL or network request is malformed, e.g. a query parameter is required and is invalid
 error-bad-request = Solicitud errónea
+# Browser tab title for the page shown when the URL or network request is malformed, e.g. a required query parameter is invalid.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+error-bad-request-page-title = Solicitud errónea
 
 ## PairUnsupportedHint - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device when they open the pairing link
@@ -432,6 +453,15 @@ ready-continue = Continuar
 sign-in-complete-header = Conexión confirmada
 sign-up-complete-header = Cuenta confirmada
 primary-email-verified-header = Correo primario confirmado
+# Browser tab title for the page confirming the user’s sign-in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+sign-in-complete-page-title = Conexión confirmada
+# Browser tab title for the page confirming the user’s new account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+sign-up-complete-page-title = Cuenta confirmada
+# Browser tab title for the page confirming the user’s primary email address.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+primary-email-verified-page-title = Correo primario confirmado
 
 ## Users see this view when they are generating a new account recovery key
 ## This screen displays the generated key and allows users to download or copy the key
@@ -591,6 +621,7 @@ dc-learn-more = Aprender más
 
 ## Synced data row
 
+dc-subheader-synced-data = Datos sincronizados
 drop-down-menu-title-2 = Menú de { -product-mozilla-account }
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -601,6 +632,17 @@ drop-down-menu-sign-out-error-2 = Lo sentimos, hubo un problema al cerrar tu ses
 ## Flow Container
 
 flow-container-back = Atrás
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = Paso 2 de 2
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = Dispositivo desconocido
+# Shown beside a device the user checked to sign out of
+delete-sync-data-sign-out-badge = Salir
+delete-sync-data-cancel = Cancelar
+delete-sync-data-delete = Eliminar
+delete-sync-data-delete-and-sign-out = Eliminar y salir
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -813,6 +855,8 @@ modal-mfa-protected-confirm-button = Confirmar
 modal-mfa-protected-code-expired = ¿Código expirado?
 # Link to resend a new code to the user's email.
 modal-mfa-protected-resend-code-link = Enviar código nuevo por correo.
+# Error shown when the code is correct but the device clock is too far ahead of the server time.
+modal-mfa-protected-clock-skew-error = La hora de tu dispositivo está mal. Corrige la fecha y la hora de tu dispositivo y vuelve a intentarlo.
 
 ## Modal Verify Session
 
@@ -961,6 +1005,18 @@ delete-account-password-input =
     .label = Ingresar contraseña
 delete-account-cancel-button = Cancelar
 delete-account-delete-button-2 = Eliminar
+
+## Delete synced data flow
+## Reached from the "Synced data" row in Settings > Data Collection and Use.
+
+delete-sync-data-page-title = Eliminar datos sincronizados
+delete-sync-data-back-button-title = Regresar a los ajustes
+# Shown in Settings after the user deletes their synced data and signs out of every device
+delete-sync-data-success = Tus datos sincronizados se han eliminado de los servidores de { -brand-mozilla }.
+# Shown in Settings after the user deletes their synced data but stays signed in on at least one device
+delete-sync-data-success-still-signed-in = Tus datos sincronizados se han eliminado de los servidores de { -brand-mozilla }. Los datos se sincronizarán de nuevo donde sea que sigas conectado.
+delete-sync-data-error = No pudimos eliminar tus datos sincronizados de los servidores de { -brand-mozilla }. Vuelve a intentarlo más tarde.
+delete-sync-data-sign-out-error = Tus datos sincronizados se han eliminado de los servidores de { -brand-mozilla }. No pudimos cerrar sesión en algunos dispositivos. Vuelve a intentarlo más tarde.
 
 ## Display name page
 
@@ -1182,6 +1238,9 @@ security-set-password = Establece una contraseña para sincronizar y usar cierta
 security-recent-activity-link = Ver actividad reciente de la cuenta
 signout-sync-header = Sesión expirada
 signout-sync-session-expired = Algo se fue a las pailas. Por favor, cierra la sesión desde el menú del navegador y vuelve a intentarlo.
+# Browser tab title for the page telling the user their session expired and they need to sign out from the browser menu.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signout-sync-page-title = Sesión expirada
 
 ## SubRow component
 
@@ -1232,6 +1291,12 @@ passkey-sub-row-created-date = Creada: { $createdDate }
 #   $lastUsedDate (String) - a localized date string
 passkey-sub-row-last-used-date = Último uso: { $lastUsedDate }
 passkey-sub-row-delete-title = Eliminar llave de acceso
+# Screen reader label for the icon button that deletes a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-delete-label = Eliminar { $nickname }
+# Button to remove a passkey from the user's account, shown on narrow screens
+passkey-sub-row-remove-button = Eliminar
 passkey-delete-modal-heading = ¿Eliminar tu llave de acceso?
 passkey-delete-modal-content-v3 = Esta llave de acceso se eliminará de tu cuenta. Deberás conectarte usando una contraseña, otra llave de acceso o cuenta vinculada.
 passkey-delete-modal-cancel-button = Cancelar
@@ -1239,6 +1304,10 @@ passkey-delete-modal-confirm-button = Eliminar llave de acceso
 passkey-delete-success = Llave de acceso eliminada
 passkey-delete-error = Hubo un problema al eliminar tu llave de acceso. Vuelve a intentarlo en unos minutos.
 passkey-sub-row-rename-title = Renombrar llave de acceso
+# Screen reader label for the icon button that renames a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-rename-label = Renombrar { $nickname }
 passkey-rename-modal-heading = Renombrar llave de acceso
 passkey-rename-modal-description = Ingresa un nuevo nombre para esta llave de acceso.
 passkey-rename-input-label = Nombre de la llave de acceso
@@ -1275,6 +1344,8 @@ passkey-row-header = Llaves de acceso
 passkey-row-enabled = Activada
 passkey-row-not-set = No establecida
 passkey-row-action-create = Crear
+# Screen reader label for the button that creates a passkey. Must start with the passkey-row-action-create text.
+passkey-row-action-create-label = Crear llave de acceso
 passkey-row-description = Haga que conectarte sea más fácil y seguro usando tu teléfono u otro dispositivo compatible para ingresar a tu cuenta.
 # External link to a support article about passkeys.
 passkey-row-info-link-2 = Más información
@@ -1561,6 +1632,9 @@ connect-another-device-not-now-link = Ahora no
 connect-another-device-android-complete-setup-message = Conectarse a { -brand-firefox } para Android para completar la configuración
 # This is a message for Firefox iOS users, prompting them to complete the process of connecting another device by signing into Firefox for iOS
 connect-another-device-ios-complete-setup-message = Conectarse a { -brand-firefox } para iOS para completar la configuración
+# Browser tab title for the page that invites the user to connect another device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+connect-another-device-page-title = Conectar otro dispositivo
 
 ## Cookies disabled page
 ## Users will see this page if they have local storage or cookies disabled.
@@ -1571,9 +1645,15 @@ cookies-disabled-enable-prompt-2 = Por favor, activa las cookies y el almacenami
 cookies-disabled-button-try-again = Volver a intentarlo
 # An external link going to: https://support.mozilla.org/kb/cookies-information-websites-store-on-your-computer
 cookies-disabled-learn-more = Aprender más
+# Browser tab title for the page shown when cookies or local storage are disabled in the browser.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+cookies-disabled-page-title = Cookies y almacenamiento local requeridos
 
 ## Index / home page
 
+# Browser tab title for the page where the user enters their email to sign in or create an account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+index-page-title = Conéctate o crea una cuenta
 index-header = Ingresa tu correo
 index-sync-header = Continúa a tu { -product-mozilla-account }
 index-sync-subheader = Sincroniza tus contraseñas, pestañas y marcadores donde sea que uses { -brand-firefox }.
@@ -1588,6 +1668,10 @@ index-email-input =
     .label = Ingresa tu correo
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
 index-account-delete-success = Cuenta eliminada exitosamente
+# When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
+index-delete-sync-data-success = Tus datos sincronizados se han eliminado de los servidores de { -brand-mozilla }.
+# Like index-delete-sync-data-success, shown when the user kept at least one other syncing device signed in
+index-delete-sync-data-success-still-signed-in = Tus datos sincronizados se han eliminado de los servidores de { -brand-mozilla }. Los datos se sincronizarán de nuevo donde sea que sigas conectado.
 # Displayed when users try to sign up for an account and their confirmation code email bounces
 index-email-bounced = Tu correo de confirmación rebotó. ¿Escribiste bien tu dirección?
 
@@ -1621,6 +1705,33 @@ inline-recovery-key-setup-download-header = Protege tu cuenta
 inline-recovery-key-setup-download-subheader = Descárgala y guárdala ahora
 inline-recovery-key-setup-download-info = Guarda esta clave en algún lugar que puedas recordar — no podrás volver a esta página más tarde.
 inline-recovery-key-setup-hint-header = Recomendación de seguridad
+# Browser tab title for the page where the user creates an account recovery key.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-key-setup-create-page-title = Crear una clave de recuperación de cuenta
+# Browser tab title for the page where the user downloads their account recovery key.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-key-setup-download-page-title = Descarga tu clave de recuperación de cuenta
+# Browser tab title for the page where the user adds a hint for their account recovery key.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-key-setup-hint-page-title = Añade una pista para tu clave de recuperación
+# Browser tab title for the page where the user chooses a recovery method during two-step authentication setup.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-choice-page-title = Elige un método de recuperación
+# Browser tab title for the page where the user saves their backup authentication codes.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-download-codes-page-title = Guarda tus códigos de respaldo
+# Browser tab title for the page where the user confirms one of their backup authentication codes.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-confirm-code-page-title = Confirma un código de respaldo
+# Browser tab title for the page where the user enters a phone number to use as a recovery phone.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-phone-number-page-title = Añadir un teléfono de recuperación
+# Browser tab title for the page where the user enters the code sent to their recovery phone to confirm it.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-phone-code-page-title = Confirma tu teléfono de recuperación
+# Browser tab title for the page confirming that two-step authentication is now on for the account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-complete-page-title = Autenticación en dos pasos activada
 
 ## InlineTotpSetup page
 ## TOTP (time-based one-time password) is a form of two-factor authentication (2FA).
@@ -1656,6 +1767,12 @@ inline-totp-setup-security-code-placeholder = Código de autenticación
 inline-totp-setup-code-required-error = Código de autenticación requerido
 tfa-qr-code-alt = Usa el código { $code } para configurar la autenticación en dos pasos en las aplicaciones soportadas.
 inline-totp-setup-page-title = Autenticación en dos pasos
+# Browser tab title for the first page of two-step authentication setup, which introduces the feature.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-totp-setup-intro-page-title = Establecer autenticación en dos pasos
+# Browser tab title for the page where the user connects an authenticator app to their account during two-step authentication setup.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-totp-setup-enrol-page-title = Conecta tu aplicación de autenticación
 
 ## PageNotFound page
 ## Shown when the requested page does not exist
@@ -1663,6 +1780,9 @@ inline-totp-setup-page-title = Autenticación en dos pasos
 page-not-found-heading = Página no encontrada
 page-not-found-description = La página que solicitaste no se encontró. Hemos sido notificados y arreglaremos cualquier enlace que pueda estar roto.
 page-not-found-home-button = Inicio
+# Browser tab title for the page shown when the requested page does not exist.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+page-not-found-page-title = Página no encontrada
 
 ## AuthAllow page - Part of the device pairing flow
 
@@ -1673,6 +1793,9 @@ pair-auth-allow-confirm-button = Sí, aprobar dispositivo
 # "If this wasn't you" means "If it wasn't you that just signed in to Firefox"
 # The text with the <link> tags links to a `reset password` page
 pair-auth-allow-refuse-device-link = Si no has sido tú, <a>cambia tu contraseña</a>
+# Browser tab title for the page where the user approves a { -brand-firefox } sign-in on a new device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-auth-allow-page-title = Autorizar conexión a { -brand-firefox }
 
 ## PairAuthComplete page - part of the device pairing flow
 
@@ -1694,6 +1817,12 @@ pair-auth-complete-send-tab-heading = Estás listo para enviar algunas pestañas
 # Variable { $deviceOS } is an operating system short name, for example "iOS", "Android"
 pair-auth-complete-send-tab-device-connected = { $deviceFamily } para { $deviceOS } está conectado.
 pair-auth-complete-send-tab-benefits = Puedes enviar instantáneamente pestañas abiertas, contraseñas y marcadores entre dispositivos.
+# Browser tab title for the page shown when a device has been connected after pairing.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-auth-complete-page-title = Dispositivo conectado
+# Browser tab title for the page shown when a device has been connected after pairing started from a send tab button.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-auth-complete-send-tab-page-title = Listo para enviar pestañas
 
 ## AuthTotp page
 ## TOTP (time-based one-time password) is a form of two-factor authentication (2FA).
@@ -2055,6 +2184,9 @@ account-recovery-confirm-key-hint = Tu sugerencia de almacenamiento es:
 account-recovery-confirm-key-button-2 = Continuar
 # Link that leads to the password reset page (without recovery code)
 account-recovery-lost-recovery-key-link-2 = ¿No puedes encontrar tu clave de recuperación de cuenta?
+# Browser tab title for the page where the user enters their account recovery key to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+account-recovery-confirm-key-page-title = Restablecer contraseña con clave de recuperación
 
 ## CompleteResetPassword component
 ## User followed a password reset link and is now prompted to create a new password
@@ -2076,12 +2208,18 @@ reset-password-complete-banner-message = No olvides generar una nueva clave de r
 # tab. Firefox will attempt to send the user back to their original tab to use an email mask after
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
 complete-reset-password-desktop-relay = { -brand-firefox } intentará regresarte a la pestaña de origen para que hagas uso de una máscara de correo electrónico después de conectarte.
+# Browser tab title for the page where the user creates a new password while resetting it.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+complete-reset-password-page-title = Crear una nueva contraseña
 confirm-backup-code-reset-password-input-label = Ingresa el código de 10 caracteres
 confirm-backup-code-reset-password-confirm-button = Confirmar
 confirm-backup-code-reset-password-subheader = Ingresar código de autenticación de respaldo
 confirm-backup-code-reset-password-instruction = Ingresa uno de los códigos de un solo uso que guardaste cuando configuraste la autenticación de dos pasos.
 # Link out to support article: https://support.mozilla.org/kb/what-if-im-locked-out-two-step-authentication
 confirm-backup-code-reset-password-locked-out-link = ¿Quedaste sin poder entrar?
+# Browser tab title for the page where the user enters a backup authentication code to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+confirm-backup-code-reset-password-page-title = Restablecer contraseña con un código de respaldo
 
 ## Confirm Reset Password With Code
 
@@ -2174,6 +2312,9 @@ reset-password-complete-recovery-key-download-info =
     Esta clave es esencial para
     la recuperación de datos si olvidas tu contraseña. <b>Descárgala y guárdala de manera segura
     ahora mismo, ya que no podrás volver a esta página más tarde.</b>
+# Browser tab title for the page where the user adds a hint for their new account recovery key.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+reset-password-with-recovery-key-verified-hint-page-title = Añade una pista para tu clave de recuperación
 
 ## ServerError page
 ## Shown when the server fails to handle a request

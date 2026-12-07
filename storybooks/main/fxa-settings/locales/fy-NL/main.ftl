@@ -475,6 +475,9 @@ dc-opt-in-out-error-2 = Sorry, der is in probleem bard by it wizigjen fan jo foa
 dc-learn-more = Mear ynfo
 
 
+dc-subheader-synced-data = Syngronisearre gegevens
+dc-synced-data-content = Op de servers fan { -brand-mozilla } bewarre syngronisearre gegevens fuortsmite. Hjirtroch wurden net automatysk gegevens op jo apparaten fuortsmiten of syngronisaasje útskeakele. <accountSettingsLink>Gean nei Account en syngronisaasje</accountSettingsLink> yn de { -brand-firefox }-ynstellingen om te behearen wat op dit apparaat syngronisearre wurdt.
+dc-synced-data-delete-button = Syngronisearre gegevens fuortsmite
 drop-down-menu-title-2 = { -product-mozilla-account }-menu
 drop-down-menu-signed-in-as-v2 = Oanmeld as
 drop-down-menu-sign-out = Ofmelde
@@ -482,6 +485,24 @@ drop-down-menu-sign-out-error-2 = Sorry, der is in probleem bard by it ôfmelden
 
 
 flow-container-back = Tebek
+
+
+delete-sync-data-step-1 = Stap 1 fan 2
+delete-sync-data-confirm-pwd-heading = Fier jo wachtwurd opnij yn foar de feilichheid
+delete-sync-data-confirm-pwd-input-label = Fier jo wachtwurd yn
+delete-sync-data-confirm-pwd-submit-button = Trochgean
+
+
+delete-sync-data-step-2 = Stap 2 fan 2
+delete-sync-data-heading = Syngronisearre gegevens fuortsmite?
+delete-sync-data-content = Dit smyt jo syngronisearre gegevens fan de servers fan { -brand-mozilla } fuort, net fan jo apparaten. As syngronisaasje ynskeakele is, sille jo gegevens werom syngronisearje nei de servers fan { -brand-mozilla }. Syngronisaasje sil trochgean, wêr’t jo ek oanmeld binne.
+delete-sync-data-this-device = { $deviceName } (dit apparaat)
+delete-sync-data-unknown-device = Unbekend apparaat
+delete-sync-data-sign-out-heading = Meld jo ôf om it syngronisearjen fan gegevens te stopjen
+delete-sync-data-sign-out-badge = Ofmelde
+delete-sync-data-cancel = Annulearje
+delete-sync-data-delete = Fuortsmite
+delete-sync-data-delete-and-sign-out = Fuortsmite en ôfmelde
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Fier jo wachtwurd opnij yn foar de feilichheid
@@ -745,6 +766,14 @@ delete-account-cancel-button = Annulearje
 delete-account-delete-button-2 = Fuortsmite
 
 
+delete-sync-data-page-title = Syngronisearre gegevens fuortsmite
+delete-sync-data-back-button-title = Tebek nei ynstellingen
+delete-sync-data-success = Jo syngronisearre gegevens binne fan de servers fan { -brand-mozilla } fuortsmiten.
+delete-sync-data-success-still-signed-in = Jo syngronisearre gegevens binne fan de servers fan { -brand-mozilla } fuortsmiten. Gegevens wurde oeral wêr’t jo noch oanmeld binne opnij syngronisearre.
+delete-sync-data-error = Wy koene jo syngronisearre gegevens net fan de servers fan { -brand-mozilla } fuortsmite. Probearje it letter opnij.
+delete-sync-data-sign-out-error = Jo syngronisearre gegevens binne fan de servers fan { -brand-mozilla } fuortmiten. Wy koene op guon apparaten net ôfmelde. Probearje it letter opnij.
+
+
 display-name-page-title =
     .title = Werjeftenamme
 display-name-input =
@@ -932,6 +961,8 @@ tfa-row-backup-phone-sim-swap-risk-link = Mear ynfo oer it risiko fan simkaartwi
 passkey-sub-row-created-date = Oanmakke: { $createdDate }
 passkey-sub-row-last-used-date = Lêst brûkt: { $lastUsedDate }
 passkey-sub-row-delete-title = Wachtwurdkaai fuortsmite
+passkey-sub-row-delete-label = { $nickname } fuortsmite
+passkey-sub-row-remove-button = Fuortsmite
 passkey-delete-modal-heading = Jo wachtwurdkaai fuortsmite?
 passkey-delete-modal-content-v3 = Dizze wachtwurdkaai sil fan jo account fuortsmiten wurde. Jo moatte jo oanmelde mei in wachtwurd, in oare wachtwurdkaai of keppele account.
 passkey-delete-modal-cancel-button = Annulearje
@@ -939,6 +970,7 @@ passkey-delete-modal-confirm-button = Wachtwurdkaai fuortsmite
 passkey-delete-success = Wachtwurdkaai fuortsmiten
 passkey-delete-error = Der is in probleem bard by it fuortsmiten fan jo wachtwurdkaai. Probearje it oer in pear minuten opnij.
 passkey-sub-row-rename-title = Wachtwurdkaai omneame
+passkey-sub-row-rename-label = { $nickname } omneame
 passkey-rename-modal-heading = Wachtwurdkaai omneame
 passkey-rename-modal-description = Fier in nije namme foar dizze wachtwurdkaai yn.
 passkey-rename-input-label = Wachtwurdkaainamme
@@ -969,6 +1001,7 @@ passkey-row-header = Wachtwurdkaaien
 passkey-row-enabled = Ynskeakele
 passkey-row-not-set = Net ynsteld
 passkey-row-action-create = Oanmeitsje
+passkey-row-action-create-label = Wachtwurdkaai oanmeitsje
 passkey-row-description = Meitsje oanmelden makliker en feiliger troch jo telefoan of oar stipe apparaat te brûken om tagong te krijen ta jo account.
 passkey-row-info-link-2 = Mear ynfo
 passkey-row-max-limit-banner =
@@ -1177,6 +1210,8 @@ index-account-info = In { -product-mozilla-account } ûntskoattelet ek de tagong
 index-email-input =
     .label = Fier jo e-mailadres yn
 index-account-delete-success = Account mei sukses fuortsmiten
+index-delete-sync-data-success = Jo syngronisearre gegevens binne fan de servers fan { -brand-mozilla } fuortsmiten.
+index-delete-sync-data-success-still-signed-in = Jo syngronisearre gegevens binne fan de servers fan { -brand-mozilla } fuortsmiten. Gegevens wurde oeral wêr’t jo noch oanmeld binne opnij syngronisearre.
 index-email-bounced = Jo befêstigings-e-mailberjocht is sakrekt weromkaam. Hawwe jo it e-mailadres ferkeard ynfierd?
 
 

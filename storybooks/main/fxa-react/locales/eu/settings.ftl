@@ -629,6 +629,10 @@ dc-learn-more = Argibide gehiago
 
 ## Synced data row
 
+dc-subheader-synced-data = Sinkronizatutako datuak
+# <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
+dc-synced-data-content = Ezabatu { -brand-mozilla }(r)en zerbitzarietan biltegiratuta dauden sinkronizatutako datuak. Honek ez ditu zure gailuetako datuak automatikoki ezabatuko edo sinkronizazioa desaktibatuko. Gailu honetan sinkronizatzen dena kudeatzeko, <accountSettingsLink>zoaz Kontua eta sinkronizazioa</accountSettingsLink> atalera { -brand-firefox }(r)en ezarpenetan.
+dc-synced-data-delete-button = Ezabatu sinkronizatutako datuak
 drop-down-menu-title-2 = { -product-mozilla-account } menua
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -639,6 +643,30 @@ drop-down-menu-sign-out-error-2 = Barkatu, arazo bat gertatu da zure saioa amait
 ## Flow Container
 
 flow-container-back = Atzera
+
+## Delete synced data flow, step 1: confirm password
+
+delete-sync-data-step-1 = 2tik 1. urratsa
+delete-sync-data-confirm-pwd-heading = Idatzi berriro zure pasahitza segurtasunagatik
+delete-sync-data-confirm-pwd-input-label = Idatzi zure pasahitza
+delete-sync-data-confirm-pwd-submit-button = Jarraitu
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = 2tik 2. urratsa
+delete-sync-data-heading = Ezabatu sinkronizatutako datuak?
+delete-sync-data-content = Honek sinkronizatutako zure datuak { -brand-mozilla }(r)en zerbitzarietatik ezabatzen du, ez zure gailuetatik. Sinkronizazioa gaituta badago, zure datuak { -brand-mozilla }(r)en zerbitzarietara sinkronizatuko dira berriro. Sinkronizazioak bere horretan jarraituko du saioa hasita duzun toki orotan.
+# $deviceName (String) - the name of the device the user is currently using
+delete-sync-data-this-device = { $deviceName } (gailu hau)
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = Gailu ezezaguna
+# Heading above the list of devices the user can choose to sign out of
+delete-sync-data-sign-out-heading = Amaitu saioa datuen sinkronizazioa gelditzeko
+# Shown beside a device the user checked to sign out of
+delete-sync-data-sign-out-badge = Amaitu saioa
+delete-sync-data-cancel = Utzi
+delete-sync-data-delete = Ezabatu
+delete-sync-data-delete-and-sign-out = Ezabatu eta amaitu saioa
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -1002,6 +1030,18 @@ delete-account-password-input =
 delete-account-cancel-button = Utzi
 delete-account-delete-button-2 = Ezabatu
 
+## Delete synced data flow
+## Reached from the "Synced data" row in Settings > Data Collection and Use.
+
+delete-sync-data-page-title = Ezabatu sinkronizatutako datuak
+delete-sync-data-back-button-title = Itzuli ezarpenetara
+# Shown in Settings after the user deletes their synced data and signs out of every device
+delete-sync-data-success = Sinkronizatutako zure datuak ezabatu egin dira { -brand-mozilla }(r)en zerbitzarietatik.
+# Shown in Settings after the user deletes their synced data but stays signed in on at least one device
+delete-sync-data-success-still-signed-in = Sinkronizatutako zure datuak ezabatu egin dira { -brand-mozilla }(r)en zerbitzarietatik. Datuak berriro sinkronizatuko dira saioa hasita duzun toki orotan.
+delete-sync-data-error = Ezin izan ditugu sinkronizatutako zure datuak { -brand-mozilla }(r)en zerbitzarietatik ezabatu. Saiatu berriro geroago.
+delete-sync-data-sign-out-error = Sinkronizatutako zure datuak ezabatu egin dira { -brand-mozilla }(r)en zerbitzarietatik. Ezin izan dugu zure saioa zenbait gailutan amaitu. Saiatu berriro geroago.
+
 ## Display name page
 
 display-name-page-title =
@@ -1275,6 +1315,12 @@ passkey-sub-row-created-date = Sortuta: { $createdDate }
 #   $lastUsedDate (String) - a localized date string
 passkey-sub-row-last-used-date = Azkenekoz erabilia: { $lastUsedDate }
 passkey-sub-row-delete-title = Ezabatu sarbide-gakoa
+# Screen reader label for the icon button that deletes a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-delete-label = Ezabatu { $nickname }
+# Button to remove a passkey from the user's account, shown on narrow screens
+passkey-sub-row-remove-button = Kendu
 passkey-delete-modal-heading = Ezabatu zure sarbide-gakoa?
 passkey-delete-modal-content-v3 = Sarbide-gako hau zure kontutik kendu egingo da. Pasahitza, beste sarbide-gako bat edo lotutako kontu bat erabiliz hasi beharko duzu saioa.
 passkey-delete-modal-cancel-button = Utzi
@@ -1282,6 +1328,10 @@ passkey-delete-modal-confirm-button = Ezabatu sarbide-gakoa
 passkey-delete-success = Sarbide-gakoa ezabatuta
 passkey-delete-error = Arazo bat egon da zure sarbide-gakoa ezabatzean. Saiatu berriro minutu batzuk barru.
 passkey-sub-row-rename-title = Berrizendatu sarbide-gakoa
+# Screen reader label for the icon button that renames a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-rename-label = Berrizendatu { $nickname }
 passkey-rename-modal-heading = Berrizendatu sarbide-gakoa
 passkey-rename-modal-description = Idatzi izen berria sarbide-gako honentzat.
 passkey-rename-input-label = Sarbide-gakoaren izena
@@ -1318,6 +1368,8 @@ passkey-row-header = Sarbide-gakoak
 passkey-row-enabled = Gaituta
 passkey-row-not-set = Ezarri gabe
 passkey-row-action-create = Sortu
+# Screen reader label for the button that creates a passkey. Must start with the passkey-row-action-create text.
+passkey-row-action-create-label = Sortu sarbide-gakoa
 passkey-row-description = Egin saio-hasiera errazago eta seguruago zure kontura sartzeko telefonoa edo onartutako beste gailu bat erabiliz.
 # External link to a support article about passkeys.
 passkey-row-info-link-2 = Argibide gehiago
@@ -1640,6 +1692,10 @@ index-email-input =
     .label = Idatzi zure helbide elektronikoa
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
 index-account-delete-success = Kontua ondo ezabatu da
+# When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
+index-delete-sync-data-success = Sinkronizatutako zure datuak ezabatu egin dira { -brand-mozilla }(r)en zerbitzarietatik.
+# Like index-delete-sync-data-success, shown when the user kept at least one other syncing device signed in
+index-delete-sync-data-success-still-signed-in = Sinkronizatutako zure datuak ezabatu egin dira { -brand-mozilla }(r)en zerbitzarietatik. Datuak berriro sinkronizatuko dira saioa hasita duzun toki orotan.
 # Displayed when users try to sign up for an account and their confirmation code email bounces
 index-email-bounced = Zure berrespen-mezu elektronikoa itzuli berri da. Helbide elektronikoa gaizki idatzita zegoen?
 
