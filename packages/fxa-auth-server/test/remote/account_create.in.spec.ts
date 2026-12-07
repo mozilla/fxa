@@ -8,10 +8,7 @@ import {
   createTestServer,
   TestServerInstance,
 } from '../support/helpers/test-server';
-import {
-  AuthServerError,
-  generateMetricsContext,
-} from '../support/helpers/test-utils';
+import { generateMetricsContext } from '../support/helpers/test-utils';
 
 interface TestConfig extends Record<string, unknown> {
   smtp: { syncUrl: string };
@@ -59,14 +56,10 @@ describe.each(testVersions)(
       );
       expect(client.authAt).toBeTruthy();
 
-      try {
-        await client.keys();
-        fail('got keys before verifying email');
-      } catch (err: unknown) {
-        const error = err as AuthServerError;
-        expect(error.errno).toBe(104);
-        expect(error.message).toBe('Unconfirmed account');
-      }
+      await expect(client.keys()).rejects.toMatchObject({
+        errno: 104,
+        message: 'Unconfirmed account',
+      });
     });
 
     it('create and verify sync account', async () => {
@@ -150,13 +143,7 @@ describe.each(testVersions)(
       client.authPW = crypto.randomBytes(32);
       client.authPWVersion2 = crypto.randomBytes(32);
 
-      try {
-        await client.auth();
-        fail('account should not exist');
-      } catch (err: unknown) {
-        const error = err as AuthServerError;
-        expect(error.errno).toBe(102);
-      }
+      await expect(client.auth()).rejects.toMatchObject({ errno: 102 });
     });
 
     it('/account/create works with proper data', async () => {
@@ -222,15 +209,9 @@ describe.each(testVersions)(
         testOptions
       );
 
-      try {
-        await Client.create(server.publicUrl, email2, password, testOptions);
-        fail('should have thrown');
-      } catch (err: unknown) {
-        const error = err as AuthServerError;
-        expect(error.code).toBe(400);
-        expect(error.errno).toBe(101);
-        expect(error.email).toBe(email);
-      }
+      await expect(
+        Client.create(server.publicUrl, email2, password, testOptions)
+      ).rejects.toMatchObject({ code: 400, errno: 101, email });
     });
 
     it('re-signup against an unverified email', async () => {
@@ -260,12 +241,9 @@ describe.each(testVersions)(
         redirectTo: 'http://accounts.firefox.com.evil.us',
       };
 
-      try {
-        await api.accountCreate(email, authPW, options);
-        fail('should have thrown');
-      } catch (err: unknown) {
-        expect((err as AuthServerError).errno).toBe(107);
-      }
+      await expect(
+        api.accountCreate(email, authPW, options)
+      ).rejects.toMatchObject({ errno: 107 });
     });
 
     it('another invalid redirectTo', async () => {
@@ -278,12 +256,9 @@ describe.each(testVersions)(
         redirectTo: 'https://www.fake.com/.firefox.com',
       };
 
-      try {
-        await api.accountCreate(email, authPW, options);
-        fail('should have thrown');
-      } catch (err: unknown) {
-        expect((err as AuthServerError).errno).toBe(107);
-      }
+      await expect(
+        api.accountCreate(email, authPW, options)
+      ).rejects.toMatchObject({ errno: 107 });
     });
 
     it('valid metricsContext', async () => {
@@ -327,12 +302,9 @@ describe.each(testVersions)(
         },
       };
 
-      try {
-        await api.accountCreate(email, authPW, options);
-        fail('should have thrown');
-      } catch (err: unknown) {
-        expect((err as AuthServerError).errno).toBe(107);
-      }
+      await expect(
+        api.accountCreate(email, authPW, options)
+      ).rejects.toMatchObject({ errno: 107 });
     });
 
     it('invalid entrypointExperiment', async () => {
@@ -354,12 +326,9 @@ describe.each(testVersions)(
         },
       };
 
-      try {
-        await api.accountCreate(email, authPW, options);
-        fail('should have thrown');
-      } catch (err: unknown) {
-        expect((err as AuthServerError).errno).toBe(107);
-      }
+      await expect(
+        api.accountCreate(email, authPW, options)
+      ).rejects.toMatchObject({ errno: 107 });
     });
 
     it('invalid entrypointVariation', async () => {
@@ -381,12 +350,9 @@ describe.each(testVersions)(
         },
       };
 
-      try {
-        await api.accountCreate(email, authPW, options);
-        fail('should have thrown');
-      } catch (err: unknown) {
-        expect((err as AuthServerError).errno).toBe(107);
-      }
+      await expect(
+        api.accountCreate(email, authPW, options)
+      ).rejects.toMatchObject({ errno: 107 });
     });
 
     it('invalid utmCampaign', async () => {
@@ -408,12 +374,9 @@ describe.each(testVersions)(
         },
       };
 
-      try {
-        await api.accountCreate(email, authPW, options);
-        fail('should have thrown');
-      } catch (err: unknown) {
-        expect((err as AuthServerError).errno).toBe(107);
-      }
+      await expect(
+        api.accountCreate(email, authPW, options)
+      ).rejects.toMatchObject({ errno: 107 });
     });
 
     it('invalid utmContent', async () => {
@@ -435,12 +398,9 @@ describe.each(testVersions)(
         },
       };
 
-      try {
-        await api.accountCreate(email, authPW, options);
-        fail('should have thrown');
-      } catch (err: unknown) {
-        expect((err as AuthServerError).errno).toBe(107);
-      }
+      await expect(
+        api.accountCreate(email, authPW, options)
+      ).rejects.toMatchObject({ errno: 107 });
     });
 
     it('invalid utmMedium', async () => {
@@ -462,12 +422,9 @@ describe.each(testVersions)(
         },
       };
 
-      try {
-        await api.accountCreate(email, authPW, options);
-        fail('should have thrown');
-      } catch (err: unknown) {
-        expect((err as AuthServerError).errno).toBe(107);
-      }
+      await expect(
+        api.accountCreate(email, authPW, options)
+      ).rejects.toMatchObject({ errno: 107 });
     });
 
     it('invalid utmSource', async () => {
@@ -489,12 +446,9 @@ describe.each(testVersions)(
         },
       };
 
-      try {
-        await api.accountCreate(email, authPW, options);
-        fail('should have thrown');
-      } catch (err: unknown) {
-        expect((err as AuthServerError).errno).toBe(107);
-      }
+      await expect(
+        api.accountCreate(email, authPW, options)
+      ).rejects.toMatchObject({ errno: 107 });
     });
 
     it('invalid utmTerm', async () => {
@@ -516,12 +470,9 @@ describe.each(testVersions)(
         },
       };
 
-      try {
-        await api.accountCreate(email, authPW, options);
-        fail('should have thrown');
-      } catch (err: unknown) {
-        expect((err as AuthServerError).errno).toBe(107);
-      }
+      await expect(
+        api.accountCreate(email, authPW, options)
+      ).rejects.toMatchObject({ errno: 107 });
     });
 
     it('create account with service query parameter', async () => {
@@ -550,36 +501,30 @@ describe.each(testVersions)(
     it('account creation fails with invalid metricsContext flowId', async () => {
       const email = server.uniqueEmail();
 
-      try {
-        await Client.create(server.publicUrl, email, 'foo', {
+      await expect(
+        Client.create(server.publicUrl, email, 'foo', {
           ...testOptions,
           metricsContext: {
             flowId: 'deadbeefbaadf00ddeadbeefbaadf00d',
             flowBeginTime: 1,
           },
-        });
-        fail('account creation should have failed');
-      } catch (err: unknown) {
-        expect((err as AuthServerError).errno).toBe(107);
-      }
+        })
+      ).rejects.toMatchObject({ errno: 107 });
     });
 
     it('account creation fails with invalid metricsContext flowBeginTime', async () => {
       const email = server.uniqueEmail();
 
-      try {
-        await Client.create(server.publicUrl, email, 'foo', {
+      await expect(
+        Client.create(server.publicUrl, email, 'foo', {
           ...testOptions,
           metricsContext: {
             flowId:
               'deadbeefbaadf00ddeadbeefbaadf00ddeadbeefbaadf00ddeadbeefbaadf00d',
             flowBeginTime: 0,
           },
-        });
-        fail('account creation should have failed');
-      } catch (err: unknown) {
-        expect((err as AuthServerError).errno).toBe(107);
-      }
+        })
+      ).rejects.toMatchObject({ errno: 107 });
     });
 
     it('account creation works with maximal metricsContext metadata', async () => {
@@ -613,34 +558,28 @@ describe.each(testVersions)(
     it('account creation fails with missing flowBeginTime', async () => {
       const email = server.uniqueEmail();
 
-      try {
-        await Client.create(server.publicUrl, email, 'foo', {
+      await expect(
+        Client.create(server.publicUrl, email, 'foo', {
           ...testOptions,
           metricsContext: {
             flowId:
               'deadbeefbaadf00ddeadbeefbaadf00ddeadbeefbaadf00ddeadbeefbaadf00d',
           },
-        });
-        fail('account creation should have failed');
-      } catch (err: unknown) {
-        expect((err as AuthServerError).errno).toBe(107);
-      }
+        })
+      ).rejects.toMatchObject({ errno: 107 });
     });
 
     it('account creation fails with missing flowId', async () => {
       const email = server.uniqueEmail();
 
-      try {
-        await Client.create(server.publicUrl, email, 'foo', {
+      await expect(
+        Client.create(server.publicUrl, email, 'foo', {
           ...testOptions,
           metricsContext: {
             flowBeginTime: Date.now(),
           },
-        });
-        fail('account creation should have failed');
-      } catch (err: unknown) {
-        expect((err as AuthServerError).errno).toBe(107);
-      }
+        })
+      ).rejects.toMatchObject({ errno: 107 });
     });
 
     it('create account for non-sync service, gets generic sign-up email', async () => {

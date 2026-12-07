@@ -14,13 +14,6 @@ const Client = require('../client')();
 const tokens = require('../../lib/tokens')({ trace: function () {} });
 const jwt = require('jsonwebtoken');
 
-interface AuthServerError extends Error {
-  errno: number;
-  code: number;
-  error: string;
-  email?: string;
-}
-
 function getSessionTokenId(sessionTokenHex: string) {
   return tokens.SessionToken.fromHex(sessionTokenHex).then((token: any) => {
     return token.id;
@@ -76,19 +69,13 @@ describe.each(testVersions)(
       expect(status.emailVerified).toBe(true);
       expect(status.sessionVerified).toBe(false);
 
-      try {
-        await client.changePassword(
-          newPassword,
-          undefined,
-          client.sessionToken
-        );
-        fail('should have thrown');
-      } catch (err: unknown) {
-        const error = err as AuthServerError;
-        expect(error.errno).toBe(138);
-        expect(error.error).toBe('Bad Request');
-        expect(error.message).toBe('Unconfirmed session');
-      }
+      await expect(
+        client.changePassword(newPassword, undefined, client.sessionToken)
+      ).rejects.toMatchObject({
+        errno: 138,
+        error: 'Bad Request',
+        message: 'Unconfirmed session',
+      });
     });
 
     it('password change, with verified session', async () => {
@@ -154,14 +141,9 @@ describe.each(testVersions)(
         { ...testOptions, keys: true }
       );
 
-      try {
-        await client.changePassword(newPassword, undefined, undefined);
-        fail('should have thrown');
-      } catch (err: unknown) {
-        const error = err as AuthServerError;
-        expect(error.errno).toBe(110);
-        expect(error.error).toBe('Unauthorized');
-      }
+      await expect(
+        client.changePassword(newPassword, undefined, undefined)
+      ).rejects.toMatchObject({ errno: 110, error: 'Unauthorized' });
     });
 
     it('password change does not update keysChangedAt', async () => {
@@ -214,13 +196,9 @@ describe.each(testVersions)(
         'hex'
       );
 
-      try {
-        await client.changePassword('foobar', undefined, client.sessionToken);
-        fail('should have thrown');
-      } catch (err: unknown) {
-        const error = err as AuthServerError;
-        expect(error.errno).toBe(103);
-      }
+      await expect(
+        client.changePassword('foobar', undefined, client.sessionToken)
+      ).rejects.toMatchObject({ errno: 103 });
     });
 
     it("shouldn't change password on account with TOTP without passing sessionToken", async () => {
@@ -235,14 +213,9 @@ describe.each(testVersions)(
         { ...testOptions, keys: true }
       );
 
-      try {
-        await client.changePassword('foobar', undefined, undefined);
-        fail('should have thrown');
-      } catch (err: unknown) {
-        const error = err as AuthServerError;
-        expect(error.errno).toBe(110);
-        expect(error.error).toBe('Unauthorized');
-      }
+      await expect(
+        client.changePassword('foobar', undefined, undefined)
+      ).rejects.toMatchObject({ errno: 110, error: 'Unauthorized' });
     });
 
     it('should change password on account with TOTP with verified TOTP sessionToken', async () => {
@@ -300,14 +273,9 @@ describe.each(testVersions)(
         keys: true,
       });
 
-      try {
-        await client.changePassword('foobar', undefined, client.sessionToken);
-        fail('should have thrown');
-      } catch (err: unknown) {
-        const error = err as AuthServerError;
-        expect(error.message).toBe('Unconfirmed session');
-        expect(error.errno).toBe(138);
-      }
+      await expect(
+        client.changePassword('foobar', undefined, client.sessionToken)
+      ).rejects.toMatchObject({ message: 'Unconfirmed session', errno: 138 });
     });
 
     // See FXA-11960 and FXA-12107 for more context
@@ -407,19 +375,16 @@ describe.each(testVersions)(
         const victim = await createVerifiedUserWithVerifiedTOTP();
         const badActor = await createVerifiedUserWithVerifiedTOTP();
 
-        try {
-          await badActor.api.passwordChangeStart(
+        await expect(
+          badActor.api.passwordChangeStart(
             victim.email,
             victim.authPW,
             undefined,
             undefined
-          );
-          fail('Should have failed.');
-        } catch (err: any) {
-          expect(err.message).toBe(
-            'Invalid authentication token: Missing authentication'
-          );
-        }
+          )
+        ).rejects.toMatchObject({
+          message: 'Invalid authentication token: Missing authentication',
+        });
       });
 
       it('requires session to call /password/change/finish', async () => {
@@ -433,21 +398,18 @@ describe.each(testVersions)(
           victim.sessionToken
         );
 
-        try {
-          await victim.setupCredentials(victim.email, 'bogus');
-          await badActor.api.passwordChangeFinish(
+        await victim.setupCredentials(victim.email, 'bogus');
+        await expect(
+          badActor.api.passwordChangeFinish(
             startResult.passwordChangeToken,
             victim.authPW,
             victim.unwrapBKey,
             undefined,
             undefined
-          );
-          fail('Should have failed.');
-        } catch (err: any) {
-          expect(err.message).toBe(
-            'Missing parameter in request body: sessionToken'
-          );
-        }
+          )
+        ).rejects.toMatchObject({
+          message: 'Missing parameter in request body: sessionToken',
+        });
       });
 
       it('can get keys after /password/change/start for verified user', async () => {
@@ -480,54 +442,47 @@ describe.each(testVersions)(
         await user.destroySession();
         user = await loginUser(user.email, defaultPassword, { keys: true });
 
-        try {
-          const result = await user.api.passwordChangeStart(
-            user.email,
-            user.authPW,
-            undefined,
-            user.sessionToken
-          );
-          await user.api.accountKeys(result.keyFetchToken);
-          fail('Should have failed.');
-        } catch (err: any) {
-          expect(err.message).toBe('Unconfirmed session');
-        }
+        await expect(
+          user.api
+            .passwordChangeStart(
+              user.email,
+              user.authPW,
+              undefined,
+              user.sessionToken
+            )
+            .then((result) => user.api.accountKeys(result.keyFetchToken))
+        ).rejects.toMatchObject({ message: 'Unconfirmed session' });
       });
 
       it('cannot get key fetch token from /password/change/start without providing sessionToken', async () => {
         const victim = await createVerifiedUserWithVerifiedTOTP();
         const badActor = await createVerifiedUser();
-        try {
-          const result = await badActor.api.passwordChangeStart(
-            victim.email,
-            victim.authPW,
-            undefined,
-            undefined
-          );
-          await badActor.api.accountKeys(result.keyFetchToken);
-          fail('Should have failed.');
-        } catch (err: any) {
-          expect(err.message).toBe(
-            'Invalid authentication token: Missing authentication'
-          );
-        }
+        await expect(
+          badActor.api
+            .passwordChangeStart(
+              victim.email,
+              victim.authPW,
+              undefined,
+              undefined
+            )
+            .then((result) => badActor.api.accountKeys(result.keyFetchToken))
+        ).rejects.toMatchObject({
+          message: 'Invalid authentication token: Missing authentication',
+        });
       });
 
       it('cannot get keys after /password/change/start by providing verified session token from a different user', async () => {
         const victim = await createVerifiedUser();
         const badActor = await createVerifiedUser();
 
-        try {
-          await badActor.api.passwordChangeStart(
+        await expect(
+          badActor.api.passwordChangeStart(
             victim.email,
             victim.authPW,
             undefined,
             badActor.sessionToken
-          );
-          fail('Should have failed.');
-        } catch (err: any) {
-          expect(err.message).toBe('Incorrect email case');
-        }
+          )
+        ).rejects.toMatchObject({ message: 'Incorrect email case' });
       });
 
       it('cannot change password using session token from a different verified user', async () => {

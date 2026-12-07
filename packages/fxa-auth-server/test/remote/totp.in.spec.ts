@@ -158,13 +158,10 @@ describe.each(testVersions)(
     });
 
     it('should fail to create second totp token for same user', async () => {
-      try {
-        await client.createTotpToken();
-        fail('should have thrown');
-      } catch (err: any) {
-        expect(err.code).toBe(400);
-        expect(err.errno).toBe(154);
-      }
+      await expect(client.createTotpToken()).rejects.toMatchObject({
+        code: 400,
+        errno: 154,
+      });
     });
 
     it('should not fail to delete unknown totp token', async () => {
@@ -226,12 +223,9 @@ describe.each(testVersions)(
 
       // Attempt to delete totp from original unverified session
       const mfaJwt = await generateMfaJwt(newClient);
-      try {
-        await newClient.deleteTotpToken(mfaJwt);
-        fail('should have thrown');
-      } catch (err: any) {
-        expect(err.errno).toBe(138);
-      }
+      await expect(newClient.deleteTotpToken(mfaJwt)).rejects.toMatchObject({
+        errno: 138,
+      });
     });
 
     it('should request `totp-2fa` on login if user has verified totp token', async () => {
@@ -280,12 +274,7 @@ describe.each(testVersions)(
       expect(response.verificationMethod).toBe('totp-2fa');
       expect(response.verificationReason).toBe('login');
 
-      try {
-        await client.reauth();
-        fail('should have thrown');
-      } catch (err: any) {
-        expect(err.errno).toBe(222);
-      }
+      await expect(client.reauth()).rejects.toMatchObject({ errno: 222 });
     });
 
     it('should not release keys to a session verified before totp was enabled', async () => {
@@ -309,12 +298,9 @@ describe.each(testVersions)(
       email = newEmail;
       await verifyTOTP(client2);
 
-      try {
-        await preTotpClient.reauth({ keys: true });
-        fail('should have thrown');
-      } catch (err: any) {
-        expect(err.errno).toBe(222);
-      }
+      await expect(preTotpClient.reauth({ keys: true })).rejects.toMatchObject({
+        errno: 222,
+      });
     });
 
     it('should fail reset password without verifying totp', async () => {
@@ -334,12 +320,9 @@ describe.each(testVersions)(
       const result = await loginClient.verifyPasswordForgotOtp(otpCode);
       await loginClient.verifyPasswordResetCode(result.code);
 
-      try {
-        await loginClient.resetPassword(newPassword, {}, { keys: true });
-        fail('should not have succeeded');
-      } catch (err: any) {
-        expect(err.errno).toBe(138);
-      }
+      await expect(
+        loginClient.resetPassword(newPassword, {}, { keys: true })
+      ).rejects.toMatchObject({ errno: 138 });
     });
 
     it('should reset password after verifying totp', async () => {
@@ -439,16 +422,12 @@ describe.each(testVersions)(
       });
 
       it('should reject non-numeric codes', async () => {
-        try {
-          await client.verifyTotpCode('wrong', {
+        await expect(
+          client.verifyTotpCode('wrong', {
             metricsContext,
             service: 'sync',
-          });
-          fail('should have thrown');
-        } catch (err: any) {
-          expect(err.code).toBe(400);
-          expect(err.errno).toBe(107);
-        }
+          })
+        ).rejects.toMatchObject({ code: 400, errno: 107 });
       });
 
       it('should fail to verify totp code that does not have totp token', async () => {
@@ -462,16 +441,12 @@ describe.each(testVersions)(
         );
         expect(newClient.authAt).toBeTruthy();
 
-        try {
-          await newClient.verifyTotpCode('123456', {
+        await expect(
+          newClient.verifyTotpCode('123456', {
             metricsContext,
             service: 'sync',
-          });
-          fail('should have thrown');
-        } catch (err: any) {
-          expect(err.code).toBe(400);
-          expect(err.errno).toBe(155);
-        }
+          })
+        ).rejects.toMatchObject({ code: 400, errno: 155 });
       });
 
       it('should verify totp code', async () => {

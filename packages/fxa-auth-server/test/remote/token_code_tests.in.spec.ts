@@ -6,7 +6,6 @@ import {
   getSharedTestServer,
   TestServerInstance,
 } from '../support/helpers/test-server';
-import { AuthServerError } from '../support/helpers/test-utils';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const Client = require('../client')();
@@ -54,13 +53,9 @@ describe.each(testVersions)(
       });
       expect(client.verificationMethod).toBe('email-2fa');
 
-      try {
-        await client.verifyShortCodeEmail('011001');
-        fail('consumed invalid code');
-      } catch (err: unknown) {
-        const error = err as AuthServerError;
-        expect(error.errno).toBe(183);
-      }
+      await expect(client.verifyShortCodeEmail('011001')).rejects.toMatchObject(
+        { errno: 183 }
+      );
 
       const status = await client.emailStatus();
       expect(status.verified).toBe(false);
@@ -76,13 +71,9 @@ describe.each(testVersions)(
       });
       expect(client.verificationMethod).toBe('email-2fa');
 
-      try {
-        await client.verifyShortCodeEmail('Cool Runnings 4 u');
-        fail('consumed invalid code');
-      } catch (err: unknown) {
-        const error = err as AuthServerError;
-        expect(error.errno).toBe(107);
-      }
+      await expect(
+        client.verifyShortCodeEmail('Cool Runnings 4 u')
+      ).rejects.toMatchObject({ errno: 107 });
 
       const status = await client.emailStatus();
       expect(status.verified).toBe(false);

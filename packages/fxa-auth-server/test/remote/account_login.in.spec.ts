@@ -3,7 +3,6 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import { createTestServer, TestServerInstance } from '../support/helpers/test-server';
-import { AuthServerError } from '../support/helpers/test-utils';
 import crypto from 'crypto';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -45,19 +44,9 @@ describe.each(testVersions)(
         testOptions
       );
 
-      try {
-        await Client.login(
-          server.publicUrl,
-          email,
-          `${password}x`,
-          testOptions
-        );
-        fail('should have thrown');
-      } catch (err: unknown) {
-        expect((err as AuthServerError).code).toBe(400);
-        expect((err as AuthServerError).errno).toBe(103);
-        expect((err as AuthServerError).email).toBe(email);
-      }
+      await expect(
+        Client.login(server.publicUrl, email, `${password}x`, testOptions)
+      ).rejects.toMatchObject({ code: 400, errno: 103, email });
     });
 
     it('the email is returned in the error on Incorrect email case errors with correct password', async () => {
@@ -78,19 +67,9 @@ describe.each(testVersions)(
         testOptions
       );
 
-      try {
-        await Client.login(
-          server.publicUrl,
-          loginEmail,
-          password,
-          testOptions
-        );
-        fail('should have thrown');
-      } catch (err: unknown) {
-        expect((err as AuthServerError).code).toBe(400);
-        expect((err as AuthServerError).errno).toBe(120);
-        expect((err as AuthServerError).email).toBe(signupEmail);
-      }
+      await expect(
+        Client.login(server.publicUrl, loginEmail, password, testOptions)
+      ).rejects.toMatchObject({ code: 400, errno: 120, email: signupEmail });
     });
 
     it('Unknown account should not exist', async () => {
@@ -99,12 +78,7 @@ describe.each(testVersions)(
       client.authPW = crypto.randomBytes(32);
       client.authPWVersion2 = crypto.randomBytes(32);
 
-      try {
-        await client.login();
-        fail('account should not exist');
-      } catch (err: unknown) {
-        expect((err as AuthServerError).errno).toBe(102);
-      }
+      await expect(client.login()).rejects.toMatchObject({ errno: 102 });
     });
 
     it('No keyFetchToken without keys=true', async () => {
@@ -167,19 +141,16 @@ describe.each(testVersions)(
         testOptions
       );
 
-      try {
-        await Client.login(server.publicUrl, email, 'foo', {
+      await expect(
+        Client.login(server.publicUrl, email, 'foo', {
           ...testOptions,
           metricsContext: {
             flowId:
               '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0',
             flowBeginTime: Date.now(),
           },
-        });
-        fail('account login should have failed');
-      } catch (err: unknown) {
-        expect((err as AuthServerError).errno).toBe(107);
-      }
+        })
+      ).rejects.toMatchObject({ errno: 107 });
     });
 
     it('account login fails with invalid metricsContext flowBeginTime', async () => {
@@ -192,19 +163,16 @@ describe.each(testVersions)(
         testOptions
       );
 
-      try {
-        await Client.login(server.publicUrl, email, 'foo', {
+      await expect(
+        Client.login(server.publicUrl, email, 'foo', {
           ...testOptions,
           metricsContext: {
             flowId:
               '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef',
             flowBeginTime: 'wibble',
           },
-        });
-        fail('account login should have failed');
-      } catch (err: unknown) {
-        expect((err as AuthServerError).errno).toBe(107);
-      }
+        })
+      ).rejects.toMatchObject({ errno: 107 });
     });
 
     describe('can use verificationMethod', () => {
@@ -223,16 +191,13 @@ describe.each(testVersions)(
       });
 
       it('fails with invalid verification method', async () => {
-        try {
-          await Client.login(server.publicUrl, email, password, {
+        await expect(
+          Client.login(server.publicUrl, email, password, {
             ...testOptions,
             verificationMethod: 'notvalid',
             keys: true,
-          });
-          fail('should not have succeeded');
-        } catch (err: unknown) {
-          expect((err as AuthServerError).errno).toBe(107);
-        }
+          })
+        ).rejects.toMatchObject({ errno: 107 });
       });
 
       it('can use `email` verification', async () => {

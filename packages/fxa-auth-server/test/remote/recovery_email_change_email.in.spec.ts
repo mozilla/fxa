@@ -151,13 +151,9 @@ describe.each(testVersions)(
         );
 
         const mfaJwt = await generateMfaJwt(client);
-        try {
-          await client.setPrimaryEmail(mfaJwt, anotherEmail);
-          fail('Should not have set email that belongs to another account');
-        } catch (err: any) {
-          expect(err.errno).toBe(148);
-          expect(err.code).toBe(400);
-        }
+        await expect(
+          client.setPrimaryEmail(mfaJwt, anotherEmail)
+        ).rejects.toMatchObject({ errno: 148, code: 400 });
       });
 
       it('fails to change email to unverified email', async () => {
@@ -165,13 +161,9 @@ describe.each(testVersions)(
         const mfaJwt = await generateMfaJwt(client);
         await client.createEmail(mfaJwt, someEmail);
 
-        try {
-          await client.setPrimaryEmail(mfaJwt, someEmail);
-          fail('Should not have set email to an unverified email');
-        } catch (err: any) {
-          expect(err.errno).toBe(143);
-          expect(err.code).toBe(400);
-        }
+        await expect(
+          client.setPrimaryEmail(mfaJwt, someEmail)
+        ).rejects.toMatchObject({ errno: 143, code: 400 });
       });
 
       it('fails to to change primary email to an unverified email stored in database (legacy)', async () => {
@@ -198,13 +190,9 @@ describe.each(testVersions)(
         }
 
         const mfaJwt = await generateMfaJwt(client);
-        try {
-          await client.setPrimaryEmail(mfaJwt, someEmail);
-          fail('Should not have set email to an unverified email');
-        } catch (err: any) {
-          expect(err.errno).toBe(147);
-          expect(err.code).toBe(400);
-        }
+        await expect(
+          client.setPrimaryEmail(mfaJwt, someEmail)
+        ).rejects.toMatchObject({ errno: 147, code: 400 });
       });
 
       it('can change primary email', async () => {
@@ -241,25 +229,15 @@ describe.each(testVersions)(
           );
           expect(res).toBeTruthy();
         } else {
-          try {
-            await Client.login(
-              server.publicUrl,
-              secondEmail,
-              password,
-              testOptions
-            );
-            fail('Should have returned correct email for user to login');
-          } catch (err: any) {
-            expect(err.code).toBe(400);
-            expect(err.errno).toBe(120);
-            expect(err.email).toBe(email);
+          await expect(
+            Client.login(server.publicUrl, secondEmail, password, testOptions)
+          ).rejects.toMatchObject({ code: 400, errno: 120, email });
 
-            res = await Client.login(server.publicUrl, err.email, password, {
-              originalLoginEmail: secondEmail,
-              ...testOptions,
-            });
-            expect(res).toBeTruthy();
-          }
+          res = await Client.login(server.publicUrl, email, password, {
+            originalLoginEmail: secondEmail,
+            ...testOptions,
+          });
+          expect(res).toBeTruthy();
         }
       });
 
@@ -359,16 +337,12 @@ describe.each(testVersions)(
 
         await client.destroyAccount();
 
-        try {
-          await Client.login(server.publicUrl, email, newPassword, {
+        await expect(
+          Client.login(server.publicUrl, email, newPassword, {
             originalLoginEmail: secondEmail,
             ...testOptions,
-          });
-          fail('Should not have been able to login after deleting account');
-        } catch (err: any) {
-          expect(err.errno).toBe(102);
-          expect(err.email).toBe(secondEmail);
-        }
+          })
+        ).rejects.toMatchObject({ errno: 102, email: secondEmail });
       });
     });
 
@@ -495,30 +469,15 @@ describe.each(testVersions)(
           return;
         }
 
-        try {
-          await Client.login(
-            server.publicUrl,
-            secondEmail,
-            password,
-            testOptions
-          );
-          fail('Should have returned correct email for user to login');
-        } catch (err: any) {
-          expect(err.code).toBe(400);
-          expect(err.errno).toBe(120);
-          expect(err.email).toBe(email);
+        await expect(
+          Client.login(server.publicUrl, secondEmail, password, testOptions)
+        ).rejects.toMatchObject({ code: 400, errno: 120, email });
 
-          const res = await Client.login(
-            server.publicUrl,
-            err.email,
-            password,
-            {
-              originalLoginEmail: secondEmail,
-              ...testOptions,
-            }
-          );
-          expect(res).toBeTruthy();
-        }
+        const res = await Client.login(server.publicUrl, email, password, {
+          originalLoginEmail: secondEmail,
+          ...testOptions,
+        });
+        expect(res).toBeTruthy();
       });
 
       it('can change password', async () => {
@@ -582,16 +541,12 @@ describe.each(testVersions)(
       it('can delete account', async () => {
         await client.destroyAccount();
 
-        try {
-          await Client.login(server.publicUrl, email, newPassword, {
+        await expect(
+          Client.login(server.publicUrl, email, newPassword, {
             originalLoginEmail: secondEmail,
             ...testOptions,
-          });
-          fail('Should not have been able to login after deleting account');
-        } catch (err: any) {
-          expect(err.errno).toBe(102);
-          expect(err.email).toBe(secondEmail);
-        }
+          })
+        ).rejects.toMatchObject({ errno: 102, email: secondEmail });
       });
     });
   }

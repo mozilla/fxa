@@ -217,19 +217,13 @@ describe.each(testVersions)(
       await client.forgotPassword();
       const code = await server.mailbox.waitForCode(email);
 
-      try {
-        await client.verifyPasswordForgotOtp('00000000');
-        fail('verify otp with bad code should fail');
-      } catch (err: any) {
-        expect(err.message).toBe('Invalid confirmation code');
-      }
+      await expect(
+        client.verifyPasswordForgotOtp('00000000')
+      ).rejects.toMatchObject({ message: 'Invalid confirmation code' });
 
-      try {
-        await client.verifyPasswordForgotOtp('11111111');
-        fail('verify otp with bad code should fail');
-      } catch (err: any) {
-        expect(err.message).toBe('Invalid confirmation code');
-      }
+      await expect(
+        client.verifyPasswordForgotOtp('11111111')
+      ).rejects.toMatchObject({ message: 'Invalid confirmation code' });
 
       await resetPassword(client, code, 'newpassword');
     });
@@ -271,12 +265,9 @@ describe.each(testVersions)(
 
       await server.mailbox.waitForCode(email);
 
-      try {
-        await client.forgotPassword();
-        fail('forgotPassword should fail for unverified account');
-      } catch (err: any) {
-        expect(err.errno).toBe(102);
-      }
+      await expect(client.forgotPassword()).rejects.toMatchObject({
+        errno: 102,
+      });
     });
 
     it('forgot password with service query parameter', async () => {

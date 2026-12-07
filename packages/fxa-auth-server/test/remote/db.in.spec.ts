@@ -10,7 +10,6 @@ import {
   getSharedTestServer,
   TestServerInstance,
 } from '../support/helpers/test-server';
-import { AuthServerError } from '../support/helpers/test-utils';
 import { ReasonForDeletion } from '@fxa/shared/cloud-tasks';
 import {
   PasskeyFactory,
@@ -349,15 +348,10 @@ describe('#integration - remote db', () => {
     expect(sessions.length).toBe(0);
 
     // Attempt to fetch the deleted session token
-    try {
-      await db.sessionToken(tokenId);
-      fail('db.sessionToken should have failed');
-    } catch (err: unknown) {
-      expect((err as AuthServerError).errno).toBe(110);
-      expect(`${err}`).toBe(
-        'Error: The authentication token could not be found'
-      );
-    }
+    await expect(db.sessionToken(tokenId)).rejects.toMatchObject({
+      errno: 110,
+      message: 'The authentication token could not be found',
+    });
 
     // Fetch the email record again
     emailRecord = await db.emailRecord(account.email);
@@ -419,20 +413,14 @@ describe('#integration - remote db', () => {
     deviceInfo.sessionTokenId = sessionToken.id;
 
     // Attempt to update a non-existent device
-    try {
-      await db.updateDevice(account.uid, deviceInfo);
-      fail('updating a non-existent device should have failed');
-    } catch (err: unknown) {
-      expect((err as AuthServerError).errno).toBe(123);
-    }
+    await expect(
+      db.updateDevice(account.uid, deviceInfo)
+    ).rejects.toMatchObject({ errno: 123 });
 
     // Attempt to delete a non-existent device
-    try {
-      await db.deleteDevice(account.uid, deviceInfo.id);
-      fail('deleting a non-existent device should have failed');
-    } catch (err: unknown) {
-      expect((err as AuthServerError).errno).toBe(123);
-    }
+    await expect(
+      db.deleteDevice(account.uid, deviceInfo.id)
+    ).rejects.toMatchObject({ errno: 123 });
 
     // Fetch all of the devices for the account
     let devices = await db.devices(account.uid);
@@ -457,13 +445,12 @@ describe('#integration - remote db', () => {
     conflictingDeviceInfo.sessionTokenId = sessionToken.id;
 
     // Attempt to create a device with a duplicate session token
-    try {
-      await db.createDevice(account.uid, conflictingDeviceInfo);
-      fail('adding a device with a duplicate session token should have failed');
-    } catch (err: unknown) {
-      expect((err as AuthServerError).errno).toBe(124);
-      expect((err as any).output.payload.deviceId).toBe(deviceInfo.id);
-    }
+    await expect(
+      db.createDevice(account.uid, conflictingDeviceInfo)
+    ).rejects.toMatchObject({
+      errno: 124,
+      output: { payload: { deviceId: deviceInfo.id } },
+    });
 
     // Fetch all of the devices for the account
     devices = await db.devices(account.uid);
@@ -528,17 +515,12 @@ describe('#integration - remote db', () => {
 
     // Attempt to update a device with a duplicate session token
     deviceInfo.sessionTokenId = anotherSessionToken.id;
-    try {
-      await db.updateDevice(account.uid, deviceInfo);
-      fail(
-        'updating a device with a duplicate session token should have failed'
-      );
-    } catch (err: unknown) {
-      expect((err as AuthServerError).errno).toBe(124);
-      expect((err as any).output.payload.deviceId).toBe(
-        conflictingDeviceInfo.id
-      );
-    }
+    await expect(
+      db.updateDevice(account.uid, deviceInfo)
+    ).rejects.toMatchObject({
+      errno: 124,
+      output: { payload: { deviceId: conflictingDeviceInfo.id } },
+    });
 
     // Fetch all of the devices for the account
     devices = await db.devices(account.uid);
@@ -617,15 +599,10 @@ describe('#integration - remote db', () => {
 
     await db.deleteKeyFetchToken(fetched);
 
-    try {
-      await db.keyFetchToken(tokenId);
-      fail('keyFetchToken() should have failed');
-    } catch (err: unknown) {
-      expect((err as AuthServerError).errno).toBe(110);
-      expect(`${err}`).toBe(
-        'Error: The authentication token could not be found'
-      );
-    }
+    await expect(db.keyFetchToken(tokenId)).rejects.toMatchObject({
+      errno: 110,
+      message: 'The authentication token could not be found',
+    });
   });
 
   it('reset token handling', async () => {
@@ -646,15 +623,10 @@ describe('#integration - remote db', () => {
 
     await db.deleteAccountResetToken(fetched);
 
-    try {
-      await db.accountResetToken(tokenId);
-      fail('accountResetToken() should have failed');
-    } catch (err: unknown) {
-      expect((err as AuthServerError).errno).toBe(110);
-      expect(`${err}`).toBe(
-        'Error: The authentication token could not be found'
-      );
-    }
+    await expect(db.accountResetToken(tokenId)).rejects.toMatchObject({
+      errno: 110,
+      message: 'The authentication token could not be found',
+    });
   });
 
   it('forgotpwd token handling', async () => {
@@ -677,15 +649,10 @@ describe('#integration - remote db', () => {
 
     await db.deletePasswordForgotToken(fetched);
 
-    try {
-      await db.passwordForgotToken(token1.id);
-      fail('passwordForgotToken() should have failed');
-    } catch (err: unknown) {
-      expect((err as AuthServerError).errno).toBe(110);
-      expect(`${err}`).toBe(
-        'Error: The authentication token could not be found'
-      );
-    }
+    await expect(db.passwordForgotToken(token1.id)).rejects.toMatchObject({
+      errno: 110,
+      message: 'The authentication token could not be found',
+    });
   });
 
   it('email verification', async () => {
@@ -822,27 +789,17 @@ describe('#integration - remote db', () => {
     expect(unblockCode).toBeTruthy();
 
     // Consume with invalid code
-    try {
-      await db.consumeUnblockCode(account.uid, 'NOTREAL');
-      fail(
-        'consumeUnblockCode() with an invalid unblock code should not succeed'
-      );
-    } catch (err: unknown) {
-      expect((err as AuthServerError).errno).toBe(127);
-      expect(`${err}`).toBe('Error: Invalid unblock code');
-    }
+    await expect(
+      db.consumeUnblockCode(account.uid, 'NOTREAL')
+    ).rejects.toMatchObject({ errno: 127, message: 'Invalid unblock code' });
 
     // Consume with valid code
     await db.consumeUnblockCode(account.uid, unblockCode);
 
     // re-use unblock code, no longer valid
-    try {
-      await db.consumeUnblockCode(account.uid, unblockCode);
-      fail('consumeUnblockCode() with a used unblock code should not succeed');
-    } catch (err: unknown) {
-      expect((err as AuthServerError).errno).toBe(127);
-      expect(`${err}`).toBe('Error: Invalid unblock code');
-    }
+    await expect(
+      db.consumeUnblockCode(account.uid, unblockCode)
+    ).rejects.toMatchObject({ errno: 127, message: 'Invalid unblock code' });
   });
 
   it('signinCodes', async () => {
@@ -884,14 +841,11 @@ describe('#integration - remote db', () => {
     }
 
     // Attempt to consume a consumed signinCode
-    try {
-      await db.consumeSigninCode(previousCode);
-      fail('db.consumeSigninCode should have failed');
-    } catch (err: unknown) {
-      expect((err as AuthServerError).errno).toBe(146);
-      expect((err as AuthServerError).message).toBe('Invalid signin code');
-      expect((err as any).output.statusCode).toBe(400);
-    }
+    await expect(db.consumeSigninCode(previousCode)).rejects.toMatchObject({
+      errno: 146,
+      message: 'Invalid signin code',
+      output: { statusCode: 400 },
+    });
   });
 
   it('account deletion', async () => {
@@ -997,12 +951,9 @@ describe('#integration - remote db', () => {
     });
 
     it('returns unknown account', async () => {
-      try {
-        await db.accountRecord('idontexist@email.com');
-        fail('should not have retrieved non-existent account');
-      } catch (err: unknown) {
-        expect((err as AuthServerError).errno).toBe(102);
-      }
+      await expect(
+        db.accountRecord('idontexist@email.com')
+      ).rejects.toMatchObject({ errno: 102 });
     });
   });
 

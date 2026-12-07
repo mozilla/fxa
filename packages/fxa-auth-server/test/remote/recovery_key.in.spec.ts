@@ -93,12 +93,9 @@ describe.each(testVersions)(
 
     it('should fail to get unknown account recovery key', async () => {
       await getAccountResetToken(client, server, email);
-      try {
-        await client.getRecoveryKey('abce1234567890');
-        fail('should have thrown');
-      } catch (err: any) {
-        expect(err.errno).toBe(159);
-      }
+      await expect(
+        client.getRecoveryKey('abce1234567890')
+      ).rejects.toMatchObject({ errno: 159 });
     });
 
     if (version === 'V2') {
@@ -173,18 +170,15 @@ describe.each(testVersions)(
         const res = await client.getRecoveryKey(recoveryKeyId);
         expect(res.recoveryData).toBe(recoveryData);
 
-        try {
-          await client.resetAccountWithRecoveryKey(
+        await expect(
+          client.resetAccountWithRecoveryKey(
             'newpass',
             keys.kB,
             undefined,
             {},
             { keys: true }
-          );
-          fail('should have thrown');
-        } catch (err: any) {
-          expect(err.errno).toBe(107);
-        }
+          )
+        ).rejects.toMatchObject({ errno: 107 });
       });
 
       it('should fail if wrapKb is missing', async () => {
@@ -192,18 +186,15 @@ describe.each(testVersions)(
         const res = await client.getRecoveryKey(recoveryKeyId);
         expect(res.recoveryData).toBe(recoveryData);
 
-        try {
-          await client.resetAccountWithRecoveryKey(
+        await expect(
+          client.resetAccountWithRecoveryKey(
             'newpass',
             keys.kB,
             recoveryKeyId,
             {},
             { keys: true, undefinedWrapKb: true }
-          );
-          fail('should have thrown');
-        } catch (err: any) {
-          expect(err.errno).toBe(107);
-        }
+          )
+        ).rejects.toMatchObject({ errno: 107 });
       });
     }
 
@@ -263,12 +254,9 @@ describe.each(testVersions)(
     it('should fail to create account recovery key when one already exists', async () => {
       const mockKey = await createMockRecoveryKey();
 
-      try {
-        await client.createRecoveryKey(mockKey.recoveryKeyId, mockKey.recoveryData);
-        fail('should have thrown');
-      } catch (err: any) {
-        expect(err.errno).toBe(161);
-      }
+      await expect(
+        client.createRecoveryKey(mockKey.recoveryKeyId, mockKey.recoveryData)
+      ).rejects.toMatchObject({ errno: 161 });
     });
 
     describe('check account recovery key status', () => {
