@@ -36,6 +36,7 @@ import {
   AuthenticationVerificationResult,
   generateWebauthnAuthenticationOptions,
   verifyWebauthnAuthenticationResponse,
+  RegistrationVerificationError,
   UserVerificationRequiredError,
   shouldRequestPrfAtAuth,
 } from './webauthn-adapter';
@@ -92,6 +93,9 @@ export function sameCredentialId(a: string, b: string): boolean {
  */
 const DISPLAY_SAFE_UNICODE_WITH_NON_BMP =
   /^(?:[^\u0000-\u001F\u007F\u0080-\u009F\u2028-\u2029\uE000-\uF8FF\uFFF9-\uFFFC\uFFFE-\uFFFF])*$/;
+
+// SimpleWebAuthn error messages can echo client input.
+const MAX_LOGGED_ERROR_LENGTH = 200;
 
 /**
  * PasskeyService - High-level business logic for passkey (WebAuthn) operations.
@@ -227,8 +231,9 @@ export class PasskeyService {
    * @returns The newly created passkey record as stored in the database.
    * @throws {AppError} passkeyChallengeNotFound if the challenge has expired,
    *   was already consumed, or never existed.
-   * @throws {AppError} passkeyRegistrationFailed if attestation verification
-   *   fails or the verified flag is false.
+   * @throws {AppError} passkeyRegistrationFailed (400) if attestation
+   *   verification fails or the verified flag is false. Any other error is
+   *   counted as unexpected and rethrown.
    */
   async createPasskeyFromRegistrationResponse(
     uid: string,
@@ -263,11 +268,20 @@ export class PasskeyService {
         });
         throw AppError.passkeyUserVerificationRequired();
       }
-      Sentry.captureException(err);
+      if (err instanceof RegistrationVerificationError) {
+        this.log?.warn('passkey.registration.verificationError', {
+          uid,
+          error: err.message.slice(0, MAX_LOGGED_ERROR_LENGTH),
+        });
+        this.metrics.increment('passkey.registration.failed', {
+          reason: 'verificationError',
+        });
+        throw AppError.passkeyRegistrationFailed();
+      }
       this.metrics.increment('passkey.registration.failed', {
-        reason: 'verificationError',
+        reason: 'unexpected',
       });
-      throw AppError.passkeyRegistrationFailed();
+      throw err;
     }
 
     if (!result.verified) {

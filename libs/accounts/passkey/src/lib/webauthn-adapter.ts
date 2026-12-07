@@ -177,6 +177,14 @@ export class UserVerificationRequiredError extends Error {
   }
 }
 
+/** SimpleWebAuthn rejected a registration response for a reason other than UV. */
+export class RegistrationVerificationError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'RegistrationVerificationError';
+  }
+}
+
 /**
  * SimpleWebAuthn throws a generic `Error` (it exposes no error code) when UV was
  * required but the authenticator did not verify the user. "user could not be
@@ -201,8 +209,8 @@ function isUserVerificationError(err: unknown): boolean {
  * `data` contains extracted credential info on success.
  * @throws {UserVerificationRequiredError} when the authenticator did not perform
  *   user verification (UV flag unset).
- * @throws wrapped library function throws `Error` on other invalid input.
- * See source code for possible errors: https://github.com/MasterKale/SimpleWebAuthn/blob/320757144749c742e58ab3bb181087f9fbcac074/packages/server/src/registration/verifyRegistrationResponse.ts
+ * @throws {RegistrationVerificationError} when the library rejects the response
+ *   for any other reason. See source code for possible errors: https://github.com/MasterKale/SimpleWebAuthn/blob/320757144749c742e58ab3bb181087f9fbcac074/packages/server/src/registration/verifyRegistrationResponse.ts
  */
 export async function verifyWebauthnRegistrationResponse(
   config: PasskeyConfig,
@@ -222,7 +230,9 @@ export async function verifyWebauthnRegistrationResponse(
     if (isUserVerificationError(err)) {
       throw new UserVerificationRequiredError();
     }
-    throw err;
+    throw new RegistrationVerificationError(
+      err instanceof Error ? err.message : String(err)
+    );
   }
 
   const { verified, registrationInfo } = result;
