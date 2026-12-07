@@ -1,8 +1,8 @@
 {
-  "commit": "1dca59846f3703f29a45aa4a4102a4e75b03a4e7",
-  "summary": "Merge pull request #21930 from mozilla/agent-904199",
-  "description": "docs(adr): set the status of decided ADRs",
-  "timestamp": 1796666464000,
+  "commit": "bb9d2cb7789564c0fa384f762124faddc30593cc",
+  "summary": "Merge pull request #21937 from mozilla/dependabot/npm_and_yarn/websocket-driver-0.8.3",
+  "description": "chore(deps): bump websocket-driver from 0.8.2 to 0.8.3",
+  "timestamp": 1796667615000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
