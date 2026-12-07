@@ -1,0 +1,10 @@
+{
+  "commit": "177718cebd3686358861d8b7523ce67db6235aa8",
+  "summary": "fix(settings): match Nova banner icon, dismiss button and strip to Figma",
+  "description": "Because:\n\n* The Nova banner did not match the Nova message bar in Figma.\n\nThis commit:\n\n* Uses the default icon color on every Nova banner type.\n* Makes the Nova dismiss button round, as the modal one is.\n* Sets the Nova left strip to 40px and moves the icon and text to fit.\n\nCloses FXA-15183",
+  "timestamp": 1796683389000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
