@@ -34,10 +34,22 @@ function valueAt(input: unknown, path: PropertyKey[]): unknown {
 }
 
 function toDetails(error: z.ZodError, input: unknown): Detail[] {
-  return error.issues.map((issue) => {
+  return error.issues.flatMap((issue): Detail | Detail[] => {
     const path = issue.path.filter(
       (p): p is string | number => typeof p !== 'symbol'
     );
+    // Zod puts undeclared keys in `keys`; Joi gives one detail per key.
+    if (issue.code === 'unrecognized_keys') {
+      return issue.keys.map((key) => {
+        const label = [...path, key].join('.');
+        return {
+          message: `"${label}" is not allowed`,
+          path: [...path, key],
+          type: 'object.unknown',
+          context: { key, label },
+        };
+      });
+    }
     const label = path.join('.') || 'value';
     // Zod reports an omitted enum or literal as invalid_value.
     const missing =

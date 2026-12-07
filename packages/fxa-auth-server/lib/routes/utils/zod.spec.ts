@@ -279,6 +279,37 @@ describe('zodValidator errors', () => {
       message: '"field" is required',
     });
   });
+
+  it('names each undeclared key like Joi', () => {
+    const value = { user: { id: 1, secret: 'x', token: 'y' } };
+    const errorOf = (validate: () => unknown) => {
+      try {
+        validate();
+      } catch (err) {
+        return err as any;
+      }
+    };
+    const joi = errorOf(() =>
+      Joi.assert(
+        value,
+        Joi.object({ user: Joi.object({ id: Joi.number() }) }),
+        {
+          abortEarly: false,
+        }
+      )
+    );
+    const zod = errorOf(() =>
+      zodValidator(
+        z.strictObject({ user: z.strictObject({ id: z.number() }) })
+      ).validate(value, { abortEarly: false })
+    );
+    const shape = (d: any) => ({
+      path: d.path,
+      type: d.type,
+      message: d.message,
+    });
+    expect(zod.details.map(shape)).toEqual(joi.details.map(shape));
+  });
 });
 
 describe('zodValidator validateAsync', () => {
