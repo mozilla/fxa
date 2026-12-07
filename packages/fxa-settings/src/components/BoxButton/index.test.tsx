@@ -16,7 +16,9 @@ describe('BoxButton', () => {
       </BoxButton>
     );
 
-    screen.getByText('Sign in with passkey');
+    expect(screen.getByText('Sign in with passkey')).not.toHaveClass(
+      'nova:ps-1'
+    );
     const button = screen.getByRole('button');
     expect(button).toBeEnabled();
     expect(button).toHaveAttribute('type', 'button');
@@ -28,7 +30,7 @@ describe('BoxButton', () => {
     renderWithLocalizationProvider(<BoxButton>No icon</BoxButton>);
 
     expect(screen.queryByText('icon_passkey.min.svg')).not.toBeInTheDocument();
-    screen.getByText('No icon');
+    expect(screen.getByText('No icon')).toHaveClass('nova:ps-1');
     expect(screen.getByText('icon_chevron_right.min.svg')).toBeInTheDocument();
   });
 
