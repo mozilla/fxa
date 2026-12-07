@@ -48776,13 +48776,13 @@ __metadata:
   linkType: hard
 
 "websocket-driver@npm:>=0.5.1":
-  version: 0.8.2
-  resolution: "websocket-driver@npm:0.8.2"
+  version: 0.8.3
+  resolution: "websocket-driver@npm:0.8.3"
   dependencies:
     http-parser-js: "npm:>=0.5.1"
     safe-buffer: "npm:>=5.1.0"
     websocket-extensions: "npm:>=0.2.0"
-  checksum: 10c0/5a099a8b5b970d4303fb82abaab9b7e39ed34f48678ff7209d1740e1024195a772894caeec0d56af8398168299101a3f5a71b6e95b622b4d8e32d3b494d7295a
+  checksum: 10c0/24b57fa872a27aa6fa961a835fa957a95e5b03fce9b092f36fba926a3d1dfb108c0e64cd45b151600861256939f153c06257e6ce94d852e323729032353c31f1
   languageName: node
   linkType: hard
 
