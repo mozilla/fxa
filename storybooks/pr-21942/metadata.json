@@ -1,8 +1,8 @@
 {
-  "commit": "8eeae27762708b54cd4ff7d1cfcc0c1ad0b5f103",
+  "commit": "13eed4b4635b1974d87b300b66a0ac6698da1dd8",
   "summary": "feat(auth): stop collapsing implied OAuth scopes",
-  "description": "Because:\n\n* ScopeSet dropped any scope implied by a broader one, so a request for\n  profile profile:uid profile:write was stored and returned as\n  profile:write\n* Clients that check returned scopes by exact string, like Firefox, then\n  treated profile as missing\n\nThis commit:\n\n* Keeps implied scopes in ScopeSet, skipping only exact duplicates\n* Removes the helpers that only existed to drop implied scopes\n* Raises the OAuth request scope limit to 1024 chars\n* Removes the length limit on response scopes for /token and /introspect\n* Updates the scope and validator tests and adds storage cases\n\nCloses #FXA-15262\nCloses #FXA-15264",
-  "timestamp": 1796685635000,
+  "description": "Because:\n\n* ScopeSet dropped any scope implied by a broader one, so a request for\n  profile profile:uid profile:write was stored and returned as\n  profile:write\n* Clients that check returned scopes by exact string, like Firefox, then\n  treated profile as missing\n\nThis commit:\n\n* Keeps implied scopes in ScopeSet, skipping only exact duplicates\n* Removes the helpers that only existed to drop implied scopes\n* Caps OAuth request and response scopes at 1024 chars, up from 256\n* Updates the scope and validator tests and adds storage cases\n\nCloses #FXA-15262\nCloses #FXA-15264",
+  "timestamp": 1796686016000,
   "storybooks": [
     "fxa-admin-panel",
     "fxa-settings"
