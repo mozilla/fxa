@@ -120,8 +120,14 @@ firefox-promo-banner-switch-cta = { -brand-firefox }’a geçin
 
 # Link to the Mozilla accounts help site
 footer-help-link = Yardım
+# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
+footer-preferences-button = Dil ve tema
 # Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
 footer-preferences-button-language = Dil
+# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+footer-preferences-button-theme = Tema
+# Label for the group of theme choices: System, Light, Dark
+footer-theme-legend = Tema
 
 ## FormPasswordInlineCriteria
 
@@ -609,6 +615,8 @@ dc-learn-more = Daha fazla bilgi al
 
 ## Synced data row
 
+dc-subheader-synced-data = Eşitlenmiş veriler
+dc-synced-data-delete-button = Eşitlenmiş verileri sil
 drop-down-menu-title-2 = { -product-mozilla-account } menüsü
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -619,6 +627,27 @@ drop-down-menu-sign-out-error-2 = Üzgünüz, çıkış yapılırken bir sorun o
 ## Flow Container
 
 flow-container-back = Geri dön
+
+## Delete synced data flow, step 1: confirm password
+
+delete-sync-data-step-1 = Adım 1/2
+delete-sync-data-confirm-pwd-heading = Güvenliğiniz için parolanızı yeniden yazın
+delete-sync-data-confirm-pwd-input-label = Parolanızı girin
+delete-sync-data-confirm-pwd-submit-button = Devam et
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = Adım 2/2
+delete-sync-data-heading = Eşitlenmiş veriler silinsin mi?
+# $deviceName (String) - the name of the device the user is currently using
+delete-sync-data-this-device = { $deviceName } (bu cihaz)
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = Bilinmeyen cihaz
+# Shown beside a device the user checked to sign out of
+delete-sync-data-sign-out-badge = Çıkış yap
+delete-sync-data-cancel = Vazgeç
+delete-sync-data-delete = Sil
+delete-sync-data-delete-and-sign-out = Sil ve çıkış yap
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -982,6 +1011,12 @@ delete-account-password-input =
 delete-account-cancel-button = İptal
 delete-account-delete-button-2 = Sil
 
+## Delete synced data flow
+## Reached from the "Synced data" row in Settings > Data Collection and Use.
+
+delete-sync-data-page-title = Eşitlenmiş verileri sil
+delete-sync-data-back-button-title = Ayarlara dön
+
 ## Display name page
 
 display-name-page-title =
@@ -1249,6 +1284,8 @@ passkey-sub-row-created-date = Oluşturma: { $createdDate }
 #   $lastUsedDate (String) - a localized date string
 passkey-sub-row-last-used-date = Son kullanım: { $lastUsedDate }
 passkey-sub-row-delete-title = Geçiş anahtarını sil
+# Button to remove a passkey from the user's account, shown on narrow screens
+passkey-sub-row-remove-button = Kaldır
 passkey-delete-modal-heading = Geçiş anahtarınız silinsin mi?
 passkey-delete-modal-cancel-button = Vazgeç
 passkey-delete-modal-confirm-button = Geçiş anahtarını sil
@@ -1291,6 +1328,8 @@ passkey-row-header = Geçiş anahtarları
 passkey-row-enabled = Etkin
 passkey-row-not-set = Ayarlanmamış
 passkey-row-action-create = Oluştur
+# Screen reader label for the button that creates a passkey. Must start with the passkey-row-action-create text.
+passkey-row-action-create-label = Geçiş anahtarı oluştur
 passkey-row-description = Telefonunuzu veya desteklenen başka bir cihazı kullanarak hesabınıza daha kolay ve güvenli giriş yapın.
 # External link to a support article about passkeys.
 passkey-row-info-link-2 = Daha fazla bilgi alın
