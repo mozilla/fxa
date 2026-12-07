@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Storybooks for commit f070167c10a286145ee395fc60a89fe216215462</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.6;
+    }
+    h1 { font-size: 1.5rem; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 0.75rem 0; }
+    a { color: #0969da; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    dl { margin-top: 2rem; }
+    dt { font-weight: 600; margin-top: 1rem; color: #333; }
+    dd { margin: 0.25rem 0 0 0; color: #666; }
+    pre { margin: 0; white-space: pre-wrap; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <h1>Storybooks for commit f070167c10a286145ee395fc60a89fe216215462</h1>
+  <ul>
+    <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
+  </ul>
+  <dl>
+    <dt>Date</dt>
+    <dd>12/7/2026, 4:49:51 PM UTC</dd>
+    <dt>Summary</dt>
+    <dd><pre>feat(db-migrations): widen refreshTokens.scope to 1024 chars</pre></dd>
+    <dt>Description</dt>
+    <dd><pre>Because:
+
+* Token exchange can grow a refresh token&#039;s scope past 256 chars
+* Storing scopes as requested, rather than collapsed, makes them longer
+
+This commit:
+
+* Widens refreshTokens.scope to VARCHAR(1024) in place
+* Updates the oauth test schema to match
+
+Closes #FXA-15263</pre></dd>
+  </dl>
+</body>
+</html>
