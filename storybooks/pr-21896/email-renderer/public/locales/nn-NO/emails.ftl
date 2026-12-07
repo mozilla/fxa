@@ -395,8 +395,8 @@ recovery-subject = Tilbakestill passord
 recovery-title-2 = Gløymt passordet ditt?
 # Information on the device, location, and date and time of the request that triggered the email follows.
 recovery-request-origin-2 = Vi fekk ein førespurnad om passordendring på { -product-mozilla-account }en din frå:
-recovery-new-password-button = Opprett eit nytt passord ved å klikke på knappen nedanfor. Denne lenka vil gå ut innan den neste timen.
-recovery-copy-paste = Opprett eit nytt passord ved å kopiere og lime inn nettadressa nedanfor i nettlesaren din. Denne lenka vil gåp ut innan den neste timen.
+recovery-new-password-button = Lag eit nytt passord ved å klikke på knappen nedanfor. Denne lenka vil gå ut innan den neste timen.
+recovery-copy-paste = Lag eit nytt passord ved å kopiere og lime inn nettadressa nedanfor i nettlesaren din. Denne lenka vil gåp ut innan den neste timen.
 recovery-action = Lag nytt passord
 # Variables:
 #  $unblockCode (String) - The authorization code for sign-in

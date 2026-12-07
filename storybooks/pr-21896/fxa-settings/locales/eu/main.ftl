@@ -136,6 +136,14 @@ firefox-promo-banner-switch-description = { -brand-firefox }(e)ra aldatzean, zur
 firefox-promo-banner-switch-cta = Aldatu { -brand-firefox }(e)ra
 
 
+footer-nav-label = Oina
+footer-help-link = Laguntza
+footer-preferences-button = Hizkuntza eta itxura
+footer-preferences-button-language = Hizkuntza
+footer-preferences-button-theme = Itxura
+footer-theme-legend = Itxura
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Pasahitza
 form-password-with-inline-criteria-signup-confirm-password-label =
@@ -471,6 +479,11 @@ dc-opt-out-success-2 = Aukeratu arrakastaz. { -product-mozilla-accounts }k ez du
 dc-opt-in-success-2 = Eskerrik asko! Datu hauek partekatzeak { -product-mozilla-accounts } hobetzen laguntzen digu.
 dc-opt-in-out-error-2 = Barkatu, arazo bat izan da zure datuak biltzeko hobespenak aldatzean
 dc-learn-more = Argibide gehiago
+
+
+dc-subheader-synced-data = Sinkronizatutako datuak
+dc-synced-data-content = Ezabatu { -brand-mozilla }(r)en zerbitzarietan biltegiratuta dauden sinkronizatutako datuak. Honek ez ditu zure gailuetako datuak automatikoki ezabatuko edo sinkronizazioa desaktibatuko. Gailu honetan sinkronizatzen dena kudeatzeko, <accountSettingsLink>zoaz Kontua eta sinkronizazioa</accountSettingsLink> atalera { -brand-firefox }(r)en ezarpenetan.
+dc-synced-data-delete-button = Ezabatu sinkronizatutako datuak
 drop-down-menu-title-2 = { -product-mozilla-account } menua
 drop-down-menu-signed-in-as-v2 = Saioa hasita:
 drop-down-menu-sign-out = Amaitu saioa
@@ -478,6 +491,24 @@ drop-down-menu-sign-out-error-2 = Barkatu, arazo bat gertatu da zure saioa amait
 
 
 flow-container-back = Atzera
+
+
+delete-sync-data-step-1 = 2tik 1. urratsa
+delete-sync-data-confirm-pwd-heading = Idatzi berriro zure pasahitza segurtasunagatik
+delete-sync-data-confirm-pwd-input-label = Idatzi zure pasahitza
+delete-sync-data-confirm-pwd-submit-button = Jarraitu
+
+
+delete-sync-data-step-2 = 2tik 2. urratsa
+delete-sync-data-heading = Ezabatu sinkronizatutako datuak?
+delete-sync-data-content = Honek sinkronizatutako zure datuak { -brand-mozilla }(r)en zerbitzarietatik ezabatzen du, ez zure gailuetatik. Sinkronizazioa gaituta badago, zure datuak { -brand-mozilla }(r)en zerbitzarietara sinkronizatuko dira berriro. Sinkronizazioak bere horretan jarraituko du saioa hasita duzun toki orotan.
+delete-sync-data-this-device = { $deviceName } (gailu hau)
+delete-sync-data-unknown-device = Gailu ezezaguna
+delete-sync-data-sign-out-heading = Amaitu saioa datuen sinkronizazioa gelditzeko
+delete-sync-data-sign-out-badge = Amaitu saioa
+delete-sync-data-cancel = Utzi
+delete-sync-data-delete = Ezabatu
+delete-sync-data-delete-and-sign-out = Ezabatu eta amaitu saioa
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Sartu berriz zure pasahitza segurtasunagatik
@@ -741,6 +772,14 @@ delete-account-cancel-button = Utzi
 delete-account-delete-button-2 = Ezabatu
 
 
+delete-sync-data-page-title = Ezabatu sinkronizatutako datuak
+delete-sync-data-back-button-title = Itzuli ezarpenetara
+delete-sync-data-success = Sinkronizatutako zure datuak ezabatu egin dira { -brand-mozilla }(r)en zerbitzarietatik.
+delete-sync-data-success-still-signed-in = Sinkronizatutako zure datuak ezabatu egin dira { -brand-mozilla }(r)en zerbitzarietatik. Datuak berriro sinkronizatuko dira saioa hasita duzun toki orotan.
+delete-sync-data-error = Ezin izan ditugu sinkronizatutako zure datuak { -brand-mozilla }(r)en zerbitzarietatik ezabatu. Saiatu berriro geroago.
+delete-sync-data-sign-out-error = Sinkronizatutako zure datuak ezabatu egin dira { -brand-mozilla }(r)en zerbitzarietatik. Ezin izan dugu zure saioa zenbait gailutan amaitu. Saiatu berriro geroago.
+
+
 display-name-page-title =
     .title = Bistaratzeko izena
 display-name-input =
@@ -928,6 +967,8 @@ tfa-row-backup-phone-sim-swap-risk-link = Lortu informazio gehiago SIM trukatzek
 passkey-sub-row-created-date = Sortuta: { $createdDate }
 passkey-sub-row-last-used-date = Azkenekoz erabilia: { $lastUsedDate }
 passkey-sub-row-delete-title = Ezabatu sarbide-gakoa
+passkey-sub-row-delete-label = Ezabatu { $nickname }
+passkey-sub-row-remove-button = Kendu
 passkey-delete-modal-heading = Ezabatu zure sarbide-gakoa?
 passkey-delete-modal-content-v3 = Sarbide-gako hau zure kontutik kendu egingo da. Pasahitza, beste sarbide-gako bat edo lotutako kontu bat erabiliz hasi beharko duzu saioa.
 passkey-delete-modal-cancel-button = Utzi
@@ -935,6 +976,7 @@ passkey-delete-modal-confirm-button = Ezabatu sarbide-gakoa
 passkey-delete-success = Sarbide-gakoa ezabatuta
 passkey-delete-error = Arazo bat egon da zure sarbide-gakoa ezabatzean. Saiatu berriro minutu batzuk barru.
 passkey-sub-row-rename-title = Berrizendatu sarbide-gakoa
+passkey-sub-row-rename-label = Berrizendatu { $nickname }
 passkey-rename-modal-heading = Berrizendatu sarbide-gakoa
 passkey-rename-modal-description = Idatzi izen berria sarbide-gako honentzat.
 passkey-rename-input-label = Sarbide-gakoaren izena
@@ -965,6 +1007,7 @@ passkey-row-header = Sarbide-gakoak
 passkey-row-enabled = Gaituta
 passkey-row-not-set = Ezarri gabe
 passkey-row-action-create = Sortu
+passkey-row-action-create-label = Sortu sarbide-gakoa
 passkey-row-description = Egin saio-hasiera errazago eta seguruago zure kontura sartzeko telefonoa edo onartutako beste gailu bat erabiliz.
 passkey-row-info-link-2 = Argibide gehiago
 passkey-row-max-limit-banner =
@@ -1171,6 +1214,8 @@ index-account-info = { -product-mozilla-account } batek pribatutasuna babesten d
 index-email-input =
     .label = Idatzi zure helbide elektronikoa
 index-account-delete-success = Kontua ondo ezabatu da
+index-delete-sync-data-success = Sinkronizatutako zure datuak ezabatu egin dira { -brand-mozilla }(r)en zerbitzarietatik.
+index-delete-sync-data-success-still-signed-in = Sinkronizatutako zure datuak ezabatu egin dira { -brand-mozilla }(r)en zerbitzarietatik. Datuak berriro sinkronizatuko dira saioa hasita duzun toki orotan.
 index-email-bounced = Zure berrespen-mezu elektronikoa itzuli berri da. Helbide elektronikoa gaizki idatzita zegoen?
 
 

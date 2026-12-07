@@ -119,6 +119,21 @@ firefox-promo-banner-switch-heading = Schimbare rapidă. Acomodare ușoară.
 firefox-promo-banner-switch-description = Când treci la { -brand-firefox }, poți să-ți iei marcajele, parolele, istoricul și multe altele, astfel încât să poți începe navigarea fără probleme.
 firefox-promo-banner-switch-cta = Treci pe { -brand-firefox }
 
+## Footer
+
+# Accessible name of the navigation landmark that holds the footer links
+footer-nav-label = Subsol
+# Link to the Mozilla accounts help site
+footer-help-link = Ajutor
+# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
+footer-preferences-button = Limbă și temă
+# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
+footer-preferences-button-language = Limbă
+# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+footer-preferences-button-theme = Temă
+# Label for the group of theme choices: System, Light, Dark
+footer-theme-legend = Temă
+
 ## FormPasswordInlineCriteria
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -331,6 +346,9 @@ signin-link-damaged-header = Link de confirmare corupt
 # The user followed a link to report an invalid signin attempt that was received by email
 # but the link was damaged (for example mistyped or broken by the email client).
 report-signin-link-damaged-header = Link corupt
+# Browser tab title for the page shown when the user followed a link to report an unauthorized sign-in, but the link was damaged.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+report-signin-link-damaged-page-title = Raportează un link deteriorat
 # The user followed a link received by email, but the link was damaged.
 reset-pwd-link-damaged-message = Linkul pe care ai dat clic avea caractere lipsă și este posibil să fi fost corupt de către clientul de e-mail. Copiază adresa cu grijă și încearcă din nou.
 
@@ -354,6 +372,9 @@ locale-toggle-select-label = Selectează limba
 locale-toggle-browser-default = Implicit în browser
 # Users will see this heading when the URL or network request is malformed, e.g. a query parameter is required and is invalid
 error-bad-request = Cerere nereușită
+# Browser tab title for the page shown when the URL or network request is malformed, e.g. a required query parameter is invalid.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+error-bad-request-page-title = Cerere nereușită
 
 ## PairUnsupportedHint - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device when they open the pairing link
@@ -435,6 +456,15 @@ ready-continue = Continuă
 sign-in-complete-header = Autentificare confirmată
 sign-up-complete-header = Cont confirmat
 primary-email-verified-header = Adresă de e-mail primară confirmată
+# Browser tab title for the page confirming the user’s sign-in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+sign-in-complete-page-title = Autentificare confirmată
+# Browser tab title for the page confirming the user’s new account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+sign-up-complete-page-title = Cont confirmat
+# Browser tab title for the page confirming the user’s primary email address.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+primary-email-verified-page-title = Adresă de e-mail primară confirmată
 
 ## Users see this view when they are generating a new account recovery key
 ## This screen displays the generated key and allows users to download or copy the key
@@ -593,6 +623,13 @@ dc-opt-out-success-2 = Dezactivare realizată cu succes. { -product-mozilla-acco
 dc-opt-in-success-2 = Îți mulțumim! Partajarea acestor date ne ajută să îmbunătățim { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = Ne pare rău, a apărut o problemă la modificarea preferințelor de colectare a datelor
 dc-learn-more = Află mai multe
+
+## Synced data row
+
+dc-subheader-synced-data = Date sincronizate
+# <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
+dc-synced-data-content = Șterge datele sincronizate stocate pe serverele { -brand-mozilla }. Acțiunea nu va șterge automat datele de pe dispozitivele tale și nici nu va dezactiva sincronizarea. Pentru a gestiona ce se sincronizează pe acest dispozitiv, <accountSettingsLink>mergi în Cont și sincronizare</accountSettingsLink> din setările { -brand-firefox }.
+dc-synced-data-delete-button = Șterge datele sincronizate
 drop-down-menu-title-2 = Meniu { -product-mozilla-account }
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -603,6 +640,30 @@ drop-down-menu-sign-out-error-2 = Ne pare rău, a apărut o problemă la deconec
 ## Flow Container
 
 flow-container-back = Înapoi
+
+## Delete synced data flow, step 1: confirm password
+
+delete-sync-data-step-1 = Pasul 1 din 2
+delete-sync-data-confirm-pwd-heading = Reintrodu parola pentru securitate
+delete-sync-data-confirm-pwd-input-label = Introdu parola
+delete-sync-data-confirm-pwd-submit-button = Continuă
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = Pasul 2 din 2
+delete-sync-data-heading = Ștergi datele sincronizate?
+delete-sync-data-content = Acțiunea va șterge datele sincronizate de pe serverele { -brand-mozilla }, nu și de pe dispozitivele tale. Dacă sincronizarea este activată, datele vor fi sincronizate din nou cu serverele { -brand-mozilla }. Sincronizarea va continua pe toate dispozitivele pe care ești autentificat(ă).
+# $deviceName (String) - the name of the device the user is currently using
+delete-sync-data-this-device = { $deviceName } (acest dispozitiv)
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = Dispozitiv necunoscut
+# Heading above the list of devices the user can choose to sign out of
+delete-sync-data-sign-out-heading = Ieși din cont pentru a opri sincronizarea datelor
+# Shown beside a device the user checked to sign out of
+delete-sync-data-sign-out-badge = Ieși din cont
+delete-sync-data-cancel = Anulează
+delete-sync-data-delete = Șterge
+delete-sync-data-delete-and-sign-out = Șterge și ieși din cont
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -817,6 +878,8 @@ modal-mfa-protected-confirm-button = Confirmă
 modal-mfa-protected-code-expired = Cod expirat?
 # Link to resend a new code to the user's email.
 modal-mfa-protected-resend-code-link = Trimite un cod nou prin e-mail.
+# Error shown when the code is correct but the device clock is too far ahead of the server time.
+modal-mfa-protected-clock-skew-error = Ceasul dispozitivului este greșit. Corectează data și ora dispozitivului, apoi încearcă iar.
 
 ## Modal Verify Session
 
@@ -965,6 +1028,18 @@ delete-account-password-input =
     .label = Introdu parola
 delete-account-cancel-button = Anulează
 delete-account-delete-button-2 = Șterge
+
+## Delete synced data flow
+## Reached from the "Synced data" row in Settings > Data Collection and Use.
+
+delete-sync-data-page-title = Șterge datele sincronizate
+delete-sync-data-back-button-title = Înapoi la setări
+# Shown in Settings after the user deletes their synced data and signs out of every device
+delete-sync-data-success = Datele sincronizate au fost șterse de pe serverele { -brand-mozilla }.
+# Shown in Settings after the user deletes their synced data but stays signed in on at least one device
+delete-sync-data-success-still-signed-in = Datele sincronizate au fost șterse de pe serverele { -brand-mozilla }. Datele se vor sincroniza din nou pe toate dispozitivele pe care ești încă autentificat(ă).
+delete-sync-data-error = Nu am putut șterge datele sincronizate de pe serverele { -brand-mozilla }. Încearcă din nou mai târziu.
+delete-sync-data-sign-out-error = Datele sincronizate au fost șterse de pe serverele { -brand-mozilla }. Nu am putut să ne deconectăm de pe unele dispozitive. Încearcă din nou mai târziu.
 
 ## Display name page
 
@@ -1186,6 +1261,9 @@ security-set-password = Setează o parolă pentru sincronizare și folosirea anu
 security-recent-activity-link = Vezi activitatea recentă din cont
 signout-sync-header = Sesiune expirată
 signout-sync-session-expired = Ne pare rău, ceva nu a mers. Te rugăm să ieși din cont, din meniul browserului, și să încerci din nou.
+# Browser tab title for the page telling the user their session expired and they need to sign out from the browser menu.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signout-sync-page-title = Sesiunea a expirat
 
 ## SubRow component
 
@@ -1237,6 +1315,12 @@ passkey-sub-row-created-date = Creat la: { $createdDate }
 #   $lastUsedDate (String) - a localized date string
 passkey-sub-row-last-used-date = Ultima utilizare: { $lastUsedDate }
 passkey-sub-row-delete-title = Șterge cheia de acces
+# Screen reader label for the icon button that deletes a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-delete-label = Șterge { $nickname }
+# Button to remove a passkey from the user's account, shown on narrow screens
+passkey-sub-row-remove-button = Elimină
 passkey-delete-modal-heading = Ștergi cheia de acces?
 passkey-delete-modal-content-v3 = Cheia de acces va fi eliminată din cont. Va trebui să te conectezi folosind o parolă, o altă cheie de acces sau un cont asociat.
 passkey-delete-modal-cancel-button = Anulează
@@ -1244,6 +1328,10 @@ passkey-delete-modal-confirm-button = Șterge cheia de acces
 passkey-delete-success = Cheia de acces a fost ștearsă
 passkey-delete-error = A apărut o problemă la ștergerea cheii. Încearcă din nou peste câteva minute.
 passkey-sub-row-rename-title = Redenumește cheia de acces
+# Screen reader label for the icon button that renames a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-rename-label = Redenumește { $nickname }
 passkey-rename-modal-heading = Redenumește cheia de acces
 passkey-rename-modal-description = Introdu o denumire nouă pentru această cheie de acces.
 passkey-rename-input-label = Denumire cheie de acces
@@ -1280,6 +1368,8 @@ passkey-row-header = Chei de acces
 passkey-row-enabled = Activată
 passkey-row-not-set = Nu este setată
 passkey-row-action-create = Creează
+# Screen reader label for the button that creates a passkey. Must start with the passkey-row-action-create text.
+passkey-row-action-create-label = Creează o cheie de acces
 passkey-row-description = Simplifică intrarea în cont și securizeaz-o folosindu-ți telefonul sau alt dispozitiv acceptat ca să intri în cont.
 # External link to a support article about passkeys.
 passkey-row-info-link-2 = Află mai multe
@@ -1569,6 +1659,9 @@ connect-another-device-not-now-link = Nu acum
 connect-another-device-android-complete-setup-message = Autentifică-te în { -brand-firefox } pentru Android pentru a finaliza configurarea
 # This is a message for Firefox iOS users, prompting them to complete the process of connecting another device by signing into Firefox for iOS
 connect-another-device-ios-complete-setup-message = Autentifică-te în { -brand-firefox } pentru iOS pentru a finaliza configurarea
+# Browser tab title for the page that invites the user to connect another device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+connect-another-device-page-title = Conectează alt dispozitiv
 
 ## Cookies disabled page
 ## Users will see this page if they have local storage or cookies disabled.
@@ -1579,9 +1672,15 @@ cookies-disabled-enable-prompt-2 = Te rugăm să activezi în browser cookie-uri
 cookies-disabled-button-try-again = Încearcă din nou
 # An external link going to: https://support.mozilla.org/kb/cookies-information-websites-store-on-your-computer
 cookies-disabled-learn-more = Află mai multe
+# Browser tab title for the page shown when cookies or local storage are disabled in the browser.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+cookies-disabled-page-title = Sunt necesare cookie-urile și stocarea locală
 
 ## Index / home page
 
+# Browser tab title for the page where the user enters their email to sign in or create an account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+index-page-title = Intră în cont sau fă-ți un cont
 index-header = Introdu adresa ta de e-mail
 index-sync-header = Continuă spre { -product-mozilla-account }
 index-sync-subheader = Sincronizează-ți parolele, filele și marcajele oriunde folosești { -brand-firefox }.
@@ -1596,6 +1695,10 @@ index-email-input =
     .label = Introdu adresa ta de e-mail
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
 index-account-delete-success = Cont șters cu succes
+# When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
+index-delete-sync-data-success = Datele sincronizate au fost șterse de pe serverele { -brand-mozilla }.
+# Like index-delete-sync-data-success, shown when the user kept at least one other syncing device signed in
+index-delete-sync-data-success-still-signed-in = Datele sincronizate au fost șterse de pe serverele { -brand-mozilla }. Datele se vor sincroniza din nou pe toate dispozitivele pe care ești încă autentificat(ă).
 # Displayed when users try to sign up for an account and their confirmation code email bounces
 index-email-bounced = Mesajul de confirmare pe e-mail tocmai a fost returnat. Ai scris corect adresa?
 
@@ -1629,6 +1732,33 @@ inline-recovery-key-setup-download-header = Securizează-ți contul
 inline-recovery-key-setup-download-subheader = Descarcă și salveaz-o acum
 inline-recovery-key-setup-download-info = Păstrează această cheie într-un loc pe care să îl ții minte — nu vei putea reveni la această pagină mai târziu.
 inline-recovery-key-setup-hint-header = Recomandare de securitate
+# Browser tab title for the page where the user creates an account recovery key.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-key-setup-create-page-title = Creează o cheie de recuperare a contului
+# Browser tab title for the page where the user downloads their account recovery key.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-key-setup-download-page-title = Descarcă cheia de recuperare a contului
+# Browser tab title for the page where the user adds a hint for their account recovery key.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-key-setup-hint-page-title = Adaugă un pont pentru cheia de recuperare
+# Browser tab title for the page where the user chooses a recovery method during two-step authentication setup.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-choice-page-title = Alege o metodă de recuperare
+# Browser tab title for the page where the user saves their backup authentication codes.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-download-codes-page-title = Salvează-ți codurile de rezervă
+# Browser tab title for the page where the user confirms one of their backup authentication codes.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-confirm-code-page-title = Confirmă un cod de rezervă
+# Browser tab title for the page where the user enters a phone number to use as a recovery phone.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-phone-number-page-title = Adaugă un număr de telefon de recuperare
+# Browser tab title for the page where the user enters the code sent to their recovery phone to confirm it.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-phone-code-page-title = Confirmă-ți numărul de telefon de recuperare
+# Browser tab title for the page confirming that two-step authentication is now on for the account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-complete-page-title = Autentificarea în doi pași este activată
 
 ## InlineTotpSetup page
 ## TOTP (time-based one-time password) is a form of two-factor authentication (2FA).
@@ -1664,6 +1794,12 @@ inline-totp-setup-security-code-placeholder = Cod de autentificare
 inline-totp-setup-code-required-error = Necesită cod de autentificare
 tfa-qr-code-alt = Folosește codul { $code } și configurează autentificarea în doi pași în aplicațiile acceptate.
 inline-totp-setup-page-title = Autentificare în doi pași
+# Browser tab title for the first page of two-step authentication setup, which introduces the feature.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-totp-setup-intro-page-title = Configurează autentificarea în doi pași
+# Browser tab title for the page where the user connects an authenticator app to their account during two-step authentication setup.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-totp-setup-enrol-page-title = Conectează aplicația de autentificare
 
 ## PageNotFound page
 ## Shown when the requested page does not exist
@@ -1671,6 +1807,9 @@ inline-totp-setup-page-title = Autentificare în doi pași
 page-not-found-heading = Pagina nu a fost găsită
 page-not-found-description = Pagina pe care ai solicitat-o nu a fost găsită. Am fost anunțați și vom repara orice linkuri care ar putea fi defecte.
 page-not-found-home-button = Acasă
+# Browser tab title for the page shown when the requested page does not exist.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+page-not-found-page-title = Pagina nu a fost găsită
 
 ## AuthAllow page - Part of the device pairing flow
 
@@ -1681,6 +1820,9 @@ pair-auth-allow-confirm-button = Da, aprobă dispozitivul
 # "If this wasn't you" means "If it wasn't you that just signed in to Firefox"
 # The text with the <link> tags links to a `reset password` page
 pair-auth-allow-refuse-device-link = Dacă nu ai fost tu, <a>schimbă-ți parola</a>
+# Browser tab title for the page where the user approves a { -brand-firefox } sign-in on a new device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-auth-allow-page-title = Aprobă autentificarea în { -brand-firefox }
 
 ## PairAuthComplete page - part of the device pairing flow
 
@@ -1702,6 +1844,12 @@ pair-auth-complete-send-tab-heading = Ești gata să trimiți niște file
 # Variable { $deviceOS } is an operating system short name, for example "iOS", "Android"
 pair-auth-complete-send-tab-device-connected = { $deviceFamily } pentru { $deviceOS } este conectat.
 pair-auth-complete-send-tab-benefits = Poți trimite instant file deschise, parole și marcaje între dispozitive.
+# Browser tab title for the page shown when a device has been connected after pairing.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-auth-complete-page-title = Dispozitiv conectat
+# Browser tab title for the page shown when a device has been connected after pairing started from a send tab button.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-auth-complete-send-tab-page-title = Gata pentru trimitere de file
 
 ## AuthTotp page
 ## TOTP (time-based one-time password) is a form of two-factor authentication (2FA).
@@ -1720,6 +1868,9 @@ auth-totp-input-label = Introdu codul de 6 cifre
 auth-totp-confirm-button = Confirmă
 # Error displayed in a tooltip when the form is submitted without a code
 auth-totp-code-required-error = Necesită cod de autentificare
+# Browser tab title for the page where the user enters a two-step authentication code to continue pairing a device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+auth-totp-page-title = Asociază cu autentificarea în doi pași
 
 ## WaitForSupp page - Part of the devide pairing flow
 ## Users see this page when they have started to pair a second (or more) device to their account
@@ -1728,6 +1879,9 @@ auth-totp-code-required-error = Necesită cod de autentificare
 # The "other device" is non-specific and could be a desktop computer, laptop, tablet, mobile phone, etc.
 # Strings within the <span> elements appear as a subheading.
 pair-wait-for-supp-heading-text = Acum este necesară aprobarea <span>de pe celălalt dispozitiv</span>
+# Browser tab title for the page that asks the user to approve device pairing on their other device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-wait-for-supp-page-title = Aprobă pe celălalt dispozitiv
 
 ## PairFailure - a view which displays on failure of the device pairing process
 
@@ -1735,6 +1889,9 @@ pair-wait-for-supp-heading-text = Acum este necesară aprobarea <span>de pe cel�
 pair-failure-header-v2 = Asociere dispozitive eșuată
 pair-failure-message-v2 = Configurarea nu a putut fi finalizată. Te rugăm să te autentifici cu adresa de e-mail.
 pair-failure-try-again-link = Încearcă din nou
+# Browser tab title for the page shown when device pairing fails.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-failure-page-title = Asocierea dispozitivelor a eșuat
 
 ## Pair index page
 
@@ -1794,12 +1951,24 @@ pair-download-step-scan-qr = <b>Pasul { $stepNumber }</b>: Descarcă { -brand-fi
 pair-download-step-continue-sync = <b>Pasul { $stepNumber }</b>: Selectează „Continuă cu sincronizarea” pentru sincronizarea experienței tale { -brand-firefox } pe dispozitivul mobil.
 # Button on the download screen that opens about:preferences for pairing
 pair-continue-to-sync-button = Continuă cu sincronizarea
+# Browser tab title for the page where the user chooses how to connect another device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-choice-page-title = Conectează alt dispozitiv
+# Browser tab title for the page where the user chooses how to set up another device to send tabs to.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-choice-send-tab-page-title = Trimite file spre alt dispozitiv
+# Browser tab title for the page that explains how to download { -brand-firefox } on a mobile device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-download-page-title = Descarcă { -brand-firefox } pentru dispozitive mobile
 
 ## PairSuccess - a view which displays  on successful completion of the device pairing process
 
 pair-success-header-2 = Dispozitiv conectat
 pair-success-message-2 = Asociere reușită.
 pair-success-tab-close-message = Fila va fi închisă automat de { -brand-firefox }.
+# Browser tab title for the page shown when a device has been paired successfully.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-success-page-title = Dispozitiv conectat
 
 ## SuppAllow page - Part of the device pairing flow
 ## Users see this page when they have started to pair a second (or more) device to their account
@@ -1810,6 +1979,9 @@ pair-success-tab-close-message = Fila va fi închisă automat de { -brand-firefo
 pair-supp-allow-heading-text = Confirmă asocierea <span>pentru { $email }</span>
 pair-supp-allow-confirm-button = Confirmă asocierea
 pair-supp-allow-cancel-link = Anulează
+# Browser tab title for the page where the user confirms pairing a device with their account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-supp-allow-page-title = Confirmă asocierea
 
 ## WaitForAuth page - Part of the devide pairing flow
 ## Users see this page when they have started to pair a second (or more) device to their account
@@ -1818,6 +1990,9 @@ pair-supp-allow-cancel-link = Anulează
 # The "other device" is non-specific and could be a desktop computer, laptop, tablet, mobile phone, etc.
 # Strings within the <span> elements appear as a subheading.
 pair-wait-for-auth-heading-text = Acum este necesară aprobarea <span>de pe celălalt dispozitiv</span>
+# Browser tab title for the page that asks the user to approve device pairing on their other device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-wait-for-auth-page-title = Aprobă pe celălalt dispozitiv
 
 ## PairUnsupported - a view which is shown when the user tries to scan the pairing QR code any way other than through a Firefox app
 
@@ -1841,6 +2016,18 @@ pair-unsupported-learn-more-link-v2 = Află mai multe
 # Matches the legacy Backbone "Oops! Something went wrong." message.
 pair-unsupported-desktop-firefox-fallback-header-v2 = Ups! Ceva nu a funcționat.
 pair-unsupported-desktop-firefox-fallback-message-v2 = Te rugăm să închizi această filă și să încerci din nou.
+# Browser tab title for the page shown to a desktop user who is not using { -brand-firefox } and must switch browsers to pair a device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-unsupported-desktop-non-firefox-page-title = Necesită { -brand-firefox }
+# Browser tab title for the page shown when a mobile user scans the pairing code with the system camera and must pair from within a { -brand-firefox } app instead.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-unsupported-system-camera-page-title = Asociază folosind o aplicație
+# Browser tab title for the page that explains how to connect a mobile device by starting from { -brand-firefox } on a computer.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-unsupported-mobile-page-title = Conectează-ți dispozitivul mobil
+# Browser tab title for the page shown to a desktop { -brand-firefox } user when something went wrong and device pairing cannot continue.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-unsupported-desktop-firefox-fallback-page-title = Ceva nu a mers bine
 
 ## ApproveSignIn page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their computer, which is already signed in, after their
@@ -1855,6 +2042,9 @@ pair2-authority-approve-sign-in-confirm-button = Da, aprobă conectarea
 # "Not you?" asks whether someone other than the user started this sign-in.
 # The text inside <changePassword> links to the page for changing the password.
 pair2-authority-approve-sign-in-change-password = Nu ești tu? <changePassword>Schimbă-ți parola</changePassword>
+# Browser tab title for the page where the user approves a sign-in requested from their mobile device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-approve-sign-in-page-title = Aprobă autentificarea
 
 ## ContinueOnMobile page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their computer after scanning the pairing QR code with
@@ -1865,6 +2055,9 @@ pair2-authority-continue-on-mobile-heading = Continuă pe dispozitivul mobil
 pair2-authority-continue-on-mobile-description = Urmează pașii de pe telefon sau tabletă.
 # Dismisses the pairing attempt
 pair2-authority-continue-on-mobile-cancel-button = Anulează
+# Browser tab title for the page telling the user to continue connecting their device on their mobile device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-continue-on-mobile-page-title = Continuă pe dispozitivul mobil
 
 ## DownloadFirefox page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their computer when Firefox is needed to continue pairing.
@@ -1876,6 +2069,9 @@ pair2-authority-download-firefox-heading = Deschide { -brand-firefox } pentru si
 pair2-authority-download-firefox-instruction-v2 = Pentru a configura sincronizarea pe toate dispozitivele, deschide { -brand-firefox } pe acest dispozitiv și accesează<b>firefox.com/pair</b>.
 # Links out to the Firefox download page
 pair2-authority-download-firefox-cta = Descarcă { -brand-firefox }
+# Browser tab title for the page telling the user to open { -brand-firefox } on this device to start syncing.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-download-firefox-page-title = Deschide { -brand-firefox } pentru sincronizare
 
 ## ScanQR page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their computer. It shows a QR code that they scan with
@@ -1890,6 +2086,9 @@ pair2-authority-scan-qr-code-aria-label = Cod QR pentru conectarea dispozitivulu
 pair2-authority-scan-qr-other-ways-link = Alte modalități de autentificare
 # Button shown below the QR code card. Leaves the pairing flow and takes the user to their account settings.
 pair2-authority-scan-qr-skip-button = Treci peste deocamdată
+# Browser tab title for the page showing a QR code the user scans with their mobile device to connect it.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-scan-qr-page-title = Scanează pentru conectarea dispozitivului mobil
 
 ## SyncSuccess page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their computer once the mobile device has been paired.
@@ -1900,6 +2099,9 @@ pair2-authority-sync-success-heading-v2 = Dispozitivul este conectat
 pair2-authority-sync-success-description-v2 = Sincronizarea este în curs. Poate dura puțin până când apar datele sincronizate. Între timp, poți naviga în continuare.
 # Opens the browser settings that control what is synced
 pair2-authority-sync-success-sync-settings-button-v2 = Gestionează setările de sincronizare
+# Browser tab title for the page shown when a mobile device has been connected and syncing has started.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-sync-success-page-title = Dispozitiv conectat
 
 ## TimeoutAndCancel page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their computer when pairing stopped without succeeding,
@@ -1916,6 +2118,12 @@ pair2-authority-timeout-and-cancel-canceled-description = Dacă te-ai răzgândi
 pair2-authority-timeout-and-cancel-try-again-button = Încearcă din nou
 # Takes the user to their Sync settings. "Sync" names the Firefox feature here, not the action.
 pair2-authority-timeout-and-cancel-sync-settings-button = Setări de sincronizare
+# Browser tab title for the page shown on the computer when the device pairing attempt timed out.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-timeout-and-cancel-timeout-page-title = Timpul de conectare a expirat
+# Browser tab title for the page shown on the computer when the device pairing attempt was cancelled.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-timeout-and-cancel-cancelled-page-title = Asociere anulată
 
 ## ApproveSignIn page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device after scanning the pairing QR code
@@ -1927,6 +2135,9 @@ pair2-supplicant-approve-sign-in-heading = Un ultim pas pentru sincronizare
 pair2-supplicant-approve-sign-in-instruction = Aprobă autentificarea pe calculator.
 # Dismisses the pairing attempt
 pair2-supplicant-approve-sign-in-cancel-button = Anulează
+# Browser tab title for the page shown on the mobile device while the user approves the sign-in on their computer. "sync" is a verb, referring to syncing data between the user’s devices.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-approve-sign-in-page-title = Un ultim pas pentru sincronizare
 
 ## ConnectThisDevice page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device after scanning the pairing QR code
@@ -1941,6 +2152,9 @@ pair2-supplicant-connect-this-device-heading = Conectezi acest dispozitiv la con
 pair2-supplicant-connect-this-device-connect-button = Conectează
 # Dismisses the pairing attempt
 pair2-supplicant-connect-this-device-cancel-button = Anulează
+# Browser tab title for the page shown on the mobile device where the user confirms connecting it to their account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-connect-this-device-page-title = Conectează acest dispozitiv
 
 ## DownloadFirefox page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device when pairing reaches a browser that is
@@ -1962,6 +2176,15 @@ pair2-supplicant-download-firefox-download-button = Descarcă { -brand-firefox }
 pair2-supplicant-download-firefox-have-firefox-button = Am deja { -brand-firefox }
 # Opens a page explaining what sync does
 pair2-supplicant-download-firefox-learn-more-link = Află mai multe
+# Browser tab title for the page shown on the mobile device asking the user to open { -brand-firefox } on it to continue pairing.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-download-firefox-page-title = Deschide { -brand-firefox } pe acest dispozitiv
+
+## PairConnectHint page - Part of the desktop-to-mobile pairing flow
+
+# Browser tab title for the page shown on the mobile device telling the user to finish pairing in the { -brand-firefox } app.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-connect-hint-page-title = Finalizează asocierea în aplicație
 
 ## ReadyToScan page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device before pairing starts. It tells them
@@ -1974,6 +2197,9 @@ pair2-supplicant-ready-to-scan-heading = Pentru a conecta un dispozitiv
 pair2-supplicant-ready-to-scan-instruction = Pe calculator, deschide { -brand-firefox } și accesează <b>firefox.com/pair</b> și urmează instrucțiunile de pe ecran pentru a conecta acest dispozitiv mobil.
 # Opens a Mozilla support article about setting up sync
 pair2-supplicant-ready-to-scan-learn-more-link = Află mai multe
+# Browser tab title for the page shown on the mobile device before pairing starts, telling the user to open firefox.com/pair on their computer.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-ready-to-scan-page-title = Gata de scanare
 
 ## SyncSuccess page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device once pairing has completed: the device
@@ -1982,6 +2208,9 @@ pair2-supplicant-ready-to-scan-learn-more-link = Află mai multe
 pair2-supplicant-sync-success-heading = Dispozitivul tău este conectat
 # "Syncing" here means copying data between the user's devices
 pair2-supplicant-sync-success-description-v2 = Sincronizarea este în curs. Poate dura puțin până când apar datele sincronizate. Între timp, poți naviga în continuare.
+# Browser tab title for the page shown on the mobile device when it has been connected and syncing has started.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-sync-success-page-title = Dispozitiv conectat
 
 ## TimeoutAndCancel page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device when pairing ends without connecting,
@@ -2001,6 +2230,15 @@ pair2-supplicant-timeout-and-cancel-canceled-description = Pentru a conecta un d
 pair2-supplicant-timeout-and-cancel-signed-in-heading = Deja ești autentificat(ă) pe acest dispozitiv
 # "firefox.com/pair" is a URL and should not be translated
 pair2-supplicant-timeout-and-cancel-signed-in-description = Pentru autentificarea în contul de pe calculator, ieși din contul { -brand-firefox } de pe acest dispozitiv, apoi intră pe <b>firefox.com/pair</b> de pe calculator ca să finalizezi autentificarea.
+# Browser tab title for the page shown on the mobile device when the device pairing attempt timed out.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-timeout-and-cancel-timeout-page-title = Timpul de conectare a expirat
+# Browser tab title for the page shown on the mobile device when the device pairing attempt was cancelled.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-timeout-and-cancel-cancelled-page-title = Asociere anulată
+# Browser tab title for the page shown on the mobile device when it is already signed in to an account and cannot be paired.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-timeout-and-cancel-signed-in-page-title = Dispozitiv deja conectat
 
 ## Permissions page
 ## Users see this page during sign-in or sign-up when a relying party is not a
@@ -2015,6 +2253,9 @@ permissions-label-display-name = Nume afișat
 permissions-label-avatar = Imaginea contului
 permissions-continue-button = Continuă
 permissions-cancel-button = Anulează
+# Browser tab title for the page where the user reviews the profile information an app or service is asking to access.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+permissions-page-title = Revizuiește permisiunile
 
 ## ForcePasswordChange page
 ## Users are sent here when suspicious activity on the account requires a new password before they can continue.
@@ -2022,6 +2263,9 @@ permissions-cancel-button = Anulează
 force-password-change-heading = Te rugăm să îți schimbi parola
 force-password-change-info = Am detectat un comportament suspect în { -product-mozilla-account }. Pentru a-ți proteja contul, te rugăm să creezi o parolă nouă. O vei folosi pentru a te conecta din nou la toate serviciile { -product-mozilla-account }.
 force-password-change-data-info = Istoricul, marcajele, datele de autentificare și alte date personale sincronizate nu se vor pierde.
+# Browser tab title for the page where the user must change their password because of suspicious activity on their account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+force-password-change-page-title = Schimbă-ți parola
 
 ## ServiceWelcome page
 ## Shown to users after signup/signin for services like VPN
@@ -2031,6 +2275,9 @@ service-welcome-signin-success-banner = Autentificare reușită!
 # In this context, "VPN" is a VPN service built into the Firefox browser, and generally isn't localized differently than "VPN"
 service-welcome-vpn-heading = Apoi: Activează VPN-ul
 service-welcome-vpn-description = Încă un pas pentru a îmbunătăți confidențialitatea browserului tău. Accesează panoul deschis și activează-l.
+# Browser tab title for the page telling the user to turn on VPN as their next step after signing up or signing in. "VPN" is a VPN service built into the Firefox browser.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+service-welcome-vpn-page-title = Activează VPN-ul
 
 ## SetPassword page
 ## Third party auth users that do not have a password set yet are prompted for a
@@ -2043,6 +2290,9 @@ set-password-info-v2 = Îți criptează datele. Trebuie să fie diferită de par
 ## Users who signed in via passwordless OTP and need to create a password for Sync
 
 set-password-passwordless-info = Această parolă îți criptează datele sincronizate și le păstrează în siguranță.
+# Browser tab title for the page where the user creates a password so they can sync.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+set-password-page-title = Creează o parolă pentru sincronizare
 
 ## ThirdPartyAuthCallback Page
 ## This page is called after a user completes the third party authentication flow from Google or Apple.
@@ -2063,6 +2313,9 @@ account-recovery-confirm-key-hint = Sugestia ta de stocare:
 account-recovery-confirm-key-button-2 = Continuă
 # Link that leads to the password reset page (without recovery code)
 account-recovery-lost-recovery-key-link-2 = Nu găsești cheia de recuperare a contului?
+# Browser tab title for the page where the user enters their account recovery key to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+account-recovery-confirm-key-page-title = Resetează parola cu cheia de recuperare
 
 ## CompleteResetPassword component
 ## User followed a password reset link and is now prompted to create a new password
@@ -2084,12 +2337,18 @@ reset-password-complete-banner-message = Nu uita să generezi o cheie nouă de r
 # tab. Firefox will attempt to send the user back to their original tab to use an email mask after
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
 complete-reset-password-desktop-relay = { -brand-firefox } va încerca să te trimită înapoi ca să folosești o mască de e-mail după ce intri în cont.
+# Browser tab title for the page where the user creates a new password while resetting it.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+complete-reset-password-page-title = Creează o parolă nouă
 confirm-backup-code-reset-password-input-label = Introdu codul de 10 caractere
 confirm-backup-code-reset-password-confirm-button = Confirmă
 confirm-backup-code-reset-password-subheader = Introdu codul de autentificare de rezervă
 confirm-backup-code-reset-password-instruction = Introdu unul dintre codurile de unică folosință pe care le-ai salvat când ai configurat autentificarea în doi pași.
 # Link out to support article: https://support.mozilla.org/kb/what-if-im-locked-out-two-step-authentication
 confirm-backup-code-reset-password-locked-out-link = Ți-ai blocat accesul la cont?
+# Browser tab title for the page where the user enters a backup authentication code to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+confirm-backup-code-reset-password-page-title = Resetează parola cu un cod de rezervă
 
 ## Confirm Reset Password With Code
 
@@ -2107,6 +2366,9 @@ confirm-reset-password-otp-submit-button = Continuă
 confirm-reset-password-otp-resend-code-button = Retrimite codul
 # Link to cancel the password reset and sign in with a different account
 confirm-reset-password-otp-different-account-link = Folosește alt cont
+# Browser tab title for the page where the user enters the confirmation code emailed to them to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+confirm-reset-password-with-code-page-title = Verifică-ți e-mailul pentru resetarea parolei
 
 ## PasswordResetConfirmTotp Page
 
@@ -2117,6 +2379,9 @@ confirm-totp-reset-password-trouble-code = Ai probleme cu introducerea codului?
 confirm-totp-reset-password-confirm-button = Confirmă
 confirm-totp-reset-password-input-label-v2 = Introdu codul de 6 cifre
 confirm-totp-reset-password-use-different-account = Folosește alt cont
+# Browser tab title for the page where the user enters a two-step authentication code to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+confirm-totp-reset-password-page-title = Resetează parola prin autentificare în doi pași
 
 ## ResetPassword start page
 
@@ -2129,12 +2394,18 @@ password-reset-email-input =
 password-reset-submit-button-2 = Continuă
 # Small print below the Continue button. <learnMoreLink> links to a support article about password resets.
 password-reset-data-recovery-warning = Resetarea parolei poate afecta recuperarea datelor sincronizate din browser. <learnMoreLink>Află mai multe</learnMoreLink>
+# Browser tab title for the page where the user starts a password reset by entering their email.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+password-reset-flow-page-title = Resetează-ți parola
 
 ## ResetPasswordConfirmed
 
 reset-password-complete-header = Parola a fost resetată
 # $serviceName is a product name such as Monitor, Relay
 reset-password-confirmed-cta = Continuă cu { $serviceName }
+# Browser tab title for the page confirming that the user’s password was reset.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+reset-password-confirmed-page-title = Resetarea parolei a fost finalizată
 
 ## Reset password recovery method page
 ## This page is shown to users when they are having trouble resetting their
@@ -2155,6 +2426,9 @@ password-reset-recovery-method-code-info =
 # Shown when a backend service fails and a code cannot be sent to the user's recovery phone.
 password-reset-recovery-method-send-code-error-heading = A apărut o problemă la trimiterea unui cod către numărul tău de telefon de recuperare
 password-reset-recovery-method-send-code-error-description = Te rugăm să încerci din nou mai târziu sau să folosești codurile de autentificare de rezervă.
+# Browser tab title for the page where the user chooses a recovery method to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+password-reset-recovery-method-page-title = Resetează-ți parola cu o metodă de recuperare
 
 ## ResetPasswordRecoveryPhone page
 
@@ -2176,6 +2450,9 @@ reset-password-recovery-phone-code-verification-error-heading = A apărut o prob
 reset-password-recovery-phone-general-error-description = Te rugăm să încerci din nou mai târziu.
 reset-password-recovery-phone-invalid-code-error-description = Codul este nevalid sau expirat.
 reset-password-recovery-phone-invalid-code-error-link = Folosești în schimb coduri de autentificare de rezervă?
+# Browser tab title for the page where the user enters a code sent to their recovery phone to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+reset-password-recovery-phone-page-title = Resetează-ți parola cu numărul de telefon de recuperare
 reset-password-with-recovery-key-verified-page-title = Parolă resetată cu succes
 reset-password-complete-new-password-saved = Parolă nouă salvată!
 reset-password-complete-recovery-key-created = Cheia nouă de recuperare a contului a fost creată. Descarc-o și salveaz-o acum.
@@ -2183,6 +2460,9 @@ reset-password-complete-recovery-key-download-info =
     Cheia este esențială pentru
     recuperarea datelor în caz că uiți parola. <b>Descarc-o acum și salveaz-o în siguranță
     pentru că nu vei mai avea acces mai târziu la această pagină.</b>
+# Browser tab title for the page where the user adds a hint for their new account recovery key.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+reset-password-with-recovery-key-verified-hint-page-title = Adaugă un pont pentru cheia de recuperare
 
 ## ServerError page
 ## Shown when the server fails to handle a request
@@ -2190,6 +2470,9 @@ reset-password-complete-recovery-key-download-info =
 server-error-heading = Eroare 500
 server-error-description = Vai, ceva nu a funcționat! Am fost anunțați și vom lucra la o soluție.
 server-error-home-button = Acasă
+# Browser tab title for the page shown when the server fails to handle a request.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+server-error-page-title = Eroare de server
 
 ## CompleteSignin component
 
@@ -2202,9 +2485,24 @@ complete-signin-error-header = Eroare de confirmare
 # The user followed a signin confirmation link, but that link is expired and no longer valid
 signin-link-expired-header = Link de confirmare expirat
 signin-link-expired-message-2 = Linkul pe care ai dat clic a expirat sau a fost deja utilizat.
+# Browser tab title for the page shown when something went wrong while confirming a sign-in from an emailed link.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+complete-signin-error-page-title = Eroare de confirmare a autentificării
+# Browser tab title for the page shown while a sign-in is being confirmed from an emailed link.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+complete-signin-validating-page-title = Se confirmă autentificarea
 
 ## Signin page
 
+# Browser tab title for the page where the user enters their password to sign in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-password-page-title = Introdu parola
+# Browser tab title for the sign-in page shown when the user already has a saved session on this device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-cached-page-title = Intră în cont
+# Browser tab title for the page where the user picks how to sign in when their account has no password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-alternative-auth-page-title = Alege o metodă de autentificare
 # Strings within the <span> elements appear as a subheading.
 signin-password-needed-header-2 = Introdu parola <span> pentru contul { -product-mozilla-account }</span>
 # Submit button label when the sign-in turns Sync on (user was sent here to set up Sync, e.g. from pairing)
@@ -2241,6 +2539,9 @@ report-signin-body = Ai primit un mesaj pe e-mail cu privire la o tentativă de 
 report-signin-submit-button = Raportează activitatea
 report-signin-support-link = De ce s-a întâmplat asta?
 report-signin-error = Ne pare rău, a apărut o problemă la trimiterea raportului.
+# Browser tab title for the page where the user can report a sign-in attempt to their account that they did not make.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+report-signin-page-title = Raportează o autentificare neautorizată
 signin-bounced-header = Ne pare rău. Ți-am blocat contul.
 # $email (string) - The user's email.
 signin-bounced-message = Mesajul de confirmare trimis pe e-mail la { $email } a fost returnat și ți-am blocat contul pentru a-ți proteja datele { -brand-firefox }.
@@ -2248,6 +2549,9 @@ signin-bounced-message = Mesajul de confirmare trimis pe e-mail la { $email } a 
 signin-bounced-help = Dacă este o adresă de e-mail validă, <linkExternal>anunță-ne</linkExternal> și te putem ajuta să-ți deblochezi contul.
 signin-bounced-create-new-account = Nu mai deții adresa de e-mail? Creează un cont nou
 back = Înapoi
+# Browser tab title for the page telling the user their account is locked because a confirmation email sent to them was returned.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-bounced-page-title = Cont blocat
 
 ## SigninPasskeyFallback page
 ## Users who authenticate with a passkey to access Sync must also enter their password.
@@ -2268,6 +2572,9 @@ signin-passkey-fallback-unwrap-failed-heading = Cheia de acces nu a putut debloc
 signin-passkey-fallback-unwrap-failed-description = Ceva nu a mers bine, așa că vei avea nevoie de parolă de data aceasta.
 # Link in a banner explaining why a passkey couldn’t be used to sign in to sync. Opens a support article about troubleshooting passkeys.
 signin-passkey-fallback-wrap-unusable-link = Află mai multe
+# Browser tab title for the page where the user enters their password after using a passkey to sign in, so they can sync.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-passkey-fallback-page-title = Introdu parola pentru sincronizare
 
 ## SigninPasswordlessCode page
 ## Users are prompted to enter a code sent to their email for passwordless authentication.
@@ -2311,6 +2618,12 @@ signup-passwordless-code-subheading = Îți faci cont dintr-un singur pas când 
 # Shown when a user with 2FA enabled tries to use passwordless flow
 # They are redirected to password signin instead
 signin-passwordless-totp-required = Ai activată autentificarea în doi pași în cont. Te rugăm să te conectezi cu parola.
+# Browser tab title for the page where the user enters the confirmation code emailed to them to sign in to their account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-passwordless-code-page-title = Intră în cont cu un cod pe e-mail
+# Browser tab title for the page where the user enters the confirmation code emailed to them to sign up for an account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signup-passwordless-code-page-title = Fă-ți un cont cu un cod pe e-mail
 
 ## Signin recovery method page
 ## This page is shown to users when they are having trouble signing in with
@@ -2331,6 +2644,9 @@ signin-recovery-method-code-info-v2 =
 # Shown when a backend service fails and a code cannot be sent to the user's recovery phone.
 signin-recovery-method-send-code-error-heading = A apărut o problemă la trimiterea unui cod către numărul tău de telefon de recuperare
 signin-recovery-method-send-code-error-description = Te rugăm să încerci din nou mai târziu sau să folosești codurile de autentificare de rezervă.
+# Browser tab title for the page where the user chooses a recovery method to sign in when they cannot use their authenticator app.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-recovery-method-page-title = Intră în cont cu o metodă de recuperare
 
 ## SigninRecoveryCode page
 ## Users are prompted to enter a backup authentication code
@@ -2357,6 +2673,9 @@ signin-recovery-code-required-error = Necesită cod de autentificare de rezervă
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
 signin-recovery-code-use-phone-failure = A apărut o problemă la trimiterea unui cod către numărul tău de telefon de recuperare
 signin-recovery-code-use-phone-failure-description = Te rugăm să încerci din nou mai târziu.
+# Browser tab title for the page where the user enters a backup authentication code to sign in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-recovery-code-page-title = Intră în cont cu un cod de rezervă
 
 ## SigninRecoveryPhone page
 
@@ -2381,11 +2700,17 @@ signin-recovery-phone-invalid-code-error-link = Folosești în schimb coduri de 
 # "Limits" refers to potential restrictions on how often a recovery phone number can be used for signing in within a given time period.
 # If limits are reached, users may have to use an alternate two-step authentication method or wait until the restriction period is over.
 signin-recovery-phone-success-message = Autentificare cu succes. Este posibil să se aplice limite dacă îți folosești iar numărul de telefon de recuperare.
+# Browser tab title for the page where the user enters a code sent to their recovery phone to sign in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-recovery-phone-page-title = Intră în cont cu un număr de telefon de recuperare
 
 ## Signin reported page: this page is shown when a user receives an email notifying them of a new account signin, and the user clicks a button indicating that the signin was not them so that we know it was someone trying to break into their account.
 
 signin-reported-header = Îți mulțumim pentru vigilență
 signin-reported-message = Echipa noastră a fost notificată. Raporturi precum acestea ne ajută să ținem departe intrușii.
+# Browser tab title for the page confirming the user reported a sign-in attempt that was not them.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-reported-page-title = Autentificare raportată
 
 ## SigninTokenCode page
 ## Users see this page during the signin process. In this instance, the confirmation code is
@@ -2418,6 +2743,9 @@ signin-token-code-resend-error = Ceva nu a mers bine. Nu s-a putut trimite un co
 # tab. Firefox will attempt to send the user back to their original tab to use an email mask after
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
 signin-token-code-instruction-desktop-relay = { -brand-firefox } va încerca să te trimită înapoi ca să folosești o mască de e-mail după ce intri în cont.
+# Browser tab title for the page where the user enters the confirmation code emailed to them to confirm a sign-in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-token-code-page-title = Confirmă autentificarea cu un cod pe e-mail
 
 ## SigninTOTPCode page
 ## TOTP (time-based one-time password) is a form of two-factor authentication (2FA).
@@ -2442,6 +2770,9 @@ signin-totp-code-required-error = Necesită cod de autentificare
 # tab. Firefox will attempt to send the user back to their original tab to use an email mask after
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
 signin-totp-code-desktop-relay = { -brand-firefox } va încerca să te trimită înapoi ca să folosești o mască de e-mail după ce intri în cont.
+# Browser tab title for the page where the user enters a two-step authentication code from their authenticator app to sign in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-totp-code-page-title = Intră în cont prin autentificare în doi pași
 
 ## Signin Unblock Page
 ## Page shown when signin has been blocked by rate limiting (too many requests)
@@ -2461,10 +2792,16 @@ signin-unblock-support-link = De ce s-a întâmplat asta?
 # tab. Firefox will attempt to send the user back to their original tab to use an email mask after
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
 signin-unblock-desktop-relay = { -brand-firefox } va încerca să te trimită înapoi ca să folosești o mască de e-mail după ce intri în cont.
+# Browser tab title for the page where the user enters the authorization code emailed to them to approve a blocked sign-in attempt.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-unblock-page-title = Autorizează această autentificare
 
 ## ConfirmSignupCode page
 ## Users see this page after they have initiated account sign up,
 
+# Browser tab title for the page where the user enters the confirmation code emailed to them to finish signing up.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+confirm-signup-code-page-title-2 = Confirmă adresa de e-mail
 # String within the <span> element appears on a separate line
 # If more appropriate in a locale, the string within the <span>, "for your { -product-mozilla-account }"
 # can stand alone as "{ -product-mozilla-account }"
@@ -2503,6 +2840,9 @@ signup-sync-info = Sincronizează-ți parolele, marcajele și multe altele oriun
 signup-sync-info-with-payment = Sincronizează-ți parolele, metodele de plată, marcajele și multe altele oriunde folosești { -brand-firefox }.
 # Clicking on this link returns the user to the beginning of the flow so they can enter a new email address
 signup-change-email-link = Schimbă e-mailul
+# Browser tab title for the page where the user creates a password to sign up for an account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signup-page-title = Creează-ți contul
 
 ## SignupConfirmedSync page
 ## Shown to users when they finish confirming their account through Sync
@@ -2516,6 +2856,9 @@ signup-confirmed-sync-description-v2 = Parolele, adresele, marcajele, istoricul 
 signup-confirmed-sync-add-device-link = Adaugă alt dispozitiv
 signup-confirmed-sync-manage-sync-button = Gestionează sincronizarea
 signup-confirmed-sync-set-password-success-banner = Parola de sincronizare a fost creată
+# Browser tab title for the page confirming that sync is turned on after the user confirmed their account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signup-confirmed-sync-page-title = Sincronizarea este activată
 
 ## UpdateFirefox page
 ## Shown when the browser is too old to use a Mozilla account
@@ -2523,3 +2866,6 @@ signup-confirmed-sync-set-password-success-banner = Parola de sincronizare a fos
 update-firefox-heading = { -brand-firefox } trebuie actualizat
 update-firefox-description = { -product-mozilla-account } utilizează funcționalități care nu au suport în versiunea ta de { -brand-firefox }. Te rugăm să descarci și să instalezi cea mai recentă versiune de { -brand-firefox } pentru a continua.
 update-firefox-download-button = Descarcă cea mai recentă versiune
+# Browser tab title for the page shown when the browser is too old to use a Mozilla account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+update-firefox-page-title = { -brand-firefox } trebuie actualizat

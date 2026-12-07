@@ -1,8 +1,8 @@
 {
-  "commit": "44951e1cf1482932a4d3e07957c167449744e915",
+  "commit": "7e34cfe9fc018c9c49add3c4d29d63de76999c5d",
   "summary": "chore(payments-api): remove metering",
   "description": "Because:\n- Metering now runs in its own service\n- Nothing within this repo uses the metering lib\n\nThis commit:\n- Removes metering controllers, providers, config, entrypoints and pm2/Nx targets from payments-api\n- Deletes the metering lib and Strapi-related queries\n\nCloses ENT-113",
-  "timestamp": 1796158186000,
+  "timestamp": 1796676197000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

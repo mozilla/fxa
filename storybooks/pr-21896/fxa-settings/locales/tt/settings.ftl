@@ -311,6 +311,9 @@ dc-heading = Мәгълүмат туплау һәм аны куллану
 dc-subheader-moz-accounts = { -product-mozilla-accounts }
 dc-subheader-ff-browser = { -brand-firefox } браузеры
 dc-learn-more = Күбрәк белү
+
+## Synced data row
+
 drop-down-menu-title-2 = { -product-mozilla-account } менюсы
 drop-down-menu-sign-out = Чыгу
 drop-down-menu-sign-out-error-2 = Гафу итегез, сезне чыгарганда кыенлыклар килеп чыкты

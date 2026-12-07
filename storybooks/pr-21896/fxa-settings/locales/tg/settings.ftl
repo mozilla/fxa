@@ -359,6 +359,9 @@ dc-heading = Ҷамъоварӣ ва истифодабарии маълумот
 dc-subheader-moz-accounts = { -product-mozilla-accounts }
 dc-subheader-ff-browser = Браузери «{ -brand-firefox }»
 dc-learn-more = Маълумоти бештар
+
+## Synced data row
+
 drop-down-menu-title-2 = Менюи «{ -product-mozilla-account }»
 drop-down-menu-sign-out = Баромад
 

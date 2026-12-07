@@ -119,6 +119,8 @@ cs-sign-out-button = Titz'apïx molojri'ïl
 
 dc-heading = Kimolik Tzij chuqa' Okisaxïk
 dc-learn-more = Tetamäx ch'aqa' chik
+
+
 drop-down-menu-sign-out = Titz'apïx molojri'ïl
 
 

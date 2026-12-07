@@ -30,7 +30,7 @@ cs-disconnect-sync-opt-not-say = Nun quiero dicilo
 
 cs-sign-out-button = Zarrar la sesión
 
-## Data collection section
+## Synced data row
 
 drop-down-menu-sign-out-error-2 = Hebo un problema al zarrar la sesión
 

@@ -578,6 +578,9 @@ dc-opt-out-success-2 = Đã tắt thành công. { -product-mozilla-accounts } s�
 dc-opt-in-success-2 = Cảm ơn! Chia sẻ dữ liệu này sẽ giúp chúng tôi cải thiện { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = Xin lỗi, đã xảy ra sự cố khi thay đổi tùy chọn thu thập dữ liệu của bạn
 dc-learn-more = Tìm hiểu thêm
+
+## Synced data row
+
 drop-down-menu-title-2 = Menu { -product-mozilla-account }
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)

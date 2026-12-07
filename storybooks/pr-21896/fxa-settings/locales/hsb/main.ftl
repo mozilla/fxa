@@ -138,6 +138,14 @@ firefox-promo-banner-switch-description = Hdyž k { -brand-firefox } přeńdźe�
 firefox-promo-banner-switch-cta = K { -brand-firefox } přeńć
 
 
+footer-nav-label = Noha
+footer-help-link = Pomoc
+footer-preferences-button = Rěč a drasta
+footer-preferences-button-language = Rěč
+footer-preferences-button-theme = Drasta
+footer-theme-legend = Drasta
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Hesło
 form-password-with-inline-criteria-signup-confirm-password-label =
@@ -467,6 +475,11 @@ dc-opt-out-success-2 = Wotzjewjenje wuspěšne. { -product-mozilla-accounts } nj
 dc-opt-in-success-2 = Wulki dźak! Dźělenje tutych datow nam pomha, { -product-mozilla-accounts(capitalization: "lower", case: "acc") } polěpšić.
 dc-opt-in-out-error-2 = Bohužel je při měnjenju wašeho nastajenja datoweje zběrki problem nastał
 dc-learn-more = Dalše informacije
+
+
+dc-subheader-synced-data = Synchronizowane daty
+dc-synced-data-content = Zhašejće synchronizowane daty, kotrež su na serwerach { -brand-mozilla } składowane. To daty na wašich gratach awtomatisce njezhaša abo synchronizaciju znjemóžni. Zo byšće rjadował, štož so na tutym graće synchronizuje, <accountSettingsLink>dźiće ke Konto a synchronizacija</accountSettingsLink> w nastajenjach { -brand-firefox }.
+dc-synced-data-delete-button = Synchronizowane daty zhašeć
 drop-down-menu-title-2 = Meni { -product-mozilla-account(capitalization: "lower", case: "gen") }
 drop-down-menu-signed-in-as-v2 = Přizjewjeny jako
 drop-down-menu-sign-out = Wotzjewić
@@ -474,6 +487,24 @@ drop-down-menu-sign-out-error-2 = Bohužel je při wotzjewjenju problem nastał
 
 
 flow-container-back = Wróćo
+
+
+delete-sync-data-step-1 = Krok 1 z 2
+delete-sync-data-confirm-pwd-heading = Zapodajće swoje hesło z přičinow wěstoty znowa
+delete-sync-data-confirm-pwd-input-label = Zapodajće swoje hesło
+delete-sync-data-confirm-pwd-submit-button = Dale
+
+
+delete-sync-data-step-2 = Krok 2 z 2
+delete-sync-data-heading = Synchronizowane daty zhašeć?
+delete-sync-data-content = To waše synchronizowane daty ze serwerow { -brand-mozilla } zhaša, nic z wašich gratow. Jeli dale synchronizujeće, budu so waše daty wróćo do serwerow { -brand-mozilla } synchronizować. Synchronizacija wšudźe pokročuje, hdźežkuli sće přizjewjeny.
+delete-sync-data-this-device = { $deviceName } (tutón grat)
+delete-sync-data-unknown-device = Njeznaty grat
+delete-sync-data-sign-out-heading = Wotzjewće so, zo byšće synchronizaciju datow skónčił
+delete-sync-data-sign-out-badge = Wotzjewić
+delete-sync-data-cancel = Přetorhnyć
+delete-sync-data-delete = Zhašeć
+delete-sync-data-delete-and-sign-out = Zhašeć a wotzjewić
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Zapodajće swoje hesło z přičinow wěstoty znowa
@@ -741,6 +772,14 @@ delete-account-cancel-button = Přetorhnyć
 delete-account-delete-button-2 = Zhašeć
 
 
+delete-sync-data-page-title = Synchronizowane daty zhašeć
+delete-sync-data-back-button-title = Wróćo k nastajenjam
+delete-sync-data-success = Waše synchronizowane daty su so ze serwerow { -brand-mozilla } zhašeli.
+delete-sync-data-success-still-signed-in = Waše synchronizowane daty su so ze serwerow { -brand-mozilla } zhašeli. Daty budu so wróćo synchronizować, hdźežkuli sće hišće přizjewjeny.
+delete-sync-data-error = Njemóžachmy waše synchronizowane daty ze serwerow { -brand-mozilla } zhašeć. Spytajće pozdźišo hišće raz.
+delete-sync-data-sign-out-error = Waše synchronizowane daty su so ze serwerow { -brand-mozilla } zhašeli. Njemóžachmy na někotrych gratach wotzjewić. Spytajće pozdźišo hišće raz.
+
+
 display-name-page-title =
     .title = Zwobraznjenske mjeno
 display-name-input =
@@ -930,6 +969,8 @@ tfa-row-backup-phone-sim-swap-risk-link = Informacije wo riziku padustwa SIM (SI
 passkey-sub-row-created-date = Wutworjeny: { $createdDate }
 passkey-sub-row-last-used-date = Posledni raz wužity: { $lastUsedDate }
 passkey-sub-row-delete-title = Hesłowy kluč zhašeć
+passkey-sub-row-delete-label = { $nickname } zhašeć
+passkey-sub-row-remove-button = Wotstronić
 passkey-delete-modal-heading = Waš hesłowy kluč zhašeć?
 passkey-delete-modal-content-v3 = Tutón hesłowy kluč so z wašeho konta wotstroni. Dyrbiće so z pomocu hesła, druheho hesłoweho kluča abo zwjazaneho konta přizjewić.
 passkey-delete-modal-cancel-button = Přetorhnyć
@@ -937,6 +978,7 @@ passkey-delete-modal-confirm-button = Hesłowy kluč zhašeć
 passkey-delete-success = Hesłowy kluč je so zhašał
 passkey-delete-error = Při zhašenju wašeho hesłoweho kluča je problem nastał. Spytajće za mało mjeńšin hišće raz.
 passkey-sub-row-rename-title = Hesłowy kluč přemjenować
+passkey-sub-row-rename-label = { $nickname } přemjenować
 passkey-rename-modal-heading = Hesłowy kluč přemjenować
 passkey-rename-modal-description = Zapodajće nowe mjeno za tutón hesłowy kluč.
 passkey-rename-input-label = Mjeno hesłoweho kluča
@@ -967,6 +1009,7 @@ passkey-row-header = Hesłowe kluče
 passkey-row-enabled = Zmóžnjeny
 passkey-row-not-set = Njenastajeny
 passkey-row-action-create = Wutworić
+passkey-row-action-create-label = Hesłowy kluč wutworić
 passkey-row-description = Wosnadńće přizjewjenje a wěsćiše wužiwajo waš telefon abo druhi podpěrany grat, zo byšće so do swojeho konta dóstał.
 passkey-row-info-link-2 = Dalše informacije
 passkey-row-max-limit-banner =
@@ -1177,6 +1220,8 @@ index-account-info = Konto { -product-mozilla-account } tež přistup k wjace pr
 index-email-input =
     .label = Zapodajće swoju e-mejlowu adresu
 index-account-delete-success = Konto je so wuspěšnje zhašało
+index-delete-sync-data-success = Waše synchronizowane daty su so ze serwerow { -brand-mozilla } zhašeli.
+index-delete-sync-data-success-still-signed-in = Waše synchronizowane daty su so ze serwerow { -brand-mozilla } zhašeli. Daty budu so wróćo synchronizować, hdźežkuli sće hišće přizjewjeny.
 index-email-bounced = Waša wobkrućenska e-mejl je so runje wróćiła. Je e-mejlowa adresa wopak?
 
 

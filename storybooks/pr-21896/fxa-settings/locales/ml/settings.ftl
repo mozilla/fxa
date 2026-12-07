@@ -273,6 +273,9 @@ cs-sign-out-button = പുറത്തുകടക്കുക
 ## Data collection section
 
 dc-learn-more = കൂടുതല്‍ അറിയുക
+
+## Synced data row
+
 drop-down-menu-title-2 = { -product-mozilla-account } കുറിപ്പടി
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)

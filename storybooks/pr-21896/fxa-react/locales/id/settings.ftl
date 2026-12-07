@@ -69,7 +69,7 @@ cs-disconnect-lost-advice-heading = Sambungan perangkat yang hilang atau dicuri 
 cs-disconnect-suspicious-advice-heading = Perangkat yang mencurigakan terputus
 cs-sign-out-button = Keluar
 
-## Data collection section
+## Synced data row
 
 drop-down-menu-sign-out = Keluar
 

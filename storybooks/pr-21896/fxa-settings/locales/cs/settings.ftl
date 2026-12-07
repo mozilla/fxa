@@ -119,6 +119,21 @@ firefox-promo-banner-switch-heading = Rychlé přepnutí. Snadné zapojení.
 firefox-promo-banner-switch-description = Když přejdete na { -brand-firefox }, můžete si přenést své záložky, hesla, historii a další údaje, abyste mohli pokračovat v prohlížení webu bez problémů.
 firefox-promo-banner-switch-cta = Přejít na { -brand-firefox(case: "acc") }
 
+## Footer
+
+# Accessible name of the navigation landmark that holds the footer links
+footer-nav-label = Patička
+# Link to the Mozilla accounts help site
+footer-help-link = Nápověda
+# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
+footer-preferences-button = Jazyk a vzhled
+# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
+footer-preferences-button-language = Jazyk
+# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+footer-preferences-button-theme = Vzhled
+# Label for the group of theme choices: System, Light, Dark
+footer-theme-legend = Vzhled
+
 ## FormPasswordInlineCriteria
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -610,6 +625,13 @@ dc-opt-out-success-2 = Sdílení dat bylo úspěšně zrušeno. { -product-mozil
 dc-opt-in-success-2 = Díky! Sdílení těchto dat nám pomáhá vylepšovat { -product-mozilla-accounts(capitalization: "lower", case: "acc") }.
 dc-opt-in-out-error-2 = Při změně předvolby shromažďování dat došlo k problému
 dc-learn-more = Zjistit více
+
+## Synced data row
+
+dc-subheader-synced-data = Synchronizované údaje
+# <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
+dc-synced-data-content = Smazat synchronizovaná data uložená na serverech aplikace { -brand-mozilla }. Tímto automaticky nesmažete data na vašich zařízeních ani nevypnete synchronizaci. Pro správu toho, co se má synchronizovat na tomto zařízení, <accountSettingsLink>přejděte do Účtu a synchronizace</accountSettingsLink> v nastavení { -brand-firefox }.
+dc-synced-data-delete-button = Smazat synchronizovaná data
 drop-down-menu-title-2 = Nabídka { -product-mozilla-account(capitalization: "lower", case: "gen") }
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -620,6 +642,30 @@ drop-down-menu-sign-out-error-2 = Omlouváme se, odhlášení se nezdařilo
 ## Flow Container
 
 flow-container-back = Zpět
+
+## Delete synced data flow, step 1: confirm password
+
+delete-sync-data-step-1 = Krok 1 ze 2
+delete-sync-data-confirm-pwd-heading = Z důvodu zabezpečení zadejte znovu své heslo
+delete-sync-data-confirm-pwd-input-label = Zadání hesla
+delete-sync-data-confirm-pwd-submit-button = Pokračovat
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = Krok 2 ze 2
+delete-sync-data-heading = Smazat synchronizovaná data?
+delete-sync-data-content = Tímto smažete synchronizovaná data ze serverů aplikace { -brand-mozilla }, nikoliv ze svých zařízení. Pokud je synchronizace zapnutá, vaše data se budou synchronizovat zpět na servery aplikace { -brand-mozilla }. Synchronizace bude pokračovat všude, kde budete přihlášeni.
+# $deviceName (String) - the name of the device the user is currently using
+delete-sync-data-this-device = { $deviceName } (toto zařízení)
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = Neznámé zařízení
+# Heading above the list of devices the user can choose to sign out of
+delete-sync-data-sign-out-heading = Odhlaste se pro ukončení synchronizace dat
+# Shown beside a device the user checked to sign out of
+delete-sync-data-sign-out-badge = Odhlásit se
+delete-sync-data-cancel = Zrušit
+delete-sync-data-delete = Smazat
+delete-sync-data-delete-and-sign-out = Smazat a odhlásit se
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -985,6 +1031,18 @@ delete-account-password-input =
 delete-account-cancel-button = Zrušit
 delete-account-delete-button-2 = Smazat
 
+## Delete synced data flow
+## Reached from the "Synced data" row in Settings > Data Collection and Use.
+
+delete-sync-data-page-title = Smazat synchronizovaná data
+delete-sync-data-back-button-title = Zpět do nastavení
+# Shown in Settings after the user deletes their synced data and signs out of every device
+delete-sync-data-success = Synchronizovaná data byla smazána ze serverů aplikace { -brand-mozilla }.
+# Shown in Settings after the user deletes their synced data but stays signed in on at least one device
+delete-sync-data-success-still-signed-in = Synchronizovaná data byla smazána ze serverů aplikace { -brand-mozilla }. Data se budou zpětně synchronizovat všude, kde jste ještě přihlášeni.
+delete-sync-data-error = Nemohli jsme smazat vaše synchronizovaná data ze serverů aplikace { -brand-mozilla }. Zkuste to znovu později.
+delete-sync-data-sign-out-error = Synchronizovaná data byla smazána ze serverů aplikace { -brand-mozilla }. Odhlášení z některých zařízení se nezdařilo. Zkuste to znovu později.
+
 ## Display name page
 
 display-name-page-title =
@@ -1259,6 +1317,12 @@ passkey-sub-row-created-date = Vytvořeno: { $createdDate }
 #   $lastUsedDate (String) - a localized date string
 passkey-sub-row-last-used-date = Naposledy použito: { $lastUsedDate }
 passkey-sub-row-delete-title = Smazat přístupový klíč
+# Screen reader label for the icon button that deletes a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-delete-label = Smazat { $nickname }
+# Button to remove a passkey from the user's account, shown on narrow screens
+passkey-sub-row-remove-button = Odebrat
 passkey-delete-modal-heading = Smazat přístupový klíč?
 passkey-delete-modal-content-v3 = Tento přístupový klíč bude z vašeho účtu odebrán. Poté se budete muset přihlásit pomocí hesla, jiného přístupového klíče nebo propojeného účtu.
 passkey-delete-modal-cancel-button = Zrušit
@@ -1266,6 +1330,10 @@ passkey-delete-modal-confirm-button = Smazat přístupový klíč
 passkey-delete-success = Přístupový klíč byl smazán
 passkey-delete-error = Váš přístupový kód se nepodařilo smazat. Zkuste to znovu za několik minut.
 passkey-sub-row-rename-title = Přejmenovat přístupový klíč
+# Screen reader label for the icon button that renames a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-rename-label = Přejmenovat { $nickname }
 passkey-rename-modal-heading = Přejmenovat přístupový klíč
 passkey-rename-modal-description = Zadejte nový název pro tento přístupový klíč.
 passkey-rename-input-label = Název přístupového klíče
@@ -1302,6 +1370,8 @@ passkey-row-header = Přístupové klíče
 passkey-row-enabled = Povolený
 passkey-row-not-set = Nenastavený
 passkey-row-action-create = Vytvořit
+# Screen reader label for the button that creates a passkey. Must start with the passkey-row-action-create text.
+passkey-row-action-create-label = Vytvořit přístupový klíč
 passkey-row-description = Usnadněte si přihlašování a přihlaste se do svého účtu pomocí svého telefonu nebo jiného podporovaného zařízení.
 # External link to a support article about passkeys.
 passkey-row-info-link-2 = Zjistit více
@@ -1621,6 +1691,10 @@ index-email-input =
     .label = Zadejte svoji e-mailovou adresu
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
 index-account-delete-success = Účet byl úspěšně smazán
+# When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
+index-delete-sync-data-success = Synchronizovaná data byla smazána ze serverů aplikace { -brand-mozilla }.
+# Like index-delete-sync-data-success, shown when the user kept at least one other syncing device signed in
+index-delete-sync-data-success-still-signed-in = Synchronizovaná data byla smazána ze serverů aplikace { -brand-mozilla }. Data se budou zpětně synchronizovat všude, kde jste ještě přihlášeni.
 # Displayed when users try to sign up for an account and their confirmation code email bounces
 index-email-bounced = Odeslaná potvrzující e-mailová zpráva se právě vrátila zpět. Nemáte překlep v e-mailové adrese?
 

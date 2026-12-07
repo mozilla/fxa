@@ -507,6 +507,9 @@ dc-opt-out-success-2 = Одјављивање је успешно. { -product-mo
 dc-opt-in-success-2 = Хвала! Дељење ових података нам помаже да побољшамо { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = Жао нам је, дошло је до грешке при мењању ваших подешавања за прикупљање података
 dc-learn-more = Сазнајте више
+
+## Synced data row
+
 drop-down-menu-title-2 = { -product-mozilla-account } мени
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)

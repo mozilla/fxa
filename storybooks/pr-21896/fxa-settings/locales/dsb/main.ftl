@@ -138,6 +138,14 @@ firefox-promo-banner-switch-description = Gaž k { -brand-firefox } pśejźośo,
 firefox-promo-banner-switch-cta = K { -brand-firefox } pśejś
 
 
+footer-nav-label = Noga
+footer-help-link = Pomoc
+footer-preferences-button = Rěc a drastwa
+footer-preferences-button-language = Rěc
+footer-preferences-button-theme = Drastwa
+footer-theme-legend = Drastwa
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Gronidło
 form-password-with-inline-criteria-signup-confirm-password-label =
@@ -467,6 +475,11 @@ dc-opt-out-success-2 = Wótzjawjenje wuspěšne. { -product-mozilla-accounts } n
 dc-opt-in-success-2 = Wjeliki źěk! Źělenje toś tych datow nam pomaga, { -product-mozilla-accounts(capitalization: "lower", case: "acc") } pólěpšyś.
 dc-opt-in-out-error-2 = Bóžko jo pśi změnjanju wašogo nastajenja datoweje zběrki problem nastał
 dc-learn-more = Dalšne informacije
+
+
+dc-subheader-synced-data = Synchronizěrowane daty
+dc-synced-data-content = Lašujśo synchronizěrowane daty, kótarež su na serwerach { -brand-mozilla } skłaźone. To daty na wašych rědach awtomatiski njewulašujo abo synchronizaciju znjemóžnijo. Aby zastojał, což se na toś tom rěźe synchronizěrujo, <accountSettingsLink>źiśo ku Konto a synchronizacija</accountSettingsLink> w nastajenjach { -brand-firefox }.
+dc-synced-data-delete-button = Synchronizěrowane daty lašowaś
 drop-down-menu-title-2 = Meni { -product-mozilla-account(capitalization: "lower", case: "gen") }
 drop-down-menu-signed-in-as-v2 = Pśizjawjony ako
 drop-down-menu-sign-out = Wótzjawiś
@@ -474,6 +487,24 @@ drop-down-menu-sign-out-error-2 = Bóžko jo pśi wótzjawjanju problem nastał
 
 
 flow-container-back = Slědk
+
+
+delete-sync-data-step-1 = Kšac 1 z 2
+delete-sync-data-confirm-pwd-heading = Zapódajśo swójo gronidło z pśicynow wěstoty znowego
+delete-sync-data-confirm-pwd-input-label = Zapódajśo swójo gronidło
+delete-sync-data-confirm-pwd-submit-button = Dalej
+
+
+delete-sync-data-step-2 = Kšac 2 z 2
+delete-sync-data-heading = Synchronizěrowane daty lašowaś?
+delete-sync-data-content = To waše synchronizowane daty ze serwerow { -brand-mozilla } wulašujo, nic z wašych rědow. Jolic dalej synchronizěrujośo, budu se waše daty slědk do serwerow { -brand-mozilla } synchronizěrowaś. Synchronizacija wšuźi pókšacujo, źožkuli sćo pśizjawjony.
+delete-sync-data-this-device = { $deviceName } (toś ten rěd)
+delete-sync-data-unknown-device = Njeznaty rěd
+delete-sync-data-sign-out-heading = Wótzjawśo se, aby synchronizaciju datow skóńcył
+delete-sync-data-sign-out-badge = Wótzjawiś
+delete-sync-data-cancel = Pśetergnuś
+delete-sync-data-delete = Lašowaś
+delete-sync-data-delete-and-sign-out = Lašowaś a wótzjawiś
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Zapódajśo swójo gronidło z pśicynow wěstoty znowego
@@ -741,6 +772,14 @@ delete-account-cancel-button = Pśetergnuś
 delete-account-delete-button-2 = Lašowaś
 
 
+delete-sync-data-page-title = Synchronizěrowane daty lašowaś
+delete-sync-data-back-button-title = Slědk k nastajenjam
+delete-sync-data-success = Waše synchronizěrowane daty su se ze serwerow { -brand-mozilla } wulašowali.
+delete-sync-data-success-still-signed-in = Waše synchronizěrowane daty su se ze serwerow { -brand-mozilla } wulašowali. Daty budu se slědk synchronizěrowaś, źožkuli sćo hyšći pśizjawjony.
+delete-sync-data-error = Njejsmy mógli waše synchronizěrowane daty ze serwerow { -brand-mozilla } wulašowaś. Wopytajśo pózdźej hyšći raz.
+delete-sync-data-sign-out-error = Waše synchronizěrowane daty su se ze serwerow { -brand-mozilla } wulašowali. Njejsmy mógli na někotarych rědach wótzjawiś. Wopytajśo pózdźej hyšći raz.
+
+
 display-name-page-title =
     .title = Zwobraznjeńske mě
 display-name-input =
@@ -930,6 +969,8 @@ tfa-row-backup-phone-sim-swap-risk-link = Informacije wó riziku złoźejstwa SI
 passkey-sub-row-created-date = Napórany: { $createdDate }
 passkey-sub-row-last-used-date = Slědny raz wužyty: { $lastUsedDate }
 passkey-sub-row-delete-title = Gronidłowy kluc lašowaś
+passkey-sub-row-delete-label = { $nickname } lašowaś
+passkey-sub-row-remove-button = Wótwónoźeś
 passkey-delete-modal-heading = Gronidłowy kluc lašowaś?
 passkey-delete-modal-content-v3 = Toś ten gronidłowy kluc se z wašogo konta wótwónoźijo. Musyśo se z pomocu gronidła, drugego gronidłowego kluca abo zwězanego konta pśizjawiś.
 passkey-delete-modal-cancel-button = Pśetergnuś
@@ -937,6 +978,7 @@ passkey-delete-modal-confirm-button = Gronidłowy kluc lašowaś
 passkey-delete-success = Gronidłowy kluc jo se wulašował
 passkey-delete-error = Pśi lašowanju wašogo gronidłowego kluca jo problem nastał. Wopytajśo za mało minutow hyšći raz.
 passkey-sub-row-rename-title = Gronidłowy kluc pśemjeniś
+passkey-sub-row-rename-label = { $nickname } pśemjeniś
 passkey-rename-modal-heading = Gronidłowy kluc pśemjeniś
 passkey-rename-modal-description = Zapódajśo nowe mě za toś ten gronidłowy kluc.
 passkey-rename-input-label = Mě gronidłowego kluca
@@ -967,6 +1009,7 @@ passkey-row-header = Gronidłowe kluce
 passkey-row-enabled = Zmóžnjony
 passkey-row-not-set = Njenastajony
 passkey-row-action-create = Napóraś
+passkey-row-action-create-label = Gronidłowy kluc napóraś
 passkey-row-description = Wólažcćo pśizjawjenje a wěsćejše z pomocu swójogo telefona abo drugego pódprětego rěd, aby se do swójogo konta dostał.
 passkey-row-info-link-2 = Dalšne informacije
 passkey-row-max-limit-banner =
@@ -1177,6 +1220,8 @@ index-account-info = Konto { -product-mozilla-account } teke pśistup k wěcej p
 index-email-input =
     .label = Zapódajśo swóju e-mailowu adresu
 index-account-delete-success = Konto jo se wuspěšnje wulašowało
+index-delete-sync-data-success = Waše synchronizěrowane daty su se ze serwerow { -brand-mozilla } wulašowali.
+index-delete-sync-data-success-still-signed-in = Waše synchronizěrowane daty su se ze serwerow { -brand-mozilla } wulašowali. Daty budu se slědk synchronizěrowaś, źožkuli sćo hyšći pśizjawjony.
 index-email-bounced = Waša wobkšuśeńska mejlka jo se rowno wrośiła. Jo e-mailowa adresa wopak?
 
 

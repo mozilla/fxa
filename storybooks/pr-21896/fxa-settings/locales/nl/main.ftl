@@ -132,6 +132,14 @@ firefox-promo-banner-switch-description = Wanneer u naar { -brand-firefox } over
 firefox-promo-banner-switch-cta = Overstappen naar { -brand-firefox }
 
 
+footer-nav-label = Footer
+footer-help-link = Help
+footer-preferences-button = Taal en thema
+footer-preferences-button-language = Taal
+footer-preferences-button-theme = Thema
+footer-theme-legend = Thema
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Wachtwoord
 form-password-with-inline-criteria-signup-confirm-password-label =
@@ -461,6 +469,11 @@ dc-opt-out-success-2 = Afmelden succesvol. { -product-mozilla-accounts } stuurt 
 dc-opt-in-success-2 = Bedankt! Door deze gegevens te delen helpt u ons { -product-mozilla-accounts } te verbeteren.
 dc-opt-in-out-error-2 = Sorry, er is een probleem opgetreden bij het wijzigen van uw voorkeur voor gegevensverzameling
 dc-learn-more = Meer info
+
+
+dc-subheader-synced-data = Gesynchroniseerde gegevens
+dc-synced-data-content = Op de servers van { -brand-mozilla } opgeslagen gesynchroniseerde gegevens verwijderen. Hierdoor worden niet automatisch gegevens op uw apparaten verwijderd of synchronisatie uitgeschakeld. <accountSettingsLink>Ga naar Account en synchronisatie</accountSettingsLink> in de { -brand-firefox }-instellingen om te beheren wat op dit apparaat wordt gesynchroniseerd.
+dc-synced-data-delete-button = Gesynchroniseerde gegevens verwijderen
 drop-down-menu-title-2 = { -product-mozilla-account }-menu
 drop-down-menu-signed-in-as-v2 = Aangemeld als
 drop-down-menu-sign-out = Afmelden
@@ -468,6 +481,24 @@ drop-down-menu-sign-out-error-2 = Sorry, er is een probleem opgetreden bij het a
 
 
 flow-container-back = Terug
+
+
+delete-sync-data-step-1 = Stap 1 van 2
+delete-sync-data-confirm-pwd-heading = Voer uw wachtwoord opnieuw in voor de veiligheid
+delete-sync-data-confirm-pwd-input-label = Voer uw wachtwoord in
+delete-sync-data-confirm-pwd-submit-button = Doorgaan
+
+
+delete-sync-data-step-2 = Stap 2 van 2
+delete-sync-data-heading = Gesynchroniseerde gegevens verwijderen?
+delete-sync-data-content = Dit verwijdert uw gesynchroniseerde gegevens van de servers van { -brand-mozilla }, niet van uw apparaten. Als synchronisatie is ingeschakeld, worden uw gegevens terug gesynchroniseerd met de servers van { -brand-mozilla }. De synchronisatie zal doorgaan, waar u ook bent aangemeld.
+delete-sync-data-this-device = { $deviceName } (dit apparaat)
+delete-sync-data-unknown-device = Onbekend apparaat
+delete-sync-data-sign-out-heading = Meld u af om het synchroniseren van gegevens te stoppen
+delete-sync-data-sign-out-badge = Afmelden
+delete-sync-data-cancel = Annuleren
+delete-sync-data-delete = Verwijderen
+delete-sync-data-delete-and-sign-out = Verwijderen en afmelden
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Voer uw wachtwoord opnieuw in voor de veiligheid
@@ -731,6 +762,14 @@ delete-account-cancel-button = Annuleren
 delete-account-delete-button-2 = Verwijderen
 
 
+delete-sync-data-page-title = Gesynchroniseerde gegevens verwijderen
+delete-sync-data-back-button-title = Terug naar instellingen
+delete-sync-data-success = Uw gesynchroniseerde gegevens zijn van de servers van { -brand-mozilla } verwijderd.
+delete-sync-data-success-still-signed-in = Uw gesynchroniseerde gegevens zijn van de servers van { -brand-mozilla } verwijderd. Gegevens worden overal waar u nog bent aangemeld opnieuw gesynchroniseerd.
+delete-sync-data-error = We konden uw gesynchroniseerde gegevens niet van de servers van { -brand-mozilla } verwijderen. Probeer het later opnieuw.
+delete-sync-data-sign-out-error = Uw gesynchroniseerde gegevens zijn van de servers van { -brand-mozilla } verwijderd. We konden op sommige apparaten niet afmelden. Probeer het later opnieuw.
+
+
 display-name-page-title =
     .title = Weergavenaam
 display-name-input =
@@ -918,6 +957,8 @@ tfa-row-backup-phone-sim-swap-risk-link = Meer info over het risico van simkaart
 passkey-sub-row-created-date = Gemaakt: { $createdDate }
 passkey-sub-row-last-used-date = Laatst gebruikt: { $lastUsedDate }
 passkey-sub-row-delete-title = Wachtwoordsleutel verwijderen
+passkey-sub-row-delete-label = { $nickname } verwijderen
+passkey-sub-row-remove-button = Verwijderen
 passkey-delete-modal-heading = Uw wachtwoordsleutel verwijderen?
 passkey-delete-modal-content-v3 = Deze wachtwoordsleutel zal van uw account worden verwijderd. U dient zich aan te melden met een wachtwoord, een andere wachtwoordsleutel of gekoppelde account.
 passkey-delete-modal-cancel-button = Annuleren
@@ -925,6 +966,7 @@ passkey-delete-modal-confirm-button = Wachtwoordsleutel verwijderen
 passkey-delete-success = Wachtwoordsleutel verwijderd
 passkey-delete-error = Er is een probleem opgetreden bij het verwijderen van uw wachtwoordsleutel. Probeer het over een paar minuten opnieuw.
 passkey-sub-row-rename-title = Wachtwoordsleutel hernoemen
+passkey-sub-row-rename-label = { $nickname } hernoemen
 passkey-rename-modal-heading = Wachtwoordsleutel hernoemen
 passkey-rename-modal-description = Voer een nieuwe naam voor deze wachtwoordsleutel in.
 passkey-rename-input-label = Wachtwoordsleutelnaam
@@ -955,6 +997,7 @@ passkey-row-header = Wachtwoordsleutels
 passkey-row-enabled = Ingeschakeld
 passkey-row-not-set = Niet ingesteld
 passkey-row-action-create = Aanmaken
+passkey-row-action-create-label = Wachtwoordsleutel aanmaken
 passkey-row-description = Maak aanmelden eenvoudiger en veiliger door uw telefoon of een ander ondersteund apparaat voor toegang tot uw account te gebruiken.
 passkey-row-info-link-2 = Meer info
 passkey-row-max-limit-banner =
@@ -1163,6 +1206,8 @@ index-account-info = Een { -product-mozilla-account } ontgrendelt ook de toegang
 index-email-input =
     .label = Voer uw e-mailadres in
 index-account-delete-success = Account met succes verwijderd
+index-delete-sync-data-success = Uw gesynchroniseerde gegevens zijn van de servers van { -brand-mozilla } verwijderd.
+index-delete-sync-data-success-still-signed-in = Uw gesynchroniseerde gegevens zijn van de servers van { -brand-mozilla } verwijderd. Gegevens worden overal waar u nog bent aangemeld opnieuw gesynchroniseerd.
 index-email-bounced = Uw bevestigings-e-mailbericht is zojuist geretourneerd. Hebt u het e-mailadres verkeerd getypt?
 
 

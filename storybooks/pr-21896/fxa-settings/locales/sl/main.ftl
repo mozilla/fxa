@@ -258,6 +258,14 @@ firefox-promo-banner-switch-description = Ko preklopite na { -brand-firefox }, l
 firefox-promo-banner-switch-cta = Preklopi na { -brand-firefox(sklon: "tozilnik") }
 
 
+footer-nav-label = Noga
+footer-help-link = Pomoč
+footer-preferences-button = Jezik in tema
+footer-preferences-button-language = Jezik
+footer-preferences-button-theme = Tema
+footer-theme-legend = Tema
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Geslo
 form-password-with-inline-criteria-signup-confirm-password-label =
@@ -587,6 +595,11 @@ dc-opt-out-success-2 = Odjava je uspela. { -product-mozilla-accounts } { -brand-
 dc-opt-in-success-2 = Hvala! Z deljenjem teh podatkov nam pomagate izboljševati { -product-mozilla-accounts(sklon: "tozilnik") }.
 dc-opt-in-out-error-2 = Oprostite, pri spreminjanju nastavitve o zbiranju podatkov je prišlo do težave
 dc-learn-more = Več o tem
+
+
+dc-subheader-synced-data = Sinhronizirani podatki
+dc-synced-data-content = Izbriši sinhronizirane podatke, shranjene v strežnikih { -brand-mozilla }. To ne bo samodejno izbrisalo podatkov v vaših napravah ali izključilo sinhronizacije. Če želite upravljati, kaj se sinhronizira v tej napravi, <accountSettingsLink>odprite Račun in sinhronizacija</accountSettingsLink> v nastavitvah { -brand-firefox }.
+dc-synced-data-delete-button = Izbriši sinhronizirane podatke
 drop-down-menu-title-2 = Meni { -product-mozilla-account(sklon: "rodilnik") }
 drop-down-menu-signed-in-as-v2 = Prijavljeni kot
 drop-down-menu-sign-out = Odjava
@@ -594,6 +607,24 @@ drop-down-menu-sign-out-error-2 = Oprostite, prišlo je do težave pri odjavljan
 
 
 flow-container-back = Nazaj
+
+
+delete-sync-data-step-1 = Korak 1 od 2
+delete-sync-data-confirm-pwd-heading = Iz varnostnih razlogov znova vnesite geslo
+delete-sync-data-confirm-pwd-input-label = Vnesite svoje geslo
+delete-sync-data-confirm-pwd-submit-button = Nadaljuj
+
+
+delete-sync-data-step-2 = Korak 2 od 2
+delete-sync-data-heading = Izbrišem sinhronizirane podatke?
+delete-sync-data-content = S tem boste izbrisali sinhronizirane podatke iz strežnikov { -brand-mozilla } in ne iz naprav. Če je sinhronizacija vklopljena, se bodo vaši podatki sinhronizirali nazaj v strežnike { -brand-mozilla }. Sinhronizacija se bo nadaljevala, kjerkoli ste prijavljeni.
+delete-sync-data-this-device = { $deviceName } (na tej napravi)
+delete-sync-data-unknown-device = Neznana naprava
+delete-sync-data-sign-out-heading = Odjavite se, če želite ustaviti sinhronizacijo
+delete-sync-data-sign-out-badge = Odjava
+delete-sync-data-cancel = Prekliči
+delete-sync-data-delete = Izbriši
+delete-sync-data-delete-and-sign-out = Izbrišite in se odjavite
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Iz varnostnih razlogov znova vnesite geslo
@@ -861,6 +892,14 @@ delete-account-cancel-button = Prekliči
 delete-account-delete-button-2 = Izbriši
 
 
+delete-sync-data-page-title = Izbriši sinhronizirane podatke
+delete-sync-data-back-button-title = Nazaj na nastavitve
+delete-sync-data-success = Vaši sinhronizirani podatki so bili izbrisani iz strežnikov { -brand-mozilla }.
+delete-sync-data-success-still-signed-in = Vaši sinhronizirani podatki so bili izbrisani iz strežnikov { -brand-mozilla }. Podatki se bodo sinhronizirali nazaj, kjerkoli ste še prijavljeni.
+delete-sync-data-error = Sinhroniziranih podatkov iz strežnikov podjetja { -brand-mozilla } ni bilo mogoče izbrisati. Poskusite znova pozneje.
+delete-sync-data-sign-out-error = Vaši sinhronizirani podatki so bili izbrisani iz strežnikov { -brand-mozilla }. Iz nekaterih naprav se ni bilo mogoče odjaviti. Poskusite znova pozneje.
+
+
 display-name-page-title =
     .title = Prikazno ime
 display-name-input =
@@ -1050,6 +1089,8 @@ tfa-row-backup-phone-sim-swap-risk-link = Spoznajte tveganje zamenjave SIM
 passkey-sub-row-created-date = Ustvarjen: { $createdDate }
 passkey-sub-row-last-used-date = Nazadnje uporabljen: { $lastUsedDate }
 passkey-sub-row-delete-title = Izbriši ključ za dostop
+passkey-sub-row-delete-label = Izbriši { $nickname }
+passkey-sub-row-remove-button = Odstrani
 passkey-delete-modal-heading = Želite izbrisati svoj ključ za dostop?
 passkey-delete-modal-content-v3 = To geslo bo odstranjeno iz vašega računa. Prijaviti se boste morali z geslom, drugim ključem ali povezanim računom.
 passkey-delete-modal-cancel-button = Prekliči
@@ -1057,6 +1098,7 @@ passkey-delete-modal-confirm-button = Izbriši ključ za dostop
 passkey-delete-success = Ključ za dostop izbrisan
 passkey-delete-error = Pri brisanju ključa za dostop je prišlo do težave. Poskusite znova čez nekaj minut.
 passkey-sub-row-rename-title = Preimenuj ključ za dostop
+passkey-sub-row-rename-label = Preimenuj { $nickname }
 passkey-rename-modal-heading = Preimenuj ključ za dostop
 passkey-rename-modal-description = Vnesite novo ime za ta ključ za dostop.
 passkey-rename-input-label = Ime ključa za dostop
@@ -1087,6 +1129,7 @@ passkey-row-header = Ključi za dostop
 passkey-row-enabled = Omogočeni
 passkey-row-not-set = Niso nastavljeni
 passkey-row-action-create = Ustvari
+passkey-row-action-create-label = Ustvari geslo
 passkey-row-description = Naredite prijavo preprostejšo in varnejšo z dostopom do računa s telefonom ali drugo podprto napravo.
 passkey-row-info-link-2 = Več o tem
 passkey-row-max-limit-banner =
@@ -1297,6 +1340,8 @@ index-account-info = { -product-mozilla-account } omogoča tudi dostop do izdelk
 index-email-input =
     .label = Vnesite e-poštni naslov
 index-account-delete-success = Račun je bil uspešno izbrisan
+index-delete-sync-data-success = Vaši sinhronizirani podatki so bili izbrisani iz strežnikov { -brand-mozilla }.
+index-delete-sync-data-success-still-signed-in = Vaši sinhronizirani podatki so bili izbrisani iz strežnikov { -brand-mozilla }. Podatki se bodo sinhronizirali nazaj, kjerkoli ste še prijavljeni.
 index-email-bounced = Vaša potrditvena e-pošta se je pravkar vrnila. Ste se zatipkali v e-poštnem naslovu?
 
 

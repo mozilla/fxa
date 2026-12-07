@@ -168,6 +168,14 @@ firefox-promo-banner-switch-description = როცა { -brand-firefox }-ზე
 firefox-promo-banner-switch-cta = გადასვლა { -brand-firefox }-ზე
 
 
+footer-nav-label = ბოლოსართი
+footer-help-link = დახმარება
+footer-preferences-button = ენა და იერსახე
+footer-preferences-button-language = ენა
+footer-preferences-button-theme = იერსახე
+footer-theme-legend = იერსახე
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = პაროლი
 form-password-with-inline-criteria-signup-confirm-password-label =
@@ -497,6 +505,11 @@ dc-opt-out-success-2 = უარი მიღებულია. { -product-mozi
 dc-opt-in-success-2 = გმადლობთ! ამ მონაცემების გაზიარება მეტად წაადგება { -product-mozilla-accounts(case: "gen") } გაუმჯობესებას.
 dc-opt-in-out-error-2 = სამწუხაროდ, ხარვეზი წარმოიშვა მონაცემთა აღრიცხვის პარამეტრის ცვლილებისას
 dc-learn-more = ვრცლად
+
+
+dc-subheader-synced-data = დასინქ. მონაცემები
+dc-synced-data-content = { -brand-mozilla }-ს სერვერებზე შენახული დასინქრონებული მონაცემების წაშლა. ეს თავისთავად არ წაშლის მონაცემებს თქვენს მოწყობილობებზე და არ გამოთიშავს დასინქრონებას. ამ მოწყობილობაზე სინქრონიზაციის სამართავად <accountSettingsLink>იხილეთ ანგარიშზე და დასინქრონება</accountSettingsLink> { -brand-firefox }-ის პარამეტრებში.
+dc-synced-data-delete-button = დასინქ. მონაცემების წაშლა
 drop-down-menu-title-2 = { -product-mozilla-account(case: "gen") } მენიუ
 drop-down-menu-signed-in-as-v2 = შესული ხართ, როგორც
 drop-down-menu-sign-out = გამოსვლა
@@ -504,6 +517,24 @@ drop-down-menu-sign-out-error-2 = სამწუხაროდ, ხარვ�
 
 
 flow-container-back = უკან
+
+
+delete-sync-data-step-1 = ნაბიჯი 1, სულ 2
+delete-sync-data-confirm-pwd-heading = კვლავ მიუთითეთ პარული უსაფრთხოებისთვის
+delete-sync-data-confirm-pwd-input-label = შეიყვანეთ თქვენი პაროლი
+delete-sync-data-confirm-pwd-submit-button = განაგრძეთ
+
+
+delete-sync-data-step-2 = ნაბიჯი 2, სულ 2
+delete-sync-data-heading = წაიშალოს დასინქ. მონაცემები?
+delete-sync-data-content = შედეგად, თქვენი დასინქრონებული მონაცემები წაიშლება { -brand-mozilla }-ს სერვერებიდან, მაგრამ არა – თქვენი მოწყობილობებიდან. თუ სინქრონიზაცია ჩართულია, თქვენი მონაცემები კვლავ დასინქრონდება { -brand-mozilla }-ს სერვერებზე. დასინქრონება გაგრძელდება ყველგან, სადაც კი შესული ხართ ანგარიშით.
+delete-sync-data-this-device = { $deviceName } (ეს მოწყობილობა)
+delete-sync-data-unknown-device = გაურკვეველი მოწყობილობა
+delete-sync-data-sign-out-heading = გამოსვლა სინქრონიზაციის შესაწყვეტად
+delete-sync-data-sign-out-badge = გამოსვლა
+delete-sync-data-cancel = გაუქმება
+delete-sync-data-delete = წაშლა
+delete-sync-data-delete-and-sign-out = წაშლა და გამოსვლა
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = კვლავ მიუთითეთ თქვენი უსაფრთხოებისთვის
@@ -767,6 +798,14 @@ delete-account-cancel-button = გაუქმება
 delete-account-delete-button-2 = წაშლა
 
 
+delete-sync-data-page-title = დასინქ. მონაცემების წაშლა
+delete-sync-data-back-button-title = პარამეტრებზე დაბრუნება
+delete-sync-data-success = თქვენი დასინქრონებული მონაცემები წაშლილია { -brand-mozilla }-ს სერვერებიდან.
+delete-sync-data-success-still-signed-in = თქვენი დასინქრონებული მონაცემები წაშლილია { -brand-mozilla }-ს სერვერებიდან. მონაცემები კვლავ დასინქრონდება ყველგან, სადაც ჯერ კიდევ შესული ხართ ანგარიშზე.
+delete-sync-data-error = ვერ წაიშალა თქვენი დასინქრონებული მონაცემები { -brand-mozilla }-ს სერვერებიდან. კვლავ სცადეთ მოგვიანებით.
+delete-sync-data-sign-out-error = თქვენი დასინქრონებული მონაცემები წაშლილია { -brand-mozilla }-ს სერვერებიდან. ზოგიერთი მოწყობილობაზე ანგარიშიდან გამოსვლა ვერ მოხერხდა. კვლავ სცადეთ მოგვიანებით.
+
+
 display-name-page-title =
     .title = გამოსაჩენი სახელი
 display-name-input =
@@ -954,6 +993,8 @@ tfa-row-backup-phone-sim-swap-risk-link = გაეცანით SIM-ბარ
 passkey-sub-row-created-date = შექმნილი: { $createdDate }
 passkey-sub-row-last-used-date = ბოლო გამოყენება: { $lastUsedDate }
 passkey-sub-row-delete-title = საშვის წაშლა
+passkey-sub-row-delete-label = წაიშალოს { $nickname }
+passkey-sub-row-remove-button = მოცილება
 passkey-delete-modal-heading = წაიშალოს საშვი?
 passkey-delete-modal-content-v3 = ეს საშვი ამოიშლება თქვენი ანგარიშიდან. დაგჭირდებათ ანგარიშზე შესვლა სხვა პაროლით, სხვა საშვით ან მიბმული ანგარიშით.
 passkey-delete-modal-cancel-button = გაუქმება
@@ -961,6 +1002,7 @@ passkey-delete-modal-confirm-button = საშვის წაშლა
 passkey-delete-success = საშვი წაიშალა
 passkey-delete-error = ხარვეზი წარმოიშვა პროფილის საშვის წაშლისას. კვლავ სცადეთ რამდენიმე წუთში.
 passkey-sub-row-rename-title = საშვის გადარქმევა
+passkey-sub-row-rename-label = გადაერქვას { $nickname }
 passkey-rename-modal-heading = საშვის გადარქმევა
 passkey-rename-modal-description = მიუთითეთ ახალი სახელი ამ საშვისთვის.
 passkey-rename-input-label = საშვის სახელი
@@ -991,6 +1033,7 @@ passkey-row-header = საშვები
 passkey-row-enabled = ჩართულია
 passkey-row-not-set = არაა დაყენებული
 passkey-row-action-create = შექმნა
+passkey-row-action-create-label = საშვის შექმნა
 passkey-row-description = შედით მეტად იოლად და დაცულად თქვენი ტელეფონით ან სხვა მხარდაჭერილი მოწყობილობით ანგარიშზე.
 passkey-row-info-link-2 = ვრცლად
 passkey-row-max-limit-banner =
@@ -1197,6 +1240,8 @@ index-account-info = { -product-mozilla-account } აგრეთვე გზ�
 index-email-input =
     .label = შეიყვანეთ თქვენი ელფოსტა
 index-account-delete-success = ანგარიში წარმატებით წაიშალა
+index-delete-sync-data-success = თქვენი დასინქრონებული მონაცემები წაშლილია { -brand-mozilla }-ს სერვერებიდან.
+index-delete-sync-data-success-still-signed-in = თქვენი დასინქრონებული მონაცემები წაშლილია { -brand-mozilla }-ს სერვერებიდან. მონაცემები კვლავ დასინქრონდება ყველგან, სადაც ჯერ კიდევ შესული ხართ ანგარიშზე.
 index-email-bounced = დადასტურების გამოგზავნილი წერილი ელფოსტაზე უარყოფილია. მისამართი მცდარბეჭდილი ხომ არაა?
 
 

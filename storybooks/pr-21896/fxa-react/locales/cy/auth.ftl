@@ -30,6 +30,12 @@ recovery-phone-reset-password-sms-body = { $code } yw eich cod adfer { -brand-mo
 # Messages should be limited to one segment
 # $code  - 6 digit code used to sign in with a recovery phone as backup for account password reset
 recovery-phone-reset-password-short-body = Cod { -brand-mozilla }: { $code }
+# Default name given to a newly added passkey, shown in the user's list of passkeys in account settings. Users can rename it.
+# If the user already has a passkey with this name, a number is appended (e.g. “Passkey 2”).
+passkey-default-name = Cyfrinallwedd
+# Default name given to a newly added hardware security key (such as a USB or NFC key used to sign in), shown in the user's list of passkeys in account settings. Users can rename it.
+# If the user already has a key with this name, a number is appended (e.g. “Security key 2”).
+passkey-default-name-security-key = Allwedd diogelwch
 subplat-header-mozilla-logo-2 = <img data-l10n-name="subplat-mozilla-logo" alt="{ -brand-mozilla } logo">
 subplat-footer-mozilla-logo-2 = <img data-l10n-name="mozilla-logo-footer" alt="{ -brand-mozilla } logo">
 subplat-automated-email = E-bost awtomatig yw hwn; os ydych wedi derbyn yr e-bost hwn ar gam, nid oes angen gweithredu.

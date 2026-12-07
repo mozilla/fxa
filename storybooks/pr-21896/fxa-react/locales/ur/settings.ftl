@@ -52,7 +52,7 @@ cs-disconnect-lost-advice-heading = گمشدہ یا چوری شدہ آلہ کو 
 cs-disconnect-suspicious-advice-heading = مشکوک آلہ کو منقطع کر دیا گیا
 cs-sign-out-button = سائن آؤٹ کریں
 
-## Data collection section
+## Synced data row
 
 drop-down-menu-sign-out = سائن آؤٹ کریں
 

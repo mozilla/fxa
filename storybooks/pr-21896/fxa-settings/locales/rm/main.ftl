@@ -322,6 +322,8 @@ dc-opt-out-success-2 = Deactivà cun success. { -product-mozilla-accounts } na t
 dc-opt-in-success-2 = Grazia! La cundivisiun da questas datas ans gidan da meglierar { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = Perstgisa, igl ha dà in problem cun midar tias preferenzas areguard la rimnada da datas
 dc-learn-more = Ulteriuras infurmaziuns
+
+
 drop-down-menu-title-2 = Menu { -product-mozilla-account }
 drop-down-menu-signed-in-as-v2 = Annunzià sco
 drop-down-menu-sign-out = Sortir

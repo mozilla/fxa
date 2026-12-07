@@ -271,7 +271,7 @@ churn-cancel-flow-success-title = Sei ancora abbonato
 # $discountPercent (Number) - The discount amount between 1 and 100 as an integer (e.g, 'you’ll save 10% on your next bill', discountPercent = 10)
 churn-cancel-flow-success-message = Il tuo abbonamento continuerà e risparmierai il { $discountPercent }% sulla prossima fattura.
 # $productName (String) - The name of the product to create subscription, e.g. Mozilla VPN
-churn-cancel-flow-thanks-valued-subscriber = Grazie per utilizzare { $productName }.
+churn-cancel-flow-thanks-valued-subscriber = Grazie per aver scelto { $productName }.
 churn-cancel-flow-button-back-to-subscriptions = Torna agli abbonamenti
 churn-cancel-flow-action-error = Si è verificato un errore imprevisto. Riprova.
 # $discountPercent (Number) - The discount amount between 1 and 100 as an integer (e.g, 'Stay subscribed and save 10%', discountPercent = 10)

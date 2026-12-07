@@ -119,6 +119,21 @@ firefox-promo-banner-switch-heading = Быстро переключается. �
 firefox-promo-banner-switch-description = При переходе на { -brand-firefox }, вы можете перенести свои закладки, пароли, историю и многое другое, чтобы начать сёрфинг, не теряя ни секунды.
 firefox-promo-banner-switch-cta = Перейти на { -brand-firefox }
 
+## Footer
+
+# Accessible name of the navigation landmark that holds the footer links
+footer-nav-label = Нижний колонтитул
+# Link to the Mozilla accounts help site
+footer-help-link = Справка
+# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
+footer-preferences-button = Язык и тема
+# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
+footer-preferences-button-language = Язык
+# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+footer-preferences-button-theme = Тема
+# Label for the group of theme choices: System, Light, Dark
+footer-theme-legend = Тема
+
 ## FormPasswordInlineCriteria
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -197,10 +212,10 @@ backup-codes-disabled-icon-aria-label-v2 =
     .aria-label = Резервные коды аутентификации отключены
 # An icon of phone with text message. A back recovery phone number
 backup-recovery-sms-icon-aria-label =
-    .aria-label = Восстановление по SMS включено
+    .aria-label = Восстановление по СМС включено
 # Disabled version of backup-recovery-sms-icon-aria-label
 backup-recovery-sms-disabled-icon-aria-label =
-    .aria-label = Восстановление по SMS отключено
+    .aria-label = Восстановление по СМС отключено
 # Used to select Canada as country code for phone number
 canadian-flag-icon-aria-label =
     .aria-label = Канадский флаг
@@ -265,7 +280,7 @@ recovery-phone-image-description =
 recovery-phone-code-image-description =
     .aria-label = Код, полученный на мобильное устройство.
 backup-recovery-phone-image-aria-label =
-    .aria-label = Мобильное устройство с возможностью отправки текстовых SMS-сообщений
+    .aria-label = Мобильное устройство с возможностью отправки текстовых СМС-сообщений
 backup-authentication-codes-image-aria-label =
     .aria-label = Экран устройства с кодами
 sync-clouds-image-aria-label =
@@ -420,7 +435,7 @@ account-recovery-notification-header-value = Не потеряйте свои д
 account-recovery-notification-header-description = Создайте ключ восстановления аккаунта, чтобы восстановить синхронизированные данные о просмотре, если забудете пароль.
 recovery-phone-promo-cta = Добавить телефон для восстановления
 recovery-phone-promo-heading = Добавьте своему аккаунту дополнительную защиту с помощью телефона для восстановления
-recovery-phone-promo-description = Теперь вы можете войти с одноразовым паролем из SMS, если не можете использовать приложение двухэтапной аутентификации.
+recovery-phone-promo-description = Теперь вы можете войти с одноразовым паролем из СМС, если не можете использовать приложение двухэтапной аутентификации.
 recovery-phone-promo-info-link = Узнайте больше о восстановлении и риске подмены SIM-карт
 promo-banner-dismiss-button =
     .aria-label = Скрыть баннер
@@ -606,6 +621,13 @@ dc-opt-out-success-2 = Отказ подтверждён. { -product-mozilla-acc
 dc-opt-in-success-2 = Спасибо! Отправка этих данных поможет нам улучшить { -product-mozilla-accounts(case: "nominative") }.
 dc-opt-in-out-error-2 = К сожалению, при изменении вашей настройки сбора данных возникла проблема
 dc-learn-more = Подробнее
+
+## Synced data row
+
+dc-subheader-synced-data = Синхронизированные данные
+# <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
+dc-synced-data-content = Удалять синхронизированные данные, хранящиеся на серверах { -brand-mozilla }. Это не приведет к автоматическому удалению данных на ваших устройствах или отключению синхронизации. Чтобы управлять тем, что синхронизируется на этом устройстве, <accountSettingsLink>перейдите в раздел «Аккаунт» и синхронизируйте</accountSettingsLink> в настройках { -brand-firefox }.
+dc-synced-data-delete-button = Удалить синхронизированные данные
 drop-down-menu-title-2 = Меню { -product-mozilla-account(case: "genitive") }
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -616,6 +638,30 @@ drop-down-menu-sign-out-error-2 = К сожалению, при выходе в�
 ## Flow Container
 
 flow-container-back = Назад
+
+## Delete synced data flow, step 1: confirm password
+
+delete-sync-data-step-1 = Шаг 1 из 2
+delete-sync-data-confirm-pwd-heading = Повторно введите пароль для безопасности
+delete-sync-data-confirm-pwd-input-label = Введите пароль
+delete-sync-data-confirm-pwd-submit-button = Продолжить
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = Шаг 2 из 2
+delete-sync-data-heading = Удалить синхронизированные данные?
+delete-sync-data-content = Это приведет к удалению ваших синхронизированных данных с серверов { -brand-mozilla }, а не с ваших устройств. Если синхронизация включена, ваши данные будут синхронизироваться с серверами { -brand-mozilla }. Синхронизация будет продолжена, где бы вы ни вошли.
+# $deviceName (String) - the name of the device the user is currently using
+delete-sync-data-this-device = { $deviceName } (это устройство)
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = Неизвестное устройство
+# Heading above the list of devices the user can choose to sign out of
+delete-sync-data-sign-out-heading = Выйдите, чтобы прекратить синхронизацию данных
+# Shown beside a device the user checked to sign out of
+delete-sync-data-sign-out-badge = Выйти
+delete-sync-data-cancel = Отмена
+delete-sync-data-delete = Удалить
+delete-sync-data-delete-and-sign-out = Удалить и выйти
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -981,6 +1027,18 @@ delete-account-password-input =
 delete-account-cancel-button = Отмена
 delete-account-delete-button-2 = Удалить
 
+## Delete synced data flow
+## Reached from the "Synced data" row in Settings > Data Collection and Use.
+
+delete-sync-data-page-title = Удалить синхронизированные данные
+delete-sync-data-back-button-title = Вернуться в настройки
+# Shown in Settings after the user deletes their synced data and signs out of every device
+delete-sync-data-success = Ваши синхронизированные данные были удалены с серверов { -brand-mozilla }.
+# Shown in Settings after the user deletes their synced data but stays signed in on at least one device
+delete-sync-data-success-still-signed-in = Ваши синхронизированные данные были удалены с серверов { -brand-mozilla }. Данные будут синхронизироваться везде, где вы всё ещё залогинены.
+delete-sync-data-error = Мы не смогли удалить ваши синхронизированные данные с серверов { -brand-mozilla }. Подождите некоторое время и попробуйте снова.
+delete-sync-data-sign-out-error = Ваши синхронизированные данные были удалены с серверов { -brand-mozilla }. Мы не смогли выйти из некоторых устройств. Подождите некоторое время и попробуйте снова.
+
 ## Display name page
 
 display-name-page-title =
@@ -1255,6 +1313,12 @@ passkey-sub-row-created-date = Создан: { $createdDate }
 #   $lastUsedDate (String) - a localized date string
 passkey-sub-row-last-used-date = Последнее использование: { $lastUsedDate }
 passkey-sub-row-delete-title = Удалить ключ доступа
+# Screen reader label for the icon button that deletes a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-delete-label = Удалить { $nickname }
+# Button to remove a passkey from the user's account, shown on narrow screens
+passkey-sub-row-remove-button = Удалить
 passkey-delete-modal-heading = Удалить ваш ключ доступа?
 passkey-delete-modal-content-v3 = Этот ключ доступа будет удалён из вашего аккаунта. Вам нужно войти, используя пароль, другой ключ доступа или связанный аккаунт.
 passkey-delete-modal-cancel-button = Отмена
@@ -1262,6 +1326,10 @@ passkey-delete-modal-confirm-button = Удалить ключ доступа
 passkey-delete-success = Ключ доступа удалён
 passkey-delete-error = При удалении вашего ключа доступа произошла ошибка. Попробуйте снова через несколько минут.
 passkey-sub-row-rename-title = Переименовать ключ доступа
+# Screen reader label for the icon button that renames a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-rename-label = Переименовать { $nickname }
 passkey-rename-modal-heading = Переименовать ключ доступа
 passkey-rename-modal-description = Введите новое имя для этого ключа доступа.
 passkey-rename-input-label = Имя ключа доступа
@@ -1298,6 +1366,8 @@ passkey-row-header = Ключи доступа
 passkey-row-enabled = Включён
 passkey-row-not-set = Не настроен
 passkey-row-action-create = Создать
+# Screen reader label for the button that creates a passkey. Must start with the passkey-row-action-create text.
+passkey-row-action-create-label = Создать ключ доступа
 passkey-row-description = Сделайте вход проще и безопаснее, используя телефон или другое поддерживаемое устройство для входа в свой аккаунт.
 # External link to a support article about passkeys.
 passkey-row-info-link-2 = Подробнее
@@ -1463,7 +1533,7 @@ auth-error-225 = Ключ доступа уже зарегистрирован
 auth-error-226 = Достигнут предел ключей доступа
 auth-error-227 = Аутентификация по ключу доступа не удалась
 auth-error-228 = Регистрация ключа доступа не удалась
-auth-error-233 = Чтобы создать ключ доступа, настройте блокировку экрана, PIN-код, отпечаток пальца или распознавание лица на вашем устройстве или ключе безопасности. Затем попробуйте снова.
+auth-error-233 = Чтобы создать ключ доступа, настройте блокировку экрана, ПИН-код, отпечаток пальца или распознавание лица на вашем устройстве или ключе безопасности. Затем попробуйте снова.
 auth-error-238 = Проверка ключа доступа не удалась
 auth-error-239 = Извините, мы не смогли удалить ваш аккаунт. Пожалуйста, попробуйте ещё раз или обратитесь в службу поддержки, если проблема не будет устранена.
 auth-error-240 = Этот аккаунт отключён
@@ -1621,6 +1691,10 @@ index-email-input =
     .label = Введите ваш адрес эл. почты
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
 index-account-delete-success = Аккаунт успешно удалён
+# When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
+index-delete-sync-data-success = Ваши синхронизированные данные были удалены с серверов { -brand-mozilla }.
+# Like index-delete-sync-data-success, shown when the user kept at least one other syncing device signed in
+index-delete-sync-data-success-still-signed-in = Ваши синхронизированные данные были удалены с серверов { -brand-mozilla }. Данные будут синхронизироваться везде, где вы всё ещё залогинены.
 # Displayed when users try to sign up for an account and their confirmation code email bounces
 index-email-bounced = Ваше письмо для подтверждения только что вернулось. Опечатка в электронной почте?
 

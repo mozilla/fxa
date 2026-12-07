@@ -421,6 +421,14 @@ firefox-promo-banner-switch-description = Když přejdete na { -brand-firefox },
 firefox-promo-banner-switch-cta = Přejít na { -brand-firefox(case: "acc") }
 
 
+footer-nav-label = Patička
+footer-help-link = Nápověda
+footer-preferences-button = Jazyk a vzhled
+footer-preferences-button-language = Jazyk
+footer-preferences-button-theme = Vzhled
+footer-theme-legend = Vzhled
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Heslo
 form-password-with-inline-criteria-signup-confirm-password-label =
@@ -752,6 +760,11 @@ dc-opt-out-success-2 = Sdílení dat bylo úspěšně zrušeno. { -product-mozil
 dc-opt-in-success-2 = Díky! Sdílení těchto dat nám pomáhá vylepšovat { -product-mozilla-accounts(capitalization: "lower", case: "acc") }.
 dc-opt-in-out-error-2 = Při změně předvolby shromažďování dat došlo k problému
 dc-learn-more = Zjistit více
+
+
+dc-subheader-synced-data = Synchronizované údaje
+dc-synced-data-content = Smazat synchronizovaná data uložená na serverech aplikace { -brand-mozilla }. Tímto automaticky nesmažete data na vašich zařízeních ani nevypnete synchronizaci. Pro správu toho, co se má synchronizovat na tomto zařízení, <accountSettingsLink>přejděte do Účtu a synchronizace</accountSettingsLink> v nastavení { -brand-firefox }.
+dc-synced-data-delete-button = Smazat synchronizovaná data
 drop-down-menu-title-2 = Nabídka { -product-mozilla-account(capitalization: "lower", case: "gen") }
 drop-down-menu-signed-in-as-v2 = Přihlášen(a) jako
 drop-down-menu-sign-out = Odhlásit se
@@ -759,6 +772,24 @@ drop-down-menu-sign-out-error-2 = Omlouváme se, odhlášení se nezdařilo
 
 
 flow-container-back = Zpět
+
+
+delete-sync-data-step-1 = Krok 1 ze 2
+delete-sync-data-confirm-pwd-heading = Z důvodu zabezpečení zadejte znovu své heslo
+delete-sync-data-confirm-pwd-input-label = Zadání hesla
+delete-sync-data-confirm-pwd-submit-button = Pokračovat
+
+
+delete-sync-data-step-2 = Krok 2 ze 2
+delete-sync-data-heading = Smazat synchronizovaná data?
+delete-sync-data-content = Tímto smažete synchronizovaná data ze serverů aplikace { -brand-mozilla }, nikoliv ze svých zařízení. Pokud je synchronizace zapnutá, vaše data se budou synchronizovat zpět na servery aplikace { -brand-mozilla }. Synchronizace bude pokračovat všude, kde budete přihlášeni.
+delete-sync-data-this-device = { $deviceName } (toto zařízení)
+delete-sync-data-unknown-device = Neznámé zařízení
+delete-sync-data-sign-out-heading = Odhlaste se pro ukončení synchronizace dat
+delete-sync-data-sign-out-badge = Odhlásit se
+delete-sync-data-cancel = Zrušit
+delete-sync-data-delete = Smazat
+delete-sync-data-delete-and-sign-out = Smazat a odhlásit se
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Z důvodu zabezpečení zadejte znovu své heslo
@@ -1024,6 +1055,14 @@ delete-account-cancel-button = Zrušit
 delete-account-delete-button-2 = Smazat
 
 
+delete-sync-data-page-title = Smazat synchronizovaná data
+delete-sync-data-back-button-title = Zpět do nastavení
+delete-sync-data-success = Synchronizovaná data byla smazána ze serverů aplikace { -brand-mozilla }.
+delete-sync-data-success-still-signed-in = Synchronizovaná data byla smazána ze serverů aplikace { -brand-mozilla }. Data se budou zpětně synchronizovat všude, kde jste ještě přihlášeni.
+delete-sync-data-error = Nemohli jsme smazat vaše synchronizovaná data ze serverů aplikace { -brand-mozilla }. Zkuste to znovu později.
+delete-sync-data-sign-out-error = Synchronizovaná data byla smazána ze serverů aplikace { -brand-mozilla }. Odhlášení z některých zařízení se nezdařilo. Zkuste to znovu později.
+
+
 display-name-page-title =
     .title = Zobrazované jméno
 display-name-input =
@@ -1212,6 +1251,8 @@ tfa-row-backup-phone-sim-swap-risk-link = Další informace o riziku při výmě
 passkey-sub-row-created-date = Vytvořeno: { $createdDate }
 passkey-sub-row-last-used-date = Naposledy použito: { $lastUsedDate }
 passkey-sub-row-delete-title = Smazat přístupový klíč
+passkey-sub-row-delete-label = Smazat { $nickname }
+passkey-sub-row-remove-button = Odebrat
 passkey-delete-modal-heading = Smazat přístupový klíč?
 passkey-delete-modal-content-v3 = Tento přístupový klíč bude z vašeho účtu odebrán. Poté se budete muset přihlásit pomocí hesla, jiného přístupového klíče nebo propojeného účtu.
 passkey-delete-modal-cancel-button = Zrušit
@@ -1219,6 +1260,7 @@ passkey-delete-modal-confirm-button = Smazat přístupový klíč
 passkey-delete-success = Přístupový klíč byl smazán
 passkey-delete-error = Váš přístupový kód se nepodařilo smazat. Zkuste to znovu za několik minut.
 passkey-sub-row-rename-title = Přejmenovat přístupový klíč
+passkey-sub-row-rename-label = Přejmenovat { $nickname }
 passkey-rename-modal-heading = Přejmenovat přístupový klíč
 passkey-rename-modal-description = Zadejte nový název pro tento přístupový klíč.
 passkey-rename-input-label = Název přístupového klíče
@@ -1249,6 +1291,7 @@ passkey-row-header = Přístupové klíče
 passkey-row-enabled = Povolený
 passkey-row-not-set = Nenastavený
 passkey-row-action-create = Vytvořit
+passkey-row-action-create-label = Vytvořit přístupový klíč
 passkey-row-description = Usnadněte si přihlašování a přihlaste se do svého účtu pomocí svého telefonu nebo jiného podporovaného zařízení.
 passkey-row-info-link-2 = Zjistit více
 passkey-row-max-limit-banner =
@@ -1452,6 +1495,8 @@ index-account-info = { -product-mozilla-account } odemyká přístup k dalším 
 index-email-input =
     .label = Zadejte svoji e-mailovou adresu
 index-account-delete-success = Účet byl úspěšně smazán
+index-delete-sync-data-success = Synchronizovaná data byla smazána ze serverů aplikace { -brand-mozilla }.
+index-delete-sync-data-success-still-signed-in = Synchronizovaná data byla smazána ze serverů aplikace { -brand-mozilla }. Data se budou zpětně synchronizovat všude, kde jste ještě přihlášeni.
 index-email-bounced = Odeslaná potvrzující e-mailová zpráva se právě vrátila zpět. Nemáte překlep v e-mailové adrese?
 
 

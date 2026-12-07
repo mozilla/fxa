@@ -409,6 +409,8 @@ dc-opt-out-success-2 = Одјављивање је успешно. { -product-mo
 dc-opt-in-success-2 = Хвала! Дељење ових података нам помаже да побољшамо { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = Жао нам је, дошло је до грешке при мењању ваших подешавања за прикупљање података
 dc-learn-more = Сазнајте више
+
+
 drop-down-menu-title-2 = { -product-mozilla-account } мени
 drop-down-menu-signed-in-as-v2 = Пријављени сте као
 drop-down-menu-sign-out = Одјави се

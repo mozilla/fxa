@@ -116,6 +116,21 @@ firefox-promo-banner-switch-heading = Rápido de cambiar. Fácil de instalar.
 firefox-promo-banner-switch-description = Cuando cambiés a { -brand-firefox }, podés traer tus marcadores, contraseñas, historial y más para poder empezar a navegar sin perder nada.
 firefox-promo-banner-switch-cta = Cambiar a { -brand-firefox }
 
+## Footer
+
+# Accessible name of the navigation landmark that holds the footer links
+footer-nav-label = Pie de página
+# Link to the Mozilla accounts help site
+footer-help-link = Ayuda
+# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
+footer-preferences-button = Idioma y tema
+# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
+footer-preferences-button-language = Idioma
+# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+footer-preferences-button-theme = Tema
+# Label for the group of theme choices: System, Light, Dark
+footer-theme-legend = Tema
+
 ## FormPasswordInlineCriteria
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -603,6 +618,13 @@ dc-opt-out-success-2 = Salida exitosa. { -product-mozilla-accounts } no enviará
 dc-opt-in-success-2 = ¡Gracias! Compartir estos datos nos ayuda a mejorar { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = Perdón, hubo un problema al cambiar tus preferencias de recolección de información
 dc-learn-more = Conocer más
+
+## Synced data row
+
+dc-subheader-synced-data = Datos sincronizados
+# <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
+dc-synced-data-content = Eliminar datos sincronizados almacenados en los servidores de { -brand-mozilla }. Esto no eliminará automáticamente los datos en tus dispositivos ni desactivará la sincronización. Para administrar lo que se sincroniza en este dispositivo, <accountSettingsLink>andá a Cuenta y sincronización</accountSettingsLink> en la configuración de { -brand-firefox }.
+dc-synced-data-delete-button = Borrar datos sincronizados
 drop-down-menu-title-2 = Menú de { -product-mozilla-account }
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -613,6 +635,30 @@ drop-down-menu-sign-out-error-2 = Disculpá, hubo un problema al cerrar la sesi�
 ## Flow Container
 
 flow-container-back = Atrás
+
+## Delete synced data flow, step 1: confirm password
+
+delete-sync-data-step-1 = Paso 1 de 2
+delete-sync-data-confirm-pwd-heading = Volvé a escribir tu contraseña por seguridad
+delete-sync-data-confirm-pwd-input-label = Ingresá tu contraseña
+delete-sync-data-confirm-pwd-submit-button = Continuar
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = Paso 2 de 2
+delete-sync-data-heading = ¿Borrar datos sincronizados?
+delete-sync-data-content = Esto elimina los datos sincronizados de los servidores de { -brand-mozilla }, no de tus dispositivos. Si la sincronización está activada, los datos se sincronizarán nuevamente con los servidores de { -brand-mozilla }. La sincronización continuará dondequiera que hayas iniciado sesión.
+# $deviceName (String) - the name of the device the user is currently using
+delete-sync-data-this-device = { $deviceName } (este dispositivo)
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = Dispositivo desconocido
+# Heading above the list of devices the user can choose to sign out of
+delete-sync-data-sign-out-heading = Cerrar sesión para dejar de sincronizar datos
+# Shown beside a device the user checked to sign out of
+delete-sync-data-sign-out-badge = Cerrar sesión
+delete-sync-data-cancel = Cancelar
+delete-sync-data-delete = Borrar
+delete-sync-data-delete-and-sign-out = Borrar y cerrar sesión
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -976,6 +1022,18 @@ delete-account-password-input =
 delete-account-cancel-button = Cancelar
 delete-account-delete-button-2 = Eliminar
 
+## Delete synced data flow
+## Reached from the "Synced data" row in Settings > Data Collection and Use.
+
+delete-sync-data-page-title = Borrar datos sincronizados
+delete-sync-data-back-button-title = Volver a ajustes
+# Shown in Settings after the user deletes their synced data and signs out of every device
+delete-sync-data-success = Tus datos sincronizados fueron borrados de los servidores de { -brand-mozilla }.
+# Shown in Settings after the user deletes their synced data but stays signed in on at least one device
+delete-sync-data-success-still-signed-in = Tus datos sincronizados fueron borrados de los servidores de { -brand-mozilla }. Los datos se volverán a sincronizar dondequiera que todavía hayas iniciado sesión.
+delete-sync-data-error = No pudimos borrar los datos sincronizados de los servidores de { -brand-mozilla }. Probá de nuevo más tarde.
+delete-sync-data-sign-out-error = Tus datos sincronizados fueron borrados de los servidores de { -brand-mozilla }. No pudimos cerrar la sesión en algunos dispositivos. Probá de nuevo más tarde.
+
 ## Display name page
 
 display-name-page-title =
@@ -1249,6 +1307,12 @@ passkey-sub-row-created-date = Creada: { $createdDate }
 #   $lastUsedDate (String) - a localized date string
 passkey-sub-row-last-used-date = Último uso: { $lastUsedDate }
 passkey-sub-row-delete-title = Borrar clave de acceso
+# Screen reader label for the icon button that deletes a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-delete-label = Borrar { $nickname }
+# Button to remove a passkey from the user's account, shown on narrow screens
+passkey-sub-row-remove-button = Eliminar
 passkey-delete-modal-heading = ¿Borrar la clave de acceso?
 passkey-delete-modal-content-v3 = Esta clave de acceso será eliminada de la cuenta. Habrá que iniciar sesión con una contraseña, otra clave de acceso o una cuenta vinculada.
 passkey-delete-modal-cancel-button = Cancelar
@@ -1256,6 +1320,10 @@ passkey-delete-modal-confirm-button = Borrar clave de acceso
 passkey-delete-success = Clave de acceso eliminada
 passkey-delete-error = Hubo un problema borrando tu clave de acceso. Probá de nuevo en unos minutos.
 passkey-sub-row-rename-title = Renombrar clave de acceso
+# Screen reader label for the icon button that renames a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-rename-label = Renombrar { $nickname }
 passkey-rename-modal-heading = Renombrar clave de acceso
 passkey-rename-modal-description = Ingresá un nuevo nombre para esta clave de acceso.
 passkey-rename-input-label = Nombre de la clave de acceso
@@ -1292,6 +1360,8 @@ passkey-row-header = Claves de acceso
 passkey-row-enabled = Habilitada
 passkey-row-not-set = No establecida
 passkey-row-action-create = Crear
+# Screen reader label for the button that creates a passkey. Must start with the passkey-row-action-create text.
+passkey-row-action-create-label = Crear clave de acceso
 passkey-row-description = Hacé que el inicio de sesión sea más fácil y seguro usando tu teléfono u otro dispositivo compatible para ingresar a tu cuenta.
 # External link to a support article about passkeys.
 passkey-row-info-link-2 = Conocer más
@@ -1616,6 +1686,10 @@ index-email-input =
     .label = Ingresá tu correo electrónico
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
 index-account-delete-success = La cuenta se eliminó sin problemas
+# When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
+index-delete-sync-data-success = Tus datos sincronizados fueron borrados de los servidores de { -brand-mozilla }.
+# Like index-delete-sync-data-success, shown when the user kept at least one other syncing device signed in
+index-delete-sync-data-success-still-signed-in = Tus datos sincronizados fueron borrados de los servidores de { -brand-mozilla }. Los datos se volverán a sincronizar dondequiera que todavía hayas iniciado sesión.
 # Displayed when users try to sign up for an account and their confirmation code email bounces
 index-email-bounced = El correo electrónico de confirmación fue devuelto. ¿Habrá algún error en la dirección?
 
@@ -2623,7 +2697,7 @@ signin-reported-header = Gracias por la vigilancia
 signin-reported-message = Nuestro equipo fue notificado. Informes como este nos ayudan a defendernos de los intrusos.
 # Browser tab title for the page confirming the user reported a sign-in attempt that was not them.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
-signin-reported-page-title = Inicio informado
+signin-reported-page-title = Inicio de sesión informado
 
 ## SigninTokenCode page
 ## Users see this page during the signin process. In this instance, the confirmation code is

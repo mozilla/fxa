@@ -10,29 +10,6 @@ resend-link-success-banner-heading = Der is in nije keppeling nei jo e-mailadres
 # $accountsEmail is the Mozilla accounts sender email address (e.g. accounts@firefox.com)
 resend-success-banner-description = Foegje { $accountsEmail } ta oan jo kontakten om in levering sûnder problemen te garandearjen.
 
-## Brand Messaging component
-## Used to show in product messaging about upcoming brand changes
-
-# This aria-label applies to the dismiss/close button of the banner
-# This text is for screen-readers
-brand-banner-dismiss-button-2 =
-    .aria-label = Banner slute
-# This message is displayed as the title element in the banner, prior to actually launching the new brand
-brand-prelaunch-title = { -product-firefox-accounts } wurdt op 1 novimber omneamd nei { -product-mozilla-accounts }
-# This message is displayed as sub title element in the banner, giving a it more context about the brand changes.
-brand-prelaunch-subtitle = Jo melde noch hieltyd oan mei deselde brûkersnamme en itselde wachtwurd, en der binne gjin oare wizigingen yn de produkten dy’t jo brûke.
-# This message is displayed as title element in the banner, after the brand changes take affect letting the user know that
-# no action is required on their part
-brand-postlaunch-title = Wy hawwe { -product-firefox-accounts } omneamd nei { -product-mozilla-accounts }. Jo melde noch hieltyd oan mei deselde brûkersnamme en itselde wachtwurd, en der binne gjin oare wizigingen yn de produkten dy’t jo brûke.
-# This is an extra link element, that directs users to a page where they can learn more about the branding changes.
-brand-learn-more = Mear ynfo
-# Alt text for close banner image
-brand-close-banner =
-    .alt = Banner slute
-# Alt text for 'm' logo in banner header
-brand-m-logo =
-    .alt = { -brand-mozilla } m-logo
-
 ## ButtonBack component
 ## Allows users to click a back arrow to navigate to the previous page
 
@@ -58,22 +35,6 @@ button-passkey-signin = Oanmelde mei passkey
 # device prompt/pop-up with authentication options (or message indicating that
 # no passkeys are available).
 button-passkey-signin-loading = Feilich oanmelde…
-
-## ChooseNewsletters component
-## Checklist of newsletters that the user can choose to sign up to
-
-# Prompt above a checklist of newsletters
-choose-newsletters-prompt-2 = Mear fan { -brand-mozilla }:
-# Newsletter checklist item
-choose-newsletters-option-latest-news =
-    .label = Untfang ús lêste nijs en produktupdates
-# Newsletter checklist item
-choose-newsletters-option-test-pilot =
-    .label = Iere tagong om nije produkten te testen
-# Newsletter checklist item. This for a Mozilla Foundation newsletters,
-# "Action alerts" can be interpreted as "Calls to action"
-choose-newsletters-option-reclaim-the-internet =
-    .label = Aksjewarskôgingen om it ynternet werom te easken
 
 ## Dark mode toggle
 
@@ -154,6 +115,21 @@ firefox-promo-banner-mobile-cta = In apparaat ferbine
 firefox-promo-banner-switch-heading = Fluch om te wikseljen. Maklik om yn te setten.
 firefox-promo-banner-switch-description = As jo nei { -brand-firefox }, oerskeakelje kinne jo jo blêdwizers, wachtwurden, skiednis en mear meinimme, sadat jo sûnder problemen sneupe kinne.
 firefox-promo-banner-switch-cta = Oerstappe nei { -brand-firefox }
+
+## Footer
+
+# Accessible name of the navigation landmark that holds the footer links
+footer-nav-label = Footer
+# Link to the Mozilla accounts help site
+footer-help-link = Help
+# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
+footer-preferences-button = Taal en tema
+# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
+footer-preferences-button-language = Taal
+# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+footer-preferences-button-theme = Tema
+# Label for the group of theme choices: System, Light, Dark
+footer-theme-legend = Tema
 
 ## FormPasswordInlineCriteria
 
@@ -387,14 +363,6 @@ remember-password-passkey-text = Hawwe jo in wachtwurdwurdkaai of witte jo jo wa
 # link navigates to the sign in page
 remember-password-signin-link = Oanmelde
 
-## LinkUsed component
-
-# The user followed a primary email confirmation link, but that link is has been used and is no longer valid
-primary-email-confirmation-link-reused = Primêr e-mailadres al befêstige
-# The user followed a sign-in confirmation link, but that link has been used and is no longer valid
-signin-confirmation-link-reused = Oanmelding is al befêstige
-confirmation-link-reused-message = Dy befêstigingskeppeling is al brûkt en kin mar ien kear brûkt wurde.
-
 ## Locale Toggle Component
 
 locale-toggle-select-label = Taal selektearje
@@ -418,12 +386,6 @@ pair-unsupported-hint-step-app-menu = Tik op it <b>app-menu</b>
 pair-unsupported-hint-step-sign-in = <b>Oanmelde</b> en scan de koade
 # Opens a Mozilla support article about connecting a device without a QR code
 pair-unsupported-hint-learn-more-link = Mear ynfo
-
-## PasswordInfoBalloon
-## Balloon displayed next to password input field
-
-password-info-balloon-why-password-info = Jo hawwe dit wachtwurd nedich om tagong te krijen ta alle fersifere gegevens dy’t jo by ús bewarje.
-password-info-balloon-reset-risk-info = In nije inisjalisaasje betsjut mooglik ferlies fan gegevens, lykas wachtwurden en blêdwizers.
 
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
@@ -662,6 +624,13 @@ dc-opt-out-success-2 = Ofmelden suksesfol. { -product-mozilla-accounts } stjoert
 dc-opt-in-success-2 = Tank! Troch dizze gegevens te dielen helpe jo ús { -product-mozilla-accounts } te ferbetterjen.
 dc-opt-in-out-error-2 = Sorry, der is in probleem bard by it wizigjen fan jo foarkar foar gegevenssamling
 dc-learn-more = Mear ynfo
+
+## Synced data row
+
+dc-subheader-synced-data = Syngronisearre gegevens
+# <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
+dc-synced-data-content = Op de servers fan { -brand-mozilla } bewarre syngronisearre gegevens fuortsmite. Hjirtroch wurden net automatysk gegevens op jo apparaten fuortsmiten of syngronisaasje útskeakele. <accountSettingsLink>Gean nei Account en syngronisaasje</accountSettingsLink> yn de { -brand-firefox }-ynstellingen om te behearen wat op dit apparaat syngronisearre wurdt.
+dc-synced-data-delete-button = Syngronisearre gegevens fuortsmite
 drop-down-menu-title-2 = { -product-mozilla-account }-menu
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -672,6 +641,30 @@ drop-down-menu-sign-out-error-2 = Sorry, der is in probleem bard by it ôfmelden
 ## Flow Container
 
 flow-container-back = Tebek
+
+## Delete synced data flow, step 1: confirm password
+
+delete-sync-data-step-1 = Stap 1 fan 2
+delete-sync-data-confirm-pwd-heading = Fier jo wachtwurd opnij yn foar de feilichheid
+delete-sync-data-confirm-pwd-input-label = Fier jo wachtwurd yn
+delete-sync-data-confirm-pwd-submit-button = Trochgean
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = Stap 2 fan 2
+delete-sync-data-heading = Syngronisearre gegevens fuortsmite?
+delete-sync-data-content = Dit smyt jo syngronisearre gegevens fan de servers fan { -brand-mozilla } fuort, net fan jo apparaten. As syngronisaasje ynskeakele is, sille jo gegevens werom syngronisearje nei de servers fan { -brand-mozilla }. Syngronisaasje sil trochgean, wêr’t jo ek oanmeld binne.
+# $deviceName (String) - the name of the device the user is currently using
+delete-sync-data-this-device = { $deviceName } (dit apparaat)
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = Unbekend apparaat
+# Heading above the list of devices the user can choose to sign out of
+delete-sync-data-sign-out-heading = Meld jo ôf om it syngronisearjen fan gegevens te stopjen
+# Shown beside a device the user checked to sign out of
+delete-sync-data-sign-out-badge = Ofmelde
+delete-sync-data-cancel = Annulearje
+delete-sync-data-delete = Fuortsmite
+delete-sync-data-delete-and-sign-out = Fuortsmite en ôfmelde
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -1035,6 +1028,18 @@ delete-account-password-input =
 delete-account-cancel-button = Annulearje
 delete-account-delete-button-2 = Fuortsmite
 
+## Delete synced data flow
+## Reached from the "Synced data" row in Settings > Data Collection and Use.
+
+delete-sync-data-page-title = Syngronisearre gegevens fuortsmite
+delete-sync-data-back-button-title = Tebek nei ynstellingen
+# Shown in Settings after the user deletes their synced data and signs out of every device
+delete-sync-data-success = Jo syngronisearre gegevens binne fan de servers fan { -brand-mozilla } fuortsmiten.
+# Shown in Settings after the user deletes their synced data but stays signed in on at least one device
+delete-sync-data-success-still-signed-in = Jo syngronisearre gegevens binne fan de servers fan { -brand-mozilla } fuortsmiten. Gegevens wurde oeral wêr’t jo noch oanmeld binne opnij syngronisearre.
+delete-sync-data-error = Wy koene jo syngronisearre gegevens net fan de servers fan { -brand-mozilla } fuortsmite. Probearje it letter opnij.
+delete-sync-data-sign-out-error = Jo syngronisearre gegevens binne fan de servers fan { -brand-mozilla } fuortmiten. Wy koene op guon apparaten net ôfmelde. Probearje it letter opnij.
+
 ## Display name page
 
 display-name-page-title =
@@ -1308,6 +1313,12 @@ passkey-sub-row-created-date = Oanmakke: { $createdDate }
 #   $lastUsedDate (String) - a localized date string
 passkey-sub-row-last-used-date = Lêst brûkt: { $lastUsedDate }
 passkey-sub-row-delete-title = Wachtwurdkaai fuortsmite
+# Screen reader label for the icon button that deletes a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-delete-label = { $nickname } fuortsmite
+# Button to remove a passkey from the user's account, shown on narrow screens
+passkey-sub-row-remove-button = Fuortsmite
 passkey-delete-modal-heading = Jo wachtwurdkaai fuortsmite?
 passkey-delete-modal-content-v3 = Dizze wachtwurdkaai sil fan jo account fuortsmiten wurde. Jo moatte jo oanmelde mei in wachtwurd, in oare wachtwurdkaai of keppele account.
 passkey-delete-modal-cancel-button = Annulearje
@@ -1315,6 +1326,10 @@ passkey-delete-modal-confirm-button = Wachtwurdkaai fuortsmite
 passkey-delete-success = Wachtwurdkaai fuortsmiten
 passkey-delete-error = Der is in probleem bard by it fuortsmiten fan jo wachtwurdkaai. Probearje it oer in pear minuten opnij.
 passkey-sub-row-rename-title = Wachtwurdkaai omneame
+# Screen reader label for the icon button that renames a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-rename-label = { $nickname } omneame
 passkey-rename-modal-heading = Wachtwurdkaai omneame
 passkey-rename-modal-description = Fier in nije namme foar dizze wachtwurdkaai yn.
 passkey-rename-input-label = Wachtwurdkaainamme
@@ -1351,6 +1366,8 @@ passkey-row-header = Wachtwurdkaaien
 passkey-row-enabled = Ynskeakele
 passkey-row-not-set = Net ynsteld
 passkey-row-action-create = Oanmeitsje
+# Screen reader label for the button that creates a passkey. Must start with the passkey-row-action-create text.
+passkey-row-action-create-label = Wachtwurdkaai oanmeitsje
 passkey-row-description = Meitsje oanmelden makliker en feiliger troch jo telefoan of oar stipe apparaat te brûken om tagong te krijen ta jo account.
 # External link to a support article about passkeys.
 passkey-row-info-link-2 = Mear ynfo
@@ -1675,6 +1692,10 @@ index-email-input =
     .label = Fier jo e-mailadres yn
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
 index-account-delete-success = Account mei sukses fuortsmiten
+# When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
+index-delete-sync-data-success = Jo syngronisearre gegevens binne fan de servers fan { -brand-mozilla } fuortsmiten.
+# Like index-delete-sync-data-success, shown when the user kept at least one other syncing device signed in
+index-delete-sync-data-success-still-signed-in = Jo syngronisearre gegevens binne fan de servers fan { -brand-mozilla } fuortsmiten. Gegevens wurde oeral wêr’t jo noch oanmeld binne opnij syngronisearre.
 # Displayed when users try to sign up for an account and their confirmation code email bounces
 index-email-bounced = Jo befêstigings-e-mailberjocht is sakrekt weromkaam. Hawwe jo it e-mailadres ferkeard ynfierd?
 

@@ -426,6 +426,9 @@ dc-opt-out-success-2 = Sdisattivatu. { -product-mozilla-accounts } nun manna cch
 dc-opt-in-success-2 = Grazzi! Spàrtiri sti dati n’ajuta a fari megghiu { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = Ni dispiaci, cci fu un prubblema mentri chi canciava i to prifirenzi ncapu â ricota dî dati.
 dc-learn-more = Cchiù nfurmazzioni
+
+## Synced data row
+
 drop-down-menu-title-2 = Minù di { -product-mozilla-account }
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)

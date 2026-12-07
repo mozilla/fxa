@@ -116,6 +116,21 @@ firefox-promo-banner-switch-heading = Gyors váltás. Könnyű belakás.
 firefox-promo-banner-switch-description = Ha a { -brand-firefox }ra vált, akkor hozhatja a könyvjelzőit, jelszavait, előzményeit és egyebeit, így zökkenőmentesen folytathatja a böngészést.
 firefox-promo-banner-switch-cta = Váltás erre: { -brand-firefox }
 
+## Footer
+
+# Accessible name of the navigation landmark that holds the footer links
+footer-nav-label = Lábléc
+# Link to the Mozilla accounts help site
+footer-help-link = Súgó
+# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
+footer-preferences-button = Nyelv és téma
+# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
+footer-preferences-button-language = Nyelv
+# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+footer-preferences-button-theme = Téma
+# Label for the group of theme choices: System, Light, Dark
+footer-theme-legend = Téma
+
 ## FormPasswordInlineCriteria
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -609,6 +624,13 @@ dc-opt-out-success-2 = Sikeres leiratkozás. A { -product-mozilla-accounts } nem
 dc-opt-in-success-2 = Köszönjük! Ezen adatok megosztása segít nekünk a { -product-mozilla-accounts } fejlesztésében.
 dc-opt-in-out-error-2 = Sajnos probléma merült fel az adatgyűjtési beállítás megváltoztatásakor
 dc-learn-more = További tudnivalók
+
+## Synced data row
+
+dc-subheader-synced-data = Szinkronizált adatok
+# <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
+dc-synced-data-content = A { -brand-mozilla } kiszolgálóin tárolt szinkronizált adatok törlése. Ez nem törli automatikusan az adatokat az eszközeiről, és nem kapcsolja ki automatikusan a szinkronizálást. Hogy kezelje, hogy mi legyen szinkronizálva ezen az eszközön, <accountSettingsLink>ugorjon a Fiók és szinkronizálás</accountSettingsLink> részhez a { -brand-firefox } beállításaiban.
+dc-synced-data-delete-button = Szinkronizált adatok törlése
 drop-down-menu-title-2 = { -product-mozilla-account } menü
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -619,6 +641,30 @@ drop-down-menu-sign-out-error-2 = Sajnos probléma merült fel a kijelentkezése
 ## Flow Container
 
 flow-container-back = Vissza
+
+## Delete synced data flow, step 1: confirm password
+
+delete-sync-data-step-1 = 1. / 2 lépés
+delete-sync-data-confirm-pwd-heading = Biztonsági okokból adja meg újra a jelszavát
+delete-sync-data-confirm-pwd-input-label = Írja be a jelszavát
+delete-sync-data-confirm-pwd-submit-button = Folytatás
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = 2. / 2 lépés
+delete-sync-data-heading = Törli a szinkronizált adatokat?
+delete-sync-data-content = Ez a { -brand-mozilla } kiszolgálóiról törli a szinkronizált adatait, nem az eszközeiről. Ha a szinkronizálás be van kapcsolva, akkor az adatai vissza lesznek szinkronizálva a { -brand-mozilla } kiszolgálóira. A szinkronizálás folytatódik, bárhol is legyen bejelentkezve.
+# $deviceName (String) - the name of the device the user is currently using
+delete-sync-data-this-device = { $deviceName } (ezen az eszközön)
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = Ismeretlen eszköz
+# Heading above the list of devices the user can choose to sign out of
+delete-sync-data-sign-out-heading = Jelentkezzen ki az adatszinkronizálás leállításához
+# Shown beside a device the user checked to sign out of
+delete-sync-data-sign-out-badge = Kijelentkezés
+delete-sync-data-cancel = Mégse
+delete-sync-data-delete = Törlés
+delete-sync-data-delete-and-sign-out = Törlés és kijelentkezés
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -982,6 +1028,18 @@ delete-account-password-input =
 delete-account-cancel-button = Mégse
 delete-account-delete-button-2 = Törlés
 
+## Delete synced data flow
+## Reached from the "Synced data" row in Settings > Data Collection and Use.
+
+delete-sync-data-page-title = Szinkronizált adatok törlése
+delete-sync-data-back-button-title = Vissza a beállításokhoz
+# Shown in Settings after the user deletes their synced data and signs out of every device
+delete-sync-data-success = A szinkronizált adatai törölve lettek a { -brand-mozilla } kiszolgálóiról.
+# Shown in Settings after the user deletes their synced data but stays signed in on at least one device
+delete-sync-data-success-still-signed-in = A szinkronizált adatai törölve lettek a { -brand-mozilla } kiszolgálóiról. Az adatok vissza lesznek szinkronizálva onnan, ahol még be van jelentkezve.
+delete-sync-data-error = Nem tudtuk törölni a szinkronizált adatait a { -brand-mozilla } kiszolgálóiról. Próbálja újra később.
+delete-sync-data-sign-out-error = A szinkronizált adatai törölve lettek a { -brand-mozilla } kiszolgálóiról. Néhány eszközről nem tudtuk kijelentkeztetni. Próbálja újra később.
+
 ## Display name page
 
 display-name-page-title =
@@ -1255,6 +1313,12 @@ passkey-sub-row-created-date = Létrehozva: { $createdDate }
 #   $lastUsedDate (String) - a localized date string
 passkey-sub-row-last-used-date = Utoljára használva: { $lastUsedDate }
 passkey-sub-row-delete-title = Jelkulcs törlése
+# Screen reader label for the icon button that deletes a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-delete-label = { $nickname } törlése
+# Button to remove a passkey from the user's account, shown on narrow screens
+passkey-sub-row-remove-button = Eltávolítás
 passkey-delete-modal-heading = Törli a jelkulcsot?
 passkey-delete-modal-content-v3 = Ez a jelkulcs el lesz távolítva a fiókjából. Be kell jelentkeznie egy jelszóval, egy másik jelkulccsal vagy egy összekapcsolt fiókkal.
 passkey-delete-modal-cancel-button = Mégse
@@ -1262,6 +1326,10 @@ passkey-delete-modal-confirm-button = Jelkulcs törlése
 passkey-delete-success = Jelkulcs törölve
 passkey-delete-error = Hiba történt a jelkulcs törlésekor. Próbálja újra néhány perc múlva.
 passkey-sub-row-rename-title = Jelkulcs átnevezése
+# Screen reader label for the icon button that renames a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-rename-label = { $nickname } átnevezése
 passkey-rename-modal-heading = Jelkulcs átnevezése
 passkey-rename-modal-description = Adjon meg egy új nevet ennek a jelkulcsnak.
 passkey-rename-input-label = Jelkulcs neve
@@ -1298,6 +1366,8 @@ passkey-row-header = Jelkulcsok
 passkey-row-enabled = Engedélyezve
 passkey-row-not-set = Nincs beállítva
 passkey-row-action-create = Létrehozás
+# Screen reader label for the button that creates a passkey. Must start with the passkey-row-action-create text.
+passkey-row-action-create-label = Jelkulcs létrehozása
 passkey-row-description = Tegye könnyebbé és biztonságosabbá a bejelentkezést a telefonjával vagy más támogatott eszközével, hogy belépjen a fiókjába.
 # External link to a support article about passkeys.
 passkey-row-info-link-2 = További tudnivalók
@@ -1622,6 +1692,10 @@ index-email-input =
     .label = Adja meg az e-mail-címét
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
 index-account-delete-success = Fiók sikeresen törölve
+# When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
+index-delete-sync-data-success = A szinkronizált adatai törölve lettek a { -brand-mozilla } kiszolgálóiról.
+# Like index-delete-sync-data-success, shown when the user kept at least one other syncing device signed in
+index-delete-sync-data-success-still-signed-in = A szinkronizált adatai törölve lettek a { -brand-mozilla } kiszolgálóiról. Az adatok vissza lesznek szinkronizálva onnan, ahol még be van jelentkezve.
 # Displayed when users try to sign up for an account and their confirmation code email bounces
 index-email-bounced = A megerősítő e-mail visszapattant. Talán elgépelte az e-mail-címét?
 

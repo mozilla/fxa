@@ -169,6 +169,14 @@ firefox-promo-banner-switch-description = Ha a { -brand-firefox }ra vált, akkor
 firefox-promo-banner-switch-cta = Váltás erre: { -brand-firefox }
 
 
+footer-nav-label = Lábléc
+footer-help-link = Súgó
+footer-preferences-button = Nyelv és téma
+footer-preferences-button-language = Nyelv
+footer-preferences-button-theme = Téma
+footer-theme-legend = Téma
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Jelszó
 form-password-with-inline-criteria-signup-confirm-password-label =
@@ -502,6 +510,11 @@ dc-opt-out-success-2 = Sikeres leiratkozás. A { -product-mozilla-accounts } nem
 dc-opt-in-success-2 = Köszönjük! Ezen adatok megosztása segít nekünk a { -product-mozilla-accounts } fejlesztésében.
 dc-opt-in-out-error-2 = Sajnos probléma merült fel az adatgyűjtési beállítás megváltoztatásakor
 dc-learn-more = További tudnivalók
+
+
+dc-subheader-synced-data = Szinkronizált adatok
+dc-synced-data-content = A { -brand-mozilla } kiszolgálóin tárolt szinkronizált adatok törlése. Ez nem törli automatikusan az adatokat az eszközeiről, és nem kapcsolja ki automatikusan a szinkronizálást. Hogy kezelje, hogy mi legyen szinkronizálva ezen az eszközön, <accountSettingsLink>ugorjon a Fiók és szinkronizálás</accountSettingsLink> részhez a { -brand-firefox } beállításaiban.
+dc-synced-data-delete-button = Szinkronizált adatok törlése
 drop-down-menu-title-2 = { -product-mozilla-account } menü
 drop-down-menu-signed-in-as-v2 = Bejelentkezve mint
 drop-down-menu-sign-out = Kijelentkezés
@@ -509,6 +522,24 @@ drop-down-menu-sign-out-error-2 = Sajnos probléma merült fel a kijelentkezése
 
 
 flow-container-back = Vissza
+
+
+delete-sync-data-step-1 = 1. / 2 lépés
+delete-sync-data-confirm-pwd-heading = Biztonsági okokból adja meg újra a jelszavát
+delete-sync-data-confirm-pwd-input-label = Írja be a jelszavát
+delete-sync-data-confirm-pwd-submit-button = Folytatás
+
+
+delete-sync-data-step-2 = 2. / 2 lépés
+delete-sync-data-heading = Törli a szinkronizált adatokat?
+delete-sync-data-content = Ez a { -brand-mozilla } kiszolgálóiról törli a szinkronizált adatait, nem az eszközeiről. Ha a szinkronizálás be van kapcsolva, akkor az adatai vissza lesznek szinkronizálva a { -brand-mozilla } kiszolgálóira. A szinkronizálás folytatódik, bárhol is legyen bejelentkezve.
+delete-sync-data-this-device = { $deviceName } (ezen az eszközön)
+delete-sync-data-unknown-device = Ismeretlen eszköz
+delete-sync-data-sign-out-heading = Jelentkezzen ki az adatszinkronizálás leállításához
+delete-sync-data-sign-out-badge = Kijelentkezés
+delete-sync-data-cancel = Mégse
+delete-sync-data-delete = Törlés
+delete-sync-data-delete-and-sign-out = Törlés és kijelentkezés
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Biztonsági okokból adja meg újra a jelszavát
@@ -772,6 +803,14 @@ delete-account-cancel-button = Mégse
 delete-account-delete-button-2 = Törlés
 
 
+delete-sync-data-page-title = Szinkronizált adatok törlése
+delete-sync-data-back-button-title = Vissza a beállításokhoz
+delete-sync-data-success = A szinkronizált adatai törölve lettek a { -brand-mozilla } kiszolgálóiról.
+delete-sync-data-success-still-signed-in = A szinkronizált adatai törölve lettek a { -brand-mozilla } kiszolgálóiról. Az adatok vissza lesznek szinkronizálva onnan, ahol még be van jelentkezve.
+delete-sync-data-error = Nem tudtuk törölni a szinkronizált adatait a { -brand-mozilla } kiszolgálóiról. Próbálja újra később.
+delete-sync-data-sign-out-error = A szinkronizált adatai törölve lettek a { -brand-mozilla } kiszolgálóiról. Néhány eszközről nem tudtuk kijelentkeztetni. Próbálja újra később.
+
+
 display-name-page-title =
     .title = Megjelenő név
 display-name-input =
@@ -959,6 +998,8 @@ tfa-row-backup-phone-sim-swap-risk-link = Tudjon meg többet a SIM-csere kockáz
 passkey-sub-row-created-date = Létrehozva: { $createdDate }
 passkey-sub-row-last-used-date = Utoljára használva: { $lastUsedDate }
 passkey-sub-row-delete-title = Jelkulcs törlése
+passkey-sub-row-delete-label = { $nickname } törlése
+passkey-sub-row-remove-button = Eltávolítás
 passkey-delete-modal-heading = Törli a jelkulcsot?
 passkey-delete-modal-content-v3 = Ez a jelkulcs el lesz távolítva a fiókjából. Be kell jelentkeznie egy jelszóval, egy másik jelkulccsal vagy egy összekapcsolt fiókkal.
 passkey-delete-modal-cancel-button = Mégse
@@ -966,6 +1007,7 @@ passkey-delete-modal-confirm-button = Jelkulcs törlése
 passkey-delete-success = Jelkulcs törölve
 passkey-delete-error = Hiba történt a jelkulcs törlésekor. Próbálja újra néhány perc múlva.
 passkey-sub-row-rename-title = Jelkulcs átnevezése
+passkey-sub-row-rename-label = { $nickname } átnevezése
 passkey-rename-modal-heading = Jelkulcs átnevezése
 passkey-rename-modal-description = Adjon meg egy új nevet ennek a jelkulcsnak.
 passkey-rename-input-label = Jelkulcs neve
@@ -996,6 +1038,7 @@ passkey-row-header = Jelkulcsok
 passkey-row-enabled = Engedélyezve
 passkey-row-not-set = Nincs beállítva
 passkey-row-action-create = Létrehozás
+passkey-row-action-create-label = Jelkulcs létrehozása
 passkey-row-description = Tegye könnyebbé és biztonságosabbá a bejelentkezést a telefonjával vagy más támogatott eszközével, hogy belépjen a fiókjába.
 passkey-row-info-link-2 = További tudnivalók
 passkey-row-max-limit-banner =
@@ -1204,6 +1247,8 @@ index-account-info = Egy { -product-mozilla-account } a { -brand-mozilla } tová
 index-email-input =
     .label = Adja meg az e-mail-címét
 index-account-delete-success = Fiók sikeresen törölve
+index-delete-sync-data-success = A szinkronizált adatai törölve lettek a { -brand-mozilla } kiszolgálóiról.
+index-delete-sync-data-success-still-signed-in = A szinkronizált adatai törölve lettek a { -brand-mozilla } kiszolgálóiról. Az adatok vissza lesznek szinkronizálva onnan, ahol még be van jelentkezve.
 index-email-bounced = A megerősítő e-mail visszapattant. Talán elgépelte az e-mail-címét?
 
 

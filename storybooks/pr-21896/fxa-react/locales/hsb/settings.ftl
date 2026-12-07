@@ -122,6 +122,21 @@ firefox-promo-banner-switch-heading = Spěšnje přeńć. Lochko so zažiwić.
 firefox-promo-banner-switch-description = Hdyž k { -brand-firefox } přeńdźeće, móžeće swoje zapołožki, hesła, historiju a wjace sobu přinjesć, zo byšće móhł njepřestawajcy dale přehladować.
 firefox-promo-banner-switch-cta = K { -brand-firefox } přeńć
 
+## Footer
+
+# Accessible name of the navigation landmark that holds the footer links
+footer-nav-label = Noha
+# Link to the Mozilla accounts help site
+footer-help-link = Pomoc
+# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
+footer-preferences-button = Rěč a drasta
+# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
+footer-preferences-button-language = Rěč
+# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+footer-preferences-button-theme = Drasta
+# Label for the group of theme choices: System, Light, Dark
+footer-theme-legend = Drasta
+
 ## FormPasswordInlineCriteria
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -611,6 +626,13 @@ dc-opt-out-success-2 = Wotzjewjenje wuspěšne. { -product-mozilla-accounts } nj
 dc-opt-in-success-2 = Wulki dźak! Dźělenje tutych datow nam pomha, { -product-mozilla-accounts(capitalization: "lower", case: "acc") } polěpšić.
 dc-opt-in-out-error-2 = Bohužel je při měnjenju wašeho nastajenja datoweje zběrki problem nastał
 dc-learn-more = Dalše informacije
+
+## Synced data row
+
+dc-subheader-synced-data = Synchronizowane daty
+# <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
+dc-synced-data-content = Zhašejće synchronizowane daty, kotrež su na serwerach { -brand-mozilla } składowane. To daty na wašich gratach awtomatisce njezhaša abo synchronizaciju znjemóžni. Zo byšće rjadował, štož so na tutym graće synchronizuje, <accountSettingsLink>dźiće ke Konto a synchronizacija</accountSettingsLink> w nastajenjach { -brand-firefox }.
+dc-synced-data-delete-button = Synchronizowane daty zhašeć
 drop-down-menu-title-2 = Meni { -product-mozilla-account(capitalization: "lower", case: "gen") }
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -621,6 +643,30 @@ drop-down-menu-sign-out-error-2 = Bohužel je při wotzjewjenju problem nastał
 ## Flow Container
 
 flow-container-back = Wróćo
+
+## Delete synced data flow, step 1: confirm password
+
+delete-sync-data-step-1 = Krok 1 z 2
+delete-sync-data-confirm-pwd-heading = Zapodajće swoje hesło z přičinow wěstoty znowa
+delete-sync-data-confirm-pwd-input-label = Zapodajće swoje hesło
+delete-sync-data-confirm-pwd-submit-button = Dale
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = Krok 2 z 2
+delete-sync-data-heading = Synchronizowane daty zhašeć?
+delete-sync-data-content = To waše synchronizowane daty ze serwerow { -brand-mozilla } zhaša, nic z wašich gratow. Jeli dale synchronizujeće, budu so waše daty wróćo do serwerow { -brand-mozilla } synchronizować. Synchronizacija wšudźe pokročuje, hdźežkuli sće přizjewjeny.
+# $deviceName (String) - the name of the device the user is currently using
+delete-sync-data-this-device = { $deviceName } (tutón grat)
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = Njeznaty grat
+# Heading above the list of devices the user can choose to sign out of
+delete-sync-data-sign-out-heading = Wotzjewće so, zo byšće synchronizaciju datow skónčił
+# Shown beside a device the user checked to sign out of
+delete-sync-data-sign-out-badge = Wotzjewić
+delete-sync-data-cancel = Přetorhnyć
+delete-sync-data-delete = Zhašeć
+delete-sync-data-delete-and-sign-out = Zhašeć a wotzjewić
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -988,6 +1034,18 @@ delete-account-password-input =
 delete-account-cancel-button = Přetorhnyć
 delete-account-delete-button-2 = Zhašeć
 
+## Delete synced data flow
+## Reached from the "Synced data" row in Settings > Data Collection and Use.
+
+delete-sync-data-page-title = Synchronizowane daty zhašeć
+delete-sync-data-back-button-title = Wróćo k nastajenjam
+# Shown in Settings after the user deletes their synced data and signs out of every device
+delete-sync-data-success = Waše synchronizowane daty su so ze serwerow { -brand-mozilla } zhašeli.
+# Shown in Settings after the user deletes their synced data but stays signed in on at least one device
+delete-sync-data-success-still-signed-in = Waše synchronizowane daty su so ze serwerow { -brand-mozilla } zhašeli. Daty budu so wróćo synchronizować, hdźežkuli sće hišće přizjewjeny.
+delete-sync-data-error = Njemóžachmy waše synchronizowane daty ze serwerow { -brand-mozilla } zhašeć. Spytajće pozdźišo hišće raz.
+delete-sync-data-sign-out-error = Waše synchronizowane daty su so ze serwerow { -brand-mozilla } zhašeli. Njemóžachmy na někotrych gratach wotzjewić. Spytajće pozdźišo hišće raz.
+
 ## Display name page
 
 display-name-page-title =
@@ -1263,6 +1321,12 @@ passkey-sub-row-created-date = Wutworjeny: { $createdDate }
 #   $lastUsedDate (String) - a localized date string
 passkey-sub-row-last-used-date = Posledni raz wužity: { $lastUsedDate }
 passkey-sub-row-delete-title = Hesłowy kluč zhašeć
+# Screen reader label for the icon button that deletes a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-delete-label = { $nickname } zhašeć
+# Button to remove a passkey from the user's account, shown on narrow screens
+passkey-sub-row-remove-button = Wotstronić
 passkey-delete-modal-heading = Waš hesłowy kluč zhašeć?
 passkey-delete-modal-content-v3 = Tutón hesłowy kluč so z wašeho konta wotstroni. Dyrbiće so z pomocu hesła, druheho hesłoweho kluča abo zwjazaneho konta přizjewić.
 passkey-delete-modal-cancel-button = Přetorhnyć
@@ -1270,6 +1334,10 @@ passkey-delete-modal-confirm-button = Hesłowy kluč zhašeć
 passkey-delete-success = Hesłowy kluč je so zhašał
 passkey-delete-error = Při zhašenju wašeho hesłoweho kluča je problem nastał. Spytajće za mało mjeńšin hišće raz.
 passkey-sub-row-rename-title = Hesłowy kluč přemjenować
+# Screen reader label for the icon button that renames a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-rename-label = { $nickname } přemjenować
 passkey-rename-modal-heading = Hesłowy kluč přemjenować
 passkey-rename-modal-description = Zapodajće nowe mjeno za tutón hesłowy kluč.
 passkey-rename-input-label = Mjeno hesłoweho kluča
@@ -1306,6 +1374,8 @@ passkey-row-header = Hesłowe kluče
 passkey-row-enabled = Zmóžnjeny
 passkey-row-not-set = Njenastajeny
 passkey-row-action-create = Wutworić
+# Screen reader label for the button that creates a passkey. Must start with the passkey-row-action-create text.
+passkey-row-action-create-label = Hesłowy kluč wutworić
 passkey-row-description = Wosnadńće přizjewjenje a wěsćiše wužiwajo waš telefon abo druhi podpěrany grat, zo byšće so do swojeho konta dóstał.
 # External link to a support article about passkeys.
 passkey-row-info-link-2 = Dalše informacije
@@ -1632,6 +1702,10 @@ index-email-input =
     .label = Zapodajće swoju e-mejlowu adresu
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
 index-account-delete-success = Konto je so wuspěšnje zhašało
+# When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
+index-delete-sync-data-success = Waše synchronizowane daty su so ze serwerow { -brand-mozilla } zhašeli.
+# Like index-delete-sync-data-success, shown when the user kept at least one other syncing device signed in
+index-delete-sync-data-success-still-signed-in = Waše synchronizowane daty su so ze serwerow { -brand-mozilla } zhašeli. Daty budu so wróćo synchronizować, hdźežkuli sće hišće přizjewjeny.
 # Displayed when users try to sign up for an account and their confirmation code email bounces
 index-email-bounced = Waša wobkrućenska e-mejl je so runje wróćiła. Je e-mejlowa adresa wopak?
 

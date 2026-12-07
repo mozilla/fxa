@@ -238,14 +238,38 @@ describe('EmailLinkBuilder', () => {
   });
   describe('buildAndroidLink', () => {
     it('can build link', () => {
-      const link = linkBuilder.buildAndroidLink();
+      const link = linkBuilder.buildAndroidLink('postVerify', true);
+      expect(link).toEqual(
+        'https://app.adjust.com/2uo1qc?campaign=fxa-conf-email&adgroup=android&creative=button&utm_source=email&utm_medium=email&utm_campaign=fx-account-verified&utm_content=fx-connect-android'
+      );
+    });
+
+    it('can build without utm', () => {
+      const link = linkBuilder.buildAndroidLink('postVerify', false);
       expect(link).toEqual(mockConfig.androidUrl);
+    });
+
+    it('returns an empty string when androidUrl is not configured', () => {
+      const builder = new EmailLinkBuilder({ ...mockConfig, androidUrl: '' });
+      expect(builder.buildAndroidLink('postVerify', true)).toEqual('');
     });
   });
   describe('buildIosLink', () => {
     it('can build link', () => {
-      const link = linkBuilder.buildIosLink();
+      const link = linkBuilder.buildIosLink('postVerify', true);
+      expect(link).toEqual(
+        'https://app.adjust.com/2uo1qc?campaign=fxa-conf-email&adgroup=ios&creative=button&fallback=https%3A%2F%2Fitunes.apple.com%2Fapp%2Fapple-store%2Fid989804926%3Fpt%3D373246%26ct%3Dadjust_tracker%26mt%3D8&utm_source=email&utm_medium=email&utm_campaign=fx-account-verified&utm_content=fx-connect-ios'
+      );
+    });
+
+    it('can build without utm', () => {
+      const link = linkBuilder.buildIosLink('postVerify', false);
       expect(link).toEqual(mockConfig.iosUrl);
+    });
+
+    it('returns an empty string when iosUrl is not configured', () => {
+      const builder = new EmailLinkBuilder({ ...mockConfig, iosUrl: '' });
+      expect(builder.buildIosLink('postVerify', true)).toEqual('');
     });
   });
 

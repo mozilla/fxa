@@ -409,6 +409,8 @@ dc-opt-out-success-2 = 退出成功，{ -product-mozilla-accounts }将不再向 
 dc-opt-in-success-2 = 感谢！共享此数据可帮助我们改进 { -product-mozilla-accounts }。
 dc-opt-in-out-error-2 = 抱歉，更改您的数据收集首选项时遇到问题
 dc-learn-more = 详细了解
+
+
 drop-down-menu-title-2 = { -product-mozilla-account }菜单
 drop-down-menu-signed-in-as-v2 = 已登录为
 drop-down-menu-sign-out = 退出

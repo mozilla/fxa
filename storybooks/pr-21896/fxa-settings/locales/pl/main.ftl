@@ -272,6 +272,14 @@ device-info-browser-device = { $browserName } na urządzeniu { $deviceName }
 device-info-ip-address = Adres IP: { $ipAddress }
 
 
+footer-nav-label = Stopka
+footer-help-link = Pomoc
+footer-preferences-button = Język i motyw
+footer-preferences-button-language = Język
+footer-preferences-button-theme = Motyw
+footer-theme-legend = Motyw
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Hasło
 form-password-with-inline-criteria-signup-confirm-password-label =
@@ -561,6 +569,8 @@ dc-opt-out-success-2 = Pomyślnie zrezygnowano. { -product-mozilla-accounts } ni
 dc-opt-in-success-2 = Dzięki! Dzielenie się tymi danymi pomaga nam ulepszać { -product-mozilla-accounts(capitalization: "lower", case: "acc") }.
 dc-opt-in-out-error-2 = Przepraszamy, wystąpił problem podczas zmieniania preferencji zbierania danych
 dc-learn-more = Więcej informacji
+
+
 drop-down-menu-title-2 = Menu { -product-mozilla-account(capitalization: "lower", case: "gen") }
 drop-down-menu-signed-in-as-v2 = Zalogowano jako
 drop-down-menu-sign-out = Wyloguj się

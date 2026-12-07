@@ -66,32 +66,11 @@ resend-link-success-banner-heading = Se ha enviado un nuevo enlace a tu correo e
 resend-success-banner-description = Añade { $accountsEmail } a tus contactos para asegurar una entrega sin problemas.
 
 
-brand-banner-dismiss-button-2 =
-    .aria-label = Cerrar aviso
-brand-prelaunch-title = { -product-firefox-accounts } pasará a llamarse { -product-mozilla-accounts } el 1 de noviembre
-brand-prelaunch-subtitle = Seguirás conectándote con el mismo nombre de usuario y contraseña, y no hay otros cambios en los productos que usas.
-brand-postlaunch-title = Cambiamos el nombre de { -product-firefox-accounts } a { -product-mozilla-accounts }. Seguirás conectándote con el mismo nombre de usuario y contraseña, y no hay otros cambios en los productos que usas.
-brand-learn-more = Saber más
-brand-close-banner =
-    .alt = Cerrar aviso
-brand-m-logo =
-    .alt = Logo con la m de { -brand-mozilla }
-
-
 button-back-aria-label = Atrás
 button-back-title = Atrás
 
 
 recovery-key-pdf-download-error = Lo sentimos, ha surgido un problema al descargar la clave de recuperación de cuenta.
-
-
-choose-newsletters-prompt-2 = Obtener más de { -brand-mozilla }:
-choose-newsletters-option-latest-news =
-    .label = Recibe nuestras últimas noticias y actualizaciones de productos
-choose-newsletters-option-test-pilot =
-    .label = Acceso anticipado para probar nuevos productos
-choose-newsletters-option-reclaim-the-internet =
-    .label = Llamadas a la acción para recuperar Internet
 
 
 datablock-download =
@@ -275,18 +254,9 @@ remember-password-text = ¿Recuerdas tu contraseña?
 remember-password-signin-link = Iniciar sesión
 
 
-primary-email-confirmation-link-reused = El correo electrónico principal ya fue confirmado
-signin-confirmation-link-reused = Inicio de sesión ya confirmado
-confirmation-link-reused-message = Ese enlace de confirmación ya ha sido usado y solo puede usarse una vez.
-
-
 locale-toggle-select-label = Selecciona un idioma
 locale-toggle-browser-default = Predeterminado del navegador
 error-bad-request = Solicitud incorrecta
-
-
-password-info-balloon-why-password-info = Necesitas esta contraseña para acceder a los datos cifrados que almacenas con nosotros.
-password-info-balloon-reset-risk-info = Un reinicio podría ocasionar la pérdida de datos como contraseñas y marcadores.
 
 
 password-strength-long-instruction = Elige una contraseña segura que no hayas usado en otros sitios. Asegúrate de que cumpla con los requisitos de seguridad:
@@ -415,6 +385,8 @@ dc-opt-out-success-2 = Desactivación correcta. { -product-mozilla-accounts } no
 dc-opt-in-success-2 = ¡Gracias! Compartir estos datos nos ayuda a mejorar { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = Lo sentimos, ha surgido un problema al cambiar tu preferencia de recolección de datos
 dc-learn-more = Saber más
+
+
 drop-down-menu-title-2 = menú { -product-mozilla-account }
 drop-down-menu-signed-in-as-v2 = Sesión iniciada como
 drop-down-menu-sign-out = Cerrar sesión

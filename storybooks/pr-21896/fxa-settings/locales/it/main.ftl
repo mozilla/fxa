@@ -148,6 +148,14 @@ firefox-promo-banner-switch-description = Quando passi a { -brand-firefox }, puo
 firefox-promo-banner-switch-cta = Passa a { -brand-firefox }
 
 
+footer-nav-label = Piè di pagina
+footer-help-link = Supporto
+footer-preferences-button = Lingua e tema
+footer-preferences-button-language = Lingua
+footer-preferences-button-theme = Tema
+footer-theme-legend = Tema
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Password
 form-password-with-inline-criteria-signup-confirm-password-label =
@@ -300,7 +308,7 @@ input-phone-number-country-canada = Canada
 reset-pwd-link-damaged-header = Link per la reimpostazione della password danneggiato
 signin-link-damaged-header = Il link di conferma è danneggiato
 report-signin-link-damaged-header = Link danneggiato
-report-signin-link-damaged-page-title = Segnala link non funzionante
+report-signin-link-damaged-page-title = Link di segnalazione danneggiato
 reset-pwd-link-damaged-message = Nel link su cui hai fatto clic mancano alcuni caratteri, probabilmente è un problema causato dal client di posta elettronica. Riprova assicurandoti di selezionare e copiare con cura il link.
 
 
@@ -473,6 +481,11 @@ dc-opt-out-success-2 = Disattivazione riuscita. Il servizio di { -product-mozill
 dc-opt-in-success-2 = Grazie! La condivisione di questi dati ci aiuta a migliorare il servizio di { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = Siamo spiacenti, si è verificato un problema durante la modifica delle preferenze relative alla raccolta dati
 dc-learn-more = Ulteriori informazioni
+
+
+dc-subheader-synced-data = Dati sincronizzati
+dc-synced-data-content = Elimina i dati sincronizzati archiviati sui server di { -brand-mozilla }. Questa operazione non eliminerà automaticamente i dati dai tuoi dispositivi né disattiverà la sincronizzazione. Per scegliere quali dati sincronizzare su questo dispositivo, nelle impostazioni di { -brand-firefox } <accountSettingsLink>vai a Account e sincronizzazione</accountSettingsLink>.
+dc-synced-data-delete-button = Elimina i dati sincronizzati
 drop-down-menu-title-2 = Menu dell’{ -product-mozilla-account }
 drop-down-menu-signed-in-as-v2 = Accesso effettuato come
 drop-down-menu-sign-out = Disconnetti
@@ -480,6 +493,24 @@ drop-down-menu-sign-out-error-2 = Si è verificato un problema durante la discon
 
 
 flow-container-back = Indietro
+
+
+delete-sync-data-step-1 = Passaggio 1 di 2
+delete-sync-data-confirm-pwd-heading = Per sicurezza, inserisci di nuovo la password
+delete-sync-data-confirm-pwd-input-label = Inserisci la password
+delete-sync-data-confirm-pwd-submit-button = Continua
+
+
+delete-sync-data-step-2 = Passaggio 2 di 2
+delete-sync-data-heading = Eliminare i dati sincronizzati?
+delete-sync-data-content = Questa operazione elimina i dati sincronizzati dai server di { -brand-mozilla }, ma non dai tuoi dispositivi. Se la sincronizzazione è attiva, i dati verranno nuovamente sincronizzati con i server di { -brand-mozilla }. La sincronizzazione continuerà su tutti i dispositivi su cui hai effettuato l’accesso.
+delete-sync-data-this-device = { $deviceName } (questo dispositivo)
+delete-sync-data-unknown-device = Dispositivo sconosciuto
+delete-sync-data-sign-out-heading = Disconnetti i dispositivi per interrompere la sincronizzazione dei dati
+delete-sync-data-sign-out-badge = Disconnetti
+delete-sync-data-cancel = Annulla
+delete-sync-data-delete = Elimina
+delete-sync-data-delete-and-sign-out = Elimina e disconnettiti
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Reinserisci la password per motivi di sicurezza
@@ -743,6 +774,14 @@ delete-account-cancel-button = Annulla
 delete-account-delete-button-2 = Elimina
 
 
+delete-sync-data-page-title = Elimina i dati sincronizzati
+delete-sync-data-back-button-title = Torna alle impostazioni
+delete-sync-data-success = I dati sincronizzati sono stati eliminati dai server di { -brand-mozilla }.
+delete-sync-data-success-still-signed-in = I dati sincronizzati sono stati eliminati dai server di { -brand-mozilla }. Verranno sincronizzati nuovamente sui dispositivi in cui hai ancora effettuato l’accesso.
+delete-sync-data-error = Non è stato possibile eliminare i dati sincronizzati dai server di { -brand-mozilla }. Riprova più tardi.
+delete-sync-data-sign-out-error = I tuoi dati sincronizzati sono stati eliminati dai server di { -brand-mozilla }. Non è stato possibile disconnettere alcuni dispositivi. Riprova più tardi.
+
+
 display-name-page-title =
     .title = Nome visualizzato
 display-name-input =
@@ -763,7 +802,7 @@ page-passkey-add-error-system-v2 = Si è verificato un problema durante la creaz
 
 
 recent-activity-title = Attività recente dell’account
-recent-activity-show-more-button = Mostra dettagli
+recent-activity-show-more-button = Mostra altro
 recent-activity-account-create-v2 = Account creato
 recent-activity-account-disable-v2 = Account disattivato
 recent-activity-account-enable-v2 = Account attivato
@@ -930,6 +969,8 @@ tfa-row-backup-phone-sim-swap-risk-link = Ulteriori informazioni sul rischio leg
 passkey-sub-row-created-date = Creata: { $createdDate }
 passkey-sub-row-last-used-date = Ultimo utilizzo: { $lastUsedDate }
 passkey-sub-row-delete-title = Elimina passkey
+passkey-sub-row-delete-label = Elimina { $nickname }
+passkey-sub-row-remove-button = Rimuovi
 passkey-delete-modal-heading = Eliminare la passkey?
 passkey-delete-modal-content-v3 = Questa passkey verrà eliminata dal tuo account. Dovrai accedere utilizzando una password, un’altra passkey o un account collegato.
 passkey-delete-modal-cancel-button = Annulla
@@ -937,6 +978,7 @@ passkey-delete-modal-confirm-button = Elimina passkey
 passkey-delete-success = Passkey eliminata
 passkey-delete-error = Si è verificato un problema durante l’eliminazione della passkey. Riprova tra qualche minuto.
 passkey-sub-row-rename-title = Rinomina passkey
+passkey-sub-row-rename-label = Rinomina { $nickname }
 passkey-rename-modal-heading = Rinomina passkey
 passkey-rename-modal-description = Inserisci un nuovo nome per questa passkey.
 passkey-rename-input-label = Nome passkey
@@ -967,6 +1009,7 @@ passkey-row-header = Passkey
 passkey-row-enabled = Attiva
 passkey-row-not-set = Non impostata
 passkey-row-action-create = Crea
+passkey-row-action-create-label = Crea passkey
 passkey-row-description = Rendi l’accesso più facile e sicuro utilizzando il tuo telefono o un altro dispositivo supportato per accedere al tuo account.
 passkey-row-info-link-2 = Ulteriori informazioni
 passkey-row-max-limit-banner = Hai utilizzato tutte le { $count } passkey. Elimina una passkey per crearne una nuova.
@@ -1163,6 +1206,8 @@ index-account-info = Un { -product-mozilla-account } consente inoltre di acceder
 index-email-input =
     .label = Inserisci la tua email
 index-account-delete-success = L’account è stato correttamente eliminato
+index-delete-sync-data-success = I dati sincronizzati sono stati eliminati dai server di { -brand-mozilla }.
+index-delete-sync-data-success-still-signed-in = I dati sincronizzati sono stati eliminati dai server di { -brand-mozilla }. Verranno sincronizzati nuovamente sui dispositivi in cui hai ancora effettuato l’accesso.
 index-email-bounced = L’email di conferma è stata respinta. C’è un errore di battitura nell’indirizzo email?
 
 
@@ -1367,7 +1412,7 @@ pair2-authority-timeout-and-cancel-timeout-description = Sembra che il tempo a d
 pair2-authority-timeout-and-cancel-cancelled-heading = Annullato
 pair2-authority-timeout-and-cancel-canceled-description = Se cambi idea o vuoi connettere un altro dispositivo, riprova.
 pair2-authority-timeout-and-cancel-try-again-button = Riprova
-pair2-authority-timeout-and-cancel-sync-settings-button = Sincronizza impostazioni
+pair2-authority-timeout-and-cancel-sync-settings-button = Impostazioni di sincronizzazione
 pair2-authority-timeout-and-cancel-timeout-page-title = Connessione fuori tempo massimo
 pair2-authority-timeout-and-cancel-cancelled-page-title = Associazione annullata
 
@@ -1425,7 +1470,7 @@ permissions-label-display-name = Nome visualizzato
 permissions-label-avatar = Immagine dell’account
 permissions-continue-button = Continua
 permissions-cancel-button = Annulla
-permissions-page-title = Permessi di revisione
+permissions-page-title = Controlla i permessi
 
 
 force-password-change-heading = Cambia la password
@@ -1705,7 +1750,7 @@ signin-token-code-resend-code-countdown =
 signin-token-code-required-error = Codice di conferma obbligatorio
 signin-token-code-resend-error = Si è verificato un problema. Impossibile inviare un nuovo codice.
 signin-token-code-instruction-desktop-relay = Dopo aver effettuato l’accesso, { -brand-firefox } tenterà di rimandarti alla pagina per utilizzare l’alias di posta elettronica.
-signin-token-code-page-title = Conferma laccesso con codice email
+signin-token-code-page-title = Conferma l’accesso con codice email
 
 
 signin-totp-code-header = Accedi

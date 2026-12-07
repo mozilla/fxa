@@ -465,6 +465,9 @@ dc-opt-out-success-2 = Disativazion lade a bon fin. { -product-mozilla-accounts 
 dc-opt-in-success-2 = Graciis! La condivision di chescj dâts nus jude a miorâ i { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = Nus displâs, al è vignût fûr un probleme tal cambiâ lis preferencis relativis ae racuelte dai dâts
 dc-learn-more = Plui informazions
+
+## Synced data row
+
 drop-down-menu-title-2 = Menù { -product-mozilla-account }
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
