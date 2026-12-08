@@ -10,6 +10,7 @@ import {
   accountResponseSchema,
 } from '@fxa/accounts/dto';
 import { zodValidator } from './utils/zod';
+import Joi from 'joi';
 import { StatsD } from 'hot-shots';
 import { AuthLogger as AuthLoggerType } from '../types';
 import {
@@ -4791,6 +4792,44 @@ describe('/account/metrics_opt', () => {
       expect(result).toEqual({});
       expect(setMetricsOptStub).toHaveBeenCalledTimes(1);
       expect(setMetricsOptStub).toHaveBeenCalledWith(uid, 'in');
+    });
+  });
+
+  describe('Zod schemas match the Joi schemas they replace', () => {
+    // Each side gives [input, the stripped value or 'invalid'].
+    const answers = (
+      joi: Joi.Schema,
+      zod: any,
+      inputs: unknown[],
+      strip: boolean
+    ) =>
+      inputs.map((input) => {
+        const { error, value } = joi.validate(input, { stripUnknown: strip });
+        let out: unknown;
+        try {
+          out = zod.validate(input);
+        } catch {
+          out = 'invalid';
+        }
+        return { zod: [input, out], joi: [input, error ? 'invalid' : value] };
+      });
+
+    it('accepts and rejects the same payloads', () => {
+      const joiPayload = Joi.object({
+        state: Joi.string().valid('in', 'out').required(),
+      });
+      const { validate } = buildRoute(jest.fn()).options;
+      const inputs = [
+        { state: 'in' },
+        { state: 'out', metricsContext: { flowId: 'x' } },
+        { state: 'maybe' },
+        { state: '' },
+        { state: 1 },
+        {},
+      ];
+      for (const pair of answers(joiPayload, validate.payload, inputs, true)) {
+        expect(pair.zod).toEqual(pair.joi);
+      }
     });
   });
 });

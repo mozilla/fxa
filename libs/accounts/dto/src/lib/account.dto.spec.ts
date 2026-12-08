@@ -4,6 +4,8 @@
 
 import {
   accountEmailsResponseSchema,
+  accountMetricsOptRequestSchema,
+  accountMetricsOptResponseSchema,
   accountProfileResponseSchema,
   accountResponseSchema,
 } from './account.dto';
@@ -204,5 +206,31 @@ describe('accountProfileResponseSchema', () => {
     ['subscriptions that are not an object', { subscriptionsByClientId: [] }],
   ])('rejects %s', (_, value) => {
     expect(accountProfileResponseSchema.safeParse(value).success).toBe(false);
+  });
+});
+
+describe('accountMetricsOptRequestSchema', () => {
+  it.each(['in', 'out'])('accepts %s and strips unknown keys', (state) => {
+    expect(accountMetricsOptRequestSchema.parse({ state, extra: 1 })).toEqual({
+      state,
+    });
+  });
+
+  it.each([{}, { state: 'maybe' }, { state: '' }, { state: 1 }])(
+    'rejects %j',
+    (value) => {
+      expect(accountMetricsOptRequestSchema.safeParse(value).success).toBe(
+        false
+      );
+    }
+  );
+});
+
+describe('accountMetricsOptResponseSchema', () => {
+  it('accepts an empty object and rejects any key', () => {
+    expect(accountMetricsOptResponseSchema.safeParse({}).success).toBe(true);
+    expect(accountMetricsOptResponseSchema.safeParse({ x: 1 }).success).toBe(
+      false
+    );
   });
 });

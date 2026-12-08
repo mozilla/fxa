@@ -65,6 +65,8 @@ jest.mock('./utils/security-event', () => ({
   recordSecurityEvent: jest.fn(),
 }));
 
+import Joi from 'joi';
+
 const mocks = require('../../test/mocks');
 const { getRoute } = require('../../test/routes_helpers');
 const { recordSecurityEvent } = require('./utils/security-event');
@@ -1159,6 +1161,66 @@ describe('/linked_account', () => {
         errno: 138,
       });
       expect(mockDB.deleteLinkedAccount).not.toHaveBeenCalled();
+    });
+
+    describe('Zod schemas match the Joi schemas they replace', () => {
+      // Each side gives [input, the stripped value or 'invalid'].
+      const answers = (
+        joi: Joi.Schema,
+        zod: any,
+        inputs: unknown[],
+        strip: boolean
+      ) =>
+        inputs.map((input) => {
+          const { error, value } = joi.validate(input, { stripUnknown: strip });
+          let out: unknown;
+          try {
+            out = zod.validate(input);
+          } catch {
+            out = 'invalid';
+          }
+          return { zod: [input, out], joi: [input, error ? 'invalid' : value] };
+        });
+
+      it('accepts and rejects the same payloads and responses', () => {
+        const joiPayload = Joi.object({
+          provider: Joi.string().max(256).allow('google', 'apple').required(),
+        });
+        const joiResponse = Joi.object({ success: Joi.boolean().required() });
+        const { validate, response } = route.options;
+        const inputs = [
+          { provider: 'google' },
+          { provider: 'apple', extra: 1 },
+          { provider: 'other' },
+          { provider: 'a'.repeat(256) },
+          { provider: 'a'.repeat(257) },
+          { provider: '' },
+          { provider: 2 },
+          {},
+        ];
+        for (const pair of answers(
+          joiPayload,
+          validate.payload,
+          inputs,
+          true
+        )) {
+          expect(pair.zod).toEqual(pair.joi);
+        }
+        const outputs = [
+          { success: true },
+          {},
+          { success: 'x' },
+          { success: true, x: 1 },
+        ];
+        for (const pair of answers(
+          joiResponse,
+          response.schema,
+          outputs,
+          false
+        )) {
+          expect(pair.zod).toEqual(pair.joi);
+        }
+      });
     });
   });
 

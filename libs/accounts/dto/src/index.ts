@@ -3,6 +3,8 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 export * from './lib/account.dto';
+export * from './lib/attached-client.dto';
+export * from './lib/linked-account.dto';
 export * from './lib/passkey.dto';
 export * from './lib/primitives';
 export * from './lib/recovery-codes.dto';
@@ -10,4 +12,5 @@ export * from './lib/recovery-email.dto';
 export * from './lib/recovery-key.dto';
 export * from './lib/recovery-phone.dto';
 export * from './lib/security-event.dto';
+export * from './lib/sync-data.dto';
 export * from './lib/totp.dto';

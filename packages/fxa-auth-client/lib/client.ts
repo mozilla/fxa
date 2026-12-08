@@ -12,8 +12,13 @@ import * as Sentry from '@sentry/browser';
 import { MetricsContext } from '@fxa/shared/metrics/glean';
 import type {
   AccountEmailsResponse,
+  AccountMetricsOptRequest,
+  AccountMetricsOptResponse,
   AccountProfileResponse,
   AccountResponse,
+  AttachedClientDestroyRequest,
+  AttachedClientDestroyResponse,
+  LinkedAccountUnlinkResponse,
   PasskeyDeleteResponse,
   PasskeyListResponse,
   PasskeyResponse,
@@ -26,6 +31,7 @@ import type {
   RecoveryPhoneGetResponse,
   SecurityEventsResponse,
   SessionVerifyRecoveryCodeResponse,
+  SyncDataDestroyResponse,
   TotpExistsResponse,
 } from '@fxa/accounts/dto';
 
@@ -1351,7 +1357,7 @@ export default class AuthClient {
     sessionToken: hexstring,
     providerId: number,
     headers?: Headers
-  ): Promise<{ success: boolean }> {
+  ): Promise<LinkedAccountUnlinkResponse> {
     let provider: AUTH_PROVIDER;
 
     switch (providerId) {
@@ -1604,9 +1610,9 @@ export default class AuthClient {
 
   async metricsOpt(
     sessionToken: hexstring,
-    state: 'in' | 'out',
+    state: AccountMetricsOptRequest['state'],
     headers?: Headers
-  ): Promise<{}> {
+  ): Promise<AccountMetricsOptResponse> {
     return this.sessionPost(
       '/account/metrics_opt',
       sessionToken,
@@ -2326,9 +2332,9 @@ export default class AuthClient {
 
   async attachedClientDestroy(
     sessionToken: hexstring,
-    clientInfo: any,
+    clientInfo: AttachedClientDestroyRequest,
     headers?: Headers
-  ) {
+  ): Promise<AttachedClientDestroyResponse> {
     return this.sessionPost(
       '/account/attached_client/destroy',
       sessionToken,
@@ -3661,7 +3667,7 @@ export default class AuthClient {
   async destroySyncData(
     jwt: string,
     headers?: Headers
-  ): Promise<{ deleted: boolean }> {
+  ): Promise<SyncDataDestroyResponse> {
     // Outlives the server's 62s wait on the Sync storage service, so its
     // answer arrives instead of a client-side abort.
     return this.jwtPost('/account/sync_data/destroy', jwt, {}, headers, 64000);

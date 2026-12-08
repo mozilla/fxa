@@ -94,3 +94,17 @@ export const accountProfileResponseSchema = z.strictObject({
 export type AccountProfileResponse = z.infer<
   typeof accountProfileResponseSchema
 >;
+
+/** POST /account/metrics_opt */
+export const accountMetricsOptRequestSchema = z.object({
+  state: z.enum(['in', 'out']),
+});
+export type AccountMetricsOptRequest = z.infer<
+  typeof accountMetricsOptRequestSchema
+>;
+
+/** POST /account/metrics_opt */
+export const accountMetricsOptResponseSchema = z.strictObject({});
+export type AccountMetricsOptResponse = z.infer<
+  typeof accountMetricsOptResponseSchema
+>;

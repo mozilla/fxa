@@ -3,6 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import { Localized, useLocalization } from '@fluent/react';
+import type { AttachedClientDestroyRequest } from '@fxa/accounts/dto';
 import { LinkExternal } from 'fxa-react/components/LinkExternal';
 import { useBooleanState } from 'fxa-react/lib/hooks';
 import React, { forwardRef, useCallback, useState } from 'react';
@@ -89,7 +90,9 @@ export const ConnectedServices = forwardRef<
   const [selectedClient, setSelectedClient] = useState<AttachedClient | null>(
     null
   );
-  const [reason, setReason] = useState<string>('');
+  const [reason, setReason] = useState<
+    AttachedClientDestroyRequest['reason'] | ''
+  >('');
   // Kept apart from reason, which a dismiss of the sign-out modal clears.
   const [adviceReason, setAdviceReason] = useState<string>('');
   const [isRefreshingClients, setIsRefreshingClients] = useState(false);
@@ -359,7 +362,10 @@ export const ConnectedServices = forwardRef<
                   // React 19 types the form's change target as the form itself,
                   // but the event bubbles from the radio input that changed.
                   if (event.target instanceof HTMLInputElement) {
-                    setReason(event.target.value);
+                    setReason(
+                      event.target
+                        .value as AttachedClientDestroyRequest['reason']
+                    );
                   }
                 }}
               >
