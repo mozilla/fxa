@@ -44,7 +44,7 @@
 -brand-diners = Diners Club
 -brand-discover = Discover
 -brand-jcb = JCB
--brand-link = Lien
+-brand-link = Link
 -brand-mastercard = Mastercard
 -brand-unionpay = UnionPay
 -brand-visa = Visa
@@ -220,7 +220,7 @@ backup-recovery-sms-disabled-icon-aria-label =
 canadian-flag-icon-aria-label =
     .aria-label = Drapeau canadien
 checkmark-icon-aria-label =
-    .aria-label = Sélectionner
+    .aria-label = Coche
 checkmark-success-icon-aria-label =
     .aria-label = Effectué
 checkmark-enabled-icon-aria-label =
@@ -393,7 +393,7 @@ flow-recovery-key-hint-message-v3 = Cet indice a pour but de vous aider à vous 
 flow-recovery-key-hint-input-v2 =
     .label = Saisir un indice (facultatif)
 flow-recovery-key-hint-cta-text = Terminer
-flow-recovery-key-hint-char-limit-error = L’indice doit contenir moins de 225 caractères.
+flow-recovery-key-hint-char-limit-error = L’indice doit contenir moins de 255 caractères.
 flow-recovery-key-hint-unsafe-char-error = L’indice ne peut pas contenir de caractères Unicode non sûrs. Seuls les lettres, les nombres, les signes de ponctuation et les symboles sont autorisés.
 
 
@@ -843,7 +843,7 @@ recent-activity-account-recovery-phone-replace-failure = Échec du remplacement 
 recent-activity-account-two-factor-replace-success = Authentification en deux étapes remplacée
 recent-activity-account-two-factor-replace-failure = Échec du remplacement de l’authentification en deux étapes
 recent-activity-account-recovery-phone-setup-failed = Échec de la configuration du téléphone de secours
-recent-activity-account-recovery-phone-reset-password-complete = Réinitialisation du mot de passe avec le numéro de téléphone de secours
+recent-activity-account-recovery-phone-reset-password-complete = Réinitialisation du mot de passe avec le numéro de téléphone de secours effectuée
 recent-activity-account-recovery-phone-reset-password-failed = Échec de la réinitialisation du mot de passe avec le numéro de téléphone de secours
 recent-activity-account-mfa-otp-sent = Autorisation de modification de compte demandée
 recent-activity-account-mfa-otp-verified = Modification du compte autorisée
@@ -1080,7 +1080,7 @@ tfa-row-disable-modal-heading = Désactiver l’authentification en deux étapes
 tfa-row-disable-modal-confirm = Désactiver
 tfa-row-disable-modal-explain-1 =
     Vous ne pourrez pas annuler cette action. Vous avez également
-    la possibilité de <linkExternal>remplacer vos code d’authentification de secours</linkExternal>.
+    la possibilité de <linkExternal>remplacer vos codes d’authentification de secours</linkExternal>.
 tfa-row-disabled-2 = Authentification en deux étapes désactivée
 tfa-row-cannot-disable-2 = L’authentification en deux étapes n’a pas pu être désactivée
 tfa-row-verify-session-info = Vous devez confirmer votre session en cours pour configurer l’authentification en deux étapes
@@ -1519,7 +1519,7 @@ complete-reset-pw-header-v2 = Créer un nouveau mot de passe
 complete-reset-password-success-alert = Mot de passe défini
 complete-reset-password-error-alert = Un problème est survenu lors de la création de votre mot de passe
 complete-reset-pw-recovery-key-link = Utiliser la clé de récupération du compte
-reset-password-complete-banner-heading = Votre mot de passe à été réinitialisé.
+reset-password-complete-banner-heading = Votre mot de passe a été réinitialisé.
 reset-password-complete-banner-message = N’oubliez pas de générer une nouvelle clé de récupération de compte à partir des paramètres de votre { -product-mozilla-account } pour éviter tout problème de connexion ultérieur.
 complete-reset-password-desktop-relay = Une fois connecté·e, { -brand-firefox } tentera de vous renvoyer vers l’onglet d’origine pour utiliser un alias de messagerie.
 complete-reset-password-page-title = Créer un nouveau mot de passe

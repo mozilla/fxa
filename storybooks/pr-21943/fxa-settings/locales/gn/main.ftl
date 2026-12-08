@@ -48,6 +48,7 @@ app-footer-terms-of-service = Mba’epytyvõrã ñemboguata
 
 
 app-default-title-2 = { -product-mozilla-accounts }
+app-page-title-3 = { $title } – { -product-mozilla-accounts }
 
 
 link-sr-new-window = Oñembojuruja ovetã pyahúpe
@@ -129,6 +130,14 @@ firefox-promo-banner-mobile-cta = Embojuaju ba’e’oka
 firefox-promo-banner-switch-heading = Pya’e iñambue. Ndahasýi imohenda.
 firefox-promo-banner-switch-description = Emoambuévo { -brand-firefox }-pe, eguerukuaa nde rechaukaha, ñe’ẽñemi, tembiasakue ha hetave mba’e ikatu hag̃uáicha eñepyrũ eikundaha apañuai’ỹre.
 firefox-promo-banner-switch-cta = Eguerova { -brand-firefox }-pe
+
+
+footer-nav-label = Kuatiarogueguygua
+footer-help-link = Pytyvõ
+footer-preferences-button = Ñe’ẽ ha téma
+footer-preferences-button-language = Ñe’ẽ
+footer-preferences-button-theme = Téma
+footer-theme-legend = Téma
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -283,6 +292,7 @@ input-phone-number-country-canada = Canadá
 reset-pwd-link-damaged-header = Juajuha eguerujey hag̃ua ñe’ẽñemi oñembyai
 signin-link-damaged-header = Juajuha hechajeyha oñembyai
 report-signin-link-damaged-header = Juajuha ndoikóiva
+report-signin-link-damaged-page-title = Emonbe’u juajuha oĩvaíva
 reset-pwd-link-damaged-message = Pe juajuha eiporavóva ndorekopái tai ha ikatu ne ñanduti veve poruhára ombyai. Emonguatia pe kundaharape mbeguemi ha eha’ã jey uperire.
 
 
@@ -297,6 +307,7 @@ remember-password-signin-link = Eñepyrũ tembiapo
 locale-toggle-select-label = Eiporavo ñe’ẽ
 locale-toggle-browser-default = Kundahára ypyguáva
 error-bad-request = Mba’ejerure ojavýva
+error-bad-request-page-title = Emba’ejerure vai
 
 
 pair-unsupported-hint-heading = Emohu’ã tembiporu’i mbojuehe
@@ -349,6 +360,9 @@ ready-continue = Ku’ejey
 sign-in-complete-header = Tembiapo ñepyrũ moneĩmbyre
 sign-up-complete-header = Mba’ete moneĩmbyre
 primary-email-verified-header = Ñanduti veve tuichavéva moneĩmbyre
+sign-in-complete-page-title = Ñemboheraguapy moneĩmbyre
+sign-up-complete-page-title = Mba’ete moneĩmbyre
+primary-email-verified-page-title = Ñanduti veve moneĩmbyre
 
 
 flow-recovery-key-download-storage-ideas-heading-v2 = Eñongatukuaaha mba’eñemi:
@@ -457,6 +471,8 @@ dc-opt-in-out-error-2 = Ore ñyrõ, iñapañuái emoambuévo mba’ekuaarã ñem
 dc-learn-more = Kuaave
 
 
+dc-subheader-synced-data = Mba’ekuaarã mbojuehepyre
+dc-synced-data-delete-button = Embogue mba’ekuaarã mbojuehepyre
 drop-down-menu-title-2 = { -product-mozilla-account } poravorã
 drop-down-menu-signed-in-as-v2 = Eike peteĩramo
 drop-down-menu-sign-out = Ñesẽ
@@ -464,6 +480,23 @@ drop-down-menu-sign-out-error-2 = Ore ñyrõ, iñapañuái embotykuévo ne rembi
 
 
 flow-container-back = Tapykue
+
+
+delete-sync-data-step-1 = Ku’e 1 2-gui
+delete-sync-data-confirm-pwd-heading = Ehaijey ne ñe’ẽñemi tekorosãrãve
+delete-sync-data-confirm-pwd-input-label = Ehai ne ñe’ẽñemi
+delete-sync-data-confirm-pwd-submit-button = Eku’ejey
+
+
+delete-sync-data-step-2 = Ku’e 2 2-gui
+delete-sync-data-heading = ¿Embogue mba’ekuaarã mbojuehepyre?
+delete-sync-data-this-device = { $deviceName } (ko mba’e’oka)
+delete-sync-data-unknown-device = Mba’e’oka jekuaa’ỹva
+delete-sync-data-sign-out-heading = Emboty ne rembiapo eheja hag̃ua mba’ekuaarã mbojuehe
+delete-sync-data-sign-out-badge = Emboty tembiapo
+delete-sync-data-cancel = Eheja
+delete-sync-data-delete = Mboguete
+delete-sync-data-delete-and-sign-out = Emboguete ha emboty jeike
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Ehaijey ne ñe’ẽñemi tekorosãrãve
@@ -725,6 +758,10 @@ delete-account-cancel-button = Heja
 delete-account-delete-button-2 = Mboguete
 
 
+delete-sync-data-page-title = Embogue mba’ekuaarã mbojuehepyre
+delete-sync-data-back-button-title = Eguevi ñembohekópe
+
+
 display-name-page-title =
     .title = Téra ehechauka hag̃ua
 display-name-input =
@@ -887,6 +924,7 @@ security-set-password = Emoĩ ñe’ẽñemi embojuehe hag̃ua ha eiporu peteĩv
 security-recent-activity-link = Ejecha mba’ete rembiapo ramoguavéva
 signout-sync-header = Jeikerã opámava
 signout-sync-session-expired = Oĩ ndoikoporãiva. Emboty tembiapo kundahára poravorãme ha ag̃amieve eha’ã jey.
+signout-sync-page-title = Jeikerã opámava
 
 
 tfa-row-backup-codes-title = Ayvu ñemoneĩrã jeykekoha
@@ -911,12 +949,15 @@ tfa-row-backup-phone-sim-swap-risk-link = Maranduve SIM ñemoambue rehegua
 passkey-sub-row-created-date = Heñói: { $createdDate }
 passkey-sub-row-last-used-date = Jeporu ramovéva: { $lastUsedDate }
 passkey-sub-row-delete-title = Emboguete ñe’ẽñemi
+passkey-sub-row-delete-label = Mboguete { $nickname }
+passkey-sub-row-remove-button = Mboguete
 passkey-delete-modal-heading = ¿Emboguete pe ñe’ẽñemi?
 passkey-delete-modal-cancel-button = Eheja
 passkey-delete-modal-confirm-button = Emboguete ñe’ẽñemi
 passkey-delete-success = Ñe’ẽñemi mboguetepyre
 passkey-delete-error = Iñapysẽ apañuái emboguévo ne ñe’ẽ ñemi jeikeha. Eha’ã jey ag̃amieve.
 passkey-sub-row-rename-title = Emboherajey ñe’ẽ ñemi jeikeha
+passkey-sub-row-rename-label = Mboherajey { $nickname }
 passkey-rename-modal-heading = Emboherajey ñe’ẽ ñemi jeikeha
 passkey-rename-modal-description = Ehai téra ko ñe’ẽ ñemi jeikerãme g̃uarã.
 passkey-rename-input-label = Ñe’ẽ ñemi jeikeha réra
@@ -947,6 +988,7 @@ passkey-row-header = Ñe’ẽñemi
 passkey-row-enabled = Myandypyre
 passkey-row-not-set = Heko’ỹva
 passkey-row-action-create = Moheñói
+passkey-row-action-create-label = Emoheñói ñe’ẽ ñimi
 passkey-row-description = Ejapo nde jeike ndahasýi ha tahekorosã eiporúvo pumbyry térã ambue mba’e’oka ojokupytýva eike hag̃ua ne mba’etépe.
 passkey-row-info-link-2 = Eikuaave
 passkey-row-max-limit-banner =
@@ -1131,14 +1173,17 @@ connect-another-device-cad-link = Embojuaju ambue mba’e’oka
 connect-another-device-not-now-link = Ani ko’ág̃a
 connect-another-device-android-complete-setup-message = Emoñepyrũ tembiapo { -brand-firefox }-pe Android peg̃uarã embohekopa hag̃ua
 connect-another-device-ios-complete-setup-message = Emoñepyrũ tembiapo { -brand-firefox }-pe iOS peg̃uarã embohekopa hag̃ua
+connect-another-device-page-title = Embojuaju ambue mba’e’oka
 
 
 cookies-disabled-header = Eikotevẽ ñembyaty pepeguáva ha kookie
 cookies-disabled-enable-prompt-2 = Emyandy umi kookie ha ñembyatyha pypegua ne kundahárape eikekuaa hag̃ua { -product-mozilla-account }-pe. Ejapóramo péicha, hendýta tembiapoite nemomandu’átava ne rembiapo pa’ũme.
 cookies-disabled-button-try-again = Eha’ã jey
 cookies-disabled-learn-more = Kuaave
+cookies-disabled-page-title = Orekova’erã kookie ha ñembyatyha
 
 
+index-page-title = Eike térã emoheñói mba’ete
 index-header = Emoinge ne ñanduti veve
 index-sync-header = Eku’e jey nde { -product-mozilla-account } ndive
 index-sync-subheader = Embojuehe ñe’ẽñemi, tendayke ha techaukaha tenda eiporuhápe { -brand-firefox }.
@@ -1172,6 +1217,15 @@ inline-recovery-key-setup-download-header = Embojuaju ne mba’ete
 inline-recovery-key-setup-download-subheader = Emboguejy ha eñongatu
 inline-recovery-key-setup-download-info = Eñongatu ko mba’eñemi tenda nemandu’a hag̃uáme; ndaikatumo’ãi eike jey kóvape tenondeve.
 inline-recovery-key-setup-hint-header = Ñemoñe’ẽ tekorosãrã
+inline-recovery-key-setup-create-page-title = Emoheñói mba’ete mba’eñemi guerujeyrã
+inline-recovery-key-setup-download-page-title = Emboguejy ne mba’ete mba’eñemi guerujeyrã
+inline-recovery-key-setup-hint-page-title = Embojuaju tape mba’eñemi guerujeyrã
+inline-recovery-setup-choice-page-title = Eiporavo mba’éichapa erujeýta
+inline-recovery-setup-download-codes-page-title = Eñongatu nde ykekpova ayvu
+inline-recovery-setup-confirm-code-page-title = Emoneĩ nde ykekpova ayvu
+inline-recovery-setup-phone-number-page-title = Embojuaju pumbyry guerujeyrã
+inline-recovery-setup-phone-code-page-title = Emoneĩ pumbyry guerujeyrã
+inline-recovery-setup-complete-page-title = Hendýma ñemoneĩ mokõi jeku’egua
 
 
 inline-totp-setup-cancel-setup-button = Eheja ñemboheko
@@ -1191,15 +1245,19 @@ inline-totp-setup-security-code-placeholder = Ayvu ñemoneĩgua
 inline-totp-setup-code-required-error = Ayvu ñemoneĩgua jerurepyre
 tfa-qr-code-alt = Eiporu { $code } ayvu emboheko hag̃ua ñemoneĩ mokõi jeku’épe tembiporu’i moneĩmbyre.
 inline-totp-setup-page-title = Ñemoneĩ mokõi jeku’épe
+inline-totp-setup-intro-page-title = Emboheko ñemoneĩ mokõi jeku’egua
+inline-totp-setup-enrol-page-title = Eike tembiporu’i ñemoneĩhávape
 
 
 page-not-found-heading = Kuatiarogue ojejuhu’ỹva
 page-not-found-home-button = Ñepyrũ
+page-not-found-page-title = Kuatiarogue ojejuhu’ỹva
 
 
 pair-auth-allow-heading-text = ¿Eikeramoite { -brand-firefox } ndive?
 pair-auth-allow-confirm-button = Héẽ, emboaje mba’e’oka
 pair-auth-allow-refuse-device-link = Nandéiramo, <a>emoambue ne ñe’ẽñemi</a>
+pair-auth-allow-page-title = Emoneĩ { -brand-firefox }-pe jeike
 
 
 pair-auth-complete-heading = Mba’e’oka oikepyréva
@@ -1212,6 +1270,8 @@ pair-auth-complete-manage-devices-link = Eñangareko mba’e’okáre
 pair-auth-complete-send-tab-heading = Emondokuaáma ndahetái tendayke
 pair-auth-complete-send-tab-device-connected = { $deviceFamily } { $deviceOS }-pe g̃uarã hendyhína.
 pair-auth-complete-send-tab-benefits = Emondokuaa pya’e tendayke ijurujáva, ñe’ẽñemi ha techaukaha mba’e’oka pa’ũme.
+pair-auth-complete-page-title = Mba’e’oka ojuajupyréva
+pair-auth-complete-send-tab-page-title = Emondokuaa’áma tendayke
 
 
 auth-totp-heading-w-default-service = Emoinge ayvu guerujeyrã <span>eku’e hag̃ua mba’ete ñembohekópe</span>
@@ -1220,14 +1280,17 @@ auth-totp-instruction = Embojuruja ne rembiporu’i ñemoneĩgua ha emoinge ayvu
 auth-totp-input-label = Emoinge ayvu 6 taíva
 auth-totp-confirm-button = Moneĩ
 auth-totp-code-required-error = Ayvu ñemoneĩgua jerurepyre
+auth-totp-page-title = Embojuaju mokõi jeku’egua ñemoneĩ ndive
 
 
 pair-wait-for-supp-heading-text = Oñemoneĩva’erã <span>pe ambue mba’e’oka guive</span>
+pair-wait-for-supp-page-title = Emoneĩ ambue mba’e’okápe
 
 
 pair-failure-header-v2 = Ojavy mba’e’oka ñembojuehe
 pair-failure-message-v2 = Noñembohekopái. Emoñepyrũ tembiapo ne ñanduti veve rupive.
 pair-failure-try-again-link = Eha’ã jey
+pair-failure-page-title = Ojavy mba’e’oka ñembojuehe
 
 
 pair-sync-header = Embojuehe { -brand-firefox } pumbyry térã tablétape
@@ -1261,19 +1324,25 @@ pair-download-description = Embojuehe hag̃ua { -brand-firefox } ne pumbyry tér
 pair-download-step-scan-qr = <b>Jeku’e { $stepNumber }</b>: Emboguejy { -brand-firefox } emoha’ãngávo ko QR ayvu ne pumbyry popegua moha’ãngaha rupive:
 pair-download-step-continue-sync = <b>Jeku’e { $stepNumber }</b>: Eiporavo “Ku’ejey embojuehe hag̃ua” embojuehe hag̃ua nde jeike { -brand-firefox } pumbyry rupive.
 pair-continue-to-sync-button = Eku’ejey embojuehe hag̃ua
+pair-choice-page-title = Embojuaju ambue mba’e’oka
+pair-choice-send-tab-page-title = Emondo tendayke ambue mba’e’okápe
+pair-download-page-title = Emboguejy { -brand-firefox } pumbyrýpe g̃uarã
 
 
 pair-success-header-2 = Mba’e’oka oikepyréva
 pair-success-message-2 = Embojuehe hekoitépe.
 pair-success-tab-close-message = Ko tendayke { -brand-firefox } ombotýta ijeheguiete.
+pair-success-page-title = Mba’e’oka oikepyréva
 
 
 pair-supp-allow-heading-text = Emoneĩ moñondive <span> { $email }</span> peg̃uarã
 pair-supp-allow-confirm-button = Emoneĩ ñemoñondive
 pair-supp-allow-cancel-link = Heja
+pair-supp-allow-page-title = Emoneĩ ñembojuehe
 
 
 pair-wait-for-auth-heading-text = Oñemoneĩva’erã <span>pe ambue mba’e’oka guive</span>
+pair-wait-for-auth-page-title = Emoneĩ ambue mba’e’okápe
 
 
 pair-unsupported-header = Eike eiporúvo tembiporu’i
@@ -1286,20 +1355,27 @@ pair-unsupported-connecting-mobile-instructions-v2 = Embojuruja { -brand-firefox
 pair-unsupported-learn-more-link-v2 = Eikuaave
 pair-unsupported-desktop-firefox-fallback-header-v2 = ¡Oops! Oĩ mba’e asẽvaíva.
 pair-unsupported-desktop-firefox-fallback-message-v2 = Emboty ko tendayke ha eha’ã jey.
+pair-unsupported-desktop-non-firefox-page-title = { -brand-firefox } jerurepyre
+pair-unsupported-system-camera-page-title = Eike eiporúvo tembiporu’i
+pair-unsupported-mobile-page-title = Embojuaju ne pumbyry rehe
+pair-unsupported-desktop-firefox-fallback-page-title = Oĩvaicha osẽvaíva
 
 
 pair2-authority-approve-sign-in-heading = ¿Emoneĩ jeike?
 pair2-authority-approve-sign-in-confirm-button = Héẽ, emoneĩ jeike ñepyrũ
 pair2-authority-approve-sign-in-change-password = ¿Ndaha’éi nde? <changePassword>Emoambue ne ñe’ẽñemi</changePassword>
+pair2-authority-approve-sign-in-page-title = Emoneĩ jeike
 
 
 pair2-authority-continue-on-mobile-heading = Eime ne mba’e’oka oku’évape
 pair2-authority-continue-on-mobile-description = Esegi jeku’e nde pumbyry térã tablétape.
 pair2-authority-continue-on-mobile-cancel-button = Eheja
+pair2-authority-continue-on-mobile-page-title = Eime ne pumbyrýpe
 
 
 pair2-authority-download-firefox-heading = Embojuruja { -brand-firefox } embojuehe hag̃ua
 pair2-authority-download-firefox-cta = Emboguejy { -brand-firefox }
+pair2-authority-download-firefox-page-title = Embojuruja { -brand-firefox } embojuehe hag̃ua
 
 
 pair2-authority-scan-qr-heading = Emoha’ãnga eike hag̃ua ambue mba’e’okápe
@@ -1307,10 +1383,12 @@ pair2-authority-scan-qr-instruction = Emoha’ãnga QR ayvu ne pumbyry térã ta
 pair2-authority-scan-qr-code-aria-label = QR ayvu eike hag̃ua ne mba’e’okápe
 pair2-authority-scan-qr-other-ways-link = Ambueháicha eike hag̃ua
 pair2-authority-scan-qr-skip-button = Ehasa ko’ág̃a
+pair2-authority-scan-qr-page-title = Emoha’ãnga eike hag̃ua ne pumbyrýpe
 
 
 pair2-authority-sync-success-heading-v2 = Ne mba’e’oka ojuajuhína
 pair2-authority-sync-success-sync-settings-button-v2 = Eñangareko mbojueherã ñembohekóre
+pair2-authority-sync-success-page-title = Mba’e’oka oikepyréva
 
 
 pair2-authority-timeout-and-cancel-timeout-heading = ¿Embojuajuse gueteri ne mba’e’oka?
@@ -1318,16 +1396,20 @@ pair2-authority-timeout-and-cancel-cancelled-heading = Hejapyre
 pair2-authority-timeout-and-cancel-canceled-description = Remoambuérõ ne remiandu térã embojoajusérõ ambue mba’e’oka, eha’ã jey.
 pair2-authority-timeout-and-cancel-try-again-button = Eha’ã jey
 pair2-authority-timeout-and-cancel-sync-settings-button = Sync ñemboheko
+pair2-authority-timeout-and-cancel-timeout-page-title = Jeike imbeguetereíma
+pair2-authority-timeout-and-cancel-cancelled-page-title = Ojejoko ñembojuehe
 
 
 pair2-supplicant-approve-sign-in-heading = Ejapova’erã embojuehe hag̃ua
 pair2-supplicant-approve-sign-in-instruction = Emoneĩ jeike ne mohendahápe.
 pair2-supplicant-approve-sign-in-cancel-button = Eheja
+pair2-supplicant-approve-sign-in-page-title = Ejapova’erã embojuehe hag̃ua
 
 
 pair2-supplicant-connect-this-device-heading = ¿Embojuaju ko mba’e’oka ne mba’etére?
 pair2-supplicant-connect-this-device-connect-button = Jeike
 pair2-supplicant-connect-this-device-cancel-button = Eheja
+pair2-supplicant-connect-this-device-page-title = Embojuaju mba’e’oka
 
 
 pair2-supplicant-download-firefox-heading-v2 = Embojuruja { -brand-firefox } ko mba’e’okápe
@@ -1336,14 +1418,20 @@ pair2-supplicant-download-firefox-opening-button = Ijurujahína { -brand-firefox
 pair2-supplicant-download-firefox-download-button = Emboguejy { -brand-firefox }
 pair2-supplicant-download-firefox-have-firefox-button = Aguerekóma { -brand-firefox }
 pair2-supplicant-download-firefox-learn-more-link = Eikuaave
+pair2-supplicant-download-firefox-page-title = Embojuruja { -brand-firefox } ko mba’e’okápe
+
+
+pair2-supplicant-connect-hint-page-title = Emohu’ã tembiporu’i mbojuehe
 
 
 pair2-supplicant-ready-to-scan-heading = Embojuaju hag̃ua mba’e’oka
 pair2-supplicant-ready-to-scan-instruction = Ne mohendahápe embojuruja { -brand-firefox }, eike <b>firefox.com/pair</b>-pe ha ejapo oĩva mba’erechahápe embojoaju hag̃ua ne pumbyry.
 pair2-supplicant-ready-to-scan-learn-more-link = Eikuaave
+pair2-supplicant-ready-to-scan-page-title = Ikatúma emoha’ãnga
 
 
 pair2-supplicant-sync-success-heading = Ne mba’e’oka ojuajuhína
+pair2-supplicant-sync-success-page-title = Mba’e’oka oikepyréva
 
 
 pair2-supplicant-timeout-and-cancel-timeout-heading = Ha’ete opámava ñeha’ãrõ
@@ -1351,6 +1439,9 @@ pair2-supplicant-timeout-and-cancel-timeout-description = Embojoaju hag̃ua ne p
 pair2-supplicant-timeout-and-cancel-cancelled-heading = Hejapyre
 pair2-supplicant-timeout-and-cancel-canceled-description = Eike hag̃ua mba’e’okápe eikese vove, eho <b>firefox.com/pair</b> ne mohendaha guive.
 pair2-supplicant-timeout-and-cancel-signed-in-heading = Ko mba’e’oka oñepyrũma hembiapo
+pair2-supplicant-timeout-and-cancel-timeout-page-title = Jeike imbeguetereíma
+pair2-supplicant-timeout-and-cancel-cancelled-page-title = Ojejoko ñembojuehe
+pair2-supplicant-timeout-and-cancel-signed-in-page-title = Pe mba’e’oka oikéma
 
 
 permissions-heading = { $serviceName } oikese amo:
@@ -1359,15 +1450,18 @@ permissions-label-display-name = Téra ehechauka hag̃ua
 permissions-label-avatar = Mba’ete ra’ãnga
 permissions-continue-button = Eku’ejey
 permissions-cancel-button = Eheja
+permissions-page-title = Ehechajey ñemoneĩ
 
 
 force-password-change-heading = Emoambuéke ne ñe’ẽñemi
+force-password-change-page-title = Emoambue ne ñe’ẽñemi
 
 
 service-welcome-signup-success-banner = { -product-mozilla-account } moneĩmbyre
 service-welcome-signin-success-banner = ¡Emoñepyrũ porã tembiapo!
 service-welcome-vpn-heading = Upéi: Emyandy VPN
 service-welcome-vpn-description = Eku’e oikoporã hag̃ua ne kundahára rekoñemi. Eho ta’ãngarupa ijurujávape ha emyandy.
+service-welcome-vpn-page-title = Emyandy VPN
 
 
 set-password-heading-v2 = Emoheñói ñe’ẽñemi embojuehe hag̃ua
@@ -1375,6 +1469,7 @@ set-password-info-v2 = Kóva ombopapapy ne mba’ekuaarã. Iñambueva’erã ne 
 
 
 set-password-passwordless-info = Ko ñe’ẽñemi ombopapapy ne mba’ekuaarã ojuehepyréva ha omohekorosã.
+set-password-page-title = Emoheñói ñe’ẽñemi embojuehe hag̃ua
 
 
 third-party-auth-callback-message = Eha’ãrõmína, ejeguerahajeyhína tembiporu’i oñemoneĩmbyrévape.
@@ -1387,6 +1482,7 @@ account-recovery-confirm-key-input-label =
 account-recovery-confirm-key-hint = Ne ñe’ẽ ñembyatyrã ha’e:
 account-recovery-confirm-key-button-2 = Ku’ejey
 account-recovery-lost-recovery-key-link-2 = ¿Nderejuhukuaái ne mba’ete jeguerujeyrã?
+account-recovery-confirm-key-page-title = Erujey ñe’ẽñemi mba’eñemi guerujeyrãndi
 
 
 complete-reset-pw-header-v2 = Emoheñói ñe’ẽñemi pyahu
@@ -1396,6 +1492,7 @@ complete-reset-pw-recovery-key-link = Eiporu mba’eñemi jeguerujeyrã
 reset-password-complete-banner-heading = Ojeguerujeýma ne ñe’ẽñemi.
 reset-password-complete-banner-message = Ani nderesarái emoheñóivo mba’eñemi pyahu mba’ete guerujeyrã { -product-mozilla-account } ñemboheko guive ani hag̃ua iñapañuái nde jeike.
 complete-reset-password-desktop-relay = { -brand-firefox } orahaukajeýta ndéve eiporu hag̃ua ñanduti veve rovamo’ãha eike rire ñandutípe.
+complete-reset-password-page-title = Emoheñói ñe’ẽñemi pyahu
 confirm-backup-code-reset-password-input-label = Ehai ayvu orekóva 10 tai
 confirm-backup-code-reset-password-confirm-button = Moneĩ
 confirm-backup-code-reset-password-subheader = Emoinge ayvu ñemoneĩrã jeykekoha
@@ -1425,10 +1522,12 @@ password-reset-forgot-heading = ¿Nderesaráipa ñe’ẽñemi?
 password-reset-email-input =
     .label = Ehai ne ñandutiveve
 password-reset-submit-button-2 = Ku’ejey
+password-reset-flow-page-title = Embojevyjey ne ñe’ẽñemi
 
 
 reset-password-complete-header = Oikojeýma ne ñe’ẽñemi
 reset-password-confirmed-cta = Eku’ejey { $serviceName } ndive
+reset-password-confirmed-page-title = Oñepyrũma ñe’ẽñemi ñemyatyrõ
 
 
 password-reset-recovery-method-header = Embojevyjey ne ñe’ẽñemi
@@ -1443,6 +1542,7 @@ password-reset-recovery-method-code-info =
     }
 password-reset-recovery-method-send-code-error-heading = Oiko apañuái emondóvo pe ayvu ne pumbyry jeguerujeyrãme
 password-reset-recovery-method-send-code-error-description = Eha’ã jey ag̃amieve térã eiporu nde ñemoneĩrã jeykekoha ayvu.
+password-reset-recovery-method-page-title = Erujey ñe’ẽñemi mba’eñemi guerujeyrã ndive
 
 
 reset-password-recovery-phone-flow-heading = Embojevyjey ne ñe’ẽñemi
@@ -1458,6 +1558,7 @@ reset-password-recovery-phone-code-verification-error-heading = Oiko peteĩ apa�
 reset-password-recovery-phone-general-error-description = Eha’ã jey ag̃amieve.
 reset-password-recovery-phone-invalid-code-error-description = Pe ayvu naiporãi térã ndoikovéima.
 reset-password-recovery-phone-invalid-code-error-link = ¿Eiporu ayvu ñemoneĩrã jeykekoha hendaguépe?
+reset-password-recovery-phone-page-title = Erujey ñe’ẽñemi pumbyry guerujeyrã ndive
 reset-password-with-recovery-key-verified-page-title = Ñe’ẽñemi jeguerujeypyre
 reset-password-complete-new-password-saved = ¡Ñe’ẽñemi pyahu ñongatupyre!
 reset-password-complete-recovery-key-created = Mba’ete mba’eñemi guerujeyrã moheñoimbyre. Emboguejy ha eñongatu.
@@ -1465,10 +1566,12 @@ reset-password-complete-recovery-key-download-info =
     Ko mba’eñemi tuichamba’e ojeguerujey
     hag̃ua mba’ekuaarãita nde resaráirõ ñe’ẽñemígui. <b>Emboguejy ha eñongatu tekorosãme
     ko’ag̃a, ndaikatumo’ãigui ejevy ko kuatiaroguépe uperire.</b>
+reset-password-with-recovery-key-verified-hint-page-title = Embojuaju tape mba’eñemi guerujeyrã
 
 
 server-error-heading = 500 Javy
 server-error-home-button = Ñepyrũ
+server-error-page-title = Mohendahavusu jejavy
 
 
 error-label = Javy:
@@ -1476,9 +1579,13 @@ validating-signin = Amoneĩ tembiapo ñepyrũ…
 complete-signin-error-header = Ñemoneĩha jejavy
 signin-link-expired-header = Juajuha ñemoneĩha ndoikovéima
 signin-link-expired-message-2 = Pe juajuha eikutuva’ekue ndoikovéima térã ojeporúma.
+complete-signin-error-page-title = Ojavy ñemoneĩ jeike rehegua
+complete-signin-validating-page-title = Tembiapo ñepyrũ ñemoneĩ
 
 
+signin-password-page-title = Ehai ne ñe’ẽñemi
 signin-cached-page-title = Eñemboheraguapy
+signin-alternative-auth-page-title = Eiporavo mba’éichapa eikéta
 signin-password-needed-header-2 = Ehai ñe’ẽñemi <span>ne { -product-mozilla-account }</span> peg̃uarã
 signin-button-start-syncing = Eñepyrũ ñembojuehe
 signin-subheader-without-logo-with-servicename = Eku’ejey { $serviceName }
@@ -1502,11 +1609,13 @@ report-signin-body = Og̃uahẽ ndéve ñanduti veve peteĩ jeikese ne mba’et�
 report-signin-submit-button = Emomarandu tembiaporã
 report-signin-support-link = ¿Mba’ére oiko ko’ãva?
 report-signin-error = Rombyasy, oiko apañuái emondóvo ne rembiapo.
+report-signin-page-title = Emomarandu jeike ñemoneĩ’ỹva
 signin-bounced-header = Rombyasy. Rojokóma ne mba’ete.
 signin-bounced-message = Ko ñanduti veve ñemoneĩgua romondóva { $email }-pe nog̃uahẽi ha rojokóma mba’ete romo’ã hag̃ua mba’ekuaarã { -brand-firefox } pegua.
 signin-bounced-help = Kóva ha’erõ ñanduti veve oikóva, <linkExternal>emombe’u oréve</linkExternal> ha roipytyvõta erekojey hag̃ua ne mba’ete.
 signin-bounced-create-new-account = ¿Ndereguerkovéima ñanduti veve? Emoheñói ipyahúva
 back = Tapykue
+signin-bounced-page-title = Mba’ete jokopyre
 
 
 signin-passkey-fallback-header = Emohu’ã jeike pyahu
@@ -1520,6 +1629,7 @@ signin-passkey-fallback-no-prf-description = Ko kundahára térã mba’e’oka 
 signin-passkey-fallback-unwrap-failed-heading = Pe ñe’ẽ ñemi nombojurujái ñembojuehe
 signin-passkey-fallback-unwrap-failed-description = Oĩ osẽ vaíva, upévare eikotevẽta ko’ág̃a ne ñe’ẽñemi.
 signin-passkey-fallback-wrap-unusable-link = Eikuaave
+signin-passkey-fallback-page-title = Ehai ñe’ẽñemi embojuehe hag̃ua
 
 
 signin-passwordless-code-heading = Emoinge ayvu ñemoneĩrã
@@ -1547,6 +1657,8 @@ signup-passwordless-code-subheading = Eñemboheraguapy hag̃ua eikotevẽ jeku�
 
 
 signin-passwordless-totp-required = Mokõi ñemoneĩ rehegua oñembojurujáma ne mba’etépe. Eike ne ñe’ẽñemi rupive.
+signin-passwordless-code-page-title = Eike ñanduti veve ayvu ndive
+signup-passwordless-code-page-title = Eñemboheraguapy ñanduti veve ayvu ndive
 
 
 signin-recovery-method-header = Eñemboheraguapy
@@ -1561,6 +1673,7 @@ signin-recovery-method-code-info-v2 =
     }
 signin-recovery-method-send-code-error-heading = Oiko apañuái emondóvo pe ayvu ne pumbyry jeguerujeyrãme
 signin-recovery-method-send-code-error-description = Eha’ã jey ag̃amieva térã eiporu nde ñemoneĩrã jeykekoha ayvu.
+signin-recovery-method-page-title = Eike peteĩ jeguerukuaajeyrã ndive
 
 
 signin-recovery-code-heading = Eñepyrũ tembiapo
@@ -1573,6 +1686,7 @@ signin-recovery-code-support-link = ¿Rejejokóma?
 signin-recovery-code-required-error = Ayvu ñemoneĩrã jeykekoha jerurepyre
 signin-recovery-code-use-phone-failure = Oiko apañuái emondóvo pe ayvu ne pumbyry jeguerujeyrãme
 signin-recovery-code-use-phone-failure-description = Eha’ã jey ag̃amieve.
+signin-recovery-code-page-title = Eike ñanduti ykekoha ayvu ndive
 
 
 signin-recovery-phone-flow-heading = Eñemboheraguapy
@@ -1589,10 +1703,12 @@ signin-recovery-phone-general-error-description = Eha’ã jey ag̃amieve.
 signin-recovery-phone-invalid-code-error-description = Pe ayvu naiporãi térã ndoikovéima
 signin-recovery-phone-invalid-code-error-link = ¿Eiporu ayvu ñemoneĩrã jeykekoha hendaguépe?
 signin-recovery-phone-success-message = Eike porãiterei. Ikatu ojeporu hu’ã meve eipuru jeýramo ne pumbyry guerujeyrã.
+signin-recovery-phone-page-title = Eike pumbyry guerujeyrã ndive
 
 
 signin-reported-header = Aguyje ne ñangareko rehe
 signin-reported-message = Ore aty oñemomarandu. Marandu’i kóva rehegua ore pytyvõ roñemo’ã hag̃ua iñañávagui.
+signin-reported-page-title = Jeike mombe’upyre
 
 
 signin-token-code-heading-2 = Emoinge ayvu ñemoneĩrã<span> ne { -product-mozilla-account }</span> peg̃uarã
@@ -1609,6 +1725,7 @@ signin-token-code-resend-code-countdown =
 signin-token-code-required-error = Ayvu ñemoneĩrã tekotevẽva
 signin-token-code-resend-error = Oiko apañuái. Noñemondokuaái mba’eñemi ipyahúva.
 signin-token-code-instruction-desktop-relay = { -brand-firefox } orahaukajeýta eimehápe eiporu hag̃ua ñanduti veve rovamo’ãha eñepyrũ rire tembiapo.
+signin-token-code-page-title = Emoneĩ jeike ñanduti veve ayvu ndive
 
 
 signin-totp-code-header = Eñemboheraguapy
@@ -1624,6 +1741,7 @@ signin-totp-code-other-account-link = Eiporu ambuéva mba’ete
 signin-totp-code-recovery-code-link = ¿Apañuái emoinge hag̃ua ayvu?
 signin-totp-code-required-error = Ayvu ñemoneĩgua jerurepyre
 signin-totp-code-desktop-relay = { -brand-firefox } orahaukajeýta eimehápe eiporu hag̃ua ñanduti veve rovamo’ãha eñepyrũ rire tembiapo.
+signin-totp-code-page-title = Eike mokõi jeku’egua ñemoneĩ ndive
 
 
 signin-unblock-header = Emoneĩ ko tembiapo ñepyrũ
@@ -1678,3 +1796,4 @@ signup-confirmed-sync-page-title = Ñembojuehe hendyhína
 
 update-firefox-heading = Tekotevẽ { -brand-firefox } mbohekopyahu
 update-firefox-download-button = Emboguejy mbohekopyahu ramovegua
+update-firefox-page-title = Tekotevẽ { -brand-firefox } hekopyahu

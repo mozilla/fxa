@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 303409a7e9558bab38a3ea22154f2757dbb7d5b2</title>
+  <title>Storybooks for commit c225d928e4992591c10786a24881905bd18eee82</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,15 +23,27 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 303409a7e9558bab38a3ea22154f2757dbb7d5b2</h1>
+  <h1>Storybooks for commit c225d928e4992591c10786a24881905bd18eee82</h1>
   <ul>
     <li><a href="./fxa-settings/">fxa-settings</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/8/2026, 6:24:13 AM UTC</dd>
+    <dd>12/8/2026, 5:02:19 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>Merge main into fxa-15255</pre></dd>
+    <dd><pre>fix(settings): align the Nova FlowContainer back arrow with the content</pre></dd>
+    <dt>Description</dt>
+    <dd><pre>Because:
+
+* In Nova, the FlowContainer back arrow sat 9.5px inside the content edge.
+
+This commit:
+
+* Offsets the title row by nova:start-[-9.5px] when the back button shows.
+* Keeps the 40px button target and the title gap, and holds in RTL.
+* Adds unit tests for the offset with and without the back button.
+
+Closes FXA-15255</pre></dd>
   </dl>
 </body>
 </html>
