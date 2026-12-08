@@ -9,6 +9,10 @@ import { StatsD } from 'hot-shots';
 import { strategy } from './auth-schemes/mfa';
 import { AuthLogger } from '../types';
 import { installMockFxaMailer } from '../../test/fixtures/fxa-mailer';
+import {
+  mfaOtpRequestResponseSchema,
+  mfaOtpVerifyResponseSchema,
+} from '@fxa/accounts/dto';
 
 const mocks = require('../../test/mocks');
 const getRoute = require('../../test/routes_helpers').getRoute;
@@ -174,8 +178,12 @@ describe('mfa', () => {
     // Due to how we mock this stuff, the auth strategy doesn't kick in, so test it directly.
     const authResult: any = await runAuthStrategyTest(verifyResult.accessToken);
 
-    expect(requestResult).toBeDefined();
-    expect(requestResult.status).toBe('success');
+    expect(mfaOtpRequestResponseSchema.parse(requestResult)).toEqual({
+      status: 'success',
+    });
+    expect(mfaOtpVerifyResponseSchema.safeParse(verifyResult).success).toBe(
+      true
+    );
     expect(code).toMatch(new RegExp(`^\\d{${config.mfa.otp.digits}}$`));
 
     expect(verifyResult).toBeDefined();
@@ -231,5 +239,55 @@ describe('mfa', () => {
     expect(error).toBeDefined();
     expect(error.errno).toBe(AppError.ERRNO.INVALID_MFA_TOKEN);
     expect(error.message).toBe('Invalid or expired MFA token');
+  });
+  describe('route validation', () => {
+    const options = (path: string) =>
+      getRoute(
+        require('./mfa').default(
+          customs,
+          db,
+          log,
+          mailer,
+          statsd,
+          config as any
+        ),
+        path,
+        'POST'
+      ).options;
+
+    it('uses the shared response DTOs', () => {
+      expect(options('/mfa/otp/request').response.schema.zodSchema).toBe(
+        mfaOtpRequestResponseSchema
+      );
+      expect(options('/mfa/otp/verify').response.schema.zodSchema).toBe(
+        mfaOtpVerifyResponseSchema
+      );
+    });
+
+    it.each(['/mfa/otp/request', '/mfa/otp/verify'])(
+      '%s accepts only a configured action',
+      (path) => {
+        const { payload } = options(path).validate;
+        expect(payload.validate({ action: 'test' })).toEqual({
+          action: 'test',
+        });
+        expect(() => payload.validate({ action: 'other' })).toThrow(
+          '"action" is invalid'
+        );
+        expect(() => payload.validate({})).toThrow('"action" is required');
+      }
+    );
+
+    it('/mfa/otp/verify accepts only a code of the configured length', () => {
+      const { payload } = options('/mfa/otp/verify').validate;
+      expect(() => payload.validate({ action, code: '123456' })).not.toThrow();
+      expect(() => payload.validate({ action })).not.toThrow();
+      expect(() => payload.validate({ action, code: '12345' })).toThrow(
+        '"code" is invalid'
+      );
+      expect(() => payload.validate({ action, code: '12345a' })).toThrow(
+        '"code" is invalid'
+      );
+    });
   });
 });

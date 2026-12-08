@@ -2,7 +2,6 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import * as isA from 'joi';
 import { Container } from 'typedi';
 import { StatsD } from 'hot-shots';
 import { SecurityEvent } from '@fxa/shared/db/mysql/legacy/models/auth/security-event';
@@ -16,6 +15,13 @@ import { AppError } from '@fxa/accounts/errors';
 import { FxaMailer } from '../senders/fxa-mailer';
 import { FxaMailerFormat } from '../senders/fxa-mailer-format';
 import { getClientServiceTags } from '../metrics/client-tags';
+import {
+  mfaOtpRequestRequestSchema,
+  mfaOtpRequestResponseSchema,
+  mfaOtpVerifyRequestSchema,
+  mfaOtpVerifyResponseSchema,
+} from '@fxa/accounts/dto';
+import { zodValidator } from './utils/zod';
 
 /** Customs interface for mfa specific operations. */
 interface Customs {
@@ -260,12 +266,10 @@ export const mfaRoutes = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            action: isA
-              .string()
-              .valid(...config.mfa.actions)
-              .required(),
-          }),
+          payload: zodValidator(mfaOtpRequestRequestSchema(config.mfa.actions)),
+        },
+        response: {
+          schema: zodValidator(mfaOtpRequestResponseSchema),
         },
       },
       handler: function (request: AuthRequest) {
@@ -282,21 +286,12 @@ export const mfaRoutes = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            code: isA
-              .string()
-              .length(config.mfa.otp.digits)
-              .regex(/^[0-9]+$/),
-            action: isA
-              .string()
-              .valid(...config.mfa.actions)
-              .required(),
-          }),
+          payload: zodValidator(
+            mfaOtpVerifyRequestSchema(config.mfa.actions, config.mfa.otp.digits)
+          ),
         },
         response: {
-          schema: isA.object({
-            accessToken: isA.string().required(),
-          }),
+          schema: zodValidator(mfaOtpVerifyResponseSchema),
         },
       },
       handler: function (request: AuthRequest) {

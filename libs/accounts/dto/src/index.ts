@@ -5,6 +5,7 @@
 export * from './lib/account.dto';
 export * from './lib/attached-client.dto';
 export * from './lib/linked-account.dto';
+export * from './lib/mfa.dto';
 export * from './lib/passkey.dto';
 export * from './lib/primitives';
 export * from './lib/recovery-codes.dto';
