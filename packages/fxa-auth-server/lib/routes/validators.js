@@ -351,17 +351,6 @@ module.exports.recoveryCode = function (len, base) {
   const regex = base || module.exports.BASE_36;
   return isA.string().regex(regex).min(8).max(len);
 };
-module.exports.recoveryCodes = function (codeCount, codeLen, base) {
-  return isA.object({
-    recoveryCodes: isA
-      .array()
-      .min(1)
-      .max(codeCount)
-      .unique()
-      .items(module.exports.recoveryCode(codeLen, base))
-      .required(),
-  });
-};
 
 module.exports.subscriptionsSubscriptionId = isA.string().max(255);
 module.exports.subscriptionsPlanId = isA.string().max(255);

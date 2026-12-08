@@ -613,62 +613,6 @@ describe('lib/routes/validators:', () => {
     });
   });
 
-  describe('backup authentication codes', () => {
-    it('allows base32 codes', () => {
-      expect(
-        validators
-          .recoveryCodes(2, 10)
-          .validate({ recoveryCodes: ['123456789A', '123456789B'] }).error
-      ).toBeFalsy();
-    });
-
-    it('allows base36 codes', () => {
-      expect(
-        validators
-          .recoveryCodes(1, 10)
-          .validate({ recoveryCodes: ['012345678L'] }).error
-      ).toBeFalsy();
-    });
-
-    it('detects missing backup authentication codes', () => {
-      expect(
-        validators.recoveryCodes(2, 10).validate({ recoveryCodes: [] }).error
-      ).toBeTruthy();
-      expect(validators.recoveryCodes(2, 10).validate({}).error).toBeTruthy();
-    });
-
-    it('detects improper count', () => {
-      expect(
-        validators.recoveryCodes(2, 10).validate({
-          recoveryCodes: ['123456789A', '123456789B', '123456789C'],
-        }).error
-      ).toBeTruthy();
-    });
-
-    it('detects duplicates', () => {
-      expect(
-        validators
-          .recoveryCodes(2, 10)
-          .validate({ recoveryCodes: ['1234567890', '1234567890'] }).error
-      ).toBeTruthy();
-    });
-
-    it('detects allows less than maximum', () => {
-      expect(
-        validators
-          .recoveryCodes(2, 10)
-          .validate({ recoveryCodes: ['123456789', '123456789'] }).error
-      ).toBeTruthy();
-    });
-
-    it('detects minimum', () => {
-      expect(
-        validators.recoveryCodes(2, 10).validate({ recoveryCodes: ['', ''] })
-          .error
-      ).toBeTruthy();
-    });
-  });
-
   describe('backup authentication code', () => {
     it('validates backup authentication codes', () => {
       expect(

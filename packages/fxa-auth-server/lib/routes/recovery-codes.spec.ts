@@ -6,11 +6,13 @@ import { Container } from 'typedi';
 import { createMock } from '@golevelup/ts-jest';
 import { AppError as error } from '@fxa/accounts/errors';
 import { BackupCodeManager } from '@fxa/accounts/two-factor';
+import Joi from 'joi';
 import { recoveryCodesExistsResponseSchema } from '@fxa/accounts/dto';
 import { AuthLogger } from '../types';
 import { installMockFxaMailer } from '../../test/fixtures/fxa-mailer';
 
 const mocks = require('../../test/mocks');
+const validators = require('./validators');
 const getRoute = require('../../test/routes_helpers').getRoute;
 const { AccountEventsManager } = require('../account-events');
 
@@ -313,6 +315,135 @@ describe('backup authentication codes', () => {
         'sessionTokenId',
         'recovery-code'
       );
+    });
+  });
+
+  describe('Zod schemas match the Joi schemas they replace', () => {
+    // Copies of the Joi schemas before the port, with a count of 8.
+    const joiCode = validators.recoveryCode(20, validators.BASE_36);
+    const joiCodes = Joi.object({
+      recoveryCodes: Joi.array()
+        .min(1)
+        .max(8)
+        .unique()
+        .items(joiCode)
+        .required(),
+    });
+    const joiSuccess = Joi.object({ success: Joi.boolean() });
+    const joiVerify = Joi.object({ code: joiCode });
+    const joiRemaining = Joi.object({ remaining: Joi.number() });
+
+    const routeOptions = (path: string, method: string) => {
+      const config = { recoveryCodes: { count: 8 } };
+      const all = require('./recovery-codes')(
+        log,
+        db,
+        config,
+        customs,
+        mailer,
+        glean
+      );
+      return getRoute(all, path, method).options;
+    };
+
+    // Request validation runs with the server's stripUnknown: true.
+    const joiResult = (schema: Joi.Schema, value: unknown, strip: boolean) => {
+      const { error, value: out } = schema.validate(value, {
+        stripUnknown: strip,
+      });
+      return error ? 'invalid' : out;
+    };
+    const zodResult = (validator: any, value: unknown) => {
+      try {
+        return validator.validate(value);
+      } catch {
+        return 'invalid';
+      }
+    };
+
+    const codesInputs = [
+      { recoveryCodes: ['123456789A', 'abcdefgh'] },
+      { recoveryCodes: ['123456789A'], metricsContext: { flowId: 'x' } },
+      { recoveryCodes: ['a'.repeat(20)] },
+      { recoveryCodes: Array.from({ length: 8 }, (_, i) => `code000${i}`) },
+      { recoveryCodes: Array.from({ length: 9 }, (_, i) => `code000${i}`) },
+      { recoveryCodes: ['aaaaaaaa', 'aaaaaaaa'] },
+      { recoveryCodes: [] },
+      { recoveryCodes: ['1234567'] },
+      { recoveryCodes: ['a'.repeat(21)] },
+      { recoveryCodes: ['12345678-'] },
+      { recoveryCodes: [12345678] },
+      { recoveryCodes: '123456789A' },
+      {},
+    ];
+
+    it.each([
+      ['/recoveryCodes', 'POST'],
+      ['/mfa/recoveryCodes', 'POST'],
+      ['/recoveryCodes', 'PUT'],
+      ['/mfa/recoveryCodes', 'PUT'],
+    ])('%s %s accepts and rejects the same payloads', (path, method) => {
+      const { validate, response } = routeOptions(path, method);
+      for (const input of codesInputs) {
+        expect([input, zodResult(validate.payload, input)]).toEqual([
+          input,
+          joiResult(joiCodes, input, true),
+        ]);
+      }
+      for (const output of [{ success: true }, {}, { success: 1 }, { x: 1 }]) {
+        expect([output, zodResult(response.schema, output)]).toEqual([
+          output,
+          joiResult(joiSuccess, output, false),
+        ]);
+      }
+    });
+
+    it('GET /recoveryCodes validates the same responses', () => {
+      const { response } = routeOptions('/recoveryCodes', 'GET');
+      for (const output of [
+        ...codesInputs,
+        { recoveryCodes: ['abcdefgh'], uid: 'x' },
+      ]) {
+        expect([output, zodResult(response.schema, output)]).toEqual([
+          output,
+          joiResult(joiCodes, output, false),
+        ]);
+      }
+    });
+
+    it('POST /session/verify/recoveryCode is as permissive as Joi', () => {
+      const { validate, response } = routeOptions(
+        '/session/verify/recoveryCode',
+        'POST'
+      );
+      for (const input of [
+        { code: '123456789A' },
+        { code: 'abcdefghijklmnopqrst' },
+        { code: '123456789A', metricsContext: { flowId: 'x' } },
+        {},
+        { code: '1234567' },
+        { code: 'a'.repeat(21) },
+        { code: '12345678-' },
+        { code: '' },
+        { code: 12345678 },
+        { code: null },
+      ]) {
+        expect([input, zodResult(validate.payload, input)]).toEqual([
+          input,
+          joiResult(joiVerify, input, true),
+        ]);
+      }
+      for (const output of [
+        { remaining: 3 },
+        {},
+        { remaining: true },
+        { x: 1 },
+      ]) {
+        expect([output, zodResult(response.schema, output)]).toEqual([
+          output,
+          joiResult(joiRemaining, output, false),
+        ]);
+      }
     });
   });
 });
