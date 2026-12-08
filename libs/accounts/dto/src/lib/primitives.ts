@@ -84,3 +84,9 @@ export const email = z
       (/[^\x00-\x7F]/.test(domain) || EMAIL_DOMAIN.test(domain))
     );
   });
+
+/** Port of the auth server's `validators.clientId()`. OAuth routes use oauthClientId. */
+export const clientIdHex = z
+  .string()
+  .regex(/^(?:[a-fA-F0-9]{2})+$/)
+  .length(16);

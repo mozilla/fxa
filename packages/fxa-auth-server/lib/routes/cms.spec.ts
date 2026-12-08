@@ -6,9 +6,12 @@ import crypto from 'crypto';
 import { Container } from 'typedi';
 import { createMock, DeepMocked } from '@golevelup/ts-jest';
 import { StatsD } from 'hot-shots';
+import Joi from 'joi';
+import { z } from 'zod';
 import { AuthLogger } from '../types';
 
 const { getRoute } = require('../../test/routes_helpers');
+const validators = require('./validators');
 
 let log: any,
   mockConfig: any,
@@ -910,6 +913,155 @@ describe('cms', () => {
 
       expect(legalTermsRoute.method).toBe('GET');
       expect(legalTermsRoute.options.validate.query).toBeTruthy();
+    });
+  });
+  describe('Zod schemas', () => {
+    const { relyingPartyQuery, legalTermsQuery, defaultCmsQuery } =
+      jest.requireActual('@fxa/shared/cms');
+
+    // The field tree a GraphQL selection set asks Strapi for.
+    const selected = (node: any): any =>
+      node.selectionSet
+        ? Object.fromEntries(
+            node.selectionSet.selections.map((field: any) => [
+              field.name.value,
+              selected(field),
+            ])
+          )
+        : true;
+    const rootField = (query: any) =>
+      query.definitions[0].selectionSet.selections[0];
+
+    // The field tree of a Zod schema, without its optional and null wrappers.
+    const declared = (schema: z.ZodType): any => {
+      let def = schema.def as any;
+      while (def.type === 'optional' || def.type === 'nullable') {
+        def = def.innerType.def;
+      }
+      return def.type === 'object'
+        ? Object.fromEntries(
+            Object.entries(def.shape).map(([key, value]) => [
+              key,
+              declared(value as z.ZodType),
+            ])
+          )
+        : true;
+    };
+
+    const options = (path: string) => getRoute(routes, path, 'GET').options;
+    const parse = (validator: any, value: unknown) => {
+      try {
+        return validator.validate(value);
+      } catch {
+        return 'invalid';
+      }
+    };
+
+    it('declares every field that the Strapi queries select', () => {
+      expect(
+        declared(options('/cms/config').response.schema.zodSchema)
+      ).toEqual(selected(rootField(relyingPartyQuery)));
+      expect(
+        declared(options('/cms/default').response.schema.zodSchema)
+      ).toEqual(selected(rootField(defaultCmsQuery)));
+      // LegalTermsResultUtil returns the Terms component.
+      const terms = rootField(legalTermsQuery).selectionSet.selections.find(
+        (field: any) => field.name.value === 'Terms'
+      );
+      expect(
+        declared(options('/cms/legal-terms').response.schema.zodSchema)
+      ).toEqual(selected(terms));
+    });
+
+    it('accepts the responses that the handlers return', () => {
+      const config = options('/cms/config').response.schema;
+      for (const output of [
+        {},
+        createBaseConfig(),
+        createBaseConfig({ shared: { buttonColor: null, backgrounds: null } }),
+      ]) {
+        expect(parse(config, output)).toEqual(output);
+      }
+      expect(parse(config, createBaseConfig({ secret: 'x' }))).toBe('invalid');
+
+      const legal = options('/cms/legal-terms').response.schema;
+      const terms = {
+        label: 'Terms',
+        termsOfServiceLink: 'https://example.com/tos',
+        privacyNoticeLink: 'https://example.com/privacy',
+        fontSize: 'default',
+      };
+      expect(parse(legal, terms)).toEqual(terms);
+      expect(parse(legal, null)).toBeNull();
+      expect(parse(legal, { ...terms, fontSize: 'huge' })).toBe('invalid');
+
+      const defaults = options('/cms/default').response.schema;
+      expect(parse(defaults, {})).toEqual({});
+      expect(parse(defaults, { promoQrImageUrl: null })).toEqual({
+        promoQrImageUrl: null,
+      });
+      expect(parse(defaults, { other: 'x' })).toBe('invalid');
+    });
+
+    // The Joi schemas that the Zod schemas must match. Hapi runs request
+    // validation with stripUnknown: true.
+    const joiParse = (schema: Joi.Schema, value: unknown) => {
+      const { error, value: out } = schema.validate(value, {
+        stripUnknown: true,
+      });
+      return error ? 'invalid' : out;
+    };
+
+    it('GET /cms/config accepts and rejects the same queries as Joi', () => {
+      const joiQuery = Joi.object({
+        clientId: validators.clientId.required(),
+        entrypoint: validators.entrypoint,
+      });
+      const query = options('/cms/config').validate.query;
+      for (const input of [
+        { clientId: 'dcdb5ae7add825d2', entrypoint: 'desktop-sync' },
+        { clientId: 'DCDB5AE7ADD825D2', entrypoint: 'a.b_c-9' },
+        { clientId: 'dcdb5ae7add825d2', entrypoint: 'x', utm: 'y' },
+        { clientId: 'dcdb5ae7add825d2', entrypoint: 'a'.repeat(256) },
+        { clientId: 'dcdb5ae7add825d2', entrypoint: 'a'.repeat(257) },
+        { clientId: 'dcdb5ae7add825d2', entrypoint: 'a b' },
+        { clientId: 'dcdb5ae7add825d2', entrypoint: '' },
+        { clientId: 'dcdb5ae7add825d2' },
+        { clientId: 'dcdb5ae7add825', entrypoint: 'x' },
+        { clientId: 'zcdb5ae7add825d2', entrypoint: 'x' },
+        { entrypoint: 'x' },
+      ]) {
+        expect([input, parse(query, input)]).toEqual([
+          input,
+          joiParse(joiQuery, input),
+        ]);
+      }
+    });
+
+    it('GET /cms/legal-terms accepts and rejects the same queries as Joi', () => {
+      const joiQuery = Joi.object({
+        clientId: validators.clientId.optional(),
+        service: validators.service.optional(),
+      });
+      const query = options('/cms/legal-terms').validate.query;
+      for (const input of [
+        { clientId: 'dcdb5ae7add825d2' },
+        { service: 'sync' },
+        { service: 'a-B-9' },
+        { service: '' },
+        { service: 'a'.repeat(16) },
+        { service: 'a'.repeat(17) },
+        { service: 'a_b' },
+        { clientId: 'dcdb5ae7add825d2', service: 'sync' },
+        { clientId: 'xyz' },
+        { other: 'x' },
+        {},
+      ]) {
+        expect([input, parse(query, input)]).toEqual([
+          input,
+          joiParse(joiQuery, input),
+        ]);
+      }
     });
   });
 });

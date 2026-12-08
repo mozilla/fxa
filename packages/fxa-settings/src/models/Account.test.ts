@@ -48,6 +48,7 @@ jest.mock('../lib/channels/firefox', () => ({
   __esModule: true,
   default: {
     passwordChanged: jest.fn(),
+    profileChanged: jest.fn(),
   },
 }));
 
@@ -193,6 +194,69 @@ describe('Account', () => {
       expect(updateExtendedAccountState).toHaveBeenCalledWith(
         expect.objectContaining({ hasPassword: true })
       );
+    });
+  });
+
+  describe('uploadAvatar', () => {
+    let account: Account;
+    const authClient: any = {
+      createOAuthToken: jest.fn().mockResolvedValue({ access_token: 'at' }),
+    };
+    const file = new Blob(['x'], { type: 'image/png' });
+
+    beforeEach(() => {
+      jest.clearAllMocks();
+      (getFullAccountData as jest.Mock).mockReturnValue({ uid: 'abc' });
+      (sessionToken as jest.Mock).mockReturnValue('tok');
+      account = new Account(authClient);
+    });
+
+    it('stores the avatar id and url from the profile server', async () => {
+      global.fetch = jest.fn().mockResolvedValue({
+        ok: true,
+        json: () =>
+          Promise.resolve({
+            id: 'a'.repeat(32),
+            url: 'https://example.com/a.png',
+          }),
+      });
+      await account.uploadAvatar(file);
+      expect(global.fetch).toHaveBeenCalledWith(
+        'default-url/v1/avatar/upload',
+        {
+          method: 'POST',
+          headers: { Authorization: 'Bearer at', 'Content-Type': 'image/png' },
+          body: file,
+        }
+      );
+      expect(updateExtendedAccountState).toHaveBeenCalledWith({
+        avatar: {
+          id: 'a'.repeat(32),
+          url: 'https://example.com/a.png',
+          isDefault: false,
+        },
+      });
+    });
+
+    it('stores a null avatar id when the response has none', async () => {
+      global.fetch = jest.fn().mockResolvedValue({
+        ok: true,
+        json: () => Promise.resolve({ url: 'https://example.com/a.png' }),
+      });
+      await account.uploadAvatar(file);
+      expect(updateExtendedAccountState).toHaveBeenCalledWith({
+        avatar: {
+          id: null,
+          url: 'https://example.com/a.png',
+          isDefault: false,
+        },
+      });
+    });
+
+    it('throws the status when the upload fails', async () => {
+      global.fetch = jest.fn().mockResolvedValue({ ok: false, status: 413 });
+      await expect(account.uploadAvatar(file)).rejects.toThrow('413');
+      expect(updateExtendedAccountState).not.toHaveBeenCalled();
     });
   });
 
