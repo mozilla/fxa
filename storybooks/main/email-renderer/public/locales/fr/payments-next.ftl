@@ -73,7 +73,7 @@ cart-free-trial-mismatch-error = Votre éligibilité à l’essai gratuit a chan
 
 ## Error pages - Payment method failure messages
 
-intent-card-error = La transaction n’a pas pu être traitée. Veuillez vérifier les informations relatives à votre carte bancaire et réessayez.
+intent-card-error = La transaction n’a pas pu être traitée. Veuillez vérifier les informations relatives à votre carte bancaire et réessayer.
 intent-expired-card-error = Il semble que votre carte bancaire ait expiré. Essayez avec une autre carte.
 intent-payment-error-try-again = Hum, une erreur s’est produite lors de l’autorisation du paiement. Réessayez ou contactez l’émetteur de votre carte.
 intent-payment-error-get-in-touch = Hum, une erreur s’est produite lors de l’autorisation du paiement. Contactez l’émetteur de votre carte.
@@ -340,18 +340,12 @@ next-coupon-submit = Appliquer
 
 free-trial-content-trial-expires = Votre essai gratuit expire le { $date }.
 free-trial-content-trial-cancelled = Votre essai gratuit a été annulé.
-
-# Charge info strings - with tax, per interval
-
 free-trial-content-charge-info-with-tax-day = Vous serez facturé·e { $amount } + { $tax } de taxes par jour après la fin de l’essai gratuit, le { $date }.
 free-trial-content-charge-info-with-tax-week = Vous serez facturé·e { $amount } + { $tax } de taxes par semaine après la fin de l’essai gratuit, le { $date }.
 free-trial-content-charge-info-with-tax-month = Vous serez facturé·e { $amount } + { $tax } de taxes par mois après la fin de l’essai gratuit, le { $date }.
 free-trial-content-charge-info-with-tax-halfyear = Vous serez facturé·e { $amount } + { $tax } de taxes tous les six mois après la fin de l’essai gratuit, le { $date }.
 free-trial-content-charge-info-with-tax-year = Vous serez facturé·e { $amount } + { $tax } de taxes par an après la fin de l’essai gratuit, le { $date }.
 free-trial-content-charge-info-with-tax-default = Vous serez facturé·e { $amount } + { $tax } de taxes après la fin de l’essai gratuit, le { $date }.
-
-# Charge info strings - no tax, per interval
-
 free-trial-content-charge-info-no-tax-day = Vous serez facturé·e { $amount } par jour après la fin de l’essai gratuit, le { $date }.
 free-trial-content-charge-info-no-tax-week = Vous serez facturé·e { $amount } par semaine après la fin de l’essai gratuit, le { $date }.
 free-trial-content-charge-info-no-tax-month = Vous serez facturé·e { $amount } par mois après la fin de l’essai gratuit, le { $date }.
@@ -385,17 +379,14 @@ free-trial-content-link-view-invoice-aria = Voir la facture pour { $productName 
 free-trial-content-trial-ended = Votre essai gratuit a pris fin le <bold>{ $date }</bold>.
 free-trial-content-could-not-process-payment = Nous n’avons pas pu traiter votre paiement. Mettez à jour votre moyen de paiement pour rétablir l’accès. Le traitement peut prendre jusqu’à 24 heures et varie selon la banque ou le moyen de paiement.
 free-trial-content-button-update-payment = Mettre à jour le moyen de paiement
-
-# Component - Header
-
 payments-header-help =
-    .title = Aide
-    .aria-label = Aide
     .alt = Aide
+    .aria-label = Aide
+    .title = Aide
 payments-header-bento =
-    .title = Produits { -brand-mozilla }
-    .aria-label = Produits { -brand-mozilla }
     .alt = Logo { -brand-mozilla }
+    .aria-label = Produits { -brand-mozilla }
+    .title = Produits { -brand-mozilla }
 payments-header-bento-close =
     .alt = Fermer
 payments-header-bento-tagline = Autres produits de { -brand-mozilla } qui protègent votre vie privée
@@ -435,8 +426,8 @@ interstitial-offer-button-keep-subscription = Conserver l’abonnement
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Chargement…
     .alt = Chargement…
+    .aria-label = Chargement…
 
 ## Payment method management page - Stripe
 
@@ -504,7 +495,7 @@ free-trial-first-charge-message-yearly = Vous serez facturé·e { $firstPrice } 
 
 next-coupon-success = Votre forfait sera automatiquement renouvelé au prix courant.
 # $couponDurationDate (Date) - The date at which the coupon is no longer valid, and the subscription is billed the list price.
-next-coupon-success-repeating = Votre forfait sera automatiquement renouvelé au bout de { $couponDurationDate } au prix courant.
+next-coupon-success-repeating = Votre forfait sera automatiquement renouvelé après le { $couponDurationDate } au prix courant.
 
 ## Select Tax Location
 
@@ -550,7 +541,7 @@ resubscribe-success-dialog-title = Merci ! Tout est prêt.
 ## $last4 (String) - The last four digits of the default payment method card.
 ## $currentPeriodEnd (Date) - The date of the next charge.
 
-stay-subscribed-next-charge-with-tax = Votre prochain paiement sera de { $nextInvoiceTotal } + { $taxDue } de taxes sur { $currentPeriodEnd }.
+stay-subscribed-next-charge-with-tax = Votre prochain paiement sera de { $nextInvoiceTotal } + { $taxDue } de taxes le { $currentPeriodEnd }.
 stay-subscribed-next-charge-no-tax = Votre prochain paiement sera de { $nextInvoiceTotal } le { $currentPeriodEnd }.
 
 ## $billOnDate (Date) - The billing date of the current invoice (e.g., September 8, 2025)
@@ -700,7 +691,7 @@ metadata-description-default = La page demandée n’a pas été trouvée.
 
 ## Coupon Error Messages
 
-next-coupon-error-cannot-redeem = Le code que vous avez saisi ne peut être utilisé : votre compte est déjà abonné à l’un de nos services.
+next-coupon-error-cannot-redeem = Le code que vous avez saisi ne peut être utilisé : votre compte a déjà été abonné à l’un de nos services.
 next-coupon-error-expired = Le code que vous avez saisi a expiré.
 next-coupon-error-generic = Une erreur s’est produite lors du traitement du code. Veuillez réessayer.
 next-coupon-error-invalid = Le code que vous avez saisi est invalide.
@@ -718,7 +709,7 @@ stay-subscribed-error-general = Un problème est survenu lors du renouvellement 
 
 ## Manage Payment Method Error Messages
 
-manage-payment-method-intent-error-card-declined = La transaction n’a pas pu être traitée. Veuillez vérifier les informations relatives à votre carte bancaire et réessayez.
+manage-payment-method-intent-error-card-declined = La transaction n’a pas pu être traitée. Veuillez vérifier les informations relatives à votre carte bancaire et réessayer.
 manage-payment-method-intent-error-expired-card-error = Il semble que votre carte bancaire ait expiré. Essayez avec une autre carte.
 manage-payment-method-intent-error-try-again = Hum, une erreur s’est produite lors de l’autorisation du paiement. Réessayez ou contactez l’émetteur de votre carte.
 manage-payment-method-intent-error-get-in-touch = Hum, une erreur s’est produite lors de l’autorisation du paiement. Contactez l’émetteur de votre carte.
