@@ -607,19 +607,48 @@ describe('passkey wraps routes', () => {
       });
 
       it('accepts a base64url credential id', () => {
-        expect(
-          schema.validate({ credentialId: CREDENTIAL_ID }).error
-        ).toBeUndefined();
+        expect(schema.validate({ credentialId: CREDENTIAL_ID })).toEqual({
+          credentialId: CREDENTIAL_ID,
+        });
       });
 
       it('rejects standard base64 in place of base64url', () => {
-        expect(
-          schema.validate({ credentialId: 'AAAA/AAAAAAAAAA+' }).error
-        ).toBeDefined();
+        expect(() =>
+          schema.validate({ credentialId: 'AAAA/AAAAAAAAAA+' })
+        ).toThrow('"credentialId" is invalid');
       });
 
       it('requires a credential id', () => {
-        expect(schema.validate({}).error).toBeDefined();
+        expect(() => schema.validate({})).toThrow('"credentialId" is required');
+      });
+    });
+
+    describe('response validation', () => {
+      let schema: Schema;
+
+      beforeEach(() => {
+        schema = buildGetRoute().options.response.schema as Schema;
+      });
+
+      const stored = () => ({ ...validEnvelope(), createdAt: WRAP_CREATED_AT });
+
+      it('accepts the stored envelope', () => {
+        expect(schema.validate(stored())).toEqual(stored());
+      });
+
+      it.each(Object.entries(V1_WIDTHS))(
+        'rejects a %s that is not %i bytes',
+        (name, bytes) => {
+          expect(() =>
+            schema.validate({ ...stored(), [name]: field(bytes + 1, 0x01) })
+          ).toThrow(`"${name}" is invalid`);
+        }
+      );
+
+      it('rejects an unknown key', () => {
+        expect(() => schema.validate({ ...stored(), extra: 1 })).toThrow(
+          '"extra" is not allowed'
+        );
       });
     });
   });

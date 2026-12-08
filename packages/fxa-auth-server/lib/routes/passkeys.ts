@@ -27,6 +27,14 @@ import { GleanMetricsType } from '../metrics/glean';
 import PASSKEYS_API_DOCS from '../../docs/swagger/passkeys-api';
 import validators from './validators';
 import {
+  passkeyCredentialIdParamsSchema,
+  passkeyDeleteResponseSchema,
+  passkeyListResponseSchema,
+  passkeyRenameRequestSchema,
+  passkeyResponseSchema as passkeyResponseDto,
+} from '@fxa/accounts/dto';
+import { zodValidator } from './utils/zod';
+import {
   RegistrationResponseJSON,
   AuthenticationResponseJSON,
 } from '@simplewebauthn/server';
@@ -1091,7 +1099,7 @@ export const passkeyRoutes = (
           payload: false,
         },
         response: {
-          schema: isA.array().items(passkeyResponseSchema),
+          schema: zodValidator(passkeyListResponseSchema),
         },
       },
       handler: function (request: AuthRequest) {
@@ -1111,12 +1119,10 @@ export const passkeyRoutes = (
           payload: false,
         },
         validate: {
-          params: isA.object({
-            credentialId: base64urlCredentialId().required(),
-          }),
+          params: zodValidator(passkeyCredentialIdParamsSchema),
         },
         response: {
-          schema: isA.object({}),
+          schema: zodValidator(passkeyDeleteResponseSchema),
         },
       },
       handler: function (request: AuthRequest) {
@@ -1285,15 +1291,11 @@ export const passkeyRoutes = (
           payload: false,
         },
         validate: {
-          params: isA.object({
-            credentialId: base64urlCredentialId().required(),
-          }),
-          payload: isA.object({
-            name: isA.string().min(1).max(255).required(),
-          }),
+          params: zodValidator(passkeyCredentialIdParamsSchema),
+          payload: zodValidator(passkeyRenameRequestSchema),
         },
         response: {
-          schema: passkeyResponseSchema,
+          schema: zodValidator(passkeyResponseDto),
         },
       },
       handler: function (request: AuthRequest) {

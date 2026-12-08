@@ -2779,49 +2779,27 @@ describe('passkeys routes', () => {
       );
     });
 
-    describe('DELETE /passkey/{credentialId}', () => {
-      let schema: Schema;
-      beforeEach(() => {
-        schema = getSchema('/passkey/{credentialId}', 'DELETE', 'params');
-      });
+    describe.each(['DELETE', 'PATCH'])(
+      '%s /passkey/{credentialId}',
+      (method) => {
+        let schema: Schema;
+        beforeEach(() => {
+          schema = getSchema('/passkey/{credentialId}', method, 'params');
+        });
 
-      it('accepts a base64url credentialId', () => {
-        const { error } = schema.validate({ credentialId: VALID_CRED_ID });
-        expect(error).toBeUndefined();
-      });
+        it('accepts a base64url credentialId', () => {
+          expect(schema.validate({ credentialId: VALID_CRED_ID })).toEqual({
+            credentialId: VALID_CRED_ID,
+          });
+        });
 
-      it('rejects a non-base64url credentialId', () => {
-        const { error } = schema.validate({ credentialId: 'has/slash' });
-        expect(error?.details).toEqual([
-          expect.objectContaining({
-            path: ['credentialId'],
-            type: 'string.pattern.base',
-          }),
-        ]);
-      });
-    });
-
-    describe('PATCH /passkey/{credentialId}', () => {
-      let schema: Schema;
-      beforeEach(() => {
-        schema = getSchema('/passkey/{credentialId}', 'PATCH', 'params');
-      });
-
-      it('accepts a base64url credentialId', () => {
-        const { error } = schema.validate({ credentialId: VALID_CRED_ID });
-        expect(error).toBeUndefined();
-      });
-
-      it('rejects a non-base64url credentialId', () => {
-        const { error } = schema.validate({ credentialId: 'has/slash' });
-        expect(error?.details).toEqual([
-          expect.objectContaining({
-            path: ['credentialId'],
-            type: 'string.pattern.base',
-          }),
-        ]);
-      });
-    });
+        it('rejects a non-base64url credentialId', () => {
+          expect(() => schema.validate({ credentialId: 'has/slash' })).toThrow(
+            '"credentialId" is invalid'
+          );
+        });
+      }
+    );
   });
 
   describe('passkeyResponseSchema', () => {
@@ -2888,7 +2866,7 @@ describe('passkeys routes', () => {
       ]);
     });
 
-    // The Joi routes keep their own copy until they move to Zod.
+    // POST /passkey/registration/finish keeps a Joi copy until it moves to Zod.
     it.each([
       ['a well-formed passkey', VALID_PASSKEY],
       [
@@ -2920,25 +2898,44 @@ describe('passkeys routes', () => {
       expect(passkeyResponseDto.safeParse(passkey).success).toBe(joiAccepts);
     });
 
-    // `GET /passkeys` returns an array, the other two a single object.
-    const routeCases: Array<[string, string, unknown]> = [
-      ['POST', '/passkey/registration/finish', BAD_AAGUID_PASSKEY],
-      ['GET', '/passkeys', [BAD_AAGUID_PASSKEY]],
-      ['PATCH', '/passkey/{credentialId}', BAD_AAGUID_PASSKEY],
-    ];
+    it('POST /passkey/registration/finish validates its response against the schema', () => {
+      const { error } = getResponseSchema(
+        'POST',
+        '/passkey/registration/finish'
+      ).validate(BAD_AAGUID_PASSKEY);
+      expect(error?.details[0]).toEqual(
+        expect.objectContaining({
+          context: expect.objectContaining({ key: 'aaguid' }),
+          type: 'string.pattern.base',
+        })
+      );
+    });
 
-    it.each(routeCases)(
-      '%s %s validates its response against the schema',
-      (method, path, response) => {
-        const { error } = getResponseSchema(method, path).validate(response);
-        expect(error?.details[0]).toEqual(
-          expect.objectContaining({
-            context: expect.objectContaining({ key: 'aaguid' }),
-            type: 'string.pattern.base',
-          })
-        );
+    // `GET /passkeys` returns an array, PATCH a single object.
+    it.each([
+      ['GET', '/passkeys', [BAD_AAGUID_PASSKEY], '"[0].aaguid" is invalid'],
+      [
+        'PATCH',
+        '/passkey/{credentialId}',
+        BAD_AAGUID_PASSKEY,
+        '"aaguid" is invalid',
+      ],
+    ])(
+      '%s %s validates its response against the Zod schema',
+      (method, path, response, message) => {
+        expect(() =>
+          getResponseSchema(method, path).validate(response)
+        ).toThrow(message);
       }
     );
+
+    it('DELETE /passkey/{credentialId} rejects a non-empty response', () => {
+      expect(() =>
+        getResponseSchema('DELETE', '/passkey/{credentialId}').validate({
+          deleted: true,
+        })
+      ).toThrow('"deleted" is not allowed');
+    });
 
     describe('POST /passkey/verification/start', () => {
       it('accepts the options SimpleWebAuthn generates, extensions key included', () => {

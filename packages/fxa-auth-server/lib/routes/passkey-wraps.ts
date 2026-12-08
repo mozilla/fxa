@@ -28,6 +28,11 @@ import {
 } from './passkeys';
 import type { Customs, DB } from './passkeys';
 import PASSKEYS_API_DOCS from '../../docs/swagger/passkeys-api';
+import {
+  passkeyCredentialIdParamsSchema,
+  passkeyWrapGetResponseSchema,
+} from '@fxa/accounts/dto';
+import { zodValidator } from './utils/zod';
 
 /**
  * A base64url string of exactly `bytes` decoded bytes. Every v1 width has one
@@ -357,15 +362,10 @@ export const passkeyWrapsRoutes = (
           payload: false,
         },
         validate: {
-          params: isA.object({
-            credentialId: base64urlCredentialId().required(),
-          }),
+          params: zodValidator(passkeyCredentialIdParamsSchema),
         },
         response: {
-          schema: isA.object({
-            ...envelopeSchema,
-            createdAt: isA.number().required(),
-          }),
+          schema: zodValidator(passkeyWrapGetResponseSchema),
         },
       },
       handler: function (request: AuthRequest) {
