@@ -237,9 +237,9 @@ backup-codes-icon-aria-label-v2 =
 backup-codes-disabled-icon-aria-label-v2 =
     .aria-label = Резервные коды аутентификации отключены
 backup-recovery-sms-icon-aria-label =
-    .aria-label = Восстановление по SMS включено
+    .aria-label = Восстановление по СМС включено
 backup-recovery-sms-disabled-icon-aria-label =
-    .aria-label = Восстановление по SMS отключено
+    .aria-label = Восстановление по СМС отключено
 canadian-flag-icon-aria-label =
     .aria-label = Канадский флаг
 checkmark-icon-aria-label =
@@ -289,7 +289,7 @@ recovery-phone-image-description =
 recovery-phone-code-image-description =
     .aria-label = Код, полученный на мобильное устройство.
 backup-recovery-phone-image-aria-label =
-    .aria-label = Мобильное устройство с возможностью отправки текстовых SMS-сообщений
+    .aria-label = Мобильное устройство с возможностью отправки текстовых СМС-сообщений
 backup-authentication-codes-image-aria-label =
     .aria-label = Экран устройства с кодами
 sync-clouds-image-aria-label =
@@ -384,7 +384,7 @@ account-recovery-notification-header-value = Не потеряйте свои д
 account-recovery-notification-header-description = Создайте ключ восстановления аккаунта, чтобы восстановить синхронизированные данные о просмотре, если забудете пароль.
 recovery-phone-promo-cta = Добавить телефон для восстановления
 recovery-phone-promo-heading = Добавьте своему аккаунту дополнительную защиту с помощью телефона для восстановления
-recovery-phone-promo-description = Теперь вы можете войти с одноразовым паролем из SMS, если не можете использовать приложение двухэтапной аутентификации.
+recovery-phone-promo-description = Теперь вы можете войти с одноразовым паролем из СМС, если не можете использовать приложение двухэтапной аутентификации.
 recovery-phone-promo-info-link = Узнайте больше о восстановлении и риске подмены SIM-карт
 promo-banner-dismiss-button =
     .aria-label = Скрыть баннер
@@ -506,6 +506,11 @@ dc-opt-out-success-2 = Отказ подтверждён. { -product-mozilla-acc
 dc-opt-in-success-2 = Спасибо! Отправка этих данных поможет нам улучшить { -product-mozilla-accounts(case: "nominative") }.
 dc-opt-in-out-error-2 = К сожалению, при изменении вашей настройки сбора данных возникла проблема
 dc-learn-more = Подробнее
+
+
+dc-subheader-synced-data = Синхронизированные данные
+dc-synced-data-content = Удалять синхронизированные данные, хранящиеся на серверах { -brand-mozilla }. Это не приведет к автоматическому удалению данных на ваших устройствах или отключению синхронизации. Чтобы управлять тем, что синхронизируется на этом устройстве, <accountSettingsLink>перейдите в раздел «Аккаунт» и синхронизируйте</accountSettingsLink> в настройках { -brand-firefox }.
+dc-synced-data-delete-button = Удалить синхронизированные данные
 drop-down-menu-title-2 = Меню { -product-mozilla-account(case: "genitive") }
 drop-down-menu-signed-in-as-v2 = Вы вошли как
 drop-down-menu-sign-out = Выйти
@@ -513,6 +518,24 @@ drop-down-menu-sign-out-error-2 = К сожалению, при выходе в�
 
 
 flow-container-back = Назад
+
+
+delete-sync-data-step-1 = Шаг 1 из 2
+delete-sync-data-confirm-pwd-heading = Повторно введите пароль для безопасности
+delete-sync-data-confirm-pwd-input-label = Введите пароль
+delete-sync-data-confirm-pwd-submit-button = Продолжить
+
+
+delete-sync-data-step-2 = Шаг 2 из 2
+delete-sync-data-heading = Удалить синхронизированные данные?
+delete-sync-data-content = Это приведет к удалению ваших синхронизированных данных с серверов { -brand-mozilla }, а не с ваших устройств. Если синхронизация включена, ваши данные будут синхронизироваться с серверами { -brand-mozilla }. Синхронизация будет продолжена, где бы вы ни вошли.
+delete-sync-data-this-device = { $deviceName } (это устройство)
+delete-sync-data-unknown-device = Неизвестное устройство
+delete-sync-data-sign-out-heading = Выйдите, чтобы прекратить синхронизацию данных
+delete-sync-data-sign-out-badge = Выйти
+delete-sync-data-cancel = Отмена
+delete-sync-data-delete = Удалить
+delete-sync-data-delete-and-sign-out = Удалить и выйти
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Повторно введите пароль для безопасности
@@ -778,6 +801,14 @@ delete-account-cancel-button = Отмена
 delete-account-delete-button-2 = Удалить
 
 
+delete-sync-data-page-title = Удалить синхронизированные данные
+delete-sync-data-back-button-title = Вернуться в настройки
+delete-sync-data-success = Ваши синхронизированные данные были удалены с серверов { -brand-mozilla }.
+delete-sync-data-success-still-signed-in = Ваши синхронизированные данные были удалены с серверов { -brand-mozilla }. Данные будут синхронизироваться везде, где вы всё ещё залогинены.
+delete-sync-data-error = Мы не смогли удалить ваши синхронизированные данные с серверов { -brand-mozilla }. Подождите некоторое время и попробуйте снова.
+delete-sync-data-sign-out-error = Ваши синхронизированные данные были удалены с серверов { -brand-mozilla }. Мы не смогли выйти из некоторых устройств. Подождите некоторое время и попробуйте снова.
+
+
 display-name-page-title =
     .title = Отображаемое имя
 display-name-input =
@@ -966,6 +997,8 @@ tfa-row-backup-phone-sim-swap-risk-link = Узнайте о риске подм�
 passkey-sub-row-created-date = Создан: { $createdDate }
 passkey-sub-row-last-used-date = Последнее использование: { $lastUsedDate }
 passkey-sub-row-delete-title = Удалить ключ доступа
+passkey-sub-row-delete-label = Удалить { $nickname }
+passkey-sub-row-remove-button = Удалить
 passkey-delete-modal-heading = Удалить ваш ключ доступа?
 passkey-delete-modal-content-v3 = Этот ключ доступа будет удалён из вашего аккаунта. Вам нужно войти, используя пароль, другой ключ доступа или связанный аккаунт.
 passkey-delete-modal-cancel-button = Отмена
@@ -973,6 +1006,7 @@ passkey-delete-modal-confirm-button = Удалить ключ доступа
 passkey-delete-success = Ключ доступа удалён
 passkey-delete-error = При удалении вашего ключа доступа произошла ошибка. Попробуйте снова через несколько минут.
 passkey-sub-row-rename-title = Переименовать ключ доступа
+passkey-sub-row-rename-label = Переименовать { $nickname }
 passkey-rename-modal-heading = Переименовать ключ доступа
 passkey-rename-modal-description = Введите новое имя для этого ключа доступа.
 passkey-rename-input-label = Имя ключа доступа
@@ -1003,6 +1037,7 @@ passkey-row-header = Ключи доступа
 passkey-row-enabled = Включён
 passkey-row-not-set = Не настроен
 passkey-row-action-create = Создать
+passkey-row-action-create-label = Создать ключ доступа
 passkey-row-description = Сделайте вход проще и безопаснее, используя телефон или другое поддерживаемое устройство для входа в свой аккаунт.
 passkey-row-info-link-2 = Подробнее
 passkey-row-max-limit-banner =
@@ -1121,7 +1156,7 @@ auth-error-225 = Ключ доступа уже зарегистрирован
 auth-error-226 = Достигнут предел ключей доступа
 auth-error-227 = Аутентификация по ключу доступа не удалась
 auth-error-228 = Регистрация ключа доступа не удалась
-auth-error-233 = Чтобы создать ключ доступа, настройте блокировку экрана, PIN-код, отпечаток пальца или распознавание лица на вашем устройстве или ключе безопасности. Затем попробуйте снова.
+auth-error-233 = Чтобы создать ключ доступа, настройте блокировку экрана, ПИН-код, отпечаток пальца или распознавание лица на вашем устройстве или ключе безопасности. Затем попробуйте снова.
 auth-error-238 = Проверка ключа доступа не удалась
 auth-error-239 = Извините, мы не смогли удалить ваш аккаунт. Пожалуйста, попробуйте ещё раз или обратитесь в службу поддержки, если проблема не будет устранена.
 auth-error-240 = Этот аккаунт отключён
@@ -1210,6 +1245,8 @@ index-account-info = { -product-mozilla-account(case: "nominative_uppercase") } 
 index-email-input =
     .label = Введите ваш адрес эл. почты
 index-account-delete-success = Аккаунт успешно удалён
+index-delete-sync-data-success = Ваши синхронизированные данные были удалены с серверов { -brand-mozilla }.
+index-delete-sync-data-success-still-signed-in = Ваши синхронизированные данные были удалены с серверов { -brand-mozilla }. Данные будут синхронизироваться везде, где вы всё ещё залогинены.
 index-email-bounced = Ваше письмо для подтверждения только что вернулось. Опечатка в электронной почте?
 
 

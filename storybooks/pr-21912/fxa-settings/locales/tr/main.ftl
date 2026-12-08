@@ -135,6 +135,13 @@ firefox-promo-banner-switch-description = { -brand-firefox }’a geçtiğinizde 
 firefox-promo-banner-switch-cta = { -brand-firefox }’a geçin
 
 
+footer-help-link = Yardım
+footer-preferences-button = Dil ve tema
+footer-preferences-button-language = Dil
+footer-preferences-button-theme = Tema
+footer-theme-legend = Tema
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Parola
 form-password-with-inline-criteria-signup-confirm-password-label =
@@ -461,6 +468,10 @@ dc-opt-out-success-2 = Ayrılma işlemi başarılı. { -product-mozilla-accounts
 dc-opt-in-success-2 = Teşekkürler! Bu verileri paylaşmanız { -product-mozilla-accounts }nı geliştirmemize yardımcı oluyor.
 dc-opt-in-out-error-2 = Üzgünüz, veri toplama tercihiniz değiştirilirken bir sorun oluştu
 dc-learn-more = Daha fazla bilgi al
+
+
+dc-subheader-synced-data = Eşitlenmiş veriler
+dc-synced-data-delete-button = Eşitlenmiş verileri sil
 drop-down-menu-title-2 = { -product-mozilla-account } menüsü
 drop-down-menu-signed-in-as-v2 = Giriş yapan kullanıcı
 drop-down-menu-sign-out = Çıkış yap
@@ -468,6 +479,22 @@ drop-down-menu-sign-out-error-2 = Üzgünüz, çıkış yapılırken bir sorun o
 
 
 flow-container-back = Geri dön
+
+
+delete-sync-data-step-1 = Adım 1/2
+delete-sync-data-confirm-pwd-heading = Güvenliğiniz için parolanızı yeniden yazın
+delete-sync-data-confirm-pwd-input-label = Parolanızı girin
+delete-sync-data-confirm-pwd-submit-button = Devam et
+
+
+delete-sync-data-step-2 = Adım 2/2
+delete-sync-data-heading = Eşitlenmiş veriler silinsin mi?
+delete-sync-data-this-device = { $deviceName } (bu cihaz)
+delete-sync-data-unknown-device = Bilinmeyen cihaz
+delete-sync-data-sign-out-badge = Çıkış yap
+delete-sync-data-cancel = Vazgeç
+delete-sync-data-delete = Sil
+delete-sync-data-delete-and-sign-out = Sil ve çıkış yap
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Güvenliğiniz için parolanızı yeniden yazın
@@ -731,6 +758,10 @@ delete-account-cancel-button = İptal
 delete-account-delete-button-2 = Sil
 
 
+delete-sync-data-page-title = Eşitlenmiş verileri sil
+delete-sync-data-back-button-title = Ayarlara dön
+
+
 display-name-page-title =
     .title = Görünen ad
 display-name-input =
@@ -915,6 +946,7 @@ tfa-row-backup-phone-sim-swap-risk-link = SIM swap saldırısı bilgi alın
 passkey-sub-row-created-date = Oluşturma: { $createdDate }
 passkey-sub-row-last-used-date = Son kullanım: { $lastUsedDate }
 passkey-sub-row-delete-title = Geçiş anahtarını sil
+passkey-sub-row-remove-button = Kaldır
 passkey-delete-modal-heading = Geçiş anahtarınız silinsin mi?
 passkey-delete-modal-cancel-button = Vazgeç
 passkey-delete-modal-confirm-button = Geçiş anahtarını sil
@@ -951,6 +983,7 @@ passkey-row-header = Geçiş anahtarları
 passkey-row-enabled = Etkin
 passkey-row-not-set = Ayarlanmamış
 passkey-row-action-create = Oluştur
+passkey-row-action-create-label = Geçiş anahtarı oluştur
 passkey-row-description = Telefonunuzu veya desteklenen başka bir cihazı kullanarak hesabınıza daha kolay ve güvenli giriş yapın.
 passkey-row-info-link-2 = Daha fazla bilgi alın
 passkey-row-max-limit-banner =

@@ -325,6 +325,9 @@ dc-opt-out-success-2 = Адмова пацверджана. { -product-mozilla-a
 dc-opt-in-success-2 = Дзякуй! Адпраўка гэтых дадзеных дапаможа нам палепшыць { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = На жаль, пры змене параметраў збору дадзеных ўзнікла праблема
 dc-learn-more = Падрабязней
+
+## Synced data row
+
 drop-down-menu-title-2 = Меню { -product-mozilla-account }
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)

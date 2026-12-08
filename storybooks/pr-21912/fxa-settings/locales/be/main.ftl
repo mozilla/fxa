@@ -259,6 +259,8 @@ dc-opt-out-success-2 = Адмова пацверджана. { -product-mozilla-a
 dc-opt-in-success-2 = Дзякуй! Адпраўка гэтых дадзеных дапаможа нам палепшыць { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = На жаль, пры змене параметраў збору дадзеных ўзнікла праблема
 dc-learn-more = Падрабязней
+
+
 drop-down-menu-title-2 = Меню { -product-mozilla-account }
 drop-down-menu-signed-in-as-v2 = Увайшоўшы як
 drop-down-menu-sign-out = Выйсці

@@ -620,6 +620,13 @@ dc-opt-out-success-2 = Afmelden succesvol. { -product-mozilla-accounts } stuurt 
 dc-opt-in-success-2 = Bedankt! Door deze gegevens te delen helpt u ons { -product-mozilla-accounts } te verbeteren.
 dc-opt-in-out-error-2 = Sorry, er is een probleem opgetreden bij het wijzigen van uw voorkeur voor gegevensverzameling
 dc-learn-more = Meer info
+
+## Synced data row
+
+dc-subheader-synced-data = Gesynchroniseerde gegevens
+# <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
+dc-synced-data-content = Op de servers van { -brand-mozilla } opgeslagen gesynchroniseerde gegevens verwijderen. Hierdoor worden niet automatisch gegevens op uw apparaten verwijderd of synchronisatie uitgeschakeld. <accountSettingsLink>Ga naar Account en synchronisatie</accountSettingsLink> in de { -brand-firefox }-instellingen om te beheren wat op dit apparaat wordt gesynchroniseerd.
+dc-synced-data-delete-button = Gesynchroniseerde gegevens verwijderen
 drop-down-menu-title-2 = { -product-mozilla-account }-menu
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -630,6 +637,30 @@ drop-down-menu-sign-out-error-2 = Sorry, er is een probleem opgetreden bij het a
 ## Flow Container
 
 flow-container-back = Terug
+
+## Delete synced data flow, step 1: confirm password
+
+delete-sync-data-step-1 = Stap 1 van 2
+delete-sync-data-confirm-pwd-heading = Voer uw wachtwoord opnieuw in voor de veiligheid
+delete-sync-data-confirm-pwd-input-label = Voer uw wachtwoord in
+delete-sync-data-confirm-pwd-submit-button = Doorgaan
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = Stap 2 van 2
+delete-sync-data-heading = Gesynchroniseerde gegevens verwijderen?
+delete-sync-data-content = Dit verwijdert uw gesynchroniseerde gegevens van de servers van { -brand-mozilla }, niet van uw apparaten. Als synchronisatie is ingeschakeld, worden uw gegevens terug gesynchroniseerd met de servers van { -brand-mozilla }. De synchronisatie zal doorgaan, waar u ook bent aangemeld.
+# $deviceName (String) - the name of the device the user is currently using
+delete-sync-data-this-device = { $deviceName } (dit apparaat)
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = Onbekend apparaat
+# Heading above the list of devices the user can choose to sign out of
+delete-sync-data-sign-out-heading = Meld u af om het synchroniseren van gegevens te stoppen
+# Shown beside a device the user checked to sign out of
+delete-sync-data-sign-out-badge = Afmelden
+delete-sync-data-cancel = Annuleren
+delete-sync-data-delete = Verwijderen
+delete-sync-data-delete-and-sign-out = Verwijderen en afmelden
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -993,6 +1024,18 @@ delete-account-password-input =
 delete-account-cancel-button = Annuleren
 delete-account-delete-button-2 = Verwijderen
 
+## Delete synced data flow
+## Reached from the "Synced data" row in Settings > Data Collection and Use.
+
+delete-sync-data-page-title = Gesynchroniseerde gegevens verwijderen
+delete-sync-data-back-button-title = Terug naar instellingen
+# Shown in Settings after the user deletes their synced data and signs out of every device
+delete-sync-data-success = Uw gesynchroniseerde gegevens zijn van de servers van { -brand-mozilla } verwijderd.
+# Shown in Settings after the user deletes their synced data but stays signed in on at least one device
+delete-sync-data-success-still-signed-in = Uw gesynchroniseerde gegevens zijn van de servers van { -brand-mozilla } verwijderd. Gegevens worden overal waar u nog bent aangemeld opnieuw gesynchroniseerd.
+delete-sync-data-error = We konden uw gesynchroniseerde gegevens niet van de servers van { -brand-mozilla } verwijderen. Probeer het later opnieuw.
+delete-sync-data-sign-out-error = Uw gesynchroniseerde gegevens zijn van de servers van { -brand-mozilla } verwijderd. We konden op sommige apparaten niet afmelden. Probeer het later opnieuw.
+
 ## Display name page
 
 display-name-page-title =
@@ -1266,6 +1309,12 @@ passkey-sub-row-created-date = Gemaakt: { $createdDate }
 #   $lastUsedDate (String) - a localized date string
 passkey-sub-row-last-used-date = Laatst gebruikt: { $lastUsedDate }
 passkey-sub-row-delete-title = Wachtwoordsleutel verwijderen
+# Screen reader label for the icon button that deletes a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-delete-label = { $nickname } verwijderen
+# Button to remove a passkey from the user's account, shown on narrow screens
+passkey-sub-row-remove-button = Verwijderen
 passkey-delete-modal-heading = Uw wachtwoordsleutel verwijderen?
 passkey-delete-modal-content-v3 = Deze wachtwoordsleutel zal van uw account worden verwijderd. U dient zich aan te melden met een wachtwoord, een andere wachtwoordsleutel of gekoppelde account.
 passkey-delete-modal-cancel-button = Annuleren
@@ -1273,6 +1322,10 @@ passkey-delete-modal-confirm-button = Wachtwoordsleutel verwijderen
 passkey-delete-success = Wachtwoordsleutel verwijderd
 passkey-delete-error = Er is een probleem opgetreden bij het verwijderen van uw wachtwoordsleutel. Probeer het over een paar minuten opnieuw.
 passkey-sub-row-rename-title = Wachtwoordsleutel hernoemen
+# Screen reader label for the icon button that renames a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-rename-label = { $nickname } hernoemen
 passkey-rename-modal-heading = Wachtwoordsleutel hernoemen
 passkey-rename-modal-description = Voer een nieuwe naam voor deze wachtwoordsleutel in.
 passkey-rename-input-label = Wachtwoordsleutelnaam
@@ -1309,6 +1362,8 @@ passkey-row-header = Wachtwoordsleutels
 passkey-row-enabled = Ingeschakeld
 passkey-row-not-set = Niet ingesteld
 passkey-row-action-create = Aanmaken
+# Screen reader label for the button that creates a passkey. Must start with the passkey-row-action-create text.
+passkey-row-action-create-label = Wachtwoordsleutel aanmaken
 passkey-row-description = Maak aanmelden eenvoudiger en veiliger door uw telefoon of een ander ondersteund apparaat voor toegang tot uw account te gebruiken.
 # External link to a support article about passkeys.
 passkey-row-info-link-2 = Meer info
@@ -1633,6 +1688,10 @@ index-email-input =
     .label = Voer uw e-mailadres in
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
 index-account-delete-success = Account met succes verwijderd
+# When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
+index-delete-sync-data-success = Uw gesynchroniseerde gegevens zijn van de servers van { -brand-mozilla } verwijderd.
+# Like index-delete-sync-data-success, shown when the user kept at least one other syncing device signed in
+index-delete-sync-data-success-still-signed-in = Uw gesynchroniseerde gegevens zijn van de servers van { -brand-mozilla } verwijderd. Gegevens worden overal waar u nog bent aangemeld opnieuw gesynchroniseerd.
 # Displayed when users try to sign up for an account and their confirmation code email bounces
 index-email-bounced = Uw bevestigings-e-mailbericht is zojuist geretourneerd. Hebt u het e-mailadres verkeerd getypt?
 

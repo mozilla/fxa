@@ -471,6 +471,11 @@ dc-opt-out-success-2 = Бас тарту сәтті болды. { -product-mozil
 dc-opt-in-success-2 = Рахмет! Бұл деректермен бөлісу { -product-mozilla-accounts } қызметін жақсартуға көмектеседі.
 dc-opt-in-out-error-2 = Кешіріңіз, деректерді жинау параметрін өзгерту кезінде мәселе орын алды
 dc-learn-more = Көбірек білу
+
+
+dc-subheader-synced-data = Синхрондалған деректер
+dc-synced-data-content = { -brand-mozilla } серверлерінде сақталған синхрондалған деректерді өшіру. Бұл құрылғыларыңыздағы деректерді автоматты түрде өшірмейді немесе синхрондауды сөндірмейді. Бұл құрылғыда синхрондалатын деректерді басқару үшін, { -brand-firefox } баптауларындағы <accountSettingsLink>Тіркелгі және синхрондау</accountSettingsLink> бөліміне өтіңіз.
+dc-synced-data-delete-button = Синхрондалған деректерді өшіру
 drop-down-menu-title-2 = { -product-mozilla-account } мәзірі
 drop-down-menu-signed-in-as-v2 = Кім ретінде кірген
 drop-down-menu-sign-out = Шығу
@@ -478,6 +483,24 @@ drop-down-menu-sign-out-error-2 = Кешіріңіз, жүйеден шығу к
 
 
 flow-container-back = Артқа
+
+
+delete-sync-data-step-1 = Қадам 1, барлығы 2
+delete-sync-data-confirm-pwd-heading = Қауіпсіздік үшін пароліңізді қайта енгізіңіз
+delete-sync-data-confirm-pwd-input-label = Пароліңізді енгізіңіз
+delete-sync-data-confirm-pwd-submit-button = Жалғастыру
+
+
+delete-sync-data-step-2 = Қадам 2, барлығы 2
+delete-sync-data-heading = Синхрондалған деректерді өшіру керек пе?
+delete-sync-data-content = Бұл синхрондалған деректеріңізді құрылғыларыңыздан емес, { -brand-mozilla } серверлерінен өшіреді. Егер синхрондау іске қосулы болса, деректеріңіз { -brand-mozilla } серверлеріне қайта синхрондалады. Синхрондау сіз кірген кез келген жерде жалғасады.
+delete-sync-data-this-device = { $deviceName } (осы құрылғы)
+delete-sync-data-unknown-device = Белгісіз құрылғы
+delete-sync-data-sign-out-heading = Синхрондауды тоқтату үшін жүйеден шығыңыз
+delete-sync-data-sign-out-badge = Шығу
+delete-sync-data-cancel = Бас тарту
+delete-sync-data-delete = Өшіру
+delete-sync-data-delete-and-sign-out = Өшіру және шығу
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Қауіпсіздік үшін пароліңізді қайта енгізіңіз
@@ -741,6 +764,14 @@ delete-account-cancel-button = Бас тарту
 delete-account-delete-button-2 = Өшіру
 
 
+delete-sync-data-page-title = Синхрондалған деректерді өшіру
+delete-sync-data-back-button-title = Баптауларға оралу
+delete-sync-data-success = Сіздің синхрондалған деректеріңіз { -brand-mozilla } серверлерінен өшірілді.
+delete-sync-data-success-still-signed-in = Сіздің синхрондалған деректеріңіз { -brand-mozilla } серверлерінен өшірілді. Деректер сіз әлі кірген кез келген жерде синхрондалады.
+delete-sync-data-error = Сіздің синхрондалған деректеріңізді { -brand-mozilla } серверлерінен өшіре алмадық. Кейінірек қайталап көріңіз.
+delete-sync-data-sign-out-error = Сіздің синхрондалған деректеріңіз { -brand-mozilla } серверлерінен өшірілді. Кейбір құрылғылардан шыға алмадық. Кейінірек қайталап көріңіз.
+
+
 display-name-page-title =
     .title = Көрсетілетін аты
 display-name-input =
@@ -928,6 +959,8 @@ tfa-row-backup-phone-sim-swap-risk-link = SIM картасын ауыстыру 
 passkey-sub-row-created-date = Жасалған: { $createdDate }
 passkey-sub-row-last-used-date = Соңғы рет қолданылған: { $lastUsedDate }
 passkey-sub-row-delete-title = Рұқсат кілтін өшіру
+passkey-sub-row-delete-label = { $nickname } өшіру
+passkey-sub-row-remove-button = Өшіру
 passkey-delete-modal-heading = Рұқсат кілтіңізді өшіру керек пе?
 passkey-delete-modal-content-v3 = Бұл рұқсат кілті сіздің тіркелгіңізден өшіріледі. Пароль, басқа рұқсат кілті немесе байланыстырылған тіркелгі арқылы кіруіңіз керек.
 passkey-delete-modal-cancel-button = Бас тарту
@@ -935,6 +968,7 @@ passkey-delete-modal-confirm-button = Рұқсат кілтін өшіру
 passkey-delete-success = Рұқсат кілті өшірілді
 passkey-delete-error = Рұқсат кілтіңізді өшіру кезінде қате орын алды. Бірнеше минуттан кейін қайталап көріңіз.
 passkey-sub-row-rename-title = Рұқсат кілтінің атын өзгерту
+passkey-sub-row-rename-label = { $nickname } атын ауыстыру
 passkey-rename-modal-heading = Рұқсат кілтінің атын өзгерту
 passkey-rename-modal-description = Бұл рұқсат кілті үшін жаңа атын енгізіңіз.
 passkey-rename-input-label = Рұқсат кілтінің аты
@@ -965,6 +999,7 @@ passkey-row-header = Рұқсат кілттері
 passkey-row-enabled = Іске қосылған
 passkey-row-not-set = Орнатылмаған
 passkey-row-action-create = Жасау
+passkey-row-action-create-label = Рұқсат кілтін жасау
 passkey-row-description = Тіркелгіңізге кіру үшін телефоныңызды немесе басқа қолдау көрсетілетін құрылғыны пайдаланыңыз. Бұл жүйеге кіру процесін әрі жеңілірек, әрі қауіпсізірек етеді.
 passkey-row-info-link-2 = Көбірек білу
 passkey-row-max-limit-banner =
@@ -1172,6 +1207,8 @@ index-account-info = { -product-mozilla-account } { -brand-mozilla }-дан же
 index-email-input =
     .label = Эл. поштаны енгізіңіз
 index-account-delete-success = Тіркелгі сәтті өшірілді
+index-delete-sync-data-success = Сіздің синхрондалған деректеріңіз { -brand-mozilla } серверлерінен өшірілді.
+index-delete-sync-data-success-still-signed-in = Сіздің синхрондалған деректеріңіз { -brand-mozilla } серверлерінен өшірілді. Деректер сіз әлі кірген кез келген жерде синхрондалады.
 index-email-bounced = Сіздің растау хатыңыз қайтарылды. Эл. пошта адресін қате тердіңіз бе?
 
 

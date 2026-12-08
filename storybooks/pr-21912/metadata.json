@@ -1,8 +1,8 @@
 {
-  "commit": "200a97c5acdb3fa401ceddd72862632964f96ffb",
+  "commit": "d10b41770bc75a88bf3729c106452f664602a297",
   "summary": "fix(settings): record totpVerifiedAt after passkey sign-in and 2FA setup",
   "description": "Because:\n\n* The pairing TOTP gate asked for a code again right after passkey\n  sign-in or TOTP setup, because only a TOTP code set totpVerifiedAt.\n\nThis commit:\n\n* Records totpVerifiedAt after passkey sign-in on a TOTP account.\n* Records it after inline and Settings TOTP setup succeed.\n* Updates the totpVerifiedAt and pairing gate doc comments.\n\nCloses FXA-15185",
-  "timestamp": 1796333319000,
+  "timestamp": 1796761868000,
   "storybooks": [
     "fxa-settings"
   ],

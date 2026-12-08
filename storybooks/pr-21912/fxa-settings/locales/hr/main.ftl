@@ -119,6 +119,14 @@ device-info-browser-os = { $browserName } na { $genericOSName }
 device-info-ip-address = IP adresa: { $ipAddress }
 
 
+footer-nav-label = Podnožje
+footer-help-link = Pomoć
+footer-preferences-button = Jezik i tema
+footer-preferences-button-language = Jezik
+footer-preferences-button-theme = Tema
+footer-theme-legend = Tema
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Lozinka
 form-password-with-inline-criteria-signup-confirm-password-label =
@@ -387,6 +395,8 @@ dc-subheader-content-2 = Dozvoli da { -product-mozilla-accounts } šalju tehnič
 dc-opt-out-success-2 = Isključivanje uspjelo. { -product-mozilla-accounts } neće slati tehničke podatke ili podatke o interakciji na { -brand-mozilla }.
 dc-opt-in-success-2 = Hvala! Dijeljenje ovih podataka nam pomaže poboljšati { -product-mozilla-accounts }.
 dc-learn-more = Saznaj više
+
+
 drop-down-menu-title-2 = Izbornik za { -product-mozilla-account }
 drop-down-menu-signed-in-as-v2 = Prijavljen/a si kao
 drop-down-menu-sign-out = Odjava

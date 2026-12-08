@@ -626,6 +626,13 @@ dc-opt-out-success-2 = Wótzjawjenje wuspěšne. { -product-mozilla-accounts } n
 dc-opt-in-success-2 = Wjeliki źěk! Źělenje toś tych datow nam pomaga, { -product-mozilla-accounts(capitalization: "lower", case: "acc") } pólěpšyś.
 dc-opt-in-out-error-2 = Bóžko jo pśi změnjanju wašogo nastajenja datoweje zběrki problem nastał
 dc-learn-more = Dalšne informacije
+
+## Synced data row
+
+dc-subheader-synced-data = Synchronizěrowane daty
+# <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
+dc-synced-data-content = Lašujśo synchronizěrowane daty, kótarež su na serwerach { -brand-mozilla } skłaźone. To daty na wašych rědach awtomatiski njewulašujo abo synchronizaciju znjemóžnijo. Aby zastojał, což se na toś tom rěźe synchronizěrujo, <accountSettingsLink>źiśo ku Konto a synchronizacija</accountSettingsLink> w nastajenjach { -brand-firefox }.
+dc-synced-data-delete-button = Synchronizěrowane daty lašowaś
 drop-down-menu-title-2 = Meni { -product-mozilla-account(capitalization: "lower", case: "gen") }
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -636,6 +643,30 @@ drop-down-menu-sign-out-error-2 = Bóžko jo pśi wótzjawjanju problem nastał
 ## Flow Container
 
 flow-container-back = Slědk
+
+## Delete synced data flow, step 1: confirm password
+
+delete-sync-data-step-1 = Kšac 1 z 2
+delete-sync-data-confirm-pwd-heading = Zapódajśo swójo gronidło z pśicynow wěstoty znowego
+delete-sync-data-confirm-pwd-input-label = Zapódajśo swójo gronidło
+delete-sync-data-confirm-pwd-submit-button = Dalej
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = Kšac 2 z 2
+delete-sync-data-heading = Synchronizěrowane daty lašowaś?
+delete-sync-data-content = To waše synchronizowane daty ze serwerow { -brand-mozilla } wulašujo, nic z wašych rědow. Jolic dalej synchronizěrujośo, budu se waše daty slědk do serwerow { -brand-mozilla } synchronizěrowaś. Synchronizacija wšuźi pókšacujo, źožkuli sćo pśizjawjony.
+# $deviceName (String) - the name of the device the user is currently using
+delete-sync-data-this-device = { $deviceName } (toś ten rěd)
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = Njeznaty rěd
+# Heading above the list of devices the user can choose to sign out of
+delete-sync-data-sign-out-heading = Wótzjawśo se, aby synchronizaciju datow skóńcył
+# Shown beside a device the user checked to sign out of
+delete-sync-data-sign-out-badge = Wótzjawiś
+delete-sync-data-cancel = Pśetergnuś
+delete-sync-data-delete = Lašowaś
+delete-sync-data-delete-and-sign-out = Lašowaś a wótzjawiś
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -1003,6 +1034,18 @@ delete-account-password-input =
 delete-account-cancel-button = Pśetergnuś
 delete-account-delete-button-2 = Lašowaś
 
+## Delete synced data flow
+## Reached from the "Synced data" row in Settings > Data Collection and Use.
+
+delete-sync-data-page-title = Synchronizěrowane daty lašowaś
+delete-sync-data-back-button-title = Slědk k nastajenjam
+# Shown in Settings after the user deletes their synced data and signs out of every device
+delete-sync-data-success = Waše synchronizěrowane daty su se ze serwerow { -brand-mozilla } wulašowali.
+# Shown in Settings after the user deletes their synced data but stays signed in on at least one device
+delete-sync-data-success-still-signed-in = Waše synchronizěrowane daty su se ze serwerow { -brand-mozilla } wulašowali. Daty budu se slědk synchronizěrowaś, źožkuli sćo hyšći pśizjawjony.
+delete-sync-data-error = Njejsmy mógli waše synchronizěrowane daty ze serwerow { -brand-mozilla } wulašowaś. Wopytajśo pózdźej hyšći raz.
+delete-sync-data-sign-out-error = Waše synchronizěrowane daty su se ze serwerow { -brand-mozilla } wulašowali. Njejsmy mógli na někotarych rědach wótzjawiś. Wopytajśo pózdźej hyšći raz.
+
 ## Display name page
 
 display-name-page-title =
@@ -1278,6 +1321,12 @@ passkey-sub-row-created-date = Napórany: { $createdDate }
 #   $lastUsedDate (String) - a localized date string
 passkey-sub-row-last-used-date = Slědny raz wužyty: { $lastUsedDate }
 passkey-sub-row-delete-title = Gronidłowy kluc lašowaś
+# Screen reader label for the icon button that deletes a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-delete-label = { $nickname } lašowaś
+# Button to remove a passkey from the user's account, shown on narrow screens
+passkey-sub-row-remove-button = Wótwónoźeś
 passkey-delete-modal-heading = Gronidłowy kluc lašowaś?
 passkey-delete-modal-content-v3 = Toś ten gronidłowy kluc se z wašogo konta wótwónoźijo. Musyśo se z pomocu gronidła, drugego gronidłowego kluca abo zwězanego konta pśizjawiś.
 passkey-delete-modal-cancel-button = Pśetergnuś
@@ -1285,6 +1334,10 @@ passkey-delete-modal-confirm-button = Gronidłowy kluc lašowaś
 passkey-delete-success = Gronidłowy kluc jo se wulašował
 passkey-delete-error = Pśi lašowanju wašogo gronidłowego kluca jo problem nastał. Wopytajśo za mało minutow hyšći raz.
 passkey-sub-row-rename-title = Gronidłowy kluc pśemjeniś
+# Screen reader label for the icon button that renames a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-rename-label = { $nickname } pśemjeniś
 passkey-rename-modal-heading = Gronidłowy kluc pśemjeniś
 passkey-rename-modal-description = Zapódajśo nowe mě za toś ten gronidłowy kluc.
 passkey-rename-input-label = Mě gronidłowego kluca
@@ -1321,6 +1374,8 @@ passkey-row-header = Gronidłowe kluce
 passkey-row-enabled = Zmóžnjony
 passkey-row-not-set = Njenastajony
 passkey-row-action-create = Napóraś
+# Screen reader label for the button that creates a passkey. Must start with the passkey-row-action-create text.
+passkey-row-action-create-label = Gronidłowy kluc napóraś
 passkey-row-description = Wólažcćo pśizjawjenje a wěsćejše z pomocu swójogo telefona abo drugego pódprětego rěd, aby se do swójogo konta dostał.
 # External link to a support article about passkeys.
 passkey-row-info-link-2 = Dalšne informacije
@@ -1647,6 +1702,10 @@ index-email-input =
     .label = Zapódajśo swóju e-mailowu adresu
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
 index-account-delete-success = Konto jo se wuspěšnje wulašowało
+# When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
+index-delete-sync-data-success = Waše synchronizěrowane daty su se ze serwerow { -brand-mozilla } wulašowali.
+# Like index-delete-sync-data-success, shown when the user kept at least one other syncing device signed in
+index-delete-sync-data-success-still-signed-in = Waše synchronizěrowane daty su se ze serwerow { -brand-mozilla } wulašowali. Daty budu se slědk synchronizěrowaś, źožkuli sćo hyšći pśizjawjony.
 # Displayed when users try to sign up for an account and their confirmation code email bounces
 index-email-bounced = Waša wobkšuśeńska mejlka jo se rowno wrośiła. Jo e-mailowa adresa wopak?
 

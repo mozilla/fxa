@@ -606,6 +606,13 @@ dc-opt-out-success-2 = ביטול ההצטרפות הצליח. { -product-mozill
 dc-opt-in-success-2 = תודה! שיתוף הנתונים האלה עוזר לנו לשפר את { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = הייתה בעיה בשינוי העדפת איסוף הנתונים שלך, עמך הסליחה
 dc-learn-more = מידע נוסף
+
+## Synced data row
+
+dc-subheader-synced-data = נתונים מסונכרנים
+# <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
+dc-synced-data-content = מחיקת נתונים מסונכרנים המאוחסנים בשרתים של { -brand-mozilla }. פעולה זו לא תמחק אוטומטית נתונים במכשירים שלך או תבטל את הסנכרון. כדי לנהל את הפריטים המסונכרנים במכשיר זה, <accountSettingsLink>יש לעבור אל חשבון וסנכרון</accountSettingsLink> בהגדרות של { -brand-firefox }.
+dc-synced-data-delete-button = מחיקת נתונים מסונכרנים
 drop-down-menu-title-2 = תפריט { -product-mozilla-account(case: "a") }
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -616,6 +623,30 @@ drop-down-menu-sign-out-error-2 = הייתה בעיה בהתנתקות מהחש�
 ## Flow Container
 
 flow-container-back = חזרה
+
+## Delete synced data flow, step 1: confirm password
+
+delete-sync-data-step-1 = שלב 1 מתוך 2
+delete-sync-data-confirm-pwd-heading = נא להכניס מחדש את הססמה שלך לצורך אבטחה
+delete-sync-data-confirm-pwd-input-label = נא להכניס את הססמה שלך
+delete-sync-data-confirm-pwd-submit-button = המשך
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = שלב 2 מתוך 2
+delete-sync-data-heading = למחוק את הנתונים המסונכרנים?
+delete-sync-data-content = פעולה זו מוחקת את הנתונים המסונכרנים שלך משרתי { -brand-mozilla }, ולא מהמכשירים שלך. אם הסנכרון מופעל, הנתונים שלך יסונכרנו בחזרה לשרתי { -brand-mozilla }. הסנכרון יימשך בכל מקום שבו החשבון שלך מחובר.
+# $deviceName (String) - the name of the device the user is currently using
+delete-sync-data-this-device = ‏{ $deviceName } (מכשיר זה)
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = מכשיר לא ידוע
+# Heading above the list of devices the user can choose to sign out of
+delete-sync-data-sign-out-heading = התנתקות להפסקת סנכרון הנתונים
+# Shown beside a device the user checked to sign out of
+delete-sync-data-sign-out-badge = התנתקות
+delete-sync-data-cancel = ביטול
+delete-sync-data-delete = מחיקה
+delete-sync-data-delete-and-sign-out = מחיקה והתנתקות
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -957,6 +988,18 @@ delete-account-password-input =
 delete-account-cancel-button = ביטול
 delete-account-delete-button-2 = מחיקה
 
+## Delete synced data flow
+## Reached from the "Synced data" row in Settings > Data Collection and Use.
+
+delete-sync-data-page-title = מחיקת נתונים מסונכרנים
+delete-sync-data-back-button-title = חזרה להגדרות
+# Shown in Settings after the user deletes their synced data and signs out of every device
+delete-sync-data-success = הנתונים המסונכרנים שלך נמחקו משרתי { -brand-mozilla }.
+# Shown in Settings after the user deletes their synced data but stays signed in on at least one device
+delete-sync-data-success-still-signed-in = הנתונים המסונכרנים שלך נמחקו משרתי { -brand-mozilla }. הנתונים יסונכרנו בחזרה בכל מקום שבו החשבון שלך עדיין מחובר.
+delete-sync-data-error = לא הצלחנו למחוק את הנתונים המסונכרנים שלך משרתי { -brand-mozilla }. נא לנסות שוב מאוחר יותר.
+delete-sync-data-sign-out-error = הנתונים המסונכרנים שלך נמחקו משרתי { -brand-mozilla }. לא הצלחנו להתנתק מחלק מהמכשירים. נא לנסות שוב מאוחר יותר.
+
 ## Display name page
 
 display-name-page-title =
@@ -1217,6 +1260,12 @@ passkey-sub-row-created-date = תאריך יצירה: { $createdDate }
 #   $lastUsedDate (String) - a localized date string
 passkey-sub-row-last-used-date = בשימוש אחרון: { $lastUsedDate }
 passkey-sub-row-delete-title = מחיקת מפתח גישה
+# Screen reader label for the icon button that deletes a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-delete-label = מחיקת { $nickname }
+# Button to remove a passkey from the user's account, shown on narrow screens
+passkey-sub-row-remove-button = הסרה
 passkey-delete-modal-heading = למחוק את מפתח הגישה שלך?
 passkey-delete-modal-content-v3 = מפתח גישה זה יימחק מהחשבון שלך. יהיה עליך להתחבר באמצעות ססמה, מפתח גישה נוסף או חשבון מקושר.
 passkey-delete-modal-cancel-button = ביטול
@@ -1224,6 +1273,10 @@ passkey-delete-modal-confirm-button = מחיקת מפתח גישה
 passkey-delete-success = מפתח הגישה נמחק
 passkey-delete-error = הייתה בעיה במחיקת מפתח הגישה שלך. נא לנסות שוב בעוד מספר דקות.
 passkey-sub-row-rename-title = שינוי שם מפתח גישה
+# Screen reader label for the icon button that renames a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-rename-label = שינוי השם של { $nickname }
 passkey-rename-modal-heading = שינוי שם מפתח גישה
 passkey-rename-modal-description = נא להכניס שם חדש עבור מפתח גישה זה.
 passkey-rename-input-label = שם מפתח גישה
@@ -1260,6 +1313,8 @@ passkey-row-header = מפתחות גישה
 passkey-row-enabled = מופעל
 passkey-row-not-set = לא מוגדר
 passkey-row-action-create = יצירה
+# Screen reader label for the button that creates a passkey. Must start with the passkey-row-action-create text.
+passkey-row-action-create-label = יצירת מפתח גישה
 passkey-row-description = ניתן להפוך את ההתחברות לקלה ובטוחה יותר על־ידי שימוש בטלפון שלך או במכשיר נתמך אחר כדי להיכנס לחשבון שלך.
 # External link to a support article about passkeys.
 passkey-row-info-link-2 = מידע נוסף
@@ -1568,6 +1623,10 @@ index-email-input =
     .label = נא להכניס את כתובת הדוא״ל שלך
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
 index-account-delete-success = החשבון נמחק בהצלחה
+# When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
+index-delete-sync-data-success = הנתונים המסונכרנים שלך נמחקו משרתי { -brand-mozilla }.
+# Like index-delete-sync-data-success, shown when the user kept at least one other syncing device signed in
+index-delete-sync-data-success-still-signed-in = הנתונים המסונכרנים שלך נמחקו משרתי { -brand-mozilla }. הנתונים יסונכרנו בחזרה בכל מקום שבו החשבון שלך עדיין מחובר.
 # Displayed when users try to sign up for an account and their confirmation code email bounces
 index-email-bounced = הודעת האימות שלך לא הגיעה ליעדה. האם כתובת הדוא״ל הוקלדה בצורה שגויה?
 

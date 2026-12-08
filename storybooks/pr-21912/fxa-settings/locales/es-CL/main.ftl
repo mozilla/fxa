@@ -48,6 +48,7 @@ app-footer-terms-of-service = Términos del servicio
 
 
 app-default-title-2 = { -product-mozilla-accounts }
+app-page-title-3 = { $title } – { -product-mozilla-accounts }
 
 
 link-sr-new-window = Abre en una nueva ventana
@@ -129,6 +130,14 @@ firefox-promo-banner-mobile-cta = Conecta un dispositivo
 firefox-promo-banner-switch-heading = Cambio rápido. Fácil adaptación.
 firefox-promo-banner-switch-description = Cuando cambias a { -brand-firefox }, puedes conservar tus marcadores, contraseñas, historial y más para que puedas navegar sin perder el ritmo.
 firefox-promo-banner-switch-cta = Cambiate a { -brand-firefox }
+
+
+footer-nav-label = Pie de página
+footer-help-link = Ayuda
+footer-preferences-button = Idioma y tema
+footer-preferences-button-language = Idioma
+footer-preferences-button-theme = Tema
+footer-theme-legend = Tema
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -283,6 +292,7 @@ input-phone-number-country-canada = Canadá
 reset-pwd-link-damaged-header = Enlace de reinicio de contraseña dañado
 signin-link-damaged-header = Enlace de confirmación dañado
 report-signin-link-damaged-header = Enlace dañado
+report-signin-link-damaged-page-title = Reportar enlace dañado
 reset-pwd-link-damaged-message = Al enlace que cliqueaste le faltan caracteres, y puede que haya sido corrompido por tu cliente de correo. Copia la dirección cuidadosamente, y vuelve a intentarlo.
 
 
@@ -297,6 +307,7 @@ remember-password-signin-link = Conectarse
 locale-toggle-select-label = Seleccionar idioma
 locale-toggle-browser-default = Predeterminado del navegador
 error-bad-request = Solicitud errónea
+error-bad-request-page-title = Solicitud errónea
 
 
 pair-unsupported-hint-heading = Terminar emparejamiento en la app
@@ -349,6 +360,9 @@ ready-continue = Continuar
 sign-in-complete-header = Conexión confirmada
 sign-up-complete-header = Cuenta confirmada
 primary-email-verified-header = Correo primario confirmado
+sign-in-complete-page-title = Conexión confirmada
+sign-up-complete-page-title = Cuenta confirmada
+primary-email-verified-page-title = Correo primario confirmado
 
 
 flow-recovery-key-download-storage-ideas-heading-v2 = Lugares para guardar tu llave:
@@ -453,6 +467,9 @@ dc-opt-out-success-2 = Salida exitosa. { -product-mozilla-accounts } no enviará
 dc-opt-in-success-2 = ¡Gracias! Compartir estos datos nos ayuda a mejorar { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = Lo sentimos, hubo un problema al cambiar tu preferencia de recopilación de datos
 dc-learn-more = Aprender más
+
+
+dc-subheader-synced-data = Datos sincronizados
 drop-down-menu-title-2 = Menú de { -product-mozilla-account }
 drop-down-menu-signed-in-as-v2 = Conectado como
 drop-down-menu-sign-out = Salir
@@ -460,6 +477,14 @@ drop-down-menu-sign-out-error-2 = Lo sentimos, hubo un problema al cerrar tu ses
 
 
 flow-container-back = Atrás
+
+
+delete-sync-data-step-2 = Paso 2 de 2
+delete-sync-data-unknown-device = Dispositivo desconocido
+delete-sync-data-sign-out-badge = Salir
+delete-sync-data-cancel = Cancelar
+delete-sync-data-delete = Eliminar
+delete-sync-data-delete-and-sign-out = Eliminar y salir
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Vuelve a ingresar tu contraseña por seguridad
@@ -596,6 +621,7 @@ modal-mfa-protected-cancel-button = Cancelar
 modal-mfa-protected-confirm-button = Confirmar
 modal-mfa-protected-code-expired = ¿Código expirado?
 modal-mfa-protected-resend-code-link = Enviar código nuevo por correo.
+modal-mfa-protected-clock-skew-error = La hora de tu dispositivo está mal. Corrige la fecha y la hora de tu dispositivo y vuelve a intentarlo.
 
 
 mvs-verify-your-email-2 = Confirma tu correo
@@ -720,6 +746,14 @@ delete-account-password-input =
     .label = Ingresar contraseña
 delete-account-cancel-button = Cancelar
 delete-account-delete-button-2 = Eliminar
+
+
+delete-sync-data-page-title = Eliminar datos sincronizados
+delete-sync-data-back-button-title = Regresar a los ajustes
+delete-sync-data-success = Tus datos sincronizados se han eliminado de los servidores de { -brand-mozilla }.
+delete-sync-data-success-still-signed-in = Tus datos sincronizados se han eliminado de los servidores de { -brand-mozilla }. Los datos se sincronizarán de nuevo donde sea que sigas conectado.
+delete-sync-data-error = No pudimos eliminar tus datos sincronizados de los servidores de { -brand-mozilla }. Vuelve a intentarlo más tarde.
+delete-sync-data-sign-out-error = Tus datos sincronizados se han eliminado de los servidores de { -brand-mozilla }. No pudimos cerrar sesión en algunos dispositivos. Vuelve a intentarlo más tarde.
 
 
 display-name-page-title =
@@ -884,6 +918,7 @@ security-set-password = Establece una contraseña para sincronizar y usar cierta
 security-recent-activity-link = Ver actividad reciente de la cuenta
 signout-sync-header = Sesión expirada
 signout-sync-session-expired = Algo se fue a las pailas. Por favor, cierra la sesión desde el menú del navegador y vuelve a intentarlo.
+signout-sync-page-title = Sesión expirada
 
 
 tfa-row-backup-codes-title = Códigos de autenticación de respaldo
@@ -908,6 +943,8 @@ tfa-row-backup-phone-sim-swap-risk-link = Aprender acerca del riesgo de SIM swap
 passkey-sub-row-created-date = Creada: { $createdDate }
 passkey-sub-row-last-used-date = Último uso: { $lastUsedDate }
 passkey-sub-row-delete-title = Eliminar llave de acceso
+passkey-sub-row-delete-label = Eliminar { $nickname }
+passkey-sub-row-remove-button = Eliminar
 passkey-delete-modal-heading = ¿Eliminar tu llave de acceso?
 passkey-delete-modal-content-v3 = Esta llave de acceso se eliminará de tu cuenta. Deberás conectarte usando una contraseña, otra llave de acceso o cuenta vinculada.
 passkey-delete-modal-cancel-button = Cancelar
@@ -915,6 +952,7 @@ passkey-delete-modal-confirm-button = Eliminar llave de acceso
 passkey-delete-success = Llave de acceso eliminada
 passkey-delete-error = Hubo un problema al eliminar tu llave de acceso. Vuelve a intentarlo en unos minutos.
 passkey-sub-row-rename-title = Renombrar llave de acceso
+passkey-sub-row-rename-label = Renombrar { $nickname }
 passkey-rename-modal-heading = Renombrar llave de acceso
 passkey-rename-modal-description = Ingresa un nuevo nombre para esta llave de acceso.
 passkey-rename-input-label = Nombre de la llave de acceso
@@ -945,6 +983,7 @@ passkey-row-header = Llaves de acceso
 passkey-row-enabled = Activada
 passkey-row-not-set = No establecida
 passkey-row-action-create = Crear
+passkey-row-action-create-label = Crear llave de acceso
 passkey-row-description = Haga que conectarte sea más fácil y seguro usando tu teléfono u otro dispositivo compatible para ingresar a tu cuenta.
 passkey-row-info-link-2 = Más información
 passkey-row-max-limit-banner =
@@ -1128,14 +1167,17 @@ connect-another-device-cad-link = Conectar otro dispositivo
 connect-another-device-not-now-link = Ahora no
 connect-another-device-android-complete-setup-message = Conectarse a { -brand-firefox } para Android para completar la configuración
 connect-another-device-ios-complete-setup-message = Conectarse a { -brand-firefox } para iOS para completar la configuración
+connect-another-device-page-title = Conectar otro dispositivo
 
 
 cookies-disabled-header = Se requiere almacenamiento local y cookies
 cookies-disabled-enable-prompt-2 = Por favor, activa las cookies y el almacenamiento local en tu navegador para acceder a tu { -product-mozilla-account }. Haciendo eso activarás funciones como por ejemplo recordarte entre sesiones.
 cookies-disabled-button-try-again = Volver a intentarlo
 cookies-disabled-learn-more = Aprender más
+cookies-disabled-page-title = Cookies y almacenamiento local requeridos
 
 
+index-page-title = Conéctate o crea una cuenta
 index-header = Ingresa tu correo
 index-sync-header = Continúa a tu { -product-mozilla-account }
 index-sync-subheader = Sincroniza tus contraseñas, pestañas y marcadores donde sea que uses { -brand-firefox }.
@@ -1148,6 +1190,8 @@ index-account-info = Una { -product-mozilla-account } también desbloquea el acc
 index-email-input =
     .label = Ingresa tu correo
 index-account-delete-success = Cuenta eliminada exitosamente
+index-delete-sync-data-success = Tus datos sincronizados se han eliminado de los servidores de { -brand-mozilla }.
+index-delete-sync-data-success-still-signed-in = Tus datos sincronizados se han eliminado de los servidores de { -brand-mozilla }. Los datos se sincronizarán de nuevo donde sea que sigas conectado.
 index-email-bounced = Tu correo de confirmación rebotó. ¿Escribiste bien tu dirección?
 
 
@@ -1170,6 +1214,15 @@ inline-recovery-key-setup-download-header = Protege tu cuenta
 inline-recovery-key-setup-download-subheader = Descárgala y guárdala ahora
 inline-recovery-key-setup-download-info = Guarda esta clave en algún lugar que puedas recordar — no podrás volver a esta página más tarde.
 inline-recovery-key-setup-hint-header = Recomendación de seguridad
+inline-recovery-key-setup-create-page-title = Crear una clave de recuperación de cuenta
+inline-recovery-key-setup-download-page-title = Descarga tu clave de recuperación de cuenta
+inline-recovery-key-setup-hint-page-title = Añade una pista para tu clave de recuperación
+inline-recovery-setup-choice-page-title = Elige un método de recuperación
+inline-recovery-setup-download-codes-page-title = Guarda tus códigos de respaldo
+inline-recovery-setup-confirm-code-page-title = Confirma un código de respaldo
+inline-recovery-setup-phone-number-page-title = Añadir un teléfono de recuperación
+inline-recovery-setup-phone-code-page-title = Confirma tu teléfono de recuperación
+inline-recovery-setup-complete-page-title = Autenticación en dos pasos activada
 
 
 inline-totp-setup-cancel-setup-button = Cancelar configuración
@@ -1189,16 +1242,20 @@ inline-totp-setup-security-code-placeholder = Código de autenticación
 inline-totp-setup-code-required-error = Código de autenticación requerido
 tfa-qr-code-alt = Usa el código { $code } para configurar la autenticación en dos pasos en las aplicaciones soportadas.
 inline-totp-setup-page-title = Autenticación en dos pasos
+inline-totp-setup-intro-page-title = Establecer autenticación en dos pasos
+inline-totp-setup-enrol-page-title = Conecta tu aplicación de autenticación
 
 
 page-not-found-heading = Página no encontrada
 page-not-found-description = La página que solicitaste no se encontró. Hemos sido notificados y arreglaremos cualquier enlace que pueda estar roto.
 page-not-found-home-button = Inicio
+page-not-found-page-title = Página no encontrada
 
 
 pair-auth-allow-heading-text = ¿Acabas de conectarte en { -brand-firefox }?
 pair-auth-allow-confirm-button = Sí, aprobar dispositivo
 pair-auth-allow-refuse-device-link = Si no has sido tú, <a>cambia tu contraseña</a>
+pair-auth-allow-page-title = Autorizar conexión a { -brand-firefox }
 
 
 pair-auth-complete-heading = Dispositivo conectado
@@ -1211,6 +1268,8 @@ pair-auth-complete-manage-devices-link = Administrar dispositivos
 pair-auth-complete-send-tab-heading = Estás listo para enviar algunas pestañas
 pair-auth-complete-send-tab-device-connected = { $deviceFamily } para { $deviceOS } está conectado.
 pair-auth-complete-send-tab-benefits = Puedes enviar instantáneamente pestañas abiertas, contraseñas y marcadores entre dispositivos.
+pair-auth-complete-page-title = Dispositivo conectado
+pair-auth-complete-send-tab-page-title = Listo para enviar pestañas
 
 
 auth-totp-heading-w-default-service = Ingresa el código de autenticación <span>para continuar con la configuración de la cuenta</span>
@@ -1394,6 +1453,7 @@ account-recovery-confirm-key-input-label =
 account-recovery-confirm-key-hint = Tu sugerencia de almacenamiento es:
 account-recovery-confirm-key-button-2 = Continuar
 account-recovery-lost-recovery-key-link-2 = ¿No puedes encontrar tu clave de recuperación de cuenta?
+account-recovery-confirm-key-page-title = Restablecer contraseña con clave de recuperación
 
 
 complete-reset-pw-header-v2 = Crear una nueva contraseña
@@ -1403,11 +1463,13 @@ complete-reset-pw-recovery-key-link = Usar clave de recuperación de cuenta
 reset-password-complete-banner-heading = Tu contraseña ha sido restablecida.
 reset-password-complete-banner-message = No olvides generar una nueva clave de recuperación de cuenta desde la configuración de { -product-mozilla-account } para evitar futuros problemas de conexión.
 complete-reset-password-desktop-relay = { -brand-firefox } intentará regresarte a la pestaña de origen para que hagas uso de una máscara de correo electrónico después de conectarte.
+complete-reset-password-page-title = Crear una nueva contraseña
 confirm-backup-code-reset-password-input-label = Ingresa el código de 10 caracteres
 confirm-backup-code-reset-password-confirm-button = Confirmar
 confirm-backup-code-reset-password-subheader = Ingresar código de autenticación de respaldo
 confirm-backup-code-reset-password-instruction = Ingresa uno de los códigos de un solo uso que guardaste cuando configuraste la autenticación de dos pasos.
 confirm-backup-code-reset-password-locked-out-link = ¿Quedaste sin poder entrar?
+confirm-backup-code-reset-password-page-title = Restablecer contraseña con un código de respaldo
 
 
 confirm-reset-password-with-code-heading = Revisa tu correo
@@ -1474,6 +1536,7 @@ reset-password-complete-recovery-key-download-info =
     Esta clave es esencial para
     la recuperación de datos si olvidas tu contraseña. <b>Descárgala y guárdala de manera segura
     ahora mismo, ya que no podrás volver a esta página más tarde.</b>
+reset-password-with-recovery-key-verified-hint-page-title = Añade una pista para tu clave de recuperación
 
 
 server-error-heading = Error 500

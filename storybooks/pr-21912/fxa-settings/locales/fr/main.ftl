@@ -44,7 +44,7 @@
 -brand-diners = Diners Club
 -brand-discover = Discover
 -brand-jcb = JCB
--brand-link = Lien
+-brand-link = Link
 -brand-mastercard = Mastercard
 -brand-unionpay = UnionPay
 -brand-visa = Visa
@@ -220,7 +220,7 @@ backup-recovery-sms-disabled-icon-aria-label =
 canadian-flag-icon-aria-label =
     .aria-label = Drapeau canadien
 checkmark-icon-aria-label =
-    .aria-label = Sélectionner
+    .aria-label = Coche
 checkmark-success-icon-aria-label =
     .aria-label = Effectué
 checkmark-enabled-icon-aria-label =
@@ -393,7 +393,7 @@ flow-recovery-key-hint-message-v3 = Cet indice a pour but de vous aider à vous 
 flow-recovery-key-hint-input-v2 =
     .label = Saisir un indice (facultatif)
 flow-recovery-key-hint-cta-text = Terminer
-flow-recovery-key-hint-char-limit-error = L’indice doit contenir moins de 225 caractères.
+flow-recovery-key-hint-char-limit-error = L’indice doit contenir moins de 255 caractères.
 flow-recovery-key-hint-unsafe-char-error = L’indice ne peut pas contenir de caractères Unicode non sûrs. Seuls les lettres, les nombres, les signes de ponctuation et les symboles sont autorisés.
 
 
@@ -481,6 +481,11 @@ dc-opt-out-success-2 = Désactivation réussie. Les { -product-mozilla-accounts 
 dc-opt-in-success-2 = Merci ! Le partage de ces données nous aide à améliorer les { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = Un problème est survenu lors de la modification de vos préférences en matière de collecte de données
 dc-learn-more = En savoir plus
+
+
+dc-subheader-synced-data = Données synchronisées
+dc-synced-data-content = Supprimez les données synchronisées stockées sur les serveurs de { -brand-mozilla }. Cette action ne supprimera pas automatiquement les données sur vos appareils et ne désactivera pas la synchronisation. Pour gérer ce qui est synchronisé sur cet appareil, <accountSettingsLink>accéder à Compte et synchronisation</accountSettingsLink> dans les paramètres de { -brand-firefox }.
+dc-synced-data-delete-button = Supprimer les données synchronisées
 drop-down-menu-title-2 = Menu { -product-mozilla-account(capitalization: "uppercase") }
 drop-down-menu-signed-in-as-v2 = Connecté·e en tant que
 drop-down-menu-sign-out = Déconnexion
@@ -488,6 +493,24 @@ drop-down-menu-sign-out-error-2 = Un problème est survenu lors de votre déconn
 
 
 flow-container-back = Retour
+
+
+delete-sync-data-step-1 = Étape 1 sur 2
+delete-sync-data-confirm-pwd-heading = Saisissez à nouveau votre mot de passe par sécurité
+delete-sync-data-confirm-pwd-input-label = Saisissez votre mot de passe
+delete-sync-data-confirm-pwd-submit-button = Continuer
+
+
+delete-sync-data-step-2 = Étape 2 sur 2
+delete-sync-data-heading = Supprimer les données synchronisées ?
+delete-sync-data-content = Cette action supprimera vos données synchronisées des serveurs de { -brand-mozilla }, et non de vos appareils. Si la synchronisation est activée, vos données seront synchronisées à nouveau avec les serveurs de { -brand-mozilla }. La synchronisation se poursuivra partout où vous êtes connecté·e.
+delete-sync-data-this-device = { $deviceName } (cet appareil)
+delete-sync-data-unknown-device = Périphérique inconnu
+delete-sync-data-sign-out-heading = Déconnectez-vous pour arrêter la synchronisation des données
+delete-sync-data-sign-out-badge = Déconnexion
+delete-sync-data-cancel = Annuler
+delete-sync-data-delete = Supprimer
+delete-sync-data-delete-and-sign-out = Supprimer et déconnecter
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Saisissez à nouveau votre mot de passe par sécurité
@@ -751,6 +774,14 @@ delete-account-cancel-button = Annuler
 delete-account-delete-button-2 = Supprimer
 
 
+delete-sync-data-page-title = Supprimer les données synchronisées
+delete-sync-data-back-button-title = Retour aux paramètres
+delete-sync-data-success = Vos données synchronisées ont été supprimées des serveurs de { -brand-mozilla }.
+delete-sync-data-success-still-signed-in = Vos données synchronisées ont été supprimées des serveurs de { -brand-mozilla }. Les données seront synchronisées partout où vous êtes encore connecté·e.
+delete-sync-data-error = Nous n’avons pas pu supprimer vos données synchronisées des serveurs de { -brand-mozilla }. Réessayer plus tard.
+delete-sync-data-sign-out-error = Vos données synchronisées ont été supprimées des serveurs de { -brand-mozilla }. Nous n’avons pas pu nous déconnecter de certains appareils. Réessayer plus tard.
+
+
 display-name-page-title =
     .title = Nom d’affichage
 display-name-input =
@@ -812,7 +843,7 @@ recent-activity-account-recovery-phone-replace-failure = Échec du remplacement 
 recent-activity-account-two-factor-replace-success = Authentification en deux étapes remplacée
 recent-activity-account-two-factor-replace-failure = Échec du remplacement de l’authentification en deux étapes
 recent-activity-account-recovery-phone-setup-failed = Échec de la configuration du téléphone de secours
-recent-activity-account-recovery-phone-reset-password-complete = Réinitialisation du mot de passe avec le numéro de téléphone de secours
+recent-activity-account-recovery-phone-reset-password-complete = Réinitialisation du mot de passe avec le numéro de téléphone de secours effectuée
 recent-activity-account-recovery-phone-reset-password-failed = Échec de la réinitialisation du mot de passe avec le numéro de téléphone de secours
 recent-activity-account-mfa-otp-sent = Autorisation de modification de compte demandée
 recent-activity-account-mfa-otp-verified = Modification du compte autorisée
@@ -938,6 +969,8 @@ tfa-row-backup-phone-sim-swap-risk-link = En savoir plus sur le risque lié à l
 passkey-sub-row-created-date = Créée le : { $createdDate }
 passkey-sub-row-last-used-date = Dernière utilisation : { $lastUsedDate }
 passkey-sub-row-delete-title = Supprimer la clé d’accès
+passkey-sub-row-delete-label = Supprimer { $nickname }
+passkey-sub-row-remove-button = Supprimer
 passkey-delete-modal-heading = Supprimer votre clé d’accès ?
 passkey-delete-modal-content-v3 = Cette clé d’accès sera supprimée de votre compte. Vous devrez vous connecter à l’aide d’un mot de passe, d’une autre clé d’accès ou d’un compte lié.
 passkey-delete-modal-cancel-button = Annuler
@@ -945,6 +978,7 @@ passkey-delete-modal-confirm-button = Supprimer la clé d’accès
 passkey-delete-success = Clé d’accès supprimée
 passkey-delete-error = Un problème est survenu lors de la suppression de votre clé d’accès. Réessayez dans quelques minutes.
 passkey-sub-row-rename-title = Renommer la clé d’accès
+passkey-sub-row-rename-label = Renommer { $nickname }
 passkey-rename-modal-heading = Renommer la clé d’accès
 passkey-rename-modal-description = Saisissez un nouveau nom pour cette clé d’accès.
 passkey-rename-input-label = Nom de la clé
@@ -975,6 +1009,7 @@ passkey-row-header = Clés d’accès
 passkey-row-enabled = Activée
 passkey-row-not-set = Non définie
 passkey-row-action-create = Créer
+passkey-row-action-create-label = Créer la clé
 passkey-row-description = Simplifiez et sécurisez la connexion en utilisant votre téléphone ou un autre appareil pris en charge pour accéder à votre compte.
 passkey-row-info-link-2 = En savoir plus
 passkey-row-max-limit-banner =
@@ -1045,7 +1080,7 @@ tfa-row-disable-modal-heading = Désactiver l’authentification en deux étapes
 tfa-row-disable-modal-confirm = Désactiver
 tfa-row-disable-modal-explain-1 =
     Vous ne pourrez pas annuler cette action. Vous avez également
-    la possibilité de <linkExternal>remplacer vos code d’authentification de secours</linkExternal>.
+    la possibilité de <linkExternal>remplacer vos codes d’authentification de secours</linkExternal>.
 tfa-row-disabled-2 = Authentification en deux étapes désactivée
 tfa-row-cannot-disable-2 = L’authentification en deux étapes n’a pas pu être désactivée
 tfa-row-verify-session-info = Vous devez confirmer votre session en cours pour configurer l’authentification en deux étapes
@@ -1179,6 +1214,8 @@ index-account-info = Un { -product-mozilla-account } donne également accès à 
 index-email-input =
     .label = Saisissez votre adresse e-mail
 index-account-delete-success = Le compte a été supprimé
+index-delete-sync-data-success = Vos données synchronisées ont été supprimées des serveurs de { -brand-mozilla }.
+index-delete-sync-data-success-still-signed-in = Vos données synchronisées ont été supprimées des serveurs de { -brand-mozilla }. Les données seront synchronisées partout où vous êtes encore connecté·e.
 index-email-bounced = Votre message de confirmation nous a été renvoyé. Vérifiez que votre adresse e-mail est correcte.
 
 
@@ -1482,7 +1519,7 @@ complete-reset-pw-header-v2 = Créer un nouveau mot de passe
 complete-reset-password-success-alert = Mot de passe défini
 complete-reset-password-error-alert = Un problème est survenu lors de la création de votre mot de passe
 complete-reset-pw-recovery-key-link = Utiliser la clé de récupération du compte
-reset-password-complete-banner-heading = Votre mot de passe à été réinitialisé.
+reset-password-complete-banner-heading = Votre mot de passe a été réinitialisé.
 reset-password-complete-banner-message = N’oubliez pas de générer une nouvelle clé de récupération de compte à partir des paramètres de votre { -product-mozilla-account } pour éviter tout problème de connexion ultérieur.
 complete-reset-password-desktop-relay = Une fois connecté·e, { -brand-firefox } tentera de vous renvoyer vers l’onglet d’origine pour utiliser un alias de messagerie.
 complete-reset-password-page-title = Créer un nouveau mot de passe

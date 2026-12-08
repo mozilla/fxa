@@ -473,6 +473,8 @@ dc-opt-out-success-2 = Vellykka utmelding. { -product-mozilla-accounts } sender 
 dc-opt-in-success-2 = Takk! Deling av desse dataa hjelper oss med å forbetre { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = Dessverre oppstod det eit problem med å endre innstillinga for datainnsamling
 dc-learn-more = Les meir
+
+
 drop-down-menu-title-2 = { -product-mozilla-account }-meny
 drop-down-menu-signed-in-as-v2 = Innlogga som
 drop-down-menu-sign-out = Logg ut
