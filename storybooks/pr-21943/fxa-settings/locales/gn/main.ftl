@@ -1498,6 +1498,7 @@ confirm-backup-code-reset-password-confirm-button = Moneĩ
 confirm-backup-code-reset-password-subheader = Emoinge ayvu ñemoneĩrã jeykekoha
 confirm-backup-code-reset-password-instruction = Ehai peteĩva ayvueta ojeporu ha’eñóva eñongatúva embohekóvo ñemoneĩ mokõi jeku’eguáva.
 confirm-backup-code-reset-password-locked-out-link = ¿Rejehejáma okápe?
+confirm-backup-code-reset-password-page-title = Erujey ñe’ẽñemi jeykekoha ayvu ndive
 
 
 confirm-reset-password-with-code-heading = Ehechajey ne ñanduti veve
@@ -1506,6 +1507,7 @@ confirm-reset-password-code-input-group-label = Ehai 8 tai ayvu 10 aravo’i oú
 confirm-reset-password-otp-submit-button = Eku’ejey
 confirm-reset-password-otp-resend-code-button = Emondojey ayvu
 confirm-reset-password-otp-different-account-link = Eiporu ambuéva mba’ete
+confirm-reset-password-with-code-page-title = Ehechajey ne ñanduti veve erujey hag̃ua ne ñe’ẽñemi
 
 
 confirm-totp-reset-password-header = Embojevyjey ne ñe’ẽñemi
@@ -1515,6 +1517,7 @@ confirm-totp-reset-password-trouble-code = ¿Apañuái emoinge hag̃ua ayvu?
 confirm-totp-reset-password-confirm-button = Moneĩ
 confirm-totp-reset-password-input-label-v2 = Emoinge mba’eñemi 6 taíva
 confirm-totp-reset-password-use-different-account = Eiporu ambuéva mba’ete
+confirm-totp-reset-password-page-title = Erujey ñe’ẽñemi jeykekoha mokõi jeku’egua ndive
 
 
 password-reset-flow-heading = Embojevyjey ne ñe’ẽñemi
