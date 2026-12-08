@@ -47,6 +47,11 @@ import { StatsD } from 'hot-shots';
 import { Container } from 'typedi';
 import { FxaMailer } from '../senders/fxa-mailer';
 import { FxaMailerFormat } from '../senders/fxa-mailer-format';
+import {
+  linkedAccountUnlinkRequestSchema,
+  linkedAccountUnlinkResponseSchema,
+} from '@fxa/accounts/dto';
+import { zodValidator } from './utils/zod';
 
 const HEX_STRING = validators.HEX_STRING;
 
@@ -786,14 +791,10 @@ export const linkedAccountRoutes = (
           strategies: ['sessionTokenBearer', 'sessionToken'],
         },
         validate: {
-          payload: isA.object({
-            provider: validators.thirdPartyProvider,
-          }),
+          payload: zodValidator(linkedAccountUnlinkRequestSchema),
         },
         response: {
-          schema: isA.object({
-            success: isA.boolean().required(),
-          }),
+          schema: zodValidator(linkedAccountUnlinkResponseSchema),
         },
       },
       handler: (request: AuthRequest) => handler.unlinkAccount(request),

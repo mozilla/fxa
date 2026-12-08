@@ -10,6 +10,7 @@ import AuthClient, {
 import type { Passkey } from 'fxa-auth-client/browser';
 import { MetricsContext } from '@fxa/shared/metrics/glean';
 import type {
+  AttachedClientDestroyRequest,
   AvatarUploadResponse,
   ProfileEmptyResponse,
   RecoveryPhoneGetResponse,
@@ -788,7 +789,10 @@ export class Account implements AccountData {
     firefox.profileChanged({ uid: this.uid });
   }
 
-  async disconnectClient(client: AttachedClient, reason?: string) {
+  async disconnectClient(
+    client: AttachedClient,
+    reason?: AttachedClientDestroyRequest['reason']
+  ) {
     const token = sessionToken();
     if (!token) throw AuthUiErrors.INVALID_TOKEN;
 

@@ -4,7 +4,7 @@
 
 import crypto from 'node:crypto';
 import type { StatsD } from 'hot-shots';
-import * as isA from 'joi';
+import { syncDataDestroyResponseSchema } from '@fxa/accounts/dto';
 import { AppError } from '@fxa/accounts/errors';
 import type { SecurityEventNames } from '@fxa/shared/db/mysql/legacy/models/auth/security-event';
 import type { ConfigType } from '../../config';
@@ -16,6 +16,7 @@ import { hasPasswordReauth } from '../tokens/session-reauth';
 import type { AuthRequest, SessionTokenAuthCredential } from '../types';
 import type { Customs, DB } from './passkeys';
 import { recordSecurityEvent } from './utils/security-event';
+import { zodValidator } from './utils/zod';
 
 /** MFA action the client must have verified; the token scope is `mfa:sync_data`. */
 export const SYNC_DATA_MFA_SCOPE = 'sync_data';
@@ -223,9 +224,7 @@ export const syncDataRoutes = (
           payload: false,
         },
         response: {
-          schema: isA.object({
-            deleted: isA.boolean().required(),
-          }),
+          schema: zodValidator(syncDataDestroyResponseSchema),
         },
       },
       handler: function (request: AuthRequest) {

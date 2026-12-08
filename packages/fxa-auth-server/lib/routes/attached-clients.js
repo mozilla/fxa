@@ -20,16 +20,11 @@ const {
 const DESCRIPTIONS = require('../../docs/swagger/shared/descriptions').default;
 const { computeSessionTokenHandle } = require('./utils/session-token-handle');
 const { recordSecurityEvent } = require('./utils/security-event');
-
-// Values of the Sync disconnect survey in Settings > Connected Services.
-const DISCONNECT_REASONS = [
-  'suspicious',
-  'lost',
-  'old',
-  'duplicate',
-  'no',
-  'no-reason',
-];
+const {
+  attachedClientDestroyRequestSchema,
+  attachedClientDestroyResponseSchema,
+} = require('@fxa/accounts/dto');
+const { zodValidator } = require('./utils/zod');
 
 module.exports = (log, db, devices, clientUtils, config) => {
   const sessionTokenHandleKey = config.sessionTokenHandle.key;
@@ -229,26 +224,10 @@ module.exports = (log, db, devices, clientUtils, config) => {
           payload: false,
         },
         validate: {
-          payload: isA
-            .object({
-              clientId: validators.clientId.allow(null).optional(),
-              sessionTokenHandle: isA
-                .string()
-                .regex(HEX_STRING)
-                .allow(null)
-                .optional(),
-              refreshTokenId: validators.refreshToken.allow(null).optional(),
-              deviceId: DEVICES_SCHEMA.id.allow(null).optional(),
-              reason: isA
-                .string()
-                .valid(...DISCONNECT_REASONS)
-                .optional(),
-            })
-            .or('clientId', 'sessionTokenHandle', 'refreshTokenId', 'deviceId')
-            .with('refreshTokenId', ['clientId']),
+          payload: zodValidator(attachedClientDestroyRequestSchema),
         },
         response: {
-          schema: isA.object({}),
+          schema: zodValidator(attachedClientDestroyResponseSchema),
         },
       },
       handler: async function (request) {

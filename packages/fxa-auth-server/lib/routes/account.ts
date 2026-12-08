@@ -59,6 +59,8 @@ import { OtpUtils } from './utils/otp';
 import { getExistingSecondaryEmailRecord } from './emails';
 import {
   accountEmailsResponseSchema,
+  accountMetricsOptRequestSchema,
+  accountMetricsOptResponseSchema,
   accountProfileResponseSchema,
   accountResponseSchema,
 } from '@fxa/accounts/dto';
@@ -2736,9 +2738,10 @@ export const accountRoutes = (
           strategies: ['sessionTokenBearer', 'sessionToken'],
         },
         validate: {
-          payload: isA.object({
-            state: isA.string().valid('in', 'out').required(),
-          }),
+          payload: zodValidator(accountMetricsOptRequestSchema),
+        },
+        response: {
+          schema: zodValidator(accountMetricsOptResponseSchema),
         },
       },
       handler: (request: AuthRequest) => accountHandler.metricsOpt(request),
