@@ -1,8 +1,8 @@
 {
-  "commit": "e4a0a42462cd0e5bb9cdbe9a633cb116b3e7013f",
-  "summary": "Merge pull request #21960 from mozilla/fxa-15211",
-  "description": "feat(auth): port account settings action routes to Zod",
-  "timestamp": 1796765696000,
+  "commit": "526ff3efe47d051fb3b06cc041e446f72ce2ce92",
+  "summary": "Merge pull request #21961 from mozilla/fxa-15210",
+  "description": "feat(auth): port recovery email routes to Zod",
+  "timestamp": 1796765807000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
