@@ -2,6 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+import type { RecoveryKeyExistsResponse } from '@fxa/accounts/dto';
 import { MetricsContext } from '@fxa/shared/metrics/glean';
 import { ResendStatus } from '../../../lib/types';
 import { ResetPasswordIntegration } from '../interfaces';
@@ -11,11 +12,7 @@ export interface ConfirmResetPasswordLocationState {
   metricsContext: MetricsContext;
 }
 
-export type RecoveryKeyCheckResult = {
-  exists?: boolean;
-  hint?: string;
-  estimatedSyncDeviceCount?: number;
-};
+export type RecoveryKeyCheckResult = Partial<RecoveryKeyExistsResponse>;
 
 export type ConfirmResetPasswordProps = {
   clearBanners?: () => void;

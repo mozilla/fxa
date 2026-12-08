@@ -9,6 +9,7 @@ import AuthClient, {
 } from 'fxa-auth-client/browser';
 import type { Passkey } from 'fxa-auth-client/browser';
 import { MetricsContext } from '@fxa/shared/metrics/glean';
+import type { RecoveryPhoneGetResponse } from '@fxa/accounts/dto';
 import {
   currentAccount,
   sessionToken,
@@ -58,13 +59,6 @@ export interface SecurityEvent {
   name: string;
   createdAt: number;
   verified?: boolean;
-}
-
-/** Response shape from auth-client recoveryPhoneGet */
-interface RecoveryPhoneGetResponse {
-  exists: boolean;
-  phoneNumber?: string;
-  nationalFormat?: string;
 }
 
 /** Response shape from auth-client recoveryPhoneAvailable */

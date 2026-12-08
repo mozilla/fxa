@@ -11,6 +11,7 @@ import {
   VerificationMethods,
 } from '@fxa/shared/account/account';
 import { AuthLogger } from '../types';
+import { recoveryPhoneGetResponseSchema } from '@fxa/accounts/dto';
 import { installMockFxaMailer } from '../../test/fixtures/fxa-mailer';
 import {
   RecoveryNumberNotSupportedError,
@@ -1141,6 +1142,16 @@ describe('/recovery_phone', () => {
 
   describe('GET /recovery_phone', () => {
     const maskedPhone = { exists: true, phoneNumber: '1234' };
+
+    it('validates its response with the shared DTO', () => {
+      const schema = getRoute(routes, '/recovery_phone', 'GET').options.response
+        .schema;
+      expect(schema.zodSchema).toBe(recoveryPhoneGetResponseSchema);
+      expect(schema.validate(maskedPhone)).toEqual(maskedPhone);
+      expect(() =>
+        schema.validate({ exists: true, phoneNumber: '+14155551234' })
+      ).toThrow('"phoneNumber" is invalid');
+    });
 
     // Masking itself is asserted in the service spec; this covers the wiring.
     it.each([

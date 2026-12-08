@@ -7,6 +7,8 @@
 const { AppError: errors } = require('@fxa/accounts/errors');
 const isA = require('joi');
 const validators = require('./validators');
+const { recoveryCodesExistsResponseSchema } = require('@fxa/accounts/dto');
+const { zodValidator } = require('./utils/zod');
 const { Container } = require('typedi');
 const RECOVERY_CODES_DOCS =
   require('../../docs/swagger/recovery-codes-api').default;
@@ -262,10 +264,7 @@ module.exports = (log, db, config, customs, mailer, glean, statsd) => {
           payload: 'required',
         },
         response: {
-          schema: isA.object({
-            hasBackupCodes: isA.boolean().optional(),
-            count: isA.number().optional(),
-          }),
+          schema: zodValidator(recoveryCodesExistsResponseSchema),
         },
       },
       async handler(request) {

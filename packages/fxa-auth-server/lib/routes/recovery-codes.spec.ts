@@ -6,6 +6,7 @@ import { Container } from 'typedi';
 import { createMock } from '@golevelup/ts-jest';
 import { AppError as error } from '@fxa/accounts/errors';
 import { BackupCodeManager } from '@fxa/accounts/two-factor';
+import { recoveryCodesExistsResponseSchema } from '@fxa/accounts/dto';
 import { AuthLogger } from '../types';
 import { installMockFxaMailer } from '../../test/fixtures/fxa-mailer';
 
@@ -196,9 +197,13 @@ describe('backup authentication codes', () => {
       });
 
       const res = await runTest('/recoveryCodes/exists', requestOptions, 'GET');
-      expect(res).toBeDefined();
-      expect(res.hasBackupCodes).toBe(true);
-      expect(res.count).toBe(8);
+      expect(route.options.response.schema.zodSchema).toBe(
+        recoveryCodesExistsResponseSchema
+      );
+      expect(route.options.response.schema.validate(res)).toEqual({
+        hasBackupCodes: true,
+        count: 8,
+      });
       expect(mockBackupCodeManager.getCountForUserId).toHaveBeenCalledTimes(1);
       expect(mockBackupCodeManager.getCountForUserId).toHaveBeenCalledWith(UID);
     });

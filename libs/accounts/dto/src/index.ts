@@ -5,4 +5,7 @@
 export * from './lib/account.dto';
 export * from './lib/passkey.dto';
 export * from './lib/primitives';
+export * from './lib/recovery-codes.dto';
+export * from './lib/recovery-key.dto';
+export * from './lib/recovery-phone.dto';
 export * from './lib/totp.dto';
