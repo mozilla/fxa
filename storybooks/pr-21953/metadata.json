@@ -1,0 +1,11 @@
+{
+  "commit": "bfcf69338f351c535a719f345f6b86958a7ff485",
+  "summary": "feat(auth): port recovery exists routes to Zod DTOs",
+  "description": "Because:\n\n* The recovery exists routes used Joi, and the client typed them by hand.\n\nThis commit:\n\n* Adds recovery codes, key and phone DTOs to @fxa/accounts/dto.\n* Moves the three exists routes to Zod and deletes their Joi schemas.\n* Types the auth-client methods for these routes with the DTOs.\n* Uses the shared types in fxa-settings and handles nullable fields.\n\nCloses FXA-15200",
+  "timestamp": 1796751505000,
+  "storybooks": [
+    "fxa-admin-panel",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}

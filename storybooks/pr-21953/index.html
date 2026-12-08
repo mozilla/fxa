@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Storybooks for commit bfcf69338f351c535a719f345f6b86958a7ff485</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.6;
+    }
+    h1 { font-size: 1.5rem; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 0.75rem 0; }
+    a { color: #0969da; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    dl { margin-top: 2rem; }
+    dt { font-weight: 600; margin-top: 1rem; color: #333; }
+    dd { margin: 0.25rem 0 0 0; color: #666; }
+    pre { margin: 0; white-space: pre-wrap; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <h1>Storybooks for commit bfcf69338f351c535a719f345f6b86958a7ff485</h1>
+  <ul>
+    <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
+<li><a href="./fxa-settings/">fxa-settings</a></li>
+  </ul>
+  <dl>
+    <dt>Date</dt>
+    <dd>12/8/2026, 5:38:25 PM UTC</dd>
+    <dt>Summary</dt>
+    <dd><pre>feat(auth): port recovery exists routes to Zod DTOs</pre></dd>
+    <dt>Description</dt>
+    <dd><pre>Because:
+
+* The recovery exists routes used Joi, and the client typed them by hand.
+
+This commit:
+
+* Adds recovery codes, key and phone DTOs to @fxa/accounts/dto.
+* Moves the three exists routes to Zod and deletes their Joi schemas.
+* Types the auth-client methods for these routes with the DTOs.
+* Uses the shared types in fxa-settings and handles nullable fields.
+
+Closes FXA-15200</pre></dd>
+  </dl>
+</body>
+</html>
