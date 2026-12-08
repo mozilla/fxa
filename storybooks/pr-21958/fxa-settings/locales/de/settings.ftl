@@ -2725,7 +2725,7 @@ signin-token-code-resend-error = Etwas ist schiefgelaufen. Es konnte kein neuer 
 # Message to user after they were redirected to the Mozilla account sign-in page in a new browser
 # tab. Firefox will attempt to send the user back to their original tab to use an email mask after
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
-signin-token-code-instruction-desktop-relay = { -brand-firefox } wird versuchen, Sie nach der Anmeldung zurückzugeben, um eine E-Mail-Maske zu verwenden.
+signin-token-code-instruction-desktop-relay = { -brand-firefox } wird versuchen, Sie nach der Anmeldung zurückzuleiten, um eine E-Mail-Maske zu verwenden.
 # Browser tab title for the page where the user enters the confirmation code emailed to them to confirm a sign-in.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
 signin-token-code-page-title = Anmeldung per E-Mail-Code bestätigen
@@ -2752,7 +2752,7 @@ signin-totp-code-required-error = Authentifizierungscode erforderlich
 # Message to user after they were redirected to the Mozilla account sign-in page in a new browser
 # tab. Firefox will attempt to send the user back to their original tab to use an email mask after
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
-signin-totp-code-desktop-relay = { -brand-firefox } wird versuchen, Sie nach der Anmeldung zurückzugeben, um eine E-Mail-Maske zu verwenden.
+signin-totp-code-desktop-relay = { -brand-firefox } wird versuchen, Sie nach der Anmeldung zurückzuleiten, um eine E-Mail-Maske zu verwenden.
 # Browser tab title for the page where the user enters a two-step authentication code from their authenticator app to sign in.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
 signin-totp-code-page-title = Anmelden mit Zwei-Schritt-Authentifizierung
@@ -2774,7 +2774,7 @@ signin-unblock-support-link = Warum geschieht dies?
 # Message to user after they were redirected to the Mozilla account sign-in page in a new browser
 # tab. Firefox will attempt to send the user back to their original tab to use an email mask after
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
-signin-unblock-desktop-relay = { -brand-firefox } wird versuchen, Sie nach der Anmeldung zurückzugeben, um eine E-Mail-Maske zu verwenden.
+signin-unblock-desktop-relay = { -brand-firefox } wird versuchen, Sie nach der Anmeldung zurückzuleiten, um eine E-Mail-Maske zu verwenden.
 # Browser tab title for the page where the user enters the authorization code emailed to them to approve a blocked sign-in attempt.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
 signin-unblock-page-title = Diese Anmeldung autorisieren
@@ -2811,7 +2811,7 @@ confirm-signup-code-is-required-error = Bestätigungscode ist erforderlich
 # Message to user after they were redirected to the Mozilla account sign-in page in a new browser
 # tab. Firefox will attempt to send the user back to their original tab to use an email mask after
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
-confirm-signup-code-desktop-relay = { -brand-firefox } wird versuchen, Sie nach der Anmeldung zurückzugeben, um eine E-Mail-Maske zu verwenden.
+confirm-signup-code-desktop-relay = { -brand-firefox } wird versuchen, Sie nach der Anmeldung zurückzuleiten, um eine E-Mail-Maske zu verwenden.
 
 ## Account Signup page
 ## This is the second page of the sign up flow, users have already entered their email
@@ -2845,7 +2845,7 @@ signup-confirmed-sync-page-title = Sync ist aktiviert
 ## UpdateFirefox page
 ## Shown when the browser is too old to use a Mozilla account
 
-update-firefox-heading = { -brand-firefox } Update erforderlich
+update-firefox-heading = { -brand-firefox }-Update erforderlich
 update-firefox-description = Ihr { -product-mozilla-account } verwendet Funktionen, die in Ihrer Version von { -brand-firefox } nicht unterstützt werden. Bitte laden Sie die neueste Version von { -brand-firefox } herunter und installieren Sie diese, um fortzufahren.
 update-firefox-download-button = Neueste Version herunterladen
 # Browser tab title for the page shown when the browser is too old to use a Mozilla account.

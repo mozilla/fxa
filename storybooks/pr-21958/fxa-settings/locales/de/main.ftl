@@ -1747,7 +1747,7 @@ signin-token-code-resend-code-countdown =
     }
 signin-token-code-required-error = Bestätigungscode erforderlich
 signin-token-code-resend-error = Etwas ist schiefgelaufen. Es konnte kein neuer Code gesendet werden.
-signin-token-code-instruction-desktop-relay = { -brand-firefox } wird versuchen, Sie nach der Anmeldung zurückzugeben, um eine E-Mail-Maske zu verwenden.
+signin-token-code-instruction-desktop-relay = { -brand-firefox } wird versuchen, Sie nach der Anmeldung zurückzuleiten, um eine E-Mail-Maske zu verwenden.
 signin-token-code-page-title = Anmeldung per E-Mail-Code bestätigen
 
 
@@ -1763,7 +1763,7 @@ signin-totp-code-confirm-button = Bestätigen
 signin-totp-code-other-account-link = Ein anderes Konto verwenden
 signin-totp-code-recovery-code-link = Probleme bei der Codeeingabe?
 signin-totp-code-required-error = Authentifizierungscode erforderlich
-signin-totp-code-desktop-relay = { -brand-firefox } wird versuchen, Sie nach der Anmeldung zurückzugeben, um eine E-Mail-Maske zu verwenden.
+signin-totp-code-desktop-relay = { -brand-firefox } wird versuchen, Sie nach der Anmeldung zurückzuleiten, um eine E-Mail-Maske zu verwenden.
 signin-totp-code-page-title = Anmelden mit Zwei-Schritt-Authentifizierung
 
 
@@ -1776,7 +1776,7 @@ signin-unblock-code-incorrect-length = Der Autorisierungscode muss 8 Zeichen ent
 signin-unblock-code-incorrect-format-2 = Der Autorisierungscode darf nur Buchstaben und/oder Zahlen enthalten
 signin-unblock-resend-code-button = Weder in Ihrem Posteingang noch im Spam-Ordner? Erneut senden
 signin-unblock-support-link = Warum geschieht dies?
-signin-unblock-desktop-relay = { -brand-firefox } wird versuchen, Sie nach der Anmeldung zurückzugeben, um eine E-Mail-Maske zu verwenden.
+signin-unblock-desktop-relay = { -brand-firefox } wird versuchen, Sie nach der Anmeldung zurückzuleiten, um eine E-Mail-Maske zu verwenden.
 signin-unblock-page-title = Diese Anmeldung autorisieren
 
 
@@ -1795,7 +1795,7 @@ confirm-signup-code-resend-code-countdown =
     }
 confirm-signup-code-success-alert = Konto erfolgreich bestätigt
 confirm-signup-code-is-required-error = Bestätigungscode ist erforderlich
-confirm-signup-code-desktop-relay = { -brand-firefox } wird versuchen, Sie nach der Anmeldung zurückzugeben, um eine E-Mail-Maske zu verwenden.
+confirm-signup-code-desktop-relay = { -brand-firefox } wird versuchen, Sie nach der Anmeldung zurückzuleiten, um eine E-Mail-Maske zu verwenden.
 
 
 signup-heading-v2 = Passwort erstellen
@@ -1817,7 +1817,7 @@ signup-confirmed-sync-set-password-success-banner = Sync-Passwort erstellt
 signup-confirmed-sync-page-title = Sync ist aktiviert
 
 
-update-firefox-heading = { -brand-firefox } Update erforderlich
+update-firefox-heading = { -brand-firefox }-Update erforderlich
 update-firefox-description = Ihr { -product-mozilla-account } verwendet Funktionen, die in Ihrer Version von { -brand-firefox } nicht unterstützt werden. Bitte laden Sie die neueste Version von { -brand-firefox } herunter und installieren Sie diese, um fortzufahren.
 update-firefox-download-button = Neueste Version herunterladen
 update-firefox-page-title = { -brand-firefox } muss aktualisiert werden
