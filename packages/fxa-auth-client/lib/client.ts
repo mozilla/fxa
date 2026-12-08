@@ -25,6 +25,9 @@ import type {
   RecoveryCodesSetResponse,
   RecoveryEmailsResponse,
   RecoveryKeyExistsResponse,
+  RecoveryPhoneConfirmResponse,
+  RecoveryPhoneCreateResponse,
+  RecoveryPhoneDeleteResponse,
   RecoveryPhoneGetResponse,
   SecurityEventsResponse,
   SessionVerifyRecoveryCodeResponse,
@@ -3256,7 +3259,7 @@ export default class AuthClient {
     sessionToken: string,
     phoneNumber: string,
     headers?: Headers
-  ): Promise<{ nationalFormat?: string; success: boolean }> {
+  ): Promise<RecoveryPhoneCreateResponse> {
     return this.sessionPost(
       '/recovery_phone/create',
       sessionToken,
@@ -3276,7 +3279,7 @@ export default class AuthClient {
     jwt: string,
     phoneNumber: string,
     headers?: Headers
-  ): Promise<{ nationalFormat?: string; success: boolean }> {
+  ): Promise<RecoveryPhoneCreateResponse> {
     return this.jwtPost(
       '/mfa/recovery_phone/create',
       jwt,
@@ -3311,7 +3314,7 @@ export default class AuthClient {
     sessionToken: string,
     code: string,
     headers?: Headers
-  ): Promise<{ nationalFormat?: string }> {
+  ): Promise<RecoveryPhoneConfirmResponse> {
     return this.sessionPost(
       '/recovery_phone/confirm',
       sessionToken,
@@ -3333,31 +3336,8 @@ export default class AuthClient {
     jwt: string,
     code: string,
     headers?: Headers
-  ): Promise<{ success: boolean }> {
+  ): Promise<RecoveryPhoneConfirmResponse> {
     return this.jwtPost('/mfa/recovery_phone/confirm', jwt, { code }, headers);
-  }
-
-  /**
-   * @deprecated Prefer recoveryPhoneChangeWithJwt where possible
-   * Confirms the code sent to the new recovery phone and replaces the phone.
-   *
-   * @param sessionToken The user's current session token
-   * @param code The otp code sent to the user's phone
-   * @param headers
-   */
-  async recoveryPhoneChange(
-    sessionToken: string,
-    code: string,
-    headers?: Headers
-  ): Promise<{ nationalFormat?: string }> {
-    return this.sessionPost(
-      '/recovery_phone/change',
-      sessionToken,
-      {
-        code,
-      },
-      headers
-    );
   }
 
   /**
@@ -3372,7 +3352,7 @@ export default class AuthClient {
     jwt: string,
     code: string,
     headers?: Headers
-  ): Promise<{ nationalFormat?: string }> {
+  ): Promise<RecoveryPhoneConfirmResponse> {
     return this.jwtPost('/mfa/recovery_phone/change', jwt, { code }, headers);
   }
 
@@ -3475,7 +3455,10 @@ export default class AuthClient {
    * @param headers - Optional additional headers for the request
    * @returns A promise that resolves when the 2FA has been removed
    */
-  async recoveryPhoneDeleteWithJwt(jwt: string, headers?: Headers) {
+  async recoveryPhoneDeleteWithJwt(
+    jwt: string,
+    headers?: Headers
+  ): Promise<RecoveryPhoneDeleteResponse> {
     return this.jwtDelete('/mfa/recovery_phone', jwt, {}, headers);
   }
 

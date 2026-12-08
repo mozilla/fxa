@@ -192,7 +192,7 @@ export const InlineRecoverySetupContainer = ({
 
   const [phoneData, setPhoneData] = useState<{
     phoneNumber: string;
-    nationalFormat: string | undefined;
+    nationalFormat: string | null | undefined;
   }>({ phoneNumber: '', nationalFormat: '' });
   // confirmRecoveryPhone consumes a one-time SMS code and finalizes the phone.
   // If TOTP completion then fails (e.g. a stale MFA JWT triggers a guard

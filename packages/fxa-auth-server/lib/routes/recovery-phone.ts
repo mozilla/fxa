@@ -26,8 +26,14 @@ import {
   AuthRequest,
   SessionTokenAuthCredential,
 } from '../types';
-import { E164_NUMBER } from './validators';
-import { recoveryPhoneGetResponseSchema } from '@fxa/accounts/dto';
+import {
+  recoveryPhoneConfirmRequestSchema,
+  recoveryPhoneConfirmResponseSchema,
+  recoveryPhoneCreateRequestSchema,
+  recoveryPhoneCreateResponseSchema,
+  recoveryPhoneDeleteResponseSchema,
+  recoveryPhoneGetResponseSchema,
+} from '@fxa/accounts/dto';
 import { zodValidator } from './utils/zod';
 import requestHelper from './utils/request_helper';
 import { AppError } from '@fxa/accounts/errors';
@@ -1059,9 +1065,10 @@ export const recoveryPhoneRoutes = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            phoneNumber: isA.string().regex(E164_NUMBER).required(),
-          }),
+          payload: zodValidator(recoveryPhoneCreateRequestSchema),
+        },
+        response: {
+          schema: zodValidator(recoveryPhoneCreateResponseSchema),
         },
       },
       handler: function (request: AuthRequest) {
@@ -1081,9 +1088,10 @@ export const recoveryPhoneRoutes = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            phoneNumber: isA.string().regex(E164_NUMBER).required(),
-          }),
+          payload: zodValidator(recoveryPhoneCreateRequestSchema),
+        },
+        response: {
+          schema: zodValidator(recoveryPhoneCreateResponseSchema),
         },
       },
       handler: function (request: AuthRequest) {
@@ -1121,9 +1129,10 @@ export const recoveryPhoneRoutes = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            code: isA.string().min(6).max(8),
-          }),
+          payload: zodValidator(recoveryPhoneConfirmRequestSchema),
+        },
+        response: {
+          schema: zodValidator(recoveryPhoneConfirmResponseSchema),
         },
       },
       handler: function (request: AuthRequest) {
@@ -1143,9 +1152,10 @@ export const recoveryPhoneRoutes = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            code: isA.string().min(6).max(8),
-          }),
+          payload: zodValidator(recoveryPhoneConfirmRequestSchema),
+        },
+        response: {
+          schema: zodValidator(recoveryPhoneConfirmResponseSchema),
         },
       },
       handler: function (request: AuthRequest) {
@@ -1167,6 +1177,9 @@ export const recoveryPhoneRoutes = (
           strategy: 'mfa',
           scope: ['mfa:2fa'],
           payload: false,
+        },
+        response: {
+          schema: zodValidator(recoveryPhoneConfirmResponseSchema),
         },
       },
       handler: function (request: AuthRequest) {
@@ -1263,7 +1276,9 @@ export const recoveryPhoneRoutes = (
           scope: ['mfa:2fa'],
           payload: false,
         },
-        response: {},
+        response: {
+          schema: zodValidator(recoveryPhoneDeleteResponseSchema),
+        },
       },
       handler: async function (request: AuthRequest) {
         return routes

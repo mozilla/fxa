@@ -1162,12 +1162,6 @@ export class Account implements AccountData {
     );
   }
 
-  async changeRecoveryPhone(code: string) {
-    return this.withLoadingStatus(
-      this.authClient.recoveryPhoneChange(sessionToken()!, code)
-    );
-  }
-
   async confirmRecoveryPhoneWithJwt(code: string) {
     const jwt = this.getCachedJwtByScope('2fa');
     const result = await this.withLoadingStatus(
