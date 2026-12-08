@@ -1697,6 +1697,10 @@ index-email-input =
     .label = Zadajte e‑mailovú adresu
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
 index-account-delete-success = Účet bol úspešne odstránený
+# When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
+index-delete-sync-data-success = Vaše synchronizované údaje boli vymazané zo serverov { -brand-mozilla(case: "gen") }.
+# Like index-delete-sync-data-success, shown when the user kept at least one other syncing device signed in
+index-delete-sync-data-success-still-signed-in = Vaše synchronizované údaje boli odstránené zo serverov { -brand-mozilla(case: "gen") }. Na zariadeniach, na ktorých ste stále prihlásení, sa údaje znova synchronizujú.
 # Displayed when users try to sign up for an account and their confirmation code email bounces
 index-email-bounced = Váš potvrdzujúci e‑mail sa práve vrátil. Nesprávne zadaný e‑mail?
 

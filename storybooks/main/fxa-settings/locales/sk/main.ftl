@@ -1361,6 +1361,8 @@ index-account-info = { -product-mozilla-account } tiež odomkne prístup k ďal�
 index-email-input =
     .label = Zadajte e‑mailovú adresu
 index-account-delete-success = Účet bol úspešne odstránený
+index-delete-sync-data-success = Vaše synchronizované údaje boli vymazané zo serverov { -brand-mozilla(case: "gen") }.
+index-delete-sync-data-success-still-signed-in = Vaše synchronizované údaje boli odstránené zo serverov { -brand-mozilla(case: "gen") }. Na zariadeniach, na ktorých ste stále prihlásení, sa údaje znova synchronizujú.
 index-email-bounced = Váš potvrdzujúci e‑mail sa práve vrátil. Nesprávne zadaný e‑mail?
 
 
