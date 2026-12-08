@@ -57,7 +57,8 @@ import {
 import { RelyingPartyConfigurationManager } from '@fxa/shared/cms';
 import { OtpUtils } from './utils/otp';
 import { getExistingSecondaryEmailRecord } from './emails';
-import { passkeyResponseSchema } from './passkeys';
+import { accountResponseSchema } from '@fxa/accounts/dto';
+import { zodValidator } from './utils/zod';
 import { Redis } from 'ioredis';
 import { FxaMailer } from '../senders/fxa-mailer';
 import { FxaMailerFormat } from '../senders/fxa-mailer-format';
@@ -2765,77 +2766,7 @@ export const accountRoutes = (
           strategies: ['sessionTokenBearer', 'sessionToken'],
         },
         response: {
-          schema: isA.object({
-            // This endpoint is evolving.
-            // Ultimately we want it to become a one-stop shop for all of
-            // the account data needed by the settings screen, so that we
-            // can drastically reduce how many requests are made to the
-            // backend. Discussion in:
-            //
-            // https://github.com/mozilla/fxa/issues/1808
-            createdAt: isA.number().optional(),
-            passwordCreatedAt: isA.number().optional(),
-            metricsOptOutAt: isA.number().allow(null).optional(),
-            hasPassword: isA.boolean().optional(),
-            emails: isA
-              .array()
-              .items(
-                isA.object({
-                  email: isA.string().required(),
-                  isPrimary: isA.boolean().required(),
-                  verified: isA.boolean().required(),
-                })
-              )
-              .optional(),
-            linkedAccounts: isA
-              .array()
-              .items(
-                isA.object({
-                  providerId: isA.number().required(),
-                  authAt: isA.number().required(),
-                  enabled: isA.boolean().required(),
-                })
-              )
-              .optional(),
-            totp: isA
-              .object({
-                exists: isA.boolean().required(),
-                verified: isA.boolean().required(),
-              })
-              .optional(),
-            backupCodes: isA
-              .object({
-                hasBackupCodes: isA.boolean().required(),
-                count: isA.number().required(),
-              })
-              .optional(),
-            recoveryKey: isA
-              .object({
-                exists: isA.boolean().required(),
-                estimatedSyncDeviceCount: isA.number().optional(),
-              })
-              .optional(),
-            recoveryPhone: isA
-              .object({
-                exists: isA.boolean().required(),
-                // Masked: at most the last 4 digits survive either field.
-                phoneNumber: validators.maskedPhoneNumber,
-                nationalFormat: validators.maskedPhoneNumber,
-                available: isA.boolean().required(),
-              })
-              .optional(),
-            securityEvents: isA
-              .array()
-              .items(
-                isA.object({
-                  name: isA.string().required(),
-                  createdAt: isA.number().required(),
-                  verified: isA.boolean().required(),
-                })
-              )
-              .optional(),
-            passkeys: isA.array().items(passkeyResponseSchema).optional(),
-          }),
+          schema: zodValidator(accountResponseSchema),
         },
       },
       handler: (request: AuthRequest) => accountHandler.getAccount(request),

@@ -233,7 +233,8 @@ export function useInitialMetricsQueryState() {
             loading: false,
             data: {
               account: {
-                uid: accountData.uid,
+                // GET /account returns neither uid nor metricsEnabled.
+                uid: null,
                 recoveryKey: recoveryKeyData
                   ? {
                       exists: recoveryKeyData.exists,
@@ -241,7 +242,7 @@ export function useInitialMetricsQueryState() {
                         recoveryKeyData.estimatedSyncDeviceCount,
                     }
                   : null,
-                metricsEnabled: accountData.metricsEnabled ?? true,
+                metricsEnabled: true,
                 primaryEmail:
                   emails.find((e: { isPrimary?: boolean }) => e.isPrimary) ||
                   null,

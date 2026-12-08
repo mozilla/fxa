@@ -1,0 +1,140 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+import { accountResponseSchema } from './account.dto';
+
+const FULL_RESPONSE = {
+  createdAt: 1700000000000,
+  passwordCreatedAt: 1700000000000,
+  metricsOptOutAt: null,
+  hasPassword: true,
+  emails: [{ email: 'user@example.com', isPrimary: true, verified: true }],
+  linkedAccounts: [{ providerId: 1, authAt: 1700000000000, enabled: true }],
+  totp: { exists: true, verified: true },
+  backupCodes: { hasBackupCodes: true, count: 8 },
+  recoveryKey: { exists: true, estimatedSyncDeviceCount: 2 },
+  recoveryPhone: {
+    exists: true,
+    phoneNumber: '+*******1234',
+    nationalFormat: '(***) ***-1234',
+    available: true,
+  },
+  securityEvents: [
+    { name: 'account.login', createdAt: 1700000000000, verified: true },
+  ],
+  passkeys: [
+    {
+      credentialId: 'A_z-09Aa',
+      name: 'Work laptop',
+      createdAt: 1700000000000,
+      lastUsedAt: null,
+      transports: ['internal'],
+      aaguid: 'adce0002-35bc-c60a-648b-0b25f1f05503',
+      backupEligible: true,
+      backupState: true,
+      prfEnabled: false,
+    },
+  ],
+};
+
+describe('accountResponseSchema', () => {
+  it('accepts a full response', () => {
+    expect(accountResponseSchema.safeParse(FULL_RESPONSE).success).toBe(true);
+  });
+
+  it('accepts an account with no TOTP, recovery phone or passkeys', () => {
+    expect(accountResponseSchema.safeParse({}).success).toBe(true);
+  });
+
+  it('accepts a recovery phone with null numbers', () => {
+    const result = accountResponseSchema.safeParse({
+      recoveryPhone: {
+        exists: false,
+        phoneNumber: null,
+        nationalFormat: null,
+        available: true,
+      },
+    });
+    expect(result.success).toBe(true);
+  });
+
+  it.each([
+    [[], { ...FULL_RESPONSE, extra: 1 }],
+    [['emails', 0], { emails: [{ ...FULL_RESPONSE.emails[0], extra: 1 }] }],
+    [
+      ['linkedAccounts', 0],
+      { linkedAccounts: [{ ...FULL_RESPONSE.linkedAccounts[0], extra: 1 }] },
+    ],
+    [['totp'], { totp: { ...FULL_RESPONSE.totp, extra: 1 } }],
+    [
+      ['backupCodes'],
+      { backupCodes: { ...FULL_RESPONSE.backupCodes, extra: 1 } },
+    ],
+    [
+      ['recoveryKey'],
+      { recoveryKey: { ...FULL_RESPONSE.recoveryKey, extra: 1 } },
+    ],
+    [
+      ['recoveryPhone'],
+      { recoveryPhone: { ...FULL_RESPONSE.recoveryPhone, extra: 1 } },
+    ],
+    [
+      ['securityEvents', 0],
+      { securityEvents: [{ ...FULL_RESPONSE.securityEvents[0], extra: 1 }] },
+    ],
+    [
+      ['passkeys', 0],
+      { passkeys: [{ ...FULL_RESPONSE.passkeys[0], extra: 1 }] },
+    ],
+  ])('rejects an unknown key at %j', (path, response) => {
+    const result = accountResponseSchema.safeParse(response);
+    expect(result.error?.issues).toEqual([
+      expect.objectContaining({ code: 'unrecognized_keys', path }),
+    ]);
+  });
+
+  it.each(['phoneNumber', 'nationalFormat'])(
+    'rejects a %s with 5 digits',
+    (field) => {
+      const result = accountResponseSchema.safeParse({
+        recoveryPhone: { ...FULL_RESPONSE.recoveryPhone, [field]: '+*12345' },
+      });
+      expect(result.error?.issues).toEqual([
+        expect.objectContaining({ path: ['recoveryPhone', field] }),
+      ]);
+    }
+  );
+
+  it.each([
+    [
+      ['emails', 0, 'email'],
+      { emails: [{ ...FULL_RESPONSE.emails[0], email: '' }] },
+    ],
+    [
+      ['securityEvents', 0, 'name'],
+      { securityEvents: [{ ...FULL_RESPONSE.securityEvents[0], name: '' }] },
+    ],
+    [
+      ['passkeys', 0, 'name'],
+      { passkeys: [{ ...FULL_RESPONSE.passkeys[0], name: '' }] },
+    ],
+    [
+      ['passkeys', 0, 'transports', 0],
+      { passkeys: [{ ...FULL_RESPONSE.passkeys[0], transports: [''] }] },
+    ],
+    [
+      ['recoveryPhone', 'phoneNumber'],
+      { recoveryPhone: { ...FULL_RESPONSE.recoveryPhone, phoneNumber: '' } },
+    ],
+    [
+      ['recoveryPhone', 'nationalFormat'],
+      { recoveryPhone: { ...FULL_RESPONSE.recoveryPhone, nationalFormat: '' } },
+    ],
+  ])('rejects an empty string at %j', (path, response) => {
+    const result = accountResponseSchema.safeParse(response);
+    expect(result.error?.issues).toEqual([
+      expect.objectContaining({ code: 'too_small', path }),
+    ]);
+  });
+});

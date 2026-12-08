@@ -10,6 +10,7 @@ import type { PartialFuncReturn } from '@golevelup/ts-jest';
 import type { StatsD } from '@fxa/shared/metrics/statsd';
 import { PasskeyService } from '@fxa/accounts/passkey';
 import { AppError } from '@fxa/accounts/errors';
+import { passkeyResponseSchema as passkeyResponseDto } from '@fxa/accounts/dto';
 import { recordSecurityEvent } from './utils/security-event';
 import {
   isPasskeyRegistrationEnabled,
@@ -2885,6 +2886,38 @@ describe('passkeys routes', () => {
           type: 'string.pattern.base',
         }),
       ]);
+    });
+
+    // The Joi routes keep their own copy until they move to Zod.
+    it.each([
+      ['a well-formed passkey', VALID_PASSKEY],
+      [
+        'no hasPasswordlessSync',
+        { ...VALID_PASSKEY, hasPasswordlessSync: undefined },
+      ],
+      [
+        'a lastUsedAt timestamp',
+        { ...VALID_PASSKEY, lastUsedAt: 1700000000000 },
+      ],
+      [
+        'a non-base64url credentialId',
+        { ...VALID_PASSKEY, credentialId: 'has/slash' },
+      ],
+      [
+        'a credentialId over 1364 chars',
+        { ...VALID_PASSKEY, credentialId: 'a'.repeat(1365) },
+      ],
+      ['an unhyphenated aaguid', BAD_AAGUID_PASSKEY],
+      [
+        'an uppercase aaguid',
+        { ...VALID_PASSKEY, aaguid: VALID_PASSKEY.aaguid.toUpperCase() },
+      ],
+      ['an undefined lastUsedAt', { ...VALID_PASSKEY, lastUsedAt: undefined }],
+      ['a non-string transport', { ...VALID_PASSKEY, transports: [1] }],
+      ['an unknown key', { ...VALID_PASSKEY, extra: true }],
+    ])('matches the Zod DTO for %s', (_name, passkey) => {
+      const joiAccepts = !passkeyResponseSchema.validate(passkey).error;
+      expect(passkeyResponseDto.safeParse(passkey).success).toBe(joiAccepts);
     });
 
     // `GET /passkeys` returns an array, the other two a single object.

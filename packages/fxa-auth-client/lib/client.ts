@@ -10,7 +10,7 @@ import { SaltVersion, createSaltV2 } from './salt';
 import { base64UrlToUint8, uint8ToBase64Url } from './utils';
 import * as Sentry from '@sentry/browser';
 import { MetricsContext } from '@fxa/shared/metrics/glean';
-import type { TotpExistsResponse } from '@fxa/accounts/dto';
+import type { AccountResponse, TotpExistsResponse } from '@fxa/accounts/dto';
 
 enum ERRORS {
   INCORRECT_PASSWORD = 103,
@@ -1590,7 +1590,10 @@ export default class AuthClient {
     return this.sessionGet('/account/profile', sessionToken, headers);
   }
 
-  async account(sessionToken: hexstring, headers?: Headers) {
+  async account(
+    sessionToken: hexstring,
+    headers?: Headers
+  ): Promise<AccountResponse> {
     return this.sessionGet('/account', sessionToken, headers);
   }
 
