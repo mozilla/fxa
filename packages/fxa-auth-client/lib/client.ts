@@ -32,6 +32,7 @@ import type {
   TotpDestroyResponse,
   TotpExistsResponse,
   TotpSetupResponse,
+  TotpVerifyResponse,
 } from '@fxa/accounts/dto';
 
 enum ERRORS {
@@ -2649,10 +2650,7 @@ export default class AuthClient {
       metricsContext?: MetricsContext;
     } = {},
     headers?: Headers
-  ): Promise<{
-    qrCodeUrl: string;
-    secret: string;
-  }> {
+  ): Promise<TotpCreateResponse> {
     return this.jwtPost('/mfa/totp/replace/start', jwt, options, headers);
   }
 
@@ -2692,7 +2690,7 @@ export default class AuthClient {
     jwt: string,
     code: string,
     headers?: Headers
-  ): Promise<void> {
+  ): Promise<TotpVerifyResponse> {
     return this.jwtPost('/mfa/totp/replace/confirm', jwt, { code }, headers);
   }
 
@@ -2735,7 +2733,7 @@ export default class AuthClient {
     token: hexstring,
     code: string,
     headers?: Headers
-  ): Promise<{ success: boolean }> {
+  ): Promise<TotpVerifyResponse> {
     return this.authedRequest(
       'POST',
       '/totp/verify',
@@ -2750,7 +2748,7 @@ export default class AuthClient {
     token: hexstring,
     code: string,
     headers?: Headers
-  ): Promise<{ success: boolean }> {
+  ): Promise<SessionVerifyRecoveryCodeResponse> {
     return this.authedRequest(
       'POST',
       '/totp/verify/recoveryCode',
@@ -2769,7 +2767,7 @@ export default class AuthClient {
       metricsContext?: MetricsContext;
     } = {},
     headers?: Headers
-  ) {
+  ): Promise<TotpSetupResponse> {
     return this.sessionPost(
       '/session/verify/totp',
       sessionToken,

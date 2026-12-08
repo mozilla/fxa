@@ -5,6 +5,9 @@
 import { Container } from 'typedi';
 import { AppError as authErrors } from '@fxa/accounts/errors';
 import {
+  sessionVerifyRecoveryCodeRequestSchema,
+  sessionVerifyRecoveryCodeResponseSchema,
+  sessionVerifyTotpRequestSchema,
   totpCreateRequestSchema,
   totpCreateResponseSchema,
   totpDestroyResponseSchema,
@@ -12,6 +15,8 @@ import {
   totpSetupCompleteRequestSchema,
   totpSetupResponseSchema,
   totpSetupVerifyRequestSchema,
+  totpVerifyRequestSchema,
+  totpVerifyResponseSchema,
 } from '@fxa/accounts/dto';
 import {
   RecoveryPhoneService,
@@ -849,6 +854,67 @@ describe('totp', () => {
       expect(() => payload.validate({ metricsContext: { foo: 'x' } })).toThrow(
         '"metricsContext.foo" is not allowed'
       );
+    });
+  });
+
+  describe('TOTP verify and replace route validation', () => {
+    const options = (path: string) =>
+      getRoute(makeRoutes({}), path, 'POST').options;
+
+    it.each([
+      ['/totp/verify', totpVerifyRequestSchema, totpVerifyResponseSchema],
+      [
+        '/totp/verify/recoveryCode',
+        sessionVerifyRecoveryCodeRequestSchema,
+        sessionVerifyRecoveryCodeResponseSchema,
+      ],
+      [
+        '/session/verify/totp',
+        sessionVerifyTotpRequestSchema,
+        totpSetupResponseSchema,
+      ],
+      [
+        '/mfa/totp/replace/start',
+        totpCreateRequestSchema,
+        totpCreateResponseSchema,
+      ],
+      [
+        '/mfa/totp/replace/confirm',
+        totpVerifyRequestSchema,
+        totpVerifyResponseSchema,
+      ],
+    ])('%s uses the shared DTOs', (path, request, response) => {
+      const { validate, response: responseOptions } = options(path);
+      expect(validate.payload.zodSchema).toBe(request);
+      expect(responseOptions.schema.zodSchema).toBe(response);
+    });
+
+    it.each(['/totp/verify', '/mfa/totp/replace/confirm'])(
+      '%s requires a code of up to 32 digits',
+      (path) => {
+        const { payload } = options(path).validate;
+        expect(payload.validate({ code: '123456' })).toEqual({
+          code: '123456',
+        });
+        expect(() => payload.validate({})).toThrow('"code" is required');
+        expect(() => payload.validate({ code: '1'.repeat(33) })).toThrow(
+          '"code" is invalid'
+        );
+      }
+    );
+
+    it('/session/verify/totp keeps service and metricsContext optional', () => {
+      const { payload } = options('/session/verify/totp').validate;
+      const value = {
+        code: '123456',
+        service: 'sync',
+        metricsContext: { entrypoint: 'preferences' },
+      };
+      expect(payload.validate({ code: '123456' })).toEqual({ code: '123456' });
+      expect(payload.validate(value)).toEqual(value);
+      expect(() =>
+        payload.validate({ code: '123456', service: 'not valid!' })
+      ).toThrow('"service" is invalid');
     });
   });
 

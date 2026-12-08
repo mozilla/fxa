@@ -5,9 +5,10 @@
 'use strict';
 
 const { AppError: errors } = require('@fxa/accounts/errors');
-const validators = require('./validators');
-const isA = require('joi');
 const {
+  sessionVerifyRecoveryCodeRequestSchema,
+  sessionVerifyRecoveryCodeResponseSchema,
+  sessionVerifyTotpRequestSchema,
   totpCreateRequestSchema,
   totpCreateResponseSchema,
   totpDestroyResponseSchema,
@@ -15,15 +16,15 @@ const {
   totpSetupCompleteRequestSchema,
   totpSetupResponseSchema,
   totpSetupVerifyRequestSchema,
+  totpVerifyRequestSchema,
+  totpVerifyResponseSchema,
 } = require('@fxa/accounts/dto');
 const { zodValidator } = require('./utils/zod');
 const otplib = require('otplib');
 const qrcode = require('qrcode');
 const { promisify } = require('util');
 const crypto = require('crypto');
-const METRICS_CONTEXT_SCHEMA = require('../metrics/context').schema;
 const TOTP_DOCS = require('../../docs/swagger/totp-api').default;
-const DESCRIPTION = require('../../docs/swagger/shared/descriptions').default;
 const { Container } = require('typedi');
 const {
   RecoveryPhoneService,
@@ -37,8 +38,6 @@ const { FxaMailer } = require('../senders/fxa-mailer');
 const { FxaMailerFormat } = require('../senders/fxa-mailer-format');
 const { OAuthClientInfoServiceName } = require('../senders/oauth_client_info');
 const { getClientServiceTags } = require('../metrics/client-tags');
-
-const RECOVERY_CODE_SANE_MAX_LENGTH = 20;
 
 const TOTP_SECRET_REDIS_TTL = 3600; // 1 hour in seconds
 
@@ -739,19 +738,10 @@ module.exports = (
           payload: 'required',
         },
         validate: {
-          payload: isA.object({
-            code: isA
-              .string()
-              .max(32)
-              .regex(validators.DIGITS)
-              .required()
-              .description(DESCRIPTION.codeTotp),
-          }),
+          payload: zodValidator(totpVerifyRequestSchema),
         },
         response: {
-          schema: isA.object({
-            success: isA.boolean(),
-          }),
+          schema: zodValidator(totpVerifyResponseSchema),
         },
       },
       handler: async function (request) {
@@ -821,19 +811,10 @@ module.exports = (
           strategies: ['passwordForgotTokenBearer', 'passwordForgotToken'],
         },
         validate: {
-          payload: isA.object({
-            // Validation here is done with BASE_36 superset to be backwards compatible...
-            // Ideally all backup authentication codes are Crockford Base32.
-            code: validators.recoveryCode(
-              RECOVERY_CODE_SANE_MAX_LENGTH,
-              validators.BASE_36
-            ),
-          }),
+          payload: zodValidator(sessionVerifyRecoveryCodeRequestSchema),
         },
         response: {
-          schema: isA.object({
-            remaining: isA.number(),
-          }),
+          schema: zodValidator(sessionVerifyRecoveryCodeResponseSchema),
         },
       },
       handler: async function (request) {
@@ -908,21 +889,10 @@ module.exports = (
           payload: 'required',
         },
         validate: {
-          payload: isA.object({
-            code: isA
-              .string()
-              .max(32)
-              .regex(validators.DIGITS)
-              .required()
-              .description(DESCRIPTION.codeTotp),
-            service: validators.service,
-            metricsContext: METRICS_CONTEXT_SCHEMA,
-          }),
+          payload: zodValidator(sessionVerifyTotpRequestSchema),
         },
         response: {
-          schema: isA.object({
-            success: isA.boolean().required(),
-          }),
+          schema: zodValidator(totpSetupResponseSchema),
         },
       },
       handler: async function (request) {
@@ -1054,15 +1024,10 @@ module.exports = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            metricsContext: METRICS_CONTEXT_SCHEMA,
-          }),
+          payload: zodValidator(totpCreateRequestSchema),
         },
         response: {
-          schema: isA.object({
-            qrCodeUrl: isA.string().required(),
-            secret: isA.string().required(),
-          }),
+          schema: zodValidator(totpCreateResponseSchema),
         },
       },
       handler: totpReplaceStartHandler,
@@ -1078,19 +1043,10 @@ module.exports = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            code: isA
-              .string()
-              .max(32)
-              .regex(validators.DIGITS)
-              .required()
-              .description(DESCRIPTION.codeTotp),
-          }),
+          payload: zodValidator(totpVerifyRequestSchema),
         },
         response: {
-          schema: isA.object({
-            success: isA.boolean(),
-          }),
+          schema: zodValidator(totpVerifyResponseSchema),
         },
       },
       handler: totpReplaceConfirmHandler,
