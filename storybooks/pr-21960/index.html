@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Storybooks for commit 2945fe98de065fd1d37d90129e0e1adae9628c01</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.6;
+    }
+    h1 { font-size: 1.5rem; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 0.75rem 0; }
+    a { color: #0969da; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    dl { margin-top: 2rem; }
+    dt { font-weight: 600; margin-top: 1rem; color: #333; }
+    dd { margin: 0.25rem 0 0 0; color: #666; }
+    pre { margin: 0; white-space: pre-wrap; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <h1>Storybooks for commit 2945fe98de065fd1d37d90129e0e1adae9628c01</h1>
+  <ul>
+    <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
+<li><a href="./fxa-settings/">fxa-settings</a></li>
+  </ul>
+  <dl>
+    <dt>Date</dt>
+    <dd>12/8/2026, 8:28:58 PM UTC</dd>
+    <dt>Summary</dt>
+    <dd><pre>feat(auth): port account settings action routes to Zod</pre></dd>
+    <dt>Description</dt>
+    <dd><pre>Because:
+
+* Four account settings action routes still used Joi, and their
+  auth-client methods used hand-written or loose types.
+
+This commit:
+
+* Adds linked account, sync data and attached client DTOs, and the
+  metrics_opt schemas, to @fxa/accounts/dto.
+* Moves the four routes to Zod and deletes their Joi schemas.
+* Adds a strict empty response check to /account/metrics_opt.
+* Types the auth-client methods and the settings callers with the DTOs.
+
+Closes FXA-15211</pre></dd>
+  </dl>
+</body>
+</html>

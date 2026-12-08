@@ -1,0 +1,11 @@
+{
+  "commit": "2945fe98de065fd1d37d90129e0e1adae9628c01",
+  "summary": "feat(auth): port account settings action routes to Zod",
+  "description": "Because:\n\n* Four account settings action routes still used Joi, and their\n  auth-client methods used hand-written or loose types.\n\nThis commit:\n\n* Adds linked account, sync data and attached client DTOs, and the\n  metrics_opt schemas, to @fxa/accounts/dto.\n* Moves the four routes to Zod and deletes their Joi schemas.\n* Adds a strict empty response check to /account/metrics_opt.\n* Types the auth-client methods and the settings callers with the DTOs.\n\nCloses FXA-15211",
+  "timestamp": 1796761738000,
+  "storybooks": [
+    "fxa-admin-panel",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
