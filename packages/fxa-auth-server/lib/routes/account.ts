@@ -57,7 +57,11 @@ import {
 import { RelyingPartyConfigurationManager } from '@fxa/shared/cms';
 import { OtpUtils } from './utils/otp';
 import { getExistingSecondaryEmailRecord } from './emails';
-import { accountResponseSchema } from '@fxa/accounts/dto';
+import {
+  accountEmailsResponseSchema,
+  accountProfileResponseSchema,
+  accountResponseSchema,
+} from '@fxa/accounts/dto';
 import { zodValidator } from './utils/zod';
 import { Redis } from 'ioredis';
 import { FxaMailer } from '../senders/fxa-mailer';
@@ -2558,22 +2562,7 @@ export const accountRoutes = (
           strategies: ['sessionTokenBearer', 'sessionToken', 'oauthToken'],
         },
         response: {
-          schema: isA.object({
-            email: isA.string().optional(),
-            additionalEmails: isA.array().items(isA.string()).optional(),
-            locale: isA.string().optional().allow(null),
-            authenticationMethods: isA
-              .array()
-              .items(isA.string().required())
-              .optional(),
-            authenticatorAssuranceLevel: isA.number().min(0),
-            subscriptionsByClientId: isA.object().unknown(true).optional(),
-            profileChangedAt: isA.number().min(0),
-            metricsEnabled: isA.boolean().optional(),
-            accountLockedAt: isA.number().optional().allow(null),
-            accountDisabledAt: isA.number().optional().allow(null),
-            keysChangedAt: isA.number().optional().allow(null),
-          }),
+          schema: zodValidator(accountProfileResponseSchema),
         },
       },
       handler: (request: AuthRequest) => accountHandler.profile(request),
@@ -2733,10 +2722,7 @@ export const accountRoutes = (
           strategies: ['sessionTokenBearer', 'sessionToken'],
         },
         response: {
-          schema: isA.object({
-            originalEmail: isA.string().required(),
-            primaryEmail: isA.string().required(),
-          }),
+          schema: zodValidator(accountEmailsResponseSchema),
         },
       },
       handler: (request: AuthRequest) => accountHandler.getEmails(request),

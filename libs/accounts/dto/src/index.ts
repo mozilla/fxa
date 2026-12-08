@@ -5,4 +5,6 @@
 export * from './lib/account.dto';
 export * from './lib/passkey.dto';
 export * from './lib/primitives';
+export * from './lib/recovery-email.dto';
+export * from './lib/security-event.dto';
 export * from './lib/totp.dto';

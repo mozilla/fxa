@@ -211,7 +211,8 @@ export const cachedSignIn = async (
     const { authenticationMethods } =
       await authClient.accountProfile(sessionToken);
 
-    const totpIsActive = authenticationMethods.includes(
+    // A session token has every profile scope, so the server always sends it.
+    const totpIsActive = authenticationMethods!.includes(
       AuthenticationMethods.OTP
     );
 

@@ -4,7 +4,11 @@
 
 import { createMock, DeepMocked } from '@golevelup/ts-jest';
 import { PasskeyService } from '@fxa/accounts/passkey';
-import { accountResponseSchema } from '@fxa/accounts/dto';
+import {
+  accountEmailsResponseSchema,
+  accountProfileResponseSchema,
+  accountResponseSchema,
+} from '@fxa/accounts/dto';
 import { zodValidator } from './utils/zod';
 import { StatsD } from 'hot-shots';
 import { AuthLogger as AuthLoggerType } from '../types';
@@ -4821,6 +4825,22 @@ describe('/account/emails', () => {
       originalEmail: 'signup@example.com',
       primaryEmail: 'signup+1@example.com',
     });
+    expect(() => route.options.response.schema.validate(resp)).not.toThrow();
+  });
+
+  it('validates its response with the shared DTO', () => {
+    expect(route.options.response.schema.zodSchema).toBe(
+      accountEmailsResponseSchema
+    );
+  });
+});
+
+describe('/account/profile response schema', () => {
+  it('validates its response with the shared DTO', () => {
+    const route = getRoute(makeRoutes({}), '/account/profile', 'GET');
+    expect(route.options.response.schema.zodSchema).toBe(
+      accountProfileResponseSchema
+    );
   });
 });
 

@@ -4,8 +4,10 @@
 
 'use strict';
 
+const { securityEventsResponseSchema } = require('@fxa/accounts/dto');
 const SECURITY_EVENTS_DOCS =
   require('../../docs/swagger/security-events-api').default;
+const { zodValidator } = require('./utils/zod');
 
 module.exports = (log, db, config) => {
   return [
@@ -18,13 +20,25 @@ module.exports = (log, db, config) => {
           strategies: ['verifiedSessionTokenBearer', 'verifiedSessionToken'],
           payload: false,
         },
+        response: {
+          schema: zodValidator(securityEventsResponseSchema),
+        },
       },
       handler: async function (request) {
         log.begin('SecurityEventsGet', request);
         const { uid } = request.auth.credentials;
 
         const events = await db.securityEventsByUid({ uid });
-        return events;
+        // Plain objects: the model instances carry $-fields that toJSON drops.
+        return events.map(
+          ({ name, verified, createdAt, ipAddr, additionalInfo }) => ({
+            name,
+            verified,
+            createdAt,
+            ipAddr,
+            additionalInfo,
+          })
+        );
       },
     },
   ];

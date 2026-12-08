@@ -10,7 +10,14 @@ import { SaltVersion, createSaltV2 } from './salt';
 import { base64UrlToUint8, uint8ToBase64Url } from './utils';
 import * as Sentry from '@sentry/browser';
 import { MetricsContext } from '@fxa/shared/metrics/glean';
-import type { AccountResponse, TotpExistsResponse } from '@fxa/accounts/dto';
+import type {
+  AccountEmailsResponse,
+  AccountProfileResponse,
+  AccountResponse,
+  RecoveryEmailsResponse,
+  SecurityEventsResponse,
+  TotpExistsResponse,
+} from '@fxa/accounts/dto';
 
 enum ERRORS {
   INCORRECT_PASSWORD = 103,
@@ -51,12 +58,6 @@ export type CredentialStatus = {
   currentVersion?: 'v1' | 'v2';
   clientSalt?: string;
 };
-
-export interface SecurityEvent {
-  name: string;
-  createdAt: number;
-  verified?: boolean;
-}
 
 export interface AttachedClient {
   clientId: string;
@@ -1586,7 +1587,10 @@ export default class AuthClient {
     );
   }
 
-  async accountProfile(sessionToken: hexstring, headers?: Headers) {
+  async accountProfile(
+    sessionToken: hexstring,
+    headers?: Headers
+  ): Promise<AccountProfileResponse> {
     return this.sessionGet('/account/profile', sessionToken, headers);
   }
 
@@ -2300,7 +2304,7 @@ export default class AuthClient {
   async securityEvents(
     sessionToken: hexstring,
     headers?: Headers
-  ): Promise<SecurityEvent[]> {
+  ): Promise<SecurityEventsResponse> {
     return this.sessionGet('/securityEvents', sessionToken, headers);
   }
 
@@ -2402,7 +2406,10 @@ export default class AuthClient {
     return this.sessionPost('/emails/reminders/cad', sessionToken, {}, headers);
   }
 
-  async recoveryEmails(sessionToken: hexstring, headers?: Headers) {
+  async recoveryEmails(
+    sessionToken: hexstring,
+    headers?: Headers
+  ): Promise<RecoveryEmailsResponse> {
     return this.sessionGet('/recovery_emails', sessionToken, headers);
   }
 
@@ -3994,7 +4001,7 @@ export default class AuthClient {
     sessionToken: hexstring,
     headers?: Headers
   ): Promise<{ original: string; primary: string }> {
-    const result = await this.sessionGet(
+    const result: AccountEmailsResponse = await this.sessionGet(
       '/account/emails',
       sessionToken,
       headers
