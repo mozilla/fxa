@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Storybooks for commit bf720fddbbac6343628ac99327cbaf390086fcf8</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.6;
+    }
+    h1 { font-size: 1.5rem; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 0.75rem 0; }
+    a { color: #0969da; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    dl { margin-top: 2rem; }
+    dt { font-weight: 600; margin-top: 1rem; color: #333; }
+    dd { margin: 0.25rem 0 0 0; color: #666; }
+    pre { margin: 0; white-space: pre-wrap; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <h1>Storybooks for commit bf720fddbbac6343628ac99327cbaf390086fcf8</h1>
+  <ul>
+    <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
+<li><a href="./fxa-settings/">fxa-settings</a></li>
+  </ul>
+  <dl>
+    <dt>Date</dt>
+    <dd>12/8/2026, 8:31:01 PM UTC</dd>
+    <dt>Summary</dt>
+    <dd><pre>feat(auth): port recovery email routes to Zod</pre></dd>
+    <dt>Description</dt>
+    <dd><pre>Because:
+
+* The MFA recovery email routes used Joi and had no response schema.
+
+This commit:
+
+* Adds recovery email request and response DTOs to @fxa/accounts/dto.
+* Moves the five routes to Zod and deletes their Joi schemas.
+* Adds Joi parity tests for each route payload.
+* Types the fxa-auth-client methods with the DTO response type.
+
+Closes FXA-15210</pre></dd>
+  </dl>
+</body>
+</html>
