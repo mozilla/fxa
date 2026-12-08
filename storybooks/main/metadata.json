@@ -1,8 +1,8 @@
 {
-  "commit": "7384c46db0595a6e882212697de55d93466cc403",
-  "summary": "Merge pull request #21951 from mozilla/dependabot/github_actions/aws-actions/configure-aws-credentials-6.3.2",
-  "description": "chore(deps): bump aws-actions/configure-aws-credentials from 6.3.1 to 6.3.2",
-  "timestamp": 1796746276000,
+  "commit": "aec8ae12940e74ce40caf895ac46d6509e537e2e",
+  "summary": "Merge pull request #21952 from mozilla/fxa-10655",
+  "description": "feat(auth): port GET /account response schema to Zod DTOs",
+  "timestamp": 1796749740000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

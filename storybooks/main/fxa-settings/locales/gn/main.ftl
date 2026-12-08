@@ -1441,6 +1441,7 @@ pair2-supplicant-timeout-and-cancel-canceled-description = Eike hag̃ua mba’e�
 pair2-supplicant-timeout-and-cancel-signed-in-heading = Ko mba’e’oka oñepyrũma hembiapo
 pair2-supplicant-timeout-and-cancel-timeout-page-title = Jeike imbeguetereíma
 pair2-supplicant-timeout-and-cancel-cancelled-page-title = Ojejoko ñembojuehe
+pair2-supplicant-timeout-and-cancel-signed-in-page-title = Pe mba’e’oka oikéma
 
 
 permissions-heading = { $serviceName } oikese amo:
@@ -1449,15 +1450,18 @@ permissions-label-display-name = Téra ehechauka hag̃ua
 permissions-label-avatar = Mba’ete ra’ãnga
 permissions-continue-button = Eku’ejey
 permissions-cancel-button = Eheja
+permissions-page-title = Ehechajey ñemoneĩ
 
 
 force-password-change-heading = Emoambuéke ne ñe’ẽñemi
+force-password-change-page-title = Emoambue ne ñe’ẽñemi
 
 
 service-welcome-signup-success-banner = { -product-mozilla-account } moneĩmbyre
 service-welcome-signin-success-banner = ¡Emoñepyrũ porã tembiapo!
 service-welcome-vpn-heading = Upéi: Emyandy VPN
 service-welcome-vpn-description = Eku’e oikoporã hag̃ua ne kundahára rekoñemi. Eho ta’ãngarupa ijurujávape ha emyandy.
+service-welcome-vpn-page-title = Emyandy VPN
 
 
 set-password-heading-v2 = Emoheñói ñe’ẽñemi embojuehe hag̃ua
@@ -1465,6 +1469,7 @@ set-password-info-v2 = Kóva ombopapapy ne mba’ekuaarã. Iñambueva’erã ne 
 
 
 set-password-passwordless-info = Ko ñe’ẽñemi ombopapapy ne mba’ekuaarã ojuehepyréva ha omohekorosã.
+set-password-page-title = Emoheñói ñe’ẽñemi embojuehe hag̃ua
 
 
 third-party-auth-callback-message = Eha’ãrõmína, ejeguerahajeyhína tembiporu’i oñemoneĩmbyrévape.
@@ -1477,6 +1482,7 @@ account-recovery-confirm-key-input-label =
 account-recovery-confirm-key-hint = Ne ñe’ẽ ñembyatyrã ha’e:
 account-recovery-confirm-key-button-2 = Ku’ejey
 account-recovery-lost-recovery-key-link-2 = ¿Nderejuhukuaái ne mba’ete jeguerujeyrã?
+account-recovery-confirm-key-page-title = Erujey ñe’ẽñemi mba’eñemi guerujeyrãndi
 
 
 complete-reset-pw-header-v2 = Emoheñói ñe’ẽñemi pyahu
@@ -1486,6 +1492,7 @@ complete-reset-pw-recovery-key-link = Eiporu mba’eñemi jeguerujeyrã
 reset-password-complete-banner-heading = Ojeguerujeýma ne ñe’ẽñemi.
 reset-password-complete-banner-message = Ani nderesarái emoheñóivo mba’eñemi pyahu mba’ete guerujeyrã { -product-mozilla-account } ñemboheko guive ani hag̃ua iñapañuái nde jeike.
 complete-reset-password-desktop-relay = { -brand-firefox } orahaukajeýta ndéve eiporu hag̃ua ñanduti veve rovamo’ãha eike rire ñandutípe.
+complete-reset-password-page-title = Emoheñói ñe’ẽñemi pyahu
 confirm-backup-code-reset-password-input-label = Ehai ayvu orekóva 10 tai
 confirm-backup-code-reset-password-confirm-button = Moneĩ
 confirm-backup-code-reset-password-subheader = Emoinge ayvu ñemoneĩrã jeykekoha

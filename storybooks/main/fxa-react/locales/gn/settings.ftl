@@ -2192,6 +2192,9 @@ pair2-supplicant-timeout-and-cancel-timeout-page-title = Jeike imbeguetereíma
 # Browser tab title for the page shown on the mobile device when the device pairing attempt was cancelled.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
 pair2-supplicant-timeout-and-cancel-cancelled-page-title = Ojejoko ñembojuehe
+# Browser tab title for the page shown on the mobile device when it is already signed in to an account and cannot be paired.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-timeout-and-cancel-signed-in-page-title = Pe mba’e’oka oikéma
 
 ## Permissions page
 ## Users see this page during sign-in or sign-up when a relying party is not a
@@ -2206,11 +2209,17 @@ permissions-label-display-name = Téra ehechauka hag̃ua
 permissions-label-avatar = Mba’ete ra’ãnga
 permissions-continue-button = Eku’ejey
 permissions-cancel-button = Eheja
+# Browser tab title for the page where the user reviews the profile information an app or service is asking to access.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+permissions-page-title = Ehechajey ñemoneĩ
 
 ## ForcePasswordChange page
 ## Users are sent here when suspicious activity on the account requires a new password before they can continue.
 
 force-password-change-heading = Emoambuéke ne ñe’ẽñemi
+# Browser tab title for the page where the user must change their password because of suspicious activity on their account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+force-password-change-page-title = Emoambue ne ñe’ẽñemi
 
 ## ServiceWelcome page
 ## Shown to users after signup/signin for services like VPN
@@ -2220,6 +2229,9 @@ service-welcome-signin-success-banner = ¡Emoñepyrũ porã tembiapo!
 # In this context, "VPN" is a VPN service built into the Firefox browser, and generally isn't localized differently than "VPN"
 service-welcome-vpn-heading = Upéi: Emyandy VPN
 service-welcome-vpn-description = Eku’e oikoporã hag̃ua ne kundahára rekoñemi. Eho ta’ãngarupa ijurujávape ha emyandy.
+# Browser tab title for the page telling the user to turn on VPN as their next step after signing up or signing in. "VPN" is a VPN service built into the Firefox browser.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+service-welcome-vpn-page-title = Emyandy VPN
 
 ## SetPassword page
 ## Third party auth users that do not have a password set yet are prompted for a
@@ -2232,6 +2244,9 @@ set-password-info-v2 = Kóva ombopapapy ne mba’ekuaarã. Iñambueva’erã ne 
 ## Users who signed in via passwordless OTP and need to create a password for Sync
 
 set-password-passwordless-info = Ko ñe’ẽñemi ombopapapy ne mba’ekuaarã ojuehepyréva ha omohekorosã.
+# Browser tab title for the page where the user creates a password so they can sync.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+set-password-page-title = Emoheñói ñe’ẽñemi embojuehe hag̃ua
 
 ## ThirdPartyAuthCallback Page
 ## This page is called after a user completes the third party authentication flow from Google or Apple.
@@ -2252,6 +2267,9 @@ account-recovery-confirm-key-hint = Ne ñe’ẽ ñembyatyrã ha’e:
 account-recovery-confirm-key-button-2 = Ku’ejey
 # Link that leads to the password reset page (without recovery code)
 account-recovery-lost-recovery-key-link-2 = ¿Nderejuhukuaái ne mba’ete jeguerujeyrã?
+# Browser tab title for the page where the user enters their account recovery key to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+account-recovery-confirm-key-page-title = Erujey ñe’ẽñemi mba’eñemi guerujeyrãndi
 
 ## CompleteResetPassword component
 ## User followed a password reset link and is now prompted to create a new password
@@ -2273,6 +2291,9 @@ reset-password-complete-banner-message = Ani nderesarái emoheñóivo mba’eñe
 # tab. Firefox will attempt to send the user back to their original tab to use an email mask after
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
 complete-reset-password-desktop-relay = { -brand-firefox } orahaukajeýta ndéve eiporu hag̃ua ñanduti veve rovamo’ãha eike rire ñandutípe.
+# Browser tab title for the page where the user creates a new password while resetting it.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+complete-reset-password-page-title = Emoheñói ñe’ẽñemi pyahu
 confirm-backup-code-reset-password-input-label = Ehai ayvu orekóva 10 tai
 confirm-backup-code-reset-password-confirm-button = Moneĩ
 confirm-backup-code-reset-password-subheader = Emoinge ayvu ñemoneĩrã jeykekoha
