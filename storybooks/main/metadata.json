@@ -1,8 +1,8 @@
 {
-  "commit": "7b6ce829bd502d7f69a97f95ae91c3da42acddea",
-  "summary": "Merge pull request #21948 from mozilla/fxa-15183",
-  "description": "fix(settings): match Nova banner icon, dismiss button and strip to Figma",
-  "timestamp": 1796765656000,
+  "commit": "e4a0a42462cd0e5bb9cdbe9a633cb116b3e7013f",
+  "summary": "Merge pull request #21960 from mozilla/fxa-15211",
+  "description": "feat(auth): port account settings action routes to Zod",
+  "timestamp": 1796765696000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
