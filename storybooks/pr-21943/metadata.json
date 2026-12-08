@@ -1,8 +1,8 @@
 {
-  "commit": "35b5d4d752b60229e139bc355931922e0ec533d8",
-  "summary": "fix(settings): align the Nova FlowContainer back arrow with the content",
-  "description": "Because:\n\n* In Nova, the FlowContainer back arrow sat 9.5px inside the content edge.\n\nThis commit:\n\n* Offsets the title row by nova:start-[-9.5px] when the back button shows.\n* Keeps the 40px button target and the title gap, and holds in RTL.\n* Adds unit tests for the offset with and without the back button.\n\nCloses FXA-15255",
-  "timestamp": 1796691479000,
+  "commit": "303409a7e9558bab38a3ea22154f2757dbb7d5b2",
+  "summary": "Merge main into fxa-15255",
+  "description": "",
+  "timestamp": 1796711053000,
   "storybooks": [
     "fxa-settings"
   ],
