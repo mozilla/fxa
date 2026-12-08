@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Storybooks for commit e61fd940509062ebb27d2d53b6d0ac0db201bc13</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.6;
+    }
+    h1 { font-size: 1.5rem; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 0.75rem 0; }
+    a { color: #0969da; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    dl { margin-top: 2rem; }
+    dt { font-weight: 600; margin-top: 1rem; color: #333; }
+    dd { margin: 0.25rem 0 0 0; color: #666; }
+    pre { margin: 0; white-space: pre-wrap; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <h1>Storybooks for commit e61fd940509062ebb27d2d53b6d0ac0db201bc13</h1>
+  <ul>
+    <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
+<li><a href="./fxa-settings/">fxa-settings</a></li>
+  </ul>
+  <dl>
+    <dt>Date</dt>
+    <dd>12/8/2026, 5:40:43 PM UTC</dd>
+    <dt>Summary</dt>
+    <dd><pre>feat(auth): port emails, profile and security events responses to Zod</pre></dd>
+    <dt>Description</dt>
+    <dd><pre>Because:
+
+* Three routes validated responses with Joi; GET /securityEvents had none.
+* fxa-auth-client typed these responses by hand or not at all.
+
+This commit:
+
+* Adds Zod DTOs for the four responses and an email primitive.
+* Validates each route response with its DTO; deletes the Joi schemas.
+* Maps security events to plain objects so the strict schema applies.
+* Types the four fxa-auth-client methods with the DTO types.
+
+Closes FXA-15201</pre></dd>
+  </dl>
+</body>
+</html>

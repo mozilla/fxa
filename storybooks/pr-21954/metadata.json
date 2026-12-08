@@ -1,0 +1,11 @@
+{
+  "commit": "e61fd940509062ebb27d2d53b6d0ac0db201bc13",
+  "summary": "feat(auth): port emails, profile and security events responses to Zod",
+  "description": "Because:\n\n* Three routes validated responses with Joi; GET /securityEvents had none.\n* fxa-auth-client typed these responses by hand or not at all.\n\nThis commit:\n\n* Adds Zod DTOs for the four responses and an email primitive.\n* Validates each route response with its DTO; deletes the Joi schemas.\n* Maps security events to plain objects so the strict schema applies.\n* Types the four fxa-auth-client methods with the DTO types.\n\nCloses FXA-15201",
+  "timestamp": 1796751643000,
+  "storybooks": [
+    "fxa-admin-panel",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
