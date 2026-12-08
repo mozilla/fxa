@@ -14,6 +14,10 @@ import type {
   AccountEmailsResponse,
   AccountProfileResponse,
   AccountResponse,
+  PasskeyDeleteResponse,
+  PasskeyListResponse,
+  PasskeyResponse,
+  PasskeyWrapGetResponse,
   RecoveryCodesExistsResponse,
   RecoveryEmailsResponse,
   RecoveryKeyExistsResponse,
@@ -185,21 +189,12 @@ export type VerificationMethod =
   | 'email-captcha'
   | 'totp-2fa';
 
-// NOTE: These passkey/webauthn related types are duplicated from fxa-settings.
+export type Passkey = PasskeyResponse;
+
+// NOTE: These webauthn related types are duplicated from fxa-settings.
 // We cannot import them because it will cause circular dependencies, which nx
 // does not allow.
 // TODO: We should consider moving these types to a shared package
-export interface Passkey {
-  credentialId: string;
-  name: string;
-  createdAt: number;
-  lastUsedAt: number | null;
-  transports: string[];
-  aaguid: string;
-  backupEligible: boolean;
-  backupState: boolean;
-  prfEnabled: boolean;
-}
 
 type Base64URLString = string;
 
@@ -3583,7 +3578,7 @@ export default class AuthClient {
   async listPasskeys(
     sessionToken: hexstring,
     headers?: Headers
-  ): Promise<Passkey[]> {
+  ): Promise<PasskeyListResponse> {
     return this.sessionGet('/passkeys', sessionToken, headers);
   }
 
@@ -3598,7 +3593,7 @@ export default class AuthClient {
     jwt: string,
     credentialId: string,
     headers?: Headers
-  ): Promise<{}> {
+  ): Promise<PasskeyDeleteResponse> {
     return this.jwtDelete(
       `/passkey/${encodeURIComponent(credentialId)}`,
       jwt,
@@ -3620,7 +3615,7 @@ export default class AuthClient {
     credentialId: string,
     name: string,
     headers?: Headers
-  ): Promise<Passkey> {
+  ): Promise<PasskeyResponse> {
     return this.sessionPatch(
       `/passkey/${encodeURIComponent(credentialId)}`,
       sessionToken,
@@ -3685,11 +3680,12 @@ export default class AuthClient {
     credentialId: string,
     headers?: Headers
   ): Promise<StoredPasskeyWrap> {
-    const { createdAt, ...envelope } = await this.jwtGet(
-      `/passkey/wraps/${encodeURIComponent(credentialId)}`,
-      jwt,
-      headers
-    );
+    const { createdAt, ...envelope }: PasskeyWrapGetResponse =
+      await this.jwtGet(
+        `/passkey/wraps/${encodeURIComponent(credentialId)}`,
+        jwt,
+        headers
+      );
     return { ...decodeWrapEnvelope(envelope), createdAt };
   }
 
