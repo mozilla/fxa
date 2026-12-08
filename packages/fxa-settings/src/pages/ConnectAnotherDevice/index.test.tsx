@@ -4,6 +4,7 @@
 
 import { screen, waitFor } from '@testing-library/react';
 import * as ReactUtils from 'fxa-react/lib/utils';
+import { goToScanQr } from '../../lib/pairing/scan-qr-redirect';
 import firefox from '../../lib/channels/firefox';
 import {
   MOCK_ACCOUNT,
@@ -14,7 +15,6 @@ import {
 // import { FluentBundle } from '@fluent/bundle';
 import ConnectAnotherDevice, { viewName } from '.';
 import { usePageViewEvent } from '../../lib/metrics';
-import GleanMetrics from '../../lib/glean';
 import {
   MOCK_BASIC_PROPS,
   MOCK_BROWSER_SIGNED_IN_USER,
@@ -26,7 +26,11 @@ import {
 } from './mocks';
 import { ENTRYPOINTS, REACT_ENTRYPOINT } from '../../constants';
 import { Devices } from '../../lib/utilities';
+import { SwitchIntegrationContext } from '../../models';
 
+jest.mock('../../lib/pairing/scan-qr-redirect', () => ({
+  goToScanQr: jest.fn(),
+}));
 jest.mock('../../lib/metrics', () => ({
   usePageViewEvent: jest.fn(),
 }));
@@ -193,6 +197,50 @@ describe('ConnectAnotherDevice', () => {
     expect(screen.getByRole('button', { name: 'Sign in' })).toBeInTheDocument();
   });
 
+  it('switches in-app to the Sync sign-in when a signed out user clicks Sign in', async () => {
+    mockNavigate.mockClear();
+    jest.mocked(firefox.fxaOAuthFlowBegin).mockResolvedValueOnce({
+      client_id: 'cid-abc',
+      state: 'state-xyz',
+      scope: 'profile https://identity.mozilla.com/apps/oldsync',
+      access_type: 'offline',
+      action: 'email',
+    } as any);
+    const hardNavigate = jest
+      .spyOn(ReactUtils, 'hardNavigate')
+      .mockImplementation(() => {});
+    const bumpIntegrationVersion = jest.fn();
+    renderWithRouter(
+      <SwitchIntegrationContext.Provider value={bumpIntegrationVersion}>
+        <ConnectAnotherDevice
+          isSignIn
+          isSignUp={false}
+          showSuccessMessage={false}
+          email={MOCK_ACCOUNT.primaryEmail.email}
+          entrypoint={ENTRYPOINTS.FIREFOX_FX_VIEW_ENTRYPOINT}
+          device={Devices.FIREFOX_DESKTOP}
+          isSignedIn={false}
+          canSignIn
+          fxaStatus={mockFxAStatus()}
+        />
+      </SwitchIntegrationContext.Provider>
+    );
+
+    screen.getByRole('button', { name: 'Sign in' }).click();
+
+    await waitFor(() => expect(mockNavigate).toHaveBeenCalled());
+    expect(bumpIntegrationVersion).toHaveBeenCalledTimes(1);
+    const url = new URL(mockNavigate.mock.calls[0][0], 'http://localhost');
+    expect(url.pathname).toBe('/');
+    expect(url.searchParams.get('client_id')).toBe('cid-abc');
+    expect(url.searchParams.get('context')).toBe('oauth_webchannel_v1');
+    expect(url.searchParams.get('entrypoint')).toBe(
+      'fxa_connect_another_device'
+    );
+    expect(hardNavigate).not.toHaveBeenCalled();
+    hardNavigate.mockRestore();
+  });
+
   it('renders device-specific messaging for Android', () => {
     renderWithRouter(
       <ConnectAnotherDevice
@@ -243,13 +291,8 @@ describe('ConnectAnotherDevice', () => {
         mockPairingAppContext(fxaPairingVersion)
       );
 
-    let hardNavigate: jest.SpyInstance;
-
     beforeEach(() => {
       jest.clearAllMocks();
-      hardNavigate = jest
-        .spyOn(ReactUtils, 'hardNavigate')
-        .mockImplementation(() => {});
       (firefox.requestSignedInUser as jest.Mock).mockResolvedValue(
         MOCK_BROWSER_SIGNED_IN_USER
       );
@@ -295,13 +338,7 @@ describe('ConnectAnotherDevice', () => {
       it('navigates to the v2 flow when the browser meets the minimum and reports version 2', async () => {
         renderWithDesktopMinimum({ pairing: true, pairingVersion: 2 }, 147);
 
-        await waitFor(() =>
-          expect(hardNavigate).toHaveBeenCalledWith(
-            '/pair/authority/scan_qr',
-            {},
-            true
-          )
-        );
+        await waitFor(() => expect(goToScanQr).toHaveBeenCalled());
         expect(mockNavigate).not.toHaveBeenCalled();
       });
 
@@ -311,7 +348,7 @@ describe('ConnectAnotherDevice', () => {
         await waitFor(() =>
           expect(mockNavigate).toHaveBeenCalledWith(MOCK_PAIR_PATH)
         );
-        expect(hardNavigate).not.toHaveBeenCalled();
+        expect(goToScanQr).not.toHaveBeenCalled();
       });
 
       it('navigates to the v1 flow when the browser is below the minimum but reports version 2', async () => {
@@ -320,7 +357,7 @@ describe('ConnectAnotherDevice', () => {
         await waitFor(() =>
           expect(mockNavigate).toHaveBeenCalledWith(MOCK_PAIR_PATH)
         );
-        expect(hardNavigate).not.toHaveBeenCalled();
+        expect(goToScanQr).not.toHaveBeenCalled();
       });
     });
 
@@ -330,17 +367,9 @@ describe('ConnectAnotherDevice', () => {
         FXA_PAIRING_V2
       );
 
-      await waitFor(() =>
-        expect(hardNavigate).toHaveBeenCalledWith(
-          '/pair/authority/scan_qr',
-          {},
-          true
-        )
-      );
+      await waitFor(() => expect(goToScanQr).toHaveBeenCalled());
       expect(mockNavigate).not.toHaveBeenCalled();
-      expect(GleanMetrics.cadFireFox.scanQrRedirect).toHaveBeenCalledWith({
-        event: { reason: undefined },
-      });
+      expect(goToScanQr).toHaveBeenCalledWith(expect.any(Function), undefined);
     });
 
     it('records the pair reason from the query before the v2 redirect', async () => {
@@ -350,10 +379,11 @@ describe('ConnectAnotherDevice', () => {
         `${MOCK_PAIRING_ELIGIBLE_ROUTE}&pairReason=password_login`
       );
 
-      await waitFor(() => expect(hardNavigate).toHaveBeenCalled());
-      expect(GleanMetrics.cadFireFox.scanQrRedirect).toHaveBeenCalledWith({
-        event: { reason: 'password_login' },
-      });
+      await waitFor(() => expect(goToScanQr).toHaveBeenCalled());
+      expect(goToScanQr).toHaveBeenCalledWith(
+        expect.any(Function),
+        'password_login'
+      );
     });
 
     it('reads the browser pairing capabilities from props instead of requesting fxaStatus', async () => {
@@ -362,13 +392,7 @@ describe('ConnectAnotherDevice', () => {
         FXA_PAIRING_V2
       );
 
-      await waitFor(() =>
-        expect(hardNavigate).toHaveBeenCalledWith(
-          '/pair/authority/scan_qr',
-          {},
-          true
-        )
-      );
+      await waitFor(() => expect(goToScanQr).toHaveBeenCalled());
       expect(firefox.fxaStatus).not.toHaveBeenCalled();
     });
 
@@ -381,7 +405,7 @@ describe('ConnectAnotherDevice', () => {
       await waitFor(() =>
         expect(mockNavigate).toHaveBeenCalledWith(MOCK_PAIR_PATH)
       );
-      expect(hardNavigate).not.toHaveBeenCalled();
+      expect(goToScanQr).not.toHaveBeenCalled();
     });
 
     it('navigates to the v1 pairing flow when the browser has pairing disabled', async () => {
@@ -393,7 +417,7 @@ describe('ConnectAnotherDevice', () => {
       await waitFor(() =>
         expect(mockNavigate).toHaveBeenCalledWith(MOCK_PAIR_PATH)
       );
-      expect(hardNavigate).not.toHaveBeenCalled();
+      expect(goToScanQr).not.toHaveBeenCalled();
     });
 
     it('navigates to the v1 pairing flow when FxA pairing version is 1', async () => {
@@ -405,7 +429,7 @@ describe('ConnectAnotherDevice', () => {
       await waitFor(() =>
         expect(mockNavigate).toHaveBeenCalledWith(MOCK_PAIR_PATH)
       );
-      expect(hardNavigate).not.toHaveBeenCalled();
+      expect(goToScanQr).not.toHaveBeenCalled();
     });
 
     it('navigates to the v1 pairing flow when the browser reports no pairing capability', async () => {
@@ -417,7 +441,7 @@ describe('ConnectAnotherDevice', () => {
       await waitFor(() =>
         expect(mockNavigate).toHaveBeenCalledWith(MOCK_PAIR_PATH)
       );
-      expect(hardNavigate).not.toHaveBeenCalled();
+      expect(goToScanQr).not.toHaveBeenCalled();
     });
 
     it('navigates to the v2 pairing flow when the v=2 query param forces it, despite a v1 browser', async () => {
@@ -427,13 +451,7 @@ describe('ConnectAnotherDevice', () => {
         `${MOCK_PAIRING_ELIGIBLE_ROUTE}&v=2`
       );
 
-      await waitFor(() =>
-        expect(hardNavigate).toHaveBeenCalledWith(
-          '/pair/authority/scan_qr',
-          {},
-          true
-        )
-      );
+      await waitFor(() => expect(goToScanQr).toHaveBeenCalled());
       expect(mockNavigate).not.toHaveBeenCalled();
     });
 
@@ -446,7 +464,7 @@ describe('ConnectAnotherDevice', () => {
 
       await waitFor(() => expect(mockNavigate).toHaveBeenCalledTimes(1));
       expect(mockNavigate.mock.calls[0][0]).toMatch(/^\/pair\?/);
-      expect(hardNavigate).not.toHaveBeenCalled();
+      expect(goToScanQr).not.toHaveBeenCalled();
     });
 
     it('renders the loading spinner while the browser capabilities are unresolved', async () => {
@@ -456,7 +474,7 @@ describe('ConnectAnotherDevice', () => {
       );
 
       expect(await screen.findByLabelText('Loading…')).toBeInTheDocument();
-      expect(hardNavigate).not.toHaveBeenCalled();
+      expect(goToScanQr).not.toHaveBeenCalled();
     });
 
     it('renders the page without pairing when the flow is not pairing-eligible', async () => {
@@ -471,7 +489,7 @@ describe('ConnectAnotherDevice', () => {
           name: 'A computer and a mobile phone and a tablet with a pulsing heart on each',
         })
       ).toBeInTheDocument();
-      expect(hardNavigate).not.toHaveBeenCalled();
+      expect(goToScanQr).not.toHaveBeenCalled();
     });
   });
 

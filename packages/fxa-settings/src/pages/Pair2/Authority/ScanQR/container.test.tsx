@@ -18,7 +18,7 @@ import {
 } from './mocks';
 import { AuthorityState, Integration } from '../../../../models';
 import { getDefault } from '../../../../lib/config';
-import * as ReactUtils from 'fxa-react/lib/utils';
+
 import { mockUseFxAStatus } from '../../../../lib/hooks/useFxAStatus/mocks';
 import type { UseFxAStatusResult } from '../../../../lib/hooks';
 import type { SignedInUser } from '../../../../lib/channels/firefox';
@@ -46,9 +46,11 @@ jest.mock('react-router', () => ({
 }));
 
 const mockAccountProfile = jest.fn();
+const mockSwitchIntegration = jest.fn();
 jest.mock('../../../../models', () => ({
   ...jest.requireActual('../../../../models'),
   useAuthClient: () => ({ accountProfile: mockAccountProfile }),
+  useSwitchIntegration: () => mockSwitchIntegration,
 }));
 
 jest.mock('../../../../lib/account-storage', () => ({
@@ -135,14 +137,6 @@ describe('Pair2/Authority/ScanQR container', () => {
   // The QR is only useful while the browser can approve the sign-in it leads
   // to, so the channel is gated on fxa_status.
   describe('browser sign-in status', () => {
-    let hardNavigate: jest.SpyInstance;
-
-    beforeEach(() => {
-      hardNavigate = jest
-        .spyOn(ReactUtils, 'hardNavigate')
-        .mockImplementation(() => {});
-    });
-
     it('waits for fxa_status before opening a channel', () => {
       renderContainer(
         integration,
@@ -150,7 +144,7 @@ describe('Pair2/Authority/ScanQR container', () => {
       );
 
       expect(integration.createChannel).not.toHaveBeenCalled();
-      expect(hardNavigate).not.toHaveBeenCalled();
+      expect(mockSwitchIntegration).not.toHaveBeenCalled();
       expect(mockAccountProfile).not.toHaveBeenCalled();
     });
 
@@ -166,7 +160,7 @@ describe('Pair2/Authority/ScanQR container', () => {
       (_, signedInUser) => {
         renderContainer(integration, signedInStatus(signedInUser));
 
-        expect(hardNavigate).toHaveBeenCalledWith('/pair', {}, true);
+        expect(mockSwitchIntegration).toHaveBeenCalledWith('/pair');
         expect(integration.createChannel).not.toHaveBeenCalled();
         expect(mockAccountProfile).not.toHaveBeenCalled();
       }
@@ -178,7 +172,7 @@ describe('Pair2/Authority/ScanQR container', () => {
         mockUseFxAStatus({ fxaStatusState: 'unanswered' })
       );
 
-      expect(hardNavigate).toHaveBeenCalledWith('/pair', {}, true);
+      expect(mockSwitchIntegration).toHaveBeenCalledWith('/pair');
       expect(integration.createChannel).not.toHaveBeenCalled();
       expect(mockAccountProfile).not.toHaveBeenCalled();
     });
@@ -203,7 +197,7 @@ describe('Pair2/Authority/ScanQR container', () => {
       );
       expect(integration.createChannel).not.toHaveBeenCalled();
       expect(mockAccountProfile).not.toHaveBeenCalled();
-      expect(hardNavigate).not.toHaveBeenCalled();
+      expect(mockSwitchIntegration).not.toHaveBeenCalled();
     });
 
     it('reports a browser that reached the page without the pairing capability to Sentry', async () => {
@@ -261,7 +255,7 @@ describe('Pair2/Authority/ScanQR container', () => {
         await poll();
 
         expect(fxaStatus).toHaveBeenCalledTimes(2);
-        expect(hardNavigate).not.toHaveBeenCalled();
+        expect(mockSwitchIntegration).not.toHaveBeenCalled();
         expect(integration.destroy).not.toHaveBeenCalled();
       });
 
@@ -272,7 +266,7 @@ describe('Pair2/Authority/ScanQR container', () => {
         await poll();
 
         expect(integration.destroy).toHaveBeenCalled();
-        expect(hardNavigate).toHaveBeenCalledWith('/pair', {}, true);
+        expect(mockSwitchIntegration).toHaveBeenCalledWith('/pair');
       });
 
       it('sends a browser that stopped answering back to /pair', async () => {
@@ -282,7 +276,7 @@ describe('Pair2/Authority/ScanQR container', () => {
         await poll();
 
         expect(integration.destroy).toHaveBeenCalled();
-        expect(hardNavigate).toHaveBeenCalledWith('/pair', {}, true);
+        expect(mockSwitchIntegration).toHaveBeenCalledWith('/pair');
       });
 
       it('stops asking once the page unmounts', async () => {
