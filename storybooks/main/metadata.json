@@ -1,8 +1,8 @@
 {
-  "commit": "460ddc2aed348b712b9aba752dfe56f9f13c63b6",
-  "summary": "Merge pull request #21959 from mozilla/fxa-15208",
-  "description": "feat(auth): port recovery phone setup routes to Zod",
-  "timestamp": 1796764718000,
+  "commit": "af21b1f5e540b34474dbe12ede8ce6e61a27a771",
+  "summary": "Merge pull request #21963 from mozilla/FXA-15277",
+  "description": "fix(settings): point Synced data Learn more at delete-synced-data SUMO article",
+  "timestamp": 1796764808000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
