@@ -1,8 +1,8 @@
 {
-  "commit": "cd5e61c3e081bad0adf025b401cfbd40fbdfab74",
-  "summary": "Merge pull request #21955 from mozilla/FXA-15275",
-  "description": "feat(emails): use Nova button and link colors in FxA layout emails",
-  "timestamp": 1796764868000,
+  "commit": "7b6ce829bd502d7f69a97f95ae91c3da42acddea",
+  "summary": "Merge pull request #21948 from mozilla/fxa-15183",
+  "description": "fix(settings): match Nova banner icon, dismiss button and strip to Figma",
+  "timestamp": 1796765656000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
