@@ -1,8 +1,8 @@
 {
-  "commit": "af21b1f5e540b34474dbe12ede8ce6e61a27a771",
-  "summary": "Merge pull request #21963 from mozilla/FXA-15277",
-  "description": "fix(settings): point Synced data Learn more at delete-synced-data SUMO article",
-  "timestamp": 1796764808000,
+  "commit": "cd5e61c3e081bad0adf025b401cfbd40fbdfab74",
+  "summary": "Merge pull request #21955 from mozilla/FXA-15275",
+  "description": "feat(emails): use Nova button and link colors in FxA layout emails",
+  "timestamp": 1796764868000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
