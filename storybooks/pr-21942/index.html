@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 50e508cf1ce224d6e01972cbaeffee7d2aca658a</title>
+  <title>Storybooks for commit 195fb5328a4661a993ec87b9d8e5f4057fa9daf8</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,14 +23,14 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 50e508cf1ce224d6e01972cbaeffee7d2aca658a</h1>
+  <h1>Storybooks for commit 195fb5328a4661a993ec87b9d8e5f4057fa9daf8</h1>
   <ul>
     <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
 <li><a href="./fxa-settings/">fxa-settings</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/8/2026, 12:00:33 AM UTC</dd>
+    <dd>12/8/2026, 12:15:07 AM UTC</dd>
     <dt>Summary</dt>
     <dd><pre>feat(auth): stop collapsing implied OAuth scopes</pre></dd>
     <dt>Description</dt>
@@ -47,6 +47,7 @@ This commit:
 * Keeps implied scopes in ScopeSet, skipping only exact duplicates
 * Removes the helpers that only existed to drop implied scopes
 * Caps OAuth request and response scopes at 512 chars, up from 256
+* Rejects a token exchange whose combined scope exceeds that cap
 * Updates the scope and validator tests and adds implied-scope storage cases
 
 Closes #FXA-15262
