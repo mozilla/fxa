@@ -12,6 +12,11 @@ const { AppError: errors } = require('@fxa/accounts/errors');
 const { recordSecurityEvent } = require('./utils/security-event');
 const validators = require('./validators');
 const isA = require('joi');
+const {
+  recoveryKeyExistsRequestSchema,
+  recoveryKeyExistsResponseSchema,
+} = require('@fxa/accounts/dto');
+const { zodValidator } = require('./utils/zod');
 const { OAUTH_SCOPE_OLD_SYNC } = require('@fxa/accounts/oauth');
 const { list } = require('../oauth/authorized_clients');
 const { Container } = require('typedi');
@@ -305,19 +310,10 @@ module.exports = (
           ],
         },
         validate: {
-          // Legacy clients post { email }; the key is dropped, not rejected.
-          payload: isA
-            .object({})
-            .options({ stripUnknown: true })
-            .optional()
-            .allow(null),
+          payload: zodValidator(recoveryKeyExistsRequestSchema),
         },
         response: {
-          schema: isA.object({
-            exists: isA.boolean().required(),
-            hint: isA.string().optional().allow(null),
-            estimatedSyncDeviceCount: isA.number().optional(),
-          }),
+          schema: zodValidator(recoveryKeyExistsResponseSchema),
         },
       },
       async handler(request) {

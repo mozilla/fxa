@@ -14,7 +14,10 @@ import type {
   AccountEmailsResponse,
   AccountProfileResponse,
   AccountResponse,
+  RecoveryCodesExistsResponse,
   RecoveryEmailsResponse,
+  RecoveryKeyExistsResponse,
+  RecoveryPhoneGetResponse,
   SecurityEventsResponse,
   TotpExistsResponse,
 } from '@fxa/accounts/dto';
@@ -1226,7 +1229,7 @@ export default class AuthClient {
   async passwordForgotRecoveryKeyStatus(
     passwordForgotToken: hexstring,
     headers?: Headers
-  ) {
+  ): Promise<RecoveryKeyExistsResponse> {
     return this.authedRequest(
       'POST',
       '/recoveryKey/exists',
@@ -2853,14 +2856,14 @@ export default class AuthClient {
   async getRecoveryCodesExist(
     sessionToken: hexstring,
     headers?: Headers
-  ): Promise<{ hasBackupCodes?: boolean; count?: number }> {
+  ): Promise<RecoveryCodesExistsResponse> {
     return this.sessionGet('/recoveryCodes/exists', sessionToken, headers);
   }
 
   async getRecoveryCodesExistWithPasswordForgotToken(
     passwordForgotToken: hexstring,
     headers?: Headers
-  ): Promise<{ hasBackupCodes?: boolean; count?: number }> {
+  ): Promise<RecoveryCodesExistsResponse> {
     return this.authedRequest(
       'GET',
       '/recoveryCodes/exists',
@@ -3064,7 +3067,10 @@ export default class AuthClient {
     return this.jwtDelete('/mfa/recoveryKey', jwt, {}, headers);
   }
 
-  async recoveryKeyExists(sessionToken: hexstring, headers?: Headers) {
+  async recoveryKeyExists(
+    sessionToken: hexstring,
+    headers?: Headers
+  ): Promise<RecoveryKeyExistsResponse> {
     return this.sessionPost('/recoveryKey/exists', sessionToken, {}, headers);
   }
 
@@ -3476,18 +3482,17 @@ export default class AuthClient {
    * @param headers
    * @returns { exists:boolean, phoneNumber: string }
    */
-  async recoveryPhoneGet(sessionToken: string, headers?: Headers) {
+  async recoveryPhoneGet(
+    sessionToken: string,
+    headers?: Headers
+  ): Promise<RecoveryPhoneGetResponse> {
     return this.sessionGet('/recovery_phone', sessionToken, headers);
   }
 
   async recoveryPhoneGetWithPasswordForgotToken(
     passwordForgotToken: string,
     headers?: Headers
-  ): Promise<{
-    exists: boolean;
-    phoneNumber?: string;
-    nationalFormat?: string;
-  }> {
+  ): Promise<RecoveryPhoneGetResponse> {
     return this.authedRequest(
       'GET',
       '/recovery_phone',
