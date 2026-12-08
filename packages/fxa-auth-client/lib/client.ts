@@ -14,6 +14,8 @@ import type {
   AccountEmailsResponse,
   AccountProfileResponse,
   AccountResponse,
+  MfaOtpRequestResponse,
+  MfaOtpVerifyResponse,
   PasskeyDeleteResponse,
   PasskeyListResponse,
   PasskeyResponse,
@@ -26,7 +28,10 @@ import type {
   RecoveryPhoneGetResponse,
   SecurityEventsResponse,
   SessionVerifyRecoveryCodeResponse,
+  TotpCreateResponse,
+  TotpDestroyResponse,
   TotpExistsResponse,
+  TotpSetupResponse,
 } from '@fxa/accounts/dto';
 
 enum ERRORS {
@@ -2270,7 +2275,7 @@ export default class AuthClient {
     sessionToken: hexstring,
     action: string,
     headers?: Headers
-  ): Promise<{ status: string }> {
+  ): Promise<MfaOtpRequestResponse> {
     return this.sessionPost(
       '/mfa/otp/request',
       sessionToken,
@@ -2286,7 +2291,7 @@ export default class AuthClient {
     code: string,
     action: string,
     headers?: Headers
-  ): Promise<{ accessToken: string }> {
+  ): Promise<MfaOtpVerifyResponse> {
     return this.sessionPost(
       '/mfa/otp/verify',
       sessionToken,
@@ -2544,10 +2549,7 @@ export default class AuthClient {
       metricsContext?: MetricsContext;
     } = {},
     headers?: Headers
-  ): Promise<{
-    qrCodeUrl: string;
-    secret: string;
-  }> {
+  ): Promise<TotpCreateResponse> {
     return this.jwtPost('/mfa/totp/create', jwt, options, headers);
   }
 
@@ -2569,7 +2571,7 @@ export default class AuthClient {
     code: string,
     options: { metricsContext?: MetricsContext } = {},
     headers?: Headers
-  ): Promise<{ success: boolean }> {
+  ): Promise<TotpSetupResponse> {
     return this.jwtPost(
       '/mfa/totp/setup/verify',
       jwt,
@@ -2594,7 +2596,7 @@ export default class AuthClient {
     jwt: string,
     options: { service?: string; metricsContext?: MetricsContext } = {},
     headers?: Headers
-  ): Promise<{ success: boolean }> {
+  ): Promise<TotpSetupResponse> {
     return this.jwtPost(
       '/mfa/totp/setup/complete',
       jwt,
@@ -2701,7 +2703,10 @@ export default class AuthClient {
    * @param headers - Optional additional headers for the request
    * @returns A promise that resolves when the 2FA has been removed
    */
-  async deleteTotpTokenWithJwt(jwt: string, headers?: Headers) {
+  async deleteTotpTokenWithJwt(
+    jwt: string,
+    headers?: Headers
+  ): Promise<TotpDestroyResponse> {
     return this.jwtPost('/mfa/totp/destroy', jwt, {}, headers);
   }
 

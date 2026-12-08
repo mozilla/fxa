@@ -13,6 +13,52 @@ export const maskedPhoneNumber = z
   .nullable()
   .optional();
 
+const HEX_STRING = /^(?:[a-fA-F0-9]{2})+$/;
+const hexOfLength = (length: number) =>
+  z.string().length(length).regex(HEX_STRING);
+const entrypoint = z
+  .string()
+  .min(1)
+  .max(128)
+  .regex(/^[\w.:-]+$/);
+const utm = z
+  .string()
+  .min(1)
+  .max(128)
+  .regex(/^[\w/.%-]+$/);
+
+/** Port of the auth server's `METRICS_CONTEXT_SCHEMA` (lib/metrics/context.js). */
+export const metricsContext = z
+  .strictObject({
+    deviceId: hexOfLength(32).optional(),
+    entrypoint: entrypoint.optional(),
+    entrypointExperiment: entrypoint.optional(),
+    entrypointVariation: entrypoint.optional(),
+    flowId: hexOfLength(64).optional(),
+    flowBeginTime: z.number().int().positive().optional(),
+    utmCampaign: z
+      .union([z.literal('page+referral+-+not+part+of+a+campaign'), utm])
+      .optional(),
+    utmContent: utm.optional(),
+    utmMedium: utm.optional(),
+    utmSource: utm.optional(),
+    utmTerm: utm.optional(),
+    productId: z.string().min(1).max(128).optional(),
+    planId: z.string().min(1).max(128).optional(),
+    clientId: hexOfLength(16).optional(),
+    service: z.string().min(1).max(128).optional(),
+  })
+  // Joi .and('flowId', 'flowBeginTime'): both or neither.
+  .refine((v) => (v.flowId === undefined) === (v.flowBeginTime === undefined))
+  .optional();
+
+/** Port of the auth server's `validators.service`. */
+export const service = z
+  .string()
+  .min(1)
+  .max(16)
+  .regex(/^[a-zA-Z0-9-]*$/);
+
 // Same sets as DISPLAY_SAFE_UNICODE and the EMAIL_* regexes in the auth
 // server's lib/routes/validators.js.
 const DISPLAY_SAFE_UNICODE =
