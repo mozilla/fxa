@@ -2,7 +2,12 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { recoveryEmailsResponseSchema } from './recovery-email.dto';
+import {
+  recoveryEmailRequestSchema,
+  recoveryEmailUpdateResponseSchema,
+  recoveryEmailVerifyCodeRequestSchema,
+  recoveryEmailsResponseSchema,
+} from './recovery-email.dto';
 
 const withEmail = (email: string) => [
   { email, isPrimary: true, verified: false },
@@ -41,6 +46,46 @@ describe('recoveryEmailsResponseSchema', () => {
       recoveryEmailsResponseSchema.safeParse([
         { ...withEmail('user@example.com')[0], uid: 'x' },
       ]).success
+    ).toBe(false);
+  });
+});
+
+describe('recoveryEmailRequestSchema', () => {
+  it('accepts an address and strips unknown keys', () => {
+    expect(
+      recoveryEmailRequestSchema.parse({ email: 'user@example.com', extra: 1 })
+    ).toEqual({ email: 'user@example.com' });
+  });
+});
+
+describe('recoveryEmailVerifyCodeRequestSchema', () => {
+  const withCode = (code: unknown) => ({ email: 'user@example.com', code });
+
+  it.each(['123456', '0'.repeat(32)])('accepts the code %s', (code) => {
+    expect(recoveryEmailVerifyCodeRequestSchema.parse(withCode(code))).toEqual(
+      withCode(code)
+    );
+  });
+
+  it.each(['1'.repeat(33), '12a456', '', 123456, undefined])(
+    'rejects the code %p',
+    (code) => {
+      expect(
+        recoveryEmailVerifyCodeRequestSchema.safeParse(withCode(code)).success
+      ).toBe(false);
+    }
+  );
+});
+
+describe('recoveryEmailUpdateResponseSchema', () => {
+  it('accepts {}', () => {
+    expect(recoveryEmailUpdateResponseSchema.parse({})).toEqual({});
+  });
+
+  it('rejects an undeclared key', () => {
+    expect(
+      recoveryEmailUpdateResponseSchema.safeParse({ email: 'user@example.com' })
+        .success
     ).toBe(false);
   });
 });

@@ -6,7 +6,13 @@
 
 const butil = require('../crypto/butil');
 const emailUtils = require('./utils/email');
-const { recoveryEmailsResponseSchema } = require('@fxa/accounts/dto');
+const {
+  email: emailSchema,
+  recoveryEmailRequestSchema,
+  recoveryEmailUpdateResponseSchema,
+  recoveryEmailVerifyCodeRequestSchema,
+  recoveryEmailsResponseSchema,
+} = require('@fxa/accounts/dto');
 const { AppError: error } = require('@fxa/accounts/errors');
 const { ReasonForDeletion } = require('@fxa/shared/cloud-tasks');
 const isA = require('joi');
@@ -18,7 +24,11 @@ const { FxaMailerFormat } = require('../senders/fxa-mailer-format');
 const validators = require('./validators');
 const { zodValidator } = require('./utils/zod');
 const { reportSentryError } = require('../sentry');
-const { emailsMatch, normalizeEmail } = require('@fxa/shared/email');
+const {
+  emailsMatch,
+  isEmailStrict,
+  normalizeEmail,
+} = require('@fxa/shared/email');
 const { recordSecurityEvent } = require('./utils/security-event');
 const { OAuthClientInfoServiceName } = require('../senders/oauth_client_info');
 const EMAILS_DOCS = require('../../docs/swagger/emails-api').default;
@@ -624,6 +634,18 @@ module.exports = (
     return secret;
   }
 
+  // Same as validators.email(); the DTO lib cannot punycode the domain.
+  const requestEmail = emailSchema.refine(validators.isValidEmailAddress);
+  // Same as validators.strictEmail(); the DTO lib cannot import class-validator.
+  const strictEmail = { email: requestEmail.refine(isEmailStrict) };
+  const createPayload = zodValidator(
+    recoveryEmailRequestSchema.extend(strictEmail)
+  );
+  const emailPayload = zodValidator(
+    recoveryEmailRequestSchema.extend({ email: requestEmail })
+  );
+  const updateResponse = zodValidator(recoveryEmailUpdateResponseSchema);
+
   const routes = [
     {
       method: 'GET',
@@ -1102,14 +1124,11 @@ module.exports = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            email: validators
-              .strictEmail()
-              .required()
-              .description(DESCRIPTION.emailAdd),
-          }),
+          payload: createPayload,
         },
-        response: {},
+        response: {
+          schema: updateResponse,
+        },
       },
       handler: handlers.recoveryEmailPost,
     },
@@ -1124,14 +1143,11 @@ module.exports = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            email: validators
-              .email()
-              .required()
-              .description(DESCRIPTION.emailDelete),
-          }),
+          payload: emailPayload,
         },
-        response: {},
+        response: {
+          schema: updateResponse,
+        },
       },
       handler: async function (request) {
         log.begin('Account.RecoveryEmailDestroy', request);
@@ -1195,14 +1211,11 @@ module.exports = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            email: validators
-              .email()
-              .required()
-              .description(DESCRIPTION.emailNewPrimary),
-          }),
+          payload: emailPayload,
         },
-        response: {},
+        response: {
+          schema: updateResponse,
+        },
       },
       handler: async function (request) {
         const sessionToken = request.auth.credentials;
@@ -1299,18 +1312,12 @@ module.exports = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            email: validators
-              .strictEmail()
-              .required()
-              .description(DESCRIPTION.emailSecondaryVerify),
-            code: isA
-              .string()
-              .max(32)
-              .regex(validators.DIGITS)
-              .description(DESCRIPTION.code)
-              .required(),
-          }),
+          payload: zodValidator(
+            recoveryEmailVerifyCodeRequestSchema.extend(strictEmail)
+          ),
+        },
+        response: {
+          schema: updateResponse,
         },
       },
       handler: handlers.recoveryEmailSecondaryVerifyCodePost,
@@ -1326,14 +1333,11 @@ module.exports = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            email: validators
-              .strictEmail()
-              .required()
-              .description(DESCRIPTION.emailSecondaryVerify),
-          }),
+          payload: createPayload,
         },
-        response: {},
+        response: {
+          schema: updateResponse,
+        },
       },
       handler: async function (request) {
         // This MFA-protected route resends a secondary email verification code
