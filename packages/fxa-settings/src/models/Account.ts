@@ -9,7 +9,12 @@ import AuthClient, {
 } from 'fxa-auth-client/browser';
 import type { Passkey } from 'fxa-auth-client/browser';
 import { MetricsContext } from '@fxa/shared/metrics/glean';
-import type { RecoveryPhoneGetResponse } from '@fxa/accounts/dto';
+import type {
+  AvatarUploadResponse,
+  ProfileEmptyResponse,
+  RecoveryPhoneGetResponse,
+} from '@fxa/accounts/dto';
+import { typedFetch } from '../lib/typed-fetch';
 import {
   currentAccount,
   sessionToken,
@@ -701,18 +706,23 @@ export class Account implements AccountData {
     );
 
     const response = await this.withLoadingStatus(
-      fetch(`${config.servers.profile.url}/v1/display_name`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${access_token}`,
-        },
-        body: JSON.stringify({ displayName }),
-      })
+      typedFetch<ProfileEmptyResponse>(
+        `${config.servers.profile.url}/v1/display_name`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${access_token}`,
+          },
+          body: JSON.stringify({ displayName }),
+        }
+      )
     );
 
     if (!response.ok) {
-      const error = await response.json().catch(() => ({}));
+      const error: { message?: string } = await response
+        .json()
+        .catch(() => ({}));
       throw new Error(error.message || 'Failed to update display name');
     }
 
@@ -754,12 +764,15 @@ export class Account implements AccountData {
     );
 
     await this.withLoadingStatus(
-      fetch(`${config.servers.profile.url}/v1/avatar/${avatarId}`, {
-        method: 'DELETE',
-        headers: {
-          Authorization: `Bearer ${access_token}`,
-        },
-      })
+      typedFetch<ProfileEmptyResponse>(
+        `${config.servers.profile.url}/v1/avatar/${avatarId}`,
+        {
+          method: 'DELETE',
+          headers: {
+            Authorization: `Bearer ${access_token}`,
+          },
+        }
+      )
     );
 
     const newAvatar = getNextAvatar(
@@ -1056,22 +1069,25 @@ export class Account implements AccountData {
       })
     );
     const response = await this.withLoadingStatus(
-      fetch(`${config.servers.profile.url}/v1/avatar/upload`, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${access_token}`,
-          'Content-Type': file.type,
-        },
-        body: file,
-      })
+      typedFetch<AvatarUploadResponse>(
+        `${config.servers.profile.url}/v1/avatar/upload`,
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${access_token}`,
+            'Content-Type': file.type,
+          },
+          body: file,
+        }
+      )
     );
     if (!response.ok) {
       throw new Error(`${response.status}`);
     }
-    const newAvatar = (await response.json()) as Account['avatar'];
+    const { id, url } = await response.json();
 
     updateExtendedAccountState({
-      avatar: { ...newAvatar, isDefault: false },
+      avatar: { id: id ?? null, url, isDefault: false },
     });
 
     firefox.profileChanged({ uid: this.uid });

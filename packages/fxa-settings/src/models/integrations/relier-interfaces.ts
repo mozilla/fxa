@@ -2,11 +2,17 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+import type {
+  CmsConfigResponse,
+  CmsDefaultResponse,
+  CmsLegalTermsResponse,
+} from '@fxa/accounts/dto';
+
 export interface RelierClientInfo {
   clientId: string | undefined;
-  imageUri: string | undefined;
-  serviceName: string | undefined;
-  redirectUri: string | undefined;
+  imageUri: string | null | undefined;
+  serviceName: string | null | undefined;
+  redirectUri: string | null | undefined;
   trusted: boolean | undefined;
 }
 
@@ -95,22 +101,15 @@ export interface FeatureFlagsRelierCmsInfo {
   syncHidePromoAfterLogin?: boolean | undefined;
 }
 
-export interface RelierLegalTerms {
-  label: string;
-  termsOfServiceLink: string;
-  privacyNoticeLink: string;
-  fontSize: 'default' | 'medium' | 'large';
-}
+export type RelierLegalTerms = NonNullable<CmsLegalTermsResponse>;
 
 /**
  * CMS content for the catch-all "default" context — shown on pages without a
  * relying party clientId/entrypoint (e.g. the mobile QR promo on top-level
  * sign-in/sign-up going to Settings). Fetched from `/v1/cms/default`. Add
- * fields here as more non-RP overrides are introduced.
+ * fields to the response DTO as more non-RP overrides are introduced.
  */
-export interface DefaultCmsContent {
-  promoQrImageUrl?: string | null;
-}
+export type DefaultCmsContent = CmsDefaultResponse;
 
 export interface RelierCmsInfo {
   name: string;
@@ -137,3 +136,33 @@ export interface RelierCmsInfo {
 
   PostVerifySetPasswordPage?: PageRelierCmsInfo;
 }
+
+type Missing<Local, Wire> = Exclude<keyof Local, keyof NonNullable<Wire>>;
+type Assert<T extends never> = T;
+
+// tsc fails here when the response DTO renames a field that settings reads.
+export type CmsFieldsMissingFromDto = Assert<
+  | Missing<RelierCmsInfo, CmsConfigResponse>
+  | Missing<SharedRelierCmsInfo, CmsConfigResponse['shared']>
+  | Missing<
+      FeatureFlagsRelierCmsInfo,
+      NonNullable<CmsConfigResponse['shared']>['featureFlags']
+    >
+  | Missing<
+      SharedBackgroundsRelierCmsInfo,
+      NonNullable<CmsConfigResponse['shared']>['backgrounds']
+    >
+  | Missing<
+      IllustrationsThemeRelierCmsInfo,
+      NonNullable<CmsConfigResponse['shared']>['illustrationsTheme']
+    >
+  | Missing<PageRelierCmsInfo, CmsConfigResponse['SigninRecoveryCodePage']>
+  | Missing<
+      Omit<PageRelierCmsInfo, 'primaryImage' | 'splitLayout'>,
+      CmsConfigResponse['PostVerifySetPasswordPage']
+    >
+  | Missing<
+      Omit<PageRelierCmsInfoWithLogo, 'primaryImage'>,
+      CmsConfigResponse['EmailFirstPage']
+    >
+>;

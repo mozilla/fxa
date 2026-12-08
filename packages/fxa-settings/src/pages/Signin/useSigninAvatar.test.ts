@@ -20,6 +20,12 @@ const mockConfig = {
   oauth: { clientId: CLIENT_ID },
 };
 
+const AVATAR_RESPONSE = {
+  id: 'a'.repeat(32),
+  avatarDefault: false,
+  avatar: 'https://example.com/a.png',
+};
+
 beforeEach(() => {
   jest.resetAllMocks();
   mockCreateOAuthToken.mockResolvedValue({ access_token: 'access-token' });
@@ -29,8 +35,7 @@ beforeEach(() => {
   (ModelsModule.useConfig as jest.Mock).mockReturnValue(mockConfig);
   global.fetch = jest.fn().mockResolvedValue({
     ok: true,
-    json: () =>
-      Promise.resolve({ id: 'avatar-id', url: 'https://example.com/a.png' }),
+    json: () => Promise.resolve(AVATAR_RESPONSE),
   }) as jest.Mock;
 });
 
@@ -52,5 +57,35 @@ describe('useSigninAvatar', () => {
 
     await waitFor(() => expect(result.current.avatarLoading).toBe(false));
     expect(mockCreateOAuthToken).not.toHaveBeenCalled();
+  });
+
+  it('returns the avatar id and url from the profile server', async () => {
+    const { result } = renderHook(() => useSigninAvatar(SESSION_TOKEN));
+
+    await waitFor(() => expect(result.current.avatarLoading).toBe(false));
+    expect(result.current.avatarData).toEqual({
+      account: {
+        avatar: { id: 'a'.repeat(32), url: 'https://example.com/a.png' },
+      },
+    });
+  });
+
+  it('returns no avatar when the response has no avatar url', async () => {
+    (global.fetch as jest.Mock).mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve({ id: 'a'.repeat(32) }),
+    });
+    const { result } = renderHook(() => useSigninAvatar(SESSION_TOKEN));
+
+    await waitFor(() => expect(result.current.avatarLoading).toBe(false));
+    expect(result.current.avatarData).toBeUndefined();
+  });
+
+  it('returns no avatar when the profile server fails', async () => {
+    (global.fetch as jest.Mock).mockResolvedValue({ ok: false });
+    const { result } = renderHook(() => useSigninAvatar(SESSION_TOKEN));
+
+    await waitFor(() => expect(result.current.avatarLoading).toBe(false));
+    expect(result.current.avatarData).toBeUndefined();
   });
 });

@@ -26,7 +26,12 @@ import config from '../../config';
 import { ERRNO } from '@fxa/accounts/errors';
 import * as Sentry from '@sentry/browser';
 import type { Passkey } from 'fxa-auth-client/browser';
-import type { AccountResponse } from '@fxa/accounts/dto';
+import type {
+  AccountResponse,
+  AvatarResponse,
+  ProfileResponse,
+} from '@fxa/accounts/dto';
+import { typedFetch } from '../../typed-fetch';
 import { PROFILE_OAUTH_TOKEN_TTL_SECONDS } from '../../oauth';
 
 /**
@@ -146,8 +151,12 @@ async function fetchProfileData(
 
     const headers = { Authorization: `Bearer ${access_token}` };
     const [profileResponse, avatarResponse] = await Promise.all([
-      fetch(`${config.servers.profile.url}/v1/profile`, { headers }),
-      fetch(`${config.servers.profile.url}/v1/avatar`, { headers }),
+      typedFetch<ProfileResponse>(`${config.servers.profile.url}/v1/profile`, {
+        headers,
+      }),
+      typedFetch<AvatarResponse>(`${config.servers.profile.url}/v1/avatar`, {
+        headers,
+      }),
     ]);
 
     if (!profileResponse.ok) {
