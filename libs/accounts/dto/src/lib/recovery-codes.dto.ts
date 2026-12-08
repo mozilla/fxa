@@ -50,7 +50,7 @@ export type RecoveryCodesSetResponse = z.infer<
   typeof recoveryCodesSetResponseSchema
 >;
 
-/** POST /session/verify/recoveryCode. Joi has no .required() on code. */
+/** POST /session/verify/recoveryCode and /totp/verify/recoveryCode. Joi has no .required() on code. */
 export const sessionVerifyRecoveryCodeRequestSchema = z.object({
   code: recoveryCode.optional(),
 });
@@ -58,7 +58,7 @@ export type SessionVerifyRecoveryCodeRequest = z.infer<
   typeof sessionVerifyRecoveryCodeRequestSchema
 >;
 
-/** POST /session/verify/recoveryCode */
+/** POST /session/verify/recoveryCode and /totp/verify/recoveryCode */
 export const sessionVerifyRecoveryCodeResponseSchema = z.strictObject({
   remaining: z.number().optional(),
 });
