@@ -4,7 +4,8 @@
 
 import { createMock, DeepMocked } from '@golevelup/ts-jest';
 import { PasskeyService } from '@fxa/accounts/passkey';
-import type { Schema } from 'joi';
+import { accountResponseSchema } from '@fxa/accounts/dto';
+import { zodValidator } from './utils/zod';
 import { StatsD } from 'hot-shots';
 import { AuthLogger as AuthLoggerType } from '../types';
 import {
@@ -4823,7 +4824,7 @@ describe('/account/emails', () => {
   });
 });
 
-describe('/account response schema - passkeys', () => {
+describe('/account response schema', () => {
   const VALID_PASSKEY = {
     credentialId: 'A_z-09Aa',
     name: 'Work laptop',
@@ -4837,30 +4838,29 @@ describe('/account response schema - passkeys', () => {
     hasPasswordlessSync: false,
   };
 
-  let schema: Schema;
+  let schema: ReturnType<typeof zodValidator>;
 
   beforeEach(() => {
     const routes = makeRoutes({});
     schema = getRoute(routes, '/account', 'GET').options.response.schema;
   });
 
-  it('accepts a well-formed passkey', () => {
-    const { error } = schema.validate({ passkeys: [VALID_PASSKEY] });
-    expect(error).toBeUndefined();
+  it('validates its response with the shared DTO', () => {
+    expect(schema.zodSchema).toBe(accountResponseSchema);
   });
 
-  // The shared schema itself is covered in passkeys.spec.ts; this checks wiring.
+  it('accepts a well-formed passkey', () => {
+    expect(() => schema.validate({ passkeys: [VALID_PASSKEY] })).not.toThrow();
+  });
+
+  // The shared schema itself is covered in accounts-dto; this checks wiring.
   it('rejects an aaguid that is not a hyphenated UUID', () => {
-    const { error } = schema.validate({
-      passkeys: [
-        { ...VALID_PASSKEY, aaguid: 'adce000235bcc60a648b0b25f1f05503' },
-      ],
-    });
-    expect(error?.details).toEqual([
-      expect.objectContaining({
-        context: expect.objectContaining({ key: 'aaguid' }),
-        type: 'string.pattern.base',
-      }),
-    ]);
+    expect(() =>
+      schema.validate({
+        passkeys: [
+          { ...VALID_PASSKEY, aaguid: 'adce000235bcc60a648b0b25f1f05503' },
+        ],
+      })
+    ).toThrow('"passkeys[0].aaguid" is invalid');
   });
 });

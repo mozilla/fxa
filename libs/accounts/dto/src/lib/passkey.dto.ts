@@ -1,0 +1,29 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+import { z } from 'zod';
+
+// WebAuthn L2 caps a credential ID at 1023 bytes, 1364 base64url chars.
+const base64urlCredentialId = z
+  .string()
+  .max(1364)
+  .regex(/^[A-Za-z0-9_-]+$/);
+
+/** Shape of a passkey as returned by the passkey and `/account` routes. */
+export const passkeyResponseSchema = z.strictObject({
+  credentialId: base64urlCredentialId,
+  name: z.string().min(1),
+  createdAt: z.number(),
+  lastUsedAt: z.number().nullable(),
+  transports: z.array(z.string().min(1)),
+  aaguid: z
+    .string()
+    .regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i),
+  backupEligible: z.boolean(),
+  backupState: z.boolean(),
+  prfEnabled: z.boolean(),
+  // Optional: only the routes that list passkeys resolve wrap state.
+  hasPasswordlessSync: z.boolean().optional(),
+});
+export type PasskeyResponse = z.infer<typeof passkeyResponseSchema>;
