@@ -20,11 +20,17 @@ async function stubSyncData(
   target: BaseTarget,
   { isCurrentSession = false } = {}
 ) {
-  await page.route('**/v1/account/attached_clients', async (route) => {
-    // route.fetch() skips the context route that adds the WAF bypass header.
+  // Matched on the auth-server origin so the CI token below is never
+  // forwarded anywhere else.
+  const api = `${target.authServerUrl}/v1/account`;
+  await page.route(`${api}/attached_clients`, async (route) => {
+    // route.fetch() is a Node request, so it skips the context route that adds
+    // the WAF bypass header, and the WAF blocks it as a bot if it carries the
+    // browser's Firefox user agent. The bypass token does not exempt that rule.
     const response = await route.fetch({
       headers: {
-        ...route.request().headers(),
+        authorization: route.request().headers().authorization,
+        'user-agent': 'fxa-functional-tests',
         ...Object.fromEntries(target.ciHeader ?? []),
       },
     });
@@ -38,7 +44,7 @@ async function stubSyncData(
       ),
     });
   });
-  await page.route('**/v1/account/sync_data/destroy', (route) =>
+  await page.route(`${api}/sync_data/destroy`, (route) =>
     route.fulfill({
       status: 200,
       contentType: 'application/json',
