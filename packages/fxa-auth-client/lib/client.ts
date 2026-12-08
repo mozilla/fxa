@@ -28,6 +28,7 @@ import type {
   RecoveryCodesExistsResponse,
   RecoveryCodesResponse,
   RecoveryCodesSetResponse,
+  RecoveryEmailUpdateResponse,
   RecoveryEmailsResponse,
   RecoveryKeyExistsResponse,
   RecoveryPhoneConfirmResponse,
@@ -2435,7 +2436,11 @@ export default class AuthClient {
    * @param headers
    * @returns Response
    */
-  async recoveryEmailCreate(jwt: string, email: string, headers?: Headers) {
+  async recoveryEmailCreate(
+    jwt: string,
+    email: string,
+    headers?: Headers
+  ): Promise<RecoveryEmailUpdateResponse> {
     return this.jwtPost('/mfa/recovery_email', jwt, { email }, headers);
   }
 
@@ -2443,7 +2448,7 @@ export default class AuthClient {
     jwt: string,
     email: string,
     headers?: Headers
-  ) {
+  ): Promise<RecoveryEmailUpdateResponse> {
     return this.jwtPost('/mfa/recovery_email/destroy', jwt, { email }, headers);
   }
 
@@ -2474,7 +2479,7 @@ export default class AuthClient {
     jwt: string,
     email: string,
     headers?: Headers
-  ) {
+  ): Promise<RecoveryEmailUpdateResponse> {
     return this.jwtPost(
       '/mfa/recovery_email/set_primary',
       jwt,
@@ -2496,7 +2501,7 @@ export default class AuthClient {
     email: string,
     code: string,
     headers?: Headers
-  ): Promise<{}> {
+  ): Promise<RecoveryEmailUpdateResponse> {
     return this.jwtPost(
       '/mfa/recovery_email/secondary/verify_code',
       jwt,
@@ -2531,7 +2536,7 @@ export default class AuthClient {
     jwt: string,
     email: string,
     headers?: Headers
-  ) {
+  ): Promise<RecoveryEmailUpdateResponse> {
     return this.jwtPost(
       '/mfa/recovery_email/secondary/resend_code',
       jwt,

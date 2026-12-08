@@ -2,9 +2,13 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { recoveryEmailsResponseSchema } from '@fxa/accounts/dto';
+import {
+  recoveryEmailUpdateResponseSchema,
+  recoveryEmailsResponseSchema,
+} from '@fxa/accounts/dto';
 import { createMock } from '@golevelup/ts-jest';
 import { StatsD } from 'hot-shots';
+import Joi from 'joi';
 import { AuthLogger } from '../types';
 import {
   installMockFxaMailer,
@@ -18,6 +22,7 @@ const getRoute = require('../../test/routes_helpers').getRoute;
 const knownIpLocation = require('../../test/known-ip-location');
 const mocks = require('../../test/mocks');
 const nock = require('nock');
+const validators = require('./validators');
 const { normalizeEmail } = require('@fxa/shared/email');
 const { gleanMetrics } = require('../metrics/glean');
 const gleanConfig = {
@@ -1161,19 +1166,132 @@ describe('/recovery_email', () => {
       'first@example.c',
     ])('rejects %s', (email) => {
       route = getRoute(accountRoutes, path, 'POST');
-      expect(
-        route.options.validate.payload.validate({ email, ...extra }).error
-      ).toBeDefined();
+      expect(() =>
+        route.options.validate.payload.validate({ email, ...extra })
+      ).toThrow();
     });
 
     it('accepts a normal address', () => {
       route = getRoute(accountRoutes, path, 'POST');
-      expect(
+      expect(() =>
         route.options.validate.payload.validate({
           email: TEST_EMAIL_ADDITIONAL,
           ...extra,
-        }).error
-      ).toBeUndefined();
+        })
+      ).not.toThrow();
+    });
+  });
+
+  it.each(['/mfa/recovery_email/destroy', '/mfa/recovery_email/set_primary'])(
+    '%s rejects a domain that fails the punycode check',
+    (path) => {
+      route = getRoute(accountRoutes, path, 'POST');
+      expect(() =>
+        route.options.validate.payload.validate({ email: 'user@é' })
+      ).toThrow();
+    }
+  );
+
+  describe('Zod schemas match the Joi schemas they replace', () => {
+    // Copies of the Joi payload schemas before the port.
+    const joiCreate = Joi.object({
+      email: validators.strictEmail().required(),
+    });
+    const joiEmail = Joi.object({ email: validators.email().required() });
+    const joiVerify = Joi.object({
+      email: validators.strictEmail().required(),
+      code: Joi.string().max(32).regex(validators.DIGITS).required(),
+    });
+
+    // Request validation runs with the server's stripUnknown: true.
+    const joiResult = (schema: Joi.Schema, value: unknown) => {
+      const { error, value: out } = schema.validate(value, {
+        stripUnknown: true,
+      });
+      return error ? 'invalid' : out;
+    };
+    const zodResult = (validator: any, value: unknown) => {
+      try {
+        return validator.validate(value);
+      } catch {
+        return 'invalid';
+      }
+    };
+
+    const emails = [
+      TEST_EMAIL_ADDITIONAL,
+      "o'brien+tag@sub.example.co.uk",
+      'USER@EXAMPLE.COM',
+      'first.last.@example.com',
+      '.first@example.com',
+      'first@example.c',
+      'user@localhost',
+      'a@b@example.com',
+      'andrée@example.com',
+      'user@é',
+      'user\u0007@example.com',
+      `${'a'.repeat(64)}@${'b'.repeat(190)}.com`,
+      '',
+      ' user@example.com',
+      42,
+      null,
+      undefined,
+    ];
+    const codes = [
+      '123456',
+      '0'.repeat(32),
+      '1'.repeat(33),
+      '12a456',
+      '',
+      123456,
+    ];
+
+    it.each([
+      ['/mfa/recovery_email', joiCreate],
+      ['/mfa/recovery_email/secondary/resend_code', joiCreate],
+      ['/mfa/recovery_email/destroy', joiEmail],
+      ['/mfa/recovery_email/set_primary', joiEmail],
+    ])('%s accepts and rejects the same payloads', (path, joiSchema) => {
+      const { validate } = getRoute(accountRoutes, path, 'POST').options;
+      for (const email of emails) {
+        const input = { email, metricsContext: { flowId: 'x' } };
+        expect([input, zodResult(validate.payload, input)]).toEqual([
+          input,
+          joiResult(joiSchema, input),
+        ]);
+      }
+    });
+
+    it('/mfa/recovery_email/secondary/verify_code accepts and rejects the same payloads', () => {
+      const { validate } = getRoute(
+        accountRoutes,
+        '/mfa/recovery_email/secondary/verify_code',
+        'POST'
+      ).options;
+      const inputs = [
+        ...emails.map((email) => ({ email, code: '123456' })),
+        ...codes.map((code) => ({ email: TEST_EMAIL_ADDITIONAL, code })),
+        { email: TEST_EMAIL_ADDITIONAL },
+      ];
+      for (const input of inputs) {
+        expect([input, zodResult(validate.payload, input)]).toEqual([
+          input,
+          joiResult(joiVerify, input),
+        ]);
+      }
+    });
+
+    it.each([
+      '/mfa/recovery_email',
+      '/mfa/recovery_email/destroy',
+      '/mfa/recovery_email/set_primary',
+      '/mfa/recovery_email/secondary/verify_code',
+      '/mfa/recovery_email/secondary/resend_code',
+    ])('%s validates its {} response with the shared DTO', (path) => {
+      const { response } = getRoute(accountRoutes, path, 'POST').options;
+      expect(response.schema.zodSchema).toBe(recoveryEmailUpdateResponseSchema);
+      expect(response.schema.validate({})).toEqual({});
+      expect(() => response.schema.validate({ uid: 'leak' })).toThrow();
     });
   });
 });

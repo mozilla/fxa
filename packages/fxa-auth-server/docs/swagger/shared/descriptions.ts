@@ -49,7 +49,6 @@ const DESCRIPTIONS = {
   clientSecret:
     'The OAuth client secret for the requesting client application. Required for confidential clients, forbidden for public clients.',
   cloudTaskEmailType: 'An email type that can be sent with cloud tasks.',
-  code: 'Time based code to verify secondary email',
   codeOauth:
     'A string that the client will trade with the [token][] endpoint. Codes have a configurable expiration value, default is 15 minutes. Codes are single use only.',
   codeChallenge:
@@ -73,11 +72,7 @@ const DESCRIPTIONS = {
   duration:
     'Time interval in milliseconds until the certificate will expire, up to a maximum of 24 hours.',
   email: 'The primary email for this account.',
-  emailAdd: 'The email address to add to the account.',
-  emailDelete: 'The email address to delete.',
-  emailNewPrimary: 'The new primary email address of the user.',
   emailRecovery: 'Recovery email for the account.',
-  emailSecondaryVerify: 'The secondary email address to verify.',
   excluded:
     'Array of device ids to exclude from the notification. Ignored unless `to:"all"` is specified.',
   exp: 'Integer time of token expiration.',
