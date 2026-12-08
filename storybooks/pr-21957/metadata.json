@@ -1,0 +1,11 @@
+{
+  "commit": "f40c22da8db9f383ecb1ba6a24d6649431cc0466",
+  "summary": "feat(auth): port recovery codes write routes to Zod",
+  "description": "Because:\n\n* The recovery codes write routes and session verify used Joi, and the\n  client typed them by hand or not at all.\n\nThis commit:\n\n* Adds recovery codes request and response DTOs to @fxa/accounts/dto.\n* Moves the routes to Zod and deletes their Joi schemas.\n* Adds Joi parity tests, incl. POST /session/verify/recoveryCode.\n* Types the auth-client methods and the settings interface with the DTOs.\n\nCloses FXA-15206",
+  "timestamp": 1796755939000,
+  "storybooks": [
+    "fxa-admin-panel",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
