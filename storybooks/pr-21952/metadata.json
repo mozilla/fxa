@@ -1,8 +1,8 @@
 {
-  "commit": "9bff906a478299eda6a0b55bc23246c545fcf9d1",
+  "commit": "c69f8ab38c271ae63bec60958aaa5ad7729429d9",
   "summary": "feat(auth): port GET /account response schema to Zod DTOs",
   "description": "Because:\n\n* fxa-settings kept its own copy of the GET /account response type.\n\nThis commit:\n\n* Adds account, passkey and masked phone Zod DTOs to @fxa/accounts/dto.\n* Validates the GET /account response with accountResponseSchema.\n* Types fxa-auth-client account() with AccountResponse.\n* Uses the shared type in fxa-settings in place of its own copy.\n\nCloses FXA-10655",
-  "timestamp": 1796711603000,
+  "timestamp": 1796747121000,
   "storybooks": [
     "fxa-admin-panel",
     "fxa-settings"
