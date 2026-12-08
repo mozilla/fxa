@@ -82,7 +82,8 @@ export const ProductPromo = ({
         'bg-box rounded-lg nova:rounded-2xl nova:shadow desktop:w-11/12 desktop:max-w-56 desktop:p-4 desktop:pb-6 text-grey-600 dark:text-grey-300 nova:text-default text-md desktop:text-sm text-start',
         type === 'sidebar' &&
           'hidden desktop:block px-6 mt-4 desktop:mt-20 desktop:max-w-80 desktop:w-11/12',
-        type === 'settings' && 'desktop:hidden px-5 py-3 mb-16'
+        type === 'settings' &&
+          'desktop:hidden px-5 py-3 mb-16 nova:mx-4 nova:tablet:mx-0'
       )}
     >
       <div

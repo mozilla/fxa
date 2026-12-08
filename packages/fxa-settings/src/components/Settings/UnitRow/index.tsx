@@ -9,7 +9,7 @@ import classNames from 'classnames';
 import { useFocusOnTriggeringElementOnClose } from '../../../lib/hooks';
 import { Link, useLocation } from 'react-router';
 import { useLocalization } from '@fluent/react';
-import { AlertFullIcon, CheckmarkGreenIcon } from '../../Icons';
+import { AlertFullIcon, CheckmarkEnabledIcon } from '../../Icons';
 import { GleanClickEventDataAttrs } from '../../../lib/types';
 import GleanMetrics from '../../../lib/glean';
 
@@ -215,9 +215,8 @@ export const UnitRow = ({
               !hideHeaderValue && (
                 <div className="flex gap-2">
                   {statusIcon && statusIcon === 'checkmark' && (
-                    <CheckmarkGreenIcon
+                    <CheckmarkEnabledIcon
                       className="scale-125 nova:scale-100 nova:self-center"
-                      mode="enabled"
                       ariaHidden
                     />
                   )}
