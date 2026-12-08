@@ -19,10 +19,13 @@ import type {
   PasskeyResponse,
   PasskeyWrapGetResponse,
   RecoveryCodesExistsResponse,
+  RecoveryCodesResponse,
+  RecoveryCodesSetResponse,
   RecoveryEmailsResponse,
   RecoveryKeyExistsResponse,
   RecoveryPhoneGetResponse,
   SecurityEventsResponse,
+  SessionVerifyRecoveryCodeResponse,
   TotpExistsResponse,
 } from '@fxa/accounts/dto';
 
@@ -2785,7 +2788,7 @@ export default class AuthClient {
     sessionToken: hexstring,
     recoveryCodes: string[],
     headers?: Headers
-  ): Promise<{ success: boolean }> {
+  ): Promise<RecoveryCodesSetResponse> {
     return this.sessionPost(
       '/recoveryCodes',
       sessionToken,
@@ -2805,7 +2808,7 @@ export default class AuthClient {
     jwt: string,
     recoveryCodes: string[],
     headers?: Headers
-  ): Promise<{ success: boolean }> {
+  ): Promise<RecoveryCodesSetResponse> {
     return this.jwtPost('/mfa/recoveryCodes', jwt, { recoveryCodes }, headers);
   }
 
@@ -2813,7 +2816,7 @@ export default class AuthClient {
   async replaceRecoveryCodes(
     sessionToken: hexstring,
     headers?: Headers
-  ): Promise<{ recoveryCodes: string[] }> {
+  ): Promise<RecoveryCodesResponse> {
     return this.sessionGet('/recoveryCodes', sessionToken, headers);
   }
 
@@ -2824,7 +2827,7 @@ export default class AuthClient {
     sessionToken: hexstring,
     recoveryCodes: string[],
     headers?: Headers
-  ): Promise<{ success: boolean }> {
+  ): Promise<RecoveryCodesSetResponse> {
     return this.sessionPut(
       '/recoveryCodes',
       sessionToken,
@@ -2844,7 +2847,7 @@ export default class AuthClient {
     jwt: hexstring,
     recoveryCodes: string[],
     headers?: Headers
-  ): Promise<{ success: boolean }> {
+  ): Promise<RecoveryCodesSetResponse> {
     return this.jwtPut('/mfa/recoveryCodes', jwt, { recoveryCodes }, headers);
   }
 
@@ -2873,7 +2876,7 @@ export default class AuthClient {
     sessionToken: hexstring,
     code: string,
     headers?: Headers
-  ) {
+  ): Promise<SessionVerifyRecoveryCodeResponse> {
     return this.sessionPost(
       '/session/verify/recoveryCode',
       sessionToken,

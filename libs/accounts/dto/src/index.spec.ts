@@ -28,9 +28,15 @@ function looseObjectPaths(schema: z.ZodType, at: string): string[] {
   return found;
 }
 
-const responseSchemas = Object.entries(dto).filter(([name]) =>
-  name.endsWith('ResponseSchema')
-) as [string, z.ZodType][];
+// A factory takes a config value, such as recoveryCodesResponseSchema(count).
+const responseSchemas = Object.entries(dto)
+  .filter(([name]) => name.endsWith('ResponseSchema'))
+  .map(([name, value]) => [
+    name,
+    typeof value === 'function'
+      ? (value as (n: number) => z.ZodType)(8)
+      : value,
+  ]) as [string, z.ZodType][];
 
 describe('response schemas', () => {
   it('exports at least one response schema', () => {
