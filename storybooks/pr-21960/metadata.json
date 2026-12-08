@@ -1,8 +1,8 @@
 {
-  "commit": "a44d18b493fe41abfa293951d596f803fc62e99a",
+  "commit": "8f8aa764a3f50f4c65ce584cadbc1e184413cbbe",
   "summary": "Merge main into fxa-15211",
   "description": "",
-  "timestamp": 1796763086000,
+  "timestamp": 1796764799000,
   "storybooks": [
     "fxa-admin-panel",
     "fxa-settings"
