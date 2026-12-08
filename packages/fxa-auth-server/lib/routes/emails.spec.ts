@@ -2,6 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+import { recoveryEmailsResponseSchema } from '@fxa/accounts/dto';
 import { createMock } from '@golevelup/ts-jest';
 import { StatsD } from 'hot-shots';
 import { AuthLogger } from '../types';
@@ -1135,7 +1136,17 @@ describe('/recovery_email', () => {
         expect(response).toHaveLength(1);
         expect(response[0].email).toBe(dbData.email);
         expect(mockDB.account).toHaveBeenCalledTimes(1);
+        expect(() =>
+          route.options.response.schema.validate(response)
+        ).not.toThrow();
       });
+    });
+
+    it('validates its response with the shared DTO', () => {
+      route = getRoute(accountRoutes, '/recovery_emails');
+      expect(route.options.response.schema.zodSchema).toBe(
+        recoveryEmailsResponseSchema
+      );
     });
   });
 

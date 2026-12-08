@@ -68,3 +68,29 @@ export const accountResponseSchema = z.strictObject({
   passkeys: z.array(passkeyResponseSchema).optional(),
 });
 export type AccountResponse = z.infer<typeof accountResponseSchema>;
+
+/** GET /account/emails */
+export const accountEmailsResponseSchema = z.strictObject({
+  originalEmail: z.string().min(1),
+  primaryEmail: z.string().min(1),
+});
+export type AccountEmailsResponse = z.infer<typeof accountEmailsResponseSchema>;
+
+/** GET /account/profile. fxa-profile-server reads this shape. */
+export const accountProfileResponseSchema = z.strictObject({
+  email: z.string().min(1).optional(),
+  additionalEmails: z.array(z.string().min(1)).optional(),
+  locale: z.string().min(1).nullable().optional(),
+  authenticationMethods: z.array(z.string().min(1)).optional(),
+  authenticatorAssuranceLevel: z.number().min(0).optional(),
+  // Keyed by OAuth client ID, so the keys cannot be listed.
+  subscriptionsByClientId: z.record(z.string(), z.unknown()).optional(),
+  profileChangedAt: z.number().min(0).optional(),
+  metricsEnabled: z.boolean().optional(),
+  accountLockedAt: z.number().nullable().optional(),
+  accountDisabledAt: z.number().nullable().optional(),
+  keysChangedAt: z.number().nullable().optional(),
+});
+export type AccountProfileResponse = z.infer<
+  typeof accountProfileResponseSchema
+>;

@@ -6,6 +6,7 @@
 
 const butil = require('../crypto/butil');
 const emailUtils = require('./utils/email');
+const { recoveryEmailsResponseSchema } = require('@fxa/accounts/dto');
 const { AppError: error } = require('@fxa/accounts/errors');
 const { ReasonForDeletion } = require('@fxa/shared/cloud-tasks');
 const isA = require('joi');
@@ -15,6 +16,7 @@ const { Container } = require('typedi');
 const { FxaMailer } = require('../senders/fxa-mailer');
 const { FxaMailerFormat } = require('../senders/fxa-mailer-format');
 const validators = require('./validators');
+const { zodValidator } = require('./utils/zod');
 const { reportSentryError } = require('../sentry');
 const { emailsMatch, normalizeEmail } = require('@fxa/shared/email');
 const { recordSecurityEvent } = require('./utils/security-event');
@@ -1072,13 +1074,7 @@ module.exports = (
           strategies: ['sessionTokenBearer', 'sessionToken'],
         },
         response: {
-          schema: isA.array().items(
-            isA.object({
-              verified: isA.boolean().required(),
-              isPrimary: isA.boolean().required(),
-              email: validators.email().required(),
-            })
-          ),
+          schema: zodValidator(recoveryEmailsResponseSchema),
         },
       },
       handler: async function (request) {

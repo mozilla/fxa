@@ -2,7 +2,11 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { accountResponseSchema } from './account.dto';
+import {
+  accountEmailsResponseSchema,
+  accountProfileResponseSchema,
+  accountResponseSchema,
+} from './account.dto';
 
 const FULL_RESPONSE = {
   createdAt: 1700000000000,
@@ -136,5 +140,69 @@ describe('accountResponseSchema', () => {
     expect(result.error?.issues).toEqual([
       expect.objectContaining({ code: 'too_small', path }),
     ]);
+  });
+});
+
+describe('accountEmailsResponseSchema', () => {
+  const RESPONSE = {
+    originalEmail: 'user@example.com',
+    primaryEmail: 'user+1@example.com',
+  };
+
+  it('accepts both emails', () => {
+    expect(accountEmailsResponseSchema.safeParse(RESPONSE).success).toBe(true);
+  });
+
+  it.each(['originalEmail', 'primaryEmail'] as const)('requires %s', (key) => {
+    const partial: Partial<typeof RESPONSE> = { ...RESPONSE };
+    delete partial[key];
+    expect(accountEmailsResponseSchema.safeParse(partial).success).toBe(false);
+  });
+
+  it('rejects an undeclared key', () => {
+    expect(
+      accountEmailsResponseSchema.safeParse({ ...RESPONSE, uid: 'x' }).success
+    ).toBe(false);
+  });
+});
+
+describe('accountProfileResponseSchema', () => {
+  const FULL_PROFILE = {
+    email: 'user@example.com',
+    additionalEmails: ['user+1@example.com'],
+    locale: 'en-US',
+    authenticationMethods: ['pwd', 'email'],
+    authenticatorAssuranceLevel: 1,
+    subscriptionsByClientId: { abc123: ['capability'] },
+    profileChangedAt: 1700000000000,
+    metricsEnabled: true,
+    accountLockedAt: null,
+    accountDisabledAt: null,
+    keysChangedAt: 1700000000000,
+  };
+
+  it('accepts a full profile', () => {
+    expect(accountProfileResponseSchema.safeParse(FULL_PROFILE).success).toBe(
+      true
+    );
+  });
+
+  it('accepts an empty profile, sent when no scope matches', () => {
+    expect(accountProfileResponseSchema.safeParse({}).success).toBe(true);
+  });
+
+  it('accepts a null locale', () => {
+    expect(
+      accountProfileResponseSchema.safeParse({ locale: null }).success
+    ).toBe(true);
+  });
+
+  it.each([
+    ['a negative assurance level', { authenticatorAssuranceLevel: -1 }],
+    ['an empty authentication method', { authenticationMethods: [''] }],
+    ['an undeclared key', { uid: 'x' }],
+    ['subscriptions that are not an object', { subscriptionsByClientId: [] }],
+  ])('rejects %s', (_, value) => {
+    expect(accountProfileResponseSchema.safeParse(value).success).toBe(false);
   });
 });
