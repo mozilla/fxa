@@ -16,7 +16,7 @@ continue-signin-with-apple-button = Weiter mit { -brand-apple }
 next-payment-method-header = Wählen Sie Ihre Zahlungsmethode
 # This message is used to indicate the second step in a multi step process.
 payment-method-header-second-step-next = 2. { next-payment-method-header }
-next-payment-method-first-approve = Zuerst müssen Sie Ihren Dauerauftrag genehmigen
+next-payment-method-first-approve = Zuerst müssen Sie Ihr Abonnement genehmigen
 
 ## Error page
 
@@ -196,7 +196,7 @@ subscription-management-button-manage-payment-method-1 = Zahlungsmethode verwalt
 subscription-management-error-apple-pay = Es gibt ein Problem mit Ihrem { -brand-apple-pay }-Konto. Bitte lösen Sie das Problem, um Ihre aktiven Abonnements zu erhalten.
 subscription-management-error-google-pay = Es gibt ein Problem mit Ihrem { -brand-google-pay }-Konto. Bitte lösen Sie das Problem, um Ihre aktiven Abonnements zu erhalten.
 subscription-management-error-link = Es gibt ein Problem mit Ihrem { -brand-link }-Konto. Bitte lösen Sie das Problem, um Ihre aktiven Abonnements zu erhalten.
-subscription-management-error-paypal-billing-agreement = Es gibt ein Problem mit Ihrem Konto { -brand-paypal }. Bitte lösen Sie das Problem, um Ihre aktiven Abonnements zu erhalten.
+subscription-management-error-paypal-billing-agreement = Es gibt ein Problem mit Ihrem { -brand-paypal }-Konto. Bitte lösen Sie das Problem, um Ihre aktiven Abonnements zu erhalten.
 subscription-management-error-payment-method = Es gibt ein Problem mit Ihrer Zahlungsmethode. Bitte lösen Sie das Problem, um Ihre aktiven Abonnements zu erhalten.
 manage-payment-methods-heading = Zahlungsmethoden verwalten
 paypal-payment-management-page-invalid-header = Ungültige Zahlungsinformationen
@@ -340,18 +340,12 @@ next-coupon-submit = Anwenden
 
 free-trial-content-trial-expires = Ihre kostenlose Testversion läuft am { $date } ab.
 free-trial-content-trial-cancelled = Ihre kostenlose Testversion wurde gekündigt.
-
-# Charge info strings - with tax, per interval
-
 free-trial-content-charge-info-with-tax-day = Nach dem Ende der kostenlosen Testversion werden Ihnen { $amount } + { $tax } Steuern pro Tag am { $date } in Rechnung gestellt.
 free-trial-content-charge-info-with-tax-week = Ihnen werden { $amount } + { $tax } Steuern pro Woche in Rechnung gestellt, nachdem die kostenlose Testversion am { $date } endet.
 free-trial-content-charge-info-with-tax-month = Nach dem Ende der kostenlosen Testversion am { $date } werden Ihnen { $amount } + { $tax } Steuern pro Monat in Rechnung gestellt.
 free-trial-content-charge-info-with-tax-halfyear = Ihnen werden alle sechs Monate nach Ende der kostenlosen Testversion am { $date } { $amount } + { $tax } Steuern in Rechnung gestellt.
 free-trial-content-charge-info-with-tax-year = Nach Ende der kostenlosen Testversion am { $date } werden Ihnen { $amount } + { $tax } Steuern in Rechnung gestellt.
 free-trial-content-charge-info-with-tax-default = Nach Ende der kostenlosen Testversion am { $date } werden Ihnen { $amount } + { $tax } Steuern berechnet.
-
-# Charge info strings - no tax, per interval
-
 free-trial-content-charge-info-no-tax-day = Nach dem Ende der kostenlosen Testversion am { $date } werden Ihnen { $amount } pro Tag berechnet.
 free-trial-content-charge-info-no-tax-week = Nach Ende der kostenlosen Testversion am { $date } werden Ihnen { $amount } pro Woche berechnet.
 free-trial-content-charge-info-no-tax-month = Nach dem Ende der kostenlosen Testversion auf { $date } werden Ihnen { $amount } pro Monat berechnet.
@@ -385,17 +379,14 @@ free-trial-content-link-view-invoice-aria = Rechnung für { $productName } anseh
 free-trial-content-trial-ended = Ihr kostenloser Test endete am <bold>{ $date }</bold>.
 free-trial-content-could-not-process-payment = Wir konnten Ihre Zahlung nicht verarbeiten. Aktualisieren Sie Ihre Zahlungsmethode, um den Zugriff wiederherzustellen. Die Bearbeitung kann bis zu 24 Stunden dauern und je nach Bank oder Zahlungsmethode unterschiedlich sein.
 free-trial-content-button-update-payment = Zahlungsmethode aktualisieren
-
-# Component - Header
-
 payments-header-help =
-    .title = Hilfe
-    .aria-label = Hilfe
     .alt = Hilfe
+    .aria-label = Hilfe
+    .title = Hilfe
 payments-header-bento =
-    .title = { -brand-mozilla }-Produkte
-    .aria-label = { -brand-mozilla }-Produkte
     .alt = { -brand-mozilla }-Logo
+    .aria-label = { -brand-mozilla }-Produkte
+    .title = { -brand-mozilla }-Produkte
 payments-header-bento-close =
     .alt = Schließen
 payments-header-bento-tagline = Weitere { -brand-mozilla }-Produkte, die Ihre Privatsphäre schützen
@@ -435,8 +426,8 @@ interstitial-offer-button-keep-subscription = Abonnement behalten
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Wird geladen…
     .alt = Wird geladen…
+    .aria-label = Wird geladen…
 
 ## Payment method management page - Stripe
 
