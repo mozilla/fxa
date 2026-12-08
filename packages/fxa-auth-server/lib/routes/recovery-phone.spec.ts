@@ -1430,26 +1430,48 @@ describe('/recovery_phone', () => {
       }
     );
 
-    it.each(['/recovery_phone/confirm', '/mfa/recovery_phone/confirm'])(
-      '%s accepts and rejects the same payloads',
-      (path) => {
-        for (const input of [
-          { code: '123456' },
-          { code: '12345678' },
-          { code: '12345' },
-          { code: '123456789' },
-          { code: '' },
-          { code: 123456 },
-          { code: '123456', extra: 1 },
-          {},
-        ]) {
-          expect([input, zodResult(payloadOf(path), input)]).toEqual([
-            input,
-            joiResult(joiConfirm, input),
-          ]);
-        }
+    it.each([
+      '/recovery_phone/confirm',
+      '/mfa/recovery_phone/confirm',
+      '/recovery_phone/signin/confirm',
+    ])('%s accepts and rejects the same payloads', (path) => {
+      for (const input of [
+        { code: '123456' },
+        { code: '12345678' },
+        { code: '12345' },
+        { code: '123456789' },
+        { code: '' },
+        { code: 123456 },
+        { code: '123456', extra: 1 },
+        {},
+      ]) {
+        expect([input, zodResult(payloadOf(path), input)]).toEqual([
+          input,
+          joiResult(joiConfirm, input),
+        ]);
+      }
+    });
+
+    it.each([
+      [{ code: '123456' }, { code: '123456' }],
+      [{ code: '1' }, { code: '1' }],
+      [{}, {}],
+      [{ code: '123456', extra: 1 }, { code: '123456' }],
+    ])(
+      '/recovery_phone/reset_password/confirm accepts %j as %j',
+      (input, expected) => {
+        expect(
+          zodResult(payloadOf('/recovery_phone/reset_password/confirm'), input)
+        ).toEqual(expected);
       }
     );
+
+    it.each([
+      '/recovery_phone/signin/send_code',
+      '/recovery_phone/reset_password/send_code',
+    ])('%s still has no payload schema', (path) => {
+      expect(getRoute(routes, path, 'POST').options.validate).toBeUndefined();
+    });
 
     it('POST /mfa/recovery_phone/change still has no payload schema', () => {
       expect(

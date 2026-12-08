@@ -35,6 +35,7 @@ import type {
   RecoveryPhoneCreateResponse,
   RecoveryPhoneDeleteResponse,
   RecoveryPhoneGetResponse,
+  RecoveryPhoneStatusResponse,
   SecurityEventsResponse,
   SessionVerifyRecoveryCodeResponse,
   SyncDataDestroyResponse,
@@ -3371,7 +3372,10 @@ export default class AuthClient {
    * @param sessionToken The user's current session token
    * @param headers
    */
-  async recoveryPhoneSigninSendCode(sessionToken: string, headers?: Headers) {
+  async recoveryPhoneSigninSendCode(
+    sessionToken: string,
+    headers?: Headers
+  ): Promise<RecoveryPhoneStatusResponse> {
     return this.sessionPost(
       '/recovery_phone/signin/send_code',
       sessionToken,
@@ -3391,7 +3395,7 @@ export default class AuthClient {
     sessionToken: string,
     code: string,
     headers?: Headers
-  ) {
+  ): Promise<RecoveryPhoneStatusResponse> {
     return this.sessionPost(
       '/recovery_phone/signin/confirm',
       sessionToken,
@@ -3411,7 +3415,7 @@ export default class AuthClient {
   async recoveryPhonePasswordResetSendCode(
     passwordForgotToken: string,
     headers?: Headers
-  ) {
+  ): Promise<RecoveryPhoneStatusResponse> {
     return this.authedRequest(
       'POST',
       '/recovery_phone/reset_password/send_code',
@@ -3434,7 +3438,7 @@ export default class AuthClient {
     passwordForgotToken: string,
     code: string,
     headers?: Headers
-  ) {
+  ): Promise<RecoveryPhoneStatusResponse> {
     return this.authedRequest(
       'POST',
       '/recovery_phone/reset_password/confirm',
