@@ -128,7 +128,8 @@ const InlineRecoverySetup = ({
         {...{
           currentStep,
           reason: RecoveryPhoneSetupReason.inline,
-          nationalFormatPhoneNumber: phoneData.nationalFormat as string,
+          nationalFormatPhoneNumber:
+            phoneData.nationalFormat || phoneData.phoneNumber,
           navigateForward,
           navigateBackward,
           sendCode: sendSmsCode,
@@ -144,6 +145,7 @@ const InlineRecoverySetup = ({
       navigateBackward,
       navigateForward,
       phoneData.nationalFormat,
+      phoneData.phoneNumber,
       sendSmsCode,
       verifySmsCode,
     ]

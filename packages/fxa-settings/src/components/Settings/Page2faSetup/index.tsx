@@ -63,7 +63,7 @@ export const Page2faSetup = () => {
   const generatingCodesRef = useRef(false);
   const [phoneData, setPhoneData] = useState<{
     phoneNumber: string;
-    nationalFormat: string | undefined;
+    nationalFormat: string | null | undefined;
   }>({ phoneNumber: '', nationalFormat: '' });
 
   // this will impact the progress bar

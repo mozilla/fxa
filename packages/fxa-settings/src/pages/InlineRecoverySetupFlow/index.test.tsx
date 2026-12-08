@@ -253,6 +253,20 @@ describe('InlineRecoverySetup', () => {
     expect(navigateBackward).toHaveBeenCalledTimes(1);
   });
 
+  it('shows the plain phone number when nationalFormat is null', () => {
+    renderWithRouter(
+      <InlineRecoverySetup
+        {...{
+          ...props,
+          currentStep: 3,
+          backupMethod: 'phone',
+          phoneData: { phoneNumber: '+12345678900', nationalFormat: null },
+        }}
+      />
+    );
+    expect(screen.getByText(/\+12345678900/)).toBeInTheDocument();
+  });
+
   it('renders the flow complete screen for backup codes', async () => {
     renderWithRouter(
       <InlineRecoverySetup
