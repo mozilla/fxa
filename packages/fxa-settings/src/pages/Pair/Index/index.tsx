@@ -649,11 +649,11 @@ const Pair = ({
     );
     return (
       <AppLayout cmsInfo={cmsInfo} title={localizedDownloadPageTitle}>
-        <header className="relative flex items-center">
+        <header className="relative flex items-center mb-5">
           <ButtonBack onClick={handleBackButton} />
           <h1
             id="cad-header"
-            className="text-grey-400 nova:text-deemphasized mb-0 tablet:mb-5 text-base inline-block align-top tablet:mt-0"
+            className="text-grey-400 nova:text-deemphasized text-base"
           >
             <FtlMsg id="pair-cad-header-v2">Connect another device</FtlMsg>
           </h1>
