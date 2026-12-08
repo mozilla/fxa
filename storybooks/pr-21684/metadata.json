@@ -1,0 +1,10 @@
+{
+  "commit": "d5987ac5fd6206f7c591d43c32c9853c7615cc10",
+  "summary": "feat(settings): switch the integration in-app instead of hard-reloading",
+  "description": "Because:\n\n* Routes called hardNavigate only to rebuild the integration, which\n  dropped location state and restarted the app.\n* After an in-app switch, a superseded session check could write stale\n  signed-in state.\n\nThis commit:\n\n* Lets a route switch the integration in-app and then navigate.\n* Uses the switch in place of hardNavigate on eight call sites.\n* Stops waiting for a Glean flush before the pair and scan QR switches.\n* Keeps the emit-time integration on queued Glean events.\n* Stops a superseded App session check from writing state.\n\nCloses FXA-14791",
+  "timestamp": 1796753727000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
