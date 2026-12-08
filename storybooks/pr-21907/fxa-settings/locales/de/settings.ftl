@@ -345,7 +345,7 @@ signin-link-damaged-header = Bestätigungslink beschädigt
 report-signin-link-damaged-header = Link beschädigt
 # Browser tab title for the page shown when the user followed a link to report an unauthorized sign-in, but the link was damaged.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
-report-signin-link-damaged-page-title = Link als beschädigt melden
+report-signin-link-damaged-page-title = Meldelink beschädigt
 # The user followed a link received by email, but the link was damaged.
 reset-pwd-link-damaged-message = Der Link, den Sie angeklickt haben, war unvollständig und könnte durch Ihr E-Mail-Programm beschädigt worden sein. Achten Sie darauf, dass die Adresse korrekt kopiert wird und versuchen Sie es erneut.
 
@@ -357,7 +357,7 @@ link-expired-new-link-button = Neuen Link erhalten
 ## LinkRememberPassword component
 
 # immediately before remember-password-signin-link
-remember-password-text = Passwort speichern?
+remember-password-text = Kennen Sie Ihr Passwort noch?
 # shown in the password reset flow when the account may have a passkey; immediately before remember-password-signin-link
 remember-password-passkey-text = Haben Sie einen Zugangsschlüssel oder kennen Sie Ihr Passwort?
 # link navigates to the sign in page
@@ -365,7 +365,7 @@ remember-password-signin-link = Anmelden
 
 ## Locale Toggle Component
 
-locale-toggle-select-label = Sprachen auswählen
+locale-toggle-select-label = Sprache auswählen
 locale-toggle-browser-default = Browser-Standard
 # Users will see this heading when the URL or network request is malformed, e.g. a query parameter is required and is invalid
 error-bad-request = Fehlerhafte Anfrage
@@ -439,7 +439,7 @@ promo-banner-dismiss-button =
 
 ## Ready component
 
-ready-complete-set-up-instruction = Vervollständigen Sie die Einrichtung, indem Sie Ihr neuen Passwort auf Ihren anderen { -brand-firefox }-Geräten eingeben.
+ready-complete-set-up-instruction = Vervollständigen Sie die Einrichtung, indem Sie Ihr neues Passwort auf Ihren anderen { -brand-firefox }-Geräten eingeben.
 manage-your-account-button = Benutzerkonto verwalten
 # This is a string that tells the user they can use whatever service prompted them to reset their password or to verify their email
 # Variables:
@@ -612,12 +612,19 @@ cs-scope-firefox-vpn = Integriertes VPN von { -brand-firefox }
 dc-heading = Datenerfassung und -nutzung
 dc-subheader-moz-accounts = { -product-mozilla-accounts }
 dc-subheader-ff-browser = { -brand-firefox }-Browser
-dc-subheader-content-2 = Firefox { -product-mozilla-accounts } erlauben, technische und Interaktionsdaten an { -brand-mozilla } zu senden.
-dc-subheader-ff-content = Um die technischen Einstellungen und Interaktionsdaten Ihres { -brand-firefox }-Browsers zu überprüfen oder zu aktualisieren, öffnen Sie die { -brand-firefox }-Einstellungen und gehen Sie zu Datenschutz und Sicherheit.
+dc-subheader-content-2 = { -product-mozilla-accounts } erlauben, technische und Interaktionsdaten an { -brand-mozilla } zu senden.
+dc-subheader-ff-content = Um die Einstellungen zu technischen und Interaktionsdaten Ihres { -brand-firefox }-Browsers zu überprüfen oder zu aktualisieren, öffnen Sie die { -brand-firefox }-Einstellungen und gehen Sie zu Datenschutz und Sicherheit.
 dc-opt-out-success-2 = Widerspruch erfolgreich. { -product-mozilla-accounts } sendet keine technischen oder Interaktionsdaten an { -brand-mozilla }.
 dc-opt-in-success-2 = Vielen Dank! Die Weitergabe dieser Daten hilft uns, { -product-mozilla-accounts } zu verbessern.
 dc-opt-in-out-error-2 = Entschuldigung, beim Ändern Ihrer Präferenzen zur Datensammlung ist ein Fehler aufgetreten.
 dc-learn-more = Weitere Informationen
+
+## Synced data row
+
+dc-subheader-synced-data = Synchronisierte Daten
+# <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
+dc-synced-data-content = Löschen Sie synchronisierte Daten, die auf { -brand-mozilla }s Servern gespeichert sind. Dadurch werden weder automatisch Daten auf Ihren Geräten gelöscht noch wird die Synchronisation deaktiviert. Um zu verwalten, was auf diesem Gerät synchronisiert wird, <accountSettingsLink>gehen Sie in den { -brand-firefox }-Einstellungen zu Konto und Synchronisierung</accountSettingsLink>.
+dc-synced-data-delete-button = Synchronisierte Daten löschen
 drop-down-menu-title-2 = { -product-mozilla-account }-Menü
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -628,6 +635,30 @@ drop-down-menu-sign-out-error-2 = Beim Abmelden ist ein Fehler aufgetreten.
 ## Flow Container
 
 flow-container-back = Zurück
+
+## Delete synced data flow, step 1: confirm password
+
+delete-sync-data-step-1 = Schritt 1 von 2
+delete-sync-data-confirm-pwd-heading = Geben Sie Ihr Passwort aus Sicherheitsgründen erneut ein
+delete-sync-data-confirm-pwd-input-label = Geben Sie Ihr Passwort ein
+delete-sync-data-confirm-pwd-submit-button = Weiter
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = Schritt 2 von 2
+delete-sync-data-heading = Synchronisierte Daten löschen?
+delete-sync-data-content = Dadurch werden Ihre synchronisierten Daten von den Servern von { -brand-mozilla } gelöscht, nicht jedoch von Ihren Geräten. Ist die Synchronisierung aktiviert, werden Ihre Daten erneut mit den Servern von { -brand-mozilla } synchronisiert. Auf allen Geräten, auf denen Sie angemeldet sind, wird die Synchronisierung fortgesetzt.
+# $deviceName (String) - the name of the device the user is currently using
+delete-sync-data-this-device = { $deviceName } (dieses Gerät)
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = Unbekanntes Gerät
+# Heading above the list of devices the user can choose to sign out of
+delete-sync-data-sign-out-heading = Abmelden, um die Synchronisierung zu beenden
+# Shown beside a device the user checked to sign out of
+delete-sync-data-sign-out-badge = Abmelden
+delete-sync-data-cancel = Abbrechen
+delete-sync-data-delete = Löschen
+delete-sync-data-delete-and-sign-out = Löschen und abmelden
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -647,7 +678,7 @@ flow-recovery-key-confirm-pwd-submit-button-change-key = Neuen Kontowiederherste
 
 flow-recovery-key-download-heading-v2 = Kontowiederherstellungsschlüssel erstellt – Jetzt herunterladen und speichern
 # The "key" here refers to the term "account recovery key"
-flow-recovery-key-download-info-v2 = Mit diesem Schlüssel können Sie Ihre Daten wiederherstellen, wenn Sie Ihr Passwort vergessen. Laden Sie ihn jetzt herunter und speichern Sie sie an einem Ort, an den Sie sich erinnern können – Sie können später nicht zu dieser Seite zurückkehren.
+flow-recovery-key-download-info-v2 = Mit diesem Schlüssel können Sie Ihre Daten wiederherstellen, wenn Sie Ihr Passwort vergessen. Laden Sie ihn jetzt herunter und speichern Sie ihn an einem Ort, an den Sie sich erinnern können – Sie können später nicht zu dieser Seite zurückkehren.
 # This link allows user to proceed to the next step without clicking the download button
 flow-recovery-key-download-next-link-v2 = Weiter ohne Download
 
@@ -877,7 +908,7 @@ page-2fa-change-qr-instruction = <strong>Schritt 1:</strong> Scannen Sie diesen 
 # Page title
 tfa-backup-codes-page-title = Sicherungs-Authentifizierungscodes
 # Error shown when API call fails while replacing existing backup codes
-tfa-replace-code-error-3 = Beim Ersetzen Ihrer Sicherungs-Wiederherstellungscodes ist ein Fehler aufgetreten.
+tfa-replace-code-error-3 = Beim Ersetzen Ihrer Sicherungs-Authentifizierungscodes ist ein Fehler aufgetreten.
 # Error shown when API call fails while creating new backup codes (user had none)
 tfa-create-code-error = Beim Erstellen Ihrer Sicherungs-Authentifizierungscodes ist ein Problem aufgetreten
 # Success message shown in alert bar after successfully replacing existing backup codes
@@ -991,6 +1022,18 @@ delete-account-password-input =
 delete-account-cancel-button = Abbrechen
 delete-account-delete-button-2 = Löschen
 
+## Delete synced data flow
+## Reached from the "Synced data" row in Settings > Data Collection and Use.
+
+delete-sync-data-page-title = Synchronisierte Daten löschen
+delete-sync-data-back-button-title = Zurück zu den Einstellungen
+# Shown in Settings after the user deletes their synced data and signs out of every device
+delete-sync-data-success = Ihre synchronisierten Daten wurden von den Servern von { -brand-mozilla } gelöscht.
+# Shown in Settings after the user deletes their synced data but stays signed in on at least one device
+delete-sync-data-success-still-signed-in = Ihre synchronisierten Daten wurden von den Servern von { -brand-mozilla } gelöscht. Auf Geräten, auf denen Sie noch angemeldet sind, werden die Daten erneut synchronisiert.
+delete-sync-data-error = Ihre synchronisierten Daten konnten nicht von den Servern von { -brand-mozilla } gelöscht werden. Versuchen Sie es später noch einmal.
+delete-sync-data-sign-out-error = Ihre synchronisierten Daten wurden von den Servern von { -brand-mozilla } gelöscht. Auf einigen Geräten war die Abmeldung nicht möglich. Versuchen Sie es später noch einmal.
+
 ## Display name page
 
 display-name-page-title =
@@ -1046,7 +1089,7 @@ recent-activity-account-secondary-email-added = Sekundäre E-Mail-Adresse hinzug
 recent-activity-account-secondary-email-removed = Sekundäre E-Mail-Adresse entfernt
 recent-activity-account-emails-swapped = Primär- und Sekundär-E-Mail-Adresse vertauscht
 recent-activity-session-destroy = Aus Sitzung abgemeldet
-recent-activity-account-recovery-phone-send-code = Telefonnummer zur Kontowiederherstellung gesendet
+recent-activity-account-recovery-phone-send-code = Code an die Telefonnummer zur Kontowiederherstellung gesendet
 recent-activity-account-recovery-phone-setup-complete = Einrichtung der Telefonnummer für Kontowiederherstellung abgeschlossen
 recent-activity-account-recovery-phone-signin-complete = Anmeldung mit Telefonnummer zur Kontowiederherstellung abgeschlossen
 recent-activity-account-recovery-phone-signin-failed = Anmeldung mit Telefonnummer zur Kontowiederherstellung fehlgeschlagen
@@ -1089,7 +1132,7 @@ recent-activity-account-passkey-wrap-deleted = Synchronisierungszugriff für Zug
 # A passkey is a sign-in method that replaces a password. This string is shown when an attempt to turn off a passkey's access to the user's synced browser data did not complete.
 recent-activity-account-passkey-wrap-deletion-failure = Synchronisierungszugriff für Zugangsschlüssel konnte nicht entfernt werden
 # A passkey is a sign-in method that replaces a password. Resetting a forgotten password re-encrypts the user's synced browser data, which their passkeys can no longer unlock. This string is shown when that happened and the passkeys need to be set up for syncing again.
-recent-activity-account-passkey-wrap-invalidated = Zugriffsschlüssel-Synchronisation nach Zurücksetzen des Passworts entfernt
+recent-activity-account-passkey-wrap-invalidated = Zugangsschlüssel-Synchronisation nach Zurücksetzen des Passworts entfernt
 # Security event was recorded, but the activity details are unknown or not shown to user
 recent-activity-unknown = Andere Kontoaktivitäten
 
@@ -1206,7 +1249,7 @@ security-password =
 security-password-created-date = Erstellt: { $date }
 security-not-set = Nicht festgelegt
 security-action-create = Erstellen
-security-set-password = Legen Sie ein Passwort fest, um bestimmte Kontosicherheitsfunktionen zu synchronisieren und zu verwenden.
+security-set-password = Legen Sie ein Passwort fest, um synchronisieren und bestimmte Kontosicherheitsfunktionen verwenden zu können.
 # Link opens a list of recent account activity (e.g., login attempts, password changes, etc.)
 security-recent-activity-link = Letzte Kontoaktivität ansehen
 signout-sync-header = Sitzung abgelaufen
@@ -1264,6 +1307,12 @@ passkey-sub-row-created-date = Erstellt: { $createdDate }
 #   $lastUsedDate (String) - a localized date string
 passkey-sub-row-last-used-date = Zuletzt verwendet: { $lastUsedDate }
 passkey-sub-row-delete-title = Zugangsschlüssel löschen
+# Screen reader label for the icon button that deletes a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-delete-label = { $nickname } löschen
+# Button to remove a passkey from the user's account, shown on narrow screens
+passkey-sub-row-remove-button = Entfernen
 passkey-delete-modal-heading = Ihren Zugangsschlüssel löschen?
 passkey-delete-modal-content-v3 = Dieser Zugangsschlüssel wird von Ihrem Konto entfernt. Sie müssen sich mit einem Passwort, einem anderen Zugangsschlüssel oder einem verknüpften Konto anmelden.
 passkey-delete-modal-cancel-button = Abbrechen
@@ -1271,13 +1320,17 @@ passkey-delete-modal-confirm-button = Zugangsschlüssel löschen
 passkey-delete-success = Zugangsschlüssel gelöscht
 passkey-delete-error = Beim Löschen Ihres Zugangsschlüssels ist ein Problem aufgetreten. Versuchen Sie es in ein paar Minuten erneut.
 passkey-sub-row-rename-title = Zugangsschlüssel umbenennen
+# Screen reader label for the icon button that renames a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-rename-label = { $nickname } umbenennen
 passkey-rename-modal-heading = Zugangsschlüssel umbenennen
 passkey-rename-modal-description = Geben Sie einen neuen Namen für diesen Zugangsschlüssel ein.
 passkey-rename-input-label = Name des Zugangsschlüssels
 passkey-rename-save-button = Speichern
 passkey-rename-cancel-button = Abbrechen
 passkey-rename-error-empty = Geben Sie einen Namen für diesen Zugangsschlüssel ein
-passkey-rename-error-too-long = Der Name darf maximal 256 Zeichen enthalten.
+passkey-rename-error-too-long = Der Name muss weniger als 256 Zeichen enthalten.
 passkey-rename-error-invalid = Nur Buchstaben, Zahlen, Satzzeichen und Symbole sind erlaubt.
 passkey-rename-error-duplicate = Ein Zugangsschlüssel mit diesem Namen existiert bereits
 passkey-rename-success = Zugangsschlüssel umbenannt
@@ -1307,6 +1360,8 @@ passkey-row-header = Zugangsschlüssel
 passkey-row-enabled = Aktiviert
 passkey-row-not-set = Nicht festgelegt
 passkey-row-action-create = Erstellen
+# Screen reader label for the button that creates a passkey. Must start with the passkey-row-action-create text.
+passkey-row-action-create-label = Zugangsschlüssel erstellen
 passkey-row-description = Machen Sie die Anmeldung einfacher und sicherer, indem Sie Ihr Mobiltelefon oder ein anderes unterstütztes Gerät zur Anmeldung bei Ihrem Konto verwenden.
 # External link to a support article about passkeys.
 passkey-row-info-link-2 = Weitere Informationen
@@ -1403,7 +1458,7 @@ tfa-row-disable-modal-heading = Zwei-Schritt-Authentifizierung deaktivieren?
 tfa-row-disable-modal-confirm = Deaktivieren
 tfa-row-disable-modal-explain-1 =
     Dies kann nicht rückgängig gemacht werden. Sie können auch
-    <linkExternal>Ihre Sicherungs-Wiederherstellungscodes ersetzen</linkExternal>.
+    <linkExternal>Ihre Sicherungs-Authentifizierungscodes ersetzen</linkExternal>.
 # Shown in an alert bar after two-step authentication is disabled
 tfa-row-disabled-2 = Zwei-Schritt-Authentifizierung deaktiviert
 tfa-row-cannot-disable-2 = Zwei-Schritt-Authentifizierung konnte nicht deaktiviert werden.
@@ -1413,7 +1468,7 @@ tfa-row-verify-session-info = Sie müssen Ihre aktuelle Sitzung bestätigen, um 
 ## These terms are used in signin and signup for Firefox account
 
 # This message is followed by a bulleted list of <serviceName>: Terms of Service, Privacy Notice
-terms-privacy-agreement-intro-3 = Indem Sie fortfahren, stimmen Sie dem folgenden zu:
+terms-privacy-agreement-intro-3 = Indem Sie fortfahren, stimmen Sie dem Folgenden zu:
 # This item is part of a bulleted list and follows terms-privacy-agreement-intro
 # $serviceName (String) - The name of the service (e.g., "Mozilla Subscription Services")
 # $serviceName is customizable via Strapi and will be localized separately
@@ -1510,7 +1565,7 @@ passkey-registration-error-not-allowed = Einrichtung des Zugangsschlüssels fehl
 # Shown on NotAllowedError when the account already has passkeys (excludeCredentials was sent).
 # Firefox collapses user-cancel and duplicate-authenticator into the same error, but duplicate is
 # the far more likely cause when the user has existing passkeys, so we state it plainly.
-passkey-registration-error-not-allowed-existing = Die Passkey-Einrichtung ist für dieses Gerät nicht verfügbar. Entweder war das Gerät bereits registriert oder der Einrichtungsprozess wurde abgebrochen.
+passkey-registration-error-not-allowed-existing = Die Einrichtung des Zugangsschlüssels ist für dieses Gerät nicht verfügbar. Entweder war das Gerät bereits registriert oder der Einrichtungsprozess wurde abgebrochen.
 # The ceremony timed out before the user responded
 passkey-registration-error-timeout = Einrichtung des Zugangsschlüssels wurde abgebrochen. Erneut versuchen
 passkey-registration-canceled-v2 = Beim Erstellen des Zugangsschlüssels trat eine Zeitüberschreitung auf oder der Vorgang wurde abgebrochen.
@@ -1523,7 +1578,7 @@ passkey-registration-error-not-supported-link = Weitere Informationen
 # Generic fallback shown when passkey setup fails for an indeterminate reason.
 # Keep the tone neutral; do not imply the device is unsupported or that the user cancelled.
 # "method" here means an alternative way to create the passkey (e.g. another password manager or security key), not a different account or sign-in option.
-passkey-registration-error-could-not-complete = Die Einrichtung des Zugangsschlüssels konnte nicht abgeschlossen werden. Probieren Sie eine andere Methode oder ein Gerät aus.
+passkey-registration-error-could-not-complete = Die Einrichtung des Zugangsschlüssels konnte nicht abgeschlossen werden. Probieren Sie eine andere Methode oder ein anderes Gerät aus.
 # Link label appended after passkey-registration-error-could-not-complete, opens a SUMO support article.
 passkey-registration-error-could-not-complete-link = Weitere Informationen
 # RP ID / origin mismatch, or insecure context (e.g., embedded iframe, wrong domain)
@@ -1549,11 +1604,11 @@ passkey-authentication-trouble-link = Wie man Zugangsschlüssel verwendet
 # User cancelled or dismissed the browser prompt, or no passkey is available / verification failed
 passkey-authentication-error-not-allowed = Anmeldung mit Zugangsschlüssel fehlgeschlagen oder nicht verfügbar. Versuchen Sie es erneut oder wählen Sie eine andere Methode.
 # User already registered a device
-passkey-authentication-error-not-allowed-existing = Die Passkey-Einrichtung ist bei diesem Gerät nicht verfügbar. Bitte versuchen Sie es erneut oder wählen Sie eine andere Methode.
+passkey-authentication-error-not-allowed-existing = Die Einrichtung des Zugangsschlüssels ist bei diesem Gerät nicht verfügbar. Bitte versuchen Sie es erneut oder wählen Sie eine andere Methode.
 # The ceremony timed out before the user responded
 passkey-authentication-error-timeout = Zeitüberschreitung bei Zugangsschlüssel-Anfrage. Bitte versuchen Sie es erneut.
 # Shown in a warning (not error) banner when the passkey sign-in ceremony times out.
-passkey-authentication-error-timeout-v2 = Zeitüberschreitung bei der Passkey-Anmeldung. Versuchen Sie es erneut.
+passkey-authentication-error-timeout-v2 = Zeitüberschreitung bei der Anmeldung mit Zugangsschlüssel. Versuchen Sie es erneut.
 # Browser or platform does not support passkeys
 passkey-authentication-error-not-supported-v2 = Ihr Browser oder Gerät unterstützt keine Zugangsschlüssel.
 # RP ID / origin mismatch, or insecure context (e.g., embedded iframe)
@@ -1631,6 +1686,10 @@ index-email-input =
     .label = E-Mail-Adresse eingeben
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
 index-account-delete-success = Konto erfolgreich gelöscht
+# When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
+index-delete-sync-data-success = Ihre synchronisierten Daten wurden von den Servern von { -brand-mozilla } gelöscht.
+# Like index-delete-sync-data-success, shown when the user kept at least one other syncing device signed in
+index-delete-sync-data-success-still-signed-in = Ihre synchronisierten Daten wurden von den Servern von { -brand-mozilla } gelöscht. Auf Geräten, auf denen Sie noch angemeldet sind, werden die Daten erneut synchronisiert.
 # Displayed when users try to sign up for an account and their confirmation code email bounces
 index-email-bounced = Ihre Bestätigungs-E-Mail kam gerade zurück. Stimmt Ihre E-Mail-Adresse?
 
@@ -2098,7 +2157,7 @@ pair2-supplicant-download-firefox-heading-v2 = { -brand-firefox } auf diesem Ger
 pair2-supplicant-download-firefox-description-v2 = Laden Sie { -brand-firefox } herunter, um Lesezeichen, Chronik und mehr geräteübergreifend zu synchronisieren.
 # Primary action. Opens the Firefox app to finish pairing, or sends the user to
 # the Firefox download page when there is no pairing link to hand over.
-pair2-supplicant-download-firefox-continue-button = Auf { -brand-firefox } fortfahren
+pair2-supplicant-download-firefox-continue-button = In { -brand-firefox } fortfahren
 # Replaces the button label while waiting for the Firefox app to take over
 pair2-supplicant-download-firefox-opening-button = { -brand-firefox } wird geöffnet…
 # Primary action shown in Safari on iOS. Opens the App Store page for Firefox.
@@ -2194,7 +2253,7 @@ permissions-page-title = Zugriffsrechte prüfen
 
 force-password-change-heading = Bitte ändern Sie Ihr Passwort
 force-password-change-info = Wir haben verdächtige Aktivitäten in Ihrem { -product-mozilla-account } festgestellt. Erstellen Sie zum Schutz Ihres Kontos bitte ein neues Passwort. Mit diesem Passwort können Sie sich wieder bei allen Diensten Ihres { -product-mozilla-account } anmelden.
-force-password-change-data-info = Synchronisierter Chronik, Lesezeichen, Zugangsdaten und andere persönliche Daten gehen nicht verloren.
+force-password-change-data-info = Synchronisierte Chronik, Lesezeichen, Zugangsdaten und andere persönliche Daten gehen nicht verloren.
 # Browser tab title for the page where the user must change their password because of suspicious activity on their account.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
 force-password-change-page-title = Ändern Sie Ihr Passwort
@@ -2447,7 +2506,7 @@ signin-password-button-label = Passwort
 # Message to user after they were redirected to the Mozilla account sign-in page in a new browser
 # tab. Firefox will attempt to send the user back to their original tab to use an email mask after
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
-signin-desktop-relay = { -brand-firefox } wird versuchen, Sie nach der Anmeldung zurückzugeben, um eine E-Mail-Maske zu verwenden.
+signin-desktop-relay = { -brand-firefox } wird versuchen, Sie nach der Anmeldung zurückzuleiten, um eine E-Mail-Maske zu verwenden.
 signin-code-expired-error = Code abgelaufen. Bitte melden Sie sich erneut an.
 # Error message displayed when OAuth native flow recovery fails
 signin-recovery-error = Es trat ein Problem auf. Bitte melden Sie sich erneut an.
@@ -2600,7 +2659,7 @@ signin-recovery-code-use-phone-failure = Beim Senden eines Codes an Ihre Telefon
 signin-recovery-code-use-phone-failure-description = Bitte versuchen Sie es später erneut.
 # Browser tab title for the page where the user enters a backup authentication code to sign in.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
-signin-recovery-code-page-title = Mit Wiederherstellungscode anmelden
+signin-recovery-code-page-title = Mit Sicherungs-Authentifizierungscode anmelden
 
 ## SigninRecoveryPhone page
 
@@ -2662,11 +2721,11 @@ signin-token-code-resend-code-countdown =
     }
 # Error displayed in a tooltip when the form is submitted without a code
 signin-token-code-required-error = Bestätigungscode erforderlich
-signin-token-code-resend-error = Etwas ist schief gelaufen. Es konnte kein neuer Code gesendet werden.
+signin-token-code-resend-error = Etwas ist schiefgelaufen. Es konnte kein neuer Code gesendet werden.
 # Message to user after they were redirected to the Mozilla account sign-in page in a new browser
 # tab. Firefox will attempt to send the user back to their original tab to use an email mask after
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
-signin-token-code-instruction-desktop-relay = { -brand-firefox } wird versuchen, Sie nach der Anmeldung zurückzugeben, um eine E-Mail-Maske zu verwenden.
+signin-token-code-instruction-desktop-relay = { -brand-firefox } wird versuchen, Sie nach der Anmeldung zurückzuleiten, um eine E-Mail-Maske zu verwenden.
 # Browser tab title for the page where the user enters the confirmation code emailed to them to confirm a sign-in.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
 signin-token-code-page-title = Anmeldung per E-Mail-Code bestätigen
@@ -2693,7 +2752,7 @@ signin-totp-code-required-error = Authentifizierungscode erforderlich
 # Message to user after they were redirected to the Mozilla account sign-in page in a new browser
 # tab. Firefox will attempt to send the user back to their original tab to use an email mask after
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
-signin-totp-code-desktop-relay = { -brand-firefox } wird versuchen, Sie nach der Anmeldung zurückzugeben, um eine E-Mail-Maske zu verwenden.
+signin-totp-code-desktop-relay = { -brand-firefox } wird versuchen, Sie nach der Anmeldung zurückzuleiten, um eine E-Mail-Maske zu verwenden.
 # Browser tab title for the page where the user enters a two-step authentication code from their authenticator app to sign in.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
 signin-totp-code-page-title = Anmelden mit Zwei-Schritt-Authentifizierung
@@ -2715,7 +2774,7 @@ signin-unblock-support-link = Warum geschieht dies?
 # Message to user after they were redirected to the Mozilla account sign-in page in a new browser
 # tab. Firefox will attempt to send the user back to their original tab to use an email mask after
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
-signin-unblock-desktop-relay = { -brand-firefox } wird versuchen, Sie nach der Anmeldung zurückzugeben, um eine E-Mail-Maske zu verwenden.
+signin-unblock-desktop-relay = { -brand-firefox } wird versuchen, Sie nach der Anmeldung zurückzuleiten, um eine E-Mail-Maske zu verwenden.
 # Browser tab title for the page where the user enters the authorization code emailed to them to approve a blocked sign-in attempt.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
 signin-unblock-page-title = Diese Anmeldung autorisieren
@@ -2752,7 +2811,7 @@ confirm-signup-code-is-required-error = Bestätigungscode ist erforderlich
 # Message to user after they were redirected to the Mozilla account sign-in page in a new browser
 # tab. Firefox will attempt to send the user back to their original tab to use an email mask after
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
-confirm-signup-code-desktop-relay = { -brand-firefox } wird versuchen, Sie nach der Anmeldung zurückzugeben, um eine E-Mail-Maske zu verwenden.
+confirm-signup-code-desktop-relay = { -brand-firefox } wird versuchen, Sie nach der Anmeldung zurückzuleiten, um eine E-Mail-Maske zu verwenden.
 
 ## Account Signup page
 ## This is the second page of the sign up flow, users have already entered their email
@@ -2786,7 +2845,7 @@ signup-confirmed-sync-page-title = Sync ist aktiviert
 ## UpdateFirefox page
 ## Shown when the browser is too old to use a Mozilla account
 
-update-firefox-heading = { -brand-firefox } Update erforderlich
+update-firefox-heading = { -brand-firefox }-Update erforderlich
 update-firefox-description = Ihr { -product-mozilla-account } verwendet Funktionen, die in Ihrer Version von { -brand-firefox } nicht unterstützt werden. Bitte laden Sie die neueste Version von { -brand-firefox } herunter und installieren Sie diese, um fortzufahren.
 update-firefox-download-button = Neueste Version herunterladen
 # Browser tab title for the page shown when the browser is too old to use a Mozilla account.

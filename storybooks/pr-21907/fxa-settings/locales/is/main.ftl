@@ -325,6 +325,8 @@ dc-opt-out-success-2 = Tókst að afþakka. { -product-mozilla-accounts } mun ek
 dc-opt-in-success-2 = Takk! Að deila þessum gögnum hjálpar okkur að bæta { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = Því miður kom upp vandamál við að breyta kjörstillingum þínum varðandi gagnasöfnun
 dc-learn-more = Frekari upplýsingar
+
+
 drop-down-menu-title-2 = { -product-mozilla-account }-valmynd
 drop-down-menu-signed-in-as-v2 = Skráð/ur inn sem
 drop-down-menu-sign-out = Skrá út

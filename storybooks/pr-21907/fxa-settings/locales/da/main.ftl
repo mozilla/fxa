@@ -461,6 +461,8 @@ dc-opt-out-success-2 = Fravalget lykkedes. { -product-mozilla-accounts } indsend
 dc-opt-in-success-2 = Tak! Deling af disse data hjælper os med at forbedre { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = Der opstod desværre et problem med at ændre din indstilling for dataindsamling
 dc-learn-more = Læs mere
+
+
 drop-down-menu-title-2 = { -product-mozilla-account }-menu
 drop-down-menu-signed-in-as-v2 = Logget ind som
 drop-down-menu-sign-out = Log ud

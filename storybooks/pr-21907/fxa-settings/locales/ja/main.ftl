@@ -338,6 +338,8 @@ dc-opt-out-success-2 = オプトアウトが完了しました。{ -product-mozi
 dc-opt-in-success-2 = ご協力ありがとうございます。このデータを共有することで { -product-mozilla-accounts }の改善に役立てられます。
 dc-opt-in-out-error-2 = データ収集設定の変更時に問題が発生しました
 dc-learn-more = 詳細情報
+
+
 drop-down-menu-title-2 = { -product-mozilla-account }メニュー
 drop-down-menu-signed-in-as-v2 = ログイン中のアカウント
 drop-down-menu-sign-out = ログアウト

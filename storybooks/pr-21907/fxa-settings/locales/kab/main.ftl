@@ -254,6 +254,8 @@ dc-subheader-ff-browser = Iminig { -brand-firefox }
 dc-subheader-content-2 = Sireg { -product-mozilla-accounts } i tuzna n yisefka itiknikanen d umyigew ɣer { -brand-mozilla }.
 dc-opt-in-out-error-2 = Nesḥassef, yella wugur deg usali n yismenyafen-ik•im n ulqaḍ n yisefka
 dc-learn-more = Issin ugar
+
+
 drop-down-menu-title-2 = Umuɣ n { -product-mozilla-account }
 drop-down-menu-signed-in-as-v2 = Tkecmeḍ s yisem
 drop-down-menu-sign-out = Ffeɣ

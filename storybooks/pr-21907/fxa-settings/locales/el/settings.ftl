@@ -604,6 +604,9 @@ dc-opt-out-success-2 = Επιτυχής απενεργοποίηση. Οι { -pr
 dc-opt-in-success-2 = Ευχαριστούμε! Η κοινοποίηση αυτών των δεδομένων μάς βοηθά να βελτιώσουμε τους { -product-mozilla-accounts(capitalization: "lower", case: "acc") }.
 dc-opt-in-out-error-2 = Δυστυχώς, προέκυψε πρόβλημα κατά την αλλαγή της προτίμησής σας για τη συλλογή δεδομένων
 dc-learn-more = Μάθετε περισσότερα
+
+## Synced data row
+
 drop-down-menu-title-2 = Μενού { -product-mozilla-account(capitalization: "lower", case: "gen") }
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)

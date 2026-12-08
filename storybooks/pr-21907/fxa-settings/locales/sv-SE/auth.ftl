@@ -32,7 +32,7 @@ recovery-phone-reset-password-sms-body = { $code } är din återställningskod f
 recovery-phone-reset-password-short-body = { -brand-mozilla } kod: { $code }
 # Default name given to a newly added passkey, shown in the user's list of passkeys in account settings. Users can rename it.
 # If the user already has a passkey with this name, a number is appended (e.g. “Passkey 2”).
-passkey-default-name = Lösenord
+passkey-default-name = Lösenordsnyckel
 # Default name given to a newly added hardware security key (such as a USB or NFC key used to sign in), shown in the user's list of passkeys in account settings. Users can rename it.
 # If the user already has a key with this name, a number is appended (e.g. “Security key 2”).
 passkey-default-name-security-key = Säkerhetsnyckel

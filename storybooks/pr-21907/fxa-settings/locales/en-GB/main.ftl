@@ -132,6 +132,14 @@ firefox-promo-banner-switch-description = When you switch to { -brand-firefox },
 firefox-promo-banner-switch-cta = Switch to { -brand-firefox }
 
 
+footer-nav-label = Footer
+footer-help-link = Help
+footer-preferences-button = Language and theme
+footer-preferences-button-language = Language
+footer-preferences-button-theme = Theme
+footer-theme-legend = Theme
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Password
 form-password-with-inline-criteria-signup-confirm-password-label =
@@ -461,6 +469,11 @@ dc-opt-out-success-2 = Opt out successful. { -product-mozilla-accounts } won’t
 dc-opt-in-success-2 = Thanks! Sharing this data helps us improve { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = Sorry, there was a problem changing your data collection preference
 dc-learn-more = Learn more
+
+
+dc-subheader-synced-data = Synchronised data
+dc-synced-data-content = Delete synchronised data stored on { -brand-mozilla }’s servers. This won’t automatically delete data on your devices or turn off synchronisation. To manage what synchronises on this device, <accountSettingsLink>go to Account and synchronisation</accountSettingsLink> in { -brand-firefox } Settings.
+dc-synced-data-delete-button = Delete synchronised data
 drop-down-menu-title-2 = { -product-mozilla-account } menu
 drop-down-menu-signed-in-as-v2 = Signed in as
 drop-down-menu-sign-out = Sign out
@@ -468,6 +481,24 @@ drop-down-menu-sign-out-error-2 = Sorry, there was a problem signing you out
 
 
 flow-container-back = Back
+
+
+delete-sync-data-step-1 = Step 1 of 2
+delete-sync-data-confirm-pwd-heading = Re-enter your password for security
+delete-sync-data-confirm-pwd-input-label = Enter your password
+delete-sync-data-confirm-pwd-submit-button = Continue
+
+
+delete-sync-data-step-2 = Step 2 of 2
+delete-sync-data-heading = Delete synchronised data?
+delete-sync-data-content = This deletes your synchronised data from { -brand-mozilla }’s servers, not your devices. If synchronisation is on, your data will synchronise back to { -brand-mozilla }’s servers. Synchronisation will continue wherever you’re signed in.
+delete-sync-data-this-device = { $deviceName } (this device)
+delete-sync-data-unknown-device = Unknown device
+delete-sync-data-sign-out-heading = Sign out to stop synchronising data
+delete-sync-data-sign-out-badge = Sign out
+delete-sync-data-cancel = Cancel
+delete-sync-data-delete = Delete
+delete-sync-data-delete-and-sign-out = Delete and sign out
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Re-enter your password for security
@@ -731,6 +762,14 @@ delete-account-cancel-button = Cancel
 delete-account-delete-button-2 = Delete
 
 
+delete-sync-data-page-title = Delete synchronised data
+delete-sync-data-back-button-title = Back to settings
+delete-sync-data-success = Your synchronsed data has been deleted from { -brand-mozilla }’s servers.
+delete-sync-data-success-still-signed-in = Your synchronised data has been deleted from { -brand-mozilla }’s servers. Data will synchronise back wherever you’re still signed in.
+delete-sync-data-error = We couldn’t delete your synchronised data from { -brand-mozilla }’s servers. Try again later.
+delete-sync-data-sign-out-error = Your synchronised data has been deleted from { -brand-mozilla }’s servers. We couldn’t sign out of some devices. Try again later.
+
+
 display-name-page-title =
     .title = Display name
 display-name-input =
@@ -918,6 +957,8 @@ tfa-row-backup-phone-sim-swap-risk-link = Learn about SIM swap risk
 passkey-sub-row-created-date = Created: { $createdDate }
 passkey-sub-row-last-used-date = Last used: { $lastUsedDate }
 passkey-sub-row-delete-title = Delete passkey
+passkey-sub-row-delete-label = Delete { $nickname }
+passkey-sub-row-remove-button = Remove
 passkey-delete-modal-heading = Delete your passkey?
 passkey-delete-modal-content-v3 = This passkey will be removed from your account. You’ll need to sign in using a password, another passkey or linked account.
 passkey-delete-modal-cancel-button = Cancel
@@ -925,6 +966,7 @@ passkey-delete-modal-confirm-button = Delete passkey
 passkey-delete-success = Passkey deleted
 passkey-delete-error = There was a problem deleting your passkey. Try again in a few minutes.
 passkey-sub-row-rename-title = Rename passkey
+passkey-sub-row-rename-label = Rename { $nickname }
 passkey-rename-modal-heading = Rename passkey
 passkey-rename-modal-description = Enter a new name for this passkey.
 passkey-rename-input-label = Passkey name
@@ -955,6 +997,7 @@ passkey-row-header = Passkeys
 passkey-row-enabled = Enabled
 passkey-row-not-set = Not set
 passkey-row-action-create = Create
+passkey-row-action-create-label = Create passkey
 passkey-row-description = Make sign in easier and more secure by using your phone or other supported device to get into your account.
 passkey-row-info-link-2 = Learn more
 passkey-row-max-limit-banner =
@@ -1162,6 +1205,8 @@ index-account-info = A { -product-mozilla-account } also unlocks access to more 
 index-email-input =
     .label = Enter your email
 index-account-delete-success = Account deleted successfully
+index-delete-sync-data-success = Your synchronsed data has been deleted from { -brand-mozilla }’s servers.
+index-delete-sync-data-success-still-signed-in = Your synchronised data has been deleted from { -brand-mozilla }’s servers. Data will synchronise back wherever you’re still signed in.
 index-email-bounced = Your confirmation email was just returned. Mistyped email?
 
 

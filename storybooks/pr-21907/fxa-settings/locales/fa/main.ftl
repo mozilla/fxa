@@ -456,6 +456,8 @@ dc-opt-out-success-2 = انصراف با موفقیت انجام شد. { -produc
 dc-opt-in-success-2 = سپاسگزاریم! هم‌رسانی این داده‌ها به ما کمک می‌کند { -product-mozilla-accounts } را بهتر کنیم.
 dc-opt-in-out-error-2 = متأسفیم، در تغییر ترجیح جمع‌آوری داده‌هایتان مشکلی پیش آمد
 dc-learn-more = بیشتر بدانید
+
+
 drop-down-menu-title-2 = منوی { -product-mozilla-account }
 drop-down-menu-signed-in-as-v2 = واردشده با
 drop-down-menu-sign-out = خروج

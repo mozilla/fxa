@@ -217,6 +217,8 @@ cs-sign-out-button = പുറത്തുകടക്കുക
 
 
 dc-learn-more = കൂടുതല്‍ അറിയുക
+
+
 drop-down-menu-title-2 = { -product-mozilla-account } കുറിപ്പടി
 drop-down-menu-signed-in-as-v2 = ആയി പ്രവേശിച്ചിരിയ്ക്കുന്നു
 drop-down-menu-sign-out = പുറത്തുകടക്കുക

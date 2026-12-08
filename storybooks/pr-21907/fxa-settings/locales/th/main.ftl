@@ -392,6 +392,8 @@ dc-opt-out-success-2 = ยกเลิกสำเร็จแล้ว { -produ
 dc-opt-in-success-2 = ขอบคุณ! การร่วมให้ข้อมูลนี้ช่วยเราปรับปรุง { -product-mozilla-accounts } ให้ดีขึ้นได้
 dc-opt-in-out-error-2 = ขออภัย มีปัญหาในการเปลี่ยนการกำหนดลักษณะการรวบรวมข้อมูลของคุณ
 dc-learn-more = เรียนรู้เพิ่มเติม
+
+
 drop-down-menu-title-2 = เมนู { -product-mozilla-account }
 drop-down-menu-signed-in-as-v2 = ลงชื่อเข้าเป็น
 drop-down-menu-sign-out = ลงชื่อออก
