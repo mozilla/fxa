@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit cb65f98303ed6cf49da6851de9802e558cfc4314</title>
+  <title>Storybooks for commit c6c64dd761347fdbc2035888e4ca7bd5e214fb65</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,27 +23,31 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit cb65f98303ed6cf49da6851de9802e558cfc4314</h1>
+  <h1>Storybooks for commit c6c64dd761347fdbc2035888e4ca7bd5e214fb65</h1>
   <ul>
     <li><a href="./fxa-settings/">fxa-settings</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/8/2026, 7:00:15 PM UTC</dd>
+    <dd>12/8/2026, 7:13:22 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>fix(settings): align the Nova FlowContainer back arrow with the content</pre></dd>
+    <dd><pre>fix(settings): align the Nova back arrow and Pair download header</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* In Nova, the FlowContainer back arrow sat 9.5px inside the content edge.
+* In Nova, the back arrow sat inside the content edge instead of on it.
+* The Pair download heading was not vertically centered with the arrow.
 
 This commit:
 
-* Offsets the title row by nova:start-[-9.5px] when the back button shows.
-* Keeps the 40px button target and the title gap, and holds in RTL.
-* Adds unit tests for the offset with and without the back button.
+* Pulls ButtonBack out by its own padding in Nova so the icon meets the content edge.
+* Moves the Pair download header margin from the h1 to the flex wrapper.
+* Uses mb-5 at every width to match the reset-password headers.
+* Adds a unit test for the Nova offset class.
 
-Closes FXA-15255</pre></dd>
+Closes FXA-15255
+
+Co-Authored-By: Lauren Zugai &lt;lauren@zugai.com&gt;</pre></dd>
   </dl>
 </body>
 </html>

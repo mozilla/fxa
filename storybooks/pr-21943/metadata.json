@@ -1,8 +1,8 @@
 {
-  "commit": "cb65f98303ed6cf49da6851de9802e558cfc4314",
-  "summary": "fix(settings): align the Nova FlowContainer back arrow with the content",
-  "description": "Because:\n\n* In Nova, the FlowContainer back arrow sat 9.5px inside the content edge.\n\nThis commit:\n\n* Offsets the title row by nova:start-[-9.5px] when the back button shows.\n* Keeps the 40px button target and the title gap, and holds in RTL.\n* Adds unit tests for the offset with and without the back button.\n\nCloses FXA-15255",
-  "timestamp": 1796756415000,
+  "commit": "c6c64dd761347fdbc2035888e4ca7bd5e214fb65",
+  "summary": "fix(settings): align the Nova back arrow and Pair download header",
+  "description": "Because:\n\n* In Nova, the back arrow sat inside the content edge instead of on it.\n* The Pair download heading was not vertically centered with the arrow.\n\nThis commit:\n\n* Pulls ButtonBack out by its own padding in Nova so the icon meets the content edge.\n* Moves the Pair download header margin from the h1 to the flex wrapper.\n* Uses mb-5 at every width to match the reset-password headers.\n* Adds a unit test for the Nova offset class.\n\nCloses FXA-15255\n\nCo-Authored-By: Lauren Zugai <lauren@zugai.com>",
+  "timestamp": 1796757202000,
   "storybooks": [
     "fxa-settings"
   ],

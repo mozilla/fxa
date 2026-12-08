@@ -284,6 +284,12 @@ firefox-promo-banner-switch-description = Keď prejdete na { -brand-firefox(case
 firefox-promo-banner-switch-cta = Prejsť na { -brand-firefox(case: "acc") }
 
 
+footer-nav-label = Päta
+footer-help-link = Pomocník
+footer-preferences-button = Jazyk a téma vzhľadu
+footer-preferences-button-language = Jazyk
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Heslo
 form-password-with-inline-criteria-signup-confirm-password-label =
