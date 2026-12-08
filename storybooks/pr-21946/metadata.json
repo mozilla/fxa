@@ -1,8 +1,8 @@
 {
-  "commit": "c8483e4aeaf9ef2de5de1ad9aceaaf96c7e32db8",
+  "commit": "c363efde47dfc3ed1ac7b996d6e0e77f0dcedb9e",
   "summary": "fix(email): inline template CSS in email renderer snapshots",
   "description": "Because:\n\n- The Node bindings skipped `mj-include` under Jest, so snapshots had no\n  inlined CSS and style regressions passed the suite\n\nThis commit:\n\n- Removes the Jest-only `ignoreIncludes` from `NodeRendererBindings`\n- Makes `test-unit` depend on `build-css`, which generates the included CSS\n- Adds a test asserting the primary button color is inlined\n- Regenerates the renderer snapshots with the styled output\n\nCloses #FXA-15174",
-  "timestamp": 1796679632000,
+  "timestamp": 1796689649000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel"
