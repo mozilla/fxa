@@ -1,8 +1,8 @@
 {
-  "commit": "7de99e5b977703be07053badc6d43af21e516f25",
+  "commit": "4ddc36ce8f37f2b8bc530bba52081be6ba9cb519",
   "summary": "feat(settings): standardize passkey error messages",
   "description": "Because:\n* Passkey error copy differed between registration and sign-in, and the\n  duplicate-passkey message could never show.\n* Cancels and timeouts, the most common passkey errors, showed as errors.\n\nThis commit:\n* Applies the content-design copy to registration and sign-in errors, under new versioned FTL IDs.\n* Shows registration cancel, NotAllowed and timeout as warnings, with their own Glean ids.\n* Makes the duplicate-aware registration message reachable.\n* Gives every sign-in error banner a next step and the \"How to use passkeys\" link.\n* Updates the passkey limit (errno 226) message to say to delete one first.\n\nCloses #FXA-13942",
-  "timestamp": 1796770821000,
+  "timestamp": 1796771197000,
   "storybooks": [
     "fxa-settings"
   ],
