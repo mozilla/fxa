@@ -1,8 +1,8 @@
 {
-  "commit": "aec8ae12940e74ce40caf895ac46d6509e537e2e",
-  "summary": "Merge pull request #21952 from mozilla/fxa-10655",
-  "description": "feat(auth): port GET /account response schema to Zod DTOs",
-  "timestamp": 1796749740000,
+  "commit": "29d06dc6095b8683ad3dad7783da2184c0452584",
+  "summary": "Merge pull request #21950 from mozilla/dependabot/github_actions/mozilla/probe-scraper/dot-github/workflows/glean.yaml-d8940189bd6502b3e83bfebf2d6c000be7a75283",
+  "description": "chore(deps): bump mozilla/probe-scraper/.github/workflows/glean.yaml from b6baf1a9e4297efd45506771205618bbc3c37277 to d8940189bd6502b3e83bfebf2d6c000be7a75283",
+  "timestamp": 1796751276000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
