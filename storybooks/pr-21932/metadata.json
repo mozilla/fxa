@@ -1,8 +1,8 @@
 {
-  "commit": "3dc99720876b5458d4e6ff1612b7abcc1e57235c",
+  "commit": "2c5a3ffb3692eff815714c7c68be8d9268cefa1d",
   "summary": "fix(settings): keep page content clear of the unified footer",
   "description": "Because:\n\n- The promo covers the preferences button of the unified footer.\n- The unified footer has no top margin, so /settings content touches it.\n\nThis commit:\n\n- Uses desktop:bottom-24 in PromoQrMobile when unifiedFooter is on.\n- Renders UnifiedFooter with mt-16 in SettingsLayout.\n- Adds flag-on and flag-off tests and WithUnifiedFooter stories.\n- Silences no-script-url on one existing test case.\n\nCloses FXA-15252",
-  "timestamp": 1796426862000,
+  "timestamp": 1796772011000,
   "storybooks": [
     "fxa-settings"
   ],

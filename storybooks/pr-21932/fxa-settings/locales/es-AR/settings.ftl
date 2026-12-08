@@ -623,8 +623,8 @@ dc-learn-more = Conocer más
 
 dc-subheader-synced-data = Datos sincronizados
 # <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
-dc-synced-data-content = Eliminar datos sincronizados almacenados en los servidores de { -brand-mozilla }. Esto no eliminará automáticamente los datos en sus dispositivos ni desactivará la sincronización. Para administrar lo que se sincroniza en este dispositivo, <accountSettingsLink>vaya a Cuenta y sincronización</accountSettingsLink> en la configuración de { -brand-firefox }.
-dc-synced-data-delete-button = Eliminar datos sincronizados
+dc-synced-data-content = Eliminar datos sincronizados almacenados en los servidores de { -brand-mozilla }. Esto no eliminará automáticamente los datos en tus dispositivos ni desactivará la sincronización. Para administrar lo que se sincroniza en este dispositivo, <accountSettingsLink>andá a Cuenta y sincronización</accountSettingsLink> en la configuración de { -brand-firefox }.
+dc-synced-data-delete-button = Borrar datos sincronizados
 drop-down-menu-title-2 = Menú de { -product-mozilla-account }
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -647,7 +647,7 @@ delete-sync-data-confirm-pwd-submit-button = Continuar
 
 delete-sync-data-step-2 = Paso 2 de 2
 delete-sync-data-heading = ¿Borrar datos sincronizados?
-delete-sync-data-content = Esto elimina los datos sincronizados de los servidores de { -brand-mozilla }, no de sus dispositivos. Si la sincronización está activada, sus datos se sincronizarán nuevamente con los servidores de { -brand-mozilla }. La sincronización continuará dondequiera que hayas iniciado sesión.
+delete-sync-data-content = Esto elimina los datos sincronizados de los servidores de { -brand-mozilla }, no de tus dispositivos. Si la sincronización está activada, los datos se sincronizarán nuevamente con los servidores de { -brand-mozilla }. La sincronización continuará dondequiera que hayas iniciado sesión.
 # $deviceName (String) - the name of the device the user is currently using
 delete-sync-data-this-device = { $deviceName } (este dispositivo)
 # Shown in place of a device name when the device didn't report one
@@ -1025,14 +1025,14 @@ delete-account-delete-button-2 = Eliminar
 ## Delete synced data flow
 ## Reached from the "Synced data" row in Settings > Data Collection and Use.
 
-delete-sync-data-page-title = Eliminar datos sincronizados
+delete-sync-data-page-title = Borrar datos sincronizados
 delete-sync-data-back-button-title = Volver a ajustes
 # Shown in Settings after the user deletes their synced data and signs out of every device
-delete-sync-data-success = Tus datos sincronizados fueron eliminados de los servidores de { -brand-mozilla }.
+delete-sync-data-success = Tus datos sincronizados fueron borrados de los servidores de { -brand-mozilla }.
 # Shown in Settings after the user deletes their synced data but stays signed in on at least one device
-delete-sync-data-success-still-signed-in = Tus datos sincronizados fueron eliminados de los servidores de { -brand-mozilla }. Los datos se sincronizarán dondequiera que todavía haya iniciado sesión.
-delete-sync-data-error = No pudimos eliminar los datos sincronizados de los servidores de { -brand-mozilla }. Probá de nuevo más tarde.
-delete-sync-data-sign-out-error = Tus datos sincronizados fueron eliminados de los servidores de { -brand-mozilla }. No pudimos cerrar la sesión en algunos dispositivos. Probá de nuevo más tarde.
+delete-sync-data-success-still-signed-in = Tus datos sincronizados fueron borrados de los servidores de { -brand-mozilla }. Los datos se volverán a sincronizar dondequiera que todavía hayas iniciado sesión.
+delete-sync-data-error = No pudimos borrar los datos sincronizados de los servidores de { -brand-mozilla }. Probá de nuevo más tarde.
+delete-sync-data-sign-out-error = Tus datos sincronizados fueron borrados de los servidores de { -brand-mozilla }. No pudimos cerrar la sesión en algunos dispositivos. Probá de nuevo más tarde.
 
 ## Display name page
 
@@ -1310,7 +1310,7 @@ passkey-sub-row-delete-title = Borrar clave de acceso
 # Screen reader label for the icon button that deletes a passkey.
 # Variables:
 #   $nickname (String) - the name the user gave the passkey
-passkey-sub-row-delete-label = Eliminar { $nickname }
+passkey-sub-row-delete-label = Borrar { $nickname }
 # Button to remove a passkey from the user's account, shown on narrow screens
 passkey-sub-row-remove-button = Eliminar
 passkey-delete-modal-heading = ¿Borrar la clave de acceso?
@@ -1687,9 +1687,9 @@ index-email-input =
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
 index-account-delete-success = La cuenta se eliminó sin problemas
 # When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
-index-delete-sync-data-success = Tus datos sincronizados fueron eliminados de los servidores de { -brand-mozilla }.
+index-delete-sync-data-success = Tus datos sincronizados fueron borrados de los servidores de { -brand-mozilla }.
 # Like index-delete-sync-data-success, shown when the user kept at least one other syncing device signed in
-index-delete-sync-data-success-still-signed-in = Tus datos sincronizados fueron eliminados de los servidores de { -brand-mozilla }. Los datos se sincronizarán dondequiera que todavía haya iniciado sesión.
+index-delete-sync-data-success-still-signed-in = Tus datos sincronizados fueron borrados de los servidores de { -brand-mozilla }. Los datos se volverán a sincronizar dondequiera que todavía hayas iniciado sesión.
 # Displayed when users try to sign up for an account and their confirmation code email bounces
 index-email-bounced = El correo electrónico de confirmación fue devuelto. ¿Habrá algún error en la dirección?
 
@@ -2697,7 +2697,7 @@ signin-reported-header = Gracias por la vigilancia
 signin-reported-message = Nuestro equipo fue notificado. Informes como este nos ayudan a defendernos de los intrusos.
 # Browser tab title for the page confirming the user reported a sign-in attempt that was not them.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
-signin-reported-page-title = Inicio informado
+signin-reported-page-title = Inicio de sesión informado
 
 ## SigninTokenCode page
 ## Users see this page during the signin process. In this instance, the confirmation code is

@@ -148,7 +148,7 @@ firefox-promo-banner-switch-description = Quando passi a { -brand-firefox }, puo
 firefox-promo-banner-switch-cta = Passa a { -brand-firefox }
 
 
-footer-nav-label = Immagine di pié di pagina
+footer-nav-label = Piè di pagina
 footer-help-link = Supporto
 footer-preferences-button = Lingua e tema
 footer-preferences-button-language = Lingua
@@ -308,7 +308,7 @@ input-phone-number-country-canada = Canada
 reset-pwd-link-damaged-header = Link per la reimpostazione della password danneggiato
 signin-link-damaged-header = Il link di conferma è danneggiato
 report-signin-link-damaged-header = Link danneggiato
-report-signin-link-damaged-page-title = Segnala link non funzionante
+report-signin-link-damaged-page-title = Link di segnalazione danneggiato
 reset-pwd-link-damaged-message = Nel link su cui hai fatto clic mancano alcuni caratteri, probabilmente è un problema causato dal client di posta elettronica. Riprova assicurandoti di selezionare e copiare con cura il link.
 
 
@@ -802,7 +802,7 @@ page-passkey-add-error-system-v2 = Si è verificato un problema durante la creaz
 
 
 recent-activity-title = Attività recente dell’account
-recent-activity-show-more-button = Mostra dettagli
+recent-activity-show-more-button = Mostra altro
 recent-activity-account-create-v2 = Account creato
 recent-activity-account-disable-v2 = Account disattivato
 recent-activity-account-enable-v2 = Account attivato
@@ -1412,7 +1412,7 @@ pair2-authority-timeout-and-cancel-timeout-description = Sembra che il tempo a d
 pair2-authority-timeout-and-cancel-cancelled-heading = Annullato
 pair2-authority-timeout-and-cancel-canceled-description = Se cambi idea o vuoi connettere un altro dispositivo, riprova.
 pair2-authority-timeout-and-cancel-try-again-button = Riprova
-pair2-authority-timeout-and-cancel-sync-settings-button = Sincronizza impostazioni
+pair2-authority-timeout-and-cancel-sync-settings-button = Impostazioni di sincronizzazione
 pair2-authority-timeout-and-cancel-timeout-page-title = Connessione fuori tempo massimo
 pair2-authority-timeout-and-cancel-cancelled-page-title = Associazione annullata
 
@@ -1470,7 +1470,7 @@ permissions-label-display-name = Nome visualizzato
 permissions-label-avatar = Immagine dell’account
 permissions-continue-button = Continua
 permissions-cancel-button = Annulla
-permissions-page-title = Permessi di revisione
+permissions-page-title = Controlla i permessi
 
 
 force-password-change-heading = Cambia la password
@@ -1750,7 +1750,7 @@ signin-token-code-resend-code-countdown =
 signin-token-code-required-error = Codice di conferma obbligatorio
 signin-token-code-resend-error = Si è verificato un problema. Impossibile inviare un nuovo codice.
 signin-token-code-instruction-desktop-relay = Dopo aver effettuato l’accesso, { -brand-firefox } tenterà di rimandarti alla pagina per utilizzare l’alias di posta elettronica.
-signin-token-code-page-title = Conferma laccesso con codice email
+signin-token-code-page-title = Conferma l’accesso con codice email
 
 
 signin-totp-code-header = Accedi

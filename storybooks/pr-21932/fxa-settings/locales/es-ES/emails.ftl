@@ -98,6 +98,10 @@ automated-email-reset-pwd-two-factor =
 automated-email-reset-pwd-plaintext-v3 = Si no realizaste esta acción, restablece tu contraseña de inmediato en:
 # Followed by link to https://accounts.firefox.com/settings#two-step-authentication
 automated-email-reset-two-factor-plaintext = Además, restablece la autenticación en dos pasos en:
+automated-email-sign-in =
+    Este correo electrónico se ha enviado automáticamente. Si no has autorizado este cambio, revisa la configuración de seguridad de tu cuenta.
+    Para obtener más información, visita el <a data-l10n-name="supportLink">soporte de { -brand-mozilla }</a>.
+automated-email-sign-in-plaintext = Si no has autorizado este cambio, revisa la configuración de seguridad de tu cuenta en:
 brand-banner-message = ¿Sabías que cambiamos nuestro nombre de { -product-firefox-accounts } a { -product-mozilla-accounts }? <a data-l10n-name="learnMore">Saber más</a>
 change-password-plaintext = Si crees que alguien está intentando acceder a tu cuenta, cambia la contraseña.
 manage-account = Administrar cuenta
@@ -260,6 +264,15 @@ postAddLinkedAccount-subject-2 = Nueva cuenta vinculada a tu { -product-mozilla-
 #  $providerName (String) - The name of the provider, e.g. Apple, Google
 postAddLinkedAccount-title-2 = Tu cuenta de { $providerName } ha sido vinculada a tu { -product-mozilla-account }
 postAddLinkedAccount-action = Administrar cuenta
+postAddPasskey-subject = Clave de acceso creada
+postAddPasskey-preview = Ahora puedes usar tu dispositivo para iniciar sesión.
+postAddPasskey-title = Has creado una clave de acceso
+postAddPasskey-description = Ahora puedes usarla para iniciar sesión en todos los servicios de { -product-mozilla-account }.
+postAddPasskey-sync-note = Ten en cuenta que seguirás necesitando tu contraseña para acceder a los datos sincronizados con { -brand-firefox }.
+# Links out to a support article about passkeys and { -brand-firefox } sync
+postAddPasskey-learn-more = Más información
+postAddPasskey-requested-from = Has solicitado este formulario:
+postAddPasskey-action = Administrar cuenta
 postAddRecoveryPhone-subject = Teléfono de recuperación añadido
 postAddRecoveryPhone-preview = Cuenta protegida mediante autenticación de dos pasos
 postAddRecoveryPhone-title-v2 = Has añadido un número de teléfono de recuperación
@@ -328,6 +341,12 @@ postRemoveAccountRecovery-title-3 = Has borrado la clave de recuperación de tu 
 postRemoveAccountRecovery-body-part1 = Se requiere la clave de recuperación de tu cuenta para restaurar tus datos de navegación cifrados si olvidas tu contraseña.
 postRemoveAccountRecovery-body-part2 = Si aún no lo has hecho, crea una nueva clave de recuperación de cuenta en los ajustes de tu cuenta para evitar perder tus contraseñas guardadas, marcadores, historial de navegación y más.
 postRemoveAccountRecovery-action = Administrar cuenta
+postRemovePasskey-subject = Clave de acceso eliminada
+postRemovePasskey-preview = Se ha eliminado una clave de acceso de tu cuenta
+postRemovePasskey-title = Has eliminado tu clave de acceso
+postRemovePasskey-description = Tendrás que utilizar otro método para iniciar sesión.
+postRemovePasskey-requested-from = Has solicitado este formulario:
+postRemovePasskey-action = Administrar cuenta
 postRemoveRecoveryPhone-subject = Teléfono de recuperación eliminado
 postRemoveRecoveryPhone-preview = Cuenta protegida mediante autenticación en dos pasos
 postRemoveRecoveryPhone-title = Teléfono de recuperación eliminado

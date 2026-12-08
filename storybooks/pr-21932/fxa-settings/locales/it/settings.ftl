@@ -119,7 +119,7 @@ firefox-promo-banner-switch-cta = Passa a { -brand-firefox }
 ## Footer
 
 # Accessible name of the navigation landmark that holds the footer links
-footer-nav-label = Immagine di pié di pagina
+footer-nav-label = Piè di pagina
 # Link to the Mozilla accounts help site
 footer-help-link = Supporto
 # Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
@@ -345,7 +345,7 @@ signin-link-damaged-header = Il link di conferma è danneggiato
 report-signin-link-damaged-header = Link danneggiato
 # Browser tab title for the page shown when the user followed a link to report an unauthorized sign-in, but the link was damaged.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
-report-signin-link-damaged-page-title = Segnala link non funzionante
+report-signin-link-damaged-page-title = Link di segnalazione danneggiato
 # The user followed a link received by email, but the link was damaged.
 reset-pwd-link-damaged-message = Nel link su cui hai fatto clic mancano alcuni caratteri, probabilmente è un problema causato dal client di posta elettronica. Riprova assicurandoti di selezionare e copiare con cura il link.
 
@@ -1060,7 +1060,7 @@ page-passkey-add-error-system-v2 = Si è verificato un problema durante la creaz
 
 recent-activity-title = Attività recente dell’account
 # Clicking this button reveals the older account activity that is hidden at first.
-recent-activity-show-more-button = Mostra dettagli
+recent-activity-show-more-button = Mostra altro
 recent-activity-account-create-v2 = Account creato
 recent-activity-account-disable-v2 = Account disattivato
 recent-activity-account-enable-v2 = Account attivato
@@ -2094,7 +2094,7 @@ pair2-authority-timeout-and-cancel-canceled-description = Se cambi idea o vuoi c
 # Restarts the pairing flow
 pair2-authority-timeout-and-cancel-try-again-button = Riprova
 # Takes the user to their Sync settings. "Sync" names the Firefox feature here, not the action.
-pair2-authority-timeout-and-cancel-sync-settings-button = Sincronizza impostazioni
+pair2-authority-timeout-and-cancel-sync-settings-button = Impostazioni di sincronizzazione
 # Browser tab title for the page shown on the computer when the device pairing attempt timed out.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
 pair2-authority-timeout-and-cancel-timeout-page-title = Connessione fuori tempo massimo
@@ -2232,7 +2232,7 @@ permissions-continue-button = Continua
 permissions-cancel-button = Annulla
 # Browser tab title for the page where the user reviews the profile information an app or service is asking to access.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
-permissions-page-title = Permessi di revisione
+permissions-page-title = Controlla i permessi
 
 ## ForcePasswordChange page
 ## Users are sent here when suspicious activity on the account requires a new password before they can continue.
@@ -2714,7 +2714,7 @@ signin-token-code-resend-error = Si è verificato un problema. Impossibile invia
 signin-token-code-instruction-desktop-relay = Dopo aver effettuato l’accesso, { -brand-firefox } tenterà di rimandarti alla pagina per utilizzare l’alias di posta elettronica.
 # Browser tab title for the page where the user enters the confirmation code emailed to them to confirm a sign-in.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
-signin-token-code-page-title = Conferma laccesso con codice email
+signin-token-code-page-title = Conferma l’accesso con codice email
 
 ## SigninTOTPCode page
 ## TOTP (time-based one-time password) is a form of two-factor authentication (2FA).
