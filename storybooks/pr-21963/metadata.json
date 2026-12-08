@@ -1,0 +1,10 @@
+{
+  "commit": "e45a71f3116ea8cf3bb513494a1eb5b1d691961b",
+  "summary": "fix(settings): point Synced data Learn more at delete-synced-data SUMO article",
+  "description": "Because:\n\n- SUMO published an article specific to deleting synced data from\n  Mozilla's servers; the row linked the generic Sync setup article.\n\nThis commit:\n\n- Swaps the Synced data row's \"Learn more\" href.\n- Asserts the href in the Data Collection test.\n\nCloses #FXA-15277",
+  "timestamp": 1796763502000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
