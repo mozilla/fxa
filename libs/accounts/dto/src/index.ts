@@ -3,6 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 export * from './lib/account.dto';
+export * from './lib/mfa.dto';
 export * from './lib/passkey.dto';
 export * from './lib/primitives';
 export * from './lib/recovery-codes.dto';
