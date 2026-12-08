@@ -64,6 +64,7 @@ module.exports = (
         .regex(BASE_36)
         .length(unblockCodeLen)
         .optional(),
+      unblockCodeLength: unblockCodeLen,
     },
 
     /**

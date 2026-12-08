@@ -4,7 +4,7 @@
 
 import { z } from 'zod';
 import { passkeyResponseSchema } from './passkey.dto';
-import { maskedPhoneNumber } from './primitives';
+import { email, maskedPhoneNumber } from './primitives';
 
 /** GET /account */
 export const accountResponseSchema = z.strictObject({
@@ -107,4 +107,18 @@ export type AccountMetricsOptRequest = z.infer<
 export const accountMetricsOptResponseSchema = z.strictObject({});
 export type AccountMetricsOptResponse = z.infer<
   typeof accountMetricsOptResponseSchema
+>;
+
+/** POST /account/email_bounce_status. The auth server adds its email check. */
+export const accountEmailBounceStatusRequestSchema = z.object({ email });
+export type AccountEmailBounceStatusRequest = z.infer<
+  typeof accountEmailBounceStatusRequestSchema
+>;
+
+/** POST /account/email_bounce_status */
+export const accountEmailBounceStatusResponseSchema = z.strictObject({
+  hasHardBounce: z.boolean(),
+});
+export type AccountEmailBounceStatusResponse = z.infer<
+  typeof accountEmailBounceStatusResponseSchema
 >;

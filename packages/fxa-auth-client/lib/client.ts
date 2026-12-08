@@ -11,6 +11,7 @@ import { base64UrlToUint8, uint8ToBase64Url } from './utils';
 import * as Sentry from '@sentry/browser';
 import { MetricsContext } from '@fxa/shared/metrics/glean';
 import type {
+  AccountEmailBounceStatusResponse,
   AccountEmailsResponse,
   AccountMetricsOptRequest,
   AccountMetricsOptResponse,
@@ -36,6 +37,8 @@ import type {
   RecoveryPhoneDeleteResponse,
   RecoveryPhoneGetResponse,
   SecurityEventsResponse,
+  SessionReauthResponse,
+  SessionVerifyCodeResponse,
   SessionVerifyRecoveryCodeResponse,
   SyncDataDestroyResponse,
   TotpCreateResponse,
@@ -43,6 +46,7 @@ import type {
   TotpExistsResponse,
   TotpSetupResponse,
   TotpVerifyResponse,
+  UnblockCodeResponse,
 } from '@fxa/accounts/dto';
 
 enum ERRORS {
@@ -176,10 +180,9 @@ export type PasswordChangePayload = {
 };
 
 export type SessionReauthOptions = SignInOptions;
-export type SessionReauthedAccountData = Omit<
-  SignedInAccountData,
-  'sessionToken'
-> & { originalEmail: string; primaryEmail: string };
+export type SessionReauthedAccountData = SessionReauthResponse & {
+  unwrapBKey?: hexstring;
+};
 
 export type SessionStatus = {
   state: 'verified' | 'unverified';
@@ -1070,7 +1073,7 @@ export default class AuthClient {
       style?: string;
     } = {},
     headers?: Headers
-  ) {
+  ): Promise<RecoveryEmailUpdateResponse> {
     return this.request(
       'POST',
       '/recovery_email/verify_code',
@@ -1595,7 +1598,7 @@ export default class AuthClient {
   async emailBounceStatus(
     email: string,
     headers?: Headers
-  ): Promise<{ hasHardBounce: boolean }> {
+  ): Promise<AccountEmailBounceStatusResponse> {
     return this.request(
       'POST',
       '/account/email_bounce_status',
@@ -1658,7 +1661,7 @@ export default class AuthClient {
       newsletters?: string[];
     } = {},
     headers?: Headers
-  ): Promise<{}> {
+  ): Promise<SessionVerifyCodeResponse> {
     return this.sessionPost(
       '/session/verify_code',
       sessionToken,
@@ -1673,7 +1676,7 @@ export default class AuthClient {
   async sessionResendVerifyCode(
     sessionToken: hexstring,
     headers?: Headers
-  ): Promise<{}> {
+  ): Promise<SessionVerifyCodeResponse> {
     return this.sessionPost('/session/resend_code', sessionToken, {}, headers);
   }
 
@@ -2365,7 +2368,7 @@ export default class AuthClient {
       metricsContext?: MetricsContext;
     } = {},
     headers?: Headers
-  ) {
+  ): Promise<UnblockCodeResponse> {
     return this.request(
       'POST',
       '/account/login/send_unblock_code',
@@ -2381,7 +2384,7 @@ export default class AuthClient {
     uid: hexstring,
     unblockCode: string,
     headers?: Headers
-  ) {
+  ): Promise<UnblockCodeResponse> {
     return this.request(
       'POST',
       '/account/login/reject_unblock_code',

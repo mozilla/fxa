@@ -2,7 +2,14 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { metricsContext, service } from '@fxa/accounts/dto';
+import {
+  convertedBoolean,
+  metricsContext,
+  verificationMethod,
+  newsletters,
+  service,
+} from '@fxa/accounts/dto';
+import Joi from 'joi';
 
 const joiMetricsContext = require('../../metrics/context').schema;
 const validators = require('../validators');
@@ -52,4 +59,56 @@ describe('Zod primitives parity with Joi', () => {
     const joiValid = !validators.service.validate(value).error;
     expect(service.safeParse(value).success).toBe(joiValid);
   });
+
+  // Joi's converted value, or 'invalid'.
+  const joiOut = (schema: Joi.Schema, value: unknown) => {
+    const { error, value: out } = schema.validate(value);
+    return error ? 'invalid' : out;
+  };
+  const zodOut = (schema: any, value: unknown) => {
+    const result = schema.safeParse(value);
+    return result.success ? result.data : 'invalid';
+  };
+
+  it.each([
+    'true',
+    'false',
+    'TRUE',
+    'False',
+    ' true',
+    '1',
+    '0',
+    'yes',
+    '',
+    true,
+    false,
+    1,
+    null,
+  ])('convertedBoolean agrees on %p', (value) => {
+    expect(zodOut(convertedBoolean, value)).toEqual(
+      joiOut(Joi.boolean(), value)
+    );
+  });
+
+  it.each([
+    undefined,
+    [],
+    ['mozilla-accounts', 'hubs'],
+    ['spam'],
+    [''],
+    'hubs',
+  ])('newsletters agrees on %p', (value) => {
+    expect(zodOut(newsletters, value)).toEqual(
+      joiOut(validators.newsletters, value)
+    );
+  });
+
+  it.each(['email', 'email-otp', 'totp-2fa', 'sms', '', 1])(
+    'verificationMethod agrees on %p',
+    (value) => {
+      expect(zodOut(verificationMethod, value)).toEqual(
+        joiOut(validators.verificationMethod, value)
+      );
+    }
+  );
 });

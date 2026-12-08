@@ -1293,6 +1293,63 @@ describe('/recovery_email', () => {
       expect(response.schema.validate({})).toEqual({});
       expect(() => response.schema.validate({ uid: 'leak' })).toThrow();
     });
+
+    it('/recovery_email/verify_code accepts and rejects the same payloads', () => {
+      // Joi reference schema for the parity check.
+      const joiVerifyCode = Joi.object({
+        uid: Joi.string().max(32).regex(validators.HEX_STRING).required(),
+        code: Joi.string()
+          .min(32)
+          .max(32)
+          .regex(validators.HEX_STRING)
+          .required(),
+        service: validators.service,
+        reminder: Joi.string()
+          .regex(/^(?:first|second|third|final)$/)
+          .optional(),
+        type: Joi.string().max(32).alphanum().optional(),
+        style: Joi.string().allow('trailhead').optional(),
+        marketingOptIn: Joi.boolean().optional(),
+        newsletters: validators.newsletters,
+      });
+      const { validate, response } = getRoute(
+        accountRoutes,
+        '/recovery_email/verify_code',
+        'POST'
+      ).options;
+      expect(response.schema.zodSchema).toBe(recoveryEmailUpdateResponseSchema);
+
+      const base = { uid: 'ab'.repeat(16), code: 'cd'.repeat(16) };
+      for (const override of [
+        {},
+        { other: 'x' },
+        { uid: 'ab'.repeat(17) },
+        { uid: 'abc' },
+        { code: 'cd'.repeat(15) },
+        { code: 'zz'.repeat(16) },
+        { code: undefined },
+        { service: 'sync' },
+        { service: '' },
+        { reminder: 'first' },
+        { reminder: 'fourth' },
+        { reminder: '' },
+        { type: 'secondary' },
+        { type: 'a_b' },
+        { type: 't'.repeat(33) },
+        { style: 'trailhead' },
+        { style: 'other' },
+        { style: '' },
+        { marketingOptIn: false },
+        { newsletters: ['mozilla-accounts'] },
+        { newsletters: ['spam'] },
+      ]) {
+        const input = { ...base, ...override };
+        expect([input, zodResult(validate.payload, input)]).toEqual([
+          input,
+          joiResult(joiVerifyCode, input),
+        ]);
+      }
+    });
   });
 });
 

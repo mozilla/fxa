@@ -13,7 +13,7 @@ export const maskedPhoneNumber = z
   .nullable()
   .optional();
 
-const HEX_STRING = /^(?:[a-fA-F0-9]{2})+$/;
+export const HEX_STRING = /^(?:[a-fA-F0-9]{2})+$/;
 const hexOfLength = (length: number) =>
   z.string().length(length).regex(HEX_STRING);
 const entrypoint = z
@@ -90,3 +90,33 @@ export const clientIdHex = z
   .string()
   .regex(/^(?:[a-fA-F0-9]{2})+$/)
   .length(16);
+
+/**
+ * Port of Joi.boolean() for query strings: Joi converts "true" and "false" in
+ * any case. Do not use z.coerce.boolean(), which turns "false" into true.
+ */
+export const convertedBoolean = z.union([
+  z.boolean(),
+  z
+    .string()
+    .regex(/^(?:true|false)$/i)
+    .transform((value) => value.toLowerCase() === 'true'),
+]);
+
+/** Port of the auth server's `validators.newsletters`. */
+export const newsletters = z
+  .array(
+    z.enum([
+      'firefox-accounts-journey',
+      'knowledge-is-power',
+      'mozilla-foundation',
+      'take-action-for-the-internet',
+      'test-pilot',
+      'mozilla-and-you',
+      'security-privacy-news',
+      'mozilla-accounts',
+      'hubs',
+      'mdnplus',
+    ])
+  )
+  .default([]);

@@ -3,7 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import { z } from 'zod';
-import { email } from './primitives';
+import { email, HEX_STRING, newsletters, service } from './primitives';
 
 /** GET /recovery_emails */
 export const recoveryEmailsResponseSchema = z.array(
@@ -36,8 +36,31 @@ export type RecoveryEmailVerifyCodeRequest = z.infer<
   typeof recoveryEmailVerifyCodeRequestSchema
 >;
 
-/** The five POST /mfa/recovery_email* routes above */
+/** POST /mfa/recovery_email* above, and /recovery_email/verify_code */
 export const recoveryEmailUpdateResponseSchema = z.strictObject({});
 export type RecoveryEmailUpdateResponse = z.infer<
   typeof recoveryEmailUpdateResponseSchema
+>;
+
+/**
+ * POST /recovery_email/verify_code. The auth server adds its check for
+ * `reminder`.
+ */
+export const recoveryEmailVerifyRequestSchema = z.object({
+  uid: z.string().max(32).regex(HEX_STRING),
+  code: z.string().length(32).regex(HEX_STRING),
+  service: service.optional(),
+  reminder: z.string().min(1).optional(),
+  type: z
+    .string()
+    .max(32)
+    .regex(/^[a-zA-Z0-9]+$/)
+    .optional(),
+  style: z.string().min(1).optional(),
+  // The `marketingOptIn` is safe to remove after train-167+
+  marketingOptIn: z.boolean().optional(),
+  newsletters,
+});
+export type RecoveryEmailVerifyRequest = z.infer<
+  typeof recoveryEmailVerifyRequestSchema
 >;

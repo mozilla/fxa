@@ -16,5 +16,7 @@ export * from './lib/recovery-email.dto';
 export * from './lib/recovery-key.dto';
 export * from './lib/recovery-phone.dto';
 export * from './lib/security-event.dto';
+export * from './lib/session.dto';
 export * from './lib/sync-data.dto';
 export * from './lib/totp.dto';
+export * from './lib/unblock-code.dto';

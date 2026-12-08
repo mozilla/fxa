@@ -230,7 +230,6 @@ const DESCRIPTIONS = {
     the \`fxa-credentials\` and \`authorization_code\` grants.
   `,
   refreshTokenId: 'The specific `refresh_token_id` to be destroyed.',
-  reminder: 'Indicates that verification originates from a reminder email.',
   resource:
     'Indicates the target service or resource at which access is being requested. Its value must be an absolute URI, and may include a query component but must not include a fragment component. Added to the `aud` claim of JWT access tokens.',
   resourceOauth:
@@ -291,7 +290,6 @@ const DESCRIPTIONS = {
   ttlPushNotification: 'Push notification TTL, defaults to `0`.',
   ttlValidate:
     'The desired lifetime of the issued access token, in seconds. The actual lifetime may be smaller than requested depending on server configuration, and will be returned in the `expired_in` property of the response.',
-  type: 'The type of code being verified.',
   uid: 'The user id.',
   unblockCode: 'Alphanumeric code used to unblock certain rate-limitings.',
   user: 'The uid of the respective user.',

@@ -58,6 +58,8 @@ import { RelyingPartyConfigurationManager } from '@fxa/shared/cms';
 import { OtpUtils } from './utils/otp';
 import { getExistingSecondaryEmailRecord } from './emails';
 import {
+  accountEmailBounceStatusRequestSchema,
+  accountEmailBounceStatusResponseSchema,
   accountEmailsResponseSchema,
   accountMetricsOptRequestSchema,
   accountMetricsOptResponseSchema,
@@ -2542,14 +2544,14 @@ export const accountRoutes = (
       options: {
         ...ACCOUNT_DOCS.ACCOUNT_EMAIL_BOUNCE_STATUS_POST,
         validate: {
-          payload: isA.object({
-            email: validators.email().required(),
-          }),
+          payload: zodValidator(
+            accountEmailBounceStatusRequestSchema.extend({
+              email: validators.zodEmail,
+            })
+          ),
         },
         response: {
-          schema: isA.object({
-            hasHardBounce: isA.boolean().required(),
-          }),
+          schema: zodValidator(accountEmailBounceStatusResponseSchema),
         },
       },
       handler: (request: AuthRequest) =>
