@@ -8,8 +8,8 @@ import AuthenticationMethods from '../../constants/authentication-methods';
 /**
  * Whether the authority must enter a TOTP code before approving a pairing.
  * `otp` appears in the profile's authentication methods only when TOTP is
- * both set up and verified on the account. A code this browser verified
- * within `maxAgeMs`, at sign-in or on an earlier prompt, is not asked again.
+ * both set up and verified on the account. No code is asked when this browser
+ * verified one, finished TOTP setup or signed in with a passkey within `maxAgeMs`.
  * Pairing hands the account's Sync keys to a new device, so a signed-in
  * browser left unattended should not be enough. See `pairing.totp_max_age_minutes`.
  *

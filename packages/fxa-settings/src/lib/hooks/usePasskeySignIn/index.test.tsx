@@ -15,6 +15,7 @@ import {
 } from '../../passkeys/signin-flow';
 import { getCredential, isWebAuthnSupported } from '../../passkeys/webauthn';
 import { storeAccountData } from '../../storage-utils';
+import { recordTotpVerified } from '../../account-storage';
 import { AuthUiErrors } from '../../auth-errors/auth-errors';
 import GleanMetrics from '../../glean';
 import { queryParamsToMetricsContext } from '../../metrics';
@@ -61,6 +62,11 @@ jest.mock('@sentry/browser', () => ({
 jest.mock('../../storage-utils', () => ({
   __esModule: true,
   storeAccountData: jest.fn(),
+}));
+
+jest.mock('../../account-storage', () => ({
+  ...jest.requireActual('../../account-storage'),
+  recordTotpVerified: jest.fn(),
 }));
 
 jest.mock('../../glean', () => ({
@@ -1362,5 +1368,67 @@ describe('usePasskeySignIn step wiring', () => {
     expect(handleNavigation).toHaveBeenCalledWith(
       expect.objectContaining({ isPasskeySession: true, accountHasTotp: true })
     );
+  });
+});
+
+describe('usePasskeySignIn totpVerifiedAt', () => {
+  const TOTP_ACCOUNT = {
+    emails: [{ email: EMAIL, isPrimary: true, verified: true }],
+    totp: { exists: true, verified: true },
+  };
+
+  it('records a TOTP verification for completion.uid on a TOTP account', async () => {
+    const { args, spies } = buildArgs();
+    spies.account.mockResolvedValue(TOTP_ACCOUNT);
+
+    const { result } = renderHook(() => usePasskeySignIn(args), { wrapper });
+    await act(() => result.current.onClick());
+
+    expect(recordTotpVerified).toHaveBeenCalledWith(UID);
+  });
+
+  it('does not record on an account without TOTP', async () => {
+    const { args } = buildArgs();
+
+    const { result } = renderHook(() => usePasskeySignIn(args), { wrapper });
+    await act(() => result.current.onClick());
+
+    expect(handleNavigation).toHaveBeenCalled();
+    expect(recordTotpVerified).not.toHaveBeenCalled();
+  });
+
+  it('does not record when the Sync merge is declined', async () => {
+    (ensureCanLinkAcountOrRedirect as jest.Mock).mockResolvedValue(false);
+    const { args, spies } = buildArgs({
+      integration: {
+        isSync: () => true,
+        isFirefoxNonSync: () => false,
+        requiresPasswordForLogin: () => false,
+        getService: () => 'sync',
+        type: IntegrationType.OAuthNative,
+        data: {},
+      } as unknown as PasskeySignInIntegration,
+    });
+    spies.account.mockResolvedValue(TOTP_ACCOUNT);
+
+    const { result } = renderHook(() => usePasskeySignIn(args), { wrapper });
+    await act(() => result.current.onClick());
+
+    expect(ensureCanLinkAcountOrRedirect).toHaveBeenCalled();
+    expect(recordTotpVerified).not.toHaveBeenCalled();
+  });
+
+  it('does not record when the assertion fails', async () => {
+    const { args, spies } = buildArgs();
+    spies.account.mockResolvedValue(TOTP_ACCOUNT);
+    spies.completePasskeyAuthentication.mockRejectedValue(
+      new Error('assertion rejected')
+    );
+
+    const { result } = renderHook(() => usePasskeySignIn(args), { wrapper });
+    await act(() => result.current.onClick());
+
+    expect(result.current.banner).toBeDefined();
+    expect(recordTotpVerified).not.toHaveBeenCalled();
   });
 });
