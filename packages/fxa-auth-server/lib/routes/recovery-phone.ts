@@ -26,7 +26,9 @@ import {
   AuthRequest,
   SessionTokenAuthCredential,
 } from '../types';
-import { E164_NUMBER, maskedPhoneNumber } from './validators';
+import { E164_NUMBER } from './validators';
+import { recoveryPhoneGetResponseSchema } from '@fxa/accounts/dto';
+import { zodValidator } from './utils/zod';
 import requestHelper from './utils/request_helper';
 import { AppError } from '@fxa/accounts/errors';
 import Localizer from '../l10n';
@@ -1286,11 +1288,7 @@ export const recoveryPhoneRoutes = (
           ],
         },
         response: {
-          schema: isA.object({
-            exists: isA.boolean().required(),
-            phoneNumber: maskedPhoneNumber,
-            nationalFormat: maskedPhoneNumber,
-          }),
+          schema: zodValidator(recoveryPhoneGetResponseSchema),
         },
       },
       handler: function (request: AuthRequest) {

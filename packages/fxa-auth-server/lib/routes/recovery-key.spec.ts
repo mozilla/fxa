@@ -7,6 +7,10 @@ import { AppError as errors } from '@fxa/accounts/errors';
 import { createMock } from '@golevelup/ts-jest';
 import { AuthLogger } from '../types';
 import {
+  recoveryKeyExistsRequestSchema,
+  recoveryKeyExistsResponseSchema,
+} from '@fxa/accounts/dto';
+import {
   installMockFxaMailer,
   uninstallMockFxaMailer,
 } from '../../test/fixtures/fxa-mailer';
@@ -635,23 +639,55 @@ describe('GET /recoveryKey/{recoveryKeyId}', () => {
 });
 
 describe('POST /recoveryKey/exists', () => {
+  const routeOptions = () =>
+    getRoute(makeRoutes({}), '/recoveryKey/exists', 'POST').options;
+
+  it('validates its payload and response with the shared DTOs', () => {
+    const { validate, response } = routeOptions();
+    expect(validate.payload.zodSchema).toBe(recoveryKeyExistsRequestSchema);
+    expect(response.schema.zodSchema).toBe(recoveryKeyExistsResponseSchema);
+  });
+
   describe('payload validation', () => {
-    function validate(payload: any) {
-      const schema = getRoute(makeRoutes({}), '/recoveryKey/exists', 'POST')
-        .options.validate.payload;
-      return schema.validate(payload);
-    }
+    const validate = (payload: any) =>
+      routeOptions().validate.payload.validate(payload);
 
     it.each([undefined, null, {}])('accepts %p as the payload', (payload) => {
-      expect(validate(payload).error).toBeUndefined();
+      expect(() => validate(payload)).not.toThrow();
     });
 
     it('strips the email a legacy client still sends', () => {
-      const { error, value } = validate({ email: 'user@example.com' });
-      expect(error).toBeUndefined();
-      expect(value).toEqual({});
+      expect(validate({ email: 'user@example.com' })).toEqual({});
+    });
+
+    it('rejects a payload that is not an object', () => {
+      expect(() => validate('user@example.com')).toThrow('"value" is invalid');
     });
   });
+
+  it.each([
+    { token: 'sessionToken', credentials: { uid, email } },
+    {
+      token: 'passwordForgotToken',
+      credentials: { uid, email, passCode: 'code', tries: 3 },
+    },
+  ])(
+    'returns a response the DTO accepts with a $token',
+    async ({ credentials }) => {
+      response = await setup(
+        { db: { recoveryData, hint } },
+        {},
+        '/recoveryKey/exists',
+        { credentials, log }
+      );
+      expect(route.options.response.schema.validate(response)).toEqual({
+        exists: true,
+        hint,
+        estimatedSyncDeviceCount: 0,
+      });
+      expect(db.getRecoveryKeyRecordWithHint).toHaveBeenCalledWith(uid);
+    }
+  );
 
   describe('should check if account recovery key exists using sessionToken', () => {
     beforeEach(async () => {
