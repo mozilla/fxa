@@ -7,7 +7,15 @@
 const { AppError: errors } = require('@fxa/accounts/errors');
 const validators = require('./validators');
 const isA = require('joi');
-const { totpExistsResponseSchema } = require('@fxa/accounts/dto');
+const {
+  totpCreateRequestSchema,
+  totpCreateResponseSchema,
+  totpDestroyResponseSchema,
+  totpExistsResponseSchema,
+  totpSetupCompleteRequestSchema,
+  totpSetupResponseSchema,
+  totpSetupVerifyRequestSchema,
+} = require('@fxa/accounts/dto');
 const { zodValidator } = require('./utils/zod');
 const otplib = require('otplib');
 const qrcode = require('qrcode');
@@ -386,15 +394,10 @@ module.exports = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            metricsContext: METRICS_CONTEXT_SCHEMA,
-          }),
+          payload: zodValidator(totpCreateRequestSchema),
         },
         response: {
-          schema: isA.object({
-            qrCodeUrl: isA.string().required(),
-            secret: isA.string().required(),
-          }),
+          schema: zodValidator(totpCreateResponseSchema),
         },
       },
       handler: async function (request) {
@@ -473,20 +476,10 @@ module.exports = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            code: isA
-              .string()
-              .max(32)
-              .regex(validators.DIGITS)
-              .required()
-              .description(DESCRIPTION.codeTotp),
-            metricsContext: METRICS_CONTEXT_SCHEMA,
-          }),
+          payload: zodValidator(totpSetupVerifyRequestSchema),
         },
         response: {
-          schema: isA.object({
-            success: isA.boolean().required(),
-          }),
+          schema: zodValidator(totpSetupResponseSchema),
         },
       },
       handler: async function (request) {
@@ -577,15 +570,10 @@ module.exports = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            service: validators.service,
-            metricsContext: METRICS_CONTEXT_SCHEMA,
-          }),
+          payload: zodValidator(totpSetupCompleteRequestSchema),
         },
         response: {
-          schema: isA.object({
-            success: isA.boolean().required(),
-          }),
+          schema: zodValidator(totpSetupResponseSchema),
         },
       },
       handler: async function (request) {
@@ -695,7 +683,9 @@ module.exports = (
           scope: ['mfa:2fa'],
           payload: false,
         },
-        response: {},
+        response: {
+          schema: zodValidator(totpDestroyResponseSchema),
+        },
       },
       handler: totpDestroyHandler,
     },

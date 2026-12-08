@@ -4,6 +4,7 @@
 
 export * from './lib/account.dto';
 export * from './lib/cms.dto';
+export * from './lib/mfa.dto';
 export * from './lib/oauth-client.dto';
 export * from './lib/passkey.dto';
 export * from './lib/primitives';
