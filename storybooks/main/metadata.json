@@ -1,8 +1,8 @@
 {
-  "commit": "79e32b132ee45a7cc16e12f66bcdbf61985f7e5d",
-  "summary": "Merge pull request #21949 from mozilla/agent-71b4b9",
-  "description": "fix(settings): apply Nova card, FormChoice and status icon styles",
-  "timestamp": 1796693465000,
+  "commit": "7792d33774bc620b4c53db72e683c89c490a1385",
+  "summary": "Merge pull request #21929 from mozilla/fxa-15198",
+  "description": "feat(auth): add accounts dto lib and port GET /totp/exists to Zod",
+  "timestamp": 1796694450000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
