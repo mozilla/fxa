@@ -1,8 +1,8 @@
 {
-  "commit": "06f2b94032d70334c65d7e39d6c71de503ab0bcd",
-  "summary": "Merge pull request #21947 from mozilla/agent-f347e1",
-  "description": "",
-  "timestamp": 1796683552000,
+  "commit": "79e32b132ee45a7cc16e12f66bcdbf61985f7e5d",
+  "summary": "Merge pull request #21949 from mozilla/agent-71b4b9",
+  "description": "fix(settings): apply Nova card, FormChoice and status icon styles",
+  "timestamp": 1796693465000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
