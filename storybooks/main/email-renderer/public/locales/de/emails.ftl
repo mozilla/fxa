@@ -91,7 +91,9 @@ automated-email-reset =
 automated-email-reset-plaintext-v2 = Wenn Sie diese Aktion nicht autorisiert haben, setzen Sie Ihr Passwort jetzt unter { $resetLink } zurück
 # This message is used by multiple automated emails that notify users of security events on their account
 # "this action" is meant to be a generic term, and could, for example, refer to using a backup authentication code to confirm a password reset
-automated-email-reset-pwd-two-factor = Wenn Sie diese Maßnahme nicht ausgelöst haben, <a data-l10n-name="resetLink">setzen Sie Ihr Passwort zurück</a> und <a data-l10n-name="twoFactorSettingsLink">setzen Sie die Zwei-Schritt-Authentifizierung zurück</a> richtig entfernt. Weitere Informationen erhalten Sie bei der <a data-l10n-name="supportLink">{ -brand-mozilla }-Hilfe</a>.
+automated-email-reset-pwd-two-factor =
+    Wenn Sie diese Maßnahme nicht ausgelöst haben, <a data-l10n-name="resetLink">setzen Sie sofort Ihr Passwort </a> und <a data-l10n-name="twoFactorSettingsLink"> die Zwei-Schritt-Authentifizierung zurück</a>.
+    Weitere Informationen erhalten Sie bei der <a data-l10n-name="supportLink">{ -brand-mozilla }-Hilfe</a>.
 # Followed by link to https://accounts.firefox.com/reset_password
 automated-email-reset-pwd-plaintext-v3 = Wenn Sie diese Maßnahme nicht ausgelöst haben, setzen Sie Ihr Passwort unter folgender Adresse sofort zurück:
 # Followed by link to https://accounts.firefox.com/settings#two-step-authentication
@@ -176,7 +178,7 @@ inactiveAccountSecondWarning-preview = Melden Sie sich an, um Ihr Konto zu behal
 inactiveAccountSecondWarning-action-plaintext = Melden Sie sich an, um Ihr Konto zu behalten:
 # The user has a low number of valid recovery codes remaining for use
 codes-reminder-title-zero = Sie haben keine Sicherungs-Authentifizierungscodes mehr!
-codes-reminder-title-one = Sie haben nur noch einen Sicherheits-Authentifizierungscode.
+codes-reminder-title-one = Sie haben nur noch einen Sicherungs-Authentifizierungscode.
 codes-reminder-title-two = Sie sollten weitere Sicherungs-Authentifizierungscodes erstellen.
 codes-reminder-description-part-one = Sicherungs-Authentifizierungscodes helfen Ihnen, Ihre Daten wiederherzustellen, wenn Sie Ihr Passwort vergessen.
 codes-reminder-description-part-two = Erstellen Sie jetzt neue Codes, damit Sie Ihre Daten später nicht verlieren.
@@ -186,9 +188,9 @@ lowRecoveryCodes-action-2 = Codes erstellen
 codes-create-plaintext = { lowRecoveryCodes-action-2 }
 lowRecoveryCodes-subject-2 =
     { $numberRemaining ->
-        [0] Keine Sicherungs-Authentifizierungscode vorhanden
-        [one] Nur noch ein Sicherungs-Authentifizierungscodes übrig
-       *[other] Nur noch { $numberRemaining } Sicherungs-Authentifizierungcodes übrig!
+        [0] Keine Sicherungs-Authentifizierungscodes vorhanden
+        [one] Nur noch ein Sicherungs-Authentifizierungscode übrig
+       *[other] Nur noch { $numberRemaining } Sicherungs-Authentifizierungscodes übrig!
     }
 # Variables:
 # $clientName (String) - A client the user hasn't signed into before (e.g. Firefox, Sync)
@@ -264,7 +266,7 @@ postAddPasskey-subject = Zugangsschlüssel erstellt
 postAddPasskey-preview = Sie können sich jetzt mit Ihrem Gerät anmelden
 postAddPasskey-title = Sie haben einen Zugangsschlüssel erstellt
 postAddPasskey-description = Sie können sich jetzt bei allen Ihren { -product-mozilla-account }-Diensten anmelden.
-postAddPasskey-sync-note = Bitte beachten Sie, dass Ihr Passwort weiterhin für den Zugriff auf Ihre Sync-Daten { -brand-firefox } benötigt wird.
+postAddPasskey-sync-note = Bitte beachten Sie, dass Ihr Passwort weiterhin für den Zugriff auf Ihre { -brand-firefox }-Sync-Daten benötigt wird.
 # Links out to a support article about passkeys and { -brand-firefox } sync
 postAddPasskey-learn-more = Weitere Informationen
 postAddPasskey-requested-from = Sie haben dies angefordert von:
@@ -313,7 +315,7 @@ postChangeRecoveryPhone-requested-device = Sie haben sie angefordert von:
 postChangeTwoStepAuthentication-preview = Ihr Konto ist geschützt
 postChangeTwoStepAuthentication-subject = Zwei-Schritt-Authentifizierung aktualisiert
 postChangeTwoStepAuthentication-title = Die Zwei-Schritt-Authentifizierung wurde aktualisiert.
-postChangeTwoStepAuthentication-use-new-account = Sie müssen jetzt den neuen Eintrag { -product-mozilla-account } in Ihrer Authentifizierungs-App verwenden. Die ältere wird nicht mehr funktionieren und Sie können sie entfernen.
+postChangeTwoStepAuthentication-use-new-account = Sie müssen jetzt den neuen Eintrag { -product-mozilla-account } in Ihrer Authentifizierungs-App verwenden. Der ältere wird nicht mehr funktionieren und Sie können ihn entfernen.
 # After the colon, there is a description of the device that the user used to enable two-step authentication
 postChangeTwoStepAuthentication-from-device = Sie haben dies angefordert von:
 postChangeTwoStepAuthentication-action = Benutzerkonto verwalten
@@ -328,7 +330,7 @@ postConsumeRecoveryCode-action = Benutzerkonto verwalten
 postConsumeRecoveryCode-subject-v3 = Sicherungs-Authentifizierungscode verwendet
 postConsumeRecoveryCode-preview = Überprüfen Sie, ob Sie das waren
 postNewRecoveryCodes-subject-2 = Neue Sicherungs-Authentifizierungscodes erzeugt
-postNewRecoveryCodes-title-2 = Sie haben neue Sicherungs-Authentifizierungscode erzeugt
+postNewRecoveryCodes-title-2 = Sie haben neue Sicherungs-Authentifizierungscodes erzeugt
 # After the colon, there is information about the device that the authentication codes were created on
 postNewRecoveryCodes-description-2 = Sie wurden erstellt auf:
 postNewRecoveryCodes-action = Benutzerkonto verwalten

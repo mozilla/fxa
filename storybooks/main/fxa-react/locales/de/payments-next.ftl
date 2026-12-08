@@ -16,7 +16,7 @@ continue-signin-with-apple-button = Weiter mit { -brand-apple }
 next-payment-method-header = Wählen Sie Ihre Zahlungsmethode
 # This message is used to indicate the second step in a multi step process.
 payment-method-header-second-step-next = 2. { next-payment-method-header }
-next-payment-method-first-approve = Zuerst müssen Sie Ihren Dauerauftrag genehmigen
+next-payment-method-first-approve = Zuerst müssen Sie Ihr Abonnement genehmigen
 
 ## Error page
 
@@ -196,7 +196,7 @@ subscription-management-button-manage-payment-method-1 = Zahlungsmethode verwalt
 subscription-management-error-apple-pay = Es gibt ein Problem mit Ihrem { -brand-apple-pay }-Konto. Bitte lösen Sie das Problem, um Ihre aktiven Abonnements zu erhalten.
 subscription-management-error-google-pay = Es gibt ein Problem mit Ihrem { -brand-google-pay }-Konto. Bitte lösen Sie das Problem, um Ihre aktiven Abonnements zu erhalten.
 subscription-management-error-link = Es gibt ein Problem mit Ihrem { -brand-link }-Konto. Bitte lösen Sie das Problem, um Ihre aktiven Abonnements zu erhalten.
-subscription-management-error-paypal-billing-agreement = Es gibt ein Problem mit Ihrem Konto { -brand-paypal }. Bitte lösen Sie das Problem, um Ihre aktiven Abonnements zu erhalten.
+subscription-management-error-paypal-billing-agreement = Es gibt ein Problem mit Ihrem { -brand-paypal }-Konto. Bitte lösen Sie das Problem, um Ihre aktiven Abonnements zu erhalten.
 subscription-management-error-payment-method = Es gibt ein Problem mit Ihrer Zahlungsmethode. Bitte lösen Sie das Problem, um Ihre aktiven Abonnements zu erhalten.
 manage-payment-methods-heading = Zahlungsmethoden verwalten
 paypal-payment-management-page-invalid-header = Ungültige Zahlungsinformationen
@@ -209,7 +209,7 @@ alert-dialog-title = Warnhinweis
 
 ## Already Canceling
 
-already-canceling-title = Ihr Abonnement endet damit
+already-canceling-title = Ihr Abonnement wird beendet
 # $productName (String) - The name of the product to create subscription, e.g. Mozilla VPN
 # $date (Date) - Last day of product access
 already-canceling-message = Sie haben weiterhin bis { $date } Zugriff auf { $productName }.
@@ -246,17 +246,17 @@ subscription-content-cancel-access-message = Meinen Zugriff am { $currentPeriodE
 ## $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 
 cancel-subscription-button-cancel-subscription = Abonnement kündigen
-    .aria-label = Stornieren Sie Ihr Abonnement für { $productName }
+    .aria-label = Kündigen Sie Ihr Abonnement für { $productName }
 cancel-subscription-button-keep-subscription = Abonnement behalten
 
 ## Component - Payment Consent Checkbox
 
-next-payment-confirm-with-legal-links-static-3 = Ich ermächtige { -brand-mozilla }, meine Zahlungsmethode gemäß den <termsOfServiceLink>Nutzungsbedingungen</termsOfServiceLink> und dem <privacyNoticeLink>Datenschutzhinweis</privacyNoticeLink> mit dem angezeigten Betrag zu belasten, bis ich meinen Dauerauftrag kündige.
+next-payment-confirm-with-legal-links-static-3 = Ich ermächtige { -brand-mozilla }, meine Zahlungsmethode gemäß den <termsOfServiceLink>Nutzungsbedingungen</termsOfServiceLink> und dem <privacyNoticeLink>Datenschutzhinweis</privacyNoticeLink> mit dem angezeigten Betrag zu belasten, bis ich mein Abonnement kündige.
 
 ## $endDate (Date) - The end date of the free trial
 
 checkbox-payment-required-no-charge = Um Ihre kostenlose Testversion zu starten, ist eine Zahlungsmethode erforderlich. Ihr Konto wird erst am { $endDate } belastet.
-checkbox-confirm-free-trial-with-legal-links = Ich ermächtige { -brand-mozilla }, meine Zahlungsmethode gemäß den <termsOfServiceLink>Nutzungsbedingungen</termsOfServiceLink> und dem <privacyNoticeLink>Datenschutzhinweis</privacyNoticeLink> nach dem Ende des kostenlosen Tests am { $endDate } mit dem angezeigten Betrag zu belasten, bis ich meinen Dauerauftrag kündige.
+checkbox-confirm-free-trial-with-legal-links = Ich ermächtige { -brand-mozilla }, meine Zahlungsmethode gemäß den <termsOfServiceLink>Nutzungsbedingungen</termsOfServiceLink> und dem <privacyNoticeLink>Datenschutzhinweis</privacyNoticeLink> nach dem Ende des kostenlosen Tests am { $endDate } mit dem angezeigten Betrag zu belasten, bis ich mein Abonnement kündige.
 next-payment-confirm-checkbox-error = Sie müssen dieses Kästchen aktivieren, bevor Sie fortfahren
 
 ## Checkout Form
@@ -303,7 +303,7 @@ churn-cancel-flow-cancel-success-dialog-aside = Haben Sie Fragen? Besuchen Sie d
 churn-stay-subscribed-action-error = Ein unerwarteter Fehler ist aufgetreten. Bitte versuchen Sie es erneut.
 # $discountPercent (Number) - The discount amount between 1 and 100 as an integer (e.g, 'Stay subscribed and save 10%', discountPercent = 10)
 churn-stay-subscribed-button-stay-subscribed-and-save-discount = Verlängern Sie Ihr Abonnement und sparen Sie { $discountPercent } %
-churn-stay-subscribed-button-stay-subscribed-and-save = Abo verlängern und Sparen
+churn-stay-subscribed-button-stay-subscribed-and-save = Abo verlängern und sparen
 churn-stay-subscribed-button-no-thanks = Nein, danke
     .aria-label = Zurück zur Seite mit den Abonnements
 churn-stay-subscribed-link-terms-and-restrictions = Es gelten begrenzte Bedingungen und Einschränkungen
@@ -340,23 +340,17 @@ next-coupon-submit = Anwenden
 
 free-trial-content-trial-expires = Ihre kostenlose Testversion läuft am { $date } ab.
 free-trial-content-trial-cancelled = Ihre kostenlose Testversion wurde gekündigt.
-
-# Charge info strings - with tax, per interval
-
 free-trial-content-charge-info-with-tax-day = Nach dem Ende der kostenlosen Testversion werden Ihnen { $amount } + { $tax } Steuern pro Tag am { $date } in Rechnung gestellt.
 free-trial-content-charge-info-with-tax-week = Ihnen werden { $amount } + { $tax } Steuern pro Woche in Rechnung gestellt, nachdem die kostenlose Testversion am { $date } endet.
 free-trial-content-charge-info-with-tax-month = Nach dem Ende der kostenlosen Testversion am { $date } werden Ihnen { $amount } + { $tax } Steuern pro Monat in Rechnung gestellt.
 free-trial-content-charge-info-with-tax-halfyear = Ihnen werden alle sechs Monate nach Ende der kostenlosen Testversion am { $date } { $amount } + { $tax } Steuern in Rechnung gestellt.
-free-trial-content-charge-info-with-tax-year = Nach Ende der kostenlosen Testversion am { $date } werden Ihnen { $amount } + { $tax } Steuern in Rechnung gestellt.
+free-trial-content-charge-info-with-tax-year = Nach Ende der kostenlosen Testversion am { $date } werden Ihnen { $amount } + { $tax } Steuern pro Jahr in Rechnung gestellt.
 free-trial-content-charge-info-with-tax-default = Nach Ende der kostenlosen Testversion am { $date } werden Ihnen { $amount } + { $tax } Steuern berechnet.
-
-# Charge info strings - no tax, per interval
-
 free-trial-content-charge-info-no-tax-day = Nach dem Ende der kostenlosen Testversion am { $date } werden Ihnen { $amount } pro Tag berechnet.
 free-trial-content-charge-info-no-tax-week = Nach Ende der kostenlosen Testversion am { $date } werden Ihnen { $amount } pro Woche berechnet.
-free-trial-content-charge-info-no-tax-month = Nach dem Ende der kostenlosen Testversion auf { $date } werden Ihnen { $amount } pro Monat berechnet.
-free-trial-content-charge-info-no-tax-halfyear = Ihnen werden alle sechs Monate nach Ende der kostenlosen Testversion auf { $date } { $amount } berechnet.
-free-trial-content-charge-info-no-tax-year = Ihnen werden { $amount } pro Jahr nach Ende der kostenlosen Testversion auf { $date } berechnet.
+free-trial-content-charge-info-no-tax-month = Nach dem Ende der kostenlosen Testversion am { $date } werden Ihnen { $amount } pro Monat berechnet.
+free-trial-content-charge-info-no-tax-halfyear = Nach Ende der kostenlosen Testversion am { $date } werden Ihnen alle sechs Monate { $amount } berechnet.
+free-trial-content-charge-info-no-tax-year = Nach Ende der kostenlosen Testversion am { $date } werden Ihnen { $amount } pro Jahr berechnet.
 free-trial-content-charge-info-no-tax-default = Nach Ende der kostenlosen Testversion am { $date } werden Ihnen { $amount } berechnet.
 free-trial-content-trial-ends = Ihre kostenlose Testversion endet am { $date }. Aktualisieren Sie Ihre Zahlungsmethode, um nach Ihrer kostenlosen Testversion darauf zugreifen zu können.
 free-trial-content-trial-active = Ihre kostenlose Testversion ist aktiv.
@@ -385,17 +379,14 @@ free-trial-content-link-view-invoice-aria = Rechnung für { $productName } anseh
 free-trial-content-trial-ended = Ihr kostenloser Test endete am <bold>{ $date }</bold>.
 free-trial-content-could-not-process-payment = Wir konnten Ihre Zahlung nicht verarbeiten. Aktualisieren Sie Ihre Zahlungsmethode, um den Zugriff wiederherzustellen. Die Bearbeitung kann bis zu 24 Stunden dauern und je nach Bank oder Zahlungsmethode unterschiedlich sein.
 free-trial-content-button-update-payment = Zahlungsmethode aktualisieren
-
-# Component - Header
-
 payments-header-help =
-    .title = Hilfe
-    .aria-label = Hilfe
     .alt = Hilfe
+    .aria-label = Hilfe
+    .title = Hilfe
 payments-header-bento =
-    .title = { -brand-mozilla }-Produkte
-    .aria-label = { -brand-mozilla }-Produkte
     .alt = { -brand-mozilla }-Logo
+    .aria-label = { -brand-mozilla }-Produkte
+    .title = { -brand-mozilla }-Produkte
 payments-header-bento-close =
     .alt = Schließen
 payments-header-bento-tagline = Weitere { -brand-mozilla }-Produkte, die Ihre Privatsphäre schützen
@@ -427,7 +418,7 @@ interstitial-offer-cancel-subscription-button = Abonnement kündigen
 ## Daily/Weekly/Monthly refers to the user's current subscription interval
 
 interstitial-offer-button-keep-current-interval-daily = Tägliches Abonnement behalten
-interstitial-offer-button-keep-current-interval-weekly = Monatliches Abonnement behalten
+interstitial-offer-button-keep-current-interval-weekly = Wöchentliches Abonnement behalten
 interstitial-offer-button-keep-current-interval-halfyearly = Sechsmonatiges Abonnement behalten
 interstitial-offer-button-keep-current-interval-monthly = Monatliches Abonnement behalten
 interstitial-offer-button-keep-subscription = Abonnement behalten
@@ -435,8 +426,8 @@ interstitial-offer-button-keep-subscription = Abonnement behalten
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Wird geladen…
     .alt = Wird geladen…
+    .aria-label = Wird geladen…
 
 ## Payment method management page - Stripe
 
@@ -473,8 +464,8 @@ free-trial-start-title =
     }
 free-trial-success-title =
     { $trialDayLength ->
-        [one] Ihre kostenlose { $trialDayLength }-Testversion hat begonnen
-       *[other] Ihre kostenlose { $trialDayLength }-Testversion hat begonnen
+        [one] Ihre kostenlose { $trialDayLength }-tägige Testversion hat begonnen
+       *[other] Ihre kostenlose { $trialDayLength }-tägige Testversion hat begonnen
     }
 
 ## $firstPrice (String) - The total price of the first charge for the subscription after the free trial ends
@@ -482,7 +473,7 @@ free-trial-success-title =
 
 free-trial-start-message-daily = Heute ist keine Zahlung erforderlich. Nach Ablauf der kostenlosen Testversion am { $endDate } werden Ihnen { $firstPrice }/Tag berechnet.
 free-trial-start-message-weekly = Heute ist keine Zahlung erforderlich. Ihnen werden { $firstPrice }/Woche nach Ende der kostenlosen Testversion am { $endDate } berechnet.
-free-trial-start-message-monthly = Heute ist keine Zahlung erforderlich. Nach Ende der kostenlosen Testversion auf { $endDate } werden Ihnen { $firstPrice }/Monat berechnet.
+free-trial-start-message-monthly = Heute ist keine Zahlung erforderlich. Nach Ende der kostenlosen Testversion am { $endDate } werden Ihnen { $firstPrice }/Monat berechnet.
 free-trial-start-message-halfyearly = Heute ist keine Zahlung erforderlich. Es werden Ihnen { $firstPrice } / 6 Monate nach Ende der kostenlosen Testversion von { $endDate } in Rechnung gestellt.
 free-trial-start-message-yearly = Heute ist keine Zahlung erforderlich. Ihnen werden { $firstPrice }/Jahr nach Ende der kostenlosen Testversion auf { $endDate } in Rechnung gestellt.
 
