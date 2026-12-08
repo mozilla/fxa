@@ -1,0 +1,11 @@
+{
+  "commit": "7d0a1f60b1dd2018a6c9751f0aaa5d04bd5e9477",
+  "summary": "feat(auth): port recovery phone sign-in and reset routes to Zod",
+  "description": "Because:\n\n* The recovery phone sign-in and reset routes used Joi or no schema.\n\nThis commit:\n\n* Adds Zod request and response schemas for the four routes.\n* Removes the Joi payload schema of /recovery_phone/signin/confirm.\n* Types the matching auth-client methods with the shared DTOs.\n\nCloses FXA-15209",
+  "timestamp": 1796767930000,
+  "storybooks": [
+    "fxa-admin-panel",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
