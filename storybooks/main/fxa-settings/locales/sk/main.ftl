@@ -284,6 +284,14 @@ firefox-promo-banner-switch-description = Keď prejdete na { -brand-firefox(case
 firefox-promo-banner-switch-cta = Prejsť na { -brand-firefox(case: "acc") }
 
 
+footer-nav-label = Päta
+footer-help-link = Pomocník
+footer-preferences-button = Jazyk a téma vzhľadu
+footer-preferences-button-language = Jazyk
+footer-preferences-button-theme = Téma vzhľadu
+footer-theme-legend = Téma vzhľadu
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Heslo
 form-password-with-inline-criteria-signup-confirm-password-label =
@@ -613,6 +621,9 @@ dc-opt-in-out-error-2 = Ľutujeme, pri zmene predvoľby zhromažďovania údajov
 dc-learn-more = Ďalšie informácie
 
 
+dc-subheader-synced-data = Synchronizované údaje
+dc-synced-data-content = Odstráňte synchronizované údaje uložené na serveroch { -brand-mozilla(case: "gen") }. Údaje vo vašich zariadeniach sa tým automaticky neodstránia ani sa nevypne synchronizácia. Ak chcete nastaviť, čo sa má synchronizovať v tomto zariadení, v nastaveniach prehliadača { -brand-firefox } <accountSettingsLink>prejdite do časti Účet a synchronizácia</accountSettingsLink>.
+dc-synced-data-delete-button = Odstrániť synchronizované údaje
 drop-down-menu-title-2 = Ponuka { -product-mozilla-account(capitalization: "lower", case: "gen") }
 drop-down-menu-signed-in-as-v2 = Prihlásený ako
 drop-down-menu-sign-out = Odhlásiť sa
@@ -620,6 +631,24 @@ drop-down-menu-sign-out-error-2 = Ľutujeme, vyskytol sa problém s odhlásením
 
 
 flow-container-back = Naspäť
+
+
+delete-sync-data-step-1 = Krok 1 z 2
+delete-sync-data-confirm-pwd-heading = Z bezpečnostných dôvodov znova zadajte svoje heslo
+delete-sync-data-confirm-pwd-input-label = Zadajte svoje heslo
+delete-sync-data-confirm-pwd-submit-button = Pokračovať
+
+
+delete-sync-data-step-2 = Krok 2 z 2
+delete-sync-data-heading = Odstrániť synchronizované údaje?
+delete-sync-data-content = Týmto odstránite synchronizované údaje zo serverov { -brand-mozilla(case: "gen") }, nie zo svojich zariadení. Ak máte synchronizáciu zapnutú, údaje sa znova nahrajú na servery { -brand-mozilla(case: "gen") }. Synchronizácia bude pokračovať na všetkých zariadeniach, na ktorých ste prihlásení.
+delete-sync-data-this-device = { $deviceName } (toto zariadenie)
+delete-sync-data-unknown-device = Neznáme zariadenie
+delete-sync-data-sign-out-heading = Odhlásením zastavíte synchronizáciu údajov
+delete-sync-data-sign-out-badge = Odhlásiť sa
+delete-sync-data-cancel = Zrušiť
+delete-sync-data-delete = Odstrániť
+delete-sync-data-delete-and-sign-out = Odstrániť a odhlásiť sa
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Kvôli bezpečnosti znova zadajte svoje heslo
@@ -887,6 +916,14 @@ delete-account-cancel-button = Zrušiť
 delete-account-delete-button-2 = Odstrániť
 
 
+delete-sync-data-page-title = Odstrániť synchronizované údaje
+delete-sync-data-back-button-title = Späť na nastavenia
+delete-sync-data-success = Vaše synchronizované údaje boli vymazané zo serverov { -brand-mozilla(case: "gen") }.
+delete-sync-data-success-still-signed-in = Vaše synchronizované údaje boli odstránené zo serverov { -brand-mozilla(case: "gen") }. Na zariadeniach, na ktorých ste stále prihlásení, sa údaje znova synchronizujú.
+delete-sync-data-error = Vaše synchronizované údaje sa nepodarilo odstrániť zo serverov { -brand-mozilla(case: "gen") }. Skúste to znova neskôr.
+delete-sync-data-sign-out-error = Vaše synchronizované údaje boli odstránené zo serverov { -brand-mozilla(case: "gen") }. Niektoré zariadenia sa nepodarilo odhlásiť. Skúste to znova neskôr.
+
+
 display-name-page-title =
     .title = Zobrazované meno
 display-name-input =
@@ -1076,6 +1113,8 @@ tfa-row-backup-phone-sim-swap-risk-link = Prečítajte si o riziku pri výmene S
 passkey-sub-row-created-date = Vytvorený: { $createdDate }
 passkey-sub-row-last-used-date = Naposledy použitý: { $lastUsedDate }
 passkey-sub-row-delete-title = Odstrániť prístupový kľúč
+passkey-sub-row-delete-label = Odstrániť { $nickname }
+passkey-sub-row-remove-button = Odstrániť
 passkey-delete-modal-heading = Odstrániť prístupový kľúč?
 passkey-delete-modal-content-v3 = Tento prístupový kľúč sa odstráni z vášho účtu. Na prihlásenie budete musieť použiť heslo, iný prístupový kľúč alebo prepojený účet.
 passkey-delete-modal-cancel-button = Zrušiť
@@ -1083,6 +1122,7 @@ passkey-delete-modal-confirm-button = Odstrániť prístupový kľúč
 passkey-delete-success = Prístupový kľúč bol odstránený
 passkey-delete-error = Pri odstraňovaní vášho prístupového kľúča sa vyskytol problém. Skúste to znova o niekoľko minút.
 passkey-sub-row-rename-title = Premenovať prístupový kľúč
+passkey-sub-row-rename-label = Premenovať { $nickname }
 passkey-rename-modal-heading = Premenovať prístupový kľúč
 passkey-rename-modal-description = Zadajte nový názov pre tento prístupový kľúč.
 passkey-rename-input-label = Názov prístupového kľúča
@@ -1113,6 +1153,7 @@ passkey-row-header = Prístupové kľúče
 passkey-row-enabled = Povolený
 passkey-row-not-set = Nie sú nastavené
 passkey-row-action-create = Vytvoriť
+passkey-row-action-create-label = Vytvoriť prístupový kľúč
 passkey-row-description = Zjednodušte si prihlasovanie a zabezpečte ho pomocou telefónu alebo iného podporovaného zariadenia na prístup do svojho účtu.
 passkey-row-info-link-2 = Ďalšie informácie
 passkey-row-max-limit-banner =

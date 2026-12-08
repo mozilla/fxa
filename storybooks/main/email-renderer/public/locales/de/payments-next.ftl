@@ -474,8 +474,8 @@ free-trial-success-title =
 free-trial-start-message-daily = Heute ist keine Zahlung erforderlich. Nach Ablauf der kostenlosen Testversion am { $endDate } werden Ihnen { $firstPrice }/Tag berechnet.
 free-trial-start-message-weekly = Heute ist keine Zahlung erforderlich. Ihnen werden { $firstPrice }/Woche nach Ende der kostenlosen Testversion am { $endDate } berechnet.
 free-trial-start-message-monthly = Heute ist keine Zahlung erforderlich. Nach Ende der kostenlosen Testversion am { $endDate } werden Ihnen { $firstPrice }/Monat berechnet.
-free-trial-start-message-halfyearly = Heute ist keine Zahlung erforderlich. Es werden Ihnen { $firstPrice } / 6 Monate nach Ende der kostenlosen Testversion von { $endDate } in Rechnung gestellt.
-free-trial-start-message-yearly = Heute ist keine Zahlung erforderlich. Ihnen werden { $firstPrice }/Jahr nach Ende der kostenlosen Testversion auf { $endDate } in Rechnung gestellt.
+free-trial-start-message-halfyearly = Heute ist keine Zahlung erforderlich. Nach dem Ende der kostenlosen Testversion am { $endDate } werden Ihnen { $amount } pro 6 Monate berechnet.
+free-trial-start-message-yearly = Heute ist keine Zahlung erforderlich. Nach dem Ende der kostenlosen Testversion am { $endDate } werden Ihnen { $amount } pro Jahr berechnet.
 
 ##
 
@@ -486,10 +486,10 @@ free-trial-first-charge-title = Erste Abbuchung: { $endDate }
 ## $endDate (String) - The date of the first charge after the free trial ends
 
 free-trial-first-charge-message-daily = Es werden Ihnen { $firstPrice } am { $endDate } berechnet, dann täglich, bis Sie stornieren.
-free-trial-first-charge-message-weekly = Ihnen werden { $firstPrice } am { $endDate } belastet, und dann wöchentlich, bis Sie stornieren.
+free-trial-first-charge-message-weekly = Ihnen werden { $firstPrice } am { $endDate } berechnet, und dann wöchentlich, bis Sie stornieren.
 free-trial-first-charge-message-monthly = Es werden Ihnen { $firstPrice } am { $endDate } berechnet, dann monatlich, bis Sie stornieren.
 free-trial-first-charge-message-halfyearly = Es werden Ihnen { $firstPrice } am { $endDate } berechnet, dann alle sechs Monate, bis Sie stornieren.
-free-trial-first-charge-message-yearly = Es werden Ihnen { $firstPrice } für { $endDate } berechnet, und dann ein Jahr, bis Sie stornieren.
+free-trial-first-charge-message-yearly = Es werden Ihnen { $firstPrice } am { $endDate } berechnet, dann jährlich, bis Sie stornieren.
 
 ##
 
@@ -526,15 +526,15 @@ signin-form-email-input-invalid = Bitte geben Sie eine gültige E-Mail-Adresse a
 next-new-user-subscribe-product-updates-mdnplus = Ich möchte Neuigkeiten zu Produkten und Updates von { -product-mdn-plus } und { -brand-mozilla } erhalten
 next-new-user-subscribe-product-updates-mozilla = Ich möchte Neuigkeiten zu Produkten von { -brand-mozilla } erhalten
 next-new-user-subscribe-product-updates-snp = Ich möchte Neuigkeiten zu Sicherheit und Datenschutz von { -brand-mozilla } erhalten
-next-new-user-subscribe-product-assurance = Wir verwenden Ihre E-Mail-Adresse nur, um Ihr Konto zu erstellen. Wir verkaufen Sie nie an Dritte.
+next-new-user-subscribe-product-assurance = Wir verwenden Ihre E-Mail-Adresse nur, um Ihr Konto zu erstellen. Wir verkaufen sie nie an Dritte.
 
 ## $productName (String) - The name of the subscribed product.
 
 resubscribe-dialog-title = Möchten Sie weiterhin { $productName } verwenden?
 stay-subscribed-access-will-continue = Ihr Zugriff auf { $productName } bleibt bestehen und Ihr Abrechnungsrhythmus und Ihre Zahlung bleiben gleich.
-subscription-content-button-resubscribe = Dauerauftrag erneuern
-    .aria-label = Dauerauftrag für { $productName } erneuern
-resubscribe-success-dialog-title = Vielen Dank! Alles top! Sie sind fertig!
+subscription-content-button-resubscribe = Abonnement erneuern
+    .aria-label = Abonnement für { $productName } erneuern
+resubscribe-success-dialog-title = Vielen Dank! Alles ist bereit.
 
 ## $nextInvoiceTotal (String) - The total amount of the next invoice, formatted according to the user's locale and currency.
 ## $taxDue (String) - The tax amount of the next invoice, formatted according to the user's locale and currency.
@@ -565,10 +565,10 @@ subscription-content-expires-on-expiry-date = Läuft am { $date } ab
 subscription-content-next-bill = Nächste Rechnung • { $billedOnDate }
 subscription-content-next-bill-with-tax-1 = { $nextInvoiceTotal } + { $taxDue } Steuern
 subscription-content-next-bill-no-tax-1 = { $nextInvoiceTotal }
-subscription-content-button-stay-subscribed = Dauerauftrag beibehalten
+subscription-content-button-stay-subscribed = Abonnement beibehalten
     .aria-label = { $productName } weiterhin abonnieren
-subscription-content-button-cancel-subscription = Dauerauftrag stornieren
-    .aria-label = Ihren Dauerauftrag für { $productName } stornieren
+subscription-content-button-cancel-subscription = Abonnement stornieren
+    .aria-label = Ihr Abonnement für { $productName } stornieren
 # Link to the terms and restrictions for a coupon offer.
 subscription-content-link-churn-intervention-terms-apply = Es gelten die Bedingungen
 subscription-content-link-churn-intervention-terms-aria = Gutscheinbedingungen und Einschränkungen ansehen
@@ -616,7 +616,7 @@ next-subscription-success-title = Abonnementbestätigung
 next-subscription-processing-title = Abonnement wird bestätigt…
 next-subscription-error-title = Fehler beim Bestätigen des Abonnements…
 subscription-title-sub-exists = Sie haben es bereits abonniert
-subscription-title-plan-change-heading = Überprüfen Sie Ihr Änderungen
+subscription-title-plan-change-heading = Überprüfen Sie Ihre Änderungen
 subscription-title-not-supported = Diese Änderung des Abonnementplans wird nicht unterstützt
 next-sub-guarantee = 30 Tage Geld-zurück-Garantie
 
@@ -656,14 +656,14 @@ upgrade-purchase-details-new-plan-yearly = { $productName } (jährlich)
 ## $productTitle (String) - The name of the product to create subscription, e.g. Mozilla VPN
 
 # Checkout start
-metadata-title-checkout-start = Bezahlen| { $productTitle }
+metadata-title-checkout-start = Bezahlen | { $productTitle }
 metadata-description-checkout-start = Geben Sie Ihre Zahlungsdaten ein, um Ihren Kauf abzuschließen.
 # Checkout processing
 metadata-title-checkout-processing = Verarbeiten… { $productTitle }
 metadata-description-checkout-processing = Bitte warten Sie, während die Verarbeitung Ihrer Zahlung abgeschlossen wird.
 # Checkout error
 metadata-title-checkout-error = Fehler | { $productTitle }
-metadata-description-checkout-error = Beim Verarbeiten Ihres Dauerauftrags ist ein Fehler aufgetreten. Wenn dieses Problem weiterhin besteht, wenden Sie sich bitte an den Support.
+metadata-description-checkout-error = Beim Verarbeiten Ihres Abonnements ist ein Fehler aufgetreten. Wenn dieses Problem weiterhin besteht, wenden Sie sich bitte an den Support.
 # Checkout success
 metadata-title-checkout-success = Geschafft | { $productTitle }
 metadata-description-checkout-success = Herzlichen Glückwunsch! Sie haben Ihren Kauf erfolgreich abgeschlossen.
@@ -691,7 +691,7 @@ metadata-description-default = Die angeforderte Seite wurde nicht gefunden.
 
 ## Coupon Error Messages
 
-next-coupon-error-cannot-redeem = Der eingegebene Code kann nicht eingelöst werden – Ihr Konto ist bereits abonniert.
+next-coupon-error-cannot-redeem = Der eingegebene Code kann nicht eingelöst werden – Ihr Konto hatte bereits ein Abonnement für einen unserer Dienste.
 next-coupon-error-expired = Der eingegebene Code ist abgelaufen.
 next-coupon-error-generic = Beim Verarbeiten des Codes ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.
 next-coupon-error-invalid = Der eingegebene Code ist ungültig.
@@ -725,14 +725,14 @@ manage-payment-method-tax-address-required = Wir konnten Ihren Abrechnungsstando
 ## $taxDue (String) - The tax amount of the next invoice, formatted according to the user's locale and currency.
 
 next-charge-with-discount-and-tax-card = Sie sparen { $discountPercent }% bei Ihrer nächsten Abbuchung von { $nextInvoiceTotal } + { $taxDue } Steuern auf die Karte, die auf { $last4 } auf { $currentPeriodEnd } endet.
-next-charge-with-discount-and-tax-payment-method = Sie sparen { $discountPercent }% bei Ihrer nächsten Abbuchung von { $nextInvoiceTotal } + { $taxDue } Steuern auf Ihre Zahlungsmethode { $paymentMethod } mit { $currentPeriodEnd }.
-next-charge-next-charge-with-discount-and-tax = Sie sparen { $discountPercent }% bei Ihrer nächsten Abbuchung von { $nextInvoiceTotal } + { $taxDue } Steuern von { $currentPeriodEnd }.
+next-charge-with-discount-and-tax-payment-method = Sie sparen { $discountPercent }% bei Ihrer nächsten Abbuchung von { $nextInvoiceTotal } + { $taxDue } Steuern auf Ihre Zahlungsmethode { $paymentMethod } am { $currentPeriodEnd }.
+next-charge-next-charge-with-discount-and-tax = Sie sparen { $discountPercent }% bei Ihrer nächsten Abbuchung von { $nextInvoiceTotal } + { $taxDue } Steuern am { $currentPeriodEnd }.
 next-charge-with-discount-no-tax-card = Sie sparen { $discountPercent }% bei Ihrer nächsten Abbuchung von { $nextInvoiceTotal } für die Karte, die auf { $last4 } endet, am { $currentPeriodEnd }.
 next-charge-with-discount-no-tax-payment-method = Sie sparen { $discountPercent }% bei Ihrer nächsten Abbuchung von { $nextInvoiceTotal } für Ihre Zahlungsmethode { $paymentMethod } am { $currentPeriodEnd }.
-next-charge-with-discount-no-tax = Sie sparen { $discountPercent }% bei Ihrer nächsten Entnahme von { $nextInvoiceTotal } am { $currentPeriodEnd }.
+next-charge-with-discount-no-tax = Sie sparen { $discountPercent }% bei Ihrer nächsten Abbuchung von { $nextInvoiceTotal } am { $currentPeriodEnd }.
 next-charge-with-tax-card = Ihre nächste Abbuchung ist { $nextInvoiceTotal } + { $taxDue } Steuern für die Karte, die auf { $last4 } endet, am { $currentPeriodEnd }.
 next-charge-with-tax-payment-method = Die nächste Abbuchung beträgt { $nextInvoiceTotal } + { $taxDue } Steuern mit Ihrer { $paymentMethod } Zahlungsmethode am { $currentPeriodEnd }.
 next-charge-with-tax = Ihre nächste Rechnung beträgt { $nextInvoiceTotal } + { $taxDue } Steuern am { $currentPeriodEnd }.
-next-charge-no-tax-card = Ihre nächste Abbuchung beträgt { $nextInvoiceTotal } für die Karte, die auf { $last4 } endet, am { $currentPeriodEnd } .
+next-charge-no-tax-card = Ihre nächste Abbuchung beträgt { $nextInvoiceTotal } für die Karte, die auf { $last4 } endet, am { $currentPeriodEnd }.
 next-charge-no-tax-payment-method = Ihre nächste Abbuchung beträgt { $nextInvoiceTotal } von Ihrer Zahlungsmethode { $paymentMethod } am { $currentPeriodEnd }.
 next-charge-no-tax = Ihre nächste Rechnung beträgt { $nextInvoiceTotal } zum { $currentPeriodEnd }.
