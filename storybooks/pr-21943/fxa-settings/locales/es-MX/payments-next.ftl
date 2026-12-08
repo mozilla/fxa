@@ -54,6 +54,10 @@ next-payment-confirmation-cc-card-ending-in = Tarjeta que termina en { $last4 }
 
 not-found-title-subscriptions = Suscripción no encontrada
 
+## Error page - churn cancel flow
+
+churn-cancel-flow-error-offer-expired-message = Actualmente no hay descuentos disponibles para esta suscripción. Si lo deseas, puedes proceder con la cancelación.
+
 ## Page - Subscription Management
 
 subscription-management-page-banner-warning-title-no-payment-method = No se ha agregado ningún método de pago
