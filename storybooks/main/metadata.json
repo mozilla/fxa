@@ -1,8 +1,8 @@
 {
-  "commit": "526ff3efe47d051fb3b06cc041e446f72ce2ce92",
-  "summary": "Merge pull request #21961 from mozilla/fxa-15210",
-  "description": "feat(auth): port recovery email routes to Zod",
-  "timestamp": 1796765807000,
+  "commit": "216db3ecf5d59f33853538f10a78be039df9f5ed",
+  "summary": "Merge pull request #21964 from mozilla/fxa-15205",
+  "description": "feat(auth): port TOTP verify and replace routes to Zod",
+  "timestamp": 1796766020000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
