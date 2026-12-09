@@ -1,8 +1,8 @@
 {
-  "commit": "40b174e5e5b34044d128f1d8ba66dec9ee9e34c6",
-  "summary": "Merge pull request #21974 from mozilla/fxa-15298",
-  "description": "refactor(auth): port POST /oauth/id-token-verify to Zod",
-  "timestamp": 1796852806000,
+  "commit": "418494db812c6211cf54330819fcec1566cbb713",
+  "summary": "refactor(auth): port GET /account/attached_clients to Zod (#21977)",
+  "description": "Because:\n\n* FxA moves auth-server route schemas to shared Zod DTOs.\n\nThis commit:\n\n* Adds the GET /account/attached_clients query and response DTOs\n* Validates the route with Zod and removes its Joi schemas\n* Types attachedClients in fxa-auth-client from the DTO\n* Derives the connected-services AttachedClient from the DTO\n* Fills null and missing keys in the fxa-settings mapper\n\nCloses FXA-15214\n\nCo-authored-by: fxa-agent[bot] <334546218+fxa-agent[bot]@users.noreply.github.com>",
+  "timestamp": 1796854536000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
