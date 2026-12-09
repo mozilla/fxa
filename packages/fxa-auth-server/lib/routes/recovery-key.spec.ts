@@ -6,9 +6,15 @@ import crypto from 'node:crypto';
 import { AppError as errors } from '@fxa/accounts/errors';
 import { createMock } from '@golevelup/ts-jest';
 import { AuthLogger } from '../types';
+import Joi from 'joi';
 import {
+  recoveryKeyCreateRequestSchema,
   recoveryKeyExistsRequestSchema,
   recoveryKeyExistsResponseSchema,
+  recoveryKeyGetResponseSchema,
+  recoveryKeyHintRequestSchema,
+  recoveryKeyParamsSchema,
+  recoveryKeyUpdateResponseSchema,
 } from '@fxa/accounts/dto';
 import {
   installMockFxaMailer,
@@ -16,6 +22,7 @@ import {
 } from '../../test/fixtures/fxa-mailer';
 
 const mocks = require('../../test/mocks');
+const validators = require('./validators');
 const getRoute = require('../../test/routes_helpers').getRoute;
 const { OAUTH_SCOPE_OLD_SYNC } = require('@fxa/accounts/oauth');
 
@@ -907,6 +914,155 @@ describe('POST /recoveryKey/hint', () => {
       expect(response).toEqual({});
       expect(db.updateRecoveryKeyHint).toHaveBeenCalledTimes(1);
       expect(db.updateRecoveryKeyHint).toHaveBeenCalledWith(uid, hint);
+    });
+  });
+});
+
+describe('Zod DTOs on the recovery key write routes', () => {
+  const options = (path: string, method: string) =>
+    getRoute(makeRoutes({}), path, method).options;
+
+  it.each([
+    [
+      '/recoveryKey',
+      'POST',
+      'payload',
+      recoveryKeyCreateRequestSchema,
+      recoveryKeyUpdateResponseSchema,
+    ],
+    [
+      '/mfa/recoveryKey',
+      'POST',
+      'payload',
+      recoveryKeyCreateRequestSchema,
+      recoveryKeyUpdateResponseSchema,
+    ],
+    [
+      '/recoveryKey/{recoveryKeyId}',
+      'GET',
+      'params',
+      recoveryKeyParamsSchema,
+      recoveryKeyGetResponseSchema,
+    ],
+    [
+      '/recoveryKey/hint',
+      'POST',
+      'payload',
+      recoveryKeyHintRequestSchema,
+      recoveryKeyUpdateResponseSchema,
+    ],
+  ])('%s %s uses the shared DTOs', (path, method, key, request, reply) => {
+    const { validate, response } = options(path, method);
+    expect(validate[key].zodSchema).toBe(request);
+    expect(response.schema.zodSchema).toBe(reply);
+  });
+
+  it('DELETE /mfa/recoveryKey has a Zod response schema', () => {
+    expect(
+      options('/mfa/recoveryKey', 'DELETE').response.schema.zodSchema
+    ).toBe(recoveryKeyUpdateResponseSchema);
+  });
+
+  // The Joi schemas the routes had, as the reference for field-for-field parity.
+  const joiCreate = Joi.object({
+    recoveryKeyId: validators.recoveryKeyId,
+    recoveryData: Joi.string()
+      .regex(/[a-zA-Z0-9.]/)
+      .max(1024)
+      .required(),
+    enabled: Joi.boolean().default(true),
+    replaceKey: Joi.boolean().default(false),
+  });
+  const joiParams = Joi.object({ recoveryKeyId: validators.recoveryKeyId });
+  const joiHint = Joi.object({
+    hint: Joi.string().max(255).regex(validators.DISPLAY_SAFE_UNICODE),
+  });
+
+  // Request validation runs with the server's stripUnknown: true.
+  const joiResult = (schema: Joi.Schema, value: unknown) => {
+    const { error, value: out } = schema.validate(value, {
+      stripUnknown: true,
+    });
+    return error ? 'invalid' : out;
+  };
+  const zodResult = (validator: any, value: unknown) => {
+    try {
+      return validator.validate(value);
+    } catch {
+      return 'invalid';
+    }
+  };
+
+  const id = 'ab'.repeat(16);
+  it.each([
+    { recoveryKeyId: id, recoveryData },
+    { recoveryData },
+    { recoveryKeyId: id, recoveryData, enabled: false, replaceKey: true },
+    { recoveryData, enabled: 'false', replaceKey: 'TRUE' },
+    { recoveryData, replaceKey: 'yes' },
+    { recoveryData, replaceKey: 1 },
+    { recoveryData, extra: 'x' },
+    { recoveryKeyId: id },
+    { recoveryData: '' },
+    { recoveryData: '---' },
+    { recoveryData: 'a'.repeat(1025) },
+    { recoveryKeyId: 'zz', recoveryData },
+    { recoveryKeyId: '', recoveryData },
+    { recoveryKeyId: 'ab'.repeat(17), recoveryData },
+    { recoveryKeyId: 12, recoveryData },
+    null,
+  ])('POST /recoveryKey payload agrees with Joi on %j', (payload) => {
+    const zod = options('/recoveryKey', 'POST').validate.payload;
+    expect(zodResult(zod, payload)).toEqual(joiResult(joiCreate, payload));
+  });
+
+  it.each(['ab', id, 'a', 'zz', 'ab'.repeat(17)])(
+    'GET /recoveryKey/{recoveryKeyId} params agree with Joi on %p',
+    (recoveryKeyId) => {
+      const zod = options('/recoveryKey/{recoveryKeyId}', 'GET').validate
+        .params;
+      expect(zodResult(zod, { recoveryKeyId })).toEqual(
+        joiResult(joiParams, { recoveryKeyId })
+      );
+    }
+  );
+
+  it.each([
+    {},
+    { hint },
+    { hint: 'a'.repeat(255) },
+    { hint: 'a'.repeat(256) },
+    { hint: '' },
+    { hint: 'bad\u0007hint' },
+    { hint: 5 },
+    { hint, extra: 'x' },
+  ])('POST /recoveryKey/hint payload agrees with Joi on %j', (payload) => {
+    const zod = options('/recoveryKey/hint', 'POST').validate.payload;
+    expect(zodResult(zod, payload)).toEqual(joiResult(joiHint, payload));
+  });
+
+  it('reports only the path of a bad recoveryData, never its value', () => {
+    const zod = options('/recoveryKey', 'POST').validate.payload;
+    const secret = 's'.repeat(2000);
+    expect(() => zod.validate({ recoveryData: secret })).toThrow(
+      '"recoveryData" is invalid'
+    );
+    try {
+      zod.validate({ recoveryData: secret });
+    } catch (err: any) {
+      expect(JSON.stringify(err.details)).not.toContain(secret);
+    }
+  });
+
+  it('GET /recoveryKey/{recoveryKeyId} returns a response its schema accepts', async () => {
+    const result = await setup(
+      { db: { recoveryData, recoveryKeyId } },
+      {},
+      '/recoveryKey/{recoveryKeyId}',
+      { credentials: { uid, email }, params: { recoveryKeyId }, log }
+    );
+    expect(route.options.response.schema.validate(result)).toEqual({
+      recoveryData,
     });
   });
 });

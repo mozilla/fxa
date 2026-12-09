@@ -6,15 +6,18 @@
 
 const RECOVERY_KEY_DOCS =
   require('../../docs/swagger/recovery-key-api').default;
-const DESCRIPTION = require('../../docs/swagger/shared/descriptions').default;
 
 const { AppError: errors } = require('@fxa/accounts/errors');
 const { recordSecurityEvent } = require('./utils/security-event');
 const validators = require('./validators');
-const isA = require('joi');
 const {
+  recoveryKeyCreateRequestSchema,
   recoveryKeyExistsRequestSchema,
   recoveryKeyExistsResponseSchema,
+  recoveryKeyGetResponseSchema,
+  recoveryKeyHintRequestSchema,
+  recoveryKeyParamsSchema,
+  recoveryKeyUpdateResponseSchema,
 } = require('@fxa/accounts/dto');
 const { zodValidator } = require('./utils/zod');
 const { OAUTH_SCOPE_OLD_SYNC } = require('@fxa/accounts/oauth');
@@ -45,17 +48,10 @@ module.exports = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            recoveryKeyId: validators.recoveryKeyId.description(
-              DESCRIPTION.recoveryKeyId
-            ),
-            recoveryData: validators.recoveryData.description(
-              DESCRIPTION.recoveryData
-            ),
-            // Deprecated, ignored: keys are always created enabled.
-            enabled: isA.boolean().default(true),
-            replaceKey: isA.boolean().default(false),
-          }),
+          payload: zodValidator(recoveryKeyCreateRequestSchema),
+        },
+        response: {
+          schema: zodValidator(recoveryKeyUpdateResponseSchema),
         },
       },
       handler: async function (request) {
@@ -190,17 +186,10 @@ module.exports = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            recoveryKeyId: validators.recoveryKeyId.description(
-              DESCRIPTION.recoveryKeyId
-            ),
-            recoveryData: validators.recoveryData.description(
-              DESCRIPTION.recoveryData
-            ),
-            // Deprecated, ignored: keys are always created enabled.
-            enabled: isA.boolean().default(true),
-            replaceKey: isA.boolean().default(false),
-          }),
+          payload: zodValidator(recoveryKeyCreateRequestSchema),
+        },
+        response: {
+          schema: zodValidator(recoveryKeyUpdateResponseSchema),
         },
       },
       handler: async function (request) {
@@ -276,9 +265,10 @@ module.exports = (
           strategies: ['accountResetTokenBearer', 'accountResetToken'],
         },
         validate: {
-          params: isA.object({
-            recoveryKeyId: validators.recoveryKeyId,
-          }),
+          params: zodValidator(recoveryKeyParamsSchema),
+        },
+        response: {
+          schema: zodValidator(recoveryKeyGetResponseSchema),
         },
       },
       handler: async function (request) {
@@ -350,11 +340,10 @@ module.exports = (
           strategies: ['verifiedSessionTokenBearer', 'verifiedSessionToken'],
         },
         validate: {
-          payload: isA.object({
-            hint: validators.recoveryKeyHint.description(
-              DESCRIPTION.recoveryKeyHint
-            ),
-          }),
+          payload: zodValidator(recoveryKeyHintRequestSchema),
+        },
+        response: {
+          schema: zodValidator(recoveryKeyUpdateResponseSchema),
         },
       },
       handler: async function (request) {
@@ -419,6 +408,9 @@ module.exports = (
           strategy: 'mfa',
           scope: ['mfa:recovery_key'],
           payload: false,
+        },
+        response: {
+          schema: zodValidator(recoveryKeyUpdateResponseSchema),
         },
       },
       async handler(request) {

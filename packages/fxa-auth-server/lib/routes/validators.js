@@ -340,16 +340,6 @@ module.exports.authPWVersion2 = isA.string().length(64).regex(HEX_STRING);
 module.exports.clientSalt = isA.string().regex(CLIENT_SALT_STRING);
 
 module.exports.recoveryKeyId = isA.string().regex(HEX_STRING).max(32);
-module.exports.recoveryData = isA
-  .string()
-  .regex(/[a-zA-Z0-9.]/)
-  .max(1024)
-  .required();
-
-module.exports.recoveryKeyHint = isA
-  .string()
-  .max(255)
-  .regex(DISPLAY_SAFE_UNICODE);
 
 module.exports.recoveryCode = function (len, base) {
   const regex = base || module.exports.BASE_36;
