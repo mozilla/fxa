@@ -1,8 +1,8 @@
 {
-  "commit": "37a03c03a24002ceb4932946372f6f24c644ad59",
-  "summary": "Merge pull request #21970 from mozilla/fxa-15297",
-  "description": "refactor(auth): port GET /oauth/subscriptions/active to Zod",
-  "timestamp": 1796839324000,
+  "commit": "eacbd9533fd1b230d6d758587efd0b6fb23e17f8",
+  "summary": "Merge pull request #21971 from mozilla/fxa-15292",
+  "description": "feat(auth): port recovery email status and resend_code routes to Zod",
+  "timestamp": 1796840005000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
