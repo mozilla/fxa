@@ -27,6 +27,22 @@ const utm = z
   .max(128)
   .regex(/^[\w/.%-]+$/);
 
+// Joi number()'s string format: decimal, optional exponent, surrounding spaces.
+const JOI_NUMBER_STRING = /^\s*[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?\s*$/i;
+
+/**
+ * Port of Joi.number() with convert: true. `schema` applies after conversion.
+ * Unlike Joi, it accepts a decimal with more digits than a double keeps.
+ * Do not use z.coerce.number(), which turns "" into 0.
+ */
+export const convertedNumber = <T extends z.ZodType<number, number>>(
+  schema: T
+) =>
+  z
+    .union([z.number(), z.string().regex(JOI_NUMBER_STRING).transform(Number)])
+    .refine((value) => Math.abs(value) <= Number.MAX_SAFE_INTEGER)
+    .pipe(schema);
+
 /** Port of the auth server's `METRICS_CONTEXT_SCHEMA` (lib/metrics/context.js). */
 export const metricsContext = z
   .strictObject({
@@ -35,7 +51,7 @@ export const metricsContext = z
     entrypointExperiment: entrypoint.optional(),
     entrypointVariation: entrypoint.optional(),
     flowId: hexOfLength(64).optional(),
-    flowBeginTime: z.number().int().positive().optional(),
+    flowBeginTime: convertedNumber(z.number().int().positive()).optional(),
     utmCampaign: z
       .union([z.literal('page+referral+-+not+part+of+a+campaign'), utm])
       .optional(),
@@ -92,8 +108,9 @@ export const clientIdHex = z
   .length(16);
 
 /**
- * Port of Joi.boolean() for query strings: Joi converts "true" and "false" in
- * any case. Do not use z.coerce.boolean(), which turns "false" into true.
+ * Port of Joi.boolean() for query strings and payloads: Joi converts "true"
+ * and "false" in any case. Do not use z.coerce.boolean(), which turns "false"
+ * into true.
  */
 export const convertedBoolean = z.union([
   z.boolean(),

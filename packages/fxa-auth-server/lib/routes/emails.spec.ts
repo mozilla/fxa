@@ -3,6 +3,9 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import {
+  recoveryEmailResendCodeQuerySchema,
+  recoveryEmailStatusQuerySchema,
+  recoveryEmailStatusResponseSchema,
   recoveryEmailUpdateResponseSchema,
   recoveryEmailsResponseSchema,
 } from '@fxa/accounts/dto';
@@ -1340,6 +1343,9 @@ describe('/recovery_email', () => {
         { style: 'other' },
         { style: '' },
         { marketingOptIn: false },
+        { marketingOptIn: 'true' },
+        { marketingOptIn: 'TRUE' },
+        { marketingOptIn: 'yes' },
         { newsletters: ['mozilla-accounts'] },
         { newsletters: ['spam'] },
       ]) {
@@ -1347,6 +1353,156 @@ describe('/recovery_email', () => {
         expect([input, zodResult(validate.payload, input)]).toEqual([
           input,
           joiResult(joiVerifyCode, input),
+        ]);
+      }
+    });
+
+    it('/recovery_email/status accepts and rejects the same queries and responses', () => {
+      // Joi reference schemas for the parity check.
+      const joiQuery = Joi.object({ reason: Joi.string().max(16).optional() });
+      const joiResponse = Joi.object({
+        email: Joi.string().required(),
+        verified: Joi.boolean().required(),
+        sessionVerified: Joi.boolean().optional(),
+        emailVerified: Joi.boolean().optional(),
+      });
+      const { validate, response } = getRoute(
+        accountRoutes,
+        '/recovery_email/status',
+        'GET'
+      ).options;
+      expect(validate.query.zodSchema).toBe(recoveryEmailStatusQuerySchema);
+      expect(response.schema.zodSchema).toBe(recoveryEmailStatusResponseSchema);
+
+      for (const input of [
+        {},
+        { reason: 'push' },
+        { reason: 'r'.repeat(16) },
+        { reason: 'r'.repeat(17) },
+        { reason: '' },
+        { reason: 'push', other: '1' },
+      ]) {
+        expect([input, zodResult(validate.query, input)]).toEqual([
+          input,
+          joiResult(joiQuery, input),
+        ]);
+      }
+
+      // Hapi validates responses without stripUnknown.
+      const joiReply = (value: unknown) =>
+        joiResponse.validate(value).error ? 'invalid' : value;
+      const status = { email: TEST_EMAIL, verified: true };
+      for (const output of [
+        status,
+        { ...status, sessionVerified: false, emailVerified: true },
+        { ...status, email: '' },
+        { ...status, verified: undefined },
+        { ...status, emailVerified: null },
+        { ...status, uid: 'leak' },
+      ]) {
+        expect([output, zodResult(response.schema, output)]).toEqual([
+          output,
+          joiReply(output),
+        ]);
+      }
+    });
+
+    it('/recovery_email/resend_code accepts and rejects the same queries and payloads', () => {
+      // Joi reference schemas for the parity check.
+      const joiType = Joi.string()
+        .max(32)
+        .alphanum()
+        .allow('upgradeSession')
+        .optional();
+      const joiQuery = Joi.object({
+        service: validators.service,
+        type: joiType,
+      });
+      const joiPayload = Joi.object({
+        email: validators.email().optional(),
+        service: validators.service,
+        redirectTo: validators.redirectTo(undefined).optional(),
+        resume: Joi.string().max(2048).optional(),
+        style: Joi.string().allow('trailhead').optional(),
+        type: joiType,
+      });
+      const { validate, response } = getRoute(
+        accountRoutes,
+        '/recovery_email/resend_code',
+        'POST'
+      ).options;
+      expect(validate.query.zodSchema).toBe(recoveryEmailResendCodeQuerySchema);
+      expect(response.schema.zodSchema).toBe(recoveryEmailUpdateResponseSchema);
+
+      const shared = [
+        {},
+        { other: 'x' },
+        { service: 'sync' },
+        { service: '' },
+        { service: 's'.repeat(17) },
+        { service: 'a_b' },
+        { type: 'upgradeSession' },
+        { type: 'a_b' },
+        { type: 't'.repeat(33) },
+        { type: '' },
+      ];
+      for (const input of shared) {
+        expect([input, zodResult(validate.query, input)]).toEqual([
+          input,
+          joiResult(joiQuery, input),
+        ]);
+      }
+      for (const input of [
+        ...shared,
+        ...emails.map((email) => ({ email })),
+        { redirectTo: 'https://example.com/path' },
+        { redirectTo: 'not a url' },
+        { redirectTo: '' },
+        { redirectTo: `https://example.com/${'p'.repeat(2048)}` },
+        { resume: 'r'.repeat(2048) },
+        { resume: 'r'.repeat(2049) },
+        { resume: '' },
+        { style: 'trailhead' },
+        { style: 'other' },
+        { style: '' },
+      ]) {
+        expect([input, zodResult(validate.payload, input)]).toEqual([
+          input,
+          joiResult(joiPayload, input),
+        ]);
+      }
+    });
+
+    it('/recovery_email/resend_code accepts a request with no body', () => {
+      const { auth, validate } = getRoute(
+        accountRoutes,
+        '/recovery_email/resend_code',
+        'POST'
+      ).options;
+      expect(auth.payload).toBeUndefined();
+      expect(validate.payload.validate(null)).toEqual({});
+      expect(validate.payload.validate(undefined)).toEqual({});
+    });
+
+    it('/recovery_email/resend_code checks redirectTo against the redirect domain like Joi', () => {
+      const joiRedirectTo = Joi.object({
+        redirectTo: validators.redirectTo('example.com').optional(),
+      });
+      const { validate } = getRoute(
+        makeRoutes({ config: { smtp: { redirectDomain: 'example.com' } } }),
+        '/recovery_email/resend_code',
+        'POST'
+      ).options;
+      for (const redirectTo of [
+        'https://example.com/path',
+        'https://sub.example.com/',
+        'https://example.org/',
+        'https://notexample.com/',
+      ]) {
+        const input = { redirectTo };
+        expect([input, zodResult(validate.payload, input)]).toEqual([
+          input,
+          joiResult(joiRedirectTo, input),
         ]);
       }
     });

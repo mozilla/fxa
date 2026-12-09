@@ -17,8 +17,11 @@ import type {
   AccountMetricsOptResponse,
   AccountProfileResponse,
   AccountResponse,
+  ActiveSubscriptionsResponse,
   AttachedClientDestroyRequest,
   AttachedClientDestroyResponse,
+  IdTokenVerifyRequest,
+  IdTokenVerifyResponse,
   LinkedAccountUnlinkResponse,
   MfaOtpRequestResponse,
   MfaOtpVerifyResponse,
@@ -29,6 +32,8 @@ import type {
   RecoveryCodesExistsResponse,
   RecoveryCodesResponse,
   RecoveryCodesSetResponse,
+  RecoveryEmailResendCodeRequest,
+  RecoveryEmailStatusResponse,
   RecoveryEmailUpdateResponse,
   RecoveryEmailsResponse,
   RecoveryKeyExistsResponse,
@@ -1087,22 +1092,18 @@ export default class AuthClient {
     );
   }
 
-  async recoveryEmailStatus(sessionToken: hexstring, headers?: Headers) {
+  async recoveryEmailStatus(
+    sessionToken: hexstring,
+    headers?: Headers
+  ): Promise<RecoveryEmailStatusResponse> {
     return this.sessionGet('/recovery_email/status', sessionToken, headers);
   }
 
   async recoveryEmailResendCode(
     sessionToken: hexstring,
-    options: {
-      email?: string;
-      service?: string;
-      redirectTo?: string;
-      resume?: string;
-      type?: string;
-      lang?: string;
-    } = {},
+    options: RecoveryEmailResendCodeRequest & { lang?: string } = {},
     headers?: Headers
-  ) {
+  ): Promise<RecoveryEmailUpdateResponse> {
     const payloadOptions = ({ lang, ...rest }: any) => rest;
     return this.sessionPost(
       '/recovery_email/resend_code',
@@ -3201,7 +3202,9 @@ export default class AuthClient {
     );
   }
 
-  async getActiveSubscriptions(accessToken: string) {
+  async getActiveSubscriptions(
+    accessToken: string
+  ): Promise<ActiveSubscriptionsResponse> {
     return this.request(
       'GET',
       '/oauth/subscriptions/active',
@@ -3250,8 +3253,8 @@ export default class AuthClient {
     clientId: string,
     expiryGracePeriod: number | undefined,
     headers?: Headers
-  ) {
-    const payload: any = {
+  ): Promise<IdTokenVerifyResponse> {
+    const payload: IdTokenVerifyRequest = {
       id_token: idToken,
       client_id: clientId,
     };

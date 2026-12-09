@@ -21,6 +21,7 @@ import { isWebAuthnSupported } from '../../passkeys';
 import { authenticateWithPasskey } from '../../passkeys/signin-passkey-auth';
 import { resolveSignedInAccount } from '../../passkeys/signin-account';
 import { recoverPasswordlessKb } from '../../passkeys/wrap/recover';
+import { recordTotpVerified } from '../../account-storage';
 import { useConfig, useSensitiveDataClient } from '../../../models';
 import {
   PASSKEY_SIGNIN_SURFACES,
@@ -177,6 +178,10 @@ export function usePasskeySignIn({
           // needs to be clickable again.
           finish();
           return;
+        }
+        // A UV passkey is AAL2, so pairing need not ask a TOTP account for a code.
+        if (account.accountHasTotp) {
+          recordTotpVerified(completion.uid);
         }
 
         // Same path as password sign-in. `kB` is set when a passkey wrap
