@@ -4,6 +4,8 @@
 
 import {
   sessionDestroyRequestSchema,
+  sessionDuplicateRequestSchema,
+  sessionDuplicateResponseSchema,
   sessionReauthQuerySchema,
   sessionReauthRequestSchema,
   sessionReauthResponseSchema,
@@ -156,6 +158,49 @@ describe('sessionStatusResponseSchema', () => {
   ])('rejects %s', (_, override) => {
     expect(
       sessionStatusResponseSchema.safeParse({ ...response, ...override })
+        .success
+    ).toBe(false);
+  });
+});
+
+describe('sessionDuplicateRequestSchema', () => {
+  it('accepts the mobile payload and strips unknown keys', () => {
+    expect(
+      sessionDuplicateRequestSchema.parse({ reason: 'migration', extra: 1 })
+    ).toEqual({ reason: 'migration' });
+  });
+
+  it.each(['', 'r'.repeat(17)])('rejects reason=%p', (reason) => {
+    expect(sessionDuplicateRequestSchema.safeParse({ reason }).success).toBe(
+      false
+    );
+  });
+});
+
+describe('sessionDuplicateResponseSchema', () => {
+  const response = {
+    uid: 'ab'.repeat(16),
+    sessionToken: 'cd'.repeat(32),
+    authAt: 1700000000,
+    emailVerified: true,
+    sessionVerified: false,
+    verificationMethod: 'email',
+    verificationReason: 'login',
+    verified: false,
+  };
+
+  it('accepts the handler output', () => {
+    expect(sessionDuplicateResponseSchema.parse(response)).toEqual(response);
+  });
+
+  it.each([
+    ['no sessionToken', { sessionToken: undefined }],
+    ['a non-hex uid', { uid: 'xyz' }],
+    ['a float authAt', { authAt: 1.5 }],
+    ['an unknown key', { extra: 1 }],
+  ])('rejects %s', (_, override) => {
+    expect(
+      sessionDuplicateResponseSchema.safeParse({ ...response, ...override })
         .success
     ).toBe(false);
   });

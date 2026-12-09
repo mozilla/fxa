@@ -5,15 +5,15 @@
 'use strict';
 
 const { AppError: error } = require('@fxa/accounts/errors');
-const isA = require('joi');
 const requestHelper = require('../routes/utils/request_helper');
 const validators = require('./validators');
 const SESSION_DOCS = require('../../docs/swagger/session-api').default;
-const HEX_STRING = validators.HEX_STRING;
 const { recordSecurityEvent } = require('./utils/security-event');
 const { zodValidator } = require('./utils/zod');
 const {
   sessionDestroyRequestSchema,
+  sessionDuplicateRequestSchema,
+  sessionDuplicateResponseSchema,
   sessionReauthQuerySchema,
   sessionReauthRequestSchema,
   sessionReauthResponseSchema,
@@ -400,21 +400,10 @@ module.exports = function (
           payload: 'required',
         },
         validate: {
-          payload: isA.object({
-            reason: isA.string().max(16).optional(),
-          }),
+          payload: zodValidator(sessionDuplicateRequestSchema),
         },
         response: {
-          schema: isA.object({
-            uid: isA.string().regex(HEX_STRING).required(),
-            sessionToken: isA.string().regex(HEX_STRING).required(),
-            authAt: isA.number().integer(),
-            emailVerified: isA.boolean(),
-            sessionVerified: isA.boolean(),
-            verificationMethod: isA.string().allow(null),
-            verificationReason: isA.string().allow(null),
-            verified: isA.boolean(), // Deprecated
-          }),
+          schema: zodValidator(sessionDuplicateResponseSchema),
         },
       },
       handler: async function (request) {

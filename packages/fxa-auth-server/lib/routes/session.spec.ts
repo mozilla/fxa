@@ -4,6 +4,8 @@
 
 import {
   sessionDestroyRequestSchema,
+  sessionDuplicateRequestSchema,
+  sessionDuplicateResponseSchema,
   sessionReauthQuerySchema,
   sessionReauthResponseSchema,
   sessionStatusResponseSchema,
@@ -1068,6 +1070,24 @@ describe('/session/duplicate', () => {
     });
   });
 
+  it('accepts the mobile payload and returns uid, sessionToken, verified and authAt', async () => {
+    const { validate, response } = route.options;
+    // The fixture's uid is not hex, so the response schema would reject it.
+    request.auth.credentials.uid = 'ab'.repeat(16);
+    expect(
+      validate.payload.validate({ reason: 'migration', extra: 1 })
+    ).toEqual({ reason: 'migration' });
+    const res = response.schema.validate(await runTest(route, request));
+    expect(res).toEqual(
+      expect.objectContaining({
+        uid: request.auth.credentials.uid,
+        sessionToken: expect.stringMatching(/^[0-9a-f]{64}$/),
+        verified: true,
+        authAt: request.auth.credentials.createdAt,
+      })
+    );
+  });
+
   it('correctly generates new codes for unverified sessions', () => {
     request.auth.credentials.tokenVerified = false;
     request.auth.credentials.tokenVerificationId = 'myCoolId';
@@ -1562,6 +1582,19 @@ describe('session route validation', () => {
       verified: Joi.boolean(),
     }),
   });
+  const joiDuplicatePayload = Joi.object({
+    reason: Joi.string().max(16).optional(),
+  });
+  const joiDuplicateResponse = Joi.object({
+    uid: Joi.string().regex(validators.HEX_STRING).required(),
+    sessionToken: Joi.string().regex(validators.HEX_STRING).required(),
+    authAt: Joi.number().integer(),
+    emailVerified: Joi.boolean(),
+    sessionVerified: Joi.boolean(),
+    verificationMethod: Joi.string().allow(null),
+    verificationReason: Joi.string().allow(null),
+    verified: Joi.boolean(),
+  });
   const joiVerifyCodePayload = Joi.object({
     code: validators.DIGITS,
     service: validators.service,
@@ -1598,6 +1631,13 @@ describe('session route validation', () => {
       sessionDestroyRequestSchema
     );
     expect(statusResponse().zodSchema).toBe(sessionStatusResponseSchema);
+    const duplicate = options('/session/duplicate');
+    expect(duplicate.validate.payload.zodSchema).toBe(
+      sessionDuplicateRequestSchema
+    );
+    expect(duplicate.response.schema.zodSchema).toBe(
+      sessionDuplicateResponseSchema
+    );
     for (const path of ['/session/verify_code', '/session/resend_code']) {
       expect(options(path).response.schema.zodSchema).toBe(
         sessionVerifyCodeResponseSchema
@@ -1734,5 +1774,47 @@ describe('session route validation', () => {
       ? 'invalid'
       : response;
     expect(zodResult(statusResponse(), response)).toEqual(joi);
+  });
+
+  it.each([
+    {},
+    { reason: 'migration' },
+    { reason: 'r'.repeat(16) },
+    { reason: 'r'.repeat(17) },
+    { reason: '' },
+    { reason: 1 },
+  ])('/session/duplicate payload %p matches Joi', (payload) => {
+    const { validate } = options('/session/duplicate');
+    expect(zodResult(validate.payload, payload)).toEqual(
+      joiResult(joiDuplicatePayload, payload)
+    );
+  });
+
+  const duplicateBase = {
+    uid: 'ab'.repeat(16),
+    sessionToken: 'cd'.repeat(32),
+    authAt: 1700000000,
+    emailVerified: true,
+    sessionVerified: true,
+    verified: true,
+  };
+  it.each([
+    {},
+    { verificationMethod: 'email', verificationReason: 'signup' },
+    { verificationMethod: null, verificationReason: null },
+    { verificationMethod: '' },
+    { authAt: undefined, verified: undefined },
+    { authAt: 1.5 },
+    { uid: undefined },
+    { sessionToken: 'xyz' },
+    { extra: 1 },
+  ])('/session/duplicate response %p matches Joi', (override) => {
+    const response = { ...duplicateBase, ...override };
+    const joi = joiDuplicateResponse.validate(response).error
+      ? 'invalid'
+      : response;
+    expect(
+      zodResult(options('/session/duplicate').response.schema, response)
+    ).toEqual(joi);
   });
 });
