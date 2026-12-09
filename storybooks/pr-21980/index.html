@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Storybooks for commit 07fb1d4243698e8709ab4bef9ea4a1bcca03d1c1</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.6;
+    }
+    h1 { font-size: 1.5rem; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 0.75rem 0; }
+    a { color: #0969da; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    dl { margin-top: 2rem; }
+    dt { font-weight: 600; margin-top: 1rem; color: #333; }
+    dd { margin: 0.25rem 0 0 0; color: #666; }
+    pre { margin: 0; white-space: pre-wrap; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <h1>Storybooks for commit 07fb1d4243698e8709ab4bef9ea4a1bcca03d1c1</h1>
+  <ul>
+    <li><a href="./fxa-settings/">fxa-settings</a></li>
+  </ul>
+  <dl>
+    <dt>Date</dt>
+    <dd>12/9/2026, 1:05:56 AM UTC</dd>
+    <dt>Summary</dt>
+    <dd><pre>fix(pairing): close the channel once pairing completes</pre></dd>
+    <dt>Description</dt>
+    <dd><pre>Because:
+
+* Neither device closed the pairing channel after a completed pairing, so the socket died later under an open success page.
+* Every lost socket was sent to Sentry as an error, duplicating the warning the integration already sends for a pairing lost in progress.
+
+This commit:
+
+* Closes the channel on the authority when pairing reaches Complete.
+* Closes the channel on the supplicant when pairing reaches Complete.
+* Logs a lost socket to the console instead of capturing an exception.
+
+Closes #FXA-15274</pre></dd>
+  </dl>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "commit": "07fb1d4243698e8709ab4bef9ea4a1bcca03d1c1",
+  "summary": "fix(pairing): close the channel once pairing completes",
+  "description": "Because:\n\n* Neither device closed the pairing channel after a completed pairing, so the socket died later under an open success page.\n* Every lost socket was sent to Sentry as an error, duplicating the warning the integration already sends for a pairing lost in progress.\n\nThis commit:\n\n* Closes the channel on the authority when pairing reaches Complete.\n* Closes the channel on the supplicant when pairing reaches Complete.\n* Logs a lost socket to the console instead of capturing an exception.\n\nCloses #FXA-15274",
+  "timestamp": 1796778356000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
