@@ -1,0 +1,11 @@
+{
+  "commit": "793b9d66f772774f1640fc4399188bc65d3b1b01",
+  "summary": "feat(auth): port recovery key write routes to Zod",
+  "description": "Because:\n\n* The recovery key write routes still used Joi and had no response schema.\n\nThis commit:\n\n* Ports the recovery key create, get, hint and MFA delete routes to Zod\n* Adds strict response schemas for those routes\n* Deletes the unused Joi recoveryData and recoveryKeyHint validators\n* Types the fxa-auth-client recovery key methods with the DTOs\n\nCloses FXA-15207",
+  "timestamp": 1796853023000,
+  "storybooks": [
+    "fxa-admin-panel",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
