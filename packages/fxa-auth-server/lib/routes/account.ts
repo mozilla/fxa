@@ -10,7 +10,11 @@ import {
   tryResolveIpv4,
   tryResolveMx,
 } from '@fxa/shared/email/server';
-import { TopEmailDomains, normalizeEmail } from '@fxa/shared/email';
+import {
+  TopEmailDomains,
+  isEmailStrict,
+  normalizeEmail,
+} from '@fxa/shared/email';
 import {
   OAUTH_SCOPE_OLD_SYNC,
   scopeSetHelpers as ScopeSet,
@@ -58,16 +62,27 @@ import { RelyingPartyConfigurationManager } from '@fxa/shared/cms';
 import { OtpUtils } from './utils/otp';
 import { getExistingSecondaryEmailRecord } from './emails';
 import {
+  accountCreateQuerySchema,
+  accountCreateRequestSchema,
+  accountCreateResponseSchema,
+  accountDestroyRequestSchema,
   accountEmailBounceStatusRequestSchema,
   accountEmailBounceStatusResponseSchema,
   accountEmailsResponseSchema,
+  accountKeysResponseSchema,
+  accountLoginQuerySchema,
+  accountLoginRequestSchema,
+  accountLoginResponseSchema,
   accountMetricsOptRequestSchema,
   accountMetricsOptResponseSchema,
   accountProfileResponseSchema,
+  accountResetQuerySchema,
+  accountResetRequestSchema,
   accountResponseSchema,
   accountStatusQuerySchema,
   accountStatusRequestSchema,
   accountStatusResponseSchema,
+  unblockCode,
 } from '@fxa/accounts/dto';
 import { zodValidator } from './utils/zod';
 import { Redis } from 'ioredis';
@@ -83,10 +98,6 @@ import {
   escapeLikePattern,
 } from '@fxa/accounts/email-sender';
 import { getClientServiceTags } from '../metrics/client-tags';
-
-const METRICS_CONTEXT_SCHEMA = require('../metrics/context').schema;
-
-const HEX_STRING = validators.HEX_STRING;
 
 const MS_ONE_HOUR = 1000 * 60 * 60;
 const MS_ONE_DAY = MS_ONE_HOUR * 24;
@@ -2343,6 +2354,12 @@ export const accountRoutes = (
 
   // Enable CORS credentials only when using explicit origins (not wildcard, per CORS spec)
   const enableCredentials = config.corsOrigin && config.corsOrigin[0] !== '*';
+  const redirectTo = accountLoginRequestSchema.shape.redirectTo
+    .unwrap()
+    .refine((value) =>
+      validators.isValidRedirectTo(value, config.smtp.redirectDomain)
+    )
+    .optional();
 
   const routes = [
     {
@@ -2356,58 +2373,16 @@ export const accountRoutes = (
           },
         }),
         validate: {
-          query: isA.object({
-            keys: isA.boolean().optional().description(DESCRIPTION.keys),
-            service: validators.service.description(DESCRIPTION.service),
-          }),
-          payload: isA
-            .object({
-              email: validators
-                .strictEmail()
-                .required()
-                .description(DESCRIPTION.email),
-              authPW: validators.authPW.description(DESCRIPTION.authPW),
-              authPWVersion2: validators.authPWVersion2
-                .optional()
-                .description(DESCRIPTION.authPWVersion2),
-              wrapKb: validators.wrapKb
-                .optional()
-                .description(DESCRIPTION.wrapKb),
-              wrapKbVersion2: validators.wrapKb
-                .optional()
-                .description(DESCRIPTION.wrapKbVersion2),
-              clientSalt: validators.clientSalt
-                .optional()
-                .description(DESCRIPTION.clientSalt),
-              service: validators.service.description(DESCRIPTION.service),
-              redirectTo: validators
-                .redirectTo(config.smtp.redirectDomain)
-                .optional()
-                .description(DESCRIPTION.redirectTo),
-              resume: isA
-                .string()
-                .max(2048)
-                .optional()
-                .description(DESCRIPTION.resume),
-              metricsContext: METRICS_CONTEXT_SCHEMA,
-              style: isA.string().allow('trailhead').optional(),
-              verificationMethod: validators.verificationMethod
-                .optional()
-                .description(DESCRIPTION.verificationMethod),
+          query: zodValidator(accountCreateQuerySchema),
+          payload: zodValidator(
+            accountCreateRequestSchema.safeExtend({
+              email: validators.zodEmail.refine(isEmailStrict),
+              redirectTo,
             })
-            .and('authPWVersion2', 'wrapKb', 'wrapKbVersion2', 'clientSalt'),
+          ),
         },
         response: {
-          schema: isA.object({
-            uid: isA.string().regex(HEX_STRING).required(),
-            sessionToken: isA.string().regex(HEX_STRING).required(),
-            keyFetchToken: isA.string().regex(HEX_STRING).optional(),
-            keyFetchTokenVersion2: isA.string().regex(HEX_STRING).optional(),
-            authAt: isA.number().integer().description(DESCRIPTION.authAt),
-            verificationMethod: validators.verificationMethod
-              .optional()
-              .description(DESCRIPTION.verificationMethod),
-          }),
+          schema: zodValidator(accountCreateResponseSchema),
         },
       },
       handler: (request: AuthRequest) => accountHandler.accountCreate(request),
@@ -2435,63 +2410,20 @@ export const accountRoutes = (
           },
         }),
         validate: {
-          query: isA.object({
-            keys: isA.boolean().optional().description(DESCRIPTION.keys),
-            service: validators.service.description(DESCRIPTION.service),
-            verificationMethod: validators.verificationMethod
-              .optional()
-              .description(DESCRIPTION.verificationMethod),
-          }),
-          payload: isA.object({
-            email: validators.email().required().description(DESCRIPTION.email),
-            authPW: validators.authPW.description(DESCRIPTION.authPW),
-            service: validators.service.description(DESCRIPTION.service),
-            redirectTo: validators
-              .redirectTo(config.smtp.redirectDomain)
-              .optional(),
-            resume: isA.string().optional().description(DESCRIPTION.resume),
-            reason: isA
-              .string()
-              .max(16)
-              .optional()
-              .description(DESCRIPTION.reason),
-            unblockCode: signinUtils.validators.UNBLOCK_CODE.description(
-              DESCRIPTION.unblockCode
-            ),
-            metricsContext: METRICS_CONTEXT_SCHEMA,
-            originalLoginEmail: validators
-              .email()
-              .optional()
-              .description(DESCRIPTION.originalLoginEmail),
-            verificationMethod: validators.verificationMethod
-              .optional()
-              .description(DESCRIPTION.verificationMethod),
-            sendSigninVerificationEmail: isA
-              .boolean()
-              .optional()
-              .description(DESCRIPTION.sendSigninVerificationEmail),
-          }),
+          query: zodValidator(accountLoginQuerySchema),
+          payload: zodValidator(
+            accountLoginRequestSchema.extend({
+              email: validators.zodEmail,
+              originalLoginEmail: validators.zodEmail.optional(),
+              redirectTo,
+              unblockCode: unblockCode
+                .length(signinUtils.validators.unblockCodeLength)
+                .optional(),
+            })
+          ),
         },
         response: {
-          schema: isA.object({
-            uid: isA.string().regex(HEX_STRING).required(),
-            sessionToken: isA.string().regex(HEX_STRING).required(),
-            keyFetchToken: isA.string().regex(HEX_STRING).optional(),
-            keyFetchTokenVersion2: isA.string().regex(HEX_STRING).optional(),
-            verificationMethod: isA
-              .string()
-              .optional()
-              .description(DESCRIPTION.verificationMethod),
-            verificationReason: isA
-              .string()
-              .optional()
-              .description(DESCRIPTION.verificationReason),
-            emailVerified: isA.boolean().required(),
-            sessionVerified: isA.boolean().required(),
-            verified: isA.boolean().required(),
-            authAt: isA.number().integer().description(DESCRIPTION.authAt),
-            metricsEnabled: isA.boolean().required(),
-          }),
+          schema: zodValidator(accountLoginResponseSchema),
         },
       },
       handler: (request: AuthRequest) => accountHandler.login(request),
@@ -2573,12 +2505,7 @@ export const accountRoutes = (
           ],
         },
         response: {
-          schema: isA.object({
-            bundle: isA
-              .string()
-              .regex(HEX_STRING)
-              .description(DESCRIPTION.bundle),
-          }),
+          schema: zodValidator(accountKeysResponseSchema),
         },
       },
       handler: (request: AuthRequest) => accountHandler.keys(request),
@@ -2593,66 +2520,8 @@ export const accountRoutes = (
           payload: 'required',
         },
         validate: {
-          query: isA.object({
-            keys: isA.boolean().optional().description(DESCRIPTION.queryKeys),
-          }),
-          payload: isA
-            .object({
-              authPW: validators.authPW.description(DESCRIPTION.authPW),
-              authPWVersion2: validators.authPW
-                .optional()
-                .description(DESCRIPTION.authPW),
-              wrapKb: validators.wrapKb
-                .optional()
-                .description(DESCRIPTION.wrapKb),
-              wrapKbVersion2: validators.wrapKb
-                .optional()
-                .description(DESCRIPTION.wrapKbVersion2),
-              clientSalt: validators.clientSalt
-                .optional()
-                .description(DESCRIPTION.clientSalt),
-              recoveryKeyId: validators.recoveryKeyId
-                .optional()
-                .description(DESCRIPTION.recoveryKeyId),
-              sessionToken: isA
-                .boolean()
-                .optional()
-                .description(DESCRIPTION.sessionToken),
-              isFirefoxMobileClient: isA
-                .boolean()
-                .optional()
-                .description(DESCRIPTION.isFirefoxMobileClient),
-              includeRecoveryKeyPrompt: isA
-                .boolean()
-                .optional()
-                .description(DESCRIPTION.includeRecoveryKeyPrompt),
-            })
-            .custom((value, helper) => {
-              if (value.authPWVersion2 && !value.wrapKb) {
-                return helper.error('any.invalid');
-              }
-              if (value.authPWVersion2 && !value.wrapKbVersion2) {
-                return helper.error('any.invalid');
-              }
-              if (value.authPWVersion2 && !value.clientSalt) {
-                return helper.error('any.invalid');
-              }
-              if (
-                !value.authPWVersion2 &&
-                value.recoveryKeyId &&
-                !value.wrapKb
-              ) {
-                return helper.error('any.invalid');
-              }
-              if (
-                !value.authPWVersion2 &&
-                value.wrapKb &&
-                !value.recoveryKeyId
-              ) {
-                return helper.error('any.invalid');
-              }
-              return value;
-            }),
+          query: zodValidator(accountResetQuerySchema),
+          payload: zodValidator(accountResetRequestSchema),
         },
       },
       handler: async (request: AuthRequest) => {
@@ -2669,14 +2538,12 @@ export const accountRoutes = (
           payload: 'required',
         },
         validate: {
-          payload: isA.object({
-            email: validators.email().required().description(DESCRIPTION.email),
-            authPW: validators.authPW.description(DESCRIPTION.authPW),
-            originalLoginEmail: validators
-              .email()
-              .optional()
-              .description(DESCRIPTION.originalLoginEmail),
-          }),
+          payload: zodValidator(
+            accountDestroyRequestSchema.extend({
+              email: validators.zodEmail,
+              originalLoginEmail: validators.zodEmail.optional(),
+            })
+          ),
         },
       },
       handler: (request: AuthRequest) => accountHandler.destroy(request),

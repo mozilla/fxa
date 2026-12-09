@@ -14,7 +14,7 @@ export const maskedPhoneNumber = z
   .optional();
 
 export const HEX_STRING = /^(?:[a-fA-F0-9]{2})+$/;
-const hexOfLength = (length: number) =>
+export const hexOfLength = (length: number) =>
   z.string().length(length).regex(HEX_STRING);
 const entrypoint = z
   .string()

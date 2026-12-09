@@ -11,8 +11,10 @@ import { base64UrlToUint8, uint8ToBase64Url } from './utils';
 import * as Sentry from '@sentry/browser';
 import { MetricsContext } from '@fxa/shared/metrics/glean';
 import type {
+  AccountCreateResponse,
   AccountEmailBounceStatusResponse,
   AccountEmailsResponse,
+  AccountLoginResponse,
   AccountMetricsOptRequest,
   AccountMetricsOptResponse,
   AccountProfileResponse,
@@ -25,6 +27,7 @@ import type {
   AttachedClientsResponse,
   IdTokenVerifyRequest,
   IdTokenVerifyResponse,
+  LinkedAccountLoginResponse,
   LinkedAccountUnlinkResponse,
   MfaOtpRequestResponse,
   MfaOtpVerifyResponse,
@@ -123,12 +126,12 @@ export type SignUpOptions = {
   metricsContext?: MetricsContext;
 };
 
-export type SignedUpAccountData = {
-  uid: hexstring;
-  sessionToken: hexstring;
-  keyFetchToken?: hexstring;
+export type SignedUpAccountData = Omit<
+  AccountCreateResponse,
+  'keyFetchTokenVersion2' | 'authAt'
+> & {
+  // Optional in the schema, but the handler always sends it.
   authAt: number;
-  verificationMethod?: string;
   unwrapBKey?: hexstring;
 };
 
@@ -152,16 +155,12 @@ export type SignInOptions = {
   sendSigninVerificationEmail?: boolean;
 };
 
-export type SignedInAccountData = {
-  uid: hexstring;
-  sessionToken: hexstring;
-  emailVerified: boolean;
-  sessionVerified: boolean;
+export type SignedInAccountData = Omit<
+  AccountLoginResponse,
+  'keyFetchTokenVersion2' | 'authAt'
+> & {
+  // Optional in the schema, but the handler always sends it.
   authAt: number;
-  metricsEnabled: boolean;
-  keyFetchToken?: hexstring;
-  verificationMethod?: string;
-  verificationReason?: string;
   unwrapBKey?: hexstring;
 };
 
@@ -1226,13 +1225,7 @@ export default class AuthClient {
     service: string | undefined,
     metricsContext: MetricsContext | undefined,
     headers?: Headers
-  ): Promise<{
-    uid: hexstring;
-    sessionToken: hexstring;
-    providerUid: hexstring;
-    email: string;
-    verificationMethod?: string;
-  }> {
+  ): Promise<LinkedAccountLoginResponse> {
     metricsContext = metricsContext || {};
     const payload = {
       code,

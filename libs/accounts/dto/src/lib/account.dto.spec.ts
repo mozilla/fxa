@@ -3,10 +3,16 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import {
+  accountCreateRequestSchema,
+  accountCreateResponseSchema,
   accountEmailsResponseSchema,
+  accountKeysResponseSchema,
+  accountLoginResponseSchema,
   accountMetricsOptRequestSchema,
   accountMetricsOptResponseSchema,
   accountProfileResponseSchema,
+  accountResetQuerySchema,
+  accountResetRequestSchema,
   accountResponseSchema,
   accountStatusQuerySchema,
   accountStatusRequestSchema,
@@ -297,5 +303,83 @@ describe('accountStatusResponseSchema', () => {
       accountStatusResponseSchema.safeParse({ exists: true, locale: 'en' })
         .success
     ).toBe(false);
+  });
+});
+
+const hex64 = (c: string) => c.repeat(64);
+const V2_KEYS = {
+  authPWVersion2: hex64('b'),
+  wrapKb: hex64('c'),
+  wrapKbVersion2: hex64('d'),
+  clientSalt: 'identity.mozilla.com/picl/v1/quickStretchV2:abc',
+};
+
+describe('accountCreateRequestSchema', () => {
+  const base = { email: 'user@example.com', authPW: hex64('a') };
+
+  it('strips an unknown key', () => {
+    expect(accountCreateRequestSchema.parse({ ...base, extra: 1 })).toEqual(
+      base
+    );
+  });
+
+  it.each([
+    [V2_KEYS, true],
+    [{ wrapKb: hex64('c') }, false],
+  ])('v2 key set %j is valid: %s', (keys, valid) => {
+    expect(
+      accountCreateRequestSchema.safeParse({ ...base, ...keys }).success
+    ).toBe(valid);
+  });
+});
+
+describe('accountResetRequestSchema', () => {
+  const authPW = hex64('a');
+
+  it.each([
+    [V2_KEYS, true],
+    [{ ...V2_KEYS, wrapKbVersion2: undefined }, false],
+    [{ wrapKb: hex64('c'), recoveryKeyId: 'ab' }, true],
+    [{ recoveryKeyId: 'ab' }, false],
+  ])('keys %j are valid: %s', (keys, valid) => {
+    expect(
+      accountResetRequestSchema.safeParse({ authPW, ...keys }).success
+    ).toBe(valid);
+  });
+
+  it('converts boolean strings', () => {
+    expect(
+      accountResetRequestSchema.parse({ authPW, sessionToken: 'FALSE' })
+        .sessionToken
+    ).toBe(false);
+    expect(accountResetQuerySchema.parse({ keys: 'true' })).toEqual({
+      keys: true,
+    });
+  });
+});
+
+describe('account create, login and keys responses', () => {
+  const tokens = { uid: 'ab', sessionToken: 'cd' };
+  const login = {
+    ...tokens,
+    emailVerified: true,
+    sessionVerified: true,
+    verified: true,
+    metricsEnabled: true,
+  };
+
+  it.each([
+    [accountCreateResponseSchema, tokens],
+    [accountLoginResponseSchema, login],
+    [accountKeysResponseSchema, { bundle: 'abcd' }],
+  ])('accepts a handler response and rejects an extra key', (schema, body) => {
+    expect(schema.parse(body)).toEqual(body);
+    expect(schema.safeParse({ ...body, extra: 1 }).success).toBe(false);
+  });
+
+  it('rejects a bundle that is not hex', () => {
+    expect(accountKeysResponseSchema.safeParse({ bundle: 'xyz' }).success).toBe(
+      false
+    );
   });
 });

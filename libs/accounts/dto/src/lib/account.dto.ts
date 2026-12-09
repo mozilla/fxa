@@ -8,9 +8,26 @@ import {
   convertedBoolean,
   email,
   HEX_STRING,
+  hexOfLength,
   maskedPhoneNumber,
+  metricsContext,
   service,
 } from './primitives';
+import {
+  sessionReauthQuerySchema,
+  sessionReauthRequestSchema,
+  sessionReauthResponseSchema,
+  verificationMethod,
+} from './session.dto';
+
+const hexString = z.string().regex(HEX_STRING);
+const hex64 = hexOfLength(64);
+// Same as VX_REGEX in the auth server's lib/routes/utils/client-key-stretch.ts.
+const clientSalt = z
+  .string()
+  .regex(
+    /^identity\.mozilla\.com\/picl\/v1\/quickStretch:|^identity\.mozilla\.com\/picl\/v1\/quickStretchV2:/
+  );
 
 /** GET /account */
 export const accountResponseSchema = z.strictObject({
@@ -156,3 +173,104 @@ export const accountStatusResponseSchema = z.strictObject({
   passwordlessSupported: z.boolean().optional(),
 });
 export type AccountStatusResponse = z.infer<typeof accountStatusResponseSchema>;
+
+/** POST /account/create */
+export const accountCreateQuerySchema = z.object({
+  keys: convertedBoolean.optional(),
+  service: service.optional(),
+});
+export type AccountCreateQuery = z.infer<typeof accountCreateQuerySchema>;
+
+/**
+ * POST /account/create. The auth server adds its checks for `email` and
+ * `redirectTo`.
+ */
+export const accountCreateRequestSchema = z
+  .object({
+    email,
+    authPW: hex64,
+    authPWVersion2: hex64.optional(),
+    wrapKb: hex64.optional(),
+    wrapKbVersion2: hex64.optional(),
+    clientSalt: clientSalt.optional(),
+    service: service.optional(),
+    redirectTo: z.string().min(1).max(2048).optional(),
+    resume: z.string().min(1).max(2048).optional(),
+    metricsContext,
+    style: z.string().min(1).optional(),
+    verificationMethod: verificationMethod.optional(),
+  })
+  // The v2 key set comes all together or not at all.
+  .refine((v) => {
+    const sent = [v.authPWVersion2, v.wrapKb, v.wrapKbVersion2, v.clientSalt];
+    return sent.every((x) => x === undefined) || !sent.includes(undefined);
+  });
+export type AccountCreateRequest = z.infer<typeof accountCreateRequestSchema>;
+
+/** POST /account/create */
+export const accountCreateResponseSchema = z.strictObject({
+  uid: hexString,
+  sessionToken: hexString,
+  keyFetchToken: hexString.optional(),
+  keyFetchTokenVersion2: hexString.optional(),
+  authAt: z.number().int().optional(),
+  verificationMethod: verificationMethod.optional(),
+});
+export type AccountCreateResponse = z.infer<typeof accountCreateResponseSchema>;
+
+/** POST /account/login. Same keys as POST /session/reauth. */
+export const accountLoginQuerySchema = sessionReauthQuerySchema;
+export type AccountLoginQuery = z.infer<typeof accountLoginQuerySchema>;
+
+/** POST /account/login. Same keys as POST /session/reauth. */
+export const accountLoginRequestSchema = sessionReauthRequestSchema;
+export type AccountLoginRequest = z.infer<typeof accountLoginRequestSchema>;
+
+/** POST /account/login */
+export const accountLoginResponseSchema = sessionReauthResponseSchema.extend({
+  sessionToken: hexString,
+  keyFetchTokenVersion2: hexString.optional(),
+});
+export type AccountLoginResponse = z.infer<typeof accountLoginResponseSchema>;
+
+/** GET /account/keys. Firefox desktop checks the bundle HMAC. */
+export const accountKeysResponseSchema = z.strictObject({
+  bundle: hexString.optional(),
+});
+export type AccountKeysResponse = z.infer<typeof accountKeysResponseSchema>;
+
+/** POST /account/reset */
+export const accountResetQuerySchema = z.object({
+  keys: convertedBoolean.optional(),
+});
+export type AccountResetQuery = z.infer<typeof accountResetQuerySchema>;
+
+/** POST /account/reset */
+export const accountResetRequestSchema = z
+  .object({
+    authPW: hex64,
+    authPWVersion2: hex64.optional(),
+    wrapKb: hex64.optional(),
+    wrapKbVersion2: hex64.optional(),
+    clientSalt: clientSalt.optional(),
+    recoveryKeyId: z.string().max(32).regex(HEX_STRING).optional(),
+    sessionToken: convertedBoolean.optional(),
+    isFirefoxMobileClient: convertedBoolean.optional(),
+    includeRecoveryKeyPrompt: convertedBoolean.optional(),
+  })
+  // A v2 reset needs the whole v2 key set. A v1 reset sends wrapKb only with
+  // a recovery key, and a recovery key only with wrapKb.
+  .refine((v) =>
+    v.authPWVersion2
+      ? !!(v.wrapKb && v.wrapKbVersion2 && v.clientSalt)
+      : !v.recoveryKeyId === !v.wrapKb
+  );
+export type AccountResetRequest = z.infer<typeof accountResetRequestSchema>;
+
+/** POST /account/destroy. The auth server adds its email checks. */
+export const accountDestroyRequestSchema = z.object({
+  email,
+  authPW: hex64,
+  originalLoginEmail: email.optional(),
+});
+export type AccountDestroyRequest = z.infer<typeof accountDestroyRequestSchema>;

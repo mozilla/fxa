@@ -6,17 +6,13 @@ import { ConfigType } from '../../config';
 import { OAuth2Client } from 'google-auth-library';
 import * as random from '../crypto/random';
 import * as jose from 'jose';
-import validators from './validators';
 import {
   Provider,
   PROVIDER,
   PROVIDER_NAME,
 } from '@fxa/shared/db/mysql/legacy/models/auth/linked-account';
 import THIRD_PARTY_AUTH_DOCS from '../../docs/swagger/third-party-auth-api';
-import isA from 'joi';
-import DESCRIPTION from '../../docs/swagger/shared/descriptions';
 import { AppError as error } from '@fxa/accounts/errors';
-import { schema as METRICS_CONTEXT_SCHEMA } from '../metrics/context';
 import {
   checkBlocklists,
   notifyAttachedServicesForAccountSession,
@@ -48,12 +44,12 @@ import { Container } from 'typedi';
 import { FxaMailer } from '../senders/fxa-mailer';
 import { FxaMailerFormat } from '../senders/fxa-mailer-format';
 import {
+  linkedAccountLoginRequestSchema,
+  linkedAccountLoginResponseSchema,
   linkedAccountUnlinkRequestSchema,
   linkedAccountUnlinkResponseSchema,
 } from '@fxa/accounts/dto';
 import { zodValidator } from './utils/zod';
-
-const HEX_STRING = validators.HEX_STRING;
 
 // Apple uses the same URL for the audience of the client-secret JWT we send
 // and for the issuer of the id_tokens we verify, but the two roles are
@@ -755,28 +751,10 @@ export const linkedAccountRoutes = (
       options: {
         ...THIRD_PARTY_AUTH_DOCS.LINKED_ACCOUNT_LOGIN_POST,
         validate: {
-          payload: isA.object({
-            idToken: validators.thirdPartyIdToken,
-            provider: validators.thirdPartyProvider,
-            code: validators.thirdPartyOAuthCode,
-            metricsContext: METRICS_CONTEXT_SCHEMA,
-            service: validators.service.optional(),
-          }),
+          payload: zodValidator(linkedAccountLoginRequestSchema),
         },
         response: {
-          schema: isA.object({
-            uid: isA.string().regex(HEX_STRING).required(),
-            sessionToken: isA.string().regex(HEX_STRING).required(),
-            providerUid: isA
-              .string()
-              .required()
-              .description(DESCRIPTION.providerUid),
-            email: isA.string().required().description(DESCRIPTION.email),
-            verificationMethod: isA
-              .string()
-              .optional()
-              .description(DESCRIPTION.verificationMethod),
-          }),
+          schema: zodValidator(linkedAccountLoginResponseSchema),
         },
       },
       handler: async (request: AuthRequest) =>

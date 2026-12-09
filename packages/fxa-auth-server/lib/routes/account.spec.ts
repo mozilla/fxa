@@ -5,8 +5,11 @@
 import { createMock, DeepMocked } from '@golevelup/ts-jest';
 import { PasskeyService } from '@fxa/accounts/passkey';
 import {
+  accountCreateResponseSchema,
   accountEmailBounceStatusResponseSchema,
   accountEmailsResponseSchema,
+  accountKeysResponseSchema,
+  accountLoginResponseSchema,
   accountProfileResponseSchema,
   accountResponseSchema,
   accountStatusQuerySchema,
@@ -1551,23 +1554,22 @@ describe('/account/create', () => {
     'first@example.123',
   ])('rejects %s in the payload schema', (email) => {
     const { route } = setup();
-    const { error: validationError } = (
-      route.options as any
-    ).validate.payload.validate({ email, authPW: new Array(65).join('f') });
-
-    expect(validationError).toBeDefined();
+    expect(() =>
+      (route.options as any).validate.payload.validate({
+        email,
+        authPW: new Array(65).join('f'),
+      })
+    ).toThrow();
   });
 
   it('accepts a normal address in the payload schema', () => {
     const { route } = setup();
-    const { error: validationError } = (
-      route.options as any
-    ).validate.payload.validate({
-      email: 'user@example.com',
-      authPW: new Array(65).join('f'),
-    });
-
-    expect(validationError).toBeUndefined();
+    expect(() =>
+      (route.options as any).validate.payload.validate({
+        email: 'user@example.com',
+        authPW: new Array(65).join('f'),
+      })
+    ).not.toThrow();
   });
 });
 
@@ -4310,15 +4312,13 @@ describe('/account/destroy', () => {
     });
 
     it('accepts originalLoginEmail in the payload schema', () => {
-      const { error: validationError } = (
-        buildRoute().options as any
-      ).validate.payload.validate({
-        email: 'primary@example.com',
-        authPW: new Array(65).join('f'),
-        originalLoginEmail: 'primary@example.com',
-      });
-
-      expect(validationError).toBeUndefined();
+      expect(() =>
+        (buildRoute().options as any).validate.payload.validate({
+          email: 'primary@example.com',
+          authPW: new Array(65).join('f'),
+          originalLoginEmail: 'primary@example.com',
+        })
+      ).not.toThrow();
     });
   });
 
@@ -4870,6 +4870,199 @@ describe('/account/status validation', () => {
     expect(() =>
       options('POST').response.schema.validate(response)
     ).not.toThrow();
+  });
+});
+
+describe('account create, login, keys, reset and destroy validation', () => {
+  const routes = makeRoutes({
+    config: { smtp: { redirectDomain: 'example.com' } },
+  });
+  const options = (path: string, method = 'POST') =>
+    getRoute(routes, path, method).options;
+  // Request validation runs with the server's stripUnknown: true.
+  const joiResult = (schema: Joi.Schema, value: unknown) => {
+    const { error, value: out } = schema.validate(value, {
+      stripUnknown: true,
+    });
+    return error ? 'invalid' : out;
+  };
+  const zodResult = (validator: any, value: unknown) => {
+    try {
+      return validator.validate(value);
+    } catch {
+      return 'invalid';
+    }
+  };
+  const hex = (c: string) => c.repeat(64);
+  const email = 'user@example.com';
+  const authPW = hex('a');
+  const clientSalt =
+    'identity.mozilla.com/picl/v1/quickStretchV2:0123456789abcdef0123456789abcdef';
+  const v2 = {
+    authPWVersion2: hex('b'),
+    wrapKb: hex('c'),
+    wrapKbVersion2: hex('d'),
+    clientSalt,
+  };
+  // Joi reference schemas for the parity checks.
+  const redirectTo = validators.redirectTo('example.com').optional();
+  const metricsContext = require('../metrics/context').schema;
+  const joiCreatePayload = Joi.object({
+    email: validators.strictEmail().required(),
+    authPW: validators.authPW,
+    authPWVersion2: validators.authPWVersion2.optional(),
+    wrapKb: validators.wrapKb.optional(),
+    wrapKbVersion2: validators.wrapKb.optional(),
+    clientSalt: validators.clientSalt.optional(),
+    service: validators.service,
+    redirectTo,
+    resume: Joi.string().max(2048).optional(),
+    metricsContext,
+    style: Joi.string().allow('trailhead').optional(),
+    verificationMethod: validators.verificationMethod.optional(),
+  }).and('authPWVersion2', 'wrapKb', 'wrapKbVersion2', 'clientSalt');
+  const joiLoginPayload = Joi.object({
+    email: validators.email().required(),
+    authPW: validators.authPW,
+    service: validators.service,
+    redirectTo,
+    resume: Joi.string().optional(),
+    reason: Joi.string().max(16).optional(),
+    unblockCode: Joi.string().regex(validators.BASE_36).length(8).optional(),
+    metricsContext,
+    originalLoginEmail: validators.email().optional(),
+    verificationMethod: validators.verificationMethod.optional(),
+    sendSigninVerificationEmail: Joi.boolean().optional(),
+  });
+  const joiKeysQuery = Joi.object({
+    keys: Joi.boolean().optional(),
+    service: validators.service,
+  });
+  const joiResetPayload = Joi.object({
+    authPW: validators.authPW,
+    authPWVersion2: validators.authPW.optional(),
+    wrapKb: validators.wrapKb.optional(),
+    wrapKbVersion2: validators.wrapKb.optional(),
+    clientSalt: validators.clientSalt.optional(),
+    recoveryKeyId: validators.recoveryKeyId.optional(),
+    sessionToken: Joi.boolean().optional(),
+    isFirefoxMobileClient: Joi.boolean().optional(),
+    includeRecoveryKeyPrompt: Joi.boolean().optional(),
+  }).custom((value, helper) => {
+    if (value.authPWVersion2 && !value.wrapKb) {
+      return helper.error('any.invalid');
+    }
+    if (value.authPWVersion2 && !value.wrapKbVersion2) {
+      return helper.error('any.invalid');
+    }
+    if (value.authPWVersion2 && !value.clientSalt) {
+      return helper.error('any.invalid');
+    }
+    if (!value.authPWVersion2 && value.recoveryKeyId && !value.wrapKb) {
+      return helper.error('any.invalid');
+    }
+    if (!value.authPWVersion2 && value.wrapKb && !value.recoveryKeyId) {
+      return helper.error('any.invalid');
+    }
+    return value;
+  });
+  const joiDestroyPayload = Joi.object({
+    email: validators.email().required(),
+    authPW: validators.authPW,
+    originalLoginEmail: validators.email().optional(),
+  });
+
+  it.each([
+    { keys: 'FALSE', service: 'sync' },
+    { keys: 'yes' },
+    { keys: true, unknownKey: '1' },
+  ])('create query %p matches Joi', (query) => {
+    expect(zodResult(options('/account/create').validate.query, query)).toEqual(
+      joiResult(joiKeysQuery, query)
+    );
+  });
+
+  it.each([
+    {},
+    { email, authPW },
+    { email, authPW, unknownKey: 1 },
+    { email, authPW, ...v2 },
+    { email, authPW, ...v2, clientSalt: undefined },
+    { email, authPW, wrapKb: hex('c') },
+    { email, authPW, ...v2, clientSalt: 'nope' },
+    { email: 'first.last.@example.com', authPW },
+    { email, authPW: 'abc' },
+    { email, authPW, redirectTo: 'https://example.com/x' },
+    { email, authPW, redirectTo: 'https://evil.com/x' },
+    { email, authPW, resume: '' },
+    { email, authPW, style: 'trailhead' },
+    { email, authPW, verificationMethod: 'email-otp' },
+    { email, authPW, verificationMethod: 'sms' },
+    { email, authPW, metricsContext: { flowId: hex('e'), flowBeginTime: 1 } },
+  ])('create payload %p matches Joi', (payload) => {
+    expect(
+      zodResult(options('/account/create').validate.payload, payload)
+    ).toEqual(joiResult(joiCreatePayload, payload));
+  });
+
+  it.each([
+    {},
+    { email, authPW },
+    { email, authPW, unknownKey: 1 },
+    { email: 'bad', authPW },
+    { email, authPW, unblockCode: 'ABCD1234' },
+    { email, authPW, unblockCode: 'ABC' },
+    { email, authPW, reason: 'r'.repeat(17) },
+    { email, authPW, sendSigninVerificationEmail: 'false' },
+    { email, authPW, originalLoginEmail: email },
+    { email, authPW, redirectTo: 'https://evil.com/x' },
+  ])('login payload %p matches Joi', (payload) => {
+    expect(
+      zodResult(options('/account/login').validate.payload, payload)
+    ).toEqual(joiResult(joiLoginPayload, payload));
+  });
+
+  it.each([
+    { authPW },
+    { authPW, unknownKey: 1 },
+    { authPW, ...v2 },
+    { authPW, ...v2, wrapKbVersion2: undefined },
+    { authPW, authPWVersion2: hex('b') },
+    { authPW, wrapKb: hex('c') },
+    { authPW, recoveryKeyId: 'ab' },
+    { authPW, wrapKb: hex('c'), recoveryKeyId: 'ab' },
+    { authPW, ...v2, recoveryKeyId: 'ab' },
+    { authPW, sessionToken: 'true', isFirefoxMobileClient: 'false' },
+    { authPW, includeRecoveryKeyPrompt: 'yes' },
+    {},
+  ])('reset payload %p matches Joi', (payload) => {
+    expect(
+      zodResult(options('/account/reset').validate.payload, payload)
+    ).toEqual(joiResult(joiResetPayload, payload));
+  });
+
+  it.each([
+    {},
+    { email, authPW },
+    { email, authPW, unknownKey: 1 },
+    { email, authPW, originalLoginEmail: 'bad' },
+    { email: 'user@é', authPW },
+  ])('destroy payload %p matches Joi', (payload) => {
+    expect(
+      zodResult(options('/account/destroy').validate.payload, payload)
+    ).toEqual(joiResult(joiDestroyPayload, payload));
+  });
+
+  it('uses the shared response DTOs', () => {
+    expect(options('/account/create').response.schema.zodSchema).toBe(
+      accountCreateResponseSchema
+    );
+    expect(options('/account/login').response.schema.zodSchema).toBe(
+      accountLoginResponseSchema
+    );
+    expect(options('/account/keys', 'GET').response.schema.zodSchema).toBe(
+      accountKeysResponseSchema
+    );
   });
 });
 
