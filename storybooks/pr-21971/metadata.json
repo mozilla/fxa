@@ -1,8 +1,8 @@
 {
-  "commit": "2ae7bc4813c48a9757369138c37ca1e15f0d68e9",
+  "commit": "7e9cb17e48b9856109d436c1d4a6382aae40e50f",
   "summary": "feat(auth): port recovery email status and resend_code routes to Zod",
   "description": "Because:\n- GET /recovery_email/status and POST /recovery_email/resend_code still used Joi.\n- A resend_code request with no body failed with errno 109.\n\nThis commit:\n- Adds Zod query, payload and response DTOs for both routes.\n- Gives resend_code the shared z.strictObject({}) response schema.\n- Removes the Joi schemas and auth.payload 'required' from the routes.\n- Types the two fxa-auth-client methods with the DTO types.\n- Adds Joi parity tests and a test for a request with no body.\n\nCloses FXA-15292",
-  "timestamp": 1796829379000,
+  "timestamp": 1796830409000,
   "storybooks": [
     "fxa-admin-panel",
     "fxa-settings"
