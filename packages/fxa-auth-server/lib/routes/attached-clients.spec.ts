@@ -10,6 +10,7 @@ import Joi from 'joi';
 
 const mocks = require('../../test/mocks');
 const validators = require('./validators');
+const DEVICES_SCHEMA = require('../devices').schema;
 const { getRoute } = require('../../test/routes_helpers');
 const { AppError: error } = require('@fxa/accounts/errors');
 const { computeSessionTokenHandle } = require('./utils/session-token-handle');
@@ -435,6 +436,111 @@ describe('/account/attached_clients', () => {
     const result = await route(request);
 
     expect(result).toHaveLength(1);
+  });
+
+  it('accepts the same query and responses as the Joi schemas it replaces', () => {
+    const hex = Joi.string().regex(validators.HEX_STRING);
+    const timestamp = Joi.number().min(0);
+    const joiQuery = Joi.object({
+      filterIdleDevicesTimestamp: Joi.number().optional(),
+    });
+    const joiResponse = Joi.array().items(
+      Joi.object({
+        clientId: hex.allow(null).required(),
+        deviceId: DEVICES_SCHEMA.id.allow(null).required(),
+        sessionTokenHandle: hex.allow(null).required(),
+        refreshTokenId: hex.allow(null).required(),
+        isCurrentSession: Joi.boolean().required(),
+        isSyncCapable: Joi.boolean().required(),
+        deviceType: DEVICES_SCHEMA.type.allow(null).required(),
+        name: DEVICES_SCHEMA.nameResponse.allow('').allow(null).required(),
+        createdTime: timestamp.required().allow(null),
+        createdTimeFormatted: Joi.string().optional().allow(''),
+        lastAccessTime: timestamp.required().allow(null),
+        lastAccessTimeFormatted: Joi.string().optional().allow(''),
+        approximateLastAccessTime: timestamp.optional(),
+        approximateLastAccessTimeFormatted: Joi.string().optional().allow(''),
+        scope: Joi.array().items(validators.storedScope).required().allow(null),
+        location: DEVICES_SCHEMA.location,
+        userAgent: Joi.string().max(255).required().allow(''),
+        os: Joi.string().max(255).allow('').allow(null),
+      })
+    );
+    const { validate, response } = getRoute(
+      makeRoutes({ config, log, db }),
+      '/account/attached_clients'
+    ).options;
+    const answer = (
+      joi: Joi.Schema,
+      zod: any,
+      input: unknown,
+      strip: boolean
+    ) => {
+      const { error, value } = joi.validate(input, { stripUnknown: strip });
+      let out: unknown;
+      try {
+        out = zod.validate(input);
+      } catch {
+        out = 'invalid';
+      }
+      expect([input, out]).toEqual([input, error ? 'invalid' : value]);
+    };
+
+    for (const query of [
+      {},
+      { filterIdleDevicesTimestamp: '1700000000000' },
+      { filterIdleDevicesTimestamp: ' 1e3 ' },
+      { filterIdleDevicesTimestamp: 5 },
+      { filterIdleDevicesTimestamp: '' },
+      { filterIdleDevicesTimestamp: 'abc' },
+      { filterIdleDevicesTimestamp: '1', extra: 'x' },
+    ]) {
+      answer(joiQuery, validate.query, query, true);
+    }
+
+    const client = {
+      clientId: null,
+      deviceId: 'a'.repeat(32),
+      sessionTokenHandle: 'b'.repeat(64),
+      refreshTokenId: null,
+      isCurrentSession: true,
+      isSyncCapable: false,
+      deviceType: 'mobile',
+      name: 'test device \ud83c\udf53',
+      createdTime: 1700000000000,
+      createdTimeFormatted: 'a few seconds ago',
+      lastAccessTime: 1700000000000,
+      lastAccessTimeFormatted: 'a few seconds ago',
+      approximateLastAccessTime: 1700000000000,
+      approximateLastAccessTimeFormatted: '',
+      scope: null,
+      location: { country: 'United States', stateCode: null },
+      userAgent: 'Firefox 120, Ubuntu',
+      os: 'Ubuntu',
+    };
+    for (const body of [
+      [client],
+      [{ ...client, location: undefined, os: undefined }],
+      [{ ...client, name: '', userAgent: '', os: null, location: {} }],
+      [{ ...client, scope: ['profile', ''], clientId: '1234567890abcdef' }],
+      [{ ...client, createdTime: null, lastAccessTime: null }],
+      [{ ...client, deviceType: '' }],
+      [{ ...client, deviceType: 'x'.repeat(17) }],
+      [{ ...client, deviceId: 'a'.repeat(30) }],
+      [{ ...client, clientId: '' }],
+      [{ ...client, createdTime: -1 }],
+      [{ ...client, scope: ['bad"scope'] }],
+      [{ ...client, location: { city: '' } }],
+      [{ ...client, location: null }],
+      [{ ...client, location: { zip: '1' } }],
+      [{ ...client, approximateLastAccessTime: null }],
+      [{ ...client, os: 'x'.repeat(256) }],
+      [{ ...client, sessionTokenId: 'c'.repeat(64) }],
+      [{ ...client, isSyncCapable: undefined }],
+      [],
+    ]) {
+      answer(joiResponse, response.schema, body, false);
+    }
   });
 });
 

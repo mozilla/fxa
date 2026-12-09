@@ -5,6 +5,8 @@
 import {
   attachedClientDestroyRequestSchema,
   attachedClientDestroyResponseSchema,
+  attachedClientsQuerySchema,
+  attachedClientsResponseSchema,
 } from './attached-client.dto';
 
 const CLIENT_ID = 'a'.repeat(16);
@@ -60,6 +62,85 @@ describe('attachedClientDestroyResponseSchema', () => {
     );
     expect(
       attachedClientDestroyResponseSchema.safeParse({ x: 1 }).success
+    ).toBe(false);
+  });
+});
+
+describe('attachedClientsQuerySchema', () => {
+  it('converts a string timestamp and strips unknown keys', () => {
+    expect(
+      attachedClientsQuerySchema.parse({
+        filterIdleDevicesTimestamp: '1700000000000',
+        extra: 'x',
+      })
+    ).toEqual({ filterIdleDevicesTimestamp: 1700000000000 });
+  });
+
+  it('rejects a timestamp that is not a number', () => {
+    expect(
+      attachedClientsQuerySchema.safeParse({
+        filterIdleDevicesTimestamp: 'abc',
+      }).success
+    ).toBe(false);
+  });
+});
+
+describe('attachedClientsResponseSchema', () => {
+  // The two clients of attached_clients_tests.in.spec.ts.
+  const fixture = [
+    {
+      clientId: null,
+      deviceId: 'a'.repeat(32),
+      sessionTokenHandle: 'b'.repeat(64),
+      refreshTokenId: null,
+      isCurrentSession: true,
+      isSyncCapable: false,
+      deviceType: 'mobile',
+      name: 'test device \ud83c\udf53\ud83d\udd25\u5728\ud834\udf06',
+      createdTime: 1700000000000,
+      createdTimeFormatted: 'a few seconds ago',
+      lastAccessTime: 1700000000000,
+      lastAccessTimeFormatted: 'a few seconds ago',
+      approximateLastAccessTime: 1700000000000,
+      approximateLastAccessTimeFormatted: 'a few seconds ago',
+      scope: null,
+      location: {},
+      userAgent: 'Firefox 120',
+      os: null,
+    },
+    {
+      clientId: '3c49430b43dfba77',
+      deviceId: null,
+      sessionTokenHandle: null,
+      refreshTokenId: 'c'.repeat(64),
+      isCurrentSession: false,
+      isSyncCapable: false,
+      deviceType: null,
+      name: 'Android Components Reference Browser',
+      createdTime: 1700000000000,
+      createdTimeFormatted: 'a few seconds ago',
+      lastAccessTime: 1700000000000,
+      lastAccessTimeFormatted: 'a few seconds ago',
+      scope: ['profile', 'https://identity.mozilla.com/apps/oldsync'],
+      userAgent: '',
+      os: null,
+    },
+  ];
+
+  it('accepts the integration test clients as they are', () => {
+    expect(attachedClientsResponseSchema.parse(fixture)).toEqual(fixture);
+  });
+
+  it('rejects an unknown key at each depth', () => {
+    expect(
+      attachedClientsResponseSchema.safeParse([
+        { ...fixture[0], sessionTokenId: 'd'.repeat(64) },
+      ]).success
+    ).toBe(false);
+    expect(
+      attachedClientsResponseSchema.safeParse([
+        { ...fixture[0], location: { zip: '1' } },
+      ]).success
     ).toBe(false);
   });
 });

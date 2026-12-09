@@ -2,7 +2,12 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { Account, AttachedClient, getNextAvatar } from './Account';
+import {
+  Account,
+  AttachedClient,
+  getNextAvatar,
+  mapAttachedClient,
+} from './Account';
 import {
   sessionToken,
   sessionToken as mockSessionToken,
@@ -504,6 +509,53 @@ describe('Account', () => {
 
       expect(mockAuthClient.account).not.toHaveBeenCalled();
       expect(updateExtendedAccountState).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('mapAttachedClient', () => {
+    const raw: Parameters<typeof mapAttachedClient>[0] = {
+      clientId: null,
+      deviceId: null,
+      sessionTokenHandle: 'ab',
+      refreshTokenId: null,
+      isCurrentSession: true,
+      isSyncCapable: false,
+      deviceType: null,
+      name: null,
+      createdTime: null,
+      lastAccessTime: null,
+      scope: null,
+      userAgent: '',
+    };
+
+    it('keeps a null clientId and fills the other keys the server can leave out', () => {
+      expect(mapAttachedClient(raw)).toMatchObject({
+        clientId: null,
+        lastAccessTime: 0,
+        lastAccessTimeFormatted: '',
+        approximateLastAccessTime: null,
+        approximateLastAccessTimeFormatted: null,
+        os: null,
+      });
+    });
+
+    it('sends a null clientId when it disconnects a mapped client', async () => {
+      const authClient = {
+        attachedClientDestroy: jest.fn().mockResolvedValue({}),
+      };
+      (sessionToken as jest.Mock).mockReturnValue('tok');
+      (getFullAccountData as jest.Mock).mockReturnValue({
+        uid: 'uid',
+        attachedClients: [],
+      });
+      const account = new Account(authClient as unknown as AuthClient);
+
+      await account.disconnectClient(mapAttachedClient(raw));
+
+      expect(authClient.attachedClientDestroy).toHaveBeenCalledWith(
+        'tok',
+        expect.objectContaining({ clientId: null, sessionTokenHandle: 'ab' })
+      );
     });
   });
 });

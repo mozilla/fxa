@@ -1,32 +1,21 @@
 /* This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+import type { AttachedClient as AttachedClientResponse } from '@fxa/accounts/dto';
 import { Location } from './Location';
 
-export type AttachedClient = {
-  clientId: string | null;
-  deviceId: string | null;
-  sessionTokenId: string | null;
-  refreshTokenId: string | null;
-  isCurrentSession: boolean;
-  /**
-   * True when the device registered the send-tab command, which Firefox only
-   * does while it holds the Sync key. Means "can sync", not "is syncing".
-   */
-  isSyncCapable: boolean;
-  deviceType?: string | null;
-  name?: string | null;
-  scope: Array<string> | null;
-  location: Partial<Location> | null;
-  userAgent: string;
-  os: string | null;
-  createdTime?: number | null;
-  createdTimeFormatted?: string;
-  lastAccessTime?: number | null;
-  lastAccessTimeFormatted?: string;
-  approximateLastAccessTime?: number;
-  approximateLastAccessTimeFormatted?: string;
-};
+// Keys that the factory sets in a later merge step.
+type MergedLater = 'deviceType' | 'name' | 'createdTime' | 'lastAccessTime';
+
+/** GET /account/attached_clients item, before the route renames sessionTokenId. */
+export type AttachedClient = Omit<
+  AttachedClientResponse,
+  'sessionTokenHandle' | 'location' | MergedLater
+> &
+  Partial<Pick<AttachedClientResponse, MergedLater>> & {
+    sessionTokenId: string | null;
+    location: Partial<Location> | null;
+  };
 
 export const attachedClientsDefaults: AttachedClient = {
   clientId: null,
