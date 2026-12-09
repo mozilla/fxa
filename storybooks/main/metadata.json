@@ -1,8 +1,8 @@
 {
-  "commit": "9002e4619af39283791b4e04e9ab2b0ff04dc353",
-  "summary": "Merge pull request #21978 from mozilla/fxa-15213",
-  "description": "refactor(auth): port session and account status routes to Zod",
-  "timestamp": 1796852750000,
+  "commit": "40b174e5e5b34044d128f1d8ba66dec9ee9e34c6",
+  "summary": "Merge pull request #21974 from mozilla/fxa-15298",
+  "description": "refactor(auth): port POST /oauth/id-token-verify to Zod",
+  "timestamp": 1796852806000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
