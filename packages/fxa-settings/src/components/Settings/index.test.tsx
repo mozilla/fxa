@@ -384,6 +384,49 @@ describe('Settings App', () => {
     warnSpy.mockRestore();
   });
 
+  it('redirects to root when sessionStatus details omit sessionVerified', async () => {
+    // this warning is expected, so we don't want to see it in the test output
+    const warnSpy = jest.spyOn(console, 'warn').mockImplementation((msg) => {
+      if (
+        msg === 'Account or email verification is required to access /settings!'
+      )
+        return;
+    });
+    mockSessionStatus.mockResolvedValue({
+      details: { sessionVerificationMeetsMinimumAAL: true },
+    });
+
+    renderWithRouter(
+      <AppContext.Provider value={mockAppContext()}>
+        <Subject />
+      </AppContext.Provider>,
+      { route: SETTINGS_PATH }
+    );
+
+    await waitFor(() => {
+      expect(mockNavigateWithQuery).toHaveBeenCalledWith('/', undefined);
+    });
+    warnSpy.mockRestore();
+  });
+
+  it('does not redirect to signin_totp_code when sessionStatus details omit the AAL field', async () => {
+    mockSessionStatus.mockResolvedValue({
+      details: { sessionVerified: true },
+    });
+
+    const { getByTestId } = renderWithRouter(
+      <AppContext.Provider value={mockAppContext()}>
+        <Subject />
+      </AppContext.Provider>,
+      { route: SETTINGS_PATH }
+    );
+
+    await waitFor(() => {
+      expect(getByTestId('settings-profile')).toBeInTheDocument();
+    });
+    expect(mockNavigateWithQuery).not.toHaveBeenCalled();
+  });
+
   it('redirects to signin_totp_code with correct state when AAL is not met', async () => {
     // this warning is expected, so we don't want to see it in the test output
     const warnSpy = jest.spyOn(console, 'warn').mockImplementation((msg) => {

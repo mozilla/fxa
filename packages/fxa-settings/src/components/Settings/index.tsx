@@ -158,7 +158,7 @@ export const Settings = ({
         const { details } = await authClient.sessionStatus(sessionToken()!);
         setSessionVerified(details?.sessionVerified ?? false);
         setSessionVerificationMeetsAAL(
-          details?.sessionVerificationMeetsMinimumAAL ?? false
+          details?.sessionVerificationMeetsMinimumAAL
         );
       } catch (error) {
         setSessionVerified(false);
