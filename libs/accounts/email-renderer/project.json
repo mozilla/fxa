@@ -38,7 +38,10 @@
     "build-css": {
       "cache": true,
       "executor": "nx:run-commands",
-      "inputs": ["{projectRoot}/src/**/*.scss"],
+      "inputs": [
+        "{projectRoot}/src/**/*.scss",
+        "{projectRoot}/src/sass-compile-files.ts"
+      ],
       "outputs": ["{projectRoot}/src/css"],
       "options": {
         "commands": [
@@ -47,7 +50,7 @@
       }
     },
     "test-unit": {
-      "dependsOn": ["l10n-merge"],
+      "dependsOn": ["l10n-merge", "build-css"],
       "executor": "@nx/jest:jest",
       "outputs": [
         "{workspaceRoot}/coverage/{projectRoot}",
