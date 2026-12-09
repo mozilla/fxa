@@ -1,8 +1,8 @@
 {
-  "commit": "3fa36be886fbca796834ded24777b36db5b53fd3",
+  "commit": "35af0c2ac573a01a1723c4500ef17feb547500a2",
   "summary": "refactor(auth): port GET /oauth/subscriptions/active to Zod",
   "description": "Because:\n\n* FxA auth server route schemas move to shared Zod DTOs.\n\nThis commit:\n\n* Adds the active subscriptions response DTO to @fxa/accounts/dto\n* Validates the GET /oauth/subscriptions/active response with Zod\n* Removes the unused Joi activeSubscriptionValidator\n* Types getActiveSubscriptions in fxa-auth-client from the DTO\n\nCloses FXA-15297",
-  "timestamp": 1796828833000,
+  "timestamp": 1796831431000,
   "storybooks": [
     "fxa-admin-panel",
     "fxa-settings"
