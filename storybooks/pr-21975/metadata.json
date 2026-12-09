@@ -1,0 +1,11 @@
+{
+  "commit": "c5a762bcb5fdea7cd187be35a2f057184b8f9624",
+  "summary": "fix(emails): color Gmail's auto-linked footer address like other links",
+  "description": "Because:\n - Gmail wraps the footer postal address in its own link to Maps after\n   delivery, styled in its default blue next to the Nova purple links.\n - Inlined CSS can't reach an anchor that doesn't exist at render time.\n\nThis commit:\n - Adds a head mj-style in the FxA layout coloring .text-footer a.\n - Updates the FxA-layout snapshots for the new style block.\n\nCloses #FXA-15305",
+  "timestamp": 1796842003000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel"
+  ],
+  "deployDir": "deploy/"
+}
