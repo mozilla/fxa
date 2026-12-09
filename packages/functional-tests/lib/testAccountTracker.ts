@@ -12,7 +12,8 @@ import { Credentials } from './targets';
 import { BaseTarget } from './targets/base';
 import { MfaScope } from 'fxa-settings/src/lib/types';
 import { getTotpCode } from './totp';
-import { SessionStatus, SignedInAccountData } from 'fxa-auth-client/lib/client';
+import type { SessionStatusResponse } from '@fxa/accounts/dto';
+import { SignedInAccountData } from 'fxa-auth-client/lib/client';
 
 enum EmailPrefix {
   BLOCKED = 'blocked',
@@ -474,7 +475,9 @@ export class TestAccountTracker {
     const { sessionToken } = await this.target.authClient.signIn(
       {
         primary: account.email,
-        original: account.originalEmail || account.email,
+        original:
+          ('originalEmail' in account && account.originalEmail) ||
+          account.email,
       },
       account.password,
       {},
@@ -486,7 +489,7 @@ export class TestAccountTracker {
       this.checkIfAccountHas2FA(sessionToken),
     ]);
 
-    if (!status.details.sessionVerified && !has2FA) {
+    if (!status.details?.sessionVerified && !has2FA) {
       await this.target.authClient.sessionResendVerifyCode(sessionToken);
 
       const [shortCodePromise, loginCodePromise] = [
@@ -499,7 +502,7 @@ export class TestAccountTracker {
     }
 
     const hasSecret = 'secret' in account && account.secret;
-    const needsElevation = !status.details.sessionVerificationMeetsMinimumAAL;
+    const needsElevation = !status.details?.sessionVerificationMeetsMinimumAAL;
 
     if (needsElevation && has2FA && !hasSecret) {
       throw new Error(
@@ -526,7 +529,9 @@ export class TestAccountTracker {
     await this.target.authClient.accountDestroy(
       {
         primary: account.email,
-        original: account.originalEmail || account.email,
+        original:
+          ('originalEmail' in account && account.originalEmail) ||
+          account.email,
       },
       account.password,
       {},
@@ -642,9 +647,9 @@ export class TestAccountTracker {
   private async elevateToAal2(
     secret: string,
     sessionToken: string,
-    status: SessionStatus
+    status: SessionStatusResponse
   ): Promise<void> {
-    if (status.details.sessionVerificationMeetsMinimumAAL) {
+    if (status.details?.sessionVerificationMeetsMinimumAAL) {
       return;
     }
 

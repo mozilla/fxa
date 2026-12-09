@@ -218,8 +218,8 @@ export const cachedSignIn = async (
 
     // after accountProfile data is retrieved we must check verified status
     const { details } = await authClient.sessionStatus(sessionToken);
-    const sessionVerified = details.sessionVerified;
-    const emailVerified = details.accountEmailVerified;
+    const sessionVerified = !!details?.sessionVerified;
+    const emailVerified = !!details?.accountEmailVerified;
 
     let verificationMethod;
     let verificationReason;

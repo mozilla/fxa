@@ -9,14 +9,15 @@ const isA = require('joi');
 const requestHelper = require('../routes/utils/request_helper');
 const validators = require('./validators');
 const SESSION_DOCS = require('../../docs/swagger/session-api').default;
-const DESCRIPTION = require('../../docs/swagger/shared/descriptions').default;
 const HEX_STRING = validators.HEX_STRING;
 const { recordSecurityEvent } = require('./utils/security-event');
 const { zodValidator } = require('./utils/zod');
 const {
+  sessionDestroyRequestSchema,
   sessionReauthQuerySchema,
   sessionReauthRequestSchema,
   sessionReauthResponseSchema,
+  sessionStatusResponseSchema,
   sessionVerifyCodeRequestSchema,
   sessionVerifyCodeResponseSchema,
   unblockCode,
@@ -86,17 +87,7 @@ module.exports = function (
           // do hawk payload validation otherwise we may break existing clients
         },
         validate: {
-          payload: isA
-            .object({
-              customSessionTokenHandle: isA
-                .string()
-                .min(64)
-                .max(64)
-                .regex(HEX_STRING)
-                .optional()
-                .description(DESCRIPTION.customSessionTokenHandle),
-            })
-            .allow(null),
+          payload: zodValidator(sessionDestroyRequestSchema),
         },
       },
       handler: async function (request) {
@@ -353,17 +344,7 @@ module.exports = function (
           strategies: ['sessionTokenBearer', 'sessionToken'],
         },
         response: {
-          schema: isA.object({
-            state: isA.string().required(),
-            uid: isA.string().regex(HEX_STRING).required(),
-            details: isA.object({
-              accountEmailVerified: isA.boolean(),
-              sessionVerificationMethod: isA.string().allow(null),
-              sessionVerified: isA.boolean(),
-              sessionVerificationMeetsMinimumAAL: isA.boolean(),
-              verified: isA.boolean(), // Deprecated!
-            }),
-          }),
+          schema: zodValidator(sessionStatusResponseSchema),
         },
       },
       handler: async function (request) {

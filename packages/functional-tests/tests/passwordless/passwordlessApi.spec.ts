@@ -448,7 +448,7 @@ test.describe('severity-2', () => {
           result.sessionToken
         );
         expect(status.state).toBe('verified');
-        expect(status.details.sessionVerified).toBe(true);
+        expect(status.details?.sessionVerified).toBe(true);
 
         await target.authClient.createPassword(
           result.sessionToken,

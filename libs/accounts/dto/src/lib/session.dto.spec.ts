@@ -3,9 +3,11 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import {
+  sessionDestroyRequestSchema,
   sessionReauthQuerySchema,
   sessionReauthRequestSchema,
   sessionReauthResponseSchema,
+  sessionStatusResponseSchema,
   sessionVerifyCodeRequestSchema,
   sessionVerifyCodeResponseSchema,
 } from './session.dto';
@@ -102,5 +104,59 @@ describe('sessionVerifyCodeResponseSchema', () => {
     expect(sessionVerifyCodeResponseSchema.safeParse({ a: 1 }).success).toBe(
       false
     );
+  });
+});
+
+describe('sessionDestroyRequestSchema', () => {
+  const customSessionTokenHandle = 'a'.repeat(64);
+
+  it.each([null, undefined])('accepts a missing body (%p)', (body) => {
+    expect(sessionDestroyRequestSchema.parse(body)).toBe(body);
+  });
+
+  it('keeps customSessionTokenHandle and strips unknown keys', () => {
+    expect(
+      sessionDestroyRequestSchema.parse({ customSessionTokenHandle, extra: 1 })
+    ).toEqual({ customSessionTokenHandle });
+  });
+
+  it.each(['a'.repeat(63), 'g'.repeat(64)])(
+    'rejects customSessionTokenHandle=%p',
+    (bad) => {
+      expect(
+        sessionDestroyRequestSchema.safeParse({ customSessionTokenHandle: bad })
+          .success
+      ).toBe(false);
+    }
+  );
+});
+
+describe('sessionStatusResponseSchema', () => {
+  const response = {
+    state: 'verified',
+    uid: 'ab'.repeat(16),
+    details: {
+      accountEmailVerified: true,
+      sessionVerificationMethod: null,
+      sessionVerified: true,
+      sessionVerificationMeetsMinimumAAL: true,
+      verified: true,
+    },
+  };
+
+  it('accepts the handler response, with the deprecated verified', () => {
+    expect(sessionStatusResponseSchema.parse(response)).toEqual(response);
+  });
+
+  it.each([
+    ['no state', { state: undefined }],
+    ['a non-hex uid', { uid: 'xyz' }],
+    ['an unknown key', { extra: 1 }],
+    ['an unknown details key', { details: { ...response.details, extra: 1 } }],
+  ])('rejects %s', (_, override) => {
+    expect(
+      sessionStatusResponseSchema.safeParse({ ...response, ...override })
+        .success
+    ).toBe(false);
   });
 });

@@ -17,6 +17,8 @@ import type {
   AccountMetricsOptResponse,
   AccountProfileResponse,
   AccountResponse,
+  AccountStatusRequest,
+  AccountStatusResponse,
   ActiveSubscriptionsResponse,
   AttachedClientDestroyRequest,
   AttachedClientDestroyResponse,
@@ -41,7 +43,9 @@ import type {
   RecoveryPhoneGetResponse,
   RecoveryPhoneStatusResponse,
   SecurityEventsResponse,
+  SessionDestroyRequest,
   SessionReauthResponse,
+  SessionStatusResponse,
   SessionVerifyCodeResponse,
   SessionVerifyRecoveryCodeResponse,
   SyncDataDestroyResponse,
@@ -186,17 +190,6 @@ export type PasswordChangePayload = {
 export type SessionReauthOptions = SignInOptions;
 export type SessionReauthedAccountData = SessionReauthResponse & {
   unwrapBKey?: hexstring;
-};
-
-export type SessionStatus = {
-  state: 'verified' | 'unverified';
-  uid: string;
-  details: {
-    accountEmailVerified: boolean;
-    sessionVerificationMethod: string | null;
-    sessionVerified: boolean;
-    sessionVerificationMeetsMinimumAAL: boolean;
-  };
 };
 
 export type AuthServerError = Error & {
@@ -1511,13 +1504,9 @@ export default class AuthClient {
 
   async accountStatusByEmail(
     email: string,
-    options: {
-      thirdPartyAuthStatus?: boolean;
-      clientId?: string;
-      service?: string;
-    } = {},
+    options: Omit<AccountStatusRequest, 'email'> = {},
     headers?: Headers
-  ) {
+  ): Promise<AccountStatusResponse> {
     return this.request(
       'POST',
       '/account/status',
@@ -1636,9 +1625,7 @@ export default class AuthClient {
 
   async sessionDestroy(
     sessionToken: hexstring,
-    options: {
-      customSessionTokenHandle?: string;
-    } = {},
+    options: NonNullable<SessionDestroyRequest> = {},
     headers?: Headers
   ) {
     return this.sessionPost('/session/destroy', sessionToken, options, headers);
@@ -1647,7 +1634,7 @@ export default class AuthClient {
   async sessionStatus(
     sessionToken: hexstring,
     headers?: Headers
-  ): Promise<SessionStatus> {
+  ): Promise<SessionStatusResponse> {
     return this.sessionGet('/session/status', sessionToken, headers);
   }
 
