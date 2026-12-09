@@ -21,10 +21,10 @@ const LEGACY_VECTOR =
 
 describe('KeyUtils', function () {
   describe('createApplicationKeyPair', () => {
-    it('should output a JWK public key', () => {
+    it('should output a P-256 JWK public key when asked', () => {
       const keyUtils = new KeyUtils();
 
-      return keyUtils.createApplicationKeyPair().then((result) => {
+      return keyUtils.createApplicationKeyPair('P-256').then((result) => {
         const jwk = result.jwkPublicKey;
         expect(jwk.kty).toBe('EC');
         expect(jwk.kid.length).toBe(43);
@@ -34,11 +34,10 @@ describe('KeyUtils', function () {
       });
     });
 
-    it('should output a P-384 JWK public key when asked', async () => {
+    it('should output a P-384 JWK public key by default', async () => {
       const keyUtils = new KeyUtils();
 
-      const { jwkPublicKey: jwk } =
-        await keyUtils.createApplicationKeyPair('P-384');
+      const { jwkPublicKey: jwk } = await keyUtils.createApplicationKeyPair();
 
       expect(jwk.kty).toBe('EC');
       expect(jwk.kid.length).toBe(43);
@@ -80,12 +79,12 @@ describe('KeyUtils', function () {
       expect(decryptedBundle).toEqual(derivedKeys);
     });
 
-    it('can decrypt a bundle encrypted to a P-384 key', async () => {
+    it('can decrypt a bundle encrypted to a P-256 key', async () => {
       const derivedKeys = { hello: 'world' };
       const keyUtils = new KeyUtils();
       const deriverUtils = new DeriverUtils();
 
-      const keys = await keyUtils.createApplicationKeyPair('P-384');
+      const keys = await keyUtils.createApplicationKeyPair('P-256');
       const base64JwkPublicKey = Buffer.from(
         JSON.stringify(keys.jwkPublicKey)
       ).toString('base64url');
