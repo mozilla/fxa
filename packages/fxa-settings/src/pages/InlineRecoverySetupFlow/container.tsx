@@ -28,6 +28,7 @@ import { SigninRecoveryLocationState } from './interfaces';
 import OAuthDataError from '../../components/OAuthDataError';
 import { Choice } from '../../components/FormChoice';
 import { totpUtils } from '../../lib/totp-utils';
+import { recordTotpVerified } from '../../lib/account-storage';
 import { getErrorFtlId, getHandledError } from '../../lib/error-utils';
 import { AuthUiErrors } from '../../lib/auth-errors/auth-errors';
 
@@ -174,6 +175,10 @@ export const InlineRecoverySetupContainer = ({
         // strings over 16 chars, which most display names are (FXA-14311).
         service: integration.getService(),
       });
+      const uid = signinRecoveryLocationState?.uid;
+      if (uid) {
+        recordTotpVerified(uid);
+      }
       return true;
     } catch (err) {
       // The short-lived mfa:2fa JWT can expire during the (multi-step) recovery
