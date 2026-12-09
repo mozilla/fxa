@@ -109,6 +109,8 @@ describe('#integration - remote /swagger.json', () => {
         name: 'filterIdleDevicesTimestamp',
         in: 'query',
         required: false,
+        // Joi converts a numeric string, so the Zod schema accepts one too.
+        'x-alternatives': [{ type: 'string', pattern: expect.any(String) }],
       },
     ]);
     const list = resolveRef(op.responses['200'].schema);

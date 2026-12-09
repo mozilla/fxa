@@ -23,6 +23,10 @@ import type {
   AttachedClientDestroyRequest,
   AttachedClientDestroyResponse,
   AttachedClientsResponse,
+  DeviceEmptyResponse,
+  DeviceListItem,
+  DeviceRequest,
+  DeviceResponse,
   IdTokenVerifyRequest,
   IdTokenVerifyResponse,
   LinkedAccountUnlinkResponse,
@@ -2124,8 +2128,8 @@ export default class AuthClient {
       deviceAuthKey?: string;
     } = {},
     headers?: Headers
-  ) {
-    const payload = {
+  ): Promise<DeviceResponse> {
+    const payload: DeviceRequest = {
       name,
       type,
       ...options,
@@ -2143,8 +2147,8 @@ export default class AuthClient {
       deviceAuthKey?: string;
     } = {},
     headers?: Headers
-  ) {
-    const payload = {
+  ): Promise<DeviceResponse> {
+    const payload: DeviceRequest = {
       id,
       name,
       ...options,
@@ -2152,7 +2156,11 @@ export default class AuthClient {
     return this.sessionPost('/account/device', sessionToken, payload, headers);
   }
 
-  async deviceDestroy(sessionToken: hexstring, id: string, headers?: Headers) {
+  async deviceDestroy(
+    sessionToken: hexstring,
+    id: string,
+    headers?: Headers
+  ): Promise<DeviceEmptyResponse> {
     return this.sessionPost(
       '/account/device/destroy',
       sessionToken,
@@ -2193,7 +2201,10 @@ export default class AuthClient {
     );
   }
 
-  async deviceList(sessionToken: hexstring, headers?: Headers) {
+  async deviceList(
+    sessionToken: hexstring,
+    headers?: Headers
+  ): Promise<DeviceListItem[]> {
     return this.sessionGet('/account/devices', sessionToken, headers);
   }
 

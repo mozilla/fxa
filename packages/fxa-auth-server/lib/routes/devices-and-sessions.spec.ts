@@ -714,7 +714,7 @@ describe('/account/device/commands', () => {
     );
 
     const validationSchema = route.options.validate.query;
-    mockRequest.query = validationSchema.validate(mockRequest.query).value;
+    mockRequest.query = validationSchema.validate(mockRequest.query);
     expect(mockRequest.query).toBeTruthy();
     return runTest(route, mockRequest).then((response: any) => {
       expect(mockPushbox.retrieve).toHaveBeenCalledTimes(1);
@@ -815,7 +815,7 @@ describe('/account/device/commands', () => {
     );
 
     const validationSchema = route.options.validate.query;
-    mockRequest.query = validationSchema.validate(mockRequest.query).value;
+    mockRequest.query = validationSchema.validate(mockRequest.query);
     expect(mockRequest.query).toBeTruthy();
     return runTest(route, mockRequest).then((response: any) => {
       expect(mockLog.info).toHaveBeenCalledTimes(2);
@@ -1841,24 +1841,22 @@ describe('Firefox device contracts', () => {
   ])('contract: POST %s accepts an unknown key', (path, payload) => {
     const route = getRoute(makeRoutes(), path);
 
-    const { error, value } = route.options.validate.payload.validate(
+    const value = route.options.validate.payload.validate(
       { ...payload, unknownFirefoxKey: 'ignored' },
       VALIDATE_OPTIONS
     );
 
-    expect(error).toBeUndefined();
     expect(value).toEqual(payload);
   });
 
   it('contract: GET /account/device/commands accepts index and limit as strings', () => {
     const route = getRoute(makeRoutes(), '/account/device/commands');
 
-    const { error, value } = route.options.validate.query.validate(
+    const value = route.options.validate.query.validate(
       { index: '3', limit: '10' },
       VALIDATE_OPTIONS
     );
 
-    expect(error).toBeUndefined();
     expect(value).toEqual({ index: 3, limit: 10 });
   });
 

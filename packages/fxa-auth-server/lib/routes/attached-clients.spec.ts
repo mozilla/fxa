@@ -10,7 +10,6 @@ import Joi from 'joi';
 
 const mocks = require('../../test/mocks');
 const validators = require('./validators');
-const DEVICES_SCHEMA = require('../devices').schema;
 const { getRoute } = require('../../test/routes_helpers');
 const { AppError: error } = require('@fxa/accounts/errors');
 const { computeSessionTokenHandle } = require('./utils/session-token-handle');
@@ -441,19 +440,20 @@ describe('/account/attached_clients', () => {
   it('accepts the same query and responses as the Joi schemas it replaces', () => {
     const hex = Joi.string().regex(validators.HEX_STRING);
     const timestamp = Joi.number().min(0);
+    const nullableString = Joi.string().optional().allow(null);
     const joiQuery = Joi.object({
       filterIdleDevicesTimestamp: Joi.number().optional(),
     });
     const joiResponse = Joi.array().items(
       Joi.object({
         clientId: hex.allow(null).required(),
-        deviceId: DEVICES_SCHEMA.id.allow(null).required(),
+        deviceId: hex.length(32).allow(null).required(),
         sessionTokenHandle: hex.allow(null).required(),
         refreshTokenId: hex.allow(null).required(),
         isCurrentSession: Joi.boolean().required(),
         isSyncCapable: Joi.boolean().required(),
-        deviceType: DEVICES_SCHEMA.type.allow(null).required(),
-        name: DEVICES_SCHEMA.nameResponse.allow('').allow(null).required(),
+        deviceType: Joi.string().max(16).allow(null).required(),
+        name: Joi.string().max(255).allow('').allow(null).required(),
         createdTime: timestamp.required().allow(null),
         createdTimeFormatted: Joi.string().optional().allow(''),
         lastAccessTime: timestamp.required().allow(null),
@@ -461,7 +461,12 @@ describe('/account/attached_clients', () => {
         approximateLastAccessTime: timestamp.optional(),
         approximateLastAccessTimeFormatted: Joi.string().optional().allow(''),
         scope: Joi.array().items(validators.storedScope).required().allow(null),
-        location: DEVICES_SCHEMA.location,
+        location: Joi.object({
+          city: nullableString,
+          country: nullableString,
+          state: nullableString,
+          stateCode: nullableString,
+        }),
         userAgent: Joi.string().max(255).required().allow(''),
         os: Joi.string().max(255).allow('').allow(null),
       })
