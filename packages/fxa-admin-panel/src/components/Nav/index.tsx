@@ -144,6 +144,15 @@ export const Nav = () => (
             </NavLink>
           </li>
         </Guard>
+        <li>
+          <NavLink
+            to="/rate-limit-rules"
+            className={({ isActive }) => getNavLinkClassName(isActive)}
+          >
+            <img className="inline-flex mr-2 w-4" src={logsIcon} alt="" />
+            Rate Limit Rules
+          </NavLink>
+        </li>
         <Guard features={[AdminPanelFeature.ManageWafTokens]}>
           <li>
             <NavLink

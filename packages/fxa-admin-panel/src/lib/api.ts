@@ -7,6 +7,7 @@ import type {
   Account,
   Email,
   BlockStatus,
+  RateLimitRulesResponse,
   RelyingPartyDto,
   RelyingPartyUpdateDto,
   RelyingPartyCreatedDto,
@@ -235,6 +236,10 @@ export const adminApi = {
       method: 'POST',
       body: JSON.stringify(params),
     });
+  },
+
+  getRateLimitRules(): Promise<RateLimitRulesResponse> {
+    return apiFetch('/api/rate-limits/rules');
   },
 
   // ---- Relying parties ----
