@@ -360,20 +360,6 @@ module.exports.subscriptionsSubscriptionId = isA.string().max(255);
 module.exports.subscriptionsPlanId = isA.string().max(255);
 module.exports.subscriptionsProductId = isA.string().max(255);
 module.exports.subscriptionsProductName = isA.string().max(255);
-// This is fxa-auth-db-mysql's perspective on an active subscription
-module.exports.activeSubscriptionValidator = isA.object({
-  uid: isA.string().required().description(DESCRIPTIONS.uid),
-  subscriptionId: module.exports.subscriptionsSubscriptionId
-    .required()
-    .description(DESCRIPTIONS.subscriptionId),
-  productId: module.exports.subscriptionsProductId
-    .required()
-    .description(DESCRIPTIONS.productId),
-  createdAt: isA.number().required().description(DESCRIPTIONS.createdAt),
-  cancelledAt: isA
-    .alternatives(isA.number(), isA.any().allow(null))
-    .description(DESCRIPTIONS.cancelledAt),
-});
 
 module.exports.subscriptionsSubscriptionValidator = isA.object({
   _subscription_type: MozillaSubscriptionTypes.WEB,
