@@ -36,10 +36,62 @@ export type RecoveryEmailVerifyCodeRequest = z.infer<
   typeof recoveryEmailVerifyCodeRequestSchema
 >;
 
-/** POST /mfa/recovery_email* above, and /recovery_email/verify_code */
+/**
+ * POST /mfa/recovery_email* above, /recovery_email/verify_code and
+ * /recovery_email/resend_code
+ */
 export const recoveryEmailUpdateResponseSchema = z.strictObject({});
 export type RecoveryEmailUpdateResponse = z.infer<
   typeof recoveryEmailUpdateResponseSchema
+>;
+
+const codeType = z
+  .string()
+  .max(32)
+  .regex(/^[a-zA-Z0-9]+$/);
+
+/** GET /recovery_email/status */
+export const recoveryEmailStatusQuerySchema = z.object({
+  reason: z.string().min(1).max(16).optional(),
+});
+export type RecoveryEmailStatusQuery = z.infer<
+  typeof recoveryEmailStatusQuerySchema
+>;
+
+/** GET /recovery_email/status */
+export const recoveryEmailStatusResponseSchema = z.strictObject({
+  email: z.string().min(1),
+  verified: z.boolean(),
+  sessionVerified: z.boolean().optional(),
+  emailVerified: z.boolean().optional(),
+});
+export type RecoveryEmailStatusResponse = z.infer<
+  typeof recoveryEmailStatusResponseSchema
+>;
+
+/** POST /recovery_email/resend_code */
+export const recoveryEmailResendCodeQuerySchema = z.object({
+  service: service.optional(),
+  type: codeType.optional(),
+});
+export type RecoveryEmailResendCodeQuery = z.infer<
+  typeof recoveryEmailResendCodeQuerySchema
+>;
+
+/**
+ * POST /recovery_email/resend_code. The auth server adds its checks for
+ * `email` and `redirectTo`.
+ */
+export const recoveryEmailResendCodeRequestSchema = z.object({
+  email: email.optional(),
+  service: service.optional(),
+  redirectTo: z.string().min(1).max(2048).optional(),
+  resume: z.string().min(1).max(2048).optional(),
+  style: z.string().min(1).optional(),
+  type: codeType.optional(),
+});
+export type RecoveryEmailResendCodeRequest = z.infer<
+  typeof recoveryEmailResendCodeRequestSchema
 >;
 
 /**
@@ -51,11 +103,7 @@ export const recoveryEmailVerifyRequestSchema = z.object({
   code: z.string().length(32).regex(HEX_STRING),
   service: service.optional(),
   reminder: z.string().min(1).optional(),
-  type: z
-    .string()
-    .max(32)
-    .regex(/^[a-zA-Z0-9]+$/)
-    .optional(),
+  type: codeType.optional(),
   style: z.string().min(1).optional(),
   // The `marketingOptIn` is safe to remove after train-167+
   marketingOptIn: z.boolean().optional(),

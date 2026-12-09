@@ -29,6 +29,8 @@ import type {
   RecoveryCodesExistsResponse,
   RecoveryCodesResponse,
   RecoveryCodesSetResponse,
+  RecoveryEmailResendCodeRequest,
+  RecoveryEmailStatusResponse,
   RecoveryEmailUpdateResponse,
   RecoveryEmailsResponse,
   RecoveryKeyExistsResponse,
@@ -1087,22 +1089,18 @@ export default class AuthClient {
     );
   }
 
-  async recoveryEmailStatus(sessionToken: hexstring, headers?: Headers) {
+  async recoveryEmailStatus(
+    sessionToken: hexstring,
+    headers?: Headers
+  ): Promise<RecoveryEmailStatusResponse> {
     return this.sessionGet('/recovery_email/status', sessionToken, headers);
   }
 
   async recoveryEmailResendCode(
     sessionToken: hexstring,
-    options: {
-      email?: string;
-      service?: string;
-      redirectTo?: string;
-      resume?: string;
-      type?: string;
-      lang?: string;
-    } = {},
+    options: RecoveryEmailResendCodeRequest & { lang?: string } = {},
     headers?: Headers
-  ) {
+  ): Promise<RecoveryEmailUpdateResponse> {
     const payloadOptions = ({ lang, ...rest }: any) => rest;
     return this.sessionPost(
       '/recovery_email/resend_code',
