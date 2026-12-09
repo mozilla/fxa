@@ -1,0 +1,11 @@
+{
+  "commit": "61044f77d9ef1490bda3ce23f6f53b0e43aa4794",
+  "summary": "refactor(auth): port POST /session/duplicate to Zod",
+  "description": "Because:\n\n* POST /session/duplicate still used Joi for its payload and response.\n\nThis commit:\n\n* Adds the session duplicate request and response DTOs to @fxa/accounts/dto.\n* Uses zodValidator for both on the route and removes its Joi schemas.\n* Adds DTO specs and route specs for Joi parity and the mobile payload.\n\nCloses FXA-15293",
+  "timestamp": 1796857192000,
+  "storybooks": [
+    "fxa-admin-panel",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
