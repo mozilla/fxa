@@ -9988,7 +9988,10 @@ exports[`FxA Email Renderer should render renderPostAddPassword: matches full em
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
