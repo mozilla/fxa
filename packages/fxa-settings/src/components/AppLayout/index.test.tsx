@@ -4,7 +4,7 @@
 
 import { screen, within } from '@testing-library/react';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
-import AppLayout from '.';
+import AppLayout, { PromoQrAnchorContext } from '.';
 import {
   MOCK_CMS_INFO_VALID_LINEAR_BG,
   MOCK_CMS_INFO_VALID_RADIAL_BG,
@@ -589,5 +589,36 @@ describe('<AppLayout />', () => {
 
       expect(screen.queryByRole('contentinfo')).not.toBeInTheDocument();
     });
+
+    it.each([false, true])(
+      'gives the promo an anchor just before the footer (splitLayout: %s)',
+      (splitLayout) => {
+        const setAnchor = jest.fn();
+        renderWithLocalizationProvider(
+          <PromoQrAnchorContext.Provider value={setAnchor}>
+            <AppLayout title="Page title" splitLayout={splitLayout}>
+              <p>Hello, world!</p>
+            </AppLayout>
+          </PromoQrAnchorContext.Provider>
+        );
+
+        const anchor = setAnchor.mock.calls[0][0];
+        expect(anchor).toHaveClass('sticky');
+        expect(anchor.nextElementSibling).toBe(screen.getByRole('contentinfo'));
+      }
+    );
+  });
+
+  it('gives the promo no anchor when the unified footer is off', () => {
+    const setAnchor = jest.fn();
+    renderWithLocalizationProvider(
+      <PromoQrAnchorContext.Provider value={setAnchor}>
+        <AppLayout title="Page title">
+          <p>Hello, world!</p>
+        </AppLayout>
+      </PromoQrAnchorContext.Provider>
+    );
+
+    expect(setAnchor).not.toHaveBeenCalled();
   });
 });

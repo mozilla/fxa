@@ -49,7 +49,7 @@ import { flushL10nErrorReports } from '../../lib/l10n-error-reporter';
 import LoadingSpinner from 'fxa-react/components/LoadingSpinner';
 import { ScrollToTop } from '../Settings/ScrollToTop';
 import { useFxAStatus } from '../../lib/hooks';
-import AppLayout from '../AppLayout';
+import AppLayout, { PromoQrAnchorContext } from '../AppLayout';
 import { PromoQrMobile } from '../PromoQrMobile';
 import { hardNavigate } from 'fxa-react/lib/utils';
 import { registerNavigate } from '../../lib/utilities';
@@ -680,6 +680,9 @@ const AuthAndAccountSetupRoutes = ({
   const defaultCmsState = useDefaultCmsState({
     enabled: isWebIntegration(integration) || integration.isDesktopSync(),
   });
+  const [promoQrAnchor, setPromoQrAnchor] = useState<HTMLDivElement | null>(
+    null
+  );
   try {
     // Handle getServiceName() errors that occur when OAuth scope validation fails.
     // This can happen when scopes are missing, invalid, or filtered out during
@@ -698,7 +701,7 @@ const AuthAndAccountSetupRoutes = ({
   }
 
   return (
-    <>
+    <PromoQrAnchorContext.Provider value={setPromoQrAnchor}>
       <Routes>
         {/* Index */}
         <Route
@@ -1268,8 +1271,9 @@ const AuthAndAccountSetupRoutes = ({
         integration={integration}
         promoQrImageUrl={defaultCmsState.data?.defaultCms?.promoQrImageUrl}
         cmsLoading={defaultCmsState.loading}
+        anchor={promoQrAnchor}
       />
-    </>
+    </PromoQrAnchorContext.Provider>
   );
 };
 

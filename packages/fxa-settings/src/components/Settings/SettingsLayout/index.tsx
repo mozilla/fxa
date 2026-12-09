@@ -34,7 +34,7 @@ export const SettingsLayout = ({ children }: SettingsLayoutProps) => {
         </main>
       </div>
       {config.featureFlags?.unifiedFooter ? (
-        <UnifiedFooter />
+        <UnifiedFooter className="mt-16" />
       ) : (
         <Footer
           showLocaleToggle={config.featureFlags?.showLocaleToggle}

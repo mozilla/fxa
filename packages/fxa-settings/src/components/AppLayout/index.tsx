@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import React, { createContext, useLayoutEffect } from 'react';
+import React, { createContext, useContext, useLayoutEffect } from 'react';
 import mozLogo from '@fxa/shared/assets/images/moz-logo-bw-rgb.svg';
 import LinkExternal from 'fxa-react/components/LinkExternal';
 import { useLocalization } from '@fluent/react';
@@ -60,6 +60,11 @@ type AppLayoutProps = AppLayoutBaseProps &
 /** True inside `AppLayout`, which owns the page title. */
 export const AppLayoutContext = createContext(false);
 
+/** Receives the element that `PromoQrMobile` portals into, just above the unified footer. */
+export const PromoQrAnchorContext = createContext<
+  (anchor: HTMLDivElement | null) => void
+>(() => {});
+
 export const AppLayout = ({
   title,
   cmsPageTitle,
@@ -74,6 +79,7 @@ export const AppLayout = ({
 }: AppLayoutProps) => {
   const { l10n } = useLocalization();
   const config = useConfig();
+  const setPromoQrAnchor = useContext(PromoQrAnchorContext);
 
   // Set the current page's layout preference in state so navigation
   // preserves the layout during Suspense fallback, preventing visual flash.
@@ -105,6 +111,11 @@ export const AppLayout = ({
   // Pairing pages are for mobile, so they offer no locale or theme choice.
   const pathname = window.location.pathname;
   const showFooter = pathname !== '/pair' && !pathname?.startsWith('/pair/');
+
+  // Sticky, so the promo rides on the footer's top edge at any footer height.
+  const promoQrAnchor = (
+    <div ref={setPromoQrAnchor} className="sticky bottom-8 w-full h-0" />
+  );
 
   return (
     <AppLayoutContext.Provider value={true}>
@@ -202,7 +213,12 @@ export const AppLayout = ({
                 )}
               </section>
             </main>
-            {unifiedFooter && showFooter && <UnifiedFooter />}
+            {unifiedFooter && showFooter && (
+              <>
+                {promoQrAnchor}
+                <UnifiedFooter />
+              </>
+            )}
             {!unifiedFooter &&
               showFooter &&
               (showLocaleToggle || showDarkModeToggle) && (
@@ -256,7 +272,10 @@ export const AppLayout = ({
                 )}
               </main>
               {unifiedFooter && showFooter && (
-                <UnifiedFooter className="desktop:bg-transparent" />
+                <>
+                  {promoQrAnchor}
+                  <UnifiedFooter className="desktop:bg-transparent" />
+                </>
               )}
               {!unifiedFooter && showFooter && (
                 <footer className="w-full py-2 px-6 tablet:px-10 flex text-grey-400 dark:text-grey-300 nova:text-deemphasized">
