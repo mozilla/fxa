@@ -60,7 +60,10 @@ exports[`FxA Email Renderer should render renderAdminResetAccounts: matches full
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -312,7 +315,10 @@ exports[`FxA Email Renderer should render renderCadReminderFirst: matches full e
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <script type="application/ld+json">
       {
@@ -795,7 +801,10 @@ exports[`FxA Email Renderer should render renderCadReminderSecond: matches full 
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <script type="application/ld+json">
       {
@@ -1314,7 +1323,10 @@ exports[`FxA Email Renderer should render renderInactiveAccountFinalWarning: mat
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -1741,7 +1753,10 @@ exports[`FxA Email Renderer should render renderInactiveAccountFirstWarning: mat
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -2176,7 +2191,10 @@ exports[`FxA Email Renderer should render renderInactiveAccountSecondWarning: ma
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -2603,7 +2621,10 @@ exports[`FxA Email Renderer should render renderLowRecoveryCodes: matches full e
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -2969,7 +2990,10 @@ exports[`FxA Email Renderer should render renderNewDeviceLogin: matches full ema
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -3390,7 +3414,10 @@ exports[`FxA Email Renderer should render renderNewDeviceLoginStrapi: matches fu
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -3819,7 +3846,10 @@ exports[`FxA Email Renderer should render renderPasswordChangeRequired: matches 
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -4195,7 +4225,10 @@ exports[`FxA Email Renderer should render renderPasswordChanged: matches full em
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -4539,7 +4572,10 @@ exports[`FxA Email Renderer should render renderPasswordForgotOtp: matches full 
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -4944,7 +4980,10 @@ exports[`FxA Email Renderer should render renderPasswordReset: matches full emai
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -5320,7 +5359,10 @@ exports[`FxA Email Renderer should render renderPasswordResetAccountRecovery: ma
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -5872,7 +5914,10 @@ exports[`FxA Email Renderer should render renderPasswordResetRecoveryPhone: matc
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -6266,7 +6311,10 @@ exports[`FxA Email Renderer should render renderPasswordResetWithRecoveryKeyProm
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -6696,7 +6744,10 @@ exports[`FxA Email Renderer should render renderPasswordlessSigninOtp strapi: ma
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -7101,7 +7152,10 @@ exports[`FxA Email Renderer should render renderPasswordlessSigninOtp: matches f
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -7510,7 +7564,10 @@ exports[`FxA Email Renderer should render renderPasswordlessSignupOtp strapi: ma
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -7915,7 +7972,10 @@ exports[`FxA Email Renderer should render renderPasswordlessSignupOtp: matches f
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -8324,7 +8384,10 @@ exports[`FxA Email Renderer should render renderPostAddAccountRecovery: matches 
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -8700,7 +8763,10 @@ exports[`FxA Email Renderer should render renderPostAddLinkedAccount: matches fu
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -9084,7 +9150,10 @@ exports[`FxA Email Renderer should render renderPostAddPasskey with Sync note: m
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -9504,7 +9573,10 @@ exports[`FxA Email Renderer should render renderPostAddPasskey without Sync note
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -9916,7 +9988,10 @@ exports[`FxA Email Renderer should render renderPostAddRecoveryPhone: matches fu
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -10329,7 +10404,10 @@ exports[`FxA Email Renderer should render renderPostAddTwoStepAuthentication wit
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -10757,7 +10835,10 @@ exports[`FxA Email Renderer should render renderPostAddTwoStepAuthentication wit
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -11185,7 +11266,10 @@ exports[`FxA Email Renderer should render renderPostAddTwoStepAuthentication: ma
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -11605,7 +11689,10 @@ exports[`FxA Email Renderer should render renderPostChangeAccountRecovery: match
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -11981,7 +12068,10 @@ exports[`FxA Email Renderer should render renderPostChangePrimary: matches full 
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -12310,7 +12400,10 @@ exports[`FxA Email Renderer should render renderPostChangeRecoveryPhone: matches
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -12694,7 +12787,10 @@ exports[`FxA Email Renderer should render renderPostChangeTwoStepAuthentication:
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -13114,7 +13210,10 @@ exports[`FxA Email Renderer should render renderPostConsumeRecoveryCode: matches
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -13508,7 +13607,10 @@ exports[`FxA Email Renderer should render renderPostNewRecoveryCodes: matches fu
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -13900,7 +14002,10 @@ exports[`FxA Email Renderer should render renderPostRemoveAccountRecovery: match
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -14276,7 +14381,10 @@ exports[`FxA Email Renderer should render renderPostRemovePasskey: matches full 
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -14678,7 +14786,10 @@ exports[`FxA Email Renderer should render renderPostRemoveRecoveryPhone: matches
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -15070,7 +15181,10 @@ exports[`FxA Email Renderer should render renderPostRemoveSecondary: matches ful
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -15428,7 +15542,10 @@ exports[`FxA Email Renderer should render renderPostRemoveTwoStepAuthentication:
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -15828,7 +15945,10 @@ exports[`FxA Email Renderer should render renderPostSigninRecoveryCode: matches 
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -16230,7 +16350,10 @@ exports[`FxA Email Renderer should render renderPostSigninRecoveryPhone: matches
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -16634,7 +16757,10 @@ exports[`FxA Email Renderer should render renderPostVerify: matches full email s
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -17144,7 +17270,10 @@ exports[`FxA Email Renderer should render renderPostVerifySecondary: matches ful
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -17503,7 +17632,10 @@ exports[`FxA Email Renderer should render renderRecovery: matches full email sna
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -17932,7 +18064,10 @@ exports[`FxA Email Renderer should render renderUnblockCode: matches full email 
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -18285,7 +18420,10 @@ exports[`FxA Email Renderer should render renderVerificationReminderFinal: match
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -18605,7 +18743,10 @@ exports[`FxA Email Renderer should render renderVerificationReminderFirst: match
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -18971,7 +19112,10 @@ exports[`FxA Email Renderer should render renderVerificationReminderSecond: matc
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -19345,7 +19489,10 @@ exports[`FxA Email Renderer should render renderVerify: matches full email snaps
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -19766,7 +19913,10 @@ exports[`FxA Email Renderer should render renderVerifyAccountChange: matches ful
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -20166,7 +20316,10 @@ exports[`FxA Email Renderer should render renderVerifyLogin: matches full email 
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -20588,7 +20741,10 @@ exports[`FxA Email Renderer should render renderVerifyLoginCode: matches full em
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -20988,7 +21144,10 @@ exports[`FxA Email Renderer should render renderVerifyPrimary: matches full emai
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -21448,7 +21607,10 @@ exports[`FxA Email Renderer should render renderVerifySecondaryCode: matches ful
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -21847,7 +22009,10 @@ exports[`FxA Email Renderer should render renderVerifyShortCode with CMS: matche
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -22240,7 +22405,10 @@ exports[`FxA Email Renderer should render renderVerifyShortCode: matches full em
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
