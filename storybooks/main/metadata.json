@@ -1,8 +1,8 @@
 {
-  "commit": "567d142997a65e810e26c6d6526297c9e3828ca8",
-  "summary": "Merge pull request #21972 from mozilla/fxa-15299",
-  "description": "fix(accounts): accept Joi-converted payload strings in Zod DTOs",
-  "timestamp": 1796840268000,
+  "commit": "bbb8f822898e20b30c20c3845e9cd99a08082ed4",
+  "summary": "Merge pull request #21975 from mozilla/FXA-15275-gmail-footer",
+  "description": "fix(emails): color Gmail's auto-linked footer address like other links",
+  "timestamp": 1796845290000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
