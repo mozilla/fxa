@@ -2,8 +2,15 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+import {
+  sessionReauthQuerySchema,
+  sessionReauthResponseSchema,
+  sessionVerifyCodeRequestSchema,
+  sessionVerifyCodeResponseSchema,
+} from '@fxa/accounts/dto';
 import { createMock } from '@golevelup/ts-jest';
 import { StatsD } from 'hot-shots';
+import Joi from 'joi';
 import { AuthLogger } from '../types';
 import {
   installMockFxaMailer,
@@ -17,6 +24,8 @@ const mocks = require('../../test/mocks');
 const { computeSessionTokenHandle } = require('./utils/session-token-handle');
 const { AppError: error } = require('@fxa/accounts/errors');
 const otplib = require('otplib');
+const validators = require('./validators');
+const METRICS_CONTEXT_SCHEMA = require('../metrics/context').schema;
 const gleanMock = mocks.mockGlean();
 const { Container } = require('typedi');
 const { AccountEventsManager } = require('../account-events');
@@ -1494,5 +1503,149 @@ describe('/session/resend_code', () => {
     expect(response).toEqual({});
     expect(fxaMailer.sendVerifyLoginCodeEmail).not.toHaveBeenCalled();
     expect(fxaMailer.sendVerifyShortCodeEmail).not.toHaveBeenCalled();
+  });
+});
+
+describe('session route validation', () => {
+  let routes: any;
+  beforeAll(() => {
+    installMockFxaMailer();
+    mocks.mockOAuthClientInfo();
+    routes = makeRoutes({
+      config: {
+        smtp: { redirectDomain: 'example.com' },
+        signinUnblock: { codeLength: 8 },
+      },
+    });
+  });
+  const options = (path: string) => getRoute(routes, path, 'POST').options;
+
+  // Joi reference schemas for the parity checks.
+  const unblockCode = Joi.string().regex(validators.BASE_36).length(8);
+  const joiReauthQuery = Joi.object({
+    keys: Joi.boolean().optional(),
+    service: validators.service,
+    verificationMethod: validators.verificationMethod.optional(),
+  });
+  const joiReauthPayload = Joi.object({
+    email: validators.email().required(),
+    authPW: validators.authPW,
+    service: validators.service,
+    redirectTo: validators.redirectTo('example.com').optional(),
+    resume: Joi.string().optional(),
+    reason: Joi.string().max(16).optional(),
+    unblockCode: unblockCode.optional(),
+    metricsContext: METRICS_CONTEXT_SCHEMA,
+    originalLoginEmail: validators.email().optional(),
+    verificationMethod: validators.verificationMethod.optional(),
+    sendSigninVerificationEmail: Joi.boolean().optional(),
+  });
+  const joiVerifyCodePayload = Joi.object({
+    code: validators.DIGITS,
+    service: validators.service,
+    scopes: validators.scopes,
+    marketingOptIn: Joi.boolean().optional(),
+    newsletters: validators.newsletters,
+    metricsContext: METRICS_CONTEXT_SCHEMA,
+  });
+
+  // Request validation runs with the server's stripUnknown: true.
+  const joiResult = (schema: Joi.Schema, value: unknown) => {
+    const { error, value: out } = schema.validate(value, {
+      stripUnknown: true,
+    });
+    return error ? 'invalid' : out;
+  };
+  const zodResult = (validator: any, value: unknown) => {
+    try {
+      return validator.validate(value);
+    } catch {
+      return 'invalid';
+    }
+  };
+
+  it('uses the shared DTOs', () => {
+    const reauth = options('/session/reauth');
+    expect(reauth.validate.query.zodSchema).toBe(sessionReauthQuerySchema);
+    expect(reauth.response.schema.zodSchema).toBe(sessionReauthResponseSchema);
+    const verify = options('/session/verify_code');
+    expect(verify.validate.payload.zodSchema).toBe(
+      sessionVerifyCodeRequestSchema
+    );
+    for (const path of ['/session/verify_code', '/session/resend_code']) {
+      expect(options(path).response.schema.zodSchema).toBe(
+        sessionVerifyCodeResponseSchema
+      );
+    }
+  });
+
+  it.each([
+    {},
+    { keys: 'true' },
+    { keys: 'False' },
+    { keys: '1' },
+    { service: 'sync' },
+    { service: '' },
+    { verificationMethod: 'email-otp' },
+    { verificationMethod: 'sms' },
+    { other: 'x' },
+  ])('/session/reauth query %p matches Joi', (query) => {
+    const { validate } = options('/session/reauth');
+    expect(zodResult(validate.query, query)).toEqual(
+      joiResult(joiReauthQuery, query)
+    );
+  });
+
+  const reauthBase = { email: 'user@example.com', authPW: 'a'.repeat(64) };
+  it.each([
+    {},
+    { other: 'x' },
+    { email: 'user@é' },
+    { email: 'andrée@example.com' },
+    { email: undefined },
+    { authPW: 'a'.repeat(63) },
+    { redirectTo: 'https://accounts.example.com/settings' },
+    { redirectTo: 'https://evil.test/' },
+    { redirectTo: 'not a url' },
+    { redirectTo: '' },
+    { resume: '' },
+    { resume: 'abc' },
+    { reason: 'r'.repeat(16) },
+    { reason: 'r'.repeat(17) },
+    { unblockCode: 'ABCD1234' },
+    { unblockCode: 'abc' },
+    { unblockCode: 'ABCD-123' },
+    { metricsContext: { flowId: 'x' } },
+    { originalLoginEmail: 'other@example.com' },
+    { originalLoginEmail: 'bad' },
+    { verificationMethod: 'totp-2fa' },
+    { sendSigninVerificationEmail: false },
+  ])('/session/reauth payload %p matches Joi', (override) => {
+    const { validate } = options('/session/reauth');
+    const input = { ...reauthBase, ...override };
+    expect(zodResult(validate.payload, input)).toEqual(
+      joiResult(joiReauthPayload, input)
+    );
+  });
+
+  it.each([
+    {},
+    { code: '123456' },
+    { code: '12a' },
+    { code: '' },
+    { code: 123456 },
+    { scopes: ['profile', 'https://identity.mozilla.com/apps/oldsync'] },
+    { scopes: [''] },
+    { scopes: ['bad!'] },
+    { newsletters: ['mozilla-accounts'] },
+    { newsletters: ['spam'] },
+    { marketingOptIn: true },
+    { service: 'sync', metricsContext: {} },
+    { other: 'x' },
+  ])('/session/verify_code payload %p matches Joi', (payload) => {
+    const { validate } = options('/session/verify_code');
+    expect(zodResult(validate.payload, payload)).toEqual(
+      joiResult(joiVerifyCodePayload, payload)
+    );
   });
 });

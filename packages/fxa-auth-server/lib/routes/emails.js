@@ -7,10 +7,10 @@
 const butil = require('../crypto/butil');
 const emailUtils = require('./utils/email');
 const {
-  email: emailSchema,
   recoveryEmailRequestSchema,
   recoveryEmailUpdateResponseSchema,
   recoveryEmailVerifyCodeRequestSchema,
+  recoveryEmailVerifyRequestSchema,
   recoveryEmailsResponseSchema,
 } = require('@fxa/accounts/dto');
 const { AppError: error } = require('@fxa/accounts/errors');
@@ -33,7 +33,6 @@ const { recordSecurityEvent } = require('./utils/security-event');
 const { OAuthClientInfoServiceName } = require('../senders/oauth_client_info');
 const EMAILS_DOCS = require('../../docs/swagger/emails-api').default;
 const DESCRIPTION = require('../../docs/swagger/shared/descriptions').default;
-const HEX_STRING = validators.HEX_STRING;
 const MAX_SECONDARY_EMAILS = 3;
 
 async function updateZendeskPrimaryEmail(
@@ -634,8 +633,7 @@ module.exports = (
     return secret;
   }
 
-  // Same as validators.email(); the DTO lib cannot punycode the domain.
-  const requestEmail = emailSchema.refine(validators.isValidEmailAddress);
+  const requestEmail = validators.zodEmail;
   // Same as validators.strictEmail(); the DTO lib cannot import class-validator.
   const strictEmail = { email: requestEmail.refine(isEmailStrict) };
   const createPayload = zodValidator(
@@ -924,26 +922,17 @@ module.exports = (
       options: {
         ...EMAILS_DOCS.RECOVERY_EMAIL_VERIFY_CODE_POST,
         validate: {
-          payload: isA.object({
-            uid: isA.string().max(32).regex(HEX_STRING).required(),
-            code: isA.string().min(32).max(32).regex(HEX_STRING).required(),
-            service: validators.service.description(DESCRIPTION.service),
-            reminder: isA
-              .string()
-              .regex(REMINDER_PATTERN)
-              .optional()
-              .description(DESCRIPTION.reminder),
-            type: isA
-              .string()
-              .max(32)
-              .alphanum()
-              .optional()
-              .description(DESCRIPTION.type),
-            style: isA.string().allow('trailhead').optional(),
-            // The `marketingOptIn` is safe to remove after train-167+
-            marketingOptIn: isA.boolean().optional(),
-            newsletters: validators.newsletters,
-          }),
+          payload: zodValidator(
+            recoveryEmailVerifyRequestSchema.extend({
+              reminder: recoveryEmailVerifyRequestSchema.shape.reminder
+                .unwrap()
+                .regex(REMINDER_PATTERN)
+                .optional(),
+            })
+          ),
+        },
+        response: {
+          schema: updateResponse,
         },
       },
       handler: async function (request) {

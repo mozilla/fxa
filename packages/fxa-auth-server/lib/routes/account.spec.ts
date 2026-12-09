@@ -5,6 +5,7 @@
 import { createMock, DeepMocked } from '@golevelup/ts-jest';
 import { PasskeyService } from '@fxa/accounts/passkey';
 import {
+  accountEmailBounceStatusResponseSchema,
   accountEmailsResponseSchema,
   accountProfileResponseSchema,
   accountResponseSchema,
@@ -20,6 +21,7 @@ import {
 
 const mocks = require('../../test/mocks');
 const { getRoute } = require('../../test/routes_helpers');
+const validators = require('./validators');
 const {
   DeleteAccountTasks,
   ReasonForDeletion,
@@ -4729,6 +4731,35 @@ describe('/account/email_bounce_status', () => {
         'bob\\_smith@example.com'
       );
     });
+  });
+
+  it('validates with the shared DTOs and matches the Joi payload', () => {
+    const { validate, response } = buildRoute().options;
+    expect(response.schema.zodSchema).toBe(
+      accountEmailBounceStatusResponseSchema
+    );
+    // Joi reference schema for the parity check.
+    const joiPayload = Joi.object({ email: validators.email().required() });
+    for (const payload of [
+      { email },
+      { email, other: 'x' },
+      { email: 'user@é' },
+      { email: 'bad' },
+      { email: '' },
+      {},
+    ]) {
+      const joi = joiPayload.validate(payload, { stripUnknown: true });
+      let zod;
+      try {
+        zod = validate.payload.validate(payload);
+      } catch {
+        zod = 'invalid';
+      }
+      expect([payload, zod]).toEqual([
+        payload,
+        joi.error ? 'invalid' : joi.value,
+      ]);
+    }
   });
 });
 

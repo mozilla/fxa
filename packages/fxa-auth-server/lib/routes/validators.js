@@ -10,6 +10,7 @@ const punycode = require('punycode.js');
 const isA = require('joi');
 const { isEmailStrict } = require('@fxa/shared/email');
 const { VALID_SCOPE_VALUE } = require('@fxa/accounts/oauth');
+const { email: dtoEmail } = require('@fxa/accounts/dto');
 const {
   MozillaSubscriptionTypes,
 } = require('@fxa/accounts/subscriptions-legacy/subscriptions/types');
@@ -239,24 +240,27 @@ module.exports.isValidEmailAddress = function (value) {
   return true;
 };
 
+// Same as email(); the DTO lib cannot punycode the domain.
+module.exports.zodEmail = dtoEmail.refine(module.exports.isValidEmailAddress);
+
 module.exports.redirectTo = function redirectTo(base) {
   const validator = isA
     .string()
     .max(2048)
     .custom((value) => {
-      let hostnameRegex = '';
-      if (base) {
-        hostnameRegex = new RegExp(`(?:\\.|^)${base.replaceAll('.', '\\.')}$`);
-      }
-      // Do your validation
-      const isValid = isValidUrl(value, hostnameRegex);
-
-      if (!isValid) {
+      if (!module.exports.isValidRedirectTo(value, base)) {
         throw new Error('Not a valid URL');
       }
       return value;
     });
   return validator;
+};
+
+module.exports.isValidRedirectTo = function (value, base) {
+  const hostnameRegex = base
+    ? new RegExp(`(?:\\.|^)${base.replaceAll('.', '\\.')}$`)
+    : '';
+  return !!isValidUrl(value, hostnameRegex);
 };
 
 module.exports.url = function url(options) {
