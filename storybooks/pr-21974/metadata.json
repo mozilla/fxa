@@ -1,0 +1,11 @@
+{
+  "commit": "bbd1a3a05cebda6e18ee37ed05d270030a06b7bd",
+  "summary": "refactor(auth): port POST /oauth/id-token-verify to Zod",
+  "description": "Because:\n\n* POST /oauth/id-token-verify still used Joi schemas.\n* fxa-auth-client verifyIdToken had no DTO types.\n\nThis commit:\n\n* Adds the ID token verify request and response DTOs to @fxa/accounts/dto.\n* Validates the route payload and response with Zod and drops Joi.\n* Types verifyIdToken in fxa-auth-client from the DTOs.\n* Makes sub optional in the fxa-settings RelierAccount type.\n* Adds route and DTO specs, with Joi parity for the payload.\n\nCloses FXA-15298",
+  "timestamp": 1796842988000,
+  "storybooks": [
+    "fxa-admin-panel",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
