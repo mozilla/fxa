@@ -24,9 +24,9 @@ export class KeyUtils {
    * @desc Returns a JWK public key
    * @returns {Promise}
    */
-  async createApplicationKeyPair() {
+  async createApplicationKeyPair(crv: 'P-256' | 'P-384' = 'P-384') {
     const { publicKey, privateKey } = await generateKeyPair('ECDH-ES', {
-      crv: 'P-256',
+      crv,
     });
     this.keystore = privateKey;
 
