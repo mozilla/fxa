@@ -320,6 +320,8 @@ describe('recordSecurityEvent', () => {
     const opts = makeOpts({
       'client-ja4': 't13d1516h2_test',
       'client-ja3': 'abcdef123456',
+      'client-ohfp': 'ohfp-123',
+      'client-ja4ohfp': 'ja4ohfp-456',
       'x-fastly-request-id': 'fastly-req-123',
       'x-sigsci-requestid': 'sigsci-req-456',
       'x-sigsci-tags': 'SQLI,BOT-CHALLENGED',
@@ -334,6 +336,8 @@ describe('recordSecurityEvent', () => {
           waf: expect.objectContaining({
             clientJa4: 't13d1516h2_test',
             clientJa3: 'abcdef123456',
+            ohfp: 'ohfp-123',
+            ja4Ohfp: 'ja4ohfp-456',
             fastlyRequestId: 'fastly-req-123',
             sigsciRequestId: 'sigsci-req-456',
             sigsciTags: 'SQLI,BOT-CHALLENGED',

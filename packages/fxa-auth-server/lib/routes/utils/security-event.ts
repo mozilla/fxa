@@ -35,6 +35,8 @@ export async function recordSecurityEvent(
   const waf = {
     clientJa4: headers?.['client-ja4'],
     clientJa3: headers?.['client-ja3'],
+    ohfp: headers?.['client-ohfp'],
+    ja4Ohfp: headers?.['client-ja4ohfp'],
     fastlyRequestId: headers?.['x-fastly-request-id'],
     sigsciRequestId: headers?.['x-sigsci-requestid'],
     sigsciTags: headers?.['x-sigsci-tags'],

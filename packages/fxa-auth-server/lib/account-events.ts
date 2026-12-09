@@ -51,6 +51,8 @@ interface SecurityEventAdditionalInfo {
   waf?: {
     clientJa4?: string;
     clientJa3?: string;
+    ohfp?: string;
+    ja4Ohfp?: string;
     fastlyRequestId?: string;
     sigsciRequestId?: string;
     sigsciTags?: string;
