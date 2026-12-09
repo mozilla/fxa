@@ -19,7 +19,7 @@ import { RateLimit, RateLimitClient } from '@fxa/accounts/rate-limit';
 import { CurrentUser } from '../../auth/auth-header.decorator';
 import { AuthHeaderGuard } from '../../auth/auth-header.guard';
 import { Features } from '../../auth/user-group-header.decorator';
-import { BlockStatus } from '../../types';
+import { BlockStatus, RateLimitRules } from '../../types';
 
 @UseGuards(AuthHeaderGuard)
 @Controller('/api/rate-limits')
@@ -28,6 +28,14 @@ export class RateLimitingController {
     private log: MozLoggerService,
     @Inject(RateLimitClient) private rateLimit: RateLimit
   ) {}
+
+  /**
+   * Open to every admin panel user, because the rules hold no user data.
+   */
+  @Get('rules')
+  public rules(): RateLimitRules {
+    return this.rateLimit.config.rules;
+  }
 
   @Get()
   @Features(AdminPanelFeature.RateLimiting)
