@@ -1,8 +1,8 @@
 {
-  "commit": "6f5d8dcd8b4baa4a932f56c84daa9ba2e7014030",
-  "summary": "refactor(auth): port passkey ceremony and wrap routes to Zod (#21981)",
-  "description": "Because:\n\n* The passkey ceremony and wrap routes still validated with Joi\n* fxa-auth-client kept its own copy of the WebAuthn types\n\nThis commit:\n\n* Ports the registration, authentication and verification routes and\n  POST /passkey/wraps to Zod DTOs, with the same request permissiveness\n* Deletes their Joi schemas and the unused Joi passkeyResponseSchema\n* Moves the client WebAuthn types to @fxa/accounts/dto\n\nCloses FXA-15203\n\nCo-authored-by: fxa-agent[bot] <334546218+fxa-agent[bot]@users.noreply.github.com>",
-  "timestamp": 1796855998000,
+  "commit": "781ee880b22855c2538204c17815d8d0810042ee",
+  "summary": "feat(auth): port recovery key write routes to Zod (#21982)",
+  "description": "Because:\n\n* The recovery key write routes still used Joi and had no response schema.\n\nThis commit:\n\n* Ports the recovery key create, get, hint and MFA delete routes to Zod\n* Adds strict response schemas for those routes\n* Deletes the unused Joi recoveryData and recoveryKeyHint validators\n* Types the fxa-auth-client recovery key methods with the DTOs\n\nCloses FXA-15207\n\nCo-authored-by: fxa-agent[bot] <334546218+fxa-agent[bot]@users.noreply.github.com>",
+  "timestamp": 1796856024000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
