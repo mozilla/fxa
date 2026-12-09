@@ -472,7 +472,14 @@ export class PairingChannelClient extends EventTarget {
     if (this.unloading) {
       return;
     }
-    this.captureWithCloseReason((event as CustomEvent).detail);
+    const err = (event as CustomEvent).detail;
+    // A lost socket is an outcome of the flow, not a defect. The integration
+    // reports it with its cause and state when it ends a pairing in progress.
+    if (isChannelClosedError(err)) {
+      console.warn('Pairing channel socket closed', this.closeReason);
+    } else {
+      this.captureWithCloseReason(err);
+    }
     this.dispatchEvent(
       new CustomEvent('error', {
         detail: new PairingChannelError('UNEXPECTED_ERROR'),

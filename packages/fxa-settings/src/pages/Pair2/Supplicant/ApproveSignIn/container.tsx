@@ -37,6 +37,8 @@ export const ApproveSignInContainer = ({
       switch (state) {
         case SupplicantState.Complete:
           navigateWithQuery('/pair/supplicant/sync_success', {}, true);
+          // The OAuth code has arrived, so nothing else crosses the channel.
+          integration.destroy().catch((err) => Sentry.captureException(err));
           break;
         case SupplicantState.Failed:
           console.warn('SupplicantState failed', { tags: { state } });
@@ -72,7 +74,7 @@ export const ApproveSignInContainer = ({
     }
 
     return () => {
-      // Unsubscribe only — the channel outlives this page for sync_success.
+      // Unsubscribe only — the Complete case closes the channel.
       integration.onStateChange = null;
     };
   }, [integration]);
