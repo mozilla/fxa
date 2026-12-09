@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit bbd1a3a05cebda6e18ee37ed05d270030a06b7bd</title>
+  <title>Storybooks for commit 02d1a29194fac993204cd69e597b0bdc5848bc86</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,31 +23,16 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit bbd1a3a05cebda6e18ee37ed05d270030a06b7bd</h1>
+  <h1>Storybooks for commit 02d1a29194fac993204cd69e597b0bdc5848bc86</h1>
   <ul>
     <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
 <li><a href="./fxa-settings/">fxa-settings</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/9/2026, 7:03:08 PM UTC</dd>
+    <dd>12/9/2026, 7:49:16 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>refactor(auth): port POST /oauth/id-token-verify to Zod</pre></dd>
-    <dt>Description</dt>
-    <dd><pre>Because:
-
-* POST /oauth/id-token-verify still used Joi schemas.
-* fxa-auth-client verifyIdToken had no DTO types.
-
-This commit:
-
-* Adds the ID token verify request and response DTOs to @fxa/accounts/dto.
-* Validates the route payload and response with Zod and drops Joi.
-* Types verifyIdToken in fxa-auth-client from the DTOs.
-* Makes sub optional in the fxa-settings RelierAccount type.
-* Adds route and DTO specs, with Joi parity for the payload.
-
-Closes FXA-15298</pre></dd>
+    <dd><pre>Merge main into fxa-15298</pre></dd>
   </dl>
 </body>
 </html>
