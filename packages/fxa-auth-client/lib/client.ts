@@ -17,6 +17,7 @@ import type {
   AccountMetricsOptResponse,
   AccountProfileResponse,
   AccountResponse,
+  ActiveSubscriptionsResponse,
   AttachedClientDestroyRequest,
   AttachedClientDestroyResponse,
   LinkedAccountUnlinkResponse,
@@ -3201,7 +3202,9 @@ export default class AuthClient {
     );
   }
 
-  async getActiveSubscriptions(accessToken: string) {
+  async getActiveSubscriptions(
+    accessToken: string
+  ): Promise<ActiveSubscriptionsResponse> {
     return this.request(
       'GET',
       '/oauth/subscriptions/active',
