@@ -1,0 +1,11 @@
+{
+  "commit": "e275653f691252b9145d96b87c8efa263e856520",
+  "summary": "fix(accounts): accept Joi-converted payload strings in Zod DTOs",
+  "description": "Because:\n\n* Hapi runs Joi with convert: true, so Joi number() and boolean() accept payload strings.\n* The Zod ports use plain z.number() and z.boolean() and reject them with errno 107.\n\nThis commit:\n\n* Adds convertedNumber(schema) to the accounts DTO primitives.\n* Uses it for metricsContext.flowBeginTime.\n* Uses convertedBoolean for sendSigninVerificationEmail and both marketingOptIn fields.\n* Adds Joi parity cases for the primitives and the affected routes.\n\nCloses FXA-15299",
+  "timestamp": 1796829990000,
+  "storybooks": [
+    "fxa-admin-panel",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
