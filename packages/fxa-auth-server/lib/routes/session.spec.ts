@@ -1620,6 +1620,17 @@ describe('session route validation', () => {
     { originalLoginEmail: 'bad' },
     { verificationMethod: 'totp-2fa' },
     { sendSigninVerificationEmail: false },
+    {
+      metricsContext: {
+        flowId: 'a'.repeat(64),
+        flowBeginTime: '1700000000000',
+      },
+      sendSigninVerificationEmail: 'false',
+    },
+    { metricsContext: { flowId: 'a'.repeat(64), flowBeginTime: 'abc' } },
+    { metricsContext: { flowId: 'a'.repeat(64), flowBeginTime: '-5' } },
+    { sendSigninVerificationEmail: 'False' },
+    { sendSigninVerificationEmail: 'yes' },
   ])('/session/reauth payload %p matches Joi', (override) => {
     const { validate } = options('/session/reauth');
     const input = { ...reauthBase, ...override };
@@ -1640,6 +1651,9 @@ describe('session route validation', () => {
     { newsletters: ['mozilla-accounts'] },
     { newsletters: ['spam'] },
     { marketingOptIn: true },
+    { marketingOptIn: 'true' },
+    { marketingOptIn: 'TRUE' },
+    { marketingOptIn: 'yes' },
     { service: 'sync', metricsContext: {} },
     { other: 'x' },
   ])('/session/verify_code payload %p matches Joi', (payload) => {

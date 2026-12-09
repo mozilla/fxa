@@ -3,7 +3,13 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import { z } from 'zod';
-import { email, HEX_STRING, newsletters, service } from './primitives';
+import {
+  convertedBoolean,
+  email,
+  HEX_STRING,
+  newsletters,
+  service,
+} from './primitives';
 
 /** GET /recovery_emails */
 export const recoveryEmailsResponseSchema = z.array(
@@ -106,7 +112,7 @@ export const recoveryEmailVerifyRequestSchema = z.object({
   type: codeType.optional(),
   style: z.string().min(1).optional(),
   // The `marketingOptIn` is safe to remove after train-167+
-  marketingOptIn: z.boolean().optional(),
+  marketingOptIn: convertedBoolean.optional(),
   newsletters,
 });
 export type RecoveryEmailVerifyRequest = z.infer<

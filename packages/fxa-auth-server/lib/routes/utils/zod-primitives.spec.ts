@@ -4,12 +4,14 @@
 
 import {
   convertedBoolean,
+  convertedNumber,
   metricsContext,
   verificationMethod,
   newsletters,
   service,
 } from '@fxa/accounts/dto';
 import Joi from 'joi';
+import { z } from 'zod';
 
 const joiMetricsContext = require('../../metrics/context').schema;
 const validators = require('../validators');
@@ -29,6 +31,9 @@ describe('Zod primitives parity with Joi', () => {
     ['a clientId', { clientId: 'b'.repeat(16) }],
     ['a zero flowBeginTime', { flowId, flowBeginTime: 0 }],
     ['a fractional flowBeginTime', { flowId, flowBeginTime: 1.5 }],
+    ['a string flowBeginTime', { flowId, flowBeginTime: '1700000000000' }],
+    ['a non-numeric flowBeginTime', { flowId, flowBeginTime: 'abc' }],
+    ['a negative string flowBeginTime', { flowId, flowBeginTime: '-5' }],
     ['an entrypoint', { entrypoint: 'preferences:sync' }],
     ['a bad entrypoint', { entrypoint: 'a b' }],
     ['an empty entrypoint', { entrypoint: '' }],
@@ -89,6 +94,43 @@ describe('Zod primitives parity with Joi', () => {
       joiOut(Joi.boolean(), value)
     );
   });
+
+  it.each([
+    5,
+    '5',
+    ' 5 ',
+    '5.0',
+    '+5',
+    '-5',
+    '.5',
+    '1e3',
+    '',
+    ' ',
+    'abc',
+    '5abc',
+    '0x10',
+    'Infinity',
+    'NaN',
+    '1e400',
+    '9007199254740991',
+    '9007199254740993',
+    Number.MAX_SAFE_INTEGER + 2,
+    true,
+    null,
+  ])('convertedNumber agrees on %p', (value) => {
+    expect(zodOut(convertedNumber(z.number()), value)).toEqual(
+      joiOut(Joi.number(), value)
+    );
+  });
+
+  it.each(['1', '1.5', '0', '-5', 1.5])(
+    'convertedNumber keeps int().positive() on %p',
+    (value) => {
+      expect(
+        zodOut(convertedNumber(z.number().int().positive()), value)
+      ).toEqual(joiOut(Joi.number().integer().positive(), value));
+    }
+  );
 
   it.each([
     undefined,
