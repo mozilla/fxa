@@ -4,6 +4,10 @@
 
 import {
   recoveryEmailRequestSchema,
+  recoveryEmailResendCodeQuerySchema,
+  recoveryEmailResendCodeRequestSchema,
+  recoveryEmailStatusQuerySchema,
+  recoveryEmailStatusResponseSchema,
   recoveryEmailUpdateResponseSchema,
   recoveryEmailVerifyCodeRequestSchema,
   recoveryEmailsResponseSchema,
@@ -88,4 +92,61 @@ describe('recoveryEmailUpdateResponseSchema', () => {
         .success
     ).toBe(false);
   });
+});
+
+describe('recoveryEmailStatusQuerySchema', () => {
+  it('strips unknown keys', () => {
+    expect(
+      recoveryEmailStatusQuerySchema.parse({ reason: 'push', other: '1' })
+    ).toEqual({ reason: 'push' });
+  });
+
+  it.each(['', 'r'.repeat(17)])('rejects the reason %j', (reason) => {
+    expect(recoveryEmailStatusQuerySchema.safeParse({ reason }).success).toBe(
+      false
+    );
+  });
+});
+
+describe('recoveryEmailStatusResponseSchema', () => {
+  const status = { email: 'user@example.com', verified: true };
+
+  it('accepts the optional flags', () => {
+    expect(
+      recoveryEmailStatusResponseSchema.parse({
+        ...status,
+        sessionVerified: false,
+        emailVerified: true,
+      })
+    ).toEqual({ ...status, sessionVerified: false, emailVerified: true });
+  });
+
+  it.each([
+    ['an undeclared key', { ...status, uid: 'x' }],
+    ['no verified flag', { email: 'user@example.com' }],
+  ])('rejects %s', (_, value) => {
+    expect(recoveryEmailStatusResponseSchema.safeParse(value).success).toBe(
+      false
+    );
+  });
+});
+
+describe('recoveryEmailResendCode schemas', () => {
+  it('accepts an empty object and strips unknown keys', () => {
+    expect(recoveryEmailResendCodeRequestSchema.parse({ other: 1 })).toEqual(
+      {}
+    );
+    expect(recoveryEmailResendCodeQuerySchema.parse({ other: '1' })).toEqual(
+      {}
+    );
+  });
+
+  it.each([{ type: 'a_b' }, { service: 's'.repeat(17) }, { resume: '' }])(
+    'rejects %j',
+    (value) => {
+      expect(
+        recoveryEmailResendCodeRequestSchema.safeParse(value).success
+      ).toBe(false);
+    }
+  );
 });

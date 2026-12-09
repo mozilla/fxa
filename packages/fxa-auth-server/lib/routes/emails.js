@@ -8,6 +8,10 @@ const butil = require('../crypto/butil');
 const emailUtils = require('./utils/email');
 const {
   recoveryEmailRequestSchema,
+  recoveryEmailResendCodeQuerySchema,
+  recoveryEmailResendCodeRequestSchema,
+  recoveryEmailStatusQuerySchema,
+  recoveryEmailStatusResponseSchema,
   recoveryEmailUpdateResponseSchema,
   recoveryEmailVerifyCodeRequestSchema,
   recoveryEmailVerifyRequestSchema,
@@ -15,13 +19,13 @@ const {
 } = require('@fxa/accounts/dto');
 const { AppError: error } = require('@fxa/accounts/errors');
 const { ReasonForDeletion } = require('@fxa/shared/cloud-tasks');
-const isA = require('joi');
 const random = require('../crypto/random');
 const Sentry = require('@sentry/node');
 const { Container } = require('typedi');
 const { FxaMailer } = require('../senders/fxa-mailer');
 const { FxaMailerFormat } = require('../senders/fxa-mailer-format');
 const validators = require('./validators');
+const { z } = require('zod');
 const { zodValidator } = require('./utils/zod');
 const { reportSentryError } = require('../sentry');
 const {
@@ -32,7 +36,6 @@ const {
 const { recordSecurityEvent } = require('./utils/security-event');
 const { OAuthClientInfoServiceName } = require('../senders/oauth_client_info');
 const EMAILS_DOCS = require('../../docs/swagger/emails-api').default;
-const DESCRIPTION = require('../../docs/swagger/shared/descriptions').default;
 const MAX_SECONDARY_EMAILS = 3;
 
 async function updateZendeskPrimaryEmail(
@@ -643,6 +646,21 @@ module.exports = (
     recoveryEmailRequestSchema.extend({ email: requestEmail })
   );
   const updateResponse = zodValidator(recoveryEmailUpdateResponseSchema);
+  // Desktop Firefox sends no body, which Hapi passes as null.
+  const resendCodePayload = zodValidator(
+    z.preprocess(
+      (value) => value ?? {},
+      recoveryEmailResendCodeRequestSchema.extend({
+        email: requestEmail.optional(),
+        redirectTo: recoveryEmailResendCodeRequestSchema.shape.redirectTo
+          .unwrap()
+          .refine((value) =>
+            validators.isValidRedirectTo(value, config.smtp.redirectDomain)
+          )
+          .optional(),
+      })
+    )
+  );
 
   const routes = [
     {
@@ -654,19 +672,12 @@ module.exports = (
           strategies: ['sessionTokenBearer', 'sessionToken'],
         },
         validate: {
-          query: {
-            reason: isA.string().max(16).optional(),
-          },
+          query: zodValidator(recoveryEmailStatusQuerySchema),
         },
         response: {
-          schema: isA.object({
-            // There's code in the handler that checks for a valid email,
-            // no point adding overhead by doing it again here.
-            email: isA.string().required(),
-            verified: isA.boolean().required(),
-            sessionVerified: isA.boolean().optional(),
-            emailVerified: isA.boolean().optional(),
-          }),
+          // There's code in the handler that checks for a valid email,
+          // no point adding overhead by doing it again here.
+          schema: zodValidator(recoveryEmailStatusResponseSchema),
         },
       },
       handler: async function (request) {
@@ -754,37 +765,13 @@ module.exports = (
         ...EMAILS_DOCS.RECOVERY_EMAIL_RESEND_CODE_POST,
         auth: {
           strategies: ['sessionTokenBearer', 'sessionToken'],
-          payload: 'required',
         },
         validate: {
-          query: isA.object({
-            service: validators.service.description(DESCRIPTION.service),
-            type: isA
-              .string()
-              .max(32)
-              .alphanum()
-              .allow('upgradeSession')
-              .optional(),
-          }),
-          payload: isA.object({
-            email: validators.email().optional(),
-            service: validators.service.description(DESCRIPTION.service),
-            redirectTo: validators
-              .redirectTo(config.smtp.redirectDomain)
-              .optional(),
-            resume: isA
-              .string()
-              .max(2048)
-              .optional()
-              .description(DESCRIPTION.resume),
-            style: isA.string().allow('trailhead').optional(),
-            type: isA
-              .string()
-              .max(32)
-              .alphanum()
-              .allow('upgradeSession')
-              .optional(),
-          }),
+          query: zodValidator(recoveryEmailResendCodeQuerySchema),
+          payload: resendCodePayload,
+        },
+        response: {
+          schema: updateResponse,
         },
       },
       handler: async function (request) {
