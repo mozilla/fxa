@@ -1,8 +1,8 @@
 {
-  "commit": "eacbd9533fd1b230d6d758587efd0b6fb23e17f8",
-  "summary": "Merge pull request #21971 from mozilla/fxa-15292",
-  "description": "feat(auth): port recovery email status and resend_code routes to Zod",
-  "timestamp": 1796840005000,
+  "commit": "567d142997a65e810e26c6d6526297c9e3828ca8",
+  "summary": "Merge pull request #21972 from mozilla/fxa-15299",
+  "description": "fix(accounts): accept Joi-converted payload strings in Zod DTOs",
+  "timestamp": 1796840268000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
