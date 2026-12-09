@@ -1,8 +1,8 @@
 {
-  "commit": "1445e92b6aad6d169ca7781182143d20a078bf1c",
+  "commit": "4ad431f9d06817b453f87ff4249e85a3b024e949",
   "summary": "refactor(auth): port device and device command routes to Zod",
   "description": "Because:\n\n* The device and device command routes still validated with Joi.\n\nThis commit:\n\n* Adds device DTOs and ports the six device routes to Zod\n* Keeps the push server allowlist check on the auth server\n* Deletes the Joi device schema and the validators it alone used\n* Types the fxa-auth-client device methods with the DTOs\n\nCloses FXA-15291",
-  "timestamp": 1796858352000,
+  "timestamp": 1796859992000,
   "storybooks": [
     "fxa-admin-panel",
     "fxa-settings"
