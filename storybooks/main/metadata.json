@@ -1,8 +1,8 @@
 {
-  "commit": "2a7d0a082924de7c45a25e8145e8a3ebe08ac722",
-  "summary": "Merge pull request #21967 from mozilla/FXA-15222-ua",
-  "description": "fix(functional-tests): stop the delete Sync data stub impersonating Firefox",
-  "timestamp": 1796832780000,
+  "commit": "37a03c03a24002ceb4932946372f6f24c644ad59",
+  "summary": "Merge pull request #21970 from mozilla/fxa-15297",
+  "description": "refactor(auth): port GET /oauth/subscriptions/active to Zod",
+  "timestamp": 1796839324000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
