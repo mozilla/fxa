@@ -45,7 +45,7 @@ export const sessionReauthRequestSchema = z.object({
   metricsContext,
   originalLoginEmail: email.optional(),
   verificationMethod: verificationMethod.optional(),
-  sendSigninVerificationEmail: z.boolean().optional(),
+  sendSigninVerificationEmail: convertedBoolean.optional(),
 });
 export type SessionReauthRequest = z.infer<typeof sessionReauthRequestSchema>;
 
@@ -81,7 +81,7 @@ export const sessionVerifyCodeRequestSchema = z.object({
     )
     .default([]),
   // The `marketingOptIn` is safe to remove after train-167+
-  marketingOptIn: z.boolean().optional(),
+  marketingOptIn: convertedBoolean.optional(),
   newsletters,
   metricsContext,
 });

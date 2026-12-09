@@ -1340,6 +1340,9 @@ describe('/recovery_email', () => {
         { style: 'other' },
         { style: '' },
         { marketingOptIn: false },
+        { marketingOptIn: 'true' },
+        { marketingOptIn: 'TRUE' },
+        { marketingOptIn: 'yes' },
         { newsletters: ['mozilla-accounts'] },
         { newsletters: ['spam'] },
       ]) {
