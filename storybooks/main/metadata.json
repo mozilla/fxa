@@ -1,8 +1,8 @@
 {
-  "commit": "bbb8f822898e20b30c20c3845e9cd99a08082ed4",
-  "summary": "Merge pull request #21975 from mozilla/FXA-15275-gmail-footer",
-  "description": "fix(emails): color Gmail's auto-linked footer address like other links",
-  "timestamp": 1796845290000,
+  "commit": "9002e4619af39283791b4e04e9ab2b0ff04dc353",
+  "summary": "Merge pull request #21978 from mozilla/fxa-15213",
+  "description": "refactor(auth): port session and account status routes to Zod",
+  "timestamp": 1796852750000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
