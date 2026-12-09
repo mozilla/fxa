@@ -9,6 +9,8 @@ import {
   recoveryPhoneCreateResponseSchema,
   recoveryPhoneDeleteResponseSchema,
   recoveryPhoneGetResponseSchema,
+  recoveryPhoneResetPasswordConfirmRequestSchema,
+  recoveryPhoneStatusResponseSchema,
 } from './recovery-phone.dto';
 
 describe('recoveryPhoneGetResponseSchema', () => {
@@ -153,4 +155,43 @@ describe('recoveryPhoneDeleteResponseSchema', () => {
       recoveryPhoneDeleteResponseSchema.safeParse({ success: true }).success
     ).toBe(false);
   });
+});
+
+describe('recoveryPhoneResetPasswordConfirmRequestSchema', () => {
+  it.each([{ code: '123456' }, { code: '1' }, {}])('accepts %j', (value) => {
+    expect(recoveryPhoneResetPasswordConfirmRequestSchema.parse(value)).toEqual(
+      value
+    );
+  });
+
+  it('strips unknown keys and rejects a non-string code', () => {
+    expect(
+      recoveryPhoneResetPasswordConfirmRequestSchema.parse({
+        code: '123456',
+        extra: 1,
+      })
+    ).toEqual({ code: '123456' });
+    expect(
+      recoveryPhoneResetPasswordConfirmRequestSchema.safeParse({ code: 123456 })
+        .success
+    ).toBe(false);
+  });
+});
+
+describe('recoveryPhoneStatusResponseSchema', () => {
+  it.each([{ status: 'success' }, { status: 'failure' }])(
+    'accepts %j',
+    (value) => {
+      expect(recoveryPhoneStatusResponseSchema.parse(value)).toEqual(value);
+    }
+  );
+
+  it.each([{}, { status: 'pending' }, { status: 'success', uid: 'leak' }])(
+    'rejects %j',
+    (value) => {
+      expect(recoveryPhoneStatusResponseSchema.safeParse(value).success).toBe(
+        false
+      );
+    }
+  );
 });

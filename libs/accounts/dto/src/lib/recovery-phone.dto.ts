@@ -67,3 +67,19 @@ export const recoveryPhoneDeleteResponseSchema = z.strictObject({});
 export type RecoveryPhoneDeleteResponse = z.infer<
   typeof recoveryPhoneDeleteResponseSchema
 >;
+
+/** POST /recovery_phone/reset_password/confirm. */
+export const recoveryPhoneResetPasswordConfirmRequestSchema = z.object({
+  code: z.string().optional(),
+});
+export type RecoveryPhoneResetPasswordConfirmRequest = z.infer<
+  typeof recoveryPhoneResetPasswordConfirmRequestSchema
+>;
+
+/** POST /recovery_phone/signin/* and /recovery_phone/reset_password/* */
+export const recoveryPhoneStatusResponseSchema = z.strictObject({
+  status: recoveryPhoneStatus,
+});
+export type RecoveryPhoneStatusResponse = z.infer<
+  typeof recoveryPhoneStatusResponseSchema
+>;

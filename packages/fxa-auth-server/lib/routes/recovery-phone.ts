@@ -3,7 +3,6 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import { Request } from '@hapi/hapi';
-import * as isA from 'joi';
 
 import {
   RecoveryPhoneService,
@@ -33,6 +32,8 @@ import {
   recoveryPhoneCreateResponseSchema,
   recoveryPhoneDeleteResponseSchema,
   recoveryPhoneGetResponseSchema,
+  recoveryPhoneResetPasswordConfirmRequestSchema,
+  recoveryPhoneStatusResponseSchema,
 } from '@fxa/accounts/dto';
 import { zodValidator } from './utils/zod';
 import requestHelper from './utils/request_helper';
@@ -1196,6 +1197,9 @@ export const recoveryPhoneRoutes = (
         auth: {
           strategies: ['sessionTokenBearer', 'sessionToken'],
         },
+        response: {
+          schema: zodValidator(recoveryPhoneStatusResponseSchema),
+        },
       },
       handler: function (request: AuthRequest) {
         log.begin('recoveryPhoneSigninSendCode', request);
@@ -1212,9 +1216,10 @@ export const recoveryPhoneRoutes = (
           strategies: ['sessionTokenBearer', 'sessionToken'],
         },
         validate: {
-          payload: isA.object({
-            code: isA.string().min(6).max(8),
-          }),
+          payload: zodValidator(recoveryPhoneConfirmRequestSchema),
+        },
+        response: {
+          schema: zodValidator(recoveryPhoneStatusResponseSchema),
         },
       },
       handler: function (request: AuthRequest) {
@@ -1231,6 +1236,9 @@ export const recoveryPhoneRoutes = (
         auth: {
           strategies: ['passwordForgotTokenBearer', 'passwordForgotToken'],
         },
+        response: {
+          schema: zodValidator(recoveryPhoneStatusResponseSchema),
+        },
       },
       handler: function (request: AuthRequest) {
         log.begin('recoveryPhoneResetPasswordSendCode', request);
@@ -1245,6 +1253,12 @@ export const recoveryPhoneRoutes = (
         pre: [{ method: featureEnabledCheck }],
         auth: {
           strategies: ['passwordForgotTokenBearer', 'passwordForgotToken'],
+        },
+        validate: {
+          payload: zodValidator(recoveryPhoneResetPasswordConfirmRequestSchema),
+        },
+        response: {
+          schema: zodValidator(recoveryPhoneStatusResponseSchema),
         },
       },
       handler: function (request: AuthRequest) {
