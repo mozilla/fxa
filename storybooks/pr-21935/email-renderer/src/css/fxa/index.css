@@ -178,3 +178,17 @@ tr > td:first-child {
 .info-block div {
   padding: 20px 32px 0;
 }
+
+.body .text-blue-500,
+.body .link-blue {
+  color: #7542e5 !important;
+}
+.body .primary-button td {
+  background: transparent !important;
+  border-radius: 9999px !important;
+}
+.body .primary-button a {
+  background: #7542e5 !important;
+  padding: 12px 24px !important;
+  border-radius: 9999px !important;
+}

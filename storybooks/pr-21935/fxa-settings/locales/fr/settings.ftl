@@ -218,7 +218,7 @@ canadian-flag-icon-aria-label =
     .aria-label = Drapeau canadien
 # Used to  indicate a general checkmark, as in something checked off in a list!
 checkmark-icon-aria-label =
-    .aria-label = Sélectionner
+    .aria-label = Coche
 # Used to  indicate a check mark for a successful state/action
 checkmark-success-icon-aria-label =
     .aria-label = Effectué
@@ -493,7 +493,7 @@ flow-recovery-key-hint-input-v2 =
 flow-recovery-key-hint-cta-text = Terminer
 # Error displayed in a tooltip if the hint entered by the user exceeds the character limit.
 # "Hint" refers to "storage hint"
-flow-recovery-key-hint-char-limit-error = L’indice doit contenir moins de 225 caractères.
+flow-recovery-key-hint-char-limit-error = L’indice doit contenir moins de 255 caractères.
 # Error displayed in a tooltip if the user included unsafe unicode characters in their hint.
 # "Hint" refers to "storage hint"
 flow-recovery-key-hint-unsafe-char-error = L’indice ne peut pas contenir de caractères Unicode non sûrs. Seuls les lettres, les nombres, les signes de ponctuation et les symboles sont autorisés.
@@ -1103,7 +1103,7 @@ recent-activity-account-recovery-phone-replace-failure = Échec du remplacement 
 recent-activity-account-two-factor-replace-success = Authentification en deux étapes remplacée
 recent-activity-account-two-factor-replace-failure = Échec du remplacement de l’authentification en deux étapes
 recent-activity-account-recovery-phone-setup-failed = Échec de la configuration du téléphone de secours
-recent-activity-account-recovery-phone-reset-password-complete = Réinitialisation du mot de passe avec le numéro de téléphone de secours
+recent-activity-account-recovery-phone-reset-password-complete = Réinitialisation du mot de passe avec le numéro de téléphone de secours effectuée
 recent-activity-account-recovery-phone-reset-password-failed = Échec de la réinitialisation du mot de passe avec le numéro de téléphone de secours
 # A code was emailed to the user to authorize a sensitive account change (e.g. removing 2FA, deleting the account).
 recent-activity-account-mfa-otp-sent = Autorisation de modification de compte demandée
@@ -1452,7 +1452,7 @@ tfa-row-disable-modal-heading = Désactiver l’authentification en deux étapes
 tfa-row-disable-modal-confirm = Désactiver
 tfa-row-disable-modal-explain-1 =
     Vous ne pourrez pas annuler cette action. Vous avez également
-    la possibilité de <linkExternal>remplacer vos code d’authentification de secours</linkExternal>.
+    la possibilité de <linkExternal>remplacer vos codes d’authentification de secours</linkExternal>.
 # Shown in an alert bar after two-step authentication is disabled
 tfa-row-disabled-2 = Authentification en deux étapes désactivée
 tfa-row-cannot-disable-2 = L’authentification en deux étapes n’a pas pu être désactivée
@@ -2316,7 +2316,7 @@ complete-reset-password-error-alert = Un problème est survenu lors de la créat
 complete-reset-pw-recovery-key-link = Utiliser la clé de récupération du compte
 # A message informing the user that the password reset was successful and reminding them to create another recovery key
 # Displayed on the sign in page
-reset-password-complete-banner-heading = Votre mot de passe à été réinitialisé.
+reset-password-complete-banner-heading = Votre mot de passe a été réinitialisé.
 reset-password-complete-banner-message = N’oubliez pas de générer une nouvelle clé de récupération de compte à partir des paramètres de votre { -product-mozilla-account } pour éviter tout problème de connexion ultérieur.
 # Message to user after they were redirected to the Mozilla account sign-in page in a new browser
 # tab. Firefox will attempt to send the user back to their original tab to use an email mask after

@@ -226,12 +226,12 @@ password-forgot-otp-title = Mot de passe oublié ?
 password-forgot-otp-request = Nous avons reçu une demande de changement de mot de passe pour votre { -product-mozilla-account } depuis :
 password-forgot-otp-code-2 = Si c’était vous, voici le code de confirmation pour continuer :
 password-forgot-otp-expiry-notice = Ce code expire dans 10 minutes.
-passwordReset-subject-2 = Votre mot de passe à été réinitialisé
-passwordReset-title-2 = Votre mot de passe à été réinitialisé
+passwordReset-subject-2 = Votre mot de passe a été réinitialisé
+passwordReset-title-2 = Votre mot de passe a été réinitialisé
 # This sentence is followed by information about the device and time of the password reset
 passwordReset-description-2 = Vous avez réinitialisé le mot de passe de votre { -product-mozilla-account } sur :
 passwordResetAccountRecovery-subject-2 = Votre mot de passe a été réinitialisé
-passwordResetAccountRecovery-title-3 = Votre mot de passe à été réinitialisé
+passwordResetAccountRecovery-title-3 = Votre mot de passe a été réinitialisé
 # Followed by details on the device, location, and date/time of the password reset.
 passwordResetAccountRecovery-description-3 = Vous avez utilisé la clé de récupération de votre compte pour réinitialiser le mot de passe de votre { -product-mozilla-account } sur :
 passwordResetAccountRecovery-information = Nous vous avons déconnecté·e de tous vos appareils synchronisés. Nous avons créé une nouvelle clé de récupération de compte pour remplacer celle que vous avez utilisée. Vous pouvez la modifier dans les paramètres de votre compte.
@@ -243,8 +243,8 @@ passwordResetRecoveryPhone-preview = Vérifiez qu’il s’agit bien de vous
 passwordResetRecoveryPhone-title = Votre numéro de téléphone de secours a été utilisé pour confirmer la réinitialisation du mot de passe
 passwordResetRecoveryPhone-device = Numéro de téléphone de secours utilisé depuis :
 passwordResetRecoveryPhone-action = Gérer le compte
-passwordResetWithRecoveryKeyPrompt-subject = Votre mot de passe à été réinitialisé
-passwordResetWithRecoveryKeyPrompt-title = Votre mot de passe à été réinitialisé
+passwordResetWithRecoveryKeyPrompt-subject = Votre mot de passe a été réinitialisé
+passwordResetWithRecoveryKeyPrompt-title = Votre mot de passe a été réinitialisé
 # Details of the device and date/time where the password was reset
 passwordResetWithRecoveryKeyPrompt-description = Vous avez réinitialisé le mot de passe de votre { -product-mozilla-account } sur :
 # Text for button action to create a new account recovery key
@@ -282,7 +282,7 @@ postAddRecoveryPhone-description-v2 = Vous avez ajouté { $maskedLastFourPhoneNu
 # Links out to a support article about two factor authentication
 postAddRecoveryPhone-how-protect = Comment cela protège votre compte
 postAddRecoveryPhone-how-protect-plaintext = Comment cela protège votre compte :
-postAddRecoveryPhone-enabled-device = Vous l’avez activé le :
+postAddRecoveryPhone-enabled-device = Vous l’avez activé depuis :
 postAddRecoveryPhone-action = Gérer le compte
 postAddTwoStepAuthentication-preview = Votre compte est protégé
 postAddTwoStepAuthentication-subject-v3 = Authentification en deux étapes activée
@@ -334,7 +334,7 @@ postConsumeRecoveryCode-preview = Vérifiez qu’il s’agit bien de vous
 postNewRecoveryCodes-subject-2 = Nouveaux codes d’authentification de secours créés
 postNewRecoveryCodes-title-2 = Vous avez créé de nouveaux codes d’authentification de secours
 # After the colon, there is information about the device that the authentication codes were created on
-postNewRecoveryCodes-description-2 = Ils ont été créé sur :
+postNewRecoveryCodes-description-2 = Ils ont été créés sur :
 postNewRecoveryCodes-action = Gérer le compte
 postRemoveAccountRecovery-subject-2 = Clé de récupération de compte supprimée
 postRemoveAccountRecovery-title-3 = Vous avez supprimé la clé de récupération de votre compte
