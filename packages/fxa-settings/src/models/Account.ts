@@ -92,17 +92,18 @@ export function mapAttachedClient(c: RawAttachedClient): AttachedClient {
     deviceType: c.deviceType,
     deviceId: c.deviceId,
     name: c.name,
-    lastAccessTime: c.lastAccessTime,
-    lastAccessTimeFormatted: c.lastAccessTimeFormatted,
-    approximateLastAccessTime: c.approximateLastAccessTime,
-    approximateLastAccessTimeFormatted: c.approximateLastAccessTimeFormatted,
+    lastAccessTime: c.lastAccessTime ?? 0,
+    lastAccessTimeFormatted: c.lastAccessTimeFormatted ?? '',
+    approximateLastAccessTime: c.approximateLastAccessTime ?? null,
+    approximateLastAccessTimeFormatted:
+      c.approximateLastAccessTimeFormatted ?? null,
     location: {
       city: c.location?.city ?? null,
       country: c.location?.country ?? null,
       state: c.location?.state ?? null,
       stateCode: c.location?.stateCode ?? null,
     },
-    os: c.os,
+    os: c.os ?? null,
     sessionTokenHandle: c.sessionTokenHandle,
     refreshTokenId: c.refreshTokenId,
     scope: c.scope,
@@ -110,7 +111,7 @@ export function mapAttachedClient(c: RawAttachedClient): AttachedClient {
 }
 
 export interface AttachedClient {
-  clientId: string;
+  clientId: string | null;
   isCurrentSession: boolean;
   /** True when the device holds the Sync key (registered the send-tab command). */
   isSyncCapable?: boolean;

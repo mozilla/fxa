@@ -22,6 +22,7 @@ import type {
   ActiveSubscriptionsResponse,
   AttachedClientDestroyRequest,
   AttachedClientDestroyResponse,
+  AttachedClientsResponse,
   IdTokenVerifyRequest,
   IdTokenVerifyResponse,
   LinkedAccountUnlinkResponse,
@@ -99,29 +100,7 @@ export type CredentialStatus = {
   clientSalt?: string;
 };
 
-export interface AttachedClient {
-  clientId: string;
-  isCurrentSession: boolean;
-  isSyncCapable: boolean;
-  userAgent: string;
-  deviceType: string | null;
-  deviceId: string | null;
-  name: string | null;
-  lastAccessTime: number;
-  lastAccessTimeFormatted: string;
-  approximateLastAccessTime: number | null;
-  approximateLastAccessTimeFormatted: string | null;
-  location?: {
-    city?: string | null;
-    country?: string | null;
-    state?: string | null;
-    stateCode?: string | null;
-  };
-  os: string | null;
-  sessionTokenHandle: string | null;
-  refreshTokenId: string | null;
-  scope: string[] | null;
-}
+export type { AttachedClient } from '@fxa/accounts/dto';
 
 export interface RecoveryKeyData {
   recoveryData: string;
@@ -2320,7 +2299,7 @@ export default class AuthClient {
   async attachedClients(
     sessionToken: hexstring,
     headers?: Headers
-  ): Promise<AttachedClient[]> {
+  ): Promise<AttachedClientsResponse> {
     return this.sessionGet('/account/attached_clients', sessionToken, headers);
   }
 
