@@ -4,7 +4,13 @@
 
 import { z } from 'zod';
 import { passkeyResponseSchema } from './passkey.dto';
-import { email, maskedPhoneNumber } from './primitives';
+import {
+  convertedBoolean,
+  email,
+  HEX_STRING,
+  maskedPhoneNumber,
+  service,
+} from './primitives';
 
 /** GET /account */
 export const accountResponseSchema = z.strictObject({
@@ -122,3 +128,31 @@ export const accountEmailBounceStatusResponseSchema = z.strictObject({
 export type AccountEmailBounceStatusResponse = z.infer<
   typeof accountEmailBounceStatusResponseSchema
 >;
+
+/** GET /account/status. The route checks that uid is present. */
+export const accountStatusQuerySchema = z.object({
+  uid: z.string().length(32).regex(HEX_STRING).optional(),
+});
+export type AccountStatusQuery = z.infer<typeof accountStatusQuerySchema>;
+
+/** POST /account/status. The auth server adds its email check. */
+export const accountStatusRequestSchema = z.object({
+  email,
+  thirdPartyAuthStatus: convertedBoolean.default(false),
+  // Joi.any(): the handler reads it as truthy or falsy.
+  checkDomain: z.unknown().optional(),
+  clientId: z.string().min(1).optional(),
+  service: service.optional(),
+});
+export type AccountStatusRequest = z.input<typeof accountStatusRequestSchema>;
+
+/** POST /account/status */
+export const accountStatusResponseSchema = z.strictObject({
+  exists: z.boolean(),
+  hasLinkedAccount: z.boolean().optional(),
+  hasPassword: z.boolean().optional(),
+  hasPasskey: z.boolean().optional(),
+  invalidDomain: z.boolean().optional(),
+  passwordlessSupported: z.boolean().optional(),
+});
+export type AccountStatusResponse = z.infer<typeof accountStatusResponseSchema>;

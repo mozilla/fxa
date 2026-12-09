@@ -3,8 +3,10 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import {
+  sessionDestroyRequestSchema,
   sessionReauthQuerySchema,
   sessionReauthResponseSchema,
+  sessionStatusResponseSchema,
   sessionVerifyCodeRequestSchema,
   sessionVerifyCodeResponseSchema,
 } from '@fxa/accounts/dto';
@@ -1519,6 +1521,8 @@ describe('session route validation', () => {
     });
   });
   const options = (path: string) => getRoute(routes, path, 'POST').options;
+  const statusResponse = () =>
+    getRoute(routes, '/session/status', 'GET').options.response.schema;
 
   // Joi reference schemas for the parity checks.
   const unblockCode = Joi.string().regex(validators.BASE_36).length(8);
@@ -1539,6 +1543,24 @@ describe('session route validation', () => {
     originalLoginEmail: validators.email().optional(),
     verificationMethod: validators.verificationMethod.optional(),
     sendSigninVerificationEmail: Joi.boolean().optional(),
+  });
+  const joiDestroyPayload = Joi.object({
+    customSessionTokenHandle: Joi.string()
+      .min(64)
+      .max(64)
+      .regex(validators.HEX_STRING)
+      .optional(),
+  }).allow(null);
+  const joiStatusResponse = Joi.object({
+    state: Joi.string().required(),
+    uid: Joi.string().regex(validators.HEX_STRING).required(),
+    details: Joi.object({
+      accountEmailVerified: Joi.boolean(),
+      sessionVerificationMethod: Joi.string().allow(null),
+      sessionVerified: Joi.boolean(),
+      sessionVerificationMeetsMinimumAAL: Joi.boolean(),
+      verified: Joi.boolean(),
+    }),
   });
   const joiVerifyCodePayload = Joi.object({
     code: validators.DIGITS,
@@ -1572,6 +1594,10 @@ describe('session route validation', () => {
     expect(verify.validate.payload.zodSchema).toBe(
       sessionVerifyCodeRequestSchema
     );
+    expect(options('/session/destroy').validate.payload.zodSchema).toBe(
+      sessionDestroyRequestSchema
+    );
+    expect(statusResponse().zodSchema).toBe(sessionStatusResponseSchema);
     for (const path of ['/session/verify_code', '/session/resend_code']) {
       expect(options(path).response.schema.zodSchema).toBe(
         sessionVerifyCodeResponseSchema
@@ -1661,5 +1687,52 @@ describe('session route validation', () => {
     expect(zodResult(validate.payload, payload)).toEqual(
       joiResult(joiVerifyCodePayload, payload)
     );
+  });
+
+  it.each([
+    null,
+    undefined,
+    {},
+    { customSessionTokenHandle: 'a'.repeat(64) },
+    { customSessionTokenHandle: 'a'.repeat(63) },
+    { customSessionTokenHandle: 'g'.repeat(64) },
+    { customSessionTokenHandle: '' },
+    { unknownKey: true },
+  ])('/session/destroy payload %p matches Joi', (payload) => {
+    const { validate } = options('/session/destroy');
+    expect(zodResult(validate.payload, payload)).toEqual(
+      joiResult(joiDestroyPayload, payload)
+    );
+  });
+
+  const statusBase = {
+    state: 'verified',
+    uid: 'ab'.repeat(16),
+    details: {
+      accountEmailVerified: true,
+      sessionVerificationMethod: null,
+      sessionVerified: true,
+      sessionVerificationMeetsMinimumAAL: true,
+      verified: true,
+    },
+  };
+  it.each([
+    {},
+    { state: '' },
+    { state: undefined },
+    { uid: 'xyz' },
+    { details: undefined },
+    { details: {} },
+    { details: { ...statusBase.details, sessionVerificationMethod: 'email' } },
+    { details: { ...statusBase.details, sessionVerificationMethod: '' } },
+    { details: { ...statusBase.details, extra: 1 } },
+    { extra: 1 },
+  ])('/session/status response %p matches Joi', (override) => {
+    const response = { ...statusBase, ...override };
+    // Hapi validates responses without stripUnknown.
+    const joi = joiStatusResponse.validate(response).error
+      ? 'invalid'
+      : response;
+    expect(zodResult(statusResponse(), response)).toEqual(joi);
   });
 });

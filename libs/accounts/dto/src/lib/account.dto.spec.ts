@@ -8,6 +8,9 @@ import {
   accountMetricsOptResponseSchema,
   accountProfileResponseSchema,
   accountResponseSchema,
+  accountStatusQuerySchema,
+  accountStatusRequestSchema,
+  accountStatusResponseSchema,
 } from './account.dto';
 
 const FULL_RESPONSE = {
@@ -232,5 +235,67 @@ describe('accountMetricsOptResponseSchema', () => {
     expect(accountMetricsOptResponseSchema.safeParse({ x: 1 }).success).toBe(
       false
     );
+  });
+});
+
+describe('accountStatusQuerySchema', () => {
+  const uid = '0123456789abcdef0123456789abcdef';
+
+  it('accepts a uid or none, and strips unknown keys', () => {
+    expect(accountStatusQuerySchema.parse({ uid, extra: '1' })).toEqual({
+      uid,
+    });
+    expect(accountStatusQuerySchema.parse({})).toEqual({});
+  });
+
+  it.each(['abc', uid + '00', 'z'.repeat(32), ''])('rejects uid=%p', (bad) => {
+    expect(accountStatusQuerySchema.safeParse({ uid: bad }).success).toBe(
+      false
+    );
+  });
+});
+
+describe('accountStatusRequestSchema', () => {
+  const email = 'user@example.com';
+
+  it('defaults thirdPartyAuthStatus to false and strips unknown keys', () => {
+    expect(accountStatusRequestSchema.parse({ email, extra: 1 })).toEqual({
+      email,
+      thirdPartyAuthStatus: false,
+    });
+  });
+
+  it('converts a string thirdPartyAuthStatus and accepts any checkDomain', () => {
+    expect(
+      accountStatusRequestSchema.parse({
+        email,
+        thirdPartyAuthStatus: 'TRUE',
+        checkDomain: 'yes',
+      })
+    ).toEqual({ email, thirdPartyAuthStatus: true, checkDomain: 'yes' });
+  });
+
+  it.each([
+    ['no email', { email: undefined }],
+    ['an empty clientId', { clientId: '' }],
+    ['a long service', { service: 's'.repeat(17) }],
+    ['a non-boolean thirdPartyAuthStatus', { thirdPartyAuthStatus: '1' }],
+  ])('rejects %s', (_, override) => {
+    expect(
+      accountStatusRequestSchema.safeParse({ email, ...override }).success
+    ).toBe(false);
+  });
+});
+
+describe('accountStatusResponseSchema', () => {
+  it('requires exists and rejects unknown keys', () => {
+    expect(
+      accountStatusResponseSchema.safeParse({ exists: false }).success
+    ).toBe(true);
+    expect(accountStatusResponseSchema.safeParse({}).success).toBe(false);
+    expect(
+      accountStatusResponseSchema.safeParse({ exists: true, locale: 'en' })
+        .success
+    ).toBe(false);
   });
 });

@@ -361,6 +361,29 @@ describe('Settings App', () => {
     warnSpy.mockRestore();
   });
 
+  it('redirects to root when sessionStatus returns no details', async () => {
+    // this warning is expected, so we don't want to see it in the test output
+    const warnSpy = jest.spyOn(console, 'warn').mockImplementation((msg) => {
+      if (
+        msg === 'Account or email verification is required to access /settings!'
+      )
+        return;
+    });
+    mockSessionStatus.mockResolvedValue({ state: 'unverified' });
+
+    renderWithRouter(
+      <AppContext.Provider value={mockAppContext()}>
+        <Subject />
+      </AppContext.Provider>,
+      { route: SETTINGS_PATH }
+    );
+
+    await waitFor(() => {
+      expect(mockNavigateWithQuery).toHaveBeenCalledWith('/', undefined);
+    });
+    warnSpy.mockRestore();
+  });
+
   it('redirects to signin_totp_code with correct state when AAL is not met', async () => {
     // this warning is expected, so we don't want to see it in the test output
     const warnSpy = jest.spyOn(console, 'warn').mockImplementation((msg) => {

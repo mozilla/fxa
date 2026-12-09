@@ -69,7 +69,7 @@ export const ModalVerifySession = ({
       try {
         // Don't trust the cache for now, make an actual call.
         const status = await authClient.sessionStatus(session.token);
-        if (status.details.sessionVerified) {
+        if (status.details?.sessionVerified) {
           onCompleted && onCompleted();
           return;
         }
