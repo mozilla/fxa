@@ -1,0 +1,11 @@
+{
+  "commit": "d48ea51af733fb7448bb11332337a0b1599ea4b4",
+  "summary": "refactor(auth): port account create, login, keys, reset, destroy to Zod",
+  "description": "Because:\n\n* The account create, login, keys, reset and destroy routes and the\n  linked account login route still used Joi.\n\nThis commit:\n\n* Ports those six routes to Zod DTOs in @fxa/accounts/dto\n* Deletes their Joi schemas and adds Joi parity tests\n* Types the fxa-auth-client sign-up, sign-in and linked account login results from the DTOs\n\nCloses FXA-15215",
+  "timestamp": 1796858541000,
+  "storybooks": [
+    "fxa-admin-panel",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
