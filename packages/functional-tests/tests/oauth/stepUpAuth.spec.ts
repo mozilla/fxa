@@ -286,22 +286,28 @@ test.describe('severity-2', () => {
 });
 
 // Local only, and not for the same reason as the block above: two 7 second sleeps
-// plus three TOTP entries put this near the 60 second test ceiling, so remote
-// latency would make it flake rather than fail honestly.
+// plus three second-factor challenges make this a long test, so remote latency
+// would make it flake rather than fail honestly.
 test.describe('OAuth step-up auth repeat challenges (local only)', () => {
   test('re-challenges each successive sensitive action under a tight max_age', async ({
     target,
-    pages: { page, relier, signin, signinTotpCode },
+    pages: { page, relier, signin, signinRecoveryCode, signinTotpCode },
     testAccountTracker,
   }) => {
-    const credentials = await signUpWithTotp(target, testAccountTracker);
-    await signInToRelierWithTotp({
-      credentials,
-      page,
-      relier,
-      signin,
-      signinTotpCode,
-    });
+    const { credentials, recoveryCodes } = await signUpWithTotpAndBackupCodes(
+      target,
+      testAccountTracker
+    );
+    // Backup codes, because each extra TOTP code waits for a new 30 s step.
+    await relier.goto();
+    await relier.clickEmailFirst();
+    await signin.fillOutEmailFirstForm(credentials.email);
+    await signin.fillOutPasswordForm(credentials.password);
+    await page.waitForURL(/signin_totp_code/);
+    await signinTotpCode.clickTroubleEnteringCode();
+    await page.waitForURL(/signin_recovery_code/);
+    await signinRecoveryCode.fillOutCodeForm(recoveryCodes[0]);
+    expect(await relier.isLoggedIn()).toBe(true);
 
     const first = await captureElevation(relier);
     await goStale(page);
@@ -318,7 +324,9 @@ test.describe('OAuth step-up auth repeat challenges (local only)', () => {
     // sensitive action is challenged afresh rather than reusing it.
     await startStepUp({ maxAge: 0, page, relier, signin });
     await page.waitForURL(/signin_totp_code/);
-    await signinTotpCode.fillOutCodeForm(await getTotpCode(credentials.secret));
+    await signinTotpCode.clickTroubleEnteringCode();
+    await page.waitForURL(/signin_recovery_code/);
+    await signinRecoveryCode.fillOutCodeForm(recoveryCodes[1]);
     expect(await relier.isLoggedIn()).toBe(true);
     await expectElevationAdvanced(relier, second);
   });
