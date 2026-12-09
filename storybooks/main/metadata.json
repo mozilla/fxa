@@ -1,8 +1,8 @@
 {
-  "commit": "418494db812c6211cf54330819fcec1566cbb713",
-  "summary": "refactor(auth): port GET /account/attached_clients to Zod (#21977)",
-  "description": "Because:\n\n* FxA moves auth-server route schemas to shared Zod DTOs.\n\nThis commit:\n\n* Adds the GET /account/attached_clients query and response DTOs\n* Validates the route with Zod and removes its Joi schemas\n* Types attachedClients in fxa-auth-client from the DTO\n* Derives the connected-services AttachedClient from the DTO\n* Fills null and missing keys in the fxa-settings mapper\n\nCloses FXA-15214\n\nCo-authored-by: fxa-agent[bot] <334546218+fxa-agent[bot]@users.noreply.github.com>",
-  "timestamp": 1796854536000,
+  "commit": "de925d18897009cfb7ba6953e43c45cca015a014",
+  "summary": "refactor(auth): port session and account status routes to Zod (#21983)",
+  "description": "Because:\n\n* Four routes that Firefox and settings call still used Joi schemas.\n* A missing AAL field in the session status sent Settings users to TOTP.\n\nThis commit:\n\n* Ports session status, session destroy and account status to Zod DTOs.\n* Types the fxa-auth-client methods with the DTO types.\n* Keeps a missing AAL field undefined in Settings, as on main.\n* Adds tests for each missing session status field.\n\nCloses FXA-15213\n\nCo-authored-by: fxa-agent[bot] <334546218+fxa-agent[bot]@users.noreply.github.com>",
+  "timestamp": 1796855704000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

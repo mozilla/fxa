@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 418494db812c6211cf54330819fcec1566cbb713</title>
+  <title>Storybooks for commit de925d18897009cfb7ba6953e43c45cca015a014</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 418494db812c6211cf54330819fcec1566cbb713</h1>
+  <h1>Storybooks for commit de925d18897009cfb7ba6953e43c45cca015a014</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,23 +32,23 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/9/2026, 10:15:36 PM UTC</dd>
+    <dd>12/9/2026, 10:35:04 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>refactor(auth): port GET /account/attached_clients to Zod (#21977)</pre></dd>
+    <dd><pre>refactor(auth): port session and account status routes to Zod (#21983)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* FxA moves auth-server route schemas to shared Zod DTOs.
+* Four routes that Firefox and settings call still used Joi schemas.
+* A missing AAL field in the session status sent Settings users to TOTP.
 
 This commit:
 
-* Adds the GET /account/attached_clients query and response DTOs
-* Validates the route with Zod and removes its Joi schemas
-* Types attachedClients in fxa-auth-client from the DTO
-* Derives the connected-services AttachedClient from the DTO
-* Fills null and missing keys in the fxa-settings mapper
+* Ports session status, session destroy and account status to Zod DTOs.
+* Types the fxa-auth-client methods with the DTO types.
+* Keeps a missing AAL field undefined in Settings, as on main.
+* Adds tests for each missing session status field.
 
-Closes FXA-15214
+Closes FXA-15213
 
 Co-authored-by: fxa-agent[bot] &lt;334546218+fxa-agent[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
