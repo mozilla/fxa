@@ -85,7 +85,8 @@ const AccountRecoveryConfirmKeyContainer = ({
 
     const { kB } = await decryptRecoveryKeyData(
       uint8RecoveryKey,
-      recoveryData,
+      // A legacy key can have null data, which fails to decrypt.
+      recoveryData as string,
       uid
     );
 

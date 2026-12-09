@@ -34,7 +34,11 @@ import type {
   RecoveryEmailStatusResponse,
   RecoveryEmailUpdateResponse,
   RecoveryEmailsResponse,
+  RecoveryKeyCreateRequest,
   RecoveryKeyExistsResponse,
+  RecoveryKeyGetResponse,
+  RecoveryKeyHintRequest,
+  RecoveryKeyUpdateResponse,
   RecoveryPhoneConfirmResponse,
   RecoveryPhoneCreateResponse,
   RecoveryPhoneDeleteResponse,
@@ -115,10 +119,6 @@ export interface AttachedClient {
   sessionTokenHandle: string | null;
   refreshTokenId: string | null;
   scope: string[] | null;
-}
-
-export interface RecoveryKeyData {
-  recoveryData: string;
 }
 
 export type SignUpOptions = {
@@ -2920,11 +2920,11 @@ export default class AuthClient {
   async createRecoveryKey(
     sessionToken: hexstring,
     recoveryKeyId: string,
-    recoveryData: any,
+    recoveryData: RecoveryKeyCreateRequest['recoveryData'],
     enabled: boolean = true,
     replaceKey: boolean = false,
     headers?: Headers
-  ): Promise<{}> {
+  ): Promise<RecoveryKeyUpdateResponse> {
     return this.sessionPost(
       '/recoveryKey',
       sessionToken,
@@ -2951,11 +2951,11 @@ export default class AuthClient {
   async createRecoveryKeyWithJwt(
     jwt: string,
     recoveryKeyId: string,
-    recoveryData: any,
+    recoveryData: RecoveryKeyCreateRequest['recoveryData'],
     enabled: boolean = true,
     replaceKey: boolean = false,
     headers?: Headers
-  ): Promise<{}> {
+  ): Promise<RecoveryKeyUpdateResponse> {
     return this.jwtPost(
       '/mfa/recoveryKey',
       jwt,
@@ -2973,7 +2973,7 @@ export default class AuthClient {
     accountResetToken: hexstring,
     recoveryKeyId: string,
     headers?: Headers
-  ): Promise<RecoveryKeyData> {
+  ): Promise<RecoveryKeyGetResponse> {
     return this.authedRequest(
       'GET',
       `/recoveryKey/${recoveryKeyId}`,
@@ -2986,9 +2986,9 @@ export default class AuthClient {
 
   async updateRecoveryKeyHint(
     sessionToken: hexstring,
-    hint: string,
+    hint: RecoveryKeyHintRequest['hint'],
     headers?: Headers
-  ): Promise<{}> {
+  ): Promise<RecoveryKeyUpdateResponse> {
     return this.sessionPost(
       '/recoveryKey/hint',
       sessionToken,
@@ -3081,7 +3081,10 @@ export default class AuthClient {
    * @param headers
    * @returns
    */
-  async deleteRecoveryKeyWithJwt(jwt: string, headers?: Headers) {
+  async deleteRecoveryKeyWithJwt(
+    jwt: string,
+    headers?: Headers
+  ): Promise<RecoveryKeyUpdateResponse> {
     return this.jwtDelete('/mfa/recoveryKey', jwt, {}, headers);
   }
 

@@ -77,7 +77,7 @@ export const service = z
 
 // Same sets as DISPLAY_SAFE_UNICODE and the EMAIL_* regexes in the auth
 // server's lib/routes/validators.js.
-const DISPLAY_SAFE_UNICODE =
+export const DISPLAY_SAFE_UNICODE =
   /^(?:[^\u0000-\u001F\u007F\u0080-\u009F\u2028-\u2029\uD800-\uDFFF\uE000-\uF8FF\uFFF9-\uFFFC\uFFFE-\uFFFF])*$/;
 const EMAIL_USER = /^[A-Z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}$/i;
 const EMAIL_DOMAIN =
