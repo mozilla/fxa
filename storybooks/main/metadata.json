@@ -1,8 +1,8 @@
 {
-  "commit": "f8d33d7972aaaa327fa6dd39918057468d0d6e59",
-  "summary": "Merge pull request #21969 from mozilla/agent-b9773b",
-  "description": "fix(functional-tests): stop stepUpAuth repeat test waiting on TOTP steps",
-  "timestamp": 1796828968000,
+  "commit": "6c0e7334332b09d7d10a0712b5f023e7beb0ba87",
+  "summary": "Merge pull request #21912 from mozilla/fxa-15185",
+  "description": "fix(settings): record totpVerifiedAt after passkey sign-in and 2FA setup",
+  "timestamp": 1796832280000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
