@@ -9,6 +9,9 @@ import {
   accountEmailsResponseSchema,
   accountProfileResponseSchema,
   accountResponseSchema,
+  accountStatusQuerySchema,
+  accountStatusRequestSchema,
+  accountStatusResponseSchema,
 } from '@fxa/accounts/dto';
 import { zodValidator } from './utils/zod';
 import Joi from 'joi';
@@ -1824,14 +1827,19 @@ describe('/account/status', () => {
     it('is rejected by the response schema', () => {
       const { route } = setupStatusRoute();
 
-      const { error } = route.options.response.schema.validate({
-        exists: true,
-        hasPasskeyWraps: true,
-      });
+      let error: any;
+      try {
+        route.options.response.schema.validate({
+          exists: true,
+          hasPasskeyWraps: true,
+        });
+      } catch (err) {
+        error = err;
+      }
 
       expect(
         error?.details.some(
-          (detail) => detail.context?.key === 'hasPasskeyWraps'
+          (detail: any) => detail.context?.key === 'hasPasskeyWraps'
         )
       ).toBe(true);
     });
@@ -4760,6 +4768,108 @@ describe('/account/email_bounce_status', () => {
         joi.error ? 'invalid' : joi.value,
       ]);
     }
+  });
+});
+
+describe('/account/status validation', () => {
+  const routes = makeRoutes({});
+  const options = (method: string) =>
+    getRoute(routes, '/account/status', method).options;
+  // Request validation runs with the server's stripUnknown: true.
+  const joiResult = (schema: Joi.Schema, value: unknown) => {
+    const { error, value: out } = schema.validate(value, {
+      stripUnknown: true,
+    });
+    return error ? 'invalid' : out;
+  };
+  const zodResult = (validator: any, value: unknown) => {
+    try {
+      return validator.validate(value);
+    } catch {
+      return 'invalid';
+    }
+  };
+  // Joi reference schemas for the parity checks.
+  const joiQuery = Joi.object({
+    uid: Joi.string().min(32).max(32).regex(validators.HEX_STRING),
+  });
+  const joiPayload = Joi.object({
+    email: validators.email().required(),
+    thirdPartyAuthStatus: Joi.boolean().optional().default(false),
+    checkDomain: Joi.optional(),
+    clientId: Joi.string().optional(),
+    service: validators.service.optional(),
+  });
+
+  it('uses the shared DTOs', () => {
+    expect(options('GET').validate.query.zodSchema).toBe(
+      accountStatusQuerySchema
+    );
+    expect(options('POST').response.schema.zodSchema).toBe(
+      accountStatusResponseSchema
+    );
+  });
+
+  it.each([
+    'thirdPartyAuthStatus',
+    'checkDomain',
+    'clientId',
+    'service',
+  ] as const)('uses the shared DTO for the POST payload field %s', (key) => {
+    expect(options('POST').validate.payload.zodSchema.shape[key]).toBe(
+      accountStatusRequestSchema.shape[key]
+    );
+  });
+
+  it.each([
+    {},
+    { uid: '0123456789abcdef0123456789abcdef' },
+    { uid: '0123456789ABCDEF0123456789ABCDEF' },
+    { uid: 'abc' },
+    { uid: 'z'.repeat(32) },
+    { uid: '' },
+    { uid: '0123456789abcdef0123456789abcdef', unknownKey: '1' },
+  ])('GET query %p matches Joi', (query) => {
+    expect(zodResult(options('GET').validate.query, query)).toEqual(
+      joiResult(joiQuery, query)
+    );
+  });
+
+  it.each([
+    {},
+    { email: 'user@example.com' },
+    { email: 'bad' },
+    { email: 'user@é' },
+    { email: 'user@example.com', unknownKey: true },
+    { email: 'user@example.com', thirdPartyAuthStatus: true },
+    { email: 'user@example.com', thirdPartyAuthStatus: 'FALSE' },
+    { email: 'user@example.com', thirdPartyAuthStatus: 'yes' },
+    { email: 'user@example.com', checkDomain: true },
+    { email: 'user@example.com', checkDomain: 'x' },
+    { email: 'user@example.com', clientId: 'abc' },
+    { email: 'user@example.com', clientId: '' },
+    { email: 'user@example.com', service: 'sync' },
+    { email: 'user@example.com', service: 's'.repeat(17) },
+  ])('POST payload %p matches Joi', (payload) => {
+    expect(zodResult(options('POST').validate.payload, payload)).toEqual(
+      joiResult(joiPayload, payload)
+    );
+  });
+
+  it.each([
+    { exists: false },
+    {
+      exists: true,
+      hasLinkedAccount: false,
+      hasPassword: true,
+      hasPasskey: false,
+      invalidDomain: undefined,
+      passwordlessSupported: true,
+    },
+  ])('POST accepts the handler response %p', (response) => {
+    expect(() =>
+      options('POST').response.schema.validate(response)
+    ).not.toThrow();
   });
 });
 

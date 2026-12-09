@@ -94,3 +94,38 @@ export const sessionVerifyCodeResponseSchema = z.strictObject({});
 export type SessionVerifyCodeResponse = z.infer<
   typeof sessionVerifyCodeResponseSchema
 >;
+
+/**
+ * POST /session/destroy. Firefox desktop sends no body, so the payload can be
+ * null or missing.
+ */
+export const sessionDestroyRequestSchema = z
+  .object({
+    customSessionTokenHandle: z
+      .string()
+      .length(64)
+      .regex(HEX_STRING)
+      .optional()
+      .describe(
+        'Opaque handle (from the sessions list) of the session token to destroy.'
+      ),
+  })
+  .nullish();
+export type SessionDestroyRequest = z.infer<typeof sessionDestroyRequestSchema>;
+
+/** GET /session/status */
+export const sessionStatusResponseSchema = z.strictObject({
+  state: z.string().min(1),
+  uid: z.string().regex(HEX_STRING),
+  details: z
+    .strictObject({
+      accountEmailVerified: z.boolean().optional(),
+      sessionVerificationMethod: z.string().min(1).nullable().optional(),
+      sessionVerified: z.boolean().optional(),
+      sessionVerificationMeetsMinimumAAL: z.boolean().optional(),
+      /** Deprecated: accountEmailVerified && sessionVerified. */
+      verified: z.boolean().optional(),
+    })
+    .optional(),
+});
+export type SessionStatusResponse = z.infer<typeof sessionStatusResponseSchema>;

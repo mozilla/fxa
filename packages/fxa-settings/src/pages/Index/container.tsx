@@ -194,8 +194,8 @@ const IndexContainer = ({
   const handleSuccessNavigation = useCallback(
     async (
       exists: boolean,
-      hasLinkedAccount: boolean,
-      hasPassword: boolean,
+      hasLinkedAccount: boolean | undefined,
+      hasPassword: boolean | undefined,
       email: string,
       canLinkAccountOk: boolean | undefined = undefined,
       passwordlessSupported: boolean | undefined = undefined,

@@ -5,6 +5,8 @@
 import { base64url, CompactEncrypt, importJWK } from 'jose';
 import type { CompactJWEHeaderParameters, JWK } from 'jose';
 
+const SUPPORTED_CURVES: readonly string[] = ['P-256', 'P-384'];
+
 /**
  * Scoped key deriver utilities
  * @module deriver-DeriverUtils
@@ -28,8 +30,11 @@ export class DeriverUtils {
     if (appJwk.kty !== 'EC') {
       throw new Error('appJwk is not an EC key');
     }
-    if (appJwk.crv !== 'P-256') {
-      throw new Error('appJwk is not on curve P-256');
+    if (
+      typeof appJwk.crv !== 'string' ||
+      !SUPPORTED_CURVES.includes(appJwk.crv)
+    ) {
+      throw new Error('appJwk is not on a supported curve');
     }
     if (appJwk.d !== undefined) {
       throw new Error('appJwk includes the private key');

@@ -65,6 +65,9 @@ import {
   accountMetricsOptResponseSchema,
   accountProfileResponseSchema,
   accountResponseSchema,
+  accountStatusQuerySchema,
+  accountStatusRequestSchema,
+  accountStatusResponseSchema,
 } from '@fxa/accounts/dto';
 import { zodValidator } from './utils/zod';
 import { Redis } from 'ioredis';
@@ -2503,9 +2506,7 @@ export const accountRoutes = (
           strategies: ['sessionTokenBearer', 'sessionToken'],
         },
         validate: {
-          query: {
-            uid: isA.string().min(32).max(32).regex(HEX_STRING),
-          },
+          query: zodValidator(accountStatusQuerySchema),
         },
       },
       handler: (request: AuthRequest) => accountHandler.status(request),
@@ -2516,23 +2517,12 @@ export const accountRoutes = (
       options: {
         ...ACCOUNT_DOCS.ACCOUNT_STATUS_POST,
         validate: {
-          payload: isA.object({
-            email: validators.email().required(),
-            thirdPartyAuthStatus: isA.boolean().optional().default(false),
-            checkDomain: isA.optional(),
-            clientId: isA.string().optional(),
-            service: validators.service.optional(),
-          }),
+          payload: zodValidator(
+            accountStatusRequestSchema.extend({ email: validators.zodEmail })
+          ),
         },
         response: {
-          schema: isA.object({
-            exists: isA.boolean().required(),
-            hasLinkedAccount: isA.boolean().optional(),
-            hasPassword: isA.boolean().optional(),
-            hasPasskey: isA.boolean().optional(),
-            invalidDomain: isA.boolean().optional(),
-            passwordlessSupported: isA.boolean().optional(),
-          }),
+          schema: zodValidator(accountStatusResponseSchema),
         },
       },
       handler: (request: AuthRequest) =>

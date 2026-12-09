@@ -29,7 +29,7 @@ export interface RelierAccount {
     idTokenHint: string,
     clientId: string,
     gracePeriod: number
-  ): Promise<{ sub: string }>;
+  ): Promise<{ sub?: string }>;
   isDefault(): boolean;
 }
 

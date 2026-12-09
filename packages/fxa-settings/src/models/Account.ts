@@ -595,7 +595,7 @@ export class Account implements AccountData {
 
   async getAccountStatusByEmail(email: string): Promise<boolean> {
     return this.withLoadingStatus(
-      (await this.authClient.accountStatusByEmail(email)).exists
+      this.authClient.accountStatusByEmail(email).then(({ exists }) => exists)
     );
   }
 

@@ -44,6 +44,16 @@ describe('activeSubscriptionsResponseSchema', () => {
     ).toBe(true);
   });
 
+  it.each(['uid', 'subscriptionId', 'productId'])(
+    'rejects an empty %s',
+    (key) => {
+      expect(
+        activeSubscriptionsResponseSchema.safeParse([{ ...active, [key]: '' }])
+          .success
+      ).toBe(false);
+    }
+  );
+
   it('rejects an item with an extra key', () => {
     expect(
       activeSubscriptionsResponseSchema.safeParse([{ ...active, foo: 1 }])
