@@ -16,7 +16,6 @@ import { recordSecurityEvent } from './utils/security-event';
 import { markNewDeviceEmailSent } from './utils/new-device-email-sent';
 import { Redis } from 'ioredis';
 import { notifyAttachedServicesForAccountSession } from './utils/account';
-import { schema as METRICS_CONTEXT_SCHEMA } from '../metrics/context';
 import { ConfigType } from '../../config';
 import {
   isPasskeyFeatureEnabled,
@@ -25,13 +24,22 @@ import {
 } from '../passkey-utils';
 import { GleanMetricsType } from '../metrics/glean';
 import PASSKEYS_API_DOCS from '../../docs/swagger/passkeys-api';
-import validators from './validators';
 import {
+  passkeyAuthenticationFinishRequestSchema,
+  passkeyAuthenticationFinishResponseSchema,
+  passkeyAuthenticationStartRequestSchema,
+  passkeyAuthenticationStartResponseSchema,
   passkeyCredentialIdParamsSchema,
   passkeyDeleteResponseSchema,
   passkeyListResponseSchema,
+  passkeyRegistrationFinishRequestSchema,
+  passkeyRegistrationStartResponseSchema,
   passkeyRenameRequestSchema,
-  passkeyResponseSchema as passkeyResponseDto,
+  passkeyResponseSchema,
+  passkeyVerificationFinishRequestSchema,
+  passkeyVerificationFinishResponseSchema,
+  passkeyVerificationStartRequestSchema,
+  passkeyVerificationStartResponseSchema,
 } from '@fxa/accounts/dto';
 import { zodValidator } from './utils/zod';
 import {
@@ -51,49 +59,9 @@ import NodeRendererBindings from '../senders/renderer/bindings-node';
 // matches the WebAuthn L2 ceiling (1023 bytes → 1364 base64url chars),
 // aligning with `passkeys.credentialId VARBINARY(1023)`.
 const BASE64URL_PATTERN = /^[A-Za-z0-9_-]+$/;
-export const base64urlString = (maxLen: number) =>
+const base64urlString = (maxLen: number) =>
   isA.string().max(maxLen).regex(BASE64URL_PATTERN);
 export const base64urlCredentialId = () => base64urlString(1364);
-const base64urlChallenge = () => base64urlString(64);
-
-/**
- * The browser's `AuthenticationResponseJSON`, as both assertion ceremonies
- * receive it. The byte ceilings bound what reaches SimpleWebAuthn.
- */
-const assertionResponseSchema = () =>
-  isA.object({
-    id: base64urlCredentialId().required(),
-    rawId: base64urlCredentialId().optional(),
-    type: isA.string().valid('public-key').required(),
-    response: isA
-      .object({
-        clientDataJSON: base64urlString(2048).required(),
-        authenticatorData: base64urlString(16384).required(),
-        signature: base64urlString(1024).required(),
-        userHandle: base64urlString(128).optional(),
-      })
-      .required(),
-  });
-
-// Mirrors `AAGUID_RE` in libs/accounts/passkey, which rejects the same
-// values at the DB boundary.
-const AAGUID_PATTERN =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-/** Shape of a passkey as returned by the passkey and `/account` routes. */
-export const passkeyResponseSchema = isA.object({
-  credentialId: base64urlCredentialId().required(),
-  name: isA.string().required(),
-  createdAt: isA.number().required(),
-  lastUsedAt: isA.number().allow(null).required(),
-  transports: isA.array().items(isA.string()).required(),
-  aaguid: isA.string().regex(AAGUID_PATTERN).required(),
-  backupEligible: isA.boolean().required(),
-  backupState: isA.boolean().required(),
-  prfEnabled: isA.boolean().required(),
-  // Optional: only the routes that list passkeys resolve wrap state.
-  hasPasswordlessSync: isA.boolean().optional(),
-});
 
 /** Subset of the Customs service used by passkey routes. */
 export interface Customs {
@@ -929,103 +897,7 @@ export const passkeyRoutes = (
           payload: false,
         },
         response: {
-          schema: isA.object({
-            rp: isA
-              .object({
-                id: isA.string().optional(),
-                name: isA.string().required(),
-              })
-              .required(),
-            user: isA
-              .object({
-                id: isA.string().required(),
-                name: isA.string().required(),
-                displayName: isA.string().required(),
-              })
-              .required(),
-            challenge: isA.string().required(),
-            pubKeyCredParams: isA
-              .array()
-              .items(
-                isA.object({
-                  alg: isA.number().required(),
-                  type: isA.string().valid('public-key').required(),
-                })
-              )
-              .required(),
-            timeout: isA.number().optional(),
-            excludeCredentials: isA
-              .array()
-              .items(
-                isA.object({
-                  id: isA.string().required(),
-                  type: isA.string().valid('public-key').required(),
-                  // Any string: stored transports come from the browser, which
-                  // may report values outside the spec's enum.
-                  // https://www.w3.org/TR/webauthn-3/#enum-transport
-                  transports: isA.array().items(isA.string()).optional(),
-                })
-              )
-              .optional(),
-            authenticatorSelection: isA
-              .object({
-                authenticatorAttachment: isA
-                  .string()
-                  .valid('cross-platform', 'platform')
-                  .optional(),
-                requireResidentKey: isA.boolean().optional(),
-                residentKey: isA
-                  .string()
-                  .valid('discouraged', 'preferred', 'required')
-                  .optional(),
-                userVerification: isA.string().valid('required').required(),
-              })
-              .optional(),
-            hints: isA
-              .array()
-              .items(
-                isA.string().valid('hybrid', 'security-key', 'client-device')
-              )
-              .optional(),
-            attestation: isA
-              .string()
-              .valid('direct', 'enterprise', 'indirect', 'none')
-              .optional(),
-            attestationFormats: isA
-              .array()
-              .items(
-                isA
-                  .string()
-                  .valid(
-                    'fido-u2f',
-                    'packed',
-                    'android-safetynet',
-                    'android-key',
-                    'tpm',
-                    'apple',
-                    'none'
-                  )
-              )
-              .optional(),
-            extensions: isA
-              .object({
-                appid: isA.string().optional(),
-                credProps: isA.boolean().optional(),
-                hmacCreateSecret: isA.boolean().optional(),
-                minPinLength: isA.boolean().optional(),
-                prf: isA
-                  .object({
-                    eval: isA
-                      .object({
-                        first: isA.string().required(),
-                        second: isA.string().optional(),
-                      })
-                      .optional(),
-                  })
-                  .optional(),
-              })
-              .optional(),
-          }),
+          schema: zodValidator(passkeyRegistrationStartResponseSchema),
         },
       },
       handler: async function (request: AuthRequest) {
@@ -1046,40 +918,10 @@ export const passkeyRoutes = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            response: isA
-              .object({
-                id: base64urlCredentialId().required(),
-                rawId: base64urlCredentialId().optional(),
-                type: isA.string().valid('public-key').required(),
-                response: isA
-                  .object({
-                    clientDataJSON: base64urlString(2048).required(),
-                    attestationObject: base64urlString(32768).required(),
-                    authenticatorData: base64urlString(16384).optional(),
-                    publicKey: base64urlString(1024).optional(),
-                  })
-                  .unknown(true)
-                  .required(),
-                authenticatorAttachment: isA.string().optional(),
-                // Enumerated rather than `.unknown(true)` so the global
-                // `stripUnknown` drops `prf.results`: the PRF output is the
-                // client-side kB wrapping key and must never reach
-                // request.payload, which lib/sentry.js attaches to events.
-                clientExtensionResults: isA
-                  .object({
-                    prf: isA
-                      .object({ enabled: isA.boolean().optional() })
-                      .optional(),
-                  })
-                  .optional(),
-              })
-              .required(),
-            challenge: base64urlChallenge().required(),
-          }),
+          payload: zodValidator(passkeyRegistrationFinishRequestSchema),
         },
         response: {
-          schema: passkeyResponseSchema,
+          schema: zodValidator(passkeyResponseSchema),
         },
       },
       handler: async function (request: AuthRequest) {
@@ -1143,26 +985,10 @@ export const passkeyRoutes = (
         pre: [{ method: authenticationEnabledCheck }],
         auth: false,
         validate: {
-          payload: isA.object({
-            // Hint for the keys-required PRF scope; omitted = not keys-required.
-            keysRequired: isA.boolean().optional(),
-          }),
+          payload: zodValidator(passkeyAuthenticationStartRequestSchema),
         },
         response: {
-          schema: isA.object({
-            challenge: isA.string().required(),
-            allowCredentials: isA.array().items(isA.object()).optional(),
-            timeout: isA.number().optional(),
-            userVerification: isA.string().valid('required').required(),
-            rpId: isA.string().optional(),
-            hints: isA
-              .array()
-              .items(
-                isA.string().valid('hybrid', 'security-key', 'client-device')
-              )
-              .optional(),
-            extensions: isA.object().optional(),
-          }),
+          schema: zodValidator(passkeyAuthenticationStartResponseSchema),
         },
       },
       handler: async function (request: AuthRequest) {
@@ -1183,28 +1009,10 @@ export const passkeyRoutes = (
         pre: [{ method: authenticationEnabledCheck }],
         auth: false,
         validate: {
-          payload: isA.object({
-            response: assertionResponseSchema().required(),
-            challenge: base64urlChallenge().required(),
-            service: validators.service.optional(),
-            // When true, this login still needs Sync-scoped keys obtained via a
-            // follow-up step, so the server defers login notifications/metrics.
-            keysRequired: isA.boolean().required(),
-            // Whether the browser returned a PRF output at get(); rolls
-            // prfEnabled forward. Never the PRF output itself.
-            prfSupported: isA.boolean().optional(),
-            metricsContext: METRICS_CONTEXT_SCHEMA,
-          }),
+          payload: zodValidator(passkeyAuthenticationFinishRequestSchema),
         },
         response: {
-          schema: isA.object({
-            uid: isA.string().required(),
-            sessionToken: isA.string().required(),
-            verified: isA.boolean().required(),
-            hasPassword: isA.boolean().required(),
-            // Opens the wrap routes for the credential that signed.
-            mfaToken: isA.string().required(),
-          }),
+          schema: zodValidator(passkeyAuthenticationFinishResponseSchema),
         },
       },
       handler: async function (request: AuthRequest) {
@@ -1223,29 +1031,10 @@ export const passkeyRoutes = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            // Pins the ceremony to one passkey. Omitted, any of the account's
-            // passkeys may answer.
-            credentialId: base64urlCredentialId().optional(),
-          }),
+          payload: zodValidator(passkeyVerificationStartRequestSchema),
         },
         response: {
-          schema: isA.object({
-            challenge: isA.string().required(),
-            allowCredentials: isA.array().items(isA.object()).required(),
-            timeout: isA.number().optional(),
-            userVerification: isA.string().valid('required').required(),
-            rpId: isA.string().optional(),
-            hints: isA
-              .array()
-              .items(
-                isA.string().valid('hybrid', 'security-key', 'client-device')
-              )
-              .optional(),
-            // SimpleWebAuthn always emits the key, undefined when no PRF was
-            // requested. Joi treats a present-but-undefined key as unknown.
-            extensions: isA.object().optional(),
-          }),
+          schema: zodValidator(passkeyVerificationStartResponseSchema),
         },
       },
       handler: async function (request: AuthRequest) {
@@ -1264,15 +1053,10 @@ export const passkeyRoutes = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            response: assertionResponseSchema().required(),
-            challenge: base64urlChallenge().required(),
-          }),
+          payload: zodValidator(passkeyVerificationFinishRequestSchema),
         },
         response: {
-          schema: isA.object({
-            mfaToken: isA.string().required(),
-          }),
+          schema: zodValidator(passkeyVerificationFinishResponseSchema),
         },
       },
       handler: async function (request: AuthRequest) {
@@ -1295,7 +1079,7 @@ export const passkeyRoutes = (
           payload: zodValidator(passkeyRenameRequestSchema),
         },
         response: {
-          schema: zodValidator(passkeyResponseDto),
+          schema: zodValidator(passkeyResponseSchema),
         },
       },
       handler: function (request: AuthRequest) {

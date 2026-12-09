@@ -6,7 +6,6 @@ import * as isA from 'joi';
 import { Container } from 'typedi';
 import {
   PasskeyService,
-  V1_WIDTHS,
   encodePasskeyWrapEnvelope,
   isWrapStale,
   sameCredentialId,
@@ -21,38 +20,16 @@ import { recordSecurityEvent } from './utils/security-event';
 import type { SecurityEventNames } from '@fxa/shared/db/mysql/legacy/models/auth/security-event';
 import { reportSentryError } from '../sentry';
 import type { GleanMetricsType } from '../metrics/glean';
-import {
-  base64urlCredentialId,
-  base64urlString,
-  PASSKEY_WRAPS_SCOPE,
-} from './passkeys';
+import { base64urlCredentialId, PASSKEY_WRAPS_SCOPE } from './passkeys';
 import type { Customs, DB } from './passkeys';
 import PASSKEYS_API_DOCS from '../../docs/swagger/passkeys-api';
 import {
   passkeyCredentialIdParamsSchema,
+  passkeyWrapCreateRequestSchema,
+  passkeyWrapCreateResponseSchema,
   passkeyWrapGetResponseSchema,
 } from '@fxa/accounts/dto';
 import { zodValidator } from './utils/zod';
-
-/**
- * A base64url string of exactly `bytes` decoded bytes. Every v1 width has one
- * legal character count, so the length is the whole check.
- */
-const base64urlBytes = (bytes: number) => {
-  const chars = Math.ceil((bytes * 4) / 3);
-  return base64urlString(chars).length(chars);
-};
-
-/**
- * One required field per envelope width, built from the widths themselves so a
- * v2 field cannot reach the handler unvalidated.
- */
-const envelopeSchema = Object.fromEntries(
-  Object.entries(V1_WIDTHS).map(([name, bytes]) => [
-    name,
-    base64urlBytes(bytes).required(),
-  ])
-);
 
 /**
  * The stored wrap as it arrives on the wire: the same fields, base64url-encoded
@@ -334,15 +311,10 @@ export const passkeyWrapsRoutes = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            credentialId: base64urlCredentialId().required(),
-            ...envelopeSchema,
-          }),
+          payload: zodValidator(passkeyWrapCreateRequestSchema),
         },
         response: {
-          schema: isA.object({
-            created: isA.boolean().required(),
-          }),
+          schema: zodValidator(passkeyWrapCreateResponseSchema),
         },
       },
       handler: function (request: AuthRequest) {

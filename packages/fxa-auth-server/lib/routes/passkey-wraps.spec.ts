@@ -11,6 +11,10 @@ import type { Customs, DB } from './passkeys';
 import { AuthLogger, AuthRequest } from '../types';
 import { AppError, ERRNO } from '@fxa/accounts/errors';
 import { recordSecurityEvent } from './utils/security-event';
+import {
+  passkeyWrapCreateRequestSchema,
+  passkeyWrapCreateResponseSchema,
+} from '@fxa/accounts/dto';
 import { passkeyWrapsRoutes } from './passkey-wraps';
 import { ConfigType } from '../../config';
 import type { GleanMetricsType } from '../metrics/glean';
@@ -836,8 +840,14 @@ describe('passkey wraps routes', () => {
       schema = buildRoute().options.validate.payload as Schema;
     });
 
+    it('validates the payload and the response with the Zod DTOs', () => {
+      const { validate, response } = buildRoute().options;
+      expect(validate.payload.zodSchema).toBe(passkeyWrapCreateRequestSchema);
+      expect(response.schema.zodSchema).toBe(passkeyWrapCreateResponseSchema);
+    });
+
     it('accepts a well-formed payload', () => {
-      expect(schema.validate(validPayload()).error).toBeUndefined();
+      expect(schema.validate(validPayload())).toEqual(validPayload());
     });
 
     it.each(Object.keys(V1_WIDTHS))(
@@ -845,14 +855,12 @@ describe('passkey wraps routes', () => {
       (name) => {
         const bytes = V1_WIDTHS[name as keyof typeof V1_WIDTHS];
 
-        expect(
+        expect(() =>
           schema.validate(validPayload({ [name]: field(bytes - 1, 0x01) }))
-            .error
-        ).toBeDefined();
-        expect(
+        ).toThrow(`"${name}" is invalid`);
+        expect(() =>
           schema.validate(validPayload({ [name]: field(bytes + 1, 0x01) }))
-            .error
-        ).toBeDefined();
+        ).toThrow(`"${name}" is invalid`);
       }
     );
 
@@ -862,26 +870,20 @@ describe('passkey wraps routes', () => {
         const payload = validPayload();
         delete (payload as Record<string, unknown>)[name];
 
-        expect(schema.validate(payload).error).toBeDefined();
+        expect(() => schema.validate(payload)).toThrow(`"${name}" is required`);
       }
     );
 
     it('rejects standard base64 in place of base64url', () => {
-      expect(
-        schema.validate(validPayload({ keyWrapIv: 'AAAA/AAAAAAAAAA+' })).error
-      ).toBeDefined();
+      expect(() =>
+        schema.validate(validPayload({ keyWrapIv: 'AAAA/AAAAAAAAAA+' }))
+      ).toThrow('"keyWrapIv" is invalid');
     });
 
     it('strips an unknown field rather than rejecting it', () => {
-      // The server validates with `stripUnknown: true` (lib/server.js), so an
-      // unknown key never reaches the handler and never 400s. Asserting joi's
-      // default here would document behaviour production does not have.
-      const { error, value } = schema.validate(validPayload({ notAField: 1 }), {
-        stripUnknown: true,
-      });
-
-      expect(error).toBeUndefined();
-      expect(value).not.toHaveProperty('notAField');
+      expect(schema.validate(validPayload({ notAField: 1 }))).toEqual(
+        validPayload()
+      );
     });
   });
 });

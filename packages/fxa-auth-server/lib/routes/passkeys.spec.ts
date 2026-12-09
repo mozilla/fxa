@@ -2,7 +2,6 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import type { Schema } from 'joi';
 import jwt from 'jsonwebtoken';
 import { Container } from 'typedi';
 import { createMock, DeepMocked } from '@golevelup/ts-jest';
@@ -10,7 +9,8 @@ import type { PartialFuncReturn } from '@golevelup/ts-jest';
 import type { StatsD } from '@fxa/shared/metrics/statsd';
 import { PasskeyService } from '@fxa/accounts/passkey';
 import { AppError } from '@fxa/accounts/errors';
-import { passkeyResponseSchema as passkeyResponseDto } from '@fxa/accounts/dto';
+import * as dto from '@fxa/accounts/dto';
+import { zodValidator } from './utils/zod';
 import { recordSecurityEvent } from './utils/security-event';
 import {
   isPasskeyRegistrationEnabled,
@@ -18,7 +18,6 @@ import {
 } from '../passkey-utils';
 import {
   passkeyRoutes,
-  passkeyResponseSchema,
   PasskeyHandler,
   passkeySigninCompletion,
 } from './passkeys';
@@ -128,10 +127,19 @@ describe('passkeys routes', () => {
     hasPasswordlessSync: true,
   };
 
+  type Validator = ReturnType<typeof zodValidator>;
   type TestRouteOptions = {
     auth: { strategies: string[] };
-    validate: { payload: Schema; params: Schema };
-    response: { schema: Schema };
+    validate: { payload: Validator; params: Validator };
+    response: { schema: Validator };
+  };
+  // Joi's result shape, so each test reads the error details.
+  const validate = (schema: Validator, input: unknown) => {
+    try {
+      return { value: schema.validate(input), error: undefined };
+    } catch (error) {
+      return { value: undefined, error: error as { details: unknown[] } };
+    }
   };
   const optionsOf = (r: typeof route) => {
     if (!r) throw new Error('route not found');
@@ -2362,7 +2370,7 @@ describe('passkeys routes', () => {
       ]);
     });
 
-    it('rejects a scope in the payload, so the caller cannot pick its own', () => {
+    it('strips a scope from the payload, so the caller cannot pick its own', () => {
       routes = passkeyRoutes(customs, db, config, statsd, glean, log, mailer);
       route = routes.find((r) => r.path === '/passkey/verification/finish');
       const schema = optionsOf(route).validate.payload;
@@ -2381,10 +2389,7 @@ describe('passkeys routes', () => {
         challenge: 'A_z-09',
       };
 
-      expect(schema.validate(valid).error).toBeUndefined();
-      expect(
-        schema.validate({ ...valid, scope: 'passkey' }).error
-      ).toBeDefined();
+      expect(schema.validate({ ...valid, scope: 'passkey' })).toEqual(valid);
     });
   });
 
@@ -2405,7 +2410,7 @@ describe('passkeys routes', () => {
       path: string,
       method: string,
       kind: 'payload' | 'params'
-    ): Schema {
+    ): Validator {
       const all = passkeyRoutes(
         customs,
         db,
@@ -2456,24 +2461,24 @@ describe('passkeys routes', () => {
     });
 
     describe('POST /passkey/authentication/finish', () => {
-      let schema: Schema;
+      let schema: Validator;
       beforeEach(() => {
         schema = getSchema('/passkey/authentication/finish', 'POST', 'payload');
       });
 
       it('accepts a well-formed assertion payload', () => {
-        const { error } = schema.validate(authPayload());
+        const { error } = validate(schema, authPayload());
         expect(error).toBeUndefined();
       });
 
       it('rejects a payload missing keysRequired', () => {
         const withoutKeysRequired = authPayload();
         delete (withoutKeysRequired as { keysRequired?: boolean }).keysRequired;
-        const { error } = schema.validate(withoutKeysRequired);
+        const { error } = validate(schema, withoutKeysRequired);
         expect(error?.details).toEqual([
           expect.objectContaining({
             path: ['keysRequired'],
-            type: 'any.required',
+            type: 'zod.invalid_union',
           }),
         ]);
       });
@@ -2482,14 +2487,14 @@ describe('passkeys routes', () => {
         [
           'shell-injection probe shape',
           '(nslookup x.example.com||curl x.example.com)',
-          'string.pattern.base',
+          'zod.invalid_format',
         ],
-        ['contains slash', 'A/B', 'string.pattern.base'],
-        ['contains plus', 'A+B', 'string.pattern.base'],
-        ['contains equals padding', 'AA==', 'string.pattern.base'],
-        ['empty string', '', 'string.empty'],
+        ['contains slash', 'A/B', 'zod.invalid_format'],
+        ['contains plus', 'A+B', 'zod.invalid_format'],
+        ['contains equals padding', 'AA==', 'zod.invalid_format'],
+        ['empty string', '', 'zod.invalid_format'],
       ])('rejects response.id (%s)', (_label, badId, expectedType) => {
-        const { error } = schema.validate(authPayload({ id: badId }));
+        const { error } = validate(schema, authPayload({ id: badId }));
         expect(error?.details).toEqual([
           expect.objectContaining({
             path: ['response', 'id'],
@@ -2499,33 +2504,34 @@ describe('passkeys routes', () => {
       });
 
       it('rejects response.id that exceeds the max length', () => {
-        const { error } = schema.validate(
+        const { error } = validate(
+          schema,
           authPayload({ id: 'A'.repeat(1365) })
         );
         expect(error?.details).toEqual([
           expect.objectContaining({
             path: ['response', 'id'],
-            type: 'string.max',
+            type: 'zod.too_big',
           }),
         ]);
       });
 
       it('rejects a challenge longer than 64 chars', () => {
-        const { error } = schema.validate(authPayload({}, {}, 'A'.repeat(65)));
+        const { error } = validate(schema, authPayload({}, {}, 'A'.repeat(65)));
         expect(error?.details).toEqual([
           expect.objectContaining({
             path: ['challenge'],
-            type: 'string.max',
+            type: 'zod.too_big',
           }),
         ]);
       });
 
       it('rejects a non-base64url challenge', () => {
-        const { error } = schema.validate(authPayload({}, {}, 'has/slash'));
+        const { error } = validate(schema, authPayload({}, {}, 'has/slash'));
         expect(error?.details).toEqual([
           expect.objectContaining({
             path: ['challenge'],
-            type: 'string.pattern.base',
+            type: 'zod.invalid_format',
           }),
         ]);
       });
@@ -2538,11 +2544,11 @@ describe('passkeys routes', () => {
       ])(
         'rejects a non-base64url response.response.%s',
         (field: string, innerOverride: Record<string, string>) => {
-          const { error } = schema.validate(authPayload({}, innerOverride));
+          const { error } = validate(schema, authPayload({}, innerOverride));
           expect(error?.details).toEqual([
             expect.objectContaining({
               path: ['response', 'response', field],
-              type: 'string.pattern.base',
+              type: 'zod.invalid_format',
             }),
           ]);
         }
@@ -2557,7 +2563,7 @@ describe('passkeys routes', () => {
         (field: string) => {
           const inner: Record<string, string> = { ...VALID_AUTH_INNER };
           delete inner[field];
-          const { error } = schema.validate({
+          const { error } = validate(schema, {
             response: {
               id: VALID_CRED_ID,
               type: 'public-key',
@@ -2576,13 +2582,13 @@ describe('passkeys routes', () => {
     });
 
     describe('POST /passkey/verification/start', () => {
-      let schema: Schema;
+      let schema: Validator;
       beforeEach(() => {
         schema = getSchema('/passkey/verification/start', 'POST', 'payload');
       });
 
       it('accepts a pinned credentialId', () => {
-        const { error } = schema.validate({
+        const { error } = validate(schema, {
           credentialId: VALID_CRED_ID,
         });
         expect(error).toBeUndefined();
@@ -2592,14 +2598,14 @@ describe('passkeys routes', () => {
         [
           'shell-injection probe shape',
           '(nslookup x.example.com||curl x.example.com)',
-          'string.pattern.base',
+          'zod.invalid_format',
         ],
-        ['contains slash', 'A/B', 'string.pattern.base'],
-        ['contains plus', 'A+B', 'string.pattern.base'],
-        ['contains equals padding', 'AA==', 'string.pattern.base'],
-        ['empty string', '', 'string.empty'],
+        ['contains slash', 'A/B', 'zod.invalid_format'],
+        ['contains plus', 'A+B', 'zod.invalid_format'],
+        ['contains equals padding', 'AA==', 'zod.invalid_format'],
+        ['empty string', '', 'zod.invalid_format'],
       ])('rejects credentialId (%s)', (_label, badId, expectedType) => {
-        const { error } = schema.validate({
+        const { error } = validate(schema, {
           credentialId: badId,
         });
         expect(error?.details).toEqual([
@@ -2611,20 +2617,20 @@ describe('passkeys routes', () => {
       });
 
       it('rejects a credentialId that exceeds the max length', () => {
-        const { error } = schema.validate({
+        const { error } = validate(schema, {
           credentialId: 'A'.repeat(1365),
         });
         expect(error?.details).toEqual([
           expect.objectContaining({
             path: ['credentialId'],
-            type: 'string.max',
+            type: 'zod.too_big',
           }),
         ]);
       });
     });
 
     describe('POST /passkey/verification/finish', () => {
-      let schema: Schema;
+      let schema: Validator;
       beforeEach(() => {
         schema = getSchema('/passkey/verification/finish', 'POST', 'payload');
       });
@@ -2645,7 +2651,7 @@ describe('passkeys routes', () => {
       });
 
       it('accepts a well-formed assertion payload', () => {
-        const { error } = schema.validate(verificationPayload());
+        const { error } = validate(schema, verificationPayload());
         expect(error).toBeUndefined();
       });
 
@@ -2653,13 +2659,13 @@ describe('passkeys routes', () => {
         [
           'shell-injection probe shape',
           '(nslookup x.example.com||curl x.example.com)',
-          'string.pattern.base',
+          'zod.invalid_format',
         ],
-        ['contains slash', 'A/B', 'string.pattern.base'],
-        ['contains equals padding', 'AA==', 'string.pattern.base'],
-        ['empty string', '', 'string.empty'],
+        ['contains slash', 'A/B', 'zod.invalid_format'],
+        ['contains equals padding', 'AA==', 'zod.invalid_format'],
+        ['empty string', '', 'zod.invalid_format'],
       ])('rejects response.id (%s)', (_label, badId, expectedType) => {
-        const { error } = schema.validate(verificationPayload({ id: badId }));
+        const { error } = validate(schema, verificationPayload({ id: badId }));
         expect(error?.details).toEqual([
           expect.objectContaining({
             path: ['response', 'id'],
@@ -2669,71 +2675,71 @@ describe('passkeys routes', () => {
       });
 
       it('rejects a non-base64url challenge', () => {
-        const { error } = schema.validate(verificationPayload({}, 'has/slash'));
+        const { error } = validate(
+          schema,
+          verificationPayload({}, 'has/slash')
+        );
         expect(error?.details).toEqual([
           expect.objectContaining({
             path: ['challenge'],
-            type: 'string.pattern.base',
+            type: 'zod.invalid_format',
           }),
         ]);
       });
     });
 
     describe('POST /passkey/registration/finish', () => {
-      let schema: Schema;
+      let schema: Validator;
       beforeEach(() => {
         schema = getSchema('/passkey/registration/finish', 'POST', 'payload');
       });
 
       it('accepts a well-formed attestation payload', () => {
-        const { error } = schema.validate(regPayload());
+        const { error } = validate(schema, regPayload());
         expect(error).toBeUndefined();
       });
 
-      // Mirrors `stripUnknown: true` in lib/server.js: the PRF output must not
-      // survive validation, while `prf.enabled`, the one extension field the
-      // server reads, must.
+      // The PRF output must not survive validation, while `prf.enabled`, the
+      // one extension field the server reads, must.
       it('strips clientExtensionResults.prf.results but keeps prf.enabled', () => {
-        const { error, value } = schema.validate(
+        const value = schema.validate(
           regPayload({
             clientExtensionResults: {
               prf: { enabled: true, results: { first: 'AAAA' } },
             },
-          }),
-          { stripUnknown: true }
+          })
         );
-        expect(error).toBeUndefined();
-        expect(value.response.clientExtensionResults).toEqual({
+        expect(value).toHaveProperty('response.clientExtensionResults', {
           prf: { enabled: true },
         });
       });
 
       it('rejects a non-base64url response.id', () => {
-        const { error } = schema.validate(regPayload({ id: 'has/slash' }));
+        const { error } = validate(schema, regPayload({ id: 'has/slash' }));
         expect(error?.details).toEqual([
           expect.objectContaining({
             path: ['response', 'id'],
-            type: 'string.pattern.base',
+            type: 'zod.invalid_format',
           }),
         ]);
       });
 
       it('rejects a challenge longer than 64 chars', () => {
-        const { error } = schema.validate(regPayload({}, {}, 'A'.repeat(65)));
+        const { error } = validate(schema, regPayload({}, {}, 'A'.repeat(65)));
         expect(error?.details).toEqual([
           expect.objectContaining({
             path: ['challenge'],
-            type: 'string.max',
+            type: 'zod.too_big',
           }),
         ]);
       });
 
       it('rejects a non-base64url challenge', () => {
-        const { error } = schema.validate(regPayload({}, {}, 'has/slash'));
+        const { error } = validate(schema, regPayload({}, {}, 'has/slash'));
         expect(error?.details).toEqual([
           expect.objectContaining({
             path: ['challenge'],
-            type: 'string.pattern.base',
+            type: 'zod.invalid_format',
           }),
         ]);
       });
@@ -2746,11 +2752,11 @@ describe('passkeys routes', () => {
       ])(
         'rejects a non-base64url response.response.%s',
         (field: string, innerOverride: Record<string, string>) => {
-          const { error } = schema.validate(regPayload({}, innerOverride));
+          const { error } = validate(schema, regPayload({}, innerOverride));
           expect(error?.details).toEqual([
             expect.objectContaining({
               path: ['response', 'response', field],
-              type: 'string.pattern.base',
+              type: 'zod.invalid_format',
             }),
           ]);
         }
@@ -2761,7 +2767,7 @@ describe('passkeys routes', () => {
         (field: string) => {
           const inner: Record<string, string> = { ...VALID_REG_INNER };
           delete inner[field];
-          const { error } = schema.validate({
+          const { error } = validate(schema, {
             response: {
               id: VALID_CRED_ID,
               type: 'public-key',
@@ -2782,7 +2788,7 @@ describe('passkeys routes', () => {
     describe.each(['DELETE', 'PATCH'])(
       '%s /passkey/{credentialId}',
       (method) => {
-        let schema: Schema;
+        let schema: Validator;
         beforeEach(() => {
           schema = getSchema('/passkey/{credentialId}', method, 'params');
         });
@@ -2802,7 +2808,7 @@ describe('passkeys routes', () => {
     );
   });
 
-  describe('passkeyResponseSchema', () => {
+  describe('response schemas', () => {
     const VALID_PASSKEY = {
       credentialId: 'A_z-09Aa',
       name: 'Work laptop',
@@ -2820,7 +2826,7 @@ describe('passkeys routes', () => {
       aaguid: 'adce000235bcc60a648b0b25f1f05503',
     };
 
-    function getResponseSchema(method: string, path: string): Schema {
+    function getResponseSchema(method: string, path: string): Validator {
       const all = passkeyRoutes(
         customs,
         db,
@@ -2838,82 +2844,15 @@ describe('passkeys routes', () => {
       return schema;
     }
 
-    it('accepts a well-formed passkey', () => {
-      const { error } = passkeyResponseSchema.validate(VALID_PASSKEY);
-      expect(error).toBeUndefined();
-    });
-
-    it('rejects a non-base64url credentialId', () => {
-      const { error } = passkeyResponseSchema.validate({
-        ...VALID_PASSKEY,
-        credentialId: 'has/slash',
-      });
-      expect(error?.details).toEqual([
-        expect.objectContaining({
-          context: expect.objectContaining({ key: 'credentialId' }),
-          type: 'string.pattern.base',
-        }),
-      ]);
-    });
-
-    it('rejects an aaguid that is not a hyphenated UUID', () => {
-      const { error } = passkeyResponseSchema.validate(BAD_AAGUID_PASSKEY);
-      expect(error?.details).toEqual([
-        expect.objectContaining({
-          context: expect.objectContaining({ key: 'aaguid' }),
-          type: 'string.pattern.base',
-        }),
-      ]);
-    });
-
-    // POST /passkey/registration/finish keeps a Joi copy until it moves to Zod.
-    it.each([
-      ['a well-formed passkey', VALID_PASSKEY],
-      [
-        'no hasPasswordlessSync',
-        { ...VALID_PASSKEY, hasPasswordlessSync: undefined },
-      ],
-      [
-        'a lastUsedAt timestamp',
-        { ...VALID_PASSKEY, lastUsedAt: 1700000000000 },
-      ],
-      [
-        'a non-base64url credentialId',
-        { ...VALID_PASSKEY, credentialId: 'has/slash' },
-      ],
-      [
-        'a credentialId over 1364 chars',
-        { ...VALID_PASSKEY, credentialId: 'a'.repeat(1365) },
-      ],
-      ['an unhyphenated aaguid', BAD_AAGUID_PASSKEY],
-      [
-        'an uppercase aaguid',
-        { ...VALID_PASSKEY, aaguid: VALID_PASSKEY.aaguid.toUpperCase() },
-      ],
-      ['an undefined lastUsedAt', { ...VALID_PASSKEY, lastUsedAt: undefined }],
-      ['a non-string transport', { ...VALID_PASSKEY, transports: [1] }],
-      ['an unknown key', { ...VALID_PASSKEY, extra: true }],
-    ])('matches the Zod DTO for %s', (_name, passkey) => {
-      const joiAccepts = !passkeyResponseSchema.validate(passkey).error;
-      expect(passkeyResponseDto.safeParse(passkey).success).toBe(joiAccepts);
-    });
-
-    it('POST /passkey/registration/finish validates its response against the schema', () => {
-      const { error } = getResponseSchema(
-        'POST',
-        '/passkey/registration/finish'
-      ).validate(BAD_AAGUID_PASSKEY);
-      expect(error?.details[0]).toEqual(
-        expect.objectContaining({
-          context: expect.objectContaining({ key: 'aaguid' }),
-          type: 'string.pattern.base',
-        })
-      );
-    });
-
-    // `GET /passkeys` returns an array, PATCH a single object.
+    // `GET /passkeys` returns an array, the others a single object.
     it.each([
       ['GET', '/passkeys', [BAD_AAGUID_PASSKEY], '"[0].aaguid" is invalid'],
+      [
+        'POST',
+        '/passkey/registration/finish',
+        BAD_AAGUID_PASSKEY,
+        '"aaguid" is invalid',
+      ],
       [
         'PATCH',
         '/passkey/{credentialId}',
@@ -2937,23 +2876,69 @@ describe('passkeys routes', () => {
       ).toThrow('"deleted" is not allowed');
     });
 
+    it.each([
+      [
+        '/passkey/registration/start',
+        undefined,
+        dto.passkeyRegistrationStartResponseSchema,
+      ],
+      [
+        '/passkey/registration/finish',
+        dto.passkeyRegistrationFinishRequestSchema,
+        dto.passkeyResponseSchema,
+      ],
+      [
+        '/passkey/authentication/start',
+        dto.passkeyAuthenticationStartRequestSchema,
+        dto.passkeyAuthenticationStartResponseSchema,
+      ],
+      [
+        '/passkey/authentication/finish',
+        dto.passkeyAuthenticationFinishRequestSchema,
+        dto.passkeyAuthenticationFinishResponseSchema,
+      ],
+      [
+        '/passkey/verification/start',
+        dto.passkeyVerificationStartRequestSchema,
+        dto.passkeyVerificationStartResponseSchema,
+      ],
+      [
+        '/passkey/verification/finish',
+        dto.passkeyVerificationFinishRequestSchema,
+        dto.passkeyVerificationFinishResponseSchema,
+      ],
+    ])('POST %s validates with its Zod DTO', (path, payload, response) => {
+      const route = passkeyRoutes(
+        customs,
+        db,
+        config,
+        statsd,
+        glean,
+        log,
+        mailer
+      ).find((r) => r.path === path && r.method === 'POST');
+      const options = optionsOf(route) as Partial<TestRouteOptions>;
+      expect(options.validate?.payload.zodSchema).toBe(payload);
+      expect(options.response?.schema.zodSchema).toBe(response);
+    });
+
     describe('POST /passkey/verification/start', () => {
       it('accepts the options SimpleWebAuthn generates, extensions key included', () => {
-        const { error } = getResponseSchema(
-          'POST',
-          '/passkey/verification/start'
-        ).validate(mockAuthenticationOptions);
+        const { error } = validate(
+          getResponseSchema('POST', '/passkey/verification/start'),
+          mockAuthenticationOptions
+        );
         expect(error).toBeUndefined();
       });
 
       it('requires allowCredentials', () => {
-        const { error } = getResponseSchema(
-          'POST',
-          '/passkey/verification/start'
-        ).validate({
-          ...mockAuthenticationOptions,
-          allowCredentials: undefined,
-        });
+        const { error } = validate(
+          getResponseSchema('POST', '/passkey/verification/start'),
+          {
+            ...mockAuthenticationOptions,
+            allowCredentials: undefined,
+          }
+        );
         expect(error?.details[0]).toEqual(
           expect.objectContaining({
             path: ['allowCredentials'],
@@ -2965,18 +2950,18 @@ describe('passkeys routes', () => {
 
     describe('POST /passkey/verification/finish', () => {
       it('accepts an mfaToken', () => {
-        const { error } = getResponseSchema(
-          'POST',
-          '/passkey/verification/finish'
-        ).validate({ mfaToken: 'a.b.c' });
+        const { error } = validate(
+          getResponseSchema('POST', '/passkey/verification/finish'),
+          { mfaToken: 'a.b.c' }
+        );
         expect(error).toBeUndefined();
       });
 
       it('rejects a response carrying more than the token', () => {
-        const { error } = getResponseSchema(
-          'POST',
-          '/passkey/verification/finish'
-        ).validate({ mfaToken: 'a.b.c', scope: 'passkey' });
+        const { error } = validate(
+          getResponseSchema('POST', '/passkey/verification/finish'),
+          { mfaToken: 'a.b.c', scope: 'passkey' }
+        );
         expect(error?.details[0]).toEqual(
           expect.objectContaining({ type: 'object.unknown' })
         );
