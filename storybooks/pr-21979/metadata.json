@@ -1,0 +1,10 @@
+{
+  "commit": "e887977558416ce229a3e1030a1859a8db2f5671",
+  "summary": "feat(crypto-relier): default relier key pairs to P-384",
+  "description": "",
+  "timestamp": 1796839422000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
