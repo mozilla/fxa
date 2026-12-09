@@ -7,9 +7,9 @@ import { z } from 'zod';
 /** GET /oauth/subscriptions/active */
 export const activeSubscriptionsResponseSchema = z.array(
   z.strictObject({
-    uid: z.string(),
-    subscriptionId: z.string().max(255),
-    productId: z.string().max(255),
+    uid: z.string().min(1),
+    subscriptionId: z.string().min(1).max(255),
+    productId: z.string().min(1).max(255),
     createdAt: z.number(),
     cancelledAt: z.unknown().optional(),
   })

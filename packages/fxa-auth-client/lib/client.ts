@@ -22,6 +22,8 @@ import type {
   ActiveSubscriptionsResponse,
   AttachedClientDestroyRequest,
   AttachedClientDestroyResponse,
+  IdTokenVerifyRequest,
+  IdTokenVerifyResponse,
   LinkedAccountUnlinkResponse,
   MfaOtpRequestResponse,
   MfaOtpVerifyResponse,
@@ -3238,8 +3240,8 @@ export default class AuthClient {
     clientId: string,
     expiryGracePeriod: number | undefined,
     headers?: Headers
-  ) {
-    const payload: any = {
+  ): Promise<IdTokenVerifyResponse> {
+    const payload: IdTokenVerifyRequest = {
       id_token: idToken,
       client_id: clientId,
     };

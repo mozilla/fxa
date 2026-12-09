@@ -28,9 +28,15 @@ function looseObjectPaths(schema: z.ZodType, at: string): string[] {
   return found;
 }
 
+// Loose on purpose: the claims come from the ID token.
+const LOOSE_RESPONSE_SCHEMA = 'idTokenVerifyResponseSchema';
+
 // A factory takes a config value, such as recoveryCodesResponseSchema(count).
 const responseSchemas = Object.entries(dto)
-  .filter(([name]) => name.endsWith('ResponseSchema'))
+  .filter(
+    ([name]) =>
+      name.endsWith('ResponseSchema') && name !== LOOSE_RESPONSE_SCHEMA
+  )
   .map(([name, value]) => [
     name,
     typeof value === 'function'
