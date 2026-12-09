@@ -33,6 +33,19 @@ describe('KeyUtils', function () {
         expect(jwk.y.length).toBe(43);
       });
     });
+
+    it('should output a P-384 JWK public key when asked', async () => {
+      const keyUtils = new KeyUtils();
+
+      const { jwkPublicKey: jwk } =
+        await keyUtils.createApplicationKeyPair('P-384');
+
+      expect(jwk.kty).toBe('EC');
+      expect(jwk.kid.length).toBe(43);
+      expect(jwk.crv).toBe('P-384');
+      expect(jwk.x.length).toBe(64);
+      expect(jwk.y.length).toBe(64);
+    });
   });
 
   describe('decryptBundle', () => {
@@ -56,6 +69,23 @@ describe('KeyUtils', function () {
       const deriverUtils = new DeriverUtils();
 
       const keys = await keyUtils.createApplicationKeyPair();
+      const base64JwkPublicKey = Buffer.from(
+        JSON.stringify(keys.jwkPublicKey)
+      ).toString('base64url');
+      const encryptedBundle = await deriverUtils.encryptBundle(
+        base64JwkPublicKey,
+        JSON.stringify(derivedKeys)
+      );
+      const decryptedBundle = await keyUtils.decryptBundle(encryptedBundle);
+      expect(decryptedBundle).toEqual(derivedKeys);
+    });
+
+    it('can decrypt a bundle encrypted to a P-384 key', async () => {
+      const derivedKeys = { hello: 'world' };
+      const keyUtils = new KeyUtils();
+      const deriverUtils = new DeriverUtils();
+
+      const keys = await keyUtils.createApplicationKeyPair('P-384');
       const base64JwkPublicKey = Buffer.from(
         JSON.stringify(keys.jwkPublicKey)
       ).toString('base64url');
