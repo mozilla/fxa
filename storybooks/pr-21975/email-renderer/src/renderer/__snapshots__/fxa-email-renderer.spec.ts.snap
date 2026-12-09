@@ -3414,7 +3414,10 @@ exports[`FxA Email Renderer should render renderNewDeviceLoginStrapi: matches fu
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -6741,7 +6744,10 @@ exports[`FxA Email Renderer should render renderPasswordlessSigninOtp strapi: ma
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -7558,7 +7564,10 @@ exports[`FxA Email Renderer should render renderPasswordlessSignupOtp strapi: ma
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
@@ -22000,7 +22009,10 @@ exports[`FxA Email Renderer should render renderVerifyShortCode with CMS: matche
     }
   
     </style>
-    
+     
+    <style type="text/css">
+.text-footer a { color: #7542e5 !important; }
+    </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
   </head>
