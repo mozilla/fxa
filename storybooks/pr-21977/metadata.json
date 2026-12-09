@@ -1,8 +1,8 @@
 {
-  "commit": "445d6606d36e9ae23c2026ac4a65ede462baf831",
+  "commit": "b1d277ce365752001da519c20eab62d19b0545a9",
   "summary": "refactor(auth): port GET /account/attached_clients to Zod",
   "description": "Because:\n\n* FxA moves auth-server route schemas to shared Zod DTOs.\n\nThis commit:\n\n* Adds the GET /account/attached_clients query and response DTOs\n* Validates the route with Zod and removes its Joi schemas\n* Types attachedClients in fxa-auth-client from the DTO\n* Derives the connected-services AttachedClient from the DTO\n* Fills null and missing keys in the fxa-settings mapper\n\nCloses FXA-15214",
-  "timestamp": 1796843971000,
+  "timestamp": 1796845169000,
   "storybooks": [
     "fxa-admin-panel",
     "fxa-settings"
