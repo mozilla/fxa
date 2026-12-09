@@ -1,0 +1,10 @@
+{
+  "commit": "3d50e03e4d8b57257a93ac842364591707f0cb53",
+  "summary": "refactor(auth): port session and account status routes to Zod",
+  "description": "Because:\n\n* Four routes that Firefox and settings call still used Joi schemas.\n* A missing AAL field in the session status sent Settings users to TOTP.\n\nThis commit:\n\n* Ports session status, session destroy and account status to Zod DTOs.\n* Types the fxa-auth-client methods with the DTO types.\n* Keeps a missing AAL field undefined in Settings, as on main.\n* Adds tests for each missing session status field.\n\nCloses FXA-15213",
+  "timestamp": 1796853574000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
