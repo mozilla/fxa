@@ -23,10 +23,16 @@ import type {
   LinkedAccountUnlinkResponse,
   MfaOtpRequestResponse,
   MfaOtpVerifyResponse,
+  PasskeyAuthenticationFinishResponse,
   PasskeyDeleteResponse,
   PasskeyListResponse,
+  PasskeyRegistrationStartResponse,
   PasskeyResponse,
+  PasskeyVerificationFinishResponse,
+  PasskeyWrapCreateResponse,
   PasskeyWrapGetResponse,
+  PublicKeyCredentialJSON,
+  PublicKeyCredentialRequestOptionsJSON,
   RecoveryCodesExistsResponse,
   RecoveryCodesResponse,
   RecoveryCodesSetResponse,
@@ -216,96 +222,7 @@ export type VerificationMethod =
   | 'totp-2fa';
 
 export type Passkey = PasskeyResponse;
-
-// NOTE: These webauthn related types are duplicated from fxa-settings.
-// We cannot import them because it will cause circular dependencies, which nx
-// does not allow.
-// TODO: We should consider moving these types to a shared package
-
-type Base64URLString = string;
-
-interface AuthenticatorAttestationResponseJSON {
-  clientDataJSON: Base64URLString;
-  attestationObject: Base64URLString;
-  transports?: string[];
-}
-
-interface AuthenticatorAssertionResponseJSON {
-  clientDataJSON: Base64URLString;
-  authenticatorData: Base64URLString;
-  signature: Base64URLString;
-  userHandle?: Base64URLString;
-}
-
-type AuthenticatorResponseJSON =
-  | AuthenticatorAttestationResponseJSON
-  | AuthenticatorAssertionResponseJSON;
-
-interface PrfEvalInput {
-  first: Base64URLString;
-  second?: Base64URLString;
-}
-interface AuthenticationExtensionsJSON {
-  prf?: {
-    eval?: PrfEvalInput;
-    evalByCredential?: Record<string, PrfEvalInput>;
-  };
-  [key: string]: unknown;
-}
-
-interface PublicKeyCredentialDescriptorJSON {
-  id: Base64URLString;
-  type: 'public-key';
-  transports?: string[];
-}
-
-export interface PublicKeyCredentialCreationOptionsJSON {
-  rp: { id?: string; name: string };
-  user: {
-    id: Base64URLString;
-    name: string;
-    displayName: string;
-  };
-  challenge: Base64URLString;
-  pubKeyCredParams: PublicKeyCredentialParameters[];
-  timeout?: number;
-  excludeCredentials?: PublicKeyCredentialDescriptorJSON[];
-  authenticatorSelection?: {
-    authenticatorAttachment?: AuthenticatorAttachment;
-    requireResidentKey?: boolean;
-    residentKey?: ResidentKeyRequirement;
-    userVerification?: UserVerificationRequirement;
-  };
-  attestation?: AttestationConveyancePreference;
-  extensions?: AuthenticationExtensionsJSON;
-}
-
-export interface PublicKeyCredentialRequestOptionsJSON {
-  challenge: Base64URLString;
-  timeout?: number;
-  rpId?: string;
-  allowCredentials?: PublicKeyCredentialDescriptorJSON[];
-  userVerification?: UserVerificationRequirement;
-  hints?: ('hybrid' | 'security-key' | 'client-device')[];
-  extensions?: AuthenticationExtensionsJSON;
-}
-
-/**
- * What a passkey MFA step-up returns: a scoped token for the caller's existing
- * session. No session token, since the caller already has one.
- */
-export type PasskeyVerificationResult = {
-  mfaToken: string;
-};
-
-export type PasskeyAuthenticationResult = {
-  uid: hexstring;
-  sessionToken: hexstring;
-  verified: boolean;
-  hasPassword: boolean;
-  /** `mfa:passkey:wraps` token bound to this session and the credential that signed. */
-  mfaToken: string;
-};
+export type { PublicKeyCredentialJSON };
 
 /**
  * Field list for the wrap envelope, shared by the encode and decode paths so
@@ -346,15 +263,6 @@ function decodeWrapEnvelope(
   return Object.fromEntries(
     WRAP_ENVELOPE_FIELDS.map((name) => [name, base64UrlToUint8(envelope[name])])
   ) as PasskeyWrapEnvelope;
-}
-
-export interface PublicKeyCredentialJSON {
-  id: Base64URLString;
-  rawId: Base64URLString;
-  type: 'public-key';
-  authenticatorAttachment?: string;
-  response: AuthenticatorResponseJSON;
-  clientExtensionResults: Record<string, unknown>;
 }
 
 function createHeaders(
@@ -3550,7 +3458,7 @@ export default class AuthClient {
   async beginPasskeyRegistration(
     jwt: string,
     headers?: Headers
-  ): Promise<PublicKeyCredentialCreationOptionsJSON> {
+  ): Promise<PasskeyRegistrationStartResponse> {
     return this.jwtPost('/passkey/registration/start', jwt, {}, headers);
   }
 
@@ -3646,7 +3554,7 @@ export default class AuthClient {
     credentialId: string,
     envelope: PasskeyWrapEnvelope,
     headers?: Headers
-  ): Promise<{ created: boolean }> {
+  ): Promise<PasskeyWrapCreateResponse> {
     return this.jwtPost(
       '/passkey/wraps',
       jwt,
@@ -3777,7 +3685,7 @@ export default class AuthClient {
       metricsContext?: MetricsContext;
     },
     headers?: Headers
-  ): Promise<PasskeyAuthenticationResult> {
+  ): Promise<PasskeyAuthenticationFinishResponse> {
     const payload: {
       response: PublicKeyCredentialJSON;
       challenge: string;
@@ -3846,7 +3754,7 @@ export default class AuthClient {
     response: PublicKeyCredentialJSON,
     challenge: string,
     headers?: Headers
-  ): Promise<PasskeyVerificationResult> {
+  ): Promise<PasskeyVerificationFinishResponse> {
     return this.sessionPost(
       '/passkey/verification/finish',
       sessionToken,
