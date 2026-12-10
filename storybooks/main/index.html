@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 4de2a72810fe1baa3afe75cbe31894a7bcc5304e</title>
+  <title>Storybooks for commit ed2af80db275c6052791d96e9bc19a0a89a1d69b</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 4de2a72810fe1baa3afe75cbe31894a7bcc5304e</h1>
+  <h1>Storybooks for commit ed2af80db275c6052791d96e9bc19a0a89a1d69b</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,21 +32,22 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/10/2026, 12:16:48 AM UTC</dd>
+    <dd>12/10/2026, 12:47:48 AM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>refactor(auth): port POST /session/duplicate to Zod (#21985)</pre></dd>
+    <dd><pre>refactor(auth): port device and device command routes to Zod (#21986)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* POST /session/duplicate still used Joi for its payload and response.
+* The device and device command routes still validated with Joi.
 
 This commit:
 
-* Adds the session duplicate request and response DTOs to @fxa/accounts/dto.
-* Uses zodValidator for both on the route and removes its Joi schemas.
-* Adds DTO specs and route specs for Joi parity and the mobile payload.
+* Adds device DTOs and ports the six device routes to Zod
+* Keeps the push server allowlist check on the auth server
+* Deletes the Joi device schema and the validators it alone used
+* Types the fxa-auth-client device methods with the DTOs
 
-Closes FXA-15293
+Closes FXA-15291
 
 Co-authored-by: fxa-agent[bot] &lt;334546218+fxa-agent[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>

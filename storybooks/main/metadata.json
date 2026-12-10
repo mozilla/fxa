@@ -1,8 +1,8 @@
 {
-  "commit": "4de2a72810fe1baa3afe75cbe31894a7bcc5304e",
-  "summary": "refactor(auth): port POST /session/duplicate to Zod (#21985)",
-  "description": "Because:\n\n* POST /session/duplicate still used Joi for its payload and response.\n\nThis commit:\n\n* Adds the session duplicate request and response DTOs to @fxa/accounts/dto.\n* Uses zodValidator for both on the route and removes its Joi schemas.\n* Adds DTO specs and route specs for Joi parity and the mobile payload.\n\nCloses FXA-15293\n\nCo-authored-by: fxa-agent[bot] <334546218+fxa-agent[bot]@users.noreply.github.com>",
-  "timestamp": 1796861808000,
+  "commit": "ed2af80db275c6052791d96e9bc19a0a89a1d69b",
+  "summary": "refactor(auth): port device and device command routes to Zod (#21986)",
+  "description": "Because:\n\n* The device and device command routes still validated with Joi.\n\nThis commit:\n\n* Adds device DTOs and ports the six device routes to Zod\n* Keeps the push server allowlist check on the auth server\n* Deletes the Joi device schema and the validators it alone used\n* Types the fxa-auth-client device methods with the DTOs\n\nCloses FXA-15291\n\nCo-authored-by: fxa-agent[bot] <334546218+fxa-agent[bot]@users.noreply.github.com>",
+  "timestamp": 1796863668000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
