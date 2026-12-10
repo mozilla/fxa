@@ -244,6 +244,10 @@ export function usePasskeyWrapCreation() {
                 credentialId,
                 prfEval,
                 onPrfOut: (prfOut) => {
+                  // The unmount cleanup ran before this output existed.
+                  if (!mounted.current) {
+                    prfOut?.fill(0);
+                  }
                   livePrfOut.current = prfOut;
                 },
               });

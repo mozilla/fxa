@@ -14,13 +14,20 @@ const MOCK_EMAILS = {
   primary: 'user@example.com',
 };
 const MOCK_KB_HEX = '07'.repeat(32);
+const MOCK_REAUTHED = {
+  uid: 'abc123',
+  emailVerified: true,
+  sessionVerified: true,
+  metricsEnabled: true,
+  verified: true,
+  unwrapBKey: 'unwrap',
+} satisfies Reauthed;
 
 const authClient = (): jest.Mocked<KbAuthClient> => ({
   accountEmails: jest.fn().mockResolvedValue(MOCK_EMAILS),
-  sessionReauth: jest.fn().mockResolvedValue({
-    keyFetchToken: 'kft',
-    unwrapBKey: 'unwrap',
-  } as Reauthed),
+  sessionReauth: jest
+    .fn()
+    .mockResolvedValue({ ...MOCK_REAUTHED, keyFetchToken: 'kft' }),
   sessionReauthWithAuthPW: jest.fn(),
   accountKeys: jest.fn().mockResolvedValue({ kA: 'aa', kB: MOCK_KB_HEX }),
 });
@@ -75,9 +82,7 @@ describe('kbFromPassword', () => {
 
   it('rejects and fetches no keys when the reauth returns no key material', async () => {
     const client = authClient();
-    client.sessionReauth.mockResolvedValue({
-      unwrapBKey: 'unwrap',
-    } as Reauthed);
+    client.sessionReauth.mockResolvedValue(MOCK_REAUTHED);
 
     await expect(
       kbFromPassword(client, MOCK_SESSION_TOKEN, 'pw')

@@ -367,14 +367,22 @@ describe('usePasskeyWrapCreation', () => {
       // No copy of kB is live while the prompt is open.
       expect(slice.mock.contexts).not.toContain(kbBuffer);
       slice.mockRestore();
+      const prfOut = new Uint8Array(32).fill(9);
+      let prfOutAtVerification: Uint8Array | undefined;
+      mockAuthClient.completePasskeyVerification.mockImplementation(
+        async () => {
+          prfOutAtVerification = new Uint8Array(prfOut);
+          return { mfaToken: MOCK_JWT };
+        }
+      );
       finishPrompt({
         id: MOCK_CREDENTIAL_ID,
-        clientExtensionResults: {
-          prf: { results: { first: new Uint8Array(32).fill(9).buffer } },
-        },
+        clientExtensionResults: { prf: { results: { first: prfOut.buffer } } },
       });
 
       await expect(pending).resolves.toBeUndefined();
+      // The PRF output is zeroed before the verification call starts.
+      expect(prfOutAtVerification).toEqual(ZEROED);
       expect(mockAuthClient.createPasskeyWrap).not.toHaveBeenCalled();
     });
 
