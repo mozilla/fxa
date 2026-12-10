@@ -32,9 +32,7 @@ async function bootstrap() {
 
   const swaggerConfig = new DocumentBuilder()
     .setTitle('Payments API')
-    .setDescription(
-      'API for billing, subscriptions, metering, and webhook handling'
-    )
+    .setDescription('API for billing, subscriptions, and webhook handling')
     .setVersion('1.0')
     .addBearerAuth()
     .addTag('Webhooks', 'Stripe, CMS, and FXA webhook handlers')
