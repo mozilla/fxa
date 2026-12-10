@@ -1,8 +1,8 @@
 {
-  "commit": "c26fb9041466a99fe2c5ab4aa896c71c7afaf03c",
-  "summary": "refactor(auth): port account create, login, keys, reset, destroy to Zod (#21987)",
-  "description": "Because:\n\n* The account create, login, keys, reset and destroy routes and the\n  linked account login route still used Joi.\n\nThis commit:\n\n* Ports those six routes to Zod DTOs in @fxa/accounts/dto\n* Deletes their Joi schemas and adds Joi parity tests\n* Types the fxa-auth-client sign-up, sign-in and linked account login results from the DTOs\n\nCloses FXA-15215\n\nCo-authored-by: fxa-agent[bot] <334546218+fxa-agent[bot]@users.noreply.github.com>",
-  "timestamp": 1796864719000,
+  "commit": "8e86a1406f0782efac69e031c95bb6f631076ca5",
+  "summary": "refactor(auth): port password routes to Zod (#21990)",
+  "description": "Because:\n\n* The password change, forgot and create routes still used Joi.\n\nThis commit:\n\n* Adds password request and response DTOs to @fxa/accounts/dto\n* Ports the 8 password routes to Zod and deletes their Joi schemas\n* Types passwordForgotVerifyOtp in fxa-auth-client with the DTO\n* Leaves the passwordless routes to a follow-up PR (size split)\n\nCloses FXA-15216\n\nCo-authored-by: fxa-agent[bot] <334546218+fxa-agent[bot]@users.noreply.github.com>",
+  "timestamp": 1796872460000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
