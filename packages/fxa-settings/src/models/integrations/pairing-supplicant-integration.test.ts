@@ -116,6 +116,62 @@ describe('PairingSupplicantIntegration', () => {
       await integration.openChannel('wss://ch.example.com', 'chan2', 'key2');
       expect(mockOpen).toHaveBeenCalledTimes(1);
     });
+
+    // A reload is a new integration in the same tab, so sessionStorage is the
+    // only thing the two share.
+    describe('when this tab already joined the channel', () => {
+      async function joinThenReload(channelId: string) {
+        const first = createIntegration();
+        await first.openChannel('wss://ch.example.com', channelId, 'key1');
+        emit('connected');
+        return createIntegration();
+      }
+
+      it('fails with the reloaded cause', async () => {
+        const reloaded = await joinThenReload('chan1');
+        await reloaded.openChannel('wss://ch.example.com', 'chan1', 'key1');
+
+        expect(reloaded.state).toBe(SupplicantState.Failed);
+        expect(reloaded.failureCause).toBe('reloaded');
+      });
+
+      it('does not open a second socket', async () => {
+        const reloaded = await joinThenReload('chan1');
+        await reloaded.openChannel('wss://ch.example.com', 'chan1', 'key1');
+
+        expect(mockOpen).toHaveBeenCalledTimes(1);
+      });
+
+      it('still opens a different channel', async () => {
+        const reloaded = await joinThenReload('chan1');
+        await reloaded.openChannel('wss://ch.example.com', 'chan2', 'key2');
+
+        expect(mockOpen).toHaveBeenLastCalledWith(
+          'wss://ch.example.com',
+          'chan2',
+          'key2'
+        );
+      });
+
+      it('still opens a channel that completed', async () => {
+        const reloaded = await joinThenReload('chan1');
+        sessionStorage.setItem(PAIR_COMPLETE_STORAGE_PREFIX + 'chan1', '1');
+        await reloaded.openChannel('wss://ch.example.com', 'chan1', 'key1');
+
+        expect(mockOpen).toHaveBeenCalledTimes(2);
+      });
+    });
+
+    it('does not mark the channel joined when the open fails', async () => {
+      mockOpen.mockRejectedValueOnce(new Error('WebSocket error.'));
+      const failed = createIntegration();
+      await failed.openChannel('wss://ch.example.com', 'chan1', 'key1');
+
+      const retry = createIntegration();
+      await retry.openChannel('wss://ch.example.com', 'chan1', 'key1');
+
+      expect(retry.state).toBe(SupplicantState.Connecting);
+    });
   });
 
   describe('handleAuthMetadata', () => {
