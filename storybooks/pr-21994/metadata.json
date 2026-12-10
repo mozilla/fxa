@@ -1,8 +1,8 @@
 {
-  "commit": "2652b6602e660629f45b3be77ef29d5961cd2bda",
-  "summary": "fix(settings): seal the passkey wrap over copies of kB and the PRF output",
-  "description": "Because:\n- The unmount cleanup zeroed kB during the seal, and a wrap of a zeroed kB passed the round-trip check and was stored.\n\nThis commit:\n- Passes copies of kB and the PRF output to createPasskeyWrap on the password path.\n- Adds a test that unmounts at the start of the seal and opens the stored wrap.",
-  "timestamp": 1796922055000,
+  "commit": "ab710c40f23814e0e11b57c563a3c10704722fcb",
+  "summary": "fix(settings): show the required error and zero the seal copies of kB",
+  "description": "Because:\n- A stale \"Incorrect password\" error hid the required-field error on an empty submit.\n- The seal copies of kB and the PRF output stayed in memory when the seal refused its input.\n\nThis commit:\n- Gives the required-field error precedence over the server error on the offer page.\n- Zeroes the seal copies after the seal on the password path.\n- Adds a test for each case.",
+  "timestamp": 1796924168000,
   "storybooks": [
     "fxa-settings"
   ],
