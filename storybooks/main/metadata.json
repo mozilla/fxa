@@ -1,8 +1,8 @@
 {
-  "commit": "8e86a1406f0782efac69e031c95bb6f631076ca5",
-  "summary": "refactor(auth): port password routes to Zod (#21990)",
-  "description": "Because:\n\n* The password change, forgot and create routes still used Joi.\n\nThis commit:\n\n* Adds password request and response DTOs to @fxa/accounts/dto\n* Ports the 8 password routes to Zod and deletes their Joi schemas\n* Types passwordForgotVerifyOtp in fxa-auth-client with the DTO\n* Leaves the passwordless routes to a follow-up PR (size split)\n\nCloses FXA-15216\n\nCo-authored-by: fxa-agent[bot] <334546218+fxa-agent[bot]@users.noreply.github.com>",
-  "timestamp": 1796872460000,
+  "commit": "40da82a61070942c4652d24df8405ceebe7acfcf",
+  "summary": "chore(deps): bump mozilla/probe-scraper/.github/workflows/glean.yaml (#21991)",
+  "description": "Bumps [mozilla/probe-scraper/.github/workflows/glean.yaml](https://github.com/mozilla/probe-scraper) from d8940189bd6502b3e83bfebf2d6c000be7a75283 to fd4b2c64c0e7ac4bc47f9ce67f79316dc783e4d0.\n- [Release notes](https://github.com/mozilla/probe-scraper/releases)\n- [Commits](https://github.com/mozilla/probe-scraper/compare/d8940189bd6502b3e83bfebf2d6c000be7a75283...fd4b2c64c0e7ac4bc47f9ce67f79316dc783e4d0)\n\n---\nupdated-dependencies:\n- dependency-name: mozilla/probe-scraper/.github/workflows/glean.yaml\n  dependency-version: fd4b2c64c0e7ac4bc47f9ce67f79316dc783e4d0\n  dependency-type: direct:production\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>",
+  "timestamp": 1796907477000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
