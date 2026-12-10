@@ -10,7 +10,7 @@ const validators = require('../validators');
 const butil = require('../../crypto/butil');
 const { AppError: error } = require('@fxa/accounts/errors');
 const { Container } = require('typedi');
-const { AccountEventsManager } = require('../../account-events');
+const { recordSecurityEvent } = require('./security-event');
 const { emailsMatch } = require('@fxa/shared/email');
 const otp = require('../utils/otp');
 const { assertAccountEnabled, fetchRpCmsData } = require('../utils/account');
@@ -45,11 +45,6 @@ module.exports = (
   const otpOptions = config.otp;
   const otpUtils = otp.default(db, statsd);
 
-  const accountEventsManager = Container.has(AccountEventsManager)
-    ? Container.get(AccountEventsManager)
-    : {
-        recordSecurityEvent: async () => {},
-      };
   const cmsManager = Container.has(RelyingPartyConfigurationManager)
     ? Container.get(RelyingPartyConfigurationManager)
     : null;
@@ -367,7 +362,7 @@ module.exports = (
       await emitLoginEvent();
       await sendEmail();
       if (!loginRecordedByPasskey) {
-        await recordSecurityEvent();
+        await recordLoginSecurityEvent();
       }
       return;
 
@@ -599,21 +594,13 @@ module.exports = (
         }
       }
 
-      async function recordSecurityEvent() {
-        const clientId = request.app.clientIdTag;
-        const service = request.app.serviceTag;
-        await accountEventsManager.recordSecurityEvent(db, {
-          name: 'account.login',
-          uid: accountRecord.uid,
-          ipAddr: request.app.clientAddress,
+      async function recordLoginSecurityEvent() {
+        await recordSecurityEvent('account.login', {
+          db,
+          request,
+          account: accountRecord,
           tokenId: sessionToken.id,
-          additionalInfo: {
-            userAgent: request.headers['user-agent'],
-            location: request.app.geo.location,
-            ...(clientId && { client_id: clientId }),
-            ...(service && { service }),
-            method: isPasskeySession ? 'passkey' : 'password',
-          },
+          method: isPasskeySession ? 'passkey' : 'password',
         });
       }
     },

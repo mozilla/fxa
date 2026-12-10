@@ -995,6 +995,10 @@ describe('sendSigninNotifications', () => {
             stateCode: 'CA',
           },
           method: 'password',
+          waf: {
+            clientJa4: 'test-ja4',
+            sigsciRequestId: 'test-sigsci-id',
+          },
         },
       });
     });
