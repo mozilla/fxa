@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 05839ff117284258993dc35e32e9a4351118c19c</title>
+  <title>Storybooks for commit 431bf2261567803271930e6c914a6d25143db882</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 05839ff117284258993dc35e32e9a4351118c19c</h1>
+  <h1>Storybooks for commit 431bf2261567803271930e6c914a6d25143db882</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,24 +32,21 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/10/2026, 9:33:45 PM UTC</dd>
+    <dd>12/10/2026, 10:25:17 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>refactor(auth): port OAuth verify, jwks and authorization to Zod (#21996)</pre></dd>
+    <dd><pre>fix(db-migrations): don&#039;t hang when the database refuses the sign-in (#21731)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* The bare OAuth verify, jwks and authorization routes still used Joi
+* with mysql2, a connection whose handshake was refused (a wrong password,
+  missing grants) never calls end()&#039;s callback, so connect()&#039;s cleanup
+  awaited forever: the patcher exited without an error message (an
+  unsettled top-level await) instead of reporting &quot;Access denied&quot;
 
 This commit:
 
-* Moves /v1/verify and POST /v1/authorization schemas to Zod DTOs
-* Ports the authorization when, with and without rules with superRefine
-* Adds a strict /v1/jwks response schema so no private key field ships
-* Removes the Joi schemas of these routes
-
-Closes FXA-15295
-
-Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
+* destroys the failed connection instead of ending it
+* tests the refused handshake with an end() that never calls back</pre></dd>
   </dl>
 </body>
 </html>

@@ -1,8 +1,8 @@
 {
-  "commit": "05839ff117284258993dc35e32e9a4351118c19c",
-  "summary": "refactor(auth): port OAuth verify, jwks and authorization to Zod (#21996)",
-  "description": "Because:\n\n* The bare OAuth verify, jwks and authorization routes still used Joi\n\nThis commit:\n\n* Moves /v1/verify and POST /v1/authorization schemas to Zod DTOs\n* Ports the authorization when, with and without rules with superRefine\n* Adds a strict /v1/jwks response schema so no private key field ships\n* Removes the Joi schemas of these routes\n\nCloses FXA-15295\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1796938425000,
+  "commit": "431bf2261567803271930e6c914a6d25143db882",
+  "summary": "fix(db-migrations): don't hang when the database refuses the sign-in (#21731)",
+  "description": "Because:\n\n* with mysql2, a connection whose handshake was refused (a wrong password,\n  missing grants) never calls end()'s callback, so connect()'s cleanup\n  awaited forever: the patcher exited without an error message (an\n  unsettled top-level await) instead of reporting \"Access denied\"\n\nThis commit:\n\n* destroys the failed connection instead of ending it\n* tests the refused handshake with an end() that never calls back",
+  "timestamp": 1796941517000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
