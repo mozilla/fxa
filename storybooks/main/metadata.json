@@ -1,8 +1,8 @@
 {
-  "commit": "fd660af3a779513f175351c9a6ac8c22acc785f5",
-  "summary": "fix(auth): map @sentry/nextjs to @sentry/node in auth-server Jest (#21993)",
-  "description": "Because:\n\n- Auth-server specs load @sentry/nextjs through @fxa/shared/error, and\n  Jest --detectOpenHandles reports its AsyncLocalStorage snapshot as an\n  open handle.\n\nThis commit:\n\n- Maps @sentry/nextjs to @sentry/node in the auth-server Jest base config.\n\nCloses FXA-15313\n\nCo-authored-by: fxa-agent[bot] <334546218+fxa-agent[bot]@users.noreply.github.com>",
-  "timestamp": 1796907451000,
+  "commit": "53ecca2cd20e7a657d43d534c709dbd36c19329c",
+  "summary": "refactor(auth): port passwordless code routes to Zod (#21992)",
+  "description": "Because:\n\n* The passwordless send_code, confirm_code and resend_code routes still used Joi.\n* The fxa-auth-client types for these routes were hand-written.\n\nThis commit:\n\n* Adds passwordless.dto.ts with the request and response schemas.\n* Ports the three routes in passwordless.ts to zodValidator.\n* Types the three fxa-auth-client methods with the DTO types.\n* Adds Joi parity specs and DTO specs.\n\nCloses FXA-15315\n\nCo-authored-by: fxa-agent[bot] <334546218+fxa-agent[bot]@users.noreply.github.com>",
+  "timestamp": 1796907904000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
