@@ -1,8 +1,8 @@
 {
-  "commit": "ab710c40f23814e0e11b57c563a3c10704722fcb",
-  "summary": "fix(settings): show the required error and zero the seal copies of kB",
-  "description": "Because:\n- A stale \"Incorrect password\" error hid the required-field error on an empty submit.\n- The seal copies of kB and the PRF output stayed in memory when the seal refused its input.\n\nThis commit:\n- Gives the required-field error precedence over the server error on the offer page.\n- Zeroes the seal copies after the seal on the password path.\n- Adds a test for each case.",
-  "timestamp": 1796924168000,
+  "commit": "9131ae676d951a30f372dcdc29828e39ff910793",
+  "summary": "fix(settings): copy kB for the passkey wrap seal after the verification",
+  "description": "Because:\n- A copy of kB made before the passkey prompt stayed live after an unmount zeroed the original.\n\nThis commit:\n- Makes the seal copy of kB after the verification and the mounted check.\n- Extends the unmount test to check that no copy exists during the prompt.",
+  "timestamp": 1796925043000,
   "storybooks": [
     "fxa-settings"
   ],

@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit ab710c40f23814e0e11b57c563a3c10704722fcb</title>
+  <title>Storybooks for commit 9131ae676d951a30f372dcdc29828e39ff910793</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,24 +23,22 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit ab710c40f23814e0e11b57c563a3c10704722fcb</h1>
+  <h1>Storybooks for commit 9131ae676d951a30f372dcdc29828e39ff910793</h1>
   <ul>
     <li><a href="./fxa-settings/">fxa-settings</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/10/2026, 5:36:08 PM UTC</dd>
+    <dd>12/10/2026, 5:50:43 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>fix(settings): show the required error and zero the seal copies of kB</pre></dd>
+    <dd><pre>fix(settings): copy kB for the passkey wrap seal after the verification</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
-- A stale &quot;Incorrect password&quot; error hid the required-field error on an empty submit.
-- The seal copies of kB and the PRF output stayed in memory when the seal refused its input.
+- A copy of kB made before the passkey prompt stayed live after an unmount zeroed the original.
 
 This commit:
-- Gives the required-field error precedence over the server error on the offer page.
-- Zeroes the seal copies after the seal on the password path.
-- Adds a test for each case.</pre></dd>
+- Makes the seal copy of kB after the verification and the mounted check.
+- Extends the unmount test to check that no copy exists during the prompt.</pre></dd>
   </dl>
 </body>
 </html>
