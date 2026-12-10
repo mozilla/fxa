@@ -254,6 +254,32 @@ describe('PromoQrMobile', () => {
     });
   });
 
+  describe('bottom offset', () => {
+    it('sits on top of the anchor above the unified footer', () => {
+      const anchor = document.createElement('div');
+      document.body.appendChild(anchor);
+      try {
+        renderWithRouter(
+          <PromoQrMobile integration={webIntegration} anchor={anchor} />,
+          { route: '/' }
+        );
+        const aside = screen.getByRole('complementary');
+        expect(anchor).toContainElement(aside);
+        expect(aside).toHaveClass('desktop:absolute', 'desktop:bottom-full');
+        expect(aside).not.toHaveClass('desktop:fixed');
+      } finally {
+        anchor.remove();
+      }
+    });
+
+    it('stays pinned to the viewport without an anchor', () => {
+      renderAtRoute('/', webIntegration);
+      const aside = screen.getByRole('complementary');
+      expect(aside).toHaveClass('desktop:fixed', 'desktop:bottom-8');
+      expect(aside).not.toHaveClass('desktop:absolute');
+    });
+  });
+
   describe('content', () => {
     it('renders the control heading, the CTA, and the QR code', () => {
       renderAtRoute('/', webIntegration);
@@ -377,6 +403,7 @@ describe('PromoQrMobile', () => {
     });
 
     it.each([
+      // eslint-disable-next-line no-script-url
       'javascript:alert(1)',
       'data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=',
       'not-a-url',

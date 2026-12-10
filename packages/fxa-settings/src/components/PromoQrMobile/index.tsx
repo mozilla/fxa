@@ -3,6 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import React, { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { useLocation } from 'react-router';
 import { FtlMsg } from 'fxa-react/lib/utils';
 import foxBodySrc from './fox-body.svg';
@@ -46,10 +47,13 @@ export const PromoQrMobile = ({
   integration,
   promoQrImageUrl,
   cmsLoading = false,
+  anchor,
 }: {
   integration: PromoQrMobileIntegration;
   promoQrImageUrl?: string | null;
   cmsLoading?: boolean;
+  /** AppLayout's element above the unified footer; without it the promo is pinned to the viewport. */
+  anchor?: HTMLElement | null;
 }) => {
   const location = useLocation();
   const hasLoggedView = useRef(false);
@@ -99,8 +103,14 @@ export const PromoQrMobile = ({
 
   const heading = ftlMsgResolver.getMsg(promo.ftlId, promo.heading);
 
-  return (
-    <aside className="hidden desktop:fixed desktop:flex desktop:flex-col desktop:items-center desktop:bottom-8 desktop:end-12 w-60 gap-3">
+  const position = anchor
+    ? 'desktop:absolute desktop:bottom-full'
+    : 'desktop:fixed desktop:bottom-8';
+
+  const aside = (
+    <aside
+      className={`hidden ${position} desktop:flex desktop:flex-col desktop:items-center desktop:end-12 w-60 gap-3`}
+    >
       <div className="py-2 text-center">
         <h2 className="text-sm font-heading leading-snug text-grey-900 dark:text-white nova:text-default">
           {heading}
@@ -142,6 +152,8 @@ export const PromoQrMobile = ({
       </FtlMsg>
     </aside>
   );
+
+  return anchor ? createPortal(aside, anchor) : aside;
 };
 
 export default PromoQrMobile;
