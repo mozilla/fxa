@@ -410,6 +410,25 @@ describe('usePasskeyWrapCreation', () => {
       expect(kbBuffer).toEqual(ZEROED);
     });
 
+    it('zeroes its copy of kB when the passkey gave no PRF output', async () => {
+      mockGetCredential.mockResolvedValue({
+        id: MOCK_CREDENTIAL_ID,
+        clientExtensionResults: {},
+      });
+      const slice = jest.spyOn(Uint8Array.prototype, 'slice');
+      const { result } = renderHook(() => usePasskeyWrapCreation());
+
+      await act(async () => {
+        await result.current.createFromPassword(passwordArgs());
+      });
+      const copies = slice.mock.results
+        .filter((_, i) => slice.mock.contexts[i] === kbBuffer)
+        .map((r) => r.value);
+      slice.mockRestore();
+
+      expect(copies).toEqual([ZEROED]);
+    });
+
     it('zeroes a PRF output it cannot use', async () => {
       const shortPrf = new Uint8Array(16).fill(9);
       mockGetCredential.mockResolvedValue({

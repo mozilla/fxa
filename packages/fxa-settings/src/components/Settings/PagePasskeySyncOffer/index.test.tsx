@@ -75,6 +75,15 @@ describe('PagePasskeySyncOffer', () => {
     expect(screen.getByText('Incorrect password')).toBeInTheDocument();
   });
 
+  it('shows the required error over a stale server error when the field is empty', async () => {
+    renderOffer({ passwordError: 'Incorrect password' });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Turn on' }));
+
+    expect(await screen.findByText('Enter your password')).toBeInTheDocument();
+    expect(screen.queryByText('Incorrect password')).not.toBeInTheDocument();
+  });
+
   it('disables both actions while it submits', () => {
     renderOffer({ isSubmitting: true, graphic: 'confirm' });
 

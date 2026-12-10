@@ -217,6 +217,10 @@ export function usePasskeyWrapCreation() {
             return { status: 'failed' };
           }
           liveKb.current = kB;
+          // Copies: the unmount cleanup zeroes kB while the seal awaits,
+          // and an envelope sealed over zeroes still passes the round trip.
+          const sealKb = kB.slice();
+          let sealPrf: Uint8Array | undefined;
           let verified:
             | Awaited<ReturnType<typeof verifyPasskeyWithPrf>>
             | undefined;
@@ -239,17 +243,18 @@ export function usePasskeyWrapCreation() {
             if (!mounted.current) {
               return { status: 'failed' };
             }
+            sealPrf = verified.prfOut?.slice();
             return await createPasskeyWrap(authClient, {
               credentialId,
               mfaToken: verified.mfaToken,
               sessionToken: session,
-              // Copies: the unmount cleanup zeroes kB while the seal awaits,
-              // and an envelope sealed over zeroes still passes the round trip.
-              prfOut: verified.prfOut?.slice(),
-              kB: kB.slice(),
+              prfOut: sealPrf,
+              kB: sealKb,
             });
           } finally {
             kB.fill(0);
+            sealKb.fill(0);
+            sealPrf?.fill(0);
             verified?.prfOut?.fill(0);
             liveKb.current = undefined;
           }

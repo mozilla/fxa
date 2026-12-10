@@ -53,14 +53,12 @@ export const PagePasskeySyncOffer = ({
   const { formState, handleSubmit, register } = useForm<{ password: string }>({
     defaultValues: { password: '' },
   });
-  const errorText =
-    passwordError ??
-    (formState.errors.password
-      ? ftlMsgResolver.getMsg(
-          'passkey-sync-offer-password-required',
-          'Enter your password'
-        )
-      : undefined);
+  const errorText = formState.errors.password
+    ? ftlMsgResolver.getMsg(
+        'passkey-sync-offer-password-required',
+        'Enter your password'
+      )
+    : passwordError;
   const Graphic = GRAPHICS[graphic];
 
   return (
