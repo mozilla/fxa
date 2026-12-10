@@ -16,6 +16,11 @@ describe('AlertBarInfo', () => {
     expect(alertGleanId()).toBe('account_pref_passkey_unsupported');
   });
 
+  it('sets the gleanId passed to warning()', () => {
+    alertBar.warning('message', 'account_pref_passkey_create_canceled');
+    expect(alertGleanId()).toBe('account_pref_passkey_create_canceled');
+  });
+
   it.each([
     ['error() without a gleanId', () => alertBar.error('message')],
     ['success()', () => alertBar.success('message')],

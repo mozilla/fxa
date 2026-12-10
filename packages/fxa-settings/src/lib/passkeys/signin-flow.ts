@@ -10,7 +10,10 @@ import GleanMetrics from '../glean';
 import { NavigationOptions } from '../../pages/Signin/interfaces';
 import { isOAuthNativeIntegration } from '../../models';
 import { resolveServiceOrClientId } from '../../models/integrations/utils';
-import type { PasskeySignInGleanReason } from './webauthn-errors';
+import {
+  SIGNIN_FAILED,
+  type PasskeySignInGleanReason,
+} from './webauthn-errors';
 import { PASSKEY_SUPPORT_URL, PASSKEY_TROUBLESHOOT_URL } from './constants';
 import {
   passwordlessSyncEnabled,
@@ -191,25 +194,45 @@ export type PasskeySignInBanner = Pick<
   'type' | 'content' | 'link' | 'gleanId'
 >;
 
+/** Pass `learnMoreSurface` to append the troubleshooting link. */
 export function passkeyErrorBanner(
   ftl: FtlMsgResolver,
   ftlId: string,
-  fallback: string
+  fallback: string,
+  learnMoreSurface?: PasskeySignInSurface
 ): PasskeySignInBanner {
   return {
     type: 'error',
-    content: { localizedHeading: ftl.getMsg(ftlId, fallback) },
+    content: {
+      localizedHeading: ftl.getMsg(ftlId, fallback),
+      // The generic heading names no next step on its own.
+      ...(ftlId === SIGNIN_FAILED.ftlId && {
+        localizedDescription: troubleDescription(ftl),
+      }),
+    },
+    link:
+      learnMoreSurface &&
+      passkeyHelpLink(ftl, learnMoreSurface, PASSKEY_TROUBLESHOOT_URL),
     gleanId: 'passkey_signin_error',
   };
 }
 
 export function passkeyUnexpectedBanner(
-  ftl: FtlMsgResolver
+  ftl: FtlMsgResolver,
+  surface: PasskeySignInSurface
 ): PasskeySignInBanner {
   return passkeyErrorBanner(
     ftl,
-    'passkey-authentication-error-unexpected',
-    'Something went wrong. Try again or choose another sign-in method.'
+    SIGNIN_FAILED.ftlId,
+    SIGNIN_FAILED.fallbackText,
+    surface
+  );
+}
+
+function troubleDescription(ftl: FtlMsgResolver): string {
+  return ftl.getMsg(
+    'passkey-authentication-trouble-description',
+    'Try again or use another sign-in option.'
   );
 }
 
@@ -224,34 +247,40 @@ export function passkeyTroubleBanner(
     type: 'warning',
     content: {
       localizedHeading: ftl.getMsg(
-        'passkey-authentication-trouble-heading',
-        'Couldn’t sign in with a passkey'
+        SIGNIN_FAILED.ftlId,
+        SIGNIN_FAILED.fallbackText
       ),
-      localizedDescription: ftl.getMsg(
-        'passkey-authentication-trouble-description',
-        'Try again or use another sign-in option.'
-      ),
+      localizedDescription: troubleDescription(ftl),
     },
-    link: {
-      url:
-        surface === 'emailfirst'
-          ? PASSKEY_SUPPORT_URL
-          : PASSKEY_TROUBLESHOOT_URL,
-      localizedText: ftl.getMsg(
-        'passkey-authentication-trouble-link',
-        'How to use passkeys'
-      ),
-      onClick: () => {
-        try {
-          GleanMetrics.passkey.getHelpLinkClick({
-            event: { reason: toPasskeyMetricsSurface(surface) },
-          });
-        } catch {
-          // A metrics failure must never block the help link.
-        }
-      },
-    },
+    link: passkeyHelpLink(
+      ftl,
+      surface,
+      surface === 'emailfirst' ? PASSKEY_SUPPORT_URL : PASSKEY_TROUBLESHOOT_URL
+    ),
     gleanId: 'passkey_signin_trouble',
+  };
+}
+
+function passkeyHelpLink(
+  ftl: FtlMsgResolver,
+  surface: PasskeySignInSurface,
+  url: string
+): PasskeySignInBanner['link'] {
+  return {
+    url,
+    localizedText: ftl.getMsg(
+      'passkey-authentication-trouble-link',
+      'How to use passkeys'
+    ),
+    onClick: () => {
+      try {
+        GleanMetrics.passkey.getHelpLinkClick({
+          event: { reason: toPasskeyMetricsSurface(surface) },
+        });
+      } catch {
+        // A metrics failure must never block the help link.
+      }
+    },
   };
 }
 

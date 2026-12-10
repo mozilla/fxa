@@ -14,10 +14,6 @@ import { SettingsContext } from '../../../models/contexts/SettingsContext';
 import { AlertBarInfo } from '../../../models/AlertBarInfo';
 import { MfaContext } from '../../../lib/hooks';
 import { createCredential } from '../../../lib/passkeys/webauthn';
-import {
-  WebAuthnErrorCategory,
-  WebAuthnErrorType,
-} from '../../../lib/passkeys/webauthn-errors';
 import GleanMetrics from '../../../lib/glean';
 import { bytesToBase64url } from '../../../lib/base64url';
 import { sessionToken } from '../../../lib/cache';
@@ -36,8 +32,13 @@ jest.mock('fxa-react/components/LoadingSpinner', () => () => (
 // Mock the alert helpers so the dispatcher tests can assert which one was invoked.
 jest.mock('../../../lib/passkeys/unsupported-message', () => ({
   unsupportedPasskeyMessage: () => 'mock-unsupported-message',
-  passkeyCanceledOrTimedOutMessage: () => 'mock-canceled-or-timed-out-message',
-  passkeyCouldNotCompleteMessage: () => 'mock-could-not-complete-message',
+  passkeyRegistrationErrorMessage: (
+    { fallbackText, learnMore }: { fallbackText: string; learnMore: boolean },
+    learnMoreGleanId: string
+  ) =>
+    learnMore
+      ? `${fallbackText} [Learn more: ${learnMoreGleanId}]`
+      : fallbackText,
 }));
 
 // Mock Sentry
@@ -98,6 +99,7 @@ const mockCompletePasskeyRegistration = jest.fn();
 let alertBarInfo: AlertBarInfo;
 let mockAlertSuccess: jest.SpyInstance;
 let mockAlertError: jest.SpyInstance;
+let mockAlertWarning: jest.SpyInstance;
 
 const mockCreationOptions = {
   rp: { name: 'Mozilla', id: 'accounts.firefox.com' },
@@ -157,6 +159,7 @@ describe('PagePasskeyAdd', () => {
     alertBarInfo = new AlertBarInfo();
     mockAlertSuccess = jest.spyOn(alertBarInfo, 'success');
     mockAlertError = jest.spyOn(alertBarInfo, 'error');
+    mockAlertWarning = jest.spyOn(alertBarInfo, 'warning');
     mockBeginPasskeyRegistration.mockResolvedValue(mockCreationOptions);
     mockCreateCredential.mockResolvedValue(mockCredential);
     mockCompletePasskeyRegistration.mockResolvedValue({
@@ -275,136 +278,6 @@ describe('PagePasskeyAdd', () => {
     });
   });
 
-  it('shows the generic categorizer fallback and navigates to settings on NotAllowedError', async () => {
-    // NotAllowedError is the WebAuthn anti-fingerprinting catch-all: cancel,
-    // UV failure, no-suitable-authenticator, and other denials are all
-    // indistinguishable behind it. We deliberately do NOT route it through
-    // the cancel/timeout banner — see PagePasskeyAdd dispatcher comment.
-    const cancelError = new DOMException('User cancelled', 'NotAllowedError');
-    mockCreateCredential.mockRejectedValue(cancelError);
-    mockHandleWebAuthnError.mockReturnValue({
-      category: WebAuthnErrorCategory.UserAction,
-      errorType: WebAuthnErrorType.NotAllowed,
-      ftlId: 'passkey-registration-error-not-allowed',
-      fallbackText:
-        'Passkey setup failed or is unavailable. Try again or choose another method.',
-      logToSentry: false,
-      gleanReason: 'not_allowed',
-    });
-
-    renderPage();
-    await waitFor(() => {
-      expect(mockAlertError).toHaveBeenCalledWith(
-        'Passkey setup failed or is unavailable. Try again or choose another method.'
-      );
-    });
-    expect(
-      GleanMetrics.accountPref.passkeyCreateSubmitFrontendError
-    ).toHaveBeenCalledWith({
-      event: { reason: 'not_allowed' },
-    });
-    expect(mockHandleWebAuthnError).toHaveBeenCalledWith(
-      cancelError,
-      'registration',
-      expect.any(Function),
-      { hadExcludeCredentials: false }
-    );
-    expect(mockNavigateWithQuery).toHaveBeenCalledWith('/settings#security', {
-      replace: true,
-    });
-  });
-
-  it('forwards hadExcludeCredentials=true when the server-sent options listed existing passkeys', async () => {
-    mockBeginPasskeyRegistration.mockResolvedValue({
-      ...mockCreationOptions,
-      excludeCredentials: [
-        { id: 'Y3JlZDE', type: 'public-key', transports: ['internal'] },
-      ],
-    });
-    const cancelError = new DOMException('not allowed', 'NotAllowedError');
-    mockCreateCredential.mockRejectedValue(cancelError);
-    mockHandleWebAuthnError.mockReturnValue({
-      category: WebAuthnErrorCategory.UserAction,
-      errorType: WebAuthnErrorType.NotAllowed,
-      userMessageKey: 'passkey-registration-error-not-allowed-existing',
-      logToSentry: false,
-    });
-
-    renderPage();
-    await waitFor(() => {
-      expect(mockAlertError).toHaveBeenCalled();
-    });
-    expect(mockHandleWebAuthnError).toHaveBeenCalledWith(
-      cancelError,
-      'registration',
-      expect.any(Function),
-      { hadExcludeCredentials: true }
-    );
-  });
-
-  it('shows the could-not-complete banner and navigates to settings on NotSupportedError from the ceremony', async () => {
-    const notSupportedError = new DOMException(
-      'not supported',
-      'NotSupportedError'
-    );
-    mockCreateCredential.mockRejectedValue(notSupportedError);
-    mockHandleWebAuthnError.mockReturnValue({
-      category: WebAuthnErrorCategory.DevicePlatform,
-      errorType: WebAuthnErrorType.NotSupported,
-      ftlId: 'passkey-registration-error-not-supported-v2',
-      fallbackText: 'Your browser or device doesn’t support passkeys.',
-      logToSentry: false,
-      gleanReason: 'not_supported',
-    });
-
-    renderPage();
-    await waitFor(() => {
-      expect(mockAlertError).toHaveBeenCalledWith(
-        'mock-could-not-complete-message',
-        undefined,
-        'account_pref_passkey_create_failed'
-      );
-    });
-    expect(
-      GleanMetrics.accountPref.passkeyCreateSubmitFrontendError
-    ).toHaveBeenCalledWith({
-      event: { reason: 'not_supported' },
-    });
-    expect(mockNavigateWithQuery).toHaveBeenCalledWith('/settings#security', {
-      replace: true,
-    });
-  });
-
-  it('shows the cancel/timeout banner and navigates to settings on TimeoutError', async () => {
-    const timeoutError = new DOMException('Timeout', 'TimeoutError');
-    mockCreateCredential.mockRejectedValue(timeoutError);
-    mockHandleWebAuthnError.mockReturnValue({
-      category: WebAuthnErrorCategory.UserAction,
-      errorType: WebAuthnErrorType.Timeout,
-      ftlId: 'passkey-registration-error-timeout',
-      fallbackText: 'Passkey setup was canceled. Try again.',
-      logToSentry: false,
-      gleanReason: 'timeout',
-    });
-
-    renderPage();
-    await waitFor(() => {
-      expect(mockAlertError).toHaveBeenCalledWith(
-        'mock-canceled-or-timed-out-message',
-        undefined,
-        'account_pref_passkey_create_canceled'
-      );
-    });
-    expect(
-      GleanMetrics.accountPref.passkeyCreateSubmitFrontendError
-    ).toHaveBeenCalledWith({
-      event: { reason: 'timeout' },
-    });
-    expect(mockNavigateWithQuery).toHaveBeenCalledWith('/settings#security', {
-      replace: true,
-    });
-  });
-
   it.each([
     ['signs a different challenge', encodeClientData('b3RoZXI')],
     ['has unreadable clientDataJSON', 'ZXlK'],
@@ -418,7 +291,7 @@ describe('PagePasskeyAdd', () => {
       renderPage();
       await waitFor(() => {
         expect(mockAlertError).toHaveBeenCalledWith(
-          'There was a problem creating your passkey. Try again later.'
+          'Passkey setup couldn’t be completed. Try again later.'
         );
       });
       expect(mockCompletePasskeyRegistration).not.toHaveBeenCalled();
@@ -442,6 +315,96 @@ describe('PagePasskeyAdd', () => {
 
     afterEach(() => {
       mockHandleWebAuthnError.mockReset();
+    });
+
+    it.each([
+      [
+        'NotAllowedError',
+        'not_allowed',
+        'Passkey setup couldn’t be completed. Try again. [Learn more: account_pref_passkey_create_canceled_learn_more]',
+      ],
+      ['AbortError', 'not_allowed', 'Passkey setup canceled. Try again.'],
+      ['TimeoutError', 'timeout', 'Passkey setup timed out. Try again.'],
+    ])(
+      'shows a warning, not an error, on %s',
+      async (errorName, reason, message) => {
+        mockCreateCredential.mockRejectedValue(
+          new DOMException('failed', errorName)
+        );
+        renderPage();
+        await waitFor(() => {
+          expect(mockAlertWarning).toHaveBeenCalledWith(
+            message,
+            'account_pref_passkey_create_canceled'
+          );
+        });
+        expect(mockAlertError).not.toHaveBeenCalled();
+        expect(
+          GleanMetrics.accountPref.passkeyCreateSubmitFrontendError
+        ).toHaveBeenCalledWith({ event: { reason } });
+        expect(mockNavigateWithQuery).toHaveBeenCalledWith(
+          '/settings#security',
+          { replace: true }
+        );
+      }
+    );
+
+    it('shows the duplicate-aware warning on NotAllowedError when the account already has passkeys', async () => {
+      mockBeginPasskeyRegistration.mockResolvedValue({
+        ...mockCreationOptions,
+        excludeCredentials: [
+          { id: 'Y3JlZDE', type: 'public-key', transports: ['internal'] },
+        ],
+      });
+      mockCreateCredential.mockRejectedValue(
+        new DOMException('not allowed', 'NotAllowedError')
+      );
+      renderPage();
+      await waitFor(() => {
+        expect(mockAlertWarning).toHaveBeenCalledWith(
+          'Passkey setup couldn’t be completed. This passkey may already be registered. [Learn more: account_pref_passkey_create_canceled_learn_more]',
+          'account_pref_passkey_create_canceled'
+        );
+      });
+    });
+
+    it('shows the already-registered warning on InvalidStateError', async () => {
+      mockCreateCredential.mockRejectedValue(
+        new DOMException('duplicate', 'InvalidStateError')
+      );
+      renderPage();
+      await waitFor(() => {
+        expect(mockAlertWarning).toHaveBeenCalledWith(
+          'Passkey setup couldn’t be completed. This passkey is already registered. [Learn more: account_pref_passkey_create_canceled_learn_more]',
+          'account_pref_passkey_create_canceled'
+        );
+      });
+      expect(mockAlertError).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      [
+        'NotSupportedError',
+        'Passkey setup couldn’t be completed. [Learn more: account_pref_passkey_create_failed_learn_more]',
+      ],
+      ['NotReadableError', 'Passkey setup couldn’t be completed. Try again.'],
+      [
+        'SecurityError',
+        'Passkey setup couldn’t be completed. [Learn more: account_pref_passkey_create_failed_learn_more]',
+      ],
+    ])('shows an error on %s', async (errorName, message) => {
+      mockCreateCredential.mockRejectedValue(
+        new DOMException('failed', errorName)
+      );
+      renderPage();
+      await waitFor(() => {
+        expect(mockAlertError).toHaveBeenCalledWith(
+          message,
+          undefined,
+          'account_pref_passkey_create_failed'
+        );
+      });
+      expect(mockAlertWarning).not.toHaveBeenCalled();
     });
 
     it('reports the shared gleanReason for a WebAuthn error', async () => {
@@ -484,7 +447,7 @@ describe('PagePasskeyAdd', () => {
     renderPage();
     await waitFor(() => {
       expect(mockAlertError).toHaveBeenCalledWith(
-        'There was a problem creating your passkey. Try again later.'
+        'Passkey setup couldn’t be completed. Try again later.'
       );
     });
     expect(
@@ -553,7 +516,7 @@ describe('PagePasskeyAdd', () => {
     renderPage();
     await waitFor(() => {
       expect(mockAlertError).toHaveBeenCalledWith(
-        'There was a problem creating your passkey. Try again later.'
+        'Passkey setup couldn’t be completed. Try again later.'
       );
     });
     expect(mockCaptureException).toHaveBeenCalledWith(serverError);
@@ -569,7 +532,9 @@ describe('PagePasskeyAdd', () => {
 
     renderPage();
     await waitFor(() => {
-      expect(mockAlertError).toHaveBeenCalledWith('Passkey limit reached');
+      expect(mockAlertError).toHaveBeenCalledWith(
+        'Passkey limit reached. Delete one to create another.'
+      );
     });
     expect(
       GleanMetrics.accountPref.passkeyCreateSubmitFrontendError
@@ -607,6 +572,33 @@ describe('PagePasskeyAdd', () => {
     });
   });
 
+  it.each([
+    {
+      errno: 225,
+      expected:
+        'Passkey setup couldn’t be completed. This passkey is already registered. [Learn more: account_pref_passkey_create_failed_learn_more]',
+    },
+    {
+      errno: 228,
+      expected: 'Passkey setup couldn’t be completed. Try again.',
+    },
+  ])(
+    'shows the matching setup error when completePasskeyRegistration returns errno $errno',
+    async ({ errno, expected }) => {
+      mockCompletePasskeyRegistration.mockRejectedValue({
+        errno,
+        message: 'server message',
+        code: 400,
+      });
+
+      renderPage();
+      await waitFor(() => {
+        expect(mockAlertError).toHaveBeenCalledWith(expected);
+      });
+      expect(mockCaptureException).not.toHaveBeenCalled();
+    }
+  );
+
   it('reports server_error when completePasskeyRegistration returns errno 110 and the MFA handler skips it', async () => {
     // With a session token, the MFA handler treats errno 110 as a stale JWT and returns first.
     (sessionToken as jest.Mock).mockReturnValueOnce(undefined);
@@ -643,7 +635,9 @@ describe('PagePasskeyAdd', () => {
 
     renderPage();
     await waitFor(() => {
-      expect(mockAlertError).toHaveBeenCalledWith('Passkey limit reached');
+      expect(mockAlertError).toHaveBeenCalledWith(
+        'Passkey limit reached. Delete one to create another.'
+      );
     });
     expect(
       GleanMetrics.accountPref.passkeyCreateSubmitFrontendError
@@ -748,9 +742,8 @@ describe('PagePasskeyAdd', () => {
     mockBeginPasskeyRegistration.mockReturnValue(new Promise(() => {}));
     renderPage();
     fireEvent.click(screen.getByTestId('passkey-add-cancel'));
-    expect(mockAlertError).toHaveBeenCalledWith(
-      'mock-canceled-or-timed-out-message',
-      undefined,
+    expect(mockAlertWarning).toHaveBeenCalledWith(
+      'Passkey setup canceled. Try again.',
       'account_pref_passkey_create_canceled'
     );
     expect(mockNavigateWithQuery).toHaveBeenCalledWith('/settings#security', {
@@ -785,9 +778,8 @@ describe('PagePasskeyAdd', () => {
     await waitFor(() => resolveCreate(mockCredential));
     expect(mockCompletePasskeyRegistration).not.toHaveBeenCalled();
     expect(mockAlertSuccess).not.toHaveBeenCalled();
-    expect(mockAlertError).toHaveBeenCalledWith(
-      'mock-canceled-or-timed-out-message',
-      undefined,
+    expect(mockAlertWarning).toHaveBeenCalledWith(
+      'Passkey setup canceled. Try again.',
       'account_pref_passkey_create_canceled'
     );
   });
@@ -807,10 +799,10 @@ describe('PagePasskeyAdd', () => {
     await Promise.resolve();
     await Promise.resolve();
     // Only the cancel banner — the catch block must not fire its own banner.
-    expect(mockAlertError).toHaveBeenCalledTimes(1);
-    expect(mockAlertError).toHaveBeenCalledWith(
-      'mock-canceled-or-timed-out-message',
-      undefined,
+    expect(mockAlertWarning).toHaveBeenCalledTimes(1);
+    expect(mockAlertError).not.toHaveBeenCalled();
+    expect(mockAlertWarning).toHaveBeenCalledWith(
+      'Passkey setup canceled. Try again.',
       'account_pref_passkey_create_canceled'
     );
     expect(mockHandleWebAuthnError).not.toHaveBeenCalled();

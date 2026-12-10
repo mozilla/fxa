@@ -9,8 +9,8 @@ import { PASSKEY_TROUBLESHOOT_URL } from './constants';
 
 export const unsupportedPasskeyMessage = (): ReactNode => (
   <>
-    <FtlMsg id="passkey-registration-error-not-supported-v2">
-      <span>Your browser or device doesn’t support passkeys.</span>
+    <FtlMsg id="passkey-registration-error-not-supported-v3">
+      <span>Your browser or device may not support passkeys.</span>
     </FtlMsg>{' '}
     <FtlMsg id="passkey-registration-error-not-supported-link">
       <LinkExternal
@@ -24,40 +24,35 @@ export const unsupportedPasskeyMessage = (): ReactNode => (
   </>
 );
 
-export const passkeyCanceledOrTimedOutMessage = (): ReactNode => (
+export const passkeyRegistrationErrorMessage = (
+  {
+    ftlId,
+    fallbackText,
+    learnMore,
+  }: {
+    ftlId: string;
+    fallbackText: string;
+    learnMore: boolean;
+  },
+  learnMoreGleanId: string
+): ReactNode => (
   <>
-    <FtlMsg id="passkey-registration-canceled-v2">
-      <span>Passkey setup timed out or was cancelled.</span>
-    </FtlMsg>{' '}
-    <FtlMsg id="passkey-registration-canceled-link">
-      <LinkExternal
-        href={PASSKEY_TROUBLESHOOT_URL}
-        className="link-blue"
-        gleanDataAttrs={{
-          id: 'account_pref_passkey_create_canceled_learn_more',
-        }}
-      >
-        Learn more
-      </LinkExternal>
+    <FtlMsg id={ftlId}>
+      <span>{fallbackText}</span>
     </FtlMsg>
-  </>
-);
-
-export const passkeyCouldNotCompleteMessage = (): ReactNode => (
-  <>
-    <FtlMsg id="passkey-registration-error-could-not-complete">
-      <span>
-        Passkey setup couldn’t be completed. Try a different method or device.
-      </span>
-    </FtlMsg>{' '}
-    <FtlMsg id="passkey-registration-error-could-not-complete-link">
-      <LinkExternal
-        href={PASSKEY_TROUBLESHOOT_URL}
-        className="link-blue"
-        gleanDataAttrs={{ id: 'account_pref_passkey_create_failed_learn_more' }}
-      >
-        Learn more
-      </LinkExternal>
-    </FtlMsg>
+    {learnMore && (
+      <>
+        {' '}
+        <FtlMsg id="passkey-registration-error-could-not-complete-link">
+          <LinkExternal
+            href={PASSKEY_TROUBLESHOOT_URL}
+            className="link-blue"
+            gleanDataAttrs={{ id: learnMoreGleanId }}
+          >
+            Learn more
+          </LinkExternal>
+        </FtlMsg>
+      </>
+    )}
   </>
 );

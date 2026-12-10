@@ -121,7 +121,8 @@ export async function authenticateWithPasskey({
         banner: passkeyErrorBanner(
           ftlMsgResolver,
           categorized.ftlId,
-          categorized.fallbackText
+          categorized.fallbackText,
+          categorized.learnMore ? surface : undefined
         ),
       };
     }

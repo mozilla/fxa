@@ -2,6 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+import { ERRNO } from '@fxa/accounts/errors';
 import { isMacOS } from '../utilities';
 
 export type WebAuthnOperation = 'registration' | 'authentication';
@@ -70,44 +71,62 @@ export interface CategorizedWebAuthnError {
   errorType: WebAuthnErrorType;
   ftlId: string;
   fallbackText: string;
+  /** Whether the message is followed by a "Learn more" support link. */
+  learnMore: boolean;
   logToSentry: boolean;
   gleanReason: WebAuthnGleanReason;
 }
+
+type Message = { ftlId: string; fallbackText: string; learnMore: boolean };
 
 interface ErrorEntry {
   category: WebAuthnErrorCategory;
   errorType: WebAuthnErrorType;
   logToSentry: boolean;
   gleanReason: WebAuthnGleanReason;
-  ftlId: Record<WebAuthnOperation, string>;
-  fallbackText: Record<WebAuthnOperation, string>;
+  message: Record<WebAuthnOperation, Message>;
 }
 
-const UNEXPECTED_FALLBACK: Record<WebAuthnOperation, string> = {
-  registration: 'Passkey setup failed. Try again or choose another method.',
-  authentication:
-    'Something went wrong. Try again or choose another sign-in method.',
+const REGISTRATION_TRY_AGAIN: Omit<Message, 'learnMore'> = {
+  ftlId: 'passkey-registration-error-try-again',
+  fallbackText: 'Passkey setup couldn’t be completed. Try again.',
 };
 
-const UNEXPECTED_FTL_ID: Record<WebAuthnOperation, string> = {
-  registration: 'passkey-registration-error-unexpected',
-  authentication: 'passkey-authentication-error-unexpected',
+const REGISTRATION_COULD_NOT_COMPLETE: Message = {
+  ftlId: 'passkey-registration-error-could-not-complete-v2',
+  fallbackText: 'Passkey setup couldn’t be completed.',
+  learnMore: true,
 };
 
-const AUTHENTICATOR_ALREADY_REGISTERED_FTL_ID: Record<
-  WebAuthnOperation,
-  string
-> = {
-  registration: 'passkey-registration-error-not-allowed-existing',
-  authentication: 'passkey-authentication-error-not-allowed-existing',
+// Every sign-in failure shares this heading; the banner adds the next step.
+export const SIGNIN_FAILED: Message = {
+  ftlId: 'passkey-authentication-trouble-heading',
+  fallbackText: 'Couldn’t sign in with a passkey',
+  learnMore: true,
 };
 
-const AUTHENTICATOR_ALREADY_REGISTERED_FALLBACK: Record<
-  WebAuthnOperation,
-  string
-> = {
-  registration: `Passkey setup isn’t available with this device. Either the device has already been registered or the setup process was cancelled.`,
-  authentication: `Passkey setup isn’t available with this device. Please try again or choose another method.`,
+const UNEXPECTED: Record<WebAuthnOperation, Message> = {
+  registration: REGISTRATION_COULD_NOT_COMPLETE,
+  authentication: SIGNIN_FAILED,
+};
+
+// Usually transient: the authenticator dropped mid-ceremony.
+const TRANSIENT: Record<WebAuthnOperation, Message> = {
+  registration: { ...REGISTRATION_TRY_AGAIN, learnMore: false },
+  authentication: SIGNIN_FAILED,
+};
+
+/** Also shown when the user cancels from the add-passkey page itself. */
+export const REGISTRATION_CANCELED: Message = {
+  ftlId: 'passkey-registration-canceled-v3',
+  fallbackText: 'Passkey setup canceled. Try again.',
+  learnMore: false,
+};
+
+// Sign-in shows its own warning banner for a cancel, not this entry.
+const CANCELED: Record<WebAuthnOperation, Message> = {
+  registration: REGISTRATION_CANCELED,
+  authentication: SIGNIN_FAILED,
 };
 
 export const ERROR_MAP: Record<string, ErrorEntry> = {
@@ -116,76 +135,53 @@ export const ERROR_MAP: Record<string, ErrorEntry> = {
     errorType: WebAuthnErrorType.NotAllowed,
     logToSentry: false,
     gleanReason: 'not_allowed',
-    ftlId: {
-      registration: 'passkey-registration-error-not-allowed',
-      authentication: 'passkey-authentication-error-not-allowed',
-    },
-    fallbackText: {
-      registration:
-        'Passkey setup failed or is unavailable. Try again or choose another method.',
-      authentication:
-        'Sign-in with passkey failed or is unavailable. Try again or choose another method.',
+    message: {
+      registration: { ...REGISTRATION_TRY_AGAIN, learnMore: true },
+      authentication: SIGNIN_FAILED,
     },
   },
-  // Shares NotAllowedError wording — both mean the ceremony was cancelled.
   AbortError: {
     category: WebAuthnErrorCategory.UserAction,
     errorType: WebAuthnErrorType.Abort,
     logToSentry: false,
     gleanReason: 'not_allowed',
-    ftlId: {
-      registration: 'passkey-registration-error-not-allowed',
-      authentication: 'passkey-authentication-error-not-allowed',
-    },
-    fallbackText: {
-      registration:
-        'Passkey setup failed or is unavailable. Try again or choose another method.',
-      authentication:
-        'Sign-in with passkey failed or is unavailable. Try again or choose another method.',
-    },
+    message: CANCELED,
   },
   TimeoutError: {
     category: WebAuthnErrorCategory.UserAction,
     errorType: WebAuthnErrorType.Timeout,
     logToSentry: false,
     gleanReason: 'timeout',
-    ftlId: {
-      registration: 'passkey-registration-error-timeout',
-      authentication: 'passkey-authentication-error-timeout',
-    },
-    fallbackText: {
-      registration: 'Passkey setup was canceled. Try again.',
-      authentication: 'Passkey request timed out. Please try again.',
+    message: {
+      registration: {
+        ftlId: 'passkey-registration-error-timeout-v2',
+        fallbackText: 'Passkey setup timed out. Try again.',
+        learnMore: false,
+      },
+      authentication: {
+        ftlId: 'passkey-authentication-error-timeout-v2',
+        fallbackText: 'Passkey sign-in timed out. Try again.',
+        learnMore: false,
+      },
     },
   },
 
+  // Raised during the prompt, so WebAuthn itself is available; the
+  // authenticator refused the request.
   NotSupportedError: {
     category: WebAuthnErrorCategory.DevicePlatform,
     errorType: WebAuthnErrorType.NotSupported,
     logToSentry: false,
     gleanReason: 'not_supported',
-    ftlId: {
-      registration: 'passkey-registration-error-not-supported-v2',
-      authentication: 'passkey-authentication-error-not-supported-v2',
-    },
-    fallbackText: {
-      registration: `Your browser or device doesn’t support passkeys.`,
-      authentication: `Your browser or device doesn’t support passkeys.`,
-    },
+    message: UNEXPECTED,
   },
   SecurityError: {
     category: WebAuthnErrorCategory.DevicePlatform,
     errorType: WebAuthnErrorType.Security,
     logToSentry: false,
     gleanReason: 'security',
-    ftlId: {
-      registration: 'passkey-registration-error-security',
-      authentication: 'passkey-authentication-error-security',
-    },
-    fallbackText: {
-      registration: `Passkeys can’t be set up on this page. Use the secure site and try again.`,
-      authentication: `Passkeys can’t be used on this page. Check you’re on the correct secure site and try again.`,
-    },
+    // An origin or RP ID mismatch: retrying can't help, so no "Try again".
+    message: UNEXPECTED,
   },
   InvalidStateError: {
     category: WebAuthnErrorCategory.DevicePlatform,
@@ -194,15 +190,14 @@ export const ERROR_MAP: Record<string, ErrorEntry> = {
     // Chromium's duplicate-passkey error; reported like a cancel, as
     // AuthenticatorAlreadyRegistered is.
     gleanReason: 'not_allowed',
-    ftlId: {
-      registration: 'passkey-registration-error-invalid-state',
-      authentication: 'passkey-authentication-error-invalid-state',
-    },
-    fallbackText: {
-      registration:
-        'This passkey is already registered. Use it to sign in or add a different passkey.',
-      authentication:
-        'Something went wrong with your passkey. Try again or use another sign-in method.',
+    message: {
+      registration: {
+        ftlId: 'passkey-registration-error-invalid-state-v2',
+        fallbackText:
+          'Passkey setup couldn’t be completed. This passkey is already registered.',
+        learnMore: true,
+      },
+      authentication: UNEXPECTED.authentication,
     },
   },
   NotReadableError: {
@@ -210,14 +205,7 @@ export const ERROR_MAP: Record<string, ErrorEntry> = {
     errorType: WebAuthnErrorType.NotReadable,
     logToSentry: false,
     gleanReason: 'not_readable',
-    ftlId: {
-      registration: 'passkey-registration-error-not-readable',
-      authentication: 'passkey-authentication-error-not-readable',
-    },
-    fallbackText: {
-      registration: `We couldn’t access the authenticator. Try again or choose another method.`,
-      authentication: `We couldn’t access the authenticator. Try again or use another sign-in method.`,
-    },
+    message: TRANSIENT,
   },
 
   TypeError: {
@@ -225,37 +213,35 @@ export const ERROR_MAP: Record<string, ErrorEntry> = {
     errorType: WebAuthnErrorType.Type,
     logToSentry: true,
     gleanReason: 'unexpected',
-    ftlId: UNEXPECTED_FTL_ID,
-    fallbackText: UNEXPECTED_FALLBACK,
+    message: UNEXPECTED,
   },
   DataError: {
     category: WebAuthnErrorCategory.Unexpected,
     errorType: WebAuthnErrorType.Data,
     logToSentry: true,
     gleanReason: 'unexpected',
-    ftlId: UNEXPECTED_FTL_ID,
-    fallbackText: UNEXPECTED_FALLBACK,
+    message: UNEXPECTED,
   },
   EncodingError: {
     category: WebAuthnErrorCategory.Unexpected,
     errorType: WebAuthnErrorType.Encoding,
     logToSentry: true,
     gleanReason: 'unexpected',
-    ftlId: UNEXPECTED_FTL_ID,
-    fallbackText: UNEXPECTED_FALLBACK,
+    message: UNEXPECTED,
   },
   ConstraintError: {
     category: WebAuthnErrorCategory.Unexpected,
     errorType: WebAuthnErrorType.Constraint,
     logToSentry: true,
     gleanReason: 'unexpected',
-    ftlId: {
-      registration: 'passkey-registration-error-constraint',
-      authentication: 'passkey-authentication-error-unexpected',
-    },
-    fallbackText: {
-      registration: `Passkey setup isn’t available with this device. Try another method or device.`,
-      authentication: UNEXPECTED_FALLBACK.authentication,
+    message: {
+      registration: {
+        ftlId: 'passkey-registration-error-constraint-v2',
+        fallbackText:
+          'Passkey setup couldn’t be completed. Try again with a different authenticator.',
+        learnMore: true,
+      },
+      authentication: UNEXPECTED.authentication,
     },
   },
   OperationError: {
@@ -263,25 +249,38 @@ export const ERROR_MAP: Record<string, ErrorEntry> = {
     errorType: WebAuthnErrorType.Operation,
     logToSentry: true,
     gleanReason: 'unexpected',
-    ftlId: UNEXPECTED_FTL_ID,
-    fallbackText: UNEXPECTED_FALLBACK,
+    message: TRANSIENT,
   },
   UnknownError: {
     category: WebAuthnErrorCategory.Unexpected,
     errorType: WebAuthnErrorType.Unknown,
     logToSentry: true,
     gleanReason: 'unexpected',
-    ftlId: UNEXPECTED_FTL_ID,
-    fallbackText: UNEXPECTED_FALLBACK,
+    message: TRANSIENT,
   },
+  // Registration only: the context that detects it is never passed for sign-in.
   AuthenticatorAlreadyRegistered: {
     category: WebAuthnErrorCategory.UserAction,
     errorType: WebAuthnErrorType.NotAllowed,
     logToSentry: false,
     gleanReason: 'not_allowed',
-    ftlId: AUTHENTICATOR_ALREADY_REGISTERED_FTL_ID,
-    fallbackText: AUTHENTICATOR_ALREADY_REGISTERED_FALLBACK,
+    message: {
+      registration: {
+        ftlId: 'passkey-registration-error-not-allowed-existing-v2',
+        fallbackText:
+          'Passkey setup couldn’t be completed. This passkey may already be registered.',
+        learnMore: true,
+      },
+      authentication: SIGNIN_FAILED,
+    },
   },
+};
+
+/** Server refusals of a registration, keyed by errno. */
+export const REGISTRATION_SERVER_ERRORS: Partial<Record<number, Message>> = {
+  [ERRNO.PASSKEY_ALREADY_REGISTERED]:
+    ERROR_MAP.InvalidStateError.message.registration,
+  [ERRNO.PASSKEY_REGISTRATION_FAILED]: TRANSIENT.registration,
 };
 
 /**
@@ -335,8 +334,7 @@ export function categorizeWebAuthnError(
       return {
         category: entry.category,
         errorType: entry.errorType,
-        ftlId: entry.ftlId[operation],
-        fallbackText: entry.fallbackText[operation],
+        ...entry.message[operation],
         logToSentry: entry.logToSentry,
         gleanReason: entry.gleanReason,
       };
@@ -346,8 +344,7 @@ export function categorizeWebAuthnError(
   return {
     category: WebAuthnErrorCategory.Unexpected,
     errorType: WebAuthnErrorType.Unknown,
-    ftlId: UNEXPECTED_FTL_ID[operation],
-    fallbackText: UNEXPECTED_FALLBACK[operation],
+    ...UNEXPECTED[operation],
     logToSentry: true,
     gleanReason: 'unexpected',
   };
