@@ -219,7 +219,7 @@ export function usePasskeyWrapCreation() {
           liveKb.current = kB;
           // Copies: the unmount cleanup zeroes kB while the seal awaits,
           // and an envelope sealed over zeroes still passes the round trip.
-          const sealKb = kB.slice();
+          let sealKb: Uint8Array | undefined;
           let sealPrf: Uint8Array | undefined;
           let verified:
             | Awaited<ReturnType<typeof verifyPasskeyWithPrf>>
@@ -243,6 +243,7 @@ export function usePasskeyWrapCreation() {
             if (!mounted.current) {
               return { status: 'failed' };
             }
+            sealKb = kB.slice();
             sealPrf = verified.prfOut?.slice();
             return await createPasskeyWrap(authClient, {
               credentialId,
@@ -253,7 +254,7 @@ export function usePasskeyWrapCreation() {
             });
           } finally {
             kB.fill(0);
-            sealKb.fill(0);
+            sealKb?.fill(0);
             sealPrf?.fill(0);
             verified?.prfOut?.fill(0);
             liveKb.current = undefined;

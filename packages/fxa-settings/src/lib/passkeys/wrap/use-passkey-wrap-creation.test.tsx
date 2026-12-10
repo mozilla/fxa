@@ -335,6 +335,7 @@ describe('usePasskeyWrapCreation', () => {
           finishPrompt = resolve;
         })
       );
+      const slice = jest.spyOn(Uint8Array.prototype, 'slice');
       const { result, unmount } = renderHook(() => usePasskeyWrapCreation());
 
       let pending: Promise<unknown> = Promise.resolve();
@@ -344,6 +345,9 @@ describe('usePasskeyWrapCreation', () => {
       });
       unmount();
       expect(kbBuffer).toEqual(ZEROED);
+      // No copy of kB is live while the prompt is open.
+      expect(slice.mock.contexts).not.toContain(kbBuffer);
+      slice.mockRestore();
       finishPrompt({
         id: MOCK_CREDENTIAL_ID,
         clientExtensionResults: {
