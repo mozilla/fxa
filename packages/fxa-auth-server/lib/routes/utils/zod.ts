@@ -130,3 +130,28 @@ export function assertNoMixedValidators(routes: any[]) {
     }
   }
 }
+
+/**
+ * For OAuth routes where client credentials go in the Authorization header
+ * or the body, never both: picks the payload schema from the request headers.
+ */
+export function zodClientAuthPayloadValidator(
+  withoutBasicAuth: z.ZodType,
+  withBasicAuth: z.ZodType
+) {
+  const without = zodValidator(withoutBasicAuth);
+  const withAuth = zodValidator(withBasicAuth);
+  type Options = {
+    abortEarly?: boolean;
+    context?: { headers?: { authorization?: string } };
+  };
+  const pick = (options?: Options) =>
+    options?.context?.headers?.authorization ? withAuth : without;
+  return {
+    ...without,
+    validate: (value: unknown, options?: Options) =>
+      pick(options).validate(value, options),
+    validateAsync: (value: unknown, options?: Options) =>
+      pick(options).validateAsync(value, options),
+  };
+}

@@ -12,6 +12,7 @@ export * from './lib/oauth-authorization.dto';
 export * from './lib/oauth-client.dto';
 export * from './lib/oauth-destroy.dto';
 export * from './lib/oauth-id-token.dto';
+export * from './lib/oauth-introspect.dto';
 export * from './lib/oauth-token.dto';
 export * from './lib/passkey.dto';
 export * from './lib/password.dto';
