@@ -1,8 +1,8 @@
 {
-  "commit": "6ffd17b2bcf99c9d1490f1b3e3fc0930461fcb94",
-  "summary": "feat(auth): stop collapsing implied OAuth scopes (#21942)",
-  "description": "",
-  "timestamp": 1796923084000,
+  "commit": "844f7f13ccf35ee7b3984c1e5c74bd85543adb5a",
+  "summary": "feat(auth): record OHFP fingerprints and the WAF block on password sign-in (#21984)",
+  "description": "Because:\n\n* Fraud scoring needs the JA4, OHFP and JA4+OHFP fingerprints and the\n  NGWAF tags on every security event. Security events stored JA4 and\n  the NGWAF tags but not OHFP, and password sign-in stored none of it.\n\nThis commit:\n\n* Adds ohfp (Client-Ohfp) and ja4Ohfp (Client-Ja4Ohfp) to\n  additionalInfo.waf. Fastly already sets both headers on api-accounts.\n* Records account.login for password sign-in through the shared\n  recordSecurityEvent util, like the passkey, passwordless and linked\n  account sign-ins already do. Its own copy of the payload never had\n  the waf block.\n\nCloses #FXA-15042",
+  "timestamp": 1796927307000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

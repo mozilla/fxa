@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 6ffd17b2bcf99c9d1490f1b3e3fc0930461fcb94</title>
+  <title>Storybooks for commit 844f7f13ccf35ee7b3984c1e5c74bd85543adb5a</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 6ffd17b2bcf99c9d1490f1b3e3fc0930461fcb94</h1>
+  <h1>Storybooks for commit 844f7f13ccf35ee7b3984c1e5c74bd85543adb5a</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,9 +32,26 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/10/2026, 5:18:04 PM UTC</dd>
+    <dd>12/10/2026, 6:28:27 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>feat(auth): stop collapsing implied OAuth scopes (#21942)</pre></dd>
+    <dd><pre>feat(auth): record OHFP fingerprints and the WAF block on password sign-in (#21984)</pre></dd>
+    <dt>Description</dt>
+    <dd><pre>Because:
+
+* Fraud scoring needs the JA4, OHFP and JA4+OHFP fingerprints and the
+  NGWAF tags on every security event. Security events stored JA4 and
+  the NGWAF tags but not OHFP, and password sign-in stored none of it.
+
+This commit:
+
+* Adds ohfp (Client-Ohfp) and ja4Ohfp (Client-Ja4Ohfp) to
+  additionalInfo.waf. Fastly already sets both headers on api-accounts.
+* Records account.login for password sign-in through the shared
+  recordSecurityEvent util, like the passkey, passwordless and linked
+  account sign-ins already do. Its own copy of the payload never had
+  the waf block.
+
+Closes #FXA-15042</pre></dd>
   </dl>
 </body>
 </html>
