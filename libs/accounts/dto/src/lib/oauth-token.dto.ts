@@ -17,6 +17,7 @@ import {
   oauthClientSecret,
   ppidSeed,
   resourceUrl,
+  responseScope,
   scope,
   scopeSet,
   url,
@@ -151,3 +152,127 @@ export const oauthTokenResponseSchema = oauthTokenResponseSchemaFor(
   DEFAULT_OAUTH_HEX_LENGTHS
 );
 export type OAuthTokenResponse = z.infer<typeof oauthTokenResponseSchema>;
+
+// Joi.forbidden(): a key that the grant does not use must be absent.
+const forbidden = z.never().optional();
+const otherGrantKeys = {
+  client_secret: forbidden,
+  redirect_uri: forbidden,
+  scope: forbidden,
+  access_type: forbidden,
+  code: forbidden,
+  code_verifier: forbidden,
+  refresh_token: forbidden,
+  assertion: forbidden,
+  subject_token: forbidden,
+  subject_token_type: forbidden,
+};
+
+/**
+ * POST /token on the OAuth server. With `basicAuth`, the Authorization header
+ * carries the client credentials, so the body must not.
+ */
+export const oauthServerTokenRequestSchemaFor = (
+  { clientId, clientSecret, token }: OAuthHexLengths,
+  {
+    basicAuth,
+    code,
+    maxTtl,
+  }: { basicAuth: boolean; code: number; maxTtl: number }
+) => {
+  const client_secret = lowerHexOfLength(clientSecret);
+  // Key order sets the order of errors, so it follows the Joi schema.
+  const shared = {
+    client_id: basicAuth ? forbidden : lowerHexOfLength(clientId),
+    ...otherGrantKeys,
+    ttl: convertedNumber(z.number().positive()).default(maxTtl),
+    ppid_seed: ppidSeed,
+    resource: resourceUrl.optional(),
+  };
+  const grants = z.discriminatedUnion('grant_type', [
+    z
+      .object({
+        ...shared,
+        grant_type: z.literal('authorization_code'),
+        client_secret: basicAuth ? forbidden : client_secret.optional(),
+        code: lowerHexOfLength(code),
+        code_verifier: z
+          .string()
+          .min(43)
+          .max(128)
+          .regex(/^[A-Za-z0-9-_]+$/)
+          .optional(),
+        redirect_uri: z
+          .string()
+          .max(256)
+          .regex(/^[a-zA-Z0-9\-_/.:?=&]+$/)
+          .optional(),
+      })
+      // Without Basic auth, exactly one of client_secret and code_verifier.
+      .superRefine((value, ctx) => {
+        if (basicAuth) return;
+        if (value.client_secret !== undefined && value.code_verifier) {
+          ctx.addIssue({ code: 'custom', path: ['client_secret'] });
+        } else if (value.client_secret === undefined && !value.code_verifier) {
+          ctx.addIssue({
+            code: 'invalid_type',
+            expected: 'string',
+            input: undefined,
+            path: ['client_secret'],
+          });
+        }
+      }),
+    z.object({
+      ...shared,
+      grant_type: z.literal('refresh_token'),
+      client_secret: client_secret.optional(),
+      refresh_token: lowerHexOfLength(token),
+      scope: scopeSet.optional(),
+    }),
+    z.object({
+      ...shared,
+      grant_type: z.literal('fxa-credentials'),
+      client_secret: client_secret.optional(),
+      assertion,
+      scope: scopeSet,
+      access_type: z.enum(['online', 'offline']).default('online'),
+    }),
+    z.object({
+      ...shared,
+      grant_type: z.literal('urn:ietf:params:oauth:grant-type:token-exchange'),
+      subject_token: lowerHexOfLength(token),
+      subject_token_type: z.literal(
+        'urn:ietf:params:oauth:token-type:refresh_token'
+      ),
+      scope: scopeSet,
+    }),
+  ]);
+  // Joi's default grant_type, set before the union picks a grant.
+  return z.preprocess(
+    (value) =>
+      value &&
+      typeof value === 'object' &&
+      !Array.isArray(value) &&
+      (value as { grant_type?: unknown }).grant_type === undefined
+        ? { ...value, grant_type: 'authorization_code' }
+        : value,
+    grants
+  );
+};
+
+/** POST /token on the OAuth server. */
+export const oauthServerTokenResponseSchemaFor = (
+  { token }: OAuthHexLengths,
+  maxTtl: number
+) =>
+  z.strictObject({
+    access_token: oauthAccessToken(token),
+    refresh_token: lowerHexOfLength(token).optional(),
+    id_token: assertion.optional(),
+    session_token_id: hexToken.optional(),
+    scope: responseScope,
+    token_type: bearer,
+    expires_in: z.number().max(maxTtl),
+    auth_at: z.number().optional(),
+    keys_jwe: jwe.optional(),
+  });
