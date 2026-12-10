@@ -118,6 +118,8 @@ firefox-promo-banner-switch-cta = { -brand-firefox }’a geçin
 
 ## Footer
 
+# Accessible name of the navigation landmark that holds the footer links
+footer-nav-label = Altbilgi
 # Link to the Mozilla accounts help site
 footer-help-link = Yardım
 # Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
@@ -643,6 +645,8 @@ delete-sync-data-heading = Eşitlenmiş veriler silinsin mi?
 delete-sync-data-this-device = { $deviceName } (bu cihaz)
 # Shown in place of a device name when the device didn't report one
 delete-sync-data-unknown-device = Bilinmeyen cihaz
+# Heading above the list of devices the user can choose to sign out of
+delete-sync-data-sign-out-heading = Veri eşitlemeyi durdurmak için çıkış yapın
 # Shown beside a device the user checked to sign out of
 delete-sync-data-sign-out-badge = Çıkış yap
 delete-sync-data-cancel = Vazgeç

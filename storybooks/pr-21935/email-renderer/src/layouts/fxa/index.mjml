@@ -15,6 +15,7 @@
 
     <%- include('/partials/images.mjml') %>
     <%- include('/partials/metadata.mjml') %>
+    <%- include('/partials/footerLinkStyle.mjml') %>
   </mj-head>
   <mj-body>
     <mj-include path="<%- locals.cssPath %>/global.css" type="css" css-inline="inline" />
