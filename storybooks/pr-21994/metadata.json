@@ -1,8 +1,8 @@
 {
-  "commit": "be48a10cd14168725bd23ef41d6efb6cb6b97642",
-  "summary": "fix(settings): hand kB to the passkey wrap seal with no copies",
-  "description": "Because:\n- The original kB and PRF output stayed in memory during the store of the wrap.\n\nThis commit:\n- Stops the unmount cleanup of kB when the seal starts, and passes the originals to the seal.\n- Removes the seal copies; the seal zeroes its input before the store.\n- Adds a test that kB is zeroed when the wrap goes to the server.",
-  "timestamp": 1796925655000,
+  "commit": "65084656ffdb0abe6b894dafb656ac73f2218229",
+  "summary": "fix(settings): zero the passkey wrap buffers on refusal and at unmount",
+  "description": "Because:\n- The seal left the kB and PRF copies of createFromKb intact when it refused its arguments.\n- The PRF output stayed live when the page went away during the verification call.\n- The review asked for userEvent, typed mocks, and failure tests for kbFromPassword.\n\nThis commit:\n- Zeroes the createFromKb copies after the seal returns.\n- Gives verifyPasskeyWithPrf an onPrfOut callback, and zeroes the output at unmount.\n- Changes the offer tests from fireEvent to userEvent.\n- Types the kbFromPassword mocks and adds its failure tests.\n- Reads the sealed buffers at the call in the inline setup tests.",
+  "timestamp": 1796939201000,
   "storybooks": [
     "fxa-settings"
   ],

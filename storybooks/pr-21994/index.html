@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit be48a10cd14168725bd23ef41d6efb6cb6b97642</title>
+  <title>Storybooks for commit 65084656ffdb0abe6b894dafb656ac73f2218229</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,23 +23,27 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit be48a10cd14168725bd23ef41d6efb6cb6b97642</h1>
+  <h1>Storybooks for commit 65084656ffdb0abe6b894dafb656ac73f2218229</h1>
   <ul>
     <li><a href="./fxa-settings/">fxa-settings</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/10/2026, 6:00:55 PM UTC</dd>
+    <dd>12/10/2026, 9:46:41 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>fix(settings): hand kB to the passkey wrap seal with no copies</pre></dd>
+    <dd><pre>fix(settings): zero the passkey wrap buffers on refusal and at unmount</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
-- The original kB and PRF output stayed in memory during the store of the wrap.
+- The seal left the kB and PRF copies of createFromKb intact when it refused its arguments.
+- The PRF output stayed live when the page went away during the verification call.
+- The review asked for userEvent, typed mocks, and failure tests for kbFromPassword.
 
 This commit:
-- Stops the unmount cleanup of kB when the seal starts, and passes the originals to the seal.
-- Removes the seal copies; the seal zeroes its input before the store.
-- Adds a test that kB is zeroed when the wrap goes to the server.</pre></dd>
+- Zeroes the createFromKb copies after the seal returns.
+- Gives verifyPasskeyWithPrf an onPrfOut callback, and zeroes the output at unmount.
+- Changes the offer tests from fireEvent to userEvent.
+- Types the kbFromPassword mocks and adds its failure tests.
+- Reads the sealed buffers at the call in the inline setup tests.</pre></dd>
   </dl>
 </body>
 </html>
