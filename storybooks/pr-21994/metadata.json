@@ -1,8 +1,8 @@
 {
-  "commit": "65084656ffdb0abe6b894dafb656ac73f2218229",
-  "summary": "fix(settings): zero the passkey wrap buffers on refusal and at unmount",
-  "description": "Because:\n- The seal left the kB and PRF copies of createFromKb intact when it refused its arguments.\n- The PRF output stayed live when the page went away during the verification call.\n- The review asked for userEvent, typed mocks, and failure tests for kbFromPassword.\n\nThis commit:\n- Zeroes the createFromKb copies after the seal returns.\n- Gives verifyPasskeyWithPrf an onPrfOut callback, and zeroes the output at unmount.\n- Changes the offer tests from fireEvent to userEvent.\n- Types the kbFromPassword mocks and adds its failure tests.\n- Reads the sealed buffers at the call in the inline setup tests.",
-  "timestamp": 1796939201000,
+  "commit": "87a7ce27de8eeab94d439b68929b6659b36d200f",
+  "summary": "fix(settings): zero a PRF output that arrives after the page is gone",
+  "description": "Because:\n- The unmount cleanup ran before the passkey prompt gave its PRF output, so the output stayed live during the verification call.\n- The kbFromPassword fixtures used type assertions that hid missing response fields.\n\nThis commit:\n- Zeroes the PRF output at once when the hook is not mounted.\n- Checks in the deferred prompt test that the output is zeroed before the verification call.\n- Replaces the fixture casts with a complete fixture checked with satisfies.",
+  "timestamp": 1796940026000,
   "storybooks": [
     "fxa-settings"
   ],

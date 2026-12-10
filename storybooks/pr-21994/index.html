@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 65084656ffdb0abe6b894dafb656ac73f2218229</title>
+  <title>Storybooks for commit 87a7ce27de8eeab94d439b68929b6659b36d200f</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,27 +23,24 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 65084656ffdb0abe6b894dafb656ac73f2218229</h1>
+  <h1>Storybooks for commit 87a7ce27de8eeab94d439b68929b6659b36d200f</h1>
   <ul>
     <li><a href="./fxa-settings/">fxa-settings</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/10/2026, 9:46:41 PM UTC</dd>
+    <dd>12/10/2026, 10:00:26 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>fix(settings): zero the passkey wrap buffers on refusal and at unmount</pre></dd>
+    <dd><pre>fix(settings): zero a PRF output that arrives after the page is gone</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
-- The seal left the kB and PRF copies of createFromKb intact when it refused its arguments.
-- The PRF output stayed live when the page went away during the verification call.
-- The review asked for userEvent, typed mocks, and failure tests for kbFromPassword.
+- The unmount cleanup ran before the passkey prompt gave its PRF output, so the output stayed live during the verification call.
+- The kbFromPassword fixtures used type assertions that hid missing response fields.
 
 This commit:
-- Zeroes the createFromKb copies after the seal returns.
-- Gives verifyPasskeyWithPrf an onPrfOut callback, and zeroes the output at unmount.
-- Changes the offer tests from fireEvent to userEvent.
-- Types the kbFromPassword mocks and adds its failure tests.
-- Reads the sealed buffers at the call in the inline setup tests.</pre></dd>
+- Zeroes the PRF output at once when the hook is not mounted.
+- Checks in the deferred prompt test that the output is zeroed before the verification call.
+- Replaces the fixture casts with a complete fixture checked with satisfies.</pre></dd>
   </dl>
 </body>
 </html>
