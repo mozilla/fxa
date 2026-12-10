@@ -1,8 +1,8 @@
 {
-  "commit": "16a42df7fcf5bf01bcac00a5363cfe765724b2f4",
+  "commit": "bbb47abcf760d5aafe1caf54a13ce149fff98649",
   "summary": "refactor(auth): port OAuth token, authorization and key routes to Zod",
   "description": "Because:\n\n* The OAuth token, authorization, destroy and scoped key routes still used Joi.\n* fxa-auth-client typed these calls by hand.\n\nThis commit:\n\n* Adds Zod DTOs and OAuth primitives (scope, uri, url) to @fxa/accounts/dto\n* Ports the four routes to zodValidator and deletes their Joi schemas\n* Exports ScopeSet from @fxa/accounts/oauth for DTO declaration emit\n* Types the fxa-auth-client OAuth methods with the DTOs\n* Adds Joi parity specs for each grant, null, forbidden and URI case\n\nCloses FXA-15217",
-  "timestamp": 1796858937000,
+  "timestamp": 1796861061000,
   "storybooks": [
     "fxa-admin-panel",
     "fxa-settings"
