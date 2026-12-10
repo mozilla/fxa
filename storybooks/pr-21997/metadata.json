@@ -1,0 +1,11 @@
+{
+  "commit": "cae9872ea4d5efbe190d9b8b48f0b4f6c2291b41",
+  "summary": "refactor(auth): port bare OAuth token, destroy, introspect to Zod",
+  "description": "Because:\n- The bare OAuth /token, /destroy and /introspect routes still used Joi.\n\nThis commit:\n- Adds Zod DTOs for the three routes, with a new oauth-introspect.dto.ts.\n- Keeps the bare /token grant rules 1:1 with a discriminated union.\n- Adds a strict empty response schema to /destroy.\n- Shares the Basic-auth payload picker in lib/routes/utils/zod.ts.\n- Adds Joi parity and Hapi specs, and removes the Joi schemas.\n\nCloses FXA-15294",
+  "timestamp": 1796935100000,
+  "storybooks": [
+    "fxa-admin-panel",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
