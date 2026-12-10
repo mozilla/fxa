@@ -1,8 +1,8 @@
 {
-  "commit": "ddf37fadc34af41be1b65e8c10ff3b05f248de93",
-  "summary": "feat(settings): offer passwordless Sync after passkey creation",
-  "description": "Because:\n- The POC must show the offer when a new passkey supports PRF and the account has a password.\n\nThis commit:\n- Sends the user from the passkey add page to the offer when the rule allows it.\n- Adds a functional spec for accept and decline, with a kB consistency check.\n- Makes the passkey page object and registration spec decline the offer when it shows.\n\nCloses #FXA-13150",
-  "timestamp": 1796919278000,
+  "commit": "e964ac27e07bcf5a936db82d97971e6dc6f18cd8",
+  "summary": "fix(settings): stop the passkey wrap when the page is gone after reauth",
+  "description": "Because:\n- An unmount during the password check left kB live and still opened the passkey prompt.\n\nThis commit:\n- Zeroes kB and stops before the passkey verification when the hook is unmounted.\n- Adds a test for an unmount during the password check.",
+  "timestamp": 1796921395000,
   "storybooks": [
     "fxa-settings"
   ],

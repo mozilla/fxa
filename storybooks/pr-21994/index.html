@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit ddf37fadc34af41be1b65e8c10ff3b05f248de93</title>
+  <title>Storybooks for commit e964ac27e07bcf5a936db82d97971e6dc6f18cd8</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,25 +23,22 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit ddf37fadc34af41be1b65e8c10ff3b05f248de93</h1>
+  <h1>Storybooks for commit e964ac27e07bcf5a936db82d97971e6dc6f18cd8</h1>
   <ul>
     <li><a href="./fxa-settings/">fxa-settings</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/10/2026, 4:14:38 PM UTC</dd>
+    <dd>12/10/2026, 4:49:55 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>feat(settings): offer passwordless Sync after passkey creation</pre></dd>
+    <dd><pre>fix(settings): stop the passkey wrap when the page is gone after reauth</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
-- The POC must show the offer when a new passkey supports PRF and the account has a password.
+- An unmount during the password check left kB live and still opened the passkey prompt.
 
 This commit:
-- Sends the user from the passkey add page to the offer when the rule allows it.
-- Adds a functional spec for accept and decline, with a kB consistency check.
-- Makes the passkey page object and registration spec decline the offer when it shows.
-
-Closes #FXA-13150</pre></dd>
+- Zeroes kB and stops before the passkey verification when the hook is unmounted.
+- Adds a test for an unmount during the password check.</pre></dd>
   </dl>
 </body>
 </html>
