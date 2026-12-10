@@ -1,8 +1,8 @@
 {
-  "commit": "dd09a94f9b42f29566819e26516ec1d3ee6750a0",
-  "summary": "refactor(auth): port bare OAuth token, destroy, introspect to Zod (#21995)",
-  "description": "Because:\n- The bare OAuth /token, /destroy and /introspect routes still used Joi.\n\nThis commit:\n- Adds Zod DTOs for the three routes, with a new oauth-introspect.dto.ts.\n- Keeps the bare /token grant rules 1:1 with a discriminated union.\n- Adds a strict empty response schema to /destroy.\n- Shares the Basic-auth payload picker in lib/routes/utils/zod.ts.\n- Adds Joi parity and Hapi specs, and removes the Joi schemas.\n\nCloses FXA-15294\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1796934871000,
+  "commit": "05839ff117284258993dc35e32e9a4351118c19c",
+  "summary": "refactor(auth): port OAuth verify, jwks and authorization to Zod (#21996)",
+  "description": "Because:\n\n* The bare OAuth verify, jwks and authorization routes still used Joi\n\nThis commit:\n\n* Moves /v1/verify and POST /v1/authorization schemas to Zod DTOs\n* Ports the authorization when, with and without rules with superRefine\n* Adds a strict /v1/jwks response schema so no private key field ships\n* Removes the Joi schemas of these routes\n\nCloses FXA-15295\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1796938425000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

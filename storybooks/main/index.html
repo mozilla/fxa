@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit dd09a94f9b42f29566819e26516ec1d3ee6750a0</title>
+  <title>Storybooks for commit 05839ff117284258993dc35e32e9a4351118c19c</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit dd09a94f9b42f29566819e26516ec1d3ee6750a0</h1>
+  <h1>Storybooks for commit 05839ff117284258993dc35e32e9a4351118c19c</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,21 +32,22 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/10/2026, 8:34:31 PM UTC</dd>
+    <dd>12/10/2026, 9:33:45 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>refactor(auth): port bare OAuth token, destroy, introspect to Zod (#21995)</pre></dd>
+    <dd><pre>refactor(auth): port OAuth verify, jwks and authorization to Zod (#21996)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
-- The bare OAuth /token, /destroy and /introspect routes still used Joi.
+
+* The bare OAuth verify, jwks and authorization routes still used Joi
 
 This commit:
-- Adds Zod DTOs for the three routes, with a new oauth-introspect.dto.ts.
-- Keeps the bare /token grant rules 1:1 with a discriminated union.
-- Adds a strict empty response schema to /destroy.
-- Shares the Basic-auth payload picker in lib/routes/utils/zod.ts.
-- Adds Joi parity and Hapi specs, and removes the Joi schemas.
 
-Closes FXA-15294
+* Moves /v1/verify and POST /v1/authorization schemas to Zod DTOs
+* Ports the authorization when, with and without rules with superRefine
+* Adds a strict /v1/jwks response schema so no private key field ships
+* Removes the Joi schemas of these routes
+
+Closes FXA-15295
 
 Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
