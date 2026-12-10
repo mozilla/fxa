@@ -1,8 +1,8 @@
 {
-  "commit": "4fbdaa3c1e1b0b88eab8ccb5cc1e10f680661a8c",
-  "summary": "refactor(auth): port OAuth token, authorization and key routes to Zod (#21988)",
-  "description": "Because:\n\n* The OAuth token, authorization, destroy and scoped key routes still used Joi.\n* fxa-auth-client typed these calls by hand.\n\nThis commit:\n\n* Adds Zod DTOs and OAuth primitives (scope, uri, url) to @fxa/accounts/dto\n* Ports the four routes to zodValidator and deletes their Joi schemas\n* Exports ScopeSet from @fxa/accounts/oauth for DTO declaration emit\n* Types the fxa-auth-client OAuth methods with the DTOs\n* Adds Joi parity specs for each grant, null, forbidden and URI case\n\nCloses FXA-15217\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1796929900000,
+  "commit": "dd09a94f9b42f29566819e26516ec1d3ee6750a0",
+  "summary": "refactor(auth): port bare OAuth token, destroy, introspect to Zod (#21995)",
+  "description": "Because:\n- The bare OAuth /token, /destroy and /introspect routes still used Joi.\n\nThis commit:\n- Adds Zod DTOs for the three routes, with a new oauth-introspect.dto.ts.\n- Keeps the bare /token grant rules 1:1 with a discriminated union.\n- Adds a strict empty response schema to /destroy.\n- Shares the Basic-auth payload picker in lib/routes/utils/zod.ts.\n- Adds Joi parity and Hapi specs, and removes the Joi schemas.\n\nCloses FXA-15294\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1796934871000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
