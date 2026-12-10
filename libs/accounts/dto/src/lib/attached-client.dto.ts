@@ -3,6 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import { z } from 'zod';
+import { deviceLocation } from './device.dto';
 import { convertedNumber } from './primitives';
 
 const hexString = z.string().regex(/^(?:[a-fA-F0-9]{2})+$/);
@@ -71,8 +72,6 @@ const storedScope = z
   .max(256)
   .regex(/^[\x21\x23-\x5B\x5D-\x7E]*$/);
 const timestamp = z.number().min(0);
-// Empty strings are not valid location values.
-const locationField = z.string().min(1).nullable().optional();
 
 /** GET /account/attached_clients */
 export const attachedClientsResponseSchema = z.array(
@@ -93,14 +92,7 @@ export const attachedClientsResponseSchema = z.array(
     approximateLastAccessTime: timestamp.optional(),
     approximateLastAccessTimeFormatted: z.string().optional(),
     scope: z.array(storedScope).nullable(),
-    location: z
-      .strictObject({
-        city: locationField,
-        country: locationField,
-        state: locationField,
-        stateCode: locationField,
-      })
-      .optional(),
+    location: deviceLocation.optional(),
     userAgent: z.string().max(255),
     os: z.string().max(255).nullable().optional(),
   })

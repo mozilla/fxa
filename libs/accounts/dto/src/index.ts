@@ -5,6 +5,7 @@
 export * from './lib/account.dto';
 export * from './lib/attached-client.dto';
 export * from './lib/cms.dto';
+export * from './lib/device.dto';
 export * from './lib/linked-account.dto';
 export * from './lib/mfa.dto';
 export * from './lib/oauth-client.dto';

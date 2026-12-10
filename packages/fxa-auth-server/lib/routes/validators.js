@@ -63,10 +63,6 @@ exports.E164_NUMBER = /^\+[1-9]\d{1,14}$/;
 
 exports.DIGITS = /^[0-9]+$/;
 
-// The lookahead rejects names that reach Object.prototype when used as a key.
-exports.DEVICE_COMMAND_NAME =
-  /^(?!(?:__proto__|constructor|prototype)$)[a-zA-Z0-9._\/\-:]{1,100}$/;
-
 exports.IP_ADDRESS = isA.string().ip();
 
 // Match display-safe unicode characters.
@@ -90,12 +86,6 @@ exports.IP_ADDRESS = isA.string().ip();
 const DISPLAY_SAFE_UNICODE =
   /^(?:[^\u0000-\u001F\u007F\u0080-\u009F\u2028-\u2029\uD800-\uDFFF\uE000-\uF8FF\uFFF9-\uFFFC\uFFFE-\uFFFF])*$/;
 module.exports.DISPLAY_SAFE_UNICODE = DISPLAY_SAFE_UNICODE;
-
-// Similar display-safe match but includes non-BMP characters
-const DISPLAY_SAFE_UNICODE_WITH_NON_BMP =
-  /^(?:[^\u0000-\u001F\u007F\u0080-\u009F\u2028-\u2029\uE000-\uF8FF\uFFF9-\uFFFC\uFFFE-\uFFFF])*$/;
-module.exports.DISPLAY_SAFE_UNICODE_WITH_NON_BMP =
-  DISPLAY_SAFE_UNICODE_WITH_NON_BMP;
 
 // Bearer auth header regex
 const BEARER_AUTH_REGEX = /^Bearer\s+([a-z0-9+\/]+)$/i;
@@ -280,26 +270,6 @@ module.exports.url = function url(options) {
 // resourceUrls must *not* contain a hash fragment.
 // See https://tools.ietf.org/html/draft-ietf-oauth-resource-indicators-02#section-2
 module.exports.resourceUrl = module.exports.url().regex(/#/, { invert: true });
-
-module.exports.pushCallbackUrl = function pushUrl(options) {
-  const validator = isA
-    .string()
-    .uri(options)
-    .custom((value) => {
-      let normalizedValue = value;
-      // Fx Desktop registers https push urls with a :443 which causes `isValidUrl`
-      // to fail because the :443 is expected to have been normalized away.
-      if (/^https:\/\/[a-zA-Z0-9._-]+(:443)($|\/)/.test(value)) {
-        normalizedValue = value.replace(':443', '');
-      }
-      const isValid = isValidUrl(normalizedValue);
-      if (!isValid) {
-        throw new Error('Not a valid URL');
-      }
-      return value;
-    });
-  return validator;
-};
 
 function isValidUrl(url, hostnameRegex) {
   let parsed;

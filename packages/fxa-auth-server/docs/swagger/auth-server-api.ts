@@ -217,7 +217,6 @@ export const AUTH_SERVER_API_DESCRIPTION = {
     - \`URL_SAFE_BASE_64\`: \`/^[A-Za-z0-9_-]+$/\`
     - \`PKCE_CODE_VERIFIER\`: \`/^[A-Za-z0-9-\._~]{43,128}$/\`
     - \`DISPLAY_SAFE_UNICODE\`: \`/^(?:[^\u0000-\u001F\u007F\u0080-\u009F\u2028-\u2029\uD800-\uDFFF\uE000-\uF8FF\uFFF9-\uFFFF])*$/\`
-    - \`DISPLAY_SAFE_UNICODE_WITH_NON_BMP\`: \`/^(?:[^\u0000-\u001F\u007F\u0080-\u009F\u2028-\u2029\uE000-\uF8FF\uFFF9-\uFFFF])*$/\`
     - \`BEARER_AUTH_REGEX\`: \`/^Bearer\s+([a-z0-9+\/]+)$/i\`
     - \`service\`: \`string, max(16), regex(/^[a-zA-Z0-9\-]*$/)\`
     - \`hexString\`: \`string, regex(/^(?:[a-fA-F0-9]{2})+$/)\`
@@ -240,7 +239,6 @@ export const AUTH_SERVER_API_DESCRIPTION = {
     - \`recoveryData\`: \`string, regex(/[a-zA-Z0-9.]/), max(1024), required\`
     - \`E164_NUMBER\`: \`/^\+[1-9]\d{1,14}$/\`
     - \`DIGITS\`: \`/^[0-9]+$/\`
-    - \`DEVICE_COMMAND_NAME\`: \`/^(?!(?:__proto__|constructor|prototype)$)[a-zA-Z0-9._\/\-:]{1,100}$/\`
     - \`IP_ADDRESS\`: \`string, ip\`
 
 
@@ -267,29 +265,6 @@ export const AUTH_SERVER_API_DESCRIPTION = {
 
     - \`schema\`: array, items(string), optional
 
-
-    ### lib/devices
-
-    - \`schema\`: {
-
-      - \`id\`: isA.string.length(32).regex(HEX_STRING)
-      - \`location\`: isA.object({
-        - \`city\`: isA.string.optional.allow(null)
-        - \`country\`: isA.string.optional.allow(null)
-        - \`state\`: isA.string.optional.allow(null)
-        - \`stateCode\`: isA.string.optional.allow(null)
-        - })
-      - \`name\`: isA.string.max(255).regex(DISPLAY_SAFE_UNICODE_WITH_NON_BMP)
-      - \`nameResponse\`: isA.string.max(255).allow('')
-      - \`type\`: isA.string.max(16)
-      - \`pushCallback\`: validators.pushCallbackUrl({ scheme: 'https' }).regex(PUSH_SERVER_REGEX).max(255).allow('')
-      - \`pushPublicKey\`: isA.string.max(88).regex(URL_SAFE_BASE_64).allow('')
-      - \`pushAuthKey\`: isA.string.max(24).regex(URL_SAFE_BASE_64).allow('')
-      - \`pushEndpointExpired\`: isA.boolean.strict
-      - \`availableCommands\`: isA.object.pattern(validators.DEVICE_COMMAND_NAME
-      - \`isA.string.max(2048))
-
-      }
 
     ## Back-off protocol
 
