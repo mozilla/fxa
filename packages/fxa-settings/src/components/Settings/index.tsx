@@ -78,6 +78,9 @@ const MfaGuardPagePasskeyAdd = lazy(() =>
     default: m.MfaGuardPagePasskeyAdd,
   }))
 );
+const PagePasskeySyncOffer = lazy(
+  () => import('./PagePasskeySyncOffer/container')
+);
 
 // Reporting happens in an effect rather than during render so that a repeated
 // render of the error branch cannot report the same failure twice.
@@ -334,6 +337,15 @@ export const Settings = ({
         {config.featureFlags?.passkeysEnabled &&
           config.featureFlags?.passkeyRegistrationEnabled && (
             <Route path="passkeys/add" element={<MfaGuardPagePasskeyAdd />} />
+          )}
+        {config.featureFlags?.passkeysEnabled &&
+          config.featureFlags?.passkeyRegistrationEnabled &&
+          config.featureFlags?.passkeyPasswordlessSyncEnabled &&
+          config.featureFlags?.passkeyCreateSyncOfferEnabled && (
+            <Route
+              path="passkeys/sync_offer"
+              element={<PagePasskeySyncOffer />}
+            />
           )}
         <Route path="*" element={<NotFoundRedirect />} />
       </Routes>
