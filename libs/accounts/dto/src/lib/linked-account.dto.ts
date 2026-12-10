@@ -3,6 +3,35 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import { z } from 'zod';
+import { HEX_STRING, metricsContext, service } from './primitives';
+
+/** POST /linked_account/login */
+export const linkedAccountLoginRequestSchema = z.object({
+  idToken: z
+    .string()
+    .max(2048)
+    .regex(/^([a-zA-Z0-9\-_]+)\.([a-zA-Z0-9\-_]+)\.([a-zA-Z0-9\-_]+)$/)
+    .optional(),
+  provider: z.string().min(1).max(256),
+  code: z.string().min(1).optional(),
+  metricsContext,
+  service: service.optional(),
+});
+export type LinkedAccountLoginRequest = z.infer<
+  typeof linkedAccountLoginRequestSchema
+>;
+
+/** POST /linked_account/login */
+export const linkedAccountLoginResponseSchema = z.strictObject({
+  uid: z.string().regex(HEX_STRING),
+  sessionToken: z.string().regex(HEX_STRING),
+  providerUid: z.string().min(1),
+  email: z.string().min(1),
+  verificationMethod: z.string().min(1).optional(),
+});
+export type LinkedAccountLoginResponse = z.infer<
+  typeof linkedAccountLoginResponseSchema
+>;
 
 /** POST /linked_account/unlink */
 export const linkedAccountUnlinkRequestSchema = z.object({

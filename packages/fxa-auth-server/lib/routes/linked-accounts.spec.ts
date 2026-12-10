@@ -1224,6 +1224,76 @@ describe('/linked_account', () => {
     });
   });
 
+  describe('/linked_account/login validation', () => {
+    const validators = require('./validators');
+    const { validate, response } = getRoute(
+      makeRoutes({
+        config: { googleAuthConfig: { clientId: 'OooOoo' } },
+        db: mocks.mockDB({ uid: UID }),
+        log: createMock<AuthLogger>(),
+        statsd: createMock<StatsD>(),
+      }),
+      '/linked_account/login'
+    ).options;
+    const result = (schema: any, input: unknown) => {
+      try {
+        return schema.validate(input);
+      } catch {
+        return 'invalid';
+      }
+    };
+    // Joi reference schemas for the parity checks.
+    const joiPayload = Joi.object({
+      idToken: validators.thirdPartyIdToken,
+      provider: validators.thirdPartyProvider,
+      code: validators.thirdPartyOAuthCode,
+      metricsContext: require('../metrics/context').schema,
+      service: validators.service.optional(),
+    });
+    const joiResponse = Joi.object({
+      uid: Joi.string().regex(validators.HEX_STRING).required(),
+      sessionToken: Joi.string().regex(validators.HEX_STRING).required(),
+      providerUid: Joi.string().required(),
+      email: Joi.string().required(),
+      verificationMethod: Joi.string().optional(),
+    });
+
+    it.each([
+      { provider: 'google', code: '123' },
+      { provider: 'apple', code: '123', unknownKey: 1 },
+      { provider: 'other', idToken: 'a.b.c', service: 'sync' },
+      { provider: 'google', idToken: 'not-a-jwt' },
+      { provider: 'google', code: '' },
+      { provider: '' },
+      { provider: 'google', service: 's'.repeat(17) },
+      {},
+    ])('payload %p matches Joi', (payload) => {
+      const joi = joiPayload.validate(payload, { stripUnknown: true });
+      expect(result(validate.payload, payload)).toEqual(
+        joi.error ? 'invalid' : joi.value
+      );
+    });
+
+    it.each([
+      { uid: 'ab', sessionToken: 'cd', providerUid: '1', email: 'a@b.c' },
+      {
+        uid: 'ab',
+        sessionToken: 'cd',
+        providerUid: '1',
+        email: 'a@b.c',
+        verificationMethod: 'email-otp',
+      },
+      { uid: 'ab', sessionToken: 'cd', providerUid: '', email: 'a@b.c' },
+      { uid: 'ab', sessionToken: 'cd', providerUid: '1' },
+      { uid: 'ab', sessionToken: 'cd', providerUid: '1', email: 'x', x: 1 },
+    ])('response %p matches Joi', (body) => {
+      const joi = joiResponse.validate(body);
+      expect(result(response.schema, body)).toEqual(
+        joi.error ? 'invalid' : joi.value
+      );
+    });
+  });
+
   describe('/linked_account/webhook/google_event_receiver', () => {
     const SUB = '7375626A656374';
     let mockLog: any, mockDB: any, mockRequest: any, route: any;
