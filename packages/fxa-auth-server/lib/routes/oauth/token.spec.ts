@@ -166,16 +166,6 @@ function joiNotAllowed(err: any, param: string) {
   expect(err.details[0].message).toBe(`"${param}" is not allowed`);
 }
 
-// The /oauth/token payload is a Joi.alternatives(), so a rejection always
-// surfaces the generic "does not match any of the allowed types" at the top
-// level. authorization_code is the first alternative; its own failure reason is
-// nested, and that is what these tests need to assert on.
-function authorizationCodeAlternativeError(err: any) {
-  expect(err.isJoi).toBe(true);
-  expect(err.details[0].type).toBe('alternatives.match');
-  return err.details[0].context.details[0];
-}
-
 function resetAndMockDeps() {
   jest.resetModules();
   for (const [key, value] of Object.entries(tokenRoutesDepMocks)) {
@@ -1004,9 +994,34 @@ describe('token exchange grant_type', () => {
 describe('/oauth/token POST', () => {
   // tokenRoutes[1] is the POST /oauth/token route (tokenRoutes[0] is /token).
   function v(req: any) {
-    const oauthTokenRoute = tokenRoutes[1];
-    return oauthTokenRoute.config.validate.payload.validate(req);
+    try {
+      return { value: tokenRoutes[1].config.validate.payload.validate(req) };
+    } catch (error) {
+      return { error };
+    }
   }
+
+  it('validates client_secret with the configured length', () => {
+    const realConfig = require('../../../config').config;
+    resetAndMockDeps();
+    jest.doMock('../../../config', () => ({
+      config: {
+        ...realConfig,
+        get: (key: string) =>
+          key === 'oauthServer.unique.clientSecret' ? 48 : realConfig.get(key),
+      },
+    }));
+    const { payload } =
+      require('./token')(tokenRoutesArgMocks)[1].config.validate;
+    jest.dontMock('../../../config');
+    // A rejected secret falls through to the fxa-credentials grant.
+    const grantFor = (client_secret: string) =>
+      payload.validate({ client_id: CLIENT_ID, client_secret, code: CODE })
+        .grant_type;
+
+    expect(grantFor('a'.repeat(96))).toBe('authorization_code');
+    expect(grantFor('a'.repeat(64))).toBe('fxa-credentials');
+  });
 
   describe('exclude_dau input validation', () => {
     it('accepts exclude_dau=true for the authorization_code grant', () => {
@@ -1064,9 +1079,7 @@ describe('/oauth/token POST', () => {
         grant_type: 'authorization_code',
         code: CODE,
       });
-      const detail = authorizationCodeAlternativeError(res.error);
-      expect(detail.type).toBe('object.missing');
-      expect(detail.context.peers).toEqual(['client_secret', 'code_verifier']);
+      expect(res.error.details[0].type).toBe('zod.custom');
     });
 
     it('rejects a code redemption carrying both code_verifier and client_secret', () => {
@@ -1077,12 +1090,7 @@ describe('/oauth/token POST', () => {
         code_verifier: PKCE_CODE_VERIFIER,
         client_secret: CLIENT_SECRET,
       });
-      const detail = authorizationCodeAlternativeError(res.error);
-      expect(detail.type).toBe('object.xor');
-      expect(detail.context.present).toEqual([
-        'client_secret',
-        'code_verifier',
-      ]);
+      expect(res.error.details[0].type).toBe('zod.custom');
     });
   });
 

@@ -8,13 +8,19 @@ import {
   metricsContext,
   verificationMethod,
   newsletters,
+  resourceUrl,
+  scope,
+  scopeSet,
   service,
+  uri,
+  url,
 } from '@fxa/accounts/dto';
 import Joi from 'joi';
 import { z } from 'zod';
 
 const joiMetricsContext = require('../../metrics/context').schema;
 const validators = require('../validators');
+const oauthValidators = require('../../oauth/validators');
 
 const flowId = 'a'.repeat(64);
 
@@ -153,4 +159,54 @@ describe('Zod primitives parity with Joi', () => {
       );
     }
   );
+  const scopeValues = (value: any) =>
+    value === 'invalid' ? value : value.getScopeValues();
+
+  it.each([
+    'profile',
+    'openid profile:email',
+    'https://identity.mozilla.com/apps/oldsync',
+    '',
+    '  profile  ',
+    'a"b',
+    'https://example.com/a/../b',
+    'a'.repeat(512),
+    'a'.repeat(513),
+    null,
+    1,
+  ])('scopeSet and scope agree with the OAuth scope on %p', (value) => {
+    const joi = joiOut(oauthValidators.scope, value);
+    expect(scopeValues(zodOut(scopeSet, value))).toEqual(scopeValues(joi));
+    // The response form checks the same string and keeps it unchanged.
+    expect(zodOut(scope, value)).toEqual(joi === 'invalid' ? joi : value);
+  });
+
+  it.each([
+    'https://example.com',
+    'https://example.com/',
+    'http://localhost:3030/a?b=c#d',
+    'https://user@example.com/',
+    'http://[::1]:8080/',
+    'http://127.0.0.1/',
+    'https://EXAMPLE.com/',
+    'https://example.com/a|b',
+    'https://example.com/a b',
+    'https:///a',
+    'http:/a',
+    'ftp://example.com/',
+    'urn:ietf:wg:oauth:2.0:oob',
+    'file:///etc/hosts',
+    '/relative',
+    '',
+    `https://example.com/${'%'.repeat(250)}`,
+  ])('uri, url and resourceUrl agree on %p', (value) => {
+    expect(zodOut(uri(), value)).toEqual(joiOut(Joi.string().uri(), value));
+    expect(zodOut(uri(['http', 'https']), value)).toEqual(
+      joiOut(Joi.string().uri({ scheme: ['http', 'https'] }), value)
+    );
+    expect(zodOut(url, value)).toEqual(joiOut(validators.url(), value));
+    expect(zodOut(resourceUrl, value)).toEqual(
+      joiOut(validators.resourceUrl, value)
+    );
+  });
 });

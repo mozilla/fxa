@@ -15,10 +15,40 @@ const {
   clientAuthValidators,
 } = require('../../oauth/client');
 const OAUTH_DOCS = require('../../../docs/swagger/oauth-api').default;
+const {
+  oauthDestroyBasicAuthRequestSchemaFor,
+  oauthDestroyHeadersSchema,
+  oauthDestroyRequestSchemaFor,
+} = require('@fxa/accounts/dto');
+const { zodValidator } = require('../utils/zod');
+const { config } = require('../../../config');
 const OAUTH_SERVER_DOCS =
   require('../../../docs/swagger/oauth-server-api').default;
 const DESCRIPTION =
   require('../../../docs/swagger/shared/descriptions').default;
+
+// Hex lengths from config, as the Joi validators had them.
+const oauthHexLengths = {
+  clientId: config.get('oauthServer.unique.id') * 2,
+  clientSecret: config.get('oauthServer.unique.clientSecret') * 2,
+  token: config.get('oauthServer.unique.token') * 2,
+};
+const withoutBasicAuth = zodValidator(
+  oauthDestroyRequestSchemaFor(oauthHexLengths)
+);
+const withBasicAuth = zodValidator(
+  oauthDestroyBasicAuthRequestSchemaFor(oauthHexLengths)
+);
+// Client credentials go in the Authorization header or the body, never both.
+const pickPayloadValidator = (options) =>
+  options?.context?.headers?.authorization ? withBasicAuth : withoutBasicAuth;
+const destroyPayloadValidator = {
+  ...withoutBasicAuth,
+  validate: (value, options) =>
+    pickPayloadValidator(options).validate(value, options),
+  validateAsync: (value, options) =>
+    pickPayloadValidator(options).validateAsync(value, options),
+};
 
 /*jshint camelcase: false*/
 module.exports = ({ log, oauthDB }) => {
@@ -110,24 +140,8 @@ module.exports = ({ log, oauthDB }) => {
       config: {
         ...OAUTH_DOCS.OAUTH_DESTROY_POST,
         validate: {
-          headers: clientAuthValidators.headers,
-          payload: Joi.object({
-            client_id: clientAuthValidators.clientId.description(
-              DESCRIPTION.clientId
-            ),
-            client_secret: clientAuthValidators.clientSecret
-              .optional()
-              .description(DESCRIPTION.clientSecret),
-            token: Joi.alternatives()
-              .try(validators.accessToken, validators.refreshToken)
-              .description(DESCRIPTION.token),
-            // The spec says we have to ignore invalid token_type_hint values,
-            // but no way I'm going to accept an arbitrarily-long string here...
-            token_type_hint: Joi.string()
-              .max(64)
-              .optional()
-              .description(DESCRIPTION.tokenTypeHint),
-          }),
+          headers: zodValidator(oauthDestroyHeadersSchema),
+          payload: destroyPayloadValidator,
         },
         response: {},
       },
