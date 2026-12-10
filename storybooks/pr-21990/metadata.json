@@ -1,0 +1,11 @@
+{
+  "commit": "ec4efbedd3c91a45549debee095911899eec221f",
+  "summary": "refactor(auth): port password routes to Zod",
+  "description": "Because:\n\n* The password change, forgot and create routes still used Joi.\n\nThis commit:\n\n* Adds password request and response DTOs to @fxa/accounts/dto\n* Ports the 8 password routes to Zod and deletes their Joi schemas\n* Types passwordForgotVerifyOtp in fxa-auth-client with the DTO\n* Leaves the passwordless routes to a follow-up PR (size split)\n\nCloses FXA-15216",
+  "timestamp": 1796867452000,
+  "storybooks": [
+    "fxa-admin-panel",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
