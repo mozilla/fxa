@@ -1,8 +1,8 @@
 {
-  "commit": "e964ac27e07bcf5a936db82d97971e6dc6f18cd8",
-  "summary": "fix(settings): stop the passkey wrap when the page is gone after reauth",
-  "description": "Because:\n- An unmount during the password check left kB live and still opened the passkey prompt.\n\nThis commit:\n- Zeroes kB and stops before the passkey verification when the hook is unmounted.\n- Adds a test for an unmount during the password check.",
-  "timestamp": 1796921395000,
+  "commit": "2652b6602e660629f45b3be77ef29d5961cd2bda",
+  "summary": "fix(settings): seal the passkey wrap over copies of kB and the PRF output",
+  "description": "Because:\n- The unmount cleanup zeroed kB during the seal, and a wrap of a zeroed kB passed the round-trip check and was stored.\n\nThis commit:\n- Passes copies of kB and the PRF output to createPasskeyWrap on the password path.\n- Adds a test that unmounts at the start of the seal and opens the stored wrap.",
+  "timestamp": 1796922055000,
   "storybooks": [
     "fxa-settings"
   ],
