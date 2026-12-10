@@ -126,6 +126,15 @@ describe('Pair2/Supplicant/ApproveSignIn container', () => {
     );
   });
 
+  it('closes the channel once pairing completes', () => {
+    jest.spyOn(integration, 'destroy').mockResolvedValue(undefined);
+    renderContainer();
+
+    emitState(integration, SupplicantState.Complete);
+
+    expect(integration.destroy).toHaveBeenCalledTimes(1);
+  });
+
   // In v2 the authority can approve before this page subscribes.
   it('navigates to the success screen when pairing completed before it mounted', () => {
     integration = mockSupplicantIntegration({

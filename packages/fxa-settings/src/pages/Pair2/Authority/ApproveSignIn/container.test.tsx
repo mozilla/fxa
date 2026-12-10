@@ -175,6 +175,27 @@ describe('Pair2/Authority/ApproveSignIn container', () => {
     );
   });
 
+  it('closes the channel once pairing completes', async () => {
+    jest.spyOn(integration, 'destroy').mockResolvedValue(undefined);
+    renderContainer();
+    await findApproveHeading();
+
+    emitState(integration, AuthorityState.Complete);
+
+    expect(integration.destroy).toHaveBeenCalledTimes(1);
+  });
+
+  it('reports a channel that will not close after pairing completes', async () => {
+    const err = new Error('close failed');
+    jest.spyOn(integration, 'destroy').mockRejectedValue(err);
+    renderContainer();
+    await findApproveHeading();
+
+    emitState(integration, AuthorityState.Complete);
+
+    await waitFor(() => expect(captureException).toHaveBeenCalledWith(err));
+  });
+
   // `authorize()` routes the failures it expects through `fail()`. Without a
   // Failed case the user would sit on this screen with no feedback.
   it('reports an unknown reason when the flow fails on its own', async () => {
