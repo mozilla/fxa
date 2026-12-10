@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit a65c3a24e61c6089f3518a91f81e00432d5a051d</title>
+  <title>Storybooks for commit 6ffd17b2bcf99c9d1490f1b3e3fc0930461fcb94</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit a65c3a24e61c6089f3518a91f81e00432d5a051d</h1>
+  <h1>Storybooks for commit 6ffd17b2bcf99c9d1490f1b3e3fc0930461fcb94</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,22 +32,9 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/10/2026, 4:33:32 PM UTC</dd>
+    <dd>12/10/2026, 5:18:04 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>feat(db-migrations): widen oauth scope columns to 512 chars (#21941)</pre></dd>
-    <dt>Description</dt>
-    <dd><pre>Because:
-
-* OAuth requests and responses will accept scopes up to 512 chars
-* Token exchange can grow a refresh token&#039;s scope past 256 chars
-
-This commit:
-
-* Widens refreshTokens.scope and codes.scope to VARCHAR(512) in place
-* Updates the oauth test schemas to match
-* Adds code and refresh-token storage cases over 256 chars
-
-Closes #FXA-15263</pre></dd>
+    <dd><pre>feat(auth): stop collapsing implied OAuth scopes (#21942)</pre></dd>
   </dl>
 </body>
 </html>
