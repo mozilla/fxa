@@ -129,3 +129,30 @@ export const sessionStatusResponseSchema = z.strictObject({
     .optional(),
 });
 export type SessionStatusResponse = z.infer<typeof sessionStatusResponseSchema>;
+
+/** POST /session/duplicate. iOS and Android send `{ reason: 'migration' }`. */
+export const sessionDuplicateRequestSchema = z.object({
+  reason: z.string().min(1).max(16).optional(),
+});
+export type SessionDuplicateRequest = z.infer<
+  typeof sessionDuplicateRequestSchema
+>;
+
+/**
+ * POST /session/duplicate. The handler always sets `verified` and `authAt`,
+ * and the iOS and Android clients require them.
+ */
+export const sessionDuplicateResponseSchema = z.strictObject({
+  uid: z.string().regex(HEX_STRING),
+  sessionToken: z.string().regex(HEX_STRING),
+  authAt: z.number().int().optional(),
+  emailVerified: z.boolean().optional(),
+  sessionVerified: z.boolean().optional(),
+  verificationMethod: z.string().min(1).nullable().optional(),
+  verificationReason: z.string().min(1).nullable().optional(),
+  /** Deprecated: emailVerified && sessionVerified. */
+  verified: z.boolean().optional(),
+});
+export type SessionDuplicateResponse = z.infer<
+  typeof sessionDuplicateResponseSchema
+>;
