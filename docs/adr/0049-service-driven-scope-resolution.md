@@ -1,6 +1,6 @@
 # Server-side scope resolution via service parameter for Firefox OAuth flows
 
-- Status: accepted (implemented). The 2026-09-14 addendum is not implemented as of 2026-11; the service-to-scope map is still auth-server config.
+- Status: accepted. The current decision, from the 2026-09-14 and 2026-12-02 addenda, is planned and summarized at the top of Decision Outcome. Option 3 was built server-side but never shipped in a browser.
 - Deciders: Lauren Zugai, Mark Hammond, Wil Clouser, Vijay Budhram
 - Date: 2026-04-15
 
@@ -36,6 +36,13 @@ The `service` query parameter already identifies the product context. Since the 
 - **Option 3**: Server resolves scopes from service -- Firefox sends `service=vpn`, FxA determines the required and optional scopes for that service context
 
 ## Decision Outcome
+
+**Current decision, as of the 2026-12-02 addendum: option 1.** Firefox always sends `scope`, and FxA grants from it; `service` names the flow for the UI and metrics. Firefox owns the service-to-scope map and sends it in `fxa_status`, which FxA uses to offer optional services. Two addenda changed the original choice of option 3:
+
+- **2026-09-14:** moved the service-to-scope map to Firefox.
+- **2026-12-02:** made `scope` required everywhere.
+
+The rest of this section is the original April 2026 decision.
 
 Chosen option: "Option 3 -- Server resolves scopes from service", because it eliminates client-server coupling for product decisions, supports flows where granted scopes differ from requested scopes (e.g., optional service checkboxes), avoids the scoped keys problem of option 2, and aligns with FxA already being the authority on scope-to-service mappings.
 
@@ -124,6 +131,49 @@ These notes target `oidc-provider@9.12.2`, for the [ADR 0042](0042-use-node-oidc
 - Consent UI reads `missingOIDCScope` / `missingResourceScopes` from interaction details. `rejectOIDCScope()` persists and there is no un-reject.
 - Flows that skip consent do so by overriding `loadExistingGrant` to construct and save a Grant.
 - Worth considering separately: modelling VPN/Relay/Monitor as RFC 8707 resource indicators would yield audience-restricted tokens per service. It would sit alongside `service` rather than replace it -- `resource` names the resource server consuming the token, `service` names the product flow.
+
+## Addendum -- 2026-12-02
+
+Added while designing reauthentication for the Desktop refresh-token work ([ADR 0048](0048-refresh-tokens-and-account-level-authorization.md)), which neither the decision nor the first addendum covered. Reauth shouldn't drop `scope`. The user is signing back in to Firefox, not to one service, so the browser lists the scopes its old refresh token held instead of naming every service it had.
+
+This means once reauth and other signed-in requests send `scope`, only the first sign-in would still leave FxA to derive scopes from `service`. Supporting a second request shape for that one flow isn't worth it, since FxA can offer optional services from the browser's map either way.
+
+**For consistency, `scope` is required on every request.** This reverses the part of the decision that lets it be dropped, and returns to the standard OAuth pattern (option 1).
+
+### The problem: reauth with a new service
+
+Plain reauth fits the original rule: the browser sends its old refresh token's scopes and no `service`.
+
+It doesn't handle a user in the reauth state who taps a CTA for a service they haven't connected, such as a Sync user tapping "Sign in to VPN". That flow has to restore the old scopes, add VPN's, and show the VPN flow. The options were:
+
+- (a) `service=vpn&scope=<old scopes>`, with FxA merging the two. That's a rule that would only apply when both are sent.
+- (b) `scope=<old scopes + VPN's>` with no `service`. FxA can't tell the user came for VPN.
+- (c) `service=vpn&scope=<old scopes + VPN's>`. This fits the existing rule: when `scope` is present it's the grant, and `service` drives the UI.
+
+We chose (c). The same shape works for any request once an account exists, since any of them may need to restore scopes the token is missing: the browser asks for the new service's scopes plus any its refresh token should have but doesn't.
+
+### Decision change
+
+**`scope` is required on every request.** This is option 1, with the optional offers the 2026-09-14 clarification "Option 1 can support _optional_ scopes" describes. FxA grants from `scope`. `service` names the flow, and FxA uses it for the UI, copy, metrics and the `services` returned in the login message. This replaces "the `scope` parameter can be dropped" in the Decision Outcome. No production client sends `service` without `scope`, so once the browsers send `scope` on every request, FxA can require it and remove its server-side resolution from `service`.
+
+| Browser state               | `service`   | `scope`                                  |
+| --------------------------- | ----------- | ---------------------------------------- |
+| Not signed in               | the service | that service's scopes                    |
+| Signed in, adding a service | the service | the service's scopes                     |
+| Needs reauth, account CTA   | none        | the scopes the old refresh token had     |
+| Needs reauth, service CTA   | the service | the old scopes plus the service's scopes |
+
+**Entering a password doesn't add Sync.** FxA derives the Sync key and grants `apps/oldsync` only when `scope` includes it ([FXA-15071](https://mozilla-hub.atlassian.net/browse/FXA-15071)). A browser holding the key can treat Sync as authorized.
+
+**Requesting `apps/oldsync` requires a password, whatever `service` is.** Browsers only request it when the token lacks it, such as after reauth, so a Sync user who reauths through a VPN CTA gets Sync back too.
+
+**The capability map is for offering services.** For multi-service sign-in, FxA will use `capabilities.services` to resolve the scopes of other services it offers in a flow, and will add them only when the user opts in. The browser supplies the map, so offers still come from the client, as that clarification requires. Tracked in [FXA-14509](https://mozilla-hub.atlassian.net/browse/FXA-14509).
+
+**Granted scopes come from the `/oauth/token` response**, not the web channel `scopes` field the Decision Outcome's last paragraph mentions. No client reads that field.
+
+### Scope escalation, revised
+
+This supersedes the 2026-09-14 "No scope escalation" clarification: the limit is consent, not the request. FxA never silently adds a canonical service scope, but may add an offered service's scopes to an explicit `scope` once the user opts in. Utility scopes such as `profile:write` follow the trusted-client policy recorded on [FXA-13454](https://mozilla-hub.atlassian.net/browse/FXA-13454).
 
 ## Links
 
