@@ -52,6 +52,7 @@ app-footer-terms-of-service = Hizmet Koşulları
 
 
 app-default-title-2 = { -product-mozilla-accounts }
+app-page-title-3 = { $title } – { -product-mozilla-accounts }
 
 
 link-sr-new-window = Yeni pencerede açılır
@@ -135,6 +136,7 @@ firefox-promo-banner-switch-description = { -brand-firefox }’a geçtiğinizde 
 firefox-promo-banner-switch-cta = { -brand-firefox }’a geçin
 
 
+footer-nav-label = Altbilgi
 footer-help-link = Yardım
 footer-preferences-button = Dil ve tema
 footer-preferences-button-language = Dil
@@ -491,6 +493,7 @@ delete-sync-data-step-2 = Adım 2/2
 delete-sync-data-heading = Eşitlenmiş veriler silinsin mi?
 delete-sync-data-this-device = { $deviceName } (bu cihaz)
 delete-sync-data-unknown-device = Bilinmeyen cihaz
+delete-sync-data-sign-out-heading = Veri eşitlemeyi durdurmak için çıkış yapın
 delete-sync-data-sign-out-badge = Çıkış yap
 delete-sync-data-cancel = Vazgeç
 delete-sync-data-delete = Sil
