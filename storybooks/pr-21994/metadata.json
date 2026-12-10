@@ -1,8 +1,8 @@
 {
-  "commit": "9131ae676d951a30f372dcdc29828e39ff910793",
-  "summary": "fix(settings): copy kB for the passkey wrap seal after the verification",
-  "description": "Because:\n- A copy of kB made before the passkey prompt stayed live after an unmount zeroed the original.\n\nThis commit:\n- Makes the seal copy of kB after the verification and the mounted check.\n- Extends the unmount test to check that no copy exists during the prompt.",
-  "timestamp": 1796925043000,
+  "commit": "be48a10cd14168725bd23ef41d6efb6cb6b97642",
+  "summary": "fix(settings): hand kB to the passkey wrap seal with no copies",
+  "description": "Because:\n- The original kB and PRF output stayed in memory during the store of the wrap.\n\nThis commit:\n- Stops the unmount cleanup of kB when the seal starts, and passes the originals to the seal.\n- Removes the seal copies; the seal zeroes its input before the store.\n- Adds a test that kB is zeroed when the wrap goes to the server.",
+  "timestamp": 1796925655000,
   "storybooks": [
     "fxa-settings"
   ],
