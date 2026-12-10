@@ -1,8 +1,8 @@
 {
-  "commit": "781ee880b22855c2538204c17815d8d0810042ee",
-  "summary": "feat(auth): port recovery key write routes to Zod (#21982)",
-  "description": "Because:\n\n* The recovery key write routes still used Joi and had no response schema.\n\nThis commit:\n\n* Ports the recovery key create, get, hint and MFA delete routes to Zod\n* Adds strict response schemas for those routes\n* Deletes the unused Joi recoveryData and recoveryKeyHint validators\n* Types the fxa-auth-client recovery key methods with the DTOs\n\nCloses FXA-15207\n\nCo-authored-by: fxa-agent[bot] <334546218+fxa-agent[bot]@users.noreply.github.com>",
-  "timestamp": 1796856024000,
+  "commit": "4de2a72810fe1baa3afe75cbe31894a7bcc5304e",
+  "summary": "refactor(auth): port POST /session/duplicate to Zod (#21985)",
+  "description": "Because:\n\n* POST /session/duplicate still used Joi for its payload and response.\n\nThis commit:\n\n* Adds the session duplicate request and response DTOs to @fxa/accounts/dto.\n* Uses zodValidator for both on the route and removes its Joi schemas.\n* Adds DTO specs and route specs for Joi parity and the mobile payload.\n\nCloses FXA-15293\n\nCo-authored-by: fxa-agent[bot] <334546218+fxa-agent[bot]@users.noreply.github.com>",
+  "timestamp": 1796861808000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
