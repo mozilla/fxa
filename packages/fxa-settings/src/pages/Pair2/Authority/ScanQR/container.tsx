@@ -27,6 +27,11 @@ import { pairingRequiresTotp } from '../../../../lib/pairing/totp-gate';
 
 export const SIGNED_IN_POLL_MS = 5_000;
 
+type ScanQRContainerProps = {
+  integration: Integration;
+  fxaStatusResult: UseFxAStatusResult;
+};
+
 /**
  * Owns the pairing channel for the authority. Mints a channel once any TOTP
  * check passes, so the QR always scans to one that exists on the channel
@@ -34,13 +39,10 @@ export const SIGNED_IN_POLL_MS = 5_000;
  * the supplicant is still joining — so it is only torn down when creation
  * itself fails or the user skips pairing.
  */
-const ScanQRContainer = ({
+const AuthorityScanQR = ({
   integration,
   fxaStatusResult,
-}: {
-  integration: Integration;
-  fxaStatusResult: UseFxAStatusResult;
-}) => {
+}: ScanQRContainerProps) => {
   const navigateWithQuery = useNavigateWithQuery();
   const navigate = useNavigate();
   const authClient = useAuthClient();
@@ -261,6 +263,26 @@ const ScanQRContainer = ({
   }
 
   return <ScanQR {...{ qrCodeValue, onSkip }} />;
+};
+
+const ScanQRContainer = (props: ScanQRContainerProps) => {
+  // A client-side return to this page, such as Back after Skip, arrives with
+  // the integration built for the page it left, and only a full load builds
+  // the pairing one. Decided once at mount, so an integration rebuilt while
+  // the reload is pending cannot open a channel the reload then abandons.
+  const [needsReload] = useState(
+    () => !(props.integration instanceof PairingAuthorityIntegration)
+  );
+  useEffect(() => {
+    if (needsReload) {
+      hardNavigate('/pair/authority/scan_qr', {}, true, true);
+    }
+  }, [needsReload]);
+
+  if (needsReload) {
+    return <LoadingSpinner fullScreen />;
+  }
+  return <AuthorityScanQR {...props} />;
 };
 
 export default ScanQRContainer;
