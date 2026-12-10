@@ -354,6 +354,29 @@ describe('usePasskeyWrapCreation', () => {
       expect(mockAuthClient.createPasskeyWrap).not.toHaveBeenCalled();
     });
 
+    it('zeroes kB and opens no prompt when the page is gone before the password check ends', async () => {
+      let finishReauth: (value: Uint8Array) => void = () => {};
+      mockKbFromPassword.mockReturnValue(
+        new Promise((resolve) => {
+          finishReauth = resolve;
+        })
+      );
+      const { result, unmount } = renderHook(() => usePasskeyWrapCreation());
+
+      let pending: Promise<unknown> = Promise.resolve();
+      await act(async () => {
+        pending = result.current.createFromPassword(passwordArgs());
+        await Promise.resolve();
+      });
+      unmount();
+      finishReauth(kbBuffer);
+
+      await expect(pending).resolves.toBeUndefined();
+      expect(kbBuffer).toEqual(ZEROED);
+      expect(mockAuthClient.beginPasskeyVerification).not.toHaveBeenCalled();
+      expect(mockGetCredential).not.toHaveBeenCalled();
+    });
+
     it('zeroes a PRF output it cannot use', async () => {
       const shortPrf = new Uint8Array(16).fill(9);
       mockGetCredential.mockResolvedValue({

@@ -212,6 +212,10 @@ export function usePasskeyWrapCreation() {
               error: isAuthUiError(err) ? err : AuthUiErrors.UNEXPECTED_ERROR,
             };
           }
+          if (!mounted.current) {
+            kB.fill(0);
+            return { status: 'failed' };
+          }
           liveKb.current = kB;
           let verified:
             | Awaited<ReturnType<typeof verifyPasskeyWithPrf>>
