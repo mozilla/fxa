@@ -160,6 +160,9 @@ export const scope = z
   .string()
   .refine((value) => scopeSet.safeParse(value).success);
 
+/** Port of the OAuth `validators.responseScope`: stored scopes are not parsed again. */
+export const responseScope = z.string().max(512);
+
 export const lowerHexOfLength = (length: number) =>
   z
     .string()

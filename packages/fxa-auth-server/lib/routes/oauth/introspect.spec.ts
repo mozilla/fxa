@@ -24,6 +24,16 @@ function accessToken() {
   };
 }
 
+// Returns the validation error, or undefined when the value passes.
+function errorOf(validator: any, value: any) {
+  try {
+    validator.validate(value);
+  } catch (error) {
+    return error;
+  }
+  return undefined;
+}
+
 describe('/introspect POST', () => {
   let mocks: any;
   let route: any;
@@ -55,7 +65,7 @@ describe('/introspect POST', () => {
 
   describe('validation', () => {
     function validate(payload: any) {
-      return route.config.validate.payload.validate(payload).error;
+      return errorOf(route.config.validate.payload, payload);
     }
 
     it('fails with no token', () => {
@@ -70,7 +80,7 @@ describe('/introspect POST', () => {
 
   describe('response schema', () => {
     const validateScope = (scope: string) =>
-      route.config.response.schema.validate({ active: true, scope }).error;
+      errorOf(route.config.response.schema, { active: true, scope });
 
     it('accepts a 512-char scope', () => {
       expect(validateScope('a'.repeat(512))).toBeUndefined();

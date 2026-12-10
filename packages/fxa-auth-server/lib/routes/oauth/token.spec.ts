@@ -154,16 +154,16 @@ const tokenRoutesArgMocks = {
 
 let tokenRoutes: any;
 
-function joiRequired(err: any, param: string) {
+function validationRequired(err: any, param: string) {
   expect(err.isJoi).toBe(true);
   expect(err.name).toBe('ValidationError');
   expect(err.details[0].message).toBe(`"${param}" is required`);
 }
 
-function joiNotAllowed(err: any, param: string) {
+function validationRejected(err: any, param: string) {
   expect(err.isJoi).toBe(true);
   expect(err.name).toBe('ValidationError');
-  expect(err.details[0].message).toBe(`"${param}" is not allowed`);
+  expect(err.details[0].message).toBe(`"${param}" is invalid`);
 }
 
 function resetAndMockDeps() {
@@ -215,8 +215,13 @@ describe('/token POST', () => {
 
   describe('input validation', () => {
     function v(req: any, ctx?: any) {
-      const validationSchema = route.config.validate.payload;
-      return validationSchema.validate(req, { context: ctx });
+      try {
+        return {
+          value: route.config.validate.payload.validate(req, { context: ctx }),
+        };
+      } catch (error) {
+        return { error };
+      }
     }
 
     it('fails with no client_id', () => {
@@ -224,7 +229,7 @@ describe('/token POST', () => {
         client_secret: CLIENT_SECRET,
         code: CODE,
       });
-      joiRequired(res.error, 'client_id');
+      validationRequired(res.error, 'client_id');
     });
 
     it('valid client_secret scheme', () => {
@@ -243,7 +248,7 @@ describe('/token POST', () => {
         code: CODE,
       });
 
-      joiRequired(res.error, 'client_secret');
+      validationRequired(res.error, 'client_secret');
     });
 
     it('forbids client_id when authz header provided', () => {
@@ -258,7 +263,7 @@ describe('/token POST', () => {
         }
       );
 
-      joiNotAllowed(res.error, 'client_id');
+      validationRejected(res.error, 'client_id');
     });
 
     it('forbids client_secret when authz header provided', () => {
@@ -274,7 +279,7 @@ describe('/token POST', () => {
         }
       );
 
-      joiNotAllowed(res.error, 'client_secret');
+      validationRejected(res.error, 'client_secret');
     });
 
     describe('pkce', () => {
@@ -298,9 +303,7 @@ describe('/token POST', () => {
 
         expect(res.error.isJoi).toBe(true);
         expect(res.error.name).toBe('ValidationError');
-        expect(res.error.details[0].message).toBe(
-          `"code_verifier" length must be at least 43 characters long`
-        );
+        expect(res.error.details[0].message).toBe('"code_verifier" is invalid');
       });
 
       it('rejects pkce code_verifier that is too big', () => {
@@ -318,9 +321,7 @@ describe('/token POST', () => {
 
         expect(res.error.isJoi).toBe(true);
         expect(res.error.name).toBe('ValidationError');
-        expect(res.error.details[0].message).toBe(
-          `"code_verifier" length must be less than or equal to 128 characters long`
-        );
+        expect(res.error.details[0].message).toBe('"code_verifier" is invalid');
       });
 
       it('rejects pkce code_verifier that contains invalid characters', () => {
@@ -333,9 +334,7 @@ describe('/token POST', () => {
 
         expect(res.error.isJoi).toBe(true);
         expect(res.error.name).toBe('ValidationError');
-        expect(res.error.details[0].message).toBe(
-          `"code_verifier" with value "${bad_code_verifier}" fails to match the required pattern: /^[A-Za-z0-9-_]+$/`
-        );
+        expect(res.error.details[0].message).toBe('"code_verifier" is invalid');
       });
     });
   });
@@ -550,8 +549,11 @@ describe('token exchange grant_type', () => {
 
   describe('input validation', () => {
     function v(req: any) {
-      const validationSchema = route.config.validate.payload;
-      return validationSchema.validate(req);
+      try {
+        return { value: route.config.validate.payload.validate(req) };
+      } catch (error) {
+        return { error };
+      }
     }
 
     it('requires subject_token when grant_type is token-exchange', () => {
@@ -561,7 +563,7 @@ describe('token exchange grant_type', () => {
         subject_token_type: SUBJECT_TOKEN_TYPE_REFRESH,
         scope: OAUTH_SCOPE_RELAY,
       });
-      joiRequired(res.error, 'subject_token');
+      validationRequired(res.error, 'subject_token');
     });
 
     it('requires subject_token_type when grant_type is token-exchange', () => {
@@ -571,7 +573,7 @@ describe('token exchange grant_type', () => {
         subject_token: REFRESH_TOKEN,
         scope: OAUTH_SCOPE_RELAY,
       });
-      joiRequired(res.error, 'subject_token_type');
+      validationRequired(res.error, 'subject_token_type');
     });
 
     it('requires scope when grant_type is token-exchange', () => {
@@ -581,7 +583,7 @@ describe('token exchange grant_type', () => {
         subject_token: REFRESH_TOKEN,
         subject_token_type: SUBJECT_TOKEN_TYPE_REFRESH,
       });
-      joiRequired(res.error, 'scope');
+      validationRequired(res.error, 'scope');
     });
 
     const exchangeWithScope = (scope: string) =>
@@ -610,7 +612,7 @@ describe('token exchange grant_type', () => {
         code: CODE,
         subject_token: REFRESH_TOKEN,
       });
-      joiNotAllowed(res.error, 'subject_token');
+      validationRejected(res.error, 'subject_token');
     });
 
     it('forbids subject_token_type for other grant types', () => {
@@ -621,7 +623,7 @@ describe('token exchange grant_type', () => {
         code: CODE,
         subject_token_type: SUBJECT_TOKEN_TYPE_REFRESH,
       });
-      joiNotAllowed(res.error, 'subject_token_type');
+      validationRejected(res.error, 'subject_token_type');
     });
 
     it('forbids client_secret for token-exchange', () => {
@@ -633,7 +635,7 @@ describe('token exchange grant_type', () => {
         subject_token_type: SUBJECT_TOKEN_TYPE_REFRESH,
         scope: OAUTH_SCOPE_RELAY,
       });
-      joiNotAllowed(res.error, 'client_secret');
+      validationRejected(res.error, 'client_secret');
     });
 
     it('accepts valid token exchange request', () => {
