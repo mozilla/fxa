@@ -3,21 +3,22 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import React from 'react';
-import { act, screen, waitFor } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
-import * as ReactUtils from 'fxa-react/lib/utils';
-import FirefoxPromoBanner, { GLEAN_FLUSH_TIMEOUT_MS } from './index';
+import FirefoxPromoBanner from './index';
 import { Constants } from '../../lib/constants';
 import { isProbablyFirefox, useAccount } from '../../models';
 import { isMobileDevice, isMobileOrTabletDevice } from '../../lib/utilities';
 import GleanMetrics from '../../lib/glean';
 
+const mockSwitchIntegration = jest.fn();
 jest.mock('../../models', () => ({
   __esModule: true,
   isProbablyFirefox: jest.fn(),
   useAccount: jest.fn(),
+  useSwitchIntegration: () => mockSwitchIntegration,
 }));
 
 jest.mock('../../lib/utilities', () => ({
@@ -38,7 +39,6 @@ jest.mock('../../lib/glean', () => ({
       switchToFirefoxSubmit: jest.fn(),
       switchToFirefoxDismiss: jest.fn(),
     },
-    isDone: jest.fn(() => Promise.resolve()),
   },
 }));
 
@@ -48,7 +48,6 @@ const mockIsFirefox = isProbablyFirefox as jest.Mock;
 const mockIsMobileOrTablet = isMobileOrTabletDevice as jest.Mock;
 const mockIsMobileDevice = isMobileDevice as jest.Mock;
 const mockUseAccount = useAccount as jest.Mock;
-let hardNavigateSpy: jest.SpyInstance;
 
 function renderBanner({ isSignedIntoFirefox = false } = {}) {
   return renderWithLocalizationProvider(
@@ -67,14 +66,6 @@ describe('FirefoxPromoBanner', () => {
     mockIsMobileDevice.mockImplementation(
       (client) => client?.deviceType === 'mobile'
     );
-    hardNavigateSpy = jest
-      .spyOn(ReactUtils, 'hardNavigate')
-      .mockImplementation(() => {});
-  });
-
-  afterEach(() => {
-    jest.useRealTimers();
-    hardNavigateSpy.mockRestore();
   });
 
   it('renders the mobile-install variant on desktop Firefox signed into the browser and emits view', () => {
@@ -125,52 +116,14 @@ describe('FirefoxPromoBanner', () => {
     });
   });
 
-  it('hard navigates to /pair so the integration is rebuilt', async () => {
+  it('switches the integration to /pair so it is rebuilt in-app', async () => {
     const user = userEvent.setup();
     mockIsFirefox.mockReturnValue(true);
     mockIsMobileOrTablet.mockReturnValue(false);
-    let flushGlean = () => {};
-    (GleanMetrics.isDone as jest.Mock).mockReturnValueOnce(
-      new Promise<void>((resolve) => (flushGlean = resolve))
-    );
     renderBanner({ isSignedIntoFirefox: true });
 
     await user.click(screen.getByRole('link', { name: 'Connect a device' }));
-    // The submit event must flush before the page unloads.
-    expect(hardNavigateSpy).not.toHaveBeenCalled();
-    flushGlean();
-    await waitFor(() => expect(hardNavigateSpy).toHaveBeenCalledWith('/pair'));
-  });
-
-  it('hard navigates to /pair after the timeout when the Glean flush hangs', async () => {
-    jest.useFakeTimers();
-    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
-    mockIsFirefox.mockReturnValue(true);
-    mockIsMobileOrTablet.mockReturnValue(false);
-    (GleanMetrics.isDone as jest.Mock).mockReturnValueOnce(
-      new Promise<void>(() => {})
-    );
-    renderBanner({ isSignedIntoFirefox: true });
-
-    await user.click(screen.getByRole('link', { name: 'Connect a device' }));
-    await act(() => jest.advanceTimersByTimeAsync(GLEAN_FLUSH_TIMEOUT_MS - 1));
-    expect(hardNavigateSpy).not.toHaveBeenCalled();
-    await act(() => jest.advanceTimersByTimeAsync(1));
-    expect(hardNavigateSpy).toHaveBeenCalledTimes(1);
-    expect(hardNavigateSpy).toHaveBeenCalledWith('/pair');
-  });
-
-  it('hard navigates to /pair when the Glean flush rejects', async () => {
-    const user = userEvent.setup();
-    mockIsFirefox.mockReturnValue(true);
-    mockIsMobileOrTablet.mockReturnValue(false);
-    (GleanMetrics.isDone as jest.Mock).mockImplementationOnce(() =>
-      Promise.reject(new Error('chunk load failed'))
-    );
-    renderBanner({ isSignedIntoFirefox: true });
-
-    await user.click(screen.getByRole('link', { name: 'Connect a device' }));
-    await waitFor(() => expect(hardNavigateSpy).toHaveBeenCalledWith('/pair'));
+    expect(mockSwitchIntegration).toHaveBeenCalledWith('/pair');
   });
 
   it('renders the switch variant on desktop non-Firefox with the desktop download url', () => {
