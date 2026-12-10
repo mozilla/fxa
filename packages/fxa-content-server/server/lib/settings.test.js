@@ -6,6 +6,7 @@
 
 const assert = require('node:assert');
 const { EventEmitter, once } = require('node:events');
+const { join } = require('node:path');
 const express = require('express');
 const proxyquire = require('proxyquire');
 const sinon = require('sinon');
@@ -172,7 +173,11 @@ describe('settings', () => {
         'http-proxy-middleware': { createProxyMiddleware: () => proxy },
         './configuration': {
           get: (key) =>
-            ({ env: 'production', proxy_settings: proxySettings })[key] || '',
+            ({
+              env: 'production',
+              proxy_settings: proxySettings,
+              static_settings_directory: 'prod',
+            })[key] || '',
         },
         '../../../../dist/libs/shared/l10n': {
           supportedLanguages: [],
@@ -204,6 +209,21 @@ describe('settings', () => {
       serveSettingsPage({ path: '/' }, res, () => {});
       assert.ok(proxy.notCalled);
       assert.strictEqual(injectedConfig(res.send.args[0][0]).errorPage, 404);
+    });
+
+    it('reads the built page from the fxa-settings build directory', () => {
+      const readFileSync = sinon
+        .stub()
+        .returns('<meta content="__SERVER_CONFIG__" />');
+      const { serveSettingsPage } = load({
+        proxySettings: false,
+        readFileSync,
+      });
+      serveSettingsPage({ path: '/' }, mockRes(), () => {});
+      sinon.assert.calledWith(
+        readFileSync,
+        join(__dirname, '../../../fxa-settings/build/prod/index.html')
+      );
     });
 
     // Go through Express, which turns a throw or a rejection into next(err).
