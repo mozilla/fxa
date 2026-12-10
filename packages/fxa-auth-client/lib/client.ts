@@ -44,6 +44,10 @@ import type {
   PasskeyWrapCreateResponse,
   PasskeyWrapGetResponse,
   PasswordForgotVerifyOtpResponse,
+  PasswordlessCodeRequest,
+  PasswordlessCodeResponse,
+  PasswordlessConfirmCodeRequest,
+  PasswordlessConfirmCodeResponse,
   PublicKeyCredentialJSON,
   PublicKeyCredentialRequestOptionsJSON,
   RecoveryCodesExistsResponse,
@@ -1400,13 +1404,9 @@ export default class AuthClient {
    */
   async passwordlessSendCode(
     email: string,
-    options: {
-      clientId?: string;
-      service?: string;
-      metricsContext?: MetricsContext;
-    } = {},
+    options: Omit<PasswordlessCodeRequest, 'email'> = {},
     headers?: Headers
-  ): Promise<{}> {
+  ): Promise<PasswordlessCodeResponse> {
     return this.request(
       'POST',
       '/account/passwordless/send_code',
@@ -1421,21 +1421,9 @@ export default class AuthClient {
   async passwordlessConfirmCode(
     email: string,
     code: string,
-    options: {
-      clientId?: string;
-      service?: string;
-      metricsContext?: MetricsContext;
-    } = {},
+    options: Omit<PasswordlessConfirmCodeRequest, 'email' | 'code'> = {},
     headers?: Headers
-  ): Promise<{
-    uid: string;
-    sessionToken: string;
-    verified: boolean;
-    authAt: number;
-    isNewAccount: boolean;
-    verificationMethod?: string;
-    verificationReason?: string;
-  }> {
+  ): Promise<PasswordlessConfirmCodeResponse> {
     return this.request(
       'POST',
       '/account/passwordless/confirm_code',
@@ -1449,13 +1437,9 @@ export default class AuthClient {
    */
   async passwordlessResendCode(
     email: string,
-    options: {
-      clientId?: string;
-      service?: string;
-      metricsContext?: MetricsContext;
-    } = {},
+    options: Omit<PasswordlessCodeRequest, 'email'> = {},
     headers?: Headers
-  ): Promise<{}> {
+  ): Promise<PasswordlessCodeResponse> {
     return this.request(
       'POST',
       '/account/passwordless/resend_code',

@@ -3,7 +3,6 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import { Redis } from 'ioredis';
-import * as isA from 'joi';
 import { StatsD } from 'hot-shots';
 import Container from 'typedi';
 
@@ -13,9 +12,7 @@ import { constructLocalTimeAndDateStrings } from '@fxa/accounts/email-renderer';
 
 import { ConfigType } from '../../config';
 import PASSWORDLESS_DOCS from '../../docs/swagger/passwordless-api';
-import DESCRIPTION from '../../docs/swagger/shared/descriptions';
 import * as random from '../crypto/random';
-import { schema as METRICS_CONTEXT_SCHEMA } from '../metrics/context';
 import { gleanMetrics } from '../metrics/glean';
 import { AuthLogger, AuthRequest } from '../types';
 import { recordSecurityEvent } from './utils/security-event';
@@ -39,6 +36,13 @@ import {
 } from './utils/account';
 import { FxaMailerFormat } from '../senders/fxa-mailer-format';
 import { getClientServiceTags } from '../metrics/client-tags';
+import { zodValidator } from './utils/zod';
+import {
+  passwordlessCodeRequestSchema,
+  passwordlessCodeResponseSchema,
+  passwordlessConfirmCodeRequestSchema,
+  passwordlessConfirmCodeResponseSchema,
+} from '@fxa/accounts/dto';
 
 /**
  * Redis adapter for OTP storage
@@ -637,6 +641,9 @@ export function passwordlessRoutes(
 
   // Enable CORS credentials only when using explicit origins (not wildcard, per CORS spec)
   const enableCredentials = config.corsOrigin && config.corsOrigin[0] !== '*';
+  const codeRequestSchema = passwordlessCodeRequestSchema.extend({
+    email: validators.zodEmail,
+  });
 
   return [
     {
@@ -651,19 +658,10 @@ export function passwordlessRoutes(
         }),
         auth: false,
         validate: {
-          payload: isA.object({
-            email: validators.email().required().description(DESCRIPTION.email),
-            clientId: validators.clientId
-              .optional()
-              .description(DESCRIPTION.clientId),
-            service: validators.service
-              .optional()
-              .description(DESCRIPTION.service),
-            metricsContext: METRICS_CONTEXT_SCHEMA,
-          }),
+          payload: zodValidator(codeRequestSchema),
         },
         response: {
-          schema: isA.object({}),
+          schema: zodValidator(passwordlessCodeResponseSchema),
         },
       },
       handler: (request: AuthRequest) => handler.sendCode(request),
@@ -680,33 +678,17 @@ export function passwordlessRoutes(
         }),
         auth: false,
         validate: {
-          payload: isA.object({
-            email: validators.email().required().description(DESCRIPTION.email),
-            code: isA
-              .string()
-              .length(config.passwordlessOtp.digits)
-              .regex(validators.DIGITS)
-              .required()
-              .description('The OTP code sent to the user email'),
-            clientId: validators.clientId
-              .optional()
-              .description(DESCRIPTION.clientId),
-            service: validators.service
-              .optional()
-              .description(DESCRIPTION.service),
-            metricsContext: METRICS_CONTEXT_SCHEMA,
-          }),
+          payload: zodValidator(
+            passwordlessConfirmCodeRequestSchema.extend({
+              email: validators.zodEmail,
+              code: passwordlessConfirmCodeRequestSchema.shape.code.length(
+                config.passwordlessOtp.digits
+              ),
+            })
+          ),
         },
         response: {
-          schema: isA.object({
-            uid: isA.string().required(),
-            sessionToken: isA.string().required(),
-            verified: isA.boolean().required(),
-            authAt: isA.number().required(),
-            isNewAccount: isA.boolean().required(),
-            verificationMethod: isA.string().valid('totp-2fa').optional(),
-            verificationReason: isA.string().valid('login').optional(),
-          }),
+          schema: zodValidator(passwordlessConfirmCodeResponseSchema),
         },
       },
       handler: (request: AuthRequest) => handler.confirmCode(request),
@@ -723,19 +705,10 @@ export function passwordlessRoutes(
         }),
         auth: false,
         validate: {
-          payload: isA.object({
-            email: validators.email().required().description(DESCRIPTION.email),
-            clientId: validators.clientId
-              .optional()
-              .description(DESCRIPTION.clientId),
-            service: validators.service
-              .optional()
-              .description(DESCRIPTION.service),
-            metricsContext: METRICS_CONTEXT_SCHEMA,
-          }),
+          payload: zodValidator(codeRequestSchema),
         },
         response: {
-          schema: isA.object({}),
+          schema: zodValidator(passwordlessCodeResponseSchema),
         },
       },
       handler: (request: AuthRequest) => handler.resendCode(request),
