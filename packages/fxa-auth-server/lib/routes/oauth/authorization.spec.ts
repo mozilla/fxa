@@ -66,7 +66,7 @@ describe('/authorization POST', () => {
       param: string,
       messagePostfix = 'is required'
     ) {
-      expect(() => Joi.assert(req, validation)).toThrow(
+      expect(() => validation.validate(req)).toThrow(
         expect.objectContaining({
           name: 'ValidationError',
           details: expect.arrayContaining([
@@ -118,45 +118,36 @@ describe('/authorization POST', () => {
     });
 
     it('accepts state parameter', () => {
-      Joi.assert(
-        {
-          client_id: CLIENT_ID,
-          assertion: BASE64URL_STRING,
-          scope: 'bar',
-          state: 'foo',
-        },
-        validation
-      );
+      validation.validate({
+        client_id: CLIENT_ID,
+        assertion: BASE64URL_STRING,
+        scope: 'bar',
+        state: 'foo',
+      });
     });
 
     it('accepts TTL larger than the maximum supported', () => {
       const ONE_YEAR_IN_SECONDS = 31536000;
-      Joi.assert(
-        {
-          client_id: CLIENT_ID,
-          assertion: BASE64URL_STRING,
-          scope: 'bar',
-          state: 'foo',
-          response_type: 'token',
-          ttl: ONE_YEAR_IN_SECONDS,
-        },
-        validation
-      );
+      validation.validate({
+        client_id: CLIENT_ID,
+        assertion: BASE64URL_STRING,
+        scope: 'bar',
+        state: 'foo',
+        response_type: 'token',
+        ttl: ONE_YEAR_IN_SECONDS,
+      });
     });
 
     describe('PKCE params', () => {
       it('accepts code_challenge and code_challenge_method', () => {
-        Joi.assert(
-          {
-            client_id: CLIENT_ID,
-            assertion: BASE64URL_STRING,
-            scope: 'bar',
-            state: 'foo',
-            code_challenge: PKCE_CODE_CHALLENGE,
-            code_challenge_method: PKCE_CODE_CHALLENGE_METHOD,
-          },
-          validation
-        );
+        validation.validate({
+          client_id: CLIENT_ID,
+          assertion: BASE64URL_STRING,
+          scope: 'bar',
+          state: 'foo',
+          code_challenge: PKCE_CODE_CHALLENGE,
+          code_challenge_method: PKCE_CODE_CHALLENGE_METHOD,
+        });
       });
 
       it('validates code_challenge_method', () => {
@@ -170,7 +161,7 @@ describe('/authorization POST', () => {
             code_challenge_method: 'bad_method',
           },
           'code_challenge_method',
-          'must be [S256]'
+          'is invalid'
         );
       });
 
@@ -185,23 +176,20 @@ describe('/authorization POST', () => {
             code_challenge_method: PKCE_CODE_CHALLENGE_METHOD,
           },
           'code_challenge',
-          'length must be 43 characters long'
+          'is invalid'
         );
       });
 
       it('works with response_type code (non-default)', () => {
-        Joi.assert(
-          {
-            client_id: CLIENT_ID,
-            assertion: BASE64URL_STRING,
-            scope: 'bar',
-            state: 'foo',
-            code_challenge: PKCE_CODE_CHALLENGE,
-            code_challenge_method: PKCE_CODE_CHALLENGE_METHOD,
-            response_type: 'code',
-          },
-          validation
-        );
+        validation.validate({
+          client_id: CLIENT_ID,
+          assertion: BASE64URL_STRING,
+          scope: 'bar',
+          state: 'foo',
+          code_challenge: PKCE_CODE_CHALLENGE,
+          code_challenge_method: PKCE_CODE_CHALLENGE_METHOD,
+          response_type: 'code',
+        });
       });
 
       it('fails with response_type token', () => {
@@ -216,7 +204,7 @@ describe('/authorization POST', () => {
             response_type: 'token',
           },
           'code_challenge',
-          'is not allowed'
+          'is invalid'
         );
       });
     });
@@ -1849,4 +1837,253 @@ describe('/authorization POST redirect_uri validation', () => {
       expect(error).toBeUndefined();
     }
   );
+});
+
+describe('/authorization POST DTO parity with Joi', () => {
+  const validators = require('../../oauth/validators');
+  const { zodValidator } = require('../utils/zod');
+  const {
+    oauthAssertionAuthorizationRequestSchemaFor,
+    oauthAssertionAuthorizationResponseSchemaFor,
+  } = require('@fxa/accounts/dto');
+  const MAX_TTL_S = 3600;
+  const ACCESS_TOKEN = 'a'.repeat(64);
+
+  // The Joi schemas the route had, as the reference for parity.
+  const joiRequestFor = (schemes: string[]) =>
+    Joi.object({
+      client_id: validators.clientId,
+      assertion: validators.assertion.required(),
+      redirect_uri: Joi.string().max(256).uri({ scheme: schemes }),
+      scope: validators.scope.required(),
+      response_type: Joi.string().valid('code', 'token').default('code'),
+      state: Joi.string().max(512).when('response_type', {
+        is: 'token',
+        then: Joi.optional(),
+        otherwise: Joi.required(),
+      }),
+      ttl: Joi.number().positive().default(MAX_TTL_S).when('response_type', {
+        is: 'token',
+        then: Joi.optional(),
+        otherwise: Joi.forbidden(),
+      }),
+      access_type: Joi.string()
+        .valid('offline', 'online')
+        .default('online')
+        .optional(),
+      code_challenge_method: Joi.string()
+        .valid('S256')
+        .when('response_type', {
+          is: 'code',
+          then: Joi.optional(),
+          otherwise: Joi.forbidden(),
+        })
+        .when('code_challenge', {
+          is: Joi.string().required(),
+          then: Joi.required(),
+        }),
+      code_challenge: Joi.string().length(43).when('response_type', {
+        is: 'code',
+        then: Joi.optional(),
+        otherwise: Joi.forbidden(),
+      }),
+      keys_jwe: validators.jwe.when('response_type', {
+        is: 'code',
+        then: Joi.optional(),
+        otherwise: Joi.forbidden(),
+      }),
+      acr_values: Joi.string().max(256).optional().allow(null),
+      max_age: Joi.number().integer().min(0).optional().allow(null),
+      resource: validators.resourceUrl.when('response_type', {
+        is: 'token',
+        then: Joi.optional(),
+        otherwise: Joi.forbidden(),
+      }),
+      service: validators.service.optional(),
+      prompt: Joi.string().valid('none', 'login', 'consent').optional(),
+    });
+  const joiResponse = Joi.object()
+    .keys({
+      redirect: Joi.string(),
+      code: Joi.string(),
+      state: Joi.string(),
+      access_token: validators.accessToken,
+      token_type: Joi.string().valid('bearer'),
+      scope: Joi.string().allow(''),
+      auth_at: Joi.number(),
+      expires_in: Joi.number(),
+    })
+    .with('access_token', ['token_type', 'scope', 'auth_at', 'expires_in'])
+    .with('code', ['state', 'redirect', 'scope'])
+    .without('code', ['access_token']);
+
+  const zodRequestFor = (schemes: string[]) =>
+    oauthAssertionAuthorizationRequestSchemaFor({
+      clientId: 16,
+      maxTtl: MAX_TTL_S,
+      allowedSchemes: schemes,
+    });
+  const zodResponse = oauthAssertionAuthorizationResponseSchemaFor({
+    token: 64,
+  });
+
+  // A ScopeSet compares by its scope values.
+  const plain = (value: any) =>
+    value?.scope?.getScopeValues
+      ? { ...value, scope: value.scope.getScopeValues() }
+      : value;
+  const joiResult = (schemes: string[], value: object) => {
+    const { error, value: out } = joiRequestFor(schemes).validate(value, {
+      stripUnknown: true,
+    });
+    return error ? 'invalid' : plain(out);
+  };
+  const zodResult = (schemes: string[], value: object) => {
+    const result = zodRequestFor(schemes).safeParse(value);
+    return result.success ? plain(result.data) : 'invalid';
+  };
+
+  const base = {
+    client_id: CLIENT_ID,
+    assertion: BASE64URL_STRING,
+    scope: 'profile',
+  };
+  const code = { ...base, state: 'foo' };
+  const token = { ...base, response_type: 'token' };
+  const pkce = {
+    code_challenge: PKCE_CODE_CHALLENGE,
+    code_challenge_method: PKCE_CODE_CHALLENGE_METHOD,
+  };
+
+  it.each([
+    ['a code request', code],
+    ['a code request with an unknown key', { ...code, extra: 1 }],
+    ['a code request without state', base],
+    ['a code request with an empty state', { ...base, state: '' }],
+    ['a code request with ttl', { ...code, ttl: 60 }],
+    ['a code request with resource', { ...code, resource: 'https://x.com' }],
+    ['a code request with PKCE', { ...code, ...pkce }],
+    [
+      'a code request with only code_challenge',
+      { ...code, code_challenge: PKCE_CODE_CHALLENGE },
+    ],
+    [
+      'a code request with only code_challenge_method',
+      { ...code, code_challenge_method: PKCE_CODE_CHALLENGE_METHOD },
+    ],
+    ['a code request with keys_jwe', { ...code, keys_jwe: 'a.b.c.d.e' }],
+    ['a token request', token],
+    ['a token request with state', { ...token, state: 'foo' }],
+    ['a token request with a string ttl', { ...token, ttl: '60' }],
+    ['a token request with ttl 0', { ...token, ttl: 0 }],
+    ['a token request with resource', { ...token, resource: 'https://x.com' }],
+    [
+      'a token request with a resource fragment',
+      { ...token, resource: 'https://x.com#a' },
+    ],
+    ['a token request with PKCE', { ...token, ...pkce }],
+    ['a token request with keys_jwe', { ...token, keys_jwe: 'a.b.c.d.e' }],
+    ['an unknown response_type', { ...code, response_type: 'bogus' }],
+    ['no assertion', { client_id: CLIENT_ID, scope: 'profile', state: 'x' }],
+    ['an empty scope', { ...code, scope: '' }],
+    ['an invalid scope', { ...code, scope: 'profile\\' }],
+    [
+      'null acr_values and max_age',
+      { ...code, acr_values: null, max_age: null },
+    ],
+    ['a string max_age', { ...code, max_age: '5' }],
+    ['a negative max_age', { ...code, max_age: -1 }],
+    ['access_type offline', { ...code, access_type: 'offline' }],
+    ['a bad prompt', { ...code, prompt: 'always' }],
+  ])('matches Joi for %s', (_, value) => {
+    expect(zodResult(['https'], value)).toEqual(joiResult(['https'], value));
+  });
+
+  it.each([
+    [['https'], 'https://example.com/cb'],
+    [['https'], 'http://example.com/cb'],
+    [['https'], 'ftp://example.com/cb'],
+    [['https'], 'not a uri'],
+    [['https', 'http'], 'http://localhost:8080/cb'],
+    [['https', 'http'], 'HTTP://example.com/cb'],
+  ])('with schemes %j matches Joi for redirect_uri %s', (schemes, uri) => {
+    const value = { ...code, redirect_uri: uri };
+    expect(zodResult(schemes, value)).toEqual(joiResult(schemes, value));
+  });
+
+  it('gives the handler scope as a ScopeSet', () => {
+    const { scope } = zodRequestFor(['https']).parse(code);
+    expect(scope.getScopeValues()).toEqual(['profile']);
+  });
+
+  it.each([
+    ['a code', { code: 'c', state: 's', redirect: 'r', scope: 'profile' }],
+    ['a code without redirect', { code: 'c', state: 's', scope: 'profile' }],
+    [
+      'a code with an access_token',
+      {
+        code: 'c',
+        state: 's',
+        redirect: 'r',
+        scope: 'profile',
+        access_token: ACCESS_TOKEN,
+        token_type: 'bearer',
+        auth_at: 1,
+        expires_in: 1,
+      },
+    ],
+    [
+      'an access_token',
+      {
+        access_token: ACCESS_TOKEN,
+        token_type: 'bearer',
+        scope: '',
+        auth_at: 1,
+        expires_in: 1,
+      },
+    ],
+    [
+      'an access_token without expires_in',
+      {
+        access_token: ACCESS_TOKEN,
+        token_type: 'bearer',
+        scope: '',
+        auth_at: 1,
+      },
+    ],
+    ['an empty body', {}],
+    ['an undeclared key', { other: 1 }],
+    ['a bad token_type', { token_type: 'mac' }],
+  ])('response matches Joi for %s', (_, value) => {
+    expect(zodResponse.safeParse(value).success).toBe(
+      !joiResponse.validate(value).error
+    );
+  });
+
+  it('accepts a form body with a string ttl and an unknown key over Hapi', async () => {
+    const Hapi = require('@hapi/hapi');
+    const server = Hapi.server();
+    server.route({
+      method: 'POST',
+      path: '/authorization',
+      options: {
+        payload: {
+          allow: ['application/json', 'application/x-www-form-urlencoded'],
+        },
+        validate: { payload: zodValidator(zodRequestFor(['https'])) },
+      },
+      handler: (request: any) => ({
+        ttl: request.payload.ttl,
+        scope: request.payload.scope.getScopeValues(),
+      }),
+    });
+    const res = await server.inject({
+      method: 'POST',
+      url: '/authorization',
+      headers: { 'content-type': 'application/x-www-form-urlencoded' },
+      payload: `client_id=${CLIENT_ID}&assertion=${BASE64URL_STRING}&scope=profile&response_type=token&ttl=60&extra=1`,
+    });
+    expect(res.statusCode).toBe(200);
+    expect(res.result).toEqual({ ttl: 60, scope: ['profile'] });
+  });
 });
