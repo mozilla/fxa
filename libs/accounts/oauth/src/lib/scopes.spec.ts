@@ -260,7 +260,7 @@ describe('oauth/scopes', () => {
   describe('scope union', () => {
     // [A, B, C] => "A.union(B) is C"
     it.each([
-      ['profile', 'profile:email', 'profile'],
+      ['profile', 'profile:email', 'profile profile:email'],
       [
         'profile:write https://identity.mozilla.com/apps/oldsync',
         'profile:write',
@@ -270,7 +270,7 @@ describe('oauth/scopes', () => {
       [
         'one two:too three:won',
         'two:write three:to four',
-        'one three:won two:write three:to four',
+        'one two:too three:won two:write three:to four',
       ],
     ])('scopes "%s" and "%s" union to "%s"', (s1, s2, result) => {
       expect(
@@ -337,11 +337,62 @@ describe('oauth/scopes', () => {
       s.add(['one', 'three']);
       expect(s.toString()).toEqual('one two:too three');
       s.add(['one', 'two:too:write']);
-      expect(s.toString()).toEqual('one three two:too:write');
+      expect(s.toString()).toEqual('one two:too three two:too:write');
       s.add(['three', 'two']);
-      expect(s.toString()).toEqual('one three two:too:write two');
+      expect(s.toString()).toEqual('one two:too three two:too:write two');
       s.add(['three:write', 'two:write']);
-      expect(s.toString()).toEqual('one three:write two:write');
+      expect(s.toString()).toEqual(
+        'one two:too three two:too:write two three:write two:write'
+      );
+    });
+  });
+
+  describe('implied scope values', () => {
+    it('keeps values implied by a broader one', () => {
+      expect(
+        scopes.fromString('profile profile:uid profile:write').toString()
+      ).toEqual('profile profile:uid profile:write');
+    });
+
+    it('still checks implication against the broader value', () => {
+      const s = scopes.fromString('profile profile:write');
+      expect(s.contains('profile:email:write')).toBe(true);
+      expect(s.contains('basket')).toBe(false);
+    });
+
+    it('drops exact duplicates', () => {
+      expect(scopes.fromString('profile profile').toString()).toEqual(
+        'profile'
+      );
+    });
+
+    // [A, B, C] => "A.difference(B) is C"
+    it.each([
+      ['profile profile:write foo', 'foo', 'profile profile:write'],
+      ['profile profile:write foo', 'profile:write', 'foo'],
+      ['profile profile:uid', 'profile:uid', 'profile'],
+      ['profile profile:uid', 'profile', ''],
+    ])('scopes "%s" and "%s" difference to "%s"', (s1, s2, result) => {
+      expect(
+        scopes.fromString(s1).difference(scopes.fromString(s2)).toString()
+      ).toEqual(result);
+    });
+
+    it('intersects through an implied value', () => {
+      expect(
+        scopes
+          .fromString('profile profile:uid')
+          .intersects(scopes.fromString('profile:uid:write'))
+      ).toBe(true);
+    });
+
+    it('keeps implied values through filtered', () => {
+      expect(
+        scopes
+          .fromString('profile profile:email clients')
+          .filtered(scopes.fromString('profile'))
+          .toString()
+      ).toEqual('profile profile:email');
     });
   });
 

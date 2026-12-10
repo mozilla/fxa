@@ -17,10 +17,27 @@ describe('oauth scope validator', () => {
     expect(value.isEmpty()).toBe(true);
   });
 
-  it('rejects a scope string longer than 256 characters', () => {
-    const { error } = validators.scope.validate('a'.repeat(257));
+  it('accepts a scope string of 512 characters', () => {
+    const { error } = validators.scope.validate('a'.repeat(512));
+    expect(error).toBeUndefined();
+  });
+
+  it('rejects a scope string longer than 512 characters', () => {
+    const { error } = validators.scope.validate('a'.repeat(513));
     expect(error).toBeDefined();
     expect(error.message).toContain('needs to be a valid scope string');
+  });
+
+  it('accepts a 512 character response scope', () => {
+    expect(
+      validators.responseScope.validate('a'.repeat(512)).error
+    ).toBeUndefined();
+  });
+
+  it('rejects a response scope longer than 512 characters', () => {
+    expect(
+      validators.responseScope.validate('a'.repeat(513)).error
+    ).toBeDefined();
   });
 
   it('rejects an oversized many-component scope before expansion', () => {

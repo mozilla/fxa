@@ -170,20 +170,6 @@ class ScopeSet {
   }
 
   /*
-   * Iterate over the scopes in this `ScopeSet` that are implied by
-   * the given scope.
-   *
-   */
-  _iterImpliedScopes(implicant: string, cb: (s: string) => void) {
-    const impliedScopes = this._implicantsToScopes[implicant];
-    if (impliedScopes) {
-      for (const impliedScope of impliedScopes) {
-        cb(impliedScope);
-      }
-    }
-  }
-
-  /*
    * Search through the scopes in this `ScopeSet` to see whether
    * any matches the given predicate function.  The search terminates
    * at the first successful match.
@@ -215,22 +201,14 @@ class ScopeSet {
 
   /*
    * Add a scope to this `ScopeSet`.
-   * The new scope may imply some scopes that are already in
-   * the set, in which case the redundant scopes will be removed in
-   * order to keep memory usage down and simplify further handling.
+   * Scopes implied by another member are kept; only exact duplicates
+   * are skipped.
    *
    */
   _addScope(scope: string, implicants: Set<string>) {
-    // If the scope is already implied by something in this `ScopeSet`,
-    // then we can safely ignore it.
-    if (this._hasSomeScope(implicants)) {
+    if (this._hasScope(scope)) {
       return;
     }
-    // If the new scope implies some scopes that are already in this
-    // `ScopeSet`, then those scopes are now redundant and can be removed.
-    this._iterImpliedScopes(scope, (implied) => {
-      this._removeScope(implied);
-    });
     // Add it into the bi-directional mapping.
     this._scopesToImplicants[scope] = implicants;
     for (const implicant of implicants) {
@@ -239,25 +217,6 @@ class ScopeSet {
       }
       this._implicantsToScopes[implicant].add(scope);
     }
-  }
-
-  /*
-   * Remove a scope from this `ScopeSet`.
-   *
-   * This must maintain the bi-directional mapping between
-   * scopes and their implicants.
-   *
-   */
-  _removeScope(scope: string) {
-    const implicants = this._scopesToImplicants[scope];
-    for (const implicant of implicants) {
-      const impliedScopes = this._implicantsToScopes[implicant];
-      impliedScopes.delete(scope);
-      if (impliedScopes.size === 0) {
-        delete this._implicantsToScopes[implicant];
-      }
-    }
-    delete this._scopesToImplicants[scope];
   }
 
   toString() {
@@ -302,7 +261,7 @@ class ScopeSet {
    * Add scope values from another `ScopeSet`.
    *
    * `A.add(B)` modifies `A` in-place to add the scope values from `B`,
-   * removing any redundant entries.
+   * skipping exact duplicates.
    *
    * Importantly, aggregating multiple `ScopeSet` instances into a single
    * set by repeatedly calling this method is linear in the number of
@@ -412,22 +371,16 @@ class ScopeSet {
   }
 
   /**
-   * Get the combined set of scope values implied by either this `ScopeSet`
-   * or another.
+   * Get the combined scope values of this `ScopeSet` and another.
    *
-   * `A.union(B)` returns the smallest set of scope values that are implied
-   * either `A` or `B` (or both).  It returns a new `ScopeSet` object.
+   * `A.union(B)` returns the scope values of both `A` and `B`, without
+   * exact duplicates.  It returns a new `ScopeSet` object.
    *
    */
   union(other: Coerceable) {
-    other = coerce(other);
     const result = new ScopeSet();
-    this._iterScopes((scope, implicants) => {
-      result._addScope(scope, implicants);
-    });
-    other._iterScopes((scope, implicants) => {
-      result._addScope(scope, implicants);
-    });
+    result.add(this);
+    result.add(other);
     return result;
   }
 }

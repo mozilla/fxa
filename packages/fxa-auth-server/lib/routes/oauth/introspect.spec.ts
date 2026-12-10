@@ -69,17 +69,15 @@ describe('/introspect POST', () => {
   });
 
   describe('response schema', () => {
-    it('accepts a scope string over 256 chars', () => {
-      const scope = Array.from(
-        { length: 12 },
-        (_, i) => `https://identity.mozilla.com/apps/test-${i}`
-      ).join(' ');
-      expect(scope.length).toBeGreaterThan(256);
-      const { error } = route.config.response.schema.validate({
-        active: true,
-        scope,
-      });
-      expect(error).toBeUndefined();
+    const validateScope = (scope: string) =>
+      route.config.response.schema.validate({ active: true, scope }).error;
+
+    it('accepts a 512-char scope', () => {
+      expect(validateScope('a'.repeat(512))).toBeUndefined();
+    });
+
+    it('rejects a 513-char scope', () => {
+      expect(validateScope('a'.repeat(513)).message).toContain('scope');
     });
   });
 
