@@ -10,10 +10,17 @@ import {
   oauthDestroyBasicAuthRequestSchema,
   oauthDestroyHeadersSchema,
   oauthDestroyRequestSchema,
+  oauthIntrospectRequestSchema,
+  oauthIntrospectResponseSchema,
+  oauthServerDestroyRequestSchemaFor,
+  oauthServerDestroyResponseSchema,
+  oauthServerTokenRequestSchemaFor,
+  oauthServerTokenResponseSchemaFor,
   oauthTokenRequestSchema,
   oauthTokenResponseSchema,
   scopedKeyDataRequestSchema,
   scopedKeyDataResponseSchema,
+  DEFAULT_OAUTH_HEX_LENGTHS,
 } from '@fxa/accounts/dto';
 import { zodValidator } from '../utils/zod';
 
@@ -21,6 +28,9 @@ const mocks = require('../../../test/mocks');
 
 const validators = require('../../oauth/validators');
 const { clientAuthValidators } = require('../../oauth/client');
+const { config } = require('../../../config');
+
+const MAX_TTL_S = config.get('oauthServer.expiration.accessToken') / 1000;
 
 const CLIENT_ID = '5882386c6d801776';
 const CLIENT_SECRET = 'a'.repeat(64);
@@ -154,6 +164,146 @@ const joiDestroyRequest = Joi.object({
     validators.refreshToken
   ),
   token_type_hint: Joi.string().max(64).optional(),
+});
+
+const joiServerTokenRequest = Joi.object({
+  client_id: clientAuthValidators.clientId,
+  client_secret: clientAuthValidators.clientSecret
+    .when('code_verifier', {
+      is: Joi.string().required(),
+      then: Joi.forbidden(),
+    })
+    .when('grant_type', {
+      is: 'refresh_token',
+      then: Joi.optional(),
+    })
+    .when('grant_type', {
+      is: 'fxa-credentials',
+      then: Joi.optional(),
+    })
+    .when('grant_type', {
+      is: EXCHANGE,
+      then: Joi.forbidden(),
+    }),
+
+  redirect_uri: validators.redirectUri.optional().when('grant_type', {
+    is: 'authorization_code',
+    otherwise: Joi.forbidden(),
+  }),
+
+  grant_type: Joi.string()
+    .valid('authorization_code', 'refresh_token', 'fxa-credentials', EXCHANGE)
+    .default('authorization_code')
+    .optional(),
+
+  ttl: Joi.number().positive().default(MAX_TTL_S).optional(),
+
+  scope: Joi.alternatives()
+    .conditional('grant_type', {
+      is: 'refresh_token',
+      then: validators.scope.optional(),
+    })
+    .conditional('grant_type', {
+      is: 'fxa-credentials',
+      then: validators.scope.required(),
+    })
+    .conditional('grant_type', {
+      is: EXCHANGE,
+      then: validators.scope.required(),
+      otherwise: Joi.forbidden(),
+    }),
+
+  access_type: Joi.string()
+    .valid('offline', 'online')
+    .default('online')
+    .optional()
+    .when('grant_type', {
+      is: 'fxa-credentials',
+      otherwise: Joi.forbidden(),
+    }),
+
+  code: Joi.string()
+    .length(64)
+    .regex(validators.HEX_STRING)
+    .required()
+    .when('grant_type', {
+      is: 'authorization_code',
+      otherwise: Joi.forbidden(),
+    }),
+
+  code_verifier: validators.codeVerifier.when('code', {
+    is: Joi.string().required(),
+    otherwise: Joi.forbidden(),
+  }),
+
+  refresh_token: validators.token.required().when('grant_type', {
+    is: 'refresh_token',
+    otherwise: Joi.forbidden(),
+  }),
+
+  assertion: validators.assertion.required().when('grant_type', {
+    is: 'fxa-credentials',
+    otherwise: Joi.forbidden(),
+  }),
+  subject_token: validators.token.when('grant_type', {
+    is: EXCHANGE,
+    then: Joi.required(),
+    otherwise: Joi.forbidden(),
+  }),
+
+  subject_token_type: Joi.string().valid(REFRESH_TYPE).when('grant_type', {
+    is: EXCHANGE,
+    then: Joi.required(),
+    otherwise: Joi.forbidden(),
+  }),
+
+  ppid_seed: validators.ppidSeed.optional(),
+
+  resource: validators.resourceUrl.optional(),
+});
+
+const joiServerTokenResponse = Joi.object().keys({
+  access_token: validators.accessToken.required(),
+  refresh_token: validators.token,
+  id_token: validators.assertion,
+  session_token_id: validators.sessionTokenId.optional(),
+  scope: validators.responseScope.required(),
+  token_type: Joi.string().valid('bearer').required(),
+  expires_in: Joi.number().max(MAX_TTL_S).required(),
+  auth_at: Joi.number(),
+  keys_jwe: validators.jwe.optional(),
+});
+
+const joiServerDestroyRequest = Joi.object()
+  .keys({
+    client_id: clientAuthValidators.clientId.optional(),
+    client_secret: clientAuthValidators.clientSecret.allow('').optional(),
+    access_token: validators.accessToken,
+    refresh_token: validators.token,
+    refresh_token_id: validators.token,
+  })
+  .rename('token', 'access_token')
+  .xor('access_token', 'refresh_token', 'refresh_token_id');
+
+const joiIntrospectRequest = Joi.object({
+  token: Joi.string().required(),
+  token_type_hint: Joi.string().equal('access_token', 'refresh_token'),
+});
+
+const joiIntrospectResponse = Joi.object().keys({
+  active: Joi.boolean().required(),
+  scope: validators.responseScope.optional(),
+  client_id: validators.clientId.optional(),
+  token_type: Joi.string().equal('access_token', 'refresh_token'),
+  exp: Joi.number().optional(),
+  iat: Joi.number().optional(),
+  sub: Joi.string().optional(),
+  iss: Joi.string().optional(),
+  jti: Joi.string().optional(),
+  'fxa-lastUsedAt': Joi.number().optional(),
+  acr: Joi.string().optional(),
+  auth_time: Joi.number().optional(),
+  amr: Joi.array().items(Joi.string()).optional(),
 });
 
 const joiScopedKeyDataRequest = Joi.object({
@@ -650,5 +800,529 @@ describe('POST /oauth/token over Hapi', () => {
     });
     expect(res.statusCode).toBe(200);
     expect(res.result).toEqual({ ttl: 3600, scope: ['profile'] });
+  });
+});
+
+// The first error's path, which the OAuth server returns in validation.keys.
+function joiOutcome(schema: Joi.Schema, value: unknown, context?: object) {
+  const { error, value: out } = schema.validate(value, {
+    stripUnknown: true,
+    context,
+  });
+  return error ? { error: error.details[0].path } : plain(out);
+}
+function zodOutcome(schema: any, value: unknown) {
+  const result = schema.safeParse(value);
+  return result.success
+    ? plain(result.data)
+    : { error: result.error.issues[0].path };
+}
+
+describe('POST /token DTO parity with Joi', () => {
+  const ASSERTION = 'a'.repeat(60);
+  const basicAuth = { authorization: `Basic ${'a'.repeat(20)}` };
+  const schemaFor = (headers: Record<string, string>) =>
+    oauthServerTokenRequestSchemaFor(DEFAULT_OAUTH_HEX_LENGTHS, {
+      basicAuth: !!headers.authorization,
+      code: 64,
+      maxTtl: MAX_TTL_S,
+    });
+  // Joi defaulted access_type on every grant; only fxa-credentials reads it.
+  const joiServerToken = (value: unknown, headers: object) => {
+    const out: any = joiOutcome(joiServerTokenRequest, value, { headers });
+    if (out.grant_type && out.grant_type !== 'fxa-credentials') {
+      delete out.access_type;
+    }
+    return out;
+  };
+
+  const code = { client_id: CLIENT_ID, code: CODE };
+  const refresh = {
+    grant_type: 'refresh_token',
+    client_id: CLIENT_ID,
+    refresh_token: REFRESH_TOKEN,
+  };
+  const credentials = {
+    grant_type: 'fxa-credentials',
+    client_id: CLIENT_ID,
+    assertion: ASSERTION,
+    scope: SCOPE,
+  };
+  const exchange = {
+    grant_type: EXCHANGE,
+    client_id: CLIENT_ID,
+    subject_token: REFRESH_TOKEN,
+    subject_token_type: REFRESH_TYPE,
+    scope: SCOPE,
+  };
+
+  it.each([
+    ['a code with a verifier', {}, { ...code, code_verifier: VERIFIER }],
+    ['a code with a secret', {}, { ...code, client_secret: CLIENT_SECRET }],
+    ['a code with neither', {}, code],
+    [
+      'a code with both',
+      {},
+      { ...code, client_secret: CLIENT_SECRET, code_verifier: VERIFIER },
+    ],
+    [
+      'an explicit code grant',
+      {},
+      { ...code, grant_type: 'authorization_code', code_verifier: VERIFIER },
+    ],
+    ['a code with a ttl', {}, { ...code, code_verifier: VERIFIER, ttl: 3600 }],
+    [
+      'a code with a verifier that has a dot',
+      {},
+      { ...code, code_verifier: `${VERIFIER}.` },
+    ],
+    [
+      'a code with a redirect_uri',
+      {},
+      {
+        ...code,
+        code_verifier: VERIFIER,
+        redirect_uri: 'https://example.com/cb?a=b',
+      },
+    ],
+    [
+      'a code with a bad redirect_uri',
+      {},
+      { ...code, code_verifier: VERIFIER, redirect_uri: 'https://ex ample' },
+    ],
+    [
+      'a code with a scope',
+      {},
+      { ...code, code_verifier: VERIFIER, scope: SCOPE },
+    ],
+    [
+      'a code with an access_type',
+      {},
+      { ...code, code_verifier: VERIFIER, access_type: 'online' },
+    ],
+    [
+      'a code with a refresh_token',
+      {},
+      { ...code, code_verifier: VERIFIER, refresh_token: REFRESH_TOKEN },
+    ],
+    [
+      'a code with a subject_token',
+      {},
+      { ...code, code_verifier: VERIFIER, subject_token: REFRESH_TOKEN },
+    ],
+    ['a short code', {}, { ...code, code: 'ab', code_verifier: VERIFIER }],
+    [
+      'an uppercase code',
+      {},
+      { ...code, code: CODE.toUpperCase(), code_verifier: VERIFIER },
+    ],
+    [
+      'a code with a ppid_seed and a resource',
+      {},
+      {
+        ...code,
+        code_verifier: VERIFIER,
+        ppid_seed: '7',
+        resource: 'https://example.com/api',
+      },
+    ],
+    ['a refresh token', {}, refresh],
+    [
+      'a refresh token with a scope and a ttl',
+      {},
+      { ...refresh, scope: SCOPE, ttl: 3600 },
+    ],
+    ['a refresh token with a string ttl', {}, { ...refresh, ttl: '3600' }],
+    ['a refresh token with a zero ttl', {}, { ...refresh, ttl: 0 }],
+    ['a refresh token with a bad ttl', {}, { ...refresh, ttl: 'soon' }],
+    ['a refresh token with an empty scope', {}, { ...refresh, scope: '' }],
+    ['a refresh token with a bad scope', {}, { ...refresh, scope: 'a"b' }],
+    [
+      'a refresh token with a secret',
+      {},
+      { ...refresh, client_secret: CLIENT_SECRET },
+    ],
+    [
+      'a refresh token with a verifier',
+      {},
+      { ...refresh, code_verifier: VERIFIER },
+    ],
+    [
+      'a refresh token with a redirect_uri',
+      {},
+      { ...refresh, redirect_uri: 'https://example.com' },
+    ],
+    [
+      'an uppercase refresh token',
+      {},
+      { ...refresh, refresh_token: REFRESH_TOKEN.toUpperCase() },
+    ],
+    ['a refresh token with an unknown key', {}, { ...refresh, extra: 1 }],
+    ['credentials', {}, credentials],
+    ['offline credentials', {}, { ...credentials, access_type: 'offline' }],
+    [
+      'credentials with a bad access_type',
+      {},
+      { ...credentials, access_type: 'later' },
+    ],
+    ['credentials with no scope', {}, { ...credentials, scope: undefined }],
+    ['credentials with an empty scope', {}, { ...credentials, scope: '' }],
+    [
+      'credentials with no assertion',
+      {},
+      { ...credentials, assertion: undefined },
+    ],
+    [
+      'credentials with a secret',
+      {},
+      { ...credentials, client_secret: CLIENT_SECRET },
+    ],
+    ['a token exchange', {}, exchange],
+    [
+      'a token exchange with no client_id',
+      {},
+      { ...exchange, client_id: undefined },
+    ],
+    [
+      'a token exchange with a secret',
+      {},
+      { ...exchange, client_secret: CLIENT_SECRET },
+    ],
+    ['a token exchange with no scope', {}, { ...exchange, scope: undefined }],
+    [
+      'a token exchange with a bad type',
+      {},
+      { ...exchange, subject_token_type: 'x' },
+    ],
+    [
+      'a token exchange with no subject_token',
+      {},
+      { ...exchange, subject_token: undefined },
+    ],
+    ['an unknown grant', {}, { ...refresh, grant_type: 'password' }],
+    ['a null grant', {}, { ...refresh, grant_type: null }],
+    ['no client_id', {}, { code: CODE, client_secret: CLIENT_SECRET }],
+    [
+      'an uppercase client_id',
+      {},
+      { ...refresh, client_id: CLIENT_ID.toUpperCase() },
+    ],
+    ['a non-object', {}, 'grant'],
+    ['Basic auth with a code', basicAuth, { code: CODE }],
+    [
+      'Basic auth with a code and a verifier',
+      basicAuth,
+      { code: CODE, code_verifier: VERIFIER },
+    ],
+    [
+      'Basic auth with a code and a secret',
+      basicAuth,
+      { code: CODE, client_secret: CLIENT_SECRET },
+    ],
+    ['an array body', {}, []],
+    ['Basic auth with a client_id', basicAuth, { ...refresh }],
+    [
+      'Basic auth with a refresh token and a secret',
+      basicAuth,
+      {
+        grant_type: 'refresh_token',
+        refresh_token: REFRESH_TOKEN,
+        client_secret: CLIENT_SECRET,
+      },
+    ],
+    [
+      'Basic auth with credentials and a secret',
+      basicAuth,
+      { ...credentials, client_id: undefined, client_secret: CLIENT_SECRET },
+    ],
+    [
+      'Basic auth with a token exchange',
+      basicAuth,
+      { ...exchange, client_id: undefined },
+    ],
+  ])('agrees on %s', (_, headers, value) => {
+    expect(zodOutcome(schemaFor(headers), value)).toEqual(
+      joiServerToken(value, headers)
+    );
+  });
+
+  const reply = {
+    access_token: 'd'.repeat(64),
+    scope: SCOPE,
+    token_type: 'bearer',
+    expires_in: 3600,
+  };
+  it.each([
+    ['a minimal reply', reply],
+    [
+      'a full reply',
+      {
+        ...reply,
+        refresh_token: REFRESH_TOKEN,
+        id_token: ASSERTION,
+        session_token_id: CODE,
+        auth_at: 1,
+        keys_jwe: JWE,
+      },
+    ],
+    ['a JWT access token', { ...reply, access_token: JWT }],
+    ['an empty scope', { ...reply, scope: '' }],
+    ['an unparsed scope', { ...reply, scope: 'a"b' }],
+    ['a long scope', { ...reply, scope: 'a'.repeat(513) }],
+    ['a long expires_in', { ...reply, expires_in: MAX_TTL_S + 1 }],
+    ['a missing expires_in', { ...reply, expires_in: undefined }],
+    ['another token_type', { ...reply, token_type: 'mac' }],
+    ['a session_token', { ...reply, session_token: CODE }],
+    ['an undeclared key', { ...reply, extra: 1 }],
+  ])('agrees on the response for %s', (_, value) => {
+    expect(
+      zodResponse(
+        oauthServerTokenResponseSchemaFor(DEFAULT_OAUTH_HEX_LENGTHS, MAX_TTL_S),
+        value
+      )
+    ).toBe(joiResponse(joiServerTokenResponse, value));
+  });
+});
+
+describe('POST /destroy DTO parity with Joi', () => {
+  const basicAuth = { authorization: `Basic ${'a'.repeat(20)}` };
+  const schemaFor = (headers: Record<string, string>) =>
+    oauthServerDestroyRequestSchemaFor(DEFAULT_OAUTH_HEX_LENGTHS, {
+      basicAuth: !!headers.authorization,
+    });
+  const ACCESS = 'd'.repeat(64);
+
+  it.each([
+    ['a token', {}, { token: ACCESS }],
+    ['a JWT token', {}, { token: JWT }],
+    ['an access_token', {}, { access_token: ACCESS }],
+    ['a refresh_token', {}, { refresh_token: REFRESH_TOKEN }],
+    ['a refresh_token_id', {}, { refresh_token_id: REFRESH_TOKEN }],
+    [
+      'an uppercase refresh_token',
+      {},
+      { refresh_token: REFRESH_TOKEN.toUpperCase() },
+    ],
+    ['no token', {}, {}],
+    ['a token and a refresh_token', {}, { token: ACCESS, refresh_token: CODE }],
+    ['a token and an access_token', {}, { token: ACCESS, access_token: CODE }],
+    ['an empty secret', {}, { token: ACCESS, client_secret: '' }],
+    ['a secret', {}, { token: ACCESS, client_secret: CLIENT_SECRET }],
+    ['a client_id', {}, { token: ACCESS, client_id: CLIENT_ID }],
+    [
+      'client credentials',
+      {},
+      { token: ACCESS, client_id: CLIENT_ID, client_secret: CLIENT_SECRET },
+    ],
+    ['an unknown key', {}, { token: ACCESS, extra: 1 }],
+    ['a non-object', {}, 'token'],
+    ['Basic auth with a token', basicAuth, { token: ACCESS }],
+    [
+      'Basic auth with a client_id',
+      basicAuth,
+      { token: ACCESS, client_id: CLIENT_ID },
+    ],
+    [
+      'Basic auth with an empty secret',
+      basicAuth,
+      { token: ACCESS, client_secret: '' },
+    ],
+  ])('agrees on %s', (_, headers, value) => {
+    expect(zodOutcome(schemaFor(headers), value)).toEqual(
+      joiOutcome(joiServerDestroyRequest, value, { headers })
+    );
+  });
+
+  it('allows only an empty response', () => {
+    expect(zodResponse(oauthServerDestroyResponseSchema, {})).toBe(true);
+    expect(zodResponse(oauthServerDestroyResponseSchema, { a: 1 })).toBe(false);
+  });
+});
+
+describe('POST /introspect DTO parity with Joi', () => {
+  it.each([
+    ['a token', { token: 'abc' }],
+    ['a refresh hint', { token: 'abc', token_type_hint: 'refresh_token' }],
+    ['a bad hint', { token: 'abc', token_type_hint: 'code' }],
+    ['an empty token', { token: '' }],
+    ['no token', {}],
+    ['an unknown key', { token: 'abc', extra: 1 }],
+  ])('agrees on %s', (_, value) => {
+    expect(zodRequest(oauthIntrospectRequestSchema, value)).toEqual(
+      joiRequest(joiIntrospectRequest, value)
+    );
+  });
+
+  const active = {
+    active: true,
+    scope: SCOPE,
+    client_id: CLIENT_ID,
+    token_type: 'access_token',
+    iat: 1,
+    exp: 2,
+    sub: 'sub',
+    jti: 'jti',
+    'fxa-lastUsedAt': 3,
+    acr: 'AAL2',
+    auth_time: 4,
+    amr: ['pwd', 'otp'],
+  };
+  it.each([
+    ['an inactive token', { active: false }],
+    ['an active token', active],
+    ['an unparsed scope', { ...active, scope: 'a"b' }],
+    ['a long scope', { ...active, scope: 'a'.repeat(513) }],
+    ['an uppercase client_id', { ...active, client_id: 'DEADBEEFDEADBEEF' }],
+    ['another token_type', { ...active, token_type: 'code' }],
+    ['an empty sub', { ...active, sub: '' }],
+    ['an empty amr value', { ...active, amr: [''] }],
+    ['no active', { scope: SCOPE }],
+    ['an undeclared key', { ...active, extra: 1 }],
+  ])('agrees on the response for %s', (_, value) => {
+    expect(zodResponse(oauthIntrospectResponseSchema, value)).toBe(
+      joiResponse(joiIntrospectResponse, value)
+    );
+  });
+});
+
+describe('bare OAuth routes over Hapi', () => {
+  const ASSERTION = 'a'.repeat(60);
+  let server: Hapi.Server;
+
+  const echo = (request: any) => ({
+    grant_type: request.payload.grant_type,
+    ttl: request.payload.ttl,
+    scope: request.payload.scope?.getScopeValues(),
+  });
+
+  beforeAll(async () => {
+    const log = mocks.mockLog();
+    const routes = [
+      ...require('./token')({ log, oauthDB: {} }),
+      ...require('./destroy')({ log, oauthDB: {} }),
+      require('./introspect')({ oauthDB: {}, customs: {} }),
+    ];
+    const find = (path: string) => routes.find((r) => r.path === path).config;
+    server = Hapi.server();
+    server.route(
+      ['/token', '/destroy', '/introspect'].map((path) => ({
+        method: 'POST',
+        path,
+        options: {
+          payload: {
+            allow: ['application/json', 'application/x-www-form-urlencoded'],
+          },
+          validate: find(path).validate,
+        },
+        handler: path === '/token' ? echo : () => ({}),
+      }))
+    );
+    await server.initialize();
+  });
+
+  const post = (url: string, payload: object, headers = {}) =>
+    server.inject({ method: 'POST', url, payload, headers });
+
+  it.each([
+    [
+      'authorization_code',
+      {
+        client_id: CLIENT_ID,
+        code: CODE,
+        code_verifier: VERIFIER,
+        ttl: 3600,
+      },
+    ],
+    [
+      'refresh_token',
+      {
+        grant_type: 'refresh_token',
+        client_id: CLIENT_ID,
+        refresh_token: REFRESH_TOKEN,
+        scope: SCOPE,
+        ttl: 3600,
+      },
+    ],
+    [
+      'fxa-credentials',
+      {
+        grant_type: 'fxa-credentials',
+        client_id: CLIENT_ID,
+        assertion: ASSERTION,
+        scope: SCOPE,
+        access_type: 'offline',
+      },
+    ],
+    [
+      EXCHANGE,
+      {
+        grant_type: EXCHANGE,
+        client_id: CLIENT_ID,
+        subject_token: REFRESH_TOKEN,
+        subject_token_type: REFRESH_TYPE,
+        scope: SCOPE,
+      },
+    ],
+  ])('accepts a %s grant on /token', async (grant, payload) => {
+    const res = await post('/token', payload);
+    expect(res.statusCode).toBe(200);
+    expect((res.result as any).grant_type).toBe(grant);
+  });
+
+  // The bare route takes no session token and needs a client_id for a token
+  // exchange; Firefox sends those bodies to /oauth/token.
+  it.each([
+    [
+      'a Bearer session token',
+      {
+        grant_type: 'fxa-credentials',
+        client_id: CLIENT_ID,
+        scope: SCOPE,
+      },
+      { authorization: 'Bearer abc' },
+    ],
+    [
+      'a token exchange with no client_id',
+      {
+        grant_type: EXCHANGE,
+        subject_token: REFRESH_TOKEN,
+        subject_token_type: REFRESH_TYPE,
+        scope: SCOPE,
+      },
+      {},
+    ],
+  ])('rejects %s on /token', async (_, payload, headers) => {
+    expect((await post('/token', payload, headers)).statusCode).toBe(400);
+  });
+
+  it('accepts a form body with ttl as a string and an unknown key', async () => {
+    const res = await server.inject({
+      method: 'POST',
+      url: '/token',
+      headers: { 'content-type': 'application/x-www-form-urlencoded' },
+      payload: `grant_type=refresh_token&client_id=${CLIENT_ID}&refresh_token=${REFRESH_TOKEN}&ttl=3600&scope=profile&response_type=code`,
+    });
+    expect(res.statusCode).toBe(200);
+    expect(res.result).toEqual({
+      grant_type: 'refresh_token',
+      ttl: 3600,
+      scope: ['profile'],
+    });
+  });
+
+  it.each([
+    ['a token', { token: 'd'.repeat(64), extra: 1 }],
+    ['a refresh_token', { refresh_token: REFRESH_TOKEN, client_secret: '' }],
+  ])('accepts %s on /destroy with no client auth', async (_, payload) => {
+    expect((await post('/destroy', payload)).statusCode).toBe(200);
+  });
+
+  it('accepts the Rust client body on /introspect', async () => {
+    const res = await post('/introspect', {
+      token: REFRESH_TOKEN,
+      token_type_hint: 'refresh_token',
+      extra: 1,
+    });
+    expect(res.statusCode).toBe(200);
   });
 });

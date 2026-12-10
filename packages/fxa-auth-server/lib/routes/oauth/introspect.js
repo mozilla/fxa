@@ -3,20 +3,22 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 /*jshint camelcase: false*/
-const Joi = require('joi');
-const validators = require('../../oauth/validators');
 const { OauthError } = require('@fxa/accounts/errors');
+const {
+  DEFAULT_OAUTH_HEX_LENGTHS,
+  oauthIntrospectRequestSchema,
+  oauthIntrospectResponseSchemaFor,
+} = require('@fxa/accounts/dto');
 const { getTokenId } = require('../../oauth/token');
 const generateSub = require('../../oauth/jwt_sub');
+const { zodValidator } = require('../utils/zod');
+const { config } = require('../../../config');
 const OAUTH_SERVER_DOCS =
   require('../../../docs/swagger/oauth-server-api').default;
-const DESCRIPTION =
-  require('../../../docs/swagger/shared/descriptions').default;
-const PAYLOAD_SCHEMA = Joi.object({
-  token: Joi.string().required().description(DESCRIPTION.tokenOauth),
-  token_type_hint: Joi.string()
-    .equal('access_token', 'refresh_token')
-    .description(DESCRIPTION.tokenTypeHint),
+
+const responseSchema = oauthIntrospectResponseSchemaFor({
+  ...DEFAULT_OAUTH_HEX_LENGTHS,
+  clientId: config.get('oauthServer.unique.id') * 2,
 });
 
 // The "token introspection" endpoint, per https://tools.ietf.org/html/rfc7662
@@ -28,43 +30,10 @@ module.exports = ({ oauthDB, customs }) => ({
     ...OAUTH_SERVER_DOCS.INTROSPECT_POST,
     cors: { origin: 'ignore' },
     validate: {
-      payload: PAYLOAD_SCHEMA.options({ stripUnknown: true }),
+      payload: zodValidator(oauthIntrospectRequestSchema),
     },
     response: {
-      schema: Joi.object().keys({
-        // https://tools.ietf.org/html/rfc7662#section-2.2
-        active: Joi.boolean().required().description(DESCRIPTION.active),
-        scope: validators.responseScope
-          .optional()
-          .description(DESCRIPTION.scope),
-        client_id: validators.clientId
-          .optional()
-          .description(DESCRIPTION.clientId),
-        token_type: Joi.string()
-          .equal('access_token', 'refresh_token')
-          .description(DESCRIPTION.tokenTypeOauth),
-        exp: Joi.number().optional().description(DESCRIPTION.exp),
-        iat: Joi.number().optional().description(DESCRIPTION.iat),
-        sub: Joi.string().optional().description(DESCRIPTION.sub),
-        iss: Joi.string().optional(),
-        jti: Joi.string().optional().description(DESCRIPTION.jti),
-        'fxa-lastUsedAt': Joi.number()
-          .optional()
-          .description(DESCRIPTION['fxa-lastUsedAt']),
-        // RFC 9470 §6.2 — authentication level, event time, and methods of the
-        // access token. Access tokens only; refresh tokens never carry these.
-        // NOTE on units: `auth_time` is SECONDS since the epoch (OIDC/RFC 9470),
-        // whereas this endpoint's `iat`/`exp` are historically emitted in
-        // MILLISECONDS (`.getTime()`). They therefore differ in magnitude by
-        // ~1000x; this is intentional to preserve backwards compatibility for
-        // RPs that already parse iat/exp as milliseconds.
-        acr: Joi.string().optional().description(DESCRIPTION.acr),
-        auth_time: Joi.number().optional().description(DESCRIPTION.authTime),
-        amr: Joi.array()
-          .items(Joi.string())
-          .optional()
-          .description(DESCRIPTION.amr),
-      }),
+      schema: zodValidator(responseSchema),
     },
     handler: async function introspectEndpoint(req) {
       await customs.checkIpOnly(req, 'oauthIntrospect');
