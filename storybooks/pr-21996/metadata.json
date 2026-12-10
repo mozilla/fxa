@@ -1,8 +1,8 @@
 {
-  "commit": "5320eb98d7c271a18a238b26bc4461f8e75d80a7",
+  "commit": "b9dd0ae6d5862acbc5cd4270934f35853df910ef",
   "summary": "refactor(auth): port OAuth verify, jwks and authorization to Zod",
   "description": "Because:\n\n* The bare OAuth verify, jwks and authorization routes still used Joi\n\nThis commit:\n\n* Moves /v1/verify and POST /v1/authorization schemas to Zod DTOs\n* Ports the authorization when, with and without rules with superRefine\n* Adds a strict /v1/jwks response schema so no private key field ships\n* Removes the Joi schemas of these routes\n\nCloses FXA-15295",
-  "timestamp": 1796931888000,
+  "timestamp": 1796934025000,
   "storybooks": [
     "fxa-admin-panel",
     "fxa-settings"
