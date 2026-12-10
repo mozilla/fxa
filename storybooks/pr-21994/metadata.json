@@ -1,0 +1,10 @@
+{
+  "commit": "ddf37fadc34af41be1b65e8c10ff3b05f248de93",
+  "summary": "feat(settings): offer passwordless Sync after passkey creation",
+  "description": "Because:\n- The POC must show the offer when a new passkey supports PRF and the account has a password.\n\nThis commit:\n- Sends the user from the passkey add page to the offer when the rule allows it.\n- Adds a functional spec for accept and decline, with a kB consistency check.\n- Makes the passkey page object and registration spec decline the offer when it shows.\n\nCloses #FXA-13150",
+  "timestamp": 1796919278000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
