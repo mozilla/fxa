@@ -243,8 +243,10 @@ export function usePasskeyWrapCreation() {
               credentialId,
               mfaToken: verified.mfaToken,
               sessionToken: session,
-              prfOut: verified.prfOut,
-              kB,
+              // Copies: the unmount cleanup zeroes kB while the seal awaits,
+              // and an envelope sealed over zeroes still passes the round trip.
+              prfOut: verified.prfOut?.slice(),
+              kB: kB.slice(),
             });
           } finally {
             kB.fill(0);

@@ -6,6 +6,7 @@ import { act, renderHook } from '@testing-library/react';
 import { ERRNO } from '@fxa/accounts/errors';
 import { AuthUiErrors } from '../../auth-errors/auth-errors';
 import { bytesToBase64url } from '../../base64url';
+import { openWrapEnvelope } from '../../passkey-crypto';
 import { usePasskeyWrapCreation } from './use-passkey-wrap-creation';
 
 const mockAuthClient = {
@@ -375,6 +376,38 @@ describe('usePasskeyWrapCreation', () => {
       expect(kbBuffer).toEqual(ZEROED);
       expect(mockAuthClient.beginPasskeyVerification).not.toHaveBeenCalled();
       expect(mockGetCredential).not.toHaveBeenCalled();
+    });
+
+    it('never stores a wrap of a zeroed kB when the page goes away during the seal', async () => {
+      const { result, unmount } = renderHook(() => usePasskeyWrapCreation());
+      const realImportKey = crypto.subtle.importKey.bind(crypto.subtle);
+      // The first key import is the start of the seal.
+      const importKey = jest
+        .spyOn(crypto.subtle, 'importKey')
+        .mockImplementationOnce((...args: unknown[]) => {
+          unmount();
+          return (realImportKey as (...a: unknown[]) => Promise<CryptoKey>)(
+            ...args
+          );
+        });
+
+      await act(async () => {
+        await result.current.createFromPassword(passwordArgs());
+      });
+      importKey.mockRestore();
+
+      expect(mockAuthClient.createPasskeyWrap).toHaveBeenCalledTimes(1);
+      for (const [, , envelope] of mockAuthClient.createPasskeyWrap.mock
+        .calls) {
+        const recovered = await openWrapEnvelope({
+          envelope,
+          prfOut: new Uint8Array(32).fill(9),
+          uid: '11111111222222223333333344444444',
+          credentialId: MOCK_CREDENTIAL_ID,
+        });
+        expect(recovered).toEqual(new Uint8Array(32).fill(7));
+      }
+      expect(kbBuffer).toEqual(ZEROED);
     });
 
     it('zeroes a PRF output it cannot use', async () => {
