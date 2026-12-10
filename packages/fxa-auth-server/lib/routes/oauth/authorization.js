@@ -4,6 +4,10 @@
 
 const hex = (v) => (Buffer.isBuffer(v) ? v.toString('hex') : v);
 const Joi = require('joi');
+const {
+  oauthAuthorizationRequestSchema,
+  oauthAuthorizationResponseSchema,
+} = require('@fxa/accounts/dto');
 
 const { OauthError } = require('@fxa/accounts/errors');
 const { AppError: AuthError } = require('@fxa/accounts/errors');
@@ -25,6 +29,7 @@ const {
   excludeDauCacheKey,
 } = require('../../oauth/desktop-sync-dau-authorization-bandaid');
 const { pairingCodeCacheKey } = require('../../oauth/pairing-code');
+const { zodValidator } = require('../utils/zod');
 const OAUTH_DOCS = require('../../../docs/swagger/oauth-api').default;
 const OAUTH_SERVER_DOCS =
   require('../../../docs/swagger/oauth-server-api').default;
@@ -644,65 +649,10 @@ module.exports = ({
           payload: 'required',
         },
         validate: {
-          payload: Joi.object({
-            response_type: Joi.string()
-              .valid('code')
-              .default('code')
-              .description(DESCRIPTION.responseType),
-            client_id: validators.clientId
-              .required()
-              .description(DESCRIPTION.clientId),
-            redirect_uri: Joi.string()
-              .max(256)
-              .uri({
-                scheme: ['http', 'https'],
-              })
-              .optional()
-              .description(DESCRIPTION.redirectUri),
-            scope: validators.scope.optional().description(DESCRIPTION.scope),
-            state: Joi.string()
-              .max(512)
-              .required()
-              .description(DESCRIPTION.state),
-            access_type: Joi.string()
-              .valid('offline', 'online')
-              .default('online')
-              .description(DESCRIPTION.accessType),
-            code_challenge_method: validators.pkceCodeChallengeMethod
-              .optional()
-              .description(DESCRIPTION.codeChallengeMethod),
-            code_challenge: validators.pkceCodeChallenge
-              .optional()
-              .description(DESCRIPTION.codeChallenge),
-            keys_jwe: validators.jwe
-              .optional()
-              .description(DESCRIPTION.keysJwe),
-            acr_values: Joi.string()
-              .max(256)
-              .allow(null)
-              .optional()
-              .description(DESCRIPTION.acrValues),
-            max_age: Joi.number()
-              .integer()
-              .min(0)
-              .allow(null)
-              .optional()
-              .description(DESCRIPTION.maxAge),
-            assertion: Joi.forbidden(),
-            resource: Joi.forbidden(),
-            service: validators.service
-              .optional()
-              .description(DESCRIPTION.service),
-            prompt: Joi.string().valid('none', 'login', 'consent').optional(),
-          }).and('code_challenge', 'code_challenge_method'),
+          payload: zodValidator(oauthAuthorizationRequestSchema),
         },
         response: {
-          schema: Joi.object({
-            redirect: Joi.string(),
-            code: Joi.string(),
-            state: Joi.string().max(512),
-            scope: Joi.string().description(DESCRIPTION.scope),
-          }),
+          schema: zodValidator(oauthAuthorizationResponseSchema),
         },
       },
       handler: async function (req) {

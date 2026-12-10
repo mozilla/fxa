@@ -3,13 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import { z } from 'zod';
-
-// Port of the OAuth `validators.clientId` with the default oauthServer.unique.id
-// of 8 bytes. Unlike the auth server's hexString, it accepts lowercase only.
-const oauthClientId = z
-  .string()
-  .regex(/^(?:[0-9a-f]{2})+$/)
-  .length(16);
+import { oauthClientId } from './primitives';
 
 /** GET /oauth/client/{client_id} */
 export const oauthClientParamsSchema = z.object({ client_id: oauthClientId });

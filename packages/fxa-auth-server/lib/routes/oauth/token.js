@@ -32,6 +32,12 @@ const { AppError: AuthError } = require('@fxa/accounts/errors');
 const buf = (v) => (Buffer.isBuffer(v) ? v : Buffer.from(v, 'hex'));
 const hex = (v) => (Buffer.isBuffer(v) ? v.toString('hex') : v);
 const Joi = require('joi');
+const { z } = require('zod');
+const {
+  oauthTokenRequestSchemaFor,
+  oauthTokenResponseSchemaFor,
+} = require('@fxa/accounts/dto');
+const { zodValidator } = require('../utils/zod');
 
 const {
   OAUTH_SCOPE_OLD_SYNC,
@@ -65,6 +71,12 @@ const updateLastAccessTime = config.get(
   'lastAccessTimeUpdates.onOAuthTokenCreation'
 );
 
+// Hex lengths from config, as the Joi validators had them.
+const oauthHexLengths = {
+  clientId: config.get('oauthServer.unique.id') * 2,
+  clientSecret: config.get('oauthServer.unique.clientSecret') * 2,
+  token: config.get('oauthServer.unique.token') * 2,
+};
 const MAX_TTL_S = config.get('oauthServer.expiration.accessToken') / 1000;
 
 const GRANT_AUTHORIZATION_CODE = 'authorization_code';
@@ -878,144 +890,19 @@ module.exports = ({
           strategies: ['sessionTokenBearer', 'sessionToken'],
         },
         validate: {
-          // Note: the use of 'alternatives' here means that `grant_type` will default to
-          // `authorization_code` if a `code` parameter is provided, or `fxa-credentials`
-          // otherwise. This is intended behaviour.
-          payload: Joi.alternatives().try(
-            // authorization code
-            Joi.object({
-              grant_type: Joi.string()
-                .valid('authorization_code')
-                .default('authorization_code')
-                .description(DESCRIPTION.grantType),
-              client_id: validators.clientId.description(DESCRIPTION.clientId),
-              client_secret: validators.clientSecret
-                .optional()
-                .description(DESCRIPTION.clientSecret),
-              code: validators.authorizationCode.required(),
-              code_verifier: validators.pkceCodeVerifier.optional(),
-              redirect_uri: validators.url().optional(),
-              // Note: the max allowed TTL is currently configured in oauth-server config,
-              // making it hard to know what limit to set here.
-              ttl: Joi.number()
-                .positive()
-                .optional()
-                .description(DESCRIPTION.ttlValidate),
-              ppid_seed: validators.ppidSeed
-                .optional()
-                .description(DESCRIPTION.ppidSeed),
-              resource: validators.resourceUrl
-                .optional()
-                .description(DESCRIPTION.resource),
-              exclude_dau: Joi.boolean()
-                .optional()
-                .default(false)
-                .description(DESCRIPTION.excludeDau),
-            }).xor('client_secret', 'code_verifier'),
-            // refresh token
-            Joi.object({
-              grant_type: Joi.string().valid('refresh_token').required(),
-              client_id: validators.clientId,
-              client_secret: validators.clientSecret.optional(),
-              refresh_token: validators.refreshToken.required(),
-              scope: validators.scope.optional(),
-              // Note: the max allowed TTL is currently configured in oauth-server config,
-              // making it hard to know what limit to set here.
-              ttl: Joi.number().positive().optional(),
-              ppid_seed: validators.ppidSeed.optional(),
-              resource: validators.resourceUrl.optional(),
-            }),
-            // credentials
-            Joi.object({
-              grant_type: Joi.string()
-                .valid('fxa-credentials')
-                .default('fxa-credentials'),
-              client_id: validators.clientId,
-              scope: validators.scope.optional(),
-              access_type: Joi.string()
-                .valid('online', 'offline')
-                .default('online'),
-              exclude_dau: Joi.boolean()
-                .optional()
-                .default(false)
-                .description(DESCRIPTION.excludeDau),
-              // Note: the max allowed TTL is currently configured in oauth-server config,
-              // making it hard to know what limit to set here.
-              ttl: Joi.number().positive().optional(),
-              resource: validators.resourceUrl.optional(),
-              assertion: Joi.forbidden(),
-              // 'token_migration' indicates a silent migration from session token to
-              // refresh token for an already-authenticated user (e.g., for Relay/Sync).
-              // This skips the new token notification email.
-              reason: Joi.string()
-                .valid(CREDENTIALS_REASON_MIGRATION)
-                .optional(),
-            }),
-            // token exchange (RFC 8693)
-            Joi.object({
-              grant_type: Joi.string().valid(GRANT_TOKEN_EXCHANGE).required(),
-              subject_token: validators.refreshToken.required(),
-              subject_token_type: Joi.string()
-                .valid(SUBJECT_TOKEN_TYPE_REFRESH)
-                .required(),
-              scope: validators.scope.required(),
-            })
-          ),
+          payload: zodValidator(oauthTokenRequestSchemaFor(oauthHexLengths)),
         },
         response: {
-          schema: Joi.alternatives().try(
-            // authorization code
-            Joi.object({
-              access_token: validators.accessToken
-                .required()
-                .description(DESCRIPTION.accessToken),
-              refresh_token: validators.refreshToken
-                .optional()
-                .description(DESCRIPTION.refreshToken),
-              id_token: validators.assertion
-                .optional()
-                .description(DESCRIPTION.idToken),
-              session_token: validators.sessionToken.optional(),
-              scope: validators.responseScope
-                .required()
-                .description(DESCRIPTION.scope),
-              token_type: Joi.string()
-                .valid('bearer')
-                .required()
-                .description(DESCRIPTION.tokenType),
-              expires_in: Joi.number()
-                .required()
-                .description(DESCRIPTION.expiresIn),
-              auth_at: Joi.number().required().description(DESCRIPTION.authAt),
-              keys_jwe: validators.jwe.optional(),
-            }),
-            // refresh token
-            Joi.object({
-              access_token: validators.accessToken.required(),
-              id_token: validators.assertion.optional(),
-              scope: validators.responseScope.required(),
-              token_type: Joi.string().valid('bearer').required(),
-              expires_in: Joi.number().required(),
-            }),
-            // credentials
-            Joi.object({
-              access_token: validators.accessToken.required(),
-              refresh_token: validators.refreshToken.optional(),
-              id_token: validators.assertion.optional(),
-              scope: validators.responseScope.required(),
-              auth_at: Joi.number().required(),
-              token_type: Joi.string().valid('bearer').required(),
-              expires_in: Joi.number().required(),
-            }),
-            // token exchange
-            // Does not require client_id because the client is identified from the subject_token
-            Joi.object({
-              access_token: validators.accessToken.required(),
-              refresh_token: validators.refreshToken.required(),
-              scope: validators.responseScope.required(),
-              token_type: Joi.string().valid('bearer').required(),
-              expires_in: Joi.number().required(),
-            })
+          // Like validators.responseScope, stored scopes are not parsed again.
+          schema: zodValidator(
+            z.union(
+              oauthTokenResponseSchemaFor(oauthHexLengths).options.map(
+                (shape) =>
+                  shape.extend({
+                    scope: z.string().max(validators.MAX_SCOPE_LENGTH),
+                  })
+              )
+            )
           ),
         },
       },

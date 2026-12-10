@@ -35,6 +35,10 @@ import type {
   LinkedAccountUnlinkResponse,
   MfaOtpRequestResponse,
   MfaOtpVerifyResponse,
+  OAuthAuthorizationRequest,
+  OAuthAuthorizationResponse,
+  OAuthCredentialsTokenRequest,
+  OAuthTokenResponse,
   PasskeyAuthenticationFinishResponse,
   PasskeyDeleteResponse,
   PasskeyListResponse,
@@ -67,6 +71,7 @@ import type {
   RecoveryPhoneDeleteResponse,
   RecoveryPhoneGetResponse,
   RecoveryPhoneStatusResponse,
+  ScopedKeyDataResponse,
   SecurityEventsResponse,
   SessionDestroyRequest,
   SessionReauthResponse,
@@ -2968,34 +2973,14 @@ export default class AuthClient {
     );
   }
 
+  // The route accepts only response_type=code, which returns every field.
   async createOAuthCode(
     sessionToken: hexstring,
     clientId: string,
     state: string,
-    options: {
-      access_type?: string;
-      acr_values?: string;
-      max_age?: number;
-      keys_jwe?: string;
-      redirect_uri?: string;
-      response_type?: string;
-      scope?: string;
-      service?: string;
-      prompt?: string;
-      code_challenge_method?: string;
-      code_challenge?: string;
-    } = {},
+    options: Omit<OAuthAuthorizationRequest, 'client_id' | 'state'> = {},
     headers?: Headers
-  ): Promise<{
-    code: string;
-    state: string;
-    redirect: string;
-    // Granted scope, returned even when the client passed `scope`
-    // explicitly so the caller has a single source of truth for what
-    // was actually authorized. Currently only Firefox (via fxaOAuthLogin)
-    // consumes this field downstream; other RPs may ignore it.
-    scope: string;
-  }> {
+  ): Promise<Required<OAuthAuthorizationResponse>> {
     return this.sessionPost(
       '/oauth/authorization',
       sessionToken,
@@ -3021,14 +3006,12 @@ export default class AuthClient {
   async createOAuthToken(
     sessionToken: hexstring,
     clientId: string,
-    options: {
-      access_type?: string;
-      scope?: string;
-      ttl?: number;
-      exclude_dau?: boolean;
-    } = {},
+    options: Pick<
+      OAuthCredentialsTokenRequest,
+      'access_type' | 'scope' | 'ttl' | 'exclude_dau'
+    > = {},
     headers?: Headers
-  ) {
+  ): Promise<OAuthTokenResponse> {
     return this.sessionPost(
       '/oauth/token',
       sessionToken,
@@ -3049,7 +3032,7 @@ export default class AuthClient {
     clientId: string,
     scope: string,
     headers?: Headers
-  ) {
+  ): Promise<ScopedKeyDataResponse> {
     return this.sessionPost(
       '/account/scoped-key-data',
       sessionToken,

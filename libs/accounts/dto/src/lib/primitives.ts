@@ -2,6 +2,10 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+// fxa-settings already bundles @fxa/accounts/oauth, so this adds no server code.
+// That lib must never import this one, or the two form a cycle.
+// eslint-disable-next-line no-restricted-imports
+import { scopeSetHelpers } from '@fxa/accounts/oauth';
 import { z } from 'zod';
 
 // Caps a phone number in a response at 4 digits, so one that would leak the
@@ -137,3 +141,145 @@ export const newsletters = z
     ])
   )
   .default([]);
+
+/** Port of the OAuth `validators.scope` in a request: the handler gets a ScopeSet. */
+export const scopeSet = z
+  .string()
+  .max(512)
+  .transform((value, ctx) => {
+    try {
+      return scopeSetHelpers.fromString(value);
+    } catch {
+      ctx.addIssue({ code: 'custom', message: 'Invalid scope' });
+      return z.NEVER;
+    }
+  });
+
+/** Port of the OAuth `validators.scope` in a response: checks the string and keeps it. */
+export const scope = z
+  .string()
+  .refine((value) => scopeSet.safeParse(value).success);
+
+export const lowerHexOfLength = (length: number) =>
+  z
+    .string()
+    .length(length)
+    .regex(/^(?:[0-9a-f]{2})+$/);
+
+/** Hex lengths of OAuth ids, secrets and tokens: twice the oauthServer.unique byte sizes. */
+export type OAuthHexLengths = {
+  clientId: number;
+  clientSecret: number;
+  token: number;
+};
+export const DEFAULT_OAUTH_HEX_LENGTHS: OAuthHexLengths = {
+  clientId: 16,
+  clientSecret: 64,
+  token: 64,
+};
+
+export const oauthClientId = lowerHexOfLength(
+  DEFAULT_OAUTH_HEX_LENGTHS.clientId
+);
+export const oauthClientSecret = lowerHexOfLength(
+  DEFAULT_OAUTH_HEX_LENGTHS.clientSecret
+);
+
+/** Port of the auth server's 64-character `validators.hexString` tokens and codes. */
+export const hexToken = z.string().length(64).regex(HEX_STRING);
+
+/** Port of the OAuth `validators.jwt`. */
+const jwt = z
+  .string()
+  .max(2048)
+  .regex(/^([a-zA-Z0-9\-_]+)\.([a-zA-Z0-9\-_]+)\.([a-zA-Z0-9\-_]+)$/);
+
+/** Port of the OAuth `validators.accessToken`. */
+export const oauthAccessToken = (tokenLength: number) =>
+  z.union([lowerHexOfLength(tokenLength), jwt]);
+export const accessToken = oauthAccessToken(DEFAULT_OAUTH_HEX_LENGTHS.token);
+
+/** Port of the OAuth `validators.assertion`. */
+export const assertion = z
+  .string()
+  .min(50)
+  .max(10240)
+  .regex(/^[a-zA-Z0-9_\-.~=]+$/);
+
+/** Port of the OAuth `validators.jwe`. */
+export const jwe = z
+  .string()
+  .max(1024)
+  .regex(
+    /^[A-Za-z0-9-_]+\.[A-Za-z0-9-_]*\.[A-Za-z0-9-_]+\.[A-Za-z0-9-_]+\.[A-Za-z0-9-_]+$/
+  );
+
+// RFC 3986 parts, copied from the @sideway/address 4.1 regex that Joi's uri() uses.
+const UNRESERVED = '\\w-\\.~';
+const SUB_DELIMS = "!\\$&'\\(\\)\\*\\+,;=";
+const PCT = '%\\dA-Fa-f';
+const PCHAR = UNRESERVED + PCT + SUB_DELIMS + ':@';
+const DEC_OCTET = '(?:0{0,2}\\d|0?[1-9]\\d|1\\d\\d|2[0-4]\\d|25[0-5])';
+const IPV4 = `(?:${DEC_OCTET}\\.){3}${DEC_OCTET}`;
+const H16 = '[\\dA-Fa-f]{1,4}';
+const LS32 = `(?:${H16}:${H16}|${IPV4})`;
+const IPV6 = [
+  `(?:${H16}:){6}${LS32}`,
+  `::(?:${H16}:){5}${LS32}`,
+  `(?:${H16})?::(?:${H16}:){4}${LS32}`,
+  `(?:(?:${H16}:){0,1}${H16})?::(?:${H16}:){3}${LS32}`,
+  `(?:(?:${H16}:){0,2}${H16})?::(?:${H16}:){2}${LS32}`,
+  `(?:(?:${H16}:){0,3}${H16})?::${H16}:${LS32}`,
+  `(?:(?:${H16}:){0,4}${H16})?::${LS32}`,
+  `(?:(?:${H16}:){0,5}${H16})?::${H16}`,
+  `(?:(?:${H16}:){0,6}${H16})?::`,
+].join('|');
+const IP_FUTURE = `v[\\dA-Fa-f]+\\.[${UNRESERVED}${SUB_DELIMS}:]+`;
+const HOST = `(?:\\[(?:${IPV6}|${IP_FUTURE})\\]|${IPV4}|[${UNRESERVED}${PCT}${SUB_DELIMS}]{1,255})`;
+const AUTHORITY = `(?:[${UNRESERVED}${PCT}${SUB_DELIMS}:]*@)?${HOST}(?::\\d*)?`;
+const SEGMENT = `[${PCHAR}]*`;
+const PATH_AB_EMPTY = `(?:\\/${SEGMENT})*`;
+const HIER_PART = [
+  `(?:\\/\\/${AUTHORITY}${PATH_AB_EMPTY})`,
+  `\\/(?:[${PCHAR}]+${PATH_AB_EMPTY})?`,
+  `[${PCHAR}]+${PATH_AB_EMPTY}`,
+  `(?:\\/\\/\\/${SEGMENT}${PATH_AB_EMPTY})`,
+].join('|');
+const QUERY_OR_FRAGMENT = `[${PCHAR}\\/\\?]*`;
+const uriRegex = (scheme: string) =>
+  new RegExp(
+    `^(?=.)(?!https?:/(?:$|[^/]))(?!https?:///)(?!https?:[^/])` +
+      `(?:${scheme}):(?:${HIER_PART})` +
+      `(?:\\?${QUERY_OR_FRAGMENT}(?=#|$))?(?:#${QUERY_OR_FRAGMENT})?$`
+  );
+
+/** Port of Joi string().uri({ scheme }). With no schemes, any RFC 3986 scheme. */
+export const uri = (schemes?: string[]) =>
+  z
+    .string()
+    .regex(uriRegex(schemes ? schemes.join('|') : '[a-zA-Z][a-zA-Z\\d+-\\.]*'));
+
+// Port of the auth server's isValidUrl, with no hostname check.
+function isValidUrl(value: string) {
+  let parsed: URL;
+  try {
+    parsed = new URL(value);
+  } catch {
+    return false;
+  }
+  return (
+    /^https?:$/.test(parsed.protocol) &&
+    (parsed.href === value || parsed.origin === value)
+  );
+}
+
+/** Port of the auth server's `validators.url()`. */
+export const url = uri().refine(isValidUrl);
+
+/** Port of the auth server's `validators.resourceUrl`: a url with no hash fragment. */
+export const resourceUrl = url.refine((value) => !value.includes('#'));
+
+/** Port of the OAuth `validators.ppidSeed`, with its default of 0. */
+export const ppidSeed = convertedNumber(
+  z.number().int().min(0).max(1024)
+).default(0);

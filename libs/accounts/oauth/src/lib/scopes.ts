@@ -75,7 +75,7 @@ const MAX_SHORT_SCOPE_COMPONENTS = 32;
  * with prefix compression, at the cost of significant code complexity.
  *
  */
-class ScopeSet {
+export class ScopeSet {
   private _scopesToImplicants: { [key: string]: Set<string> };
   private _implicantsToScopes: { [key: string]: Set<string> };
 
