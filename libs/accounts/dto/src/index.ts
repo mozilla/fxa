@@ -11,6 +11,7 @@ export * from './lib/mfa.dto';
 export * from './lib/oauth-client.dto';
 export * from './lib/oauth-id-token.dto';
 export * from './lib/passkey.dto';
+export * from './lib/password.dto';
 export * from './lib/primitives';
 export * from './lib/profile.dto';
 export * from './lib/recovery-codes.dto';

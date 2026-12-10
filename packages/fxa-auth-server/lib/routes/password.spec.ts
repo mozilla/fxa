@@ -9,9 +9,16 @@ import { StatsD } from 'hot-shots';
 import { AuthLogger } from '../types';
 import { PasskeyService } from '@fxa/accounts/passkey';
 import { installMockFxaMailer } from '../../test/fixtures/fxa-mailer';
+import Joi from 'joi';
+import {
+  passwordForgotVerifyCodeResponseSchema,
+  passwordForgotVerifyOtpResponseSchema,
+} from '@fxa/accounts/dto';
+import { schema as METRICS_CONTEXT_SCHEMA } from '../metrics/context';
 
 const mocks = require('../../test/mocks');
 const { getRoute } = require('../../test/routes_helpers');
+const validators = require('./validators');
 
 const { AppError: error } = require('@fxa/accounts/errors');
 const log = require('../../lib/log');
@@ -1579,5 +1586,209 @@ describe('/password', () => {
       // Reset must not be invoked when the email mismatch is rejected.
       expect(mockDB.resetAccount).not.toHaveBeenCalled();
     });
+  });
+});
+
+describe('Zod DTOs on the password routes', () => {
+  // Request validation runs with the server's stripUnknown: true.
+  const joiResult = (schema: Joi.Schema, value: unknown) => {
+    const { error, value: out } = schema.validate(value, {
+      stripUnknown: true,
+    });
+    return error ? 'invalid' : out;
+  };
+  const zodResult = (validator: any, value: unknown) => {
+    try {
+      return validator.validate(value);
+    } catch {
+      return 'invalid';
+    }
+  };
+  let routes: any;
+  beforeAll(() => {
+    mocks.mockOAuthClientInfo();
+    installMockFxaMailer();
+    routes = makeRoutes();
+  });
+  afterAll(() => Container.reset());
+  const validate = (path: string) =>
+    getRoute(routes, path, 'POST').options.validate;
+
+  it.each([
+    ['/password/forgot/verify_otp', passwordForgotVerifyOtpResponseSchema],
+    ['/password/forgot/verify_code', passwordForgotVerifyCodeResponseSchema],
+  ])('%s uses the shared response DTO', (path, schema) => {
+    expect(
+      getRoute(routes, path, 'POST').options.response.schema.zodSchema
+    ).toBe(schema);
+  });
+
+  const hex64 = 'a'.repeat(64);
+  const clientSalt =
+    'identity.mozilla.com/picl/v1/quickStretchV2:' + 'b'.repeat(32);
+  const v2 = { authPWVersion2: hex64, wrapKbVersion2: hex64, clientSalt };
+
+  // The Joi schemas the routes had, as the reference for parity.
+  const joiNewPassword = {
+    authPW: validators.authPW,
+    authPWVersion2: validators.authPW.optional(),
+    wrapKb: validators.wrapKb.optional(),
+    wrapKbVersion2: validators.wrapKb.optional(),
+    clientSalt: validators.clientSalt.optional(),
+  };
+  const joiChangeStart = Joi.object({
+    email: validators.email().required(),
+    oldAuthPW: validators.authPW,
+  });
+  const joiChangeFinish = Joi.object({
+    ...joiNewPassword,
+    sessionToken: Joi.string()
+      .length(64)
+      .regex(validators.HEX_STRING)
+      .required(),
+  }).and('authPWVersion2', 'wrapKbVersion2', 'clientSalt');
+  const joiMfaChange = Joi.object({
+    ...joiNewPassword,
+    email: validators.email(),
+    oldAuthPW: validators.authPW,
+  }).and('authPWVersion2', 'wrapKbVersion2', 'clientSalt');
+  const joiKeysQuery = Joi.object({ keys: Joi.boolean().optional() });
+  const joiSendOtpQuery = Joi.object({
+    service: validators.service,
+    keys: Joi.boolean().optional(),
+  });
+  const joiSendOtp = Joi.object({
+    email: validators.email().required(),
+    service: validators.service,
+    metricsContext: METRICS_CONTEXT_SCHEMA,
+  });
+  const joiVerifyOtp = Joi.object({
+    email: validators.email().required(),
+    code: Joi.string().length(8).regex(validators.DIGITS),
+    metricsContext: METRICS_CONTEXT_SCHEMA,
+  });
+  const joiVerifyCode = Joi.object({
+    code: Joi.string().length(32).regex(validators.HEX_STRING).required(),
+    accountResetWithRecoveryKey: Joi.boolean().optional(),
+    includeRecoveryKeyPrompt: Joi.boolean().optional(),
+  });
+  const joiCreate = Joi.object(joiNewPassword).and(
+    'authPWVersion2',
+    'wrapKb',
+    'wrapKbVersion2',
+    'clientSalt'
+  );
+
+  it.each([
+    { email: TEST_EMAIL, oldAuthPW: hex64 },
+    { email: TEST_EMAIL, oldAuthPW: hex64, unknownKey: 1 },
+    { email: 'not-an-email', oldAuthPW: hex64 },
+    { email: TEST_EMAIL },
+    null,
+  ])('/password/change/start payload agrees with Joi on %j', (payload) => {
+    expect(
+      zodResult(validate('/password/change/start').payload, payload)
+    ).toEqual(joiResult(joiChangeStart, payload));
+  });
+
+  it.each([
+    { authPW: hex64, sessionToken: hex64 },
+    { authPW: hex64, sessionToken: hex64, unknownKey: 1 },
+    { authPW: hex64, sessionToken: hex64, wrapKb: hex64, ...v2 },
+    { authPW: hex64, sessionToken: hex64, authPWVersion2: hex64 },
+    { authPW: hex64, sessionToken: hex64, ...v2, clientSalt: 'salt' },
+    { authPW: hex64 },
+  ])('/password/change/finish payload agrees with Joi on %j', (payload) => {
+    expect(
+      zodResult(validate('/password/change/finish').payload, payload)
+    ).toEqual(joiResult(joiChangeFinish, payload));
+  });
+
+  it.each([
+    { oldAuthPW: hex64, authPW: hex64 },
+    { oldAuthPW: hex64, authPW: hex64, email: TEST_EMAIL, unknownKey: 1 },
+    { oldAuthPW: hex64, authPW: hex64, ...v2 },
+    { oldAuthPW: hex64, authPW: hex64, clientSalt },
+    { oldAuthPW: hex64, authPW: hex64, email: 'bad' },
+  ])('/mfa/password/change payload agrees with Joi on %j', (payload) => {
+    expect(
+      zodResult(validate('/mfa/password/change').payload, payload)
+    ).toEqual(joiResult(joiMfaChange, payload));
+  });
+
+  it.each(
+    ['/password/change/finish', '/mfa/password/change'].flatMap((path) =>
+      ['true', 'FALSE', true, 'yes', ''].map((keys) => [path, keys])
+    )
+  )('%s query agrees with Joi on keys=%p', (path, keys) => {
+    expect(zodResult(validate(path as string).query, { keys })).toEqual(
+      joiResult(joiKeysQuery, { keys })
+    );
+  });
+
+  it.each([
+    {},
+    { service: 'sync', keys: 'true', unknownKey: 1 },
+    { service: '' },
+    { service: 'a'.repeat(17) },
+  ])('/password/forgot/send_otp query agrees with Joi on %j', (query) => {
+    expect(
+      zodResult(validate('/password/forgot/send_otp').query, query)
+    ).toEqual(joiResult(joiSendOtpQuery, query));
+  });
+
+  it.each([
+    { email: TEST_EMAIL },
+    { email: TEST_EMAIL, service: 'sync', unknownKey: 1 },
+    { email: TEST_EMAIL, metricsContext: { flowId: 'a'.repeat(64) } },
+    { email: 'not-an-email' },
+    {},
+  ])('/password/forgot/send_otp payload agrees with Joi on %j', (payload) => {
+    expect(
+      zodResult(validate('/password/forgot/send_otp').payload, payload)
+    ).toEqual(joiResult(joiSendOtp, payload));
+  });
+
+  it.each([
+    { email: TEST_EMAIL, code: '12345678' },
+    { email: TEST_EMAIL, code: '12345678', unknownKey: 1 },
+    { email: TEST_EMAIL },
+    { email: TEST_EMAIL, code: '1234567' },
+    { email: TEST_EMAIL, code: '1234567a' },
+  ])('/password/forgot/verify_otp payload agrees with Joi on %j', (payload) => {
+    expect(
+      zodResult(validate('/password/forgot/verify_otp').payload, payload)
+    ).toEqual(joiResult(joiVerifyOtp, payload));
+  });
+
+  it.each([
+    { code: 'd'.repeat(32) },
+    { code: 'd'.repeat(32), includeRecoveryKeyPrompt: 'true', unknownKey: 1 },
+    { code: 'd'.repeat(32), accountResetWithRecoveryKey: 'no' },
+    { code: 'd'.repeat(33) },
+    {},
+  ])(
+    '/password/forgot/verify_code payload agrees with Joi on %j',
+    (payload) => {
+      expect(
+        zodResult(validate('/password/forgot/verify_code').payload, payload)
+      ).toEqual(joiResult(joiVerifyCode, payload));
+    }
+  );
+
+  it.each(
+    ['/password/create', '/mfa/password/create'].flatMap((path) =>
+      [
+        { authPW: hex64 },
+        { authPW: hex64, unknownKey: 1 },
+        { authPW: hex64, wrapKb: hex64, ...v2 },
+        { authPW: hex64, ...v2 },
+        {},
+      ].map((payload) => [path, payload])
+    )
+  )('%s payload agrees with Joi on %j', (path, payload) => {
+    expect(zodResult(validate(path as string).payload, payload)).toEqual(
+      joiResult(joiCreate, payload)
+    );
   });
 });

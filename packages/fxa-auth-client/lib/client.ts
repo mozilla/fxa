@@ -43,6 +43,7 @@ import type {
   PasskeyVerificationFinishResponse,
   PasskeyWrapCreateResponse,
   PasskeyWrapGetResponse,
+  PasswordForgotVerifyOtpResponse,
   PublicKeyCredentialJSON,
   PublicKeyCredentialRequestOptionsJSON,
   RecoveryCodesExistsResponse,
@@ -1023,14 +1024,7 @@ export default class AuthClient {
       metricsContext?: MetricsContext;
     } = {},
     headers?: Headers
-  ): Promise<{
-    code: string;
-    emailToHashWith: string;
-    token: string;
-    uid: string;
-    hasPasskey?: boolean;
-    hasPasskeyWraps?: boolean;
-  }> {
+  ): Promise<PasswordForgotVerifyOtpResponse> {
     const payload = {
       email,
       code,

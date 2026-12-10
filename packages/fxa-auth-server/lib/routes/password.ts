@@ -5,7 +5,6 @@
 import { emailsMatch } from '@fxa/shared/email';
 import { StatsD } from 'hot-shots';
 import { Redis } from 'ioredis';
-import * as isA from 'joi';
 import Container from 'typedi';
 
 import { OtpManager, OtpStorage } from '@fxa/shared/otp';
@@ -14,20 +13,30 @@ import { FxaMailerFormat } from '../senders/fxa-mailer-format';
 
 import { ConfigType } from '../../config';
 import PASSWORD_DOCS from '../../docs/swagger/password-api';
-import DESCRIPTION from '../../docs/swagger/shared/descriptions';
 import * as butil from '../crypto/butil';
 import * as random from '../crypto/random';
 import { AppError as error } from '@fxa/accounts/errors';
 import { PasskeyService } from '@fxa/accounts/passkey';
-import { schema as METRICS_CONTEXT_SCHEMA } from '../metrics/context';
 import { gleanMetrics } from '../metrics/glean';
 import * as requestHelper from '../routes/utils/request_helper';
 import { AuthLogger, AuthRequest } from '../types';
 import { recordSecurityEvent } from './utils/security-event';
 import * as validators from './validators';
 import { getClientServiceTags } from '../metrics/client-tags';
-
-const HEX_STRING = validators.HEX_STRING;
+import { zodValidator } from './utils/zod';
+import {
+  mfaPasswordChangeRequestSchema,
+  passwordChangeFinishRequestSchema,
+  passwordChangeQuerySchema,
+  passwordChangeStartRequestSchema,
+  passwordCreateRequestSchema,
+  passwordForgotSendOtpQuerySchema,
+  passwordForgotSendOtpRequestSchema,
+  passwordForgotVerifyCodeRequestSchema,
+  passwordForgotVerifyCodeResponseSchema,
+  passwordForgotVerifyOtpRequestSchema,
+  passwordForgotVerifyOtpResponseSchema,
+} from '@fxa/accounts/dto';
 
 class OtpRedisAdapter implements OtpStorage {
   constructor(
@@ -81,6 +90,9 @@ module.exports = function (
       : db.updatePasswordForgotToken(passwordForgotToken);
   }
 
+  const passwordChangeQuery = zodValidator(passwordChangeQuerySchema);
+  const passwordCreatePayload = zodValidator(passwordCreateRequestSchema);
+
   // Enable CORS credentials only when using explicit origins (not wildcard, per CORS spec)
   const enableCredentials = config.corsOrigin && config.corsOrigin[0] !== '*';
 
@@ -95,10 +107,11 @@ module.exports = function (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            email: validators.email().required().description(DESCRIPTION.email),
-            oldAuthPW: validators.authPW.description(DESCRIPTION.authPW),
-          }),
+          payload: zodValidator(
+            passwordChangeStartRequestSchema.extend({
+              email: validators.zodEmail,
+            })
+          ),
         },
       },
       handler: async function (request: AuthRequest) {
@@ -208,33 +221,8 @@ module.exports = function (
           payload: 'required',
         },
         validate: {
-          query: isA.object({
-            keys: isA.boolean().optional().description(DESCRIPTION.queryKeys),
-          }),
-          payload: isA
-            .object({
-              authPW: validators.authPW.description(DESCRIPTION.authPW),
-              authPWVersion2: validators.authPW
-                .optional()
-                .description(DESCRIPTION.authPW),
-              wrapKb: validators.wrapKb
-                .optional()
-                .description(DESCRIPTION.wrapKb),
-              wrapKbVersion2: validators.wrapKb
-                .optional()
-                .description(DESCRIPTION.wrapKbVersion2),
-              clientSalt: validators.clientSalt
-                .optional()
-                .description(DESCRIPTION.clientSalt),
-              sessionToken: isA
-                .string()
-                .min(64)
-                .max(64)
-                .regex(HEX_STRING)
-                .required()
-                .description(DESCRIPTION.sessionToken),
-            })
-            .and('authPWVersion2', 'wrapKbVersion2', 'clientSalt'),
+          query: passwordChangeQuery,
+          payload: zodValidator(passwordChangeFinishRequestSchema),
         },
       },
       handler: async function (request: AuthRequest) {
@@ -588,28 +576,12 @@ module.exports = function (
           payload: false,
         },
         validate: {
-          query: isA.object({
-            keys: isA.boolean().optional().description(DESCRIPTION.queryKeys),
-          }),
-          payload: isA
-            .object({
-              email: validators.email().description(DESCRIPTION.email),
-              oldAuthPW: validators.authPW.description(DESCRIPTION.authPW),
-              authPW: validators.authPW.description(DESCRIPTION.authPW),
-              authPWVersion2: validators.authPW
-                .optional()
-                .description(DESCRIPTION.authPW),
-              wrapKb: validators.wrapKb
-                .optional()
-                .description(DESCRIPTION.wrapKb),
-              wrapKbVersion2: validators.wrapKb
-                .optional()
-                .description(DESCRIPTION.wrapKbVersion2),
-              clientSalt: validators.clientSalt
-                .optional()
-                .description(DESCRIPTION.clientSalt),
+          query: passwordChangeQuery,
+          payload: zodValidator(
+            mfaPasswordChangeRequestSchema.safeExtend({
+              email: validators.zodEmail.optional(),
             })
-            .and('authPWVersion2', 'wrapKbVersion2', 'clientSalt'),
+          ),
         },
       },
       handler: async function (request: AuthRequest) {
@@ -964,18 +936,12 @@ module.exports = function (
           },
         }),
         validate: {
-          query: isA.object({
-            service: validators.service.description(DESCRIPTION.serviceRP),
-            keys: isA.boolean().optional(),
-          }),
-          payload: isA.object({
-            email: validators
-              .email()
-              .required()
-              .description(DESCRIPTION.emailRecovery),
-            service: validators.service.description(DESCRIPTION.serviceRP),
-            metricsContext: METRICS_CONTEXT_SCHEMA,
-          }),
+          query: zodValidator(passwordForgotSendOtpQuerySchema),
+          payload: zodValidator(
+            passwordForgotSendOtpRequestSchema.extend({
+              email: validators.zodEmail,
+            })
+          ),
         },
       },
       handler: async function (request: AuthRequest) {
@@ -1053,27 +1019,18 @@ module.exports = function (
       options: {
         ...PASSWORD_DOCS.PASSWORD_FORGOT_VERIFY_OTP_POST,
         validate: {
-          payload: isA.object({
-            email: validators
-              .email()
-              .required()
-              .description(DESCRIPTION.emailRecovery),
-            code: isA
-              .string()
-              .length(config.passwordForgotOtp.digits)
-              .regex(validators.DIGITS),
-            metricsContext: METRICS_CONTEXT_SCHEMA,
-          }),
+          payload: zodValidator(
+            passwordForgotVerifyOtpRequestSchema.extend({
+              email: validators.zodEmail,
+              code: passwordForgotVerifyOtpRequestSchema.shape.code
+                .unwrap()
+                .length(config.passwordForgotOtp.digits)
+                .optional(),
+            })
+          ),
         },
         response: {
-          schema: isA.object({
-            code: isA.string().required(),
-            emailToHashWith: isA.string().required(),
-            token: isA.string().required(),
-            uid: isA.string().required(),
-            hasPasskey: isA.boolean().optional(),
-            hasPasskeyWraps: isA.boolean().optional(),
-          }),
+          schema: zodValidator(passwordForgotVerifyOtpResponseSchema),
         },
       },
       handler: async function (request: any) {
@@ -1167,28 +1124,10 @@ module.exports = function (
           payload: 'required',
         },
         validate: {
-          payload: isA.object({
-            code: isA
-              .string()
-              .min(32)
-              .max(32)
-              .regex(HEX_STRING)
-              .required()
-              .description(DESCRIPTION.codeRecovery),
-            accountResetWithRecoveryKey: isA
-              .boolean()
-              .optional()
-              .description(DESCRIPTION.ignoredResetEmailFlag),
-            includeRecoveryKeyPrompt: isA
-              .boolean()
-              .optional()
-              .description(DESCRIPTION.ignoredResetEmailFlag),
-          }),
+          payload: zodValidator(passwordForgotVerifyCodeRequestSchema),
         },
         response: {
-          schema: isA.object({
-            accountResetToken: isA.string(),
-          }),
+          schema: zodValidator(passwordForgotVerifyCodeResponseSchema),
         },
       },
       handler: async function (request: AuthRequest) {
@@ -1242,23 +1181,7 @@ module.exports = function (
           payload: false,
         },
         validate: {
-          payload: isA
-            .object({
-              authPW: validators.authPW.description(DESCRIPTION.authPW),
-              authPWVersion2: validators.authPWVersion2
-                .optional()
-                .description(DESCRIPTION.authPWVersion2),
-              wrapKb: validators.wrapKb
-                .optional()
-                .description(DESCRIPTION.wrapKb),
-              wrapKbVersion2: validators.wrapKb
-                .optional()
-                .description(DESCRIPTION.wrapKbVersion2),
-              clientSalt: validators.clientSalt
-                .optional()
-                .description(DESCRIPTION.clientSalt),
-            })
-            .and('authPWVersion2', 'wrapKb', 'wrapKbVersion2', 'clientSalt'),
+          payload: passwordCreatePayload,
         },
       },
       handler: async function (request: AuthRequest) {
@@ -1355,23 +1278,7 @@ module.exports = function (
           payload: false,
         },
         validate: {
-          payload: isA
-            .object({
-              authPW: validators.authPW.description(DESCRIPTION.authPW),
-              authPWVersion2: validators.authPWVersion2
-                .optional()
-                .description(DESCRIPTION.authPWVersion2),
-              wrapKb: validators.wrapKb
-                .optional()
-                .description(DESCRIPTION.wrapKb),
-              wrapKbVersion2: validators.wrapKb
-                .optional()
-                .description(DESCRIPTION.wrapKbVersion2),
-              clientSalt: validators.clientSalt
-                .optional()
-                .description(DESCRIPTION.clientSalt),
-            })
-            .and('authPWVersion2', 'wrapKb', 'wrapKbVersion2', 'clientSalt'),
+          payload: passwordCreatePayload,
         },
       },
       handler: async function (request) {
