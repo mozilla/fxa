@@ -70,6 +70,7 @@
     "passkeyRegistrationEnabled": true,
     "passkeyAuthenticationEnabled": true,
     "passkeyPasswordlessSyncEnabled": true,
+    "passkeyCreateSyncOfferEnabled": true,
     "passwordlessEnabled": true,
     "novaDesignSystem": true,
     "syncDataDeletionEnabled": true

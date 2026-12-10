@@ -145,6 +145,9 @@ const settingsConfig = {
     passkeyPasswordlessSyncEnabled: config.get(
       'featureFlags.passkeyPasswordlessSyncEnabled'
     ),
+    passkeyCreateSyncOfferEnabled: config.get(
+      'featureFlags.passkeyCreateSyncOfferEnabled'
+    ),
     passwordlessEnabled: config.get('featureFlags.passwordlessEnabled'),
     novaDesignSystem: config.get('featureFlags.novaDesignSystem'),
     syncDataDeletionEnabled: config.get('featureFlags.syncDataDeletionEnabled'),
