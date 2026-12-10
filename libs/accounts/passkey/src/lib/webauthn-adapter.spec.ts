@@ -9,6 +9,7 @@ import {
   generateWebauthnAuthenticationOptions,
   verifyWebauthnAuthenticationResponse,
   extractPrfEnabled,
+  RegistrationVerificationError,
   UserVerificationRequiredError,
   shouldRequestPrfAtAuth,
 } from './webauthn-adapter';
@@ -477,7 +478,7 @@ describe('verifyWebauthnRegistrationResponse', () => {
       challenge,
     });
     // Still rejects (for the rpId mismatch) — just not classified as a UV failure.
-    await expect(attempt).rejects.toThrow();
+    await expect(attempt).rejects.toBeInstanceOf(RegistrationVerificationError);
     await expect(attempt).rejects.not.toBeInstanceOf(
       UserVerificationRequiredError
     );
