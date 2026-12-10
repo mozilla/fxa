@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 53ecca2cd20e7a657d43d534c709dbd36c19329c</title>
+  <title>Storybooks for commit a65c3a24e61c6089f3518a91f81e00432d5a051d</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 53ecca2cd20e7a657d43d534c709dbd36c19329c</h1>
+  <h1>Storybooks for commit a65c3a24e61c6089f3518a91f81e00432d5a051d</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,25 +32,22 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/10/2026, 1:05:04 PM UTC</dd>
+    <dd>12/10/2026, 4:33:32 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>refactor(auth): port passwordless code routes to Zod (#21992)</pre></dd>
+    <dd><pre>feat(db-migrations): widen oauth scope columns to 512 chars (#21941)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* The passwordless send_code, confirm_code and resend_code routes still used Joi.
-* The fxa-auth-client types for these routes were hand-written.
+* OAuth requests and responses will accept scopes up to 512 chars
+* Token exchange can grow a refresh token&#039;s scope past 256 chars
 
 This commit:
 
-* Adds passwordless.dto.ts with the request and response schemas.
-* Ports the three routes in passwordless.ts to zodValidator.
-* Types the three fxa-auth-client methods with the DTO types.
-* Adds Joi parity specs and DTO specs.
+* Widens refreshTokens.scope and codes.scope to VARCHAR(512) in place
+* Updates the oauth test schemas to match
+* Adds code and refresh-token storage cases over 256 chars
 
-Closes FXA-15315
-
-Co-authored-by: fxa-agent[bot] &lt;334546218+fxa-agent[bot]@users.noreply.github.com&gt;</pre></dd>
+Closes #FXA-15263</pre></dd>
   </dl>
 </body>
 </html>
