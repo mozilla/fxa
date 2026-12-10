@@ -2,11 +2,12 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { act, renderHook } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { ERRNO } from '@fxa/accounts/errors';
 import { AuthUiErrors } from '../../auth-errors/auth-errors';
 import { bytesToBase64url } from '../../base64url';
 import { openWrapEnvelope } from '../../passkey-crypto';
+import * as passkeyAssert from '../../passkey-crypto/assert';
 import { usePasskeyWrapCreation } from './use-passkey-wrap-creation';
 
 const mockAuthClient = {
@@ -113,6 +114,24 @@ describe('usePasskeyWrapCreation', () => {
 
       expect(args.kB).toEqual(new Uint8Array(32).fill(7));
       expect(args.prfOut).toEqual(new Uint8Array(32).fill(9));
+    });
+
+    it('zeroes its copy of kB when the seal refuses the proof', async () => {
+      const isZeroed = jest.spyOn(passkeyAssert, 'isZeroed');
+      const { result } = renderHook(() => usePasskeyWrapCreation());
+
+      let outcome;
+      await act(async () => {
+        outcome = await result.current.createFromKb({
+          ...kbArgs(),
+          mfaToken: 'malformed',
+        });
+      });
+      const [[kbCopy]] = isZeroed.mock.calls;
+      isZeroed.mockRestore();
+
+      expect(outcome).toEqual({ status: 'failed', failure: 'proof_malformed' });
+      expect(kbCopy).toEqual(ZEROED);
     });
 
     it('treats a differing wrap already stored as stored', async () => {
@@ -354,6 +373,35 @@ describe('usePasskeyWrapCreation', () => {
           prf: { results: { first: new Uint8Array(32).fill(9).buffer } },
         },
       });
+
+      await expect(pending).resolves.toBeUndefined();
+      expect(mockAuthClient.createPasskeyWrap).not.toHaveBeenCalled();
+    });
+
+    it('zeroes the PRF output at unmount while the verification waits for the server', async () => {
+      const prfOut = new Uint8Array(32).fill(9);
+      mockGetCredential.mockResolvedValue({
+        id: MOCK_CREDENTIAL_ID,
+        clientExtensionResults: { prf: { results: { first: prfOut.buffer } } },
+      });
+      let finishVerification: (value: unknown) => void = () => {};
+      mockAuthClient.completePasskeyVerification.mockReturnValue(
+        new Promise((resolve) => {
+          finishVerification = resolve;
+        })
+      );
+      const { result, unmount } = renderHook(() => usePasskeyWrapCreation());
+
+      let pending: Promise<unknown> = Promise.resolve();
+      await act(async () => {
+        pending = result.current.createFromPassword(passwordArgs());
+        await waitFor(() =>
+          expect(mockAuthClient.completePasskeyVerification).toHaveBeenCalled()
+        );
+      });
+      unmount();
+      expect(prfOut).toEqual(ZEROED);
+      finishVerification({ mfaToken: MOCK_JWT });
 
       await expect(pending).resolves.toBeUndefined();
       expect(mockAuthClient.createPasskeyWrap).not.toHaveBeenCalled();

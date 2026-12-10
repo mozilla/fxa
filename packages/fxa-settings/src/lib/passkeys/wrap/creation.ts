@@ -245,7 +245,14 @@ export async function verifyPasskeyWithPrf(
     sessionToken,
     credentialId,
     prfEval,
-  }: { sessionToken: hexstring; credentialId: string; prfEval: PrfEvalInput }
+    onPrfOut,
+  }: {
+    sessionToken: hexstring;
+    credentialId: string;
+    prfEval: PrfEvalInput;
+    /** Hands over the output before the server call, so a caller can zero it during that wait. */
+    onPrfOut?: (prfOut: Uint8Array | undefined) => void;
+  }
 ): Promise<{ mfaToken: string; prfOut: Uint8Array | undefined }> {
   const options = await authClient.beginPasskeyVerification(sessionToken, {
     credentialId,
@@ -255,6 +262,7 @@ export async function verifyPasskeyWithPrf(
     extensions: { ...options.extensions, prf: { eval: prfEval } },
   });
   const prfOut = extractPrfOutput(response);
+  onPrfOut?.(prfOut);
   try {
     const { mfaToken } = await authClient.completePasskeyVerification(
       sessionToken,

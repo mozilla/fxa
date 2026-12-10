@@ -5,15 +5,22 @@
 import { AuthUiErrors } from '../../auth-errors/auth-errors';
 import { kbFromPassword } from './kb-from-password';
 
+type KbAuthClient = Parameters<typeof kbFromPassword>[0];
+type Reauthed = Awaited<ReturnType<KbAuthClient['sessionReauth']>>;
+
 const MOCK_SESSION_TOKEN = 'deadbeef';
-const MOCK_EMAILS = { primary: 'user@example.com' };
+const MOCK_EMAILS = {
+  original: 'signup@example.com',
+  primary: 'user@example.com',
+};
 const MOCK_KB_HEX = '07'.repeat(32);
 
-const authClient = () => ({
+const authClient = (): jest.Mocked<KbAuthClient> => ({
   accountEmails: jest.fn().mockResolvedValue(MOCK_EMAILS),
-  sessionReauth: jest
-    .fn()
-    .mockResolvedValue({ keyFetchToken: 'kft', unwrapBKey: 'unwrap' }),
+  sessionReauth: jest.fn().mockResolvedValue({
+    keyFetchToken: 'kft',
+    unwrapBKey: 'unwrap',
+  } as Reauthed),
   sessionReauthWithAuthPW: jest.fn(),
   accountKeys: jest.fn().mockResolvedValue({ kA: 'aa', kB: MOCK_KB_HEX }),
 });
@@ -54,5 +61,36 @@ describe('kbFromPassword', () => {
       kbFromPassword(client, MOCK_SESSION_TOKEN, 'wrong')
     ).rejects.toBe(AuthUiErrors.INCORRECT_PASSWORD);
     expect(client.accountKeys).not.toHaveBeenCalled();
+  });
+
+  it('rejects and starts no reauth when the emails cannot be read', async () => {
+    const client = authClient();
+    client.accountEmails.mockRejectedValue(AuthUiErrors.INVALID_TOKEN);
+
+    await expect(kbFromPassword(client, MOCK_SESSION_TOKEN, 'pw')).rejects.toBe(
+      AuthUiErrors.INVALID_TOKEN
+    );
+    expect(client.sessionReauth).not.toHaveBeenCalled();
+  });
+
+  it('rejects and fetches no keys when the reauth returns no key material', async () => {
+    const client = authClient();
+    client.sessionReauth.mockResolvedValue({
+      unwrapBKey: 'unwrap',
+    } as Reauthed);
+
+    await expect(
+      kbFromPassword(client, MOCK_SESSION_TOKEN, 'pw')
+    ).rejects.toThrow('Reauth returned no keyFetchToken or unwrapBKey');
+    expect(client.accountKeys).not.toHaveBeenCalled();
+  });
+
+  it('rejects with the error of the key fetch', async () => {
+    const client = authClient();
+    client.accountKeys.mockRejectedValue(AuthUiErrors.THROTTLED);
+
+    await expect(kbFromPassword(client, MOCK_SESSION_TOKEN, 'pw')).rejects.toBe(
+      AuthUiErrors.THROTTLED
+    );
   });
 });

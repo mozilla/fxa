@@ -89,10 +89,17 @@ export function usePasskeyWrapCreation() {
     { envelope: PasskeyWrapEnvelope; credentialId: string } | undefined
   >(undefined);
 
-  // The device prompt can stay open after the page is gone, so kB is zeroed
-  // at unmount and not when the prompt settles.
+  // The device prompt and the verification call can outlast the page, so kB
+  // and the PRF output are zeroed at unmount and not when they settle.
   const liveKb = useRef<Uint8Array | undefined>(undefined);
-  useEffect(() => () => void liveKb.current?.fill(0), []);
+  const livePrfOut = useRef<Uint8Array | undefined>(undefined);
+  useEffect(
+    () => () => {
+      liveKb.current?.fill(0);
+      livePrfOut.current?.fill(0);
+    },
+    []
+  );
 
   const run = useCallback(
     async (
@@ -166,16 +173,26 @@ export function usePasskeyWrapCreation() {
     ) =>
       run(
         credentialId,
-        (session) =>
-          createPasskeyWrap(authClient, {
-            credentialId,
-            mfaToken,
-            sessionToken: session,
-            // Copies: the caller may zero its buffers while the seal awaits, and
-            // an envelope sealed over zeroes still passes the round-trip check.
+        async (session) => {
+          // Copies: the caller may zero its buffers while the seal awaits, and
+          // an envelope sealed over zeroes still passes the round-trip check.
+          const copies = {
             prfOut: new Uint8Array(prfOut),
             kB: new Uint8Array(kB),
-          }),
+          };
+          try {
+            return await createPasskeyWrap(authClient, {
+              credentialId,
+              mfaToken,
+              sessionToken: session,
+              ...copies,
+            });
+          } finally {
+            // The seal does not zero them when it refuses its arguments.
+            copies.prfOut.fill(0);
+            copies.kB.fill(0);
+          }
+        },
         onStart
       ),
     [authClient, run]
@@ -226,6 +243,9 @@ export function usePasskeyWrapCreation() {
                 sessionToken: session,
                 credentialId,
                 prfEval,
+                onPrfOut: (prfOut) => {
+                  livePrfOut.current = prfOut;
+                },
               });
             } catch (err) {
               if (isAuthUiError(err)) {
@@ -239,9 +259,10 @@ export function usePasskeyWrapCreation() {
             if (!mounted.current) {
               return { status: 'failed' };
             }
-            // The seal owns kB from here and zeroes it before the store. An
-            // unmount cleanup that zeroed it mid-seal would seal over zeroes.
+            // The seal owns both buffers from here and zeroes them before the
+            // store. An unmount cleanup that zeroed one mid-seal would seal over zeroes.
             liveKb.current = undefined;
+            livePrfOut.current = undefined;
             return await createPasskeyWrap(authClient, {
               credentialId,
               mfaToken: verified.mfaToken,
@@ -253,6 +274,7 @@ export function usePasskeyWrapCreation() {
             kB.fill(0);
             verified?.prfOut?.fill(0);
             liveKb.current = undefined;
+            livePrfOut.current = undefined;
           }
         },
         onStart

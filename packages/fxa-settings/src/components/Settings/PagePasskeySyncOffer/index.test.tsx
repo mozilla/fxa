@@ -2,7 +2,8 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
 import PagePasskeySyncOffer, { PagePasskeySyncOfferProps } from '.';
 
@@ -50,20 +51,20 @@ describe('PagePasskeySyncOffer', () => {
   });
 
   it('submits the typed password', async () => {
+    const user = userEvent.setup();
     renderOffer();
 
-    fireEvent.input(screen.getByLabelText('Password'), {
-      target: { value: 'hunter22' },
-    });
-    fireEvent.click(screen.getByRole('button', { name: 'Turn on' }));
+    await user.type(screen.getByLabelText('Password'), 'hunter22');
+    await user.click(screen.getByRole('button', { name: 'Turn on' }));
 
     await waitFor(() => expect(onSubmit).toHaveBeenCalledWith('hunter22'));
   });
 
   it('shows a required error and does not submit an empty password', async () => {
+    const user = userEvent.setup();
     renderOffer();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Turn on' }));
+    await user.click(screen.getByRole('button', { name: 'Turn on' }));
 
     expect(await screen.findByText('Enter your password')).toBeInTheDocument();
     expect(onSubmit).not.toHaveBeenCalled();
@@ -76,9 +77,10 @@ describe('PagePasskeySyncOffer', () => {
   });
 
   it('shows the required error over a stale server error when the field is empty', async () => {
+    const user = userEvent.setup();
     renderOffer({ passwordError: 'Incorrect password' });
 
-    fireEvent.click(screen.getByRole('button', { name: 'Turn on' }));
+    await user.click(screen.getByRole('button', { name: 'Turn on' }));
 
     expect(await screen.findByText('Enter your password')).toBeInTheDocument();
     expect(screen.queryByText('Incorrect password')).not.toBeInTheDocument();
@@ -94,10 +96,11 @@ describe('PagePasskeySyncOffer', () => {
   });
 
   it('submits with no password field when a sealed wrap waits for a retry', async () => {
+    const user = userEvent.setup();
     renderOffer({ needsPassword: false });
 
     expect(screen.queryByLabelText('Password')).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Turn on' }));
+    await user.click(screen.getByRole('button', { name: 'Turn on' }));
 
     await waitFor(() => expect(onSubmit).toHaveBeenCalledWith(''));
   });
@@ -116,10 +119,11 @@ describe('PagePasskeySyncOffer', () => {
     );
   });
 
-  it('declines on "Not now"', () => {
+  it('declines on "Not now"', async () => {
+    const user = userEvent.setup();
     renderOffer();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Not now' }));
+    await user.click(screen.getByRole('button', { name: 'Not now' }));
 
     expect(onNotNow).toHaveBeenCalledTimes(1);
   });

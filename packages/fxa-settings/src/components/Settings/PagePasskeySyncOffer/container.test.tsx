@@ -2,7 +2,8 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter, useLocation } from 'react-router';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
 import PagePasskeySyncOfferContainer from './container';
@@ -70,11 +71,10 @@ const renderContainer = (state: unknown = MOCK_STATE) =>
     </MemoryRouter>
   );
 
-const submit = (password = 'hunter22') => {
-  fireEvent.input(screen.getByLabelText('Password'), {
-    target: { value: password },
-  });
-  fireEvent.click(screen.getByRole('button', { name: 'Turn on' }));
+const submit = async (password = 'hunter22') => {
+  const user = userEvent.setup();
+  await user.type(screen.getByLabelText('Password'), password);
+  await user.click(screen.getByRole('button', { name: 'Turn on' }));
 };
 
 beforeEach(() => {
@@ -126,7 +126,7 @@ describe('PagePasskeySyncOfferContainer', () => {
 
   it('passes the passkey, the salt, and the password to the hook', async () => {
     renderContainer();
-    submit();
+    await submit();
 
     await waitFor(() =>
       expect(mockCreateFromPassword).toHaveBeenCalledWith({
@@ -141,7 +141,7 @@ describe('PagePasskeySyncOfferContainer', () => {
 
   it('shows the success alert and goes to Settings when the wrap is stored', async () => {
     renderContainer();
-    submit();
+    await submit();
 
     await waitFor(() =>
       expect(mockAlertBar.success).toHaveBeenCalledWith(
@@ -157,7 +157,7 @@ describe('PagePasskeySyncOfferContainer', () => {
   it('shows the password error and stays on a wrong password', async () => {
     mockOutcome = { status: 'wrong_password' };
     renderContainer();
-    submit('wrong');
+    await submit('wrong');
 
     expect(await screen.findByText('Incorrect password')).toBeInTheDocument();
     expect(mockNavigateWithQuery).not.toHaveBeenCalled();
@@ -166,7 +166,7 @@ describe('PagePasskeySyncOfferContainer', () => {
   it('shows a warning, the retry graphic, and an empty field when the prompt is dismissed', async () => {
     mockOutcome = { status: 'prompt_dismissed' };
     renderContainer();
-    submit();
+    await submit();
 
     expect(
       await screen.findByText('Passkey confirmation didn’t finish')
@@ -184,7 +184,7 @@ describe('PagePasskeySyncOfferContainer', () => {
   it('shows the server message and stays when a sealed wrap can be sent again', async () => {
     mockOutcome = { status: 'retryable', error: AuthUiErrors.THROTTLED };
     renderContainer();
-    submit();
+    await submit();
 
     expect(
       await screen.findByText(/tried too many times/i)
@@ -202,7 +202,7 @@ describe('PagePasskeySyncOfferContainer', () => {
   it('shows the failure alert and goes to Settings when the wrap fails', async () => {
     mockOutcome = { status: 'failed' };
     renderContainer();
-    submit();
+    await submit();
 
     await waitFor(() =>
       expect(mockAlertBar.error).toHaveBeenCalledWith(
@@ -218,7 +218,7 @@ describe('PagePasskeySyncOfferContainer', () => {
   it('does nothing when the hook reports no outcome', async () => {
     mockOutcome = undefined;
     renderContainer();
-    submit();
+    await submit();
 
     await waitFor(() => expect(mockCreateFromPassword).toHaveBeenCalled());
     expect(mockNavigateWithQuery).not.toHaveBeenCalled();
@@ -226,10 +226,11 @@ describe('PagePasskeySyncOfferContainer', () => {
     expect(mockAlertBar.error).not.toHaveBeenCalled();
   });
 
-  it('shows "Passkey created" and goes to Settings on "Not now"', () => {
+  it('shows "Passkey created" and goes to Settings on "Not now"', async () => {
+    const user = userEvent.setup();
     renderContainer();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Not now' }));
+    await user.click(screen.getByRole('button', { name: 'Not now' }));
 
     expect(mockAlertBar.success).toHaveBeenCalledWith('Passkey created');
     expect(GleanMetrics.passkey.upgradePromptNotnow).toHaveBeenCalledWith(
