@@ -217,10 +217,6 @@ export function usePasskeyWrapCreation() {
             return { status: 'failed' };
           }
           liveKb.current = kB;
-          // Copies: the unmount cleanup zeroes kB while the seal awaits,
-          // and an envelope sealed over zeroes still passes the round trip.
-          let sealKb: Uint8Array | undefined;
-          let sealPrf: Uint8Array | undefined;
           let verified:
             | Awaited<ReturnType<typeof verifyPasskeyWithPrf>>
             | undefined;
@@ -243,19 +239,18 @@ export function usePasskeyWrapCreation() {
             if (!mounted.current) {
               return { status: 'failed' };
             }
-            sealKb = kB.slice();
-            sealPrf = verified.prfOut?.slice();
+            // The seal owns kB from here and zeroes it before the store. An
+            // unmount cleanup that zeroed it mid-seal would seal over zeroes.
+            liveKb.current = undefined;
             return await createPasskeyWrap(authClient, {
               credentialId,
               mfaToken: verified.mfaToken,
               sessionToken: session,
-              prfOut: sealPrf,
-              kB: sealKb,
+              prfOut: verified.prfOut,
+              kB,
             });
           } finally {
             kB.fill(0);
-            sealKb?.fill(0);
-            sealPrf?.fill(0);
             verified?.prfOut?.fill(0);
             liveKb.current = undefined;
           }

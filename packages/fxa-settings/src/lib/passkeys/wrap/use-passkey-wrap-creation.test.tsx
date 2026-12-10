@@ -414,7 +414,7 @@ describe('usePasskeyWrapCreation', () => {
       expect(kbBuffer).toEqual(ZEROED);
     });
 
-    it('zeroes its copy of kB when the passkey gave no PRF output', async () => {
+    it('zeroes kB and makes no copy when the passkey gave no PRF output', async () => {
       mockGetCredential.mockResolvedValue({
         id: MOCK_CREDENTIAL_ID,
         clientExtensionResults: {},
@@ -425,12 +425,26 @@ describe('usePasskeyWrapCreation', () => {
       await act(async () => {
         await result.current.createFromPassword(passwordArgs());
       });
-      const copies = slice.mock.results
-        .filter((_, i) => slice.mock.contexts[i] === kbBuffer)
-        .map((r) => r.value);
+      const contexts = [...slice.mock.contexts];
       slice.mockRestore();
 
-      expect(copies).toEqual([ZEROED]);
+      expect(contexts).not.toContain(kbBuffer);
+      expect(kbBuffer).toEqual(ZEROED);
+    });
+
+    it('zeroes kB before the wrap goes to the server', async () => {
+      let kbAtStore: Uint8Array | undefined;
+      mockAuthClient.createPasskeyWrap.mockImplementation(async () => {
+        kbAtStore = new Uint8Array(kbBuffer);
+        return { created: true };
+      });
+      const { result } = renderHook(() => usePasskeyWrapCreation());
+
+      await act(async () => {
+        await result.current.createFromPassword(passwordArgs());
+      });
+
+      expect(kbAtStore).toEqual(ZEROED);
     });
 
     it('zeroes a PRF output it cannot use', async () => {
