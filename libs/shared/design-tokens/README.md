@@ -16,6 +16,7 @@ Imported once via `fxa-react/styles/index.css`:
 - `nova-aliases.css` — `[data-theme="nova"]`: our Protocol palette names aliased onto
   Acorn's ramp, plus `color-scheme` synced to the app theme (`light` by default, `dark`
   under `.dark`). `black`/`white` are left to Acorn.
+- `badge.css` — `:root` and `:root.dark`: the badge colors, flag on and off (see Badges).
 
 **Name collision:** Acorn also defines `--color-<hue>-50` and `-100`, but on its scale
 those are a mid shade and a near-black, and its own semantic tokens reference them. Our
@@ -339,6 +340,18 @@ Left on primitives:
 Known case: flag-off `--cta-disabled` in `fxa-react/styles/ctas.css` hardcodes Tailwind's
 stock blue-500 (`rgb(59 130 246 / 0.4)`), not the palette's. Under the flag it uses
 Acorn's disabled button token.
+
+## Badges
+
+`badge.css` defines the badge colors, with a light and a dark value. The `--fxa-` prefix
+keeps them clear of Acorn's names. They apply with the flag on and off. Design must confirm the values.
+
+`Badge` (fxa-settings) reads them with arbitrary values, for example
+`bg-[color:var(--fxa-badge-background-color-new)]`:
+
+- Default and Beta: `--fxa-badge-border-color`, `--fxa-badge-text-color`.
+- New: `--fxa-badge-background-color-new`, `--fxa-badge-text-color-new`.
+- Warning: `--fxa-badge-background-color-warning`, `--fxa-badge-text-color-warning`.
 
 ## Buttons and links
 

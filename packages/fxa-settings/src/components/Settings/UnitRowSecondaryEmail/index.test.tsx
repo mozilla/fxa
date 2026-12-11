@@ -3,7 +3,14 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import 'mutationobserver-shim';
-import { screen, fireEvent, act, waitFor } from '@testing-library/react';
+import {
+  screen,
+  fireEvent,
+  act,
+  waitFor,
+  within,
+} from '@testing-library/react';
+import { getFtlBundle, testL10n } from 'fxa-react/lib/test-utils';
 import {
   renderWithRouter,
   mockEmail,
@@ -109,8 +116,23 @@ describe('UnitRowSecondaryEmail', () => {
       ).toBeInTheDocument();
       expect(
         screen.getByTestId('secondary-email-unverified-text')
-      ).toBeInTheDocument();
+      ).toHaveTextContent('Unconfirmed');
       expect(screen.getByTestId('secondary-email-delete')).toBeInTheDocument();
+    });
+
+    it('localizes the unconfirmed badge label', async () => {
+      const bundle = await getFtlBundle('settings');
+      renderWithRouter(
+        <AppContext.Provider value={mockAppContext({ account })}>
+          <UnitRowSecondaryEmail />
+        </AppContext.Provider>
+      );
+
+      const label = within(
+        screen.getByTestId('secondary-email-unverified-text')
+      ).getByTestId('ftlmsg-mock');
+      expect(label).toHaveAttribute('id', 'se-unverified-3');
+      testL10n(label, bundle);
     });
 
     it('renders as expected when verified', () => {
