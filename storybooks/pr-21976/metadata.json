@@ -1,8 +1,8 @@
 {
-  "commit": "6f67822e7dd6c42912f0b496456f65489e5775e7",
+  "commit": "054c138e92305cc15b082541e4bbd1fb931c8efb",
   "summary": "feat(admin-panel): add rate limit rules page",
   "description": "Because:\n- Rate-limit rules live in a dense config string that is hard to read.\n- Rules are keyed by action name, with no link to the routes they guard.\n- The rules are read-only, so any admin panel user can see them.\n\nThis commit:\n- Adds GET /api/rate-limits/rules, parsing the configured rules.\n- Adds a Rate Limit Rules page with legends, routes and drift notes.\n- Adds a script generating an action-to-route map from customs.check calls.\n- Adds check-rate-limit-routes to fail when the checked-in map is stale.\n- Skips the RateLimiting feature guard on the new route, nav link and endpoint.",
-  "timestamp": 1796841791000,
+  "timestamp": 1797006241000,
   "storybooks": [
     "fxa-admin-panel"
   ],
