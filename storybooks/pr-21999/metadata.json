@@ -1,0 +1,11 @@
+{
+  "commit": "22f452e715a20b369123a7fa9f5f53cf3b63faf2",
+  "summary": "feat(eslint-plugin-fxa): add lint rules for Zod DTOs on in-scope routes",
+  "description": "Because:\n\n* Nothing stops a ported auth-server route from going back to Joi.\n* fxa-settings and fxa-auth-client can bypass the shared Zod DTOs.\n\nThis commit:\n\n* Adds the in-scope route list and no-schema allow list to eslint-plugin-fxa.\n* Adds fxa/auth-server-zod-routes, enabled for fxa-auth-server routes.\n* Adds fxa/no-raw-server-fetch, enabled for fxa-settings.\n* Adds fxa/auth-client-dto-types, enabled for fxa-auth-client.\n\nCloses FXA-15219",
+  "timestamp": 1797022750000,
+  "storybooks": [
+    "fxa-admin-panel",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
