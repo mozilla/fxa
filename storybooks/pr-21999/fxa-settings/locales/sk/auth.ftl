@@ -131,9 +131,6 @@ subscription-charges-one-time-discount = Jednorazová zľava
 subscription-charges-one-time-discount-plaintext = Jednorazová zľava: { $invoiceDiscountAmount }
 subscription-charges-repeating-discount =
     { $discountDuration ->
-        [one] { $discountDuration }-mesačná zľava
-        [few] { $discountDuration }-mesačná zľava
-        [many] { $discountDuration }-mesačná zľava
        *[other] { $discountDuration }-mesačná zľava
     }
 subscription-charges-repeating-discount-plaintext =
