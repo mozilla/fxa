@@ -21,6 +21,7 @@ import {
 import GleanMetrics from '../../../lib/glean';
 import { bytesToBase64url } from '../../../lib/base64url';
 import { sessionToken } from '../../../lib/cache';
+import { getDefault } from '../../../lib/config';
 
 // Mock navigate
 const mockNavigateWithQuery = jest.fn();
@@ -124,8 +125,28 @@ const mockCredential = {
   clientExtensionResults: {},
 };
 
-function renderPage() {
+const SYNC_OFFER_FLAGS = {
+  passkeysEnabled: true,
+  passkeyAuthenticationEnabled: true,
+  passkeyPasswordlessSyncEnabled: true,
+  passkeyCreateSyncOfferEnabled: true,
+};
+const MOCK_PRF_EVAL = { first: 'c2FsdA' };
+const prfCreationOptions = {
+  ...mockCreationOptions,
+  extensions: { prf: { eval: MOCK_PRF_EVAL } },
+};
+const prfCredential = {
+  ...mockCredential,
+  clientExtensionResults: { prf: { enabled: true } },
+};
+
+function renderPage({
+  featureFlags = {},
+  hasPassword = true,
+}: { featureFlags?: Record<string, boolean>; hasPassword?: boolean } = {}) {
   const account = {
+    hasPassword,
     getCachedJwtByScope: jest.fn(() => 'mock-jwt'),
     refresh: jest.fn(),
   } as unknown as Account;
@@ -140,6 +161,10 @@ function renderPage() {
       value={mockAppContext({
         account,
         authClient: authClient as any,
+        config: {
+          ...getDefault(),
+          featureFlags: { ...getDefault().featureFlags, ...featureFlags },
+        },
       })}
     >
       <SettingsContext.Provider value={mockSettingsContext({ alertBarInfo })}>
@@ -216,6 +241,64 @@ describe('PagePasskeyAdd', () => {
       mockCredential,
       'Y2hhbGxlbmdl'
     );
+  });
+
+  describe('passwordless sync offer', () => {
+    beforeEach(() => {
+      mockBeginPasskeyRegistration.mockResolvedValue(prfCreationOptions);
+      mockCreateCredential.mockResolvedValue(prfCredential);
+    });
+
+    const expectTodaysExit = async () => {
+      await waitFor(() => {
+        expect(mockAlertSuccess).toHaveBeenCalledWith('Passkey created');
+      });
+      expect(mockNavigateWithQuery).toHaveBeenCalledWith('/settings#security', {
+        replace: true,
+      });
+    };
+
+    it('goes to the offer with the passkey id and the PRF salt, and shows no alert', async () => {
+      renderPage({ featureFlags: SYNC_OFFER_FLAGS });
+
+      await waitFor(() => {
+        expect(mockNavigateWithQuery).toHaveBeenCalledWith(
+          '/settings/passkeys/sync_offer',
+          {
+            replace: true,
+            state: { credentialId: 'Y3JlZA', prfEval: MOCK_PRF_EVAL },
+          }
+        );
+      });
+      expect(mockAlertSuccess).not.toHaveBeenCalled();
+      expect(
+        GleanMetrics.accountPref.passkeyCreateSuccessView
+      ).toHaveBeenCalled();
+    });
+
+    it('keeps the Settings exit when the offer flag is off', async () => {
+      renderPage({
+        featureFlags: {
+          ...SYNC_OFFER_FLAGS,
+          passkeyCreateSyncOfferEnabled: false,
+        },
+      });
+
+      await expectTodaysExit();
+    });
+
+    it('keeps the Settings exit when the passkey has no PRF', async () => {
+      mockCreateCredential.mockResolvedValue(mockCredential);
+      renderPage({ featureFlags: SYNC_OFFER_FLAGS });
+
+      await expectTodaysExit();
+    });
+
+    it('keeps the Settings exit when the account has no password', async () => {
+      renderPage({ featureFlags: SYNC_OFFER_FLAGS, hasPassword: false });
+
+      await expectTodaysExit();
+    });
   });
 
   it('sends prf.enabled but not the PRF results to completePasskeyRegistration', async () => {

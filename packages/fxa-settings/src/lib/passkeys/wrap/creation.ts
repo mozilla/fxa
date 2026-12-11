@@ -6,8 +6,8 @@ import * as Sentry from '@sentry/browser';
 import { ERRNO } from '@fxa/accounts/errors';
 import type AuthClient from 'fxa-auth-client/browser';
 import type { PasskeyWrapEnvelope } from 'fxa-auth-client/browser';
-import { getCredential } from '../webauthn';
-import { stripPrfResults } from '../prf-fallback';
+import { getCredential, type PrfEvalInput } from '../webauthn';
+import { extractPrfOutput, stripPrfResults } from '../prf-fallback';
 import {
   categorizeWebAuthnError,
   WebAuthnErrorCategory,
@@ -232,6 +232,48 @@ async function stepUp(
     options.challenge
   );
   return mfaToken;
+}
+
+/**
+ * Mints an `mfa:passkey:wraps` token and evaluates PRF in the same ceremony.
+ * The server does not request PRF on a verification, so the caller supplies
+ * the salt it got in the registration options.
+ */
+export async function verifyPasskeyWithPrf(
+  authClient: WrapAuthClient,
+  {
+    sessionToken,
+    credentialId,
+    prfEval,
+    onPrfOut,
+  }: {
+    sessionToken: hexstring;
+    credentialId: string;
+    prfEval: PrfEvalInput;
+    /** Hands over the output before the server call, so a caller can zero it during that wait. */
+    onPrfOut?: (prfOut: Uint8Array | undefined) => void;
+  }
+): Promise<{ mfaToken: string; prfOut: Uint8Array | undefined }> {
+  const options = await authClient.beginPasskeyVerification(sessionToken, {
+    credentialId,
+  });
+  const response = await getCredential({
+    ...options,
+    extensions: { ...options.extensions, prf: { eval: prfEval } },
+  });
+  const prfOut = extractPrfOutput(response);
+  onPrfOut?.(prfOut);
+  try {
+    const { mfaToken } = await authClient.completePasskeyVerification(
+      sessionToken,
+      stripPrfResults(response),
+      options.challenge
+    );
+    return { mfaToken, prfOut };
+  } catch (err) {
+    prfOut?.fill(0);
+    throw err;
+  }
 }
 
 /** A network TypeError or other non-auth throw has no errno to word. */

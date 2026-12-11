@@ -27,6 +27,9 @@ const decorativeImageNames = new Set([
   'PairMenuAndroidImage',
   'PairMenuIosImage',
   'PairingInterruptedImage',
+  'PasskeySyncConfirmImage',
+  'PasskeySyncOfferImage',
+  'PasskeySyncRetryImage',
   'QrPhoneFrameImage',
   'SyncSuccessImage',
 ]);

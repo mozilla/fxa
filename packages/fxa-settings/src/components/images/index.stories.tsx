@@ -23,6 +23,9 @@ import {
   SyncDevicesImage,
   FirefoxWordmarkImage,
   SyncSuccessImage,
+  PasskeySyncOfferImage,
+  PasskeySyncConfirmImage,
+  PasskeySyncRetryImage,
   PairingInterruptedImage,
   LaptopQrCodeImage,
   MobileDevicePairingImage,
@@ -91,6 +94,12 @@ export const FirefoxWordmark = () => (
 );
 
 export const SyncSuccess = () => <SyncSuccessImage />;
+
+export const PasskeySyncOffer = () => <PasskeySyncOfferImage />;
+
+export const PasskeySyncConfirm = () => <PasskeySyncConfirmImage />;
+
+export const PasskeySyncRetry = () => <PasskeySyncRetryImage />;
 
 export const PairingInterrupted = () => <PairingInterruptedImage />;
 

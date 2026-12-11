@@ -26,11 +26,50 @@ export class SettingsPasskeyAddPage extends PasskeyPage {
     return this.page.getByTestId('passkey-add-cancel');
   }
 
+  /** The passwordless sync offer that can follow the creation of a passkey. */
+  get syncOffer() {
+    const container = this.page.getByTestId('page-passkey-sync-offer');
+    return {
+      container,
+      passwordInput: this.page.getByTestId(
+        'passkey-sync-offer-password-input-field'
+      ),
+      submitButton: this.page.getByTestId('passkey-sync-offer-submit'),
+      notNowButton: this.page.getByTestId('passkey-sync-offer-not-now'),
+    };
+  }
+
+  /** Leaves the passwordless sync offer when one follows a new passkey. */
+  async declineSyncOfferIfShown(settings: SettingsPage) {
+    await expect(settings.alertBar.or(this.syncOffer.container)).toBeVisible();
+    if (await this.syncOffer.container.isVisible()) {
+      await this.syncOffer.notNowButton.click();
+    }
+  }
+
+  /**
+   * Starts a passkey registration and stops on the passwordless sync offer.
+   * Assumes the user is signed in, the settings page is loaded, and the offer
+   * is enabled for the account.
+   */
+  async registerNewPasskeyToSyncOffer(settings: SettingsPage, email: string) {
+    await this.initPasskeys(this.page);
+
+    await this.passkeyAuth.success(async () => {
+      await settings.passkey.createButton.click();
+      await settings.confirmMfaGuardIfVisible(email);
+    });
+
+    await this.page.waitForURL(/settings\/passkeys\/sync_offer/);
+    await expect(this.syncOffer.container).toBeVisible();
+  }
+
   /**
    * Happy-path passkey registration. Assumes the user is signed in and the
    * settings page is loaded. Installs the WebAuthn polyfill (idempotent),
    * clicks Create on the passkey row, satisfies the MFA guard with the email
-   * OTP, and waits for the success alert. Returns the credentialId of the
+   * OTP, declines the passwordless sync offer when one shows, and waits for
+   * the success alert. Returns the credentialId of the
    * freshly minted passkey so callers can target it later (e.g. to sign in
    * with it or to assert it was deleted).
    */
@@ -41,6 +80,8 @@ export class SettingsPasskeyAddPage extends PasskeyPage {
       await settings.passkey.createButton.click();
       await settings.confirmMfaGuardIfVisible(email);
     });
+
+    await this.declineSyncOfferIfShown(settings);
 
     await expect(settings.settingsHeading).toBeVisible();
     await expect(settings.alertBar).toHaveText('Passkey created');
