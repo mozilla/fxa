@@ -121,6 +121,7 @@ not-found-button-back-to-subscriptions = Volver a suscripciones
 ## Error page - churn cancel flow
 
 churn-cancel-flow-error-offer-expired-title = Esta oferta ha caducado
+churn-cancel-flow-error-offer-expired-message = En este momento no hay descuentos disponibles para esta suscripción. Si quieres, puedes continuar con la cancelación.
 churn-cancel-flow-error-button-continue-to-cancel = Continuar para cancelar
 churn-cancel-flow-error-page-button-back-to-subscriptions = Volver a suscripciones
 

@@ -1225,6 +1225,7 @@ passkey-sync-offer-error-dismissed-description = Enter your password and confirm
 
 passkey-sync-offer-success-alert = Passkey created and enabled for sync sign-in
 passkey-sync-offer-failed-alert = Passkey created, but we couldn’t enable it for sync sign-in. You’ll need your password next time.
+passkey-sync-offer-unconfirmed-alert = Passkey created, but we couldn’t confirm it’s enabled for sync sign-in. You might need your password next time.
 
 ##
 

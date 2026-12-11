@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 87a7ce27de8eeab94d439b68929b6659b36d200f</title>
+  <title>Storybooks for commit 36546f2e546a6c3e54546cb3eba744fdf6ab2f25</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,24 +23,24 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 87a7ce27de8eeab94d439b68929b6659b36d200f</h1>
+  <h1>Storybooks for commit 36546f2e546a6c3e54546cb3eba744fdf6ab2f25</h1>
   <ul>
     <li><a href="./fxa-settings/">fxa-settings</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/10/2026, 10:00:26 PM UTC</dd>
+    <dd>12/11/2026, 12:56:12 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>fix(settings): zero a PRF output that arrives after the page is gone</pre></dd>
+    <dd><pre>fix(settings): say the sync wrap is unconfirmed when no server reply came</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
-- The unmount cleanup ran before the passkey prompt gave its PRF output, so the output stayed live during the verification call.
-- The kbFromPassword fixtures used type assertions that hid missing response fields.
+* A store call that fails with no server errno can still have stored the wrap.
+* The offer then told the user that the password is necessary next time.
 
 This commit:
-- Zeroes the PRF output at once when the hook is not mounted.
-- Checks in the deferred prompt test that the output is zeroed before the verification call.
-- Replaces the fixture casts with a complete fixture checked with satisfies.</pre></dd>
+* Shows a new alert for a failure with no server errno.
+* Adds the passkey-sync-offer-unconfirmed-alert string.
+* Adds a container test for the new alert.</pre></dd>
   </dl>
 </body>
 </html>
