@@ -180,8 +180,8 @@ const QUERY_ACCOUNT_CONSENT_UPSERT_PREFIX =
   '(uid, scope, service, clientId, firstAuthorizedTosAt, lastAuthorizedTosAt) ' +
   'VALUES ';
 const QUERY_ACCOUNT_CONSENT_UPSERT_SUFFIX =
-  ' ON DUPLICATE KEY UPDATE ' +
-  'lastAuthorizedTosAt = GREATEST(lastAuthorizedTosAt + 1, VALUES(lastAuthorizedTosAt)), ' +
+  ' AS new ON DUPLICATE KEY UPDATE ' +
+  'lastAuthorizedTosAt = GREATEST(accountAuthorizations.lastAuthorizedTosAt + 1, new.lastAuthorizedTosAt), ' +
   'deauthorizedAt = NULL';
 // Active rows only. hasConsentForSignIn has no production caller yet; the
 // filter is here so wiring one up cannot wave a deauthorized user through.
