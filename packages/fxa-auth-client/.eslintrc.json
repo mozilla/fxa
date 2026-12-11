@@ -7,7 +7,9 @@
     "build",
     "storybook-static"
   ],
+  "plugins": ["fxa"],
   "rules": {
+    "fxa/auth-client-dto-types": "error",
     "jest/no-jest-import": "off",
     "jest/valid-describe": "off"
   },
