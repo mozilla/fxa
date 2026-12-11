@@ -283,6 +283,26 @@ export interface BlockStatus {
   policy: string;
 }
 
+export interface RateLimitRuleDto {
+  blockingOn: string; // BlockOn from @fxa/accounts/rate-limit
+  maxAttempts: number;
+  windowDurationInSeconds: number;
+  blockDurationInSeconds: number;
+  blockPolicy: 'block' | 'ban' | 'report';
+}
+
+export interface RateLimitRulesResponse {
+  rulesConfigured: boolean;
+  hasDefaultRule: boolean;
+  rules: Array<{
+    action: string;
+    routes: string[];
+    checkedInternally: boolean;
+    rules: RateLimitRuleDto[];
+  }>;
+  withoutRule: Array<{ action: string; routes: string[] }>;
+}
+
 export enum AccountDeleteStatus {
   Success = 'Success',
   Failure = 'Failure',
