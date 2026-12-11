@@ -12,6 +12,7 @@ import React, {
 import { useNavigateWithQuery } from '../../../lib/hooks';
 import { useAccount, Email, useAlertBar } from '../../../models';
 import UnitRow from '../UnitRow';
+import Badge from '../../Badge';
 import { ButtonIconTrash, ButtonIconReload } from '../ButtonIcon';
 import { Localized, useLocalization } from '@fluent/react';
 import { SETTINGS_PATH } from '../../../constants';
@@ -20,6 +21,7 @@ import { MfaGuard } from '../MfaGuard';
 import { useMfaErrorHandler } from '../../../lib/hooks';
 import ModalVerifySession from '../ModalVerifySession';
 import { MfaReason } from '../../../lib/types';
+import { FtlMsg } from 'fxa-react/lib/utils';
 
 type UnitRowSecondaryEmailContentAndActionsProps = {
   secondary: Email;
@@ -257,14 +259,13 @@ export const UnitRowSecondaryEmail = () => {
                 </span>
               </span>
               {!verified && (
-                <Localized id="se-unverified-2">
-                  <span
-                    data-testid="secondary-email-unverified-text"
-                    className="uppercase block text-orange-600 nova:text-icon-warning font-bold text-xs"
-                  >
-                    unconfirmed
-                  </span>
-                </Localized>
+                <span className="block mt-1">
+                  <Badge
+                    type="warning"
+                    label={<FtlMsg id="se-unverified-3">Unconfirmed</FtlMsg>}
+                    dataTestId="secondary-email-unverified-text"
+                  />
+                </span>
               )}
             </p>
             {!verified && (
