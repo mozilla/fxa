@@ -1474,7 +1474,7 @@ pair-download-step-continue-sync = <b>{ $stepNumber }. korak</b>: Izberite "Nada
 pair-continue-to-sync-button = Nadaljuj na sinhronizacijo
 pair-choice-page-title = Poveži drugo napravo
 pair-choice-send-tab-page-title = Pošljite zavihke v drugo napravo
-pair-download-page-title = Prenesite { -brand-firefox } za mobilne naprave
+pair-download-page-title = Prenesite { -brand-firefox(sklon: "tozilnik") } za mobilne naprave
 
 
 pair-success-header-2 = Naprava povezana
@@ -1543,7 +1543,7 @@ pair2-authority-sync-success-page-title = Naprava povezana
 
 pair2-authority-timeout-and-cancel-timeout-heading = Še vedno želite povezati napravo?
 pair2-authority-timeout-and-cancel-timeout-description = Kaže, da nam je potekla časovna omejitev. Poskusite znova, če še vedno želite povezati mobilno napravo in sinhronizirati podatke v storitvi { -brand-firefox }.
-pair2-authority-timeout-and-cancel-cancelled-heading = Odpovedana
+pair2-authority-timeout-and-cancel-cancelled-heading = Preklicano
 pair2-authority-timeout-and-cancel-canceled-description = Če si premislite ali želite povezati drugo napravo, poskusite znova.
 pair2-authority-timeout-and-cancel-try-again-button = Poskusi znova
 pair2-authority-timeout-and-cancel-sync-settings-button = Nastavitve sinhronizacije
@@ -1589,7 +1589,7 @@ pair2-supplicant-sync-success-page-title = Naprava povezana
 
 pair2-supplicant-timeout-and-cancel-timeout-heading = Kaže, da nam je potekla časovna omejitev
 pair2-supplicant-timeout-and-cancel-timeout-description = Če želite povezati mobilno napravo in sinhronizirati podatke { -brand-firefox(sklon: "rodilnik") }, z računalnikom obiščite <b>firefox.com/pair</b>.
-pair2-supplicant-timeout-and-cancel-cancelled-heading = Odpovedana
+pair2-supplicant-timeout-and-cancel-cancelled-heading = Preklicano
 pair2-supplicant-timeout-and-cancel-canceled-description = Napravo lahko kadarkoli povežete tako, da z računalnikom obiščete <b>firefox.com/pair</b>.
 pair2-supplicant-timeout-and-cancel-signed-in-heading = Ta naprava je že prijavljena
 pair2-supplicant-timeout-and-cancel-signed-in-description = Za povezavo z namiznim računom se odjavite iz { -brand-firefox } v tej napravi in nato v računalniku obiščite <b>firefox.com/pair</b> za dokončanje prijave.

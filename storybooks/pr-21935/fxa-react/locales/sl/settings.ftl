@@ -1966,7 +1966,7 @@ pair-choice-page-title = Poveži drugo napravo
 pair-choice-send-tab-page-title = Pošljite zavihke v drugo napravo
 # Browser tab title for the page that explains how to download { -brand-firefox } on a mobile device.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
-pair-download-page-title = Prenesite { -brand-firefox } za mobilne naprave
+pair-download-page-title = Prenesite { -brand-firefox(sklon: "tozilnik") } za mobilne naprave
 
 ## PairSuccess - a view which displays  on successful completion of the device pairing process
 
@@ -2119,7 +2119,7 @@ pair2-authority-sync-success-page-title = Naprava povezana
 pair2-authority-timeout-and-cancel-timeout-heading = Še vedno želite povezati napravo?
 pair2-authority-timeout-and-cancel-timeout-description = Kaže, da nam je potekla časovna omejitev. Poskusite znova, če še vedno želite povezati mobilno napravo in sinhronizirati podatke v storitvi { -brand-firefox }.
 # Shown when the pairing attempt was canceled, on either device
-pair2-authority-timeout-and-cancel-cancelled-heading = Odpovedana
+pair2-authority-timeout-and-cancel-cancelled-heading = Preklicano
 pair2-authority-timeout-and-cancel-canceled-description = Če si premislite ali želite povezati drugo napravo, poskusite znova.
 # Restarts the pairing flow
 pair2-authority-timeout-and-cancel-try-again-button = Poskusi znova
@@ -2230,7 +2230,7 @@ pair2-supplicant-timeout-and-cancel-timeout-heading = Kaže, da nam je potekla �
 # "firefox.com/pair" is a URL and should not be translated
 pair2-supplicant-timeout-and-cancel-timeout-description = Če želite povezati mobilno napravo in sinhronizirati podatke { -brand-firefox(sklon: "rodilnik") }, z računalnikom obiščite <b>firefox.com/pair</b>.
 # Shown after the pairing attempt was canceled
-pair2-supplicant-timeout-and-cancel-cancelled-heading = Odpovedana
+pair2-supplicant-timeout-and-cancel-cancelled-heading = Preklicano
 # "firefox.com/pair" is a URL and should not be translated
 pair2-supplicant-timeout-and-cancel-canceled-description = Napravo lahko kadarkoli povežete tako, da z računalnikom obiščete <b>firefox.com/pair</b>.
 # Shown when the mobile browser is already signed in to an account, so pairing cannot sign it in to another one
