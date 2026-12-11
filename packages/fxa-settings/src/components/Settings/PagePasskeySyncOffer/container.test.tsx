@@ -215,6 +215,19 @@ describe('PagePasskeySyncOfferContainer', () => {
     expect(mockNavigateWithQuery).toHaveBeenCalledWith(...SETTINGS_SECURITY);
   });
 
+  it('says the result is unconfirmed when the wrap fails with no server errno', async () => {
+    mockOutcome = { status: 'failed', error: AuthUiErrors.UNEXPECTED_ERROR };
+    renderContainer();
+    await submit();
+
+    await waitFor(() =>
+      expect(mockAlertBar.error).toHaveBeenCalledWith(
+        'Passkey created, but we couldn’t confirm it’s enabled for sync sign-in. You might need your password next time.'
+      )
+    );
+    expect(mockNavigateWithQuery).toHaveBeenCalledWith(...SETTINGS_SECURITY);
+  });
+
   it('does nothing when the hook reports no outcome', async () => {
     mockOutcome = undefined;
     renderContainer();

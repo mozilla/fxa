@@ -152,10 +152,16 @@ const PagePasskeySyncOfferContainer = () => {
       case 'failed':
         recordError('unexpected');
         alertBar.error(
-          ftlMsgResolver.getMsg(
-            'passkey-sync-offer-failed-alert',
-            'Passkey created, but we couldn’t enable it for sync sign-in. You’ll need your password next time.'
-          )
+          // With no errno from the server, the wrap may be stored.
+          outcome.error?.errno === AuthUiErrors.UNEXPECTED_ERROR.errno
+            ? ftlMsgResolver.getMsg(
+                'passkey-sync-offer-unconfirmed-alert',
+                'Passkey created, but we couldn’t confirm it’s enabled for sync sign-in. You might need your password next time.'
+              )
+            : ftlMsgResolver.getMsg(
+                'passkey-sync-offer-failed-alert',
+                'Passkey created, but we couldn’t enable it for sync sign-in. You’ll need your password next time.'
+              )
         );
         break;
     }
