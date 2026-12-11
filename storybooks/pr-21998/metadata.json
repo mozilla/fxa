@@ -1,8 +1,8 @@
 {
-  "commit": "15b9f0ae72517d671f6ce4f1bb10d34563e6bc51",
+  "commit": "5fe9133c43b61a158e0eabb8badd3d41dc6f451b",
   "summary": "feat(settings): add a Badge for unconfirmed email and FormChoice",
   "description": "Because:\n\n- FxA has no shared badge, and the unconfirmed email and FormChoice badges use one-off styles.\n\nThis commit:\n\n- Adds a Badge component with default, beta, new and warning types and an optional icon.\n- Shows the unconfirmed secondary email status as a Warning badge.\n- Shows FormChoice option badges as Default badges.\n- Adds light and dark badge tokens in the design-tokens lib.\n\nCloses FXA-15250",
-  "timestamp": 1797019135000,
+  "timestamp": 1797020589000,
   "storybooks": [
     "fxa-admin-panel",
     "fxa-react",
