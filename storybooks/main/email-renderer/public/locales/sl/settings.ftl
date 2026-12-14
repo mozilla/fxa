@@ -1429,7 +1429,7 @@ se-set-primary-error-2 = Oprostite, pri spreminjanju glavnega e-poštnega naslov
 # Variables:
 #   $email (String) - the user's email address, which does not need translation.
 se-delete-email-successful-2 = { $email } uspešno izbrisan
-se-delete-email-error-2 = Oprostite, pri brisanju tega sporočila je prišlo do težave
+se-delete-email-error-2 = Pri brisanju tega e-poštnega naslova je prišlo do napake
 se-verify-session-3 = Za izvedbo tega dejanja boste morali potrditi svojo trenutno sejo
 se-verify-session-error-3 = Oprostite, prišlo je do težave pri potrjevanju vaše seje
 # Button to remove the secondary email

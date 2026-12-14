@@ -453,6 +453,8 @@ dc-opt-in-out-error-2 = 데이터 수집 설정을 변경하는 중 문제가 �
 dc-learn-more = 자세히 알아보기
 
 
+dc-subheader-synced-data = 동기화된 데이터
+dc-synced-data-delete-button = 동기화된 데이터 삭제
 drop-down-menu-title-2 = { -product-mozilla-account } 메뉴
 drop-down-menu-signed-in-as-v2 = 로그인 됨
 drop-down-menu-sign-out = 로그아웃
@@ -460,6 +462,19 @@ drop-down-menu-sign-out-error-2 = 로그아웃 중 문제가 발생했습니다.
 
 
 flow-container-back = 이전
+
+
+delete-sync-data-step-1 = 1/2 단계
+delete-sync-data-confirm-pwd-heading = 보안을 위해 비밀번호를 다시 입력하세요
+delete-sync-data-confirm-pwd-input-label = 비밀번호 입력
+delete-sync-data-confirm-pwd-submit-button = 계속
+
+
+delete-sync-data-step-2 = 2/2 단계
+delete-sync-data-heading = 동기화한 데이터를 삭제하시겠습니까?
+delete-sync-data-unknown-device = 알 수 없는 기기
+delete-sync-data-sign-out-heading = 데이터 동기화를 중지하려면 로그아웃하세요
+delete-sync-data-sign-out-badge = 로그아웃
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = 보안을 위해 비밀번호를 다시 입력하세요.
@@ -588,6 +603,7 @@ modal-mfa-protected-cancel-button = 취소
 modal-mfa-protected-confirm-button = 확인
 modal-mfa-protected-code-expired = 코드가 만료되었나요?
 modal-mfa-protected-resend-code-link = 이메일로 새 코드를 받으세요.
+modal-mfa-protected-clock-skew-error = 기기의 시계가 잘못되었습니다. 기기의 날짜와 시간을 수정한 다음 다시 시도하세요.
 
 
 mvs-verify-your-email-2 = 이메일 확인
@@ -712,6 +728,10 @@ delete-account-password-input =
     .label = 비밀번호 입력
 delete-account-cancel-button = 취소
 delete-account-delete-button-2 = 삭제
+
+
+delete-sync-data-page-title = 동기화된 데이터 삭제
+delete-sync-data-back-button-title = 설정으로 돌아가기
 
 
 display-name-page-title =
@@ -897,6 +917,7 @@ tfa-row-backup-phone-sim-swap-risk-link = SIM 교체 위험에 대해 알아보�
 passkey-sub-row-created-date = 생성: { $createdDate }
 passkey-sub-row-last-used-date = 최근 사용: { $lastUsedDate }
 passkey-sub-row-delete-title = 패스키 삭제
+passkey-sub-row-delete-label = { $nickname } 삭제
 passkey-delete-modal-heading = 패스키를 삭제 하시겠습니까?
 passkey-delete-modal-content-v3 = 이 패스키는 계정에서 삭제됩니다. 비밀번호나 다른 패스키 또는 연결된 계정을 사용하여 로그인해야 합니다.
 passkey-delete-modal-cancel-button = 취소
@@ -934,6 +955,7 @@ passkey-row-header = 패스키
 passkey-row-enabled = 사용함
 passkey-row-not-set = 설정되지 않음
 passkey-row-action-create = 생성
+passkey-row-action-create-label = 패스키 생성
 passkey-row-description = 휴대전화나 기타 지원되는 장치를 사용하여 계정에 로그인하여 더 쉽고 안전하게 로그인하세요.
 passkey-row-info-link-2 = 더 알아보기
 passkey-row-max-limit-banner = 패스키 { $count }개를 모두 썼습니다. 새 패스키를 만드려면 패스키를 삭제하세요.
@@ -1168,6 +1190,7 @@ inline-recovery-setup-download-codes-page-title = 백업 코드를 저장
 inline-recovery-setup-confirm-code-page-title = 백업 코드 확인
 inline-recovery-setup-phone-number-page-title = 복구 전화번호 추가
 inline-recovery-setup-phone-code-page-title = 복구 전화번호 확인
+inline-recovery-setup-complete-page-title = 2단계 인증 켜짐
 
 
 inline-totp-setup-cancel-setup-button = 설정 취소
@@ -1214,6 +1237,7 @@ pair-auth-complete-send-tab-heading = 탭을 보낼 준비가 되었습니다.
 pair-auth-complete-send-tab-device-connected = { $deviceOS } { $deviceFamily } 기기가 연결되었습니다.
 pair-auth-complete-send-tab-benefits = 열려 있는 탭, 비밀번호, 북마크를 다른 기기에 곧바로 전송할 수 있습니다.
 pair-auth-complete-page-title = 기기 연결됨
+pair-auth-complete-send-tab-page-title = 탭 보낼 준비 완료
 
 
 auth-totp-heading-w-default-service = <span>계정 설정을 계속하려면</span> 인증 코드를 입력하세요.
@@ -1222,6 +1246,7 @@ auth-totp-instruction = 인증 앱을 열고 제공된 인증 코드를 입력�
 auth-totp-input-label = 6자리 숫자 코드 입력
 auth-totp-confirm-button = 확인
 auth-totp-code-required-error = 인증 코드 필요함
+auth-totp-page-title = 2단계 인증으로 페어링
 
 
 pair-wait-for-supp-heading-text = 이제 <span>다른 기기</span>에서 승인이 필요합니다.
@@ -1266,6 +1291,7 @@ pair-download-step-scan-qr = <b>{ $stepNumber }단계</b>: 모바일 기기의 �
 pair-download-step-continue-sync = <b>{ $stepNumber }단계</b>: “이어서 동기화”를 선택하여 모바일 기기에서 { -brand-firefox } 사용 경험을 동기화하세요.
 pair-continue-to-sync-button = 이어서 동기화
 pair-choice-page-title = 다른 기기 연결
+pair-choice-send-tab-page-title = 다른 기기로 탭 보내기
 pair-download-page-title = 모바일용 { -brand-firefox } 다운로드
 
 
@@ -1455,6 +1481,7 @@ confirm-reset-password-code-input-group-label = 10분 이내에 8자리 숫자 �
 confirm-reset-password-otp-submit-button = 계속
 confirm-reset-password-otp-resend-code-button = 코드 재전송
 confirm-reset-password-otp-different-account-link = 다른 계정 사용
+confirm-reset-password-with-code-page-title = 이메일을 확인하여 비밀번호 재설정
 
 
 confirm-totp-reset-password-header = 비밀번호 재설정
@@ -1598,6 +1625,8 @@ signup-passwordless-code-subheading = 이 코드를 이용하면 한 번만에 �
 
 
 signin-passwordless-totp-required = 계정에 2단계 인증이 켜져 있습니다. 비밀번호를 이용해 로그인해 주십시오.
+signin-passwordless-code-page-title = 이메일 코드로 로그인
+signup-passwordless-code-page-title = 이메일 코드로 가입
 
 
 signin-recovery-method-header = 로그인
@@ -1643,6 +1672,7 @@ signin-recovery-phone-page-title = 복구 전화번호로 로그인
 
 signin-reported-header = 의견을 보내 주셔서 감사합니다.
 signin-reported-message = 우리 팀에 통보되었습니다. 이와 같은 보고서는 우리가 침입자를 방어하는데 도움이 됩니다.
+signin-reported-page-title = 로그인 신고됨
 
 
 signin-token-code-heading-2 = <span>{ -product-mozilla-account }</span> 확인 코드를 입력하세요.
@@ -1659,6 +1689,7 @@ signin-token-code-resend-code-countdown =
 signin-token-code-required-error = 확인 코드 필요
 signin-token-code-resend-error = 문제가 발생했습니다. 새 코드를 보낼 수 없습니다.
 signin-token-code-instruction-desktop-relay = 사용자가 로그인한 후 { -brand-firefox }가 이메일 마스크를 사용하도록 다시 요청합니다.
+signin-token-code-page-title = 이메일 코드로 로그인 확인
 
 
 signin-totp-code-header = 로그인

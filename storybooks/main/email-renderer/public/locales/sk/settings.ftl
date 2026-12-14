@@ -59,21 +59,18 @@ datablock-copy-success =
     { $count ->
         [one] Kód skopírovaný
         [few] Kódy skopírované
-        [many] Kódy skopírované
        *[other] Kódy skopírované
     }
 datablock-download-success =
     { $count ->
         [one] Kód stiahnutý
         [few] Kódy stiahnuté
-        [many] Kódy stiahnuté
        *[other] Kódy stiahnuté
     }
 datablock-print-success =
     { $count ->
         [one] Kód vytlačený
         [few] Kódy vytlačené
-        [many] Kódy vytlačené
        *[other] Kódy vytlačené
     }
 
@@ -776,7 +773,6 @@ flow-setup-2fa-inline-complete-backup-code-info =
     { $count ->
         [one] { $count } zostávajúci kód
         [few] { $count } zostávajúce kódy
-        [many] { $count } zostávajúcich kódov
        *[other] { $count } zostávajúcich kódov
     }
 flow-setup-2fa-inline-complete-backup-code-description = Toto je najbezpečnejší spôsob obnovenia prístupu, ak sa nemôžete prihlásiť pomocou mobilného zariadenia alebo overovacej aplikácie.
@@ -872,7 +868,6 @@ modal-mfa-protected-instruction =
     { $expirationTime ->
         [one] V priebehu { $expirationTime } minúty zadajte kód, ktorý bol odoslaný na e‑mailovú adresu <email>{ $email }</email>.
         [few] V priebehu { $expirationTime } minút zadajte kód, ktorý bol odoslaný na e‑mailovú adresu <email>{ $email }</email>.
-        [many] V priebehu { $expirationTime } minút zadajte kód, ktorý bol odoslaný na e‑mailovú adresu <email>{ $email }</email>.
        *[other] V priebehu { $expirationTime } minút zadajte kód, ktorý bol odoslaný na e‑mailovú adresu <email>{ $email }</email>.
     }
 modal-mfa-protected-input-label = Zadajte šesťmiestny kód
@@ -1280,7 +1275,6 @@ tfa-row-backup-codes-available-v2 =
     { $numCodesAvailable ->
         [one] Zostáva { $numCodesAvailable } kód
         [few] Zostávajú { $numCodesAvailable } kódy
-        [many] Zostáva { $numCodesAvailable } kódov
        *[other] Zostáva { $numCodesAvailable } kódov
     }
 # Shown to users who have backup authentication codes - this will allow them to generate new codes to replace the previous ones
@@ -1384,7 +1378,6 @@ passkey-row-max-limit-banner =
     { $count ->
         [one] Použili ste všetky prístupové kľúče ({ $count }). Ak chcete vytvoriť nový prístupový kľúč, odstráňte jeden.
         [few] Použili ste všetky prístupové kľúče ({ $count }). Ak chcete vytvoriť nový prístupový kľúč, odstráňte jeden.
-        [many] Použili ste všetky prístupové kľúče ({ $count }). Ak chcete vytvoriť nový prístupový kľúč, odstráňte jeden.
        *[other] Použili ste všetky prístupové kľúče ({ $count }). Ak chcete vytvoriť nový prístupový kľúč, odstráňte jeden.
     }
 # Tooltip shown on the disabled Create button when the passkey limit is reached
@@ -2423,7 +2416,6 @@ password-reset-recovery-method-code-info =
     { $numBackupCodes ->
         [one] Zostáva { $numBackupCodes } kód
         [few] Zostávajú { $numBackupCodes } kódy
-        [many] Zostáva { $numBackupCodes } kódov
        *[other] Zostáva { $numBackupCodes } kódov
     }
 # Shown when a backend service fails and a code cannot be sent to the user's recovery phone.
@@ -2593,7 +2585,6 @@ signin-passwordless-code-instruction =
     { $expirationMinutes ->
         [one] V priebehu { $expirationMinutes } minúty zadajte kód, ktorý bol odoslaný na e‑mailovú adresu <email>{ $email }</email>.
         [few] V priebehu { $expirationMinutes } minút zadajte kód, ktorý bol odoslaný na e‑mailovú adresu <email>{ $email }</email>.
-        [many] V priebehu { $expirationMinutes } minút zadajte kód, ktorý bol odoslaný na e‑mailovú adresu <email>{ $email }</email>.
        *[other] V priebehu { $expirationMinutes } minút zadajte kód, ktorý bol odoslaný na e‑mailovú adresu <email>{ $email }</email>.
     }
 signin-passwordless-code-input-label-v2 = Zadajte šesťmiestny kód
@@ -2605,7 +2596,6 @@ signin-passwordless-code-resend-countdown =
     { $seconds ->
         [one] Odoslať nový kód e‑mailom o { $seconds } sekundu
         [few] Odoslať nový kód e‑mailom o { $seconds } sekundy
-        [many] Odoslať nový kód e‑mailom o { $seconds } sekúnd
        *[other] Odoslať nový kód e‑mailom o { $seconds } sekúnd
     }
 signin-passwordless-code-resend-link = Odoslať e‑mailom nový kód.
@@ -2643,7 +2633,6 @@ signin-recovery-method-code-info-v2 =
     { $numBackupCodes ->
         [one] Zostáva { $numBackupCodes } kód
         [few] Zostávajú { $numBackupCodes } kódy
-        [many] Zostáva { $numBackupCodes } kódov
        *[other] Zostáva { $numBackupCodes } kódov
     }
 # Shown when a backend service fails and a code cannot be sent to the user's recovery phone.
@@ -2739,7 +2728,6 @@ signin-token-code-resend-code-countdown =
     { $seconds ->
         [one] Odoslať nový kód e‑mailom o { $seconds } sekundu
         [few] Odoslať nový kód e‑mailom o { $seconds } sekundy
-        [many] Odoslať nový kód e‑mailom o { $seconds } sekúnd
        *[other] Odoslať nový kód e‑mailom o { $seconds } sekúnd
     }
 # Error displayed in a tooltip when the form is submitted without a code
@@ -2827,7 +2815,6 @@ confirm-signup-code-resend-code-countdown =
     { $seconds ->
         [one] Odoslať nový kód e‑mailom o { $seconds } sekundu
         [few] Odoslať nový kód e‑mailom o { $seconds } sekundy
-        [many] Odoslať nový kód e‑mailom o { $seconds } sekúnd
        *[other] Odoslať nový kód e‑mailom o { $seconds } sekúnd
     }
 confirm-signup-code-success-alert = Účet bol úspešne potvrdený

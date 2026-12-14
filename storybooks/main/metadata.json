@@ -1,8 +1,8 @@
 {
-  "commit": "431bf2261567803271930e6c914a6d25143db882",
-  "summary": "fix(db-migrations): don't hang when the database refuses the sign-in (#21731)",
-  "description": "Because:\n\n* with mysql2, a connection whose handshake was refused (a wrong password,\n  missing grants) never calls end()'s callback, so connect()'s cleanup\n  awaited forever: the patcher exited without an error message (an\n  unsettled top-level await) instead of reporting \"Access denied\"\n\nThis commit:\n\n* destroys the failed connection instead of ending it\n* tests the refused handshake with an end() that never calls back",
-  "timestamp": 1796941517000,
+  "commit": "b9827c7a6fed68f307e3bae827063749e40d9e4a",
+  "summary": "fix(skills): fix two stale lines in the agent setup files (#22001)",
+  "description": "Because:\n\n* fxa-dot-release step 1 said to ask twice but lists one question.\n* The pairing CLAUDE.md names lib/ paths that do not resolve from\n  tests/pairing.\n\nThis commit:\n\n* Changes \"twice\" to \"once\" in fxa-dot-release step 1.\n* Says that the pairing guide's lib/ paths are relative to\n  packages/functional-tests.\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797254065000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

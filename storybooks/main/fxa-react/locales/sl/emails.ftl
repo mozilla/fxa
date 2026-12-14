@@ -142,7 +142,7 @@ cadReminderFirst-description-v2 = Uporabljajte svoje zavihke v vseh svojih napra
 cadReminderSecond-subject-2 = Ne zamudite dogajanja! Končajmo nastavitev sinhronizacije
 cadReminderSecond-action = Sinhroniziraj drugo napravo
 cadReminderSecond-title-2 = Ne pozabite na sinhronizacijo!
-cadReminderSecond-description-sync = Sinhronizirajte svoje zaznamke, gesla in ostale podatke – povsod, kjer uporabljate { -brand-firefox }.
+cadReminderSecond-description-sync = Sinhronizirajte svoje zaznamke, gesla in ostale podatke – povsod, kjer uporabljate { -brand-firefox(sklon: "tozilnik") }.
 cadReminderSecond-description-plus = Poleg tega so vaši podatki vedno šifrirani. Vidite jih lahko samo vi in naprave, ki jih odobrite.
 inactiveAccountFinalWarning-subject = Zadnja priložnost, da obdržite svoj { -product-mozilla-account(sklon: "tozilnik") }
 inactiveAccountFinalWarning-title = Vaš račun { -brand-mozilla } in podatki bodo izbrisani
@@ -160,7 +160,7 @@ inactiveAccountFirstWarning-account-description-v2 = { -product-mozilla-account(
 inactiveAccountFirstWarning-inactive-status = Opazili smo, da se niste prijavili že dve leti.
 # $deletionDate - the date when the account will be deleted if the user does not take action to-reactivate their account
 # This date will already be formatted with moment.js into Thursday, Jan 9, 2025 format
-inactiveAccountFirstWarning-impact = Zaradi nedejavnosti bo vaš račun in osebni podatki <strong>{ $deletionDate }</strong> trajno izbrisani.
+inactiveAccountFirstWarning-impact = Zaradi nedejavnosti bodo vaš račun in osebni podatki <strong>{ $deletionDate }</strong> trajno izbrisani.
 inactiveAccountFirstWarning-action = Prijavite se, če želite obdržati račun
 inactiveAccountFirstWarning-preview = Prijavite se, če želite obdržati račun
 # followed by link to sign in
@@ -272,7 +272,7 @@ postAddPasskey-learn-more = Več o tem
 postAddPasskey-requested-from = To ste zahtevali z naslednje naprave:
 postAddPasskey-action = Upravljanje računa
 postAddRecoveryPhone-subject = Telefonska številka za obnovitev je dodana
-postAddRecoveryPhone-preview = Račun je zaščiten s overjanjem v dveh korakih
+postAddRecoveryPhone-preview = Račun je zaščiten z overjanjem v dveh korakih
 postAddRecoveryPhone-title-v2 = Dodali ste telefonsko številko za obnovitev
 # Variables:
 #  $maskedLastFourPhoneNumber (String) - A bullet point mask with the last four digits of the user's phone number, e.g. ••••••1234
@@ -305,10 +305,10 @@ postChangePrimary-subject = Glavni e-poštni naslov posodobljen
 postChangePrimary-title = Nov glavni e-poštni naslov
 # Variables:
 #  $email (String) - A user's email address
-postChangePrimary-description-2 = Uspešno ste spremenili glavni e-poštni naslov na { $email }. Ta e-poštni naslov je zdaj vaše uporabniško ime za prijavo v { -product-mozilla-account(sklon: "tozilnik") }, kot tudi naslov za prejemanje varnostnih obvestil ter
+postChangePrimary-description-2 = Uspešno ste spremenili glavni e-poštni naslov na { $email }. Ta e-poštni naslov je zdaj vaše uporabniško ime za prijavo v { -product-mozilla-account(sklon: "tozilnik") }, kot tudi naslov za prejemanje varnostnih obvestil ter potrditev prijave.
 postChangePrimary-action = Upravljanje računa
 postChangeRecoveryPhone-subject = Telefonska številka za obnovitev je posodobljena
-postChangeRecoveryPhone-preview = Račun je zaščiten s overjanjem v dveh korakih
+postChangeRecoveryPhone-preview = Račun je zaščiten z overjanjem v dveh korakih
 postChangeRecoveryPhone-title = Spremenili ste telefonsko številko za obnovitev
 postChangeRecoveryPhone-description = Zdaj imate novo telefonsko številko za obnovitev. Prejšnja številka je bila izbrisana.
 postChangeRecoveryPhone-requested-device = To ste zahtevali z naslednje naprave:
@@ -341,12 +341,12 @@ postRemoveAccountRecovery-body-part2 = Če tega še niste storili, v nastavitvah
 postRemoveAccountRecovery-action = Upravljanje računa
 postRemovePasskey-subject = Ključ za dostop izbrisan
 postRemovePasskey-preview = Ključ za dostop je bil odstranjen iz vašega računa
-postRemovePasskey-title = Izbrisali ste svoj Ključ za dostop
+postRemovePasskey-title = Izbrisali ste svoj ključ za dostop
 postRemovePasskey-description = Uporabiti boste morali drug način prijave.
 postRemovePasskey-requested-from = To ste zahtevali z naslednje naprave:
 postRemovePasskey-action = Upravljanje računa
 postRemoveRecoveryPhone-subject = Telefonska številka za obnovitev je odstranjena
-postRemoveRecoveryPhone-preview = Račun je zaščiten s overjanjem v dveh korakih
+postRemoveRecoveryPhone-preview = Račun je zaščiten z overjanjem v dveh korakih
 postRemoveRecoveryPhone-title = Telefonska številka za obnovitev je odstranjena
 postRemoveRecoveryPhone-description-v2 = Vaša telefonska številka za obnovitev je bila odstranjena iz nastavitev overjanja v dveh korakih.
 postRemoveRecoveryPhone-description-extra = Za prijavo lahko še vedno uporabite rezervne overitvene kode, če ne morete uporabiti aplikacije za overitev.
@@ -388,7 +388,7 @@ postVerifySecondary-title = Pomožni e-poštni naslov dodan
 #  $secondaryEmail (String) - A user's secondary email address
 postVerifySecondary-content-3 = Uspešno ste potrdili { $secondaryEmail } kot pomožni e-poštni naslov svojega { -product-mozilla-account(sklon: "rodilnik") }. Varnostna obvestila in potrditve prijav se bodo zdaj pošiljale na oba naslova.
 postVerifySecondary-action = Upravljanje računa
-recovery-subject = Ponastavite vaše geslo
+recovery-subject = Ponastavite geslo
 recovery-title-2 = Ali ste pozabili geslo?
 # Information on the device, location, and date and time of the request that triggered the email follows.
 recovery-request-origin-2 = Prejeli smo zahtevo za spremembo gesla vašega { -product-mozilla-account(sklon: "rodilnik") } z:

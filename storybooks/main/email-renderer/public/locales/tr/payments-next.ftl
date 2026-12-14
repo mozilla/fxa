@@ -282,6 +282,8 @@ churn-cancel-flow-button-contact-support = Destek birimiyle iletişime geç
 churn-cancel-flow-subscription-active-title = { $productName } aboneliğiniz etkin
 churn-cancel-flow-button-go-to-product-page = { $productName } ürününe git
 churn-cancel-flow-cancel-success-title = Ayrılmanıza üzüldük
+churn-cancel-flow-cancel-turn-back-on = Aboneliğinizi bitmeden önce istediğiniz zaman yenileyebilirsiniz.
+churn-cancel-flow-cancel-success-dialog-aside = Sorularınız mı var? <LinkExternal>{ -brand-mozilla } Destek</LinkExternal> sitesini ziyaret edin.
 
 ## Churn flow - stay subscribed
 
@@ -373,6 +375,11 @@ payments-header-avatar-expanded-sign-out = Çıkış yap
 ## Interstitial Offer
 
 interstitial-offer-success-cancel-title = Ayrılmanıza üzüldük
+# $productName (String) - The name of the product to create subscription, e.g. Mozilla VPN
+# $date (Date) - Last day of product access
+interstitial-offer-cancel-success-dialog-msg = { $productName } aboneliğiniz iptal edildi. { $date } tarihine kadar { $productName } ürününe erişmeye devam edeceksiniz.
+interstitial-offer-turn-back-on = Aboneliğinizi bitmeden önce istediğiniz zaman yenileyebilirsiniz.
+interstitial-offer-cancel-success-dialog-aside = Sorularınız mı var? <LinkExternal>{ -brand-mozilla } Destek</LinkExternal> sitesini ziyaret edin.
 interstitial-offer-button-back-to-subscriptions = Aboneliklere dön
 interstitial-offer-action-error = Beklenmeyen bir sorun oluştu. Lütfen yeniden deneyin.
 interstitial-offer-cancel-subscription-button = Aboneliği iptal et
@@ -405,6 +412,8 @@ next-plan-details-header = Ürün ayrıntıları
 next-plan-details-list-price = Liste fiyatı
 next-plan-details-tax = Vergiler ve ücretler
 next-plan-details-total-label = Toplam
+# "Unused time" refers to the remaining value of the current subscription that hasn't been used yet
+purchase-details-unused-time-label = Kullanılmayan süreden kaynaklanan kredi
 purchase-details-subtotal-label = Ara toplam
 # "Credit applied" refers to account credit used to reduce the amount due on the invoice
 purchase-details-credit-applied-label = Uygulanan kredi
@@ -503,6 +512,7 @@ subscription-content-link-churn-intervention-terms-apply = Koşullar geçerlidir
 dialog-close = İletişim kutusunu kapat
 button-back-to-subscriptions = Aboneliklere dön
 subscription-content-cancel-action-error = Beklenmeyen bir sorun oluştu. Lütfen yeniden deneyin.
+paypal-unavailable-error = { -brand-paypal } şu anda kullanılamıyor. Lütfen başka bir ödeme yöntemi kullanın veya daha sonra yeniden deneyin.
 
 ## Churn flow - Error page
 
