@@ -23,7 +23,8 @@ import type {
   DomainBlocklistSyncResult,
   OAuthScopeDto,
   OAuthScopeCreateDto,
-  FeatureFlagDto,
+  FeatureFlagHistoryDto,
+  FeatureFlagListDto,
   FeatureFlagUpsertDto,
 } from 'fxa-admin-server/src/types';
 
@@ -392,8 +393,14 @@ export const adminApi = {
 
   // ---- Feature flags ----
 
-  getFeatureFlags(): Promise<FeatureFlagDto[]> {
+  getFeatureFlags(): Promise<FeatureFlagListDto> {
     return apiFetch('/api/feature-flags');
+  },
+
+  getFeatureFlagHistory(name: string): Promise<FeatureFlagHistoryDto[]> {
+    return apiFetch(
+      `/api/feature-flags/history?name=${encodeURIComponent(name)}`
+    );
   },
 
   upsertFeatureFlag(flag: FeatureFlagUpsertDto): Promise<{ ok: boolean }> {
