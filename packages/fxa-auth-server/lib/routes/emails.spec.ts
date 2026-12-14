@@ -28,6 +28,10 @@ const nock = require('nock');
 const validators = require('./validators');
 const { normalizeEmail } = require('@fxa/shared/email');
 const { gleanMetrics } = require('../metrics/glean');
+const {
+  EmailBlocklist,
+  DomainBlocklist,
+} = require('@fxa/shared/db/mysql/legacy/models/auth');
 const gleanConfig = {
   enabled: false,
   applicationId: 'accounts_backend_test',
@@ -1514,9 +1518,12 @@ describe('/mfa/recovery_email/secondary/resend_code', () => {
   beforeEach(() => {
     mocks.mockOAuthClientInfo();
     fxaMailer = installMockFxaMailer();
+    jest.spyOn(EmailBlocklist, 'findMatchingRegex').mockResolvedValue(null);
+    jest.spyOn(DomainBlocklist, 'findMatchingDomain').mockResolvedValue(null);
   });
   afterEach(() => {
     fxaMailer.sendVerifySecondaryCodeEmail.mockClear();
+    jest.restoreAllMocks();
   });
   it('resends code when redis reservation exists for this uid', async () => {
     const uid = crypto.randomBytes(16).toString('hex');
@@ -2197,6 +2204,171 @@ describe('profile cache invalidation', () => {
         mockRequest,
         { uid }
       );
+    });
+  });
+});
+
+describe('blocklists on secondary email routes', () => {
+  const uid = crypto.randomBytes(16).toString('hex');
+  const BLOCKED_EMAIL = 'user@blocked.example.com';
+  let mockDB: any, fxaMailer: any, routes: any;
+
+  const mockRequestFor = (email: string) =>
+    mocks.mockRequest({
+      credentials: { uid, email: TEST_EMAIL },
+      payload: { email },
+    });
+
+  beforeEach(() => {
+    mocks.mockOAuthClientInfo();
+    mocks.mockAccountEventsManager();
+    fxaMailer = installMockFxaMailer();
+    jest.spyOn(EmailBlocklist, 'findMatchingRegex').mockResolvedValue(null);
+    jest
+      .spyOn(DomainBlocklist, 'findMatchingDomain')
+      .mockImplementation(async (email: any) =>
+        email === BLOCKED_EMAIL ? 'blocked.example.com' : null
+      );
+    mockDB = mocks.mockDB({ uid, email: TEST_EMAIL, emailVerified: true });
+    routes = makeRoutes({ db: mockDB, push: mocks.mockPush() });
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+    mocks.unMockAccountEventsManager();
+    uninstallMockFxaMailer();
+  });
+
+  const expectNoSideEffects = () => {
+    expect(routes.__redis.set).not.toHaveBeenCalled();
+    expect(fxaMailer.sendVerifySecondaryCodeEmail).not.toHaveBeenCalled();
+    expect(mockDB.setPrimaryEmail).not.toHaveBeenCalled();
+    expect(fxaMailer.sendPostChangePrimaryEmail).not.toHaveBeenCalled();
+  };
+
+  describe('/mfa/recovery_email', () => {
+    it('rejects a blocked address before it reserves or sends a code', async () => {
+      const route = getRoute(routes, '/mfa/recovery_email');
+
+      await expect(
+        runTest(route, mockRequestFor(BLOCKED_EMAIL))
+      ).rejects.toMatchObject({ errno: error.ERRNO.REQUEST_BLOCKED });
+      expect(routes.__redis.set).not.toHaveBeenCalled();
+      expect(fxaMailer.sendVerifySecondaryCodeEmail).not.toHaveBeenCalled();
+    });
+
+    it('sends a code for an allowed address', async () => {
+      const route = getRoute(routes, '/mfa/recovery_email');
+
+      const response = await runTest(
+        route,
+        mockRequestFor(TEST_EMAIL_ADDITIONAL)
+      );
+
+      expect(response).toEqual({});
+      expect(DomainBlocklist.findMatchingDomain).toHaveBeenCalledWith(
+        normalizeEmail(TEST_EMAIL_ADDITIONAL)
+      );
+      expect(fxaMailer.sendVerifySecondaryCodeEmail).toHaveBeenCalledTimes(1);
+    });
+
+    it('rejects when the regex blocklist lookup fails', async () => {
+      jest
+        .spyOn(EmailBlocklist, 'findMatchingRegex')
+        .mockRejectedValue(new Error('db down'));
+      const route = getRoute(routes, '/mfa/recovery_email');
+
+      await expect(
+        runTest(route, mockRequestFor(TEST_EMAIL_ADDITIONAL))
+      ).rejects.toThrow('db down');
+      expectNoSideEffects();
+    });
+  });
+
+  describe('/mfa/recovery_email/secondary/resend_code', () => {
+    it('rejects a blocked address with no reservation before it reserves or sends a code', async () => {
+      mockDB.getSecondaryEmail = jest.fn().mockRejectedValue({
+        errno: error.ERRNO.SECONDARY_EMAIL_UNKNOWN,
+      });
+      const route = getRoute(
+        routes,
+        '/mfa/recovery_email/secondary/resend_code'
+      );
+
+      await expect(
+        runTest(route, mockRequestFor(BLOCKED_EMAIL))
+      ).rejects.toMatchObject({ errno: error.ERRNO.REQUEST_BLOCKED });
+      expect(routes.__redis.set).not.toHaveBeenCalled();
+      expect(fxaMailer.sendVerifySecondaryCodeEmail).not.toHaveBeenCalled();
+    });
+
+    it('returns a backend failure when the domain blocklist lookup fails', async () => {
+      mockDB.getSecondaryEmail = jest.fn().mockRejectedValue({
+        errno: error.ERRNO.SECONDARY_EMAIL_UNKNOWN,
+      });
+      jest
+        .spyOn(DomainBlocklist, 'findMatchingDomain')
+        .mockRejectedValue(new Error('db down'));
+      const route = getRoute(
+        routes,
+        '/mfa/recovery_email/secondary/resend_code'
+      );
+
+      await expect(
+        runTest(route, mockRequestFor(TEST_EMAIL_ADDITIONAL))
+      ).rejects.toMatchObject({ errno: error.ERRNO.BACKEND_SERVICE_FAILURE });
+      expectNoSideEffects();
+    });
+  });
+
+  describe('/mfa/recovery_email/set_primary', () => {
+    const withVerifiedSecondary = (email: string) => {
+      mockDB.getSecondaryEmail = jest.fn().mockResolvedValue({
+        uid,
+        email,
+        normalizedEmail: normalizeEmail(email),
+        isVerified: true,
+        isPrimary: false,
+      });
+    };
+
+    it('rejects a verified secondary on a blocked domain', async () => {
+      withVerifiedSecondary(BLOCKED_EMAIL);
+      const route = getRoute(routes, '/mfa/recovery_email/set_primary');
+
+      await expect(
+        runTest(route, mockRequestFor(BLOCKED_EMAIL))
+      ).rejects.toMatchObject({ errno: error.ERRNO.REQUEST_BLOCKED });
+      expect(mockDB.setPrimaryEmail).not.toHaveBeenCalled();
+    });
+
+    it('swaps the primary for an allowed address', async () => {
+      withVerifiedSecondary(TEST_EMAIL_ADDITIONAL);
+      const route = getRoute(routes, '/mfa/recovery_email/set_primary');
+
+      const response = await runTest(
+        route,
+        mockRequestFor(TEST_EMAIL_ADDITIONAL)
+      );
+
+      expect(response).toEqual({});
+      expect(mockDB.setPrimaryEmail).toHaveBeenCalledWith(
+        uid,
+        normalizeEmail(TEST_EMAIL_ADDITIONAL)
+      );
+    });
+
+    it('rejects when the domain blocklist lookup fails', async () => {
+      withVerifiedSecondary(TEST_EMAIL_ADDITIONAL);
+      jest
+        .spyOn(DomainBlocklist, 'findMatchingDomain')
+        .mockRejectedValue(new Error('db down'));
+      const route = getRoute(routes, '/mfa/recovery_email/set_primary');
+
+      await expect(
+        runTest(route, mockRequestFor(TEST_EMAIL_ADDITIONAL))
+      ).rejects.toThrow('db down');
+      expectNoSideEffects();
     });
   });
 });

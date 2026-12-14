@@ -34,6 +34,7 @@ const {
   normalizeEmail,
 } = require('@fxa/shared/email');
 const { recordSecurityEvent } = require('./utils/security-event');
+const { checkBlocklists } = require('./utils/account');
 const { OAuthClientInfoServiceName } = require('../senders/oauth_client_info');
 const EMAILS_DOCS = require('../../docs/swagger/emails-api').default;
 const MAX_SECONDARY_EMAILS = 3;
@@ -232,6 +233,8 @@ module.exports = (
         // attempting to add an email that already exists on this account (as secondary)
         throw error.alreadyOwnsEmail();
       }
+
+      await checkBlocklists(normalizedEmail, log, statsd);
 
       // Before reserving this address, attempt to free it if it’s being “held”:
       // - If a verified primary exists for this email: fail (cannot reuse).
@@ -612,6 +615,8 @@ module.exports = (
       }
       // Email not found in DB, which is expected for new reservations
     }
+
+    await checkBlocklists(normalizedEmail, log, statsd);
 
     // Email is available - create a new reservation with a new secret
     const secret = await random.hex(16);
@@ -1217,6 +1222,9 @@ module.exports = (
           throw error.cannotChangeEmailToUnverifiedEmail();
         }
 
+        // Re-check, as the domain may have been blocked after the email was added.
+        await checkBlocklists(newEmailRecord.normalizedEmail, log, statsd);
+
         if (!newEmailRecord.isPrimary) {
           await db.setPrimaryEmail(uid, newEmailRecord.normalizedEmail);
 
@@ -1384,7 +1392,8 @@ module.exports = (
               err.errno === error.ERRNO.RESEND_EMAIL_CODE_TO_UNOWNED_EMAIL ||
               err.errno === error.ERRNO.EMAIL_EXISTS ||
               err.errno === error.ERRNO.ACCOUNT_OWNS_EMAIL ||
-              err.errno === error.ERRNO.USER_PRIMARY_EMAIL_EXISTS
+              err.errno === error.ERRNO.USER_PRIMARY_EMAIL_EXISTS ||
+              err.errno === error.ERRNO.REQUEST_BLOCKED
             ) {
               throw err;
             }
