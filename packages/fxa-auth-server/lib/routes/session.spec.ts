@@ -898,6 +898,7 @@ describe('/session/destroy', () => {
           email: 'foo@example.org',
           uid: 'foo',
           id: callerTokenId,
+          emailVerified: true,
           ...credentials,
         },
         log,

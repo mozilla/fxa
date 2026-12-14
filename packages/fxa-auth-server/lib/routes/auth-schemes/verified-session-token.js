@@ -15,7 +15,7 @@ const { parseAuthorizationHeader } = require('./hawk-fxa-token');
  * 3) session AAL satisfies account requirements
  *
  * @param {Function} getCredentialsFunc - function to fetch a session token by id
- * @param {Object} db - database interface to fetch account and factors
+ * @param {Object} db - database interface to fetch the TOTP token
  * @returns {Function}
  */
 // Exported so the Bearer-backed `verifiedSessionTokenBearer` strategy can
@@ -41,10 +41,8 @@ function makePostLookupGuard(db, config, statsd) {
       : null;
 
   return async function postLookupGuard(req, token) {
-    const account = await db.account(token.uid);
-
     // 1) account email is verified
-    if (!account?.primaryEmail?.isVerified) {
+    if (!token.emailVerified) {
       if (skipEmailVerifiedCheckForRoutes?.test(req.route.path)) {
         // Important! Using req.route.path which has much lower cardinality than req.path
         statsd?.increment(
@@ -75,13 +73,10 @@ function makePostLookupGuard(db, config, statsd) {
     }
 
     // 3) session AAL satisfies account requirements
-    const accountRequiresAal2 = await authMethods.accountRequiresAAL2(
-      db,
-      account
-    );
-    const sessionAal = token.authenticatorAssuranceLevel;
-
-    if (accountRequiresAal2 && sessionAal < 2) {
+    if (
+      token.authenticatorAssuranceLevel < 2 &&
+      (await authMethods.accountRequiresAAL2(db, { uid: token.uid }))
+    ) {
       if (skipAalCheckForRoutes?.test(req.route.path)) {
         statsd?.increment('verified_session_token.aal.skipped', [
           `path:${req.route.path}`,

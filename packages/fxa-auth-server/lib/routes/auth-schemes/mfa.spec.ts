@@ -53,6 +53,7 @@ describe('lib/routes/auth-schemes/mfa', () => {
       uid: 'account-123',
       id: 'session-123',
       authenticatorAssuranceLevel: 2,
+      emailVerified: true,
       tokenVerified: true,
       get foo() {
         return 'bar';
@@ -123,6 +124,9 @@ describe('lib/routes/auth-schemes/mfa', () => {
 
     // And with the credential the token was minted from.
     expect(sessionToken.cid).toBe(CREDENTIAL_ID);
+
+    expect(db.account).not.toHaveBeenCalled();
+    expect(db.totpToken).not.toHaveBeenCalled();
   });
 
   it('should throw an error if no authorization header is provided', async () => {
@@ -280,10 +284,7 @@ describe('lib/routes/auth-schemes/mfa', () => {
   });
 
   it('fails when account email is not verified', async () => {
-    db.account = jest.fn().mockResolvedValue({
-      uid: 'uid123',
-      primaryEmail: { isVerified: false },
-    });
+    sessionToken.emailVerified = false;
 
     const authStrategy = strategy(config, getCredentialsFunc, db, statsd)();
 
@@ -299,13 +300,27 @@ describe('lib/routes/auth-schemes/mfa', () => {
         ['path:/foo/{id}']
       );
     }
+    expect(db.account).not.toHaveBeenCalled();
+    expect(db.totpToken).not.toHaveBeenCalled();
+  });
+
+  it('checks email verification before reading the TOTP token', async () => {
+    sessionToken.emailVerified = false;
+    sessionToken.authenticatorAssuranceLevel = 1;
+    db.totpToken = jest
+      .fn()
+      .mockResolvedValue({ verified: true, enabled: true });
+
+    const authStrategy = strategy(config, getCredentialsFunc, db, statsd)();
+
+    await expect(authStrategy.authenticate(request, h)).rejects.toMatchObject({
+      errno: AppError.ERRNO.ACCOUNT_UNVERIFIED,
+    });
+    expect(db.totpToken).not.toHaveBeenCalled();
   });
 
   it('skips email verified check when configured', async () => {
-    db.account = jest.fn().mockResolvedValue({
-      uid: 'uid123',
-      primaryEmail: { isVerified: false },
-    });
+    sessionToken.emailVerified = false;
 
     config.authStrategies.verifiedSessionToken.skipEmailVerifiedCheckForRoutes =
       '/foo.*';
@@ -376,6 +391,8 @@ describe('lib/routes/auth-schemes/mfa', () => {
         ['path:/foo/{id}']
       );
     }
+    expect(db.totpToken).toHaveBeenCalledTimes(1);
+    expect(db.totpToken).toHaveBeenCalledWith('account-123');
   });
 
   it('succeeds when account does not require AAL2 (no TOTP) and session is AAL1', async () => {
@@ -393,6 +410,8 @@ describe('lib/routes/auth-schemes/mfa', () => {
     });
 
     expect(sessionToken.scope[0]).toBe('mfa:test');
+    expect(db.account).not.toHaveBeenCalled();
+    expect(db.totpToken).toHaveBeenCalledTimes(1);
   });
 
   it('succeeds when account requires AAL2 (TOTP enabled) and session is AAL2', async () => {
@@ -410,6 +429,8 @@ describe('lib/routes/auth-schemes/mfa', () => {
     });
 
     expect(sessionToken.scope[0]).toBe('mfa:test');
+    expect(db.account).not.toHaveBeenCalled();
+    expect(db.totpToken).not.toHaveBeenCalled();
   });
 
   it('succeeds when session is AAL2 via passkey and account has no TOTP', async () => {

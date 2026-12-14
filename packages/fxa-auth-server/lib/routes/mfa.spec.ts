@@ -117,6 +117,7 @@ describe('mfa', () => {
       id: SESSION_TOKEN_ID,
       uid: UID,
       uaBrowser: UA_BROWSER,
+      emailVerified: true,
       authenticatorAssuranceLevel: 2,
       tokenVerified: true,
     });
