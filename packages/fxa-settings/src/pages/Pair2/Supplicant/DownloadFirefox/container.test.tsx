@@ -108,6 +108,7 @@ describe('Pair2/Supplicant/DownloadFirefox container', () => {
       const href = getCtaHref();
       expect(href).toContain('channel_id=chan-1');
       expect(href).toContain('channel_key=key-1');
+      expect(href).toContain('/pair?utm_content=DTM_SYNC_PAIR_V2#');
     });
 
     // The container must rebuild the plan against live storage rather than
@@ -137,6 +138,9 @@ describe('Pair2/Supplicant/DownloadFirefox container', () => {
       renderWithLocalizationProvider(<DownloadFirefoxContainer />);
 
       expect(getCtaHref()).toContain('fennec://open-url');
+      expect(getCtaHref()).toContain(
+        encodeURIComponent('/pair?utm_content=DTM_SYNC_PAIR_V2#')
+      );
     });
 
     // Until the deployment rolls v2 out to Firefox iOS, the app cannot finish

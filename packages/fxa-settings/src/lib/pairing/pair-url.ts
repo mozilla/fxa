@@ -100,6 +100,8 @@ export function buildPairUrl(
 ): string {
   return (
     `${origin}/pair` +
+    // Marketing attribution for v2; the query goes before the fragment.
+    (version === '2' ? '?utm_content=DTM_SYNC_PAIR_V2' : '') +
     `#channel_id=${channelId}` +
     `&channel_key=${channelKey}` +
     `&v=${version}`
