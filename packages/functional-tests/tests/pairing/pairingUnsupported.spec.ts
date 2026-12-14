@@ -166,7 +166,7 @@ test.describe('severity-2 #smoke', () => {
     }) => {
       test.skip(!iosV2RolledOut, 'iOS pairing v2 is not rolled out');
       expect(await openDownloadPage(page, target.contentServerUrl)).toBe(
-        `${target.contentServerUrl}/pair${PAIRING_HASH}`
+        `${target.contentServerUrl}/pair?utm_content=DTM_SYNC_PAIR_V2${PAIRING_HASH}`
       );
     });
   });
