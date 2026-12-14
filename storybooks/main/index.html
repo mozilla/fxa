@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 2df4e403db2afa405086be16781b54cf0dbae626</title>
+  <title>Storybooks for commit 027daeae615fe2e5f413097c3a2b0e8e4f699ee3</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 2df4e403db2afa405086be16781b54cf0dbae626</h1>
+  <h1>Storybooks for commit 027daeae615fe2e5f413097c3a2b0e8e4f699ee3</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,23 +32,24 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/14/2026, 8:04:52 PM UTC</dd>
+    <dd>12/14/2026, 9:27:24 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>chore(content-server): remove grunt and the dist/ build (#21844)</pre></dd>
+    <dd><pre>fix(settings): add utm_content to the v2 pairing hand-off URL (#22002)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* Grunt only copied static files into dist/, which the server can serve in place
+- The v2 QR URL had utm_content=DTM_SYNC_PAIR_V2, but the hand-off links
+  from Pair/Index and Pair2 DownloadFirefox did not.
 
 This commit:
 
-* Serves root static files from app/ and settings assets from fxa-settings/build
-* Reads the settings index from fxa-settings/build/&lt;static_settings_directory&gt;
-* Starts the server with node directly in start-production and run_remote_dev.sh
-* Removes the Gruntfile, grunttasks/, run_locally.js, copy-dev-build and grunt deps
-* Drops the dist static_directory overrides from production.json and docker-compose
+- Adds utm_content before the fragment in buildPairUrl() for version 2.
+- Makes getPairUrl() return buildPairUrl() and removes the string replace.
+- Updates the pair-url and DownloadFirefox container tests.
 
-Closes #FXA-14923</pre></dd>
+Closes FXA-15334
+
+Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
 </body>
 </html>
