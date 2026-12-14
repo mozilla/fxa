@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 027daeae615fe2e5f413097c3a2b0e8e4f699ee3</title>
+  <title>Storybooks for commit 543d1493b3fe608ed6e568dcd340aa1dedd0c53a</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 027daeae615fe2e5f413097c3a2b0e8e4f699ee3</h1>
+  <h1>Storybooks for commit 543d1493b3fe608ed6e568dcd340aa1dedd0c53a</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,22 +32,23 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/14/2026, 9:27:24 PM UTC</dd>
+    <dd>12/14/2026, 11:23:55 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>fix(settings): add utm_content to the v2 pairing hand-off URL (#22002)</pre></dd>
+    <dd><pre>fix(settings): keep page content clear of the unified footer (#21932)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-- The v2 QR URL had utm_content=DTM_SYNC_PAIR_V2, but the hand-off links
-  from Pair/Index and Pair2 DownloadFirefox did not.
+- The promo covers the preferences button of the unified footer.
+- The unified footer has no top margin, so /settings content touches it.
 
 This commit:
 
-- Adds utm_content before the fragment in buildPairUrl() for version 2.
-- Makes getPairUrl() return buildPairUrl() and removes the string replace.
-- Updates the pair-url and DownloadFirefox container tests.
+- Uses desktop:bottom-24 in PromoQrMobile when unifiedFooter is on.
+- Renders UnifiedFooter with mt-16 in SettingsLayout.
+- Adds flag-on and flag-off tests and WithUnifiedFooter stories.
+- Silences no-script-url on one existing test case.
 
-Closes FXA-15334
+Closes FXA-15252
 
 Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
