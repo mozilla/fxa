@@ -1,8 +1,8 @@
 {
-  "commit": "8bb9db1040d536ae54a2f530c7c153ecfed6ee9b",
-  "summary": "feat(eslint-plugin-fxa): add lint rules for Zod DTOs on in-scope routes (#21999)",
-  "description": "Because:\n\n* Nothing stops a ported auth-server route from going back to Joi.\n* fxa-settings and fxa-auth-client can bypass the shared Zod DTOs.\n\nThis commit:\n\n* Adds the in-scope route list and no-schema allow list to eslint-plugin-fxa.\n* Adds fxa/auth-server-zod-routes, enabled for fxa-auth-server routes.\n* Adds fxa/no-raw-server-fetch, enabled for fxa-settings.\n* Adds fxa/auth-client-dto-types, enabled for fxa-auth-client.\n\nCloses FXA-15219\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797256655000,
+  "commit": "687332a91548bab8280012c6cf0b7f706ab53d43",
+  "summary": "chore(deps): bump mozilla/probe-scraper/.github/workflows/glean.yaml (#22000)",
+  "description": "Bumps [mozilla/probe-scraper/.github/workflows/glean.yaml](https://github.com/mozilla/probe-scraper) from fd4b2c64c0e7ac4bc47f9ce67f79316dc783e4d0 to 3cff8b20df77052ca9cc3ed2ad451804dd71e20c.\n- [Release notes](https://github.com/mozilla/probe-scraper/releases)\n- [Commits](https://github.com/mozilla/probe-scraper/compare/fd4b2c64c0e7ac4bc47f9ce67f79316dc783e4d0...3cff8b20df77052ca9cc3ed2ad451804dd71e20c)\n\n---\nupdated-dependencies:\n- dependency-name: mozilla/probe-scraper/.github/workflows/glean.yaml\n  dependency-version: 3cff8b20df77052ca9cc3ed2ad451804dd71e20c\n  dependency-type: direct:production\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>",
+  "timestamp": 1797256724000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
