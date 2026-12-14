@@ -3,6 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import { act, fireEvent, screen } from '@testing-library/react';
+import { userEvent } from '@testing-library/user-event';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
 import { Subject } from './mocks';
 import { Constants } from '../../lib/constants';
@@ -84,12 +85,23 @@ describe('InlineRecoveryKeySetup', () => {
     });
   });
 
+  it('finishing the hint step navigates to `pair` as a completed sign-in', async () => {
+    const user = userEvent.setup();
+    renderWithLocalizationProvider(<Subject currentStep={3} />);
+    await user.click(screen.getByRole('button', { name: 'Finish' }));
+    expect(mockNavigateWithQuery).toHaveBeenCalledWith('/pair', {
+      state: { origin: 'signin' },
+    });
+  });
+
   it('clicks `do it later` navigates to `pair`', async () => {
     renderWithLocalizationProvider(<Subject />);
     await act(async () => {
       fireEvent.click(await screen.findByText('Do it later'));
     });
-    expect(mockNavigateWithQuery).toHaveBeenCalledWith('/pair');
+    expect(mockNavigateWithQuery).toHaveBeenCalledWith('/pair', {
+      state: { origin: 'signin' },
+    });
     expect(ReactUtils.hardNavigate).not.toHaveBeenCalled();
     expect(
       localStorage.getItem(

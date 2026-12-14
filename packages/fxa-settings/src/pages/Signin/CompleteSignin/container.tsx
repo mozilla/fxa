@@ -18,6 +18,7 @@ import {
 import { LinkExpired } from '../../../components/LinkExpired';
 import CompleteSignin from '.';
 import { getLocalizedErrorMessage } from '../../../lib/error-utils';
+import type { PairOrigin } from '../utils';
 
 export const viewName = 'complete-signin';
 
@@ -84,7 +85,9 @@ const CompleteSigninContainer = () => {
     // TODO in FXA-9132 - Add metrics event
     // Backbone had 'verification.success' and 'signin.success';
 
-    navigateWithQuery('/pair');
+    navigateWithQuery('/pair', {
+      state: { origin: 'signin' satisfies PairOrigin },
+    });
   };
 
   if (validationError) {

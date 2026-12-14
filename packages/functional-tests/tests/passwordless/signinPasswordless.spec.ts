@@ -1169,7 +1169,12 @@ test.describe('severity-2', () => {
 
     test('passwordless signin - Sync with existing passwordless account', async ({
       target,
-      syncOAuthBrowserPages: { page, signin, signinPasswordlessCode },
+      syncOAuthBrowserPages: {
+        page,
+        signin,
+        signinPasswordlessCode,
+        signupConfirmedSync,
+      },
       testAccountTracker,
     }) => {
       // syncOAuthBrowserPages runs in a separate Firefox instance, so the
@@ -1227,6 +1232,10 @@ test.describe('severity-2', () => {
         expect(pings.length).toBeGreaterThan(0);
         expect(pings[0].extras.reason).toBe('otp');
       }
+
+      await signupConfirmedSync.clickPairLink();
+      await page.waitForURL(/\/pair(\?|$)/);
+      await expect(page.getByText(/Password created/)).toBeVisible();
     });
 
     test('passwordless signin - Sync with TOTP and set password', async ({

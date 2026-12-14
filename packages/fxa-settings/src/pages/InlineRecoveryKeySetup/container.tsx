@@ -19,6 +19,7 @@ import GleanMetrics from '../../lib/glean';
 import { CreateRecoveryKeyHandler } from './interfaces';
 import { useNavigateWithQuery } from '../../lib/hooks';
 import { formatRecoveryKey } from '../../lib/utilities';
+import type { PairOrigin } from '../Signin/utils';
 
 const InlineRecoveryKeySetupContainer = ({
   cmsInfo,
@@ -104,7 +105,9 @@ const InlineRecoveryKeySetupContainer = ({
   useEffect(() => {
     if (isMissingSigninState) {
       // go to CAD, we do not want to re-prompt for password
-      navigateWithQuery('/pair');
+      navigateWithQuery('/pair', {
+        state: { origin: 'signin' satisfies PairOrigin },
+      });
     }
   }, [isMissingSigninState, navigateWithQuery]);
 

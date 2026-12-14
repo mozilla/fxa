@@ -105,7 +105,9 @@ describe('CompleteSignin container', () => {
 
       expect(screen.getByText('Validating sign-in…')).toBeInTheDocument();
       await waitFor(() => {
-        expect(mockNavigate).toHaveBeenCalledWith('/pair');
+        expect(mockNavigate).toHaveBeenCalledWith('/pair', {
+          state: { origin: 'signin' },
+        });
       });
       expect(ReactUtils.hardNavigate).not.toHaveBeenCalled();
     });
@@ -116,7 +118,9 @@ describe('CompleteSignin container', () => {
       renderInStrictMode();
 
       await waitFor(() => {
-        expect(mockNavigate).toHaveBeenCalledWith('/pair');
+        expect(mockNavigate).toHaveBeenCalledWith('/pair', {
+          state: { origin: 'signin' },
+        });
       });
       expect(ReactUtils.hardNavigate).not.toHaveBeenCalled();
       expect(mockVerifyCode).toHaveBeenCalledTimes(1);

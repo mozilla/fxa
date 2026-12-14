@@ -112,11 +112,11 @@ describe('Sign in with TOTP code page', () => {
       await waitFor(() => expect(mockNavigate).toHaveBeenCalled());
     }
 
-    it('returns to /pair when /pair sent the user here', async () => {
-      mockLocationState = { returnToPair: true };
+    it('returns to /pair with its origin when /pair sent the user here', async () => {
+      mockLocationState = { returnToPair: true, origin: 'signin' };
       await submitValidCode();
       expect(mockNavigate).toHaveBeenCalledWith('/pair', {
-        state: { totpComplete: true },
+        state: { totpComplete: true, origin: 'signin' },
       });
     });
 

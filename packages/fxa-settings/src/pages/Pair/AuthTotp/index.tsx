@@ -22,6 +22,7 @@ import { Integration } from '../../../models';
 import { recordTotpVerified } from '../../../lib/account-storage';
 import { getPairingAccount } from '../../../lib/pairing/pairing-account';
 import AppLayout from '../../../components/AppLayout';
+import type { PairOrigin } from '../../Signin/utils';
 
 export type AuthTotpProps = {
   email?: string;
@@ -92,14 +93,18 @@ const AuthTotp = ({
         recordTotpVerified(uid);
 
         // /pair sends here before it starts pairing, and resumes on return.
-        const state = location.state as { returnToPair?: boolean } | null;
+        const state = location.state as {
+          returnToPair?: boolean;
+          origin?: PairOrigin;
+        } | null;
         if (onVerified) {
           onVerified();
         } else {
+          // /pair mounts again on return, so give back the origin it sent.
           navigateWithQuery(
             state?.returnToPair ? '/pair' : '/pair/auth/allow',
             {
-              state: { totpComplete: true },
+              state: { totpComplete: true, origin: state?.origin },
             }
           );
         }

@@ -225,6 +225,7 @@ test.describe('recovery key promo', () => {
       // User taken to connect another device page
       await page.waitForURL(/pair/);
       await expect(connectAnotherDevice.fxaConnected).toBeEnabled();
+      await expect(page.getByText('Signed in successfully!')).toBeVisible();
 
       await connectAnotherDevice.clickNotNowPair();
 

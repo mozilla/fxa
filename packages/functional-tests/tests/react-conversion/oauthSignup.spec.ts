@@ -105,6 +105,7 @@ test.describe('severity-1 #smoke', () => {
       await signupConfirmedSync.clickPairLink();
 
       await expect(page).toHaveURL(/pair/);
+      await expect(page.getByText(/Account created/)).toBeVisible();
       await signup.checkWebChannelMessage(FirefoxCommand.OAuthLogin);
     });
 

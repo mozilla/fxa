@@ -489,6 +489,22 @@ describe('Pair', () => {
       expect(firefox.send).not.toHaveBeenCalled();
     });
 
+    it('passes its origin to /pair/auth/totp', async () => {
+      jest.mocked(pairingRequiresTotp).mockResolvedValue(true);
+      mockLocationState = { origin: 'signin' };
+      const user = userEvent.setup();
+      await renderPair();
+      await user.click(
+        screen.getByLabelText(/I already have Firefox for mobile/)
+      );
+      await user.click(screen.getByRole('button', { name: 'Continue' }));
+      await waitFor(() =>
+        expect(mockNavigate).toHaveBeenCalledWith('/pair/auth/totp', {
+          state: { returnToPair: true, origin: 'signin' },
+        })
+      );
+    });
+
     it('sends a 2FA account to /pair/auth/totp on "Continue to sync"', async () => {
       jest.mocked(pairingRequiresTotp).mockResolvedValue(true);
       const user = await goToDownloadScreen();

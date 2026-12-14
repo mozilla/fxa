@@ -579,7 +579,9 @@ const Pair = ({
         maxAgeMs: config.pairing.totpMaxAgeMinutes * 60 * 1000,
       })
     ) {
-      navigateWithQuery('/pair/auth/totp', { state: { returnToPair: true } });
+      navigateWithQuery('/pair/auth/totp', {
+        state: { returnToPair: true, origin: pairOrigin },
+      });
       return;
     }
     openPairPreferences();
@@ -589,6 +591,7 @@ const Pair = ({
     signedInUser,
     navigateWithQuery,
     openPairPreferences,
+    pairOrigin,
   ]);
 
   // Back from /pair/auth/totp with a good code: resume the pairing the user

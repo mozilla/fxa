@@ -16,6 +16,7 @@ import {
 } from '../../../components/images';
 import { checkPaymentMethodsWillSync } from '../../../lib/sync-engines';
 import CmsButtonWithFallback from '../../../components/CmsButtonWithFallback';
+import type { PairOrigin } from '../../Signin/utils';
 import {
   getCmsHeadlineClassName,
   getCmsHeadlineStyle,
@@ -139,7 +140,13 @@ const SignupConfirmedSync = ({
               data-glean-id="signup_confirmed_sync_pair_link"
               onClick={(e) => {
                 e.preventDefault();
-                navigateWithQuery('/pair');
+                navigateWithQuery('/pair', {
+                  state: {
+                    origin: (originPostVerifySetPassword
+                      ? 'post-verify-set-password'
+                      : 'signup') satisfies PairOrigin,
+                  },
+                });
               }}
               buttonColor={cmsButtonColor}
               buttonText={cmsButtonText}

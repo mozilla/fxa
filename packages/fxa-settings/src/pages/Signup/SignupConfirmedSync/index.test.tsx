@@ -76,8 +76,21 @@ describe('SignupConfirmedSync', () => {
     renderWithLocalizationProvider(<Subject />);
 
     await user.click(screen.getByText('Add another device'));
-    expect(mockNavigate).toHaveBeenCalledWith('/pair');
+    expect(mockNavigate).toHaveBeenCalledWith('/pair', {
+      state: { origin: 'signup' },
+    });
     expect(ReactUtils.hardNavigate).not.toHaveBeenCalled();
+  });
+
+  it('keeps the post-verify-set-password origin when navigating to /pair', async () => {
+    renderWithLocalizationProvider(
+      <Subject origin="post-verify-set-password" />
+    );
+
+    await user.click(screen.getByText('Add another device'));
+    expect(mockNavigate).toHaveBeenCalledWith('/pair', {
+      state: { origin: 'post-verify-set-password' },
+    });
   });
 
   it('calls fxaOpenSyncPreferences when "Manage sync" is clicked', async () => {

@@ -14,8 +14,14 @@ import Banner from '../../components/Banner';
 import { useFtlMsgResolver } from '../../models';
 import { HeadingPrimary } from '../../components/HeadingPrimary';
 import { useNavigateWithQuery } from '../../lib/hooks';
+import type { PairOrigin } from '../Signin/utils';
 
 const viewName = 'inline-recovery-key-setup';
+
+// Without `origin`, /pair sends a browser that has no Sync key back to sign in.
+const pairState: { state: { origin: PairOrigin } } = {
+  state: { origin: 'signin' },
+};
 
 export const InlineRecoveryKeySetup = ({
   createRecoveryKeyHandler,
@@ -34,7 +40,7 @@ export const InlineRecoveryKeySetup = ({
       'true'
     );
     // Keeps all query params so that correct metrics are emitted
-    navigateWithQuery('/pair');
+    navigateWithQuery('/pair', pairState);
     return <></>;
   };
 
@@ -65,7 +71,7 @@ export const InlineRecoveryKeySetup = ({
               {...{ viewName, cmsInfo }}
               flow="inline"
               navigateForward={() => {
-                navigateWithQuery('/pair');
+                navigateWithQuery('/pair', pairState);
               }}
               updateRecoveryKeyHint={updateRecoveryHintHandler}
             />

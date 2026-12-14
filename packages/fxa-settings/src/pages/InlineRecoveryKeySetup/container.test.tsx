@@ -128,7 +128,9 @@ describe('InlineRecoveryKeySetupContainer', () => {
       </MemoryRouter>
     );
 
-    expect(mockNavigate).toHaveBeenCalledWith('/pair');
+    expect(mockNavigate).toHaveBeenCalledWith('/pair', {
+      state: { origin: 'signin' },
+    });
     expect(hardNavigateSpy).not.toHaveBeenCalled();
     expect(InlineRecoveryKeySetupModule.default).not.toHaveBeenCalled();
   });
