@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit b9827c7a6fed68f307e3bae827063749e40d9e4a</title>
+  <title>Storybooks for commit 8bb9db1040d536ae54a2f530c7c153ecfed6ee9b</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit b9827c7a6fed68f307e3bae827063749e40d9e4a</h1>
+  <h1>Storybooks for commit 8bb9db1040d536ae54a2f530c7c153ecfed6ee9b</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,21 +32,23 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/14/2026, 1:14:25 PM UTC</dd>
+    <dd>12/14/2026, 1:57:35 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>fix(skills): fix two stale lines in the agent setup files (#22001)</pre></dd>
+    <dd><pre>feat(eslint-plugin-fxa): add lint rules for Zod DTOs on in-scope routes (#21999)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* fxa-dot-release step 1 said to ask twice but lists one question.
-* The pairing CLAUDE.md names lib/ paths that do not resolve from
-  tests/pairing.
+* Nothing stops a ported auth-server route from going back to Joi.
+* fxa-settings and fxa-auth-client can bypass the shared Zod DTOs.
 
 This commit:
 
-* Changes &quot;twice&quot; to &quot;once&quot; in fxa-dot-release step 1.
-* Says that the pairing guide&#039;s lib/ paths are relative to
-  packages/functional-tests.
+* Adds the in-scope route list and no-schema allow list to eslint-plugin-fxa.
+* Adds fxa/auth-server-zod-routes, enabled for fxa-auth-server routes.
+* Adds fxa/no-raw-server-fetch, enabled for fxa-settings.
+* Adds fxa/auth-client-dto-types, enabled for fxa-auth-client.
+
+Closes FXA-15219
 
 Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
