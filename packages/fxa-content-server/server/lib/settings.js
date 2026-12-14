@@ -15,18 +15,11 @@ const flowMetrics = require('./flow-metrics');
 
 const env = config.get('env');
 
-const settingsStaticPath = (() => {
-  const static_directory = config.get('static_directory');
-  const static_settings_directory = config.get('static_settings_directory');
-  return join(
-    __dirname,
-    '..',
-    '..',
-    static_directory,
-    'settings',
-    static_settings_directory
-  );
-})();
+const settingsBuildDirectory = join(__dirname, '../../../fxa-settings/build');
+const settingsStaticPath = join(
+  settingsBuildDirectory,
+  config.get('static_settings_directory')
+);
 
 let settingsIndexFile;
 function getSettingsIndexFile() {
@@ -345,5 +338,6 @@ module.exports = {
   serveSettingsPage,
   injectServerConfig,
   modifyProxyRes,
+  settingsBuildDirectory,
   settingsConfig,
 };

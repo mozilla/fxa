@@ -41,8 +41,6 @@ services:
       - PORT=3030
       - NODE_ENV=production
       - FEATURE_FLAGS_REDIS_HOST=redis
-      - STATIC_DIRECTORY=dist
-      - PAGE_TEMPLATE_SUBDIRECTORY=dist
       - CONFIG_FILES=server/config/local.json
     init: true
     ports:

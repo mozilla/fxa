@@ -37,6 +37,7 @@ const {
   createSettingsProxy,
   modifySettingsStatic,
   serveSettingsPage,
+  settingsBuildDirectory,
 } = require('../lib/settings');
 
 const userAgent = require('@fxa/shared/user-agent').userAgent;
@@ -174,6 +175,12 @@ function makeApp() {
   } else {
     app.get(settingsPath, modifySettingsStatic);
     addNonSettingsRoutes(serveSettingsPage);
+    app.use(
+      settingsPath,
+      serveStatic(settingsBuildDirectory, {
+        maxAge: config.get('static_max_age'),
+      })
+    );
     app.get(settingsPath + '/*splat', modifySettingsStatic);
   }
 
