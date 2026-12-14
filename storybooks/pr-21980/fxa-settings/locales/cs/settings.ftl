@@ -628,7 +628,7 @@ dc-learn-more = Zjistit více
 
 ## Synced data row
 
-dc-subheader-synced-data = Synchronizované údaje
+dc-subheader-synced-data = Synchronizovaná data
 # <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
 dc-synced-data-content = Smazat synchronizovaná data uložená na serverech aplikace { -brand-mozilla }. Tímto automaticky nesmažete data na vašich zařízeních ani nevypnete synchronizaci. Pro správu toho, co se má synchronizovat na tomto zařízení, <accountSettingsLink>přejděte do Účtu a synchronizace</accountSettingsLink> v nastavení { -brand-firefox }.
 dc-synced-data-delete-button = Smazat synchronizovaná data
@@ -647,7 +647,7 @@ flow-container-back = Zpět
 
 delete-sync-data-step-1 = Krok 1 ze 2
 delete-sync-data-confirm-pwd-heading = Z důvodu zabezpečení zadejte znovu své heslo
-delete-sync-data-confirm-pwd-input-label = Zadání hesla
+delete-sync-data-confirm-pwd-input-label = Zadejte své heslo
 delete-sync-data-confirm-pwd-submit-button = Pokračovat
 
 ## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
@@ -660,7 +660,7 @@ delete-sync-data-this-device = { $deviceName } (toto zařízení)
 # Shown in place of a device name when the device didn't report one
 delete-sync-data-unknown-device = Neznámé zařízení
 # Heading above the list of devices the user can choose to sign out of
-delete-sync-data-sign-out-heading = Odhlaste se pro ukončení synchronizace dat
+delete-sync-data-sign-out-heading = Odhlášením zastavíte synchronizaci dat
 # Shown beside a device the user checked to sign out of
 delete-sync-data-sign-out-badge = Odhlásit se
 delete-sync-data-cancel = Zrušit
@@ -1035,7 +1035,7 @@ delete-account-delete-button-2 = Smazat
 ## Reached from the "Synced data" row in Settings > Data Collection and Use.
 
 delete-sync-data-page-title = Smazat synchronizovaná data
-delete-sync-data-back-button-title = Zpět do nastavení
+delete-sync-data-back-button-title = Zpět na nastavení
 # Shown in Settings after the user deletes their synced data and signs out of every device
 delete-sync-data-success = Synchronizovaná data byla smazána ze serverů aplikace { -brand-mozilla }.
 # Shown in Settings after the user deletes their synced data but stays signed in on at least one device

@@ -594,6 +594,8 @@ dc-learn-more = 자세히 알아보기
 
 ## Synced data row
 
+dc-subheader-synced-data = 동기화된 데이터
+dc-synced-data-delete-button = 동기화된 데이터 삭제
 drop-down-menu-title-2 = { -product-mozilla-account } 메뉴
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -604,6 +606,24 @@ drop-down-menu-sign-out-error-2 = 로그아웃 중 문제가 발생했습니다.
 ## Flow Container
 
 flow-container-back = 이전
+
+## Delete synced data flow, step 1: confirm password
+
+delete-sync-data-step-1 = 1/2 단계
+delete-sync-data-confirm-pwd-heading = 보안을 위해 비밀번호를 다시 입력하세요
+delete-sync-data-confirm-pwd-input-label = 비밀번호 입력
+delete-sync-data-confirm-pwd-submit-button = 계속
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = 2/2 단계
+delete-sync-data-heading = 동기화한 데이터를 삭제하시겠습니까?
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = 알 수 없는 기기
+# Heading above the list of devices the user can choose to sign out of
+delete-sync-data-sign-out-heading = 데이터 동기화를 중지하려면 로그아웃하세요
+# Shown beside a device the user checked to sign out of
+delete-sync-data-sign-out-badge = 로그아웃
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -808,6 +828,8 @@ modal-mfa-protected-confirm-button = 확인
 modal-mfa-protected-code-expired = 코드가 만료되었나요?
 # Link to resend a new code to the user's email.
 modal-mfa-protected-resend-code-link = 이메일로 새 코드를 받으세요.
+# Error shown when the code is correct but the device clock is too far ahead of the server time.
+modal-mfa-protected-clock-skew-error = 기기의 시계가 잘못되었습니다. 기기의 날짜와 시간을 수정한 다음 다시 시도하세요.
 
 ## Modal Verify Session
 
@@ -956,6 +978,12 @@ delete-account-password-input =
     .label = 비밀번호 입력
 delete-account-cancel-button = 취소
 delete-account-delete-button-2 = 삭제
+
+## Delete synced data flow
+## Reached from the "Synced data" row in Settings > Data Collection and Use.
+
+delete-sync-data-page-title = 동기화된 데이터 삭제
+delete-sync-data-back-button-title = 설정으로 돌아가기
 
 ## Display name page
 
@@ -1226,6 +1254,10 @@ passkey-sub-row-created-date = 생성: { $createdDate }
 #   $lastUsedDate (String) - a localized date string
 passkey-sub-row-last-used-date = 최근 사용: { $lastUsedDate }
 passkey-sub-row-delete-title = 패스키 삭제
+# Screen reader label for the icon button that deletes a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-delete-label = { $nickname } 삭제
 passkey-delete-modal-heading = 패스키를 삭제 하시겠습니까?
 passkey-delete-modal-content-v3 = 이 패스키는 계정에서 삭제됩니다. 비밀번호나 다른 패스키 또는 연결된 계정을 사용하여 로그인해야 합니다.
 passkey-delete-modal-cancel-button = 취소
@@ -1269,6 +1301,8 @@ passkey-row-header = 패스키
 passkey-row-enabled = 사용함
 passkey-row-not-set = 설정되지 않음
 passkey-row-action-create = 생성
+# Screen reader label for the button that creates a passkey. Must start with the passkey-row-action-create text.
+passkey-row-action-create-label = 패스키 생성
 passkey-row-description = 휴대전화나 기타 지원되는 장치를 사용하여 계정에 로그인하여 더 쉽고 안전하게 로그인하세요.
 # External link to a support article about passkeys.
 passkey-row-info-link-2 = 더 알아보기
@@ -1646,6 +1680,9 @@ inline-recovery-setup-phone-number-page-title = 복구 전화번호 추가
 # Browser tab title for the page where the user enters the code sent to their recovery phone to confirm it.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
 inline-recovery-setup-phone-code-page-title = 복구 전화번호 확인
+# Browser tab title for the page confirming that two-step authentication is now on for the account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-complete-page-title = 2단계 인증 켜짐
 
 ## InlineTotpSetup page
 ## TOTP (time-based one-time password) is a form of two-factor authentication (2FA).
@@ -1734,6 +1771,9 @@ pair-auth-complete-send-tab-benefits = 열려 있는 탭, 비밀번호, 북마�
 # Browser tab title for the page shown when a device has been connected after pairing.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
 pair-auth-complete-page-title = 기기 연결됨
+# Browser tab title for the page shown when a device has been connected after pairing started from a send tab button.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-auth-complete-send-tab-page-title = 탭 보낼 준비 완료
 
 ## AuthTotp page
 ## TOTP (time-based one-time password) is a form of two-factor authentication (2FA).
@@ -1752,6 +1792,9 @@ auth-totp-input-label = 6자리 숫자 코드 입력
 auth-totp-confirm-button = 확인
 # Error displayed in a tooltip when the form is submitted without a code
 auth-totp-code-required-error = 인증 코드 필요함
+# Browser tab title for the page where the user enters a two-step authentication code to continue pairing a device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+auth-totp-page-title = 2단계 인증으로 페어링
 
 ## WaitForSupp page - Part of the devide pairing flow
 ## Users see this page when they have started to pair a second (or more) device to their account
@@ -1835,6 +1878,9 @@ pair-continue-to-sync-button = 이어서 동기화
 # Browser tab title for the page where the user chooses how to connect another device.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
 pair-choice-page-title = 다른 기기 연결
+# Browser tab title for the page where the user chooses how to set up another device to send tabs to.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-choice-send-tab-page-title = 다른 기기로 탭 보내기
 # Browser tab title for the page that explains how to download { -brand-firefox } on a mobile device.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
 pair-download-page-title = 모바일용 { -brand-firefox } 다운로드
@@ -2244,6 +2290,9 @@ confirm-reset-password-otp-submit-button = 계속
 confirm-reset-password-otp-resend-code-button = 코드 재전송
 # Link to cancel the password reset and sign in with a different account
 confirm-reset-password-otp-different-account-link = 다른 계정 사용
+# Browser tab title for the page where the user enters the confirmation code emailed to them to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+confirm-reset-password-with-code-page-title = 이메일을 확인하여 비밀번호 재설정
 
 ## PasswordResetConfirmTotp Page
 
@@ -2478,6 +2527,12 @@ signup-passwordless-code-subheading = 이 코드를 이용하면 한 번만에 �
 # Shown when a user with 2FA enabled tries to use passwordless flow
 # They are redirected to password signin instead
 signin-passwordless-totp-required = 계정에 2단계 인증이 켜져 있습니다. 비밀번호를 이용해 로그인해 주십시오.
+# Browser tab title for the page where the user enters the confirmation code emailed to them to sign in to their account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-passwordless-code-page-title = 이메일 코드로 로그인
+# Browser tab title for the page where the user enters the confirmation code emailed to them to sign up for an account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signup-passwordless-code-page-title = 이메일 코드로 가입
 
 ## Signin recovery method page
 ## This page is shown to users when they are having trouble signing in with
@@ -2557,6 +2612,9 @@ signin-recovery-phone-page-title = 복구 전화번호로 로그인
 
 signin-reported-header = 의견을 보내 주셔서 감사합니다.
 signin-reported-message = 우리 팀에 통보되었습니다. 이와 같은 보고서는 우리가 침입자를 방어하는데 도움이 됩니다.
+# Browser tab title for the page confirming the user reported a sign-in attempt that was not them.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-reported-page-title = 로그인 신고됨
 
 ## SigninTokenCode page
 ## Users see this page during the signin process. In this instance, the confirmation code is
@@ -2588,6 +2646,9 @@ signin-token-code-resend-error = 문제가 발생했습니다. 새 코드를 보
 # tab. Firefox will attempt to send the user back to their original tab to use an email mask after
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
 signin-token-code-instruction-desktop-relay = 사용자가 로그인한 후 { -brand-firefox }가 이메일 마스크를 사용하도록 다시 요청합니다.
+# Browser tab title for the page where the user enters the confirmation code emailed to them to confirm a sign-in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-token-code-page-title = 이메일 코드로 로그인 확인
 
 ## SigninTOTPCode page
 ## TOTP (time-based one-time password) is a form of two-factor authentication (2FA).

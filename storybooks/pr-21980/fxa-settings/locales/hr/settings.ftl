@@ -500,6 +500,10 @@ dc-learn-more = Saznaj više
 
 ## Synced data row
 
+dc-subheader-synced-data = Sinkronizirani podaci
+# <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
+dc-synced-data-content = Izbriši sinkronizirane podatke spremljene na { -brand-mozilla } serverima. Ovo neće automatski izbrisati podatke na tvojim uređajima niti isključiti sinkronizaciju. Za upravljanje sinkronizacije na ovom uređaju, <accountSettingsLink>idi na Račun i sinkronizacija</accountSettingsLink> u { -brand-firefox } postavkama.
+dc-synced-data-delete-button = Izbriši sinkronizirane podatke
 drop-down-menu-title-2 = Izbornik za { -product-mozilla-account }
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -510,6 +514,29 @@ drop-down-menu-sign-out-error-2 = Žao nam je. Došlo je do greške prilikom odj
 ## Flow Container
 
 flow-container-back = Natrag
+
+## Delete synced data flow, step 1: confirm password
+
+delete-sync-data-step-1 = Korak 1 od 2
+delete-sync-data-confirm-pwd-heading = Iz sigurnosnih razloga ponovo upiši lozinku
+delete-sync-data-confirm-pwd-input-label = Upiši lozinku
+delete-sync-data-confirm-pwd-submit-button = Nastavi
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = Korak 2 od 2
+delete-sync-data-heading = Izbrisati sinkronizirane podatke?
+# $deviceName (String) - the name of the device the user is currently using
+delete-sync-data-this-device = { $deviceName } (ovaj uređaj)
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = Nepoznat uređaj
+# Heading above the list of devices the user can choose to sign out of
+delete-sync-data-sign-out-heading = Odjavi se za prekidanje sinkronizacije podataka
+# Shown beside a device the user checked to sign out of
+delete-sync-data-sign-out-badge = Odjavi se
+delete-sync-data-cancel = Odustani
+delete-sync-data-delete = Izbriši
+delete-sync-data-delete-and-sign-out = Izbriši i odjavi se
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -738,6 +765,18 @@ delete-account-password-input =
 delete-account-cancel-button = Odustani
 delete-account-delete-button-2 = Izbriši
 
+## Delete synced data flow
+## Reached from the "Synced data" row in Settings > Data Collection and Use.
+
+delete-sync-data-page-title = Izbriši sinkronizirane podatke
+delete-sync-data-back-button-title = Natrag na postavke
+# Shown in Settings after the user deletes their synced data and signs out of every device
+delete-sync-data-success = Tvoji sinkronizirani podaci su izbrisani s { -brand-mozilla } servera.
+# Shown in Settings after the user deletes their synced data but stays signed in on at least one device
+delete-sync-data-success-still-signed-in = Tvoji sinkronizirani podaci su izbrisani s { -brand-mozilla } servera. Podaci će se sinkronizirati natrag gdje god si još prijavljen/a.
+delete-sync-data-error = Nismo uspjeli izbrisati tvoje sinkronizirane podatke s { -brand-mozilla } servera. Pokušaj kasnije ponovo.
+delete-sync-data-sign-out-error = Tvoji sinkronizirani podaci su izbrisani s { -brand-mozilla } servera. Nismo se mogli odjaviti s nekih uređaja. Pokušaj kasnije ponovo.
+
 ## Display name page
 
 display-name-page-title =
@@ -893,6 +932,16 @@ tfa-row-backup-phone-change-cta = Promijeni
 tfa-row-backup-phone-add-cta = Dodaj
 # Button to remove a recovery phone from the user's account
 tfa-row-backup-phone-delete-button = Ukloni
+# Screen reader label for the icon button that deletes a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-delete-label = Izbriši { $nickname }
+# Button to remove a passkey from the user's account, shown on narrow screens
+passkey-sub-row-remove-button = Ukloni
+# Screen reader label for the icon button that renames a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-rename-label = Preimenuj { $nickname }
 
 ## Switch component
 
@@ -1083,6 +1132,10 @@ index-subheader-default = Nastavi na postavke računa
 index-cta = Registriraj se ili se prijavi
 index-email-input =
     .label = Upiši svoju e-mail adresu
+# When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
+index-delete-sync-data-success = Tvoji su sinkronizirani podaci izbrisani s { -brand-mozilla } servera.
+# Like index-delete-sync-data-success, shown when the user kept at least one other syncing device signed in
+index-delete-sync-data-success-still-signed-in = Tvoji sinkronizirani podaci su izbrisani s { -brand-mozilla } servera. Podaci će se sinkronizirati natrag gdje god si još prijavljen/a.
 
 ## InlineRecoveryKeySetup page component
 
