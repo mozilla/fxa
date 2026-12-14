@@ -321,7 +321,7 @@ remember-password-signin-link = Connectez-vous
 
 
 locale-toggle-select-label = Choisir la langue
-locale-toggle-browser-default = Navigateur par défaut
+locale-toggle-browser-default = Langue par défaut du navigateur
 error-bad-request = Requête incorrecte
 error-bad-request-page-title = Requête incorrecte
 
@@ -484,7 +484,7 @@ dc-learn-more = En savoir plus
 
 
 dc-subheader-synced-data = Données synchronisées
-dc-synced-data-content = Supprimez les données synchronisées stockées sur les serveurs de { -brand-mozilla }. Cette action ne supprimera pas automatiquement les données sur vos appareils et ne désactivera pas la synchronisation. Pour gérer ce qui est synchronisé sur cet appareil, <accountSettingsLink>accéder à Compte et synchronisation</accountSettingsLink> dans les paramètres de { -brand-firefox }.
+dc-synced-data-content = Supprime les données synchronisées stockées sur les serveurs de { -brand-mozilla }. Cela ne supprimera pas automatiquement les données de vos appareils et ne désactivera pas la synchronisation. Pour choisir les données à synchroniser sur cet appareil, <accountSettingsLink>accédez à Compte et synchronisation</accountSettingsLink> dans les paramètres de { -brand-firefox }.
 dc-synced-data-delete-button = Supprimer les données synchronisées
 drop-down-menu-title-2 = Menu { -product-mozilla-account(capitalization: "uppercase") }
 drop-down-menu-signed-in-as-v2 = Connecté·e en tant que
@@ -503,14 +503,14 @@ delete-sync-data-confirm-pwd-submit-button = Continuer
 
 delete-sync-data-step-2 = Étape 2 sur 2
 delete-sync-data-heading = Supprimer les données synchronisées ?
-delete-sync-data-content = Cette action supprimera vos données synchronisées des serveurs de { -brand-mozilla }, et non de vos appareils. Si la synchronisation est activée, vos données seront synchronisées à nouveau avec les serveurs de { -brand-mozilla }. La synchronisation se poursuivra partout où vous êtes connecté·e.
+delete-sync-data-content = Cette action supprime vos données synchronisées des serveurs de { -brand-mozilla }, mais pas de vos appareils. Si la synchronisation est activée, vos données seront à nouveau envoyées aux serveurs de { -brand-mozilla }. Elle se poursuivra sur tous les appareils sur lesquels vous êtes connecté·e.
 delete-sync-data-this-device = { $deviceName } (cet appareil)
-delete-sync-data-unknown-device = Périphérique inconnu
+delete-sync-data-unknown-device = Appareil inconnu
 delete-sync-data-sign-out-heading = Déconnectez-vous pour arrêter la synchronisation des données
-delete-sync-data-sign-out-badge = Déconnexion
+delete-sync-data-sign-out-badge = Se déconnecter
 delete-sync-data-cancel = Annuler
 delete-sync-data-delete = Supprimer
-delete-sync-data-delete-and-sign-out = Supprimer et déconnecter
+delete-sync-data-delete-and-sign-out = Supprimer et se déconnecter
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Saisissez à nouveau votre mot de passe par sécurité
@@ -777,9 +777,9 @@ delete-account-delete-button-2 = Supprimer
 delete-sync-data-page-title = Supprimer les données synchronisées
 delete-sync-data-back-button-title = Retour aux paramètres
 delete-sync-data-success = Vos données synchronisées ont été supprimées des serveurs de { -brand-mozilla }.
-delete-sync-data-success-still-signed-in = Vos données synchronisées ont été supprimées des serveurs de { -brand-mozilla }. Les données seront synchronisées partout où vous êtes encore connecté·e.
-delete-sync-data-error = Nous n’avons pas pu supprimer vos données synchronisées des serveurs de { -brand-mozilla }. Réessayer plus tard.
-delete-sync-data-sign-out-error = Vos données synchronisées ont été supprimées des serveurs de { -brand-mozilla }. Nous n’avons pas pu nous déconnecter de certains appareils. Réessayer plus tard.
+delete-sync-data-success-still-signed-in = Vos données synchronisées ont été supprimées des serveurs de { -brand-mozilla }. Elles seront de nouveau synchronisées depuis les appareils où votre compte est toujours connecté.
+delete-sync-data-error = Nous n’avons pas pu supprimer vos données synchronisées des serveurs de { -brand-mozilla }. Réessayez plus tard.
+delete-sync-data-sign-out-error = Vos données synchronisées ont été supprimées des serveurs de { -brand-mozilla }. Certains appareils n’ont pas pu être déconnectés. Réessayez plus tard.
 
 
 display-name-page-title =
@@ -1009,7 +1009,7 @@ passkey-row-header = Clés d’accès
 passkey-row-enabled = Activée
 passkey-row-not-set = Non définie
 passkey-row-action-create = Créer
-passkey-row-action-create-label = Créer la clé
+passkey-row-action-create-label = Créer une clé d’accès
 passkey-row-description = Simplifiez et sécurisez la connexion en utilisant votre téléphone ou un autre appareil pris en charge pour accéder à votre compte.
 passkey-row-info-link-2 = En savoir plus
 passkey-row-max-limit-banner =
@@ -1160,7 +1160,7 @@ passkey-registration-error-not-supported-link = En savoir plus
 passkey-registration-error-could-not-complete = La configuration de la clé d’accès n’a pas pu aboutir. Veuillez essayer une autre méthode ou un autre appareil.
 passkey-registration-error-could-not-complete-link = En savoir plus
 passkey-registration-error-security = Les clés d’accès ne peuvent pas être configurées sur cette page. Utilisez le site sécurisé puis réessayez.
-passkey-registration-error-invalid-state = Cette clé d’accès est déjà enregistrée. Utilisez-la pour vous connecter ou ajouter une autre clé d’accès.
+passkey-registration-error-invalid-state = Cette clé d’accès est déjà enregistrée. Utilisez-la pour vous connecter ou ajoutez une autre clé d’accès.
 passkey-registration-error-not-readable = Nous n’avons pas pu accéder à l’authentificateur. Réessayez ou choisissez une autre méthode.
 passkey-registration-error-constraint = La configuration de la clé d’accès n’est pas disponible avec cet appareil. Essayez une autre méthode ou un autre appareil.
 passkey-registration-error-unexpected = La configuration de la clé d’accès a échoué. Réessayez ou choisissez une autre méthode.
@@ -1215,7 +1215,7 @@ index-email-input =
     .label = Saisissez votre adresse e-mail
 index-account-delete-success = Le compte a été supprimé
 index-delete-sync-data-success = Vos données synchronisées ont été supprimées des serveurs de { -brand-mozilla }.
-index-delete-sync-data-success-still-signed-in = Vos données synchronisées ont été supprimées des serveurs de { -brand-mozilla }. Les données seront synchronisées partout où vous êtes encore connecté·e.
+index-delete-sync-data-success-still-signed-in = Vos données synchronisées ont été supprimées des serveurs de { -brand-mozilla }. Elles seront de nouveau synchronisées depuis les appareils où votre compte est toujours connecté.
 index-email-bounced = Votre message de confirmation nous a été renvoyé. Vérifiez que votre adresse e-mail est correcte.
 
 

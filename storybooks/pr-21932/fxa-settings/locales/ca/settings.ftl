@@ -108,6 +108,19 @@ device-info-ip-address = Adreça IP: { $ipAddress }
 firefox-promo-banner-mobile-cta = Connecta un dispositiu
 firefox-promo-banner-switch-cta = Canvieu al { -brand-firefox }
 
+## Footer
+
+# Accessible name of the navigation landmark that holds the footer links
+footer-nav-label = Peu de pàgina
+# Link to the Mozilla accounts help site
+footer-help-link = Ajuda
+# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
+footer-preferences-button-language = Llengua
+# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+footer-preferences-button-theme = Tema
+# Label for the group of theme choices: System, Light, Dark
+footer-theme-legend = Tema
+
 ## FormPasswordInlineCriteria
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -421,11 +434,28 @@ dc-learn-more = Més informació
 
 ## Synced data row
 
+dc-subheader-synced-data = Dades sincronitzades
 drop-down-menu-sign-out = Tanca la sessió
 
 ## Flow Container
 
 flow-container-back = Enrere
+
+## Delete synced data flow, step 1: confirm password
+
+delete-sync-data-step-1 = Pas 1 de 2
+delete-sync-data-confirm-pwd-input-label = Introduïu la vostra contrasenya
+delete-sync-data-confirm-pwd-submit-button = Continua
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = Pas 2 de 2
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = Dispositiu desconegut
+# Shown beside a device the user checked to sign out of
+delete-sync-data-sign-out-badge = Tanca la sessió
+delete-sync-data-cancel = Cancel·la
+delete-sync-data-delete = Suprimeix
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -773,8 +803,18 @@ tfa-row-backup-codes-add-cta = Afegeix
 tfa-row-backup-phone-change-cta = Canvia
 # button to add/configure a recovery phone
 tfa-row-backup-phone-add-cta = Afegeix
+# Screen reader label for the icon button that deletes a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-delete-label = Suprimeix { $nickname }
+# Button to remove a passkey from the user's account, shown on narrow screens
+passkey-sub-row-remove-button = Elimina
 passkey-delete-modal-cancel-button = Cancel·la
 passkey-delete-error = S'ha produït un problema en suprimir la clau d'accés. Torneu-ho a provar d'aquí a uns minuts.
+# Screen reader label for the icon button that renames a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-rename-label = Canvia el nom de { $nickname }
 passkey-rename-save-button = Desa
 passkey-rename-cancel-button = Cancel·la
 

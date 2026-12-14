@@ -377,7 +377,7 @@ error-bad-request-page-title = Solicitud incorrecta
 ## Users see this on their mobile device when they open the pairing link
 ## outside the Firefox app. It tells them how to finish pairing in Firefox.
 
-pair-unsupported-hint-heading = Finalizar el emparejamiento en la aplicación
+pair-unsupported-hint-heading = Terminar el emparejamiento en la aplicación
 # Shown first when the page is open inside another app, which the user must close
 pair-unsupported-hint-step-close-page = Cerrar esta página
 # <b> emphasises the name of the button the user taps in Firefox
@@ -1861,7 +1861,7 @@ auth-totp-confirm-button = Confirmar
 auth-totp-code-required-error = Código de autenticación requerido
 # Browser tab title for the page where the user enters a two-step authentication code to continue pairing a device.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
-auth-totp-page-title = Conectar con autenticación de dos pasos
+auth-totp-page-title = Emparejar con autenticación de dos pasos
 
 ## WaitForSupp page - Part of the devide pairing flow
 ## Users see this page when they have started to pair a second (or more) device to their account
@@ -2175,7 +2175,7 @@ pair2-supplicant-download-firefox-page-title = Abrir { -brand-firefox } en este 
 
 # Browser tab title for the page shown on the mobile device telling the user to finish pairing in the { -brand-firefox } app.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
-pair2-supplicant-connect-hint-page-title = Finalizar el emparejamiento en la aplicación
+pair2-supplicant-connect-hint-page-title = Terminar el emparejamiento en la aplicación
 
 ## ReadyToScan page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device before pairing starts. It tells them

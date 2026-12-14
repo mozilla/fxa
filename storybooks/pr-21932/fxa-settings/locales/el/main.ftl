@@ -200,6 +200,14 @@ firefox-promo-banner-switch-description = Όταν κάνετε τη μετάβ�
 firefox-promo-banner-switch-cta = Μετάβαση στο { -brand-firefox }
 
 
+footer-nav-label = Υποσέλιδο
+footer-help-link = Βοήθεια
+footer-preferences-button = Γλώσσα και θέμα
+footer-preferences-button-language = Γλώσσα
+footer-preferences-button-theme = Θέμα
+footer-theme-legend = Θέμα
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Κωδικός πρόσβασης
 form-password-with-inline-criteria-signup-confirm-password-label =
@@ -532,6 +540,8 @@ dc-opt-in-out-error-2 = Δυστυχώς, προέκυψε πρόβλημα κα
 dc-learn-more = Μάθετε περισσότερα
 
 
+dc-subheader-synced-data = Συγχρονισμένα δεδομένα
+dc-synced-data-delete-button = Διαγραφή συγχρονισμένων δεδομένων
 drop-down-menu-title-2 = Μενού { -product-mozilla-account(capitalization: "lower", case: "gen") }
 drop-down-menu-signed-in-as-v2 = Συνδεθήκατε ως
 drop-down-menu-sign-out = Αποσύνδεση
@@ -539,6 +549,19 @@ drop-down-menu-sign-out-error-2 = Δυστυχώς, προέκυψε πρόβλ�
 
 
 flow-container-back = Πίσω
+
+
+delete-sync-data-step-1 = Βήμα 1 από 2
+delete-sync-data-confirm-pwd-submit-button = Συνέχεια
+
+
+delete-sync-data-step-2 = Βήμα 2 από 2
+delete-sync-data-heading = Διαγραφή συγχρονισμένων δεδομένων;
+delete-sync-data-this-device = { $deviceName } (αυτή η συσκευή)
+delete-sync-data-unknown-device = Άγνωστη συσκευή
+delete-sync-data-sign-out-badge = Αποσύνδεση
+delete-sync-data-cancel = Ακύρωση
+delete-sync-data-delete = Διαγραφή
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Εισαγάγετε ξανά τον κωδικό πρόσβασής σας για ασφάλεια
