@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Storybooks for commit d3c9c38bd43cfb4baa8c03d90ea3e03441800d45</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.6;
+    }
+    h1 { font-size: 1.5rem; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 0.75rem 0; }
+    a { color: #0969da; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    dl { margin-top: 2rem; }
+    dt { font-weight: 600; margin-top: 1rem; color: #333; }
+    dd { margin: 0.25rem 0 0 0; color: #666; }
+    pre { margin: 0; white-space: pre-wrap; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <h1>Storybooks for commit d3c9c38bd43cfb4baa8c03d90ea3e03441800d45</h1>
+  <ul>
+    <li><a href="./fxa-settings/">fxa-settings</a></li>
+  </ul>
+  <dl>
+    <dt>Date</dt>
+    <dd>12/14/2026, 9:00:42 PM UTC</dd>
+    <dt>Summary</dt>
+    <dd><pre>fix(settings): keep sign-in origin when &quot;Do it later&quot; goes to /pair</pre></dd>
+    <dt>Description</dt>
+    <dd><pre>Because:
+- &quot;Do it later&quot; on the recovery key prompt sent a signed-in user to &quot;Enter your password&quot;.
+- InlineRecoveryKeySetup went to /pair with no router state, so Pair did not see a finished sign-in.
+- Without origin, Pair starts OAuth and hard-navigates to /post_verify/set_password, then /signin.
+
+This commit:
+- Passes state { origin: &#039;signin&#039; } (PairOrigin) on &quot;Do it later&quot; and on the hint step &quot;Finish&quot;.
+- Updates the &quot;do it later&quot; unit test and adds a test for &quot;Finish&quot;.
+- Adds a &quot;Signed in successfully!&quot; assertion to the functional spec.
+
+Closes FXA-15333</pre></dd>
+  </dl>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "commit": "d3c9c38bd43cfb4baa8c03d90ea3e03441800d45",
+  "summary": "fix(settings): keep sign-in origin when \"Do it later\" goes to /pair",
+  "description": "Because:\n- \"Do it later\" on the recovery key prompt sent a signed-in user to \"Enter your password\".\n- InlineRecoveryKeySetup went to /pair with no router state, so Pair did not see a finished sign-in.\n- Without origin, Pair starts OAuth and hard-navigates to /post_verify/set_password, then /signin.\n\nThis commit:\n- Passes state { origin: 'signin' } (PairOrigin) on \"Do it later\" and on the hint step \"Finish\".\n- Updates the \"do it later\" unit test and adds a test for \"Finish\".\n- Adds a \"Signed in successfully!\" assertion to the functional spec.\n\nCloses FXA-15333",
+  "timestamp": 1797282042000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
