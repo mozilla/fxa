@@ -1,0 +1,10 @@
+{
+  "commit": "de3871804803ff80d2f8afa570ff8547108b630d",
+  "summary": "fix(settings): add utm_content to the v2 pairing hand-off URL",
+  "description": "Because:\n\n- The v2 QR URL had utm_content=DTM_SYNC_PAIR_V2, but the hand-off links\n  from Pair/Index and Pair2 DownloadFirefox did not.\n\nThis commit:\n\n- Adds utm_content before the fragment in buildPairUrl() for version 2.\n- Makes getPairUrl() return buildPairUrl() and removes the string replace.\n- Updates the pair-url and DownloadFirefox container tests.\n\nCloses FXA-15334",
+  "timestamp": 1797263091000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
