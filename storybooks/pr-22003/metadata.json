@@ -1,0 +1,11 @@
+{
+  "commit": "017d5de0faa34a21bc6846f7959b6242f9be5275",
+  "summary": "test(emails): update renderPostAddPassword snapshot",
+  "description": "Because:\n\n- Brings a fix from the v1.351 release to main.\n\nThis commit:\n\n- Updates the renderPostAddPassword snapshot for the footer link style.",
+  "timestamp": 1797268531000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel"
+  ],
+  "deployDir": "deploy/"
+}
