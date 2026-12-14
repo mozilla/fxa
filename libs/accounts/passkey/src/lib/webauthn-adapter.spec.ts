@@ -3,17 +3,30 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import { randomBytes } from 'crypto';
+import { verifyRegistrationResponse } from '@simplewebauthn/server';
+import type { RegistrationResponseJSON } from '@simplewebauthn/server';
 import {
   generateWebauthnRegistrationOptions,
   verifyWebauthnRegistrationResponse,
   generateWebauthnAuthenticationOptions,
   verifyWebauthnAuthenticationResponse,
   extractPrfEnabled,
+  RegistrationVerificationError,
   UserVerificationRequiredError,
   shouldRequestPrfAtAuth,
 } from './webauthn-adapter';
 import { PasskeyConfig } from './passkey.config';
 import { VirtualAuthenticator } from './virtual-authenticator';
+
+// The virtual authenticator's "none" attestation always verifies, so a spy is
+// the only way to get a verified: false result from the library.
+jest.mock('@simplewebauthn/server', () => {
+  const actual = jest.requireActual('@simplewebauthn/server');
+  return {
+    ...actual,
+    verifyRegistrationResponse: jest.fn(actual.verifyRegistrationResponse),
+  };
+});
 
 const TEST_RP_ID = 'accounts.firefox.com';
 const TEST_ORIGIN = 'https://accounts.firefox.com';
@@ -61,7 +74,6 @@ async function registerCredential(config: PasskeyConfig) {
     challenge,
   });
 
-  if (!result.verified) throw new Error('registration setup failed');
   return { cred, stored: result.data };
 }
 
@@ -477,10 +489,23 @@ describe('verifyWebauthnRegistrationResponse', () => {
       challenge,
     });
     // Still rejects (for the rpId mismatch) — just not classified as a UV failure.
-    await expect(attempt).rejects.toThrow();
+    await expect(attempt).rejects.toBeInstanceOf(RegistrationVerificationError);
     await expect(attempt).rejects.not.toBeInstanceOf(
       UserVerificationRequiredError
     );
+  });
+
+  it('throws RegistrationVerificationError when the library returns verified: false', async () => {
+    jest
+      .mocked(verifyRegistrationResponse)
+      .mockResolvedValueOnce({ verified: false });
+
+    const attempt = verifyWebauthnRegistrationResponse(config, {
+      response: {} as RegistrationResponseJSON,
+      challenge: randomBytes(32).toString('base64url'),
+    });
+    await expect(attempt).rejects.toBeInstanceOf(RegistrationVerificationError);
+    await expect(attempt).rejects.toThrow('Attestation signature not verified');
   });
 });
 
