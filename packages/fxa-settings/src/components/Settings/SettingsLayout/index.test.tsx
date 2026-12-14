@@ -53,3 +53,21 @@ it('renders the unified footer with the Help link when the flag is on', () => {
     'https://support.mozilla.org/products/mozilla-account'
   );
 });
+
+it('gives the unified footer a top margin when the flag is on', () => {
+  const config = getDefault();
+  renderWithRouter(
+    <SettingsLayout>
+      <p>Hello, world!</p>
+    </SettingsLayout>,
+    {},
+    mockAppContext({
+      config: {
+        ...config,
+        featureFlags: { ...config.featureFlags, unifiedFooter: true },
+      },
+    })
+  );
+
+  expect(screen.getByRole('contentinfo')).toHaveClass('mt-16');
+});

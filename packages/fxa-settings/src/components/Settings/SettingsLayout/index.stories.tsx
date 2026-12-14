@@ -5,6 +5,9 @@
 import SettingsLayout from './index';
 import { Meta } from '@storybook/react';
 import { withLocalization, withLocation } from 'fxa-react/lib/storybooks';
+import { AppContext } from '../../../models';
+import { mockAppContext } from '../../../models/mocks';
+import { getDefault } from '../../../lib/config';
 
 export default {
   title: 'Components/Settings/SettingsLayout',
@@ -17,3 +20,19 @@ export const Basic = () => (
     <p>App content goes here</p>
   </SettingsLayout>
 );
+
+export const WithUnifiedFooter = () => {
+  const config = getDefault();
+  return (
+    <AppContext.Provider
+      value={mockAppContext({
+        config: {
+          ...config,
+          featureFlags: { ...config.featureFlags, unifiedFooter: true },
+        },
+      })}
+    >
+      <Basic />
+    </AppContext.Provider>
+  );
+};
