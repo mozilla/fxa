@@ -1,7 +1,7 @@
 {
   "root": true,
   "extends": ["react-app", "react-app/jest"],
-  "plugins": ["header"],
+  "plugins": ["header", "fxa"],
   "rules": {
     "import/export": "error",
     "import/named": "off",
@@ -26,6 +26,13 @@
     ]
   },
   "overrides": [
+    {
+      "files": ["src/**/*.{ts,tsx}"],
+      "excludedFiles": ["src/lib/typed-fetch.ts"],
+      "rules": {
+        "fxa/no-raw-server-fetch": "error"
+      }
+    },
     {
       "files": ["*.ts", "*.tsx"],
       "rules": {
