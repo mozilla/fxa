@@ -620,6 +620,13 @@ dc-opt-out-success-2 = Valet lyckades. { -product-mozilla-accounts } skickar int
 dc-opt-in-success-2 = Tack! Att dela denna data hjälper oss att förbättra { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = Tyvärr, det uppstod ett problem med att ändra din inställning för datainsamling
 dc-learn-more = Läs mer
+
+## Synced data row
+
+dc-subheader-synced-data = Synkroniserad data
+# <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
+dc-synced-data-content = Ta bort synkroniserade data som lagras på { -brand-mozilla }:s servrar. Det här tar inte automatiskt bort data från dina enheter eller inaktiverar synkroniseringen. Om du vill hantera vad som synkroniseras på den här enheten kan du <accountSettingsLink>gå till Konto och synkronisering</accountSettingsLink> i inställningarna för { -brand-firefox }.
+dc-synced-data-delete-button = Ta bort synkroniserad data
 drop-down-menu-title-2 = { -product-mozilla-account }-meny
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -630,6 +637,30 @@ drop-down-menu-sign-out-error-2 = Tyvärr, det gick inte att logga ut dig
 ## Flow Container
 
 flow-container-back = Tillbaka
+
+## Delete synced data flow, step 1: confirm password
+
+delete-sync-data-step-1 = Steg 1 av 2
+delete-sync-data-confirm-pwd-heading = Bekräfta ditt lösenord av säkerhetsskäl
+delete-sync-data-confirm-pwd-input-label = Ange ditt lösenord
+delete-sync-data-confirm-pwd-submit-button = Fortsätt
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = Steg 2 av 2
+delete-sync-data-heading = Ta bort synkroniserad data?
+delete-sync-data-content = Det här tar bort dina synkroniserade data från { -brand-mozilla }:s servrar, men inte från dina enheter. Om synkronisering är aktiverad synkroniseras dina data tillbaka till { -brand-mozilla }:s servrar. Synkroniseringen fortsätter på alla enheter där du är inloggad.
+# $deviceName (String) - the name of the device the user is currently using
+delete-sync-data-this-device = { $deviceName } (denna enhet)
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = Okänd enhet
+# Heading above the list of devices the user can choose to sign out of
+delete-sync-data-sign-out-heading = Logga ut för att stoppa synkronisering av data
+# Shown beside a device the user checked to sign out of
+delete-sync-data-sign-out-badge = Logga ut
+delete-sync-data-cancel = Avbryt
+delete-sync-data-delete = Ta bort
+delete-sync-data-delete-and-sign-out = Ta bort och logga ut
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -993,6 +1024,18 @@ delete-account-password-input =
 delete-account-cancel-button = Avbryt
 delete-account-delete-button-2 = Ta bort
 
+## Delete synced data flow
+## Reached from the "Synced data" row in Settings > Data Collection and Use.
+
+delete-sync-data-page-title = Ta bort synkroniserad data
+delete-sync-data-back-button-title = Tillbaka till inställningar
+# Shown in Settings after the user deletes their synced data and signs out of every device
+delete-sync-data-success = Din synkroniserade data har tagits bort från { -brand-mozilla }:s servrar.
+# Shown in Settings after the user deletes their synced data but stays signed in on at least one device
+delete-sync-data-success-still-signed-in = Dina synkroniserade data har tagits bort från { -brand-mozilla }:s servrar. De synkroniseras igen på alla enheter där du fortfarande är inloggad.
+delete-sync-data-error = Det gick inte att ta bort dina synkroniserade data från { -brand-mozilla }:s servrar. Försök igen senare.
+delete-sync-data-sign-out-error = Dina synkroniserade data har tagits bort från { -brand-mozilla }:s servrar. Det gick inte att logga ut från vissa enheter. Försök igen senare.
+
 ## Display name page
 
 display-name-page-title =
@@ -1266,6 +1309,12 @@ passkey-sub-row-created-date = Skapad: { $createdDate }
 #   $lastUsedDate (String) - a localized date string
 passkey-sub-row-last-used-date = Senast använd: { $lastUsedDate }
 passkey-sub-row-delete-title = Ta bort lösenordsnyckel
+# Screen reader label for the icon button that deletes a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-delete-label = Ta bort { $nickname }
+# Button to remove a passkey from the user's account, shown on narrow screens
+passkey-sub-row-remove-button = Ta bort
 passkey-delete-modal-heading = Ta bort din lösenordsnyckel?
 passkey-delete-modal-content-v3 = Denna lösenordsnyckel tas bort från ditt konto. Du måste logga in med ett lösenord, en annan lösenordsnyckel eller länkat konto.
 passkey-delete-modal-cancel-button = Avbryt
@@ -1273,6 +1322,10 @@ passkey-delete-modal-confirm-button = Ta bort lösenordsnyckel
 passkey-delete-success = Lösenordsnyckel borttagen
 passkey-delete-error = Det gick inte att ta bort din lösenordsnyckel. Försök igen om några minuter.
 passkey-sub-row-rename-title = Byt namn på lösenordsnyckel
+# Screen reader label for the icon button that renames a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-rename-label = Byt namn på { $nickname }
 passkey-rename-modal-heading = Byt namn på lösenordsnyckel
 passkey-rename-modal-description = Ange ett nytt namn på lösenordsnyckeln.
 passkey-rename-input-label = Namn på lösenordsnyckel
@@ -1309,6 +1362,8 @@ passkey-row-header = Lösenordsnycklar
 passkey-row-enabled = Aktiverad
 passkey-row-not-set = Inte inställd
 passkey-row-action-create = Skapa
+# Screen reader label for the button that creates a passkey. Must start with the passkey-row-action-create text.
+passkey-row-action-create-label = Skapa lösenordsnyckel
 passkey-row-description = Gör inloggningen enklare och säkrare genom att använda din telefon eller annan enhet som stöds för att komma in på ditt konto.
 # External link to a support article about passkeys.
 passkey-row-info-link-2 = Läs mer
@@ -1632,6 +1687,10 @@ index-email-input =
     .label = Ange din e-postadress
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
 index-account-delete-success = Kontot har tagits bort
+# When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
+index-delete-sync-data-success = Dina synkroniserade data har tagits bort från { -brand-mozilla }:s servrar.
+# Like index-delete-sync-data-success, shown when the user kept at least one other syncing device signed in
+index-delete-sync-data-success-still-signed-in = Dina synkroniserade data har tagits bort från { -brand-mozilla }:s servrar. De synkroniseras tillbaka på enheter där du fortfarande är inloggad.
 # Displayed when users try to sign up for an account and their confirmation code email bounces
 index-email-bounced = Ditt bekräftelsemejl har just returnerats. Har du skrivit fel e-post?
 

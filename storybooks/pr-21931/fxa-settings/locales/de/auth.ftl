@@ -149,7 +149,7 @@ subscription-charges-total = <b>Gesamt</b>
 subscription-charges-total-plaintext = Gesamt: { $invoiceTotal }
 subscription-charges-credit-applied = Guthaben genutzt
 # $creditApplied (String) - The amount of credit applied to the subscription invoice, including currency, e.g. $2.00
-subscription-charges-credit-applied-plaintext = genutztes Guthaben: { $creditApplied }
+subscription-charges-credit-applied-plaintext = Genutztes Guthaben: { $creditApplied }
 subscription-charges-amount-paid = <b>Gezahlter Betrag</b>
 # $invoiceAmountDue (String) - The total that the customer owes after all credits, discounts, and taxes have been applied, including currency, e.g. $8.00
 subscription-charges-amount-paid-plaintext = Gezahlter Betrag: { $invoiceAmountDue }
@@ -216,7 +216,7 @@ freeTrialEndingReminder-content-trial-ending-plaintext = Ihre kostenlose Testver
 # Variables:
 #   $invoiceTotal (String) - The total amount that will be charged, e.g. $9.99
 #   $serviceLastActiveDateOnly (String) - The date the charge will occur, e.g. January 20, 2016
-freeTrialEndingReminder-content-auto-charge = Wenn Sie nicht vorher stornieren, beginnt Ihr Abonnement automatisch und wir belasten die Zahlungsmethode Ihres Kontos auf <strong>{ $serviceLastActiveDateOnly }</strong> mit <strong>{ $invoiceTotal }</strong>.
+freeTrialEndingReminder-content-auto-charge = Wenn Sie nicht vorher stornieren, beginnt Ihr Abonnement automatisch und wir belasten die Zahlungsmethode Ihres Kontos am <strong>{ $serviceLastActiveDateOnly }</strong> mit <strong>{ $invoiceTotal }</strong>.
 freeTrialEndingReminder-content-auto-charge-plaintext = Wenn Sie nicht vorher stornieren, beginnt Ihr Abonnement automatisch und wir belasten die Zahlungsmethode Ihres Kontos am { $serviceLastActiveDateOnly } mit { $invoiceTotal }.
 freeTrialEndingReminder-content-charge-heading = Zahlungsdetails
 # Variables:
@@ -242,7 +242,7 @@ freeTrialEndingReminder-content-account-link-plaintext = Sie können Ihre Zahlun
 # Variables:
 #   $serviceLastActiveDateOnly (String) - The date the trial ends, e.g. January 20, 2016
 freeTrialEndingReminder-content-cancel-link = Um die Belastung zu vermeiden, kündigen Sie Ihr Abonnement vor dem <strong>{ $serviceLastActiveDateOnly }</strong>: <a data-l10n-name="freeTrialEndingReminder-cancel-subscription">Abonnement kündigen</a>
-freeTrialEndingReminder-content-cancel-link-plaintext = Um die Belastung zu vermeiden, kündigen Sie Ihr Abonnement Sie vor dem { $serviceLastActiveDateOnly }:
+freeTrialEndingReminder-content-cancel-link-plaintext = Um die Belastung zu vermeiden, kündigen Sie Ihr Abonnement vor dem { $serviceLastActiveDateOnly }:
 # Variables:
 #   $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 freeTrialEndingReminder-content-thanks = Danke, dass Sie { $productName } ausprobieren. Wenn Sie Fragen zu Ihrer Testversion oder Ihrem Abonnement haben, <a data-l10n-name="freeTrialEndingReminder-contact-support">kontaktieren Sie uns bitte</a>.
@@ -265,13 +265,13 @@ subscriptionAccountDeletion-title = Schade, dass Sie gehen
 subscriptionAccountDeletion-content-cancelled-2 = Sie haben kürzlich Ihr { -product-mozilla-account } gelöscht. Aus diesem Grund haben wir Ihr Abonnement für { $productName } gekündigt. Ihre letzte Zahlung von { $invoiceTotal } wurde am { $invoiceDateOnly } bezahlt.
 subscriptionAccountReminderFirst-subject = Erinnerung: Erstellung Ihres Kontos abschließen
 subscriptionAccountReminderFirst-title = Sie können noch nicht auf Ihr Abonnement zugreifen
-subscriptionAccountReminderFirst-content-info-3 = Vor ein paar Tagen haben Sie ein { -product-mozilla-account } erstellt, es aber nie bestätigt. Wir hoffen, dass Sie die Einrichtung Ihres Kontos abgeschlossen haben, damit Sie Ihr neues Abonnement verwenden können.
+subscriptionAccountReminderFirst-content-info-3 = Vor ein paar Tagen haben Sie ein { -product-mozilla-account } erstellt, es aber nie bestätigt. Wir hoffen, dass Sie die Einrichtung Ihres Kontos abschließen, damit Sie Ihr neues Abonnement verwenden können.
 subscriptionAccountReminderFirst-content-select-2 = Wählen Sie „Passwort erstellen“, um ein neues Passwort einzurichten und die Bestätigung Ihres Kontos abzuschließen.
 subscriptionAccountReminderFirst-action = Passwort erstellen
 subscriptionAccountReminderFirst-action-plaintext = { subscriptionAccountReminderFirst-action }:
 subscriptionAccountReminderSecond-subject = Letzte Erinnerung: Richten Sie Ihr Konto ein
 subscriptionAccountReminderSecond-title-2 = Willkommen bei { -brand-mozilla }!
-subscriptionAccountReminderSecond-content-info-3 = Vor ein paar Tagen haben Sie ein { -product-mozilla-account } erstellt, es aber nie bestätigt. Wir hoffen, dass Sie die Einrichtung Ihres Kontos abgeschlossen haben, damit Sie Ihr neues Abonnement verwenden können.
+subscriptionAccountReminderSecond-content-info-3 = Vor ein paar Tagen haben Sie ein { -product-mozilla-account } erstellt, es aber nie bestätigt. Wir hoffen, dass Sie die Einrichtung Ihres Kontos abschließen, damit Sie Ihr neues Abonnement verwenden können.
 subscriptionAccountReminderSecond-content-select-2 = Wählen Sie „Passwort erstellen“, um ein neues Passwort einzurichten und die Bestätigung Ihres Kontos abzuschließen.
 subscriptionAccountReminderSecond-action = Passwort erstellen
 subscriptionAccountReminderSecond-action-plaintext = { subscriptionAccountReminderSecond-action }:
@@ -323,9 +323,9 @@ subscriptionEndingReminder-title = Ihr Abonnement für { $productName } läuft b
 #   $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 #   $serviceLastActiveDateOnly (String) - The date of last active service, e.g. 01/20/2016
 subscriptionEndingReminder-content-line1 = Ihr Zugriff auf { $productName } endet am <strong>{ $serviceLastActiveDateOnly }</strong>.
-subscriptionEndingReminder-content-line2-v2 = Wenn Sie { $productName } weiter verwenden möchten, können Sie das Abonnement bis <strong>{ $serviceLastActiveDateOnly }</strong> in der <a data-l10n-name="subscriptionEndingReminder-subscription-management">Abonnementverwaltung</a> verlängern . Wenn Sie Hilfe benötigen, <a data-l10n-name="subscriptionEndingReminder-contact-support">kontaktieren Sie unser Hilfe-Team</a>.
+subscriptionEndingReminder-content-line2-v2 = Wenn Sie { $productName } weiter verwenden möchten, können Sie das Abonnement bis <strong>{ $serviceLastActiveDateOnly }</strong> in der <a data-l10n-name="subscriptionEndingReminder-subscription-management">Abonnementverwaltung</a> verlängern. Wenn Sie Hilfe benötigen, <a data-l10n-name="subscriptionEndingReminder-contact-support">kontaktieren Sie unser Hilfe-Team</a>.
 subscriptionEndingReminder-content-line1-plaintext = Ihr Zugriff auf { $productName } endet am { $serviceLastActiveDateOnly }.
-subscriptionEndingReminder-content-line2-plaintext-v2 = Wenn Sie { $productName } weiterhin verwenden möchten, können Sie Ihr Abonnenent bis zum { $serviceLastActiveDateOnly } in der Abonnementverwaltung verlängern. Wenn Sie Hilfe benötigen, kontaktieren Sie unser Hilfe-Team.
+subscriptionEndingReminder-content-line2-plaintext-v2 = Wenn Sie { $productName } weiterhin verwenden möchten, können Sie Ihr Abonnement bis zum { $serviceLastActiveDateOnly } in der Abonnementverwaltung verlängern. Wenn Sie Hilfe benötigen, kontaktieren Sie unser Hilfe-Team.
 subscriptionEndingReminder-content-closing = Danke, dass Sie ein geschätzter Abonnent sind!
 subscriptionEndingReminder-churn-title = Möchten Sie den Zugriff behalten?
 subscriptionEndingReminder-churn-terms = <a data-l10n-name="subscriptionEndingReminder-churn-terms">Es gelten begrenzte Bedingungen und Einschränkungen</a>
@@ -394,7 +394,7 @@ subscriptionReactivation-free-trial-title = Vielen Dank, dass Sie den kostenlose
 # Variables:
 #  $invoiceTotal (String) - The amount of the subscription invoice, including currency, e.g. $10.00
 #  $nextInvoiceDateOnly (String) - The date of the next invoice, e.g. 2016/01/20
-subscriptionReactivation-content = Ihr Abrechnungsrhythmus und Ihre Zahlung bleiben gleich. Ihre nächste Rechnung beträgt { $invoiceTotal } am { $nextInvoiceDateOnly }. Ihr Abonnement wird automatisch jede Abrechnungsperiode erneuert, es sei denn, sie stornieren es vorher.
+subscriptionReactivation-content = Ihr Abrechnungsrhythmus und Ihre Zahlung bleiben gleich. Ihre nächste Rechnung beträgt { $invoiceTotal } am { $nextInvoiceDateOnly }. Ihr Abonnement wird automatisch jede Abrechnungsperiode erneuert, es sei denn, Sie stornieren es vorher.
 # Variables
 #   $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscriptionRenewalReminder-subject = Benachrichtigung über automatische Verlängerung von { $productName }
@@ -473,11 +473,11 @@ subscriptionUpgrade-content-old-price-halfyear = Die vorherige Gebühr betrug { 
 subscriptionUpgrade-content-old-price-year = Die vorherige Gebühr betrug { $paymentAmountOld } pro Jahr.
 subscriptionUpgrade-content-old-price-default = Die vorherige Gebühr betrug { $paymentAmountOld } pro Abrechnungsintervall.
 subscriptionUpgrade-content-old-price-day-tax = Die vorherige Gebühr betrug { $paymentAmountOld } + { $paymentTaxOld } Steuern pro Tag.
-subscriptionUpgrade-content-old-price-week-tax = Der vorherige Gebühr betrug { $paymentAmountOld } + { $paymentTaxOld } Steuern pro Woche.
-subscriptionUpgrade-content-old-price-month-tax = Der vorherige Gebühr betrug { $paymentAmountOld } + { $paymentTaxOld } Steuern pro Monat.
-subscriptionUpgrade-content-old-price-halfyear-tax = Der vorherige Gebühr betrug { $paymentAmountOld } + { $paymentTaxOld } Steuern pro sechs Monate.
-subscriptionUpgrade-content-old-price-year-tax = Der vorherige Gebühr betrug { $paymentAmountOld } + { $paymentTaxOld } Steuern pro Jahr.
-subscriptionUpgrade-content-old-price-default-tax = Der vorherige Gebühr betrug { $paymentAmountOld } + { $paymentTaxOld } Steuern pro Abrechnungsintervall.
+subscriptionUpgrade-content-old-price-week-tax = Die vorherige Gebühr betrug { $paymentAmountOld } + { $paymentTaxOld } Steuern pro Woche.
+subscriptionUpgrade-content-old-price-month-tax = Die vorherige Gebühr betrug { $paymentAmountOld } + { $paymentTaxOld } Steuern pro Monat.
+subscriptionUpgrade-content-old-price-halfyear-tax = Die vorherige Gebühr betrug { $paymentAmountOld } + { $paymentTaxOld } Steuern pro sechs Monate.
+subscriptionUpgrade-content-old-price-year-tax = Die vorherige Gebühr betrug { $paymentAmountOld } + { $paymentTaxOld } Steuern pro Jahr.
+subscriptionUpgrade-content-old-price-default-tax = Die vorherige Gebühr betrug { $paymentAmountOld } + { $paymentTaxOld } Steuern pro Abrechnungsintervall.
 subscriptionUpgrade-content-new-price-day = Ab sofort werden Ihnen { $paymentAmountNew } pro Tag berechnet, Rabatte sind nicht inbegriffen.
 subscriptionUpgrade-content-new-price-week = Ab sofort werden Ihnen { $paymentAmountNew } pro Woche berechnet, Rabatte sind nicht inbegriffen.
 subscriptionUpgrade-content-new-price-month = Ab sofort werden Ihnen { $paymentAmountNew } pro Monat berechnet, Rabatte sind nicht inbegriffen.

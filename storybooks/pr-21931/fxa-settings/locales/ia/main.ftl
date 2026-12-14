@@ -494,9 +494,13 @@ delete-sync-data-confirm-pwd-submit-button = Continuar
 delete-sync-data-step-2 = Passo 2 de 2
 delete-sync-data-heading = Deler datos synchronisate?
 delete-sync-data-content = Isto dele tu datos synchronisate del servitores de { -brand-mozilla }, non de tu apparatos. Si le synchronisation es active, tu datos se synchronisara retro al servitores de { -brand-mozilla }. Le synchronisation continuara ubicunque tu ha accedite.
+delete-sync-data-this-device = { $deviceName } (this device)
+delete-sync-data-unknown-device = Apparato incognite
+delete-sync-data-sign-out-heading = Clauder connexion pro stoppar le synchronisation de datos
 delete-sync-data-sign-out-badge = Clauder session
 delete-sync-data-cancel = Cancellar
 delete-sync-data-delete = Deler
+delete-sync-data-delete-and-sign-out = Deler e clauder connexion
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Re-insere tu contrasigno pro securitate
@@ -762,6 +766,10 @@ delete-account-delete-button-2 = Deler
 
 delete-sync-data-page-title = Deler datos synchronisate
 delete-sync-data-back-button-title = Retornar al configuration
+delete-sync-data-success = Tu datos synchronisate ha essite delite de servitores de { -brand-mozilla }.
+delete-sync-data-success-still-signed-in = Tu datos synchronisate ha essite delite ab le servitores de { -brand-mozilla }. Le datos se synchronisara retro ubicunque tu es ancora connexe.
+delete-sync-data-error = Impossibile deler tu datos synchronisate ab le servitores de { -brand-mozilla }. Retenta plus tarde.
+delete-sync-data-sign-out-error = Tu datos synchronisate ha essite delite ab le servitores de { -brand-mozilla }. Impossibile clauder le connexion de alcun apparatos.
 
 
 display-name-page-title =
@@ -951,6 +959,7 @@ tfa-row-backup-phone-sim-swap-risk-link = Saper plus re risco de excambio de SIM
 passkey-sub-row-created-date = Create le: { $createdDate }
 passkey-sub-row-last-used-date = Usate le ultime vice le: { $lastUsedDate }
 passkey-sub-row-delete-title = Deler clave-contrasigno
+passkey-sub-row-delete-label = Deler { $nickname }
 passkey-sub-row-remove-button = Remover
 passkey-delete-modal-heading = Deler tu clave-contrasigno?
 passkey-delete-modal-content-v3 = Iste clave-contrasigno sera removite de tu conto. Tu debera acceder usante un contrasigno, un altere clave-contrasigno, o un conto ligate.
@@ -959,6 +968,7 @@ passkey-delete-modal-confirm-button = Deler clave-contrasigno
 passkey-delete-success = Clave-contrasigno delite
 passkey-delete-error = Il habeva un problema a deler tu clave-contrasigno. Retenta in alcun minutas.
 passkey-sub-row-rename-title = Renominar clave-contrasigno
+passkey-sub-row-rename-label = Renominar { $nickname }
 passkey-rename-modal-heading = Renominar clave-contrasigno
 passkey-rename-modal-description = Insere un nove nomine pro iste clave-contrasigno.
 passkey-rename-input-label = Nomine del clave-contrasigno
@@ -1199,6 +1209,8 @@ index-account-info = Un { -product-mozilla-account } alsi disbloca le accesso a 
 index-email-input =
     .label = Insere tu email
 index-account-delete-success = Conto delite con successo
+index-delete-sync-data-success = Tu datos synchronisate ha essite delite ab le servitores de { -brand-mozilla }.
+index-delete-sync-data-success-still-signed-in = Tu datos synchronisate ha essite delite ab le servitores de { -brand-mozilla }. Le datos se synchronisara retro ubicunque tu es ancora connexe.
 index-email-bounced = Tu message de confirmation ha justo ora essite retornate. Es le adresse de e-mail incorrecte?
 
 

@@ -310,7 +310,7 @@ error-bad-request = Solicitud errónea
 error-bad-request-page-title = Solicitud incorrecta
 
 
-pair-unsupported-hint-heading = Finalizar el emparejamiento en la aplicación
+pair-unsupported-hint-heading = Terminar el emparejamiento en la aplicación
 pair-unsupported-hint-step-close-page = Cerrar esta página
 pair-unsupported-hint-step-app-menu = Tocá el <b>menú de la aplicación</b>
 pair-unsupported-hint-step-sign-in = <b>Iniciá sesión</b> y escaneá el código
@@ -1292,7 +1292,7 @@ auth-totp-instruction = Abrí tu aplicación de autenticación e ingresá el có
 auth-totp-input-label = Ingresá el código de 6 dígitos
 auth-totp-confirm-button = Confirmar
 auth-totp-code-required-error = Código de autenticación requerido
-auth-totp-page-title = Conectar con autenticación de dos pasos
+auth-totp-page-title = Emparejar con autenticación de dos pasos
 
 
 pair-wait-for-supp-heading-text = Se requiere aprobación <span>desde el otro dispositivo</span>
@@ -1437,7 +1437,7 @@ pair2-supplicant-download-firefox-learn-more-link = Conocer más
 pair2-supplicant-download-firefox-page-title = Abrir { -brand-firefox } en este dispositivo
 
 
-pair2-supplicant-connect-hint-page-title = Finalizar el emparejamiento en la aplicación
+pair2-supplicant-connect-hint-page-title = Terminar el emparejamiento en la aplicación
 
 
 pair2-supplicant-ready-to-scan-heading = Para conectar un dispositivo

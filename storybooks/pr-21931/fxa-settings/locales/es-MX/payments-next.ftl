@@ -8,6 +8,10 @@ next-payment-method-header = Elige tu método de pago
 # This message is used to indicate the second step in a multi step process.
 payment-method-header-second-step-next = 2. { next-payment-method-header }
 
+## Page - Upgrade page
+
+upgrade-page-acknowledgment-from-trial = Al cambiar de plan, se terminará de inmediato tu prueba gratuita activa y se aplicará el cobro el nuevo plan hoy.
+
 ## Authentication Error page
 
 checkout-error-boundary-retry-button = Intentar de nuevo
@@ -50,6 +54,10 @@ next-payment-confirmation-cc-card-ending-in = Tarjeta que termina en { $last4 }
 
 not-found-title-subscriptions = Suscripción no encontrada
 
+## Error page - churn cancel flow
+
+churn-cancel-flow-error-offer-expired-message = Actualmente no hay descuentos disponibles para esta suscripción. Si lo deseas, puedes proceder con la cancelación.
+
 ## Page - Subscription Management
 
 subscription-management-page-banner-warning-title-no-payment-method = No se ha agregado ningún método de pago
@@ -74,24 +82,21 @@ next-coupon-submit = Aplicar
 
 ##
 
-
-# Component - Header
-
 payments-header-help =
-    .title = Ayuda
-    .aria-label = Ayuda
     .alt = Ayuda
+    .aria-label = Ayuda
+    .title = Ayuda
 payments-header-bento =
-    .title = Productos de { -brand-mozilla }
-    .aria-label = Productos de { -brand-mozilla }
     .alt = Logo de { -brand-mozilla }
+    .aria-label = Productos de { -brand-mozilla }
+    .title = Productos de { -brand-mozilla }
 payments-header-bento-tagline = Más productos de { -brand-mozilla } que protegen tu privacidad
 
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Cargando…
     .alt = Cargando…
+    .aria-label = Cargando…
 
 ## Component - PurchaseDetails
 

@@ -618,6 +618,13 @@ dc-opt-out-success-2 = Desativação bem sucedida. As { -product-mozilla-account
 dc-opt-in-success-2 = Obrigado! Partilhar estes dados ajuda-nos a melhorar as { -product-mozilla-accounts }.
 dc-opt-in-out-error-2 = Pedimos desculpa, mas ocorreu um problema ao alterar a sua preferência de recolha de dados
 dc-learn-more = Saber mais
+
+## Synced data row
+
+dc-subheader-synced-data = Dados sincronizados
+# <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
+dc-synced-data-content = Apagar os dados sincronizados armazenados nos servidores da { -brand-mozilla }. Isto não irá apagar automaticamente os dados nos seus dispositivos ou desativar a sincronização. Para gerir o que é sincronizado neste dispositivo, <accountSettingsLink>aceda a Conta e sincronize</accountSettingsLink> nas Definições do { -brand-firefox }.
+dc-synced-data-delete-button = Apagar dados sincronizados
 drop-down-menu-title-2 = Menu { -product-mozilla-account }
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -628,6 +635,30 @@ drop-down-menu-sign-out-error-2 = Pedimos desculpa, mas ocorreu um problema ao t
 ## Flow Container
 
 flow-container-back = Voltar
+
+## Delete synced data flow, step 1: confirm password
+
+delete-sync-data-step-1 = Passo 1 de 2
+delete-sync-data-confirm-pwd-heading = Reinsira a sua palavra-passe para segurança
+delete-sync-data-confirm-pwd-input-label = Insira a sua palavra-passe
+delete-sync-data-confirm-pwd-submit-button = Continuar
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = Passo 2 de 2
+delete-sync-data-heading = Apagar dados sincronizados?
+delete-sync-data-content = Isto apaga os seus dados sincronizados dos servidores da { -brand-mozilla }, não dos seus dispositivos. Se a sincronização estiver ativada, os dados voltarão a ser sincronizados com os servidores da { -brand-mozilla }. A sincronização continuará em todos os dispositivos onde tenha sessão iniciada.
+# $deviceName (String) - the name of the device the user is currently using
+delete-sync-data-this-device = { $deviceName } (este dispositivo)
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = Dispositivo desconhecido
+# Heading above the list of devices the user can choose to sign out of
+delete-sync-data-sign-out-heading = Terminar sessão para parar a sincronização de dados
+# Shown beside a device the user checked to sign out of
+delete-sync-data-sign-out-badge = Terminar sessão
+delete-sync-data-cancel = Cancelar
+delete-sync-data-delete = Apagar
+delete-sync-data-delete-and-sign-out = Apagar e terminar sessão
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -991,6 +1022,18 @@ delete-account-password-input =
 delete-account-cancel-button = Cancelar
 delete-account-delete-button-2 = Eliminar
 
+## Delete synced data flow
+## Reached from the "Synced data" row in Settings > Data Collection and Use.
+
+delete-sync-data-page-title = Apagar dados sincronizados
+delete-sync-data-back-button-title = Voltar para as definições
+# Shown in Settings after the user deletes their synced data and signs out of every device
+delete-sync-data-success = Os seus dados sincronizados foram apagados dos servidores da { -brand-mozilla }.
+# Shown in Settings after the user deletes their synced data but stays signed in on at least one device
+delete-sync-data-success-still-signed-in = Os seus dados sincronizados foram apagados dos servidores da { -brand-mozilla }. Os dados voltarão a ser sincronizados onde quer que ainda tenha sessão iniciada.
+delete-sync-data-error = Não conseguimos apagar os seus dados sincronizados dos servidores de { -brand-mozilla }. Tente novamente mais tarde.
+delete-sync-data-sign-out-error = Os seus dados sincronizados foram apagados dos servidores de { -brand-mozilla }. Não conseguimos terminar sessão em alguns dispositivos. Tente novamente mais tarde.
+
 ## Display name page
 
 display-name-page-title =
@@ -1264,6 +1307,12 @@ passkey-sub-row-created-date = Criado: { $createdDate }
 #   $lastUsedDate (String) - a localized date string
 passkey-sub-row-last-used-date = Última utilização: { $lastUsedDate }
 passkey-sub-row-delete-title = Apagar chave-passe
+# Screen reader label for the icon button that deletes a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-delete-label = Apagar { $nickname }
+# Button to remove a passkey from the user's account, shown on narrow screens
+passkey-sub-row-remove-button = Remover
 passkey-delete-modal-heading = Apagar a sua chave-passe?
 passkey-delete-modal-content-v3 = Esta chave-passe será removida da sua conta. Terá de iniciar sessão com uma palavra-passe, outra chave-passe, ou uma conta associada.
 passkey-delete-modal-cancel-button = Cancelar
@@ -1271,6 +1320,10 @@ passkey-delete-modal-confirm-button = Apagar chave-passe
 passkey-delete-success = Chave-passe apagada
 passkey-delete-error = Ocorreu um problema ao apagar a sua chave-passe. Tente novamente dentro de alguns minutos.
 passkey-sub-row-rename-title = Renomear chave-passe
+# Screen reader label for the icon button that renames a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-rename-label = Renomear { $nickname }
 passkey-rename-modal-heading = Renomear chave-passe
 passkey-rename-modal-description = Digite um novo nome para esta chave-passe.
 passkey-rename-input-label = Nome da chave-passe
@@ -1307,6 +1360,8 @@ passkey-row-header = Chaves-passe
 passkey-row-enabled = Ativado
 passkey-row-not-set = Não definida
 passkey-row-action-create = Criar
+# Screen reader label for the button that creates a passkey. Must start with the passkey-row-action-create text.
+passkey-row-action-create-label = Criar chave-passe
 passkey-row-description = Torne o início de sessão mais fácil e mais seguro ao utilizar o seu telefone ou outro dispositivo suportado para aceder à sua conta.
 # External link to a support article about passkeys.
 passkey-row-info-link-2 = Saber mais
@@ -1629,6 +1684,10 @@ index-email-input =
     .label = Introduza o seu email
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
 index-account-delete-success = Conta eliminada com sucesso
+# When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
+index-delete-sync-data-success = Os seus dados sincronizados foram apagados dos servidores da { -brand-mozilla }.
+# Like index-delete-sync-data-success, shown when the user kept at least one other syncing device signed in
+index-delete-sync-data-success-still-signed-in = Os seus dados sincronizados foram apagados dos servidores da { -brand-mozilla }. Os dados voltarão a ser sincronizados onde quer que ainda tenha sessão iniciada.
 # Displayed when users try to sign up for an account and their confirmation code email bounces
 index-email-bounced = A sua mensagem de confirmação foi devolvida. Digitou mal o e-mail?
 

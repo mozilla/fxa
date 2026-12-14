@@ -59,21 +59,18 @@ datablock-copy-success =
     { $count ->
         [one] Kód skopírovaný
         [few] Kódy skopírované
-        [many] Kódy skopírované
        *[other] Kódy skopírované
     }
 datablock-download-success =
     { $count ->
         [one] Kód stiahnutý
         [few] Kódy stiahnuté
-        [many] Kódy stiahnuté
        *[other] Kódy stiahnuté
     }
 datablock-print-success =
     { $count ->
         [one] Kód vytlačený
         [few] Kódy vytlačené
-        [many] Kódy vytlačené
        *[other] Kódy vytlačené
     }
 
@@ -121,6 +118,21 @@ firefox-promo-banner-mobile-cta = Pripojiť zariadenie
 firefox-promo-banner-switch-heading = Rýchle prepnutie. Ľahké usadenie sa.
 firefox-promo-banner-switch-description = Keď prejdete na { -brand-firefox(case: "acc") }, môžete si preniesť svoje záložky, heslá, históriu a ďalšie informácie, aby ste mohli prehliadať bez problémov.
 firefox-promo-banner-switch-cta = Prejsť na { -brand-firefox(case: "acc") }
+
+## Footer
+
+# Accessible name of the navigation landmark that holds the footer links
+footer-nav-label = Päta
+# Link to the Mozilla accounts help site
+footer-help-link = Pomocník
+# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
+footer-preferences-button = Jazyk a téma vzhľadu
+# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
+footer-preferences-button-language = Jazyk
+# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+footer-preferences-button-theme = Téma vzhľadu
+# Label for the group of theme choices: System, Light, Dark
+footer-theme-legend = Téma vzhľadu
 
 ## FormPasswordInlineCriteria
 
@@ -612,6 +624,10 @@ dc-learn-more = Ďalšie informácie
 
 ## Synced data row
 
+dc-subheader-synced-data = Synchronizované údaje
+# <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
+dc-synced-data-content = Odstráňte synchronizované údaje uložené na serveroch { -brand-mozilla(case: "gen") }. Údaje vo vašich zariadeniach sa tým automaticky neodstránia ani sa nevypne synchronizácia. Ak chcete nastaviť, čo sa má synchronizovať v tomto zariadení, v nastaveniach prehliadača { -brand-firefox } <accountSettingsLink>prejdite do časti Účet a synchronizácia</accountSettingsLink>.
+dc-synced-data-delete-button = Odstrániť synchronizované údaje
 drop-down-menu-title-2 = Ponuka { -product-mozilla-account(capitalization: "lower", case: "gen") }
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -622,6 +638,30 @@ drop-down-menu-sign-out-error-2 = Ľutujeme, vyskytol sa problém s odhlásením
 ## Flow Container
 
 flow-container-back = Naspäť
+
+## Delete synced data flow, step 1: confirm password
+
+delete-sync-data-step-1 = Krok 1 z 2
+delete-sync-data-confirm-pwd-heading = Z bezpečnostných dôvodov znova zadajte svoje heslo
+delete-sync-data-confirm-pwd-input-label = Zadajte svoje heslo
+delete-sync-data-confirm-pwd-submit-button = Pokračovať
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = Krok 2 z 2
+delete-sync-data-heading = Odstrániť synchronizované údaje?
+delete-sync-data-content = Týmto odstránite synchronizované údaje zo serverov { -brand-mozilla(case: "gen") }, nie zo svojich zariadení. Ak máte synchronizáciu zapnutú, údaje sa znova nahrajú na servery { -brand-mozilla(case: "gen") }. Synchronizácia bude pokračovať na všetkých zariadeniach, na ktorých ste prihlásení.
+# $deviceName (String) - the name of the device the user is currently using
+delete-sync-data-this-device = { $deviceName } (toto zariadenie)
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = Neznáme zariadenie
+# Heading above the list of devices the user can choose to sign out of
+delete-sync-data-sign-out-heading = Odhlásením zastavíte synchronizáciu údajov
+# Shown beside a device the user checked to sign out of
+delete-sync-data-sign-out-badge = Odhlásiť sa
+delete-sync-data-cancel = Zrušiť
+delete-sync-data-delete = Odstrániť
+delete-sync-data-delete-and-sign-out = Odstrániť a odhlásiť sa
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -733,7 +773,6 @@ flow-setup-2fa-inline-complete-backup-code-info =
     { $count ->
         [one] { $count } zostávajúci kód
         [few] { $count } zostávajúce kódy
-        [many] { $count } zostávajúcich kódov
        *[other] { $count } zostávajúcich kódov
     }
 flow-setup-2fa-inline-complete-backup-code-description = Toto je najbezpečnejší spôsob obnovenia prístupu, ak sa nemôžete prihlásiť pomocou mobilného zariadenia alebo overovacej aplikácie.
@@ -829,7 +868,6 @@ modal-mfa-protected-instruction =
     { $expirationTime ->
         [one] V priebehu { $expirationTime } minúty zadajte kód, ktorý bol odoslaný na e‑mailovú adresu <email>{ $email }</email>.
         [few] V priebehu { $expirationTime } minút zadajte kód, ktorý bol odoslaný na e‑mailovú adresu <email>{ $email }</email>.
-        [many] V priebehu { $expirationTime } minút zadajte kód, ktorý bol odoslaný na e‑mailovú adresu <email>{ $email }</email>.
        *[other] V priebehu { $expirationTime } minút zadajte kód, ktorý bol odoslaný na e‑mailovú adresu <email>{ $email }</email>.
     }
 modal-mfa-protected-input-label = Zadajte šesťmiestny kód
@@ -988,6 +1026,18 @@ delete-account-password-input =
     .label = Zadajte heslo
 delete-account-cancel-button = Zrušiť
 delete-account-delete-button-2 = Odstrániť
+
+## Delete synced data flow
+## Reached from the "Synced data" row in Settings > Data Collection and Use.
+
+delete-sync-data-page-title = Odstrániť synchronizované údaje
+delete-sync-data-back-button-title = Späť na nastavenia
+# Shown in Settings after the user deletes their synced data and signs out of every device
+delete-sync-data-success = Vaše synchronizované údaje boli vymazané zo serverov { -brand-mozilla(case: "gen") }.
+# Shown in Settings after the user deletes their synced data but stays signed in on at least one device
+delete-sync-data-success-still-signed-in = Vaše synchronizované údaje boli odstránené zo serverov { -brand-mozilla(case: "gen") }. Na zariadeniach, na ktorých ste stále prihlásení, sa údaje znova synchronizujú.
+delete-sync-data-error = Vaše synchronizované údaje sa nepodarilo odstrániť zo serverov { -brand-mozilla(case: "gen") }. Skúste to znova neskôr.
+delete-sync-data-sign-out-error = Vaše synchronizované údaje boli odstránené zo serverov { -brand-mozilla(case: "gen") }. Niektoré zariadenia sa nepodarilo odhlásiť. Skúste to znova neskôr.
 
 ## Display name page
 
@@ -1225,7 +1275,6 @@ tfa-row-backup-codes-available-v2 =
     { $numCodesAvailable ->
         [one] Zostáva { $numCodesAvailable } kód
         [few] Zostávajú { $numCodesAvailable } kódy
-        [many] Zostáva { $numCodesAvailable } kódov
        *[other] Zostáva { $numCodesAvailable } kódov
     }
 # Shown to users who have backup authentication codes - this will allow them to generate new codes to replace the previous ones
@@ -1264,6 +1313,12 @@ passkey-sub-row-created-date = Vytvorený: { $createdDate }
 #   $lastUsedDate (String) - a localized date string
 passkey-sub-row-last-used-date = Naposledy použitý: { $lastUsedDate }
 passkey-sub-row-delete-title = Odstrániť prístupový kľúč
+# Screen reader label for the icon button that deletes a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-delete-label = Odstrániť { $nickname }
+# Button to remove a passkey from the user's account, shown on narrow screens
+passkey-sub-row-remove-button = Odstrániť
 passkey-delete-modal-heading = Odstrániť prístupový kľúč?
 passkey-delete-modal-content-v3 = Tento prístupový kľúč sa odstráni z vášho účtu. Na prihlásenie budete musieť použiť heslo, iný prístupový kľúč alebo prepojený účet.
 passkey-delete-modal-cancel-button = Zrušiť
@@ -1271,6 +1326,10 @@ passkey-delete-modal-confirm-button = Odstrániť prístupový kľúč
 passkey-delete-success = Prístupový kľúč bol odstránený
 passkey-delete-error = Pri odstraňovaní vášho prístupového kľúča sa vyskytol problém. Skúste to znova o niekoľko minút.
 passkey-sub-row-rename-title = Premenovať prístupový kľúč
+# Screen reader label for the icon button that renames a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-rename-label = Premenovať { $nickname }
 passkey-rename-modal-heading = Premenovať prístupový kľúč
 passkey-rename-modal-description = Zadajte nový názov pre tento prístupový kľúč.
 passkey-rename-input-label = Názov prístupového kľúča
@@ -1307,6 +1366,8 @@ passkey-row-header = Prístupové kľúče
 passkey-row-enabled = Povolený
 passkey-row-not-set = Nie sú nastavené
 passkey-row-action-create = Vytvoriť
+# Screen reader label for the button that creates a passkey. Must start with the passkey-row-action-create text.
+passkey-row-action-create-label = Vytvoriť prístupový kľúč
 passkey-row-description = Zjednodušte si prihlasovanie a zabezpečte ho pomocou telefónu alebo iného podporovaného zariadenia na prístup do svojho účtu.
 # External link to a support article about passkeys.
 passkey-row-info-link-2 = Ďalšie informácie
@@ -1317,7 +1378,6 @@ passkey-row-max-limit-banner =
     { $count ->
         [one] Použili ste všetky prístupové kľúče ({ $count }). Ak chcete vytvoriť nový prístupový kľúč, odstráňte jeden.
         [few] Použili ste všetky prístupové kľúče ({ $count }). Ak chcete vytvoriť nový prístupový kľúč, odstráňte jeden.
-        [many] Použili ste všetky prístupové kľúče ({ $count }). Ak chcete vytvoriť nový prístupový kľúč, odstráňte jeden.
        *[other] Použili ste všetky prístupové kľúče ({ $count }). Ak chcete vytvoriť nový prístupový kľúč, odstráňte jeden.
     }
 # Tooltip shown on the disabled Create button when the passkey limit is reached
@@ -1630,6 +1690,10 @@ index-email-input =
     .label = Zadajte e‑mailovú adresu
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
 index-account-delete-success = Účet bol úspešne odstránený
+# When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
+index-delete-sync-data-success = Vaše synchronizované údaje boli vymazané zo serverov { -brand-mozilla(case: "gen") }.
+# Like index-delete-sync-data-success, shown when the user kept at least one other syncing device signed in
+index-delete-sync-data-success-still-signed-in = Vaše synchronizované údaje boli odstránené zo serverov { -brand-mozilla(case: "gen") }. Na zariadeniach, na ktorých ste stále prihlásení, sa údaje znova synchronizujú.
 # Displayed when users try to sign up for an account and their confirmation code email bounces
 index-email-bounced = Váš potvrdzujúci e‑mail sa práve vrátil. Nesprávne zadaný e‑mail?
 
@@ -2352,7 +2416,6 @@ password-reset-recovery-method-code-info =
     { $numBackupCodes ->
         [one] Zostáva { $numBackupCodes } kód
         [few] Zostávajú { $numBackupCodes } kódy
-        [many] Zostáva { $numBackupCodes } kódov
        *[other] Zostáva { $numBackupCodes } kódov
     }
 # Shown when a backend service fails and a code cannot be sent to the user's recovery phone.
@@ -2522,7 +2585,6 @@ signin-passwordless-code-instruction =
     { $expirationMinutes ->
         [one] V priebehu { $expirationMinutes } minúty zadajte kód, ktorý bol odoslaný na e‑mailovú adresu <email>{ $email }</email>.
         [few] V priebehu { $expirationMinutes } minút zadajte kód, ktorý bol odoslaný na e‑mailovú adresu <email>{ $email }</email>.
-        [many] V priebehu { $expirationMinutes } minút zadajte kód, ktorý bol odoslaný na e‑mailovú adresu <email>{ $email }</email>.
        *[other] V priebehu { $expirationMinutes } minút zadajte kód, ktorý bol odoslaný na e‑mailovú adresu <email>{ $email }</email>.
     }
 signin-passwordless-code-input-label-v2 = Zadajte šesťmiestny kód
@@ -2534,7 +2596,6 @@ signin-passwordless-code-resend-countdown =
     { $seconds ->
         [one] Odoslať nový kód e‑mailom o { $seconds } sekundu
         [few] Odoslať nový kód e‑mailom o { $seconds } sekundy
-        [many] Odoslať nový kód e‑mailom o { $seconds } sekúnd
        *[other] Odoslať nový kód e‑mailom o { $seconds } sekúnd
     }
 signin-passwordless-code-resend-link = Odoslať e‑mailom nový kód.
@@ -2572,7 +2633,6 @@ signin-recovery-method-code-info-v2 =
     { $numBackupCodes ->
         [one] Zostáva { $numBackupCodes } kód
         [few] Zostávajú { $numBackupCodes } kódy
-        [many] Zostáva { $numBackupCodes } kódov
        *[other] Zostáva { $numBackupCodes } kódov
     }
 # Shown when a backend service fails and a code cannot be sent to the user's recovery phone.
@@ -2668,7 +2728,6 @@ signin-token-code-resend-code-countdown =
     { $seconds ->
         [one] Odoslať nový kód e‑mailom o { $seconds } sekundu
         [few] Odoslať nový kód e‑mailom o { $seconds } sekundy
-        [many] Odoslať nový kód e‑mailom o { $seconds } sekúnd
        *[other] Odoslať nový kód e‑mailom o { $seconds } sekúnd
     }
 # Error displayed in a tooltip when the form is submitted without a code
@@ -2756,7 +2815,6 @@ confirm-signup-code-resend-code-countdown =
     { $seconds ->
         [one] Odoslať nový kód e‑mailom o { $seconds } sekundu
         [few] Odoslať nový kód e‑mailom o { $seconds } sekundy
-        [many] Odoslať nový kód e‑mailom o { $seconds } sekúnd
        *[other] Odoslať nový kód e‑mailom o { $seconds } sekúnd
     }
 confirm-signup-code-success-alert = Účet bol úspešne potvrdený

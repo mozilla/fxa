@@ -652,10 +652,17 @@ delete-sync-data-confirm-pwd-submit-button = Continuar
 delete-sync-data-step-2 = Passo 2 de 2
 delete-sync-data-heading = Deler datos synchronisate?
 delete-sync-data-content = Isto dele tu datos synchronisate del servitores de { -brand-mozilla }, non de tu apparatos. Si le synchronisation es active, tu datos se synchronisara retro al servitores de { -brand-mozilla }. Le synchronisation continuara ubicunque tu ha accedite.
+# $deviceName (String) - the name of the device the user is currently using
+delete-sync-data-this-device = { $deviceName } (this device)
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = Apparato incognite
+# Heading above the list of devices the user can choose to sign out of
+delete-sync-data-sign-out-heading = Clauder connexion pro stoppar le synchronisation de datos
 # Shown beside a device the user checked to sign out of
 delete-sync-data-sign-out-badge = Clauder session
 delete-sync-data-cancel = Cancellar
 delete-sync-data-delete = Deler
+delete-sync-data-delete-and-sign-out = Deler e clauder connexion
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -1024,6 +1031,12 @@ delete-account-delete-button-2 = Deler
 
 delete-sync-data-page-title = Deler datos synchronisate
 delete-sync-data-back-button-title = Retornar al configuration
+# Shown in Settings after the user deletes their synced data and signs out of every device
+delete-sync-data-success = Tu datos synchronisate ha essite delite de servitores de { -brand-mozilla }.
+# Shown in Settings after the user deletes their synced data but stays signed in on at least one device
+delete-sync-data-success-still-signed-in = Tu datos synchronisate ha essite delite ab le servitores de { -brand-mozilla }. Le datos se synchronisara retro ubicunque tu es ancora connexe.
+delete-sync-data-error = Impossibile deler tu datos synchronisate ab le servitores de { -brand-mozilla }. Retenta plus tarde.
+delete-sync-data-sign-out-error = Tu datos synchronisate ha essite delite ab le servitores de { -brand-mozilla }. Impossibile clauder le connexion de alcun apparatos.
 
 ## Display name page
 
@@ -1298,6 +1311,10 @@ passkey-sub-row-created-date = Create le: { $createdDate }
 #   $lastUsedDate (String) - a localized date string
 passkey-sub-row-last-used-date = Usate le ultime vice le: { $lastUsedDate }
 passkey-sub-row-delete-title = Deler clave-contrasigno
+# Screen reader label for the icon button that deletes a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-delete-label = Deler { $nickname }
 # Button to remove a passkey from the user's account, shown on narrow screens
 passkey-sub-row-remove-button = Remover
 passkey-delete-modal-heading = Deler tu clave-contrasigno?
@@ -1307,6 +1324,10 @@ passkey-delete-modal-confirm-button = Deler clave-contrasigno
 passkey-delete-success = Clave-contrasigno delite
 passkey-delete-error = Il habeva un problema a deler tu clave-contrasigno. Retenta in alcun minutas.
 passkey-sub-row-rename-title = Renominar clave-contrasigno
+# Screen reader label for the icon button that renames a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-rename-label = Renominar { $nickname }
 passkey-rename-modal-heading = Renominar clave-contrasigno
 passkey-rename-modal-description = Insere un nove nomine pro iste clave-contrasigno.
 passkey-rename-input-label = Nomine del clave-contrasigno
@@ -1670,6 +1691,10 @@ index-email-input =
     .label = Insere tu email
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
 index-account-delete-success = Conto delite con successo
+# When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
+index-delete-sync-data-success = Tu datos synchronisate ha essite delite ab le servitores de { -brand-mozilla }.
+# Like index-delete-sync-data-success, shown when the user kept at least one other syncing device signed in
+index-delete-sync-data-success-still-signed-in = Tu datos synchronisate ha essite delite ab le servitores de { -brand-mozilla }. Le datos se synchronisara retro ubicunque tu es ancora connexe.
 # Displayed when users try to sign up for an account and their confirmation code email bounces
 index-email-bounced = Tu message de confirmation ha justo ora essite retornate. Es le adresse de e-mail incorrecte?
 

@@ -762,7 +762,7 @@ dc-opt-in-out-error-2 = Při změně předvolby shromažďování dat došlo k p
 dc-learn-more = Zjistit více
 
 
-dc-subheader-synced-data = Synchronizované údaje
+dc-subheader-synced-data = Synchronizovaná data
 dc-synced-data-content = Smazat synchronizovaná data uložená na serverech aplikace { -brand-mozilla }. Tímto automaticky nesmažete data na vašich zařízeních ani nevypnete synchronizaci. Pro správu toho, co se má synchronizovat na tomto zařízení, <accountSettingsLink>přejděte do Účtu a synchronizace</accountSettingsLink> v nastavení { -brand-firefox }.
 dc-synced-data-delete-button = Smazat synchronizovaná data
 drop-down-menu-title-2 = Nabídka { -product-mozilla-account(capitalization: "lower", case: "gen") }
@@ -776,7 +776,7 @@ flow-container-back = Zpět
 
 delete-sync-data-step-1 = Krok 1 ze 2
 delete-sync-data-confirm-pwd-heading = Z důvodu zabezpečení zadejte znovu své heslo
-delete-sync-data-confirm-pwd-input-label = Zadání hesla
+delete-sync-data-confirm-pwd-input-label = Zadejte své heslo
 delete-sync-data-confirm-pwd-submit-button = Pokračovat
 
 
@@ -785,7 +785,7 @@ delete-sync-data-heading = Smazat synchronizovaná data?
 delete-sync-data-content = Tímto smažete synchronizovaná data ze serverů aplikace { -brand-mozilla }, nikoliv ze svých zařízení. Pokud je synchronizace zapnutá, vaše data se budou synchronizovat zpět na servery aplikace { -brand-mozilla }. Synchronizace bude pokračovat všude, kde budete přihlášeni.
 delete-sync-data-this-device = { $deviceName } (toto zařízení)
 delete-sync-data-unknown-device = Neznámé zařízení
-delete-sync-data-sign-out-heading = Odhlaste se pro ukončení synchronizace dat
+delete-sync-data-sign-out-heading = Odhlášením zastavíte synchronizaci dat
 delete-sync-data-sign-out-badge = Odhlásit se
 delete-sync-data-cancel = Zrušit
 delete-sync-data-delete = Smazat
@@ -1056,7 +1056,7 @@ delete-account-delete-button-2 = Smazat
 
 
 delete-sync-data-page-title = Smazat synchronizovaná data
-delete-sync-data-back-button-title = Zpět do nastavení
+delete-sync-data-back-button-title = Zpět na nastavení
 delete-sync-data-success = Synchronizovaná data byla smazána ze serverů aplikace { -brand-mozilla }.
 delete-sync-data-success-still-signed-in = Synchronizovaná data byla smazána ze serverů aplikace { -brand-mozilla }. Data se budou zpětně synchronizovat všude, kde jste ještě přihlášeni.
 delete-sync-data-error = Nemohli jsme smazat vaše synchronizovaná data ze serverů aplikace { -brand-mozilla }. Zkuste to znovu později.

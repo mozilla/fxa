@@ -116,6 +116,21 @@ firefox-promo-banner-switch-heading = Pya’e iñambue. Ndahasýi imohenda.
 firefox-promo-banner-switch-description = Emoambuévo { -brand-firefox }-pe, eguerukuaa nde rechaukaha, ñe’ẽñemi, tembiasakue ha hetave mba’e ikatu hag̃uáicha eñepyrũ eikundaha apañuai’ỹre.
 firefox-promo-banner-switch-cta = Eguerova { -brand-firefox }-pe
 
+## Footer
+
+# Accessible name of the navigation landmark that holds the footer links
+footer-nav-label = Kuatiarogueguygua
+# Link to the Mozilla accounts help site
+footer-help-link = Pytyvõ
+# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
+footer-preferences-button = Ñe’ẽ ha téma
+# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
+footer-preferences-button-language = Ñe’ẽ
+# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+footer-preferences-button-theme = Téma
+# Label for the group of theme choices: System, Light, Dark
+footer-theme-legend = Téma
+
 ## FormPasswordInlineCriteria
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -328,6 +343,9 @@ signin-link-damaged-header = Juajuha hechajeyha oñembyai
 # The user followed a link to report an invalid signin attempt that was received by email
 # but the link was damaged (for example mistyped or broken by the email client).
 report-signin-link-damaged-header = Juajuha ndoikóiva
+# Browser tab title for the page shown when the user followed a link to report an unauthorized sign-in, but the link was damaged.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+report-signin-link-damaged-page-title = Emonbe’u juajuha oĩvaíva
 # The user followed a link received by email, but the link was damaged.
 reset-pwd-link-damaged-message = Pe juajuha eiporavóva ndorekopái tai ha ikatu ne ñanduti veve poruhára ombyai. Emonguatia pe kundaharape mbeguemi ha eha’ã jey uperire.
 
@@ -351,6 +369,9 @@ locale-toggle-select-label = Eiporavo ñe’ẽ
 locale-toggle-browser-default = Kundahára ypyguáva
 # Users will see this heading when the URL or network request is malformed, e.g. a query parameter is required and is invalid
 error-bad-request = Mba’ejerure ojavýva
+# Browser tab title for the page shown when the URL or network request is malformed, e.g. a required query parameter is invalid.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+error-bad-request-page-title = Emba’ejerure vai
 
 ## PairUnsupportedHint - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device when they open the pairing link
@@ -432,6 +453,15 @@ ready-continue = Ku’ejey
 sign-in-complete-header = Tembiapo ñepyrũ moneĩmbyre
 sign-up-complete-header = Mba’ete moneĩmbyre
 primary-email-verified-header = Ñanduti veve tuichavéva moneĩmbyre
+# Browser tab title for the page confirming the user’s sign-in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+sign-in-complete-page-title = Ñemboheraguapy moneĩmbyre
+# Browser tab title for the page confirming the user’s new account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+sign-up-complete-page-title = Mba’ete moneĩmbyre
+# Browser tab title for the page confirming the user’s primary email address.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+primary-email-verified-page-title = Ñanduti veve moneĩmbyre
 
 ## Users see this view when they are generating a new account recovery key
 ## This screen displays the generated key and allows users to download or copy the key
@@ -593,6 +623,8 @@ dc-learn-more = Kuaave
 
 ## Synced data row
 
+dc-subheader-synced-data = Mba’ekuaarã mbojuehepyre
+dc-synced-data-delete-button = Embogue mba’ekuaarã mbojuehepyre
 drop-down-menu-title-2 = { -product-mozilla-account } poravorã
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -603,6 +635,29 @@ drop-down-menu-sign-out-error-2 = Ore ñyrõ, iñapañuái embotykuévo ne rembi
 ## Flow Container
 
 flow-container-back = Tapykue
+
+## Delete synced data flow, step 1: confirm password
+
+delete-sync-data-step-1 = Ku’e 1 2-gui
+delete-sync-data-confirm-pwd-heading = Ehaijey ne ñe’ẽñemi tekorosãrãve
+delete-sync-data-confirm-pwd-input-label = Ehai ne ñe’ẽñemi
+delete-sync-data-confirm-pwd-submit-button = Eku’ejey
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = Ku’e 2 2-gui
+delete-sync-data-heading = ¿Embogue mba’ekuaarã mbojuehepyre?
+# $deviceName (String) - the name of the device the user is currently using
+delete-sync-data-this-device = { $deviceName } (ko mba’e’oka)
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = Mba’e’oka jekuaa’ỹva
+# Heading above the list of devices the user can choose to sign out of
+delete-sync-data-sign-out-heading = Emboty ne rembiapo eheja hag̃ua mba’ekuaarã mbojuehe
+# Shown beside a device the user checked to sign out of
+delete-sync-data-sign-out-badge = Emboty tembiapo
+delete-sync-data-cancel = Eheja
+delete-sync-data-delete = Mboguete
+delete-sync-data-delete-and-sign-out = Emboguete ha emboty jeike
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -959,6 +1014,12 @@ delete-account-password-input =
 delete-account-cancel-button = Heja
 delete-account-delete-button-2 = Mboguete
 
+## Delete synced data flow
+## Reached from the "Synced data" row in Settings > Data Collection and Use.
+
+delete-sync-data-page-title = Embogue mba’ekuaarã mbojuehepyre
+delete-sync-data-back-button-title = Eguevi ñembohekópe
+
 ## Display name page
 
 display-name-page-title =
@@ -1179,6 +1240,9 @@ security-set-password = Emoĩ ñe’ẽñemi embojuehe hag̃ua ha eiporu peteĩv
 security-recent-activity-link = Ejecha mba’ete rembiapo ramoguavéva
 signout-sync-header = Jeikerã opámava
 signout-sync-session-expired = Oĩ ndoikoporãiva. Emboty tembiapo kundahára poravorãme ha ag̃amieve eha’ã jey.
+# Browser tab title for the page telling the user their session expired and they need to sign out from the browser menu.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signout-sync-page-title = Jeikerã opámava
 
 ## SubRow component
 
@@ -1229,12 +1293,22 @@ passkey-sub-row-created-date = Heñói: { $createdDate }
 #   $lastUsedDate (String) - a localized date string
 passkey-sub-row-last-used-date = Jeporu ramovéva: { $lastUsedDate }
 passkey-sub-row-delete-title = Emboguete ñe’ẽñemi
+# Screen reader label for the icon button that deletes a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-delete-label = Mboguete { $nickname }
+# Button to remove a passkey from the user's account, shown on narrow screens
+passkey-sub-row-remove-button = Mboguete
 passkey-delete-modal-heading = ¿Emboguete pe ñe’ẽñemi?
 passkey-delete-modal-cancel-button = Eheja
 passkey-delete-modal-confirm-button = Emboguete ñe’ẽñemi
 passkey-delete-success = Ñe’ẽñemi mboguetepyre
 passkey-delete-error = Iñapysẽ apañuái emboguévo ne ñe’ẽ ñemi jeikeha. Eha’ã jey ag̃amieve.
 passkey-sub-row-rename-title = Emboherajey ñe’ẽ ñemi jeikeha
+# Screen reader label for the icon button that renames a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-rename-label = Mboherajey { $nickname }
 passkey-rename-modal-heading = Emboherajey ñe’ẽ ñemi jeikeha
 passkey-rename-modal-description = Ehai téra ko ñe’ẽ ñemi jeikerãme g̃uarã.
 passkey-rename-input-label = Ñe’ẽ ñemi jeikeha réra
@@ -1271,6 +1345,8 @@ passkey-row-header = Ñe’ẽñemi
 passkey-row-enabled = Myandypyre
 passkey-row-not-set = Heko’ỹva
 passkey-row-action-create = Moheñói
+# Screen reader label for the button that creates a passkey. Must start with the passkey-row-action-create text.
+passkey-row-action-create-label = Emoheñói ñe’ẽ ñimi
 passkey-row-description = Ejapo nde jeike ndahasýi ha tahekorosã eiporúvo pumbyry térã ambue mba’e’oka ojokupytýva eike hag̃ua ne mba’etépe.
 # External link to a support article about passkeys.
 passkey-row-info-link-2 = Eikuaave
@@ -1558,6 +1634,9 @@ connect-another-device-not-now-link = Ani ko’ág̃a
 connect-another-device-android-complete-setup-message = Emoñepyrũ tembiapo { -brand-firefox }-pe Android peg̃uarã embohekopa hag̃ua
 # This is a message for Firefox iOS users, prompting them to complete the process of connecting another device by signing into Firefox for iOS
 connect-another-device-ios-complete-setup-message = Emoñepyrũ tembiapo { -brand-firefox }-pe iOS peg̃uarã embohekopa hag̃ua
+# Browser tab title for the page that invites the user to connect another device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+connect-another-device-page-title = Embojuaju ambue mba’e’oka
 
 ## Cookies disabled page
 ## Users will see this page if they have local storage or cookies disabled.
@@ -1568,9 +1647,15 @@ cookies-disabled-enable-prompt-2 = Emyandy umi kookie ha ñembyatyha pypegua ne 
 cookies-disabled-button-try-again = Eha’ã jey
 # An external link going to: https://support.mozilla.org/kb/cookies-information-websites-store-on-your-computer
 cookies-disabled-learn-more = Kuaave
+# Browser tab title for the page shown when cookies or local storage are disabled in the browser.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+cookies-disabled-page-title = Orekova’erã kookie ha ñembyatyha
 
 ## Index / home page
 
+# Browser tab title for the page where the user enters their email to sign in or create an account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+index-page-title = Eike térã emoheñói mba’ete
 index-header = Emoinge ne ñanduti veve
 index-sync-header = Eku’e jey nde { -product-mozilla-account } ndive
 index-sync-subheader = Embojuehe ñe’ẽñemi, tendayke ha techaukaha tenda eiporuhápe { -brand-firefox }.
@@ -1615,6 +1700,33 @@ inline-recovery-key-setup-download-header = Embojuaju ne mba’ete
 inline-recovery-key-setup-download-subheader = Emboguejy ha eñongatu
 inline-recovery-key-setup-download-info = Eñongatu ko mba’eñemi tenda nemandu’a hag̃uáme; ndaikatumo’ãi eike jey kóvape tenondeve.
 inline-recovery-key-setup-hint-header = Ñemoñe’ẽ tekorosãrã
+# Browser tab title for the page where the user creates an account recovery key.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-key-setup-create-page-title = Emoheñói mba’ete mba’eñemi guerujeyrã
+# Browser tab title for the page where the user downloads their account recovery key.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-key-setup-download-page-title = Emboguejy ne mba’ete mba’eñemi guerujeyrã
+# Browser tab title for the page where the user adds a hint for their account recovery key.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-key-setup-hint-page-title = Embojuaju tape mba’eñemi guerujeyrã
+# Browser tab title for the page where the user chooses a recovery method during two-step authentication setup.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-choice-page-title = Eiporavo mba’éichapa erujeýta
+# Browser tab title for the page where the user saves their backup authentication codes.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-download-codes-page-title = Eñongatu nde ykekpova ayvu
+# Browser tab title for the page where the user confirms one of their backup authentication codes.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-confirm-code-page-title = Emoneĩ nde ykekpova ayvu
+# Browser tab title for the page where the user enters a phone number to use as a recovery phone.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-phone-number-page-title = Embojuaju pumbyry guerujeyrã
+# Browser tab title for the page where the user enters the code sent to their recovery phone to confirm it.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-phone-code-page-title = Emoneĩ pumbyry guerujeyrã
+# Browser tab title for the page confirming that two-step authentication is now on for the account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-complete-page-title = Hendýma ñemoneĩ mokõi jeku’egua
 
 ## InlineTotpSetup page
 ## TOTP (time-based one-time password) is a form of two-factor authentication (2FA).
@@ -1650,12 +1762,21 @@ inline-totp-setup-security-code-placeholder = Ayvu ñemoneĩgua
 inline-totp-setup-code-required-error = Ayvu ñemoneĩgua jerurepyre
 tfa-qr-code-alt = Eiporu { $code } ayvu emboheko hag̃ua ñemoneĩ mokõi jeku’épe tembiporu’i moneĩmbyre.
 inline-totp-setup-page-title = Ñemoneĩ mokõi jeku’épe
+# Browser tab title for the first page of two-step authentication setup, which introduces the feature.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-totp-setup-intro-page-title = Emboheko ñemoneĩ mokõi jeku’egua
+# Browser tab title for the page where the user connects an authenticator app to their account during two-step authentication setup.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-totp-setup-enrol-page-title = Eike tembiporu’i ñemoneĩhávape
 
 ## PageNotFound page
 ## Shown when the requested page does not exist
 
 page-not-found-heading = Kuatiarogue ojejuhu’ỹva
 page-not-found-home-button = Ñepyrũ
+# Browser tab title for the page shown when the requested page does not exist.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+page-not-found-page-title = Kuatiarogue ojejuhu’ỹva
 
 ## AuthAllow page - Part of the device pairing flow
 
@@ -1666,6 +1787,9 @@ pair-auth-allow-confirm-button = Héẽ, emboaje mba’e’oka
 # "If this wasn't you" means "If it wasn't you that just signed in to Firefox"
 # The text with the <link> tags links to a `reset password` page
 pair-auth-allow-refuse-device-link = Nandéiramo, <a>emoambue ne ñe’ẽñemi</a>
+# Browser tab title for the page where the user approves a { -brand-firefox } sign-in on a new device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-auth-allow-page-title = Emoneĩ { -brand-firefox }-pe jeike
 
 ## PairAuthComplete page - part of the device pairing flow
 
@@ -1687,6 +1811,12 @@ pair-auth-complete-send-tab-heading = Emondokuaáma ndahetái tendayke
 # Variable { $deviceOS } is an operating system short name, for example "iOS", "Android"
 pair-auth-complete-send-tab-device-connected = { $deviceFamily } { $deviceOS }-pe g̃uarã hendyhína.
 pair-auth-complete-send-tab-benefits = Emondokuaa pya’e tendayke ijurujáva, ñe’ẽñemi ha techaukaha mba’e’oka pa’ũme.
+# Browser tab title for the page shown when a device has been connected after pairing.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-auth-complete-page-title = Mba’e’oka ojuajupyréva
+# Browser tab title for the page shown when a device has been connected after pairing started from a send tab button.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-auth-complete-send-tab-page-title = Emondokuaa’áma tendayke
 
 ## AuthTotp page
 ## TOTP (time-based one-time password) is a form of two-factor authentication (2FA).
@@ -1705,6 +1835,9 @@ auth-totp-input-label = Emoinge ayvu 6 taíva
 auth-totp-confirm-button = Moneĩ
 # Error displayed in a tooltip when the form is submitted without a code
 auth-totp-code-required-error = Ayvu ñemoneĩgua jerurepyre
+# Browser tab title for the page where the user enters a two-step authentication code to continue pairing a device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+auth-totp-page-title = Embojuaju mokõi jeku’egua ñemoneĩ ndive
 
 ## WaitForSupp page - Part of the devide pairing flow
 ## Users see this page when they have started to pair a second (or more) device to their account
@@ -1713,6 +1846,9 @@ auth-totp-code-required-error = Ayvu ñemoneĩgua jerurepyre
 # The "other device" is non-specific and could be a desktop computer, laptop, tablet, mobile phone, etc.
 # Strings within the <span> elements appear as a subheading.
 pair-wait-for-supp-heading-text = Oñemoneĩva’erã <span>pe ambue mba’e’oka guive</span>
+# Browser tab title for the page that asks the user to approve device pairing on their other device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-wait-for-supp-page-title = Emoneĩ ambue mba’e’okápe
 
 ## PairFailure - a view which displays on failure of the device pairing process
 
@@ -1720,6 +1856,9 @@ pair-wait-for-supp-heading-text = Oñemoneĩva’erã <span>pe ambue mba’e’o
 pair-failure-header-v2 = Ojavy mba’e’oka ñembojuehe
 pair-failure-message-v2 = Noñembohekopái. Emoñepyrũ tembiapo ne ñanduti veve rupive.
 pair-failure-try-again-link = Eha’ã jey
+# Browser tab title for the page shown when device pairing fails.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-failure-page-title = Ojavy mba’e’oka ñembojuehe
 
 ## Pair index page
 
@@ -1779,12 +1918,24 @@ pair-download-step-scan-qr = <b>Jeku’e { $stepNumber }</b>: Emboguejy { -brand
 pair-download-step-continue-sync = <b>Jeku’e { $stepNumber }</b>: Eiporavo “Ku’ejey embojuehe hag̃ua” embojuehe hag̃ua nde jeike { -brand-firefox } pumbyry rupive.
 # Button on the download screen that opens about:preferences for pairing
 pair-continue-to-sync-button = Eku’ejey embojuehe hag̃ua
+# Browser tab title for the page where the user chooses how to connect another device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-choice-page-title = Embojuaju ambue mba’e’oka
+# Browser tab title for the page where the user chooses how to set up another device to send tabs to.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-choice-send-tab-page-title = Emondo tendayke ambue mba’e’okápe
+# Browser tab title for the page that explains how to download { -brand-firefox } on a mobile device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-download-page-title = Emboguejy { -brand-firefox } pumbyrýpe g̃uarã
 
 ## PairSuccess - a view which displays  on successful completion of the device pairing process
 
 pair-success-header-2 = Mba’e’oka oikepyréva
 pair-success-message-2 = Embojuehe hekoitépe.
 pair-success-tab-close-message = Ko tendayke { -brand-firefox } ombotýta ijeheguiete.
+# Browser tab title for the page shown when a device has been paired successfully.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-success-page-title = Mba’e’oka oikepyréva
 
 ## SuppAllow page - Part of the device pairing flow
 ## Users see this page when they have started to pair a second (or more) device to their account
@@ -1795,6 +1946,9 @@ pair-success-tab-close-message = Ko tendayke { -brand-firefox } ombotýta ijeheg
 pair-supp-allow-heading-text = Emoneĩ moñondive <span> { $email }</span> peg̃uarã
 pair-supp-allow-confirm-button = Emoneĩ ñemoñondive
 pair-supp-allow-cancel-link = Heja
+# Browser tab title for the page where the user confirms pairing a device with their account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-supp-allow-page-title = Emoneĩ ñembojuehe
 
 ## WaitForAuth page - Part of the devide pairing flow
 ## Users see this page when they have started to pair a second (or more) device to their account
@@ -1803,6 +1957,9 @@ pair-supp-allow-cancel-link = Heja
 # The "other device" is non-specific and could be a desktop computer, laptop, tablet, mobile phone, etc.
 # Strings within the <span> elements appear as a subheading.
 pair-wait-for-auth-heading-text = Oñemoneĩva’erã <span>pe ambue mba’e’oka guive</span>
+# Browser tab title for the page that asks the user to approve device pairing on their other device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-wait-for-auth-page-title = Emoneĩ ambue mba’e’okápe
 
 ## PairUnsupported - a view which is shown when the user tries to scan the pairing QR code any way other than through a Firefox app
 
@@ -1826,6 +1983,18 @@ pair-unsupported-learn-more-link-v2 = Eikuaave
 # Matches the legacy Backbone "Oops! Something went wrong." message.
 pair-unsupported-desktop-firefox-fallback-header-v2 = ¡Oops! Oĩ mba’e asẽvaíva.
 pair-unsupported-desktop-firefox-fallback-message-v2 = Emboty ko tendayke ha eha’ã jey.
+# Browser tab title for the page shown to a desktop user who is not using { -brand-firefox } and must switch browsers to pair a device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-unsupported-desktop-non-firefox-page-title = { -brand-firefox } jerurepyre
+# Browser tab title for the page shown when a mobile user scans the pairing code with the system camera and must pair from within a { -brand-firefox } app instead.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-unsupported-system-camera-page-title = Eike eiporúvo tembiporu’i
+# Browser tab title for the page that explains how to connect a mobile device by starting from { -brand-firefox } on a computer.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-unsupported-mobile-page-title = Embojuaju ne pumbyry rehe
+# Browser tab title for the page shown to a desktop { -brand-firefox } user when something went wrong and device pairing cannot continue.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-unsupported-desktop-firefox-fallback-page-title = Oĩvaicha osẽvaíva
 
 ## ApproveSignIn page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their computer, which is already signed in, after their
@@ -1840,6 +2009,9 @@ pair2-authority-approve-sign-in-confirm-button = Héẽ, emoneĩ jeike ñepyrũ
 # "Not you?" asks whether someone other than the user started this sign-in.
 # The text inside <changePassword> links to the page for changing the password.
 pair2-authority-approve-sign-in-change-password = ¿Ndaha’éi nde? <changePassword>Emoambue ne ñe’ẽñemi</changePassword>
+# Browser tab title for the page where the user approves a sign-in requested from their mobile device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-approve-sign-in-page-title = Emoneĩ jeike
 
 ## ContinueOnMobile page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their computer after scanning the pairing QR code with
@@ -1850,6 +2022,9 @@ pair2-authority-continue-on-mobile-heading = Eime ne mba’e’oka oku’évape
 pair2-authority-continue-on-mobile-description = Esegi jeku’e nde pumbyry térã tablétape.
 # Dismisses the pairing attempt
 pair2-authority-continue-on-mobile-cancel-button = Eheja
+# Browser tab title for the page telling the user to continue connecting their device on their mobile device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-continue-on-mobile-page-title = Eime ne pumbyrýpe
 
 ## DownloadFirefox page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their computer when Firefox is needed to continue pairing.
@@ -1859,6 +2034,9 @@ pair2-authority-continue-on-mobile-cancel-button = Eheja
 pair2-authority-download-firefox-heading = Embojuruja { -brand-firefox } embojuehe hag̃ua
 # Links out to the Firefox download page
 pair2-authority-download-firefox-cta = Emboguejy { -brand-firefox }
+# Browser tab title for the page telling the user to open { -brand-firefox } on this device to start syncing.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-download-firefox-page-title = Embojuruja { -brand-firefox } embojuehe hag̃ua
 
 ## ScanQR page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their computer. It shows a QR code that they scan with
@@ -1873,6 +2051,9 @@ pair2-authority-scan-qr-code-aria-label = QR ayvu eike hag̃ua ne mba’e’oká
 pair2-authority-scan-qr-other-ways-link = Ambueháicha eike hag̃ua
 # Button shown below the QR code card. Leaves the pairing flow and takes the user to their account settings.
 pair2-authority-scan-qr-skip-button = Ehasa ko’ág̃a
+# Browser tab title for the page showing a QR code the user scans with their mobile device to connect it.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-scan-qr-page-title = Emoha’ãnga eike hag̃ua ne pumbyrýpe
 
 ## SyncSuccess page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their computer once the mobile device has been paired.
@@ -1881,6 +2062,9 @@ pair2-authority-scan-qr-skip-button = Ehasa ko’ág̃a
 pair2-authority-sync-success-heading-v2 = Ne mba’e’oka ojuajuhína
 # Opens the browser settings that control what is synced
 pair2-authority-sync-success-sync-settings-button-v2 = Eñangareko mbojueherã ñembohekóre
+# Browser tab title for the page shown when a mobile device has been connected and syncing has started.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-sync-success-page-title = Mba’e’oka oikepyréva
 
 ## TimeoutAndCancel page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their computer when pairing stopped without succeeding,
@@ -1896,6 +2080,12 @@ pair2-authority-timeout-and-cancel-canceled-description = Remoambuérõ ne remia
 pair2-authority-timeout-and-cancel-try-again-button = Eha’ã jey
 # Takes the user to their Sync settings. "Sync" names the Firefox feature here, not the action.
 pair2-authority-timeout-and-cancel-sync-settings-button = Sync ñemboheko
+# Browser tab title for the page shown on the computer when the device pairing attempt timed out.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-timeout-and-cancel-timeout-page-title = Jeike imbeguetereíma
+# Browser tab title for the page shown on the computer when the device pairing attempt was cancelled.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-timeout-and-cancel-cancelled-page-title = Ojejoko ñembojuehe
 
 ## ApproveSignIn page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device after scanning the pairing QR code
@@ -1907,6 +2097,9 @@ pair2-supplicant-approve-sign-in-heading = Ejapova’erã embojuehe hag̃ua
 pair2-supplicant-approve-sign-in-instruction = Emoneĩ jeike ne mohendahápe.
 # Dismisses the pairing attempt
 pair2-supplicant-approve-sign-in-cancel-button = Eheja
+# Browser tab title for the page shown on the mobile device while the user approves the sign-in on their computer. "sync" is a verb, referring to syncing data between the user’s devices.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-approve-sign-in-page-title = Ejapova’erã embojuehe hag̃ua
 
 ## ConnectThisDevice page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device after scanning the pairing QR code
@@ -1921,6 +2114,9 @@ pair2-supplicant-connect-this-device-heading = ¿Embojuaju ko mba’e’oka ne m
 pair2-supplicant-connect-this-device-connect-button = Jeike
 # Dismisses the pairing attempt
 pair2-supplicant-connect-this-device-cancel-button = Eheja
+# Browser tab title for the page shown on the mobile device where the user confirms connecting it to their account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-connect-this-device-page-title = Embojuaju mba’e’oka
 
 ## DownloadFirefox page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device when pairing reaches a browser that is
@@ -1940,6 +2136,15 @@ pair2-supplicant-download-firefox-download-button = Emboguejy { -brand-firefox }
 pair2-supplicant-download-firefox-have-firefox-button = Aguerekóma { -brand-firefox }
 # Opens a page explaining what sync does
 pair2-supplicant-download-firefox-learn-more-link = Eikuaave
+# Browser tab title for the page shown on the mobile device asking the user to open { -brand-firefox } on it to continue pairing.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-download-firefox-page-title = Embojuruja { -brand-firefox } ko mba’e’okápe
+
+## PairConnectHint page - Part of the desktop-to-mobile pairing flow
+
+# Browser tab title for the page shown on the mobile device telling the user to finish pairing in the { -brand-firefox } app.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-connect-hint-page-title = Emohu’ã tembiporu’i mbojuehe
 
 ## ReadyToScan page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device before pairing starts. It tells them
@@ -1952,12 +2157,18 @@ pair2-supplicant-ready-to-scan-heading = Embojuaju hag̃ua mba’e’oka
 pair2-supplicant-ready-to-scan-instruction = Ne mohendahápe embojuruja { -brand-firefox }, eike <b>firefox.com/pair</b>-pe ha ejapo oĩva mba’erechahápe embojoaju hag̃ua ne pumbyry.
 # Opens a Mozilla support article about setting up sync
 pair2-supplicant-ready-to-scan-learn-more-link = Eikuaave
+# Browser tab title for the page shown on the mobile device before pairing starts, telling the user to open firefox.com/pair on their computer.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-ready-to-scan-page-title = Ikatúma emoha’ãnga
 
 ## SyncSuccess page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device once pairing has completed: the device
 ## is signed in and syncing with the computer they paired it with.
 
 pair2-supplicant-sync-success-heading = Ne mba’e’oka ojuajuhína
+# Browser tab title for the page shown on the mobile device when it has been connected and syncing has started.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-sync-success-page-title = Mba’e’oka oikepyréva
 
 ## TimeoutAndCancel page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device when pairing ends without connecting,
@@ -1975,6 +2186,15 @@ pair2-supplicant-timeout-and-cancel-cancelled-heading = Hejapyre
 pair2-supplicant-timeout-and-cancel-canceled-description = Eike hag̃ua mba’e’okápe eikese vove, eho <b>firefox.com/pair</b> ne mohendaha guive.
 # Shown when the mobile browser is already signed in to an account, so pairing cannot sign it in to another one
 pair2-supplicant-timeout-and-cancel-signed-in-heading = Ko mba’e’oka oñepyrũma hembiapo
+# Browser tab title for the page shown on the mobile device when the device pairing attempt timed out.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-timeout-and-cancel-timeout-page-title = Jeike imbeguetereíma
+# Browser tab title for the page shown on the mobile device when the device pairing attempt was cancelled.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-timeout-and-cancel-cancelled-page-title = Ojejoko ñembojuehe
+# Browser tab title for the page shown on the mobile device when it is already signed in to an account and cannot be paired.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-timeout-and-cancel-signed-in-page-title = Pe mba’e’oka oikéma
 
 ## Permissions page
 ## Users see this page during sign-in or sign-up when a relying party is not a
@@ -1989,11 +2209,17 @@ permissions-label-display-name = Téra ehechauka hag̃ua
 permissions-label-avatar = Mba’ete ra’ãnga
 permissions-continue-button = Eku’ejey
 permissions-cancel-button = Eheja
+# Browser tab title for the page where the user reviews the profile information an app or service is asking to access.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+permissions-page-title = Ehechajey ñemoneĩ
 
 ## ForcePasswordChange page
 ## Users are sent here when suspicious activity on the account requires a new password before they can continue.
 
 force-password-change-heading = Emoambuéke ne ñe’ẽñemi
+# Browser tab title for the page where the user must change their password because of suspicious activity on their account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+force-password-change-page-title = Emoambue ne ñe’ẽñemi
 
 ## ServiceWelcome page
 ## Shown to users after signup/signin for services like VPN
@@ -2003,6 +2229,9 @@ service-welcome-signin-success-banner = ¡Emoñepyrũ porã tembiapo!
 # In this context, "VPN" is a VPN service built into the Firefox browser, and generally isn't localized differently than "VPN"
 service-welcome-vpn-heading = Upéi: Emyandy VPN
 service-welcome-vpn-description = Eku’e oikoporã hag̃ua ne kundahára rekoñemi. Eho ta’ãngarupa ijurujávape ha emyandy.
+# Browser tab title for the page telling the user to turn on VPN as their next step after signing up or signing in. "VPN" is a VPN service built into the Firefox browser.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+service-welcome-vpn-page-title = Emyandy VPN
 
 ## SetPassword page
 ## Third party auth users that do not have a password set yet are prompted for a
@@ -2015,6 +2244,9 @@ set-password-info-v2 = Kóva ombopapapy ne mba’ekuaarã. Iñambueva’erã ne 
 ## Users who signed in via passwordless OTP and need to create a password for Sync
 
 set-password-passwordless-info = Ko ñe’ẽñemi ombopapapy ne mba’ekuaarã ojuehepyréva ha omohekorosã.
+# Browser tab title for the page where the user creates a password so they can sync.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+set-password-page-title = Emoheñói ñe’ẽñemi embojuehe hag̃ua
 
 ## ThirdPartyAuthCallback Page
 ## This page is called after a user completes the third party authentication flow from Google or Apple.
@@ -2035,6 +2267,9 @@ account-recovery-confirm-key-hint = Ne ñe’ẽ ñembyatyrã ha’e:
 account-recovery-confirm-key-button-2 = Ku’ejey
 # Link that leads to the password reset page (without recovery code)
 account-recovery-lost-recovery-key-link-2 = ¿Nderejuhukuaái ne mba’ete jeguerujeyrã?
+# Browser tab title for the page where the user enters their account recovery key to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+account-recovery-confirm-key-page-title = Erujey ñe’ẽñemi mba’eñemi guerujeyrãndi
 
 ## CompleteResetPassword component
 ## User followed a password reset link and is now prompted to create a new password
@@ -2056,12 +2291,18 @@ reset-password-complete-banner-message = Ani nderesarái emoheñóivo mba’eñe
 # tab. Firefox will attempt to send the user back to their original tab to use an email mask after
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
 complete-reset-password-desktop-relay = { -brand-firefox } orahaukajeýta ndéve eiporu hag̃ua ñanduti veve rovamo’ãha eike rire ñandutípe.
+# Browser tab title for the page where the user creates a new password while resetting it.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+complete-reset-password-page-title = Emoheñói ñe’ẽñemi pyahu
 confirm-backup-code-reset-password-input-label = Ehai ayvu orekóva 10 tai
 confirm-backup-code-reset-password-confirm-button = Moneĩ
 confirm-backup-code-reset-password-subheader = Emoinge ayvu ñemoneĩrã jeykekoha
 confirm-backup-code-reset-password-instruction = Ehai peteĩva ayvueta ojeporu ha’eñóva eñongatúva embohekóvo ñemoneĩ mokõi jeku’eguáva.
 # Link out to support article: https://support.mozilla.org/kb/what-if-im-locked-out-two-step-authentication
 confirm-backup-code-reset-password-locked-out-link = ¿Rejehejáma okápe?
+# Browser tab title for the page where the user enters a backup authentication code to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+confirm-backup-code-reset-password-page-title = Erujey ñe’ẽñemi jeykekoha ayvu ndive
 
 ## Confirm Reset Password With Code
 
@@ -2079,6 +2320,9 @@ confirm-reset-password-otp-submit-button = Eku’ejey
 confirm-reset-password-otp-resend-code-button = Emondojey ayvu
 # Link to cancel the password reset and sign in with a different account
 confirm-reset-password-otp-different-account-link = Eiporu ambuéva mba’ete
+# Browser tab title for the page where the user enters the confirmation code emailed to them to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+confirm-reset-password-with-code-page-title = Ehechajey ne ñanduti veve erujey hag̃ua ne ñe’ẽñemi
 
 ## PasswordResetConfirmTotp Page
 
@@ -2089,6 +2333,9 @@ confirm-totp-reset-password-trouble-code = ¿Apañuái emoinge hag̃ua ayvu?
 confirm-totp-reset-password-confirm-button = Moneĩ
 confirm-totp-reset-password-input-label-v2 = Emoinge mba’eñemi 6 taíva
 confirm-totp-reset-password-use-different-account = Eiporu ambuéva mba’ete
+# Browser tab title for the page where the user enters a two-step authentication code to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+confirm-totp-reset-password-page-title = Erujey ñe’ẽñemi jeykekoha mokõi jeku’egua ndive
 
 ## ResetPassword start page
 
@@ -2097,12 +2344,18 @@ password-reset-forgot-heading = ¿Nderesaráipa ñe’ẽñemi?
 password-reset-email-input =
     .label = Ehai ne ñandutiveve
 password-reset-submit-button-2 = Ku’ejey
+# Browser tab title for the page where the user starts a password reset by entering their email.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+password-reset-flow-page-title = Embojevyjey ne ñe’ẽñemi
 
 ## ResetPasswordConfirmed
 
 reset-password-complete-header = Oikojeýma ne ñe’ẽñemi
 # $serviceName is a product name such as Monitor, Relay
 reset-password-confirmed-cta = Eku’ejey { $serviceName } ndive
+# Browser tab title for the page confirming that the user’s password was reset.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+reset-password-confirmed-page-title = Oñepyrũma ñe’ẽñemi ñemyatyrõ
 
 ## Reset password recovery method page
 ## This page is shown to users when they are having trouble resetting their
@@ -2122,6 +2375,9 @@ password-reset-recovery-method-code-info =
 # Shown when a backend service fails and a code cannot be sent to the user's recovery phone.
 password-reset-recovery-method-send-code-error-heading = Oiko apañuái emondóvo pe ayvu ne pumbyry jeguerujeyrãme
 password-reset-recovery-method-send-code-error-description = Eha’ã jey ag̃amieve térã eiporu nde ñemoneĩrã jeykekoha ayvu.
+# Browser tab title for the page where the user chooses a recovery method to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+password-reset-recovery-method-page-title = Erujey ñe’ẽñemi mba’eñemi guerujeyrã ndive
 
 ## ResetPasswordRecoveryPhone page
 
@@ -2143,6 +2399,9 @@ reset-password-recovery-phone-code-verification-error-heading = Oiko peteĩ apa�
 reset-password-recovery-phone-general-error-description = Eha’ã jey ag̃amieve.
 reset-password-recovery-phone-invalid-code-error-description = Pe ayvu naiporãi térã ndoikovéima.
 reset-password-recovery-phone-invalid-code-error-link = ¿Eiporu ayvu ñemoneĩrã jeykekoha hendaguépe?
+# Browser tab title for the page where the user enters a code sent to their recovery phone to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+reset-password-recovery-phone-page-title = Erujey ñe’ẽñemi pumbyry guerujeyrã ndive
 reset-password-with-recovery-key-verified-page-title = Ñe’ẽñemi jeguerujeypyre
 reset-password-complete-new-password-saved = ¡Ñe’ẽñemi pyahu ñongatupyre!
 reset-password-complete-recovery-key-created = Mba’ete mba’eñemi guerujeyrã moheñoimbyre. Emboguejy ha eñongatu.
@@ -2150,12 +2409,18 @@ reset-password-complete-recovery-key-download-info =
     Ko mba’eñemi tuichamba’e ojeguerujey
     hag̃ua mba’ekuaarãita nde resaráirõ ñe’ẽñemígui. <b>Emboguejy ha eñongatu tekorosãme
     ko’ag̃a, ndaikatumo’ãigui ejevy ko kuatiaroguépe uperire.</b>
+# Browser tab title for the page where the user adds a hint for their new account recovery key.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+reset-password-with-recovery-key-verified-hint-page-title = Embojuaju tape mba’eñemi guerujeyrã
 
 ## ServerError page
 ## Shown when the server fails to handle a request
 
 server-error-heading = 500 Javy
 server-error-home-button = Ñepyrũ
+# Browser tab title for the page shown when the server fails to handle a request.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+server-error-page-title = Mohendahavusu jejavy
 
 ## CompleteSignin component
 
@@ -2168,12 +2433,24 @@ complete-signin-error-header = Ñemoneĩha jejavy
 # The user followed a signin confirmation link, but that link is expired and no longer valid
 signin-link-expired-header = Juajuha ñemoneĩha ndoikovéima
 signin-link-expired-message-2 = Pe juajuha eikutuva’ekue ndoikovéima térã ojeporúma.
+# Browser tab title for the page shown when something went wrong while confirming a sign-in from an emailed link.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+complete-signin-error-page-title = Ojavy ñemoneĩ jeike rehegua
+# Browser tab title for the page shown while a sign-in is being confirmed from an emailed link.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+complete-signin-validating-page-title = Tembiapo ñepyrũ ñemoneĩ
 
 ## Signin page
 
+# Browser tab title for the page where the user enters their password to sign in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-password-page-title = Ehai ne ñe’ẽñemi
 # Browser tab title for the sign-in page shown when the user already has a saved session on this device.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
 signin-cached-page-title = Eñemboheraguapy
+# Browser tab title for the page where the user picks how to sign in when their account has no password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-alternative-auth-page-title = Eiporavo mba’éichapa eikéta
 # Strings within the <span> elements appear as a subheading.
 signin-password-needed-header-2 = Ehai ñe’ẽñemi <span>ne { -product-mozilla-account }</span> peg̃uarã
 # Submit button label when the sign-in turns Sync on (user was sent here to set up Sync, e.g. from pairing)
@@ -2210,6 +2487,9 @@ report-signin-body = Og̃uahẽ ndéve ñanduti veve peteĩ jeikese ne mba’et�
 report-signin-submit-button = Emomarandu tembiaporã
 report-signin-support-link = ¿Mba’ére oiko ko’ãva?
 report-signin-error = Rombyasy, oiko apañuái emondóvo ne rembiapo.
+# Browser tab title for the page where the user can report a sign-in attempt to their account that they did not make.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+report-signin-page-title = Emomarandu jeike ñemoneĩ’ỹva
 signin-bounced-header = Rombyasy. Rojokóma ne mba’ete.
 # $email (string) - The user's email.
 signin-bounced-message = Ko ñanduti veve ñemoneĩgua romondóva { $email }-pe nog̃uahẽi ha rojokóma mba’ete romo’ã hag̃ua mba’ekuaarã { -brand-firefox } pegua.
@@ -2217,6 +2497,9 @@ signin-bounced-message = Ko ñanduti veve ñemoneĩgua romondóva { $email }-pe 
 signin-bounced-help = Kóva ha’erõ ñanduti veve oikóva, <linkExternal>emombe’u oréve</linkExternal> ha roipytyvõta erekojey hag̃ua ne mba’ete.
 signin-bounced-create-new-account = ¿Ndereguerkovéima ñanduti veve? Emoheñói ipyahúva
 back = Tapykue
+# Browser tab title for the page telling the user their account is locked because a confirmation email sent to them was returned.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-bounced-page-title = Mba’ete jokopyre
 
 ## SigninPasskeyFallback page
 ## Users who authenticate with a passkey to access Sync must also enter their password.
@@ -2237,6 +2520,9 @@ signin-passkey-fallback-unwrap-failed-heading = Pe ñe’ẽ ñemi nombojurujái
 signin-passkey-fallback-unwrap-failed-description = Oĩ osẽ vaíva, upévare eikotevẽta ko’ág̃a ne ñe’ẽñemi.
 # Link in a banner explaining why a passkey couldn’t be used to sign in to sync. Opens a support article about troubleshooting passkeys.
 signin-passkey-fallback-wrap-unusable-link = Eikuaave
+# Browser tab title for the page where the user enters their password after using a passkey to sign in, so they can sync.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-passkey-fallback-page-title = Ehai ñe’ẽñemi embojuehe hag̃ua
 
 ## SigninPasswordlessCode page
 ## Users are prompted to enter a code sent to their email for passwordless authentication.
@@ -2278,6 +2564,12 @@ signup-passwordless-code-subheading = Eñemboheraguapy hag̃ua eikotevẽ jeku�
 # Shown when a user with 2FA enabled tries to use passwordless flow
 # They are redirected to password signin instead
 signin-passwordless-totp-required = Mokõi ñemoneĩ rehegua oñembojurujáma ne mba’etépe. Eike ne ñe’ẽñemi rupive.
+# Browser tab title for the page where the user enters the confirmation code emailed to them to sign in to their account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-passwordless-code-page-title = Eike ñanduti veve ayvu ndive
+# Browser tab title for the page where the user enters the confirmation code emailed to them to sign up for an account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signup-passwordless-code-page-title = Eñemboheraguapy ñanduti veve ayvu ndive
 
 ## Signin recovery method page
 ## This page is shown to users when they are having trouble signing in with
@@ -2297,6 +2589,9 @@ signin-recovery-method-code-info-v2 =
 # Shown when a backend service fails and a code cannot be sent to the user's recovery phone.
 signin-recovery-method-send-code-error-heading = Oiko apañuái emondóvo pe ayvu ne pumbyry jeguerujeyrãme
 signin-recovery-method-send-code-error-description = Eha’ã jey ag̃amieva térã eiporu nde ñemoneĩrã jeykekoha ayvu.
+# Browser tab title for the page where the user chooses a recovery method to sign in when they cannot use their authenticator app.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-recovery-method-page-title = Eike peteĩ jeguerukuaajeyrã ndive
 
 ## SigninRecoveryCode page
 ## Users are prompted to enter a backup authentication code
@@ -2323,6 +2618,9 @@ signin-recovery-code-required-error = Ayvu ñemoneĩrã jeykekoha jerurepyre
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
 signin-recovery-code-use-phone-failure = Oiko apañuái emondóvo pe ayvu ne pumbyry jeguerujeyrãme
 signin-recovery-code-use-phone-failure-description = Eha’ã jey ag̃amieve.
+# Browser tab title for the page where the user enters a backup authentication code to sign in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-recovery-code-page-title = Eike ñanduti ykekoha ayvu ndive
 
 ## SigninRecoveryPhone page
 
@@ -2347,11 +2645,17 @@ signin-recovery-phone-invalid-code-error-link = ¿Eiporu ayvu ñemoneĩrã jeyke
 # "Limits" refers to potential restrictions on how often a recovery phone number can be used for signing in within a given time period.
 # If limits are reached, users may have to use an alternate two-step authentication method or wait until the restriction period is over.
 signin-recovery-phone-success-message = Eike porãiterei. Ikatu ojeporu hu’ã meve eipuru jeýramo ne pumbyry guerujeyrã.
+# Browser tab title for the page where the user enters a code sent to their recovery phone to sign in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-recovery-phone-page-title = Eike pumbyry guerujeyrã ndive
 
 ## Signin reported page: this page is shown when a user receives an email notifying them of a new account signin, and the user clicks a button indicating that the signin was not them so that we know it was someone trying to break into their account.
 
 signin-reported-header = Aguyje ne ñangareko rehe
 signin-reported-message = Ore aty oñemomarandu. Marandu’i kóva rehegua ore pytyvõ roñemo’ã hag̃ua iñañávagui.
+# Browser tab title for the page confirming the user reported a sign-in attempt that was not them.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-reported-page-title = Jeike mombe’upyre
 
 ## SigninTokenCode page
 ## Users see this page during the signin process. In this instance, the confirmation code is
@@ -2383,6 +2687,9 @@ signin-token-code-resend-error = Oiko apañuái. Noñemondokuaái mba’eñemi i
 # tab. Firefox will attempt to send the user back to their original tab to use an email mask after
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
 signin-token-code-instruction-desktop-relay = { -brand-firefox } orahaukajeýta eimehápe eiporu hag̃ua ñanduti veve rovamo’ãha eñepyrũ rire tembiapo.
+# Browser tab title for the page where the user enters the confirmation code emailed to them to confirm a sign-in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-token-code-page-title = Emoneĩ jeike ñanduti veve ayvu ndive
 
 ## SigninTOTPCode page
 ## TOTP (time-based one-time password) is a form of two-factor authentication (2FA).
@@ -2407,6 +2714,9 @@ signin-totp-code-required-error = Ayvu ñemoneĩgua jerurepyre
 # tab. Firefox will attempt to send the user back to their original tab to use an email mask after
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
 signin-totp-code-desktop-relay = { -brand-firefox } orahaukajeýta eimehápe eiporu hag̃ua ñanduti veve rovamo’ãha eñepyrũ rire tembiapo.
+# Browser tab title for the page where the user enters a two-step authentication code from their authenticator app to sign in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-totp-code-page-title = Eike mokõi jeku’egua ñemoneĩ ndive
 
 ## Signin Unblock Page
 ## Page shown when signin has been blocked by rate limiting (too many requests)
@@ -2498,3 +2808,6 @@ signup-confirmed-sync-page-title = Ñembojuehe hendyhína
 
 update-firefox-heading = Tekotevẽ { -brand-firefox } mbohekopyahu
 update-firefox-download-button = Emboguejy mbohekopyahu ramovegua
+# Browser tab title for the page shown when the browser is too old to use a Mozilla account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+update-firefox-page-title = Tekotevẽ { -brand-firefox } hekopyahu

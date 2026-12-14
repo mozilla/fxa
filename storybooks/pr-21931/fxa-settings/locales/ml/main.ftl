@@ -181,6 +181,9 @@ remember-password-signin-link = പ്രവേശിക്കുക
 error-bad-request = കേടായ അഭ്യൎത്ഥനം
 
 
+pair-unsupported-hint-step-close-page = ഈ താൾ അടയ്ക്കുക
+
+
 password-strength-inline-min-length = 8 പ്രതീകങ്ങളെങ്കിലും
 password-strength-inline-not-email = താങ്ങളുടെ ഇതപാൽ വിലാസമല്ല
 password-strength-inline-not-common = സാധാരണമുപയോഗപ്പെട്ട ഒളിവാക്കല്ല
