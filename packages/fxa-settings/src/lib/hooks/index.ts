@@ -6,6 +6,7 @@ export * from './useAccountData';
 export * from './useChangeFocusEffect';
 export * from './useEmailBouncePolling';
 export * from './useEscKeydownEffect';
+export * from './useFeatureFlag';
 export * from './useFocusOnTriggeringElementOnClose';
 export * from './useFxAStatus';
 export * from './useGeoEligibilityCheck';

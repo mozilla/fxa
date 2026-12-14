@@ -122,10 +122,10 @@ export interface Config {
   rolloutRates?: {
     keyStretchV2?: number;
   };
+  // Admin-managed flag rules from the auth server; read them through
+  // `useFeatureFlag()` or `featureFlags.get()` from @fxa/shared/feature-flags.
+  featureFlagRules?: unknown;
   featureFlags?: {
-    // Admin-managed flags arrive under their own names; read them through
-    // `featureFlags.get()` from @fxa/shared/feature-flags.
-    [name: string]: boolean | undefined;
     keyStretchV2?: boolean;
     recoveryCodeSetupOnSyncSignIn?: boolean;
     showLocaleToggle?: boolean;

@@ -28,7 +28,9 @@ const { ttlMs: flagTtlMs, timeoutMs: flagTimeoutMs } = config.get(
 );
 if (flagTtlMs > 0) {
   featureFlags.init({
-    source: httpSource(config.get('fxaccount_url'), flagTimeoutMs),
+    source: httpSource(config.get('fxaccount_url'), {
+      timeoutMs: flagTimeoutMs,
+    }),
     ttlMs: flagTtlMs,
     onError: (err) =>
       logger.error('featureFlags.refresh', { err: err.message }),
@@ -184,15 +186,12 @@ const settingsConfig = {
 };
 
 // The 404 and 500 handlers set res.locals.errorPage so React renders their
-// pages. Admin-managed flags override config-managed ones of the same name.
+// pages. The browser evaluates the admin-managed flag rules for its own user.
 function getServerConfig(res) {
   const { errorPage } = res.locals;
   return {
     ...settingsConfig,
-    featureFlags: {
-      ...settingsConfig.featureFlags,
-      ...featureFlags.all(),
-    },
+    featureFlagRules: featureFlags.rules(),
     ...(errorPage ? { errorPage } : {}),
   };
 }

@@ -24,11 +24,15 @@ const { modifySettingsStatic, modifyProxyRes } = proxyquire('./settings', {
     '@noCallThru': true,
   },
   '../../../../dist/libs/shared/feature-flags': {
-    featureFlags: { init: () => {}, all: () => ({}) },
+    featureFlags: { init: () => {}, rules: () => MOCK_FLAG_RULES },
     httpSource: () => () => {},
     '@noCallThru': true,
   },
 });
+
+const MOCK_FLAG_RULES = {
+  'new-checkout': { enabled: true, rollout: 25, allow: [] },
+};
 
 function injectedConfig(html) {
   const content = html.match(/content="([^"]*)"/)[1];
@@ -58,6 +62,15 @@ describe('settings', () => {
       const res = mockRes({ errorPage: 404 });
       modifySettingsStatic({ path: '/no-such-page' }, res);
       assert.strictEqual(injectedConfig(res.send.args[0][0]).errorPage, 404);
+    });
+
+    it('adds the admin-managed flag rules to the config', () => {
+      const res = mockRes();
+      modifySettingsStatic({ path: '/signin' }, res);
+      assert.deepStrictEqual(
+        injectedConfig(res.send.args[0][0]).featureFlagRules,
+        MOCK_FLAG_RULES
+      );
     });
 
     it('leaves errorPage out of the config otherwise', () => {
@@ -130,7 +143,7 @@ describe('settings', () => {
           '@noCallThru': true,
         },
         '../../../../dist/libs/shared/feature-flags': {
-          featureFlags: { init: () => {}, all: () => ({}) },
+          featureFlags: { init: () => {}, rules: () => MOCK_FLAG_RULES },
           httpSource: () => () => {},
           '@noCallThru': true,
         },
@@ -190,7 +203,7 @@ describe('settings', () => {
           '@noCallThru': true,
         },
         '../../../../dist/libs/shared/feature-flags': {
-          featureFlags: { init: () => {}, all: () => ({}) },
+          featureFlags: { init: () => {}, rules: () => MOCK_FLAG_RULES },
           httpSource: () => () => {},
           '@noCallThru': true,
         },
@@ -295,7 +308,7 @@ describe('settings', () => {
           '@noCallThru': true,
         },
         '../../../../dist/libs/shared/feature-flags': {
-          featureFlags: { init: () => {}, all: () => ({}) },
+          featureFlags: { init: () => {}, rules: () => MOCK_FLAG_RULES },
           httpSource: () => () => {},
           '@noCallThru': true,
         },
