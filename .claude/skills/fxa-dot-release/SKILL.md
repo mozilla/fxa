@@ -26,7 +26,7 @@ Verify the working directory is the FXA monorepo root (`package.json` should hav
 
 ## Step 1: Gather inputs
 
-Use **AskUserQuestion** twice:
+Use **AskUserQuestion** once:
 
 1. **What release tag is this?** (e.g. `v1.100.1` or `v1.100.0-rc1`)
    Validate the response against `^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-rc[0-9]+)?$`. If it doesn't match, re-ask. Store as `$tag`.
