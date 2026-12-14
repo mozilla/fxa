@@ -218,6 +218,7 @@ export async function testAuthDatabaseSetup(instance: Knex): Promise<void> {
     './passkeys.sql',
     './passkey-wraps.sql',
     './domain-blocklist.sql',
+    './feature-flags.sql',
   ]);
   // The order matters for inserts or foreign key refs
   await runSql([

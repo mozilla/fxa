@@ -376,15 +376,51 @@ export type OAuthScopeCreateDto = Pick<
   'scope' | 'hasScopedKeys'
 >;
 
-export interface FeatureFlagDto {
+/** The fields of a feature flag that an admin sets. */
+export interface FeatureFlagUpsertDto {
   name: string;
   enabled: boolean;
   description: string;
-  updatedAt: number;
-  updatedBy: string;
+  owner: string;
+  /** Epoch milliseconds after which the flag should be gone, or null. */
+  removeBy: number | null;
+  /** False keeps the flag off the unauthenticated auth-server endpoint. */
+  isPublic: boolean;
+  rolloutPercent: number;
+  /** Uids for whom an enabled flag is always on. */
+  allowlist: string[];
 }
 
-export type FeatureFlagUpsertDto = Pick<
-  FeatureFlagDto,
-  'name' | 'enabled' | 'description'
->;
+export type FeatureFlagIssue = 'expired' | 'unregistered' | 'stale';
+
+export interface FeatureFlagDto extends FeatureFlagUpsertDto {
+  createdAt: number;
+  updatedAt: number;
+  updatedBy: string;
+  /** Reasons the flag is a candidate for removal. */
+  issues: FeatureFlagIssue[];
+}
+
+/** A flag that code declares and that has no row in the database. */
+export interface FeatureFlagMissingDto {
+  name: string;
+  description: string;
+  owner: string;
+  /** The value every consumer reads until the flag is created. */
+  default: boolean;
+}
+
+export interface FeatureFlagListDto {
+  flags: FeatureFlagDto[];
+  missing: FeatureFlagMissingDto[];
+}
+
+export interface FeatureFlagHistoryDto {
+  id: number;
+  name: string;
+  action: 'create' | 'update' | 'delete';
+  before: FeatureFlagUpsertDto | null;
+  after: FeatureFlagUpsertDto | null;
+  changedAt: number;
+  changedBy: string;
+}

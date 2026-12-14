@@ -12,21 +12,27 @@ function row(name: string, enabled: boolean): FeatureFlagRow {
     name,
     enabled,
     description: '',
+    owner: '',
+    removeBy: null,
+    isPublic: true,
+    rolloutPercent: 100,
+    allowlist: [],
+    createdAt: MOCK_NOW,
     updatedAt: MOCK_NOW,
     updatedBy: 'admin@example.com',
   };
 }
 
-describe('FeatureFlag.getFlagMap', () => {
+const FLAGS = [row('new-checkout', true), row('old-nav', false)];
+
+describe('FeatureFlag.getCachedFlags', () => {
   let findAllSpy: jest.SpyInstance;
 
   beforeEach(() => {
     jest.useFakeTimers();
     jest.setSystemTime(MOCK_NOW);
     FeatureFlag.setCacheTtlMs(TTL_MS);
-    findAllSpy = jest
-      .spyOn(FeatureFlag, 'findAll')
-      .mockResolvedValue([row('new-checkout', true), row('old-nav', false)]);
+    findAllSpy = jest.spyOn(FeatureFlag, 'findAll').mockResolvedValue(FLAGS);
   });
 
   afterEach(() => {
@@ -37,75 +43,72 @@ describe('FeatureFlag.getFlagMap', () => {
   it('throws when no cache TTL is configured', async () => {
     await jest.isolateModulesAsync(async () => {
       const fresh = await import('./feature-flag');
-      await expect(fresh.FeatureFlag.getFlagMap()).rejects.toThrow(
+      await expect(fresh.FeatureFlag.getCachedFlags()).rejects.toThrow(
         'FeatureFlag cache TTL is not configured'
       );
     });
   });
 
-  it('returns each flag name mapped to its state', async () => {
-    await expect(FeatureFlag.getFlagMap()).resolves.toEqual({
-      'new-checkout': true,
-      'old-nav': false,
-    });
+  it('returns every flag', async () => {
+    await expect(FeatureFlag.getCachedFlags()).resolves.toEqual(FLAGS);
   });
 
   it('serves reads inside the TTL from the cache', async () => {
-    await FeatureFlag.getFlagMap();
+    await FeatureFlag.getCachedFlags();
     jest.setSystemTime(MOCK_NOW + TTL_MS - 1);
-    await FeatureFlag.getFlagMap();
+    await FeatureFlag.getCachedFlags();
     expect(findAllSpy).toHaveBeenCalledTimes(1);
   });
 
   it('reads the database again after the TTL', async () => {
-    await FeatureFlag.getFlagMap();
+    await FeatureFlag.getCachedFlags();
     findAllSpy.mockResolvedValue([row('new-checkout', false)]);
     jest.setSystemTime(MOCK_NOW + TTL_MS);
-    await expect(FeatureFlag.getFlagMap()).resolves.toEqual({
-      'new-checkout': false,
-    });
+    await expect(FeatureFlag.getCachedFlags()).resolves.toEqual([
+      row('new-checkout', false),
+    ]);
   });
 
   it('reads the database on every call when the TTL is 0', async () => {
     FeatureFlag.setCacheTtlMs(0);
-    await FeatureFlag.getFlagMap();
-    await FeatureFlag.getFlagMap();
+    await FeatureFlag.getCachedFlags();
+    await FeatureFlag.getCachedFlags();
     expect(findAllSpy).toHaveBeenCalledTimes(2);
   });
 
   it('reads the database again after invalidateCache', async () => {
-    await FeatureFlag.getFlagMap();
+    await FeatureFlag.getCachedFlags();
     FeatureFlag.invalidateCache();
-    await FeatureFlag.getFlagMap();
+    await FeatureFlag.getCachedFlags();
     expect(findAllSpy).toHaveBeenCalledTimes(2);
   });
 
   it('shares one query among concurrent readers', async () => {
-    await Promise.all([FeatureFlag.getFlagMap(), FeatureFlag.getFlagMap()]);
+    await Promise.all([
+      FeatureFlag.getCachedFlags(),
+      FeatureFlag.getCachedFlags(),
+    ]);
     expect(findAllSpy).toHaveBeenCalledTimes(1);
   });
 
   it('rejects when the first query fails', async () => {
     findAllSpy.mockRejectedValue(new Error('ECONNREFUSED'));
-    await expect(FeatureFlag.getFlagMap()).rejects.toThrow('ECONNREFUSED');
+    await expect(FeatureFlag.getCachedFlags()).rejects.toThrow('ECONNREFUSED');
   });
 
-  it('serves the last good map when a later query fails', async () => {
-    await FeatureFlag.getFlagMap();
+  it('serves the last good flags when a later query fails', async () => {
+    await FeatureFlag.getCachedFlags();
     findAllSpy.mockRejectedValue(new Error('ECONNREFUSED'));
     jest.setSystemTime(MOCK_NOW + TTL_MS);
-    await expect(FeatureFlag.getFlagMap()).resolves.toEqual({
-      'new-checkout': true,
-      'old-nav': false,
-    });
+    await expect(FeatureFlag.getCachedFlags()).resolves.toEqual(FLAGS);
   });
 
   it('waits one TTL before it retries a failed query', async () => {
-    await FeatureFlag.getFlagMap();
+    await FeatureFlag.getCachedFlags();
     findAllSpy.mockRejectedValue(new Error('ECONNREFUSED'));
     jest.setSystemTime(MOCK_NOW + TTL_MS);
-    await FeatureFlag.getFlagMap();
-    await FeatureFlag.getFlagMap();
+    await FeatureFlag.getCachedFlags();
+    await FeatureFlag.getCachedFlags();
     expect(findAllSpy).toHaveBeenCalledTimes(2);
   });
 });

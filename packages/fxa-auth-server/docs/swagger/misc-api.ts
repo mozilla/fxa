@@ -79,9 +79,23 @@ const FEATURE_FLAGS_GET = {
   description: 'feature-flags',
   notes: [
     swaggerText`
-      Returns every feature flag as a map of flag name
-      to enabled state. Values are cached per auth-server process, so a change
-      made in the admin panel takes up to the configured cache TTL to appear.
+      Returns the rule of every public feature flag, keyed by flag name. A rule
+      has the kill switch (enabled), the rollout percentage (rollout)
+      and the hashed allowlist (allow). Clients evaluate rules with
+      @fxa/shared/feature-flags. Values are cached per auth-server process,
+      so a change made in the admin panel takes up to the configured cache TTL
+      to appear.
+    `,
+  ],
+};
+
+const FEATURE_FLAGS_INTERNAL_GET = {
+  ...TAGS_MISC,
+  description: 'feature-flags/internal',
+  notes: [
+    swaggerText`
+      Returns the rule of every feature flag, server-only flags included. For
+      other FxA services. Requires the feature flag bearer secret.
     `,
   ],
 };
@@ -91,6 +105,7 @@ const API_DOCS = {
   ACCOUNT_SESSIONS_LOCATIONS_GET,
   GEO_ELIGIBILITY_GET,
   FEATURE_FLAGS_GET,
+  FEATURE_FLAGS_INTERNAL_GET,
   NEWSLETTERS_POST,
   OAUTH_ID_TOKEN_VERIFY_POST,
   SUPPORT_TICKET_POST,

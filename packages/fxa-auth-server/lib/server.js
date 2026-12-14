@@ -746,6 +746,14 @@ async function create(
   );
   server.auth.strategy('supportSecret', 'supportSecret');
 
+  if (config.featureFlags.internalSecret) {
+    server.auth.scheme(
+      'featureFlagsSecret',
+      sharedSecretAuth.strategy(`Bearer ${config.featureFlags.internalSecret}`)
+    );
+    server.auth.strategy('featureFlagsSecret', 'featureFlagsSecret');
+  }
+
   server.auth.strategy('pubsub', 'jwt', pubsubAuth.strategy(config));
 
   server.auth.scheme(

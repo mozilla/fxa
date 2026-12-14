@@ -199,6 +199,19 @@ const convictConf = convict({
       default: 10000,
       env: 'FEATURE_FLAGS_CACHE_TTL_MS',
     },
+    internalSecret: {
+      doc: 'Bearer secret that other FxA services send to read every feature flag, server-only flags included, from GET /v1/feature-flags/internal. The route is not registered when this is empty.',
+      format: String,
+      default: '',
+      sensitive: true,
+      env: 'FEATURE_FLAGS_INTERNAL_SECRET',
+    },
+    overrides: {
+      doc: 'JSON object of flag name to boolean that forces flag values for every consumer, for example {"new-checkout":true}. Only applied when env is dev or test.',
+      format: String,
+      default: '',
+      env: 'FEATURE_FLAGS_OVERRIDES',
+    },
   },
   geoEligibility: {
     rules: {
