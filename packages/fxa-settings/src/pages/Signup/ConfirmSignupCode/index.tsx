@@ -29,6 +29,7 @@ import FormVerifyCode, {
   FormAttributes,
 } from '../../../components/FormVerifyCode';
 import { EmailCodeImage } from '../../../components/images';
+import { CmsLogoImage } from '../../../components/CmsLogo';
 import { ResendStatus } from 'fxa-settings/src/lib/types';
 import {
   isOAuthIntegration,
@@ -410,7 +411,7 @@ const ConfirmSignupCode = ({
       {cmsInfo ? (
         <>
           {cmsInfo.shared.logoUrl && cmsInfo.shared.logoAltText && (
-            <img
+            <CmsLogoImage
               data-testid="cms-logo"
               src={cmsInfo.shared.logoUrl}
               alt={cmsInfo.shared.logoAltText}
