@@ -333,5 +333,23 @@ describe('support agents', () => {
         )
       ).throws(`Unknown group ${AdminPanelGroup.AdminStage}`);
     });
+
+    it('allows read-only groups to view Relay account details', () => {
+      expect(
+        prodGuard.allow(
+          AdminPanelFeature.RelayAccountDetails,
+          AdminPanelGroup.ReadOnlyProd
+        )
+      ).true;
+    });
+
+    it('denies unknown groups Relay account details', () => {
+      expect(
+        prodGuard.allow(
+          AdminPanelFeature.RelayAccountDetails,
+          AdminPanelGroup.None
+        )
+      ).false;
+    });
   });
 });

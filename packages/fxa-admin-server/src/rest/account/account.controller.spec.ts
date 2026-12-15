@@ -41,6 +41,7 @@ import {
 } from '../../event-logging/event-logging.service';
 import { BasketService } from '../../newsletters/basket.service';
 import { SubscriptionsService } from '../../subscriptions/subscriptions.service';
+import { RelayService } from '../../relay/relay.service';
 import {
   AccountDeleteStatus,
   AccountDisableStatus,
@@ -106,6 +107,7 @@ describe('AccountController', () => {
     first: jest.Mock;
   };
   let basketService: { getUserToken: jest.Mock; unsubscribeAll: jest.Mock };
+  let relayService: { getRelayAccount: jest.Mock };
 
   const MOCK_UID = 'f9416ce3703e4916a4cd6b1e665a3f1a';
   const MOCK_CREDENTIAL_ID = 'AQIDBAUGBwgJCg';
@@ -176,6 +178,9 @@ describe('AccountController', () => {
       getUserToken: jest.fn(),
       unsubscribeAll: jest.fn().mockResolvedValue(true),
     };
+    relayService = {
+      getRelayAccount: jest.fn().mockResolvedValue(null),
+    };
 
     db = createMock<DatabaseService>({
       account: { query: jest.fn().mockReturnValue(accountQuery) } as any,
@@ -206,6 +211,7 @@ describe('AccountController', () => {
         stub(FirestoreService),
         { provide: ProfileClient, useValue: profileClient },
         stub(FidoMdsService),
+        { provide: RelayService, useValue: relayService },
         { provide: Firestore, useValue: {} },
       ],
     }).compile();
@@ -1210,6 +1216,34 @@ describe('AccountController', () => {
         'passwordlessSyncStale',
         'prfEnabled',
       ]);
+    });
+  });
+
+  describe('relay', () => {
+    const MOCK_RELAY_ACCOUNT = {
+      status: 'found' as const,
+      totalMasks: 14,
+      tier: 'phone' as const,
+    };
+
+    it('returns the Relay account for the uid', async () => {
+      relayService.getRelayAccount.mockResolvedValue(MOCK_RELAY_ACCOUNT);
+
+      await expect(controller.relay(mockAccount)).resolves.toEqual(
+        MOCK_RELAY_ACCOUNT
+      );
+    });
+
+    it('looks the account up by uid', async () => {
+      await controller.relay(mockAccount);
+
+      expect(relayService.getRelayAccount).toHaveBeenCalledWith(MOCK_UID);
+    });
+
+    it('returns null when the Relay feature is disabled', async () => {
+      relayService.getRelayAccount.mockResolvedValue(null);
+
+      await expect(controller.relay(mockAccount)).resolves.toBeNull();
     });
   });
 });

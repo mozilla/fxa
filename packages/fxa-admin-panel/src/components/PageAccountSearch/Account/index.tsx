@@ -16,6 +16,7 @@ import {
 import { AdminPanelFeature } from '@fxa/shared/guards';
 import Guard from '../../Guard';
 import Subscription from '../Subscription';
+import Relay from '../Relay';
 import { ConnectedServices } from '../ConnectedServices';
 import { AccountAuthorizations } from '../AccountAuthorizations';
 import { SyncDataDeletion } from '../SyncDataDeletion';
@@ -117,6 +118,7 @@ export const Account = ({
   recoveryPhone,
   passkeys,
   accountAuthorizations,
+  relay,
 }: AccountProps) => {
   const [showAllSecurityEvents, setShowAllSecurityEvents] = useState(false);
   const createdAtDate = getFormattedDate(createdAt);
@@ -562,6 +564,13 @@ export const Account = ({
 
         <h3 className="header-lg">Carts</h3>
         <Carts carts={carts} />
+
+        {relay && (
+          <Guard features={[AdminPanelFeature.RelayAccountDetails]}>
+            <h3 className="header-lg">Relay</h3>
+            <Relay {...relay} />
+          </Guard>
+        )}
 
         <Guard features={[AdminPanelFeature.ConnectedServices]}>
           <h3 className="header-lg">Connected Services</h3>
