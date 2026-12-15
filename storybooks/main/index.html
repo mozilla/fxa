@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit a5d4631ab463bf3400fa1595cef047ec35b8d918</title>
+  <title>Storybooks for commit 9cf6dd133e2cedcfd317430b42a5a1cba5657083</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit a5d4631ab463bf3400fa1595cef047ec35b8d918</h1>
+  <h1>Storybooks for commit 9cf6dd133e2cedcfd317430b42a5a1cba5657083</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,22 +32,19 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/15/2026, 12:18:40 AM UTC</dd>
+    <dd>12/15/2026, 5:19:44 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>fix(pairing): close the channel once pairing completes (#21980)</pre></dd>
+    <dd><pre>chore(payments-api): remove metering (#21896)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
-
-* Neither device closed the pairing channel after a completed pairing, so the socket died later under an open success page.
-* Every lost socket was sent to Sentry as an error, duplicating the warning the integration already sends for a pairing lost in progress.
+- Metering now runs in its own service
+- Nothing within this repo uses the metering lib
 
 This commit:
+- Removes metering controllers, providers, config, entrypoints and pm2/Nx targets from payments-api
+- Deletes the metering lib and Strapi-related queries
 
-* Closes the channel on the authority when pairing reaches Complete.
-* Closes the channel on the supplicant when pairing reaches Complete.
-* Logs a lost socket to the console instead of capturing an exception.
-
-Closes #FXA-15274</pre></dd>
+Closes ENT-113</pre></dd>
   </dl>
 </body>
 </html>

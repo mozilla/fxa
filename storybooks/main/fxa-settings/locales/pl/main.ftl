@@ -231,6 +231,12 @@ button-passkey-signin = Zaloguj się za pomocą klucza dostępu
 button-passkey-signin-loading = Bezpieczne logowanie…
 
 
+dark-mode-toggle-light = Jasny
+dark-mode-toggle-dark = Ciemny
+dark-mode-toggle-system = Motyw systemu
+dark-mode-toggle-label = Przełącz motyw
+
+
 datablock-download =
     .message = Pobrano
 datablock-copy =
@@ -270,6 +276,12 @@ device-info-block-location-unknown = Nieznane położenie
 device-info-browser-os = { $browserName } w systemie { $genericOSName }
 device-info-browser-device = { $browserName } na urządzeniu { $deviceName }
 device-info-ip-address = Adres IP: { $ipAddress }
+
+
+firefox-promo-banner-mobile-description = Synchronizuj karty, zakładki i hasła między urządzeniami. Wszystkie dane pozostają przy tym bezpiecznie zaszyfrowane.
+firefox-promo-banner-mobile-cta = Połącz urządzenie
+firefox-promo-banner-switch-description = Po przejściu na { -brand-firefox(case: "acc") } możesz przenieść zakładki, hasła, historię i inne dane, by od razu zacząć przeglądać internet.
+firefox-promo-banner-switch-cta = Przejdź na { -brand-firefox(case: "acc") }
 
 
 footer-nav-label = Stopka
@@ -349,10 +361,14 @@ checkmark-success-icon-aria-label =
     .aria-label = Powodzenie
 checkmark-enabled-icon-aria-label =
     .aria-label = Włączone
+chevron-right-icon-aria-label =
+    .aria-label = Szewron w prawo
 close-icon-aria-label =
     .aria-label = Zamknij komunikat
 code-icon-aria-label =
     .aria-label = Kod
+edit-icon-aria-label =
+    .aria-label = Edytuj
 error-icon-aria-label =
     .aria-label = Błąd
 info-icon-aria-label =
@@ -433,6 +449,9 @@ remember-password-signin-link = Zaloguj się
 locale-toggle-select-label = Wybierz język
 locale-toggle-browser-default = Domyślny język przeglądarki
 error-bad-request = Błędne żądanie
+
+
+pair-unsupported-hint-learn-more-link = Więcej informacji
 
 
 password-strength-long-instruction = Wybierz silne hasło, którego wcześniej nie używano na innych witrynach. Upewnij się, że spełnia ono wymagania bezpieczeństwa:
@@ -571,6 +590,9 @@ dc-opt-in-out-error-2 = Przepraszamy, wystąpił problem podczas zmieniania pref
 dc-learn-more = Więcej informacji
 
 
+dc-subheader-synced-data = Synchronizowane dane
+dc-synced-data-content = Usuń zsynchronizowane dane przechowywane na serwerach { -brand-mozilla(case: "gen") }. Nie spowoduje to automatycznego usunięcia danych z urządzeń ani wyłączenia synchronizacji. Aby wybrać dane synchronizowane na tym urządzeniu, w ustawieniach przeglądarki { -brand-firefox } <accountSettingsLink>otwórz panel „Konto i synchronizacja”</accountSettingsLink>.
+dc-synced-data-delete-button = Usuń zsynchronizowane dane
 drop-down-menu-title-2 = Menu { -product-mozilla-account(capitalization: "lower", case: "gen") }
 drop-down-menu-signed-in-as-v2 = Zalogowano jako
 drop-down-menu-sign-out = Wyloguj się
@@ -578,6 +600,21 @@ drop-down-menu-sign-out-error-2 = Przepraszamy, wystąpił problem z wylogowani
 
 
 flow-container-back = Wstecz
+
+
+delete-sync-data-step-1 = 1. krok z 2
+delete-sync-data-confirm-pwd-heading = Wpisz hasło ponownie w celach bezpieczeństwa
+delete-sync-data-confirm-pwd-input-label = Wpisz hasło
+delete-sync-data-confirm-pwd-submit-button = Kontynuuj
+
+
+delete-sync-data-step-2 = 2. krok z 2
+delete-sync-data-heading = Czy usunąć zsynchronizowane dane?
+delete-sync-data-content = Spowoduje to usunięcie zsynchronizowanych danych z serwerów { -brand-mozilla(case: "gen") }, ale nie z Twoich urządzeń. Jeśli synchronizacja jest włączona, dane zostaną ponownie przesłane na serwery { -brand-mozilla(case: "gen") }. Synchronizacja będzie kontynuowana na wszystkich urządzeniach, na których jesteś zalogowany.
+delete-sync-data-unknown-device = Nierozpoznane urządzenie
+delete-sync-data-cancel = Anuluj
+delete-sync-data-delete = Usuń
+delete-sync-data-delete-and-sign-out = Usuń i wyloguj się
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Wpisz hasło ponownie w celach bezpieczeństwa
@@ -840,6 +877,13 @@ delete-account-cancel-button = Anuluj
 delete-account-delete-button-2 = Usuń
 
 
+delete-sync-data-page-title = Usuń zsynchronizowane dane
+delete-sync-data-success = Twoje zsynchronizowane dane zostały usunięte z serwerów { -brand-mozilla(case: "gen") }.
+delete-sync-data-success-still-signed-in = Twoje zsynchronizowane dane zostały usunięte z serwerów { -brand-mozilla(case: "gen") }. Zostaną ponownie zsynchronizowane z urządzeń, na których nadal jesteś zalogowany.
+delete-sync-data-error = Nie udało się usunąć zsynchronizowanych danych z serwerów { -brand-mozilla(case: "gen") }. Spróbuj ponownie później.
+delete-sync-data-sign-out-error = Twoje zsynchronizowane dane zostały usunięte z serwerów { -brand-mozilla(case: "gen") }. Nie udało się wylogować z niektórych urządzeń. Spróbuj ponownie później.
+
+
 display-name-page-title =
     .title = Wyświetlana nazwa
 display-name-input =
@@ -851,6 +895,9 @@ display-name-success-alert-2 = Zaktualizowano wyświetlaną nazwę
 
 
 page-passkey-add-cancel = Anuluj
+
+
+page-passkey-add-success = Utworzono klucz dostępu
 
 
 recent-activity-title = Ostatnie działania na koncie
@@ -993,6 +1040,8 @@ tfa-row-backup-phone-description-v2 = To najłatwiejsza metoda odzyskiwania, je�
 tfa-row-backup-phone-sim-swap-risk-link = Więcej informacji o ryzyku zamiany karty SIM
 passkey-sub-row-created-date = Utworzono: { $createdDate }
 passkey-sub-row-last-used-date = Ostatnio użyto: { $lastUsedDate }
+passkey-sub-row-remove-button = Usuń
+passkey-delete-modal-heading = Czy usunąć klucz dostępu?
 passkey-delete-modal-cancel-button = Anuluj
 passkey-rename-cancel-button = Anuluj
 
@@ -1011,6 +1060,9 @@ row-defaults-status = Brak
 
 
 passkey-row-header = Klucze dostępu
+passkey-row-action-create = Utwórz
+passkey-row-action-create-label = Utwórz klucz dostępu
+passkey-row-description = Loguj się na konto łatwiej i bezpieczniej za pomocą telefonu lub innego obsługiwanego urządzenia.
 
 
 rk-header-1 = Klucz odzyskiwania konta
@@ -1172,6 +1224,8 @@ index-account-info = { -product-mozilla-account } odblokowuje również dostęp 
 index-email-input =
     .label = Wpisz adres e-mail
 index-account-delete-success = Pomyślnie usunięto konto
+index-delete-sync-data-success = Twoje zsynchronizowane dane zostały usunięte z serwerów { -brand-mozilla(case: "gen") }.
+index-delete-sync-data-success-still-signed-in = Twoje zsynchronizowane dane zostały usunięte z serwerów { -brand-mozilla(case: "gen") }. Zostaną ponownie zsynchronizowane z urządzeń, na których nadal jesteś zalogowany.
 index-email-bounced = Wiadomość z potwierdzeniem została zwrócona. Błąd w adresie e-mail?
 
 
@@ -1317,12 +1371,16 @@ pair2-authority-download-firefox-heading = Otwórz { -brand-firefox(case: "acc")
 pair2-authority-download-firefox-cta = Pobierz przeglądarkę { -brand-firefox }
 
 
+pair2-authority-sync-success-description-v2 = Synchronizacja jest w toku. Wyświetlenie zsynchronizowanych danych może chwilę potrwać. W tym czasie możesz kontynuować przeglądanie.
 pair2-authority-sync-success-page-title = Połączono urządzenie
 
 
 pair2-authority-timeout-and-cancel-try-again-button = Spróbuj ponownie
 pair2-authority-timeout-and-cancel-sync-settings-button = Ustawienia synchronizacji
 pair2-authority-timeout-and-cancel-timeout-page-title = Upłynął limit czasu połączenia
+
+
+pair2-supplicant-approve-sign-in-cancel-button = Anuluj
 
 
 pair2-supplicant-connect-this-device-heading = Czy połączyć to urządzenie z Twoim kontem?
@@ -1344,6 +1402,7 @@ pair2-supplicant-connect-hint-page-title = Dokończ powiązanie w aplikacji
 pair2-supplicant-ready-to-scan-page-title = Gotowy do skanowania
 
 
+pair2-supplicant-sync-success-description-v2 = Synchronizacja jest w toku. Wyświetlenie zsynchronizowanych danych może chwilę potrwać. W tym czasie możesz kontynuować przeglądanie.
 pair2-supplicant-sync-success-page-title = Połączono urządzenie
 
 
@@ -1475,6 +1534,8 @@ reset-password-complete-recovery-key-download-info =
     nie będziesz mieć dostępu do tej strony.</b>
 
 
+server-error-heading = Błąd 500
+server-error-description = Coś się nie powiodło. Zostaliśmy o tym powiadomieni i zaraz się tym zajmiemy.
 server-error-page-title = Błąd serwera
 
 
@@ -1644,3 +1705,6 @@ signup-confirmed-sync-description-v2 = Twoje hasła, adresy, zakładki, historia
 signup-confirmed-sync-add-device-link = Dodaj następne urządzenie
 signup-confirmed-sync-manage-sync-button = Zarządzaj synchronizacją
 signup-confirmed-sync-set-password-success-banner = Utworzono hasło synchronizacji
+
+
+update-firefox-download-button = Pobierz najnowszą wersję
