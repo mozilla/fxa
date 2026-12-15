@@ -378,6 +378,8 @@ error-bad-request-page-title = Hatalı istek
 pair-unsupported-hint-step-close-page = Bu sayfayı kapatın
 # <b> emphasises the name of the button the user taps in Firefox
 pair-unsupported-hint-step-app-menu = <b>Uygulama menüsüne</b> dokunun
+# <b> emphasises the name of the menu item the user taps in Firefox
+pair-unsupported-hint-step-sign-in = <b>Giriş yapın</b>, ardından kodu tarayın
 # Opens a Mozilla support article about connecting a device without a QR code
 pair-unsupported-hint-learn-more-link = Daha fazla bilgi al
 
@@ -1020,6 +1022,11 @@ delete-account-delete-button-2 = Sil
 
 delete-sync-data-page-title = Eşitlenmiş verileri sil
 delete-sync-data-back-button-title = Ayarlara dön
+# Shown in Settings after the user deletes their synced data and signs out of every device
+delete-sync-data-success = Eşitlenmiş verileriniz { -brand-mozilla } sunucularından silindi.
+# Shown in Settings after the user deletes their synced data but stays signed in on at least one device
+delete-sync-data-success-still-signed-in = Eşitlenmiş verileriniz { -brand-mozilla } sunucularından silindi. Giriş yapmış olduğunuz cihazlardaki veriler yeniden eşitlenecek.
+delete-sync-data-error = { -brand-mozilla } sunucularındaki eşitlenmiş verilerinizi silemedik. Daha sonra yeniden deneyin.
 
 ## Display name page
 
@@ -1114,6 +1121,12 @@ recent-activity-account-recovery-codes-set = Kurtarma kodları ayarlandı
 recent-activity-account-passkey-wrap-created = Eşitleme için geçiş anahtarı etkinleştirildi
 # A passkey is a sign-in method that replaces a password. This string is shown when an attempt to set a passkey up to unlock the user's synced browser data did not complete.
 recent-activity-account-passkey-wrap-creation-failure = Geçiş anahtarıyla eşitleme kurulamadı
+# A passkey is a sign-in method that replaces a password. This string is shown when a passkey that could unlock the user's synced browser data had that access turned off, leaving the passkey itself usable for signing in.
+recent-activity-account-passkey-wrap-deleted = Geçiş anahtarının eşitleme erişimi kaldırıldı
+# A passkey is a sign-in method that replaces a password. This string is shown when an attempt to turn off a passkey's access to the user's synced browser data did not complete.
+recent-activity-account-passkey-wrap-deletion-failure = Geçiş anahtarının eşitleme erişimi kaldırılamadı
+# A passkey is a sign-in method that replaces a password. Resetting a forgotten password re-encrypts the user's synced browser data, which their passkeys can no longer unlock. This string is shown when that happened and the passkeys need to be set up for syncing again.
+recent-activity-account-passkey-wrap-invalidated = Parola sıfırlandıktan sonra geçiş anahtarlarının eşitleme erişimi kaldırıldı
 # Security event was recorded, but the activity details are unknown or not shown to user
 recent-activity-unknown = Diğer hesap etkinlikleri
 
@@ -1288,14 +1301,23 @@ passkey-sub-row-created-date = Oluşturma: { $createdDate }
 #   $lastUsedDate (String) - a localized date string
 passkey-sub-row-last-used-date = Son kullanım: { $lastUsedDate }
 passkey-sub-row-delete-title = Geçiş anahtarını sil
+# Screen reader label for the icon button that deletes a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-delete-label = { $nickname } geçiş anahtarını sil
 # Button to remove a passkey from the user's account, shown on narrow screens
 passkey-sub-row-remove-button = Kaldır
 passkey-delete-modal-heading = Geçiş anahtarınız silinsin mi?
+passkey-delete-modal-content-v3 = Bu geçiş anahtarı hesabınızdan silinecektir. Giriş yapmak için parola, başka bir geçiş anahtarı veya bağlı bir hesap kullanmanız gerekecektir.
 passkey-delete-modal-cancel-button = Vazgeç
 passkey-delete-modal-confirm-button = Geçiş anahtarını sil
 passkey-delete-success = Geçiş anahtarı silindi
 passkey-delete-error = Geçiş anahtarınız silinirken bir sorun oluştu. Birkaç dakika sonra yeniden deneyin.
 passkey-sub-row-rename-title = Geçiş anahtarını yeniden adlandır
+# Screen reader label for the icon button that renames a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-rename-label = { $nickname } geçiş anahtarını yeniden adlandır
 passkey-rename-modal-heading = Geçiş anahtarını yeniden adlandır
 passkey-rename-modal-description = Bu geçiş anahtarına yeni bir ad verin.
 passkey-rename-input-label = Geçiş anahtarı adı
@@ -1524,6 +1546,12 @@ oauth-error-1000 = Bir şeyler yanlış gitti. Lütfen bu sekmeyi kapatıp yenid
 ## Passkey error messages
 ## Surfaced when a WebAuthn ceremony (registration or sign-in) fails.
 
+# User cancelled or dismissed the browser prompt, or the authenticator could not satisfy the options
+passkey-registration-error-not-allowed = Geçiş anahtarı kurulamadı veya kullanılamıyor. Yeniden deneyin ya da başka bir yöntem seçin.
+# Shown on NotAllowedError when the account already has passkeys (excludeCredentials was sent).
+# Firefox collapses user-cancel and duplicate-authenticator into the same error, but duplicate is
+# the far more likely cause when the user has existing passkeys, so we state it plainly.
+passkey-registration-error-not-allowed-existing = Bu cihazda geçiş anahtarı kurulamıyor. Cihaz zaten kaydedilmiş veya kurulum işlemi iptal edilmiş olabilir.
 # The ceremony timed out before the user responded
 passkey-registration-error-timeout = Geçiş anahtarı kurulumu iptal edildi. Yeniden deneyin.
 passkey-registration-canceled-v2 = Geçiş anahtarı kurulumu zaman aşımına uğradı veya iptal edildi.
@@ -1543,6 +1571,12 @@ passkey-registration-error-could-not-complete-link = Daha fazla bilgi alın
 passkey-registration-error-security = Bu sayfada geçiş anahtarı oluşturulamaz. Güvenli siteyi kullanarak tekrar deneyin.
 # A credential for this RP already exists on the authenticator (excludeCredentials match)
 passkey-registration-error-invalid-state = Bu geçiş anahtarı zaten kayıtlı. Giriş yapmak için bu anahtarı kullanın veya farklı bir geçiş anahtarı ekleyin.
+# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
+passkey-registration-error-not-readable = Kimlik doğrulama uygulamasına erişilemedi. Yeniden deneyin veya başka bir yöntem seçin.
+# Attestation constraints or device-specific restrictions can't be met
+passkey-registration-error-constraint = Bu cihazda geçiş anahtarı kurulamıyor. Başka bir yöntem veya cihaz deneyin.
+# Catch-all for unexpected errors during registration (TypeError, DataError, EncodingError, OperationError, UnknownError)
+passkey-registration-error-unexpected = Geçiş anahtarı kurulamadı. Yeniden deneyin veya başka bir yöntem seçin.
 # Shown as a warning (not error) banner when a passkey sign-in is cancelled, no passkey is
 # available on this device, or the authenticator can't satisfy the request. Copy stays neutral and
 # points the user to another way to sign in.
@@ -1553,6 +1587,8 @@ passkey-authentication-trouble-description = Yeniden deneyin veya farklı bir gi
 # Label for the support link in the passkey sign-in trouble message; opens a SUMO article about
 # using passkeys.
 passkey-authentication-trouble-link = Geçiş anahtarları nasıl kullanılır?
+# User cancelled or dismissed the browser prompt, or no passkey is available / verification failed
+passkey-authentication-error-not-allowed = Geçiş anahtarıyla giriş yapılamadı veya bu seçenek kullanılamıyor. Yeniden deneyin ya da başka bir yöntem seçin.
 # The ceremony timed out before the user responded
 passkey-authentication-error-timeout = Geçiş anahtarı isteği zaman aşımına uğradı. Lütfen yeniden deneyin.
 # Shown in a warning (not error) banner when the passkey sign-in ceremony times out.

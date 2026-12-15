@@ -1044,7 +1044,7 @@ se-refresh-email =
 se-unverified-2 = onbevestigd
 se-resend-code-2 =
     Bevestiging vereist. <button>Verzend de bevestigingscode opnieuw</button>
-    als deze niet in uw Postvak IN of uw map Ongewenste post staat.
+    als deze niet in uw Postvak IN of uw spammap staat.
 se-make-primary = Primair maken
 se-default-content = Toegang tot uw account als u niet kunt aanmelden op uw primaire e-mailadres.
 se-content-note-1 =

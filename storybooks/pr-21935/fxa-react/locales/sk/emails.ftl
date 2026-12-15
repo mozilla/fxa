@@ -439,7 +439,6 @@ verifyAccountChange-preview =
     { $expirationTime ->
         [one] Platnosť tohto kódu vyprší o { $expirationTime } minútu.
         [few] Platnosť tohto kódu vyprší o { $expirationTime } minúty.
-        [many] Platnosť tohto kódu vyprší o { $expirationTime } minút.
        *[other] Platnosť tohto kódu vyprší o { $expirationTime } minút.
     }
 verifyAccountChange-title = Meníte si informácie o účte?
@@ -452,7 +451,6 @@ verifyAccountChange-expiry-notice =
     { $expirationTime ->
         [one] Jeho platnosť vyprší o { $expirationTime } minútu.
         [few] Jeho platnosť vyprší o { $expirationTime } minúty.
-        [many] Jeho platnosť vyprší o { $expirationTime } minút.
        *[other] Jeho platnosť vyprší o { $expirationTime } minút.
     }
 # Variables:

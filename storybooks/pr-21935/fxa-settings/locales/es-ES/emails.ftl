@@ -99,7 +99,7 @@ automated-email-reset-pwd-plaintext-v3 = Si no realizaste esta acción, restable
 # Followed by link to https://accounts.firefox.com/settings#two-step-authentication
 automated-email-reset-two-factor-plaintext = Además, restablece la autenticación en dos pasos en:
 automated-email-sign-in =
-    Este correo electrónico se ha enviado automáticamente. Si no has autorizado este cambio, revisa la configuración de seguridad de tu cuenta.
+    Este correo electrónico se ha enviado automáticamente. Si no has autorizado este cambio, <a data-l10n-name="securitySettingsLink">revisa la configuración de seguridad de tu cuenta</a>.
     Para obtener más información, visita el <a data-l10n-name="supportLink">soporte de { -brand-mozilla }</a>.
 automated-email-sign-in-plaintext = Si no has autorizado este cambio, revisa la configuración de seguridad de tu cuenta en:
 brand-banner-message = ¿Sabías que cambiamos nuestro nombre de { -product-firefox-accounts } a { -product-mozilla-accounts }? <a data-l10n-name="learnMore">Saber más</a>

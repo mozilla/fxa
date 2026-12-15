@@ -340,18 +340,12 @@ next-coupon-submit = Použiť
 
 free-trial-content-trial-expires = Vaša bezplatná skúšobná doba vyprší dňa { $date }.
 free-trial-content-trial-cancelled = Vaša bezplatná skúšobná verzia bola zrušená.
-
-# Charge info strings - with tax, per interval
-
 free-trial-content-charge-info-with-tax-day = Po skončení bezplatnej skúšobnej doby dňa { $date } vám bude účtovaná suma vo výške { $amount } + { $tax } daň za každý deň.
 free-trial-content-charge-info-with-tax-week = Po skončení bezplatnej skúšobnej doby dňa { $date } vám bude účtovaná suma vo výške { $amount } + { $tax } daň za každý týždeň.
 free-trial-content-charge-info-with-tax-month = Po skončení bezplatnej skúšobnej doby dňa { $date } vám bude účtovaná suma vo výške { $amount } + { $tax } daň za každý mesiac.
 free-trial-content-charge-info-with-tax-halfyear = Po skončení bezplatnej skúšobnej doby dňa { $date } vám bude každých šesť mesiacov účtovaná suma vo výške { $amount } + { $tax } daň.
 free-trial-content-charge-info-with-tax-year = Po skončení bezplatnej skúšobnej doby dňa { $date } vám bude účtovaná suma vo výške { $amount } + { $tax } daň ročne.
 free-trial-content-charge-info-with-tax-default = Po skončení bezplatnej skúšobnej doby dňa { $date } vám bude účtovaná suma { $amount } + { $tax } daň.
-
-# Charge info strings - no tax, per interval
-
 free-trial-content-charge-info-no-tax-day = Po skončení bezplatnej skúšobnej doby dňa { $date } vám bude účtovaná suma { $amount } za deň.
 free-trial-content-charge-info-no-tax-week = Po skončení bezplatnej skúšobnej doby dňa { $date } vám bude účtovaná suma { $amount } týždenne.
 free-trial-content-charge-info-no-tax-month = Po skončení bezplatnej skúšobnej doby dňa { $date } vám bude mesačne účtovaná suma { $amount }.
@@ -385,17 +379,14 @@ free-trial-content-link-view-invoice-aria = Zobraziť faktúru za { $productName
 free-trial-content-trial-ended = Vaša bezplatná skúšobná doba skončila dňa <bold>{ $date }</bold>.
 free-trial-content-could-not-process-payment = Vašu platbu sa nepodarilo spracovať. Aktualizujte spôsob platby, aby ste obnovili prístup. Spracovanie môže trvať až 24 hodín a môže sa líšiť v závislosti od banky alebo spôsobu platby.
 free-trial-content-button-update-payment = Aktualizovať spôsob platby
-
-# Component - Header
-
 payments-header-help =
-    .title = Pomocník
-    .aria-label = Pomocník
     .alt = Pomocník
+    .aria-label = Pomocník
+    .title = Pomocník
 payments-header-bento =
-    .title = Produkty { -brand-mozilla }
-    .aria-label = Produkty { -brand-mozilla }
     .alt = Logo { -brand-mozilla(case: "gen") }
+    .aria-label = Produkty { -brand-mozilla }
+    .title = Produkty { -brand-mozilla }
 payments-header-bento-close =
     .alt = Zavrieť
 payments-header-bento-tagline = Ďalšie produkty od { -brand-mozilla(case: "gen") }, ktoré chránia vaše súkromie
@@ -406,7 +397,7 @@ payments-header-bento-firefox-relay = { -product-firefox-relay }
 payments-header-bento-vpn = { -product-mozilla-vpn }
 payments-header-bento-made-by-mozilla = Od spoločnosti { -brand-mozilla }
 payments-header-avatar =
-    .title = Ponuka { -product-mozilla-account(case: "gen", capitalization: "lower") }
+    .title = Ponuka { -product-mozilla-account(capitalization: "lower", case: "gen") }
 payments-header-avatar-icon =
     .alt = Profilová fotka účtu
 payments-header-avatar-expanded-signed-in-as = Prihlásený ako
@@ -435,8 +426,8 @@ interstitial-offer-button-keep-subscription = Ponechať si predplatné
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Načítava sa…
     .alt = Načítava sa…
+    .aria-label = Načítava sa…
 
 ## Payment method management page - Stripe
 
@@ -470,14 +461,12 @@ free-trial-start-title =
     { $trialDayLength ->
         [one] Začnite svoju { $trialDayLength }‑dňovú bezplatnú skúšobnú verziu
         [few] Začnite svoju { $trialDayLength }‑dňovú bezplatnú skúšobnú verziu
-        [many] Začnite svoju { $trialDayLength }‑dňovú bezplatnú skúšobnú verziu
        *[other] Začnite svoju { $trialDayLength }‑dňovú bezplatnú skúšobnú verziu
     }
 free-trial-success-title =
     { $trialDayLength ->
         [one] Vaša { $trialDayLength }‑dňová bezplatná skúšobná doba sa začala
         [few] Vaša { $trialDayLength }‑dňová bezplatná skúšobná doba sa začala
-        [many] Vaša { $trialDayLength }‑dňová bezplatná skúšobná doba sa začala
        *[other] Vaša { $trialDayLength }‑dňová bezplatná skúšobná doba sa začala
     }
 

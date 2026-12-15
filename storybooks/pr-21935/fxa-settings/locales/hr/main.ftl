@@ -397,6 +397,9 @@ dc-opt-in-success-2 = Hvala! Dijeljenje ovih podataka nam pomaže poboljšati { 
 dc-learn-more = Saznaj više
 
 
+dc-subheader-synced-data = Sinkronizirani podaci
+dc-synced-data-content = Izbriši sinkronizirane podatke spremljene na { -brand-mozilla } serverima. Ovo neće automatski izbrisati podatke na tvojim uređajima niti isključiti sinkronizaciju. Za upravljanje sinkronizacije na ovom uređaju, <accountSettingsLink>idi na Račun i sinkronizacija</accountSettingsLink> u { -brand-firefox } postavkama.
+dc-synced-data-delete-button = Izbriši sinkronizirane podatke
 drop-down-menu-title-2 = Izbornik za { -product-mozilla-account }
 drop-down-menu-signed-in-as-v2 = Prijavljen/a si kao
 drop-down-menu-sign-out = Odjava
@@ -404,6 +407,23 @@ drop-down-menu-sign-out-error-2 = Žao nam je. Došlo je do greške prilikom odj
 
 
 flow-container-back = Natrag
+
+
+delete-sync-data-step-1 = Korak 1 od 2
+delete-sync-data-confirm-pwd-heading = Iz sigurnosnih razloga ponovo upiši lozinku
+delete-sync-data-confirm-pwd-input-label = Upiši lozinku
+delete-sync-data-confirm-pwd-submit-button = Nastavi
+
+
+delete-sync-data-step-2 = Korak 2 od 2
+delete-sync-data-heading = Izbrisati sinkronizirane podatke?
+delete-sync-data-this-device = { $deviceName } (ovaj uređaj)
+delete-sync-data-unknown-device = Nepoznat uređaj
+delete-sync-data-sign-out-heading = Odjavi se za prekidanje sinkronizacije podataka
+delete-sync-data-sign-out-badge = Odjavi se
+delete-sync-data-cancel = Odustani
+delete-sync-data-delete = Izbriši
+delete-sync-data-delete-and-sign-out = Izbriši i odjavi se
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Iz sigurnosnih razloga ponovo upiši lozinku
@@ -585,6 +605,14 @@ delete-account-cancel-button = Odustani
 delete-account-delete-button-2 = Izbriši
 
 
+delete-sync-data-page-title = Izbriši sinkronizirane podatke
+delete-sync-data-back-button-title = Natrag na postavke
+delete-sync-data-success = Tvoji sinkronizirani podaci su izbrisani s { -brand-mozilla } servera.
+delete-sync-data-success-still-signed-in = Tvoji sinkronizirani podaci su izbrisani s { -brand-mozilla } servera. Podaci će se sinkronizirati natrag gdje god si još prijavljen/a.
+delete-sync-data-error = Nismo uspjeli izbrisati tvoje sinkronizirane podatke s { -brand-mozilla } servera. Pokušaj kasnije ponovo.
+delete-sync-data-sign-out-error = Tvoji sinkronizirani podaci su izbrisani s { -brand-mozilla } servera. Nismo se mogli odjaviti s nekih uređaja. Pokušaj kasnije ponovo.
+
+
 display-name-page-title =
     .title = Prikazano ime
 display-name-input =
@@ -691,6 +719,9 @@ tfa-row-backup-codes-add-cta = Dodaj
 tfa-row-backup-phone-change-cta = Promijeni
 tfa-row-backup-phone-add-cta = Dodaj
 tfa-row-backup-phone-delete-button = Ukloni
+passkey-sub-row-delete-label = Izbriši { $nickname }
+passkey-sub-row-remove-button = Ukloni
+passkey-sub-row-rename-label = Preimenuj { $nickname }
 
 
 switch-turn-off = Isključi
@@ -821,6 +852,8 @@ index-subheader-default = Nastavi na postavke računa
 index-cta = Registriraj se ili se prijavi
 index-email-input =
     .label = Upiši svoju e-mail adresu
+index-delete-sync-data-success = Tvoji su sinkronizirani podaci izbrisani s { -brand-mozilla } servera.
+index-delete-sync-data-success-still-signed-in = Tvoji sinkronizirani podaci su izbrisani s { -brand-mozilla } servera. Podaci će se sinkronizirati natrag gdje god si još prijavljen/a.
 
 
 inline-recovery-key-setup-download-header = Zaštiti svoj račun

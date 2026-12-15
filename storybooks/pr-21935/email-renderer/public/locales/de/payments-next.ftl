@@ -474,8 +474,8 @@ free-trial-success-title =
 free-trial-start-message-daily = Heute ist keine Zahlung erforderlich. Nach Ablauf der kostenlosen Testversion am { $endDate } werden Ihnen { $firstPrice }/Tag berechnet.
 free-trial-start-message-weekly = Heute ist keine Zahlung erforderlich. Ihnen werden { $firstPrice }/Woche nach Ende der kostenlosen Testversion am { $endDate } berechnet.
 free-trial-start-message-monthly = Heute ist keine Zahlung erforderlich. Nach Ende der kostenlosen Testversion am { $endDate } werden Ihnen { $firstPrice }/Monat berechnet.
-free-trial-start-message-halfyearly = Heute ist keine Zahlung erforderlich. Nach dem Ende der kostenlosen Testversion am { $endDate } werden Ihnen { $amount } pro 6 Monate berechnet.
-free-trial-start-message-yearly = Heute ist keine Zahlung erforderlich. Nach dem Ende der kostenlosen Testversion am { $endDate } werden Ihnen { $amount } pro Jahr berechnet.
+free-trial-start-message-halfyearly = Heute ist keine Zahlung erforderlich. Nach dem Ende der kostenlosen Testversion am { $endDate } werden Ihnen { $firstPrice } pro 6 Monate berechnet.
+free-trial-start-message-yearly = Heute ist keine Zahlung erforderlich. Nach dem Ende der kostenlosen Testversion am { $endDate } werden Ihnen { $firstPrice } pro Jahr berechnet.
 
 ##
 

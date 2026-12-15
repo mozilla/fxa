@@ -217,6 +217,13 @@ remember-password-signin-link = പ്രവേശിക്കുക
 # Users will see this heading when the URL or network request is malformed, e.g. a query parameter is required and is invalid
 error-bad-request = കേടായ അഭ്യൎത്ഥനം
 
+## PairUnsupportedHint - Part of the desktop-to-mobile pairing flow
+## Users see this on their mobile device when they open the pairing link
+## outside the Firefox app. It tells them how to finish pairing in Firefox.
+
+# Shown first when the page is open inside another app, which the user must close
+pair-unsupported-hint-step-close-page = ഈ താൾ അടയ്ക്കുക
+
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
