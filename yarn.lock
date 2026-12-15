@@ -29761,7 +29761,7 @@ __metadata:
     resolve: "npm:^1.22.8"
     resolve-url-loader: "npm:^5.0.0"
     sass-loader: "npm:^16.0.3"
-    semver: "npm:^7.7.1"
+    semver: "npm:^7.8.6"
     sinon: "npm:^22.1.0"
     source-map-loader: "npm:^5.0.0"
     storybook: "npm:^8.6.19"
@@ -29992,7 +29992,7 @@ __metadata:
     react-ga4: "npm:^2.1.0"
     reflect-metadata: "npm:^0.2.1"
     rxjs: "npm:^7.8.1"
-    semver: "npm:^7.7.1"
+    semver: "npm:^7.8.6"
     server-only: "npm:^0.0.1"
     set-value: "npm:^4.1.0"
     sinon: "npm:^22.1.0"
@@ -44033,6 +44033,15 @@ __metadata:
   bin:
     semver: bin/semver.js
   checksum: 10c0/b1f3127a5be8125a94f37188b361c212466c292c6910adce3ec106cff5dc211ccaedc4739c11bb70fda59d6fc1f040a9bca289f4e093451521a2372e5231fe0c
+  languageName: node
+  linkType: hard
+
+"semver@npm:^7.8.6":
+  version: 7.8.6
+  resolution: "semver@npm:7.8.6"
+  bin:
+    semver: bin/semver.js
+  checksum: 10c0/bf0a4d16eb067e5391323649e46b4a268644d7f8ee88e37c7668d35e861ec145b6e7df576d898007fc0d9a2cedcbc33f71460aa3bbea18eedfa5af58c064d7fe
   languageName: node
   linkType: hard
 
