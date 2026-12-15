@@ -1,0 +1,10 @@
+{
+  "commit": "9926424ba710ba15edbacd2d80452a99853fdb97",
+  "summary": "fix(pairing): reload scan_qr when re-entered without its integration",
+  "description": "Because:\n- Skipping the QR and pressing Back from settings showed the app error\n  page with \"Invalid integration type\".\n- Skip drops the pairing query, so the integration is rebuilt for\n  settings and Back renders scan_qr with it.\n\nThis commit:\n- Reloads scan_qr in place, behind a spinner, when its integration is\n  not the pairing authority.\n- Replaces the container test for the throw with tests for the reload.\n- Adds a Marionette spec that skips the QR, goes Back, and asserts the\n  app error page does not show.\n\nCloses #FXA-15140",
+  "timestamp": 1797298505000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
