@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit f69fdb86eb536f640df2cfaa44b7f73590e278f6</title>
+  <title>Storybooks for commit 1c4216233ec014ac3bc2d7fccea1e8d01f44c52e</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,24 +23,22 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit f69fdb86eb536f640df2cfaa44b7f73590e278f6</h1>
+  <h1>Storybooks for commit 1c4216233ec014ac3bc2d7fccea1e8d01f44c52e</h1>
   <ul>
     <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/15/2026, 7:03:53 PM UTC</dd>
+    <dd>12/15/2026, 11:10:25 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>feat(libs): add accountRiskBands models, functions and feature flags</pre></dd>
+    <dd><pre>refactor(libs): type accountRiskBands band and breakdown in the shared db types</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
-- Band sync and the admin panel need typed access to accountRiskBands, behind flags that start off.
+- Reads returned an untyped band and breakdown, while only writes were typed.
 
 This commit:
-- Adds accountRiskBands to the kysely types and a plain Objection model on admin-server&#039;s DatabaseService.
-- Adds libs/accounts/risk-band with get, upsert and delete; upsert leaves the override columns alone.
-- Adds an integration test, including the cascade on account delete.
-- Adds accountRiskBands.enabled to auth-server and featureFlags.accountRiskBands to admin-server.
+- Moves RiskBand and RiskBandSignal into the kysely types and builds the upsert input from the row type.
+- Drops the unused insert and update types, and compares the delete count the way sibling repositories do.
 
 Closes FXA-15347</pre></dd>
   </dl>
