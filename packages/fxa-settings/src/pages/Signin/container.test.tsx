@@ -9,6 +9,7 @@ import * as ModelsModule from '../../models';
 import { OAuthNativeServices } from '@fxa/accounts/oauth';
 import * as ReactUtils from 'fxa-react/lib/utils';
 import * as CacheModule from '../../lib/cache';
+import * as OAuthFlowRecoveryModule from '../../lib/hooks/useOAuthFlowRecovery';
 import * as CryptoModule from 'fxa-auth-client/lib/crypto';
 import * as SentryModule from '@sentry/browser';
 
@@ -1735,8 +1736,51 @@ describe('signin container', () => {
       await expectTokenDiscarded();
     });
 
+    function mockOAuthFlowRecovery(success: boolean) {
+      const attemptOAuthFlowRecovery = jest.fn().mockResolvedValue({ success });
+      jest
+        .spyOn(OAuthFlowRecoveryModule, 'useOAuthFlowRecovery')
+        .mockReturnValue({
+          isRecovering: false,
+          recoveryFailed: false,
+          attemptOAuthFlowRecovery,
+        });
+      return attemptOAuthFlowRecovery;
+    }
+
+    it.each([
+      ['Sync', mockSyncIntegration],
+      ['Relay', mockFirefoxNonSyncIntegration],
+    ])(
+      'restarts the OAuth flow for %s on invalid token (110)',
+      async (_, mockIntegration) => {
+        mockIntegration();
+        const attemptOAuthFlowRecovery = mockOAuthFlowRecovery(true);
+        mockAuthClient.sessionStatus = jest
+          .fn()
+          .mockRejectedValue(AuthUiErrors.INVALID_TOKEN);
+        render();
+        await waitFor(() => {
+          expect(attemptOAuthFlowRecovery).toHaveBeenCalledTimes(1);
+        });
+        expect(currentSigninProps).toBeUndefined();
+      }
+    );
+
+    it('discards the token for Sync when the OAuth flow restart fails', async () => {
+      mockSyncIntegration();
+      const attemptOAuthFlowRecovery = mockOAuthFlowRecovery(false);
+      mockAuthClient.sessionStatus = jest
+        .fn()
+        .mockRejectedValue(AuthUiErrors.INVALID_TOKEN);
+      render();
+      await expectTokenDiscarded();
+      expect(attemptOAuthFlowRecovery).toHaveBeenCalledTimes(1);
+    });
+
     it('keeps a token another tab stored while sessionStatus was pending', async () => {
       mockSyncIntegration();
+      const attemptOAuthFlowRecovery = mockOAuthFlowRecovery(true);
       mockAuthClient.sessionStatus = jest.fn().mockImplementation(async () => {
         storedAccount.sessionToken = 'replacement-session-token';
         throw AuthUiErrors.INVALID_TOKEN;
@@ -1750,6 +1794,25 @@ describe('signin container', () => {
       await waitFor(() => {
         expect(currentSigninProps).toBeDefined();
       });
+      expect(CacheModule.discardSessionToken).not.toHaveBeenCalled();
+      expect(attemptOAuthFlowRecovery).not.toHaveBeenCalled();
+    });
+
+    it('keeps a token another tab stored while the OAuth flow restart was pending', async () => {
+      mockSyncIntegration();
+      const attemptOAuthFlowRecovery = mockOAuthFlowRecovery(false);
+      attemptOAuthFlowRecovery.mockImplementation(async () => {
+        storedAccount.sessionToken = 'replacement-session-token';
+        return { success: false };
+      });
+      mockAuthClient.sessionStatus = jest
+        .fn()
+        .mockRejectedValue(AuthUiErrors.INVALID_TOKEN);
+      render();
+      await waitFor(() => {
+        expect(currentSigninProps).toBeDefined();
+      });
+      expect(attemptOAuthFlowRecovery).toHaveBeenCalledTimes(1);
       expect(CacheModule.discardSessionToken).not.toHaveBeenCalled();
     });
 

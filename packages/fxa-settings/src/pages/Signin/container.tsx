@@ -6,6 +6,7 @@ import { useLocation } from 'react-router';
 import { isEmail } from 'class-validator';
 import {
   useNavigateWithQuery,
+  useOAuthFlowRecovery,
   UseFxAStatusResult,
   useValidatedQueryParams,
 } from '../../lib/hooks';
@@ -348,6 +349,8 @@ const SigninContainer = ({
 
   const { avatarData, avatarLoading } = useSigninAvatar(sessionToken);
 
+  const { attemptOAuthFlowRecovery } = useOAuthFlowRecovery(integration);
+
   // A browser-menu sign-out leaves a dead token in local storage that FxA can't
   // know about, so discard it before Firefox flows try to use it.
   const needsSessionValidation =
@@ -377,12 +380,24 @@ const SigninContainer = ({
           error?.errno === AuthUiErrors.UNKNOWN_ACCOUNT.errno;
         // Another tab may have stored a new token while the check was in flight.
         if (isDeadToken && currentAccount()?.sessionToken === sessionToken) {
-          discardSessionToken();
+          // The sign-out also ended Firefox's OAuth flow, and Firefox rejects
+          // this URL's stale `state` with INVALID_STATE.
+          const { success } = await attemptOAuthFlowRecovery();
+          // On success the hook discards the token and navigates to /signin.
+          if (success) return;
+          if (currentAccount()?.sessionToken === sessionToken) {
+            discardSessionToken();
+          }
         }
       }
       setSessionValidationComplete(true);
     })();
-  }, [needsSessionValidation, authClient, sessionToken]);
+  }, [
+    needsSessionValidation,
+    authClient,
+    sessionToken,
+    attemptOAuthFlowRecovery,
+  ]);
 
   const beginSigninHandler: BeginSigninHandler = useCallback(
     async (email: string, password: string) => {

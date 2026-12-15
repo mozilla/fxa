@@ -178,5 +178,61 @@ test.describe('severity-1 #smoke', () => {
         await closeSyncBrowser(second);
       }
     });
+
+    test('sends Firefox a new OAuth state when signing in again after the session died on the upgrade prompt', async ({
+      target,
+      syncOAuthBrowserPages: { page, signin, settings, settingsPasskeyAdd },
+      testAccountTracker,
+    }) => {
+      const { email, password } = await setUpAccountWithPasskey({
+        target,
+        page,
+        settings,
+        settingsPasskeyAdd,
+        signin,
+        testAccountTracker,
+      });
+      await settings.signOut();
+
+      await passkeySyncSignIn(
+        target,
+        page,
+        signin,
+        settingsPasskeyAdd,
+        email,
+        () => page.waitForURL(/signin_passkey_fallback/)
+      );
+      await page
+        .getByTestId('signin-passkey-fallback-password-input-field')
+        .fill(password);
+      await page.getByTestId('continue-button').click();
+      await page.waitForURL(/inline_passwordless_sync_setup/);
+      const preSignoutParams = new URL(page.url()).searchParams;
+      const preSignoutState = preSignoutParams.get('state');
+      const preSignoutKeysJwk = preSignoutParams.get('keys_jwk');
+      expect(preSignoutState).toBeTruthy();
+      expect(preSignoutKeysJwk).toBeTruthy();
+
+      // Server half of a browser-menu sign-out. Firefox itself stays signed
+      // in: a real sign-out resets its prefs off the local stack.
+      await signin.destroySession(email);
+
+      await page.getByRole('button', { name: 'Not now' }).click();
+      await expect(signin.passwordTextbox).toBeVisible();
+      // Sync keys sent to the old flow's key can't be decrypted by Firefox.
+      const recoveredKeysJwk = new URL(page.url()).searchParams.get('keys_jwk');
+      expect(recoveredKeysJwk).toBeTruthy();
+      expect(recoveredKeysJwk).not.toBe(preSignoutKeysJwk);
+      await signin.clearWebChannelEvents();
+      await signin.fillOutPasswordForm(password);
+
+      // In production, Firefox rejects the pre-sign-out state with
+      // INVALID_STATE, leaving the browser signed in with Sync off.
+      await signin.checkWebChannelMessage(FirefoxCommand.OAuthLogin);
+      const oauthLogin = (await signin.getWebChannelEvents()).find(
+        (e) => e.command === FirefoxCommand.OAuthLogin
+      );
+      expect(oauthLogin?.data.state).not.toBe(preSignoutState);
+    });
   });
 });

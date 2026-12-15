@@ -6,6 +6,7 @@ import { renderHook, act } from '@testing-library/react';
 import { useOAuthFlowRecovery } from '.';
 import firefox from '../../channels/firefox';
 import * as ReactUtils from 'fxa-react/lib/utils';
+import { currentAccount, discardSessionToken } from '../../cache';
 import {
   IntegrationType,
   isProbablyFirefox,
@@ -17,6 +18,12 @@ jest.mock('../../channels/firefox', () => ({
   default: {
     fxaOAuthFlowBegin: jest.fn(),
   },
+}));
+
+jest.mock('../../cache', () => ({
+  ...jest.requireActual('../../cache'),
+  currentAccount: jest.fn(),
+  discardSessionToken: jest.fn(),
 }));
 
 jest.mock('../../../models', () => {
@@ -124,6 +131,71 @@ describe('useOAuthFlowRecovery', () => {
     expect(url).toContain('context=oauth_webchannel_v1');
     expect(url).toContain('flowId=abc123'); // preserved
     expect(url).toContain('utm_source=firefox'); // preserved
+  });
+
+  it.each([
+    ['replaces keys_jwk with the new flow’s key', 'new-jwk', 'new-jwk'],
+    ['drops a stale keys_jwk when the new flow has none', undefined, null],
+  ])('%s', async (_, newKeysJwk, expected) => {
+    window.location.search = '?keys_jwk=old-jwk';
+    (firefox.fxaOAuthFlowBegin as jest.Mock).mockResolvedValue({
+      client_id: 'new-client-id',
+      state: 'new-state',
+      scope: 'profile https://identity.mozilla.com/apps/oldsync',
+      keys_jwk: newKeysJwk,
+    });
+    const { result } = renderHook(() =>
+      useOAuthFlowRecovery(mockIntegration() as any)
+    );
+
+    await act(async () => {
+      await result.current.attemptOAuthFlowRecovery();
+    });
+
+    const url = new URL(hardNavigateSpy.mock.calls[0][0], 'http://localhost');
+    expect(url.searchParams.get('keys_jwk')).toBe(expected);
+  });
+
+  it('discards the session token it started with', async () => {
+    (currentAccount as jest.Mock).mockReturnValue({ sessionToken: 'old' });
+    (firefox.fxaOAuthFlowBegin as jest.Mock).mockResolvedValue({
+      client_id: 'new-client-id',
+      state: 'new-state',
+      scope: 'profile',
+    });
+    const { result } = renderHook(() =>
+      useOAuthFlowRecovery(mockIntegration() as any)
+    );
+
+    await act(async () => {
+      await result.current.attemptOAuthFlowRecovery();
+    });
+
+    expect(discardSessionToken).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps a token another tab stored while Firefox was replying', async () => {
+    const account = { sessionToken: 'old' };
+    (currentAccount as jest.Mock).mockReturnValue(account);
+    (firefox.fxaOAuthFlowBegin as jest.Mock).mockImplementation(async () => {
+      account.sessionToken = 'replacement';
+      return {
+        client_id: 'new-client-id',
+        state: 'new-state',
+        scope: 'profile',
+      };
+    });
+    const { result } = renderHook(() =>
+      useOAuthFlowRecovery(mockIntegration() as any)
+    );
+
+    let response: any;
+    await act(async () => {
+      response = await result.current.attemptOAuthFlowRecovery();
+    });
+
+    expect(discardSessionToken).not.toHaveBeenCalled();
+    expect(response.success).toBe(true);
   });
 
   it('sets recoveryFailed when fxaOAuthFlowBegin returns null', async () => {
