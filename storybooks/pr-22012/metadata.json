@@ -1,0 +1,11 @@
+{
+  "commit": "797ffda408e6cb20b581db27ef16841bd79ba420",
+  "summary": "add glean metrics",
+  "description": "",
+  "timestamp": 1797372382000,
+  "storybooks": [
+    "fxa-admin-panel",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
