@@ -1,0 +1,10 @@
+{
+  "commit": "88328cdd6b6bfb4c29f80100588524c8abf2eabc",
+  "summary": "feat(db-migrations): add the accountRiskBands table",
+  "description": "Because:\n- Fraud scoring needs a place in the fxa database for each non-clean account's risk band.\n\nThis commit:\n- Adds the accountRiskBands table in fxa patch 205 to 206, cascading on account delete.\n- Adds the table to the account and legacy test database fixtures.\n\nCloses FXA-15056",
+  "timestamp": 1797361356000,
+  "storybooks": [
+    "fxa-admin-panel"
+  ],
+  "deployDir": "deploy/"
+}
