@@ -16,6 +16,24 @@ import { CloudTasksConvictConfigFactory } from '@fxa/shared/cloud-tasks';
 convict.addFormats(require('convict-format-with-moment'));
 convict.addFormats(require('convict-format-with-validator'));
 
+export const RELAY_TIER_CAPABILITY_KEYS = ['unlimited', 'phone', 'vpn'];
+
+// The capability lists arrive as one opaque JSON object, which Object format
+// would accept whatever its keys were. A misspelled key would then surface as
+// a TypeError from tier derivation on the first account lookup.
+convict.addFormat({
+  name: 'relay-subscription-capabilities',
+  validate(value: Record<string, unknown>) {
+    const missing = RELAY_TIER_CAPABILITY_KEYS.filter(
+      (key) => !Array.isArray(value?.[key])
+    );
+
+    if (missing.length > 0) {
+      throw new Error(`needs an array for: ${missing.join(', ')}`);
+    }
+  },
+});
+
 const conf = convict({
   authHeader: {
     default: USER_EMAIL_HEADER,
@@ -589,6 +607,48 @@ const conf = convict({
       format: Boolean,
       env: 'FEATURE_ACCOUNT_RISK_BANDS',
       doc: 'Showing fraud risk bands and setting overrides',
+    },
+    relay: {
+      enabled: {
+        default: false,
+        format: Boolean,
+        env: 'FEATURE_RELAY',
+        doc: 'Querying of Firefox Relay account details',
+      },
+    },
+  },
+  relay: {
+    bigQuery: {
+      projectId: {
+        default: '',
+        format: String,
+        env: 'RELAY_BQ_PROJECT_ID',
+        doc: 'GCP project billed for the Relay BigQuery job',
+      },
+      connectionId: {
+        default: '',
+        format: String,
+        env: 'RELAY_BQ_CONNECTION_ID',
+        doc: 'Relay BigQuery connection for EXTERNAL_QUERY, as project.location.connection',
+      },
+      timeoutMs: {
+        default: 5000,
+        format: Number,
+        env: 'RELAY_BQ_TIMEOUT_MS',
+        doc: 'Budget for a Relay lookup. The account page waits on this, so a slow job is reported as unavailable rather than delaying every section',
+      },
+    },
+    // Relay reads these from SUBSCRIPTIONS_WITH_* in its own environment, so a
+    // change on their side silently changes the tier reported here.
+    subscriptionCapabilities: {
+      default: {
+        unlimited: ['premium-relay'],
+        phone: ['relay-phones'],
+        vpn: ['guardian_vpn_1'],
+      },
+      format: 'relay-subscription-capabilities',
+      env: 'RELAY_SUBSCRIPTION_CAPABILITIES',
+      doc: 'JSON object whose unlimited, phone and vpn keys each hold an array of FxA capabilities, mirroring Relay SUBSCRIPTIONS_WITH_UNLIMITED, _PHONE and _VPN',
     },
   },
   secretKeyFile: {

@@ -60,6 +60,7 @@ export enum AdminPanelFeature {
   DeleteOAuthScope = 'DeleteOAuthScope',
   ViewRiskBand = 'ViewRiskBand',
   OverrideRiskBand = 'OverrideRiskBand',
+  RelayAccountDetails = 'RelayAccountDetails',
 }
 
 /** Enum of known user groups */
@@ -263,6 +264,10 @@ const defaultAdminPanelPermissions: Permissions = {
   [AdminPanelFeature.OverrideRiskBand]: {
     name: 'Set or Remove Not Fraud Override',
     level: PermissionLevel.Support,
+  },
+  [AdminPanelFeature.RelayAccountDetails]: {
+    name: 'View Relay Account Details',
+    level: PermissionLevel.ReadOnly,
   },
 };
 

@@ -69,6 +69,7 @@ import { BounceType, BounceSubType } from '../model/email-bounces.model';
 import { BasketService } from '../../newsletters/basket.service';
 import { FidoMdsService } from '../../backend/fido-mds.service';
 import { SubscriptionsService } from '../../subscriptions/subscriptions.service';
+import { RelayService } from '../../relay/relay.service';
 import { AccountStateService } from './account-state.service';
 import {
   AccountAuthorization,
@@ -205,7 +206,8 @@ export class AccountController {
     @Inject(CloudTasksService) private cloudTask: CloudTasks,
     @Inject(ProfileClient) private profileClient: ProfileClient,
     private mds: FidoMdsService,
-    private accountState: AccountStateService
+    private accountState: AccountStateService,
+    private relayService: RelayService
   ) {}
 
   /**
@@ -228,6 +230,7 @@ export class AccountController {
       passkeys,
       accountAuthorizations,
       riskBand,
+      relay,
     ] = await Promise.all([
       this.emails(account),
       this.emailBounces(account),
@@ -244,6 +247,7 @@ export class AccountController {
       this.passkeys(account),
       this.accountAuthorizations(account),
       this.riskBand(account, groupHeader),
+      this.relay(account),
     ]);
 
     return {
@@ -263,6 +267,7 @@ export class AccountController {
       passkeys,
       accountAuthorizations,
       riskBand,
+      relay,
     };
   }
 
@@ -1079,6 +1084,11 @@ export class AccountController {
   @Features(AdminPanelFeature.AccountSearch)
   public async subscriptions(account: Account) {
     return await this.subscriptionsService.getSubscriptions(account.uid);
+  }
+
+  @Features(AdminPanelFeature.RelayAccountDetails)
+  public async relay(account: Account) {
+    return this.relayService.getRelayAccount(account.uid);
   }
 
   @Features(AdminPanelFeature.AccountSearch)

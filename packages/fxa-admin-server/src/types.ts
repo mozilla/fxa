@@ -254,7 +254,38 @@ export interface Account {
    * the user can't view them.
    */
   riskBand?: AccountRiskBand | null;
+  relay: RelayAccountDto | null;
 }
+
+/**
+ * A user's Firefox Relay account.
+ *
+ * The detail fields are absent for every status but `found`, so `status` is
+ * what separates "this account has no Relay presence" from "Relay was never
+ * queried" and "the query failed". Collapsing those would have support staff
+ * read an outage, or a switched-off feature, as an account without Relay.
+ */
+export interface RelayAccountDto {
+  status: 'found' | 'none' | 'error' | 'disabled';
+  createdAt?: number;
+  state?: 'active' | 'disabled';
+  totalMasks?: number;
+  randomMasks?: number;
+  domainMasks?: number;
+  forwardedCount?: number;
+  blockedCount?: number;
+  repliedCount?: number;
+  tier?: RelayTier;
+  hasPhoneMask?: boolean;
+}
+
+/**
+ * Relay's own plan vocabulary, matching Profile.plan in fx-private-relay.
+ *
+ * Relay derives this from a cached copy of the FxA profile, so it can lag the
+ * live subscription state shown in the Subscriptions section.
+ */
+export type RelayTier = 'free' | 'email' | 'phone' | 'bundle';
 
 export interface RelyingPartyUpdateDto {
   name: string;
