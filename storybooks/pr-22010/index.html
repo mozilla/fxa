@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit b38fec176d14f45fda850e6bdbdce6309cd3cb3e</title>
+  <title>Storybooks for commit 2ee1969f4a058d5898e529397582cb39d1a6660c</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,18 +23,21 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit b38fec176d14f45fda850e6bdbdce6309cd3cb3e</h1>
+  <h1>Storybooks for commit 2ee1969f4a058d5898e529397582cb39d1a6660c</h1>
   <ul>
     <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/15/2026, 11:43:08 PM UTC</dd>
+    <dd>12/15/2026, 11:51:25 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>chore(libs): shorten the accountRiskBands comments</pre></dd>
+    <dd><pre>fix(libs): parse accountRiskBands breakdown in the Objection model</pre></dd>
     <dt>Description</dt>
-    <dd><pre>This commit:
-- Shortens the risk-band doc comments, README and model field comments.
+    <dd><pre>Because:
+- The legacy connection returns JSON columns as strings.
+
+This commit:
+- Parses breakdown after find, as SentEmail does, with a test.
 
 Closes FXA-15347</pre></dd>
   </dl>

@@ -1,8 +1,8 @@
 {
-  "commit": "b38fec176d14f45fda850e6bdbdce6309cd3cb3e",
-  "summary": "chore(libs): shorten the accountRiskBands comments",
-  "description": "This commit:\n- Shortens the risk-band doc comments, README and model field comments.\n\nCloses FXA-15347",
-  "timestamp": 1797378188000,
+  "commit": "2ee1969f4a058d5898e529397582cb39d1a6660c",
+  "summary": "fix(libs): parse accountRiskBands breakdown in the Objection model",
+  "description": "Because:\n- The legacy connection returns JSON columns as strings.\n\nThis commit:\n- Parses breakdown after find, as SentEmail does, with a test.\n\nCloses FXA-15347",
+  "timestamp": 1797378685000,
   "storybooks": [
     "fxa-admin-panel"
   ],
