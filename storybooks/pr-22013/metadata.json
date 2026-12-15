@@ -1,0 +1,10 @@
+{
+  "commit": "cae15f695ff68e1ce6d18c598fd24c018eef17cf",
+  "summary": "fix(auth): clear the session cache with del in the remote db test",
+  "description": "Because:\n* The redis client in this test is a raw IORedis client, which has no deleteSessionTokens method.\n\nThis commit:\n* Calls redis.del in beforeEach to empty the cache for the uid.\n\nCloses #FXA-15027",
+  "timestamp": 1797357450000,
+  "storybooks": [
+    "fxa-admin-panel"
+  ],
+  "deployDir": "deploy/"
+}
