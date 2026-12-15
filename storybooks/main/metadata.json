@@ -1,8 +1,8 @@
 {
-  "commit": "84bb7f92116e65471ee6b07f095fa6a24bd38e77",
-  "summary": "docs(content-server): update stale Testing, Quick Start and Servers in README (#22004)",
-  "description": "Because:\n\n* The content-server README linked to the archived fxa-local-dev repo.\n* Its Testing section described Selenium tests that no longer exist.\n\nThis commit:\n\n* Links Quick Start to Getting Started in the root README.\n* Replaces Testing with the unit test command and functional test links.\n* Removes the dev.lcip.org servers and updates the table of contents.\n\nCloses FXA-15162\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797356021000,
+  "commit": "dc66073e526c7685d034387710098f57c51c8c4d",
+  "summary": "fix(pairing): reload scan_qr when re-entered without its integration (#21989)",
+  "description": "Because:\n- Skipping the QR and pressing Back from settings showed the app error\n  page with \"Invalid integration type\".\n- Skip drops the pairing query, so the integration is rebuilt for\n  settings and Back renders scan_qr with it.\n\nThis commit:\n- Reloads scan_qr in place, behind a spinner, when its integration is\n  not the pairing authority.\n- Replaces the container test for the throw with tests for the reload.\n- Adds a Marionette spec that skips the QR, goes Back, and asserts the\n  app error page does not show.\n\nCloses #FXA-15140",
+  "timestamp": 1797357118000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

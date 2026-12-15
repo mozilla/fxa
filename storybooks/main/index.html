@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 84bb7f92116e65471ee6b07f095fa6a24bd38e77</title>
+  <title>Storybooks for commit dc66073e526c7685d034387710098f57c51c8c4d</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 84bb7f92116e65471ee6b07f095fa6a24bd38e77</h1>
+  <h1>Storybooks for commit dc66073e526c7685d034387710098f57c51c8c4d</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,24 +32,24 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/15/2026, 5:33:41 PM UTC</dd>
+    <dd>12/15/2026, 5:51:58 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>docs(content-server): update stale Testing, Quick Start and Servers in README (#22004)</pre></dd>
+    <dd><pre>fix(pairing): reload scan_qr when re-entered without its integration (#21989)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
-
-* The content-server README linked to the archived fxa-local-dev repo.
-* Its Testing section described Selenium tests that no longer exist.
+- Skipping the QR and pressing Back from settings showed the app error
+  page with &quot;Invalid integration type&quot;.
+- Skip drops the pairing query, so the integration is rebuilt for
+  settings and Back renders scan_qr with it.
 
 This commit:
+- Reloads scan_qr in place, behind a spinner, when its integration is
+  not the pairing authority.
+- Replaces the container test for the throw with tests for the reload.
+- Adds a Marionette spec that skips the QR, goes Back, and asserts the
+  app error page does not show.
 
-* Links Quick Start to Getting Started in the root README.
-* Replaces Testing with the unit test command and functional test links.
-* Removes the dev.lcip.org servers and updates the table of contents.
-
-Closes FXA-15162
-
-Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
+Closes #FXA-15140</pre></dd>
   </dl>
 </body>
 </html>
