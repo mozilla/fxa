@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Storybooks for commit f5c7c825cf7a0926b62e1909565eafa363328d11</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.6;
+    }
+    h1 { font-size: 1.5rem; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 0.75rem 0; }
+    a { color: #0969da; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    dl { margin-top: 2rem; }
+    dt { font-weight: 600; margin-top: 1rem; color: #333; }
+    dd { margin: 0.25rem 0 0 0; color: #666; }
+    pre { margin: 0; white-space: pre-wrap; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <h1>Storybooks for commit f5c7c825cf7a0926b62e1909565eafa363328d11</h1>
+  <ul>
+    <li><a href="./fxa-settings/">fxa-settings</a></li>
+  </ul>
+  <dl>
+    <dt>Date</dt>
+    <dd>12/15/2026, 10:21:20 PM UTC</dd>
+    <dt>Summary</dt>
+    <dd><pre>fix(settings): get fresh OAuth params after a browser sign-out</pre></dd>
+    <dt>Description</dt>
+    <dd><pre>Because:
+- Signing in again after a browser sign-out sent Firefox the old OAuth
+  `state`, which it rejects with INVALID_STATE, leaving Sync off.
+
+This commit:
+- Restarts the Firefox OAuth flow when sign-in finds a dead session token.
+- Falls back to discarding the token when the restart fails.
+- Forwards the new flow&#039;s `keys_jwk` on restart so Sync gets its keys.
+- Adds unit tests for Sync, Relay, the fallback and `keys_jwk`.
+- Adds a functional test that the second sign-in sends a new state and key.
+
+Closes #FXA-15333</pre></dd>
+  </dl>
+</body>
+</html>
