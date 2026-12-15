@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit b29fda8cc097f7dab669aa85c8d2439053b33786</title>
+  <title>Storybooks for commit 561b24afe05ec4d6dd2e5a03ab9e24c53d317d9d</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,18 +23,21 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit b29fda8cc097f7dab669aa85c8d2439053b33786</h1>
+  <h1>Storybooks for commit 561b24afe05ec4d6dd2e5a03ab9e24c53d317d9d</h1>
   <ul>
     <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/15/2026, 11:42:43 PM UTC</dd>
+    <dd>12/15/2026, 11:50:15 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>chore(db-migrations): shorten the accountRiskBands comments</pre></dd>
+    <dd><pre>revert(db-migrations): drop the lock wait timeout from patch 206</pre></dd>
     <dt>Description</dt>
-    <dd><pre>This commit:
-- Shortens the comments in patch 205 to 206 and the legacy test fixture.
+    <dd><pre>Because:
+- No other fxa patch sets one, including those that added foreign keys to accounts.
+
+This commit:
+- Removes the lock_wait_timeout settings from patch 205 to 206.
 
 Closes FXA-15056</pre></dd>
   </dl>

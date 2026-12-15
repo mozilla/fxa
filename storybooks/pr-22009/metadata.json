@@ -1,8 +1,8 @@
 {
-  "commit": "b29fda8cc097f7dab669aa85c8d2439053b33786",
-  "summary": "chore(db-migrations): shorten the accountRiskBands comments",
-  "description": "This commit:\n- Shortens the comments in patch 205 to 206 and the legacy test fixture.\n\nCloses FXA-15056",
-  "timestamp": 1797378163000,
+  "commit": "561b24afe05ec4d6dd2e5a03ab9e24c53d317d9d",
+  "summary": "revert(db-migrations): drop the lock wait timeout from patch 206",
+  "description": "Because:\n- No other fxa patch sets one, including those that added foreign keys to accounts.\n\nThis commit:\n- Removes the lock_wait_timeout settings from patch 205 to 206.\n\nCloses FXA-15056",
+  "timestamp": 1797378615000,
   "storybooks": [
     "fxa-admin-panel"
   ],
