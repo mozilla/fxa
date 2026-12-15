@@ -10,6 +10,8 @@ import {
   CommonMetrics,
   EligibilityStatus,
   Entrypoint,
+  ExploreProducts,
+  type ExploreProductEngageData,
   FlowType,
   Outcome,
   Action,
@@ -225,5 +227,13 @@ export const RetentionFlowResultFactory = (
   ]),
   offeringId: faker.string.alphanumeric(8),
   interval: faker.helpers.enumValue(SubplatInterval),
+  ...override,
+});
+
+export const ExploreProductEngageFactory = (
+  override?: Partial<ExploreProductEngageData>
+) => ({
+  product: faker.helpers.arrayElement(ExploreProducts),
+  hasActiveSubscription: faker.datatype.boolean(),
   ...override,
 });

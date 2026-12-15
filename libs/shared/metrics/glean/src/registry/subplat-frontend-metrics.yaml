@@ -205,3 +205,37 @@ subscriptions:
       nimbus_user_id:
         description: Nimbus user ID
         type: string
+
+  explore_product_engage:
+    type: event
+    description: |
+      Click on a product button in the "Explore Mozilla products" section of the
+      subscription management page. Left-clicks, modifier-clicks and keyboard activation
+      are recorded. Middle-clicks and opening the link from the browser's context menu
+      (for example "Open Link in New Tab") are not.
+    send_in_pings:
+      - events
+    notification_emails:
+      - lchan@mozilla.com
+      - subplat-team@mozilla.com
+    bugs:
+      - https://mozilla-hub.atlassian.net/browse/PAY-3980
+    data_reviews:
+      - https://github.com/mozilla/fxa/pull/22012
+    expires: never
+    data_sensitivity:
+      - interaction
+    extra_keys:
+      product:
+        description: |
+          The product whose button was clicked. Allowed values:
+          - vpn
+          - relay
+          - mdn-plus
+        type: string
+      has_active_subscription:
+        description: |
+          Whether the customer had at least one subscription listed in the "Active
+          subscriptions" or "Free trials" section of the subscription management page
+          (including Apple or Google in-app subscriptions) when they clicked.
+        type: boolean

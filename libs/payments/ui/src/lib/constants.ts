@@ -14,6 +14,7 @@ export enum BannerVariant {
 
 export const OFFERING_LINKS = {
   desktop: 'https://www.mozilla.org/firefox/new/',
+  mdnPlus: 'https://developer.mozilla.org/plus',
   mobile: 'https://www.mozilla.org/firefox/mobile/',
   monitor: 'https://monitor.mozilla.org/',
   relay: 'https://relay.firefox.com/',
