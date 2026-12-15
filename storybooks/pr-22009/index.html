@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 88328cdd6b6bfb4c29f80100588524c8abf2eabc</title>
+  <title>Storybooks for commit ec5dad36ad62207480c5e875f2a919faf5a982d0</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,22 +23,21 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 88328cdd6b6bfb4c29f80100588524c8abf2eabc</h1>
+  <h1>Storybooks for commit ec5dad36ad62207480c5e875f2a919faf5a982d0</h1>
   <ul>
     <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/15/2026, 7:02:36 PM UTC</dd>
+    <dd>12/15/2026, 11:10:08 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>feat(db-migrations): add the accountRiskBands table</pre></dd>
+    <dd><pre>fix(db-migrations): bound the accounts lock wait in patch 206</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
-- Fraud scoring needs a place in the fxa database for each non-clean account&#039;s risk band.
+- Creating a foreign key to accounts waits for a lock on it, and queries on accounts queue behind that wait.
 
 This commit:
-- Adds the accountRiskBands table in fxa patch 205 to 206, cascading on account delete.
-- Adds the table to the account and legacy test database fixtures.
+- Sets lock_wait_timeout to 5 seconds around the CREATE TABLE in patch 205 to 206.
 
 Closes FXA-15056</pre></dd>
   </dl>

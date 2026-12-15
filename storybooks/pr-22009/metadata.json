@@ -1,8 +1,8 @@
 {
-  "commit": "88328cdd6b6bfb4c29f80100588524c8abf2eabc",
-  "summary": "feat(db-migrations): add the accountRiskBands table",
-  "description": "Because:\n- Fraud scoring needs a place in the fxa database for each non-clean account's risk band.\n\nThis commit:\n- Adds the accountRiskBands table in fxa patch 205 to 206, cascading on account delete.\n- Adds the table to the account and legacy test database fixtures.\n\nCloses FXA-15056",
-  "timestamp": 1797361356000,
+  "commit": "ec5dad36ad62207480c5e875f2a919faf5a982d0",
+  "summary": "fix(db-migrations): bound the accounts lock wait in patch 206",
+  "description": "Because:\n- Creating a foreign key to accounts waits for a lock on it, and queries on accounts queue behind that wait.\n\nThis commit:\n- Sets lock_wait_timeout to 5 seconds around the CREATE TABLE in patch 205 to 206.\n\nCloses FXA-15056",
+  "timestamp": 1797376208000,
   "storybooks": [
     "fxa-admin-panel"
   ],
