@@ -10,27 +10,11 @@ import { SentryGlobalFilter, SentryModule } from '@sentry/nestjs/setup';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { RootConfigModule } from '../config/config.module';
-import { MeteringSweepProviders } from './metering-sweep.providers';
 import {
   BillingAndSubscriptionsController,
   BillingAndSubscriptionsService,
 } from '@fxa/payments/api-server';
 import { AuthModule, FxaOAuthAuthGuard } from '@fxa/payments/auth';
-import {
-  MeteringAuthGuard,
-  MeteringConsumerService,
-  MeteringDedupeManager,
-  MeteringDedupeRedisClientProvider,
-  MeteringEventsManager,
-  MeteringEventsRepository,
-  MeteringExceptionFilter,
-  MeteringPubSubClientProvider,
-  MeteringPublisherManager,
-  UsageController,
-  UsageService,
-  UsageGrantsController,
-  UsageGrantsService,
-} from '@fxa/entitlements/metering';
 import {
   CmsWebhooksController,
   CmsWebhookService,
@@ -78,7 +62,6 @@ import { CartManager } from '@fxa/payments/cart';
 import {
   CmsContentValidationManager,
   FreeAccessProgramConfigurationManager,
-  MeteringConfigurationManager,
   ProductConfigurationManager,
   StrapiClient,
 } from '@fxa/shared/cms';
@@ -98,8 +81,6 @@ import { PaymentsMetricsAggregatorService } from '@fxa/payments/metrics-aggregat
     FreeAccessProgramWebhooksController,
     FxaWebhooksController,
     StripeWebhooksController,
-    UsageController,
-    UsageGrantsController,
   ],
   providers: [
     {
@@ -144,7 +125,6 @@ import { PaymentsMetricsAggregatorService } from '@fxa/payments/metrics-aggregat
     PaypalCustomerManager,
     StrapiClient,
     CmsContentValidationManager,
-    MeteringConfigurationManager,
     CmsWebhookService,
     FreeAccessProgramService,
     FreeAccessProgramWebhooksService,
@@ -153,18 +133,6 @@ import { PaymentsMetricsAggregatorService } from '@fxa/payments/metrics-aggregat
     NimbusManagerConfig,
     NimbusClient,
     NimbusClientConfig,
-    MeteringAuthGuard,
-    MeteringExceptionFilter,
-    MeteringPubSubClientProvider,
-    MeteringPublisherManager,
-    MeteringConsumerService,
-    MeteringDedupeManager,
-    MeteringDedupeRedisClientProvider,
-    MeteringEventsManager,
-    MeteringEventsRepository,
-    ...MeteringSweepProviders,
-    UsageService,
-    UsageGrantsService,
   ],
 })
 export class AppModule implements NestModule {

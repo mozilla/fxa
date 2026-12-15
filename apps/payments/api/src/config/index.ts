@@ -9,7 +9,6 @@ import {
 import type { LogLevel } from '@nestjs/common';
 
 import { CurrencyConfig } from '@fxa/payments/currency';
-import { MeteringConfig } from '@fxa/entitlements/metering';
 import { AppleIapClientConfig, GoogleIapClientConfig } from '@fxa/payments/iap';
 import { PaymentsGleanConfig } from '@fxa/payments/metrics';
 import { PaypalClientConfig } from '@fxa/payments/paypal';
@@ -103,11 +102,6 @@ export class RootConfig {
   @ValidateNested()
   @IsDefined()
   public readonly googleIapClientConfig!: Partial<GoogleIapClientConfig>;
-
-  @Type(() => MeteringConfig)
-  @ValidateNested()
-  @IsDefined()
-  public readonly meteringConfig!: Partial<MeteringConfig>;
 
   @Transform(({ value }) => {
     if (value === 'true' || value === true) return true;
