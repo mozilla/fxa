@@ -655,14 +655,14 @@ describe('PairingChannelClient', () => {
       ['open', (c: PairingChannelClient) => c.open(SERVER, CHAN, VALID_KEY)],
       ['create', (c: PairingChannelClient) => c.create(SERVER)],
     ] as const)(
-      'tags a mid-flow drop after %s with the socket close reason',
+      'tags an error after %s with the socket close reason',
       async (method, run) => {
         const sentryMetrics = require('@fxa/shared/sentry-browser');
         buildSocketIn(method === 'open' ? 'connect' : 'create', () =>
           Promise.resolve(mockChannel)
         );
         await run(client);
-        const err = new Error('WebSocket unexpectedly closed');
+        const err = new Error('ws fail');
 
         FakeNativeSocket.instances[0].drop(4000);
         getMockHandler('error')(new CustomEvent('error', { detail: err }));
@@ -672,6 +672,33 @@ describe('PairingChannelClient', () => {
         });
       }
     );
+
+    it('does not report a socket lost mid-flow to Sentry', async () => {
+      const sentryMetrics = require('@fxa/shared/sentry-browser');
+      await client.open(SERVER, CHAN, VALID_KEY);
+
+      getMockHandler('error')(
+        new CustomEvent('error', {
+          detail: new Error('WebSocket unexpectedly closed'),
+        })
+      );
+
+      expect(sentryMetrics.captureException).not.toHaveBeenCalled();
+    });
+
+    it('still dispatches an error for a socket lost mid-flow', async () => {
+      await client.open(SERVER, CHAN, VALID_KEY);
+      const onError = jest.fn();
+      client.addEventListener('error', onError);
+
+      getMockHandler('error')(
+        new CustomEvent('error', {
+          detail: new Error('WebSocket unexpectedly closed'),
+        })
+      );
+
+      expect(onError.mock.calls[0][0].detail.errno).toBe(999);
+    });
   });
 
   describe('resumed event from socket', () => {
