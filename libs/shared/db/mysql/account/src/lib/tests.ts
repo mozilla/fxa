@@ -27,7 +27,8 @@ export type ACCOUNT_TABLES =
   | 'recoveryPhones'
   | 'emails'
   | 'passkeys'
-  | 'passkeyWraps';
+  | 'passkeyWraps'
+  | 'accountRiskBands';
 
 /**
  * Creates a throwaway database and loads the given fixtures in order. List
