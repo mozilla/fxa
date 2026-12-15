@@ -1,0 +1,13 @@
+{
+  "commit": "c041acfdddf406bd2865142324b39861a686816f",
+  "summary": "chore(deps): bump semver from 7.7.2 to 7.8.6",
+  "description": "Bumps [semver](https://github.com/npm/node-semver) from 7.7.2 to 7.8.6.\n- [Release notes](https://github.com/npm/node-semver/releases)\n- [Changelog](https://github.com/npm/node-semver/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/npm/node-semver/compare/v7.7.2...v7.8.6)\n\n---\nupdated-dependencies:\n- dependency-name: semver\n  dependency-version: 7.8.6\n  dependency-type: direct:production\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+  "timestamp": 1797370227000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel",
+    "fxa-react",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
