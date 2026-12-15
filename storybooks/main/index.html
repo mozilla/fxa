@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 9cf6dd133e2cedcfd317430b42a5a1cba5657083</title>
+  <title>Storybooks for commit 84bb7f92116e65471ee6b07f095fa6a24bd38e77</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 9cf6dd133e2cedcfd317430b42a5a1cba5657083</h1>
+  <h1>Storybooks for commit 84bb7f92116e65471ee6b07f095fa6a24bd38e77</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,19 +32,24 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/15/2026, 5:19:44 PM UTC</dd>
+    <dd>12/15/2026, 5:33:41 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>chore(payments-api): remove metering (#21896)</pre></dd>
+    <dd><pre>docs(content-server): update stale Testing, Quick Start and Servers in README (#22004)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
-- Metering now runs in its own service
-- Nothing within this repo uses the metering lib
+
+* The content-server README linked to the archived fxa-local-dev repo.
+* Its Testing section described Selenium tests that no longer exist.
 
 This commit:
-- Removes metering controllers, providers, config, entrypoints and pm2/Nx targets from payments-api
-- Deletes the metering lib and Strapi-related queries
 
-Closes ENT-113</pre></dd>
+* Links Quick Start to Getting Started in the root README.
+* Replaces Testing with the unit test command and functional test links.
+* Removes the dev.lcip.org servers and updates the table of contents.
+
+Closes FXA-15162
+
+Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
 </body>
 </html>
