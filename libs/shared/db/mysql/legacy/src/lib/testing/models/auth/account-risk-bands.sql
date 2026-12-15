@@ -1,5 +1,4 @@
--- The foreign key on accounts is omitted, as in passkeys.sql: these files
--- load concurrently, so the constraint could race the accounts table.
+-- No foreign key: these fixtures load concurrently, as in passkeys.sql.
 CREATE TABLE `accountRiskBands` (
   `uid` binary(16) NOT NULL,
   `band` varchar(16) NOT NULL,

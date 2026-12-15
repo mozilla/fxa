@@ -1,12 +1,10 @@
--- Add the accountRiskBands table. It holds the current risk band of each
--- account that isn't clean, written by the fraud scoring sync.
+-- Risk bands of accounts that aren't clean.
 
 SET NAMES utf8mb4 COLLATE utf8mb4_bin;
 
 CALL assertPatchLevel('205');
 
--- Creating the foreign key locks accounts. Give up after 5 seconds instead of
--- holding up sign-ins behind a long-running query; the patch can be rerun.
+-- Fail fast instead of blocking queries on accounts while waiting for its lock.
 SET SESSION lock_wait_timeout = 5;
 
 CREATE TABLE accountRiskBands (
