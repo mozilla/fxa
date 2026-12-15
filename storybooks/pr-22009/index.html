@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit ec5dad36ad62207480c5e875f2a919faf5a982d0</title>
+  <title>Storybooks for commit b29fda8cc097f7dab669aa85c8d2439053b33786</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,21 +23,18 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit ec5dad36ad62207480c5e875f2a919faf5a982d0</h1>
+  <h1>Storybooks for commit b29fda8cc097f7dab669aa85c8d2439053b33786</h1>
   <ul>
     <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/15/2026, 11:10:08 PM UTC</dd>
+    <dd>12/15/2026, 11:42:43 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>fix(db-migrations): bound the accounts lock wait in patch 206</pre></dd>
+    <dd><pre>chore(db-migrations): shorten the accountRiskBands comments</pre></dd>
     <dt>Description</dt>
-    <dd><pre>Because:
-- Creating a foreign key to accounts waits for a lock on it, and queries on accounts queue behind that wait.
-
-This commit:
-- Sets lock_wait_timeout to 5 seconds around the CREATE TABLE in patch 205 to 206.
+    <dd><pre>This commit:
+- Shortens the comments in patch 205 to 206 and the legacy test fixture.
 
 Closes FXA-15056</pre></dd>
   </dl>
