@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 1c4216233ec014ac3bc2d7fccea1e8d01f44c52e</title>
+  <title>Storybooks for commit b38fec176d14f45fda850e6bdbdce6309cd3cb3e</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,22 +23,18 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 1c4216233ec014ac3bc2d7fccea1e8d01f44c52e</h1>
+  <h1>Storybooks for commit b38fec176d14f45fda850e6bdbdce6309cd3cb3e</h1>
   <ul>
     <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/15/2026, 11:10:25 PM UTC</dd>
+    <dd>12/15/2026, 11:43:08 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>refactor(libs): type accountRiskBands band and breakdown in the shared db types</pre></dd>
+    <dd><pre>chore(libs): shorten the accountRiskBands comments</pre></dd>
     <dt>Description</dt>
-    <dd><pre>Because:
-- Reads returned an untyped band and breakdown, while only writes were typed.
-
-This commit:
-- Moves RiskBand and RiskBandSignal into the kysely types and builds the upsert input from the row type.
-- Drops the unused insert and update types, and compares the delete count the way sibling repositories do.
+    <dd><pre>This commit:
+- Shortens the risk-band doc comments, README and model field comments.
 
 Closes FXA-15347</pre></dd>
   </dl>

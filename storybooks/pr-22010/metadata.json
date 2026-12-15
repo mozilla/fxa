@@ -1,8 +1,8 @@
 {
-  "commit": "1c4216233ec014ac3bc2d7fccea1e8d01f44c52e",
-  "summary": "refactor(libs): type accountRiskBands band and breakdown in the shared db types",
-  "description": "Because:\n- Reads returned an untyped band and breakdown, while only writes were typed.\n\nThis commit:\n- Moves RiskBand and RiskBandSignal into the kysely types and builds the upsert input from the row type.\n- Drops the unused insert and update types, and compares the delete count the way sibling repositories do.\n\nCloses FXA-15347",
-  "timestamp": 1797376225000,
+  "commit": "b38fec176d14f45fda850e6bdbdce6309cd3cb3e",
+  "summary": "chore(libs): shorten the accountRiskBands comments",
+  "description": "This commit:\n- Shortens the risk-band doc comments, README and model field comments.\n\nCloses FXA-15347",
+  "timestamp": 1797378188000,
   "storybooks": [
     "fxa-admin-panel"
   ],
