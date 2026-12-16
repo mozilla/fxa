@@ -18,175 +18,85 @@ describe('support agents', () => {
     const stageGuard = new AdminPanelGuard(GuardEnv.Stage);
     const prodGuard = new AdminPanelGuard(GuardEnv.Prod);
 
-    it('allows', () => {
-      expect(
-        guard.allow(AdminPanelFeature.DisableAccount, AdminPanelGroup.AdminProd)
-      ).true;
-      expect(
-        stageGuard.allow(
-          AdminPanelFeature.DisableAccount,
-          AdminPanelGroup.AdminStage
-        )
-      ).true;
-      expect(
-        stageGuard.allow(
-          AdminPanelFeature.RelyingParties,
-          AdminPanelGroup.SupportAgentStage
-        )
-      ).true;
-      expect(
-        stageGuard.allow(
-          AdminPanelFeature.UpdateRelyingParty,
-          AdminPanelGroup.AdminStage
-        )
-      ).true;
-      expect(
-        stageGuard.allow(
-          AdminPanelFeature.CreateRelyingParty,
-          AdminPanelGroup.AdminStage
-        )
-      ).true;
-      expect(
-        stageGuard.allow(
-          AdminPanelFeature.DeleteRelyingParty,
-          AdminPanelGroup.AdminStage
-        )
-      ).true;
-      expect(
-        prodGuard.allow(
-          AdminPanelFeature.DisableAccount,
-          AdminPanelGroup.AdminProd
-        )
-      ).true;
-      expect(
-        prodGuard.allow(
-          AdminPanelFeature.RelyingParties,
-          AdminPanelGroup.SupportAgentProd
-        )
-      ).true;
-      expect(
-        prodGuard.allow(
-          AdminPanelFeature.BulkDisableAccounts,
-          AdminPanelGroup.AdminProd
-        )
-      ).true;
+    type GuardCase = [
+      keyof typeof AdminPanelFeature,
+      keyof typeof AdminPanelGroup,
+    ];
 
-      expect(
-        prodGuard.allow(
-          AdminPanelFeature.CreateRelyingParty,
-          AdminPanelGroup.AdminProd
-        )
-      ).true;
-      expect(
-        prodGuard.allow(
-          AdminPanelFeature.UpdateRelyingParty,
-          AdminPanelGroup.AdminProd
-        )
-      ).true;
-      expect(
-        prodGuard.allow(
-          AdminPanelFeature.DeleteRelyingParty,
-          AdminPanelGroup.AdminProd
-        )
-      ).true;
+    describe('any env', () => {
+      it('allows DisableAccount for AdminProd', () => {
+        expect(
+          guard.allow(
+            AdminPanelFeature.DisableAccount,
+            AdminPanelGroup.AdminProd
+          )
+        ).true;
+      });
 
-      expect(
-        prodGuard.allow(
-          AdminPanelFeature.DeleteAccount,
-          AdminPanelGroup.DsarProd
-        )
-      ).true;
-      expect(
-        stageGuard.allow(
-          AdminPanelFeature.DeleteAccount,
-          AdminPanelGroup.DsarStage
-        )
-      ).true;
-      expect(
-        prodGuard.allow(
-          AdminPanelFeature.AccountDelete,
-          AdminPanelGroup.DsarProd
-        )
-      ).true;
-      expect(
-        stageGuard.allow(
-          AdminPanelFeature.AccountDelete,
-          AdminPanelGroup.DsarStage
-        )
-      ).true;
-      expect(
-        prodGuard.allow(
-          AdminPanelFeature.AccountSearch,
-          AdminPanelGroup.DsarProd
-        )
-      ).true;
-      expect(
-        stageGuard.allow(
-          AdminPanelFeature.AccountSearch,
-          AdminPanelGroup.DsarStage
-        )
-      ).true;
+      it.each<GuardCase>([
+        ['DisableAccount', 'SupportAgentStage'],
+        ['DeleteRecoveryPhone', 'SupportAgentStage'],
+        ['RemovePasskeys', 'SupportAgentStage'],
+        ['RemovePasskeyWrap', 'SupportAgentStage'],
+      ])('denies %s for %s', (feature, group) => {
+        expect(guard.allow(AdminPanelFeature[feature], AdminPanelGroup[group]))
+          .false;
+      });
+    });
 
-      expect(
-        prodGuard.allow(
-          AdminPanelFeature.AccountSearch,
-          AdminPanelGroup.ReadOnlyProd
-        )
-      ).true;
-      expect(
-        stageGuard.allow(
-          AdminPanelFeature.AccountSearch,
-          AdminPanelGroup.ReadOnlyStage
-        )
-      ).true;
-      expect(
-        stageGuard.allow(
-          AdminPanelFeature.DeleteRecoveryPhone,
-          AdminPanelGroup.AdminStage
-        )
-      ).true;
-      expect(
-        prodGuard.allow(
-          AdminPanelFeature.Remove2FA,
-          AdminPanelGroup.SupportAgentProd
-        )
-      ).true;
-      expect(
-        stageGuard.allow(
-          AdminPanelFeature.Remove2FA,
-          AdminPanelGroup.SupportAgentStage
-        )
-      ).true;
-      expect(
-        prodGuard.allow(
-          AdminPanelFeature.RemovePasskeys,
-          AdminPanelGroup.AdminProd
-        )
-      ).true;
-      expect(
-        stageGuard.allow(
-          AdminPanelFeature.RemovePasskeys,
-          AdminPanelGroup.AdminStage
-        )
-      ).true;
-      expect(
-        prodGuard.allow(
-          AdminPanelFeature.RemovePasskeyWrap,
-          AdminPanelGroup.AdminProd
-        )
-      ).true;
-      expect(
-        prodGuard.allow(
-          AdminPanelFeature.ViewRiskBand,
-          AdminPanelGroup.SupportAgentProd
-        )
-      ).true;
-      expect(
-        prodGuard.allow(
-          AdminPanelFeature.OverrideRiskBand,
-          AdminPanelGroup.SupportAgentProd
-        )
-      ).true;
+    describe('stage', () => {
+      it.each<GuardCase>([
+        ['DisableAccount', 'AdminStage'],
+        ['RelyingParties', 'SupportAgentStage'],
+        ['UpdateRelyingParty', 'AdminStage'],
+        ['CreateRelyingParty', 'AdminStage'],
+        ['DeleteRelyingParty', 'AdminStage'],
+        ['DeleteAccount', 'DsarStage'],
+        ['AccountDelete', 'DsarStage'],
+        ['AccountSearch', 'DsarStage'],
+        ['AccountSearch', 'ReadOnlyStage'],
+        ['DeleteRecoveryPhone', 'AdminStage'],
+        ['Remove2FA', 'SupportAgentStage'],
+        ['RemovePasskeys', 'AdminStage'],
+      ])('allows %s for %s', (feature, group) => {
+        expect(
+          stageGuard.allow(AdminPanelFeature[feature], AdminPanelGroup[group])
+        ).true;
+      });
+    });
+
+    describe('prod', () => {
+      it.each<GuardCase>([
+        ['DisableAccount', 'AdminProd'],
+        ['RelyingParties', 'SupportAgentProd'],
+        ['BulkDisableAccounts', 'AdminProd'],
+        ['CreateRelyingParty', 'AdminProd'],
+        ['UpdateRelyingParty', 'AdminProd'],
+        ['DeleteRelyingParty', 'AdminProd'],
+        ['DeleteAccount', 'DsarProd'],
+        ['AccountDelete', 'DsarProd'],
+        ['AccountSearch', 'DsarProd'],
+        ['AccountSearch', 'ReadOnlyProd'],
+        ['Remove2FA', 'SupportAgentProd'],
+        ['RemovePasskeys', 'AdminProd'],
+        ['RemovePasskeyWrap', 'AdminProd'],
+        ['ViewRiskBand', 'SupportAgentProd'],
+        ['OverrideRiskBand', 'SupportAgentProd'],
+      ])('allows %s for %s', (feature, group) => {
+        expect(
+          prodGuard.allow(AdminPanelFeature[feature], AdminPanelGroup[group])
+        ).true;
+      });
+
+      it.each<GuardCase>([
+        ['BulkDisableAccounts', 'SupportAgentProd'],
+        ['ViewRiskBand', 'ReadOnlyProd'],
+        ['OverrideRiskBand', 'ReadOnlyProd'],
+      ])('denies %s for %s', (feature, group) => {
+        expect(
+          prodGuard.allow(AdminPanelFeature[feature], AdminPanelGroup[group])
+        ).false;
+      });
     });
 
     it('looks up group', () => {
@@ -270,51 +180,6 @@ describe('support agents', () => {
         guard.getGroup(AdminPanelGroup.AdminProd),
         'irrelevant and whitespace groups should have no effect'
       );
-    });
-
-    it('denies', () => {
-      expect(
-        guard.allow(
-          AdminPanelFeature.DisableAccount,
-          AdminPanelGroup.SupportAgentStage
-        )
-      ).false;
-      expect(
-        guard.allow(
-          AdminPanelFeature.DeleteRecoveryPhone,
-          AdminPanelGroup.SupportAgentStage
-        )
-      ).false;
-      expect(
-        guard.allow(
-          AdminPanelFeature.RemovePasskeys,
-          AdminPanelGroup.SupportAgentStage
-        )
-      ).false;
-      expect(
-        guard.allow(
-          AdminPanelFeature.RemovePasskeyWrap,
-          AdminPanelGroup.SupportAgentStage
-        )
-      ).false;
-      expect(
-        prodGuard.allow(
-          AdminPanelFeature.BulkDisableAccounts,
-          AdminPanelGroup.SupportAgentProd
-        )
-      ).false;
-      expect(
-        prodGuard.allow(
-          AdminPanelFeature.ViewRiskBand,
-          AdminPanelGroup.ReadOnlyProd
-        )
-      ).false;
-      expect(
-        prodGuard.allow(
-          AdminPanelFeature.OverrideRiskBand,
-          AdminPanelGroup.ReadOnlyProd
-        )
-      ).false;
     });
 
     it('gets feature', () => {
