@@ -431,12 +431,12 @@ async function batchUpsert(query: Query, rows: UpsertRow[]): Promise<number> {
   const result = await query<{ affectedRows?: number }>(
     `INSERT INTO accountAuthorizations
        (uid, scope, service, clientId, firstAuthorizedTosAt, lastAuthorizedTosAt)
-     VALUES ${placeholders}
+     VALUES ${placeholders} AS new
      ON DUPLICATE KEY UPDATE
        firstAuthorizedTosAt = IF(
-         VALUES(firstAuthorizedTosAt) + 999 < firstAuthorizedTosAt,
-         VALUES(firstAuthorizedTosAt),
-         firstAuthorizedTosAt
+         new.firstAuthorizedTosAt + 999 < accountAuthorizations.firstAuthorizedTosAt,
+         new.firstAuthorizedTosAt,
+         accountAuthorizations.firstAuthorizedTosAt
        )`,
     values
   );
