@@ -1,8 +1,8 @@
 {
-  "commit": "bb1e3def2b1e91efd461d75c685fc9aef54f3877",
-  "summary": "Merge pull request #22024 from mozilla/fxa-15416",
-  "description": "test(shared): split admin-panel-guard spec into one test per case",
-  "timestamp": 1797449241000,
+  "commit": "b9ed81da2fb25470e862001fb172d45ebee3d273",
+  "summary": "fix(settings): keep the Monitor logo wordmark visible in dark mode and HCM (#22014)",
+  "description": "Because:\n\n- The Monitor logo's wordmark was hardcoded black, so it vanished in Windows High Contrast Mode and on Nova dark backgrounds\n\nThis commit:\n\n- Recolors the wordmark in HCM and when loaded as monitor-logo.svg#dark\n- Adds CmsLogoImage, which appends #dark to CMS logo URLs in the dark app theme\n\nCloses #FXA-15113",
+  "timestamp": 1797449223000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
