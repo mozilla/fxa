@@ -1,0 +1,10 @@
+{
+  "commit": "801c6e2f627f3cca4f5f19e2798d9813943a6ffb",
+  "summary": "fix(pairing): fail without a second TLS hello when a tab reloads",
+  "description": "Because:\n\n* A supplicant reload reopened a joined pairing channel, sending a second TLS ClientHello.\n* The authority answered with an encrypted alert that the new session reported as UNEXPECTED_MESSAGE.\n\nThis commit:\n\n* Marks a pairing channel as joined in sessionStorage once the supplicant opens it.\n* Fails a reopen of a joined channel with CONNECTION_CLOSED instead of starting a new handshake.\n* Shares the sessionStorage marker helpers with the completion marker.\n\nCloses FXA-15319",
+  "timestamp": 1797403276000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
