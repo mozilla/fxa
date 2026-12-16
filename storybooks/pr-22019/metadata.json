@@ -1,8 +1,8 @@
 {
-  "commit": "f357684269c1e87b06ac6bc861ee8362fa7b1a16",
+  "commit": "9a724aaa0d4dc3e0e5c9654ec7e25fe428779892",
   "summary": "fix(shared-db): clear the RedisShared timer when the command rejects",
   "description": "Because:\n\n- cacellableAction chained cancel.then() with no rejection handler, so a\n  rejected Redis command (READONLY during failover) left an unhandled\n  rejection that reached Sentry.\n\nThis commit:\n\n- Clears the timeout timer when the command settles either way.\n- Removes the now useless catch guards in claimLastAccessTimeWrite and\n  touchSessionToken.\n- Adds regression tests for a rejecting and a timed-out command.\n\nCloses FXA-15132",
-  "timestamp": 1797438900000,
+  "timestamp": 1797446808000,
   "storybooks": [
     "fxa-admin-panel"
   ],
