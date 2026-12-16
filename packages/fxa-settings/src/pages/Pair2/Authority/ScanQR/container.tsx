@@ -12,6 +12,7 @@ import {
   PairingAuthorityIntegration,
   useAuthClient,
   useConfig,
+  useSwitchIntegration,
 } from '../../../../models';
 import {
   UseFxAStatusResult,
@@ -45,6 +46,7 @@ const AuthorityScanQR = ({
 }: ScanQRContainerProps) => {
   const navigateWithQuery = useNavigateWithQuery();
   const navigate = useNavigate();
+  const switchIntegration = useSwitchIntegration();
   const authClient = useAuthClient();
   const config = useConfig();
   const [qrCodeValue, setQrCodeValue] = useState('');
@@ -116,9 +118,8 @@ const AuthorityScanQR = ({
     }
     if (!isSignedIn) {
       // /pair owns the signed-out desktop: it starts the sync sign-in and
-      // comes back here once the browser has an account again. Full reload,
-      // because `useIntegration` is not keyed on location.
-      hardNavigate('/pair', {}, true);
+      // comes back here once the browser has an account again.
+      switchIntegration(`/pair${window.location.search}`);
       return;
     }
     if (!canApprove) {
@@ -205,6 +206,7 @@ const AuthorityScanQR = ({
     config.pairing.qrTimeoutMinutes,
     integration,
     navigateWithQuery,
+    switchIntegration,
     fxaStatusState,
     fxaStatusResult.fxaStatus?.capabilities.pairingVersion,
     isSignedIn,
@@ -237,13 +239,13 @@ const AuthorityScanQR = ({
       window.clearInterval(timer);
       // Nobody is left to approve a scan of this QR, so the channel goes too.
       integration.destroy().catch((err) => Sentry.captureException(err));
-      hardNavigate('/pair', {}, true);
+      switchIntegration(`/pair${window.location.search}`);
     }, SIGNED_IN_POLL_MS);
     return () => {
       active = false;
       window.clearInterval(timer);
     };
-  }, [integration, isSignedIn]);
+  }, [integration, isSignedIn, switchIntegration]);
 
   const onSkip = () => {
     GleanMetrics.dtmDesktop.qrSkip();

@@ -86,11 +86,17 @@ jest.mock('../../pages/Signin/container', () => ({
   }: {
     isSignedIntoFirefox?: boolean;
     hasBrowserAccount?: boolean;
-  }) => (
-    <div data-testid="signin-probe">
-      {`signedIn=${!!isSignedIntoFirefox} hasAccount=${!!hasBrowserAccount}`}
-    </div>
-  ),
+  }) => {
+    const switchIntegration = jest
+      .requireActual('../../models')
+      .useSwitchIntegration();
+    return (
+      <div data-testid="signin-probe">
+        {`signedIn=${!!isSignedIntoFirefox} hasAccount=${!!hasBrowserAccount}`}
+        <button onClick={() => switchIntegration('/signin')}>switch</button>
+      </div>
+    );
+  },
 }));
 
 const mockSessionToken = jest.fn();
@@ -149,6 +155,7 @@ jest.mock('../../lib/glean', () => ({
     emailFirst: { view: jest.fn(), engage: jest.fn() },
     error: { view: jest.fn() },
     pageLoad: jest.fn(),
+    setIntegration: jest.fn(),
   },
 }));
 
@@ -626,6 +633,7 @@ describe('loading spinner states', () => {
 
 describe('AuthAndAccountSetupRoutes', () => {
   beforeEach(() => {
+    jest.clearAllMocks();
     (useFxAStatus as jest.Mock).mockReturnValue(mockUseFxAStatus());
     (GleanMetrics.pageLoad as jest.Mock).mockClear();
   });
@@ -754,6 +762,84 @@ describe('AuthAndAccountSetupRoutes', () => {
         'signedIn=false hasAccount=true'
       );
     });
+  });
+
+  it('rebuilds the integration and session state when a page switches the integration', async () => {
+    (isProbablyFirefox as jest.Mock)
+      .mockReturnValueOnce(true)
+      .mockReturnValueOnce(true);
+    const firstIntegration = {
+      type: IntegrationType.OAuthNative,
+      getServiceName: () => MozServices.FirefoxSync,
+      getClientId: () => undefined,
+      isSync: () => true,
+      isDesktopSync: () => false,
+      isFirefoxClientServiceRelay: () => false,
+      isFirefoxDesktopClient: () => true,
+      getCmsInfo: jest.fn(),
+      getLegalTerms: jest.fn(),
+      data: { context: 'oauth_webchannel_v1', service: 'first' },
+    };
+    const switchedIntegration = {
+      ...firstIntegration,
+      data: { context: 'oauth_webchannel_v1', service: 'sync' },
+    };
+    (useIntegration as jest.Mock).mockImplementation((version: number) =>
+      version === 0 ? firstIntegration : switchedIntegration
+    );
+    (firefox.requestSignedInUser as jest.Mock)
+      .mockResolvedValueOnce({
+        email: 'test@example.com',
+        uid: '123',
+        sessionToken: '123',
+        verified: true,
+      })
+      .mockResolvedValueOnce(null);
+    const isValid = jest.fn().mockResolvedValue(true);
+    (useSession as jest.Mock).mockReturnValue({ isValid });
+    (useInitialMetricsQueryState as jest.Mock).mockReturnValue({
+      loading: false,
+    });
+    (useLocalSignedInQueryState as jest.Mock).mockReturnValue({
+      data: { isSignedIn: false },
+    });
+
+    renderWithRouter(
+      <AppContext.Provider
+        value={{ ...mockAppContext(), ...createAppContext() }}
+      >
+        <App flowQueryParams={updatedFlowQueryParams} />
+      </AppContext.Provider>,
+      { route: '/signin' }
+    );
+    await waitFor(() => {
+      expect(screen.getByTestId('signin-probe')).toHaveTextContent(
+        'signedIn=true hasAccount=true'
+      );
+    });
+    expect(GleanMetrics.setIntegration).not.toHaveBeenCalled();
+
+    await act(async () => {
+      screen.getByRole('button', { name: 'switch' }).click();
+    });
+
+    await waitFor(() => {
+      expect(screen.getByTestId('signin-probe')).toHaveTextContent(
+        'signedIn=false hasAccount=false'
+      );
+    });
+    expect(useIntegration).toHaveBeenLastCalledWith(1);
+    expect(firefox.requestSignedInUser).toHaveBeenCalledTimes(2);
+    expect(firefox.requestSignedInUser).toHaveBeenLastCalledWith(
+      'oauth_webchannel_v1',
+      false,
+      'sync'
+    );
+    expect(isValid).toHaveBeenCalledTimes(1);
+    expect(GleanMetrics.setIntegration).toHaveBeenCalledTimes(1);
+    expect(GleanMetrics.setIntegration).toHaveBeenCalledWith(
+      switchedIntegration
+    );
   });
 
   it('reports no browser account when Firefox does not answer fxa_status', async () => {
@@ -984,6 +1070,60 @@ describe('SettingsRoutes', () => {
       expect(ReactUtils.hardNavigate).not.toHaveBeenCalled();
     });
     expect(screen.getByTestId('settings-profile')).toBeInTheDocument();
+  });
+
+  it('ignores a session check that resolves after an integration switch', async () => {
+    (isProbablyFirefox as jest.Mock)
+      .mockReturnValueOnce(true)
+      .mockReturnValueOnce(true);
+    (currentAccount as jest.Mock).mockReturnValue(null);
+    const integration = {
+      isSync: () => false,
+      isDesktopSync: () => false,
+      isFirefoxClientServiceRelay: () => false,
+      isFirefoxDesktopClient: () => true,
+      getCmsInfo: jest.fn(),
+      getLegalTerms: jest.fn(),
+      data: { context: {} },
+    };
+    (useIntegration as jest.Mock).mockReturnValue(integration);
+    let resolveFirstUser: (user: object) => void = () => {};
+    (firefox.requestSignedInUser as jest.Mock)
+      .mockImplementationOnce(
+        () => new Promise((resolve) => (resolveFirstUser = resolve))
+      )
+      .mockResolvedValueOnce(null);
+    (useSession as jest.Mock).mockReturnValue({
+      isValid: () => true,
+      isSessionVerified: () => Promise.resolve(true),
+    });
+
+    const { router } = renderWithRouter(
+      <AppContext.Provider
+        value={{ ...mockAppContext(), ...createAppContext() }}
+      >
+        <App flowQueryParams={updatedFlowQueryParams} />
+      </AppContext.Provider>,
+      { route: settingsPath }
+    );
+
+    (useIntegration as jest.Mock).mockReturnValue({ ...integration });
+    await router.navigate(settingsPath);
+    await waitFor(() => {
+      expect(ReactUtils.hardNavigate).toHaveBeenCalledWith(
+        `/?redirect_to=${encodeURIComponent(settingsPath)}`
+      );
+    });
+
+    await act(async () => {
+      resolveFirstUser({
+        email: 'test@example.com',
+        uid: '123',
+        sessionToken: '123',
+        verified: true,
+      });
+    });
+    expect(screen.queryByTestId('settings-profile')).not.toBeInTheDocument();
   });
 
   it('does not redirect if isSignedIn is true', async () => {

@@ -15,7 +15,8 @@ import { usePageViewEvent } from '../../../lib/metrics';
 import { REACT_ENTRYPOINT } from '../../../constants';
 import GleanMetrics from '../../../lib/glean';
 import firefox, { type SignedInUser } from '../../../lib/channels/firefox';
-import * as ReactUtils from 'fxa-react/lib/utils';
+
+import { goToScanQr } from '../../../lib/pairing/scan-qr-redirect';
 import { MOCK_ERROR } from './mocks';
 import { MOCK_CMS_INFO } from '../../mocks';
 import Pair, { viewName } from '.';
@@ -24,6 +25,7 @@ import type { FxAStatusState } from '../../../lib/hooks/useFxAStatus';
 import { getDefault } from '../../../lib/config';
 import { PAIR_GLEAN_REASONS } from '../../../lib/glean/pair-reasons';
 import { Integration } from '../../../models';
+import { SwitchIntegrationContext } from '../../../models/hooks';
 import { parsePairingHash } from '../../../lib/pairing/pair-url';
 import { Devices } from '../../../lib/utilities';
 import {
@@ -33,6 +35,9 @@ import {
 import { getBasicAccountData } from '../../../lib/account-storage';
 import { pairingRequiresTotp } from '../../../lib/pairing/totp-gate';
 
+jest.mock('../../../lib/pairing/scan-qr-redirect', () => ({
+  goToScanQr: jest.fn(),
+}));
 jest.mock('../../../lib/metrics', () => ({
   usePageViewEvent: jest.fn(),
 }));
@@ -865,64 +870,60 @@ describe('Pair', () => {
       expect(requestSignedInUserMock).toHaveBeenCalledTimes(2);
     });
 
-    it('hard-navigates a browser signed in without the Sync key to set_password', async () => {
-      const hardNavigateSpy = jest
-        .spyOn(ReactUtils, 'hardNavigate')
-        .mockImplementation(() => {});
-      try {
-        requestSignedInUserMock.mockResolvedValue({
-          ...MOCK_SYNC_SIGNED_IN_USER,
-          hasSyncKey: false,
-        });
-        fxaOAuthFlowBeginMock.mockResolvedValueOnce(MOCK_OAUTH_PARAMS);
-        renderWithRouter(<Pair {...defaultProps} />, {}, mockAppContext());
-        await waitFor(() => expect(hardNavigateSpy).toHaveBeenCalled());
-        const [target] = hardNavigateSpy.mock.calls[0];
-        expect(new URL(target, 'http://localhost').pathname).toBe(
-          '/post_verify/set_password'
-        );
-      } finally {
-        hardNavigateSpy.mockRestore();
-      }
+    it('switches a browser signed in without the Sync key to set_password', async () => {
+      mockNavigate.mockClear();
+      const bumpIntegrationVersion = jest.fn();
+      requestSignedInUserMock.mockResolvedValue({
+        ...MOCK_SYNC_SIGNED_IN_USER,
+        hasSyncKey: false,
+      });
+      fxaOAuthFlowBeginMock.mockResolvedValueOnce(MOCK_OAUTH_PARAMS);
+      renderWithRouter(
+        <SwitchIntegrationContext.Provider value={bumpIntegrationVersion}>
+          <Pair {...defaultProps} />
+        </SwitchIntegrationContext.Provider>,
+        {},
+        mockAppContext()
+      );
+      await waitFor(() => expect(mockNavigate).toHaveBeenCalled());
+      expect(bumpIntegrationVersion).toHaveBeenCalledTimes(1);
+      const [target] = mockNavigate.mock.calls[0];
+      expect(new URL(target, 'http://localhost').pathname).toBe(
+        '/post_verify/set_password'
+      );
     });
 
-    it('hard-navigates a signed-out browser to / with the OAuth params Firefox returned', async () => {
-      const hardNavigateSpy = jest
-        .spyOn(ReactUtils, 'hardNavigate')
-        .mockImplementation(() => {});
-      try {
-        requestSignedInUserMock.mockResolvedValue(undefined);
-        fxaOAuthFlowBeginMock.mockResolvedValueOnce({
-          action: 'signin',
-          response_type: 'code',
-          access_type: 'offline',
-          scope: 'profile https://identity.mozilla.com/apps/oldsync',
-          client_id: 'cid-abc',
-          state: 'state-xyz',
-          code_challenge: 'cc',
-          code_challenge_method: 'S256',
-        });
-        renderWithRouter(<Pair {...defaultProps} />, {}, mockAppContext());
-        await waitFor(() => expect(hardNavigateSpy).toHaveBeenCalled());
-        const [target] = hardNavigateSpy.mock.calls[0];
-        const url = new URL(target, 'http://localhost');
-        expect(url.pathname).toBe('/');
-        expect(Object.fromEntries(url.searchParams)).toEqual({
-          context: 'oauth_webchannel_v1',
-          service: 'sync',
-          client_id: 'cid-abc',
-          state: 'state-xyz',
-          scope: 'profile https://identity.mozilla.com/apps/oldsync',
-          access_type: 'offline',
-          response_type: 'code',
-          action: 'signin',
-          code_challenge: 'cc',
-          code_challenge_method: 'S256',
-          entrypoint: 'user',
-        });
-      } finally {
-        hardNavigateSpy.mockRestore();
-      }
+    it('navigates a signed-out browser to / with the OAuth params Firefox returned', async () => {
+      mockNavigate.mockClear();
+      requestSignedInUserMock.mockResolvedValue(undefined);
+      fxaOAuthFlowBeginMock.mockResolvedValueOnce({
+        action: 'signin',
+        response_type: 'code',
+        access_type: 'offline',
+        scope: 'profile https://identity.mozilla.com/apps/oldsync',
+        client_id: 'cid-abc',
+        state: 'state-xyz',
+        code_challenge: 'cc',
+        code_challenge_method: 'S256',
+      });
+      renderWithRouter(<Pair {...defaultProps} />, {}, mockAppContext());
+      await waitFor(() => expect(mockNavigate).toHaveBeenCalled());
+      const [target] = mockNavigate.mock.calls[0];
+      const url = new URL(target, 'http://localhost');
+      expect(url.pathname).toBe('/');
+      expect(Object.fromEntries(url.searchParams)).toEqual({
+        context: 'oauth_webchannel_v1',
+        service: 'sync',
+        client_id: 'cid-abc',
+        state: 'state-xyz',
+        scope: 'profile https://identity.mozilla.com/apps/oldsync',
+        access_type: 'offline',
+        response_type: 'code',
+        action: 'signin',
+        code_challenge: 'cc',
+        code_challenge_method: 'S256',
+        entrypoint: 'user',
+      });
     });
 
     it.each([
@@ -947,101 +948,76 @@ describe('Pair', () => {
     ])(
       'keeps the entrypoint $source carries',
       async ({ search, integration, expected }) => {
-        const hardNavigateSpy = jest
-          .spyOn(ReactUtils, 'hardNavigate')
-          .mockImplementation(() => {});
-        try {
-          mockLocationSearch = search;
-          requestSignedInUserMock.mockResolvedValue(undefined);
-          fxaOAuthFlowBeginMock.mockResolvedValueOnce({
-            action: 'signin',
-            response_type: 'code',
-            access_type: 'offline',
-            scope: 'profile https://identity.mozilla.com/apps/oldsync',
-            client_id: 'cid-abc',
-            state: 'state-xyz',
-          });
-          renderWithRouter(
-            <Pair {...defaultProps} integration={integration} />
-          );
-          await waitFor(() => expect(hardNavigateSpy).toHaveBeenCalled());
-          const url = new URL(
-            hardNavigateSpy.mock.calls[0][0],
-            'http://localhost'
-          );
-          expect(url.searchParams.get('entrypoint')).toBe(expected);
-        } finally {
-          hardNavigateSpy.mockRestore();
-        }
+        mockNavigate.mockClear();
+        mockLocationSearch = search;
+        requestSignedInUserMock.mockResolvedValue(undefined);
+        fxaOAuthFlowBeginMock.mockResolvedValueOnce({
+          action: 'signin',
+          response_type: 'code',
+          access_type: 'offline',
+          scope: 'profile https://identity.mozilla.com/apps/oldsync',
+          client_id: 'cid-abc',
+          state: 'state-xyz',
+        });
+        renderWithRouter(<Pair {...defaultProps} integration={integration} />);
+        await waitFor(() => expect(mockNavigate).toHaveBeenCalled());
+        const url = new URL(mockNavigate.mock.calls[0][0], 'http://localhost');
+        expect(url.searchParams.get('entrypoint')).toBe(expected);
       }
     );
 
     it('starts the OAuth flow once when the parent re-renders', async () => {
-      const hardNavigateSpy = jest
-        .spyOn(ReactUtils, 'hardNavigate')
-        .mockImplementation(() => {});
-      try {
-        requestSignedInUserMock.mockResolvedValue(undefined);
-        fxaOAuthFlowBeginMock.mockResolvedValue(MOCK_OAUTH_PARAMS);
+      mockNavigate.mockClear();
+      requestSignedInUserMock.mockResolvedValue(undefined);
+      fxaOAuthFlowBeginMock.mockResolvedValue(MOCK_OAUTH_PARAMS);
 
-        // App hands Pair a fresh fxaStatusResult object on every render, so the
-        // parent here does the same. The app context keeps `config` stable, so
-        // the object identity is the only thing that changes.
-        let rerenderParent = () => {};
-        const PairParent = () => {
-          const [, setTick] = React.useState(0);
-          React.useEffect(() => {
-            rerenderParent = () => setTick((tick) => tick + 1);
-          }, []);
-          return <Pair fxaStatusResult={mockUseFxAStatus()} />;
-        };
+      // App hands Pair a fresh fxaStatusResult object on every render, so the
+      // parent here does the same. The app context keeps `config` stable, so
+      // the object identity is the only thing that changes.
+      let rerenderParent = () => {};
+      const PairParent = () => {
+        const [, setTick] = React.useState(0);
+        React.useEffect(() => {
+          rerenderParent = () => setTick((tick) => tick + 1);
+        }, []);
+        return <Pair fxaStatusResult={mockUseFxAStatus()} />;
+      };
 
-        renderWithRouter(<PairParent />, {}, mockAppContext());
-        await waitFor(() => expect(hardNavigateSpy).toHaveBeenCalled());
-        await act(async () => {
-          rerenderParent();
-        });
+      renderWithRouter(<PairParent />, {}, mockAppContext());
+      await waitFor(() => expect(mockNavigate).toHaveBeenCalled());
+      await act(async () => {
+        rerenderParent();
+      });
 
-        expect(fxaOAuthFlowBeginMock).toHaveBeenCalledTimes(1);
-        expect(hardNavigateSpy).toHaveBeenCalledTimes(1);
-      } finally {
-        hardNavigateSpy.mockRestore();
-      }
+      expect(fxaOAuthFlowBeginMock).toHaveBeenCalledTimes(1);
+      expect(mockNavigate).toHaveBeenCalledTimes(1);
     });
 
     it('starts the OAuth flow once when fxa_status answers late', async () => {
-      const hardNavigateSpy = jest
-        .spyOn(ReactUtils, 'hardNavigate')
-        .mockImplementation(() => {});
-      try {
-        requestSignedInUserMock.mockResolvedValue(undefined);
-        fxaOAuthFlowBeginMock.mockResolvedValue(MOCK_OAUTH_PARAMS);
+      mockNavigate.mockClear();
+      requestSignedInUserMock.mockResolvedValue(undefined);
+      fxaOAuthFlowBeginMock.mockResolvedValue(MOCK_OAUTH_PARAMS);
 
-        // A reply that lands after the pairing timeout takes fxaStatusState
-        // from 'unanswered' to 'answered' once the bootstrap has navigated.
-        let answerLate = () => {};
-        const PairAwaitingReply = () => {
-          const [fxaStatusState, setFxaStatusState] =
-            React.useState<FxAStatusState>('unanswered');
-          React.useEffect(() => {
-            answerLate = () => setFxaStatusState('answered');
-          }, []);
-          return (
-            <Pair fxaStatusResult={mockUseFxAStatus({ fxaStatusState })} />
-          );
-        };
+      // A reply that lands after the pairing timeout takes fxaStatusState
+      // from 'unanswered' to 'answered' once the bootstrap has navigated.
+      let answerLate = () => {};
+      const PairAwaitingReply = () => {
+        const [fxaStatusState, setFxaStatusState] =
+          React.useState<FxAStatusState>('unanswered');
+        React.useEffect(() => {
+          answerLate = () => setFxaStatusState('answered');
+        }, []);
+        return <Pair fxaStatusResult={mockUseFxAStatus({ fxaStatusState })} />;
+      };
 
-        renderWithRouter(<PairAwaitingReply />);
-        await waitFor(() => expect(hardNavigateSpy).toHaveBeenCalled());
-        await act(async () => {
-          answerLate();
-        });
+      renderWithRouter(<PairAwaitingReply />);
+      await waitFor(() => expect(mockNavigate).toHaveBeenCalled());
+      await act(async () => {
+        answerLate();
+      });
 
-        expect(fxaOAuthFlowBeginMock).toHaveBeenCalledTimes(1);
-        expect(hardNavigateSpy).toHaveBeenCalledTimes(1);
-      } finally {
-        hardNavigateSpy.mockRestore();
-      }
+      expect(fxaOAuthFlowBeginMock).toHaveBeenCalledTimes(1);
+      expect(mockNavigate).toHaveBeenCalledTimes(1);
     });
 
     it('reveals the choice screen when WebChannel never replies', async () => {
@@ -1278,37 +1254,26 @@ describe('Pair', () => {
     });
 
     it('carries the attribution into the sync OAuth handoff URL', async () => {
-      const hardNavigateSpy = jest
-        .spyOn(ReactUtils, 'hardNavigate')
-        .mockImplementation(() => {});
-      try {
-        jest.mocked(firefox.requestSignedInUser).mockResolvedValue(undefined);
-        jest.mocked(firefox.fxaOAuthFlowBegin).mockResolvedValueOnce({
-          action: 'signin',
-          response_type: 'code',
-          access_type: 'offline',
-          scope: 'profile https://identity.mozilla.com/apps/oldsync',
-          client_id: 'cid-abc',
-          state: 'state-xyz',
-          code_challenge: 'cc',
-          code_challenge_method: 'S256',
-        });
-        renderWithRouter(
-          <Pair {...defaultProps} integration={attributionIntegration} />
-        );
+      mockNavigate.mockClear();
+      jest.mocked(firefox.requestSignedInUser).mockResolvedValue(undefined);
+      jest.mocked(firefox.fxaOAuthFlowBegin).mockResolvedValueOnce({
+        action: 'signin',
+        response_type: 'code',
+        access_type: 'offline',
+        scope: 'profile https://identity.mozilla.com/apps/oldsync',
+        client_id: 'cid-abc',
+        state: 'state-xyz',
+        code_challenge: 'cc',
+        code_challenge_method: 'S256',
+      });
+      renderWithRouter(
+        <Pair {...defaultProps} integration={attributionIntegration} />
+      );
 
-        await waitFor(() => expect(hardNavigateSpy).toHaveBeenCalled());
-        const url = new URL(
-          hardNavigateSpy.mock.calls[0][0],
-          'http://localhost'
-        );
-        expect(url.searchParams.get('entrypoint')).toBe(
-          'send-tab-toolbar-icon'
-        );
-        expect(url.searchParams.get('utm_source')).toBe('firefox-browser');
-      } finally {
-        hardNavigateSpy.mockRestore();
-      }
+      await waitFor(() => expect(mockNavigate).toHaveBeenCalled());
+      const url = new URL(mockNavigate.mock.calls[0][0], 'http://localhost');
+      expect(url.searchParams.get('entrypoint')).toBe('send-tab-toolbar-icon');
+      expect(url.searchParams.get('utm_source')).toBe('firefox-browser');
     });
   });
 
@@ -1518,50 +1483,30 @@ describe('Pair', () => {
 
     // Only desktop can be the authority, and it reaches /pair without a
     // channel because it is the side that mints one.
-    it('reloads into the QR scanner when the hash carries no pairing channel', async () => {
-      // A hard navigate rather than a router hop: `useIntegration` is not keyed
-      // on location, so the authority integration only exists after a reload.
-      const hardNavigateSpy = jest
-        .spyOn(ReactUtils, 'hardNavigate')
-        .mockImplementation(() => {});
+    it('switches to the QR scanner when the hash carries no pairing channel', async () => {
       renderWithRouter(<Pair {...v2Props} />, {}, v2AppContext());
 
-      await waitFor(() =>
-        expect(hardNavigateSpy).toHaveBeenCalledWith(
-          '/pair/authority/scan_qr',
-          {},
-          true
-        )
-      );
+      await waitFor(() => expect(goToScanQr).toHaveBeenCalled());
       expect(mockNavigate).not.toHaveBeenCalledWith(
         '/pair/supplicant/connect_this_device',
         expect.anything()
       );
-      expect(GleanMetrics.cadFireFox.scanQrRedirect).toHaveBeenCalledWith({
-        event: { reason: undefined },
-      });
-      hardNavigateSpy.mockRestore();
+      expect(goToScanQr).toHaveBeenCalledWith(expect.any(Function), undefined);
     });
 
-    it('records the pair reason before it reloads into the QR scanner', async () => {
-      const hardNavigateSpy = jest
-        .spyOn(ReactUtils, 'hardNavigate')
-        .mockImplementation(() => {});
+    it('records the pair reason before it switches to the QR scanner', async () => {
       mockLocationSearch = '?pairReason=otp_login';
       renderWithRouter(<Pair {...v2Props} />, {}, v2AppContext());
 
-      await waitFor(() => expect(hardNavigateSpy).toHaveBeenCalled());
-      expect(GleanMetrics.cadFireFox.scanQrRedirect).toHaveBeenCalledWith({
-        event: { reason: 'otp_login' },
-      });
+      await waitFor(() => expect(goToScanQr).toHaveBeenCalled());
+      expect(goToScanQr).toHaveBeenCalledWith(
+        expect.any(Function),
+        'otp_login'
+      );
       expect(GleanMetrics.cadFireFox.choiceView).not.toHaveBeenCalled();
-      hardNavigateSpy.mockRestore();
     });
 
-    it('reloads into the QR scanner without a second ask when fxa_status carries the user', async () => {
-      const hardNavigateSpy = jest
-        .spyOn(ReactUtils, 'hardNavigate')
-        .mockImplementation(() => {});
+    it('switches to the QR scanner without a second ask when fxa_status carries the user', async () => {
       try {
         renderWithRouter(
           <Pair fxaStatusResult={withSignedInUser(v2Props.fxaStatusResult)} />,
@@ -1569,25 +1514,15 @@ describe('Pair', () => {
           v2AppContext()
         );
 
-        await waitFor(() =>
-          expect(hardNavigateSpy).toHaveBeenCalledWith(
-            '/pair/authority/scan_qr',
-            {},
-            true
-          )
-        );
+        await waitFor(() => expect(goToScanQr).toHaveBeenCalled());
         expect(firefox.requestSignedInUser).not.toHaveBeenCalled();
       } finally {
-        hardNavigateSpy.mockRestore();
       }
     });
 
     // The fast path jumps to the scanner on the fxa_status user alone; without
     // the key it must fall through to the bootstrap, which asks Firefox itself.
     it('skips the scanner fast path when the fxa_status user lacks the Sync key', async () => {
-      const hardNavigateSpy = jest
-        .spyOn(ReactUtils, 'hardNavigate')
-        .mockImplementation(() => {});
       try {
         const result = withSignedInUser(v2Props.fxaStatusResult);
         result.fxaStatus.signedInUser = {
@@ -1598,23 +1533,14 @@ describe('Pair', () => {
 
         // The bootstrap's own ask (default mock: a user with the key) is what
         // reaches the scanner, not the fxa_status user.
-        await waitFor(() =>
-          expect(hardNavigateSpy).toHaveBeenCalledWith(
-            '/pair/authority/scan_qr',
-            {},
-            true
-          )
-        );
+        await waitFor(() => expect(goToScanQr).toHaveBeenCalled());
         expect(firefox.requestSignedInUser).toHaveBeenCalled();
       } finally {
-        hardNavigateSpy.mockRestore();
       }
     });
 
     it('sends a signed-out desktop to sign-in instead of the QR scanner', async () => {
-      const hardNavigateSpy = jest
-        .spyOn(ReactUtils, 'hardNavigate')
-        .mockImplementation(() => {});
+      mockNavigate.mockClear();
       try {
         jest.mocked(firefox.requestSignedInUser).mockResolvedValue(undefined);
         jest
@@ -1623,24 +1549,17 @@ describe('Pair', () => {
         renderWithRouter(<Pair {...v2Props} />, {}, v2AppContext());
 
         await waitFor(() =>
-          expect(hardNavigateSpy).toHaveBeenCalledWith(
-            expect.stringMatching(/^\/\?.*client_id=cid-abc/)
+          expect(mockNavigate).toHaveBeenCalledWith(
+            expect.stringMatching(/^\/\?.*client_id=cid-abc/),
+            undefined
           )
         );
-        expect(hardNavigateSpy).not.toHaveBeenCalledWith(
-          '/pair/authority/scan_qr',
-          {},
-          true
-        );
+        expect(goToScanQr).not.toHaveBeenCalled();
       } finally {
-        hardNavigateSpy.mockRestore();
       }
     });
 
     it('stands the bootstrap down when a late v2 answer reaches the scanner', async () => {
-      const hardNavigateSpy = jest
-        .spyOn(ReactUtils, 'hardNavigate')
-        .mockImplementation(() => {});
       try {
         // Hold the WebChannel reply open so the late answer lands while the
         // bootstrap is still in flight.
@@ -1685,22 +1604,13 @@ describe('Pair', () => {
           releaseSignedInUser();
         });
 
-        expect(hardNavigateSpy).toHaveBeenCalledTimes(1);
-        expect(hardNavigateSpy).toHaveBeenCalledWith(
-          '/pair/authority/scan_qr',
-          {},
-          true
-        );
+        expect(goToScanQr).toHaveBeenCalledTimes(1);
         expect(firefox.fxaOAuthFlowBegin).not.toHaveBeenCalled();
       } finally {
-        hardNavigateSpy.mockRestore();
       }
     });
 
-    it('reloads into the QR scanner when the bootstrap settles signed in after a late v2 answer', async () => {
-      const hardNavigateSpy = jest
-        .spyOn(ReactUtils, 'hardNavigate')
-        .mockImplementation(() => {});
+    it('switches to the QR scanner when the bootstrap settles signed in after a late v2 answer', async () => {
       try {
         let releaseSignedInUser = () => {};
         jest.mocked(firefox.requestSignedInUser).mockReturnValue(
@@ -1737,14 +1647,9 @@ describe('Pair', () => {
           releaseSignedInUser();
         });
 
-        expect(hardNavigateSpy).toHaveBeenCalledWith(
-          '/pair/authority/scan_qr',
-          {},
-          true
-        );
+        expect(goToScanQr).toHaveBeenCalled();
         expect(firefox.fxaOAuthFlowBegin).not.toHaveBeenCalled();
       } finally {
-        hardNavigateSpy.mockRestore();
       }
     });
 
@@ -1806,30 +1711,17 @@ describe('Pair', () => {
         >[0]);
       };
 
-      it('reloads into the QR scanner when the browser meets the minimum and reports v2', async () => {
-        const hardNavigateSpy = jest
-          .spyOn(ReactUtils, 'hardNavigate')
-          .mockImplementation(() => {});
+      it('switches to the QR scanner when the browser meets the minimum and reports v2', async () => {
         renderWithRouter(
           <Pair fxaStatusResult={withSignedInUser(v2Props.fxaStatusResult)} />,
           {},
           minVersionAppContext(124)
         );
 
-        await waitFor(() =>
-          expect(hardNavigateSpy).toHaveBeenCalledWith(
-            '/pair/authority/scan_qr',
-            {},
-            true
-          )
-        );
-        hardNavigateSpy.mockRestore();
+        await waitFor(() => expect(goToScanQr).toHaveBeenCalled());
       });
 
       it('stays on the v1 choice screen when the browser meets the minimum but reports v1', async () => {
-        const hardNavigateSpy = jest
-          .spyOn(ReactUtils, 'hardNavigate')
-          .mockImplementation(() => {});
         renderWithRouter(
           <Pair fxaStatusResult={mockUseFxAStatus({ pairingVersion: 1 })} />,
           {},
@@ -1841,18 +1733,10 @@ describe('Pair', () => {
           undefined,
           { timeout: 4000 }
         );
-        expect(hardNavigateSpy).not.toHaveBeenCalledWith(
-          '/pair/authority/scan_qr',
-          {},
-          true
-        );
-        hardNavigateSpy.mockRestore();
+        expect(goToScanQr).not.toHaveBeenCalled();
       });
 
       it('stays on the v1 choice screen when the browser is below the minimum but reports v2', async () => {
-        const hardNavigateSpy = jest
-          .spyOn(ReactUtils, 'hardNavigate')
-          .mockImplementation(() => {});
         renderWithRouter(<Pair {...v2Props} />, {}, minVersionAppContext(125));
 
         await screen.findByLabelText(
@@ -1860,12 +1744,7 @@ describe('Pair', () => {
           undefined,
           { timeout: 4000 }
         );
-        expect(hardNavigateSpy).not.toHaveBeenCalledWith(
-          '/pair/authority/scan_qr',
-          {},
-          true
-        );
-        hardNavigateSpy.mockRestore();
+        expect(goToScanQr).not.toHaveBeenCalled();
       });
 
       // Firefox for Android with "Desktop site" on sends a desktop user agent,
@@ -1874,16 +1753,6 @@ describe('Pair', () => {
         const phoneAnswer = withSignedInUser(
           mockUseFxAStatus({ pairingEnabled: 'absent', pairingVersion: 2 })
         );
-        let hardNavigateSpy: jest.SpyInstance;
-
-        beforeEach(() => {
-          hardNavigateSpy = jest
-            .spyOn(ReactUtils, 'hardNavigate')
-            .mockImplementation(() => {});
-        });
-        afterEach(() => {
-          hardNavigateSpy.mockRestore();
-        });
 
         it.each([
           { floor: 'at the desktop minimum', desktop: 124 },
@@ -1903,7 +1772,7 @@ describe('Pair', () => {
                 { replace: true }
               )
             );
-            expect(hardNavigateSpy).not.toHaveBeenCalled();
+            expect(goToScanQr).not.toHaveBeenCalled();
             expect(firefox.requestSignedInUser).not.toHaveBeenCalled();
           }
         );
