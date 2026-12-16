@@ -36,6 +36,13 @@ button-passkey-signin = Zaloguj się za pomocą klucza dostępu
 # no passkeys are available).
 button-passkey-signin-loading = Bezpieczne logowanie…
 
+## Dark mode toggle
+
+dark-mode-toggle-light = Jasny
+dark-mode-toggle-dark = Ciemny
+dark-mode-toggle-system = Motyw systemu
+dark-mode-toggle-label = Przełącz motyw
+
 ## Tooltip notifications for actions performed on account recovery keys or one-time use codes
 
 datablock-download =
@@ -99,6 +106,15 @@ device-info-browser-device = { $browserName } na urządzeniu { $deviceName }
 # Variable { $ipAddress } represents the IP address where the request originated
 # The IP address is a string of numbers separated by periods (e.g., 192.158.1.38)
 device-info-ip-address = Adres IP: { $ipAddress }
+
+## Firefox Promo Banner component
+## Shown at the top of settings to promote installing Firefox on mobile (when
+## the user is on Firefox) or switching to Firefox (on other browsers).
+
+firefox-promo-banner-mobile-description = Synchronizuj karty, zakładki i hasła między urządzeniami. Wszystkie dane pozostają przy tym bezpiecznie zaszyfrowane.
+firefox-promo-banner-mobile-cta = Połącz urządzenie
+firefox-promo-banner-switch-description = Po przejściu na { -brand-firefox(case: "acc") } możesz przenieść zakładki, hasła, historię i inne dane, by od razu zacząć przeglądać internet.
+firefox-promo-banner-switch-cta = Przejdź na { -brand-firefox(case: "acc") }
 
 ## Footer
 
@@ -209,12 +225,18 @@ checkmark-success-icon-aria-label =
 # Used to indicate a check mark for an enabled state/option
 checkmark-enabled-icon-aria-label =
     .aria-label = Włączone
+# Used to indicate that an action will navigate forward or open a detail view
+chevron-right-icon-aria-label =
+    .aria-label = Szewron w prawo
 # Used on X icon to dismiss a message such as an alert or banner
 close-icon-aria-label =
     .aria-label = Zamknij komunikat
 # Used to decorate a code you enter for verification purposes
 code-icon-aria-label =
     .aria-label = Kod
+# Used to decorate an edit or rename control
+edit-icon-aria-label =
+    .aria-label = Edytuj
 error-icon-aria-label =
     .aria-label = Błąd
 # Used as information icon for informative messaging
@@ -330,6 +352,13 @@ locale-toggle-select-label = Wybierz język
 locale-toggle-browser-default = Domyślny język przeglądarki
 # Users will see this heading when the URL or network request is malformed, e.g. a query parameter is required and is invalid
 error-bad-request = Błędne żądanie
+
+## PairUnsupportedHint - Part of the desktop-to-mobile pairing flow
+## Users see this on their mobile device when they open the pairing link
+## outside the Firefox app. It tells them how to finish pairing in Firefox.
+
+# Opens a Mozilla support article about connecting a device without a QR code
+pair-unsupported-hint-learn-more-link = Więcej informacji
 
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
@@ -534,6 +563,10 @@ dc-learn-more = Więcej informacji
 
 ## Synced data row
 
+dc-subheader-synced-data = Synchronizowane dane
+# <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
+dc-synced-data-content = Usuń zsynchronizowane dane przechowywane na serwerach { -brand-mozilla(case: "gen") }. Nie spowoduje to automatycznego usunięcia danych z urządzeń ani wyłączenia synchronizacji. Aby wybrać dane synchronizowane na tym urządzeniu, w ustawieniach przeglądarki { -brand-firefox } <accountSettingsLink>otwórz panel „Konto i synchronizacja”</accountSettingsLink>.
+dc-synced-data-delete-button = Usuń zsynchronizowane dane
 drop-down-menu-title-2 = Menu { -product-mozilla-account(capitalization: "lower", case: "gen") }
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -544,6 +577,24 @@ drop-down-menu-sign-out-error-2 = Przepraszamy, wystąpił problem z wylogowani
 ## Flow Container
 
 flow-container-back = Wstecz
+
+## Delete synced data flow, step 1: confirm password
+
+delete-sync-data-step-1 = 1. krok z 2
+delete-sync-data-confirm-pwd-heading = Wpisz hasło ponownie w celach bezpieczeństwa
+delete-sync-data-confirm-pwd-input-label = Wpisz hasło
+delete-sync-data-confirm-pwd-submit-button = Kontynuuj
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = 2. krok z 2
+delete-sync-data-heading = Czy usunąć zsynchronizowane dane?
+delete-sync-data-content = Spowoduje to usunięcie zsynchronizowanych danych z serwerów { -brand-mozilla(case: "gen") }, ale nie z Twoich urządzeń. Jeśli synchronizacja jest włączona, dane zostaną ponownie przesłane na serwery { -brand-mozilla(case: "gen") }. Synchronizacja będzie kontynuowana na wszystkich urządzeniach, na których jesteś zalogowany.
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = Nierozpoznane urządzenie
+delete-sync-data-cancel = Anuluj
+delete-sync-data-delete = Usuń
+delete-sync-data-delete-and-sign-out = Usuń i wyloguj się
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -900,6 +951,17 @@ delete-account-password-input =
 delete-account-cancel-button = Anuluj
 delete-account-delete-button-2 = Usuń
 
+## Delete synced data flow
+## Reached from the "Synced data" row in Settings > Data Collection and Use.
+
+delete-sync-data-page-title = Usuń zsynchronizowane dane
+# Shown in Settings after the user deletes their synced data and signs out of every device
+delete-sync-data-success = Twoje zsynchronizowane dane zostały usunięte z serwerów { -brand-mozilla(case: "gen") }.
+# Shown in Settings after the user deletes their synced data but stays signed in on at least one device
+delete-sync-data-success-still-signed-in = Twoje zsynchronizowane dane zostały usunięte z serwerów { -brand-mozilla(case: "gen") }. Zostaną ponownie zsynchronizowane z urządzeń, na których nadal jesteś zalogowany.
+delete-sync-data-error = Nie udało się usunąć zsynchronizowanych danych z serwerów { -brand-mozilla(case: "gen") }. Spróbuj ponownie później.
+delete-sync-data-sign-out-error = Twoje zsynchronizowane dane zostały usunięte z serwerów { -brand-mozilla(case: "gen") }. Nie udało się wylogować z niektórych urządzeń. Spróbuj ponownie później.
+
 ## Display name page
 
 display-name-page-title =
@@ -914,6 +976,10 @@ display-name-success-alert-2 = Zaktualizowano wyświetlaną nazwę
 ## PagePasskeyAdd - Loading page shown during passkey creation
 
 page-passkey-add-cancel = Anuluj
+
+## Success / Error messages (shown in alert bar after returning to settings)
+
+page-passkey-add-success = Utworzono klucz dostępu
 
 ## Recent account activity
 ## All strings except title indicate an event that occurred from the user's account
@@ -1129,6 +1195,9 @@ passkey-sub-row-created-date = Utworzono: { $createdDate }
 # Variables:
 #   $lastUsedDate (String) - a localized date string
 passkey-sub-row-last-used-date = Ostatnio użyto: { $lastUsedDate }
+# Button to remove a passkey from the user's account, shown on narrow screens
+passkey-sub-row-remove-button = Usuń
+passkey-delete-modal-heading = Czy usunąć klucz dostępu?
 passkey-delete-modal-cancel-button = Anuluj
 passkey-rename-cancel-button = Anuluj
 
@@ -1153,6 +1222,10 @@ row-defaults-status = Brak
 ## UnitRowPasskey
 
 passkey-row-header = Klucze dostępu
+passkey-row-action-create = Utwórz
+# Screen reader label for the button that creates a passkey. Must start with the passkey-row-action-create text.
+passkey-row-action-create-label = Utwórz klucz dostępu
+passkey-row-description = Loguj się na konto łatwiej i bezpieczniej za pomocą telefonu lub innego obsługiwanego urządzenia.
 
 ## Account recovery key sub-section on main Settings page
 
@@ -1383,6 +1456,10 @@ index-email-input =
     .label = Wpisz adres e-mail
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
 index-account-delete-success = Pomyślnie usunięto konto
+# When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
+index-delete-sync-data-success = Twoje zsynchronizowane dane zostały usunięte z serwerów { -brand-mozilla(case: "gen") }.
+# Like index-delete-sync-data-success, shown when the user kept at least one other syncing device signed in
+index-delete-sync-data-success-still-signed-in = Twoje zsynchronizowane dane zostały usunięte z serwerów { -brand-mozilla(case: "gen") }. Zostaną ponownie zsynchronizowane z urządzeń, na których nadal jesteś zalogowany.
 # Displayed when users try to sign up for an account and their confirmation code email bounces
 index-email-bounced = Wiadomość z potwierdzeniem została zwrócona. Błąd w adresie e-mail?
 
@@ -1662,6 +1739,8 @@ pair2-authority-download-firefox-cta = Pobierz przeglądarkę { -brand-firefox }
 ## Users see this on their computer once the mobile device has been paired.
 ## It confirms that sync is on and links to sync settings.
 
+# "Syncing" here means copying data between the user's devices
+pair2-authority-sync-success-description-v2 = Synchronizacja jest w toku. Wyświetlenie zsynchronizowanych danych może chwilę potrwać. W tym czasie możesz kontynuować przeglądanie.
 # Browser tab title for the page shown when a mobile device has been connected and syncing has started.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
 pair2-authority-sync-success-page-title = Połączono urządzenie
@@ -1678,6 +1757,14 @@ pair2-authority-timeout-and-cancel-sync-settings-button = Ustawienia synchroniza
 # Browser tab title for the page shown on the computer when the device pairing attempt timed out.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
 pair2-authority-timeout-and-cancel-timeout-page-title = Upłynął limit czasu połączenia
+
+## ApproveSignIn page - Part of the desktop-to-mobile pairing flow
+## Users see this on their mobile device after scanning the pairing QR code
+## shown on their computer. It waits for them to approve the sign-in on the
+## computer, and shows that computer's details so they can verify the request.
+
+# Dismisses the pairing attempt
+pair2-supplicant-approve-sign-in-cancel-button = Anuluj
 
 ## ConnectThisDevice page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device after scanning the pairing QR code
@@ -1731,6 +1818,8 @@ pair2-supplicant-ready-to-scan-page-title = Gotowy do skanowania
 ## Users see this on their mobile device once pairing has completed: the device
 ## is signed in and syncing with the computer they paired it with.
 
+# "Syncing" here means copying data between the user's devices
+pair2-supplicant-sync-success-description-v2 = Synchronizacja jest w toku. Wyświetlenie zsynchronizowanych danych może chwilę potrwać. W tym czasie możesz kontynuować przeglądanie.
 # Browser tab title for the page shown on the mobile device when it has been connected and syncing has started.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
 pair2-supplicant-sync-success-page-title = Połączono urządzenie
@@ -1949,6 +2038,8 @@ reset-password-complete-recovery-key-download-info =
 ## ServerError page
 ## Shown when the server fails to handle a request
 
+server-error-heading = Błąd 500
+server-error-description = Coś się nie powiodło. Zostaliśmy o tym powiadomieni i zaraz się tym zajmiemy.
 # Browser tab title for the page shown when the server fails to handle a request.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
 server-error-page-title = Błąd serwera
@@ -2226,3 +2317,8 @@ signup-confirmed-sync-description-v2 = Twoje hasła, adresy, zakładki, historia
 signup-confirmed-sync-add-device-link = Dodaj następne urządzenie
 signup-confirmed-sync-manage-sync-button = Zarządzaj synchronizacją
 signup-confirmed-sync-set-password-success-banner = Utworzono hasło synchronizacji
+
+## UpdateFirefox page
+## Shown when the browser is too old to use a Mozilla account
+
+update-firefox-download-button = Pobierz najnowszą wersję

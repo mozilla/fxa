@@ -251,6 +251,13 @@ next-coupon-promo-code-applied = Zastosowano kod promocyjny
 next-coupon-remove = Usuń
 next-coupon-submit = Zastosuj
 
+## $amount (Number) - The charge amount excluding tax. It will be formatted as currency.
+## $date (Date) - The date the free trial ends or expires (e.g., September 8, 2026)
+## $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
+## $tax (Number) - The tax amount. It will be formatted as currency.
+
+free-trial-content-button-cancel-subscription = Anuluj subskrypcję
+
 ##
 
 payments-header-help =
