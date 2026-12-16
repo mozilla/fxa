@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit f660047b1f8b0582c822b16d1bac5ad394d5f01b</title>
+  <title>Storybooks for commit f8401f9800bb3c5ef4c59e03f1321fb4bb220d83</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit f660047b1f8b0582c822b16d1bac5ad394d5f01b</h1>
+  <h1>Storybooks for commit f8401f9800bb3c5ef4c59e03f1321fb4bb220d83</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,23 +32,26 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/16/2026, 7:05:04 PM UTC</dd>
+    <dd>12/16/2026, 7:13:57 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>feat(settings): standardize passkey error messages (#21907)</pre></dd>
+    <dd><pre>fix(shared-db): clear the RedisShared timer when the command rejects (#22019)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
-* Passkey error copy differed between registration and sign-in, and the
-  duplicate-passkey message could never show.
-* Cancels and timeouts, the most common passkey errors, showed as errors.
+
+- cacellableAction chained cancel.then() with no rejection handler, so a
+  rejected Redis command (READONLY during failover) left an unhandled
+  rejection that reached Sentry.
 
 This commit:
-* Applies the content-design copy to registration and sign-in errors, under new versioned FTL IDs.
-* Shows registration cancel, NotAllowed and timeout as warnings, with their own Glean ids.
-* Makes the duplicate-aware registration message reachable.
-* Gives every sign-in error banner a next step and the &quot;How to use passkeys&quot; link.
-* Updates the passkey limit (errno 226) message to say to delete one first.
 
-Closes #FXA-13942</pre></dd>
+- Clears the timeout timer when the command settles either way.
+- Removes the now useless catch guards from every resolveInMs and
+  rejectInMs caller.
+- Adds regression tests for a rejecting and a timed-out command.
+
+Closes FXA-15132
+
+Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
 </body>
 </html>

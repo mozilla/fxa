@@ -1,8 +1,8 @@
 {
-  "commit": "f660047b1f8b0582c822b16d1bac5ad394d5f01b",
-  "summary": "feat(settings): standardize passkey error messages (#21907)",
-  "description": "Because:\n* Passkey error copy differed between registration and sign-in, and the\n  duplicate-passkey message could never show.\n* Cancels and timeouts, the most common passkey errors, showed as errors.\n\nThis commit:\n* Applies the content-design copy to registration and sign-in errors, under new versioned FTL IDs.\n* Shows registration cancel, NotAllowed and timeout as warnings, with their own Glean ids.\n* Makes the duplicate-aware registration message reachable.\n* Gives every sign-in error banner a next step and the \"How to use passkeys\" link.\n* Updates the passkey limit (errno 226) message to say to delete one first.\n\nCloses #FXA-13942",
-  "timestamp": 1797447904000,
+  "commit": "f8401f9800bb3c5ef4c59e03f1321fb4bb220d83",
+  "summary": "fix(shared-db): clear the RedisShared timer when the command rejects (#22019)",
+  "description": "Because:\n\n- cacellableAction chained cancel.then() with no rejection handler, so a\n  rejected Redis command (READONLY during failover) left an unhandled\n  rejection that reached Sentry.\n\nThis commit:\n\n- Clears the timeout timer when the command settles either way.\n- Removes the now useless catch guards from every resolveInMs and\n  rejectInMs caller.\n- Adds regression tests for a rejecting and a timed-out command.\n\nCloses FXA-15132\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797448437000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
