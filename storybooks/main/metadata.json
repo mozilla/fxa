@@ -1,8 +1,8 @@
 {
-  "commit": "ad0ccdfe2baa6834119dfc6ae373f440e3268267",
-  "summary": "Merge pull request #22011 from mozilla/claude/fxa-14305-investigation-82cb9f",
-  "description": "test(auth): assert keysChangedAt advances exactly when kB changes",
-  "timestamp": 1797444360000,
+  "commit": "6589d3a85dc8e710841069fd1ac8ab1b2103ecc2",
+  "summary": "Merge pull request #21938 from mozilla/fxa-14048-values-alias",
+  "description": "fix(oauth): replace deprecated VALUES() in accountAuthorizations upserts",
+  "timestamp": 1797444542000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
