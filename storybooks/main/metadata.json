@@ -1,8 +1,8 @@
 {
-  "commit": "c6470e7ffb412875a8882509fb1f92e0fee764db",
-  "summary": "fix(pairing): fail a reloaded supplicant before it reconnects (#22017)",
-  "description": "Because:\n* Android can kill a backgrounded pairing tab, and the restored page has lost its TLS session.\n* The authority handshakes once, so the reconnect ends in a TLS UNEXPECTED_MESSAGE error in Sentry.\n\nThis commit:\n* Marks a channel as joined in sessionStorage once the supplicant connects.\n* Fails with a `reloaded` cause instead of opening a socket when that marker is set.\n* Leaves a completed channel to the existing post-OAuth reload handling.\n\nCloses #FXA-15319",
-  "timestamp": 1797441747000,
+  "commit": "4ee78d9db38ffcdeebb1e6b5239d92945e386bee",
+  "summary": "feat(admin): show fraud risk bands and set not-fraud overrides (#22018)",
+  "description": "Because:\n- Support needs to see an account's fraud risk band and the signals behind it.\n- Support needs to mark a reviewed account \"not fraud\".\n\nThis commit:\n- Adds ViewRiskBand and OverrideRiskBand admin features at Support level.\n- Returns the account's risk band with account search when featureFlags.accountRiskBands is on.\n- Adds routes to set and remove the override; set applies only to the band the admin saw.\n- Shows the band, its signals and the override in the admin panel account view.\n\nCloses #FXA-15059",
+  "timestamp": 1797442527000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
