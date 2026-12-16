@@ -1,8 +1,8 @@
 {
-  "commit": "08d6a61e10e678d705675d4e01d1b1e26d6cdf89",
+  "commit": "e138893dcfeb55eff1d3055b5d7c21bd4f631d10",
   "summary": "feat(payments-next): add Explore Mozilla products section to subscription management",
   "description": "Because:\n\n- The subscription management page has no way to discover other Mozilla products.\n\nThis commit:\n\n- Adds an \"Explore Mozilla products\" section with VPN, Relay and MDN Plus.\n- Links each product with subscription management utm parameters.\n- Adds the section strings to en.ftl with the shared brand terms.\n- Adds tests for the section order and links.\n- Records the product clicked in this section if metrics enabled.\n\nCloses PAY-3980",
-  "timestamp": 1797434037000,
+  "timestamp": 1797439191000,
   "storybooks": [
     "fxa-admin-panel",
     "fxa-settings"
