@@ -1,8 +1,8 @@
 {
-  "commit": "4b55963f37dd6e3a9c78d9ef4b86a50b5362304f",
-  "summary": "feat(libs): add accountRiskBands models, functions and feature flags (#22010)",
-  "description": "Because:\n- Band sync and the admin panel need typed access to accountRiskBands, behind flags that start off.\n\nThis commit:\n- Adds accountRiskBands to the kysely types, with a doc comment per column.\n- Adds an Objection model on admin-server's DatabaseService that parses breakdown.\n- Adds libs/accounts/risk-band with get, upsert and delete; upsert leaves the override columns alone.\n- Adds integration tests, including the cascade on account delete.\n- Adds accountRiskBands.enabled to auth-server and featureFlags.accountRiskBands to admin-server.\n\nCloses FXA-15347",
-  "timestamp": 1797389905000,
+  "commit": "de67180cfd9b93ec7f0e2c0f03b00129386977d7",
+  "summary": "fix(functional-tests): drop local fixed wait in email bounced test (#22021)",
+  "description": "Because:\n\n* The local \"email bounced\" test slept 1 s before a web-first assertion\n  that already polls for the warning.\n\nThis commit:\n\n* Removes the local waitForTimeout and lets toBeVisible() wait.\n* Keeps the 9 s wait for stage and production, which need a real bounce.\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797431654000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

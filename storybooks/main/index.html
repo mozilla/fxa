@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 4b55963f37dd6e3a9c78d9ef4b86a50b5362304f</title>
+  <title>Storybooks for commit de67180cfd9b93ec7f0e2c0f03b00129386977d7</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 4b55963f37dd6e3a9c78d9ef4b86a50b5362304f</h1>
+  <h1>Storybooks for commit de67180cfd9b93ec7f0e2c0f03b00129386977d7</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,21 +32,21 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/16/2026, 2:58:25 AM UTC</dd>
+    <dd>12/16/2026, 2:34:14 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>feat(libs): add accountRiskBands models, functions and feature flags (#22010)</pre></dd>
+    <dd><pre>fix(functional-tests): drop local fixed wait in email bounced test (#22021)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
-- Band sync and the admin panel need typed access to accountRiskBands, behind flags that start off.
+
+* The local &quot;email bounced&quot; test slept 1 s before a web-first assertion
+  that already polls for the warning.
 
 This commit:
-- Adds accountRiskBands to the kysely types, with a doc comment per column.
-- Adds an Objection model on admin-server&#039;s DatabaseService that parses breakdown.
-- Adds libs/accounts/risk-band with get, upsert and delete; upsert leaves the override columns alone.
-- Adds integration tests, including the cascade on account delete.
-- Adds accountRiskBands.enabled to auth-server and featureFlags.accountRiskBands to admin-server.
 
-Closes FXA-15347</pre></dd>
+* Removes the local waitForTimeout and lets toBeVisible() wait.
+* Keeps the 9 s wait for stage and production, which need a real bounce.
+
+Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
 </body>
 </html>
