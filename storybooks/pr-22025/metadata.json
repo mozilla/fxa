@@ -1,8 +1,8 @@
 {
-  "commit": "6a81af92cffbc818ebae0574d484f7e10441ce6c",
+  "commit": "8b7f5b834c60d6f2bf1a7d1a51e214e5f0e0e4ae",
   "summary": "feat(db-migrations): add a virtual emailDomain column to emails",
   "description": "Because:\n- The domain match in \"disable matching accounts\" cannot use an index on emails, so each run reads every row.\n\nThis commit:\n- Adds patch fxa 206 -> 207 with a VIRTUAL emailDomain column on emails (ALGORITHM=INSTANT).\n- Adds the commented-out reverse patch 207 -> 206.\n- Sets the fxa target-patch.json to 207.\n- Adds emailDomain to the account and legacy emails test schemas.\n\nCloses FXA-15336",
-  "timestamp": 1797443674000,
+  "timestamp": 1797452839000,
   "storybooks": [
     "fxa-admin-panel"
   ],
