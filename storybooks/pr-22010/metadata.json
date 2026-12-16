@@ -1,8 +1,8 @@
 {
-  "commit": "2ee1969f4a058d5898e529397582cb39d1a6660c",
-  "summary": "fix(libs): parse accountRiskBands breakdown in the Objection model",
-  "description": "Because:\n- The legacy connection returns JSON columns as strings.\n\nThis commit:\n- Parses breakdown after find, as SentEmail does, with a test.\n\nCloses FXA-15347",
-  "timestamp": 1797378685000,
+  "commit": "a00b805a5f3b42bd7e6a9b1d2f18923cc5beb807",
+  "summary": "docs(libs): describe the accountRiskBands columns",
+  "description": "This commit:\n- Adds a short doc comment to each accountRiskBands column in the kysely types.\n\nCloses FXA-15347",
+  "timestamp": 1797382435000,
   "storybooks": [
     "fxa-admin-panel"
   ],
