@@ -6,6 +6,7 @@ import { Firestore } from '@google-cloud/firestore';
 import {
   BadRequestException,
   ForbiddenException,
+  NotFoundException,
   Provider,
 } from '@nestjs/common';
 import * as Sentry from '@sentry/node';
@@ -106,12 +107,24 @@ describe('AccountController', () => {
     first: jest.Mock;
   };
   let basketService: { getUserToken: jest.Mock; unsubscribeAll: jest.Mock };
+  let riskBandsEnabled: boolean;
+  let riskBandQuery: {
+    select: jest.Mock;
+    findOne: jest.Mock;
+    patch: jest.Mock;
+    where: jest.Mock;
+    whereNull: jest.Mock;
+    whereNotNull: jest.Mock;
+    then: jest.Mock;
+  };
+  let riskBandPatchResult: number;
 
   const MOCK_UID = 'f9416ce3703e4916a4cd6b1e665a3f1a';
   const MOCK_CREDENTIAL_ID = 'AQIDBAUGBwgJCg';
   const EMAIL_LOCATOR = 'user@example.com';
   const NO_ACCOUNT_LOCATOR = 'nobody@example.com';
   const MOCK_USER = 'admin@mozilla.com';
+  const COMPUTED_AT = 1797246000000;
   const NOTIFICATION_EMAIL = 'notify@mozilla.com';
   let db: DeepMocked<DatabaseService>;
   let profileClient: DeepMocked<ProfileClient>;
@@ -176,12 +189,28 @@ describe('AccountController', () => {
       getUserToken: jest.fn(),
       unsubscribeAll: jest.fn().mockResolvedValue(true),
     };
+    riskBandsEnabled = true;
+    riskBandPatchResult = 1;
+    riskBandQuery = {
+      select: jest.fn().mockReturnThis(),
+      findOne: jest.fn().mockResolvedValue(undefined),
+      patch: jest.fn().mockReturnThis(),
+      where: jest.fn().mockReturnThis(),
+      whereNull: jest.fn().mockReturnThis(),
+      whereNotNull: jest.fn().mockReturnThis(),
+      then: jest.fn((resolve, reject) =>
+        Promise.resolve(riskBandPatchResult).then(resolve, reject)
+      ),
+    };
 
     db = createMock<DatabaseService>({
       account: { query: jest.fn().mockReturnValue(accountQuery) } as any,
       emails: { query: jest.fn().mockReturnValue(emailQuery) } as any,
       knex: knexMock as any,
       securityEvents: securityEvents as any,
+      accountRiskBands: {
+        query: jest.fn().mockReturnValue(riskBandQuery),
+      } as any,
     });
 
     const stub = (provide: any): Provider => ({ provide, useValue: {} });
@@ -198,7 +227,13 @@ describe('AccountController', () => {
         { provide: DatabaseService, useValue: db },
         {
           provide: ConfigService,
-          useValue: { get: jest.fn().mockReturnValue('test') },
+          useValue: {
+            get: jest.fn((key: string) =>
+              key === 'featureFlags'
+                ? { accountRiskBands: riskBandsEnabled }
+                : 'test'
+            ),
+          },
         },
         stub(CartManager),
         stub(SubscriptionsService),
@@ -1210,6 +1245,157 @@ describe('AccountController', () => {
         'passwordlessSyncStale',
         'prfEnabled',
       ]);
+    });
+  });
+
+  describe('riskBand', () => {
+    const row = {
+      band: 'high',
+      breakdown: [
+        {
+          key: 'attacker_domain',
+          points: 50,
+          source: 'fraud_bot_findings',
+          time: '2026-12-14T10:00:00Z',
+        },
+      ],
+      computedAt: COMPUTED_AT,
+      overriddenAt: null,
+      overrideBy: null,
+    };
+
+    it('returns the row for a group with ViewRiskBand', async () => {
+      riskBandQuery.findOne.mockResolvedValue(row);
+
+      expect(
+        await controller.riskBand(mockAccount, AdminPanelGroup.SupportAgentProd)
+      ).toEqual(row);
+      expect(riskBandQuery.findOne).toHaveBeenCalledWith({
+        uid: uuidTransformer.to(MOCK_UID),
+      });
+    });
+
+    it('returns null when the account has no row', async () => {
+      expect(
+        await controller.riskBand(mockAccount, AdminPanelGroup.SupportAgentProd)
+      ).toBeNull();
+    });
+
+    it('returns undefined without querying when the flag is off', async () => {
+      riskBandsEnabled = false;
+
+      expect(
+        await controller.riskBand(mockAccount, AdminPanelGroup.SupportAgentProd)
+      ).toBeUndefined();
+      expect(riskBandQuery.findOne).not.toHaveBeenCalled();
+    });
+
+    it('returns undefined without querying for a group without ViewRiskBand', async () => {
+      expect(
+        await controller.riskBand(mockAccount, AdminPanelGroup.ReadOnlyProd)
+      ).toBeUndefined();
+      expect(riskBandQuery.findOne).not.toHaveBeenCalled();
+    });
+
+    it('returns undefined and reports to Sentry when the lookup fails', async () => {
+      const err = new Error('ER_NO_SUCH_TABLE');
+      riskBandQuery.findOne.mockRejectedValue(err);
+
+      expect(
+        await controller.riskBand(mockAccount, AdminPanelGroup.SupportAgentProd)
+      ).toBeUndefined();
+      expect(Sentry.captureException).toHaveBeenCalledWith(err);
+    });
+  });
+
+  describe.each([
+    {
+      handler: 'setRiskBandOverride' as const,
+      call: () =>
+        controller.setRiskBandOverride(MOCK_UID, COMPUTED_AT, MOCK_USER),
+      event: EventNames.SetRiskBandOverride,
+    },
+    {
+      handler: 'removeRiskBandOverride' as const,
+      call: () => controller.removeRiskBandOverride(MOCK_UID),
+      event: EventNames.RemoveRiskBandOverride,
+    },
+  ])('$handler', ({ handler, call, event }) => {
+    it('requires OverrideRiskBand and uses the audit log', () => {
+      const method = AccountController.prototype[handler];
+      expect(Reflect.getMetadata(FEATURE_KEY, method)).toEqual([
+        AdminPanelFeature.OverrideRiskBand,
+      ]);
+      expect(Reflect.getMetadata('__interceptors__', method)).toContain(
+        AuditLogInterceptor
+      );
+    });
+
+    it('logs the event when a row changed', async () => {
+      expect(await call()).toBe(true);
+      expect(eventLogging.onEvent).toHaveBeenCalledWith(event);
+    });
+
+    it('returns false without logging the event when no row changed', async () => {
+      riskBandPatchResult = 0;
+
+      expect(await call()).toBe(false);
+      expect(eventLogging.onEvent).not.toHaveBeenCalled();
+    });
+
+    it('rejects when the update fails', async () => {
+      riskBandQuery.then.mockImplementation((resolve, reject) =>
+        Promise.reject(new Error('ECONNREFUSED')).then(resolve, reject)
+      );
+
+      await expect(call()).rejects.toThrow('ECONNREFUSED');
+      expect(eventLogging.onEvent).not.toHaveBeenCalled();
+    });
+
+    it('throws NotFound when the flag is off', async () => {
+      riskBandsEnabled = false;
+
+      await expect(call()).rejects.toThrow(NotFoundException);
+      expect(riskBandQuery.patch).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('setRiskBandOverride', () => {
+    it('records when and by whom', async () => {
+      jest.spyOn(Date, 'now').mockReturnValue(1234);
+
+      await controller.setRiskBandOverride(MOCK_UID, COMPUTED_AT, MOCK_USER);
+
+      expect(riskBandQuery.patch).toHaveBeenCalledWith({
+        overriddenAt: 1234,
+        overrideBy: MOCK_USER,
+      });
+    });
+
+    it('updates only the reviewed, un-overridden band', async () => {
+      await controller.setRiskBandOverride(MOCK_UID, COMPUTED_AT, MOCK_USER);
+
+      expect(riskBandQuery.where).toHaveBeenCalledWith(
+        'uid',
+        uuidTransformer.to(MOCK_UID)
+      );
+      expect(riskBandQuery.where).toHaveBeenCalledWith(
+        'computedAt',
+        COMPUTED_AT
+      );
+      expect(riskBandQuery.whereNull).toHaveBeenCalledWith('overriddenAt');
+    });
+  });
+
+  describe('removeRiskBandOverride', () => {
+    it('clears both override columns on an overridden row', async () => {
+      await controller.removeRiskBandOverride(MOCK_UID);
+
+      expect(riskBandQuery.patch).toHaveBeenCalledWith({
+        overriddenAt: null,
+        overrideBy: null,
+      });
+      expect(riskBandQuery.whereNotNull).toHaveBeenCalledWith('overriddenAt');
     });
   });
 });

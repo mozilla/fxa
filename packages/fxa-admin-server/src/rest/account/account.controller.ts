@@ -12,7 +12,9 @@ import {
   Controller,
   ForbiddenException,
   Get,
+  Headers,
   Inject,
+  NotFoundException,
   Post,
   Query,
   Req,
@@ -77,6 +79,7 @@ import {
   AccountDisableStatus,
   AccountResetResponse,
   AccountResetStatus,
+  AccountRiskBand,
   Passkey,
 } from '../../types';
 import { CartManager } from '@fxa/payments/cart';
@@ -138,6 +141,13 @@ const RECOVERYKEY_COLUMNS = [
 ];
 const RECOVERYPHONES_COLUMNS = ['phoneNumber'];
 const LINKEDACCOUNT_COLUMNS = ['uid', 'authAt', 'providerId', 'enabled'];
+const RISK_BAND_COLUMNS = [
+  'band',
+  'breakdown',
+  'computedAt',
+  'overriddenAt',
+  'overrideBy',
+];
 
 // Columns exposed to the admin panel. credentialId lets a single
 // passkey be targeted for removal; other credential fields are
@@ -176,6 +186,11 @@ export class AccountController {
     ) as AppConfig['clientFormatter'];
   }
 
+  private get riskBandsEnabled() {
+    return (this.configService.get('featureFlags') as AppConfig['featureFlags'])
+      .accountRiskBands;
+  }
+
   constructor(
     private log: MozLoggerService,
     private db: DatabaseService,
@@ -196,7 +211,7 @@ export class AccountController {
   /**
    * Resolves all nested account data fields and returns a full account object.
    */
-  private async resolveAccountData(account: Account) {
+  private async resolveAccountData(account: Account, groupHeader = '') {
     const [
       emails,
       emailBounces,
@@ -212,6 +227,7 @@ export class AccountController {
       attachedClients,
       passkeys,
       accountAuthorizations,
+      riskBand,
     ] = await Promise.all([
       this.emails(account),
       this.emailBounces(account),
@@ -227,6 +243,7 @@ export class AccountController {
       this.attachedClients(account),
       this.passkeys(account),
       this.accountAuthorizations(account),
+      this.riskBand(account, groupHeader),
     ]);
 
     return {
@@ -245,6 +262,7 @@ export class AccountController {
       attachedClients,
       passkeys,
       accountAuthorizations,
+      riskBand,
     };
   }
 
@@ -252,7 +270,8 @@ export class AccountController {
   @Get('by-uid')
   public async accountByUid(
     @Query('uid') uid: string,
-    @CurrentUser() user: string
+    @CurrentUser() user: string,
+    @Headers(USER_GROUP_HEADER) groupHeader?: string
   ) {
     this.eventLogging.onAccountSearch('uid', false);
     let uidBuffer;
@@ -270,7 +289,7 @@ export class AccountController {
     if (!account) {
       return false;
     }
-    return this.resolveAccountData(account);
+    return this.resolveAccountData(account, groupHeader);
   }
 
   @Features(AdminPanelFeature.AccountSearch)
@@ -279,7 +298,8 @@ export class AccountController {
   public async accountByEmail(
     @Query('email') email: string,
     @Query('autoCompleted') autoCompleted: string,
-    @CurrentUser() user: string
+    @CurrentUser() user: string,
+    @Headers(USER_GROUP_HEADER) groupHeader?: string
   ) {
     this.eventLogging.onAccountSearch('email', autoCompleted === 'true');
     this.log.info('accountByEmail', { email, user });
@@ -306,7 +326,9 @@ export class AccountController {
       accounts.push(bySignupEmail);
     }
 
-    return Promise.all(accounts.map((a) => this.resolveAccountData(a)));
+    return Promise.all(
+      accounts.map((a) => this.resolveAccountData(a, groupHeader))
+    );
   }
 
   @Features(AdminPanelFeature.AccountSearch)
@@ -315,7 +337,8 @@ export class AccountController {
   public async accountByRecoveryPhone(
     @Query('phoneNumber') phoneNumber: string,
     @Query('autoCompleted') autoCompleted: string,
-    @CurrentUser() user: string
+    @CurrentUser() user: string,
+    @Headers(USER_GROUP_HEADER) groupHeader?: string
   ) {
     this.eventLogging.onAccountSearch('phoneNumber', autoCompleted === 'true');
     this.log.info('accountByRecoveryPhone', { phoneNumber, user });
@@ -327,7 +350,9 @@ export class AccountController {
       .where('recoveryPhones.phoneNumber', phoneNumber)
       .limit(50);
 
-    return Promise.all(accounts.map((a) => this.resolveAccountData(a)));
+    return Promise.all(
+      accounts.map((a) => this.resolveAccountData(a, groupHeader))
+    );
   }
 
   @Features(AdminPanelFeature.AccountSearch)
@@ -523,6 +548,57 @@ export class AccountController {
     }
 
     return deleted;
+  }
+
+  private assertRiskBandsEnabled() {
+    if (!this.riskBandsEnabled) {
+      throw new NotFoundException();
+    }
+  }
+
+  /**
+   * Overrides only the band the admin reviewed: returns false if the band
+   * was recomputed or overridden since `computedAt`, or the account is clean.
+   */
+  @Features(AdminPanelFeature.OverrideRiskBand)
+  @AuditLog()
+  @Post('set-risk-band-override')
+  public async setRiskBandOverride(
+    @Body('uid') uid: string,
+    @Body('computedAt') computedAt: number,
+    @CurrentUser() user: string
+  ): Promise<boolean> {
+    this.assertRiskBandsEnabled();
+    const rowsUpdated = await this.db.accountRiskBands
+      .query()
+      .patch({ overriddenAt: Date.now(), overrideBy: user })
+      .where('uid', uuidTransformer.to(uid))
+      .where('computedAt', computedAt)
+      .whereNull('overriddenAt');
+    if (rowsUpdated === 0) {
+      return false;
+    }
+    this.eventLogging.onEvent(EventNames.SetRiskBandOverride);
+    return true;
+  }
+
+  @Features(AdminPanelFeature.OverrideRiskBand)
+  @AuditLog()
+  @Post('remove-risk-band-override')
+  public async removeRiskBandOverride(
+    @Body('uid') uid: string
+  ): Promise<boolean> {
+    this.assertRiskBandsEnabled();
+    const rowsUpdated = await this.db.accountRiskBands
+      .query()
+      .patch({ overriddenAt: null, overrideBy: null })
+      .where('uid', uuidTransformer.to(uid))
+      .whereNotNull('overriddenAt');
+    if (rowsUpdated === 0) {
+      return false;
+    }
+    this.eventLogging.onEvent(EventNames.RemoveRiskBandOverride);
+    return true;
   }
 
   @Features(AdminPanelFeature.UnverifyEmail)
@@ -1124,6 +1200,36 @@ export class AccountController {
         }
       )
     );
+  }
+
+  /**
+   * Undefined when risk bands are off, the user lacks ViewRiskBand, or the
+   * lookup fails, so the panel hides the section without failing the search.
+   * Null means the account is clean.
+   */
+  public async riskBand(
+    account: Account,
+    groupHeader: string
+  ): Promise<AccountRiskBand | null | undefined> {
+    if (
+      !this.riskBandsEnabled ||
+      !guard.allow(
+        AdminPanelFeature.ViewRiskBand,
+        guard.getBestGroup(groupHeader)
+      )
+    ) {
+      return undefined;
+    }
+    try {
+      const row = await this.db.accountRiskBands
+        .query()
+        .select(RISK_BAND_COLUMNS)
+        .findOne({ uid: uuidTransformer.to(account.uid) });
+      return (row as AccountRiskBand | undefined) ?? null;
+    } catch (err) {
+      Sentry.captureException(err);
+      return undefined;
+    }
   }
 
   @Features(AdminPanelFeature.ConnectedServices)
