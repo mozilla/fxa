@@ -1,0 +1,11 @@
+{
+  "commit": "208bb9072d234dccd7d27fed289fd2a1e831001f",
+  "summary": "test(email): update renderPostAddPassword snapshot for inlined CSS",
+  "description": "Because:\n- #21946 inlined template CSS but branched before this snapshot landed\n\nThis commit:\n- Regenerates the renderPostAddPassword snapshot with inlined styles",
+  "timestamp": 1797446172000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel"
+  ],
+  "deployDir": "deploy/"
+}
