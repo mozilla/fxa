@@ -116,6 +116,43 @@ describe('PairingSupplicantIntegration', () => {
       await integration.openChannel('wss://ch.example.com', 'chan2', 'key2');
       expect(mockOpen).toHaveBeenCalledTimes(1);
     });
+
+    it('fails instead of reopening a channel this tab already joined', async () => {
+      await createIntegration().openChannel('wss://ch.example.com', 'c', 'k');
+      const reloaded = createIntegration();
+
+      await reloaded.openChannel('wss://ch.example.com', 'c', 'k', 2);
+
+      expect(mockOpen).toHaveBeenCalledTimes(1);
+      expect(reloaded.state).toBe(SupplicantState.Failed);
+      expect(reloaded.failureCause).toBe('connection_lost');
+      expect(reloaded.error).toMatchObject({
+        name: 'PairingChannelError',
+        errno: 1006,
+      });
+    });
+
+    it('stays silent when the joined channel already completed', async () => {
+      await createIntegration().openChannel('wss://ch.example.com', 'c', 'k');
+      sessionStorage.setItem(PAIR_COMPLETE_STORAGE_PREFIX + 'c', '1');
+      const reloaded = createIntegration();
+      const onError = jest.fn();
+      reloaded.onError = onError;
+
+      await reloaded.openChannel('wss://ch.example.com', 'c', 'k', 2);
+
+      expect(mockOpen).toHaveBeenCalledTimes(1);
+      expect(onError).not.toHaveBeenCalled();
+    });
+
+    it('reopens a channel whose first open failed', async () => {
+      mockOpen.mockRejectedValueOnce(new Error('ws connect failed'));
+      await createIntegration().openChannel('wss://ch.example.com', 'c', 'k');
+
+      await createIntegration().openChannel('wss://ch.example.com', 'c', 'k');
+
+      expect(mockOpen).toHaveBeenCalledTimes(2);
+    });
   });
 
   describe('handleAuthMetadata', () => {

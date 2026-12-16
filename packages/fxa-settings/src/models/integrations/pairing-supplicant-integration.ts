@@ -10,6 +10,7 @@ import {
 } from './oauth-web-integration';
 import {
   PairingChannelClient,
+  PairingChannelError,
   PairingChannelIncomingMessage,
   PairingFailureCause,
   toFailureCause,
@@ -29,23 +30,32 @@ const OAUTH_WEBCHANNEL_REDIRECT =
 /** FXA-13616: marks a channel consumed so a post-OAuth webview reload can short-circuit. */
 export const PAIR_COMPLETE_STORAGE_PREFIX = 'fxa.pair.complete.';
 
-/** Read the channel-complete marker, tolerating an unavailable sessionStorage. */
-export function isChannelComplete(channelId: string): boolean {
+/** Marks a channel this tab has sent its TLS ClientHello on. */
+const PAIR_JOINED_STORAGE_PREFIX = 'fxa.pair.joined.';
+
+/** Read a channel marker, tolerating an unavailable sessionStorage. */
+function hasMarker(prefix: string, channelId: string): boolean {
   try {
-    return (
-      sessionStorage.getItem(PAIR_COMPLETE_STORAGE_PREFIX + channelId) === '1'
-    );
+    return sessionStorage.getItem(prefix + channelId) === '1';
   } catch {
     return false;
   }
 }
 
-function setChannelComplete(channelId: string): void {
+function setMarker(prefix: string, channelId: string): void {
   try {
-    sessionStorage.setItem(PAIR_COMPLETE_STORAGE_PREFIX + channelId, '1');
+    sessionStorage.setItem(prefix + channelId, '1');
   } catch {
     // sessionStorage may be unavailable (private mode, quota, SSR).
   }
+}
+
+export function isChannelComplete(channelId: string): boolean {
+  return hasMarker(PAIR_COMPLETE_STORAGE_PREFIX, channelId);
+}
+
+function setChannelComplete(channelId: string): void {
+  setMarker(PAIR_COMPLETE_STORAGE_PREFIX, channelId);
 }
 
 /**
@@ -273,6 +283,17 @@ export class PairingSupplicantIntegration extends OAuthWebIntegration {
       return; // already open
     }
 
+    // The authority answers a second ClientHello with a TLS alert, so a rejoin can only fail.
+    if (hasMarker(PAIR_JOINED_STORAGE_PREFIX, channelId)) {
+      if (!isChannelComplete(channelId)) {
+        this.fail(
+          new PairingChannelError('CONNECTION_CLOSED'),
+          'connection_lost'
+        );
+      }
+      return;
+    }
+
     this._channelId = channelId;
     this._version = version;
     this._canceledByAuthority = false;
@@ -298,6 +319,7 @@ export class PairingSupplicantIntegration extends OAuthWebIntegration {
 
     try {
       await channel.open(channelServerUri, channelId, channelKey);
+      setMarker(PAIR_JOINED_STORAGE_PREFIX, channelId);
     } catch (err: unknown) {
       // Reset _channel so a subsequent openChannel() call can retry
       this._channel = null;
