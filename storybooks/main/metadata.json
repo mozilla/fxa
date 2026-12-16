@@ -1,8 +1,8 @@
 {
-  "commit": "999f2161c52243db6d74d2b37b9cb1f936195eee",
-  "summary": "Merge pull request #22027 from mozilla/fix-email-post-add-password-snapshot",
-  "description": "test(email): update renderPostAddPassword snapshot for inlined CSS",
-  "timestamp": 1797446835000,
+  "commit": "c91f496f5f2348dfa4f7b6ebeb90e75b76397830",
+  "summary": "fix(settings): get fresh OAuth params after a browser sign-out (#22016)",
+  "description": "Because:\n- Signing in again after a browser sign-out sent Firefox the old OAuth\n  `state`, which it rejects with INVALID_STATE, leaving Sync off.\n\nThis commit:\n- Restarts the Firefox OAuth flow when sign-in finds a dead session token.\n- Discards the dead token on restart or fallback, unless another tab replaced it.\n- Forwards the new flow's `keys_jwk` on restart so Sync gets its keys.\n- Adds unit tests for Sync, Relay, the fallback, `keys_jwk` and the race.\n- Adds a functional test that the second sign-in sends a new state and key.\n\nCloses #FXA-15333",
+  "timestamp": 1797447195000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
