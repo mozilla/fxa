@@ -7,6 +7,7 @@
 const convict = require('convict');
 const fs = require('fs');
 const path = require('path');
+const { configFilesToLoad } = require('./config-files');
 
 // Every content-server process loads this file
 // first, so register the @fxa/* aliases here. They resolve to the compiled
@@ -1018,18 +1019,18 @@ if (conf.get('env') === 'development') {
 }
 
 const DEV_CONFIG_PATH = path.join(__dirname, '..', 'config', 'local.json');
-let files;
 
 // handle configuration files.  you can specify a CSV list of configuration
 // files to process, which will be overlayed in order, in the CONFIG_FILES
 // environment variable
-if (process.env.CONFIG_FILES && process.env.CONFIG_FILES.trim() !== '') {
-  files = process.env.CONFIG_FILES.split(',').filter(fs.existsSync);
-} else if (fs.existsSync(DEV_CONFIG_PATH)) {
-  files = [DEV_CONFIG_PATH];
-}
+const files = configFilesToLoad(
+  process.env.CONFIG_FILES,
+  process.env.NODE_ENV,
+  DEV_CONFIG_PATH,
+  fs.existsSync
+);
 
-if (files) {
+if (files.length) {
   conf.loadFile(files);
 }
 
