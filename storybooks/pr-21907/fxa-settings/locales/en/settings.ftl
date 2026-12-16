@@ -1696,6 +1696,7 @@ auth-error-218 = Unable to remove recovery phone, missing backup authentication 
 auth-error-219 = This phone number has been registered with too many accounts. Please try a different number.
 auth-error-224 = Passkey not found
 auth-error-225 = Passkey already registered
+# "one" means one of the user's existing passkeys, which they can delete in account settings.
 auth-error-226-2 = Passkey limit reached. Delete one to create another.
 auth-error-227 = Passkey authentication failed
 auth-error-228 = Passkey registration failed
@@ -1744,12 +1745,15 @@ passkey-registration-error-try-again = Passkey setup couldn’t be completed. Tr
 
 # Shown as a warning when the account already has passkeys and the browser prompt fails. Some browsers
 # report a duplicate passkey and a cancelled prompt the same way, so either may be the cause.
+# "Registered" means already saved to this Mozilla account. "This passkey" is the passkey that the
+# device or password manager already holds for the account.
 passkey-registration-error-not-allowed-existing-v2 = Passkey setup couldn’t be completed. This passkey may already be registered.
 
 # Shown as a warning when the browser prompt was left open until it expired.
 passkey-registration-error-timeout-v2 = Passkey setup timed out. Try again.
 
-# Shown before setup starts, when the browser has no passkey support.
+# Shown before setup starts, when the browser reports no passkey support.
+# "may" expresses uncertainty, not permission.
 passkey-registration-error-not-supported-v3 = Your browser or device may not support passkeys.
 # Link label appended after passkey-registration-error-not-supported-v3, opens a SUMO support article.
 passkey-registration-error-not-supported-link = Learn more
@@ -1760,9 +1764,13 @@ passkey-registration-error-could-not-complete-v2 = Passkey setup couldn’t be c
 passkey-registration-error-could-not-complete-link = Learn more
 
 # Shown when this device already holds a passkey for this account.
+# "Registered" means already saved to this Mozilla account. "This passkey" is the passkey that the
+# device or password manager already holds for the account.
 passkey-registration-error-invalid-state-v2 = Passkey setup couldn’t be completed. This passkey is already registered.
 
 # Shown when the chosen authenticator (for example, a security key or password manager) can’t meet the passkey requirements.
+# "Authenticator" means whatever stores the passkey (a device, security key, or password manager),
+# not an authenticator app that generates two-step authentication codes.
 passkey-registration-error-constraint-v2 = Passkey setup couldn’t be completed. Try again with a different authenticator.
 
 # Authentication errors
@@ -1779,11 +1787,13 @@ passkey-authentication-trouble-link = How to use passkeys
 # Shown in a warning (not error) banner when the passkey sign-in ceremony times out.
 passkey-authentication-error-timeout-v2 = Passkey sign-in timed out. Try again.
 
-# Shown when the user tries to sign in with a passkey and the browser has no passkey support.
+# Shown when the user tries to sign in with a passkey and the browser reports no passkey support.
+# "may" expresses uncertainty, not permission.
 passkey-authentication-error-not-supported-v3 = Your browser or device may not support passkeys.
 
 # Shown when the passkey the user picked no longer exists on their account
 # (for example, they deleted it in account settings but it is still on their device).
+# "method" means another sign-in option on the page, such as a password.
 passkey-authentication-error-not-found-v2 = Passkey not recognized. Try signing in with a different method.
 
 ## Connect Another Device page
