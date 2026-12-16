@@ -1,8 +1,8 @@
 {
-  "commit": "41cf0f7e86082b6e5bec9c35e594925cd3851390",
+  "commit": "7697305cc082752abad3b392ff9ac8b8499cdf65",
   "summary": "test(shared): split admin-panel-guard spec into one test per case",
   "description": "Because:\n\n- The allows and denies tests held 31 expects, so one failure hid the rest.\n\nThis commit:\n\n- Splits the allows and denies tests into it.each tables, one test per case.\n- Names each test after its feature, group and guard env.\n\nCloses FXA-15416",
-  "timestamp": 1797440673000,
+  "timestamp": 1797445485000,
   "storybooks": [
     "fxa-admin-panel"
   ],
