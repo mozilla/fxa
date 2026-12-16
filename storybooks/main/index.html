@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 3ab7907170a2595463ee080f028be382bf2de476</title>
+  <title>Storybooks for commit 57ccffcd048a3bc172686cbed68b67368bdcb9a1</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 3ab7907170a2595463ee080f028be382bf2de476</h1>
+  <h1>Storybooks for commit 57ccffcd048a3bc172686cbed68b67368bdcb9a1</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,11 +32,25 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/16/2026, 4:51:15 PM UTC</dd>
+    <dd>12/16/2026, 5:05:58 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>Merge pull request #22003 from mozilla/release-351-fixes</pre></dd>
+    <dd><pre>fix(auth): check blocklists when adding or promoting a secondary email (#22006)</pre></dd>
     <dt>Description</dt>
-    <dd><pre>fix(auth): bring v1.351 release fixes to main</pre></dd>
+    <dd><pre>Because:
+
+- The email and domain blocklists ran only on account create,
+  passwordless and linked accounts, so an account could add a
+  blocked-domain secondary email and promote it to primary.
+
+This commit:
+
+- Calls checkBlocklists when an account adds a secondary email.
+- Re-checks the blocklists in set_primary before the swap.
+- Adds unit tests for a blocked and an allowed address on both routes.
+
+Closes FXA-15335
+
+Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
 </body>
 </html>
