@@ -1,8 +1,8 @@
 {
-  "commit": "4ee78d9db38ffcdeebb1e6b5239d92945e386bee",
-  "summary": "feat(admin): show fraud risk bands and set not-fraud overrides (#22018)",
-  "description": "Because:\n- Support needs to see an account's fraud risk band and the signals behind it.\n- Support needs to mark a reviewed account \"not fraud\".\n\nThis commit:\n- Adds ViewRiskBand and OverrideRiskBand admin features at Support level.\n- Returns the account's risk band with account search when featureFlags.accountRiskBands is on.\n- Adds routes to set and remove the override; set applies only to the band the admin saw.\n- Shows the band, its signals and the override in the admin panel account view.\n\nCloses #FXA-15059",
-  "timestamp": 1797442527000,
+  "commit": "696417b40f1903687f1db41156da6d9a08422ef7",
+  "summary": "perf(auth): skip redundant DB reads in the verified session guard (#22007)",
+  "description": "Because:\n\n* The verified session guard read the account and the TOTP token on\n  every request, but neither read can change the result for a\n  verified AAL2 session.\n\nThis commit:\n\n* Reads email verification from the session token, not db.account.\n* Reads the TOTP token only when the session is below AAL2.\n* Makes the mfa auth scheme use the shared guard, not a copy.\n\nCloses FXA-15308\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797443616000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
