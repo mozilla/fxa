@@ -12,17 +12,21 @@ const config = require('../config').default.getProperties();
 const recordLimit = 20;
 const prefix = 'test:';
 const maxttl = 1337;
-const redis = require('./redis')(
-  {
-    ...config.redis.accessTokens,
-    ...config.redis.sessionTokens,
-    password: config.redis.password,
-    prefix,
-    recordLimit,
-    maxttl,
-  },
-  createMock<AuthLogger>()
-);
+const newRedis = (storageMode: string) =>
+  require('./redis')(
+    {
+      ...config.redis.accessTokens,
+      ...config.redis.sessionTokens,
+      password: config.redis.password,
+      prefix,
+      recordLimit,
+      maxttl,
+      storageMode,
+    },
+    createMock<AuthLogger>()
+  );
+// The blob tests below assert on the stored string, so they pin blob mode.
+const redis = newRedis('blob');
 
 const downRedis = require('./redis')(
   { enabled: true, port: 1, timeoutMs: 10, lazyConnect: true },
@@ -256,6 +260,118 @@ describe('#integration - Redis', () => {
         await luaRedis.pruneSessionTokens(uid, [sessionToken.id, 'token2']);
         expect(await redis.get(uid)).toBeNull();
       });
+    });
+  });
+
+  describe('session token storage modes', () => {
+    const dualWrite = newRedis('dualWrite');
+    const hash = newRedis('hash');
+    const migrate = newRedis('migrate');
+    const hashKey = `sessionTokens:${uid}`;
+    const { id, ...cached } = sessionToken;
+    const later = sessionToken.lastAccessTime + 1000;
+
+    beforeEach(async () => {
+      await redis.deleteSessionTokens(uid);
+    });
+
+    afterAll(async () => {
+      await redis.deleteSessionTokens(uid);
+      await Promise.all([dualWrite.close(), hash.close(), migrate.close()]);
+    });
+
+    it('lets a blob-mode client read everything a dualWrite client touched', async () => {
+      await dualWrite.touchSessionToken(uid, sessionToken);
+      await dualWrite.touchSessionToken(uid, { id, lastAccessTime: later });
+
+      const expected = { [id]: { ...cached, lastAccessTime: later } };
+      expect(await redis.getSessionTokens(uid)).toEqual(expected);
+      expect(await dualWrite.getSessionTokens(uid)).toEqual(expected);
+    });
+
+    it('stores a full touch as three hash fields and no blob in hash mode', async () => {
+      await hash.touchSessionToken(uid, sessionToken);
+
+      expect(await hash.redis.hgetall(hashKey)).toEqual({
+        [id]: '["Firefox","70.0","Mac OS X","10.14","f"]',
+        [`${id}:t`]: '1573067619720',
+        [`${id}:l`]: '["a","b","c","d","e"]',
+      });
+      expect(await redis.get(uid)).toBeNull();
+    });
+
+    it('keeps the cached location on a full touch that has none', async () => {
+      await hash.touchSessionToken(uid, sessionToken);
+      await hash.touchSessionToken(uid, {
+        ...sessionToken,
+        location: undefined,
+        uaOS: 'Windows',
+      });
+
+      expect(await hash.getSessionTokens(uid)).toEqual({
+        [id]: { ...cached, uaOS: 'Windows' },
+      });
+    });
+
+    it('falls back to the blob for what the hash does not hold', async () => {
+      await redis.touchSessionToken(uid, sessionToken);
+      await hash.touchSessionToken(uid, { id, lastAccessTime: later });
+      await hash.touchSessionToken(uid, { ...sessionToken, id: 'token2' });
+
+      expect(await hash.getSessionTokens(uid)).toEqual({
+        [id]: { ...cached, lastAccessTime: later },
+        token2: cached,
+      });
+    });
+
+    it('keeps the later lastAccessTime when the blob is newer than the hash', async () => {
+      await hash.touchSessionToken(uid, sessionToken);
+      await redis.touchSessionToken(uid, { id, lastAccessTime: later });
+
+      const tokens = await hash.getSessionTokens(uid);
+      expect(tokens[id].lastAccessTime).toBe(later);
+    });
+
+    it('prunes a token from the hash and the blob', async () => {
+      await dualWrite.touchSessionToken(uid, sessionToken);
+
+      await dualWrite.pruneSessionTokens(uid, [id]);
+
+      expect(await hash.redis.hgetall(hashKey)).toEqual({});
+      expect(await redis.get(uid)).toBeNull();
+    });
+
+    it('leaves the blob in place when read in hash mode', async () => {
+      await redis.touchSessionToken(uid, sessionToken);
+      const blob = await redis.get(uid);
+
+      await hash.getSessionTokens(uid);
+      // A migration would be a separate round trip after the read.
+      await hash.redis.ping();
+
+      expect(await redis.get(uid)).toBe(blob);
+    });
+
+    it('moves the blob into the hash on a read in migrate mode', async () => {
+      await redis.touchSessionToken(uid, sessionToken);
+      await hash.touchSessionToken(uid, { id, lastAccessTime: later });
+
+      const before = await migrate.getSessionTokens(uid);
+      // The migration is sent on the same connection before this reply.
+      await migrate.redis.ping();
+
+      expect(await redis.get(uid)).toBeNull();
+      expect(await migrate.getSessionTokens(uid)).toEqual(before);
+      expect(before).toEqual({ [id]: { ...cached, lastAccessTime: later } });
+    });
+
+    it('deletes both formats with deleteSessionTokens', async () => {
+      await dualWrite.touchSessionToken(uid, sessionToken);
+
+      await dualWrite.deleteSessionTokens(uid);
+
+      expect(await hash.redis.hgetall(hashKey)).toEqual({});
+      expect(await redis.get(uid)).toBeNull();
     });
   });
 
