@@ -304,7 +304,7 @@ describe('Index page', () => {
   describe('error message collisions', () => {
     // jsdom has no WebAuthn, so a passkey click always ends in the hook's
     // "not supported" error banner.
-    const passkeyError = 'Your browser or device doesn’t support passkeys.';
+    const passkeyError = 'Your browser or device may not support passkeys.';
     const bannerError = 'Banner error';
     const tooltipError = 'Tooltip error';
     const successMessage = 'Account deleted successfully';
