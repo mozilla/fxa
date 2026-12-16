@@ -26,6 +26,13 @@ const storageAdapter = (() => {
       delete values[key];
       return count;
     }),
+    delIfEqual: jest.fn().mockImplementation((key: string, val: string) => {
+      if (values[key] !== val) {
+        return 0;
+      }
+      delete values[key];
+      return 1;
+    }),
   };
 })();
 
@@ -102,11 +109,38 @@ describe('OtpManager', () => {
       expect(await otpManager.consume('spyro', code)).toBe(false);
     });
 
+    it('removes the stored code it accepted', async () => {
+      const code = await otpManager.create('spyro');
+      expect(await otpManager.consume('spyro', code)).toBe(true);
+      expect(storageAdapter.delIfEqual).toHaveBeenCalledWith(
+        'otp:testo:spyro',
+        hashOtpCode('test-hash-key', 'otp:testo:spyro', code)
+      );
+      expect(await otpManager.isValid('spyro', code)).toBe(false);
+    });
+
     it('does not remove the stored code when the code is wrong', async () => {
       const code = await otpManager.create('spyro');
       expect(await otpManager.consume('spyro', '001998')).toBe(false);
-      expect(storageAdapter.del).not.toHaveBeenCalled();
+      expect(storageAdapter.delIfEqual).not.toHaveBeenCalled();
       expect(await otpManager.consume('spyro', code)).toBe(true);
+    });
+
+    it('returns false without a delete when no code is stored', async () => {
+      expect(await otpManager.consume('nobody', '001999')).toBe(false);
+      expect(storageAdapter.delIfEqual).not.toHaveBeenCalled();
+    });
+
+    it('rejects the old code and keeps the new one when a resend lands between the read and the delete', async () => {
+      const oldCode = await otpManager.create('spyro');
+      const newHash = hashOtpCode('test-hash-key', 'otp:testo:spyro', '424242');
+      storageAdapter.delIfEqual.mockImplementationOnce(async () => {
+        await storageAdapter.set('otp:testo:spyro', newHash);
+        return 0;
+      });
+
+      expect(await otpManager.consume('spyro', oldCode)).toBe(false);
+      expect(storageAdapter.get('otp:testo:spyro')).toBe(newHash);
     });
 
     it('gives exactly one success for concurrent submissions of a valid code', async () => {

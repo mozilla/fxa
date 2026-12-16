@@ -72,6 +72,15 @@ describe('mfa', () => {
         return entry && entry.expiresAt > Date.now() ? entry.value : null;
       }),
       del: jest.fn(async (key: string) => (store.delete(key) ? 1 : 0)),
+      // Stands in for the compare-and-delete script.
+      eval: jest.fn(
+        async (
+          _script: string,
+          _numKeys: number,
+          key: string,
+          value: string
+        ) => (store.get(key)?.value === value && store.delete(key) ? 1 : 0)
+      ),
     };
   }
 

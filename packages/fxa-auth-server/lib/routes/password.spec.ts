@@ -289,7 +289,7 @@ describe('/password', () => {
         .mockReturnValue(
           hashOtpCode(OTP_HASH_KEY, `otp:passwordForgot:${uid}`, code)
         ),
-      del: jest.fn().mockResolvedValue(1),
+      eval: jest.fn().mockResolvedValue(1),
     };
     const mockStatsd: DeepMocked<StatsD> = createMock<StatsD>();
 
@@ -329,7 +329,7 @@ describe('/password', () => {
         expect(mockDB.accountRecord).toHaveBeenCalledTimes(1);
 
         expect(mockRedis.get).toHaveBeenCalledTimes(1);
-        expect(mockRedis.del).toHaveBeenCalledTimes(1);
+        expect(mockRedis.eval).toHaveBeenCalledTimes(1);
         expect(mockRedis.get).toHaveBeenNthCalledWith(
           1,
           expect.stringMatching(new RegExp(uid))
@@ -419,15 +419,15 @@ describe('/password', () => {
     }
 
     it('rejects a wrong code and keeps the stored code', async () => {
-      const redis = { ...mockRedis, del: jest.fn().mockResolvedValue(1) };
+      const redis = { ...mockRedis, eval: jest.fn().mockResolvedValue(1) };
       await expect(runVerifyOtpWith(redis, '11111111')).rejects.toMatchObject({
         errno: error.ERRNO.INVALID_VERIFICATION_CODE,
       });
-      expect(redis.del).not.toHaveBeenCalled();
+      expect(redis.eval).not.toHaveBeenCalled();
     });
 
     it('rejects a valid code that another request consumed first', async () => {
-      const redis = { ...mockRedis, del: jest.fn().mockResolvedValue(0) };
+      const redis = { ...mockRedis, eval: jest.fn().mockResolvedValue(0) };
       await expect(runVerifyOtpWith(redis, code)).rejects.toMatchObject({
         errno: error.ERRNO.INVALID_VERIFICATION_CODE,
       });

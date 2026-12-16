@@ -73,14 +73,20 @@ export class OtpManager {
   async isValid(key: string, code: string) {
     const storageKey = this.getStorageKey(key);
     const storedVal = await this.storage.get(storageKey);
+    return this.matches(storageKey, storedVal, code);
+  }
 
-    if (!storedVal) {
-      return false;
-    }
-
-    return bufferEqualsConstantTime(
-      hashOtpCode(this.hashKey, storageKey, code),
-      String(storedVal)
+  private matches(
+    storageKey: string,
+    storedVal: string | null,
+    code: string
+  ): storedVal is string {
+    return (
+      !!storedVal &&
+      bufferEqualsConstantTime(
+        hashOtpCode(this.hashKey, storageKey, code),
+        String(storedVal)
+      )
     );
   }
 
@@ -92,10 +98,13 @@ export class OtpManager {
    * @returns True only for the one caller whose delete removed the code
    */
   async consume(key: string, code: string) {
-    if (!(await this.isValid(key, code))) {
+    const storageKey = this.getStorageKey(key);
+    const storedVal = await this.storage.get(storageKey);
+    if (!this.matches(storageKey, storedVal, code)) {
       return false;
     }
-    return (await this.storage.del(this.getStorageKey(key))) === 1;
+    // Deletes only the value just checked, so a code a resend wrote in between survives.
+    return (await this.storage.delIfEqual(storageKey, storedVal)) === 1;
   }
 
   /**

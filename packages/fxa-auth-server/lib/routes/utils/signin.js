@@ -221,8 +221,21 @@ module.exports = (
           // This requires that we load the accountRecord to learn the uid.
           accountRecord = checkAuthenticatedUid
             ? await db.account(checkAuthenticatedUid)
-            : await db.accountRecord(email);
+            : await db.accountRecord(originalLoginEmail || email);
           assertAccountEnabled(accountRecord);
+          // The resets below include `email`, so it must belong to this account.
+          if (
+            checkOriginalLoginEmail &&
+            !emailsMatch(email, accountRecord.email) &&
+            !accountRecord.emails?.some((row) => emailsMatch(row.email, email))
+          ) {
+            log.info('Account.login.unblockCode.emailNotOwned', {
+              uid: accountRecord.uid,
+            });
+            // Fail like a bogus code, so the error does not show account ownership.
+            await request.emitMetricsEvent('account.login.invalidUnblockCode');
+            throw error.invalidUnblockCode();
+          }
           try {
             const code = await db.consumeUnblockCode(
               accountRecord.uid,

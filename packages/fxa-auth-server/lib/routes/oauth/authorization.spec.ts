@@ -344,18 +344,9 @@ describe('/oauth/authorization POST', () => {
     const MAX_AGE_MS = 5 * 60 * 1000;
     const INSUFFICIENT_ACR_VALUES = 170;
 
+    const CODE_HEX = 'c3'.repeat(32);
+
     const totpToken = jest.fn();
-    const pairingRoute = require('./authorization')({
-      glean: mockGlean,
-      log: mockLog,
-      oauthDB: {},
-      db: { totpToken },
-      statsd: { histogram: jest.fn() },
-      config: {
-        ...baseConfig,
-        oauth: { ...baseConfig.oauth, pairingSecondFactorMaxAge: MAX_AGE_MS },
-      },
-    })[2];
 
     // A TOTP session whose second factor was just verified: the shape the
     // honest pairing flow produces.
@@ -380,7 +371,11 @@ describe('/oauth/authorization POST', () => {
       userAgent = DESKTOP_FIREFOX_UA,
     } = {}) => ({
       headers: {},
-      app: { ua: parseToScalars(userAgent) },
+      app: {
+        ua: parseToScalars(userAgent),
+        geo: {},
+        devices: Promise.resolve([]),
+      },
       auth: { credentials },
       // The Joi validator has already turned the wire scope into a ScopeSet by
       // the time the handler runs, and the handler relies on that.
@@ -388,8 +383,57 @@ describe('/oauth/authorization POST', () => {
         client_id: clientId,
         state: 'foo',
         scope: ScopeSet.fromString('profile'),
+        response_type: 'code',
       },
     });
+
+    const pairingRoute = {
+      // Stubs the assertion and grant steps so an accepted request returns a code.
+      async handler(req: ReturnType<typeof request>) {
+        let result: any;
+        await jest.isolateModulesAsync(async () => {
+          jest.doMock('../../oauth/assertion', () =>
+            jest.fn(async () => ({ uid: req.auth.credentials.uid }))
+          );
+          jest.doMock('../../oauth/util', () => ({
+            makeAssertionJWT: jest.fn(async () => 'assertion.jwt'),
+          }));
+          jest.doMock('../../oauth/grant', () => ({
+            validateRequestedGrant: jest.fn(
+              async (_claims, _client, payload) => ({
+                clientId: Buffer.from(payload.client_id, 'hex'),
+                userId: Buffer.from(req.auth.credentials.uid, 'hex'),
+                scope: payload.scope,
+              })
+            ),
+          }));
+          const route = require('./authorization')({
+            glean: mockGlean,
+            log: mockLog,
+            oauthDB: {
+              getClient: jest.fn(async () => ({
+                canGrant: true,
+                publicClient: false,
+                redirectUri: 'https://example.com/redirect',
+                id: Buffer.from(req.payload.client_id, 'hex'),
+              })),
+              generateCode: jest.fn(async () => CODE_HEX),
+            },
+            db: { totpToken },
+            statsd: { histogram: jest.fn(), increment: jest.fn() },
+            config: {
+              ...baseConfig,
+              oauth: {
+                ...baseConfig.oauth,
+                pairingSecondFactorMaxAge: MAX_AGE_MS,
+              },
+            },
+          })[2];
+          result = await route.handler(req);
+        });
+        return result;
+      },
+    };
 
     beforeEach(() => {
       totpToken.mockReset();
@@ -397,9 +441,8 @@ describe('/oauth/authorization POST', () => {
     });
 
     it('lets a fresh second factor through to the grant', async () => {
-      const rejection = expect(pairingRoute.handler(request())).rejects;
-      await rejection.toBeDefined();
-      await rejection.not.toMatchObject({ errno: INSUFFICIENT_ACR_VALUES });
+      const result = await pairingRoute.handler(request());
+      expect(result.code).toBe(CODE_HEX);
     });
 
     it('rejects a second factor older than the configured window', async () => {
@@ -444,11 +487,8 @@ describe('/oauth/authorization POST', () => {
         verifiedAt: null,
       };
 
-      const rejection = expect(
-        pairingRoute.handler(request({ credentials }))
-      ).rejects;
-      await rejection.toBeDefined();
-      await rejection.not.toMatchObject({ errno: INSUFFICIENT_ACR_VALUES });
+      const result = await pairingRoute.handler(request({ credentials }));
+      expect(result.code).toBe(CODE_HEX);
     });
 
     it('does not apply while TOTP setup is still unconfirmed', async () => {
@@ -460,34 +500,27 @@ describe('/oauth/authorization POST', () => {
         verifiedAt: null,
       };
 
-      const rejection = expect(
-        pairingRoute.handler(request({ credentials }))
-      ).rejects;
-      await rejection.toBeDefined();
-      await rejection.not.toMatchObject({ errno: INSUFFICIENT_ACR_VALUES });
+      const result = await pairingRoute.handler(request({ credentials }));
+      expect(result.code).toBe(CODE_HEX);
     });
 
     it('does not apply to a code minted for a web client', async () => {
       const credentials = { ...freshTotpSession(), verifiedAt: null };
 
-      const rejection = expect(
-        pairingRoute.handler(request({ credentials, clientId: CLIENT_ID }))
-      ).rejects;
-      await rejection.toBeDefined();
-      await rejection.not.toMatchObject({ errno: INSUFFICIENT_ACR_VALUES });
+      const result = await pairingRoute.handler(
+        request({ credentials, clientId: CLIENT_ID })
+      );
+      expect(result.code).toBe(CODE_HEX);
       expect(totpToken).not.toHaveBeenCalled();
     });
 
     it('does not apply to a mobile client signing in on the phone itself', async () => {
       const credentials = { ...freshTotpSession(), verifiedAt: null };
 
-      const rejection = expect(
-        pairingRoute.handler(
-          request({ credentials, userAgent: ANDROID_FIREFOX_UA })
-        )
-      ).rejects;
-      await rejection.toBeDefined();
-      await rejection.not.toMatchObject({ errno: INSUFFICIENT_ACR_VALUES });
+      const result = await pairingRoute.handler(
+        request({ credentials, userAgent: ANDROID_FIREFOX_UA })
+      );
+      expect(result.code).toBe(CODE_HEX);
       expect(totpToken).not.toHaveBeenCalled();
     });
 

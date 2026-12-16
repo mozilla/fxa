@@ -580,6 +580,80 @@ describe('checkCustomsAndLoadAccount', () => {
     );
   });
 
+  describe('unblock with an originalLoginEmail that differs from email', () => {
+    const blocked = error.tooManyRequests(60, null, true);
+    const primaryAccount = {
+      uid: TEST_UID,
+      email: TEST_EMAIL,
+      emails: [
+        { email: 'primary@example.com' },
+        { email: TEST_EMAIL },
+        { email: 'secondary@example.com' },
+      ],
+      primaryEmail: {
+        email: 'primary@example.com',
+        normalizedEmail: 'primary@example.com',
+      },
+    };
+
+    beforeEach(() => {
+      customs.check = jest.fn((_req: any, email: string) =>
+        email === 'primary@example.com'
+          ? Promise.reject(blocked)
+          : Promise.resolve()
+      );
+      // Only the primary resolves, so a lookup by `email` fails.
+      db.accountRecord = jest.fn((email: string) =>
+        email === 'primary@example.com'
+          ? Promise.resolve(primaryAccount)
+          : Promise.reject(error.unknownAccount(email))
+      );
+      db.consumeUnblockCode = jest.fn(() =>
+        Promise.resolve({ createdAt: Date.now() })
+      );
+      request.payload.originalLoginEmail = 'primary@example.com';
+      request.payload.unblockCode = 'VaLiD';
+    });
+
+    it('loads the account by originalLoginEmail and accepts the code', async () => {
+      const res = await checkCustomsAndLoadAccount(request, TEST_EMAIL);
+      expect(res.didSigninUnblock).toBe(true);
+      expect(res.accountRecord).toBe(primaryAccount);
+      expect(db.accountRecord).toHaveBeenCalledTimes(1);
+      expect(db.accountRecord).toHaveBeenCalledWith('primary@example.com');
+      expect(db.consumeUnblockCode).toHaveBeenCalledWith(TEST_UID, 'VALID');
+    });
+
+    it('accepts the code for an owned secondary email', async () => {
+      const res = await checkCustomsAndLoadAccount(
+        request,
+        'secondary@example.com'
+      );
+      expect(res.didSigninUnblock).toBe(true);
+      expect(db.consumeUnblockCode).toHaveBeenCalledWith(TEST_UID, 'VALID');
+      expect(customs.resetV2).toHaveBeenCalledWith(
+        request,
+        'secondary@example.com'
+      );
+    });
+
+    it('rejects the code as invalid when email belongs to another account', async () => {
+      await expect(
+        checkCustomsAndLoadAccount(request, 'victim@example.com')
+      ).rejects.toMatchObject({ errno: error.ERRNO.INVALID_UNBLOCK_CODE });
+      expect(request.emitMetricsEvent).toHaveBeenCalledWith(
+        'account.login.invalidUnblockCode'
+      );
+      expect(customs.check).toHaveBeenCalledWith(
+        request,
+        'victim@example.com',
+        'unblockCodeFailed'
+      );
+      expect(db.consumeUnblockCode).not.toHaveBeenCalled();
+      expect(customs.resetV2).not.toHaveBeenCalled();
+    });
+  });
+
   it('ignores originalLoginEmail when the caller is authenticated', async () => {
     customs.checkAuthenticated = jest.fn(() => Promise.resolve());
     request.payload.originalLoginEmail = 'primary@example.com';
