@@ -1,8 +1,8 @@
 {
-  "commit": "9100734d6519a21d289e8acc5213dd1456ffb15d",
-  "summary": "Merge pull request #21946 from mozilla/worktree-email-snapshot-inline-css",
-  "description": "fix(email): inline template CSS in email renderer snapshots",
-  "timestamp": 1797443707000,
+  "commit": "ad0ccdfe2baa6834119dfc6ae373f440e3268267",
+  "summary": "Merge pull request #22011 from mozilla/claude/fxa-14305-investigation-82cb9f",
+  "description": "test(auth): assert keysChangedAt advances exactly when kB changes",
+  "timestamp": 1797444360000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
