@@ -1,8 +1,8 @@
 {
-  "commit": "dc66073e526c7685d034387710098f57c51c8c4d",
-  "summary": "fix(pairing): reload scan_qr when re-entered without its integration (#21989)",
-  "description": "Because:\n- Skipping the QR and pressing Back from settings showed the app error\n  page with \"Invalid integration type\".\n- Skip drops the pairing query, so the integration is rebuilt for\n  settings and Back renders scan_qr with it.\n\nThis commit:\n- Reloads scan_qr in place, behind a spinner, when its integration is\n  not the pairing authority.\n- Replaces the container test for the throw with tests for the reload.\n- Adds a Marionette spec that skips the QR, goes Back, and asserts the\n  app error page does not show.\n\nCloses #FXA-15140",
-  "timestamp": 1797357118000,
+  "commit": "95333966f30865551ba2915a12e7fef02822f6a7",
+  "summary": "feat(db-migrations): add the accountRiskBands table (#22009)",
+  "description": "* feat(db-migrations): add the accountRiskBands table\n\nBecause:\n- Fraud scoring needs a place in the fxa database for each non-clean account's risk band.\n\nThis commit:\n- Adds the accountRiskBands table in fxa patch 205 to 206, cascading on account delete.\n- Adds the table to the account and legacy test database fixtures.\n\nCloses FXA-15056\n\n* fix(db-migrations): bound the accounts lock wait in patch 206\n\nBecause:\n- Creating a foreign key to accounts waits for a lock on it, and queries on accounts queue behind that wait.\n\nThis commit:\n- Sets lock_wait_timeout to 5 seconds around the CREATE TABLE in patch 205 to 206.\n\nCloses FXA-15056\n\n* chore(db-migrations): shorten the accountRiskBands comments\n\nThis commit:\n- Shortens the comments in patch 205 to 206 and the legacy test fixture.\n\nCloses FXA-15056\n\n* revert(db-migrations): drop the lock wait timeout from patch 206\n\nBecause:\n- No other fxa patch sets one, including those that added foreign keys to accounts.\n\nThis commit:\n- Removes the lock_wait_timeout settings from patch 205 to 206.\n\nCloses FXA-15056\n\n* docs(db-migrations): describe the accountRiskBands columns\n\nThis commit:\n- Adds a short comment to each column in patch 205 to 206.\n\nCloses FXA-15056",
+  "timestamp": 1797386262000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
