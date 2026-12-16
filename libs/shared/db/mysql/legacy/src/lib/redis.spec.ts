@@ -654,6 +654,77 @@ describe('RedisShared', () => {
       expect(await shared.claimLastAccessTimeWrite('t1', 300)).toBe(false);
     });
   });
+
+  describe('timeout-raced commands', () => {
+    const readOnly = new Error(
+      "READONLY You can't write against a read only replica."
+    );
+    const unhandled = jest.fn();
+    const withHdel = (hdel: jest.Mock, timeoutMs?: number) => {
+      const shared = new RedisShared({
+        host: 'localhost',
+        port: 6379,
+        timeoutMs,
+      });
+      (shared.redis as unknown as { hdel: jest.Mock }).hdel = hdel;
+      return shared;
+    };
+
+    beforeEach(() => process.on('unhandledRejection', unhandled));
+    afterEach(() => {
+      process.off('unhandledRejection', unhandled);
+      unhandled.mockClear();
+      jest.useRealTimers();
+    });
+
+    it('pruneRefreshTokens rejects with the Redis error and leaves no unhandled rejection', async () => {
+      const shared = withHdel(jest.fn().mockRejectedValue(readOnly));
+
+      await expect(shared.pruneRefreshTokens('aa', ['bb'])).rejects.toBe(
+        readOnly
+      );
+      await new Promise(setImmediate);
+      expect(unhandled).not.toHaveBeenCalled();
+    });
+
+    it('pruneRefreshTokens resolves undefined when Redis does not answer in time', async () => {
+      jest.useFakeTimers();
+      const shared = withHdel(
+        jest.fn(() => new Promise(() => {})),
+        50
+      );
+
+      const pruned = shared.pruneRefreshTokens('aa', ['bb']);
+      jest.advanceTimersByTime(50);
+      expect(await pruned).toBeUndefined();
+    });
+
+    it('leaves no unhandled rejection when claimLastAccessTimeWrite fails', async () => {
+      const shared = new RedisShared({ host: 'localhost', port: 6379 });
+      (shared.redis.set as jest.Mock).mockRejectedValue(readOnly);
+
+      expect(await shared.claimLastAccessTimeWrite('t1', 300)).toBe(false);
+      await new Promise(setImmediate);
+      expect(unhandled).not.toHaveBeenCalled();
+    });
+
+    it('leaves no unhandled rejection when the touchSessionToken_1 Lua script fails', async () => {
+      const shared = new RedisShared({
+        host: 'localhost',
+        port: 6379,
+        touchSessionTokenServerSide: false,
+      });
+      (
+        shared.redis as unknown as { touchSessionToken: jest.Mock }
+      ).touchSessionToken.mockRejectedValue(readOnly);
+
+      await expect(
+        shared.touchSessionToken('uid', { id: 't1', lastAccessTime: 1 })
+      ).rejects.toBe(readOnly);
+      await new Promise(setImmediate);
+      expect(unhandled).not.toHaveBeenCalled();
+    });
+  });
 });
 
 describe('RedisShared session token storage modes', () => {

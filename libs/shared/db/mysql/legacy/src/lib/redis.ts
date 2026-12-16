@@ -345,7 +345,7 @@ export class RedisShared {
     value?: any
   ): Promise<any> {
     return new Promise((resolve) =>
-      this.cacellableAction(() => resolve(value), ms, cancel)
+      this.cancellableAction(() => resolve(value), ms, cancel)
     );
   }
 
@@ -355,13 +355,18 @@ export class RedisShared {
     err = new Error('redis timeout')
   ) {
     return new Promise((_, reject) =>
-      this.cacellableAction(() => reject(err), ms, cancel)
+      this.cancellableAction(() => reject(err), ms, cancel)
     );
   }
 
-  protected cacellableAction(cb: () => void, ms: number, cancel: Promise<any>) {
+  protected cancellableAction(
+    cb: () => void,
+    ms: number,
+    cancel: Promise<any>
+  ) {
     const id = setTimeout(cb, ms);
-    cancel.then(() => clearTimeout(id));
+    const clear = () => clearTimeout(id);
+    cancel.then(clear, clear);
   }
 
   private defineCommand(redis: Redis, scriptName: string, directory: string) {
@@ -469,11 +474,7 @@ export class RedisShared {
         sessionTokenHashKey(uid),
         ...tokenIds.flatMap((id) => [id, `${id}:t`, `${id}:l`])
       );
-      // See claimLastAccessTimeWrite: the cancel promise must not reject.
-      const p2 = this.rejectInMs(
-        p1.catch(() => undefined),
-        this.timeoutMs
-      );
+      const p2 = this.rejectInMs(p1, this.timeoutMs);
       return await Promise.race([p1, p2]);
     } catch (error) {
       this.metrics?.increment('redis.pruneSessionTokens.hash.error');
@@ -594,11 +595,7 @@ export class RedisShared {
     const span = tracer.startSpan('redis.pruneSessionTokens');
     try {
       const p1 = this.redis.pruneSessionTokens(uid, JSON.stringify(tokenIds));
-      // See claimLastAccessTimeWrite: the cancel promise must not reject.
-      const p2 = this.rejectInMs(
-        p1.catch(() => undefined),
-        this.timeoutMs
-      );
+      const p2 = this.rejectInMs(p1, this.timeoutMs);
       return await Promise.race([p1, p2]);
     } finally {
       span.end();
@@ -636,11 +633,7 @@ export class RedisShared {
               return {};
             }),
       ]);
-      // See claimLastAccessTimeWrite: the cancel promise must not reject.
-      const p2 = this.rejectInMs(
-        p1.catch(() => undefined),
-        this.timeoutMs
-      );
+      const p2 = this.rejectInMs(p1, this.timeoutMs);
       const [value, hash] = (await Promise.race([p1, p2])) as [
         string | null,
         Record<string, string>,
@@ -783,13 +776,7 @@ export class RedisShared {
         seconds,
         'NX'
       );
-      // resolveInMs chains .then on its cancel promise; a rejecting one would
-      // surface as an unhandled rejection.
-      const p2 = this.resolveInMs(
-        p1.catch(() => undefined),
-        this.timeoutMs,
-        null
-      );
+      const p2 = this.resolveInMs(p1, this.timeoutMs, null);
       return (await Promise.race([p1, p2])) === 'OK';
     } catch (e) {
       this.log?.error('RedisShared', { error: e });
@@ -839,22 +826,14 @@ export class RedisShared {
       return 0;
     }
     const p1 = this.redis.hset(sessionTokenHashKey(uid), ...fields);
-    // See claimLastAccessTimeWrite: the cancel promise must not reject.
-    const p2 = this.resolveInMs(
-      p1.catch(() => undefined),
-      this.timeoutMs
-    );
+    const p2 = this.resolveInMs(p1, this.timeoutMs);
     return Promise.race([p1, p2]);
   }
 
   private async touchSessionTokenBlob(uid: string, json: string) {
     if (this.config.touchSessionTokenServerSide === false) {
       const p1 = this.redis.touchSessionToken(uid, json);
-      // See claimLastAccessTimeWrite: the cancel promise must not reject.
-      const p2 = this.resolveInMs(
-        p1.catch(() => undefined),
-        this.timeoutMs
-      );
+      const p2 = this.resolveInMs(p1, this.timeoutMs);
       return Promise.race([p1, p2]);
     }
     const p1 = this.touchQueue.then(() =>
