@@ -432,9 +432,9 @@ describe('AppErrors', () => {
         errno: 228,
         message: 'Passkey registration failed',
         output: {
-          statusCode: 500,
+          statusCode: 400,
           payload: {
-            error: 'Internal Server Error',
+            error: 'Bad Request',
             errno: 228,
           },
         },
@@ -449,9 +449,9 @@ describe('AppErrors', () => {
         errno: 228,
         message: customMessage,
         output: {
-          statusCode: 500,
+          statusCode: 400,
           payload: {
-            error: 'Internal Server Error',
+            error: 'Bad Request',
             errno: 228,
           },
         },
