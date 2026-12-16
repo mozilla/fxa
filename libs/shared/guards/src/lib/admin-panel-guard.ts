@@ -58,6 +58,7 @@ export enum AdminPanelFeature {
   OAuthScopes = 'OAuthScopes',
   CreateOAuthScope = 'CreateOAuthScope',
   DeleteOAuthScope = 'DeleteOAuthScope',
+  RelayAccountDetails = 'RelayAccountDetails',
 }
 
 /** Enum of known user groups */
@@ -253,6 +254,10 @@ const defaultAdminPanelPermissions: Permissions = {
   [AdminPanelFeature.DeleteOAuthScope]: {
     name: 'Delete OAuth Scopes',
     level: PermissionLevel.Admin,
+  },
+  [AdminPanelFeature.RelayAccountDetails]: {
+    name: 'View Relay Account Details',
+    level: PermissionLevel.ReadOnly,
   },
 };
 

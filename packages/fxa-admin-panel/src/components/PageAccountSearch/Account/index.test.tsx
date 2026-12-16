@@ -110,6 +110,7 @@ let accountResponse: AccountProps = {
   accountEvents: [],
   passkeys: [],
   accountAuthorizations: [],
+  relay: { status: 'none' },
 };
 
 it('renders without imploding', () => {

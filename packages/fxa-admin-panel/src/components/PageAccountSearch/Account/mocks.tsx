@@ -143,4 +143,17 @@ export const mockAccount: Account = {
       deauthorizedAt: null,
     },
   ],
+  relay: {
+    status: 'found',
+    createdAt: 1700000000000,
+    state: 'active',
+    totalMasks: 14,
+    randomMasks: 11,
+    domainMasks: 3,
+    forwardedCount: 482,
+    blockedCount: 97,
+    repliedCount: 6,
+    tier: 'phone',
+    hasPhoneMask: true,
+  },
 };
