@@ -1,8 +1,8 @@
 {
-  "commit": "74a477c8d9b3c659f34d5fcde7d65746919eb3bf",
-  "summary": "fix(passkey): return 400 for unverifiable passkey registrations (#21931)",
-  "description": "Because:\n\n- A malformed or placeholder passkey attestation is bad client input, but it returned a 500 and went to Sentry.\n\nThis commit:\n\n- Makes AppError.passkeyRegistrationFailed a 400 Bad Request, with errno 228 kept.\n- Logs passkey.registration.verificationError with log.warn in place of Sentry, and keeps the metric.\n- Updates the docblock and the specs to match.\n\nCloses FXA-15251\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797447217000,
+  "commit": "f660047b1f8b0582c822b16d1bac5ad394d5f01b",
+  "summary": "feat(settings): standardize passkey error messages (#21907)",
+  "description": "Because:\n* Passkey error copy differed between registration and sign-in, and the\n  duplicate-passkey message could never show.\n* Cancels and timeouts, the most common passkey errors, showed as errors.\n\nThis commit:\n* Applies the content-design copy to registration and sign-in errors, under new versioned FTL IDs.\n* Shows registration cancel, NotAllowed and timeout as warnings, with their own Glean ids.\n* Makes the duplicate-aware registration message reachable.\n* Gives every sign-in error banner a next step and the \"How to use passkeys\" link.\n* Updates the passkey limit (errno 226) message to say to delete one first.\n\nCloses #FXA-13942",
+  "timestamp": 1797447904000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
