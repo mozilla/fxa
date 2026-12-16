@@ -77,6 +77,32 @@ export interface AccountResetTokens {
   verificationMethod: number;
 }
 
+/** Clean accounts have no row. */
+export type RiskBand = 'low' | 'medium' | 'high';
+
+export type RiskBandSignal = {
+  key: string;
+  points: number;
+  source: string;
+  /** ISO 8601 */
+  time: string;
+};
+
+export interface AccountRiskBands {
+  uid: Buffer;
+  band: RiskBand;
+  /** Signals that counted toward the score */
+  breakdown: JSONColumnType<RiskBandSignal[]>;
+  /** Version of the scoring weights that produced the band */
+  weightsVersion: number;
+  /** Epoch ms of the scoring run */
+  computedAt: number;
+  /** Epoch ms an admin marked the account "not fraud"; null if no override */
+  overriddenAt: number | null;
+  /** Admin panel user (SSO email) who set the override */
+  overrideBy: string | null;
+}
+
 export interface Accounts {
   uid: Buffer;
   normalizedEmail: string;
@@ -358,6 +384,7 @@ export interface VerificationReminders {
 export interface DB {
   accountCustomers: AccountCustomers;
   accountResetTokens: AccountResetTokens;
+  accountRiskBands: AccountRiskBands;
   accounts: Accounts;
   carts: Carts;
   deviceCommandIdentifiers: DeviceCommandIdentifiers;

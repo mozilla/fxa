@@ -2846,6 +2846,14 @@ const convictConf = convict({
       format: String,
     },
   },
+  accountRiskBands: {
+    enabled: {
+      default: false,
+      doc: 'Enable fraud risk bands: the band sync endpoint, and reading bands from accountRiskBands',
+      env: 'ACCOUNT_RISK_BANDS__ENABLED',
+      format: Boolean,
+    },
+  },
   twilio: {
     credentialMode: {
       default: '',

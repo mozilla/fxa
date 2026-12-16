@@ -16,6 +16,7 @@ import {
 } from '@fxa/shared/db/mysql/legacy';
 import {
   Account,
+  AccountRiskBands,
   BaseAuthModel,
   Device,
   Email,
@@ -64,6 +65,7 @@ export class DatabaseService implements OnModuleDestroy {
   public totp: typeof TotpToken;
   public recoveryCodes: typeof RecoveryCodes;
   public recoveryPhones: typeof RecoveryPhones;
+  public accountRiskBands: typeof AccountRiskBands;
   public recoveryKeys: typeof RecoveryKey;
   public sessionTokens: typeof SessionToken;
   public device: typeof Device;
@@ -121,6 +123,7 @@ export class DatabaseService implements OnModuleDestroy {
     this.totp = TotpToken;
     this.recoveryCodes = RecoveryCodes;
     this.recoveryPhones = RecoveryPhones;
+    this.accountRiskBands = AccountRiskBands;
     this.recoveryKeys = RecoveryKey;
     this.sessionTokens = SessionToken;
     this.device = Device;

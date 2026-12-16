@@ -56,6 +56,7 @@
       "@fxa/accounts/recovery-phone": [
         "./libs/accounts/recovery-phone/src/index.ts"
       ],
+      "@fxa/accounts/risk-band": ["./libs/accounts/risk-band/src/index.ts"],
       "@fxa/accounts/subscriptions-legacy/*": [
         "./libs/accounts/subscriptions-legacy/src/*"
       ],
