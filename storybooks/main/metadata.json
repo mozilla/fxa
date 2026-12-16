@@ -1,8 +1,8 @@
 {
-  "commit": "57ccffcd048a3bc172686cbed68b67368bdcb9a1",
-  "summary": "fix(auth): check blocklists when adding or promoting a secondary email (#22006)",
-  "description": "Because:\n\n- The email and domain blocklists ran only on account create,\n  passwordless and linked accounts, so an account could add a\n  blocked-domain secondary email and promote it to primary.\n\nThis commit:\n\n- Calls checkBlocklists when an account adds a secondary email.\n- Re-checks the blocklists in set_primary before the swap.\n- Adds unit tests for a blocked and an allowed address on both routes.\n\nCloses FXA-15335\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797440758000,
+  "commit": "c6470e7ffb412875a8882509fb1f92e0fee764db",
+  "summary": "fix(pairing): fail a reloaded supplicant before it reconnects (#22017)",
+  "description": "Because:\n* Android can kill a backgrounded pairing tab, and the restored page has lost its TLS session.\n* The authority handshakes once, so the reconnect ends in a TLS UNEXPECTED_MESSAGE error in Sentry.\n\nThis commit:\n* Marks a channel as joined in sessionStorage once the supplicant connects.\n* Fails with a `reloaded` cause instead of opening a socket when that marker is set.\n* Leaves a completed channel to the existing post-OAuth reload handling.\n\nCloses #FXA-15319",
+  "timestamp": 1797441747000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
