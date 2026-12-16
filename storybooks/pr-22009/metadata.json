@@ -1,8 +1,8 @@
 {
-  "commit": "561b24afe05ec4d6dd2e5a03ab9e24c53d317d9d",
-  "summary": "revert(db-migrations): drop the lock wait timeout from patch 206",
-  "description": "Because:\n- No other fxa patch sets one, including those that added foreign keys to accounts.\n\nThis commit:\n- Removes the lock_wait_timeout settings from patch 205 to 206.\n\nCloses FXA-15056",
-  "timestamp": 1797378615000,
+  "commit": "d5c974f6ff7e7700103077d21a4e7bab331b6c77",
+  "summary": "docs(db-migrations): describe the accountRiskBands columns",
+  "description": "This commit:\n- Adds a short comment to each column in patch 205 to 206.\n\nCloses FXA-15056",
+  "timestamp": 1797382425000,
   "storybooks": [
     "fxa-admin-panel"
   ],
