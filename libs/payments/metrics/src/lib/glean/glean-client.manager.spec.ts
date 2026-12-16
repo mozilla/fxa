@@ -5,6 +5,7 @@
 import { PaymentsGleanClientManager } from './glean-client.manager';
 import { PaymentsGleanClientConfig } from './glean.config';
 import {
+  ExploreProductEngageFactory,
   PageViewEventFactory,
   RetentionFlowResultFactory,
 } from './glean.factory';
@@ -159,6 +160,37 @@ describe('PaymentsGleanClientManager', () => {
           PageViewEventFactory({ pageName: 'management' })
         )
       ).not.toThrow();
+    });
+  });
+
+  describe('recordExploreProductEngage', () => {
+    it('records the clicked product', () => {
+      paymentsGleanClientManager.recordExploreProductEngage(
+        ExploreProductEngageFactory({
+          product: 'relay',
+          hasActiveSubscription: false,
+        })
+      );
+
+      expect(
+        mockSubscriptions.exploreProductEngage.record
+      ).toHaveBeenCalledWith({
+        product: 'relay',
+        has_active_subscription: false,
+      });
+    });
+
+    it('does not record when config.enabled=false', () => {
+      const manager = new PaymentsGleanClientManager({
+        ...mockConfigValue,
+        enabled: false,
+      });
+
+      manager.recordExploreProductEngage(ExploreProductEngageFactory());
+
+      expect(
+        mockSubscriptions.exploreProductEngage.record
+      ).not.toHaveBeenCalled();
     });
   });
 

@@ -255,3 +255,11 @@ export type InterstitialOfferResultData = InterstitialOfferCommonData & {
   outcome: Outcome;
   errorReason?: ErrorReason;
 };
+
+export const ExploreProducts = ['vpn', 'relay', 'mdn-plus'] as const;
+export type ExploreProduct = (typeof ExploreProducts)[number];
+
+export type ExploreProductEngageData = {
+  product: ExploreProduct;
+  hasActiveSubscription: boolean;
+};

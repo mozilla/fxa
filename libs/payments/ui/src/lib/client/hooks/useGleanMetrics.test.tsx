@@ -14,6 +14,7 @@ const mockRecordInterstitialOfferView = jest.fn();
 const mockRecordInterstitialOfferEngage = jest.fn();
 const mockRecordInterstitialOfferSubmit = jest.fn();
 const mockRecordInterstitialOfferResult = jest.fn();
+const mockRecordExploreProductEngage = jest.fn();
 
 jest.mock('@fxa/payments/metrics/client', () => ({
   __esModule: true,
@@ -27,6 +28,7 @@ jest.mock('@fxa/payments/metrics/client', () => ({
     recordInterstitialOfferEngage: mockRecordInterstitialOfferEngage,
     recordInterstitialOfferSubmit: mockRecordInterstitialOfferSubmit,
     recordInterstitialOfferResult: mockRecordInterstitialOfferResult,
+    recordExploreProductEngage: mockRecordExploreProductEngage,
   })),
 }));
 
@@ -107,5 +109,14 @@ describe('useGleanMetrics', () => {
     expect(mockRecordInterstitialOfferEngage).toHaveBeenCalledWith(engageData);
     expect(mockRecordInterstitialOfferSubmit).toHaveBeenCalledWith(submitData);
     expect(mockRecordInterstitialOfferResult).toHaveBeenCalledWith(resultData);
+  });
+
+  it('delegates recordExploreProductEngage to the manager', () => {
+    const { result } = renderHook(() => useGleanMetrics(true));
+    const data = { product: 'relay' as const, hasActiveSubscription: true };
+
+    result.current.recordExploreProductEngage(data);
+
+    expect(mockRecordExploreProductEngage).toHaveBeenCalledWith(data);
   });
 });

@@ -9,9 +9,14 @@ jest.mock('@mozilla/glean/web', () => {
   return { __esModule: true, default: mockGlean, Glean: mockGlean };
 });
 
-jest.mock('../src/lib/glean/__generated__/subscriptions', () => ({
-  __esModule: true,
-  interstitialOffer: { record: jest.fn() },
-  retentionFlow: { record: jest.fn() },
-  pageView: { record: jest.fn() },
-}), { virtual: true });
+jest.mock(
+  '../src/lib/glean/__generated__/subscriptions',
+  () => ({
+    __esModule: true,
+    exploreProductEngage: { record: jest.fn() },
+    interstitialOffer: { record: jest.fn() },
+    retentionFlow: { record: jest.fn() },
+    pageView: { record: jest.fn() },
+  }),
+  { virtual: true }
+);

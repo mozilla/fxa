@@ -16,6 +16,7 @@ import type {
   InterstitialOfferEngageData,
   InterstitialOfferSubmitData,
   InterstitialOfferResultData,
+  ExploreProductEngageData,
 } from './glean.types';
 
 function stripUndefined<T extends Record<string, unknown>>(obj: T): Partial<T> {
@@ -112,6 +113,15 @@ export class PaymentsGleanClientManager {
       step: 'result',
     });
     this.recordWithGlean(() => subscriptions.interstitialOffer.record(mapped));
+  }
+
+  recordExploreProductEngage(args: ExploreProductEngageData) {
+    this.recordWithGlean(() =>
+      subscriptions.exploreProductEngage.record({
+        product: args.product,
+        has_active_subscription: args.hasActiveSubscription,
+      })
+    );
   }
 
   private get isEnabled() {

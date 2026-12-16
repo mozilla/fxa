@@ -11,14 +11,18 @@ import React from 'react';
 import { URLSearchParams } from 'url';
 
 import { SubPlatPaymentMethodType } from '@fxa/payments/customer';
+import type { ExploreProduct } from '@fxa/payments/metrics/client';
 import {
   Banner,
   BannerVariant,
+  constructHrefWithUtm,
+  ExploreProductLink,
   formatPlanInterval,
   FreeTrialContent,
   getCardIcon,
   GleanPageView,
   ManageParams,
+  OFFERING_LINKS,
   SubscriptionContent,
 } from '@fxa/payments/ui';
 import {
@@ -34,6 +38,75 @@ import newWindowIcon from '@fxa/shared/assets/images/new-window.svg';
 import { LinkExternal } from '@fxa/shared/react';
 import { auth } from 'apps/payments/next/auth';
 import { config } from 'apps/payments/next/config';
+
+const exploreProducts: {
+  id: ExploreProduct;
+  nameFtl: string;
+  name: string;
+  icon: string;
+  url: string;
+  descriptionFtl: string;
+  description: string;
+  buttonFtl: string;
+  button: string;
+}[] = [
+  {
+    id: 'vpn',
+    nameFtl: 'subscription-management-explore-vpn-name',
+    name: 'Mozilla VPN',
+    icon: 'https://cdn.accounts.firefox.com/product-icons/mozilla-vpn-web-64.svg',
+    url: constructHrefWithUtm(
+      OFFERING_LINKS.vpn,
+      'mozilla-websites',
+      'moz-subplat',
+      'subscription-management',
+      'vpn',
+      'explore-products'
+    ),
+    descriptionFtl: 'subscription-management-explore-vpn-description',
+    description:
+      'Surf, stream and get work done on servers in over 30 countries for a secure internet connection with a new perspective.',
+    buttonFtl: 'subscription-management-explore-vpn-button',
+    button: 'Explore Mozilla VPN',
+  },
+  {
+    id: 'relay',
+    nameFtl: 'subscription-management-explore-relay-name',
+    name: 'Firefox Relay',
+    icon: 'https://cdn.accounts.firefox.com/product-icons/premium-relay.svg',
+    url: constructHrefWithUtm(
+      OFFERING_LINKS.relay,
+      'mozilla-websites',
+      'moz-subplat',
+      'subscription-management',
+      'relay',
+      'explore-products'
+    ),
+    descriptionFtl: 'subscription-management-explore-relay-description',
+    description: 'Protect your real email address to help control your inbox.',
+    buttonFtl: 'subscription-management-explore-relay-button',
+    button: 'Explore Firefox Relay',
+  },
+  {
+    id: 'mdn-plus',
+    nameFtl: 'subscription-management-explore-mdn-plus-name',
+    name: 'MDN Plus',
+    icon: 'https://cdn.accounts.firefox.com/product-icons/mdn-plus-logo.svg',
+    url: constructHrefWithUtm(
+      OFFERING_LINKS.mdnPlus,
+      'mozilla-websites',
+      'moz-subplat',
+      'subscription-management',
+      'mdn-plus',
+      'explore-products'
+    ),
+    descriptionFtl: 'subscription-management-explore-mdn-plus-description',
+    description:
+      'Resources for developers, by developers. Support MDN and make it your own with collections, notifications, and playgrounds.',
+    buttonFtl: 'subscription-management-explore-mdn-plus-button',
+    button: 'Support MDN',
+  },
+];
 
 export default async function Manage({
   params,
@@ -93,6 +166,12 @@ export default async function Manage({
     type,
     hasPaymentMethodError,
   } = defaultPaymentMethod || {};
+  const hasActiveSubscription =
+    subscriptions.length > 0 ||
+    trialSubscriptions.length > 0 ||
+    appleIapSubscriptions.length > 0 ||
+    googleIapSubscriptions.length > 0;
+  const metricsEnabled = session?.user?.metricsEnabled ?? true;
   const expirationDate =
     expMonth && expYear
       ? l10n.getLocalizedMonthYearString(expMonth, expYear, locale)
@@ -103,7 +182,7 @@ export default async function Manage({
       aria-labelledby="subscription-management"
     >
       <GleanPageView
-        metricsEnabled={session?.user?.metricsEnabled ?? true}
+        metricsEnabled={metricsEnabled}
         pageMetrics={{ pageName: 'management', entrypoint }}
       />
       {experiments?.Features['welcome-feature']?.enabled && (
@@ -191,49 +270,23 @@ export default async function Manage({
         )}
       </h1>
 
-      {(subscriptions.length > 0 ||
-        appleIapSubscriptions.length > 0 ||
-        googleIapSubscriptions.length > 0 ||
-        trialSubscriptions.length > 0) && (
-        <nav
-          className="px-4 tablet:hidden"
-          aria-labelledby="mobile-quick-links-menu"
-        >
-          <h2 id="mobile-quick-links-menu" className="font-bold my-6">
-            {l10n.getString(
-              'subscription-management-jump-to-heading',
-              'Jump to'
-            )}
-          </h2>
-          <ul className="flex flex-col gap-6">
-            {trialSubscriptions.length > 0 && (
-              <li>
-                <Link
-                  className="flex items-center justify-between text-blue-500 hover:text-blue-600 cursor-pointer underline"
-                  href="#free-trial"
-                >
-                  {l10n.getString(
-                    'subscription-management-nav-free-trials',
-                    'Free trials'
-                  )}
-                  <Image
-                    src={arrowDownIcon}
-                    alt=""
-                    width={12}
-                    height={12}
-                    aria-hidden="true"
-                  />
-                </Link>
-              </li>
-            )}
+      <nav
+        className="px-4 tablet:hidden"
+        aria-labelledby="mobile-quick-links-menu"
+      >
+        <h2 id="mobile-quick-links-menu" className="font-bold my-6">
+          {l10n.getString('subscription-management-jump-to-heading', 'Jump to')}
+        </h2>
+        <ul className="flex flex-col gap-6">
+          {trialSubscriptions.length > 0 && (
             <li>
               <Link
                 className="flex items-center justify-between text-blue-500 hover:text-blue-600 cursor-pointer underline"
-                href="#payment-details"
+                href="#free-trial"
               >
                 {l10n.getString(
-                  'subscription-management-nav-payment-details',
-                  'Payment details'
+                  'subscription-management-nav-free-trials',
+                  'Free trials'
                 )}
                 <Image
                   src={arrowDownIcon}
@@ -244,31 +297,67 @@ export default async function Manage({
                 />
               </Link>
             </li>
-            {(subscriptions.length > 0 ||
-              appleIapSubscriptions.length > 0 ||
-              googleIapSubscriptions.length > 0) && (
-              <li>
-                <Link
-                  className="flex items-center justify-between text-blue-500 hover:text-blue-600 cursor-pointer underline"
-                  href="#active-subscriptions"
-                >
-                  {l10n.getString(
-                    'subscription-management-nav-active-subscriptions',
-                    'Active subscriptions'
-                  )}
-                  <Image
-                    src={arrowDownIcon}
-                    alt=""
-                    width={12}
-                    height={12}
-                    aria-hidden="true"
-                  />
-                </Link>
-              </li>
-            )}
-          </ul>
-        </nav>
-      )}
+          )}
+          <li>
+            <Link
+              className="flex items-center justify-between text-blue-500 hover:text-blue-600 cursor-pointer underline"
+              href="#payment-details"
+            >
+              {l10n.getString(
+                'subscription-management-nav-payment-details',
+                'Payment details'
+              )}
+              <Image
+                src={arrowDownIcon}
+                alt=""
+                width={12}
+                height={12}
+                aria-hidden="true"
+              />
+            </Link>
+          </li>
+          {(subscriptions.length > 0 ||
+            appleIapSubscriptions.length > 0 ||
+            googleIapSubscriptions.length > 0) && (
+            <li>
+              <Link
+                className="flex items-center justify-between text-blue-500 hover:text-blue-600 cursor-pointer underline"
+                href="#active-subscriptions"
+              >
+                {l10n.getString(
+                  'subscription-management-nav-active-subscriptions',
+                  'Active subscriptions'
+                )}
+                <Image
+                  src={arrowDownIcon}
+                  alt=""
+                  width={12}
+                  height={12}
+                  aria-hidden="true"
+                />
+              </Link>
+            </li>
+          )}
+          <li>
+            <Link
+              className="flex items-center justify-between text-blue-500 hover:text-blue-600 cursor-pointer underline"
+              href="#explore-products"
+            >
+              {l10n.getString(
+                'subscription-management-nav-explore-products',
+                'Explore Mozilla products'
+              )}
+              <Image
+                src={arrowDownIcon}
+                alt=""
+                width={12}
+                height={12}
+                aria-hidden="true"
+              />
+            </Link>
+          </li>
+        </ul>
+      </nav>
 
       {trialSubscriptions.length > 0 && (
         <section
@@ -416,7 +505,9 @@ export default async function Manage({
               )}
 
             {isStripeCustomer &&
-              (defaultPaymentMethod || subscriptions.length > 0 || trialSubscriptions.length > 0) && (
+              (defaultPaymentMethod ||
+                subscriptions.length > 0 ||
+                trialSubscriptions.length > 0) && (
                 <>
                   <div
                     className="border-none h-px bg-grey-100 my-5 tablet:my-8"
@@ -929,7 +1020,9 @@ export default async function Manage({
                                         {
                                           vars: { date: nextBillDate },
                                         },
-                                        <span>Next bill &bull; {nextBillDate}</span>
+                                        <span>
+                                          Next bill &bull; {nextBillDate}
+                                        </span>
                                       )}
                                     </p>
                                   ) : (
@@ -994,6 +1087,64 @@ export default async function Manage({
             )}
           </>
         )}
+      </section>
+
+      <section
+        id="explore-products"
+        className="scroll-mt-16"
+        aria-labelledby="explore-products-heading"
+      >
+        <h2
+          id="explore-products-heading"
+          className="font-bold px-4 pt-8 pb-4 text-lg tablet:px-6"
+        >
+          {l10n.getString(
+            'subscription-management-explore-products-heading',
+            'Explore Mozilla products'
+          )}
+        </h2>
+        <ul
+          aria-label={l10n.getString(
+            'subscription-management-explore-products-aria',
+            'Mozilla products to explore'
+          )}
+          className="flex flex-col gap-4 pb-4 tablet:grid tablet:grid-cols-3"
+        >
+          {exploreProducts.map((product) => (
+            <li
+              key={product.id}
+              aria-labelledby={`explore-${product.id}-heading`}
+              className="leading-6"
+            >
+              <div className="flex flex-col h-full w-full px-4 py-6 text-grey-600 bg-white rounded-xl border border-grey-200 opacity-100 shadow-[0_0_16px_0_rgba(0,0,0,0.08)] tablet:px-6 tablet:py-8">
+                <Image
+                  src={product.icon}
+                  alt={l10n.getString(product.nameFtl, product.name)}
+                  height={64}
+                  width={64}
+                />
+                <h3
+                  id={`explore-${product.id}-heading`}
+                  className="font-bold mt-4 text-lg"
+                >
+                  {l10n.getString(product.nameFtl, product.name)}
+                </h3>
+                <p className="mb-4">
+                  {l10n.getString(product.descriptionFtl, product.description)}
+                </p>
+                <ExploreProductLink
+                  className="bg-grey-10 border border-grey-200 box-border flex font-bold font-header h-12 items-center justify-center mt-auto rounded text-center text-grey-900 w-full py-2 px-5 hover:bg-grey-50"
+                  hasActiveSubscription={hasActiveSubscription}
+                  href={product.url}
+                  metricsEnabled={metricsEnabled}
+                  product={product.id}
+                >
+                  {l10n.getString(product.buttonFtl, product.button)}
+                </ExploreProductLink>
+              </div>
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   );
