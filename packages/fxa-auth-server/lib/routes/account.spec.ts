@@ -595,6 +595,20 @@ describe('/account/reset', () => {
     });
   });
 
+  describe('reset account with an already-consumed account reset token', () => {
+    beforeEach(() => {
+      mockDB.consumeAccountResetToken = jest.fn(() =>
+        Promise.reject(error.invalidToken())
+      );
+    });
+
+    it('rejects with invalidToken', async () => {
+      await expect(runTest(route, mockRequest)).rejects.toMatchObject({
+        errno: error.invalidToken().errno,
+      });
+    });
+  });
+
   describe('reset account with account recovery key, isFirefoxMobileClient=true', () => {
     beforeEach(() => {
       mockRequest.payload.wrapKb = hexString(32);
@@ -4199,8 +4213,8 @@ describe('/account/destroy', () => {
     const route = buildRoute();
 
     return runTest(route, mockRequest, () => {
-      expect(mockDB.accountRecord).toHaveBeenCalledTimes(1);
-      expect(mockDB.accountRecord).toHaveBeenCalledWith(email);
+      expect(mockDB.account).toHaveBeenCalledTimes(1);
+      expect(mockDB.account).toHaveBeenCalledWith(uid);
 
       expect(mockAccountQuickDelete).toHaveBeenCalledTimes(1);
       expect(mockAccountQuickDelete).toHaveBeenCalledWith(
@@ -4239,8 +4253,8 @@ describe('/account/destroy', () => {
       output: { statusCode: 500 },
     });
 
-    expect(mockDB.accountRecord).toHaveBeenCalledTimes(1);
-    expect(mockDB.accountRecord).toHaveBeenCalledWith(email);
+    expect(mockDB.account).toHaveBeenCalledTimes(1);
+    expect(mockDB.account).toHaveBeenCalledWith(uid);
     expect(mockAccountQuickDelete).toHaveBeenCalledTimes(1);
     // Crucially: the cloud task is NOT enqueued and the user is NOT told
     // the deletion succeeded when the immediate cleanup failed.
@@ -4250,7 +4264,7 @@ describe('/account/destroy', () => {
 
   it('should surface ACCOUNT_UNKNOWN and skip deletion when checkPassword races a concurrent destroy', async () => {
     // Reproduce FXA-11660: the row is deleted by a concurrent /account/destroy
-    // between accountRecord() and checkPassword(). DB.checkPassword translates
+    // between account() and checkPassword(). DB.checkPassword translates
     // the resulting notFound into ACCOUNT_UNKNOWN; the route must propagate it
     // without enqueueing follow-up work or claiming success.
     const accountRoutes = makeRoutes({
@@ -4276,7 +4290,7 @@ describe('/account/destroy', () => {
       output: { statusCode: 400 },
     });
 
-    expect(mockDB.accountRecord).toHaveBeenCalledTimes(1);
+    expect(mockDB.account).toHaveBeenCalledTimes(1);
     expect(mockAccountQuickDelete).not.toHaveBeenCalled();
     expect(mockAccountTasksDeleteAccount).not.toHaveBeenCalled();
     expect(glean.account.deleteComplete).not.toHaveBeenCalled();
@@ -4334,8 +4348,8 @@ describe('/account/destroy', () => {
     const route = buildRoute();
 
     return runTest(route, mockRequest, () => {
-      expect(mockDB.accountRecord).toHaveBeenCalledTimes(1);
-      expect(mockDB.accountRecord).toHaveBeenCalledWith(email);
+      expect(mockDB.account).toHaveBeenCalledTimes(1);
+      expect(mockDB.account).toHaveBeenCalledWith(uid);
       expect(mockAccountQuickDelete).toHaveBeenCalledTimes(1);
       expect(mockAccountQuickDelete).toHaveBeenCalledWith(
         uid,
@@ -4354,29 +4368,23 @@ describe('/account/destroy', () => {
     });
   });
 
-  it('should fail for mismatch session and account uid', async () => {
-    mockDB = { ...mocks.mockDB({ email, uid }) };
-    mockRequest = mocks.mockRequest({
-      credentials: {
-        uid: 'anotherone',
-        email: `another@one.net`,
-        tokenVerified,
-      },
-      log: mockLog,
-      payload: {
-        email,
-      },
-    });
+  it('deletes the session account when the payload email now belongs to another account', async () => {
+    // The signup email was removed from this account and re-registered
+    // elsewhere; it is still the v1 password salt the client sends.
+    mockDB.accountRecord = jest.fn(() =>
+      Promise.resolve({ uid: 'someone-else', email })
+    );
     const route = buildRoute();
 
-    await expect(runTest(route, mockRequest)).rejects.toMatchObject({
-      errno: 102,
-    });
-    expect(mockCustoms.flag).toHaveBeenCalledTimes(1);
-    expect(mockCustoms.flag).toHaveBeenCalledWith('63.245.221.32', {
-      email,
-      errno: 102,
-    });
+    await runTest(route, mockRequest);
+
+    expect(mockDB.accountRecord).not.toHaveBeenCalled();
+    expect(mockDB.account).toHaveBeenCalledWith(uid);
+    expect(mockAccountQuickDelete).toHaveBeenCalledWith(
+      uid,
+      ReasonForDeletion.UserRequested
+    );
+    expect(mockCustoms.flag).not.toHaveBeenCalled();
   });
 });
 

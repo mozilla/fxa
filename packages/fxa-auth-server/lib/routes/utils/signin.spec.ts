@@ -430,6 +430,35 @@ describe('checkCustomsAndLoadAccount', () => {
     );
   });
 
+  it('loads the account by uid when the caller is authenticated', () => {
+    customs.checkAuthenticated = jest.fn(() => Promise.resolve());
+    return checkCustomsAndLoadAccount(request, TEST_EMAIL, TEST_UID).then(
+      (res: any) => {
+        expect(res.accountRecord.uid).toBe(TEST_UID);
+        expect(db.account).toHaveBeenCalledWith(TEST_UID);
+        expect(db.accountRecord).not.toHaveBeenCalled();
+      }
+    );
+  });
+
+  it('an unblock code from an authenticated caller resets only its own blocks', () => {
+    customs.checkAuthenticated = jest.fn(() =>
+      Promise.reject(error.tooManyRequests(60, null, true))
+    );
+    request.payload.unblockCode = 'VALID';
+    db.consumeUnblockCode = jest.fn(() =>
+      Promise.resolve({ createdAt: Date.now() })
+    );
+    return checkCustomsAndLoadAccount(request, TEST_EMAIL, TEST_UID).then(
+      (res: any) => {
+        expect(res.didSigninUnblock).toBe(true);
+        expect(db.consumeUnblockCode).toHaveBeenCalledWith(TEST_UID, 'VALID');
+        expect(customs.resetV2).toHaveBeenCalledTimes(1);
+        expect(customs.resetV2).toHaveBeenCalledWith(request, TEST_EMAIL);
+      }
+    );
+  });
+
   it('a valid unblock code can bypass a customs block', () => {
     customs.check = jest.fn(() =>
       Promise.reject(error.tooManyRequests(60, null, true))
@@ -459,6 +488,104 @@ describe('checkCustomsAndLoadAccount', () => {
         'account.login.confirmedUnblockCode'
       );
     });
+  });
+
+  it('checks customs on originalLoginEmail when it differs from email', async () => {
+    request.payload.originalLoginEmail = 'primary@example.com';
+    await checkCustomsAndLoadAccount(request, TEST_EMAIL);
+    expect(customs.check).toHaveBeenCalledTimes(2);
+    expect(customs.check).toHaveBeenCalledWith(
+      request,
+      TEST_EMAIL,
+      'accountLogin'
+    );
+    expect(customs.check).toHaveBeenCalledWith(
+      request,
+      'primary@example.com',
+      'accountLogin'
+    );
+    expect(db.accountRecord).toHaveBeenCalledWith('primary@example.com');
+  });
+
+  it('checks customs once when originalLoginEmail matches email', async () => {
+    request.payload.originalLoginEmail = TEST_EMAIL.toUpperCase();
+    await checkCustomsAndLoadAccount(request, TEST_EMAIL);
+    expect(customs.check).toHaveBeenCalledTimes(1);
+    expect(customs.check).toHaveBeenCalledWith(
+      request,
+      TEST_EMAIL,
+      'accountLogin'
+    );
+  });
+
+  it('a block on originalLoginEmail gives the same error as a block on email', async () => {
+    const blocked = error.tooManyRequests(60, null, true);
+    customs.check = jest.fn((_req: any, email: string) =>
+      email === 'primary@example.com'
+        ? Promise.reject(blocked)
+        : Promise.resolve()
+    );
+    request.payload.originalLoginEmail = 'primary@example.com';
+    await expect(checkCustomsAndLoadAccount(request, TEST_EMAIL)).rejects.toBe(
+      blocked
+    );
+    expect(db.accountRecord).not.toHaveBeenCalled();
+  });
+
+  it('a valid unblock code does not reset an originalLoginEmail of another account', async () => {
+    customs.check = jest.fn((_req: any, email: string) =>
+      email === 'other@example.com'
+        ? Promise.reject(error.tooManyRequests(60, null, true))
+        : Promise.resolve()
+    );
+    request.payload.originalLoginEmail = 'other@example.com';
+    request.payload.unblockCode = 'VaLiD';
+    db.consumeUnblockCode = jest.fn(() =>
+      Promise.resolve({ createdAt: Date.now() })
+    );
+    const res = await checkCustomsAndLoadAccount(request, TEST_EMAIL);
+    expect(res.didSigninUnblock).toBe(true);
+    expect(db.consumeUnblockCode).toHaveBeenCalledWith(TEST_UID, 'VALID');
+    expect(customs.resetV2).toHaveBeenCalledTimes(1);
+    expect(customs.resetV2).toHaveBeenCalledWith(request, TEST_EMAIL);
+  });
+
+  it('a valid unblock code resets originalLoginEmail when it is the account primary', async () => {
+    customs.check = jest.fn((_req: any, email: string) =>
+      email === 'Primary@example.com'
+        ? Promise.reject(error.tooManyRequests(60, null, true))
+        : Promise.resolve()
+    );
+    db.accountRecord = jest.fn(() =>
+      Promise.resolve({
+        uid: TEST_UID,
+        email: TEST_EMAIL,
+        primaryEmail: {
+          email: 'primary@example.com',
+          normalizedEmail: 'primary@example.com',
+        },
+      })
+    );
+    request.payload.originalLoginEmail = 'Primary@example.com';
+    request.payload.unblockCode = 'VaLiD';
+    db.consumeUnblockCode = jest.fn(() =>
+      Promise.resolve({ createdAt: Date.now() })
+    );
+    await checkCustomsAndLoadAccount(request, TEST_EMAIL);
+    expect(customs.resetV2).toHaveBeenCalledTimes(2);
+    expect(customs.resetV2).toHaveBeenCalledWith(request, TEST_EMAIL);
+    expect(customs.resetV2).toHaveBeenCalledWith(
+      request,
+      'Primary@example.com'
+    );
+  });
+
+  it('ignores originalLoginEmail when the caller is authenticated', async () => {
+    customs.checkAuthenticated = jest.fn(() => Promise.resolve());
+    request.payload.originalLoginEmail = 'primary@example.com';
+    await checkCustomsAndLoadAccount(request, TEST_EMAIL, TEST_UID);
+    expect(customs.checkAuthenticated).toHaveBeenCalledTimes(1);
+    expect(customs.check).not.toHaveBeenCalled();
   });
 
   it('unblock codes are not checked for non-unblockable customs errors', () => {

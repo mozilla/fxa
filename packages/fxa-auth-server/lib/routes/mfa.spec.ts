@@ -4,6 +4,7 @@
 
 import { Container } from 'typedi';
 import { AppError } from '@fxa/accounts/errors';
+import { OtpManager } from '@fxa/shared/otp';
 import { createMock } from '@golevelup/ts-jest';
 import { StatsD } from 'hot-shots';
 import { strategy } from './auth-schemes/mfa';
@@ -16,7 +17,6 @@ import {
 
 const mocks = require('../../test/mocks');
 const getRoute = require('../../test/routes_helpers').getRoute;
-const { OtpUtils } = require('./utils/otp');
 const { AccountEventsManager } = require('../account-events');
 
 describe('mfa', () => {
@@ -27,7 +27,7 @@ describe('mfa', () => {
     route: any,
     request: any,
     mailer: any,
-    otpUtils: any,
+    redis: any,
     statsd: any,
     mockGetCredentialsFunc: any,
     code = '';
@@ -54,7 +54,26 @@ describe('mfa', () => {
         issuer: 'accounts.firefox.com',
       },
     },
+    otp: {
+      hashKey: 'test-hash-key',
+    },
   };
+
+  function mockRedis() {
+    const store = new Map<string, { value: string; expiresAt: number }>();
+    return {
+      set: jest.fn(
+        async (key: string, value: string, _ex: string, ttl: number) => {
+          store.set(key, { value, expiresAt: Date.now() + ttl * 1000 });
+        }
+      ),
+      get: jest.fn(async (key: string) => {
+        const entry = store.get(key);
+        return entry && entry.expiresAt > Date.now() ? entry.value : null;
+      }),
+      del: jest.fn(async (key: string) => (store.delete(key) ? 1 : 0)),
+    };
+  }
 
   async function runTest(
     routePath: string,
@@ -67,7 +86,8 @@ describe('mfa', () => {
       log,
       mailer,
       statsd,
-      config as any
+      config as any,
+      redis
     );
     route = getRoute(routes, routePath, method);
     request = mocks.mockRequest(requestOptions);
@@ -112,7 +132,7 @@ describe('mfa', () => {
       email: TEST_EMAIL,
       emailVerified: true,
     });
-    otpUtils = new OtpUtils(db, statsd);
+    redis = mockRedis();
     mockGetCredentialsFunc = jest.fn().mockReturnValue({
       id: SESSION_TOKEN_ID,
       uid: UID,
@@ -121,7 +141,6 @@ describe('mfa', () => {
       tokenVerified: true,
     });
 
-    Container.set(OtpUtils, otpUtils);
     Container.set(AccountEventsManager, mockAccountEventsManager);
 
     code = '';
@@ -136,7 +155,8 @@ describe('mfa', () => {
   });
 
   afterEach(() => {
-    jest.clearAllMocks();
+    jest.restoreAllMocks();
+    jest.useRealTimers();
   });
 
   afterAll(() => {
@@ -212,6 +232,92 @@ describe('mfa', () => {
       TEST_EMAIL,
       'mfaOtpCodeVerifyForTest'
     );
+  });
+
+  const credentials = { uid: UID, id: SESSION_TOKEN_ID, email: TEST_EMAIL };
+
+  function requestCode(opts: { action?: string } = {}) {
+    return runTest(
+      '/mfa/otp/request',
+      { credentials, payload: { action: opts.action ?? action } },
+      'POST'
+    );
+  }
+
+  function verifyCode(
+    otpCode: string,
+    opts: { sessionTokenId?: string; action?: string } = {}
+  ) {
+    return runTest(
+      '/mfa/otp/verify',
+      {
+        credentials: {
+          ...credentials,
+          id: opts.sessionTokenId ?? SESSION_TOKEN_ID,
+        },
+        payload: { action: opts.action ?? action, code: otpCode },
+      },
+      'POST'
+    );
+  }
+
+  async function expectInvalidOtp(promise: Promise<unknown>) {
+    await expect(promise).rejects.toMatchObject({
+      errno: AppError.ERRNO.INVALID_EXPIRED_OTP_CODE,
+    });
+  }
+
+  it('stores the code with a TTL of step * window seconds', async () => {
+    await requestCode();
+    expect(redis.set).toHaveBeenCalledWith(
+      `otp:mfa:${UID}:${SESSION_TOKEN_ID}:${action}`,
+      expect.any(String),
+      'EX',
+      config.mfa.otp.step * config.mfa.otp.window
+    );
+    expect(redis.set.mock.calls[0][1]).not.toContain(code);
+  });
+
+  it('accepts a code only once', async () => {
+    await requestCode();
+    const otpCode = code;
+    await expect(verifyCode(otpCode)).resolves.toHaveProperty('accessToken');
+    await expectInvalidOtp(verifyCode(otpCode));
+  });
+
+  it('rejects a code for another session', async () => {
+    await requestCode();
+    await expectInvalidOtp(verifyCode(code, { sessionTokenId: 'session-456' }));
+  });
+
+  it('rejects a code for another action', async () => {
+    await requestCode();
+    await expectInvalidOtp(verifyCode(code, { action: 'other' }));
+  });
+
+  it('rejects a code after the TTL', async () => {
+    jest.useFakeTimers({ now: Date.now() });
+    await requestCode();
+    jest.setSystemTime(Date.now() + 31 * 1000);
+    await expectInvalidOtp(verifyCode(code));
+  });
+
+  it('keeps the stored code after a wrong code', async () => {
+    await requestCode();
+    const wrongCode = code === '000000' ? '000001' : '000000';
+    await expectInvalidOtp(verifyCode(wrongCode));
+    await expect(verifyCode(code)).resolves.toHaveProperty('accessToken');
+  });
+
+  it('invalidates the earlier code on a new request', async () => {
+    jest
+      .spyOn(OtpManager.prototype, 'generateCode')
+      .mockResolvedValueOnce('111111')
+      .mockResolvedValueOnce('222222');
+    await requestCode();
+    await requestCode();
+    await expectInvalidOtp(verifyCode('111111'));
+    await expect(verifyCode('222222')).resolves.toHaveProperty('accessToken');
   });
 
   it('will not allow an invalid token', async () => {

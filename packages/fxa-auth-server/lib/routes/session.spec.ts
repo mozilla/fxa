@@ -515,7 +515,7 @@ describe('/session/reauth', () => {
     signinUtils.checkEmailAddress = jest.fn(() => Promise.resolve(true));
     signinUtils.checkPassword = jest.fn(() => Promise.resolve(true));
     signinUtils.checkCustomsAndLoadAccount = jest.fn(async () => {
-      const accountRecord = await db.accountRecord(TEST_EMAIL);
+      const accountRecord = await db.account(TEST_UID);
       return { accountRecord };
     });
     signinUtils.sendSigninNotifications = jest.fn(() => Promise.resolve());
@@ -534,9 +534,9 @@ describe('/session/reauth', () => {
       expect(checkCustomsArgs.length).toBe(3);
       expect(checkCustomsArgs[0]).toBe(request);
       expect(checkCustomsArgs[1]).toBe(TEST_EMAIL);
+      expect(checkCustomsArgs[2]).toBe(TEST_UID);
 
-      expect(db.accountRecord).toHaveBeenCalledTimes(2);
-      expect(db.accountRecord).toHaveBeenNthCalledWith(1, TEST_EMAIL);
+      expect(db.accountRecord).not.toHaveBeenCalled();
 
       expect(signinUtils.checkEmailAddress).toHaveBeenCalledTimes(1);
       const checkEmailArgs = signinUtils.checkEmailAddress.mock.calls[0];
@@ -591,33 +591,33 @@ describe('/session/reauth', () => {
     });
   });
 
-  it('erorrs when session uid and email account uid mismatch', () => {
-    db = mocks.mockDB({
-      email: 'hello@bs.gg',
-      uid: 'quux',
-    });
-    const routes = makeRoutes({
-      log,
-      config,
-      customs,
-      db,
-      mailer,
-      signinUtils,
-    });
-    const route = getRoute(routes, '/session/reauth');
+  it('reauths the session account when the payload email now belongs to another account', () => {
+    // The signup email was removed from this account and re-registered
+    // elsewhere; it is still the v1 password salt the client sends.
+    const movedEmail = 'moved@example.com';
+    db.accountRecord = jest.fn(() =>
+      Promise.resolve({ uid: 'someone-else', email: movedEmail })
+    );
+    customs.checkAuthenticated = jest.fn(() => Promise.resolve(true));
+    signinUtils.checkEmailAddress = jest.fn(() => Promise.resolve(true));
+    signinUtils.checkPassword = jest.fn(() => Promise.resolve(true));
     const req = {
       ...request,
-      payload: { ...request.payload, email: 'hello@bs.gg' },
+      payload: { ...request.payload, email: movedEmail },
     };
-    return runTest(route, req).then(
-      () => {
-        throw new Error('request should have been rejected');
-      },
-      (err: any) => {
-        expect(db.accountRecord).toHaveBeenCalledTimes(1);
-        expect(err.errno).toBe(error.ERRNO.ACCOUNT_UNKNOWN);
-      }
-    );
+    return runTest(route, req).then((res: any) => {
+      expect(res.uid).toBe(TEST_UID);
+      expect(db.accountRecord).not.toHaveBeenCalled();
+      expect(db.account).toHaveBeenCalledWith(TEST_UID);
+      expect(signinUtils.checkPassword.mock.calls[0][0].uid).toBe(TEST_UID);
+      // Customs must key on the session's email, not the payload one.
+      expect(customs.checkAuthenticated).toHaveBeenCalledWith(
+        expect.anything(),
+        TEST_UID,
+        TEST_EMAIL,
+        expect.any(String)
+      );
+    });
   });
 
   it('correctly updates sessionToken details', () => {

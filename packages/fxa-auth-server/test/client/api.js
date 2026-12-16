@@ -1066,8 +1066,8 @@ module.exports = (config) => {
           service: options.service || undefined,
           resume: options.resume || undefined,
           reason: options.reason || undefined,
-          metricsContext: options.metricsContext || undefined,
           originalLoginEmail: options.originalLoginEmail || undefined,
+          metricsContext: options.metricsContext || undefined,
         }
       );
     });

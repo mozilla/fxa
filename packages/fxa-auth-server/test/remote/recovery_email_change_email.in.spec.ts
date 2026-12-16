@@ -346,7 +346,7 @@ describe.each(testVersions)(
       });
     });
 
-    it('change primary email with multiple accounts', async () => {
+    it('change primary email with multiple accounts, then reauth and delete', async () => {
       let emailData, emailCode;
       const password2 = 'asdf';
       const client1Email = server.uniqueEmail();
@@ -428,6 +428,17 @@ describe.each(testVersions)(
         ...testOptions,
       });
       expect(res).toBeTruthy();
+
+      // client1's signup email now belongs to client2, but it is still the
+      // v1 salt the client sends. Session-bound routes must not resolve it.
+      await client1.reauth({ originalLoginEmail: client2Email });
+      expect(client1.uid).toBe(res.uid);
+
+      const client1SessionToken = client1.sessionToken;
+      await client1.destroyAccount();
+      await expect(
+        client1.api.sessionStatus(client1SessionToken)
+      ).rejects.toMatchObject({ errno: 110 });
     });
 
     describe('change primary email, deletes old primary', () => {

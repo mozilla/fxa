@@ -766,7 +766,7 @@ export const linkedAccountRoutes = (
       options: {
         ...THIRD_PARTY_AUTH_DOCS.LINKED_ACCOUNT_UNLINK_POST,
         auth: {
-          strategies: ['sessionTokenBearer', 'sessionToken'],
+          strategies: ['verifiedSessionTokenBearer', 'verifiedSessionToken'],
         },
         validate: {
           payload: zodValidator(linkedAccountUnlinkRequestSchema),

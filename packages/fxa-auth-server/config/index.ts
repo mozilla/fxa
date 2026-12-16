@@ -1239,6 +1239,12 @@ const convictConf = convict({
       format: Array,
       default: [],
     },
+    pairingSecondFactorMaxAge: {
+      doc: 'How recently a 2FA account must have passed its second factor on the session before it may authorize a device pairing',
+      format: 'duration',
+      default: '5 minutes',
+      env: 'OAUTH_PAIRING_SECOND_FACTOR_MAX_AGE',
+    },
     // Some safety switches to disable oauth-based device API operations,
     // in case problems with the client logic cause server overload.
     deviceAccessEnabled: {
@@ -2341,6 +2347,12 @@ const convictConf = convict({
     },
   },
   otp: {
+    hashKey: {
+      default: 'YOU MUST CHANGE ME',
+      doc: 'HMAC key for the password reset, passwordless and recovery phone OTP codes that are stored in Redis. A plain hash of a 6 to 8 digit code is easy to reverse, so the key must stay secret.',
+      env: 'OTP_HASH_KEY',
+      format: String,
+    },
     step: {
       doc: 'Default time step size (seconds)',
       default: 10 * 60,
@@ -3258,6 +3270,20 @@ if (['prod', 'stage'].includes(convictConf.get('env'))) {
   if (Buffer.byteLength(mfaJwtKey, 'utf8') < MFA_JWT_KEY_MIN_BYTES) {
     throw new Error(
       `Config 'mfa.jwt.secretKey' must be at least ${MFA_JWT_KEY_MIN_BYTES} bytes in production and stage`
+    );
+  }
+}
+
+// Stage holds real users' OTP codes too, so it needs a real HMAC key.
+if (['prod', 'stage'].includes(convictConf.get('env'))) {
+  const OTP_HASH_KEY_MIN_BYTES = 32;
+  const otpHashKey = convictConf.get('otp.hashKey');
+  if (otpHashKey === convictConf.default('otp.hashKey')) {
+    throw new Error("Config 'otp.hashKey' must be set in production and stage");
+  }
+  if (Buffer.byteLength(otpHashKey, 'utf8') < OTP_HASH_KEY_MIN_BYTES) {
+    throw new Error(
+      `Config 'otp.hashKey' must be at least ${OTP_HASH_KEY_MIN_BYTES} bytes in production and stage`
     );
   }
 }

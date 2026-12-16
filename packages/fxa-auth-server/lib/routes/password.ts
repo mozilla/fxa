@@ -53,7 +53,7 @@ class OtpRedisAdapter implements OtpStorage {
   }
 
   async del(key: string) {
-    await this.redis.del(key);
+    return this.redis.del(key);
   }
 }
 
@@ -80,7 +80,11 @@ module.exports = function (
     config.passwordForgotOtp.ttl
   );
   const otpManager = new OtpManager(
-    { kind: 'passwordForgot', digits: config.passwordForgotOtp.digits },
+    {
+      kind: 'passwordForgot',
+      digits: config.passwordForgotOtp.digits,
+      hashKey: config.otp.hashKey,
+    },
     otpRedisAdapter
   );
 
@@ -1055,7 +1059,7 @@ module.exports = function (
         request.validateMetricsContext();
 
         const account = await db.accountRecord(email);
-        const isValidCode = await otpManager.isValid(account.uid, code);
+        const isValidCode = await otpManager.consume(account.uid, code);
 
         if (!isValidCode) {
           throw error.invalidVerificationCode();
@@ -1063,7 +1067,6 @@ module.exports = function (
 
         const passwordForgotToken = await db.createPasswordForgotToken(account);
 
-        await otpManager.delete(account.uid);
         glean.resetPassword.otpVerified(request);
         await request.emitMetricsEvent('password.forgot.verify_otp.completed');
 
@@ -1249,6 +1252,19 @@ module.exports = function (
           request,
           account: { uid },
         });
+
+        try {
+          await fxaMailer.sendPostAddPasswordEmail({
+            ...FxaMailerFormat.account(account),
+            ...(await FxaMailerFormat.metricsContext(request)),
+            ...FxaMailerFormat.localTime(request),
+            ...FxaMailerFormat.location(request),
+            ...FxaMailerFormat.device(request),
+            ...FxaMailerFormat.sync(false),
+          });
+        } catch (err) {
+          log.error('Password.create.sendPostAddPasswordEmail.error', { err });
+        }
 
         // We need to track when users with third party accounts actually set a passwords. Note that
         // this handler will exit early if the user already has a password, and this code would not

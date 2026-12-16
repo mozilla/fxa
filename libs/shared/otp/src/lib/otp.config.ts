@@ -9,4 +9,7 @@ export class OtpManagerConfig {
 
   @IsNumber()
   public readonly digits!: number;
+
+  @IsString()
+  public readonly hashKey!: string;
 }

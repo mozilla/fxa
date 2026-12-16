@@ -15,6 +15,7 @@ import {
   passwordForgotVerifyOtpResponseSchema,
 } from '@fxa/accounts/dto';
 import { schema as METRICS_CONTEXT_SCHEMA } from '../metrics/context';
+import { hashOtpCode } from '@fxa/shared/otp';
 
 const mocks = require('../../test/mocks');
 const { getRoute } = require('../../test/routes_helpers');
@@ -26,6 +27,7 @@ const random = require('../../lib/crypto/random');
 const glean = mocks.mockGlean();
 
 const TEST_EMAIL = 'foo@gmail.com';
+const OTP_HASH_KEY = 'test-otp-hash-key';
 
 function makeRoutes(options: any = {}) {
   const config = options.config || {
@@ -48,6 +50,7 @@ function makeRoutes(options: any = {}) {
     mailer
   );
   config.secondaryEmail = config.secondaryEmail || {};
+  config.otp = config.otp || { hashKey: OTP_HASH_KEY };
   return require('./password')(
     log,
     db,
@@ -155,9 +158,13 @@ describe('/password', () => {
         expect(mockDB.accountRecord).toHaveBeenCalledTimes(1);
         expect(mockRedis.set).toHaveBeenCalledTimes(1);
 
-        // an eight digit code was set
-        // TODO FXA-7852 check that the same code was pass to the email
-        expect(mockRedis.set.mock.calls[0][1]).toMatch(/^\d{8}$/);
+        // The HMAC of the emailed code is stored, not the code.
+        const sentCode =
+          mockFxaMailer.sendPasswordForgotOtpEmail.mock.calls[0][0].code;
+        expect(sentCode).toMatch(/^\d{8}$/);
+        expect(mockRedis.set.mock.calls[0][1]).toBe(
+          hashOtpCode(OTP_HASH_KEY, `otp:passwordForgot:${uid}`, sentCode)
+        );
 
         expect(mockRequest.validateMetricsContext).toHaveBeenCalledTimes(1);
         expect(mockCustoms.check).toHaveBeenCalledTimes(1);
@@ -277,8 +284,12 @@ describe('/password', () => {
     const code = '97236000';
     const mockRedis = {
       set: jest.fn(),
-      get: jest.fn().mockReturnValue(code),
-      del: jest.fn(),
+      get: jest
+        .fn()
+        .mockReturnValue(
+          hashOtpCode(OTP_HASH_KEY, `otp:passwordForgot:${uid}`, code)
+        ),
+      del: jest.fn().mockResolvedValue(1),
     };
     const mockStatsd: DeepMocked<StatsD> = createMock<StatsD>();
 
@@ -384,6 +395,41 @@ describe('/password', () => {
             tokenId: undefined,
           })
         );
+      });
+    });
+
+    function runVerifyOtpWith(redis: any, submittedCode: string) {
+      const passwordRoutes = makeRoutes({
+        config: mockConfig,
+        customs: mockCustoms,
+        db: mockDB,
+        mailer: mockMailer,
+        metricsContext: mockMetricsContext,
+        log: mockLog,
+        authServerCacheRedis: redis,
+        statsd: mockStatsd,
+      });
+      const request = mocks.mockRequest({
+        log: mockLog,
+        payload: { ...mockRequest.payload, code: submittedCode },
+        query: {},
+        metricsContext: mockMetricsContext,
+      });
+      return runRoute(passwordRoutes, '/password/forgot/verify_otp', request);
+    }
+
+    it('rejects a wrong code and keeps the stored code', async () => {
+      const redis = { ...mockRedis, del: jest.fn().mockResolvedValue(1) };
+      await expect(runVerifyOtpWith(redis, '11111111')).rejects.toMatchObject({
+        errno: error.ERRNO.INVALID_VERIFICATION_CODE,
+      });
+      expect(redis.del).not.toHaveBeenCalled();
+    });
+
+    it('rejects a valid code that another request consumed first', async () => {
+      const redis = { ...mockRedis, del: jest.fn().mockResolvedValue(0) };
+      await expect(runVerifyOtpWith(redis, code)).rejects.toMatchObject({
+        errno: error.ERRNO.INVALID_VERIFICATION_CODE,
       });
     });
 
@@ -1170,6 +1216,44 @@ describe('/password', () => {
           tokenId: mockRequest.auth.credentials.id,
         })
       );
+      expect(mockFxaMailer.sendPostAddPasswordEmail).toHaveBeenCalledTimes(1);
+      expect(mockFxaMailer.sendPostAddPasswordEmail).toHaveBeenCalledWith(
+        expect.objectContaining({ to: TEST_EMAIL, uid })
+      );
+    });
+
+    it('should create password when the email fails to send', async () => {
+      const sendError = error.emailBouncedHard();
+      mockFxaMailer.sendPostAddPasswordEmail.mockRejectedValue(sendError);
+      const mockLog = createMock<AuthLogger>();
+      passwordRoutes = makeRoutes({
+        db: mockDB,
+        mailer: mockMailer,
+        log: mockLog,
+      });
+      const res = await runRoute(
+        passwordRoutes,
+        '/password/create',
+        mockRequest
+      );
+      expect(res).toEqual(1584397692000);
+      expect(mockFxaMailer.sendPostAddPasswordEmail).toHaveBeenCalledTimes(1);
+      expect(mockLog.error).toHaveBeenCalledWith(
+        'Password.create.sendPostAddPasswordEmail.error',
+        { err: sendError }
+      );
+    });
+
+    it('should send one email from /mfa/password/create', async () => {
+      // The MFA handler looks up the create route by its prefixed path.
+      passwordRoutes.forEach((r: any) => (r.path = `/v1${r.path}`));
+      const res = await runRoute(
+        passwordRoutes,
+        '/v1/mfa/password/create',
+        mockRequest
+      );
+      expect(res).toEqual(1584397692000);
+      expect(mockFxaMailer.sendPostAddPasswordEmail).toHaveBeenCalledTimes(1);
     });
 
     it('should fail if password already created', async () => {
@@ -1189,6 +1273,7 @@ describe('/password', () => {
       } catch (err: any) {
         expect(err.errno).toBe(206);
       }
+      expect(mockFxaMailer.sendPostAddPasswordEmail).not.toHaveBeenCalled();
     });
 
     it('should succeed if in totp verified session', async () => {

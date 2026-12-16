@@ -1686,6 +1686,8 @@ export class AccountHandler {
       // db.resetAccount() deletes all the devices saved in the account,
       // so grab the list to notify before we call it.
       const devicesToNotify = await request.app.devices;
+      // Fail if the token is already gone.
+      await this.db.consumeAccountResetToken(accountResetToken);
       // Reset the account, and delete any other outstanding account-related tokens.
       await this.db.resetAccount(accountResetToken, {
         authSalt,
@@ -1996,10 +1998,9 @@ export class AccountHandler {
 
     let accountRecord: Account;
     try {
-      accountRecord = await this.db.accountRecord(emailAddress);
-      if (accountRecord.uid !== sessionToken.uid) {
-        throw error.unknownAccount(emailAddress);
-      }
+      // The payload email is only the v1 password salt input; it may have been
+      // removed from this account or re-registered to another one since.
+      accountRecord = await this.db.account(sessionToken.uid);
     } catch (err) {
       if (err.errno === error.ERRNO.ACCOUNT_UNKNOWN) {
         if (this.customs.v2Enabled()) {

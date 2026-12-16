@@ -1138,6 +1138,14 @@ describe('/recovery_email', () => {
   });
 
   describe('/recovery_emails', () => {
+    it('requires verifiedSessionToken auth strategy', () => {
+      route = getRoute(accountRoutes, '/recovery_emails');
+      expect(route.options.auth.strategies).toEqual([
+        'verifiedSessionTokenBearer',
+        'verifiedSessionToken',
+      ]);
+    });
+
     it('should get all account emails', () => {
       route = getRoute(accountRoutes, '/recovery_emails');
       return runTest(route, mockRequest, (response: any) => {

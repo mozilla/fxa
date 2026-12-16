@@ -8,7 +8,7 @@ import { Redis } from 'ioredis';
  * A general interface for storing data
  */
 export interface OtpStorage {
-  del: (key: string) => Promise<void>;
+  del: (key: string) => Promise<number>;
   get: (key: string) => Promise<string | null>;
   set: (key: string, value: string) => Promise<void>;
 }
@@ -20,7 +20,7 @@ export class OtpRedisStorage implements OtpStorage {
   constructor(private readonly redis: Redis) {}
 
   async del(key: string) {
-    await this.redis.del(key);
+    return this.redis.del(key);
   }
   async get(key: string) {
     return await this.redis.get(key);

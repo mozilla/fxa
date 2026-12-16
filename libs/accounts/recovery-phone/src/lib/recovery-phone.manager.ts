@@ -24,6 +24,7 @@ import {
 import { Redis } from 'ioredis';
 import { PhoneNumberInstance } from 'twilio/lib/rest/lookups/v2/phoneNumber';
 import { bufferEqualsConstantTime } from '@fxa/shared/crypto';
+import { hashOtpCode } from '@fxa/shared/otp';
 
 const RECORD_EXPIRATION_SECONDS = 5 * 60;
 
@@ -49,7 +50,8 @@ const unconfirmedKey = (uid: string) => `${RECOVERY_PHONE_REDIS_PREFIX}:${uid}`;
 export class RecoveryPhoneManager {
   constructor(
     @Inject(AccountDbProvider) private readonly db: AccountDatabase,
-    @Inject('RecoveryPhoneRedis') private readonly redisClient: Redis
+    @Inject('RecoveryPhoneRedis') private readonly redisClient: Redis,
+    @Inject('RecoveryPhoneOtpHashKey') private readonly otpHashKey: string
   ) {}
 
   private isE164Format(phoneNumber: string) {
@@ -171,7 +173,7 @@ export class RecoveryPhoneManager {
   ): Promise<void> {
     const data = {
       createdAt: Date.now(),
-      code,
+      codeHash: hashOtpCode(this.otpHashKey, unconfirmedKey(uid), code),
       phoneNumber,
       isSetup,
       lookupData: lookupData ? JSON.stringify(lookupData) : null,
@@ -204,7 +206,8 @@ export class RecoveryPhoneManager {
 
     if (data) {
       const record = JSON.parse(data);
-      if (bufferEqualsConstantTime(code, record.code)) {
+      const codeHash = hashOtpCode(this.otpHashKey, unconfirmedKey(uid), code);
+      if (bufferEqualsConstantTime(codeHash, record.codeHash)) {
         return record;
       }
     }

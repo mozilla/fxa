@@ -29,6 +29,12 @@ export const RecoveryPhoneRedisProvider = {
   inject: [ConfigService],
 };
 
+export const RecoveryPhoneOtpHashKeyProvider = {
+  provide: 'RecoveryPhoneOtpHashKey',
+  useFactory: (config: ConfigService) => config.get('otp.hashKey'),
+  inject: [ConfigService],
+};
+
 export const RecoveryPhoneConfigProvider = {
   provide: RecoveryPhoneConfig,
   useFactory: (config: ConfigService) => {

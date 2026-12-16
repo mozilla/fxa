@@ -324,12 +324,10 @@ describe.each(testVersions)(
       it('fails for unverified session', async () => {
         const secondEmail = server.uniqueEmail();
         await client.login();
-
-        const res = await client.accountEmails();
-        expect(res.length).toBe(1);
-        expect(res[0].email).toBe(email);
-        expect(res[0].isPrimary).toBe(true);
-        expect(res[0].verified).toBe(true);
+        await expect(client.accountEmails()).rejects.toMatchObject({
+          code: 400,
+          errno: 138,
+        });
 
         const mfaJwt = await generateMfaJwt(client);
         await expect(
@@ -441,12 +439,10 @@ describe.each(testVersions)(
 
       it('fails for unverified session', async () => {
         await client.login();
-
-        const res = await client.accountEmails();
-        expect(res.length).toBe(2);
-        expect(res[1].email).toBe(secondEmail);
-        expect(res[1].isPrimary).toBe(false);
-        expect(res[1].verified).toBe(true);
+        await expect(client.accountEmails()).rejects.toMatchObject({
+          code: 400,
+          errno: 138,
+        });
 
         const unverifiedJwt = await generateMfaJwt(client);
         await expect(
@@ -623,8 +619,10 @@ describe.each(testVersions)(
           );
         }
 
-        const loginClient = await client.login({ keys: true });
-        client = loginClient;
+        client = await client.login({ keys: true });
+        emailData = await server.mailbox.waitForEmail(email);
+        expect(emailData['headers']['x-template-name']).toBe('verifyLogin');
+        await client.verifyEmail(emailData['headers']['x-verify-code']);
 
         const accountEmails = await client.accountEmails();
         expect(accountEmails.length).toBe(3);

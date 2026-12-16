@@ -4,5 +4,11 @@
   "ignorePatterns": [
     "static"
   ],
+  "overrides": [
+    {
+      "files": ["*.test.js"],
+      "env": { "jest": true }
+    }
+  ],
   "root": true
 }
