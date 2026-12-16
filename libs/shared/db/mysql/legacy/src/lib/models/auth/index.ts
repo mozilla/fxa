@@ -29,6 +29,7 @@ import { SignInCodes } from './sign-in-codes';
 import { UnblockCodes } from './unblock-codes';
 import { RecoveryCodes } from './recovery-codes';
 import { RecoveryPhones } from './recovery-phones';
+import { AccountRiskBands } from './account-risk-bands';
 import { EmailBlocklist } from './email-blocklist';
 import { WafBypassToken } from './waf-bypass-token';
 import { DomainBlocklist } from './domain-blocklist';
@@ -247,6 +248,7 @@ export {
   Account,
   AccountCustomers,
   AccountResetToken,
+  AccountRiskBands,
   BaseAuthModel,
   BaseToken,
   DeletedAccount,

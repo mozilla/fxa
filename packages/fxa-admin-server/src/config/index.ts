@@ -584,6 +584,12 @@ const conf = convict({
         doc: 'Querying of stripe subscriptions',
       },
     },
+    accountRiskBands: {
+      default: false,
+      format: Boolean,
+      env: 'FEATURE_ACCOUNT_RISK_BANDS',
+      doc: 'Showing fraud risk bands and setting overrides',
+    },
   },
   secretKeyFile: {
     format: String,
