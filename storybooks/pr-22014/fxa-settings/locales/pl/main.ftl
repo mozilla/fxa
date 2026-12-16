@@ -278,6 +278,7 @@ device-info-browser-device = { $browserName } na urządzeniu { $deviceName }
 device-info-ip-address = Adres IP: { $ipAddress }
 
 
+firefox-promo-banner-mobile-heading = Korzystaj z { -brand-firefox(case: "gen") } w dowolnym miejscu
 firefox-promo-banner-mobile-description = Synchronizuj karty, zakładki i hasła między urządzeniami. Wszystkie dane pozostają przy tym bezpiecznie zaszyfrowane.
 firefox-promo-banner-mobile-cta = Połącz urządzenie
 firefox-promo-banner-switch-description = Po przejściu na { -brand-firefox(case: "acc") } możesz przenieść zakładki, hasła, historię i inne dane, by od razu zacząć przeglądać internet.

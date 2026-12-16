@@ -1,8 +1,8 @@
 {
-  "commit": "3ce78c17637880b2389cba066d5e84a040cbb102",
+  "commit": "248678db5e6696693b457dffa7ba875388c50f69",
   "summary": "fix(settings): keep the Monitor logo wordmark visible in dark mode and HCM",
   "description": "Because:\n\n- The Monitor logo's wordmark was hardcoded black, so it vanished in Windows High Contrast Mode and on Nova dark backgrounds\n\nThis commit:\n\n- Recolors the wordmark in HCM and when loaded as monitor-logo.svg#dark\n- Adds CmsLogoImage, which appends #dark to CMS logo URLs in the dark app theme\n\nCloses #FXA-15113",
-  "timestamp": 1797446505000,
+  "timestamp": 1797448839000,
   "storybooks": [
     "fxa-settings"
   ],
