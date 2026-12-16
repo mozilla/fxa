@@ -117,7 +117,7 @@ describe('FxA Email Renderer', () => {
     const button = email.html.match(
       new RegExp(`<a href="${mockLink}"[^>]*>`)
     )?.[0];
-    expect(button).toMatch(/style="[^"]*background:\s*#7542e5/);
+    expect(button).toMatch(/style="[^"]*background:\s*#7542e5;/);
   });
 
   it('should render renderCadReminderSecond', async () => {
