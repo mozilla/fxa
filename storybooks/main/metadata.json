@@ -1,8 +1,8 @@
 {
-  "commit": "696417b40f1903687f1db41156da6d9a08422ef7",
-  "summary": "perf(auth): skip redundant DB reads in the verified session guard (#22007)",
-  "description": "Because:\n\n* The verified session guard read the account and the TOTP token on\n  every request, but neither read can change the result for a\n  verified AAL2 session.\n\nThis commit:\n\n* Reads email verification from the session token, not db.account.\n* Reads the TOTP token only when the session is below AAL2.\n* Makes the mfa auth scheme use the shared guard, not a copy.\n\nCloses FXA-15308\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797443616000,
+  "commit": "9100734d6519a21d289e8acc5213dd1456ffb15d",
+  "summary": "Merge pull request #21946 from mozilla/worktree-email-snapshot-inline-css",
+  "description": "fix(email): inline template CSS in email renderer snapshots",
+  "timestamp": 1797443707000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

@@ -32,11 +32,6 @@ export class NodeRendererBindings extends RendererBindings {
         mjml: {
           validationLevel: 'strict',
           filePath: __dirname,
-          // (#10018) Ignore mj-includes since we don't test template styles
-          // This is going to cause issues
-          ignoreIncludes:
-            typeof global === 'object' &&
-            typeof (global as any).it === 'function',
           minifyOptions: {
             collapseWhitespace: true,
             minifyCSS: true,
