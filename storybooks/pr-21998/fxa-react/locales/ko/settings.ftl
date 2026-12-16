@@ -620,6 +620,8 @@ delete-sync-data-step-2 = 2/2 단계
 delete-sync-data-heading = 동기화한 데이터를 삭제하시겠습니까?
 # Shown in place of a device name when the device didn't report one
 delete-sync-data-unknown-device = 알 수 없는 기기
+# Heading above the list of devices the user can choose to sign out of
+delete-sync-data-sign-out-heading = 데이터 동기화를 중지하려면 로그아웃하세요
 # Shown beside a device the user checked to sign out of
 delete-sync-data-sign-out-badge = 로그아웃
 

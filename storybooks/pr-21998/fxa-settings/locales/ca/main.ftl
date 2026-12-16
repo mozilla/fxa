@@ -134,6 +134,13 @@ firefox-promo-banner-mobile-cta = Connecta un dispositiu
 firefox-promo-banner-switch-cta = Canvieu al { -brand-firefox }
 
 
+footer-nav-label = Peu de pàgina
+footer-help-link = Ajuda
+footer-preferences-button-language = Llengua
+footer-preferences-button-theme = Tema
+footer-theme-legend = Tema
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Contrasenya
 form-password-with-inline-criteria-signup-confirm-password-label =
@@ -344,10 +351,23 @@ dc-subheader-ff-browser = Navegador { -brand-firefox }
 dc-learn-more = Més informació
 
 
+dc-subheader-synced-data = Dades sincronitzades
 drop-down-menu-sign-out = Tanca la sessió
 
 
 flow-container-back = Enrere
+
+
+delete-sync-data-step-1 = Pas 1 de 2
+delete-sync-data-confirm-pwd-input-label = Introduïu la vostra contrasenya
+delete-sync-data-confirm-pwd-submit-button = Continua
+
+
+delete-sync-data-step-2 = Pas 2 de 2
+delete-sync-data-unknown-device = Dispositiu desconegut
+delete-sync-data-sign-out-badge = Tanca la sessió
+delete-sync-data-cancel = Cancel·la
+delete-sync-data-delete = Suprimeix
 
 
 flow-recovery-key-confirm-pwd-input-label = Introduïu la vostra contrasenya
@@ -622,8 +642,11 @@ signout-sync-page-title = La sessió ha caducat
 tfa-row-backup-codes-add-cta = Afegeix
 tfa-row-backup-phone-change-cta = Canvia
 tfa-row-backup-phone-add-cta = Afegeix
+passkey-sub-row-delete-label = Suprimeix { $nickname }
+passkey-sub-row-remove-button = Elimina
 passkey-delete-modal-cancel-button = Cancel·la
 passkey-delete-error = S'ha produït un problema en suprimir la clau d'accés. Torneu-ho a provar d'aquí a uns minuts.
+passkey-sub-row-rename-label = Canvia el nom de { $nickname }
 passkey-rename-save-button = Desa
 passkey-rename-cancel-button = Cancel·la
 

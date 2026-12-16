@@ -6,8 +6,8 @@ fxa-header-mozilla-logo = <img data-l10n-name="mozilla-logo" alt="Logo { -brand-
 fxa-header-sync-devices-image = <img data-l10n-name="sync-devices-image" alt="Synchronizuj urządzenia">
 body-devices-image = <img data-l10n-name="devices-image" alt="Urządzenia">
 fxa-privacy-url = Zasady ochrony prywatności { -brand-mozilla(case: "gen") }
-moz-accounts-privacy-url-2 = Zasady ochrony prywatności { -product-mozilla-accounts(case: "gen", capitalization: "lower") }
-moz-accounts-terms-url = Regulamin usługi { -product-mozilla-accounts(case: "gen", capitalization: "lower") }
+moz-accounts-privacy-url-2 = Zasady ochrony prywatności { -product-mozilla-accounts(capitalization: "lower", case: "gen") }
+moz-accounts-terms-url = Regulamin usługi { -product-mozilla-accounts(capitalization: "lower", case: "gen") }
 account-deletion-info-block-communications = Jeśli Twoje konto zostanie usunięte, nadal będziesz otrzymywać wiadomości e-mail od Mozilla Corporation i Mozilla Foundation, chyba że <a data-l10n-name="unsubscribeLink">zrezygnujesz z subskrypcji</a>.
 account-deletion-info-block-support = Jeśli masz pytania lub potrzebujesz pomocy, skontaktuj się z naszym <a data-l10n-name="supportLink">zespołem wsparcia</a>.
 account-deletion-info-block-communications-plaintext = Jeśli Twoje konto zostanie usunięte, nadal będziesz otrzymywać wiadomości e-mail od Mozilla Corporation i Mozilla Foundation, chyba że zrezygnujesz z subskrypcji:
@@ -39,7 +39,7 @@ automated-email-support = Więcej informacji można znaleźć w <a data-l10n-na
 automated-email-change-plaintext-2 = Jeśli to nie Twoje działanie, natychmiast zmień hasło:
 #  After the colon, there's a link to https://support.mozilla.org/kb/im-having-problems-my-firefox-account
 automated-email-support-plaintext = Więcej informacji można znaleźć w pomocy { -brand-mozilla(case: "gen") }:
-automated-email-inactive-account = Wiadomość wygenerowana automatycznie. Otrzymujesz ją, ponieważ masz { -product-mozilla-account(case: "nom", capitalization: "lower") } i minęły 2 lata od Twojego ostatniego logowania.
+automated-email-inactive-account = Wiadomość wygenerowana automatycznie. Otrzymujesz ją, ponieważ masz { -product-mozilla-account(capitalization: "lower", case: "nom") } i minęły 2 lata od Twojego ostatniego logowania.
 # supportLink - https://support.mozilla.org/kb/im-having-problems-my-firefox-account
 automated-email-no-action = { automated-email-no-action-plaintext } Więcej informacji można znaleźć w <a data-l10n-name="supportLink">pomocy { -brand-mozilla(case: "gen") }</a>.
 automated-email-no-action-plaintext = Wiadomość wygenerowana automatycznie. Jeżeli otrzymano ją przez pomyłkę, to nic nie trzeba robić.
@@ -98,7 +98,7 @@ automated-email-reset-pwd-two-factor =
 automated-email-reset-pwd-plaintext-v3 = Jeśli to nie Twoje działanie, natychmiast zmień hasło na:
 # Followed by link to https://accounts.firefox.com/settings#two-step-authentication
 automated-email-reset-two-factor-plaintext = Zmień także uwierzytelnianie dwuetapowe na:
-brand-banner-message = Czy wiesz, że zmieniliśmy naszą nazwę z { -product-firefox-accounts(case: "gen", capitalization: "lower") } na { -product-mozilla-accounts(case: "acc", capitalization: "lower") }? <a data-l10n-name="learnMore">Więcej informacji</a>
+brand-banner-message = Czy wiesz, że zmieniliśmy naszą nazwę z { -product-firefox-accounts(capitalization: "lower", case: "gen") } na { -product-mozilla-accounts(capitalization: "lower", case: "acc") }? <a data-l10n-name="learnMore">Więcej informacji</a>
 change-password-plaintext = Jeśli istnieją podejrzenia, że ktoś próbuje uzyskać dostęp do konta, to prosimy zmienić hasło.
 manage-account = Zarządzaj kontem
 manage-account-plaintext = { manage-account }:
@@ -144,10 +144,10 @@ cadReminderSecond-action = Synchronizuj inne urządzenie
 cadReminderSecond-title-2 = Nie zapomnij zsynchronizować!
 cadReminderSecond-description-sync = Synchronizuj zakładki, hasła, otwarte karty i nie tylko — wszędzie tam, gdzie używasz { -brand-firefox(case: "acc") }.
 cadReminderSecond-description-plus = Dodatkowo Twoje dane są zawsze zaszyfrowane. Wyłącznie Ty i zatwierdzone przez Ciebie urządzenia mogą je widzieć.
-inactiveAccountFinalWarning-subject = Ostatnia szansa na zachowanie { -product-mozilla-account(case: "gen", capitalization: "lower") }
+inactiveAccountFinalWarning-subject = Ostatnia szansa na zachowanie { -product-mozilla-account(capitalization: "lower", case: "gen") }
 inactiveAccountFinalWarning-title = Twoje konto i dane { -brand-mozilla(case: "gen") } zostaną usunięte
 inactiveAccountFinalWarning-preview = Zaloguj się, aby zachować swoje konto
-inactiveAccountFinalWarning-account-description = Twoje { -product-mozilla-account(case: "nom", capitalization: "lower") } daje dostęp do bezpłatnych produktów do przeglądania i chroniących prywatność, takich jak synchronizacja { -brand-firefox(case: "gen") }, { -product-mozilla-monitor }, { -product-firefox-relay } i { -product-mdn }.
+inactiveAccountFinalWarning-account-description = Twoje { -product-mozilla-account(capitalization: "lower", case: "nom") } daje dostęp do bezpłatnych produktów do przeglądania i chroniących prywatność, takich jak synchronizacja { -brand-firefox(case: "gen") }, { -product-mozilla-monitor }, { -product-firefox-relay } i { -product-mdn }.
 # $deletionDate - the date when the account will be deleted if the user does not take action to-reactivate their account
 # This date will already be formatted with moment.js into Thursday, Jan 9, 2025 format
 inactiveAccountFinalWarning-impact = <strong>{ $deletionDate }</strong> to dzień, w którym Twoje konto i dane zostaną trwale usunięte, chyba że się zalogujesz.
@@ -156,7 +156,7 @@ inactiveAccountFinalWarning-action = Zaloguj się, aby zachować swoje konto
 inactiveAccountFinalWarning-action-plaintext = Zaloguj się, aby zachować swoje konto:
 inactiveAccountFirstWarning-subject = Nie strać swojego konta
 inactiveAccountFirstWarning-title = Czy chcesz zachować swoje konto i dane { -brand-mozilla(case: "gen") }?
-inactiveAccountFirstWarning-account-description-v2 = Twoje { -product-mozilla-account(case: "nom", capitalization: "lower") } daje dostęp do bezpłatnych produktów do przeglądania i chroniących prywatność, takich jak synchronizacja { -brand-firefox(case: "gen") }, { -product-mozilla-monitor }, { -product-firefox-relay } i { -product-mdn }.
+inactiveAccountFirstWarning-account-description-v2 = Twoje { -product-mozilla-account(capitalization: "lower", case: "nom") } daje dostęp do bezpłatnych produktów do przeglądania i chroniących prywatność, takich jak synchronizacja { -brand-firefox(case: "gen") }, { -product-mozilla-monitor }, { -product-firefox-relay } i { -product-mdn }.
 inactiveAccountFirstWarning-inactive-status = Zauważyliśmy, że ostatnie logowanie miało miejsce dwa lata temu.
 # $deletionDate - the date when the account will be deleted if the user does not take action to-reactivate their account
 # This date will already be formatted with moment.js into Thursday, Jan 9, 2025 format
@@ -167,7 +167,7 @@ inactiveAccountFirstWarning-preview = Zaloguj się, aby zachować swoje konto
 inactiveAccountFirstWarning-action-plaintext = Zaloguj się, aby zachować swoje konto:
 inactiveAccountSecondWarning-subject = Wymagane jest działanie: usunięcie konta za 7 dni
 inactiveAccountSecondWarning-title = Twoje konto i dane { -brand-mozilla(case: "gen") } zostaną usunięte za 7 dni
-inactiveAccountSecondWarning-account-description-v2 = Twoje { -product-mozilla-account(case: "nom", capitalization: "lower") } daje dostęp do bezpłatnych produktów do przeglądania i chroniących prywatność, takich jak synchronizacja { -brand-firefox(case: "gen") }, { -product-mozilla-monitor }, { -product-firefox-relay } i { -product-mdn }.
+inactiveAccountSecondWarning-account-description-v2 = Twoje { -product-mozilla-account(capitalization: "lower", case: "nom") } daje dostęp do bezpłatnych produktów do przeglądania i chroniących prywatność, takich jak synchronizacja { -brand-firefox(case: "gen") }, { -product-mozilla-monitor }, { -product-firefox-relay } i { -product-mdn }.
 # $deletionDate - the date when the account will be deleted if the user does not take action to-reactivate their account
 inactiveAccountSecondWarning-impact = <strong>{ $deletionDate }</strong> to dzień, w którym Twoje konto i dane zostaną trwale usunięte z powodu nieaktywności.
 inactiveAccountSecondWarning-action = Zaloguj się, aby zachować swoje konto
@@ -194,8 +194,8 @@ lowRecoveryCodes-subject-2 =
 # Variables:
 # $clientName (String) - A client the user hasn't signed into before (e.g. Firefox, Sync)
 newDeviceLogin-subject = Nowe logowanie do „{ $clientName }”
-newDeviceLogin-subjectForMozillaAccount = Nowe logowanie na Twoim { -product-mozilla-account(case: "loc", capitalization: "lower") }
-newDeviceLogin-title-3 = Twoje { -product-mozilla-account(case: "nom", capitalization: "lower") } zostało użyte do zalogowania
+newDeviceLogin-subjectForMozillaAccount = Nowe logowanie na Twoim { -product-mozilla-account(capitalization: "lower", case: "loc") }
+newDeviceLogin-title-3 = Twoje { -product-mozilla-account(capitalization: "lower", case: "nom") } zostało użyte do zalogowania
 # The "Not you?" question is asking whether the recipient of the email is the
 # person who performed the action that triggered the email.
 newDeviceLogin-change-password = To nie Ty? <a data-l10n-name="passwordChangeLink">Zmień hasło</a>.
@@ -214,23 +214,23 @@ passwordChangeRequired-action = Zmień hasło
 passwordChangeRequired-action-plaintext = { passwordChangeRequired-action }:
 passwordChanged-subject = Zaktualizowano hasło
 passwordChanged-title = Pomyślnie zmieniono hasło
-passwordChanged-description-2 = Pomyślnie zmieniono hasło { -product-mozilla-account(case: "gen", capitalization: "lower") } z poniższego urządzenia:
+passwordChanged-description-2 = Pomyślnie zmieniono hasło { -product-mozilla-account(capitalization: "lower", case: "gen") } z poniższego urządzenia:
 # Variables:
 #  $code (String) - The confirmation code for sign-in
 password-forgot-otp-subject-2 = Użyj kodu { $code }, aby zmienić hasło
 password-forgot-otp-preview = Ten kod wygaśnie za 10 minut
 password-forgot-otp-title = Nie pamiętasz hasła?
-password-forgot-otp-request = Otrzymaliśmy prośbę o zmianę hasła Twojego { -product-mozilla-account(case: "gen", capitalization: "lower") } z urządzenia:
+password-forgot-otp-request = Otrzymaliśmy prośbę o zmianę hasła Twojego { -product-mozilla-account(capitalization: "lower", case: "gen") } z urządzenia:
 password-forgot-otp-code-2 = Jeśli to Ty, oto kod potwierdzenia:
 password-forgot-otp-expiry-notice = Ten kod wygaśnie za 10 minut.
 passwordReset-subject-2 = Zmieniono hasło
 passwordReset-title-2 = Zmieniono hasło
 # This sentence is followed by information about the device and time of the password reset
-passwordReset-description-2 = Zmieniono hasło { -product-mozilla-account(case: "gen", capitalization: "lower") } na urządzeniu:
+passwordReset-description-2 = Zmieniono hasło { -product-mozilla-account(capitalization: "lower", case: "gen") } na urządzeniu:
 passwordResetAccountRecovery-subject-2 = Zmieniono hasło
 passwordResetAccountRecovery-title-3 = Zmieniono hasło
 # Followed by details on the device, location, and date/time of the password reset.
-passwordResetAccountRecovery-description-3 = Użyto klucza odzyskiwania konta, aby zmienić hasło { -product-mozilla-account(case: "gen", capitalization: "lower") } na urządzeniu:
+passwordResetAccountRecovery-description-3 = Użyto klucza odzyskiwania konta, aby zmienić hasło { -product-mozilla-account(capitalization: "lower", case: "gen") } na urządzeniu:
 passwordResetAccountRecovery-information = Wylogowaliśmy Cię ze wszystkich synchronizowanych urządzeń. Utworzyliśmy nowy klucz odzyskiwania konta, aby zastąpić ten zużyty. Można go zmienić w ustawieniach konta.
 # After the colon there is a link to account settings
 passwordResetAccountRecovery-information-txt = Wylogowaliśmy Cię ze wszystkich synchronizowanych urządzeń. Utworzyliśmy nowy klucz odzyskiwania konta, aby zastąpić ten zużyty. Można go zmienić w ustawieniach konta:
@@ -243,7 +243,7 @@ passwordResetRecoveryPhone-action = Zarządzaj kontem
 passwordResetWithRecoveryKeyPrompt-subject = Zmieniono hasło
 passwordResetWithRecoveryKeyPrompt-title = Zmieniono hasło
 # Details of the device and date/time where the password was reset
-passwordResetWithRecoveryKeyPrompt-description = Zmieniono hasło { -product-mozilla-account(case: "gen", capitalization: "lower") } na urządzeniu:
+passwordResetWithRecoveryKeyPrompt-description = Zmieniono hasło { -product-mozilla-account(capitalization: "lower", case: "gen") } na urządzeniu:
 # Text for button action to create a new account recovery key
 passwordResetWithRecoveryKeyPrompt-action = Utwórz klucz odzyskiwania konta
 # colon is followed by a link to create an account recovery key from the account settings page
@@ -259,8 +259,9 @@ postAddAccountRecovery-action = Zarządzaj kontem
 postAddLinkedAccount-subject-2 = Nowe konto powiązane z { -product-mozilla-account(case: "ins") }
 #  Variables:
 #  $providerName (String) - The name of the provider, e.g. Apple, Google
-postAddLinkedAccount-title-2 = Konto { $providerName } zostało powiązane z { -product-mozilla-account(case: "ins", capitalization: "lower") }
+postAddLinkedAccount-title-2 = Konto { $providerName } zostało powiązane z { -product-mozilla-account(capitalization: "lower", case: "ins") }
 postAddLinkedAccount-action = Zarządzaj kontem
+postAddPasskey-subject = Utworzono klucz dostępu
 postAddRecoveryPhone-subject = Dodano telefon odzyskiwania
 postAddRecoveryPhone-preview = Konto chronione przez uwierzytelnianie dwuetapowe
 postAddRecoveryPhone-title-v2 = Dodano numer telefonu odzyskiwania
@@ -295,7 +296,7 @@ postChangePrimary-subject = Zaktualizowano główny adres e-mail
 postChangePrimary-title = Nowy główny adres e-mail
 # Variables:
 #  $email (String) - A user's email address
-postChangePrimary-description-2 = Pomyślnie zmieniono główny adres e-mail na { $email }. Ten adres jest teraz nazwą użytkownika do logowania na { -product-mozilla-account(case: "loc", capitalization: "lower") }, a także adresem odbierającym powiadomienia bezpieczeństwa
+postChangePrimary-description-2 = Pomyślnie zmieniono główny adres e-mail na { $email }. Ten adres jest teraz nazwą użytkownika do logowania na { -product-mozilla-account(capitalization: "lower", case: "loc") }, a także adresem odbierającym powiadomienia bezpieczeństwa
 postChangePrimary-action = Zarządzaj kontem
 postChangeRecoveryPhone-subject = Zaktualizowano telefon odzyskiwania
 postChangeRecoveryPhone-preview = Konto chronione przez uwierzytelnianie dwuetapowe
@@ -305,7 +306,7 @@ postChangeRecoveryPhone-requested-device = Zażądano z urządzenia:
 postChangeTwoStepAuthentication-preview = Twoje konto jest chronione
 postChangeTwoStepAuthentication-subject = Zaktualizowano uwierzytelnianie dwuetapowe
 postChangeTwoStepAuthentication-title = Uwierzytelnianie dwuetapowe zostało zaktualizowane
-postChangeTwoStepAuthentication-use-new-account = Teraz musisz używać nowego wpisu { -product-mozilla-account(case: "gen", capitalization: "lower") } w swojej aplikacji uwierzytelniającej. Poprzedni wpis nie będzie już działał i możesz go usunąć.
+postChangeTwoStepAuthentication-use-new-account = Teraz musisz używać nowego wpisu { -product-mozilla-account(capitalization: "lower", case: "gen") } w swojej aplikacji uwierzytelniającej. Poprzedni wpis nie będzie już działał i możesz go usunąć.
 # After the colon, there is a description of the device that the user used to enable two-step authentication
 postChangeTwoStepAuthentication-from-device = Zażądano z urządzenia:
 postChangeTwoStepAuthentication-action = Zarządzaj kontem
@@ -340,7 +341,7 @@ postRemoveSecondary-subject = Usunięto dodatkowy adres e-mail
 postRemoveSecondary-title = Usunięto dodatkowy adres e-mail
 # Variables:
 #  $secondaryEmail (String) - A user's email address
-postRemoveSecondary-description-2 = Pomyślnie usunięto dodatkowy adres e-mail { $secondaryEmail } z { -product-mozilla-account(case: "gen", capitalization: "lower") }. Powiadomienia bezpieczeństwa i potwierdzenia logowania nie będą już wysyłane na ten adres.
+postRemoveSecondary-description-2 = Pomyślnie usunięto dodatkowy adres e-mail { $secondaryEmail } z { -product-mozilla-account(capitalization: "lower", case: "gen") }. Powiadomienia bezpieczeństwa i potwierdzenia logowania nie będą już wysyłane na ten adres.
 postRemoveSecondary-action = Zarządzaj kontem
 postRemoveTwoStepAuthentication-subject-line-2 = Uwierzytelnianie dwuetapowe zostało wyłączone
 postRemoveTwoStepAuthentication-title-2 = Wyłączono uwierzytelnianie dwuetapowe
@@ -371,12 +372,12 @@ postVerifySecondary-subject = Dodano dodatkowy adres e-mail
 postVerifySecondary-title = Dodano dodatkowy adres e-mail
 # Variables:
 #  $secondaryEmail (String) - A user's secondary email address
-postVerifySecondary-content-3 = Pomyślnie potwierdzono { $secondaryEmail } jako dodatkowy adres e-mail dla { -product-mozilla-account(case: "gen", capitalization: "lower") }. Powiadomienia bezpieczeństwa i potwierdzenia logowania będą teraz wysyłane na oba adresy.
+postVerifySecondary-content-3 = Pomyślnie potwierdzono { $secondaryEmail } jako dodatkowy adres e-mail dla { -product-mozilla-account(capitalization: "lower", case: "gen") }. Powiadomienia bezpieczeństwa i potwierdzenia logowania będą teraz wysyłane na oba adresy.
 postVerifySecondary-action = Zarządzaj kontem
 recovery-subject = Zmień hasło
 recovery-title-2 = Nie pamiętasz hasła?
 # Information on the device, location, and date and time of the request that triggered the email follows.
-recovery-request-origin-2 = Otrzymaliśmy prośbę o zmianę hasła Twojego { -product-mozilla-account(case: "gen", capitalization: "lower") } z urządzenia:
+recovery-request-origin-2 = Otrzymaliśmy prośbę o zmianę hasła Twojego { -product-mozilla-account(capitalization: "lower", case: "gen") } z urządzenia:
 recovery-new-password-button = Utwórz nowe hasło, klikając poniższy przycisk. Ten odnośnik wygaśnie w ciągu godziny.
 recovery-copy-paste = Utwórz nowe hasło, kopiując i wklejając poniższy adres do przeglądarki. Ten odnośnik wygaśnie w ciągu godziny.
 recovery-action = Utwórz nowe hasło
@@ -392,19 +393,19 @@ unblockCode-prompt-plaintext = Jeśli tak, to potrzebny jest ten kod upoważnien
 unblockCode-report = Jeśli nie, prosimy pomóc nam odpędzić intruzów <a data-l10n-name="reportSignInLink">zgłaszając to</a>.
 unblockCode-report-plaintext = Jeśli nie, prosimy pomóc nam odpędzić intruzów zgłaszając to.
 verificationReminderFinal-subject = Ostatnie przypomnienie o potwierdzeniu konta
-verificationReminderFinal-description-2 = Kilka tygodni temu utworzono { -product-mozilla-account(case: "acc", capitalization: "lower") }, ale nigdy go nie potwierdzono. Ze względów bezpieczeństwa usuniemy je, jeśli nie zostanie zweryfikowane w ciągu najbliższych 24 godzin.
+verificationReminderFinal-description-2 = Kilka tygodni temu utworzono { -product-mozilla-account(capitalization: "lower", case: "acc") }, ale nigdy go nie potwierdzono. Ze względów bezpieczeństwa usuniemy je, jeśli nie zostanie zweryfikowane w ciągu najbliższych 24 godzin.
 confirm-account = Potwierdź konto
 confirm-account-plaintext = { confirm-account }:
 verificationReminderFirst-subject-2 = Pamiętaj o potwierdzeniu konta
 verificationReminderFirst-title-3 = Witamy w { -brand-mozilla(case: "loc") }!
-verificationReminderFirst-description-3 = Kilka dni temu utworzono { -product-mozilla-account(case: "acc", capitalization: "lower") }, ale nigdy go nie potwierdzono. Potwierdź je w ciągu najbliższych 15 dni, w przeciwnym razie zostanie ono automatycznie usunięte.
+verificationReminderFirst-description-3 = Kilka dni temu utworzono { -product-mozilla-account(capitalization: "lower", case: "acc") }, ale nigdy go nie potwierdzono. Potwierdź je w ciągu najbliższych 15 dni, w przeciwnym razie zostanie ono automatycznie usunięte.
 verificationReminderFirst-sub-description-3 = Nie przegap przeglądarki, która stawia Ciebie i Twoją prywatność na pierwszym miejscu.
 confirm-email-2 = Potwierdź konto
 confirm-email-plaintext-2 = { confirm-email-2 }:
 verificationReminderFirst-action-2 = Potwierdź konto
 verificationReminderSecond-subject-2 = Pamiętaj o potwierdzeniu konta
 verificationReminderSecond-title-3 = Nie przegap { -brand-mozilla(case: "gen") }!
-verificationReminderSecond-description-4 = Kilka dni temu utworzono { -product-mozilla-account(case: "acc", capitalization: "lower") }, ale nigdy go nie potwierdzono. Potwierdź je w ciągu najbliższych 10 dni, w przeciwnym razie zostanie ono automatycznie usunięte.
+verificationReminderSecond-description-4 = Kilka dni temu utworzono { -product-mozilla-account(capitalization: "lower", case: "acc") }, ale nigdy go nie potwierdzono. Potwierdź je w ciągu najbliższych 10 dni, w przeciwnym razie zostanie ono automatycznie usunięte.
 verificationReminderSecond-second-description-3 = { -product-mozilla-account } umożliwia synchronizowanie swoich danych { -brand-firefox(case: "gen") } między urządzeniami i odblokowuje dostęp do innych produktów chroniących prywatność od { -brand-mozilla(case: "gen") }.
 verificationReminderSecond-sub-description-2 = Bądź częścią naszej misji przekształcania Internetu w miejsce otwarte dla wszystkich.
 verificationReminderSecond-action-2 = Potwierdź konto
@@ -466,7 +467,7 @@ verifySecondaryCode-title-2 = Potwierdź dodatkowy adres e-mail
 verifySecondaryCode-action-2 = Potwierdź adres e-mail
 # Variables:
 #  $email (string) A user's unverified secondary email address
-verifySecondaryCode-explainer-2 = Z tego { -product-mozilla-account(case: "gen", capitalization: "lower") } wysłano prośbę o dodanie { $email } jako dodatkowego adresu e-mail:
+verifySecondaryCode-explainer-2 = Z tego { -product-mozilla-account(capitalization: "lower", case: "gen") } wysłano prośbę o dodanie { $email } jako dodatkowego adresu e-mail:
 verifySecondaryCode-prompt-2 = Użyj tego kodu potwierdzenia:
 verifySecondaryCode-expiry-notice-2 = Wygasa za 5 minut. Po potwierdzeniu ten adres będzie otrzymywał powiadomienia bezpieczeństwa i potwierdzenia.
 # Variables:

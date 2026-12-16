@@ -473,6 +473,7 @@ delete-sync-data-confirm-pwd-submit-button = 계속
 delete-sync-data-step-2 = 2/2 단계
 delete-sync-data-heading = 동기화한 데이터를 삭제하시겠습니까?
 delete-sync-data-unknown-device = 알 수 없는 기기
+delete-sync-data-sign-out-heading = 데이터 동기화를 중지하려면 로그아웃하세요
 delete-sync-data-sign-out-badge = 로그아웃
 
 

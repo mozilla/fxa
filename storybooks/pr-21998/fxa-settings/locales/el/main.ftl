@@ -200,6 +200,14 @@ firefox-promo-banner-switch-description = Όταν κάνετε τη μετάβ�
 firefox-promo-banner-switch-cta = Μετάβαση στο { -brand-firefox }
 
 
+footer-nav-label = Υποσέλιδο
+footer-help-link = Βοήθεια
+footer-preferences-button = Γλώσσα και θέμα
+footer-preferences-button-language = Γλώσσα
+footer-preferences-button-theme = Θέμα
+footer-theme-legend = Θέμα
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = Κωδικός πρόσβασης
 form-password-with-inline-criteria-signup-confirm-password-label =
@@ -532,6 +540,8 @@ dc-opt-in-out-error-2 = Δυστυχώς, προέκυψε πρόβλημα κα
 dc-learn-more = Μάθετε περισσότερα
 
 
+dc-subheader-synced-data = Συγχρονισμένα δεδομένα
+dc-synced-data-delete-button = Διαγραφή συγχρονισμένων δεδομένων
 drop-down-menu-title-2 = Μενού { -product-mozilla-account(capitalization: "lower", case: "gen") }
 drop-down-menu-signed-in-as-v2 = Συνδεθήκατε ως
 drop-down-menu-sign-out = Αποσύνδεση
@@ -539,6 +549,21 @@ drop-down-menu-sign-out-error-2 = Δυστυχώς, προέκυψε πρόβλ�
 
 
 flow-container-back = Πίσω
+
+
+delete-sync-data-step-1 = Βήμα 1 από 2
+delete-sync-data-confirm-pwd-input-label = Εισαγάγετε τον κωδικό πρόσβασής σας
+delete-sync-data-confirm-pwd-submit-button = Συνέχεια
+
+
+delete-sync-data-step-2 = Βήμα 2 από 2
+delete-sync-data-heading = Διαγραφή συγχρονισμένων δεδομένων;
+delete-sync-data-this-device = { $deviceName } (αυτή η συσκευή)
+delete-sync-data-unknown-device = Άγνωστη συσκευή
+delete-sync-data-sign-out-badge = Αποσύνδεση
+delete-sync-data-cancel = Ακύρωση
+delete-sync-data-delete = Διαγραφή
+delete-sync-data-delete-and-sign-out = Διαγραφή και αποσύνδεση
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Εισαγάγετε ξανά τον κωδικό πρόσβασής σας για ασφάλεια
@@ -801,6 +826,9 @@ delete-account-cancel-button = Ακύρωση
 delete-account-delete-button-2 = Διαγραφή
 
 
+delete-sync-data-page-title = Διαγραφή συγχρονισμένων δεδομένων
+
+
 display-name-page-title =
     .title = Εμφανιζόμενο όνομα
 display-name-input =
@@ -988,6 +1016,7 @@ tfa-row-backup-phone-sim-swap-risk-link = Μάθετε σχετικά με το�
 passkey-sub-row-created-date = Δημιουργία: { $createdDate }
 passkey-sub-row-last-used-date = Τελευταία χρήση: { $lastUsedDate }
 passkey-sub-row-delete-title = Διαγραφή κλειδιού πρόσβασης
+passkey-sub-row-remove-button = Αφαίρεση
 passkey-delete-modal-heading = Διαγραφή κλειδιού πρόσβασης;
 passkey-delete-modal-content-v3 = Αυτό το κλειδί πρόσβασης θα αφαιρεθεί από τον λογαριασμό σας. Θα πρέπει να συνδεθείτε με κωδικό πρόσβασης, άλλο κλειδί πρόσβασης ή συνδεδεμένο λογαριασμό.
 passkey-delete-modal-cancel-button = Ακύρωση
@@ -1025,6 +1054,7 @@ passkey-row-header = Κλειδιά πρόσβασης
 passkey-row-enabled = Ενεργό
 passkey-row-not-set = Δεν έχει ρυθμιστεί
 passkey-row-action-create = Δημιουργία
+passkey-row-action-create-label = Δημιουργία κλειδιού πρόσβασης
 passkey-row-description = Κάντε τη σύνδεση ευκολότερη και ασφαλέστερη χρησιμοποιώντας το τηλέφωνό σας ή κάποια άλλη υποστηριζόμενη συσκευή για είσοδο στον λογαριασμό σας.
 passkey-row-info-link-2 = Μάθετε περισσότερα
 passkey-row-max-limit-banner =
@@ -1609,6 +1639,7 @@ complete-signin-error-page-title = Σφάλμα επιβεβαίωσης σύν�
 complete-signin-validating-page-title = Επιβεβαίωση σύνδεσης
 
 
+signin-password-page-title = Εισαγάγετε τον κωδικό πρόσβασής σας
 signin-cached-page-title = Σύνδεση
 signin-password-needed-header-2 = Εισαγάγετε τον κωδικό πρόσβασης <span>για τον { -product-mozilla-account(capitalization: "lower", case: "acc") } σας</span>
 signin-button-start-syncing = Έναρξη συγχρονισμού
@@ -1652,6 +1683,7 @@ signin-passkey-fallback-no-prf-description = Αυτό το πρόγραμμα π
 signin-passkey-fallback-unwrap-failed-heading = Το κλειδί πρόσβασής σας δεν κατάφερε να ξεκλειδώσει τον συγχρονισμό
 signin-passkey-fallback-unwrap-failed-description = Κάτι πήγε στραβά, επομένως θα χρειαστείτε τον κωδικό πρόσβασής σας αυτήν τη φορά.
 signin-passkey-fallback-wrap-unusable-link = Μάθετε περισσότερα
+signin-passkey-fallback-page-title = Εισαγάγετε τον κωδικό πρόσβασής σας για συγχρονισμό
 
 
 signin-passwordless-code-heading = Εισαγωγή κωδικού επιβεβαίωσης
@@ -1775,6 +1807,7 @@ signin-unblock-support-link = Γιατί συμβαίνει αυτό;
 signin-unblock-desktop-relay = Το { -brand-firefox } θα προσπαθήσει να σας μεταφέρει στην αρχική καρτέλα για να χρησιμοποιήσετε μια μάσκα email αφού συνδεθείτε.
 
 
+confirm-signup-code-page-title-2 = Επιβεβαίωση email
 confirm-signup-code-heading-2 = Εισαγάγετε τον κωδικό επιβεβαίωσης <span>για τον { -product-mozilla-account(capitalization: "lower", case: "acc") } σας</span>
 confirm-signup-code-instruction-v2 = Εισαγάγετε τον κωδικό επιβεβαίωσης που απεστάλη στο <email>{ $email }</email>, εντός 5 λεπτών.
 confirm-signup-code-input-label = Εισαγάγετε τον εξαψήφιο κωδικό

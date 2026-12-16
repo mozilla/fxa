@@ -116,6 +116,21 @@ firefox-promo-banner-switch-heading = Γρήγορη μετάβαση. Εύκο�
 firefox-promo-banner-switch-description = Όταν κάνετε τη μετάβαση στο { -brand-firefox }, μπορείτε να μεταφέρετε τους σελιδοδείκτες, τους κωδικούς πρόσβασης, το ιστορικό σας και πολλά άλλα, ώστε να κάνετε περιήγηση όπως πριν.
 firefox-promo-banner-switch-cta = Μετάβαση στο { -brand-firefox }
 
+## Footer
+
+# Accessible name of the navigation landmark that holds the footer links
+footer-nav-label = Υποσέλιδο
+# Link to the Mozilla accounts help site
+footer-help-link = Βοήθεια
+# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
+footer-preferences-button = Γλώσσα και θέμα
+# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
+footer-preferences-button-language = Γλώσσα
+# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+footer-preferences-button-theme = Θέμα
+# Label for the group of theme choices: System, Light, Dark
+footer-theme-legend = Θέμα
+
 ## FormPasswordInlineCriteria
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -607,6 +622,8 @@ dc-learn-more = Μάθετε περισσότερα
 
 ## Synced data row
 
+dc-subheader-synced-data = Συγχρονισμένα δεδομένα
+dc-synced-data-delete-button = Διαγραφή συγχρονισμένων δεδομένων
 drop-down-menu-title-2 = Μενού { -product-mozilla-account(capitalization: "lower", case: "gen") }
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -617,6 +634,26 @@ drop-down-menu-sign-out-error-2 = Δυστυχώς, προέκυψε πρόβλ�
 ## Flow Container
 
 flow-container-back = Πίσω
+
+## Delete synced data flow, step 1: confirm password
+
+delete-sync-data-step-1 = Βήμα 1 από 2
+delete-sync-data-confirm-pwd-input-label = Εισαγάγετε τον κωδικό πρόσβασής σας
+delete-sync-data-confirm-pwd-submit-button = Συνέχεια
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = Βήμα 2 από 2
+delete-sync-data-heading = Διαγραφή συγχρονισμένων δεδομένων;
+# $deviceName (String) - the name of the device the user is currently using
+delete-sync-data-this-device = { $deviceName } (αυτή η συσκευή)
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = Άγνωστη συσκευή
+# Shown beside a device the user checked to sign out of
+delete-sync-data-sign-out-badge = Αποσύνδεση
+delete-sync-data-cancel = Ακύρωση
+delete-sync-data-delete = Διαγραφή
+delete-sync-data-delete-and-sign-out = Διαγραφή και αποσύνδεση
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -978,6 +1015,11 @@ delete-account-password-input =
 delete-account-cancel-button = Ακύρωση
 delete-account-delete-button-2 = Διαγραφή
 
+## Delete synced data flow
+## Reached from the "Synced data" row in Settings > Data Collection and Use.
+
+delete-sync-data-page-title = Διαγραφή συγχρονισμένων δεδομένων
+
 ## Display name page
 
 display-name-page-title =
@@ -1251,6 +1293,8 @@ passkey-sub-row-created-date = Δημιουργία: { $createdDate }
 #   $lastUsedDate (String) - a localized date string
 passkey-sub-row-last-used-date = Τελευταία χρήση: { $lastUsedDate }
 passkey-sub-row-delete-title = Διαγραφή κλειδιού πρόσβασης
+# Button to remove a passkey from the user's account, shown on narrow screens
+passkey-sub-row-remove-button = Αφαίρεση
 passkey-delete-modal-heading = Διαγραφή κλειδιού πρόσβασης;
 passkey-delete-modal-content-v3 = Αυτό το κλειδί πρόσβασης θα αφαιρεθεί από τον λογαριασμό σας. Θα πρέπει να συνδεθείτε με κωδικό πρόσβασης, άλλο κλειδί πρόσβασης ή συνδεδεμένο λογαριασμό.
 passkey-delete-modal-cancel-button = Ακύρωση
@@ -1294,6 +1338,8 @@ passkey-row-header = Κλειδιά πρόσβασης
 passkey-row-enabled = Ενεργό
 passkey-row-not-set = Δεν έχει ρυθμιστεί
 passkey-row-action-create = Δημιουργία
+# Screen reader label for the button that creates a passkey. Must start with the passkey-row-action-create text.
+passkey-row-action-create-label = Δημιουργία κλειδιού πρόσβασης
 passkey-row-description = Κάντε τη σύνδεση ευκολότερη και ασφαλέστερη χρησιμοποιώντας το τηλέφωνό σας ή κάποια άλλη υποστηριζόμενη συσκευή για είσοδο στον λογαριασμό σας.
 # External link to a support article about passkeys.
 passkey-row-info-link-2 = Μάθετε περισσότερα
@@ -2336,6 +2382,9 @@ complete-signin-validating-page-title = Επιβεβαίωση σύνδεσης
 
 ## Signin page
 
+# Browser tab title for the page where the user enters their password to sign in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-password-page-title = Εισαγάγετε τον κωδικό πρόσβασής σας
 # Browser tab title for the sign-in page shown when the user already has a saved session on this device.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
 signin-cached-page-title = Σύνδεση
@@ -2405,6 +2454,9 @@ signin-passkey-fallback-unwrap-failed-heading = Το κλειδί πρόσβασ
 signin-passkey-fallback-unwrap-failed-description = Κάτι πήγε στραβά, επομένως θα χρειαστείτε τον κωδικό πρόσβασής σας αυτήν τη φορά.
 # Link in a banner explaining why a passkey couldn’t be used to sign in to sync. Opens a support article about troubleshooting passkeys.
 signin-passkey-fallback-wrap-unusable-link = Μάθετε περισσότερα
+# Browser tab title for the page where the user enters their password after using a passkey to sign in, so they can sync.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-passkey-fallback-page-title = Εισαγάγετε τον κωδικό πρόσβασής σας για συγχρονισμό
 
 ## SigninPasswordlessCode page
 ## Users are prompted to enter a code sent to their email for passwordless authentication.
@@ -2613,6 +2665,9 @@ signin-unblock-desktop-relay = Το { -brand-firefox } θα προσπαθήσε
 ## ConfirmSignupCode page
 ## Users see this page after they have initiated account sign up,
 
+# Browser tab title for the page where the user enters the confirmation code emailed to them to finish signing up.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+confirm-signup-code-page-title-2 = Επιβεβαίωση email
 # String within the <span> element appears on a separate line
 # If more appropriate in a locale, the string within the <span>, "for your { -product-mozilla-account }"
 # can stand alone as "{ -product-mozilla-account }"

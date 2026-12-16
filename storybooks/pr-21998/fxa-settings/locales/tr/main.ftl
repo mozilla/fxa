@@ -315,6 +315,7 @@ error-bad-request-page-title = Hatalı istek
 
 pair-unsupported-hint-step-close-page = Bu sayfayı kapatın
 pair-unsupported-hint-step-app-menu = <b>Uygulama menüsüne</b> dokunun
+pair-unsupported-hint-step-sign-in = <b>Giriş yapın</b>, ardından kodu tarayın
 pair-unsupported-hint-learn-more-link = Daha fazla bilgi al
 
 
@@ -763,6 +764,9 @@ delete-account-delete-button-2 = Sil
 
 delete-sync-data-page-title = Eşitlenmiş verileri sil
 delete-sync-data-back-button-title = Ayarlara dön
+delete-sync-data-success = Eşitlenmiş verileriniz { -brand-mozilla } sunucularından silindi.
+delete-sync-data-success-still-signed-in = Eşitlenmiş verileriniz { -brand-mozilla } sunucularından silindi. Giriş yapmış olduğunuz cihazlardaki veriler yeniden eşitlenecek.
+delete-sync-data-error = { -brand-mozilla } sunucularındaki eşitlenmiş verilerinizi silemedik. Daha sonra yeniden deneyin.
 
 
 display-name-page-title =
@@ -843,6 +847,9 @@ recent-activity-account-passwordless-registration-complete = Parolasız hesap ka
 recent-activity-account-recovery-codes-set = Kurtarma kodları ayarlandı
 recent-activity-account-passkey-wrap-created = Eşitleme için geçiş anahtarı etkinleştirildi
 recent-activity-account-passkey-wrap-creation-failure = Geçiş anahtarıyla eşitleme kurulamadı
+recent-activity-account-passkey-wrap-deleted = Geçiş anahtarının eşitleme erişimi kaldırıldı
+recent-activity-account-passkey-wrap-deletion-failure = Geçiş anahtarının eşitleme erişimi kaldırılamadı
+recent-activity-account-passkey-wrap-invalidated = Parola sıfırlandıktan sonra geçiş anahtarlarının eşitleme erişimi kaldırıldı
 recent-activity-unknown = Diğer hesap etkinlikleri
 
 
@@ -949,13 +956,16 @@ tfa-row-backup-phone-sim-swap-risk-link = SIM swap saldırısı bilgi alın
 passkey-sub-row-created-date = Oluşturma: { $createdDate }
 passkey-sub-row-last-used-date = Son kullanım: { $lastUsedDate }
 passkey-sub-row-delete-title = Geçiş anahtarını sil
+passkey-sub-row-delete-label = { $nickname } geçiş anahtarını sil
 passkey-sub-row-remove-button = Kaldır
 passkey-delete-modal-heading = Geçiş anahtarınız silinsin mi?
+passkey-delete-modal-content-v3 = Bu geçiş anahtarı hesabınızdan silinecektir. Giriş yapmak için parola, başka bir geçiş anahtarı veya bağlı bir hesap kullanmanız gerekecektir.
 passkey-delete-modal-cancel-button = Vazgeç
 passkey-delete-modal-confirm-button = Geçiş anahtarını sil
 passkey-delete-success = Geçiş anahtarı silindi
 passkey-delete-error = Geçiş anahtarınız silinirken bir sorun oluştu. Birkaç dakika sonra yeniden deneyin.
 passkey-sub-row-rename-title = Geçiş anahtarını yeniden adlandır
+passkey-sub-row-rename-label = { $nickname } geçiş anahtarını yeniden adlandır
 passkey-rename-modal-heading = Geçiş anahtarını yeniden adlandır
 passkey-rename-modal-description = Bu geçiş anahtarına yeni bir ad verin.
 passkey-rename-input-label = Geçiş anahtarı adı
@@ -1123,6 +1133,8 @@ recovery-phone-number-ending-digits = { $lastFourPhoneNumber } ile biten numara
 oauth-error-1000 = Bir şeyler yanlış gitti. Lütfen bu sekmeyi kapatıp yeniden deneyin.
 
 
+passkey-registration-error-not-allowed = Geçiş anahtarı kurulamadı veya kullanılamıyor. Yeniden deneyin ya da başka bir yöntem seçin.
+passkey-registration-error-not-allowed-existing = Bu cihazda geçiş anahtarı kurulamıyor. Cihaz zaten kaydedilmiş veya kurulum işlemi iptal edilmiş olabilir.
 passkey-registration-error-timeout = Geçiş anahtarı kurulumu iptal edildi. Yeniden deneyin.
 passkey-registration-canceled-v2 = Geçiş anahtarı kurulumu zaman aşımına uğradı veya iptal edildi.
 passkey-registration-canceled-link = Daha fazla bilgi alın
@@ -1132,9 +1144,13 @@ passkey-registration-error-could-not-complete = Geçiş anahtarı kurulumu tamam
 passkey-registration-error-could-not-complete-link = Daha fazla bilgi alın
 passkey-registration-error-security = Bu sayfada geçiş anahtarı oluşturulamaz. Güvenli siteyi kullanarak tekrar deneyin.
 passkey-registration-error-invalid-state = Bu geçiş anahtarı zaten kayıtlı. Giriş yapmak için bu anahtarı kullanın veya farklı bir geçiş anahtarı ekleyin.
+passkey-registration-error-not-readable = Kimlik doğrulama uygulamasına erişilemedi. Yeniden deneyin veya başka bir yöntem seçin.
+passkey-registration-error-constraint = Bu cihazda geçiş anahtarı kurulamıyor. Başka bir yöntem veya cihaz deneyin.
+passkey-registration-error-unexpected = Geçiş anahtarı kurulamadı. Yeniden deneyin veya başka bir yöntem seçin.
 passkey-authentication-trouble-heading = Geçiş anahtarıyla giriş yapılamadı
 passkey-authentication-trouble-description = Yeniden deneyin veya farklı bir giriş yöntemi kullanın.
 passkey-authentication-trouble-link = Geçiş anahtarları nasıl kullanılır?
+passkey-authentication-error-not-allowed = Geçiş anahtarıyla giriş yapılamadı veya bu seçenek kullanılamıyor. Yeniden deneyin ya da başka bir yöntem seçin.
 passkey-authentication-error-timeout = Geçiş anahtarı isteği zaman aşımına uğradı. Lütfen yeniden deneyin.
 passkey-authentication-error-timeout-v2 = Geçiş anahtarıyla giriş zaman aşımına uğradı. Yeniden deneyin.
 passkey-authentication-error-not-supported-v2 = Tarayıcınız veya cihazınız geçiş anahtarlarını desteklemiyor.
