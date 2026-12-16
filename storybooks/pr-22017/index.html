@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Storybooks for commit 85ed1e90845a4bb4576ffb7279f494d885c289bf</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.6;
+    }
+    h1 { font-size: 1.5rem; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 0.75rem 0; }
+    a { color: #0969da; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    dl { margin-top: 2rem; }
+    dt { font-weight: 600; margin-top: 1rem; color: #333; }
+    dd { margin: 0.25rem 0 0 0; color: #666; }
+    pre { margin: 0; white-space: pre-wrap; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <h1>Storybooks for commit 85ed1e90845a4bb4576ffb7279f494d885c289bf</h1>
+  <ul>
+    <li><a href="./fxa-settings/">fxa-settings</a></li>
+  </ul>
+  <dl>
+    <dt>Date</dt>
+    <dd>12/10/2026, 8:47:08 PM UTC</dd>
+    <dt>Summary</dt>
+    <dd><pre>fix(pairing): fail a reloaded supplicant before it reconnects</pre></dd>
+    <dt>Description</dt>
+    <dd><pre>Because:
+* Android can kill a backgrounded pairing tab, and the restored page has lost its TLS session.
+* The authority handshakes once, so the reconnect ends in a TLS UNEXPECTED_MESSAGE error in Sentry.
+
+This commit:
+* Marks a channel as joined in sessionStorage once the supplicant connects.
+* Fails with a `reloaded` cause instead of opening a socket when that marker is set.
+* Leaves a completed channel to the existing post-OAuth reload handling.
+
+Closes #FXA-15319</pre></dd>
+  </dl>
+</body>
+</html>
