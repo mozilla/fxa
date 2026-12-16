@@ -1,8 +1,8 @@
 {
-  "commit": "d93e3023997db1f4b94bf19975a6e16a26175d21",
-  "summary": "feat(auth): store cached session tokens in a Redis hash per account (#22013)",
-  "description": "- Cached session tokens are one JSON string per account, so every touch and prune rewrites the whole blob, up to ~200 KB for accounts near the 1000-session cap.\n- Keeping that blob consistent needs Lua or `WATCH`/`MULTI`/`EXEC`, which a hash per account does not.\n\n- Writes each touch to a `sessionTokens:<uid>` hash, with separate fields per token for user agent, `lastAccessTime` and location.\n- Reads the hash and the legacy blob together and merges them, hash first, keeping the later `lastAccessTime`.\n- Prunes the hash with one `HDEL` and still prunes the blob through the existing path.\n- Adds `SESSION_TOKENS_STORAGE_MODE` (`blob`, `dualWrite`, `hash`, `migrate`), defaulting to `dualWrite`.\n- Counts legacy blob reads as `redis.getSessionTokens.legacyBlob`.\n- Clears both formats on account delete and reset through `deleteSessionTokens`.",
-  "timestamp": 1797446535000,
+  "commit": "999f2161c52243db6d74d2b37b9cb1f936195eee",
+  "summary": "Merge pull request #22027 from mozilla/fix-email-post-add-password-snapshot",
+  "description": "test(email): update renderPostAddPassword snapshot for inlined CSS",
+  "timestamp": 1797446835000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

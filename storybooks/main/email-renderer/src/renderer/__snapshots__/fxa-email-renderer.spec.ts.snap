@@ -10303,6 +10303,19 @@ exports[`FxA Email Renderer should render renderPostAddPassword: matches full em
      
     <style type="text/css">
 .text-footer a { color: #7542e5 !important; }
+.ltr div {
+  direction: ltr !important;
+}
+.ltr td {
+  direction: ltr !important;
+}
+
+.rtl div {
+  direction: rtl !important;
+}
+.rtl td {
+  direction: rtl !important;
+}
     </style>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
@@ -10318,12 +10331,12 @@ exports[`FxA Email Renderer should render renderPostAddPassword: matches full em
       <!--[if mso | IE]><table align="center" border="0" cellpadding="0" cellspacing="0" class="body-outlook" role="presentation" style="width:600px;" width="600" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
     
       
-      <div class="body" style="margin:0px auto;max-width:600px;">
+      <div class="body" style="max-width: 310px; margin: 0px auto;">
         
         <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;">
           <tbody>
             <tr>
-              <td style="direction:ltr;font-size:0px;padding:20px 0;text-align:center;">
+              <td style="direction: ltr; font-size: 0px; text-align: center; padding: 0px;" align="center">
                 <!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td class="" width="600px" ><table align="center" border="0" cellpadding="0" cellspacing="0" class="" role="presentation" style="width:600px;" width="600" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
     
       
@@ -10332,7 +10345,7 @@ exports[`FxA Email Renderer should render renderPostAddPassword: matches full em
         <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;">
           <tbody>
             <tr>
-              <td style="direction:ltr;font-size:0px;padding:20px 0;text-align:center;">
+              <td style="direction: ltr; font-size: 0px; text-align: center; padding: 0px;" align="center">
                 <!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td class="" style="vertical-align:top;width:600px;" ><![endif]-->
             
       <div class="mj-column-per-100 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;">
@@ -10341,12 +10354,12 @@ exports[`FxA Email Renderer should render renderPostAddPassword: matches full em
         <tbody>
           
               <tr>
-                <td align="center" class="mozilla-logo" style="font-size:0px;padding:10px 25px;word-break:break-word;">
+                <td align="center" class="mozilla-logo" style="align-items: center; font-size: 0px; word-break: break-word; padding: 40px 0px; margin: 0 auto; display: block;">
                   
       <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:collapse;border-spacing:0px;">
         <tbody>
           <tr>
-            <td style="width:120px;" data-l10n-id="fxa-header-mozilla-logo"><img alt="Mozilla logo" src="https://cdn.accounts.firefox.com/product-icons/mozilla-logo.png" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="120" height="auto" data-l10n-name="mozilla-logo"></td>
+            <td style="width: 120px; padding: 0px;" data-l10n-id="fxa-header-mozilla-logo" width="120"><img alt="Mozilla logo" src="https://cdn.accounts.firefox.com/product-icons/mozilla-logo.png" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width="120" height="auto" data-l10n-name="mozilla-logo"></td>
           </tr>
         </tbody>
       </table>
@@ -10376,7 +10389,7 @@ exports[`FxA Email Renderer should render renderPostAddPassword: matches full em
         <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;">
           <tbody>
             <tr>
-              <td style="direction:ltr;font-size:0px;padding:20px 0;text-align:center;">
+              <td style="direction: ltr; font-size: 0px; text-align: center; padding: 0px;" align="center">
                 <!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td class="" style="vertical-align:top;width:600px;" ><![endif]-->
             
       <div class="mj-column-per-100 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;">
@@ -10385,25 +10398,25 @@ exports[`FxA Email Renderer should render renderPostAddPassword: matches full em
         <tbody>
           
               <tr>
-                <td align="left" class="text-header" style="font-size:0px;padding:10px 25px;word-break:break-word;">
+                <td align="left" class="text-header" style="font-size: 0px; word-break: break-word; padding: 0px;">
                   
-      <div style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:left;color:#000000;"><span data-l10n-id="postAddPassword-title">You created a password</span></div>
+      <div style="color: #000000; font-size: 20px; line-height: 28px; font-family: sans-serif; margin-bottom: 12px; text-align: center;"><span data-l10n-id="postAddPassword-title">You created a password</span></div>
     
                 </td>
               </tr>
             
               <tr>
-                <td align="left" class="text-body" style="font-size:0px;padding:10px 25px;word-break:break-word;">
+                <td align="left" class="text-body" style="font-size: 0px; word-break: break-word; padding: 0px;">
                   
-      <div style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:left;color:#000000;"><span data-l10n-id="postAddPassword-description">You can now use your password to sign in to your Mozilla account.</span></div>
+      <div style="color: #000000; font-size: 14px; line-height: 22px; font-family: sans-serif; margin-bottom: 20px; text-align: center;"><span data-l10n-id="postAddPassword-description">You can now use your password to sign in to your Mozilla account.</span></div>
     
                 </td>
               </tr>
             
               <tr>
-                <td align="left" class="text-body-no-margin" style="font-size:0px;padding:10px 25px;word-break:break-word;">
+                <td align="left" class="text-body-no-margin" style="font-size: 0px; word-break: break-word; padding: 0px;">
                   
-      <div style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:left;color:#000000;"><span data-l10n-id="postAddPassword-requested-from">You requested this from:</span></div>
+      <div style="color: #000000; font-size: 14px; line-height: 22px; font-family: sans-serif; text-align: center;"><span data-l10n-id="postAddPassword-requested-from">You requested this from:</span></div>
     
                 </td>
               </tr>
@@ -10430,7 +10443,7 @@ exports[`FxA Email Renderer should render renderPostAddPassword: matches full em
         <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;">
           <tbody>
             <tr>
-              <td style="direction:ltr;font-size:0px;padding:20px 0;text-align:center;">
+              <td style="direction: ltr; font-size: 0px; text-align: center; padding: 0px;" align="center">
                 <!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td class="" style="vertical-align:top;width:600px;" ><![endif]-->
             
       <div class="mj-column-per-100 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;">
@@ -10439,9 +10452,9 @@ exports[`FxA Email Renderer should render renderPostAddPassword: matches full em
         <tbody>
           
               <tr>
-                <td align="left" class="text-body-grey" style="font-size:0px;padding:10px 25px;word-break:break-word;">
+                <td align="left" class="text-body-grey" style="font-size: 0px; word-break: break-word; padding: 0px;">
                   
-      <div style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:left;color:#000000;"><span data-l10n-id="device-all" data-l10n-args="{&quot;uaBrowser&quot;:&quot;Firefox&quot;,&quot;uaOS&quot;:&quot;Windows&quot;,&quot;uaOSVersion&quot;:&quot;100&quot;}">Firefox on Windows 100</span>
+      <div style="font-size: 14px; line-height: 22px; font-family: sans-serif; margin-bottom: 24px; text-align: center; color: #4b5563;"><span data-l10n-id="device-all" data-l10n-args="{&quot;uaBrowser&quot;:&quot;Firefox&quot;,&quot;uaOS&quot;:&quot;Windows&quot;,&quot;uaOSVersion&quot;:&quot;100&quot;}">Firefox on Windows 100</span>
       
     
   
@@ -10493,7 +10506,7 @@ exports[`FxA Email Renderer should render renderPostAddPassword: matches full em
         <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;">
           <tbody>
             <tr>
-              <td style="direction:ltr;font-size:0px;padding:20px 0;text-align:center;">
+              <td style="direction: ltr; font-size: 0px; text-align: center; padding: 0px;" align="center">
                 <!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td class="" style="vertical-align:top;width:600px;" ><![endif]-->
             
       <div class="mj-column-per-100 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;">
@@ -10502,13 +10515,13 @@ exports[`FxA Email Renderer should render renderPostAddPassword: matches full em
         <tbody>
           
               <tr>
-                <td align="center" class="primary-button" style="font-size:0px;padding:10px 25px;word-break:break-word;">
+                <td align="center" class="primary-button" style="font-size: 0px; word-break: break-word; padding: 0px; height: 56px; max-width: 310px;" height="56">
                   
       <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:separate;line-height:100%;">
         <tbody>
           <tr>
-            <td align="center" bgcolor="#414141" role="presentation" style="border:none;border-radius:3px;cursor:auto;mso-padding-alt:10px 25px;background:#414141;" valign="middle">
-              <a href="http://localhost:3030/mock-link" style="display:inline-block;background:#414141;color:#ffffff;font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;font-weight:normal;line-height:120%;margin:0;text-decoration:none;text-transform:none;padding:10px 25px;mso-padding-alt:0px;border-radius:3px;" target="_blank">
+            <td align="center" bgcolor="#414141" role="presentation" style="border: none; cursor: auto; mso-padding-alt: 10px 25px; padding: 0px; background: transparent; border-radius: 9999px;" valign="middle">
+              <a href="http://localhost:3030/mock-link" style="display: inline-block; color: #ffffff; font-weight: normal; margin: 0; text-decoration: none; text-transform: none; mso-padding-alt: 0px; font-size: 18px; line-height: 26px; font-family: sans-serif; max-width: 310px; background: #7542e5; padding: 12px 24px; border-radius: 9999px;" target="_blank">
                 <span data-l10n-id="postAddPassword-action">Manage account</span>
               </a>
             </td>
@@ -10541,7 +10554,7 @@ exports[`FxA Email Renderer should render renderPostAddPassword: matches full em
         <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;">
           <tbody>
             <tr>
-              <td style="direction:ltr;font-size:0px;padding:20px 0;text-align:center;">
+              <td style="direction: ltr; font-size: 0px; text-align: center; padding: 0px;" align="center">
                 <!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td class="" style="vertical-align:top;width:600px;" ><![endif]-->
             
       <div class="mj-column-per-100 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;">
@@ -10550,10 +10563,10 @@ exports[`FxA Email Renderer should render renderPostAddPassword: matches full em
         <tbody>
           
               <tr>
-                <td align="left" class="text-footer-automatedEmail" style="font-size:0px;padding:10px 25px;word-break:break-word;">
+                <td align="left" class="text-footer-automatedEmail" style="font-size: 0px; word-break: break-word; padding: 0px;">
                   
-      <div style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:left;color:#000000;"><span data-l10n-id="automated-email-sign-in">This is an automated email; if you did not authorize this action, then please <a class="link-blue" href="http://localhost:3030/mock-link" data-l10n-name="securitySettingsLink">review your account security settings</a>.
-For more information, please visit <a class="link-blue" href="http://localhost:3030/mock-support-link" data-l10n-name="supportLink">Mozilla Support</a>.</span></div>
+      <div style="font-size: 12px; line-height: 20px; font-family: sans-serif; margin-top: 40px; margin-bottom: 12px; text-align: center; color: #6d6d6e;"><span data-l10n-id="automated-email-sign-in">This is an automated email; if you did not authorize this action, then please <a class="link-blue" href="http://localhost:3030/mock-link" data-l10n-name="securitySettingsLink" style="text-decoration: underline; font-family: sans-serif; color: #7542e5;">review your account security settings</a>.
+For more information, please visit <a class="link-blue" href="http://localhost:3030/mock-support-link" data-l10n-name="supportLink" style="text-decoration: underline; font-family: sans-serif; color: #7542e5;">Mozilla Support</a>.</span></div>
     
                 </td>
               </tr>
@@ -10580,7 +10593,7 @@ For more information, please visit <a class="link-blue" href="http://localhost:3
         <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;">
           <tbody>
             <tr>
-              <td style="direction:ltr;font-size:0px;padding:20px 0;text-align:center;">
+              <td style="direction: ltr; font-size: 0px; text-align: center; padding: 0px;" align="center">
                 <!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td class="" style="vertical-align:top;width:600px;" ><![endif]-->
             
       <div class="mj-column-per-100 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;">
@@ -10589,25 +10602,25 @@ For more information, please visit <a class="link-blue" href="http://localhost:3
         <tbody>
           
               <tr>
-                <td align="left" class="text-footer" style="font-size:0px;padding:10px 25px;word-break:break-word;">
+                <td align="left" class="text-footer" style="font-size: 0px; word-break: break-word; padding: 0px;">
                   
-      <div style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:left;color:#000000;">Mozilla. 1875 Mission Street, Suite 103, San Francisco, CA 94103</div>
+      <div style="font-size: 12px; line-height: 20px; font-family: sans-serif; text-align: center; color: #6d6d6e;">Mozilla. 1875 Mission Street, Suite 103, San Francisco, CA 94103</div>
     
                 </td>
               </tr>
             
               <tr>
-                <td align="left" class="text-footer" style="font-size:0px;padding:10px 25px;word-break:break-word;">
+                <td align="left" class="text-footer" style="font-size: 0px; word-break: break-word; padding: 0px;">
                   
-      <div style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:left;color:#000000;"><a class="link-blue" data-l10n-id="moz-accounts-privacy-url-2" href="http://localhost:3030/privacy">Mozilla Accounts Privacy Notice</a></div>
+      <div style="font-size: 12px; line-height: 20px; font-family: sans-serif; text-align: center; color: #6d6d6e;"><a class="link-blue" data-l10n-id="moz-accounts-privacy-url-2" href="http://localhost:3030/privacy" style="text-decoration: underline; font-family: sans-serif; color: #7542e5;">Mozilla Accounts Privacy Notice</a></div>
     
                 </td>
               </tr>
             
               <tr>
-                <td align="left" class="text-footer" style="font-size:0px;padding:10px 25px;word-break:break-word;">
+                <td align="left" class="text-footer" style="font-size: 0px; word-break: break-word; padding: 0px;">
                   
-      <div style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:left;color:#000000;"><a class="link-blue" data-l10n-id="moz-accounts-terms-url" href="https://www.mozilla.org/about/legal/terms/services/">Mozilla Accounts Terms of Service</a></div>
+      <div style="font-size: 12px; line-height: 20px; font-family: sans-serif; text-align: center; color: #6d6d6e;"><a class="link-blue" data-l10n-id="moz-accounts-terms-url" href="https://www.mozilla.org/about/legal/terms/services/" style="text-decoration: underline; font-family: sans-serif; color: #7542e5;">Mozilla Accounts Terms of Service</a></div>
     
                 </td>
               </tr>
