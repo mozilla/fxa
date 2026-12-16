@@ -16,6 +16,7 @@ Imported once via `fxa-react/styles/index.css`:
 - `nova-aliases.css` — `[data-theme="nova"]`: our Protocol palette names aliased onto
   Acorn's ramp, plus `color-scheme` synced to the app theme (`light` by default, `dark`
   under `.dark`). `black`/`white` are left to Acorn.
+- `badge.css` — `:root` and `:root.dark`: the badge colors, flag on and off (see Badges).
 
 **Name collision:** Acorn also defines `--color-<hue>-50` and `-100`, but on its scale
 those are a mid shade and a near-black, and its own semantic tokens reference them. Our
@@ -340,6 +341,18 @@ Known case: flag-off `--cta-disabled` in `fxa-react/styles/ctas.css` hardcodes T
 stock blue-500 (`rgb(59 130 246 / 0.4)`), not the palette's. Under the flag it uses
 Acorn's disabled button token.
 
+## Badges
+
+`badge.css` defines the badge colors, with a light and a dark value. The `--fxa-` prefix
+keeps them clear of Acorn's names. They apply with the flag on and off. Design must confirm the values.
+
+`Badge` (fxa-settings) reads them with arbitrary values, for example
+`bg-[color:var(--fxa-badge-background-color-new)]`:
+
+- Default and Beta: `--fxa-badge-border-color`, `--fxa-badge-text-color`.
+- New: `--fxa-badge-background-color-new`, `--fxa-badge-text-color-new`.
+- Warning: `--fxa-badge-background-color-warning`, `--fxa-badge-text-color-warning`.
+
 ## Buttons and links
 
 `fxa-react/styles/ctas.css` and `links.css` restyle the shared `cta-*` and `link-*`
@@ -398,11 +411,13 @@ them from git history.
 | `folder.min.svg`, `globe.min.svg`, `lock.min.svg`, `shield.min.svg` | `icons/desktop/16/folder-16.svg`, `icons/desktop/16/globe-16.svg`, `icons/desktop/16/lock-16.svg`, `icons/desktop/16/shield-16.svg` | IconListItem; `passkey-16` for its key and `print-16` for its printer                                                                         |
 | `help.min.svg`, `app-menu.min.svg`                                  | `icons/desktop/20/help-20.svg`, `icons/desktop/16/app-menu-16.svg`                                                                  | HeaderLockup                                                                                                                                  |
 | `information-fill.min.svg`                                          | `icons/desktop/16/information-fill-16.svg`                                                                                          | InformationOutlineCurrentIcon                                                                                                                 |
+| `information.min.svg`                                               | `icons/desktop/16/information-16.svg`                                                                                               | Badge story leading icon                                                                                                                      |
 | `lightbulb.min.svg`                                                 | `icons/desktop/16/lightbulb-16.svg`                                                                                                 | LightbulbIcon                                                                                                                                 |
 | `passkey.min.svg`                                                   | `icons/desktop/16/passkey-16.svg`                                                                                                   | PasskeyIcon, ResetPasswordWarning recovery key (acorn-icons has no key glyph)                                                                 |
 | `show-password.min.svg`, `show-password-slash.min.svg`              | `icons/desktop/16/show-password-16.svg`, `icons/desktop/16/show-password-slash-16.svg`                                              | InputPassword                                                                                                                                 |
 | `shield-checkmark.min.svg`                                          | `icons/desktop/16/shield-checkmark-16.svg`                                                                                          | AuthenticatorAppIcon                                                                                                                          |
 | `warning-fill.min.svg`                                              | `icons/desktop/16/warning-fill-16.svg`                                                                                              | AlertFullIcon (`text-icon-warning`), AlertOutlineCurrentIcon, ResetPasswordWarning                                                            |
+| `warning.min.svg`                                                   | `icons/desktop/16/warning-16.svg`                                                                                                   | Badge `warning` type                                                                                                                          |
 
 The outline status icons only render in Banner, so they take the filled glyphs Acorn's
 message bar component uses; Banner's `error` keeps the `!` glyph (`critical-fill`) rather than

@@ -23,6 +23,8 @@ se-remove-email =
 se-refresh-email =
   .title = Refresh email
 se-unverified-2 = unconfirmed
+# Badge shown next to a secondary email that is not confirmed yet
+se-unverified-3 = Unconfirmed
 se-resend-code-2 = Confirmation needed. <button>Resend confirmation code</button>
   if it’s not in your inbox or spam folder.
 # Button to make secondary email the primary

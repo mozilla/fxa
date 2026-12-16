@@ -5,6 +5,7 @@
 import classNames from 'classnames';
 import React, { ReactElement } from 'react';
 import { useForm } from 'react-hook-form';
+import Badge from '../Badge';
 import CmsButtonWithFallback, { CmsButtonType } from '../CmsButtonWithFallback';
 
 export type FormChoiceOption = {
@@ -83,8 +84,8 @@ const FormChoice = ({
                   {choice.localizedChoiceTitle}
                 </strong>
                 {choice.localizedChoiceBadge && (
-                  <span className="h-6 px-2 py-1 mb-1 flex w-fit bg-information rounded items-center text-sm text-blue-900 nova:text-default font-semibold">
-                    {choice.localizedChoiceBadge}
+                  <span className="block mb-1">
+                    <Badge label={choice.localizedChoiceBadge} />
                   </span>
                 )}
                 <span className="text-sm">{choice.localizedChoiceInfo}</span>

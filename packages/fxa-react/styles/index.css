@@ -14,6 +14,7 @@
 @import '@mozilla/lit-web-components/dist/all-tokens.css';
 @import '../../../libs/shared/design-tokens/legacy.css';
 @import '../../../libs/shared/design-tokens/nova-aliases.css';
+@import '../../../libs/shared/design-tokens/badge.css';
 @import './animations.css';
 @import './links.css';
 @import './portal.css';
