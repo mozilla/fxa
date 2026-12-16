@@ -58,6 +58,8 @@ export enum AdminPanelFeature {
   OAuthScopes = 'OAuthScopes',
   CreateOAuthScope = 'CreateOAuthScope',
   DeleteOAuthScope = 'DeleteOAuthScope',
+  ViewRiskBand = 'ViewRiskBand',
+  OverrideRiskBand = 'OverrideRiskBand',
 }
 
 /** Enum of known user groups */
@@ -253,6 +255,14 @@ const defaultAdminPanelPermissions: Permissions = {
   [AdminPanelFeature.DeleteOAuthScope]: {
     name: 'Delete OAuth Scopes',
     level: PermissionLevel.Admin,
+  },
+  [AdminPanelFeature.ViewRiskBand]: {
+    name: 'View Fraud Risk Band',
+    level: PermissionLevel.Support,
+  },
+  [AdminPanelFeature.OverrideRiskBand]: {
+    name: 'Set or Remove Not Fraud Override',
+    level: PermissionLevel.Support,
   },
 };
 

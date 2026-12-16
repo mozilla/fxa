@@ -175,6 +175,18 @@ describe('support agents', () => {
           AdminPanelGroup.AdminProd
         )
       ).true;
+      expect(
+        prodGuard.allow(
+          AdminPanelFeature.ViewRiskBand,
+          AdminPanelGroup.SupportAgentProd
+        )
+      ).true;
+      expect(
+        prodGuard.allow(
+          AdminPanelFeature.OverrideRiskBand,
+          AdminPanelGroup.SupportAgentProd
+        )
+      ).true;
     });
 
     it('looks up group', () => {
@@ -289,6 +301,18 @@ describe('support agents', () => {
         prodGuard.allow(
           AdminPanelFeature.BulkDisableAccounts,
           AdminPanelGroup.SupportAgentProd
+        )
+      ).false;
+      expect(
+        prodGuard.allow(
+          AdminPanelFeature.ViewRiskBand,
+          AdminPanelGroup.ReadOnlyProd
+        )
+      ).false;
+      expect(
+        prodGuard.allow(
+          AdminPanelFeature.OverrideRiskBand,
+          AdminPanelGroup.ReadOnlyProd
         )
       ).false;
     });

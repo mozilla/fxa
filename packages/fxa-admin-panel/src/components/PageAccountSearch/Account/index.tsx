@@ -22,6 +22,7 @@ import { SyncDataDeletion } from '../SyncDataDeletion';
 import { TableRowYHeader, TableYHeaders } from '../../TableYHeaders';
 import { TableRowXHeader, TableXHeaders } from '../../TableXHeaders';
 import EmailBounces from '../EmailBounces';
+import RiskBand from '../RiskBand';
 import { getFormattedDate } from '../../../lib/utils';
 import DangerZone from '../DangerZone';
 import ResultBoolean from '../../ResultBoolean';
@@ -117,6 +118,7 @@ export const Account = ({
   recoveryPhone,
   passkeys,
   accountAuthorizations,
+  riskBand,
 }: AccountProps) => {
   const [showAllSecurityEvents, setShowAllSecurityEvents] = useState(false);
   const createdAtDate = getFormattedDate(createdAt);
@@ -266,6 +268,10 @@ export const Account = ({
             )}
           </>
         </TableYHeaders>
+
+        {riskBand !== undefined && (
+          <RiskBand {...{ uid, riskBand, onCleared }} />
+        )}
 
         <TableXHeaders
           header="Primary Email"

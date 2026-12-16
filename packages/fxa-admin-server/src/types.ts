@@ -8,6 +8,8 @@
  * Imported by fxa-admin-panel.
  */
 
+import type { RiskBand, RiskBandSignal } from '@fxa/shared/db/mysql/account';
+
 export enum BounceType {
   unmapped,
   Permanent,
@@ -211,6 +213,18 @@ export interface Cart {
   eligibilityStatus: string;
 }
 
+export interface AccountRiskBand {
+  band: RiskBand;
+  /** Signals that counted toward the score */
+  breakdown: RiskBandSignal[];
+  /** Epoch ms of the scoring run */
+  computedAt: number;
+  /** Epoch ms an admin marked the account "not fraud"; null if no override */
+  overriddenAt: number | null;
+  /** Admin panel user who set the override */
+  overrideBy: string | null;
+}
+
 export interface Account {
   uid: string;
   email: string;
@@ -235,6 +249,11 @@ export interface Account {
   recoveryPhone: RecoveryPhone[];
   passkeys: Passkey[];
   accountAuthorizations: AccountAuthorization[];
+  /**
+   * Null when the account is clean. Undefined when risk bands are off or
+   * the user can't view them.
+   */
+  riskBand?: AccountRiskBand | null;
 }
 
 export interface RelyingPartyUpdateDto {

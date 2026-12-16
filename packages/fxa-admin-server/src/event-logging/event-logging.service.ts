@@ -20,6 +20,8 @@ export enum EventNames {
   DisableAccounts = 'disable-accounts',
   RemovePasskeys = 'remove-passkeys',
   RemovePasskeyWrap = 'remove-passkey-wrap',
+  SetRiskBandOverride = 'set-risk-band-override',
+  RemoveRiskBandOverride = 'remove-risk-band-override',
 }
 
 /**

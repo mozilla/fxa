@@ -162,6 +162,20 @@ export const adminApi = {
     });
   },
 
+  setRiskBandOverride(uid: string, computedAt: number): Promise<boolean> {
+    return apiFetch('/api/account/set-risk-band-override', {
+      method: 'POST',
+      body: JSON.stringify({ uid, computedAt }),
+    });
+  },
+
+  removeRiskBandOverride(uid: string): Promise<boolean> {
+    return apiFetch('/api/account/remove-risk-band-override', {
+      method: 'POST',
+      body: JSON.stringify({ uid }),
+    });
+  },
+
   recordSecurityEvent(uid: string, name: string): Promise<boolean> {
     return apiFetch('/api/account/record-security-event', {
       method: 'POST',
