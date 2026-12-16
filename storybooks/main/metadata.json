@@ -1,8 +1,8 @@
 {
-  "commit": "6589d3a85dc8e710841069fd1ac8ab1b2103ecc2",
-  "summary": "Merge pull request #21938 from mozilla/fxa-14048-values-alias",
-  "description": "fix(oauth): replace deprecated VALUES() in accountAuthorizations upserts",
-  "timestamp": 1797444542000,
+  "commit": "d8e7701dac0571664017aaaee1c96ba24f7017a5",
+  "summary": "feat(payments-next): add Explore Mozilla products section to subscription management (#22012)",
+  "description": "Because:\n\n- The subscription management page has no way to discover other Mozilla products.\n\nThis commit:\n\n- Adds an \"Explore Mozilla products\" section with VPN, Relay and MDN Plus.\n- Links each product with subscription management utm parameters.\n- Adds the section strings to en.ftl with the shared brand terms.\n- Adds tests for the section order and links.\n- Records the product clicked in this section if metrics enabled.\n\nCloses PAY-3980\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797444875000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
