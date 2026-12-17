@@ -4,11 +4,17 @@
 
 import { AdminPanelFeature } from '@fxa/shared/guards';
 import { AccountRiskBand } from 'fxa-admin-server/src/types';
-import Guard from '../../Guard';
+import { useGuardContext } from '../../../hooks/GuardContext';
+import { useUserContext } from '../../../hooks/UserContext';
 import { TableRowYHeader, TableYHeaders } from '../../TableYHeaders';
 import { TableRowXHeader, TableXHeaders } from '../../TableXHeaders';
 import { getFormattedDate } from '../../../lib/utils';
 import { adminApi } from '../../../lib/api';
+
+const BAND_ROW_CLASSES: Partial<Record<AccountRiskBand['band'], string>> = {
+  high: 'bg-red-50',
+  medium: 'bg-orange-50',
+};
 
 export const RiskBand = ({
   uid,
@@ -19,6 +25,13 @@ export const RiskBand = ({
   riskBand: AccountRiskBand | null;
   onCleared: () => void;
 }) => {
+  const { user } = useUserContext();
+  const { guard } = useGuardContext();
+  const canOverride = guard.allow(
+    AdminPanelFeature.OverrideRiskBand,
+    user.group
+  );
+
   const handleSetOverride = async (computedAt: number) => {
     if (
       !window.confirm(
@@ -58,7 +71,7 @@ export const RiskBand = ({
       <>
         <h3 className="header-lg">Fraud Risk</h3>
         <p className="result-none" data-testid="risk-band-clean">
-          This account is clean.
+          No risk signals.
         </p>
       </>
     );
@@ -68,28 +81,55 @@ export const RiskBand = ({
   const overridden = overriddenAt != null;
 
   return (
-    <>
-      <TableYHeaders header="Fraud Risk">
-        <TableRowYHeader
-          header="Band"
-          children={band}
-          testId="risk-band-band"
-        />
-        <TableRowYHeader
-          header="Computed At"
-          children={getFormattedDate(computedAt)}
-          testId="risk-band-computed-at"
-        />
-        <TableRowYHeader
-          header="Not Fraud Override"
-          children={
-            <>
-              {overridden
-                ? `Set by ${overrideBy} at ${getFormattedDate(overriddenAt)}`
-                : 'None'}
-              <Guard features={[AdminPanelFeature.OverrideRiskBand]}>
+    <TableYHeaders header="Fraud Risk">
+      <TableRowYHeader
+        header="Band"
+        children={band}
+        className={overridden ? undefined : BAND_ROW_CLASSES[band]}
+        testId="risk-band-band"
+      />
+      <TableRowYHeader
+        header="Computed At"
+        children={getFormattedDate(computedAt)}
+        testId="risk-band-computed-at"
+      />
+      <TableRowYHeader
+        header="Signals"
+        children={
+          <TableXHeaders
+            rowHeaders={['Signal', 'Points', 'Source', 'Time']}
+            className="table-x-headers mb-0"
+          >
+            {breakdown.map((signal) => (
+              <TableRowXHeader
+                key={`${signal.key}-${signal.time}`}
+                testId="risk-band-signal"
+              >
+                <>{signal.key}</>
+                <>{signal.points}</>
+                <>{signal.source}</>
+                <>{getFormattedDate(Date.parse(signal.time))}</>
+              </TableRowXHeader>
+            ))}
+          </TableXHeaders>
+        }
+        testId="risk-band-signals"
+      />
+      <TableRowYHeader
+        header="Fraud Risk Override"
+        className={overridden ? 'bg-green-50' : undefined}
+        children={
+          overridden || canOverride ? (
+            <div className="flex flex-wrap items-center gap-2">
+              {overridden && (
+                <span>
+                  Marked not fraud by {overrideBy} at{' '}
+                  {getFormattedDate(overriddenAt)}
+                </span>
+              )}
+              {canOverride && (
                 <button
-                  className="p-1 ml-2 text-red-700 border-2 rounded border-grey-100 bg-grey-10 hover:border-grey-10 hover:bg-grey-50 hover:text-red-700"
+                  className="p-1 text-red-700 border-2 rounded border-grey-100 bg-grey-10 hover:border-grey-10 hover:bg-grey-50 hover:text-red-700"
                   type="button"
                   onClick={
                     overridden
@@ -99,26 +139,13 @@ export const RiskBand = ({
                 >
                   {overridden ? 'Remove override' : 'Mark not fraud'}
                 </button>
-              </Guard>
-            </>
-          }
-          testId="risk-band-override"
-        />
-      </TableYHeaders>
-      <TableXHeaders rowHeaders={['Signal', 'Points', 'Source', 'Time']}>
-        {breakdown.map((signal) => (
-          <TableRowXHeader
-            key={`${signal.key}-${signal.time}`}
-            testId="risk-band-signal"
-          >
-            <>{signal.key}</>
-            <>{signal.points}</>
-            <>{signal.source}</>
-            <>{getFormattedDate(Date.parse(signal.time))}</>
-          </TableRowXHeader>
-        ))}
-      </TableXHeaders>
-    </>
+              )}
+            </div>
+          ) : undefined
+        }
+        testId="risk-band-override"
+      />
+    </TableYHeaders>
   );
 };
 

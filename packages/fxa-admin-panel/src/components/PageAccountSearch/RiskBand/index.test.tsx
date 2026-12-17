@@ -2,13 +2,13 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { AdminPanelGroup, AdminPanelGuard, GuardEnv } from '@fxa/shared/guards';
-import { AccountRiskBand } from 'fxa-admin-server/src/types';
 import { adminApi } from '../../../lib/api';
 import { getFormattedDate } from '../../../lib/utils';
 import { RiskBand } from './index';
+import { mockOverriddenRiskBand, mockRiskBand } from './mocks';
 
 const mockGuard = new AdminPanelGuard(GuardEnv.Prod);
 let mockGroup = mockGuard.getGroup(AdminPanelGroup.SupportAgentProd);
@@ -33,32 +33,8 @@ jest.mock('../../../lib/api', () => ({
 
 const UID = 'ca1c61239f2448b2af618f0b50226cde';
 
-const riskBand: AccountRiskBand = {
-  band: 'high',
-  breakdown: [
-    {
-      key: 'attacker_domain',
-      points: 50,
-      source: 'fraud_bot_findings',
-      time: '2026-12-14T10:00:00Z',
-    },
-    {
-      key: 'rate_limit_ban',
-      points: 60,
-      source: 'rate_limit_checks_v2',
-      time: '2026-12-14T11:00:00Z',
-    },
-  ],
-  computedAt: 1797246000000,
-  overriddenAt: null,
-  overrideBy: null,
-};
-
-const overridden: AccountRiskBand = {
-  ...riskBand,
-  overriddenAt: 1797256000000,
-  overrideBy: 'support@mozilla.com',
-};
+const riskBand = mockRiskBand;
+const overridden = mockOverriddenRiskBand;
 
 beforeEach(() => {
   mockGroup = mockGuard.getGroup(AdminPanelGroup.SupportAgentProd);
@@ -71,10 +47,10 @@ afterEach(() => {
   jest.clearAllMocks();
 });
 
-it('shows clean when the account has no band', () => {
+it('shows no risk signals when the account has no band', () => {
   render(<RiskBand uid={UID} riskBand={null} onCleared={jest.fn()} />);
 
-  expect(screen.getByText('This account is clean.')).toBeInTheDocument();
+  expect(screen.getByText('No risk signals.')).toBeInTheDocument();
   expect(screen.queryByRole('button')).not.toBeInTheDocument();
 });
 
@@ -93,17 +69,28 @@ it('shows the band, computed time and each signal', () => {
   expect(rows[1]).toHaveTextContent('rate_limit_ban');
 });
 
-it('shows no override when none is set', () => {
+it('shows the signals inside the Fraud Risk table', () => {
   render(<RiskBand uid={UID} riskBand={riskBand} onCleared={jest.fn()} />);
 
-  expect(screen.getByTestId('risk-band-override')).toHaveTextContent('None');
+  const signalsCell = screen.getByTestId('risk-band-signals');
+  expect(within(signalsCell).getAllByTestId('risk-band-signal')).toHaveLength(
+    2
+  );
+});
+
+it('shows only the Mark not fraud button when no override is set', () => {
+  render(<RiskBand uid={UID} riskBand={riskBand} onCleared={jest.fn()} />);
+
+  expect(screen.getByTestId('risk-band-override').textContent).toBe(
+    'Mark not fraud'
+  );
 });
 
 it('shows who set the override', () => {
   render(<RiskBand uid={UID} riskBand={overridden} onCleared={jest.fn()} />);
 
   expect(screen.getByTestId('risk-band-override')).toHaveTextContent(
-    `Set by support@mozilla.com at ${getFormattedDate(overridden.overriddenAt)}`
+    `Marked not fraud by support@mozilla.com at ${getFormattedDate(overridden.overriddenAt)}`
   );
 });
 
@@ -210,4 +197,11 @@ it('hides the override buttons from a group without OverrideRiskBand', () => {
   render(<RiskBand uid={UID} riskBand={riskBand} onCleared={jest.fn()} />);
 
   expect(screen.queryByRole('button')).not.toBeInTheDocument();
+});
+
+it('hides the override row from a group without OverrideRiskBand when no override is set', () => {
+  mockGroup = mockGuard.getGroup(AdminPanelGroup.ReadOnlyProd);
+  render(<RiskBand uid={UID} riskBand={riskBand} onCleared={jest.fn()} />);
+
+  expect(screen.queryByTestId('risk-band-override')).not.toBeInTheDocument();
 });
