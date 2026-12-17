@@ -220,6 +220,18 @@ const conf = (module.exports = convict({
       format: Boolean,
       env: 'FEATURE_FLAGS_SYNC_DATA_DELETION_ENABLED',
     },
+    authStateMachineFlows: {
+      default: [],
+      doc: 'Auth flows in fxa-settings that use the navigation state machine.',
+      format: Array,
+      env: 'FEATURE_FLAGS_AUTH_STATE_MACHINE_FLOWS',
+    },
+    authStateMachineUrlOverride: {
+      default: false,
+      doc: 'Allow ?authMachineFlows= to replace authStateMachineFlows for one request. Never true in production.',
+      format: Boolean,
+      env: 'FEATURE_FLAGS_AUTH_STATE_MACHINE_URL_OVERRIDE',
+    },
   },
   passkeys: {
     maxPerUser: {

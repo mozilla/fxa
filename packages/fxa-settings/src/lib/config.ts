@@ -135,6 +135,8 @@ export interface Config {
     passwordlessEnabled?: boolean;
     novaDesignSystem?: boolean;
     syncDataDeletionEnabled?: boolean;
+    authStateMachineFlows?: string[];
+    authStateMachineUrlOverride?: boolean;
   };
   darkMode?: {
     enabled?: boolean;
@@ -254,6 +256,8 @@ export function getDefault() {
       paymentsNextSubscriptionManagement: false,
       passwordlessEnabled: false,
       novaDesignSystem: false,
+      authStateMachineFlows: [],
+      authStateMachineUrlOverride: false,
     },
     darkMode: {
       enabled: false,
