@@ -156,6 +156,7 @@ subscription-management-jump-to-heading = Hoppa till
 subscription-management-nav-free-trials = Kostnadsfria provperioder
 subscription-management-nav-payment-details = Betalningsinformation
 subscription-management-nav-active-subscriptions = Aktiva prenumerationer
+subscription-management-nav-explore-products = Utforska { -brand-mozilla } produkter
 subscription-management-payment-details-heading = Betalningsinformation
 subscription-management-email-label = E-post
 subscription-management-credit-balance-label = Kredit
@@ -186,6 +187,20 @@ subscription-management-iap-sub-expires-on-expiry-date = Upphör { $date }
 # $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscription-management-button-manage-subscription-aria = Hantera prenumerationer för { $productName }
 subscription-management-button-manage-subscription-1 = Hantera prenumerationer
+# Heading for a section that lists other Mozilla products the customer can explore
+subscription-management-explore-products-heading = Utforska { -brand-mozilla } produkter
+# Accessible label for the list of Mozilla products the customer can explore
+subscription-management-explore-products-aria = { -brand-mozilla } produkter att utforska
+subscription-management-explore-vpn-name = { -product-mozilla-vpn }
+subscription-management-explore-vpn-description = Surfa, strömma och utför arbete på servrar i över 30 länder för en säker internetanslutning med ett nytt perspektiv.
+subscription-management-explore-vpn-button = Utforska { -product-mozilla-vpn }
+subscription-management-explore-relay-name = { -product-firefox-relay }
+subscription-management-explore-relay-description = Skydda din riktiga e-postadress, för bättre kontroll över din inkorg.
+subscription-management-explore-relay-button = Utforska { -product-firefox-relay }
+subscription-management-explore-mdn-plus-name = { -product-mdn-plus }
+subscription-management-explore-mdn-plus-description = Resurser för utvecklare, av utvecklare. Stöd { -product-mdn } och gör den till din egen med samlingar, aviseringar och lekplatser.
+# Button that links to the MDN Plus page, where people can support MDN
+subscription-management-explore-mdn-plus-button = Support { -product-mdn }
 error-payment-method-banner-title-expired-card = Upphört kort
 error-payment-method-banner-message-add-new-card = Lägg till ett nytt kort eller betalningsmetod för att undvika avbrott i dina prenumerationer.
 error-payment-method-banner-label-update-payment-method = Uppdatera betalningsmetod
@@ -340,18 +355,12 @@ next-coupon-submit = Tillämpa
 
 free-trial-content-trial-expires = Din kostnadsfria provperiod upphör { $date }.
 free-trial-content-trial-cancelled = Din kostnadsfria provperiod har avbrutits.
-
-# Charge info strings - with tax, per interval
-
 free-trial-content-charge-info-with-tax-day = Du kommer att debiteras { $amount } + { $tax } skatt per dag efter att den kostnadsfria provperioden upphör den { $date }.
 free-trial-content-charge-info-with-tax-week = Du kommer att debiteras { $amount } + { $tax } skatt per vecka efter att den kostnadsfria provperioden upphör den { $date }.
 free-trial-content-charge-info-with-tax-month = Du kommer att debiteras { $amount } + { $tax } skatt per månad efter att den kostnadsfria provperioden upphör den { $date }.
 free-trial-content-charge-info-with-tax-halfyear = Du kommer att debiteras { $amount } + { $tax } skatt var sjätte månad efter att den kostnadsfria provperioden upphör den { $date }.
 free-trial-content-charge-info-with-tax-year = Du kommer att debiteras { $amount } + { $tax } skatt per år efter att den kostnadsfria provperioden upphör den { $date }.
 free-trial-content-charge-info-with-tax-default = Du kommer att debiteras { $amount } + { $tax } skatt efter att den kostnadsfria provperioden upphör den { $date }.
-
-# Charge info strings - no tax, per interval
-
 free-trial-content-charge-info-no-tax-day = Du debiteras { $amount } per dag efter att den kostnadsfria provperioden upphör den { $date }.
 free-trial-content-charge-info-no-tax-week = Du debiteras { $amount } per vecka efter att den kostnadsfria provperioden upphör den { $date }.
 free-trial-content-charge-info-no-tax-month = Du debiteras { $amount } per månad efter att den kostnadsfria provperioden upphör den { $date }.
@@ -385,17 +394,14 @@ free-trial-content-link-view-invoice-aria = Visa faktura för { $productName }
 free-trial-content-trial-ended = Din kostnadsfria provperiod upphörde den <bold>{ $date }</bold>.
 free-trial-content-could-not-process-payment = Vi kunde inte behandla din betalning. Uppdatera din betalningsmetod för att återställa åtkomsten. Bearbetningen kan ta upp till 24 timmar och kan variera beroende på bank eller betalningsmetod.
 free-trial-content-button-update-payment = Uppdatera betalningsmetod
-
-# Component - Header
-
 payments-header-help =
-    .title = Hjälp
-    .aria-label = Hjälp
     .alt = Hjälp
+    .aria-label = Hjälp
+    .title = Hjälp
 payments-header-bento =
-    .title = { -brand-mozilla } produkter
-    .aria-label = { -brand-mozilla } produkter
     .alt = { -brand-mozilla } logotyp
+    .aria-label = { -brand-mozilla } produkter
+    .title = { -brand-mozilla } produkter
 payments-header-bento-close =
     .alt = Stäng
 payments-header-bento-tagline = Fler produkter från { -brand-mozilla } som skyddar din integritet
@@ -435,8 +441,8 @@ interstitial-offer-button-keep-subscription = Behåll prenumeration
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Laddar…
     .alt = Laddar…
+    .aria-label = Laddar…
 
 ## Payment method management page - Stripe
 

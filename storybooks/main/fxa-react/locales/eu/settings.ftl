@@ -1062,7 +1062,6 @@ page-passkey-add-cancel = Utzi
 ## Success / Error messages (shown in alert bar after returning to settings)
 
 page-passkey-add-success = Sarbide-gakoa sortuta
-page-passkey-add-error-system-v2 = Arazo bat egon da zure sarbide-gakoa sortzean. Saiatu berriro geroago.
 
 ## Recent account activity
 ## All strings except title indicate an event that occurred from the user's account
@@ -1531,7 +1530,6 @@ auth-error-218 = Ezin izan da berreskuratzeko telefonoa kendu, segurtasuneko aut
 auth-error-219 = Telefono-zenbaki hau kontu gehiegirekin erregistratu da. Mesedez, saiatu beste zenbaki batekin.
 auth-error-224 = Ez da sarbide-gakoa aurkitu
 auth-error-225 = Sarbide-gakoa erregistratuta dago jada
-auth-error-226 = Sarbide-gakoen mugara heldu da
 auth-error-227 = Sarbide-gakoa autentifikatzeak huts egin du
 auth-error-228 = Sarbide-gakoa erregistratzeak huts egin du
 auth-error-233 = Sarbide-gako bat sortzeko, konfiguratu pantailaren blokeoa, PINa, hatz-marka, edo aurpegiaren ezagutza zure gailuan edo segurtasun-giltzan. Gero saiatu berriro.
@@ -1566,69 +1564,20 @@ oauth-error-1000 = Zerbait gaizki joan da. Itxi fitxa hau eta saiatu berriro.
 ## Passkey error messages
 ## Surfaced when a WebAuthn ceremony (registration or sign-in) fails.
 
-# User cancelled or dismissed the browser prompt, or the authenticator could not satisfy the options
-passkey-registration-error-not-allowed = Sarbide-gakoaren konfigurazioak huts egin du edo ez dago erabilgarri. Saiatu berriro edo aukeratu beste metodo bat.
-# Shown on NotAllowedError when the account already has passkeys (excludeCredentials was sent).
-# Firefox collapses user-cancel and duplicate-authenticator into the same error, but duplicate is
-# the far more likely cause when the user has existing passkeys, so we state it plainly.
-passkey-registration-error-not-allowed-existing = Sarbide-gakoaren konfigurazioa ez dago gailu honetarako erabilgarri. Gailua dagoneko erregistratuta edo konfigurazio-prozesua bertan behera utzita dago.
-# The ceremony timed out before the user responded
-passkey-registration-error-timeout = Sarbide-gakoaren konfigurazioa utzi egin da. Saiatu berriro.
-passkey-registration-canceled-v2 = Sarbide-gakoaren konfigurazioa denboraz kanpo edo bertan behera utzi da.
-# Link label appended after passkey-registration-canceled-v2, opens a SUMO support article.
-passkey-registration-canceled-link = Argibide gehiago
-# Browser or platform does not support passkeys or the requested options (e.g., user verification, discoverable credential).
-passkey-registration-error-not-supported-v2 = Zure nabigatzaile edo gailuak ez ditu sarbide-gakoak onartzen.
-# Link label appended after passkey-registration-error-not-supported-v2, opens a SUMO support article.
+# Link label appended after passkey-registration-error-not-supported-v3, opens a SUMO support article.
 passkey-registration-error-not-supported-link = Argibide gehiago
-# Generic fallback shown when passkey setup fails for an indeterminate reason.
-# Keep the tone neutral; do not imply the device is unsupported or that the user cancelled.
-# "method" here means an alternative way to create the passkey (e.g. another password manager or security key), not a different account or sign-in option.
-passkey-registration-error-could-not-complete = Sarbide-gakoen konfigurazioa ezin da burutu. Saiatu beste metodo edo gailu batekin.
-# Link label appended after passkey-registration-error-could-not-complete, opens a SUMO support article.
+# Link label appended after a passkey setup error message, opens a SUMO support article.
 passkey-registration-error-could-not-complete-link = Argibide gehiago
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe, wrong domain)
-passkey-registration-error-security = Sarbide-gakoak ezin dira orri honetan konfiguratu. Erabili gune segurua eta saiatu berriro.
-# A credential for this RP already exists on the authenticator (excludeCredentials match)
-passkey-registration-error-invalid-state = Sarbide-gako hau erregistratuta dago jada. Erabil ezazu saioa hasteko edo gehitu beste sarbide-gako bat.
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-registration-error-not-readable = Ezin izan dugu autentifikatzailea atzitu. Saiatu berriro edo erabili beste metodo bat.
-# Attestation constraints or device-specific restrictions can't be met
-passkey-registration-error-constraint = Sarbide-gakoaren konfigurazioa ez dago gailu honetarako erabilgarri. Probatu beste metodo edo gailu bat.
-# Catch-all for unexpected errors during registration (TypeError, DataError, EncodingError, OperationError, UnknownError)
-passkey-registration-error-unexpected = Sarbide-gakoaren konfigurazioak huts egin du. Saiatu berriro edo aukeratu beste metodo bat.
-# Shown as a warning (not error) banner when a passkey sign-in is cancelled, no passkey is
-# available on this device, or the authenticator can't satisfy the request. Copy stays neutral and
-# points the user to another way to sign in.
+# Heading of the banner shown when passkey sign-in fails or is cancelled.
 passkey-authentication-trouble-heading = Ezin izan da sarbide-gako bidez saioa hasi
 # Shown when a passkey sign-in doesn't complete. "Try again" means retry signing in with the
 # passkey; "another sign-in option" means one of the other sign-in methods offered alongside it.
 passkey-authentication-trouble-description = Saiatu berriro edo erabili saioa hasteko beste aukera bat.
-# Label for the support link in the passkey sign-in trouble message; opens a SUMO article about
-# using passkeys.
+# Label for the support link in passkey sign-in warning and error messages; opens a SUMO article
+# about using passkeys.
 passkey-authentication-trouble-link = Nola erabili sarbide-gakoak
-# User cancelled or dismissed the browser prompt, or no passkey is available / verification failed
-passkey-authentication-error-not-allowed = Sarbide-gako bidezko saio-hasierak huts egin du edo ez dago erabilgarri. Saiatu berriro edo aukeratu beste metodo bat.
-# User already registered a device
-passkey-authentication-error-not-allowed-existing = Sarbide-gakoaren konfigurazioa ez dago gailu honetarako erabilgarri. Saiatu berriro edo aukeratu beste metodo bat.
-# The ceremony timed out before the user responded
-passkey-authentication-error-timeout = Sarbide-gakoaren eskaeraren denbora-muga gaindituta. Saiatu berriro mesedez.
 # Shown in a warning (not error) banner when the passkey sign-in ceremony times out.
 passkey-authentication-error-timeout-v2 = Sarbide-gako bidezko saio-hasieraren denbora-muga gaindituta. Saiatu berriro.
-# Browser or platform does not support passkeys
-passkey-authentication-error-not-supported-v2 = Zure nabigatzaile edo gailuak ez ditu sarbide-gakoak onartzen.
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe)
-passkey-authentication-error-security = Sarbide-gakoak ezin dira orri honetan erabili. Egiaztatu gune seguru zuzenean zaudela eta saiatu berriro.
-# Unexpected credential state during authentication
-passkey-authentication-error-invalid-state = Zerbait gaizki joan da zure sarbide-gakoarekin. Saiatu berriro edo erabili saioa hasteko beste metodo bat.
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-authentication-error-not-readable = Ezin izan dugu autentifikatzailea atzitu. Saiatu berriro edo erabili saioa hasteko beste metodo bat.
-# Catch-all for unexpected errors during authentication (TypeError, DataError, EncodingError, ConstraintError, OperationError, UnknownError)
-passkey-authentication-error-unexpected = Zerbait gaizki joan da. Saiatu berriro edo aukeratu saioa hasteko beste metodo bat.
-# Server returned 404 PASSKEY_NOT_FOUND — the assertion was for a credential
-# that no longer exists on the account (e.g., the user deleted the passkey
-# from their account but the authenticator still has the credential).
-passkey-authentication-error-not-found = Sarbide-gakoa ez da ezagutzen. Erabili saioa hasteko beste metodo bat.
 
 ## Connect Another Device page
 

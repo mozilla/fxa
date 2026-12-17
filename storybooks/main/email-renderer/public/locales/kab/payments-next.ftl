@@ -75,17 +75,14 @@ next-coupon-submit = Snes
 
 ##
 
-
-# Component - Header
-
 payments-header-help =
-    .title = Tallalt
-    .aria-label = Tallalt
     .alt = Tallalt
+    .aria-label = Tallalt
+    .title = Tallalt
 payments-header-bento =
-    .title = Ifarisen n { -brand-mozilla }
-    .aria-label = Ifarisen n { -brand-mozilla }
     .alt = Alugu { -brand-mozilla }
+    .aria-label = Ifarisen n { -brand-mozilla }
+    .title = Ifarisen n { -brand-mozilla }
 payments-header-bento-close =
     .alt = Mdel
 payments-header-bento-firefox-desktop = Iminig { -brand-firefox } i tnarit
@@ -101,8 +98,8 @@ payments-header-avatar-expanded-sign-out = Ffeɣ
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Asali…
     .alt = Asali…
+    .aria-label = Asali…
 
 ## Component - PurchaseDetails
 

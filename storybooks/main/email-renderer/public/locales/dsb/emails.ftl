@@ -6,8 +6,8 @@ fxa-header-mozilla-logo = <img data-l10n-name="mozilla-logo" alt="logo { -brand-
 fxa-header-sync-devices-image = <img data-l10n-name="sync-devices-image" alt="Synchronizěrowane rědy">
 body-devices-image = <img data-l10n-name="devices-image" alt="Rědy">
 fxa-privacy-url = Pšawidła priwatnosći { -brand-mozilla }
-moz-accounts-privacy-url-2 = Powěźeńka priwatnosći { -product-mozilla-accounts(case: "gen", capitalization: "lowercase") }
-moz-accounts-terms-url = Słužbne wuměnjenja { -product-mozilla-accounts(case: "gen", capitalization: "lowercase") }
+moz-accounts-privacy-url-2 = Powěźeńka priwatnosći { -product-mozilla-accounts(capitalization: "lowercase", case: "gen") }
+moz-accounts-terms-url = Słužbne wuměnjenja { -product-mozilla-accounts(capitalization: "lowercase", case: "gen") }
 account-deletion-info-block-communications = Jolic se wašo konto wulašujo, buźośo hyšći mejlki wót Mozilla Corporation a załožby Mozilla Foundation dostawaś, snaźkuli <a data-l10n-name="unsubscribeLink">pšosyśo wó wótskazanje</a>.
 account-deletion-info-block-support = Jolic pšašanja maśo abo pomoc trjebaśo, stajśo se z našym <a data-l10n-name="supportLink">teamom pomocy</a> do zwiska.
 account-deletion-info-block-communications-plaintext = Jolic se wašo konto wulašujo, buźośo hyšći mejlki wót Mozilla Corporation a załožby Mozilla Foundation dostawaś, snaźkuli pšosyśo wó wótskazanje.
@@ -219,13 +219,13 @@ passwordChangeRequired-action = Gronidło slědk stajiś
 passwordChangeRequired-action-plaintext = { passwordChangeRequired-action }:
 passwordChanged-subject = Gronidło jo se zaktualizěrowało
 passwordChanged-title = Gronidło jo se wuspěšnje změniło
-passwordChanged-description-2 = Gronidło wašogo { -product-mozilla-account(case: "gen", capitalization: "lower") } jo se wuspěšnje ze slědujucego rěda změniło:
+passwordChanged-description-2 = Gronidło wašogo { -product-mozilla-account(capitalization: "lower", case: "gen") } jo se wuspěšnje ze slědujucego rěda změniło:
 # Variables:
 #  $code (String) - The confirmation code for sign-in
 password-forgot-otp-subject-2 = Wužywajśo { $code }, aby swójo gronidło změnił
 password-forgot-otp-preview = Toś ten kod za 10 minutow spadnjo
 password-forgot-otp-title = Sćo swójo gronidło zabył?
-password-forgot-otp-request = Smy dostali pšosbu wó změnjanje gronidła za wašo { -product-mozilla-account(case: "acc", capitalization: "lower") }:
+password-forgot-otp-request = Smy dostali pšosbu wó změnjanje gronidła za wašo { -product-mozilla-account(capitalization: "lower", case: "acc") }:
 password-forgot-otp-code-2 = Jolic sćo to był wy, how jo waš wobkšuśeński kod, aby wy pókšacował:
 password-forgot-otp-expiry-notice = Toś ten kod za 20 minutow spadnjo.
 passwordReset-subject-2 = Wašo gronidło jo se slědk stajiło
@@ -261,10 +261,10 @@ postAddAccountRecovery-body-part1 = Składujśo toś ten kluc na wěstem městnj
 # Key here refers to account recovery key
 postAddAccountRecovery-body-part2 = Toś ten kluc dajo se jano jaden raz wužywaś. Za tym až sćo jen wužył, napórajomy awtomatiski nowy kluc za was. Abo móžośo kuždy cas nowy kluc ze swójich kontowych nastajenjow napóraś.
 postAddAccountRecovery-action = Konto zastojaś
-postAddLinkedAccount-subject-2 = Nowe konto jo se zwězało z wašym { -product-mozilla-account(case: "instr", capitalization: "lower") }
+postAddLinkedAccount-subject-2 = Nowe konto jo se zwězało z wašym { -product-mozilla-account(capitalization: "lower", case: "instr") }
 #  Variables:
 #  $providerName (String) - The name of the provider, e.g. Apple, Google
-postAddLinkedAccount-title-2 = Wašo konto { $providerName } jo se zwězało z wašym { -product-mozilla-account(case: "instr", capitalization: "lower") }
+postAddLinkedAccount-title-2 = Wašo konto { $providerName } jo se zwězało z wašym { -product-mozilla-account(capitalization: "lower", case: "instr") }
 postAddLinkedAccount-action = Konto zastojaś
 postAddPasskey-subject = Gronidłowy kluc jo se napórał
 postAddPasskey-preview = Móžośo něnto swój rěd wužywaś, aby se pśizjawił
@@ -275,6 +275,13 @@ postAddPasskey-sync-note = Pšosym źiwajśo na to, až wašo gronidło jo dalej
 postAddPasskey-learn-more = Dalšne informacije
 postAddPasskey-requested-from = Sćo póžedał to wót:
 postAddPasskey-action = Konto zastojaś
+postAddPassword-subject = Gronidło jo se napórało
+postAddPassword-preview = Móžośo se něnto ze swójim gronidłom pśizjawiś
+postAddPassword-title = Sćo napórał gronidło
+postAddPassword-description = Móžośo něnto swójo gronidło wužywaś, aby se pla wašogo konta { -product-mozilla-account } pśizjawił.
+# Colon is followed by user device info on a separate line (e.g., "Firefox Nightly on Mac OSX 10.11")
+postAddPassword-requested-from = Sćo póžedał to wót:
+postAddPassword-action = Konto zastojaś
 postAddRecoveryPhone-subject = Wótnowjeński telefon pśidany
 postAddRecoveryPhone-preview = Konto se pśez dwójokšacowu awtentifikaciju šćita
 postAddRecoveryPhone-title-v2 = Sćo pśidał numer wótnowjeńskego telefona
@@ -309,7 +316,7 @@ postChangePrimary-subject = Primarna e-mailowa adresa jo se zaktualizěrowała
 postChangePrimary-title = Nowa primarna e-mailowa adresa
 # Variables:
 #  $email (String) - A user's email address
-postChangePrimary-description-2 = Sćo swóju primarnu e-mailowu adresu wuspěšnje do { $email } změnił. Toś ta adresa jo něnto wašo wužywaŕske mě za pśizjawjenje pla wašogo { -product-mozilla-account(case: "gen", capitalization: "lower") } a aby wy wěstotne powěsći a pśizjawjeńske
+postChangePrimary-description-2 = Sćo swóju primarnu e-mailowu adresu wuspěšnje do { $email } změnił. Toś ta adresa jo něnto wašo wužywaŕske mě za pśizjawjenje pla wašogo { -product-mozilla-account(capitalization: "lower", case: "gen") } a aby wy wěstotne powěsći a pśizjawjeńske
 postChangePrimary-action = Konto zastojaś
 postChangeRecoveryPhone-subject = Wótnowjeński telefon zaktualizěrowany
 postChangeRecoveryPhone-preview = Konto se pśez dwójokšacowu awtentifikaciju šćita
@@ -359,7 +366,7 @@ postRemoveSecondary-subject = Druga e-mailowa adresa jo se wótwónoźeła
 postRemoveSecondary-title = Druga e-mailowa adresa jo se wótwónoźeła
 # Variables:
 #  $secondaryEmail (String) - A user's email address
-postRemoveSecondary-description-2 = Sćo { $secondaryEmail } ako sekundarnu e-mailowu adresu ze swójogo { -product-mozilla-account(case: "gen", capitalization: "lower") } wuspěšnje wótwónoźeł. Wěstotne powěźeńki a pśizjawjeńske wobkšuśenja njebudu se wěcej na toś tu adresu słaś.
+postRemoveSecondary-description-2 = Sćo { $secondaryEmail } ako sekundarnu e-mailowu adresu ze swójogo { -product-mozilla-account(capitalization: "lower", case: "gen") } wuspěšnje wótwónoźeł. Wěstotne powěźeńki a pśizjawjeńske wobkšuśenja njebudu se wěcej na toś tu adresu słaś.
 postRemoveSecondary-action = Konto zastojaś
 postRemoveTwoStepAuthentication-subject-line-2 = Dwójokšacowa awtentifikacija jo znjemóžnjona
 postRemoveTwoStepAuthentication-title-2 = Sćo znjemóžnił dwójokšacowu awtentifikaciju
@@ -390,12 +397,12 @@ postVerifySecondary-subject = Druga e-mailowa adresa jo se pśidała
 postVerifySecondary-title = Druga e-mailowa adresa jo se pśidała
 # Variables:
 #  $secondaryEmail (String) - A user's secondary email address
-postVerifySecondary-content-3 = Sćo wuspěšnje pśeglědał { $secondaryEmail } ako sekundarnu e-mailowu adresu za swójo { -product-mozilla-account(case: "acc", capitalization: "lower") }. Wěstotne powěźeńki a pśizjawjeńske wobkšuśenja se něnto na wobej e-mailowej adresy sćelu.
+postVerifySecondary-content-3 = Sćo wuspěšnje pśeglědał { $secondaryEmail } ako sekundarnu e-mailowu adresu za swójo { -product-mozilla-account(capitalization: "lower", case: "acc") }. Wěstotne powěźeńki a pśizjawjeńske wobkšuśenja se něnto na wobej e-mailowej adresy sćelu.
 postVerifySecondary-action = Konto zastojaś
 recovery-subject = Stajśo swójo gronidło slědk
 recovery-title-2 = Sćo swójo gronidło zabył?
 # Information on the device, location, and date and time of the request that triggered the email follows.
-recovery-request-origin-2 = Smy dostali pšosbu wó změnjanje gronidła za wašo { -product-mozilla-account(case: "acc", capitalization: "lower") }:
+recovery-request-origin-2 = Smy dostali pšosbu wó změnjanje gronidła za wašo { -product-mozilla-account(capitalization: "lower", case: "acc") }:
 recovery-new-password-button = Klikniśo na slědujuce tłocašk, aby nowe gronidło napórał. Toś ten wótkaz za pśiducu góźinu spadnjo.
 recovery-copy-paste = Kopěrujśo slědujucy URL do swójogo wobglědowaka, aby gronidło napórał. Toś ten wótkaz za pśiducu góźinu spadnjo.
 recovery-action = Nowe gronidło napóraś
@@ -411,19 +418,19 @@ unblockCode-prompt-plaintext = Jolic jo, how jo awtorizěrowański kod, kótary�
 unblockCode-report = Joli nic, pomagajśo nam zadobywarje wótwoboraś a <a data-l10n-name="reportSignInLink">dajśo nam to k wěsći.</a>
 unblockCode-report-plaintext = Jolic nic, pomagajśo nam zadobywarje wótwoboraś a dajśo nam to k wěsći.
 verificationReminderFinal-subject = Slědne dopomnjeśe: Wobkšuśćo swójo konto
-verificationReminderFinal-description-2 = Pśed někotarymi njeźelami sćo załožył { -product-mozilla-account(case: "acc", capitalization: "lower") }, ale njejsćo jo wobkšuśił. Za wašu wěstotu wulašujomy konto, jolic se za pśiduce 24 góźin njewobkšuśijo.
+verificationReminderFinal-description-2 = Pśed někotarymi njeźelami sćo załožył { -product-mozilla-account(capitalization: "lower", case: "acc") }, ale njejsćo jo wobkšuśił. Za wašu wěstotu wulašujomy konto, jolic se za pśiduce 24 góźin njewobkšuśijo.
 confirm-account = Konto wobkšuśiś
 confirm-account-plaintext = { confirm-account }:
 verificationReminderFirst-subject-2 = Njezabywajśo swójo konto wobkšuśiś
 verificationReminderFirst-title-3 = Witajśo k { -brand-mozilla }!
-verificationReminderFirst-description-3 = Pśed někotarymi dnjami sćo załožył { -product-mozilla-account(case: "acc", capitalization: "lower") }, ale njejsćo jo wobkšuśił. Pšosym wobkšuśćo swójo konto w běgu 15 dnjow abo konto se awtomatiski wulašujo.
+verificationReminderFirst-description-3 = Pśed někotarymi dnjami sćo załožył { -product-mozilla-account(capitalization: "lower", case: "acc") }, ale njejsćo jo wobkšuśił. Pšosym wobkšuśćo swójo konto w běgu 15 dnjow abo konto se awtomatiski wulašujo.
 verificationReminderFirst-sub-description-3 = Njeskomuźćo wobglědowak, za kótaryž wy a waša priwatnosć na prědne městno stajatej.
 confirm-email-2 = Konto wobkšuśiś
 confirm-email-plaintext-2 = { confirm-email-2 }:
 verificationReminderFirst-action-2 = Konto wobkšuśiś
 verificationReminderSecond-subject-2 = Njezabywajśo swójo konto wobkšuśiś
 verificationReminderSecond-title-3 = Njeskomuźćo { -brand-mozilla }!
-verificationReminderSecond-description-4 = Pśed někotarymi dnjami sćo załožył { -product-mozilla-account(case: "acc", capitalization: "lower") }, ale njejsćo jo wobkšuśił. Pšosym wobkšuśćo swójo konto w běgu 10 dnjow abo konto se awtomatiski wulašujo.
+verificationReminderSecond-description-4 = Pśed někotarymi dnjami sćo załožył { -product-mozilla-account(capitalization: "lower", case: "acc") }, ale njejsćo jo wobkšuśił. Pšosym wobkšuśćo swójo konto w běgu 10 dnjow abo konto se awtomatiski wulašujo.
 verificationReminderSecond-second-description-3 = Waš { -product-mozilla-account } wam zmóžnja, swójo dožywjenje { -brand-firefox } pśez rědy synchronizěrowaś a dowólujo pśistup k wěcej priwatnosć šćitajucym produktam wót { -brand-mozilla }.
 verificationReminderSecond-sub-description-2 = Buźćo źěl našeje misije, internet do městna pśetworiś, kótaryž jo wótwórjony za kuždego.
 verificationReminderSecond-action-2 = Konto wobkšuśiś

@@ -732,7 +732,6 @@ auth-error-1062 = Redirecció no vàlida
 oauth-error-1000 = Hi ha hagut un problema. Tanqueu aquesta pestanya i torneu-ho a provar.
 
 
-passkey-registration-canceled-link = Més informació
 passkey-registration-error-not-supported-link = Més informació
 passkey-registration-error-could-not-complete-link = Més informació
 

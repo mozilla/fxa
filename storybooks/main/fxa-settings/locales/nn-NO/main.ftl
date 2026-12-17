@@ -760,7 +760,6 @@ page-passkey-add-cancel = Avbryt
 
 
 page-passkey-add-success = Passnøkkel oppretta
-page-passkey-add-error-system-v2 = Det oppstod eit problem med å opprette passnøkkelen din. Prøv igjen seinare.
 
 
 recent-activity-title = Nyleg kontoaktivitet
@@ -1083,7 +1082,6 @@ auth-error-218 = Klarte ikkje å fjerne gjenopprettingstelefonen, manglar reserv
 auth-error-219 = Dette telefonnummeret er registrert med for mange kontoar. Prøv eit anna nummer.
 auth-error-224 = Fann ikkje passnøkkel
 auth-error-225 = Passnøkkelen er allereie registrert
-auth-error-226 = Passnøkkelgrensa er nådd
 auth-error-227 = Mislykka passnøkkelautentisering
 auth-error-228 = Mislykka registrering av passnøkkel
 auth-error-233 = For å opprette ein passnøkkel må du konfigurere skjermlås, PIN-kode, fingeravtrykk eller ansiktsgjenkjenning på eininga eller sikkerheitsnøkkelen. Prøv deretter på nytt.
@@ -1111,33 +1109,12 @@ recovery-phone-number-ending-digits = Nummer som sluttar på { $lastFourPhoneNum
 oauth-error-1000 = Noko gjekk gale. Lat att fana og prøv på nytt.
 
 
-passkey-registration-error-not-allowed = Oppsett av passnøkkel mislykkast eller er ikkje tilgjengeleg. Prøv igjen eller vel ein annan metode.
-passkey-registration-error-not-allowed-existing = Oppsett av passnøkkel er ikkje tilgjengeleg på denne eininga. Anten er eininga allereie registrert, eller så vart oppsettet avbrote.
-passkey-registration-error-timeout = Oppsett av passnøkkel vart avbrote. Prøv igjen.
-passkey-registration-canceled-v2 = Oppsett av passnøkkel fekk tidsavbrot eller vart avbrote.
-passkey-registration-canceled-link = Les meir
-passkey-registration-error-not-supported-v2 = Nettlesaren eller eininga di støttar ikkje passnøklar.
 passkey-registration-error-not-supported-link = Les meir
-passkey-registration-error-could-not-complete = Oppsett av passnøkkel kunne ikkje fullførast. Prøv ein annan metode eller ei anna eining.
 passkey-registration-error-could-not-complete-link = Les meir
-passkey-registration-error-security = Passnøklar kan ikkje setjast opp på denne sida. Bruk den sikre nettstaden og prøv igjen.
-passkey-registration-error-invalid-state = Denne passnøkkelen er allereie registrert. Bruk han til å logge inn eller legg til ein annan passnøkkel.
-passkey-registration-error-not-readable = Vi klarte ikkje å få tilgang til autentiseringseininga. Prøv igjen eller vel ein annan metode.
-passkey-registration-error-constraint = Oppsett av passnøkkel er ikkje tilgjengeleg på denne eininga. Prøv ein annan metode eller eining.
-passkey-registration-error-unexpected = Mislykka oppsett av passnøkkel. Prøv igjen eller vel ein annan metode.
 passkey-authentication-trouble-heading = Klarte ikkje å logge inn med ein passnøkkel
 passkey-authentication-trouble-description = Prøv på nytt eller bruk ein annan påloggingsmetode.
 passkey-authentication-trouble-link = Slik brukar du passnøklar
-passkey-authentication-error-not-allowed = Innlogging med passnøkkel mislykkast eller er ikkje tilgjengeleg. Prøv igjen eller vel ein annan metode.
-passkey-authentication-error-not-allowed-existing = Oppsett av passnøkkel er ikkje tilgjengeleg på denne eininga. Prøv igjen eller vel ein annan metode.
-passkey-authentication-error-timeout = Førespurnaden om passnøkkel vart tidsavbroten. Prøv igjen.
 passkey-authentication-error-timeout-v2 = Tidsavbrot ved pålogging med passnøkkel. Prøv på nytt.
-passkey-authentication-error-not-supported-v2 = Nettlesaren eller eininga di støttar ikkje passnøklar.
-passkey-authentication-error-security = Passnøklar kan ikkje brukast på denne sida. Kontroller at du er på rett, sikker nettstad, og prøv igjen.
-passkey-authentication-error-invalid-state = Noko gjekk gale med passnøkkelen din. Prøv igjen eller bruk ein annan innloggingsmetode.
-passkey-authentication-error-not-readable = Vi klarte ikkje å få tilgang til autentiseringseininga. Prøv igjen eller bruk ein annan innloggingsmetode.
-passkey-authentication-error-unexpected = Noko gjekk gale. Prøv igjen eller vel ein annan innloggingsmetode.
-passkey-authentication-error-not-found = Passnøkkelen vart ikkje gjenkjend. Bruk ein annan innloggingsmetode.
 
 
 connect-another-device-signed-in-header = Du er logga inn på { -brand-firefox }

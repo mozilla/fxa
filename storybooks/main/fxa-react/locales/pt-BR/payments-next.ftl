@@ -205,17 +205,14 @@ next-coupon-submit = Aplicar
 
 ##
 
-
-# Component - Header
-
 payments-header-help =
-    .title = Ajuda
-    .aria-label = Ajuda
     .alt = Ajuda
+    .aria-label = Ajuda
+    .title = Ajuda
 payments-header-bento =
-    .title = Produtos da { -brand-mozilla }
-    .aria-label = Produtos da { -brand-mozilla }
     .alt = Logotipo da { -brand-mozilla }
+    .aria-label = Produtos da { -brand-mozilla }
+    .title = Produtos da { -brand-mozilla }
 payments-header-bento-close =
     .alt = Fechar
 payments-header-bento-tagline = Mais produtos da { -brand-mozilla } que protegem sua privacidade
@@ -235,8 +232,8 @@ payments-header-avatar-expanded-sign-out = Desconectar
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Carregando…
     .alt = Carregando…
+    .aria-label = Carregando…
 
 ## Payment method management page - Stripe
 

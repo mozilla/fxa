@@ -935,7 +935,6 @@ page-passkey-add-cancel = Zrušiť
 
 
 page-passkey-add-success = Prístupový kľúč bol vytvorený
-page-passkey-add-error-system-v2 = Pri vytváraní vášho prístupového kľúča sa vyskytol problém. Skúste to znova neskôr.
 
 
 recent-activity-title = Nedávna aktivita účtu
@@ -1262,7 +1261,6 @@ auth-error-218 = Telefón na obnovenie prístupu sa nepodarilo odstrániť, chý
 auth-error-219 = Toto telefónne číslo bolo zaregistrované s príliš veľkým počtom účtov. Skúste iné číslo.
 auth-error-224 = Prístupový kľúč sa nenašiel
 auth-error-225 = Prístupový kľúč je už zaregistrovaný
-auth-error-226 = Dosiahnutý limit prístupových kľúčov
 auth-error-227 = Overenie pomocou prístupového kľúča zlyhalo
 auth-error-228 = Registrácia prístupového kľúča zlyhala
 auth-error-233 = Ak chcete vytvoriť prístupový kľúč, nastavte si na zariadení alebo bezpečnostnom kľúči zámok obrazovky, PIN kód, odtlačok prsta alebo rozpoznávanie tváre. Potom to skúste znova.
@@ -1290,33 +1288,12 @@ recovery-phone-number-ending-digits = Číslo končiace na { $lastFourPhoneNumbe
 oauth-error-1000 = Niečo sa pokazilo. Prosím, zatvorte túto kartu a skúste to znova.
 
 
-passkey-registration-error-not-allowed = Nastavenie prístupového kľúča zlyhalo alebo nie je k dispozícii. Skúste to znova alebo vyberte inú metódu.
-passkey-registration-error-not-allowed-existing = Nastavenie prístupového kľúča nie je s týmto zariadením k dispozícii. Zariadenie už bolo zaregistrované alebo bol proces nastavenia zrušený.
-passkey-registration-error-timeout = Nastavenie prístupového kľúča bolo zrušené. Skúste to znova.
-passkey-registration-canceled-v2 = Časový limit nastavenia prístupového kľúča uplynul alebo nastavenie bolo zrušené.
-passkey-registration-canceled-link = Ďalšie informácie
-passkey-registration-error-not-supported-v2 = Váš prehliadač alebo zariadenie nepodporuje prístupové kľúče.
 passkey-registration-error-not-supported-link = Ďalšie informácie
-passkey-registration-error-could-not-complete = Nastavenie prístupového kľúča sa nepodarilo dokončiť. Skúste iný spôsob alebo zariadenie.
 passkey-registration-error-could-not-complete-link = Ďalšie informácie
-passkey-registration-error-security = Na tejto stránke nie je možné nastaviť prístupové kľúče. Použite zabezpečenú stránku a skúste to znova.
-passkey-registration-error-invalid-state = Tento prístupový kľúč je už zaregistrovaný. Použite ho na prihlásenie alebo pridajte iný prístupový kľúč.
-passkey-registration-error-not-readable = Nepodarilo sa nám získať prístup k overovaču. Skúste to znova alebo vyberte inú metódu.
-passkey-registration-error-constraint = Nastavenie prístupového kľúča nie je s týmto zariadením k dispozícii. Skúste iný spôsob alebo zariadenie.
-passkey-registration-error-unexpected = Nastavenie prístupového kľúča zlyhalo. Skúste to znova alebo vyberte inú metódu.
 passkey-authentication-trouble-heading = Nepodarilo sa prihlásiť pomocou prístupového kľúča
 passkey-authentication-trouble-description = Skúste to znova alebo použite inú možnosť prihlásenia.
 passkey-authentication-trouble-link = Ako používať prístupové kľúče
-passkey-authentication-error-not-allowed = Prihlásenie pomocou prístupového kľúča zlyhalo alebo nie je k dispozícii. Skúste to znova alebo vyberte inú metódu.
-passkey-authentication-error-not-allowed-existing = Nastavenie prístupového kľúča nie je s týmto zariadením k dispozícii. Skúste to znova alebo vyberte iný spôsob.
-passkey-authentication-error-timeout = Časový limit žiadosti o prístupový kľúč vypršal. Skúste to znova.
 passkey-authentication-error-timeout-v2 = Časový limit prihlásenia pomocou prístupového kľúča vypršal. Skúste to znova.
-passkey-authentication-error-not-supported-v2 = Váš prehliadač alebo zariadenie nepodporuje prístupové kľúče.
-passkey-authentication-error-security = Na tejto stránke nie je možné použiť prístupové kľúče. Skontrolujte, či ste na správnej zabezpečenej stránke a skúste to znova.
-passkey-authentication-error-invalid-state = Vyskytol sa problém s vaším prístupovým kľúčom. Skúste to znova alebo použite iný spôsob prihlásenia.
-passkey-authentication-error-not-readable = Nepodarilo sa nám získať prístup k overovaču. Skúste to znova alebo použite iný spôsob prihlásenia.
-passkey-authentication-error-unexpected = Vyskytla sa chyba. Skúste to znova alebo vyberte iný spôsob prihlásenia.
-passkey-authentication-error-not-found = Prístupový kľúč nebol rozpoznaný. Použite iný spôsob prihlásenia.
 
 
 connect-another-device-signed-in-header = Ste prihlásený/-á do { -brand-firefox(case: "gen") }

@@ -62,6 +62,10 @@ app-logo-alt-3 =
 
 
 
+badge-beta = Beta
+badge-new = Neu
+
+
 resend-code-success-banner-heading = Ein neuer Code wurde an Ihre E-Mail-Adresse gesendet.
 resend-link-success-banner-heading = Ein neuer Link wurde an Ihre E-Mail-Adresse gesendet.
 resend-success-banner-description = Fügen Sie { $accountsEmail } zu Ihren Kontakten hinzu, damit die E-Mail problemlos zugestellt wird.
@@ -784,7 +788,7 @@ page-passkey-add-cancel = Abbrechen
 
 
 page-passkey-add-success = Zugangsschlüssel erstellt
-page-passkey-add-error-system-v2 = Beim Erstellen Ihres Zugangsschlüssels ist ein Problem aufgetreten. Versuchen Sie es später erneut.
+page-passkey-add-error-system-v3 = Die Einrichtung des Passkeys konnte nicht abgeschlossen werden. Versuchen Sie es später erneut.
 
 
 recent-activity-title = Letzte Kontoaktivität
@@ -1040,6 +1044,7 @@ se-remove-email =
 se-refresh-email =
     .title = E-Mail-Adresse aktualisieren
 se-unverified-2 = unbestätigt
+se-unverified-3 = Unbestätigt
 se-resend-code-2 =
     Bestätigung erforderlich. <button>Senden Sie den Bestätigungscode erneut</button>,
     wenn er sich nicht in Ihrem Posteingang oder Spam-Ordner befindet.
@@ -1112,7 +1117,7 @@ auth-error-218 = Die Telefonnummer für die Wiederherstellung konnte nicht entfe
 auth-error-219 = Diese Telefonnummer wurde mit zu vielen Konten registriert. Bitte versuchen Sie es mit einer anderen Nummer.
 auth-error-224 = Zugangsschlüssel nicht gefunden
 auth-error-225 = Zugangsschlüssel bereits registriert
-auth-error-226 = Obergrenze für Zugangsschlüssel erreicht
+auth-error-226-2 = Passkey-Limit erreicht. Löschen Sie einen vorhandenen Passkey, um einen neuen zu erstellen.
 auth-error-227 = Authentifizierung mit Zugangsschlüssel fehlgeschlagen
 auth-error-228 = Registrierung des Zugangsschlüssels fehlgeschlagen
 auth-error-233 = Um einen Zugangsschlüssel zu erstellen, richten Sie eine Display-Sperre, eine PIN, einen Fingerabdruck oder eine Gesichtserkennung auf Ihrem Gerät oder Sicherheitsschlüssel ein. Versuchen Sie es dann erneut.
@@ -1140,33 +1145,22 @@ recovery-phone-number-ending-digits = Nummer endet auf { $lastFourPhoneNumber }
 oauth-error-1000 = Etwas ist schiefgegangen. Bitte schließen Sie diesen Tab und versuchen Sie es erneut.
 
 
-passkey-registration-error-not-allowed = Einrichtung des Zugangsschlüssels fehlgeschlagen oder nicht verfügbar. Versuchen Sie es erneut oder wählen Sie eine andere Methode.
-passkey-registration-error-not-allowed-existing = Die Einrichtung des Zugangsschlüssels ist für dieses Gerät nicht verfügbar. Entweder war das Gerät bereits registriert oder der Einrichtungsprozess wurde abgebrochen.
-passkey-registration-error-timeout = Einrichtung des Zugangsschlüssels wurde abgebrochen. Erneut versuchen
-passkey-registration-canceled-v2 = Beim Erstellen des Zugangsschlüssels trat eine Zeitüberschreitung auf oder der Vorgang wurde abgebrochen.
-passkey-registration-canceled-link = Weitere Informationen
-passkey-registration-error-not-supported-v2 = Ihr Browser oder Gerät unterstützt keine Zugangsschlüssel.
+passkey-registration-canceled-v3 = Passkey-Einrichtung abgebrochen. Versuchen Sie es erneut.
+passkey-registration-error-try-again = Die Einrichtung des Passkeys konnte nicht abgeschlossen werden. Versuchen Sie es erneut.
+passkey-registration-error-not-allowed-existing-v2 = Die Einrichtung des Passkeys konnte nicht abgeschlossen werden. Dieser Passkey ist möglicherweise bereits registriert.
+passkey-registration-error-timeout-v2 = Zeitüberschreitung beim Einrichten des Passkeys. Versuchen Sie es erneut.
+passkey-registration-error-not-supported-v3 = Ihr Browser oder Gerät unterstützt Passkeys möglicherweise nicht.
 passkey-registration-error-not-supported-link = Weitere Informationen
-passkey-registration-error-could-not-complete = Die Einrichtung des Zugangsschlüssels konnte nicht abgeschlossen werden. Probieren Sie eine andere Methode oder ein anderes Gerät aus.
+passkey-registration-error-could-not-complete-v2 = Die Passkey-Einrichtung konnte nicht abgeschlossen werden.
 passkey-registration-error-could-not-complete-link = Weitere Informationen
-passkey-registration-error-security = Auf dieser Seite können keine Zugangsschlüssel eingerichtet werden. Verwenden Sie die sichere Website und versuchen Sie es erneut.
-passkey-registration-error-invalid-state = Dieser Zugangsschlüssel ist bereits registriert. Verwenden Sie ihn, um sich anzumelden oder fügen Sie einen anderen Zugangsschlüssel hinzu.
-passkey-registration-error-not-readable = Wir konnten nicht auf die Authentifizierungsmethode zugreifen. Versuchen Sie es erneut oder wählen Sie eine andere Methode.
-passkey-registration-error-constraint = Das Einrichten von Zugangsschlüsseln ist für dieses Gerät nicht verfügbar. Versuchen Sie es mit einer anderen Methode oder einem anderen Gerät.
-passkey-registration-error-unexpected = Einrichtung des Zugangsschlüssels fehlgeschlagen. Versuchen Sie es erneut oder wählen Sie eine andere Methode.
+passkey-registration-error-invalid-state-v2 = Die Einrichtung des Passkeys konnte nicht abgeschlossen werden. Dieser Passkey ist bereits registriert.
+passkey-registration-error-constraint-v2 = Die Einrichtung des Passkeys konnte nicht abgeschlossen werden. Versuchen Sie es mit einem anderen Authentifikator erneut.
 passkey-authentication-trouble-heading = Anmeldung mit Zugangsschlüssel fehlgeschlagen
 passkey-authentication-trouble-description = Versuchen Sie es erneut, oder verwenden Sie eine andere Anmeldeoption.
 passkey-authentication-trouble-link = Wie man Zugangsschlüssel verwendet
-passkey-authentication-error-not-allowed = Anmeldung mit Zugangsschlüssel fehlgeschlagen oder nicht verfügbar. Versuchen Sie es erneut oder wählen Sie eine andere Methode.
-passkey-authentication-error-not-allowed-existing = Die Einrichtung des Zugangsschlüssels ist bei diesem Gerät nicht verfügbar. Bitte versuchen Sie es erneut oder wählen Sie eine andere Methode.
-passkey-authentication-error-timeout = Zeitüberschreitung bei Zugangsschlüssel-Anfrage. Bitte versuchen Sie es erneut.
 passkey-authentication-error-timeout-v2 = Zeitüberschreitung bei der Anmeldung mit Zugangsschlüssel. Versuchen Sie es erneut.
-passkey-authentication-error-not-supported-v2 = Ihr Browser oder Gerät unterstützt keine Zugangsschlüssel.
-passkey-authentication-error-security = Zugangsschlüssel können auf dieser Seite nicht verwendet werden. Überprüfen Sie, ob Sie sich auf der korrekten sicheren Website befinden und versuchen Sie es erneut.
-passkey-authentication-error-invalid-state = Mit Ihrem Zugangsschlüssel ist etwas schiefgegangen. Versuchen Sie es erneut oder verwenden Sie eine andere Anmeldemethode.
-passkey-authentication-error-not-readable = Wir konnten nicht auf die Authentifizierungsmethode zugreifen. Versuchen Sie es erneut oder wählen Sie eine andere Anmeldemethode.
-passkey-authentication-error-unexpected = Es trat ein Problem auf. Versuchen Sie es erneut oder wählen Sie eine andere Anmeldemethode.
-passkey-authentication-error-not-found = Zugangsschlüssel nicht erkannt. Eine andere Anmeldemethode verwenden.
+passkey-authentication-error-not-supported-v3 = Ihr Browser oder Gerät unterstützt möglicherweise keine Zugangsschlüssel.
+passkey-authentication-error-not-found-v2 = Passkey nicht erkannt. Versuchen Sie, sich auf andere Weise anzumelden.
 
 
 connect-another-device-signed-in-header = Sie sind bei { -brand-firefox } angemeldet

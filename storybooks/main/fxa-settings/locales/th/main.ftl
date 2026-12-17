@@ -668,7 +668,6 @@ page-passkey-add-cancel = ยกเลิก
 
 
 page-passkey-add-success = พาสคีย์ถูกสร้างแล้ว
-page-passkey-add-error-system-v2 = เกิดปัญหาในการสร้างพาสคีย์ของคุณ โปรดลองใหม่อีกครั้งในภายหลัง
 
 
 recent-activity-title = กิจกรรมในบัญชีล่าสุด
@@ -940,7 +939,6 @@ auth-error-218 = ไม่สามารถเอาเบอร์โทรศ
 auth-error-219 = หมายเลขโทรศัพท์นี้ถูกใช้ลงทะเบียนกับบัญชีต่างๆ มากเกินไป โปรดลองใช้หมายเลขอื่นแทน
 auth-error-224 = ไม่พบพาสคีย์
 auth-error-225 = พาสคีย์ถูกลงทะเบียนไว้แล้ว
-auth-error-226 = ถึงขีดจำกัดจำนวนพาสคีย์แล้ว
 auth-error-227 = การยืนยันตัวตนด้วยพาสคีย์ล้มเหลว
 auth-error-228 = การลงทะเบียนพาสคีย์ล้มเหลว
 auth-error-238 = ตรวจสอบพาสคีย์ล้มเหลว
@@ -966,24 +964,7 @@ recovery-phone-number-ending-digits = หมายเลขโทรศัพท
 oauth-error-1000 = มีความผิดพลาดบางประการ โปรดปิดแท็บนี้และลองใหม่อีกครั้ง
 
 
-passkey-registration-error-not-allowed = การตั้งค่าพาสคีย์ล้มเหลวหรือไม่พร้อมใช้งาน โปรดลองอีกครั้งหรือเลือกวิธีอื่นแทน
-passkey-registration-error-not-allowed-existing = การตั้งค่าพาสคีย์ไม่พร้อมใช้งานกับอุปกรณ์นี้ เนื่องจากอุปกรณ์ถูกลงทะเบียนไว้อยู่แล้ว หรือกระบวนการตั้งค่าถูกยกเลิก
-passkey-registration-error-timeout = การตั้งค่าพาสคีย์ถูกยกเลิก โปรดลองอีกครั้ง
-passkey-registration-error-not-supported-v2 = เบราว์เซอร์หรืออุปกรณ์ของคุณไม่รองรับพาสคีย์
 passkey-registration-error-not-supported-link = เรียนรู้เพิ่มเติม
-passkey-registration-error-security = ไม่สามารถตั้งค่าพาสคีย์ในหน้านี้ได้ โปรดใช้เว็บไซต์ที่ปลอดภัยแล้วลองอีกครั้ง
-passkey-registration-error-invalid-state = พาสคีย์นี้ถูกลงทะเบียนไว้แล้ว ใช้พาสคีย์นี้เพื่อลงชื่อเข้าหรือเพิ่มพาสคีย์อื่นแทน
-passkey-registration-error-not-readable = เราไม่สามารถเข้าถึงเครื่องมือยืนยันตัวตนได้ โปรดลองอีกครั้งหรือเลือกวิธีอื่นแทน
-passkey-registration-error-constraint = ไม่สามารถตั้งค่าพาสคีย์บนอุปกรณ์นี้ได้ โปรดลองใช้วิธีอื่นหรืออุปกรณ์อื่นแทน
-passkey-registration-error-unexpected = การตั้งค่าพาสคีย์ล้มเหลว โปรดลองอีกครั้งหรือเลือกวิธีอื่นแทน
-passkey-authentication-error-not-allowed = การลงชื่อเข้าด้วยพาสคีย์ล้มเหลวหรือไม่พร้อมใช้งาน โปรดลองอีกครั้งหรือเลือกวิธีอื่นแทน
-passkey-authentication-error-not-allowed-existing = การตั้งค่าพาสคีย์ไม่พร้อมใช้งานกับอุปกรณ์นี้ โปรดลองอีกครั้งหรือเลือกใช้วิธีอื่น
-passkey-authentication-error-timeout = คำขอพาสคีย์หมดเวลา โปรดลองใหม่อีกครั้ง
-passkey-authentication-error-not-supported-v2 = เบราว์เซอร์หรืออุปกรณ์ของคุณไม่รองรับพาสคีย์
-passkey-authentication-error-security = ไม่สามารถใช้พาสคีย์ในหน้านี้ ตรวจสอบว่าคุณอยู่ในเว็บไซต์ที่ถูกต้องปลอดภัยแล้วลองอีกครั้ง
-passkey-authentication-error-invalid-state = มีปัญหาบางอย่างกับพาสคีย์ของคุณ โปรดลองอีกครั้งหรือใช้วิธีลงชื่อเข้าอื่น
-passkey-authentication-error-not-readable = เราไม่สามารถเข้าถึงเครื่องมือยืนยันตัวตนได้ โปรดลองอีกครั้งหรือใช้วิธีลงชื่อเข้าอื่น
-passkey-authentication-error-unexpected = มีปัญหาบางอย่าง โปรดลองอีกครั้งหรือใช้วิธีลงชื่อเข้าอื่น
 
 
 connect-another-device-signed-in-header = คุณได้ลงชื่อเข้า { -brand-firefox } แล้ว

@@ -122,17 +122,14 @@ next-coupon-submit = Virkja
 
 ##
 
-
-# Component - Header
-
 payments-header-help =
-    .title = Hjálp
-    .aria-label = Hjálp
     .alt = Hjálp
+    .aria-label = Hjálp
+    .title = Hjálp
 payments-header-bento =
-    .title = { -brand-mozilla } hugbúnaður
-    .aria-label = { -brand-mozilla } hugbúnaður
     .alt = { -brand-mozilla } táknmerki
+    .aria-label = { -brand-mozilla } hugbúnaður
+    .title = { -brand-mozilla } hugbúnaður
 payments-header-bento-close =
     .alt = Loka
 payments-header-bento-tagline = Fleiri vörur frá { -brand-mozilla } sem vernda friðhelgi þína
@@ -152,8 +149,8 @@ payments-header-avatar-expanded-sign-out = Skrá út
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Hleður…
     .alt = Hleður…
+    .aria-label = Hleður…
 
 ## Payment method management page - Stripe
 

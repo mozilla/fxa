@@ -340,18 +340,12 @@ next-coupon-submit = Tapasse
 
 free-trial-content-trial-expires = Dyn fergeze proefperioade ferrint op { $date }.
 free-trial-content-trial-cancelled = Jo fergeze proefperioade is opsein.
-
-# Charge info strings - with tax, per interval
-
 free-trial-content-charge-info-with-tax-day = Oan it ein fan de fergeze proefperioade op { $date } wurdt yn ’e dei { $amount } + { $tax } btw yn rekkening brocht.
 free-trial-content-charge-info-with-tax-week = Oan it ein fan de fergeze proefperioade op { $date } wurdt yn ’e wike { $amount } + { $tax } btw yn rekkening brocht.
 free-trial-content-charge-info-with-tax-month = Oan it ein fan de fergeze proefperioade op { $date } wurdt yn ’e moanne { $amount } + { $tax } btw yn rekkening brocht.
 free-trial-content-charge-info-with-tax-halfyear = Oan it ein fan de fergeze proefperioade op { $date } wurdt yn ’e 6 moannen { $amount } + { $tax } btw yn rekkening brocht.
 free-trial-content-charge-info-with-tax-year = Oan it ein fan de fergeze proefperioade op { $date } wurdt yn it jier { $amount } + { $tax } btw yn rekkening brocht.
 free-trial-content-charge-info-with-tax-default = Oan it ein fan de fergeze proefperioade op { $date } wurdt { $amount } + { $tax } btw yn rekkening brocht.
-
-# Charge info strings - no tax, per interval
-
 free-trial-content-charge-info-no-tax-day = Oan it ein fan de fergeze proefperioade op { $date } wurdt yn ’e dei { $amount } yn rekkening brocht.
 free-trial-content-charge-info-no-tax-week = Oan it ein fan de fergeze proefperioade op { $date } wurdt yn ’e wike { $amount } yn rekkening brocht.
 free-trial-content-charge-info-no-tax-month = Oan it ein fan de fergeze proefperioade op { $date } wurdt yn ’e moanne { $amount } yn rekkening brocht.
@@ -385,17 +379,14 @@ free-trial-content-link-view-invoice-aria = Faktuer foar { $productName } besjen
 free-trial-content-trial-ended = Jo fergeze proefperioade ôfrûn op <bold>{ $date }</bold>.
 free-trial-content-could-not-process-payment = Wy koene jo betelling net ferwurkje. Wurkje jo betellingsmetoade by om tagong te werstellen. De ferwurking kin oant 24 oeren duorje en kin ferskille per bank of betellingsmetoade.
 free-trial-content-button-update-payment = Betellingsmetoade bywurkje
-
-# Component - Header
-
 payments-header-help =
-    .title = Help
-    .aria-label = Help
     .alt = Help
+    .aria-label = Help
+    .title = Help
 payments-header-bento =
-    .title = { -brand-mozilla }-produkten
-    .aria-label = { -brand-mozilla }-produkten
     .alt = { -brand-mozilla }-logo
+    .aria-label = { -brand-mozilla }-produkten
+    .title = { -brand-mozilla }-produkten
 payments-header-bento-close =
     .alt = Slute
 payments-header-bento-tagline = Mear produkten fan { -brand-mozilla } dy’t jo privacy beskermje
@@ -435,8 +426,8 @@ interstitial-offer-button-keep-subscription = Abonnemint behâlde
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Lade…
     .alt = Lade…
+    .aria-label = Lade…
 
 ## Payment method management page - Stripe
 

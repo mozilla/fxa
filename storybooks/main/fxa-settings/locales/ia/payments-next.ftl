@@ -342,18 +342,12 @@ next-coupon-submit = Applicar
 
 free-trial-content-trial-expires = Tu prova gratuite expira le { $date }.
 free-trial-content-trial-cancelled = Tu prova gratuite ha essite cancellate.
-
-# Charge info strings - with tax, per interval
-
 free-trial-content-charge-info-with-tax-day = Te sera cargate { $amount } + taxa de { $tax } per die post que le prova gratuite fini le { $date }.
 free-trial-content-charge-info-with-tax-week = Te sera cargate { $amount } + taxa de { $tax } per septimana post que le prova gratuite fini le { $date }.
 free-trial-content-charge-info-with-tax-month = Te sera cargate { $amount } + taxa de { $tax } cata mense post que le prova gratuite fini le { $date }.
 free-trial-content-charge-info-with-tax-halfyear = Te sera cargate { $amount } + taxa de { $tax } cata sex menses post que le prova gratuite fini le { $date }.
 free-trial-content-charge-info-with-tax-year = Te sera cargate { $amount } + taxa de { $tax } per anno post que le prova gratuite fini le { $date }.
 free-trial-content-charge-info-with-tax-default = Te sera cargate { $amount } + taxa de { $tax } post que le prova gratuite fini le { $date }.
-
-# Charge info strings - no tax, per interval
-
 free-trial-content-charge-info-no-tax-day = Te sera cargate { $amount } per die post que le prova gratuite fini le { $date }.
 free-trial-content-charge-info-no-tax-week = Te sera cargate { $amount } per septimana post que le prova gratuite fini le { $date }.
 free-trial-content-charge-info-no-tax-month = Te sera cargate { $amount } cata mense post que le prova gratuite fini le { $date }.
@@ -387,17 +381,14 @@ free-trial-content-link-view-invoice-aria = Vider le factura pro { $productName 
 free-trial-content-trial-ended = Tu prova gratuite expirava le <bold>{ $date }</bold>.
 free-trial-content-could-not-process-payment = Impossibile tractar tu pagamento. Actualisa tu methodo de pagamento pro restaurar le accesso. Le tractamento pote prender usque 24 horas e pote variar per banca o methodo de pagamento.
 free-trial-content-button-update-payment = Actualisar methodo de pagamento
-
-# Component - Header
-
 payments-header-help =
-    .title = Adjuta
-    .aria-label = Adjuta
     .alt = Adjuta
+    .aria-label = Adjuta
+    .title = Adjuta
 payments-header-bento =
-    .title = Productos { -brand-mozilla }
-    .aria-label = Productos { -brand-mozilla }
     .alt = Logo { -brand-mozilla }
+    .aria-label = Productos { -brand-mozilla }
+    .title = Productos { -brand-mozilla }
 payments-header-bento-close =
     .alt = Clauder
 payments-header-bento-tagline = Altere productos { -brand-mozilla } que protege tu confidentialitate
@@ -437,8 +428,8 @@ interstitial-offer-button-keep-subscription = Mantener abonamento
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Cargante…
     .alt = Cargante…
+    .aria-label = Cargante…
 
 ## Payment method management page - Stripe
 

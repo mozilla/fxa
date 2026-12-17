@@ -229,17 +229,14 @@ next-coupon-submit = Apliche
 
 ##
 
-
-# Component - Header
-
 payments-header-help =
-    .title = Jutori
-    .aria-label = Jutori
     .alt = Aiût
+    .aria-label = Jutori
+    .title = Jutori
 payments-header-bento =
-    .title = Prodots { -brand-mozilla }
-    .aria-label = Prodots { -brand-mozilla }
     .alt = Logo { -brand-mozilla }
+    .aria-label = Prodots { -brand-mozilla }
+    .title = Prodots { -brand-mozilla }
 payments-header-bento-close =
     .alt = Siere
 payments-header-bento-tagline = Altris prodots di { -brand-mozilla } che a protezin la tô riservatece
@@ -259,8 +256,8 @@ payments-header-avatar-expanded-sign-out = Disconet
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Daûr a cjariâ…
     .alt = Cjariament in cors…
+    .aria-label = Daûr a cjariâ…
 
 ## Payment method management page - Stripe
 

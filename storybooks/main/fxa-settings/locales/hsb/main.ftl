@@ -62,6 +62,10 @@ app-logo-alt-3 =
 
 
 
+badge-beta = Beta
+badge-new = Nowy
+
+
 resend-code-success-banner-heading = Nowy kod je so na wašu e-mejlowu adresu pósłał.
 resend-link-success-banner-heading = Nowy wotkaz je so na wašu e-mejlowu adresu pósłał.
 resend-success-banner-description = Přidajće swojim kontaktam { $accountsEmail }, zo byšće dodaće bjez problemow zawěsćił.
@@ -796,7 +800,7 @@ page-passkey-add-cancel = Přetorhnyć
 
 
 page-passkey-add-success = Hesłowy kluč je so wutworił
-page-passkey-add-error-system-v2 = Při wutworjenju wašeho hesłoweho kluča je problem nastał. Spytajće pozdźišo hišće raz.
+page-passkey-add-error-system-v3 = Konfiguracija hesłoweho kluča njeda so dokónčić. Spytajće pozdźišo hišće raz.
 
 
 recent-activity-title = Najnowša kontowa aktiwita
@@ -1056,6 +1060,7 @@ se-remove-email =
 se-refresh-email =
     .title = E-mejlowu adresu aktualizować
 se-unverified-2 = njewobkrućeny
+se-unverified-3 = Njewobkrućeny
 se-resend-code-2 =
     Wobkručenje trěbne. <button>Sćelće wobkrućenski kod znowa</button>,
     jeli we wašim rjadowaku póstoweho dochada abo w spamowym rjadowaku njeje.
@@ -1128,7 +1133,7 @@ auth-error-218 = Njeje móžno wobnowjenski telefon wotstronić, awtentifikacisk
 auth-error-219 = Tute telefonowe čisło je so z přewjele kontami zregistrowało. Prošu spytajće druhe čisło.
 auth-error-224 = Hesłowy kluč njeje so namakał
 auth-error-225 = Hesłowy kluč je hižo zregistrowany
-auth-error-226 = Limit za hesłowy kluč docpěty
+auth-error-226-2 = Limit za hesłowe kluče je docpěty. Zhašejće jedyn, zo byšće druhi wutworił.
 auth-error-227 = Awtentifikacija hesłoweho kluča njeje so poradźiła
 auth-error-228 = Registracija hesłoweho kluča njeje so poradźiła
 auth-error-233 = Zo byšće hesłowy kluč wutworił, konfigurujće zawěru wobrazowki, PIN, porstowy wotćišć abo wobličowe spóznaće na swojim graće abo wěstotnym kluču. Spytajće potom hišće raz.
@@ -1156,33 +1161,22 @@ recovery-phone-number-ending-digits = Čisło, kotrež so na { $lastFourPhoneNum
 oauth-error-1000 = Něšto je so nimokuliło. Prošu začińće tutón rajtark a spytajće hišće raz.
 
 
-passkey-registration-error-not-allowed = Konfiguracija hesłoweho kluča njeje so poradźiła abo njeje k dispoziciji. Spytajće hišće raz abo wubjerće druhu metodu.
-passkey-registration-error-not-allowed-existing = Konfiguracija hesłoweho kluča z tutym gratom k dispoziciji njeje. Pak je grat hižo zregistrowany pak konfiguraciski proces je so přetorhnył.
-passkey-registration-error-timeout = Konfiguracija hesłoweho kluča je so přetorhnyła. Spytajće hišće raz.
-passkey-registration-canceled-v2 = Konfiguracija hesłoweho kluča je čas překročiła abo je so přetorhnyła.
-passkey-registration-canceled-link = Dalše informacije
-passkey-registration-error-not-supported-v2 = Waš wobhladowak abo grat hesłowe kluče njepodpěruje.
+passkey-registration-canceled-v3 = Konfiguracija hesłoweho kluča je so přetorhnyła. Spytajće hišće raz.
+passkey-registration-error-try-again = Konfiguracija hesłoweho kluča njeda so dokónčić. Spytajće hišće raz.
+passkey-registration-error-not-allowed-existing-v2 = Konfiguracija hesłoweho kluča njeda so dokónčić. Tutón hesłowy kluč je snano hižo zregistrowany.
+passkey-registration-error-timeout-v2 = Konfiguracija hesłoweho kluča je čas překročiła. Spytajće hišće raz.
+passkey-registration-error-not-supported-v3 = Waš wobhladowak abo grat snano hesłowe kluče njepodpěruje.
 passkey-registration-error-not-supported-link = Dalše informacije
-passkey-registration-error-could-not-complete = Konfiguracija hesłoweho kluča njeda so dokónčić. Spytajće druhu metodu abo druhi grat.
+passkey-registration-error-could-not-complete-v2 = Konfiguracija hesłoweho kluča njeda so dokónčić.
 passkey-registration-error-could-not-complete-link = Dalše informacije
-passkey-registration-error-security = Hesłowe kluče njedadźa so na tutej stronje konfigurować. Wužiwajće wěste sydło a spytajće hišće raz.
-passkey-registration-error-invalid-state = Tutón hesłowy kluč je hižo zregistrowany. Wužiwajće jón, zo byšće so přizjewił abo přidajće druhi hesłowy kluč.
-passkey-registration-error-not-readable = Njemóžachmy přistup k awtentifikatorej dóstać. Spytajće hišće raz abo wubjerće druhu metodu.
-passkey-registration-error-constraint = Konfiguracija hesłoweho kluča z tutym gratom k dispoziciji njeje. Spytajće druhu metodu abo druhi grat.
-passkey-registration-error-unexpected = Konfiguracija hesłoweho kluča njeje so poradźiła. Spytajće hišće raz abo wubjerće druhu metodu.
+passkey-registration-error-invalid-state-v2 = Konfiguracija hesłoweho kluča njeda so dokónčić. Tutón hesłowy kluč je hižo zregistrowany.
+passkey-registration-error-constraint-v2 = Konfiguracija hesłoweho kluča njeda so dokónčić. Spytajće z druhim srědkom awtentifikacije hišće raz.
 passkey-authentication-trouble-heading = Přizjewjenje z hesłowym klučom njeje móžne
 passkey-authentication-trouble-description = Spytajće hišće raz abo wužiwajće druhu přizjewjensku móžnosć.
 passkey-authentication-trouble-link = Kak so hesłowe kluče wužiwaja
-passkey-authentication-error-not-allowed = Přizjewjenje z hesłowym klučom njeje so poradźiło abo njeje k dispoziciji. Spytajće hišće raz abo wubjerće druhu metodu.
-passkey-authentication-error-not-allowed-existing = Konfiguracija hesłoweho kluča z tutym gratom k dispoziciji njeje. Spytajće prošu hišće raz abo wubjerće druhu metodu.
-passkey-authentication-error-timeout = Překročenje časa při naprašowanju hesłoweho kluča. Spytajće prošu hišće raz.
 passkey-authentication-error-timeout-v2 = Přizjewjenje z hesłowym klučom je čas překročił. Spytajće hišće raz.
-passkey-authentication-error-not-supported-v2 = Waš wobhladowak abo grat hesłowe kluče njepodpěruje.
-passkey-authentication-error-security = Hesłowe kluče njedadźa so na tutej stronje wužiwać. Přepruwujće, hač sće na korektnym wěstym sydle a spytajće hišće raz.
-passkey-authentication-error-invalid-state = Něšto je so z wašim hesłowym klučom nimokuliło. Spytajće hišće raz abo wužiwajće druhu přizjewjensku metodu.
-passkey-authentication-error-not-readable = Njemóžachmy přistup k awtentifikatorej dóstać. Spytajće hišće raz abo wubjerće druhu přizjewjensku metodu.
-passkey-authentication-error-unexpected = Něšto je so nimokuliło. Spytajće hišće raz abo wubjerće druhu přizjewjensku metodu.
-passkey-authentication-error-not-found = Hesłowy kluč njeje so spóznał. Wužiwajće druhu přizjewjensku metodu.
+passkey-authentication-error-not-supported-v3 = Waš wobhladowak abo grat snano hesłowe kluče njepodpěruje.
+passkey-authentication-error-not-found-v2 = Hesłowy kluč njeje so spóznał. Spytajće so z druhej metodu přizjewić.
 
 
 connect-another-device-signed-in-header = Sće pola { -brand-firefox } přizjewjeny

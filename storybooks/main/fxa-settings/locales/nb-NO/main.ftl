@@ -788,7 +788,6 @@ page-passkey-add-cancel = Avbryt
 
 
 page-passkey-add-success = Passnøkkel opprettet
-page-passkey-add-error-system-v2 = Det oppstod et problem med å opprette passnøkkelen din. Prøv igjen senere.
 
 
 recent-activity-title = Nylig kontoaktivitet
@@ -1105,7 +1104,6 @@ auth-error-218 = Kan ikke fjerne gjenopprettingstelefonen, mangler reserve-auten
 auth-error-219 = Dette telefonnummeret er registrert med for mange kontoer. Prøv et annet nummer.
 auth-error-224 = Fant ikke passnøkkel
 auth-error-225 = Passnøkkelen er allerede registrert
-auth-error-226 = Passnøkkelgrensen er nådd
 auth-error-227 = Passnøkkelautentisering mislyktes
 auth-error-228 = Registrering av passnøkkel mislyktes
 auth-error-233 = For å opprette en passnøkkel må du konfigurere skjermlås, PIN-kode, fingeravtrykk eller ansiktsgjenkjenning på enheten eller sikkerhetsnøkkelen. Prøv deretter på nytt.
@@ -1133,33 +1131,12 @@ recovery-phone-number-ending-digits = Nummer som slutter på { $lastFourPhoneNum
 oauth-error-1000 = Noe gikk galt. Lukk denne fanen og prøv på nytt.
 
 
-passkey-registration-error-not-allowed = Oppsett av passnøkkel mislyktes eller er ikke tilgjengelig. Prøv igjen eller velg en annen metode.
-passkey-registration-error-not-allowed-existing = Oppsett av passnøkkel er ikke tilgjengelig på denne enheten. Enten er enheten allerede registrert, eller så ble oppsettet avbrutt.
-passkey-registration-error-timeout = Oppsett av passnøkkel ble avbrutt. Prøv igjen.
-passkey-registration-canceled-v2 = Oppsett av passnøkkel fikk tidsavbrudd eller ble avbrutt.
-passkey-registration-canceled-link = Les mer
-passkey-registration-error-not-supported-v2 = Nettleseren eller enheten din støtter ikke passnøkler.
 passkey-registration-error-not-supported-link = Les mer
-passkey-registration-error-could-not-complete = Oppsett av passnøkkel kunne ikke fullføres. Prøv en annen metode eller en annen enhet.
 passkey-registration-error-could-not-complete-link = Les mer
-passkey-registration-error-security = Passnøkler kan ikke settes opp på denne siden. Bruk det sikre nettstedet og prøv igjen.
-passkey-registration-error-invalid-state = Denne passnøkkelen er allerede registrert. Bruk den til å logge inn eller legg til en annen passnøkkel.
-passkey-registration-error-not-readable = Vi fikk ikke tilgang til autentiseringsenheten. Prøv igjen eller velg en annen metode.
-passkey-registration-error-constraint = Oppsett av passnøkkel er ikke tilgjengelig på denne enheten. Prøv en annen metode eller enhet.
-passkey-registration-error-unexpected = Oppsett av passnøkkel mislyktes. Prøv igjen eller velg en annen metode.
 passkey-authentication-trouble-heading = Kunne ikke logge inn med en passnøkkel
 passkey-authentication-trouble-description = Prøv på nytt eller bruk en annen påloggingsmetode.
 passkey-authentication-trouble-link = Slik bruker du passnøkler
-passkey-authentication-error-not-allowed = Innlogging med passnøkkel mislyktes eller er ikke tilgjengelig. Prøv igjen eller velg en annen metode.
-passkey-authentication-error-not-allowed-existing = Oppsett av passnøkkel er ikke tilgjengelig på denne enheten. Prøv igjen eller velg en annen metode.
-passkey-authentication-error-timeout = Forespørselen om passnøkkel ble tidsavbrutt. Prøv igjen.
 passkey-authentication-error-timeout-v2 = Tidsavbrudd ved pålogging med passnøkkel. Prøv på nytt.
-passkey-authentication-error-not-supported-v2 = Nettleseren eller enheten din støtter ikke passnøkler.
-passkey-authentication-error-security = Passnøkler kan ikke brukes på denne siden. Kontroller at du er på riktig sikkert nettsted og prøv igjen.
-passkey-authentication-error-invalid-state = Noe gikk galt med passnøkkelen din. Prøv igjen eller bruk en annen innloggingsmetode.
-passkey-authentication-error-not-readable = Vi fikk ikke tilgang til autentiseringsenheten. Prøv igjen eller bruk en annen innloggingsmetode.
-passkey-authentication-error-unexpected = Noe gikk galt. Prøv igjen eller velg en annen innloggingsmetode.
-passkey-authentication-error-not-found = Passnøkkelen ble ikke gjenkjent. Bruk en annen innloggingsmetode.
 
 
 connect-another-device-signed-in-header = Du er logget inn på { -brand-firefox }

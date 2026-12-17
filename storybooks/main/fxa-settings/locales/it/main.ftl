@@ -78,6 +78,10 @@ app-logo-alt-3 =
 
 
 
+badge-beta = Beta
+badge-new = Novità
+
+
 resend-code-success-banner-heading = È stato inviato un nuovo codice alla tua email.
 resend-link-success-banner-heading = È stato inviato un nuovo link al tuo indirizzo email.
 resend-success-banner-description = Aggiungi { $accountsEmail } ai tuoi contatti per garantire una consegna senza problemi.
@@ -798,7 +802,7 @@ page-passkey-add-cancel = Annulla
 
 
 page-passkey-add-success = Passkey creata
-page-passkey-add-error-system-v2 = Si è verificato un problema durante la creazione della passkey. Riprova più tardi.
+page-passkey-add-error-system-v3 = Impossibile completare la configurazione della passkey. Riprova più tardi.
 
 
 recent-activity-title = Attività recente dell’account
@@ -1048,6 +1052,7 @@ se-remove-email =
 se-refresh-email =
     .title = Aggiorna l’email
 se-unverified-2 = non confermato
+se-unverified-3 = Non confermato
 se-resend-code-2 = Da confermare. <button>Invia di nuovo il codice di conferma</button> se non lo trovi nella casella di posta in arrivo o nello spam.
 se-make-primary = Rendi principale
 se-default-content = Usala per accedere all’account se non riesci a effettuare l’accesso con l’email principale.
@@ -1114,7 +1119,7 @@ auth-error-218 = Impossibile rimuovere il telefono per il recupero dell’accoun
 auth-error-219 = Questo numero di telefono è stato registrato con troppi account. Prova con un numero diverso.
 auth-error-224 = Passkey non trovata
 auth-error-225 = Passkey già registrata
-auth-error-226 = Raggiunto il limite di passkey
+auth-error-226-2 = Hai raggiunto il limite di passkey. Eliminane una per crearne un'altra.
 auth-error-227 = Autenticazione con passkey non riuscita
 auth-error-228 = Registrazione passkey non riuscita
 auth-error-233 = Per creare una passkey, configura un blocco schermo, un PIN, l’impronta digitale o il riconoscimento facciale sul tuo dispositivo o sulla chiave di sicurezza. Poi riprova.
@@ -1142,33 +1147,22 @@ recovery-phone-number-ending-digits = Numero che termina con { $lastFourPhoneNum
 oauth-error-1000 = Si è verificato un problema. Chiudi questa scheda e riprova.
 
 
-passkey-registration-error-not-allowed = La configurazione della passkey non è riuscita o non è disponibile. Riprova o scegli un altro metodo.
-passkey-registration-error-not-allowed-existing = La configurazione della passkey non è disponibile con questo dispositivo. Potrebbe essere già stato registrato oppure la procedura di configurazione è stata annullata.
-passkey-registration-error-timeout = La configurazione della passkey è stata annullata. Riprova.
-passkey-registration-canceled-v2 = Il tempo disponibile per la configurazione della passkey è scaduto oppure la procedura è stata annullata.
-passkey-registration-canceled-link = Ulteriori informazioni
-passkey-registration-error-not-supported-v2 = Il tuo browser o dispositivo non supporta le passkey.
+passkey-registration-canceled-v3 = Configurazione della passkey annullata. Riprova.
+passkey-registration-error-try-again = Impossibile completare la configurazione della passkey. Riprova.
+passkey-registration-error-not-allowed-existing-v2 = Impossibile completare la configurazione della passkey. Questa passkey potrebbe essere già registrata.
+passkey-registration-error-timeout-v2 = Tempo scaduto per la configurazione della passkey. Riprova.
+passkey-registration-error-not-supported-v3 = Il browser o il dispositivo in uso potrebbero non supportare le passkey.
 passkey-registration-error-not-supported-link = Ulteriori informazioni
-passkey-registration-error-could-not-complete = Impossibile completare la configurazione della passkey. Prova con un altro metodo o dispositivo.
+passkey-registration-error-could-not-complete-v2 = Impossibile completare la configurazione della passkey.
 passkey-registration-error-could-not-complete-link = Ulteriori informazioni
-passkey-registration-error-security = Non è possibile impostare passkey in questa pagina. Utilizza il sito sicuro e riprova.
-passkey-registration-error-invalid-state = Questa passkey è già registrata. Utilizzala per accedere o aggiungi un’altra passkey.
-passkey-registration-error-not-readable = Impossibile accedere al dispositivo di autenticazione. Riprova o scegli un altro metodo.
-passkey-registration-error-constraint = La configurazione della passkey non è disponibile con questo dispositivo. Prova con un altro metodo o dispositivo.
-passkey-registration-error-unexpected = Configurazione passkey non riuscita. Riprova o scegli un altro metodo.
+passkey-registration-error-invalid-state-v2 = Impossibile completare la configurazione della passkey. Questa passkey è già registrata.
+passkey-registration-error-constraint-v2 = Impossibile completare la configurazione della passkey. Riprova con un altro autenticatore.
 passkey-authentication-trouble-heading = Impossibile accedere con una passkey
 passkey-authentication-trouble-description = Riprova o utilizza un’altra opzione di accesso.
 passkey-authentication-trouble-link = Come utilizzare le passkey
-passkey-authentication-error-not-allowed = Accesso con passkey non riuscito o non disponibile. Riprova o scegli un altro metodo.
-passkey-authentication-error-not-allowed-existing = La configurazione della passkey non è possibile con questo dispositivo. Prova di nuovo oppure seleziona un metodo alternativo.
-passkey-authentication-error-timeout = Richiesta passkey scaduta. Riprova.
 passkey-authentication-error-timeout-v2 = Tempo esaurito per l’accesso con passkey. Riprova.
-passkey-authentication-error-not-supported-v2 = Il tuo browser o dispositivo non supporta le passkey.
-passkey-authentication-error-security = Non è possibile utilizzare passkey in questa pagina. Verifica di essere sul sito sicuro corretto e riprova.
-passkey-authentication-error-invalid-state = Si è verificato un errore con la passkey. Riprova o utilizza un altro metodo di accesso.
-passkey-authentication-error-not-readable = Impossibile accedere al dispositivo di autenticazione. Riprova o utilizza un altro metodo di accesso.
-passkey-authentication-error-unexpected = Si è verificato un errore. Riprova o scegli un altro metodo di accesso.
-passkey-authentication-error-not-found = Passkey non riconosciuta. Utilizza un altro metodo di accesso.
+passkey-authentication-error-not-supported-v3 = Il browser o il dispositivo in uso potrebbero non supportare le passkey.
+passkey-authentication-error-not-found-v2 = Passkey non riconosciuta. Prova ad accedere con un altro metodo.
 
 
 connect-another-device-signed-in-header = Hai eseguito l’accesso a { -brand-firefox }

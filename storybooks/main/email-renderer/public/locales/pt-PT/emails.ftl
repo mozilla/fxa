@@ -271,6 +271,13 @@ postAddPasskey-sync-note = Por favor, note que a sua palavra-passe irá continua
 postAddPasskey-learn-more = Saber mais
 postAddPasskey-requested-from = Solicitou isto a partir de:
 postAddPasskey-action = Gerir conta
+postAddPassword-subject = Palavra-passe criada
+postAddPassword-preview = Agora pode iniciar sessão com a sua palavra-passe
+postAddPassword-title = Criou uma palavra-passe
+postAddPassword-description = Agora pode utilizar a sua palavra-passe para iniciar sessão nos seus { -product-mozilla-account }.
+# Colon is followed by user device info on a separate line (e.g., "Firefox Nightly on Mac OSX 10.11")
+postAddPassword-requested-from = Solicitou isto a partir de:
+postAddPassword-action = Gerir conta
 postAddRecoveryPhone-subject = Telefone de recuperação adicionado
 postAddRecoveryPhone-preview = Conta protegida por autenticação de dois passos
 postAddRecoveryPhone-title-v2 = Adicionou um número de telefone de recuperação

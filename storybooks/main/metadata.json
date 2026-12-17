@@ -1,8 +1,8 @@
 {
-  "commit": "b01f4de63b9e9994fe5baa4e74ab0186c91e98cb",
-  "summary": "feat(settings): add a Badge for unconfirmed email and FormChoice (#21998)",
-  "description": "Because:\n\n- FxA has no shared badge, and the unconfirmed email and FormChoice badges use one-off styles.\n\nThis commit:\n\n- Adds a Badge component with default, beta, new and warning types and an optional icon.\n- Shows the unconfirmed secondary email status as a Warning badge.\n- Shows FormChoice option badges as Default badges.\n- Adds light and dark badge tokens in the design-tokens lib.\n\nCloses FXA-15250\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797525684000,
+  "commit": "cb15fe5054d2accc8bea700439da363360faa27b",
+  "summary": "fix(admin-panel): show risk signals inside the Fraud Risk section (#22038)",
+  "description": "* fix(admin-panel): show risk signals inside the Fraud Risk section\n\nBecause:\n\n* The signal list rendered as a separate bordered table with no heading, so it looked like its own section\n\nThis commit:\n\n* Moves the signal table into a \"Signals\" row of the Fraud Risk table\n* Puts the override row last as \"Fraud Risk Override\": only the button when unset, hidden from groups that can't override\n* Tints the band cell for high and medium bands and the override cell when set, and changes the clean text to \"No risk signals.\"\n* Adds RiskBand stories, mocks shared with the tests, and Storybook stubs for the override calls\n\nCloses #FXA-15441\n\n* chore(admin-panel): drop RiskBand stories and shared mocks\n\nBecause:\n\n* The stories and shared mocks were only needed for screenshots, and the PR should stay small\n\nThis commit:\n\n* Removes the RiskBand stories, mocks and Storybook override stubs\n* Restores the inline test fixtures and drops the signals-nesting test\n\nCloses #FXA-15441\n\n* chore(admin-panel): label the risk override row \"Override\"\n\nBecause:\n\n* The row sits under the Fraud Risk heading, so the longer label repeated it\n\nThis commit:\n\n* Renames the \"Fraud Risk Override\" row to \"Override\"\n\nCloses #FXA-15441",
+  "timestamp": 1797547517000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

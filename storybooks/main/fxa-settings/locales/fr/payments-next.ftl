@@ -156,6 +156,7 @@ subscription-management-jump-to-heading = Atteindre
 subscription-management-nav-free-trials = Essais gratuits
 subscription-management-nav-payment-details = Informations de paiement
 subscription-management-nav-active-subscriptions = Abonnements actifs
+subscription-management-nav-explore-products = Découvrir les produits pour { -brand-mozilla }
 subscription-management-payment-details-heading = Informations de paiement
 subscription-management-email-label = Adresse e-mail
 subscription-management-credit-balance-label = Solde créditeur
@@ -186,6 +187,20 @@ subscription-management-iap-sub-expires-on-expiry-date = Date d’expiration : 
 # $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscription-management-button-manage-subscription-aria = Gérer l’abonnement pour { $productName }
 subscription-management-button-manage-subscription-1 = Gérer l’abonnement
+# Heading for a section that lists other Mozilla products the customer can explore
+subscription-management-explore-products-heading = Découvrir les produits pour { -brand-mozilla }
+# Accessible label for the list of Mozilla products the customer can explore
+subscription-management-explore-products-aria = { -brand-mozilla } produits à découvrir
+subscription-management-explore-vpn-name = { -product-mozilla-vpn }
+subscription-management-explore-vpn-description = Surfez, streamez et travaillez sur des serveurs dans plus de 30 pays pour une connexion Internet sécurisée avec une nouvelle perspective.
+subscription-management-explore-vpn-button = Découvrir { -product-mozilla-vpn }
+subscription-management-explore-relay-name = { -product-firefox-relay }
+subscription-management-explore-relay-description = Protégez votre véritable adresse e-mail pour garde le contrôle de votre boîte de réception.
+subscription-management-explore-relay-button = Découvrir { -product-firefox-relay }
+subscription-management-explore-mdn-plus-name = { -product-mdn-plus }
+subscription-management-explore-mdn-plus-description = Des ressources pour les développeurs, par les développeurs. Soutenez { -product-mdn } et personnalisez-le avec les collections, les notifications et les aires de jeux.
+# Button that links to the MDN Plus page, where people can support MDN
+subscription-management-explore-mdn-plus-button = Aider { -product-mdn }
 error-payment-method-banner-title-expired-card = Carte expirée
 error-payment-method-banner-message-add-new-card = Ajoutez une nouvelle carte ou un nouveau moyen de paiement pour éviter l’interruption de vos abonnements.
 error-payment-method-banner-label-update-payment-method = Mettre à jour le moyen de paiement

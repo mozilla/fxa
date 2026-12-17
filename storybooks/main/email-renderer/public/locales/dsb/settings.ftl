@@ -3,6 +3,14 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 
+## Badge component
+## A small inline label for a short status or descriptor.
+
+# Label of a badge that marks a feature as in beta
+badge-beta = Beta
+# Label of a badge that marks a feature as new
+badge-new = Nowy
+
 ## Banner component
 
 resend-code-success-banner-heading = Nowy kod jo se pósłał na wašu e-mailowu adresu.
@@ -1066,7 +1074,7 @@ page-passkey-add-cancel = Pśetergnuś
 ## Success / Error messages (shown in alert bar after returning to settings)
 
 page-passkey-add-success = Gronidłowy kluc jo se napórał
-page-passkey-add-error-system-v2 = Pśi napóranju wašogo gronidłowego kluca jo problem nastał. Wopytajśo pózdźej hyšći raz.
+page-passkey-add-error-system-v3 = Konfiguracija gronidłowego kluca njedajo se dokóńcyś. Wopytajśo pózdźej hyšći raz.
 
 ## Recent account activity
 ## All strings except title indicate an event that occurred from the user's account
@@ -1439,6 +1447,8 @@ se-remove-email =
 se-refresh-email =
     .title = E-mailowu adresu aktualizěrowaś
 se-unverified-2 = njewobkšuśony
+# Badge shown next to a secondary email that is not confirmed yet
+se-unverified-3 = Njewobkšuśony
 se-resend-code-2 =
     Wobkšuśenje trjebne. <button>Sćelśo wobkšuśeński kod znowego</button>,
     jolic njejo we wašom zarědniku dochada pósta abo w spamowem zarědniku.
@@ -1541,7 +1551,8 @@ auth-error-218 = Njejo móžno wótnowjeński telefon wótwónoźeś, awtentifik
 auth-error-219 = Toś ten telefonowy numer jo se zregistrěrował z pśewjele kontami. Pšosym wopytajśo drugi numer.
 auth-error-224 = Gronidłowy kluc njejo se namakał
 auth-error-225 = Gronidłowy kluc jo južo zregistrěrowany
-auth-error-226 = Limit za gronidłowy kluc dojśpity
+# "one" means one of the user's existing passkeys, which they can delete in account settings.
+auth-error-226-2 = Limit za gronidłowe kluce jo dojśpity. Wulašujśo jaden, aby drugi napórał.
 auth-error-227 = Awtentifikacija gronidłowego kluca njejo se raźiła
 auth-error-228 = Registracija gronidłowego kluca njejo se raźiła
 auth-error-233 = Aby gronidłowy kluc napórał, konfigurěrujśo zawěru wobrazowki, PIN, palcowy wótśišć abo woblicowe spóznaśe na swójom rěźe abo wěstotnem klucu. Wopytajśo pón hyšći raz.
@@ -1576,69 +1587,52 @@ oauth-error-1000 = Něco njejo se raźiło. Pšosym zacyńśo toś ten rejtarik 
 ## Passkey error messages
 ## Surfaced when a WebAuthn ceremony (registration or sign-in) fails.
 
-# User cancelled or dismissed the browser prompt, or the authenticator could not satisfy the options
-passkey-registration-error-not-allowed = Konfiguracija gronidłowego kluca njejo se raźiła abo njejo k dispoziciji. Wopytajśo hyšći raz abo wubjeŕśo drugu metodu.
-# Shown on NotAllowedError when the account already has passkeys (excludeCredentials was sent).
-# Firefox collapses user-cancel and duplicate-authenticator into the same error, but duplicate is
-# the far more likely cause when the user has existing passkeys, so we state it plainly.
-passkey-registration-error-not-allowed-existing = Konfiguracija gronidłowego kluca njejo z toś tym rědom k dispoziciji. Pak jo rěd južo zregistrěrowany pak proces konfiguracije jo se pśetergnuł.
-# The ceremony timed out before the user responded
-passkey-registration-error-timeout = Konfiguracija gronidłowego kluca jo se pśetergnuła. Wopytajśo hyšći raz.
-passkey-registration-canceled-v2 = Konfiguracija gronidłowego kluca jo cas pśekšocyła abo jo se pśetergnuła.
-# Link label appended after passkey-registration-canceled-v2, opens a SUMO support article.
-passkey-registration-canceled-link = Dalšne informacije
-# Browser or platform does not support passkeys or the requested options (e.g., user verification, discoverable credential).
-passkey-registration-error-not-supported-v2 = Waš wobglědowak abo rěd gronidłowy kluce njepódpěra.
-# Link label appended after passkey-registration-error-not-supported-v2, opens a SUMO support article.
+# Shown as a warning when the user cancels passkey setup, from the page or the browser prompt.
+passkey-registration-canceled-v3 = Konfiguracija gronidłowego kluca jo se pśetergnuła. Wopytajśo hyšći raz.
+# Shown as a warning when the browser prompt was dismissed, verification failed, or no authenticator was available.
+# Also shown as an error when the authenticator stopped responding partway through setup.
+passkey-registration-error-try-again = Konfiguracija gronidłowego kluca njedajo se dokóńcyś. Wopytajśo pózdźej.
+# Shown as a warning when the account already has passkeys and the browser prompt fails. Some browsers
+# report a duplicate passkey and a cancelled prompt the same way, so either may be the cause.
+# "Registered" means already saved to this Mozilla account. "This passkey" is the passkey that the
+# device or password manager already holds for the account.
+passkey-registration-error-not-allowed-existing-v2 = Konfiguracija gronidłowego kluca njedajo se dokóńcyś. Toś ten gronidłowy kluc jo snaź južo zregistrěrowany.
+# Shown as a warning when the browser prompt was left open until it expired.
+passkey-registration-error-timeout-v2 = Konfiguracija gronidłowego kluca jo pśekšocyła cas. Wopytajśo hyšći raz.
+# Shown before setup starts, when the browser reports no passkey support.
+# "may" expresses uncertainty, not permission.
+passkey-registration-error-not-supported-v3 = Waš wobglědowak abo rěd gronidłowy kluce snaź njepódpěra.
+# Link label appended after passkey-registration-error-not-supported-v3, opens a SUMO support article.
 passkey-registration-error-not-supported-link = Dalšne informacije
-# Generic fallback shown when passkey setup fails for an indeterminate reason.
-# Keep the tone neutral; do not imply the device is unsupported or that the user cancelled.
-# "method" here means an alternative way to create the passkey (e.g. another password manager or security key), not a different account or sign-in option.
-passkey-registration-error-could-not-complete = Konfiguracija gronidłowego kluca njedajo se dokóńcyś. Wopytajśo drugu metodu abo drugi rěd.
-# Link label appended after passkey-registration-error-could-not-complete, opens a SUMO support article.
+# Shown when passkey setup fails and retrying is unlikely to help.
+passkey-registration-error-could-not-complete-v2 = Konfiguracija gronidłowego kluca njedajo se dokóńcyś.
+# Link label appended after a passkey setup error message, opens a SUMO support article.
 passkey-registration-error-could-not-complete-link = Dalšne informacije
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe, wrong domain)
-passkey-registration-error-security = Gronidłowe kluce njedaju se na toś tom boku konfigurěrowaś. Wužywajśo wěste sedło a wopytajśo hyšći raz.
-# A credential for this RP already exists on the authenticator (excludeCredentials match)
-passkey-registration-error-invalid-state = Toś ten gronidłowy kluc jo južo zregistrěrowany. Wužywajśo jen, aby se pśizjawił abo pśidajśo drugi gronidłowy kluc.
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-registration-error-not-readable = Njejsmy mógli pśistup k awtentifikatoroju dostaś. Wopytajśo hyšći raz abo wubjeŕśo drugu metodu.
-# Attestation constraints or device-specific restrictions can't be met
-passkey-registration-error-constraint = Konfiguracija gronidłowego kluca njejo z toś tym rědom k dispoziciji. Wopytajśo drugu metodu abo drugi rěd.
-# Catch-all for unexpected errors during registration (TypeError, DataError, EncodingError, OperationError, UnknownError)
-passkey-registration-error-unexpected = Konfiguracija gronidłowego kluca njejo se raźiła. Wopytajśo hyšći raz abo wubjeŕśo drugu metodu.
-# Shown as a warning (not error) banner when a passkey sign-in is cancelled, no passkey is
-# available on this device, or the authenticator can't satisfy the request. Copy stays neutral and
-# points the user to another way to sign in.
+# Shown when this device already holds a passkey for this account.
+# "Registered" means already saved to this Mozilla account. "This passkey" is the passkey that the
+# device or password manager already holds for the account.
+passkey-registration-error-invalid-state-v2 = Konfiguracija gronidłowego kluca njedajo se dokóńcyś. Toś ten gronidłowy kluc jo južo zregistrěrowany.
+# Shown when the chosen authenticator (for example, a security key or password manager) can’t meet the passkey requirements.
+# "Authenticator" means whatever stores the passkey (a device, security key, or password manager),
+# not an authenticator app that generates two-step authentication codes.
+passkey-registration-error-constraint-v2 = Konfiguracija gronidłowego kluca njedajo se dokóńcyś. Wopytajśo drugi srědk awtentifikacije hyšći raz.
+# Heading of the banner shown when passkey sign-in fails or is cancelled.
 passkey-authentication-trouble-heading = Pśizjawjenje z gronidłowym klucom njejo móžne
 # Shown when a passkey sign-in doesn't complete. "Try again" means retry signing in with the
 # passkey; "another sign-in option" means one of the other sign-in methods offered alongside it.
 passkey-authentication-trouble-description = Wopytajśo hyšći raz abo wužywajśo drugu pśizjawjeńsku móžnosć.
-# Label for the support link in the passkey sign-in trouble message; opens a SUMO article about
-# using passkeys.
+# Label for the support link in passkey sign-in warning and error messages; opens a SUMO article
+# about using passkeys.
 passkey-authentication-trouble-link = Kak se gronidłowe kluce wužywaju
-# User cancelled or dismissed the browser prompt, or no passkey is available / verification failed
-passkey-authentication-error-not-allowed = Pśizjawjenje z gronidłowym klucom njejo se raźiło abo njejo k dispoziciji. Wopytajśo hyšći raz abo wubjeŕśo drugu metodu.
-# User already registered a device
-passkey-authentication-error-not-allowed-existing = Konfiguracija gronidłowego kluca njejo z toś tym rědom k dispoziciji. Wopytajśo hyšći raz abo wubjeŕśo drugu metodu.
-# The ceremony timed out before the user responded
-passkey-authentication-error-timeout = Pśekšocenje casa pśi napšašowanju gronidłowego kluca. Wopytajśo pšosym hyšći raz.
 # Shown in a warning (not error) banner when the passkey sign-in ceremony times out.
 passkey-authentication-error-timeout-v2 = Pśizjawjenje z gronidłowym klucom jo pśekšocył cas. Wopytajśo hyšći raz.
-# Browser or platform does not support passkeys
-passkey-authentication-error-not-supported-v2 = Waš wobglědowak abo rěd gronidłowy kluce njepódpěra.
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe)
-passkey-authentication-error-security = Gronidłowe kluce njedaju se na toś tom boku wužywaś. Pśeglědajśo, lěc sćo na korektnem wěstem sedle a wopytajśo hyšći raz.
-# Unexpected credential state during authentication
-passkey-authentication-error-invalid-state = Něco njejo se raźiło z wašym gronidłowym klucom. Wopytajśo hyšći raz abo wužywajśo drugu pśizjawjeńsku metodu.
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-authentication-error-not-readable = Njejsmy mógli pśistup k awtentifikatoroju dostaś. Wopytajśo hyšći raz abo wubjeŕśo drugu pśizjawjeńsku metodu.
-# Catch-all for unexpected errors during authentication (TypeError, DataError, EncodingError, ConstraintError, OperationError, UnknownError)
-passkey-authentication-error-unexpected = Něco njejo se raźiło. Wopytajśo hyšći raz abo wubjeŕśo drugu pśizjawjeńsku metodu.
-# Server returned 404 PASSKEY_NOT_FOUND — the assertion was for a credential
-# that no longer exists on the account (e.g., the user deleted the passkey
-# from their account but the authenticator still has the credential).
-passkey-authentication-error-not-found = Gronidłowy kluc njejo se spóznał. Wužywajśo drugu pśizjawjeńsku metodu.
+# Shown when the user tries to sign in with a passkey and the browser reports no passkey support.
+# "may" expresses uncertainty, not permission.
+passkey-authentication-error-not-supported-v3 = Waš wobglědowak abo rěd gronidłowy kluce snaź njepódpěra.
+# Shown when the passkey the user picked no longer exists on their account
+# (for example, they deleted it in account settings but it is still on their device).
+# "method" means another sign-in option on the page, such as a password.
+passkey-authentication-error-not-found-v2 = Gronidłowy kluc njejo se spóznał. Wopytajśo se z drugeju metodu pśizjawiś.
 
 ## Connect Another Device page
 

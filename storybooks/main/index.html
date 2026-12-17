@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit b01f4de63b9e9994fe5baa4e74ab0186c91e98cb</title>
+  <title>Storybooks for commit cb15fe5054d2accc8bea700439da363360faa27b</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit b01f4de63b9e9994fe5baa4e74ab0186c91e98cb</h1>
+  <h1>Storybooks for commit cb15fe5054d2accc8bea700439da363360faa27b</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,24 +32,49 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/17/2026, 4:41:24 PM UTC</dd>
+    <dd>12/17/2026, 10:45:17 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>feat(settings): add a Badge for unconfirmed email and FormChoice (#21998)</pre></dd>
+    <dd><pre>fix(admin-panel): show risk signals inside the Fraud Risk section (#22038)</pre></dd>
     <dt>Description</dt>
-    <dd><pre>Because:
+    <dd><pre>* fix(admin-panel): show risk signals inside the Fraud Risk section
 
-- FxA has no shared badge, and the unconfirmed email and FormChoice badges use one-off styles.
+Because:
+
+* The signal list rendered as a separate bordered table with no heading, so it looked like its own section
 
 This commit:
 
-- Adds a Badge component with default, beta, new and warning types and an optional icon.
-- Shows the unconfirmed secondary email status as a Warning badge.
-- Shows FormChoice option badges as Default badges.
-- Adds light and dark badge tokens in the design-tokens lib.
+* Moves the signal table into a &quot;Signals&quot; row of the Fraud Risk table
+* Puts the override row last as &quot;Fraud Risk Override&quot;: only the button when unset, hidden from groups that can&#039;t override
+* Tints the band cell for high and medium bands and the override cell when set, and changes the clean text to &quot;No risk signals.&quot;
+* Adds RiskBand stories, mocks shared with the tests, and Storybook stubs for the override calls
 
-Closes FXA-15250
+Closes #FXA-15441
 
-Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
+* chore(admin-panel): drop RiskBand stories and shared mocks
+
+Because:
+
+* The stories and shared mocks were only needed for screenshots, and the PR should stay small
+
+This commit:
+
+* Removes the RiskBand stories, mocks and Storybook override stubs
+* Restores the inline test fixtures and drops the signals-nesting test
+
+Closes #FXA-15441
+
+* chore(admin-panel): label the risk override row &quot;Override&quot;
+
+Because:
+
+* The row sits under the Fraud Risk heading, so the longer label repeated it
+
+This commit:
+
+* Renames the &quot;Fraud Risk Override&quot; row to &quot;Override&quot;
+
+Closes #FXA-15441</pre></dd>
   </dl>
 </body>
 </html>

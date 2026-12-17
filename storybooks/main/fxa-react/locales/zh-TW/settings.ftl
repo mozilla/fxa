@@ -1032,7 +1032,6 @@ page-passkey-add-cancel = 取消
 ## Success / Error messages (shown in alert bar after returning to settings)
 
 page-passkey-add-success = 已建立 Passkey
-page-passkey-add-error-system-v2 = 建立您的 Passkey 時發生問題，請稍後再試。
 
 ## Recent account activity
 ## All strings except title indicate an event that occurred from the user's account
@@ -1485,7 +1484,6 @@ auth-error-218 = 未建立備用驗證碼，無法移除救援電話驗證號碼
 auth-error-219 = 此電話號碼已用於註冊太多帳號，請改用其他號碼。
 auth-error-224 = 找不到 Passkey
 auth-error-225 = Passkey 已經註冊
-auth-error-226 = 已達 Passkey 限制
 auth-error-227 = Passkey 驗證失敗
 auth-error-228 = Passkey 註冊失敗
 auth-error-233 = 要建立 Passkey，請先在您的裝置或安全金鑰設定 PIN 碼、指紋或臉孔辨識等螢幕鎖定方式，然後再試一次。
@@ -1520,69 +1518,20 @@ oauth-error-1000 = 有些東西不對勁，請關閉此分頁再試一次。
 ## Passkey error messages
 ## Surfaced when a WebAuthn ceremony (registration or sign-in) fails.
 
-# User cancelled or dismissed the browser prompt, or the authenticator could not satisfy the options
-passkey-registration-error-not-allowed = Passkey 設定失敗或無法使用，請再試一次或改用其他方式。
-# Shown on NotAllowedError when the account already has passkeys (excludeCredentials was sent).
-# Firefox collapses user-cancel and duplicate-authenticator into the same error, but duplicate is
-# the far more likely cause when the user has existing passkeys, so we state it plainly.
-passkey-registration-error-not-allowed-existing = 無法於此裝置設定 Passkey。可能是此裝置已經註冊過，或已取消設定過程。
-# The ceremony timed out before the user responded
-passkey-registration-error-timeout = Passkey 設定已取消，請再試一次。
-passkey-registration-canceled-v2 = Passkey 設定逾時或取消
-# Link label appended after passkey-registration-canceled-v2, opens a SUMO support article.
-passkey-registration-canceled-link = 更多資訊
-# Browser or platform does not support passkeys or the requested options (e.g., user verification, discoverable credential).
-passkey-registration-error-not-supported-v2 = 您的瀏覽器或裝置不支援 Passkey。
-# Link label appended after passkey-registration-error-not-supported-v2, opens a SUMO support article.
+# Link label appended after passkey-registration-error-not-supported-v3, opens a SUMO support article.
 passkey-registration-error-not-supported-link = 更多資訊
-# Generic fallback shown when passkey setup fails for an indeterminate reason.
-# Keep the tone neutral; do not imply the device is unsupported or that the user cancelled.
-# "method" here means an alternative way to create the passkey (e.g. another password manager or security key), not a different account or sign-in option.
-passkey-registration-error-could-not-complete = 無法完成 Passkey 設定，請改用另一種方式或裝置。
-# Link label appended after passkey-registration-error-could-not-complete, opens a SUMO support article.
+# Link label appended after a passkey setup error message, opens a SUMO support article.
 passkey-registration-error-could-not-complete-link = 更多資訊
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe, wrong domain)
-passkey-registration-error-security = 無法於此頁面設定 Passkey，請改用安全網站後再試一次。
-# A credential for this RP already exists on the authenticator (excludeCredentials match)
-passkey-registration-error-invalid-state = 此 Passkey 已經註冊，請使用它登入，或新增另一組 Passkey。
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-registration-error-not-readable = 無法存取驗證器，請再試一次或改用其他方式。
-# Attestation constraints or device-specific restrictions can't be met
-passkey-registration-error-constraint = 無法於此裝置設定 Passkey，請改用其他方式或另一台裝置。
-# Catch-all for unexpected errors during registration (TypeError, DataError, EncodingError, OperationError, UnknownError)
-passkey-registration-error-unexpected = Passkey 設定失敗，請再試一次或改用其他方式。
-# Shown as a warning (not error) banner when a passkey sign-in is cancelled, no passkey is
-# available on this device, or the authenticator can't satisfy the request. Copy stays neutral and
-# points the user to another way to sign in.
+# Heading of the banner shown when passkey sign-in fails or is cancelled.
 passkey-authentication-trouble-heading = 無法使用 Passkey 登入
 # Shown when a passkey sign-in doesn't complete. "Try again" means retry signing in with the
 # passkey; "another sign-in option" means one of the other sign-in methods offered alongside it.
 passkey-authentication-trouble-description = 請再試一次，或改用其他方式登入。
-# Label for the support link in the passkey sign-in trouble message; opens a SUMO article about
-# using passkeys.
+# Label for the support link in passkey sign-in warning and error messages; opens a SUMO article
+# about using passkeys.
 passkey-authentication-trouble-link = 如何使用 Passkey
-# User cancelled or dismissed the browser prompt, or no passkey is available / verification failed
-passkey-authentication-error-not-allowed = Passkey 登入失敗或無法使用，請再試一次或改用其他方式。
-# User already registered a device
-passkey-authentication-error-not-allowed-existing = 無法於此裝置設定 Passkey，請重試或改用其他方式。
-# The ceremony timed out before the user responded
-passkey-authentication-error-timeout = Passkey 請求逾時，請再試一次。
 # Shown in a warning (not error) banner when the passkey sign-in ceremony times out.
 passkey-authentication-error-timeout-v2 = Passkey 登入逾時，請重試。
-# Browser or platform does not support passkeys
-passkey-authentication-error-not-supported-v2 = 您的瀏覽器或裝置不支援 Passkey。
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe)
-passkey-authentication-error-security = 無法於此頁面使用 Passkey，請確認目前是否位於正確的安全網站後再試一次。
-# Unexpected credential state during authentication
-passkey-authentication-error-invalid-state = 您的 Passkey 怪怪的，請再試一次或改用其他方式登入。
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-authentication-error-not-readable = 無法存取驗證器，請再試一次或改用其他方式登入。
-# Catch-all for unexpected errors during authentication (TypeError, DataError, EncodingError, ConstraintError, OperationError, UnknownError)
-passkey-authentication-error-unexpected = 有些東西怪怪的，請再試一次或改用其他方式登入。
-# Server returned 404 PASSKEY_NOT_FOUND — the assertion was for a credential
-# that no longer exists on the account (e.g., the user deleted the passkey
-# from their account but the authenticator still has the credential).
-passkey-authentication-error-not-found = 無法識別的 Passkey。請改用其他登入方式。
 
 ## Connect Another Device page
 

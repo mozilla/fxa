@@ -340,18 +340,12 @@ next-coupon-submit = Áp dụng
 
 free-trial-content-trial-expires = Thời gian dùng thử miễn phí của bạn sẽ hết hạn vào { $date }.
 free-trial-content-trial-cancelled = Đã huỷ dùng thử miễn phí của bạn.
-
-# Charge info strings - with tax, per interval
-
 free-trial-content-charge-info-with-tax-day = Bạn sẽ bị tính phí { $amount } + { $tax } thuế mỗi ngày sau khi thời gian dùng thử miễn phí kết thúc vào { $date }.
 free-trial-content-charge-info-with-tax-week = Bạn sẽ bị tính phí { $amount } + { $tax } thuế mỗi tuần sau khi thời gian dùng thử miễn phí kết thúc vào { $date }.
 free-trial-content-charge-info-with-tax-month = Bạn sẽ bị tính phí { $amount } + { $tax } thuế mỗi tháng sau khi thời gian dùng thử miễn phí kết thúc vào { $date }.
 free-trial-content-charge-info-with-tax-halfyear = Bạn sẽ bị tính phí { $amount } + { $tax } thuế mỗi sáu tháng sau khi thời gian dùng thử miễn phí kết thúc vào { $date }.
 free-trial-content-charge-info-with-tax-year = Bạn sẽ bị tính phí { $amount } + { $tax } thuế mỗi năm sau khi thời gian dùng thử miễn phí kết thúc vào { $date }.
 free-trial-content-charge-info-with-tax-default = Bạn sẽ bị tính phí { $amount } + { $tax } thuế sau khi thời gian dùng thử miễn phí kết thúc vào { $date }.
-
-# Charge info strings - no tax, per interval
-
 free-trial-content-charge-info-no-tax-day = Bạn sẽ bị tính phí { $amount } mỗi ngày sau khi thời gian dùng thử miễn phí kết thúc vào { $date }.
 free-trial-content-charge-info-no-tax-week = Bạn sẽ bị tính phí { $amount } mỗi tuần sau khi thời gian dùng thử miễn phí kết thúc vào { $date }.
 free-trial-content-charge-info-no-tax-month = Bạn sẽ bị tính phí { $amount } mỗi tháng sau khi thời gian dùng thử miễn phí kết thúc vào { $date }.
@@ -385,17 +379,14 @@ free-trial-content-link-view-invoice-aria = Xem hoá đơn cho { $productName }
 free-trial-content-trial-ended = Thời gian dùng thử miễn phí của bạn sẽ hết hạn vào <bold>{ $date }</bold>.
 free-trial-content-could-not-process-payment = Chúng tôi không thể xử lý thanh toán của bạn. Vui lòng cập nhật phương thức thanh toán để khôi phục quyền truy cập. Quá trình xử lý có thể mất đến 24 giờ và có thể khác nhau tuỳ thuộc vào ngân hàng hoặc phương thức thanh toán.
 free-trial-content-button-update-payment = Cập nhật phương thức thanh toán
-
-# Component - Header
-
 payments-header-help =
-    .title = Trợ giúp
-    .aria-label = Trợ giúp
     .alt = Trợ giúp
+    .aria-label = Trợ giúp
+    .title = Trợ giúp
 payments-header-bento =
-    .title = Các sản phẩm { -brand-mozilla }
-    .aria-label = Các sản phẩm  { -brand-mozilla }
     .alt = Logo { -brand-mozilla }
+    .aria-label = Các sản phẩm  { -brand-mozilla }
+    .title = Các sản phẩm { -brand-mozilla }
 payments-header-bento-close =
     .alt = Đóng
 payments-header-bento-tagline = Các sản phẩm khác từ { -brand-mozilla } bảo vệ quyền riêng tư của bạn
@@ -435,8 +426,8 @@ interstitial-offer-button-keep-subscription = Giữ đăng ký
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Đang tải…
     .alt = Đang tải…
+    .aria-label = Đang tải…
 
 ## Payment method management page - Stripe
 

@@ -342,18 +342,12 @@ next-coupon-submit = Aplică
 
 free-trial-content-trial-expires = Perioada de probă gratuită expiră pe { $date }.
 free-trial-content-trial-cancelled = Perioada ta de probă gratuită a fost anulată.
-
-# Charge info strings - with tax, per interval
-
 free-trial-content-charge-info-with-tax-day = Vei fi taxat(ă) cu { $amount } + { $tax } taxe pe zi după ce se încheie perioada gratuită de probă, la data de { $date }.
 free-trial-content-charge-info-with-tax-week = Vei fi taxat(ă) cu { $amount } + { $tax } taxe pe săptămână după ce se încheie perioada gratuită de probă, la data de { $date }.
 free-trial-content-charge-info-with-tax-month = Vei fi taxat(ă) cu { $amount } + { $tax } taxe pe lună după ce se încheie perioada gratuită de probă, la data de { $date }.
 free-trial-content-charge-info-with-tax-halfyear = Vei fi taxat(ă) cu { $amount } + { $tax } taxe la fiecare șase luni după ce se încheie perioada gratuită de probă, la data de { $date }.
 free-trial-content-charge-info-with-tax-year = Vei fi taxat(ă) cu { $amount } + { $tax } taxe pe an după ce se încheie perioada gratuită de probă, la data de { $date }.
 free-trial-content-charge-info-with-tax-default = Vei fi taxat(ă) cu { $amount } + { $tax } taxe după ce se încheie perioada gratuită de probă, la data de { $date }.
-
-# Charge info strings - no tax, per interval
-
 free-trial-content-charge-info-no-tax-day = Vei fi taxat(ă) cu { $amount } pe zi după ce se încheie perioada gratuită de probă, la data de { $date }.
 free-trial-content-charge-info-no-tax-week = Vei fi taxat(ă) cu { $amount } pe săptămână după ce se încheie perioada gratuită de probă, la data de { $date }.
 free-trial-content-charge-info-no-tax-month = Vei fi taxat(ă) cu { $amount } pe lună după ce se încheie perioada gratuită de probă, la data de { $date }.
@@ -387,17 +381,14 @@ free-trial-content-link-view-invoice-aria = Vezi factura pentru { $productName }
 free-trial-content-trial-ended = Perioada de probă gratuită a expirat pe <bold>{ $date }</bold>.
 free-trial-content-could-not-process-payment = Nu am putut procesa plata. Actualizează-ți metoda de plată pentru restabilirea accesului. Procesarea poate dura până la 24 de ore și poate varia în funcție de bancă sau metoda de plată.
 free-trial-content-button-update-payment = Actualizează metoda de plată
-
-# Component - Header
-
 payments-header-help =
-    .title = Ajutor
-    .aria-label = Ajutor
     .alt = Ajutor
+    .aria-label = Ajutor
+    .title = Ajutor
 payments-header-bento =
-    .title = produse { -brand-mozilla }
-    .aria-label = produse { -brand-mozilla }
     .alt = Logo { -brand-mozilla }
+    .aria-label = produse { -brand-mozilla }
+    .title = produse { -brand-mozilla }
 payments-header-bento-close =
     .alt = Închide
 payments-header-bento-tagline = Mai multe produse de la { -brand-mozilla } care îți protejează confidențialitatea
@@ -437,8 +428,8 @@ interstitial-offer-button-keep-subscription = Păstrează abonamentul
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Se încarcă…
     .alt = Se încarcă…
+    .aria-label = Se încarcă…
 
 ## Payment method management page - Stripe
 

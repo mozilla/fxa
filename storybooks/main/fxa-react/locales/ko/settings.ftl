@@ -1005,7 +1005,6 @@ page-passkey-add-cancel = 취소
 ## Success / Error messages (shown in alert bar after returning to settings)
 
 page-passkey-add-success = 패스키 생성됨
-page-passkey-add-error-system-v2 = 패스키를 생성하는 데 문제가 발생했습니다. 나중에 다시 시도하세요.
 
 ## Recent account activity
 ## All strings except title indicate an event that occurred from the user's account
@@ -1462,7 +1461,6 @@ auth-error-218 = 백업 인증 코드가 없어 복구 전화번호를 제거할
 auth-error-219 = 이 전화 번호는 너무 많은 계정에 등록되었습니다. 다른 번호로 시도해 주세요.
 auth-error-224 = 패스키를 찾을 수 없음
 auth-error-225 = 패스키가 이미 등록됨
-auth-error-226 = 패스키 제한에 도달
 auth-error-227 = 패스키 인증 실패
 auth-error-228 = 패스키 등록 실패
 auth-error-233 = 패스 키를 만드려면 기기에서 화면 잠금이나 PIN, 지문, 얼굴 인식, 보안 키를 설정하고 다시 시도하세요.
@@ -1497,69 +1495,20 @@ oauth-error-1000 = 오류가 발생했습니다. 현재 탭을 닫고 다시 실
 ## Passkey error messages
 ## Surfaced when a WebAuthn ceremony (registration or sign-in) fails.
 
-# User cancelled or dismissed the browser prompt, or the authenticator could not satisfy the options
-passkey-registration-error-not-allowed = 패스키 설정이 실패했거나 사용할 수 없습니다. 다시 시도하거나 다른 방법을 선택하십시오.
-# Shown on NotAllowedError when the account already has passkeys (excludeCredentials was sent).
-# Firefox collapses user-cancel and duplicate-authenticator into the same error, but duplicate is
-# the far more likely cause when the user has existing passkeys, so we state it plainly.
-passkey-registration-error-not-allowed-existing = 이 기기에서 패스키 설정을 사용할 수 없습니다. 기기가 이미 등록되었거나 설정 과정이 취소되었습니다.
-# The ceremony timed out before the user responded
-passkey-registration-error-timeout = 패스키 설정이 취소되었습니다. 다시 시도하세요.
-passkey-registration-canceled-v2 = 패스키 설정의 제한 시간이 초과되었거나 취소되었습니다.
-# Link label appended after passkey-registration-canceled-v2, opens a SUMO support article.
-passkey-registration-canceled-link = 더 알아보기
-# Browser or platform does not support passkeys or the requested options (e.g., user verification, discoverable credential).
-passkey-registration-error-not-supported-v2 = 브라우저나 기기가 패스키를 지원하지 않습니다.
-# Link label appended after passkey-registration-error-not-supported-v2, opens a SUMO support article.
+# Link label appended after passkey-registration-error-not-supported-v3, opens a SUMO support article.
 passkey-registration-error-not-supported-link = 더 알아보기
-# Generic fallback shown when passkey setup fails for an indeterminate reason.
-# Keep the tone neutral; do not imply the device is unsupported or that the user cancelled.
-# "method" here means an alternative way to create the passkey (e.g. another password manager or security key), not a different account or sign-in option.
-passkey-registration-error-could-not-complete = 패스키 설정을 완료할 수 없습니다. 다른 방법이나 기기를 이용하세요.
-# Link label appended after passkey-registration-error-could-not-complete, opens a SUMO support article.
+# Link label appended after a passkey setup error message, opens a SUMO support article.
 passkey-registration-error-could-not-complete-link = 더 알아보기
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe, wrong domain)
-passkey-registration-error-security = 이 페이지에서 패스키를 설정할 수 없습니다. 보안 사이트를 사용하고 다시 시도하세요.
-# A credential for this RP already exists on the authenticator (excludeCredentials match)
-passkey-registration-error-invalid-state = 이 패스키는 이미 등록되었습니다. 로그인하거나 다른 패스키를 추가하는 데 사용하세요.
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-registration-error-not-readable = 인증기에 접근할 수 없습니다. 다시 시도하거나 다른 방법을 선택하십시오.
-# Attestation constraints or device-specific restrictions can't be met
-passkey-registration-error-constraint = 이 기기에서 패스키 설정을 사용할 수 없습니다. 다른 방법이나 장치를 사용해 보세요.
-# Catch-all for unexpected errors during registration (TypeError, DataError, EncodingError, OperationError, UnknownError)
-passkey-registration-error-unexpected = 패스키 설정에 실패했습니다. 다시 시도하거나 다른 방법을 선택하십시오.
-# Shown as a warning (not error) banner when a passkey sign-in is cancelled, no passkey is
-# available on this device, or the authenticator can't satisfy the request. Copy stays neutral and
-# points the user to another way to sign in.
+# Heading of the banner shown when passkey sign-in fails or is cancelled.
 passkey-authentication-trouble-heading = 패스키로 로그인할 수 없음
 # Shown when a passkey sign-in doesn't complete. "Try again" means retry signing in with the
 # passkey; "another sign-in option" means one of the other sign-in methods offered alongside it.
 passkey-authentication-trouble-description = 다시 시도하거나 다른 로그인 옵션을 이용하세요.
-# Label for the support link in the passkey sign-in trouble message; opens a SUMO article about
-# using passkeys.
+# Label for the support link in passkey sign-in warning and error messages; opens a SUMO article
+# about using passkeys.
 passkey-authentication-trouble-link = 패스키 사용 방법
-# User cancelled or dismissed the browser prompt, or no passkey is available / verification failed
-passkey-authentication-error-not-allowed = 패스키로 로그인에 실패했거나 사용할 수 없습니다. 다시 시도하거나 다른 방법을 선택하십시오.
-# User already registered a device
-passkey-authentication-error-not-allowed-existing = 이 기기에서 패스키 설정을 사용할 수 없습니다. 다시 시도하거나 다른 방법을 선택하십시오.
-# The ceremony timed out before the user responded
-passkey-authentication-error-timeout = 패스키 요청이 시간을 초과했습니다. 다시 시도하세요.
 # Shown in a warning (not error) banner when the passkey sign-in ceremony times out.
 passkey-authentication-error-timeout-v2 = 패스키 로그인 제한 시간이 초과되었습니다. 다시 시도하세요.
-# Browser or platform does not support passkeys
-passkey-authentication-error-not-supported-v2 = 브라우저나 기기가 패스키를 지원하지 않습니다.
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe)
-passkey-authentication-error-security = 이 페이지에서는 패스키를 사용할 수 없습니다. 올바른 보안 사이트에 있는지 확인하고 다시 시도하세요.
-# Unexpected credential state during authentication
-passkey-authentication-error-invalid-state = 패스키에 문제가 발생했습니다. 다시 시도하거나 다른 로그인 방법을 사용하세요.
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-authentication-error-not-readable = 인증기에 접근할 수 없습니다. 다시 시도하거나 다른 로그인 방법을 사용하세요.
-# Catch-all for unexpected errors during authentication (TypeError, DataError, EncodingError, ConstraintError, OperationError, UnknownError)
-passkey-authentication-error-unexpected = 무언가 잘못되었습니다. 다시 시도하거나 다른 로그인 방법을 선택하세요.
-# Server returned 404 PASSKEY_NOT_FOUND — the assertion was for a credential
-# that no longer exists on the account (e.g., the user deleted the passkey
-# from their account but the authenticator still has the credential).
-passkey-authentication-error-not-found = 패스키를 인식할 수 없습니다. 다른 로그인 방법을 이용하세요.
 
 ## Connect Another Device page
 

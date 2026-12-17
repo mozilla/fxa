@@ -325,17 +325,14 @@ next-coupon-submit = Zbatoje
 
 ##
 
-
-# Component - Header
-
 payments-header-help =
-    .title = Ndihmë
-    .aria-label = Ndihmë
     .alt = Ndihmë
+    .aria-label = Ndihmë
+    .title = Ndihmë
 payments-header-bento =
-    .title = Produkte { -brand-mozilla }
-    .aria-label = Produkte { -brand-mozilla }
     .alt = Stemë { -brand-mozilla }
+    .aria-label = Produkte { -brand-mozilla }
+    .title = Produkte { -brand-mozilla }
 payments-header-bento-close =
     .alt = Mbylle
 payments-header-bento-tagline = Më tepër produkte nga { -brand-mozilla } që mbrojnë privatësinë tuaj
@@ -375,8 +372,8 @@ interstitial-offer-button-keep-subscription = Mbajeni pajtimin
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Po ngarkohet…
     .alt = Po ngarkohet…
+    .aria-label = Po ngarkohet…
 
 ## Payment method management page - Stripe
 

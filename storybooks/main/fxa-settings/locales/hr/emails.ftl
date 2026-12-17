@@ -256,6 +256,13 @@ postAddLinkedAccount-subject-2 = Novi račun je povezan s tvojim { -product-mozi
 #  $providerName (String) - The name of the provider, e.g. Apple, Google
 postAddLinkedAccount-title-2 = Tvoj { $providerName } račun je povezan s tvojim { -product-mozilla-account }
 postAddLinkedAccount-action = Upravljaj računom
+postAddPassword-subject = Lozinka je stvorena
+postAddPassword-preview = Sada se možeš prijaviti sa svojom lozinkom
+postAddPassword-title = Stvorio/la si lozinku
+postAddPassword-description = Sada možeš koristiti svoju lozinku za prijavu na svom { -product-mozilla-account }.
+# Colon is followed by user device info on a separate line (e.g., "Firefox Nightly on Mac OSX 10.11")
+postAddPassword-requested-from = Zatražio/la si ovo od:
+postAddPassword-action = Upravljaj računom
 postAddRecoveryPhone-subject = Telefonski broj za obnavljanje je dodan
 postAddRecoveryPhone-preview = Račun je zaštićen dvofaktorskom autentifikacijom
 postAddRecoveryPhone-title-v2 = Dodao/la si telefonski broj za obnavljanje

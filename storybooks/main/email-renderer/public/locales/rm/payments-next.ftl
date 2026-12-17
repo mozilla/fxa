@@ -91,17 +91,14 @@ next-coupon-submit = Applitgar
 
 ##
 
-
-# Component - Header
-
 payments-header-help =
-    .title = Agid
-    .aria-label = Agid
     .alt = Agid
+    .aria-label = Agid
+    .title = Agid
 payments-header-bento =
-    .title = Products da { -brand-mozilla }
-    .aria-label = Products da { -brand-mozilla }
     .alt = Logo da { -brand-mozilla }
+    .aria-label = Products da { -brand-mozilla }
+    .title = Products da { -brand-mozilla }
 payments-header-bento-close =
     .alt = Serrar
 payments-header-bento-tagline = Ulteriurs products da { -brand-mozilla } che protegian tia sfera privata
@@ -121,8 +118,8 @@ payments-header-avatar-expanded-sign-out = Sortir
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Chargiar…
     .alt = Chargiar…
+    .aria-label = Chargiar…
 
 ## Component - PurchaseDetails
 

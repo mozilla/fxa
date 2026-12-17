@@ -640,7 +640,6 @@ page-passkey-add-cancel = Peruuta
 
 
 page-passkey-add-success = Todentamisavain luotu
-page-passkey-add-error-system-v2 = Todentamisavaimen luomisessa oli ongelma. Yritä myöhemmin uudelleen.
 
 
 recent-activity-title = Viimeaikaiset tilitapahtumat
@@ -914,15 +913,8 @@ recovery-phone-number-ending-digits = Numero, joka päättyy { $lastFourPhoneNum
 oauth-error-1000 = Jokin meni pieleen. Sulje tämä välilehti ja yritä uudelleen.
 
 
-passkey-registration-error-timeout = Todentamisavaimen määritys peruttiin. Yritä uudelleen.
-passkey-registration-canceled-link = Lue lisää
-passkey-registration-error-not-supported-v2 = Selaimesi tai laitteesi ei tue todentamisavaimia.
 passkey-registration-error-not-supported-link = Lue lisää
 passkey-registration-error-could-not-complete-link = Lue lisää
-passkey-authentication-error-timeout = Todentamisavainpyyntö aikakatkaistiin. Yritä uudelleen.
-passkey-authentication-error-not-supported-v2 = Selaimesi tai laitteesi ei tue todentamisavaimia.
-passkey-authentication-error-unexpected = Jotain meni pieleen. Yritä uudelleen tai valitse toinen kirjautumismenetelmä.
-passkey-authentication-error-not-found = Todentamisavainta ei tunnistettu. Käytä toista kirjautumistapaa.
 
 
 connect-another-device-signed-in-header = Olet kirjautunut { -brand-firefox }iin

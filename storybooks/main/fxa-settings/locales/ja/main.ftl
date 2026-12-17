@@ -813,7 +813,6 @@ recovery-phone-number-ending-digits = 末尾が { $lastFourPhoneNumber } の電�
 oauth-error-1000 = エラーが発生しました。このタブを閉じて、もう一度試してください。
 
 
-passkey-registration-canceled-link = 詳細情報
 passkey-registration-error-not-supported-link = 詳細情報
 passkey-registration-error-could-not-complete-link = 詳細情報
 

@@ -26,9 +26,6 @@ next-coupon-promo-code = प्रोमो कोड
 
 ##
 
-
-# Component - Header
-
 payments-header-bento-monitor = { -product-mozilla-monitor }
 payments-header-avatar =
     .title = { -product-mozilla-account } मेन्यू

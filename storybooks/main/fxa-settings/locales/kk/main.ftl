@@ -788,7 +788,6 @@ page-passkey-add-cancel = Бас тарту
 
 
 page-passkey-add-success = Рұқсат кілті жасалды
-page-passkey-add-error-system-v2 = Рұқсат кілтіңізді жасау кезінде қате орын алды. Кейінірек қайталап көріңіз.
 
 
 recent-activity-title = Тіркелгінің жуырдағы белсенділігі
@@ -1115,7 +1114,6 @@ auth-error-218 = Қалпына келтіру телефон нөмірін ө�
 auth-error-219 = Бұл телефон нөмірі тым көп тіркелгіде тіркелген. Басқа нөмірді қолданып көріңіз.
 auth-error-224 = Рұқсат кілті табылмады
 auth-error-225 = Рұқсат кілті әлдеқашан тіркелген
-auth-error-226 = Рұқсат кілті шегіне жетті
 auth-error-227 = Рұқсат кілтінің аутентификациясы сәтсіз аяқталды
 auth-error-228 = Рұқсат кілтін тіркеу сәтсіз аяқталды
 auth-error-233 = Рұқсат кілтін жасау үшін құрылғыңызда немесе қауіпсіздік кілтінде экран құлпын, PIN кодын, саусақ ізін немесе бетті тануды орнатыңыз. Содан кейін қайталап көріңіз.
@@ -1143,33 +1141,12 @@ recovery-phone-number-ending-digits = { $lastFourPhoneNumber } нөміріме�
 oauth-error-1000 = Бірнәрсе қате кетті. Бұл бетті жауып, қайталап көріңіз.
 
 
-passkey-registration-error-not-allowed = Рұқсат кілтін баптау сәтсіз аяқталды немесе қолжетімді емес. Қайталап көріңіз немесе басқа тәсілді қолданып көріңіз.
-passkey-registration-error-not-allowed-existing = Бұл құрылғыда рұқсат кілттерін баптау мүмкін емес. Құрылғы тіркелген немесе орнату процесінен бас тартылған болуы мүмкін.
-passkey-registration-error-timeout = Рұқсат кілтін баптаудан бас тартылды. Қайталап көріңіз.
-passkey-registration-canceled-v2 = Рұқсат кілтін орнату уақыты аяқталды немесе тоқтатылды.
-passkey-registration-canceled-link = Көбірек білу
-passkey-registration-error-not-supported-v2 = Браузеріңіз немесе құрылғыңыз рұқсат кілттерін қолдамайды.
 passkey-registration-error-not-supported-link = Көбірек білу
-passkey-registration-error-could-not-complete = Рұқсат кілтін орнатуды аяқтау мүмкін емес. Басқа әдісті немесе құрылғыны қолданып көріңіз.
 passkey-registration-error-could-not-complete-link = Көбірек білу
-passkey-registration-error-security = Бұл бетте рұқсат кілттерін баптау мүмкін емес. Қауіпсіз сайтты пайдаланып, қайталап көріңіз.
-passkey-registration-error-invalid-state = Бұл рұқсат кілті тіркелген болып тұр. Оны жүйеге кіру үшін пайдаланыңыз немесе басқа қол жеткізу кілтін қосыңыз.
-passkey-registration-error-not-readable = Біз аутентификаторға қол жеткізе алмадық. Қайталап көріңіз немесе басқа әдісті таңдаңыз.
-passkey-registration-error-constraint = Бұл құрылғыда рұқсат кілттерін баптау мүмкін емес. Басқа әдісті немесе құрылғыны қолданып көріңіз.
-passkey-registration-error-unexpected = Рұқсат кілтін баптау сәтсіз аяқталды. Қайталап көріңіз немесе басқа тәсілді қолданып көріңіз.
 passkey-authentication-trouble-heading = Рұқсат кілтімен кіру мүмкін болмады
 passkey-authentication-trouble-description = Қайталап көріңіз немесе басқа кіру опциясын пайдаланыңыз.
 passkey-authentication-trouble-link = Рұқсат кілттерді қалай пайдалануға болады
-passkey-authentication-error-not-allowed = Рұқсат кілтімен кіру сәтсіз аяқталды немесе қолжетімді емес. Қайталап көріңіз немесе басқа әдісті таңдаңыз.
-passkey-authentication-error-not-allowed-existing = Бұл құрылғыда рұқсат кілттерін баптау мүмкін емес. Қайталап көріңіз немесе баста тәсілді қолданып көріңіз.
-passkey-authentication-error-timeout = Рұқсат кілті сұрауының уақыты аяқталды. Қайталап көріңіз.
 passkey-authentication-error-timeout-v2 = Рұқсат кілтімен кіру уақыты аяқталды. Қайталап көріңіз.
-passkey-authentication-error-not-supported-v2 = Браузеріңіз немесе құрылғыңыз рұқсат кілттерін қолдамайды.
-passkey-authentication-error-security = Бұл бетте рұқсат кілттерін пайдалану мүмкін емес. Дұрыс қауіпсіз сайтта екеніңізді тексеріп, қайталап көріңіз.
-passkey-authentication-error-invalid-state = Рұқсат кілтіңізбен бірнәрсе дұрыс болмады. Қайталап көріңіз немесе басқа кіру әдісін пайдаланыңыз.
-passkey-authentication-error-not-readable = Біз аутентификаторға қол жеткізе алмадық. Қайталап көріңіз немесе басқа кіру әдісін қолданыңыз.
-passkey-authentication-error-unexpected = Бірнәрсе дұрыс болмады. Қайталап көріңіз немесе басқа кіру әдісін пайдаланыңыз.
-passkey-authentication-error-not-found = Рұқсат кілті танылмады. Басқа кіру әдісін пайдаланыңыз.
 
 
 connect-another-device-signed-in-header = Сіз { -brand-firefox } ішіне кірдіңіз

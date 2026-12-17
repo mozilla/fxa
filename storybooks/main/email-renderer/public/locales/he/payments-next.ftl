@@ -154,6 +154,7 @@ subscription-management-jump-to-heading = מעבר אל
 subscription-management-nav-free-trials = תקופות ניסיון חינמיות
 subscription-management-nav-payment-details = פרטי תשלום
 subscription-management-nav-active-subscriptions = מינויים פעילים
+subscription-management-nav-explore-products = עיון במוצרי { -brand-mozilla }
 subscription-management-payment-details-heading = פרטי תשלום
 subscription-management-email-label = דוא״ל
 subscription-management-credit-balance-label = יתרת זכות
@@ -184,6 +185,20 @@ subscription-management-iap-sub-expires-on-expiry-date = יפוג בתאריך {
 # $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscription-management-button-manage-subscription-aria = ניהול מינוי עבור { $productName }
 subscription-management-button-manage-subscription-1 = ניהול מינויי
+# Heading for a section that lists other Mozilla products the customer can explore
+subscription-management-explore-products-heading = עיון במוצרי { -brand-mozilla }
+# Accessible label for the list of Mozilla products the customer can explore
+subscription-management-explore-products-aria = מוצרי { -brand-mozilla } שכדאי לעיין בהם
+subscription-management-explore-vpn-name = { -product-mozilla-vpn }
+subscription-management-explore-vpn-description = לגלוש, לצפות בתכנים ולעבוד דרך שרתים ביותר מ־30 מדינות, עם חיבור אינטרנט מאובטח שפותח בפניך אפשרויות חדשות.
+subscription-management-explore-vpn-button = עיון ב־{ -product-mozilla-vpn }
+subscription-management-explore-relay-name = { -product-firefox-relay }
+subscription-management-explore-relay-description = הגנה על כתובת הדוא״ל האמיתית שלך כדי לשמור על השליטה בתיבת הדואר הנכנס שלך.
+subscription-management-explore-relay-button = עיון ב־{ -product-firefox-relay }
+subscription-management-explore-mdn-plus-name = { -product-mdn-plus }
+subscription-management-explore-mdn-plus-description = משאבים למפתחים, שנוצרו בידי מפתחים. תמיכה ב־{ -product-mdn } והתאמה אישית שלו באמצעות אוספים, התראות וסביבות התנסות בקוד.
+# Button that links to the MDN Plus page, where people can support MDN
+subscription-management-explore-mdn-plus-button = תמיכה ב־{ -product-mdn }
 error-payment-method-banner-title-expired-card = כרטיס שפג תוקפו
 error-payment-method-banner-message-add-new-card = יש להוסיף כרטיס חדש או אמצעי תשלום כדי למנוע הפרעה למינויים שלך.
 error-payment-method-banner-label-update-payment-method = עדכון אמצעי התשלום
@@ -336,18 +351,12 @@ next-coupon-submit = החלה
 
 free-trial-content-trial-expires = תקופת הניסיון החינמית שלך תפוג בתאריך { $date }.
 free-trial-content-trial-cancelled = תקופת הניסיון החינמית שלך בוטלה.
-
-# Charge info strings - with tax, per interval
-
 free-trial-content-charge-info-with-tax-day = יבוצע חיוב של { $amount } + מס בסך { $tax } ליום אחרי שתקופת הניסיון החינמית תסתיים בתאריך { $date }.
 free-trial-content-charge-info-with-tax-week = יבוצע חיוב של { $amount } + מס בסך { $tax } לשבוע אחרי שתקופת הניסיון החינמית תסתיים בתאריך { $date }.
 free-trial-content-charge-info-with-tax-month = יבוצע חיוב של { $amount } + מס בסך { $tax } לחודש אחרי שתקופת הניסיון החינמית תסתיים בתאריך { $date }.
 free-trial-content-charge-info-with-tax-halfyear = יבוצע חיוב של { $amount } + מס בסך { $tax } ל־6 חודשים אחרי שתקופת הניסיון החינמית תסתיים בתאריך { $date }.
 free-trial-content-charge-info-with-tax-year = יבוצע חיוב של { $amount } + מס בסך { $tax } שנה אחרי שתקופת הניסיון החינמית תסתיים בתאריך { $date }.
 free-trial-content-charge-info-with-tax-default = יבוצע חיוב של { $amount } + מס בסך { $tax } אחרי שתקופת הניסיון החינמית תסתיים בתאריך { $date }.
-
-# Charge info strings - no tax, per interval
-
 free-trial-content-charge-info-no-tax-day = יבוצע חיוב של { $amount } ליום אחרי שתקופת הניסיון החינמית תסתיים בתאריך { $date }.
 free-trial-content-charge-info-no-tax-week = יבוצע חיוב של { $amount } לשבוע אחרי שתקופת הניסיון החינמית תסתיים בתאריך { $date }.
 free-trial-content-charge-info-no-tax-month = יבוצע חיוב של { $amount } לחודש אחרי שתקופת הניסיון החינמית תסתיים בתאריך { $date }.
@@ -381,17 +390,14 @@ free-trial-content-link-view-invoice-aria = הצגת חשבונית עבור { $
 free-trial-content-trial-ended = תקופת הניסיון החינמית שלך פגה בתאריך <bold>{ $date }</bold>.
 free-trial-content-could-not-process-payment = לא הצלחנו לעבד את התשלום שלך. יש לעדכן את אמצעי התשלום שלך כדי לשחזר את הגישה. העיבוד עשוי להימשך עד 24 שעות, ומשך הזמן עשוי להשתנות בהתאם לבנק או לאמצעי התשלום.
 free-trial-content-button-update-payment = עדכון אמצעי התשלום
-
-# Component - Header
-
 payments-header-help =
-    .title = עזרה
-    .aria-label = עזרה
     .alt = עזרה
+    .aria-label = עזרה
+    .title = עזרה
 payments-header-bento =
-    .title = מוצרי { -brand-mozilla }
-    .aria-label = מוצרי { -brand-mozilla }
     .alt = הסמל של { -brand-mozilla }
+    .aria-label = מוצרי { -brand-mozilla }
+    .title = מוצרי { -brand-mozilla }
 payments-header-bento-close =
     .alt = סגירה
 payments-header-bento-tagline = מוצרים נוספים מ־{ -brand-mozilla } שמגנים על הפרטיות שלך
@@ -431,8 +437,8 @@ interstitial-offer-button-keep-subscription = להשאיר את המינוי
 ##
 
 payments-client-loading-spinner =
-    .aria-label = בטעינה…
     .alt = בטעינה…
+    .aria-label = בטעינה…
 
 ## Payment method management page - Stripe
 

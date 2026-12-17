@@ -822,7 +822,6 @@ page-passkey-add-cancel = გაუქმება
 
 
 page-passkey-add-success = საშვი შექმნილია
-page-passkey-add-error-system-v2 = ხარვეზს წააწყდა საშვის შექმნისას. კვლავ სცადეთ მოგვიანებით.
 
 
 recent-activity-title = ანგარიშის ბოლო მოქმედებები
@@ -1148,7 +1147,6 @@ auth-error-218 = აღდგენის ტელეფონის მოც�
 auth-error-219 = ტელეფონის ამ ნომრით ზედმეტად ბევრი ანგარიშია შექმნილი. გთხოვთ სცადოთ სხვა ნომერი.
 auth-error-224 = საშვი არაა
 auth-error-225 = საშვი უკვე აღნუსხულია
-auth-error-226 = საშვის ზღვარი მიღწეულია
 auth-error-227 = საშვის დამოწმება ვერ მოხერხდა
 auth-error-228 = საშვის აღნუსხვა ვერ მოხერხდა
 auth-error-233 = საშვის შესაქმნელად დააყენეთ ეკრანის ჩამკეტი, PIN-კოდი, თითის ანაბეჭდი ან სახის ამომცნობი თქვენს მოწყობილობასა თუ უსაფრთხოების გასაღებზე. შემდეგ სცადეთ ხელახლა.
@@ -1176,33 +1174,12 @@ recovery-phone-number-ending-digits = ნომრის დაბოლოე�
 oauth-error-1000 = რაღაც ხარვეზია. გთხოვთ დახუროთ ჩანართი და სცადოთ ხელახლა.
 
 
-passkey-registration-error-not-allowed = საშვის გამართვა ვერ მოხერხდა ან მიუწვდომელია. სცადეთ ხელახლა ან აირჩიეთ სხვა საშუალება.
-passkey-registration-error-not-allowed-existing = საშვის გამართვა მიუწვდომელია ამ მოწყობილობაზე. ან მოწყობილობა უკვე აღრიცხულია ან გამართვა შეწყვეტილია.
-passkey-registration-error-timeout = საშვის გამართვა გაუქმებულია. სცადეთ ხელახლა.
-passkey-registration-canceled-v2 = საშვის გამართვა გაუქმდა ან დრო ამოიწურა.
-passkey-registration-canceled-link = ვრცლად
-passkey-registration-error-not-supported-v2 = თქვენს ბრაუზერსა თუ მოწყობილობაზე მხარდაუჭერელია საშვები.
 passkey-registration-error-not-supported-link = ვრცლად
-passkey-registration-error-could-not-complete = საშვის დაყენება ვერ დასრულდა. სცადეთ სხვა გზა ან მოწყობილობა.
 passkey-registration-error-could-not-complete-link = ვრცლად
-passkey-registration-error-security = საშვების გამართვა ვერ ხერხდება ამ გვერდზე. გამოიყენეთ დაცული საიტი და ხელახლა სცადეთ.
-passkey-registration-error-invalid-state = ეს საშვი უკვე აღნუსხულია. გამოიყენეთ ანგარიშში შესასვლელად ან დაამატეთ სხვა საშვი.
-passkey-registration-error-not-readable = წვდომა ვერ მოხერხდა დამმოწმებელთან. სცადეთ ხელახლა ან აირჩიეთ სხვა საშუალება.
-passkey-registration-error-constraint = საშვები არაა მხარდაჭერილი ამ მოწყობილობაზე. სცადეთ სხვა გზა ან მოწყობილობა.
-passkey-registration-error-unexpected = საშვის გამართვა ვერ მოხერხდა. სცადეთ ხელახლა ან აირჩიეთ სხვა საშუალება.
 passkey-authentication-trouble-heading = საშვით შესვლა ვერ ხერხდება
 passkey-authentication-trouble-description = ხელახლა სცადეთ ან გამოიყენეთ შესვლის სხვა ხერხი.
 passkey-authentication-trouble-link = როგორ გამოიყენება საშვები
-passkey-authentication-error-not-allowed = საშვით შესვლის გამართვა ვერ მოხერხდა ან მიუწვდომელია. სცადეთ ხელახლა ან აირჩიეთ სხვა საშუალება.
-passkey-authentication-error-not-allowed-existing = საშვის გამართვა მიუწვდომელია. სცადეთ ხელახლა ან აირჩიეთ სხვა საშუალება.
-passkey-authentication-error-timeout = საშვის მოთხოვნის ვადა ამოიწურა. გთხოვთ, კვლავ სცადოთ.
 passkey-authentication-error-timeout-v2 = საშვით შესვლის დრო ამოიწურა. სცადეთ ხელახლა.
-passkey-authentication-error-not-supported-v2 = თქვენს ბრაუზერსა თუ მოწყობილობაზე მხარდაუჭერელია საშვები.
-passkey-authentication-error-security = საშვების გამოყენება ვერ ხერხდება ამ გვერდზე. დარწმუნდით საიტის დაცულობაში და კვლავ სცადეთ.
-passkey-authentication-error-invalid-state = რაღაც ხარვეზი წარმოიშვა თქვენს საშვთან დაკავშირებით. სცადეთ ხელახლა ან გამოიყენეთ შესვლის სხვა გზა.
-passkey-authentication-error-not-readable = წვდომა ვერ მოხერხდა დამმოწმებელთან. სცადეთ ხელახლა ან გამოიყენეთ შესვლის სხვა გზა.
-passkey-authentication-error-unexpected = რაღაც ხარვეზია. სცადეთ ხელახლა ან აირჩიეთ შესვლის სხვა გზა.
-passkey-authentication-error-not-found = საშვის ამოცნობა ვერ მოხერხდა. შესვლისთვის სხვა გზა გამოიყენეთ.
 
 
 connect-another-device-signed-in-header = მოგესალმებათ { -brand-firefox }

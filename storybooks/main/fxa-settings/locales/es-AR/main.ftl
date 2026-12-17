@@ -62,6 +62,10 @@ app-logo-alt-3 =
 
 
 
+badge-beta = Beta
+badge-new = Nuevo
+
+
 resend-code-success-banner-heading = Se envió un nuevo código a tu correo electrónico.
 resend-link-success-banner-heading = Se envió un nuevo enlace a tu correo electrónico.
 resend-success-banner-description = Agregá { $accountsEmail } a tus contactos para asegurar una entrega sin problemas.
@@ -784,7 +788,7 @@ page-passkey-add-cancel = Cancelar
 
 
 page-passkey-add-success = Clave de acceso creada
-page-passkey-add-error-system-v2 = Hubo un problema creando tu clave de acceso. Probá de nuevo más tarde.
+page-passkey-add-error-system-v3 = La configuración de la clave de acceso no pudo completarse. Probá de nuevo más tarde.
 
 
 recent-activity-title = Actividad reciente de la cuenta
@@ -1040,6 +1044,7 @@ se-remove-email =
 se-refresh-email =
     .title = Actualizar el correo electrónico
 se-unverified-2 = Sin confirmar
+se-unverified-3 = Sin confirmar
 se-resend-code-2 =
     Se necesita confirmación. <button> Reenviar código de confirmación </button>
     si no está en tu bandeja de entrada o en tu carpeta de spam.
@@ -1112,7 +1117,7 @@ auth-error-218 = No se puede eliminar el teléfono de recuperación, faltan los 
 auth-error-219 = Este número de teléfono se ha registrado con demasiadas cuentas. Probá con un número diferente.
 auth-error-224 = Clave de acceso no encontrada
 auth-error-225 = Clave de acceso ya registrada
-auth-error-226 = Se alcanzó el límite de claves de acceso
+auth-error-226-2 = Se alcanzó el límite de claves de acceso. Eliminá uno para crear otro.
 auth-error-227 = Falló la autenticación de clave de acceso
 auth-error-228 = Falló el registro de la clave de acceso
 auth-error-233 = Para crear una clave de acceso, configurá un bloqueo de pantalla, PIN, huella digital o reconocimiento facial en tu dispositivo o clave de seguridad. Después de hacerlo, probá de nuevo.
@@ -1140,33 +1145,22 @@ recovery-phone-number-ending-digits = Número que termina en { $lastFourPhoneNum
 oauth-error-1000 = Algo no funcionó. Cerrá esta pestaña y probá de nuevo.
 
 
-passkey-registration-error-not-allowed = La configuración de la clave de acceso falló o no está disponible. Probá de nuevo o elegí otro método.
-passkey-registration-error-not-allowed-existing = La configuración de la clave de acceso no está disponible para este dispositivo. O el dispositivo ya fue registrado o el proceso de configuración fue cancelado.
-passkey-registration-error-timeout = Se canceló la configuración de la clave de acceso. Probá de nuevo.
-passkey-registration-canceled-v2 = La configuración de la clave de acceso se quedó sin tiempo o se ha cancelado.
-passkey-registration-canceled-link = Conocer más
-passkey-registration-error-not-supported-v2 = Tu navegador o dispositivo no soporta claves de acceso.
+passkey-registration-canceled-v3 = Se canceló la configuración de la clave de acceso. Probá de nuevo.
+passkey-registration-error-try-again = La configuración de la clave de acceso no pudo completarse. Probá de nuevo.
+passkey-registration-error-not-allowed-existing-v2 = La configuración de la clave de acceso no pudo completarse. Es posible que esta clave de acceso ya esté registrada.
+passkey-registration-error-timeout-v2 = Se agotó el tiempo de espera para la configuración de la clave de acceso. Probá de nuevo.
+passkey-registration-error-not-supported-v3 = Es posible que su navegador o dispositivo no admita claves de acceso.
 passkey-registration-error-not-supported-link = Conocer más
-passkey-registration-error-could-not-complete = La configuración de la clave de acceso no pudo completarse. Probá un método o dispositivo diferente.
+passkey-registration-error-could-not-complete-v2 = La configuración de la clave de acceso no pudo completarse.
 passkey-registration-error-could-not-complete-link = Conocer más
-passkey-registration-error-security = No se pueden configurar claves de acceso en esta página. Usá el sitio seguro y probá de nuevo.
-passkey-registration-error-invalid-state = Esta clave de acceso ya está registrada. Usala para iniciar sesión o agregar una clave de acceso diferente.
-passkey-registration-error-not-readable = No pudimos acceder al autenticador. Probá de nuevo o elegí otro método.
-passkey-registration-error-constraint = La configuración de la clave de acceso no está disponible para este dispositivo. Probá otro método o dispositivo.
-passkey-registration-error-unexpected = Falló la configuración de la clave de acceso. Probá de nuevo o elegí otro método.
+passkey-registration-error-invalid-state-v2 = La configuración de la clave de acceso no pudo completarse. Esta clave de acceso ya está registrada.
+passkey-registration-error-constraint-v2 = La configuración de la clave de acceso no pudo completarse. Intente nuevamente con un autenticador diferente.
 passkey-authentication-trouble-heading = No se pudo iniciar sesión con una clave de acceso
 passkey-authentication-trouble-description = Probá de nuevo o usá otra opción de inicio de sesión.
 passkey-authentication-trouble-link = Cómo usar claves de acceso
-passkey-authentication-error-not-allowed = Falló el inicio de sesión con clave de acceso o no está disponible. Probá de nuevo o elegí otro método.
-passkey-authentication-error-not-allowed-existing = La configuración de la clave de acceso no está disponible para este dispositivo. Probá de nuevo o elegí otro método.
-passkey-authentication-error-timeout = Se agotó el tiempo de espera para el pedido de clave de acceso. Probá de nuevo.
 passkey-authentication-error-timeout-v2 = Se agotó el tiempo de inicio de sesión con clave de acceso. Probá de nuevo.
-passkey-authentication-error-not-supported-v2 = Tu navegador o dispositivo no soporta claves de acceso.
-passkey-authentication-error-security = No se pueden usar claves de acceso en esta página. Fíjate si estás en el sitio seguro correcto y probá de nuevo.
-passkey-authentication-error-invalid-state = Algo salió mal con tu clave de acceso. Probá de nuevo o usá otro método de inicio de sesión.
-passkey-authentication-error-not-readable = No pudimos acceder al autenticador. Probá de nuevo o usá otro método de inicio de sesión.
-passkey-authentication-error-unexpected = Algo salió mal. Probá de nuevo o elegí otro método de inicio de sesión.
-passkey-authentication-error-not-found = Clave de acceso no reconocida. Usar otro método de inicio de sesión.
+passkey-authentication-error-not-supported-v3 = Es posible que su navegador o dispositivo no admita claves de acceso.
+passkey-authentication-error-not-found-v2 = Clave de acceso no reconocida. Intente iniciar sesión con un método diferente.
 
 
 connect-another-device-signed-in-header = Iniciaste sesión en { -brand-firefox }

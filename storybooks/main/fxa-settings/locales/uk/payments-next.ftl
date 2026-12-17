@@ -106,17 +106,14 @@ next-coupon-submit = Застосувати
 
 ##
 
-
-# Component - Header
-
 payments-header-help =
-    .title = Довідка
-    .aria-label = Довідка
     .alt = Довідка
+    .aria-label = Довідка
+    .title = Довідка
 payments-header-bento =
-    .title = Продукти { -brand-mozilla }
-    .aria-label = Продукти { -brand-mozilla }
     .alt = Логотип { -brand-mozilla }
+    .aria-label = Продукти { -brand-mozilla }
+    .title = Продукти { -brand-mozilla }
 payments-header-bento-close =
     .alt = Закрити
 payments-header-bento-tagline = Інші продукти від { -brand-mozilla }, які захищають вашу приватність
@@ -136,8 +133,8 @@ payments-header-avatar-expanded-sign-out = Вийти
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Завантаження…
     .alt = Завантаження…
+    .aria-label = Завантаження…
 
 ## Component - PurchaseDetails
 

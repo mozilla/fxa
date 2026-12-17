@@ -273,6 +273,13 @@ postAddPasskey-sync-note = Sylwch, bydd angen eich cyfrinair o hyd i gael mynedi
 postAddPasskey-learn-more = Dysgu rhagor
 postAddPasskey-requested-from = Rydych wedi gofyn am hyn oddi wrth:
 postAddPasskey-action = Rheoli cyfrif
+postAddPassword-subject = Cyfrinair wedi'i greu
+postAddPassword-preview = Gallwch nawr fewngofnodi gyda'ch cyfrinair
+postAddPassword-title = Rydych chi wedi creu cyfrinair
+postAddPassword-description = Gallwch nawr ddefnyddio'ch cyfrinair i fewngofnodi i'ch { -product-mozilla-account }.
+# Colon is followed by user device info on a separate line (e.g., "Firefox Nightly on Mac OSX 10.11")
+postAddPassword-requested-from = Rydych wedi gofyn am hyn oddi wrth:
+postAddPassword-action = Rheoli cyfrif
 postAddRecoveryPhone-subject = Ffôn adfer wedi'i ychwanegu
 postAddRecoveryPhone-preview = Mae'r cyfrif wedi'i ddiogelu gan ddilysiad dau gam
 postAddRecoveryPhone-title-v2 = Rydych wedi ychwanegu rhif ffôn adfer

@@ -695,7 +695,6 @@ page-passkey-add-cancel = Откажи
 
 
 page-passkey-add-success = Приступни кључ је направљен
-page-passkey-add-error-system-v2 = Дошло је до проблема при стварању вашег приступног кључа. Покушајте поново касније.
 
 
 recent-activity-title = Недавне активности налога
@@ -981,7 +980,6 @@ auth-error-218 = Не могу да уклоним телефон за опор�
 auth-error-219 = Овај број телефона је регистрован на превише налога. Покушајте са другим бројем.
 auth-error-224 = Приступни кључ није пронађен
 auth-error-225 = Приступни кључ је већ регистрован
-auth-error-226 = Достигнуто је ограничење за приступни кључ
 auth-error-227 = Потврђивање идентитета приступним кључем није успело
 auth-error-228 = Регистрација приступног кључа није успела
 auth-error-238 = Провера приступног кључа није успела
@@ -1007,24 +1005,7 @@ recovery-phone-number-ending-digits = Број који се завршава н
 oauth-error-1000 = Нешто није у реду. Затворите овај језичак и покушајте поново.
 
 
-passkey-registration-error-not-allowed = Подешавање приступног кључа није успело или је недоступно. Покушајте поново или изаберите други начин.
-passkey-registration-error-not-allowed-existing = Подешавање приступног кључа није доступно на овом уређају. Или је уређај већ регистрован или је процес подешавања отказан.
-passkey-registration-error-timeout = Подешавање приступног кључа је отказано. Покушајте поново.
-passkey-registration-error-not-supported-v2 = Ваш прегледач или уређај не подржава приступне кључеве.
 passkey-registration-error-not-supported-link = Сазнајте више
-passkey-registration-error-security = Приступни кључеви се не могу подесити на овој страници. Користите безбедну веб страницу и покушајте поново.
-passkey-registration-error-invalid-state = Овај приступни кључ је већ регистрован. Користите га за пријаву или додајте други приступни кључ.
-passkey-registration-error-not-readable = Нисмо могли да приступимо потврђивачу. Покушајте поново или изаберите други начин.
-passkey-registration-error-constraint = Подешавање приступног кључа није доступно на овом уређају. Покушајте други начин или уређај.
-passkey-registration-error-unexpected = Подешавање приступног кључа није успело. Покушајте поново или изаберите други начин.
-passkey-authentication-error-not-allowed = Пријава приступним кључем није успела или је недоступна. Покушајте поново или изаберите други начин.
-passkey-authentication-error-not-allowed-existing = Подешавање приступног кључа није доступно на овом уређају. Покушајте поново или изаберите други начин.
-passkey-authentication-error-timeout = Захтев за приступни кључ је истекао. Покушајте поново.
-passkey-authentication-error-not-supported-v2 = Ваш прегледач или уређај не подржава приступне кључеве.
-passkey-authentication-error-security = Приступни кључеви се не могу користити на овој страници. Проверите да ли сте на исправној безбедној страници и покушајте поново.
-passkey-authentication-error-invalid-state = Нешто није у реду са вашим приступним кључем. Покушајте поново или користите други начин пријаве.
-passkey-authentication-error-not-readable = Нисмо могли да приступимо потврђивачу. Покушајте поново или користите други начин пријаве.
-passkey-authentication-error-unexpected = Нешто је пошло наопако. Покушајте поново или изаберите други начин пријаве.
 
 
 connect-another-device-signed-in-header = Пријављени сте на { -brand-firefox }
