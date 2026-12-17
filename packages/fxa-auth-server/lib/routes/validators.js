@@ -8,7 +8,9 @@
 const { URL } = require('url');
 const punycode = require('punycode.js');
 const isA = require('joi');
+const { isEmailStrict } = require('@fxa/shared/email');
 const { VALID_SCOPE_VALUE } = require('@fxa/accounts/oauth');
+const { email: dtoEmail } = require('@fxa/accounts/dto');
 const {
   MozillaSubscriptionTypes,
 } = require('@fxa/accounts/subscriptions-legacy/subscriptions/types');
@@ -61,10 +63,6 @@ exports.E164_NUMBER = /^\+[1-9]\d{1,14}$/;
 
 exports.DIGITS = /^[0-9]+$/;
 
-// The lookahead rejects names that reach Object.prototype when used as a key.
-exports.DEVICE_COMMAND_NAME =
-  /^(?!(?:__proto__|constructor|prototype)$)[a-zA-Z0-9._\/\-:]{1,100}$/;
-
 exports.IP_ADDRESS = isA.string().ip();
 
 // Match display-safe unicode characters.
@@ -88,12 +86,6 @@ exports.IP_ADDRESS = isA.string().ip();
 const DISPLAY_SAFE_UNICODE =
   /^(?:[^\u0000-\u001F\u007F\u0080-\u009F\u2028-\u2029\uD800-\uDFFF\uE000-\uF8FF\uFFF9-\uFFFC\uFFFE-\uFFFF])*$/;
 module.exports.DISPLAY_SAFE_UNICODE = DISPLAY_SAFE_UNICODE;
-
-// Similar display-safe match but includes non-BMP characters
-const DISPLAY_SAFE_UNICODE_WITH_NON_BMP =
-  /^(?:[^\u0000-\u001F\u007F\u0080-\u009F\u2028-\u2029\uE000-\uF8FF\uFFF9-\uFFFC\uFFFE-\uFFFF])*$/;
-module.exports.DISPLAY_SAFE_UNICODE_WITH_NON_BMP =
-  DISPLAY_SAFE_UNICODE_WITH_NON_BMP;
 
 // Bearer auth header regex
 const BEARER_AUTH_REGEX = /^Bearer\s+([a-z0-9+\/]+)$/i;
@@ -119,6 +111,16 @@ module.exports.email = function () {
     });
 
   return email;
+};
+
+// For a new account or address only: some existing accounts fail this check.
+module.exports.strictEmail = function () {
+  return module.exports.email().custom((value) => {
+    if (!isEmailStrict(value)) {
+      throw new Error('Not a valid email address');
+    }
+    return value;
+  });
 };
 
 module.exports.service = isA
@@ -228,24 +230,27 @@ module.exports.isValidEmailAddress = function (value) {
   return true;
 };
 
+// Same as email(); the DTO lib cannot punycode the domain.
+module.exports.zodEmail = dtoEmail.refine(module.exports.isValidEmailAddress);
+
 module.exports.redirectTo = function redirectTo(base) {
   const validator = isA
     .string()
     .max(2048)
     .custom((value) => {
-      let hostnameRegex = '';
-      if (base) {
-        hostnameRegex = new RegExp(`(?:\\.|^)${base.replaceAll('.', '\\.')}$`);
-      }
-      // Do your validation
-      const isValid = isValidUrl(value, hostnameRegex);
-
-      if (!isValid) {
+      if (!module.exports.isValidRedirectTo(value, base)) {
         throw new Error('Not a valid URL');
       }
       return value;
     });
   return validator;
+};
+
+module.exports.isValidRedirectTo = function (value, base) {
+  const hostnameRegex = base
+    ? new RegExp(`(?:\\.|^)${base.replaceAll('.', '\\.')}$`)
+    : '';
+  return !!isValidUrl(value, hostnameRegex);
 };
 
 module.exports.url = function url(options) {
@@ -265,26 +270,6 @@ module.exports.url = function url(options) {
 // resourceUrls must *not* contain a hash fragment.
 // See https://tools.ietf.org/html/draft-ietf-oauth-resource-indicators-02#section-2
 module.exports.resourceUrl = module.exports.url().regex(/#/, { invert: true });
-
-module.exports.pushCallbackUrl = function pushUrl(options) {
-  const validator = isA
-    .string()
-    .uri(options)
-    .custom((value) => {
-      let normalizedValue = value;
-      // Fx Desktop registers https push urls with a :443 which causes `isValidUrl`
-      // to fail because the :443 is expected to have been normalized away.
-      if (/^https:\/\/[a-zA-Z0-9._-]+(:443)($|\/)/.test(value)) {
-        normalizedValue = value.replace(':443', '');
-      }
-      const isValid = isValidUrl(normalizedValue);
-      if (!isValid) {
-        throw new Error('Not a valid URL');
-      }
-      return value;
-    });
-  return validator;
-};
 
 function isValidUrl(url, hostnameRegex) {
   let parsed;
@@ -325,51 +310,16 @@ module.exports.authPWVersion2 = isA.string().length(64).regex(HEX_STRING);
 module.exports.clientSalt = isA.string().regex(CLIENT_SALT_STRING);
 
 module.exports.recoveryKeyId = isA.string().regex(HEX_STRING).max(32);
-module.exports.recoveryData = isA
-  .string()
-  .regex(/[a-zA-Z0-9.]/)
-  .max(1024)
-  .required();
-
-module.exports.recoveryKeyHint = isA
-  .string()
-  .max(255)
-  .regex(DISPLAY_SAFE_UNICODE);
 
 module.exports.recoveryCode = function (len, base) {
   const regex = base || module.exports.BASE_36;
   return isA.string().regex(regex).min(8).max(len);
-};
-module.exports.recoveryCodes = function (codeCount, codeLen, base) {
-  return isA.object({
-    recoveryCodes: isA
-      .array()
-      .min(1)
-      .max(codeCount)
-      .unique()
-      .items(module.exports.recoveryCode(codeLen, base))
-      .required(),
-  });
 };
 
 module.exports.subscriptionsSubscriptionId = isA.string().max(255);
 module.exports.subscriptionsPlanId = isA.string().max(255);
 module.exports.subscriptionsProductId = isA.string().max(255);
 module.exports.subscriptionsProductName = isA.string().max(255);
-// This is fxa-auth-db-mysql's perspective on an active subscription
-module.exports.activeSubscriptionValidator = isA.object({
-  uid: isA.string().required().description(DESCRIPTIONS.uid),
-  subscriptionId: module.exports.subscriptionsSubscriptionId
-    .required()
-    .description(DESCRIPTIONS.subscriptionId),
-  productId: module.exports.subscriptionsProductId
-    .required()
-    .description(DESCRIPTIONS.productId),
-  createdAt: isA.number().required().description(DESCRIPTIONS.createdAt),
-  cancelledAt: isA
-    .alternatives(isA.number(), isA.any().allow(null))
-    .description(DESCRIPTIONS.cancelledAt),
-});
 
 module.exports.subscriptionsSubscriptionValidator = isA.object({
   _subscription_type: MozillaSubscriptionTypes.WEB,
@@ -592,14 +542,6 @@ module.exports.subscriptionsGooglePlaySubscriptionValidator =
 
 module.exports.subscriptionsAppStoreSubscriptionValidator =
   appStoreSubscriptionSchema;
-
-// Caps a phone number in a response at 4 digits, so one that would leak the
-// full value fails validation instead of shipping.
-module.exports.maskedPhoneNumber = isA
-  .string()
-  .regex(/^(?:\D*\d){0,4}\D*$/)
-  .allow(null)
-  .optional();
 
 module.exports.ppidSeed = isA.number().integer().min(0).max(1024);
 

@@ -60,6 +60,11 @@ const CheckmarkCircleFullGreen = withNova(
   CheckmarkCircleFullGreenLegacy,
   sized(CheckmarkCircleFill, 'nova:text-icon-success')
 );
+// The "Enabled" status on a primary Settings row; sub-rows keep CheckmarkGreen.
+const CheckmarkEnabled = withNova(
+  CheckmarkGreenLegacy,
+  sized(CheckmarkCircleFill, 'nova:text-icon-success', 16)
+);
 const CheckmarkCircleOutlineCurrent = withNova(
   CheckmarkCircleOutlineCurrentLegacy,
   CheckmarkCircleFill
@@ -225,6 +230,13 @@ export const CheckmarkGreenIcon = ({
       ariaHidden,
       ...getCheckMarkAria(mode),
     }}
+  />
+);
+
+export const CheckmarkEnabledIcon = ({ className, ariaHidden }: ImageProps) => (
+  <PreparedIcon
+    Image={CheckmarkEnabled}
+    {...{ className, ariaHidden, ...getCheckMarkAria('enabled') }}
   />
 );
 

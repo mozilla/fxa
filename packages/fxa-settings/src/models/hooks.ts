@@ -34,6 +34,13 @@ import { useDynamicLocalization } from '../contexts/DynamicLocalizationContext';
 import { sessionToken } from '../lib/cache';
 import { useLocalStorageSync } from '../lib/hooks/useLocalStorageSync';
 import { stripCmsColors } from '../lib/nova';
+import { typedFetch } from '../lib/typed-fetch';
+import type {
+  CmsConfigResponse,
+  CmsDefaultResponse,
+  CmsLegalTermsResponse,
+  OAuthClientResponse,
+} from '@fxa/accounts/dto';
 import {
   getFullAccountData,
   isSignedIn as checkIsSignedIn,
@@ -233,7 +240,8 @@ export function useInitialMetricsQueryState() {
             loading: false,
             data: {
               account: {
-                uid: accountData.uid,
+                // GET /account returns neither uid nor metricsEnabled.
+                uid: null,
                 recoveryKey: recoveryKeyData
                   ? {
                       exists: recoveryKeyData.exists,
@@ -241,7 +249,7 @@ export function useInitialMetricsQueryState() {
                         recoveryKeyData.estimatedSyncDeviceCount,
                     }
                   : null,
-                metricsEnabled: accountData.metricsEnabled ?? true,
+                metricsEnabled: true,
                 primaryEmail:
                   emails.find((e: { isPrimary?: boolean }) => e.isPrimary) ||
                   null,
@@ -342,7 +350,7 @@ export function useClientInfoState() {
           REQUEST_TIMEOUT_MS
         );
         try {
-          const response = await fetch(
+          const response = await typedFetch<OAuthClientResponse>(
             `${config.servers.auth.url}/v1/oauth/client/${clientId}`,
             {
               method: 'GET',
@@ -549,7 +557,7 @@ export function useCmsInfoState() {
         url.searchParams.append('clientId', clientId);
         url.searchParams.append('entrypoint', entrypoint);
 
-        const response = await fetch(url, {
+        const response = await typedFetch<CmsConfigResponse>(url, {
           method: 'GET',
           headers: {
             'Content-Type': 'application/json',
@@ -566,7 +574,7 @@ export function useCmsInfoState() {
           });
         }
 
-        config = await response.json();
+        config = (await response.json()) as RelierCmsInfo;
 
         if (mounted) {
           setState({
@@ -646,13 +654,16 @@ export function useDefaultCmsState({
 
     const fetchDefaultCms = async () => {
       try {
-        const response = await fetch(`${authUrl}/v1/cms/default`, {
-          method: 'GET',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept-Language': currentLocale,
-          },
-        });
+        const response = await typedFetch<CmsDefaultResponse>(
+          `${authUrl}/v1/cms/default`,
+          {
+            method: 'GET',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept-Language': currentLocale,
+            },
+          }
+        );
 
         if (!response.ok) {
           Sentry.captureMessage('Non-OK response from CMS fetchDefault.', {
@@ -777,7 +788,7 @@ export function useLegalTermsState() {
         const url = new URL(`${authUrl}/v1/cms/legal-terms`);
         url.searchParams.append(queryParam, queryValue);
 
-        const response = await fetch(url, {
+        const response = await typedFetch<CmsLegalTermsResponse>(url, {
           method: 'GET',
           headers: {
             'Content-Type': 'application/json',

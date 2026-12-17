@@ -31,7 +31,15 @@ const { OauthError } = require('@fxa/accounts/errors');
 const { AppError: AuthError } = require('@fxa/accounts/errors');
 const buf = (v) => (Buffer.isBuffer(v) ? v : Buffer.from(v, 'hex'));
 const hex = (v) => (Buffer.isBuffer(v) ? v.toString('hex') : v);
-const Joi = require('joi');
+const { z } = require('zod');
+const {
+  oauthDestroyHeadersSchema,
+  oauthServerTokenRequestSchemaFor,
+  oauthServerTokenResponseSchemaFor,
+  oauthTokenRequestSchemaFor,
+  oauthTokenResponseSchemaFor,
+} = require('@fxa/accounts/dto');
+const { zodClientAuthPayloadValidator, zodValidator } = require('../utils/zod');
 
 const {
   OAUTH_SCOPE_OLD_SYNC,
@@ -47,16 +55,11 @@ const validators = require('../../oauth/validators');
 const { validateRequestedGrant, generateTokens } = require('../../oauth/grant');
 const verifyAssertion = require('../../oauth/assertion');
 const { makeAssertionJWT } = require('../../oauth/util');
-const {
-  authenticateClient,
-  clientAuthValidators,
-} = require('../../oauth/client');
+const { authenticateClient } = require('../../oauth/client');
 const ScopeSet = require('@fxa/accounts/oauth').scopeSetHelpers;
 const OAUTH_DOCS = require('../../../docs/swagger/oauth-api').default;
 const OAUTH_SERVER_DOCS =
   require('../../../docs/swagger/oauth-server-api').default;
-const DESCRIPTION =
-  require('../../../docs/swagger/shared/descriptions').default;
 const { getClientServiceTags } = require('../../metrics/client-tags');
 const { EXCHANGE_DECISION, EXCHANGE_DENY_REASON } = require('../../oauth/db');
 const accountActivity = require('../../oauth/account-activity');
@@ -65,6 +68,12 @@ const updateLastAccessTime = config.get(
   'lastAccessTimeUpdates.onOAuthTokenCreation'
 );
 
+// Hex lengths from config, as the Joi validators had them.
+const oauthHexLengths = {
+  clientId: config.get('oauthServer.unique.id') * 2,
+  clientSecret: config.get('oauthServer.unique.clientSecret') * 2,
+  token: config.get('oauthServer.unique.token') * 2,
+};
 const MAX_TTL_S = config.get('oauthServer.expiration.accessToken') / 1000;
 
 const GRANT_AUTHORIZATION_CODE = 'authorization_code';
@@ -82,9 +91,6 @@ const SUBJECT_TOKEN_TYPE_REFRESH =
 
 // For Desktop apps migrating from using the session token to a refresh token
 const CREDENTIALS_REASON_MIGRATION = 'token_migration';
-
-const ACCESS_TYPE_ONLINE = 'online';
-const ACCESS_TYPE_OFFLINE = 'offline';
 
 const DISABLED_CLIENTS = new Set(config.get('oauthServer.disabledClients'));
 
@@ -128,137 +134,20 @@ const SCOPES_TO_EXCLUDE_FROM_REFRESH_TOKEN_GRANTS = ScopeSet.fromArray([
   'https://identity.mozilla.com/tokens/session',
 ]);
 
-const PAYLOAD_SCHEMA = Joi.object({
-  client_id: clientAuthValidators.clientId.description(DESCRIPTION.clientId),
-
-  // The client_secret can be specified in Authorization header or request body,
-  // but not both.  In the code flow it is exclusive with `code_verifier`, and
-  // in the refresh and fxa-credentials flows it's optional because of public clients.
-  client_secret: clientAuthValidators.clientSecret
-    .when('code_verifier', {
-      is: Joi.string().required(),
-      then: Joi.forbidden(),
-    })
-    .when('grant_type', {
-      is: GRANT_REFRESH_TOKEN,
-      then: Joi.optional(),
-    })
-    .when('grant_type', {
-      is: GRANT_FXA_ASSERTION,
-      then: Joi.optional(),
-    })
-    .when('grant_type', {
-      is: GRANT_TOKEN_EXCHANGE,
-      then: Joi.forbidden(),
-    })
-    .description(DESCRIPTION.clientSecret),
-
-  redirect_uri: validators.redirectUri
-    .optional()
-    .when('grant_type', {
-      is: GRANT_AUTHORIZATION_CODE,
-      otherwise: Joi.forbidden(),
-    })
-    .description(DESCRIPTION.redirectUri),
-
-  grant_type: Joi.string()
-    .valid(
-      GRANT_AUTHORIZATION_CODE,
-      GRANT_REFRESH_TOKEN,
-      GRANT_FXA_ASSERTION,
-      GRANT_TOKEN_EXCHANGE
-    )
-    .default(GRANT_AUTHORIZATION_CODE)
-    .optional()
-    .description(DESCRIPTION.grantTypeOauth),
-
-  ttl: Joi.number()
-    .positive()
-    .default(MAX_TTL_S)
-    .optional()
-    .description(DESCRIPTION.ttlOauth),
-
-  scope: Joi.alternatives()
-    .conditional('grant_type', {
-      is: GRANT_REFRESH_TOKEN,
-      then: validators.scope.optional(),
-    })
-    .conditional('grant_type', {
-      is: GRANT_FXA_ASSERTION,
-      then: validators.scope.required(),
-    })
-    .conditional('grant_type', {
-      is: GRANT_TOKEN_EXCHANGE,
-      then: validators.scope.required(),
-      otherwise: Joi.forbidden(),
-    })
-    .description(DESCRIPTION.scope),
-
-  access_type: Joi.string()
-    .valid(ACCESS_TYPE_OFFLINE, ACCESS_TYPE_ONLINE)
-    .default(ACCESS_TYPE_ONLINE)
-    .optional()
-    .when('grant_type', {
-      is: GRANT_FXA_ASSERTION,
-      otherwise: Joi.forbidden(),
-    })
-    .description(DESCRIPTION.accessType),
-
-  code: Joi.string()
-    .length(config.get('oauthServer.unique.code') * 2)
-    .regex(validators.HEX_STRING)
-    .required()
-    .when('grant_type', {
-      is: GRANT_AUTHORIZATION_CODE,
-      otherwise: Joi.forbidden(),
-    })
-    .description(DESCRIPTION.codeOauth),
-
-  code_verifier: validators.codeVerifier
-    .when('code', {
-      is: Joi.string().required(),
-      otherwise: Joi.forbidden(),
-    })
-    .description(DESCRIPTION.codeVerifier),
-
-  refresh_token: validators.token
-    .required()
-    .when('grant_type', {
-      is: GRANT_REFRESH_TOKEN,
-      otherwise: Joi.forbidden(),
-    })
-    .description(DESCRIPTION.refreshToken),
-
-  assertion: validators.assertion
-    .required()
-    .when('grant_type', {
-      is: GRANT_FXA_ASSERTION,
-      otherwise: Joi.forbidden(),
-    })
-    .description(DESCRIPTION.assertion),
-
-  // Token exchange fields (RFC 8693)
-  subject_token: validators.token
-    .when('grant_type', {
-      is: GRANT_TOKEN_EXCHANGE,
-      then: Joi.required(),
-      otherwise: Joi.forbidden(),
-    })
-    .description(DESCRIPTION.subjectToken),
-
-  subject_token_type: Joi.string()
-    .valid(SUBJECT_TOKEN_TYPE_REFRESH)
-    .when('grant_type', {
-      is: GRANT_TOKEN_EXCHANGE,
-      then: Joi.required(),
-      otherwise: Joi.forbidden(),
-    })
-    .description(DESCRIPTION.subjectTokenType),
-
-  ppid_seed: validators.ppidSeed.optional().description(DESCRIPTION.ppidSeed),
-
-  resource: validators.resourceUrl.optional().description(DESCRIPTION.resource),
-});
+const serverTokenOptions = {
+  code: config.get('oauthServer.unique.code') * 2,
+  maxTtl: MAX_TTL_S,
+};
+const serverTokenPayloadValidator = zodClientAuthPayloadValidator(
+  oauthServerTokenRequestSchemaFor(oauthHexLengths, {
+    ...serverTokenOptions,
+    basicAuth: false,
+  }),
+  oauthServerTokenRequestSchemaFor(oauthHexLengths, {
+    ...serverTokenOptions,
+    basicAuth: true,
+  })
+);
 
 module.exports = ({
   log,
@@ -287,7 +176,7 @@ module.exports = ({
         requestedGrant = await validateTokenExchangeGrant(params);
         break;
       default:
-        // Joi validation means this should never happen.
+        // Payload validation means this should never happen.
         throw Error('unreachable');
     }
     // Token exchange gets client info from the subject_token, not from client auth
@@ -633,6 +522,9 @@ module.exports = ({
 
     //  Original scope plus requested scope, e.g. Sync + Relay
     const combinedScope = subjectToken.scope.union(requestedScope);
+    if (combinedScope.toString().length > validators.MAX_SCOPE_LENGTH) {
+      throw OauthError.invalidScopes(requestedValues.join(' '));
+    }
 
     // Look up the device associated with the old refresh token so we can
     // link the new refresh token to the same device record
@@ -818,37 +710,18 @@ module.exports = ({
         ...OAUTH_SERVER_DOCS.TOKEN_POST,
         cors: { origin: 'ignore' },
         validate: {
-          headers: clientAuthValidators.headers,
-          // stripUnknown is used to allow various oauth2 libraries to be used
-          // with FxA OAuth. Sometimes, they will send other parameters that
-          // we don't use, such as `response_type`, or something else. Instead
-          // of giving an error here, we can just ignore them.
-          payload: PAYLOAD_SCHEMA.options({ stripUnknown: true }),
+          headers: zodValidator(oauthDestroyHeadersSchema),
+          // The schema drops unknown keys to allow various oauth2 libraries
+          // to be used with FxA OAuth. Sometimes, they will send other
+          // parameters that we don't use, such as `response_type`, or
+          // something else. Instead of giving an error here, we can just
+          // ignore them.
+          payload: serverTokenPayloadValidator,
         },
         response: {
-          schema: Joi.object().keys({
-            access_token: validators.accessToken
-              .required()
-              .description(DESCRIPTION.accessToken),
-            refresh_token: validators.token.description(
-              DESCRIPTION.refreshTokenOauth
-            ),
-            id_token: validators.assertion.description(DESCRIPTION.idToken),
-            session_token_id: validators.sessionTokenId.optional(),
-            scope: validators.scope.required().description(DESCRIPTION.scope),
-            token_type: Joi.string()
-              .valid('bearer')
-              .required()
-              .description(DESCRIPTION.tokenType),
-            expires_in: Joi.number()
-              .max(MAX_TTL_S)
-              .required()
-              .description(DESCRIPTION.expiresIn),
-            auth_at: Joi.number().description(DESCRIPTION.authAt),
-            keys_jwe: validators.jwe
-              .optional()
-              .description(DESCRIPTION.keysJweOauth),
-          }),
+          schema: zodValidator(
+            oauthServerTokenResponseSchemaFor(oauthHexLengths, MAX_TTL_S)
+          ),
         },
         handler: async (req) => {
           const result = await tokenHandler(req);
@@ -873,142 +746,19 @@ module.exports = ({
           strategies: ['sessionTokenBearer', 'sessionToken'],
         },
         validate: {
-          // Note: the use of 'alternatives' here means that `grant_type` will default to
-          // `authorization_code` if a `code` parameter is provided, or `fxa-credentials`
-          // otherwise. This is intended behaviour.
-          payload: Joi.alternatives().try(
-            // authorization code
-            Joi.object({
-              grant_type: Joi.string()
-                .valid('authorization_code')
-                .default('authorization_code')
-                .description(DESCRIPTION.grantType),
-              client_id: validators.clientId.description(DESCRIPTION.clientId),
-              client_secret: validators.clientSecret
-                .optional()
-                .description(DESCRIPTION.clientSecret),
-              code: validators.authorizationCode.required(),
-              code_verifier: validators.pkceCodeVerifier.optional(),
-              redirect_uri: validators.url().optional(),
-              // Note: the max allowed TTL is currently configured in oauth-server config,
-              // making it hard to know what limit to set here.
-              ttl: Joi.number()
-                .positive()
-                .optional()
-                .description(DESCRIPTION.ttlValidate),
-              ppid_seed: validators.ppidSeed
-                .optional()
-                .description(DESCRIPTION.ppidSeed),
-              resource: validators.resourceUrl
-                .optional()
-                .description(DESCRIPTION.resource),
-              exclude_dau: Joi.boolean()
-                .optional()
-                .default(false)
-                .description(DESCRIPTION.excludeDau),
-            }).xor('client_secret', 'code_verifier'),
-            // refresh token
-            Joi.object({
-              grant_type: Joi.string().valid('refresh_token').required(),
-              client_id: validators.clientId,
-              client_secret: validators.clientSecret.optional(),
-              refresh_token: validators.refreshToken.required(),
-              scope: validators.scope.optional(),
-              // Note: the max allowed TTL is currently configured in oauth-server config,
-              // making it hard to know what limit to set here.
-              ttl: Joi.number().positive().optional(),
-              ppid_seed: validators.ppidSeed.optional(),
-              resource: validators.resourceUrl.optional(),
-            }),
-            // credentials
-            Joi.object({
-              grant_type: Joi.string()
-                .valid('fxa-credentials')
-                .default('fxa-credentials'),
-              client_id: validators.clientId,
-              scope: validators.scope.optional(),
-              access_type: Joi.string()
-                .valid('online', 'offline')
-                .default('online'),
-              exclude_dau: Joi.boolean()
-                .optional()
-                .default(false)
-                .description(DESCRIPTION.excludeDau),
-              // Note: the max allowed TTL is currently configured in oauth-server config,
-              // making it hard to know what limit to set here.
-              ttl: Joi.number().positive().optional(),
-              resource: validators.resourceUrl.optional(),
-              assertion: Joi.forbidden(),
-              // 'token_migration' indicates a silent migration from session token to
-              // refresh token for an already-authenticated user (e.g., for Relay/Sync).
-              // This skips the new token notification email.
-              reason: Joi.string()
-                .valid(CREDENTIALS_REASON_MIGRATION)
-                .optional(),
-            }),
-            // token exchange (RFC 8693)
-            Joi.object({
-              grant_type: Joi.string().valid(GRANT_TOKEN_EXCHANGE).required(),
-              subject_token: validators.refreshToken.required(),
-              subject_token_type: Joi.string()
-                .valid(SUBJECT_TOKEN_TYPE_REFRESH)
-                .required(),
-              scope: validators.scope.required(),
-            })
-          ),
+          payload: zodValidator(oauthTokenRequestSchemaFor(oauthHexLengths)),
         },
         response: {
-          schema: Joi.alternatives().try(
-            // authorization code
-            Joi.object({
-              access_token: validators.accessToken
-                .required()
-                .description(DESCRIPTION.accessToken),
-              refresh_token: validators.refreshToken
-                .optional()
-                .description(DESCRIPTION.refreshToken),
-              id_token: validators.assertion
-                .optional()
-                .description(DESCRIPTION.idToken),
-              session_token: validators.sessionToken.optional(),
-              scope: validators.scope.required().description(DESCRIPTION.scope),
-              token_type: Joi.string()
-                .valid('bearer')
-                .required()
-                .description(DESCRIPTION.tokenType),
-              expires_in: Joi.number()
-                .required()
-                .description(DESCRIPTION.expiresIn),
-              auth_at: Joi.number().required().description(DESCRIPTION.authAt),
-              keys_jwe: validators.jwe.optional(),
-            }),
-            // refresh token
-            Joi.object({
-              access_token: validators.accessToken.required(),
-              id_token: validators.assertion.optional(),
-              scope: validators.scope.required(),
-              token_type: Joi.string().valid('bearer').required(),
-              expires_in: Joi.number().required(),
-            }),
-            // credentials
-            Joi.object({
-              access_token: validators.accessToken.required(),
-              refresh_token: validators.refreshToken.optional(),
-              id_token: validators.assertion.optional(),
-              scope: validators.scope.required(),
-              auth_at: Joi.number().required(),
-              token_type: Joi.string().valid('bearer').required(),
-              expires_in: Joi.number().required(),
-            }),
-            // token exchange
-            // Does not require client_id because the client is identified from the subject_token
-            Joi.object({
-              access_token: validators.accessToken.required(),
-              refresh_token: validators.refreshToken.required(),
-              scope: validators.scope.required(),
-              token_type: Joi.string().valid('bearer').required(),
-              expires_in: Joi.number().required(),
-            })
+          // Like validators.responseScope, stored scopes are not parsed again.
+          schema: zodValidator(
+            z.union(
+              oauthTokenResponseSchemaFor(oauthHexLengths).options.map(
+                (shape) =>
+                  shape.extend({
+                    scope: z.string().max(validators.MAX_SCOPE_LENGTH),
+                  })
+              )
+            )
           ),
         },
       },

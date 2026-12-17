@@ -74,13 +74,14 @@ export function Service({
   deviceType: string | null;
   location: DeviceLocation;
   lastAccessTimeFormatted: string;
-  clientId: string;
+  clientId: string | null;
   scope: string[] | null;
   handleSignOut: () => void;
 }) {
   const { city, stateCode, country } = location;
   const locationProvided = Boolean(city && stateCode && country);
-  const isNativeClient = OAUTH_NATIVE_CLIENT_IDS.has(clientId);
+  const isNativeClient =
+    clientId !== null && OAUTH_NATIVE_CLIENT_IDS.has(clientId);
   const scopeServices = isNativeClient ? getScopeServices(scope) : [];
 
   let serviceLink, Icon;

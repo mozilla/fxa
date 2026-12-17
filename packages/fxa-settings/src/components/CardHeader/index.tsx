@@ -7,6 +7,7 @@ import { ReactElement } from 'react';
 import { FtlMsg } from 'fxa-react/lib/utils';
 import { MozServices } from '../../lib/types';
 import { HeadlineFontSize } from '../../models/integrations/relier-interfaces';
+import { CmsLogoImage } from '../CmsLogo';
 
 // NOTE: this component is heavily tested in components that use it and has complete line
 // coverage. However, we may file an issue out of FXA-6589 to add more explicit coverage.
@@ -203,7 +204,7 @@ const CardHeader = (props: CardHeaderProps) => {
     return (
       <>
         {cmsLogoUrl && cmsLogoAltText && (
-          <img
+          <CmsLogoImage
             src={cmsLogoUrl}
             alt={cmsLogoAltText}
             className="justify-start mb-4 max-h-[40px]"

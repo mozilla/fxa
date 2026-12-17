@@ -1,0 +1,35 @@
+{
+  "extends": ["../../../.eslintrc.json"],
+  "ignorePatterns": ["!**/*"],
+  "overrides": [
+    {
+      "files": ["src/**/*.ts"],
+      "excludedFiles": ["src/**/*.spec.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@hapi/*",
+                  "joi",
+                  "@nestjs/*",
+                  "@fxa/*",
+                  "fxa-*",
+                  "node:*",
+                  "fs",
+                  "path",
+                  "crypto",
+                  "http",
+                  "https"
+                ],
+                "message": "fxa-settings bundles this lib. Import only zod and local files."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

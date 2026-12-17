@@ -118,6 +118,42 @@ describe.each(testVersions)(
       expect(allClients[one].name).toBe('test device');
     });
 
+    it('contract: GET /account/attached_clients returns the fields Firefox reads', async () => {
+      const client = await Client.createAndVerify(
+        server.publicUrl,
+        server.uniqueEmail(),
+        'test password',
+        server.mailbox,
+        testOptions
+      );
+      await client.updateDevice({ name: 'test device', type: 'desktop' });
+
+      const [attached] = await client.attachedClients();
+      expect(Object.keys(attached).sort()).toEqual([
+        'clientId',
+        'createdTime',
+        'createdTimeFormatted',
+        'deviceId',
+        'deviceType',
+        'isCurrentSession',
+        'isSyncCapable',
+        'lastAccessTime',
+        'lastAccessTimeFormatted',
+        'location',
+        'name',
+        'os',
+        'refreshTokenId',
+        'scope',
+        'sessionTokenHandle',
+        'userAgent',
+      ]);
+      expect(attached.clientId).toBeNull();
+      expect(typeof attached.lastAccessTime).toBe('number');
+      expect(attached.deviceType).toBe('desktop');
+      expect(attached.isCurrentSession).toBe(true);
+      expect(typeof attached.userAgent).toBe('string');
+    });
+
     it('correctly deletes by device id', async () => {
       const email = server.uniqueEmail();
       const password = 'test password';
@@ -470,6 +506,27 @@ describe.each(testVersions)(
         await expect(
           user1.api.attachedClients(unique(32).toString('hex'))
         ).rejects.toMatchObject({ code: 401, errno: 110 });
+      });
+
+      it('rejects an unverified session', async () => {
+        const email = `unverifiedsession${server.uniqueEmail()}`;
+        await Client.createAndVerify(
+          server.publicUrl,
+          email,
+          'test password',
+          server.mailbox,
+          testOptions
+        );
+        const unverified = await Client.login(
+          server.publicUrl,
+          email,
+          'test password',
+          testOptions
+        );
+        await expect(unverified.attachedClients()).rejects.toMatchObject({
+          code: 400,
+          errno: 138,
+        });
       });
     });
 

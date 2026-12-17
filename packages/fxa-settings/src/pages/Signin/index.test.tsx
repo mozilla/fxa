@@ -2056,8 +2056,7 @@ describe('Signin component', () => {
   describe('error message collisions', () => {
     // The mock auth client has no passkey methods, so the hook surfaces its
     // generic error banner.
-    const passkeyError =
-      'Something went wrong. Try again or choose another sign-in method.';
+    const passkeyError = 'Couldn’t sign in with a passkey';
     const bannerError = 'Banner error';
     const tooltipError = 'Valid password required';
 

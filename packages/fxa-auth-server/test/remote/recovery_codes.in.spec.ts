@@ -152,13 +152,9 @@ describe.each(testVersions)(
       });
 
       it('should fail to consume unknown backup authentication code', async () => {
-        try {
-          await client.consumeRecoveryCode('1234abcd', { metricsContext });
-          fail('should have thrown');
-        } catch (err: any) {
-          expect(err.code).toBe(400);
-          expect(err.errno).toBe(156);
-        }
+        await expect(
+          client.consumeRecoveryCode('1234abcd', { metricsContext })
+        ).rejects.toMatchObject({ code: 400, errno: 156 });
       });
 
       it('should consume backup authentication code and verify session', async () => {

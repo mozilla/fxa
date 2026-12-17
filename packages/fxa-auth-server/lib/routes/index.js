@@ -246,7 +246,15 @@ module.exports = function (
   const riskSignal = riskSignalRoutes(log);
 
   const { mfaRoutes } = require('./mfa');
-  const mfa = mfaRoutes(customs, db, log, mailer, statsd, config);
+  const mfa = mfaRoutes(
+    customs,
+    db,
+    log,
+    mailer,
+    statsd,
+    config,
+    authServerCacheRedis
+  );
 
   const { passkeyRoutes } = require('./passkeys');
   const passkeys = passkeyRoutes(

@@ -171,59 +171,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@apidevtools/json-schema-ref-parser@npm:^11.7.0":
-  version: 11.9.3
-  resolution: "@apidevtools/json-schema-ref-parser@npm:11.9.3"
-  dependencies:
-    "@jsdevtools/ono": "npm:^7.1.3"
-    "@types/json-schema": "npm:^7.0.15"
-    js-yaml: "npm:^4.1.0"
-  checksum: 10c0/5745813b3d964279f387677b7a903ba6634cdeaf879ff3a331a694392cbc923763f398506df190be114f2574b8b570baab3e367c2194bb35f50147ff6cf27d7a
-  languageName: node
-  linkType: hard
-
-"@apidevtools/json-schema-ref-parser@npm:^9.0.6":
-  version: 9.1.2
-  resolution: "@apidevtools/json-schema-ref-parser@npm:9.1.2"
-  dependencies:
-    "@jsdevtools/ono": "npm:^7.1.3"
-    "@types/json-schema": "npm:^7.0.6"
-    call-me-maybe: "npm:^1.0.1"
-    js-yaml: "npm:^4.1.0"
-  checksum: 10c0/ebf952eb2e00bf0919f024e72897e047fd5012f0a9e47ac361873f6de0a733b9334513cdbc73205a6b43ac4a652b8c87f55e489c39b2d60bd0bc1cb2b411e218
-  languageName: node
-  linkType: hard
-
-"@apidevtools/openapi-schemas@npm:^2.0.4":
-  version: 2.1.0
-  resolution: "@apidevtools/openapi-schemas@npm:2.1.0"
-  checksum: 10c0/f4aa0f9df32e474d166c84ef91bceb18fa1c4f44b5593879529154ef340846811ea57dc2921560f157f692262827d28d988dd6e19fb21f00320e9961964176b4
-  languageName: node
-  linkType: hard
-
-"@apidevtools/swagger-methods@npm:^3.0.2":
-  version: 3.0.2
-  resolution: "@apidevtools/swagger-methods@npm:3.0.2"
-  checksum: 10c0/8c390e8e50c0be7787ba0ba4c3758488bde7c66c2d995209b4b48c1f8bc988faf393cbb24a4bd1cd2d42ce5167c26538e8adea5c85eb922761b927e4dab9fa1c
-  languageName: node
-  linkType: hard
-
-"@apidevtools/swagger-parser@npm:10.0.3":
-  version: 10.0.3
-  resolution: "@apidevtools/swagger-parser@npm:10.0.3"
-  dependencies:
-    "@apidevtools/json-schema-ref-parser": "npm:^9.0.6"
-    "@apidevtools/openapi-schemas": "npm:^2.0.4"
-    "@apidevtools/swagger-methods": "npm:^3.0.2"
-    "@jsdevtools/ono": "npm:^7.1.3"
-    call-me-maybe: "npm:^1.0.1"
-    z-schema: "npm:^5.0.1"
-  peerDependencies:
-    openapi-types: ">=7"
-  checksum: 10c0/3b43f719c2d647ac8dcf30f132834d413ce21cbf7a8d9c3b35ec91149dd25d608c8fd892358fcd61a8edd8c5140a7fb13676f948e2d87067d081a47b8c7107e9
-  languageName: node
-  linkType: hard
-
 "@apollo/client@npm:^4.3.0":
   version: 4.3.8
   resolution: "@apollo/client@npm:4.3.8"
@@ -7169,7 +7116,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@hapi/hoek@npm:^11.0.2, @hapi/hoek@npm:^11.0.4, @hapi/hoek@npm:^11.0.7":
+"@hapi/hoek@npm:^11.0.2, @hapi/hoek@npm:^11.0.7":
   version: 11.0.7
   resolution: "@hapi/hoek@npm:11.0.7"
   checksum: 10c0/39a4a3ae9526ed66509f6d03c6eb43179a2590df6e98443328c966cfa5e7cbb9d340f61fdbe0afe092662d5377d5a611c3303c808fee26a9c9cfd6bd3737dc1c
@@ -9319,13 +9266,6 @@ __metadata:
   version: 4.4.2
   resolution: "@js-sdsl/ordered-map@npm:4.4.2"
   checksum: 10c0/cc7e15dc4acf6d9ef663757279600bab70533d847dcc1ab01332e9e680bd30b77cdf9ad885cc774276f51d98b05a013571c940e5b360985af5eb798dc1a2ee2b
-  languageName: node
-  linkType: hard
-
-"@jsdevtools/ono@npm:^7.1.3":
-  version: 7.1.3
-  resolution: "@jsdevtools/ono@npm:7.1.3"
-  checksum: 10c0/a9f7e3e8e3bc315a34959934a5e2f874c423cf4eae64377d3fc9de0400ed9f36cb5fd5ebce3300d2e8f4085f557c4a8b591427a583729a87841fda46e6c216b9
   languageName: node
   linkType: hard
 
@@ -18918,7 +18858,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/json-schema@npm:*, @types/json-schema@npm:^7.0.15, @types/json-schema@npm:^7.0.4, @types/json-schema@npm:^7.0.5, @types/json-schema@npm:^7.0.6, @types/json-schema@npm:^7.0.8, @types/json-schema@npm:^7.0.9":
+"@types/json-schema@npm:*, @types/json-schema@npm:^7.0.15, @types/json-schema@npm:^7.0.4, @types/json-schema@npm:^7.0.5, @types/json-schema@npm:^7.0.8, @types/json-schema@npm:^7.0.9":
   version: 7.0.15
   resolution: "@types/json-schema@npm:7.0.15"
   checksum: 10c0/a996a745e6c5d60292f36731dd41341339d4eeed8180bb09226e5c8d23759067692b1d88e5d91d72ee83dfc00d3aca8e7bd43ea120516c17922cbcb7c3e252db
@@ -23385,13 +23325,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"call-me-maybe@npm:^1.0.1":
-  version: 1.0.2
-  resolution: "call-me-maybe@npm:1.0.2"
-  checksum: 10c0/8eff5dbb61141ebb236ed71b4e9549e488bcb5451c48c11e5667d5c75b0532303788a1101e6978cafa2d0c8c1a727805599c2741e3e0982855c9f1d78cd06c9f
-  languageName: node
-  linkType: hard
-
 "callsites@npm:^3.0.0, callsites@npm:^3.1.0":
   version: 3.1.0
   resolution: "callsites@npm:3.1.0"
@@ -24191,6 +24124,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"combinations@npm:^1.0.0":
+  version: 1.0.0
+  resolution: "combinations@npm:1.0.0"
+  checksum: 10c0/6a806d0e1f59a767819a7090ba786d3c30b671793d413a6119b210cd7ab79e5a4e98fb5d09d1af208c96da844e181d354b594f8b297c312bb630e98c069a78a6
+  languageName: node
+  linkType: hard
+
 "combined-stream@npm:1.0.8, combined-stream@npm:^1.0.8, combined-stream@npm:~1.0.6":
   version: 1.0.8
   resolution: "combined-stream@npm:1.0.8"
@@ -24277,7 +24217,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"commander@npm:^9.0.0, commander@npm:^9.4.1":
+"commander@npm:^9.0.0":
   version: 9.5.0
   resolution: "commander@npm:9.5.0"
   checksum: 10c0/5f7784fbda2aaec39e89eb46f06a999e00224b3763dc65976e05929ec486e174fe9aac2655f03ba6a5e83875bd173be5283dc19309b7c65954701c02025b3c1d
@@ -29466,14 +29406,14 @@ __metadata:
     grunt-eslint: "npm:^25.0.0"
     grunt-newer: "npm:1.3.0"
     hapi-auth-jwt2: "npm:^11.0.0"
-    hapi-swagger: "npm:^17.3.0"
     hot-shots: "npm:^10.2.1"
     i18n-iso-countries: "npm:^7.14.0"
     ioredis: "npm:^5.11.1"
     jest: "npm:^29.7.0"
     jest-junit: "npm:^16.0.0"
     joi: "npm:^17.13.9"
-    jose: "npm:^5.9.6"
+    joi-to-json: "npm:^5.0.6"
+    jose: "npm:^6.2.19"
     jsonwebtoken: "npm:^9.0.3"
     jwks-rsa: "npm:^3.1.0"
     jws: "npm:^4.0.1"
@@ -29519,6 +29459,7 @@ __metadata:
     webpack: "npm:^5.104.1"
     webpack-watch-files-plugin: "npm:^1.2.1"
     ws: "npm:^8.23.0"
+    zod: "npm:^4.6.6"
   bin:
     fxa-auth: ./bin/key_server.js
   languageName: unknown
@@ -29561,15 +29502,10 @@ __metadata:
     fxa-profile-server: "workspace:*"
     fxa-react: "workspace:*"
     fxa-settings: "workspace:*"
-    grunt: "npm:^1.6.1"
-    grunt-contrib-clean: "npm:^2.0.1"
-    grunt-contrib-copy: "npm:1.0.0"
-    grunt-contrib-htmlmin: "npm:3.1.0"
     helmet: "npm:^8.0.0"
     hot-shots: "npm:^10.2.1"
     http-proxy-middleware: "npm:^2.0.12"
     joi: "npm:^17.13.9"
-    load-grunt-tasks: "npm:^5.1.0"
     mocha: "npm:^11.7.6"
     morgan: "npm:^1.11.0"
     mozlog: "npm:^3.0.2"
@@ -29825,7 +29761,7 @@ __metadata:
     resolve: "npm:^1.22.8"
     resolve-url-loader: "npm:^5.0.0"
     sass-loader: "npm:^16.0.3"
-    semver: "npm:^7.7.1"
+    semver: "npm:^7.8.6"
     sinon: "npm:^22.1.0"
     source-map-loader: "npm:^5.0.0"
     storybook: "npm:^8.6.19"
@@ -30013,7 +29949,7 @@ __metadata:
     jest-environment-node: "npm:^29.7.0"
     jest-util: "npm:30.0.5"
     joi: "npm:^17.13.9"
-    jose: "npm:^5.9.6"
+    jose: "npm:^6.2.19"
     jsdom: "npm:^26.0.0"
     jsdom-global: "npm:3.0.2"
     json: "npm:^11.0.0"
@@ -30051,13 +29987,12 @@ __metadata:
     pm2: "npm:^7.0.0"
     postcss: "npm:8.5.23"
     prettier: "npm:^3.5.3"
-    rate-limiter-flexible: "npm:^11.2.3"
     react: "npm:19.2.8"
     react-dom: "npm:19.2.8"
     react-ga4: "npm:^2.1.0"
     reflect-metadata: "npm:^0.2.1"
     rxjs: "npm:^7.8.1"
-    semver: "npm:^7.7.1"
+    semver: "npm:^7.8.6"
     server-only: "npm:^0.0.1"
     set-value: "npm:^4.1.0"
     sinon: "npm:^22.1.0"
@@ -30868,18 +30803,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"grunt-contrib-clean@npm:^2.0.1":
-  version: 2.0.1
-  resolution: "grunt-contrib-clean@npm:2.0.1"
-  dependencies:
-    async: "npm:^3.2.3"
-    rimraf: "npm:^2.6.2"
-  peerDependencies:
-    grunt: ">=0.4.5"
-  checksum: 10c0/3c68a89e12ad9c07aed7500e7ac94208ed82d0eca132ee4c3bcf1021d3250e4ca21dbf2ad6062439c4d4666bff3ea4751b5ca9fc91a049d3918e284422e59694
-  languageName: node
-  linkType: hard
-
 "grunt-contrib-concat@npm:^2.1.0":
   version: 2.1.0
   resolution: "grunt-contrib-concat@npm:2.1.0"
@@ -30899,17 +30822,6 @@ __metadata:
     chalk: "npm:^1.1.1"
     file-sync-cmp: "npm:^0.1.0"
   checksum: 10c0/bb0b8337672c533027ddd2564dcb263cdf15765b1670d1550f09e6a11d39d35b9eb143f26283d82d7a8f1de8b79f4f0e94289e841da8fda8a0b9641ef96da6b9
-  languageName: node
-  linkType: hard
-
-"grunt-contrib-htmlmin@npm:3.1.0":
-  version: 3.1.0
-  resolution: "grunt-contrib-htmlmin@npm:3.1.0"
-  dependencies:
-    chalk: "npm:^2.4.2"
-    html-minifier: "npm:^4.0.0"
-    pretty-bytes: "npm:^5.1.0"
-  checksum: 10c0/7da7ae101a290ea66124938ec7c7571626e34b0aebee57464a9e872131b041491dc3abcf961a24aa959715facb20cf92f84713453048a02c64c826fc957e2ab9
   languageName: node
   linkType: hard
 
@@ -31120,24 +31032,6 @@ __metadata:
     cookie: "npm:^1.0.1"
     jsonwebtoken: "npm:^9.0.0"
   checksum: 10c0/00e9acadd37009be5585d3c2a5898220b9bfda3a611c7cc75ae3b4dcf8c6dd4a98dd1eebef69691bac98d7d670a0ce92d7905873da25e862a03abfcc46e2a8d0
-  languageName: node
-  linkType: hard
-
-"hapi-swagger@npm:^17.3.0":
-  version: 17.3.2
-  resolution: "hapi-swagger@npm:17.3.2"
-  dependencies:
-    "@apidevtools/json-schema-ref-parser": "npm:^11.7.0"
-    "@hapi/boom": "npm:^10.0.1"
-    "@hapi/hoek": "npm:^11.0.4"
-    handlebars: "npm:^4.7.8"
-    http-status: "npm:^1.7.4"
-    swagger-parser: "npm:^10.0.3"
-    swagger-ui-dist: "npm:^5.17.14"
-  peerDependencies:
-    "@hapi/hapi": ">=20.x.x"
-    joi: 17.x
-  checksum: 10c0/26d3816598475fa19ec2fe9a23353342250044054584e25c567f6b7a870759b9ca7f530b36b09c10e6dff1c837836e875a215b00fa577d2284acf70ceba38e5e
   languageName: node
   linkType: hard
 
@@ -31842,13 +31736,6 @@ __metadata:
     jsprim: "npm:^1.2.2"
     sshpk: "npm:^1.7.0"
   checksum: 10c0/582f7af7f354429e1fb19b3bbb9d35520843c69bb30a25b88ca3c5c2c10715f20ae7924e20cffbed220b1d3a726ef4fe8ccc48568d5744db87be9a79887d6733
-  languageName: node
-  linkType: hard
-
-"http-status@npm:^1.7.4":
-  version: 1.8.1
-  resolution: "http-status@npm:1.8.1"
-  checksum: 10c0/6e4d66e87e50dbffd9023648cbb9869cc894efba0b919aa358753f5ae4249473c21e3cf122578ba0196727f34d77700f3c5eedc46388f63f5045e64921a86cef
   languageName: node
   linkType: hard
 
@@ -35114,6 +35001,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"joi-to-json@npm:^5.0.6":
+  version: 5.0.6
+  resolution: "joi-to-json@npm:5.0.6"
+  dependencies:
+    combinations: "npm:^1.0.0"
+    lodash: "npm:^4.17.21"
+  checksum: 10c0/b48126593f3be6380ca51a097915735d2437112574f05f9524776c81780f8bfc28258bc04f6e39b2da0be3ebd294f8f308684a6cffe8968d2d5b998b7373533b
+  languageName: node
+  linkType: hard
+
 "joi@npm:17.x.x, joi@npm:^17.13.9, joi@npm:^17.3.0":
   version: 17.13.9
   resolution: "joi@npm:17.13.9"
@@ -35134,24 +35031,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jose@npm:^5.9.6":
-  version: 5.10.0
-  resolution: "jose@npm:5.10.0"
-  checksum: 10c0/e20d9fc58d7e402f2e5f04e824b8897d5579aae60e64cb88ebdea1395311c24537bf4892f7de413fab1acf11e922797fb1b42269bc8fc65089a3749265ccb7b0
-  languageName: node
-  linkType: hard
-
-"jose@npm:^6.0.6":
-  version: 6.1.2
-  resolution: "jose@npm:6.1.2"
-  checksum: 10c0/55f79426f43e652ed6d5de938d50f66bb0a10dcae078db81a23f8d3303e889ce226f000e815f3211f9956bb84badce10da892d130d40fe2eca658045a6f1778e
-  languageName: node
-  linkType: hard
-
-"jose@npm:^6.2.3":
-  version: 6.2.12
-  resolution: "jose@npm:6.2.12"
-  checksum: 10c0/e8582b946fabcae228819982dda4849908c353e9cb098f02f773635aa0d2f4917f17484c7441b8d526e564013b4cf96951455c94f81d0a39ee765bad44ce293d
+"jose@npm:^6.0.6, jose@npm:^6.2.19, jose@npm:^6.2.3":
+  version: 6.2.19
+  resolution: "jose@npm:6.2.19"
+  checksum: 10c0/7ec2af9b20395ab6a8ab0ebfd0d0bbea3c9032f944f4a4bab75892eb9b3ba3425bd0e14a92d21f9cbfc724891b368426bda97565447f806c07baf6448ad0c99c
   languageName: node
   linkType: hard
 
@@ -36249,13 +36132,6 @@ __metadata:
   version: 4.0.1
   resolution: "lodash.frompairs@npm:4.0.1"
   checksum: 10c0/67cd95a9b04fc776de17c2699822d0a9f748a68d373f2fcfae059b10d5546e4474476f78c7b5d6c2b881a6e058d4dc8c0175147842b875f8626c3ab5cf90981d
-  languageName: node
-  linkType: hard
-
-"lodash.get@npm:^4.4.2":
-  version: 4.4.2
-  resolution: "lodash.get@npm:4.4.2"
-  checksum: 10c0/48f40d471a1654397ed41685495acb31498d5ed696185ac8973daef424a749ca0c7871bf7b665d5c14f5cc479394479e0307e781f61d5573831769593411be6e
   languageName: node
   linkType: hard
 
@@ -41708,7 +41584,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"pretty-bytes@npm:^5.1.0, pretty-bytes@npm:^5.3.0, pretty-bytes@npm:^5.4.1":
+"pretty-bytes@npm:^5.3.0, pretty-bytes@npm:^5.4.1":
   version: 5.6.0
   resolution: "pretty-bytes@npm:5.6.0"
   checksum: 10c0/f69f494dcc1adda98dbe0e4a36d301e8be8ff99bfde7a637b2ee2820e7cb583b0fc0f3a63b0e3752c01501185a5cf38602c7be60da41bdf84ef5b70e89c370f3
@@ -42286,13 +42162,6 @@ __metadata:
   version: 1.3.0
   resolution: "range-parser@npm:1.3.0"
   checksum: 10c0/295494bb6685f9ab50f41a5f4fa5ce445aeeb9673b491bf178460fcc3a812dcf0d164cf1c83074f13a71a87d91ead5e097afd53e0630bc49a5101ed60f2a7529
-  languageName: node
-  linkType: hard
-
-"rate-limiter-flexible@npm:^11.2.3":
-  version: 11.2.3
-  resolution: "rate-limiter-flexible@npm:11.2.3"
-  checksum: 10c0/d6a5c571abbab47494c4105cdceeecaac279f26ab33cd73feb98c6a1341e59501265b8be21a615bbba84a19b8ed098c0c02fef588373208132b3bd06c9cd7c06
   languageName: node
   linkType: hard
 
@@ -43283,7 +43152,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"rimraf@npm:^2.2.8, rimraf@npm:^2.5.2, rimraf@npm:^2.6.2":
+"rimraf@npm:^2.2.8, rimraf@npm:^2.5.2":
   version: 2.7.1
   resolution: "rimraf@npm:2.7.1"
   dependencies:
@@ -44164,6 +44033,15 @@ __metadata:
   bin:
     semver: bin/semver.js
   checksum: 10c0/b1f3127a5be8125a94f37188b361c212466c292c6910adce3ec106cff5dc211ccaedc4739c11bb70fda59d6fc1f040a9bca289f4e093451521a2372e5231fe0c
+  languageName: node
+  linkType: hard
+
+"semver@npm:^7.8.6":
+  version: 7.8.6
+  resolution: "semver@npm:7.8.6"
+  bin:
+    semver: bin/semver.js
+  checksum: 10c0/bf0a4d16eb067e5391323649e46b4a268644d7f8ee88e37c7668d35e861ec145b6e7df576d898007fc0d9a2cedcbc33f71460aa3bbea18eedfa5af58c064d7fe
   languageName: node
   linkType: hard
 
@@ -46036,30 +45914,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"swagger-parser@npm:^10.0.3":
-  version: 10.0.3
-  resolution: "swagger-parser@npm:10.0.3"
-  dependencies:
-    "@apidevtools/swagger-parser": "npm:10.0.3"
-  checksum: 10c0/d1a5c05f651f21a23508a36416071630b83e91dfffd52a6d44b06ca2cd1b86304c0dd2f4c04526c999b70062fa89bde3f5d54a1436626f4350590b6c6265a098
-  languageName: node
-  linkType: hard
-
 "swagger-ui-dist@npm:5.18.2":
   version: 5.18.2
   resolution: "swagger-ui-dist@npm:5.18.2"
   dependencies:
     "@scarf/scarf": "npm:=1.4.0"
   checksum: 10c0/254f0d0b14766d505e69c36ea656afe838c32eefe1317aa4a8a2ffae06f1e53c55333130c6cea2f57bb47825b0cc465436f3f7af41254bd24b0601e56f914dba
-  languageName: node
-  linkType: hard
-
-"swagger-ui-dist@npm:^5.17.14":
-  version: 5.25.3
-  resolution: "swagger-ui-dist@npm:5.25.3"
-  dependencies:
-    "@scarf/scarf": "npm:=1.4.0"
-  checksum: 10c0/3e37b0411c1b825dfba321654648c837d2eef6e0690ef027cb306c977210a523e2ac33dc5b5287fdd5b12892b495433c89fff6138f7d3377342e3f9ab77f5fa5
   languageName: node
   linkType: hard
 
@@ -48338,7 +48198,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"validator@npm:^13.6.0, validator@npm:^13.7.0":
+"validator@npm:^13.6.0":
   version: 13.15.23
   resolution: "validator@npm:13.15.23"
   checksum: 10c0/22a05ec6a98d48d2b6fb34d43ce854af61d15842362d142e64cfca0325d4d0c2d1051d9f9d3a0f741e58ea888f73a35baf7a2a810f5aed0f89183bd5040f0177
@@ -48888,32 +48748,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"websocket-driver@npm:>=0.5.1":
-  version: 0.8.2
-  resolution: "websocket-driver@npm:0.8.2"
+"websocket-driver@npm:0.8.3":
+  version: 0.8.3
+  resolution: "websocket-driver@npm:0.8.3"
   dependencies:
     http-parser-js: "npm:>=0.5.1"
     safe-buffer: "npm:>=5.1.0"
     websocket-extensions: "npm:>=0.2.0"
-  checksum: 10c0/5a099a8b5b970d4303fb82abaab9b7e39ed34f48678ff7209d1740e1024195a772894caeec0d56af8398168299101a3f5a71b6e95b622b4d8e32d3b494d7295a
-  languageName: node
-  linkType: hard
-
-"websocket-driver@npm:^0.7.4":
-  version: 0.7.5
-  resolution: "websocket-driver@npm:0.7.5"
-  dependencies:
-    http-parser-js: "npm:>=0.5.1"
-    safe-buffer: "npm:>=5.1.0"
-    websocket-extensions: "npm:>=0.1.1"
-  checksum: 10c0/843a3c9f529ce07f2721829f70f62986247525ab22625e857b69da13dc90967bacfe57b85e196801b565cd797e309ddd5b06fa8435732e34e8a8ab6201d7abed
-  languageName: node
-  linkType: hard
-
-"websocket-extensions@npm:>=0.1.1":
-  version: 0.1.4
-  resolution: "websocket-extensions@npm:0.1.4"
-  checksum: 10c0/bbc8c233388a0eb8a40786ee2e30d35935cacbfe26ab188b3e020987e85d519c2009fe07cfc37b7f718b85afdba7e54654c9153e6697301f72561bfe429177e0
+  checksum: 10c0/24b57fa872a27aa6fa961a835fa957a95e5b03fce9b092f36fba926a3d1dfb108c0e64cd45b151600861256939f153c06257e6ce94d852e323729032353c31f1
   languageName: node
   linkType: hard
 
@@ -49953,23 +49795,6 @@ __metadata:
   version: 2.1.2
   resolution: "yoctocolors@npm:2.1.2"
   checksum: 10c0/b220f30f53ebc2167330c3adc86a3c7f158bcba0236f6c67e25644c3188e2571a6014ffc1321943bb619460259d3d27eb4c9cc58c2d884c1b195805883ec7066
-  languageName: node
-  linkType: hard
-
-"z-schema@npm:^5.0.1":
-  version: 5.0.5
-  resolution: "z-schema@npm:5.0.5"
-  dependencies:
-    commander: "npm:^9.4.1"
-    lodash.get: "npm:^4.4.2"
-    lodash.isequal: "npm:^4.5.0"
-    validator: "npm:^13.7.0"
-  dependenciesMeta:
-    commander:
-      optional: true
-  bin:
-    z-schema: bin/z-schema
-  checksum: 10c0/e4c812cfe6468c19b2a21d07d4ff8fb70359062d33400b45f89017eaa3efe9d51e85963f2b115eaaa99a16b451782249bf9b1fa8b31d35cc473e7becb3e44264
   languageName: node
   linkType: hard
 

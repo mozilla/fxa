@@ -3,7 +3,6 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import { Request } from '@hapi/hapi';
-import * as isA from 'joi';
 
 import {
   RecoveryPhoneService,
@@ -26,7 +25,17 @@ import {
   AuthRequest,
   SessionTokenAuthCredential,
 } from '../types';
-import { E164_NUMBER, maskedPhoneNumber } from './validators';
+import {
+  recoveryPhoneConfirmRequestSchema,
+  recoveryPhoneConfirmResponseSchema,
+  recoveryPhoneCreateRequestSchema,
+  recoveryPhoneCreateResponseSchema,
+  recoveryPhoneDeleteResponseSchema,
+  recoveryPhoneGetResponseSchema,
+  recoveryPhoneResetPasswordConfirmRequestSchema,
+  recoveryPhoneStatusResponseSchema,
+} from '@fxa/accounts/dto';
+import { zodValidator } from './utils/zod';
 import requestHelper from './utils/request_helper';
 import { AppError } from '@fxa/accounts/errors';
 import Localizer from '../l10n';
@@ -1057,9 +1066,10 @@ export const recoveryPhoneRoutes = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            phoneNumber: isA.string().regex(E164_NUMBER).required(),
-          }),
+          payload: zodValidator(recoveryPhoneCreateRequestSchema),
+        },
+        response: {
+          schema: zodValidator(recoveryPhoneCreateResponseSchema),
         },
       },
       handler: function (request: AuthRequest) {
@@ -1079,9 +1089,10 @@ export const recoveryPhoneRoutes = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            phoneNumber: isA.string().regex(E164_NUMBER).required(),
-          }),
+          payload: zodValidator(recoveryPhoneCreateRequestSchema),
+        },
+        response: {
+          schema: zodValidator(recoveryPhoneCreateResponseSchema),
         },
       },
       handler: function (request: AuthRequest) {
@@ -1119,9 +1130,10 @@ export const recoveryPhoneRoutes = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            code: isA.string().min(6).max(8),
-          }),
+          payload: zodValidator(recoveryPhoneConfirmRequestSchema),
+        },
+        response: {
+          schema: zodValidator(recoveryPhoneConfirmResponseSchema),
         },
       },
       handler: function (request: AuthRequest) {
@@ -1141,9 +1153,10 @@ export const recoveryPhoneRoutes = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            code: isA.string().min(6).max(8),
-          }),
+          payload: zodValidator(recoveryPhoneConfirmRequestSchema),
+        },
+        response: {
+          schema: zodValidator(recoveryPhoneConfirmResponseSchema),
         },
       },
       handler: function (request: AuthRequest) {
@@ -1166,6 +1179,9 @@ export const recoveryPhoneRoutes = (
           scope: ['mfa:2fa'],
           payload: false,
         },
+        response: {
+          schema: zodValidator(recoveryPhoneConfirmResponseSchema),
+        },
       },
       handler: function (request: AuthRequest) {
         log.begin('recoveryPhoneChange', request);
@@ -1180,6 +1196,9 @@ export const recoveryPhoneRoutes = (
         pre: [{ method: featureEnabledCheck }],
         auth: {
           strategies: ['sessionTokenBearer', 'sessionToken'],
+        },
+        response: {
+          schema: zodValidator(recoveryPhoneStatusResponseSchema),
         },
       },
       handler: function (request: AuthRequest) {
@@ -1197,9 +1216,10 @@ export const recoveryPhoneRoutes = (
           strategies: ['sessionTokenBearer', 'sessionToken'],
         },
         validate: {
-          payload: isA.object({
-            code: isA.string().min(6).max(8),
-          }),
+          payload: zodValidator(recoveryPhoneConfirmRequestSchema),
+        },
+        response: {
+          schema: zodValidator(recoveryPhoneStatusResponseSchema),
         },
       },
       handler: function (request: AuthRequest) {
@@ -1216,6 +1236,9 @@ export const recoveryPhoneRoutes = (
         auth: {
           strategies: ['passwordForgotTokenBearer', 'passwordForgotToken'],
         },
+        response: {
+          schema: zodValidator(recoveryPhoneStatusResponseSchema),
+        },
       },
       handler: function (request: AuthRequest) {
         log.begin('recoveryPhoneResetPasswordSendCode', request);
@@ -1230,6 +1253,12 @@ export const recoveryPhoneRoutes = (
         pre: [{ method: featureEnabledCheck }],
         auth: {
           strategies: ['passwordForgotTokenBearer', 'passwordForgotToken'],
+        },
+        validate: {
+          payload: zodValidator(recoveryPhoneResetPasswordConfirmRequestSchema),
+        },
+        response: {
+          schema: zodValidator(recoveryPhoneStatusResponseSchema),
         },
       },
       handler: function (request: AuthRequest) {
@@ -1261,7 +1290,9 @@ export const recoveryPhoneRoutes = (
           scope: ['mfa:2fa'],
           payload: false,
         },
-        response: {},
+        response: {
+          schema: zodValidator(recoveryPhoneDeleteResponseSchema),
+        },
       },
       handler: async function (request: AuthRequest) {
         return routes
@@ -1286,11 +1317,7 @@ export const recoveryPhoneRoutes = (
           ],
         },
         response: {
-          schema: isA.object({
-            exists: isA.boolean().required(),
-            phoneNumber: maskedPhoneNumber,
-            nationalFormat: maskedPhoneNumber,
-          }),
+          schema: zodValidator(recoveryPhoneGetResponseSchema),
         },
       },
       handler: function (request: AuthRequest) {

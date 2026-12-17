@@ -35,6 +35,7 @@ import { mockWindowLocation } from 'fxa-react/lib/test-utils/mockWindowLocation'
 import { ReactNode } from 'react';
 import { JwtTokenCache } from '../../lib/cache';
 import { AuthUiErrors } from '../../lib/auth-errors/auth-errors';
+import { recordTotpVerified } from '../../lib/account-storage';
 
 // The MFA email-OTP guard is unit-tested separately (MfaGuardCore); here it is a
 // pass-through so the recovery setup (its children) renders directly. A mfa:2fa
@@ -119,6 +120,11 @@ jest.mock('../../models', () => {
 });
 
 let mockGenerateCodes = jest.fn((...args) => ['wibble', 'quux']);
+jest.mock('../../lib/account-storage', () => ({
+  ...jest.requireActual('../../lib/account-storage'),
+  recordTotpVerified: jest.fn(),
+}));
+
 jest.mock('../../lib/totp-utils', () => {
   return {
     totpUtils: {
@@ -152,6 +158,7 @@ function setMocks() {
   (InlineRecoverySetupModule.default as jest.Mock).mockReset();
   mockNavigateHook.mockReset();
   mockCompleteTotpSetupWithJwt.mockClear();
+  (recordTotpVerified as jest.Mock).mockClear();
   mockCheckTotpTokenExists.mockClear();
   (mockAuthClient as any).completeTotpSetupWithJwt = mockCompleteTotpSetupWithJwt;
   (mockAuthClient as any).checkTotpTokenExists = mockCheckTotpTokenExists;
@@ -471,6 +478,26 @@ describe('InlineRecoverySetupContainer', () => {
           });
           expect(setRecoveryCodesFn).toHaveBeenCalledWith(['wibble', 'quux']);
           expect(mockCompleteTotpSetupWithJwt).toHaveBeenCalledTimes(1);
+          expect(recordTotpVerified).toHaveBeenCalledWith(
+            MOCK_SIGNIN_RECOVERY_LOCATION_STATE.uid
+          );
+        });
+
+        it('does not record a TOTP verification when completion fails', async () => {
+          mockCompleteTotpSetupWithJwt.mockRejectedValueOnce(
+            new Error('server error')
+          );
+          await waitFor(async () => {
+            await args.backupChoiceCb('code');
+          });
+          args = (InlineRecoverySetupModule.default as jest.Mock).mock.calls[
+            (InlineRecoverySetupModule.default as jest.Mock).mock.calls.length - 1
+          ][0];
+          await waitFor(async () => {
+            await args.completeBackupCodeSetup('wibble');
+          });
+          expect(mockCompleteTotpSetupWithJwt).toHaveBeenCalledTimes(1);
+          expect(recordTotpVerified).not.toHaveBeenCalled();
         });
 
         it('clears the cached JWT when completion fails with an invalid MFA token', async () => {

@@ -59,7 +59,7 @@ export const SyncedDataRow = ({
         </p>
       </FtlMsg>
       <LinkExternal
-        href="https://support.mozilla.org/kb/how-do-i-set-sync-my-computer"
+        href="https://support.mozilla.org/kb/delete-synced-data-mozilla-servers"
         className="link-blue inline-block mt-2"
         data-testid="link-external-synced-data"
       >

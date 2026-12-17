@@ -10,7 +10,7 @@ const validators = require('../validators');
 const butil = require('../../crypto/butil');
 const { AppError: error } = require('@fxa/accounts/errors');
 const { Container } = require('typedi');
-const { AccountEventsManager } = require('../../account-events');
+const { recordSecurityEvent } = require('./security-event');
 const { emailsMatch } = require('@fxa/shared/email');
 const otp = require('../utils/otp');
 const { assertAccountEnabled, fetchRpCmsData } = require('../utils/account');
@@ -45,11 +45,6 @@ module.exports = (
   const otpOptions = config.otp;
   const otpUtils = otp.default(db, statsd);
 
-  const accountEventsManager = Container.has(AccountEventsManager)
-    ? Container.get(AccountEventsManager)
-    : {
-        recordSecurityEvent: async () => {},
-      };
   const cmsManager = Container.has(RelyingPartyConfigurationManager)
     ? Container.get(RelyingPartyConfigurationManager)
     : null;
@@ -64,6 +59,7 @@ module.exports = (
         .regex(BASE_36)
         .length(unblockCodeLen)
         .optional(),
+      unblockCodeLength: unblockCodeLen,
     },
 
     /**
@@ -146,6 +142,10 @@ module.exports = (
      * to the "unblock codes" feature, which allows users to bypass customs
      * checks and which requires us to load the account record for processing.
      *
+     * When `checkAuthenticatedUid` is given the caller already holds a session,
+     * so the record is loaded by uid and `email` is only the customs key. Pass
+     * an email the session owns; unblock resets clear blocks on it.
+     *
      * Returns an object with the following information about the process:
      *
      *  {
@@ -156,6 +156,12 @@ module.exports = (
     async checkCustomsAndLoadAccount(request, email, checkAuthenticatedUid) {
       let accountRecord, originalError;
       let didSigninUnblock = false;
+      // The account loads from originalLoginEmail, so rate limit it too.
+      const originalLoginEmail = request.payload.originalLoginEmail;
+      const checkOriginalLoginEmail =
+        !checkAuthenticatedUid &&
+        originalLoginEmail &&
+        !emailsMatch(originalLoginEmail, email);
 
       try {
         try {
@@ -176,6 +182,9 @@ module.exports = (
             );
           } else {
             await customs.check(request, email, 'accountLogin');
+            if (checkOriginalLoginEmail) {
+              await customs.check(request, originalLoginEmail, 'accountLogin');
+            }
           }
         } catch (e) {
           originalError = e;
@@ -210,8 +219,23 @@ module.exports = (
           }
 
           // This requires that we load the accountRecord to learn the uid.
-          accountRecord = await db.accountRecord(email);
+          accountRecord = checkAuthenticatedUid
+            ? await db.account(checkAuthenticatedUid)
+            : await db.accountRecord(originalLoginEmail || email);
           assertAccountEnabled(accountRecord);
+          // The resets below include `email`, so it must belong to this account.
+          if (
+            checkOriginalLoginEmail &&
+            !emailsMatch(email, accountRecord.email) &&
+            !accountRecord.emails?.some((row) => emailsMatch(row.email, email))
+          ) {
+            log.info('Account.login.unblockCode.emailNotOwned', {
+              uid: accountRecord.uid,
+            });
+            // Fail like a bogus code, so the error does not show account ownership.
+            await request.emitMetricsEvent('account.login.invalidUnblockCode');
+            throw error.invalidUnblockCode();
+          }
           try {
             const code = await db.consumeUnblockCode(
               accountRecord.uid,
@@ -231,6 +255,17 @@ module.exports = (
               if (!emailsMatch(email, accountRecord.email)) {
                 // email that was used to calculate hash is different from email used to login (e.g. due to primary/secondary email swap)
                 await customs.resetV2(request, email);
+              }
+              // Only the loaded account's own primary, never a caller-chosen address.
+              if (
+                checkOriginalLoginEmail &&
+                emailsMatch(
+                  originalLoginEmail,
+                  accountRecord.primaryEmail.normalizedEmail
+                ) &&
+                !emailsMatch(originalLoginEmail, accountRecord.email)
+              ) {
+                await customs.resetV2(request, originalLoginEmail);
               }
             }
 
@@ -253,10 +288,10 @@ module.exports = (
           // to that email. In the case where a user has changed their primary email, the `email`
           // value here is really the value used to hash the password and has no guarantee to
           // belong to the user.
-          if (request.payload.originalLoginEmail) {
-            accountRecord = await db.accountRecord(
-              request.payload.originalLoginEmail
-            );
+          if (checkAuthenticatedUid) {
+            accountRecord = await db.account(checkAuthenticatedUid);
+          } else if (originalLoginEmail) {
+            accountRecord = await db.accountRecord(originalLoginEmail);
           } else {
             accountRecord = await db.accountRecord(email);
           }
@@ -366,7 +401,7 @@ module.exports = (
       await emitLoginEvent();
       await sendEmail();
       if (!loginRecordedByPasskey) {
-        await recordSecurityEvent();
+        await recordLoginSecurityEvent();
       }
       return;
 
@@ -598,21 +633,13 @@ module.exports = (
         }
       }
 
-      async function recordSecurityEvent() {
-        const clientId = request.app.clientIdTag;
-        const service = request.app.serviceTag;
-        await accountEventsManager.recordSecurityEvent(db, {
-          name: 'account.login',
-          uid: accountRecord.uid,
-          ipAddr: request.app.clientAddress,
+      async function recordLoginSecurityEvent() {
+        await recordSecurityEvent('account.login', {
+          db,
+          request,
+          account: accountRecord,
           tokenId: sessionToken.id,
-          additionalInfo: {
-            userAgent: request.headers['user-agent'],
-            location: request.app.geo.location,
-            ...(clientId && { client_id: clientId }),
-            ...(service && { service }),
-            method: isPasskeySession ? 'passkey' : 'password',
-          },
+          method: isPasskeySession ? 'passkey' : 'password',
         });
       }
     },

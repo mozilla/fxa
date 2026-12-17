@@ -26,38 +26,37 @@
   }
 }
 
-/* Nova: Acorn's choice button. :root outranks the dark: rules above. The input is
- * an absolute overlay, so the border width changes without shifting layout. */
+/* Nova: Firefox's visual picker listbox. :root outranks the dark: rules above.
+ * The input is an absolute overlay, so the wider selected border does not
+ * shift layout. */
 :root[data-theme='nova'] .input-radio {
-  border-width: 1px;
+  border-width: var(--border-width);
   border-color: var(--border-color-interactive);
   border-radius: var(--border-radius-medium);
-  background-color: transparent;
+  background-color: var(--button-background-color-ghost);
   transition:
     background-color 150ms,
     border-color 150ms;
-}
-
-/* Lighter than the selected fill; Acorn has no lighter accent hover token. */
-:root[data-theme='nova'] .input-radio:hover {
-  border-color: var(--border-color-interactive);
-  background-color: color-mix(
-    in srgb,
-    var(--color-accent-primary) 16%,
-    transparent
-  );
 }
 
 :root[data-theme='nova'] .input-radio-label {
   padding-inline-start: var(--space-large);
 }
 
-/* Acorn's hover fill is the selected-choice tint in the design. */
 :root[data-theme='nova'] .input-radio:checked {
-  background-color: var(--button-background-color-hover);
+  background-color: var(--button-background-color-ghost);
   background-image: none;
-  border-width: 2px;
+  border-width: calc(var(--border-width) * 3);
   border-color: var(--border-color-selected);
+}
+
+/* After :checked so a selected card also gets the hover and pressed fill. */
+:root[data-theme='nova'] .input-radio:hover {
+  background-color: var(--button-background-color-ghost-hover);
+}
+
+:root[data-theme='nova'] .input-radio:hover:active {
+  background-color: var(--button-background-color-ghost-active);
 }
 
 :root[data-theme='nova'] .input-radio:focus-visible {

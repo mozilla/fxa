@@ -10,6 +10,7 @@ import { SETTINGS_PATH } from '../../../constants';
 import GleanMetrics from '../../../lib/glean';
 import { useNavigateWithQuery, useTotpSetup } from '../../../lib/hooks';
 import { totpUtils } from '../../../lib/totp-utils';
+import { recordTotpVerified } from 'fxa-settings/src/lib/account-storage';
 import { MfaReason, RecoveryPhoneSetupReason } from '../../../lib/types';
 import {
   useAccount,
@@ -63,7 +64,7 @@ export const Page2faSetup = () => {
   const generatingCodesRef = useRef(false);
   const [phoneData, setPhoneData] = useState<{
     phoneNumber: string;
-    nationalFormat: string | undefined;
+    nationalFormat: string | null | undefined;
   }>({ phoneNumber: '', nationalFormat: '' });
 
   // this will impact the progress bar
@@ -191,8 +192,10 @@ export const Page2faSetup = () => {
   };
 
   const enable2fa = async () => {
+    const uid = account.uid;
     try {
       await account.completeTotpSetupWithJwt();
+      recordTotpVerified(uid);
       handle2faSetupSuccess();
       return;
     } catch (e) {

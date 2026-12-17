@@ -6,7 +6,6 @@ import {
   getSharedTestServer,
   TestServerInstance,
 } from '../support/helpers/test-server';
-import { AuthServerError } from '../support/helpers/test-utils';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const Client = require('../client')();
@@ -71,14 +70,10 @@ describe.each(testVersions)(
         'password',
         { ...testOptions, lang: 'en-US' }
       );
-      try {
-        await c.api.accountStatus();
-        fail('should get an error');
-      } catch (e: unknown) {
-        const err = e as AuthServerError;
-        expect(err.code).toBe(400);
-        expect(err.errno).toBe(108);
-      }
+      await expect(c.api.accountStatus()).rejects.toMatchObject({
+        code: 400,
+        errno: 108,
+      });
     });
 
     it('account status with non-existing account', async () => {
@@ -153,15 +148,74 @@ describe.each(testVersions)(
         'password',
         testOptions
       );
-      try {
-        await c.api.accountStatusByEmail('notAnEmail');
-        fail('should not have successful request');
-      } catch (e: unknown) {
-        const err = e as AuthServerError;
-        expect(err.code).toBe(400);
-        expect(err.errno).toBe(107);
-        expect(err.message).toBe('Invalid parameter in request body');
-      }
+      await expect(
+        c.api.accountStatusByEmail('notAnEmail')
+      ).rejects.toMatchObject({
+        code: 400,
+        errno: 107,
+        message: 'Invalid parameter in request body',
+      });
+    });
+
+    it('contract: GET /account/status returns exists for an existing account', async () => {
+      const c = await Client.create(
+        server.publicUrl,
+        server.uniqueEmail(),
+        'password',
+        testOptions
+      );
+      expect(await c.api.accountStatus(c.uid)).toEqual({ exists: true });
+    });
+
+    it('contract: GET /account/status returns exists false for a missing account', async () => {
+      const api = new Client.Api(server.publicUrl, testOptions);
+      expect(
+        await api.accountStatus('0123456789ABCDEF0123456789ABCDEF')
+      ).toEqual({ exists: false });
+    });
+
+    it('contract: GET /account/status with a session token returns exists, locale and hasPassword', async () => {
+      const c = await Client.create(
+        server.publicUrl,
+        server.uniqueEmail(),
+        'password',
+        { ...testOptions, lang: 'en-US' }
+      );
+      expect(await c.api.accountStatus(c.uid, c.sessionToken)).toEqual({
+        exists: true,
+        locale: 'en-US',
+        hasPassword: true,
+      });
+    });
+
+    it('contract: POST /account/status returns exists for an existing account', async () => {
+      const email = server.uniqueEmail();
+      await Client.create(server.publicUrl, email, 'password', testOptions);
+      const api = new Client.Api(server.publicUrl, testOptions);
+      expect(await api.accountStatusByEmail(email)).toEqual({ exists: true });
+    });
+
+    it('contract: POST /account/status returns exists false for a missing account', async () => {
+      const api = new Client.Api(server.publicUrl, testOptions);
+      expect(await api.accountStatusByEmail(server.uniqueEmail())).toEqual({
+        exists: false,
+      });
+    });
+
+    it('contract: POST /account/status with thirdPartyAuthStatus returns the sign-in flags', async () => {
+      const email = server.uniqueEmail();
+      await Client.create(server.publicUrl, email, 'password', testOptions);
+      const api = new Client.Api(server.publicUrl, testOptions);
+      expect(
+        await api.accountStatusByEmail(email, { thirdPartyAuthStatus: true })
+      ).toEqual({
+        exists: true,
+        hasLinkedAccount: false,
+        hasPassword: true,
+        hasPasskey: false,
+        // The value depends on the passwordlessOtp config.
+        passwordlessSupported: expect.any(Boolean),
+      });
     });
 
     it('account status rejects unicode email address', async () => {

@@ -400,7 +400,7 @@ test.describe.serial('iOS pairing flow', () => {
         (d: any) => d.type === 'mobile' || /iOS|iPhone|iPad/i.test(d.name || '')
       );
       expect(iosDevice).toBeTruthy();
-      debug(`iOS device found: ${iosDevice.name} (type: ${iosDevice.type})`);
+      debug(`iOS device found: ${iosDevice?.name} (type: ${iosDevice?.type})`);
     });
   });
 

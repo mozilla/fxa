@@ -154,6 +154,46 @@ describe('#integration - api', () => {
       assertSecurityHeaders(res);
     });
 
+    it('contract: GET /v1/profile returns the profile Firefox caches', async () => {
+      mock.tokenGood();
+      mock.coreProfile({
+        email: 'user@example.domain',
+        locale: 'en-US',
+        authenticationMethods: ['pwd'],
+        authenticatorAssuranceLevel: 1,
+        metricsEnabled: true,
+      });
+      const res = await Server.api.get({
+        url: '/profile',
+        headers: {
+          authorization: 'Bearer ' + tok,
+        },
+      });
+      expect(res.statusCode).toBe(200);
+      // The serialized payload omits undefined values; res.result keeps them.
+      const body = JSON.parse(res.payload);
+      expect(Object.keys(body).sort()).toEqual([
+        'amrValues',
+        'avatar',
+        'avatarDefault',
+        'email',
+        'locale',
+        'metricsEnabled',
+        'twoFactorAuthentication',
+        'uid',
+      ]);
+      // Firefox iOS requires uid, email, avatar and avatarDefault.
+      expect(body.uid).toBe(USERID);
+      expect(body.email).toBe('user@example.domain');
+      expect(body.avatar).toBe(`${PUBLIC_URL}/v1/avatar/u`);
+      expect(body.avatarDefault).toBe(false);
+      expect(body.locale).toBe('en-US');
+      expect(body.amrValues).toEqual(['pwd']);
+      // authenticatorAssuranceLevel 1 is below the 2FA level of 2.
+      expect(body.twoFactorAuthentication).toBe(false);
+      expect(body.metricsEnabled).toBe(true);
+    });
+
     it('should return additionalEmails when the auth-server provides them', async () => {
       mock.tokenGood();
       mock.coreProfile({

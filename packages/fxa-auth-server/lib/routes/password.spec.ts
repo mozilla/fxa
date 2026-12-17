@@ -9,9 +9,17 @@ import { StatsD } from 'hot-shots';
 import { AuthLogger } from '../types';
 import { PasskeyService } from '@fxa/accounts/passkey';
 import { installMockFxaMailer } from '../../test/fixtures/fxa-mailer';
+import Joi from 'joi';
+import {
+  passwordForgotVerifyCodeResponseSchema,
+  passwordForgotVerifyOtpResponseSchema,
+} from '@fxa/accounts/dto';
+import { schema as METRICS_CONTEXT_SCHEMA } from '../metrics/context';
+import { hashOtpCode } from '@fxa/shared/otp';
 
 const mocks = require('../../test/mocks');
 const { getRoute } = require('../../test/routes_helpers');
+const validators = require('./validators');
 
 const { AppError: error } = require('@fxa/accounts/errors');
 const log = require('../../lib/log');
@@ -19,6 +27,7 @@ const random = require('../../lib/crypto/random');
 const glean = mocks.mockGlean();
 
 const TEST_EMAIL = 'foo@gmail.com';
+const OTP_HASH_KEY = 'test-otp-hash-key';
 
 function makeRoutes(options: any = {}) {
   const config = options.config || {
@@ -41,6 +50,7 @@ function makeRoutes(options: any = {}) {
     mailer
   );
   config.secondaryEmail = config.secondaryEmail || {};
+  config.otp = config.otp || { hashKey: OTP_HASH_KEY };
   return require('./password')(
     log,
     db,
@@ -148,9 +158,13 @@ describe('/password', () => {
         expect(mockDB.accountRecord).toHaveBeenCalledTimes(1);
         expect(mockRedis.set).toHaveBeenCalledTimes(1);
 
-        // an eight digit code was set
-        // TODO FXA-7852 check that the same code was pass to the email
-        expect(mockRedis.set.mock.calls[0][1]).toMatch(/^\d{8}$/);
+        // The HMAC of the emailed code is stored, not the code.
+        const sentCode =
+          mockFxaMailer.sendPasswordForgotOtpEmail.mock.calls[0][0].code;
+        expect(sentCode).toMatch(/^\d{8}$/);
+        expect(mockRedis.set.mock.calls[0][1]).toBe(
+          hashOtpCode(OTP_HASH_KEY, `otp:passwordForgot:${uid}`, sentCode)
+        );
 
         expect(mockRequest.validateMetricsContext).toHaveBeenCalledTimes(1);
         expect(mockCustoms.check).toHaveBeenCalledTimes(1);
@@ -270,8 +284,12 @@ describe('/password', () => {
     const code = '97236000';
     const mockRedis = {
       set: jest.fn(),
-      get: jest.fn().mockReturnValue(code),
-      del: jest.fn(),
+      get: jest
+        .fn()
+        .mockReturnValue(
+          hashOtpCode(OTP_HASH_KEY, `otp:passwordForgot:${uid}`, code)
+        ),
+      eval: jest.fn().mockResolvedValue(1),
     };
     const mockStatsd: DeepMocked<StatsD> = createMock<StatsD>();
 
@@ -311,7 +329,7 @@ describe('/password', () => {
         expect(mockDB.accountRecord).toHaveBeenCalledTimes(1);
 
         expect(mockRedis.get).toHaveBeenCalledTimes(1);
-        expect(mockRedis.del).toHaveBeenCalledTimes(1);
+        expect(mockRedis.eval).toHaveBeenCalledTimes(1);
         expect(mockRedis.get).toHaveBeenNthCalledWith(
           1,
           expect.stringMatching(new RegExp(uid))
@@ -377,6 +395,41 @@ describe('/password', () => {
             tokenId: undefined,
           })
         );
+      });
+    });
+
+    function runVerifyOtpWith(redis: any, submittedCode: string) {
+      const passwordRoutes = makeRoutes({
+        config: mockConfig,
+        customs: mockCustoms,
+        db: mockDB,
+        mailer: mockMailer,
+        metricsContext: mockMetricsContext,
+        log: mockLog,
+        authServerCacheRedis: redis,
+        statsd: mockStatsd,
+      });
+      const request = mocks.mockRequest({
+        log: mockLog,
+        payload: { ...mockRequest.payload, code: submittedCode },
+        query: {},
+        metricsContext: mockMetricsContext,
+      });
+      return runRoute(passwordRoutes, '/password/forgot/verify_otp', request);
+    }
+
+    it('rejects a wrong code and keeps the stored code', async () => {
+      const redis = { ...mockRedis, eval: jest.fn().mockResolvedValue(1) };
+      await expect(runVerifyOtpWith(redis, '11111111')).rejects.toMatchObject({
+        errno: error.ERRNO.INVALID_VERIFICATION_CODE,
+      });
+      expect(redis.eval).not.toHaveBeenCalled();
+    });
+
+    it('rejects a valid code that another request consumed first', async () => {
+      const redis = { ...mockRedis, eval: jest.fn().mockResolvedValue(0) };
+      await expect(runVerifyOtpWith(redis, code)).rejects.toMatchObject({
+        errno: error.ERRNO.INVALID_VERIFICATION_CODE,
       });
     });
 
@@ -1163,6 +1216,44 @@ describe('/password', () => {
           tokenId: mockRequest.auth.credentials.id,
         })
       );
+      expect(mockFxaMailer.sendPostAddPasswordEmail).toHaveBeenCalledTimes(1);
+      expect(mockFxaMailer.sendPostAddPasswordEmail).toHaveBeenCalledWith(
+        expect.objectContaining({ to: TEST_EMAIL, uid })
+      );
+    });
+
+    it('should create password when the email fails to send', async () => {
+      const sendError = error.emailBouncedHard();
+      mockFxaMailer.sendPostAddPasswordEmail.mockRejectedValue(sendError);
+      const mockLog = createMock<AuthLogger>();
+      passwordRoutes = makeRoutes({
+        db: mockDB,
+        mailer: mockMailer,
+        log: mockLog,
+      });
+      const res = await runRoute(
+        passwordRoutes,
+        '/password/create',
+        mockRequest
+      );
+      expect(res).toEqual(1584397692000);
+      expect(mockFxaMailer.sendPostAddPasswordEmail).toHaveBeenCalledTimes(1);
+      expect(mockLog.error).toHaveBeenCalledWith(
+        'Password.create.sendPostAddPasswordEmail.error',
+        { err: sendError }
+      );
+    });
+
+    it('should send one email from /mfa/password/create', async () => {
+      // The MFA handler looks up the create route by its prefixed path.
+      passwordRoutes.forEach((r: any) => (r.path = `/v1${r.path}`));
+      const res = await runRoute(
+        passwordRoutes,
+        '/v1/mfa/password/create',
+        mockRequest
+      );
+      expect(res).toEqual(1584397692000);
+      expect(mockFxaMailer.sendPostAddPasswordEmail).toHaveBeenCalledTimes(1);
     });
 
     it('should fail if password already created', async () => {
@@ -1182,6 +1273,7 @@ describe('/password', () => {
       } catch (err: any) {
         expect(err.errno).toBe(206);
       }
+      expect(mockFxaMailer.sendPostAddPasswordEmail).not.toHaveBeenCalled();
     });
 
     it('should succeed if in totp verified session', async () => {
@@ -1579,5 +1671,209 @@ describe('/password', () => {
       // Reset must not be invoked when the email mismatch is rejected.
       expect(mockDB.resetAccount).not.toHaveBeenCalled();
     });
+  });
+});
+
+describe('Zod DTOs on the password routes', () => {
+  // Request validation runs with the server's stripUnknown: true.
+  const joiResult = (schema: Joi.Schema, value: unknown) => {
+    const { error, value: out } = schema.validate(value, {
+      stripUnknown: true,
+    });
+    return error ? 'invalid' : out;
+  };
+  const zodResult = (validator: any, value: unknown) => {
+    try {
+      return validator.validate(value);
+    } catch {
+      return 'invalid';
+    }
+  };
+  let routes: any;
+  beforeAll(() => {
+    mocks.mockOAuthClientInfo();
+    installMockFxaMailer();
+    routes = makeRoutes();
+  });
+  afterAll(() => Container.reset());
+  const validate = (path: string) =>
+    getRoute(routes, path, 'POST').options.validate;
+
+  it.each([
+    ['/password/forgot/verify_otp', passwordForgotVerifyOtpResponseSchema],
+    ['/password/forgot/verify_code', passwordForgotVerifyCodeResponseSchema],
+  ])('%s uses the shared response DTO', (path, schema) => {
+    expect(
+      getRoute(routes, path, 'POST').options.response.schema.zodSchema
+    ).toBe(schema);
+  });
+
+  const hex64 = 'a'.repeat(64);
+  const clientSalt =
+    'identity.mozilla.com/picl/v1/quickStretchV2:' + 'b'.repeat(32);
+  const v2 = { authPWVersion2: hex64, wrapKbVersion2: hex64, clientSalt };
+
+  // The Joi schemas the routes had, as the reference for parity.
+  const joiNewPassword = {
+    authPW: validators.authPW,
+    authPWVersion2: validators.authPW.optional(),
+    wrapKb: validators.wrapKb.optional(),
+    wrapKbVersion2: validators.wrapKb.optional(),
+    clientSalt: validators.clientSalt.optional(),
+  };
+  const joiChangeStart = Joi.object({
+    email: validators.email().required(),
+    oldAuthPW: validators.authPW,
+  });
+  const joiChangeFinish = Joi.object({
+    ...joiNewPassword,
+    sessionToken: Joi.string()
+      .length(64)
+      .regex(validators.HEX_STRING)
+      .required(),
+  }).and('authPWVersion2', 'wrapKbVersion2', 'clientSalt');
+  const joiMfaChange = Joi.object({
+    ...joiNewPassword,
+    email: validators.email(),
+    oldAuthPW: validators.authPW,
+  }).and('authPWVersion2', 'wrapKbVersion2', 'clientSalt');
+  const joiKeysQuery = Joi.object({ keys: Joi.boolean().optional() });
+  const joiSendOtpQuery = Joi.object({
+    service: validators.service,
+    keys: Joi.boolean().optional(),
+  });
+  const joiSendOtp = Joi.object({
+    email: validators.email().required(),
+    service: validators.service,
+    metricsContext: METRICS_CONTEXT_SCHEMA,
+  });
+  const joiVerifyOtp = Joi.object({
+    email: validators.email().required(),
+    code: Joi.string().length(8).regex(validators.DIGITS),
+    metricsContext: METRICS_CONTEXT_SCHEMA,
+  });
+  const joiVerifyCode = Joi.object({
+    code: Joi.string().length(32).regex(validators.HEX_STRING).required(),
+    accountResetWithRecoveryKey: Joi.boolean().optional(),
+    includeRecoveryKeyPrompt: Joi.boolean().optional(),
+  });
+  const joiCreate = Joi.object(joiNewPassword).and(
+    'authPWVersion2',
+    'wrapKb',
+    'wrapKbVersion2',
+    'clientSalt'
+  );
+
+  it.each([
+    { email: TEST_EMAIL, oldAuthPW: hex64 },
+    { email: TEST_EMAIL, oldAuthPW: hex64, unknownKey: 1 },
+    { email: 'not-an-email', oldAuthPW: hex64 },
+    { email: TEST_EMAIL },
+    null,
+  ])('/password/change/start payload agrees with Joi on %j', (payload) => {
+    expect(
+      zodResult(validate('/password/change/start').payload, payload)
+    ).toEqual(joiResult(joiChangeStart, payload));
+  });
+
+  it.each([
+    { authPW: hex64, sessionToken: hex64 },
+    { authPW: hex64, sessionToken: hex64, unknownKey: 1 },
+    { authPW: hex64, sessionToken: hex64, wrapKb: hex64, ...v2 },
+    { authPW: hex64, sessionToken: hex64, authPWVersion2: hex64 },
+    { authPW: hex64, sessionToken: hex64, ...v2, clientSalt: 'salt' },
+    { authPW: hex64 },
+  ])('/password/change/finish payload agrees with Joi on %j', (payload) => {
+    expect(
+      zodResult(validate('/password/change/finish').payload, payload)
+    ).toEqual(joiResult(joiChangeFinish, payload));
+  });
+
+  it.each([
+    { oldAuthPW: hex64, authPW: hex64 },
+    { oldAuthPW: hex64, authPW: hex64, email: TEST_EMAIL, unknownKey: 1 },
+    { oldAuthPW: hex64, authPW: hex64, ...v2 },
+    { oldAuthPW: hex64, authPW: hex64, clientSalt },
+    { oldAuthPW: hex64, authPW: hex64, email: 'bad' },
+  ])('/mfa/password/change payload agrees with Joi on %j', (payload) => {
+    expect(
+      zodResult(validate('/mfa/password/change').payload, payload)
+    ).toEqual(joiResult(joiMfaChange, payload));
+  });
+
+  it.each(
+    ['/password/change/finish', '/mfa/password/change'].flatMap((path) =>
+      ['true', 'FALSE', true, 'yes', ''].map((keys) => [path, keys])
+    )
+  )('%s query agrees with Joi on keys=%p', (path, keys) => {
+    expect(zodResult(validate(path as string).query, { keys })).toEqual(
+      joiResult(joiKeysQuery, { keys })
+    );
+  });
+
+  it.each([
+    {},
+    { service: 'sync', keys: 'true', unknownKey: 1 },
+    { service: '' },
+    { service: 'a'.repeat(17) },
+  ])('/password/forgot/send_otp query agrees with Joi on %j', (query) => {
+    expect(
+      zodResult(validate('/password/forgot/send_otp').query, query)
+    ).toEqual(joiResult(joiSendOtpQuery, query));
+  });
+
+  it.each([
+    { email: TEST_EMAIL },
+    { email: TEST_EMAIL, service: 'sync', unknownKey: 1 },
+    { email: TEST_EMAIL, metricsContext: { flowId: 'a'.repeat(64) } },
+    { email: 'not-an-email' },
+    {},
+  ])('/password/forgot/send_otp payload agrees with Joi on %j', (payload) => {
+    expect(
+      zodResult(validate('/password/forgot/send_otp').payload, payload)
+    ).toEqual(joiResult(joiSendOtp, payload));
+  });
+
+  it.each([
+    { email: TEST_EMAIL, code: '12345678' },
+    { email: TEST_EMAIL, code: '12345678', unknownKey: 1 },
+    { email: TEST_EMAIL },
+    { email: TEST_EMAIL, code: '1234567' },
+    { email: TEST_EMAIL, code: '1234567a' },
+  ])('/password/forgot/verify_otp payload agrees with Joi on %j', (payload) => {
+    expect(
+      zodResult(validate('/password/forgot/verify_otp').payload, payload)
+    ).toEqual(joiResult(joiVerifyOtp, payload));
+  });
+
+  it.each([
+    { code: 'd'.repeat(32) },
+    { code: 'd'.repeat(32), includeRecoveryKeyPrompt: 'true', unknownKey: 1 },
+    { code: 'd'.repeat(32), accountResetWithRecoveryKey: 'no' },
+    { code: 'd'.repeat(33) },
+    {},
+  ])(
+    '/password/forgot/verify_code payload agrees with Joi on %j',
+    (payload) => {
+      expect(
+        zodResult(validate('/password/forgot/verify_code').payload, payload)
+      ).toEqual(joiResult(joiVerifyCode, payload));
+    }
+  );
+
+  it.each(
+    ['/password/create', '/mfa/password/create'].flatMap((path) =>
+      [
+        { authPW: hex64 },
+        { authPW: hex64, unknownKey: 1 },
+        { authPW: hex64, wrapKb: hex64, ...v2 },
+        { authPW: hex64, ...v2 },
+        {},
+      ].map((payload) => [path, payload])
+    )
+  )('%s payload agrees with Joi on %j', (path, payload) => {
+    expect(zodResult(validate(path as string).payload, payload)).toEqual(
+      joiResult(joiCreate, payload)
+    );
   });
 });

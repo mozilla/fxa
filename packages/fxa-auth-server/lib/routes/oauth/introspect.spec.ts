@@ -24,6 +24,16 @@ function accessToken() {
   };
 }
 
+// Returns the validation error, or undefined when the value passes.
+function errorOf(validator: any, value: any) {
+  try {
+    validator.validate(value);
+  } catch (error) {
+    return error;
+  }
+  return undefined;
+}
+
 describe('/introspect POST', () => {
   let mocks: any;
   let route: any;
@@ -55,7 +65,7 @@ describe('/introspect POST', () => {
 
   describe('validation', () => {
     function validate(payload: any) {
-      return route.config.validate.payload.validate(payload).error;
+      return errorOf(route.config.validate.payload, payload);
     }
 
     it('fails with no token', () => {
@@ -69,17 +79,15 @@ describe('/introspect POST', () => {
   });
 
   describe('response schema', () => {
-    it('accepts a scope string over 256 chars', () => {
-      const scope = Array.from(
-        { length: 12 },
-        (_, i) => `https://identity.mozilla.com/apps/test-${i}`
-      ).join(' ');
-      expect(scope.length).toBeGreaterThan(256);
-      const { error } = route.config.response.schema.validate({
-        active: true,
-        scope,
-      });
-      expect(error).toBeUndefined();
+    const validateScope = (scope: string) =>
+      errorOf(route.config.response.schema, { active: true, scope });
+
+    it('accepts a 512-char scope', () => {
+      expect(validateScope('a'.repeat(512))).toBeUndefined();
+    });
+
+    it('rejects a 513-char scope', () => {
+      expect(validateScope('a'.repeat(513)).message).toContain('scope');
     });
   });
 

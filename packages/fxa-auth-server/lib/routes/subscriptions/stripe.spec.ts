@@ -5,6 +5,7 @@
 import crypto from 'node:crypto';
 import { createMock } from '@golevelup/ts-jest';
 import { AuthLogger } from '../../types';
+import { activeSubscriptionsResponseSchema } from '@fxa/accounts/dto';
 
 const { Container } = require('typedi');
 const mocks = require('../../../test/mocks');
@@ -31,7 +32,7 @@ jest.mock('./utils', () => ({
   buildTaxAddress: jest.fn(),
 }));
 
-const { StripeHandler: DirectStripeRoutes } = require('./stripe');
+const { StripeHandler: DirectStripeRoutes, stripeRoutes } = require('./stripe');
 
 const { buildTaxAddress: buildTaxAddressStub } = require('./utils');
 const { AppConfig } = require('../../types');
@@ -211,6 +212,58 @@ describe('subscriptions stripeRoutes', () => {
       ];
       const res = await directStripeRoutes.listActive(VALID_REQUEST);
       expect(res).toEqual(expected);
+    });
+
+    describe('GET /oauth/subscriptions/active', () => {
+      function activeRoute(customer: any) {
+        const stripeHelper = mocks.mockStripeHelper(['fetchCustomer']);
+        stripeHelper.fetchCustomer = jest.fn(async () => customer);
+        return stripeRoutes(
+          log,
+          db,
+          config,
+          customs,
+          push,
+          mailer,
+          profile,
+          stripeHelper
+        ).find((r) => r.path === '/oauth/subscriptions/active') as any;
+      }
+
+      it('uses the shared DTO as the response schema', () => {
+        const route = activeRoute(customerFixture);
+        expect(route.options.response.schema.zodSchema).toBe(
+          activeSubscriptionsResponseSchema
+        );
+      });
+
+      it('returns an active and a cancelled subscription that pass the response schema', async () => {
+        const customer = deepCopy(emptyCustomer);
+        const setToCancelSubscription = deepCopy(cancelledSubscription);
+        setToCancelSubscription.status = 'active';
+        customer.subscriptions.data = [subscription2, setToCancelSubscription];
+        const route = activeRoute(customer);
+
+        const res = await route.handler(VALID_REQUEST);
+
+        expect(res.map((s: any) => s.cancelledAt)).toEqual([
+          null,
+          setToCancelSubscription.canceled_at * 1000,
+        ]);
+        expect(() => route.options.response.schema.validate(res)).not.toThrow();
+      });
+
+      it('rejects a response with a non-numeric createdAt', () => {
+        const route = activeRoute(customerFixture);
+        const item = {
+          uid: UID,
+          subscriptionId: 'sub_test1',
+          productId: 'prod_test1',
+          createdAt: 'yesterday',
+          cancelledAt: null,
+        };
+        expect(() => route.options.response.schema.validate([item])).toThrow();
+      });
     });
   });
 });

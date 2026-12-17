@@ -13,3 +13,10 @@ it('renders inline with the deemphasized text color', () => {
   expect(button).toHaveClass('text-deemphasized');
   expect(button.className).not.toMatch(/absolute/);
 });
+
+it('moves its start padding outside the content edge in Nova', () => {
+  renderWithLocalizationProvider(<ButtonBack />);
+  expect(screen.getByRole('button', { name: 'Back' })).toHaveClass(
+    'nova:-ms-2'
+  );
+});

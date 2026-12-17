@@ -6,13 +6,15 @@
 
 const UNBLOCK_CODES_DOCS =
   require('../../docs/swagger/unblock-codes-api').default;
-const DESCRIPTION = require('../../docs/swagger/shared/descriptions').default;
 
-const isA = require('joi');
-const METRICS_CONTEXT_SCHEMA = require('../metrics/context').schema;
 const validators = require('./validators');
-
-const { HEX_STRING, BASE_36 } = validators;
+const { zodValidator } = require('./utils/zod');
+const {
+  rejectUnblockCodeRequestSchema,
+  sendUnblockCodeRequestSchema,
+  unblockCode,
+  unblockCodeResponseSchema,
+} = require('@fxa/accounts/dto');
 const { Container } = require('typedi');
 const { FxaMailer } = require('../senders/fxa-mailer');
 const { FxaMailerFormat } = require('../senders/fxa-mailer-format');
@@ -20,6 +22,7 @@ const { FxaMailerFormat } = require('../senders/fxa-mailer-format');
 module.exports = (log, db, mailer, config, customs) => {
   const unblockCodeLen = (config && config.codeLength) || 0;
   const fxaMailer = Container.get(FxaMailer);
+  const unblockResponse = zodValidator(unblockCodeResponseSchema);
 
   return [
     {
@@ -28,10 +31,12 @@ module.exports = (log, db, mailer, config, customs) => {
       options: {
         ...UNBLOCK_CODES_DOCS.ACCOUNT_LOGIN_SEND_UNBLOCK_CODE_POST,
         validate: {
-          payload: isA.object({
-            email: validators.email().required().description(DESCRIPTION.email),
-            metricsContext: METRICS_CONTEXT_SCHEMA,
-          }),
+          payload: zodValidator(
+            sendUnblockCodeRequestSchema.extend({ email: validators.zodEmail })
+          ),
+        },
+        response: {
+          schema: unblockResponse,
         },
       },
       handler: async function (request) {
@@ -69,20 +74,14 @@ module.exports = (log, db, mailer, config, customs) => {
       options: {
         ...UNBLOCK_CODES_DOCS.ACCOUNT_LOGIN_REJECT_UNBLOCK_CODE_POST,
         validate: {
-          payload: isA.object({
-            uid: isA
-              .string()
-              .max(32)
-              .regex(HEX_STRING)
-              .required()
-              .description(DESCRIPTION.uid),
-            unblockCode: isA
-              .string()
-              .regex(BASE_36)
-              .length(unblockCodeLen)
-              .required()
-              .description(DESCRIPTION.unblockCode),
-          }),
+          payload: zodValidator(
+            rejectUnblockCodeRequestSchema.extend({
+              unblockCode: unblockCode.length(unblockCodeLen),
+            })
+          ),
+        },
+        response: {
+          schema: unblockResponse,
         },
       },
       handler: async function (request) {

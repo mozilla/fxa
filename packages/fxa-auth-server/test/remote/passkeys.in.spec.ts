@@ -215,6 +215,89 @@ describe('#integration - remote passkey registration', () => {
   });
 });
 
+describe('#integration - remote passkey management', () => {
+  let passkeyClient: any;
+  let accessToken: string;
+  let credentialId: string;
+
+  const sessionRequest = async (
+    method: string,
+    path: string,
+    payload?: object
+  ) =>
+    passkeyClient.api.doRequest(
+      method,
+      `${passkeyClient.api.baseURL}${path}`,
+      await passkeyClient.api.Token.SessionToken.fromHex(
+        passkeyClient.sessionToken
+      ),
+      payload
+    );
+
+  beforeEach(async () => {
+    passkeyClient = await Client.createAndVerify(
+      server.publicUrl,
+      server.uniqueEmail(),
+      password,
+      server.mailbox,
+      { version: 'V2' }
+    );
+    accessToken = await getMfaAccessTokenForPasskey(passkeyClient);
+    const options = await passkeyClient.api.doRequestWithBearerToken(
+      'POST',
+      `${passkeyClient.api.baseURL}/passkey/registration/start`,
+      accessToken,
+      {}
+    );
+    const response = VirtualAuthenticator.createAttestationResponse(
+      VirtualAuthenticator.createCredential(),
+      { challenge: options.challenge, origin: passkeyOrigin, rpId: passkeyRpId }
+    );
+    ({ credentialId } = await passkeyClient.api.doRequestWithBearerToken(
+      'POST',
+      `${passkeyClient.api.baseURL}/passkey/registration/finish`,
+      accessToken,
+      { response, challenge: options.challenge }
+    ));
+  });
+
+  it('GET /passkeys lists the registered passkey', async () => {
+    const passkeys = await sessionRequest('GET', '/passkeys');
+    expect(
+      passkeys.map((p: { credentialId: string }) => p.credentialId)
+    ).toEqual([credentialId]);
+  });
+
+  it('PATCH /passkey/{credentialId} renames the passkey', async () => {
+    const renamed = await sessionRequest('PATCH', `/passkey/${credentialId}`, {
+      name: 'Renamed key',
+    });
+    expect(renamed).toMatchObject({ credentialId, name: 'Renamed key' });
+  });
+
+  it('PATCH /passkey/{credentialId} rejects an empty name with 400', async () => {
+    await expect(
+      sessionRequest('PATCH', `/passkey/${credentialId}`, { name: '' })
+    ).rejects.toMatchObject({ code: 400, errno: 107 });
+  });
+
+  it('PATCH /passkey/{credentialId} rejects a non-base64url credentialId with 400', async () => {
+    await expect(
+      sessionRequest('PATCH', '/passkey/has.dot', { name: 'x' })
+    ).rejects.toMatchObject({ code: 400, errno: 107 });
+  });
+
+  it('DELETE /passkey/{credentialId} removes the passkey', async () => {
+    const result = await passkeyClient.api.doRequestWithBearerToken(
+      'DELETE',
+      `${passkeyClient.api.baseURL}/passkey/${credentialId}`,
+      accessToken
+    );
+    expect(result).toEqual({});
+    expect(await sessionRequest('GET', '/passkeys')).toEqual([]);
+  });
+});
+
 describe('#integration - remote passkey authentication', () => {
   let authEmail: string;
   let authClient: any;

@@ -26,6 +26,12 @@ import config from '../../config';
 import { ERRNO } from '@fxa/accounts/errors';
 import * as Sentry from '@sentry/browser';
 import type { Passkey } from 'fxa-auth-client/browser';
+import type {
+  AccountResponse,
+  AvatarResponse,
+  ProfileResponse,
+} from '@fxa/accounts/dto';
+import { typedFetch } from '../../typed-fetch';
 import { PROFILE_OAUTH_TOKEN_TTL_SECONDS } from '../../oauth';
 
 /**
@@ -63,35 +69,6 @@ interface AccountDataResult {
   error: Error | null;
   refetch: () => Promise<void>;
   refetchField: (field: keyof AccountState) => Promise<void>;
-}
-
-/** Shape returned by the consolidated /account auth-server endpoint. */
-interface AccountResponse {
-  emails?: Array<{ email: string; isPrimary: boolean; verified: boolean }>;
-  linkedAccounts?: Array<{
-    providerId: number;
-    authAt: number;
-    enabled: boolean;
-  }>;
-  totp?: { exists?: boolean; verified?: boolean };
-  backupCodes?: { hasBackupCodes?: boolean; count?: number };
-  recoveryKey?: { exists?: boolean; estimatedSyncDeviceCount?: number };
-  recoveryPhone?: {
-    exists?: boolean;
-    phoneNumber?: string;
-    nationalFormat?: string;
-    available?: boolean;
-  };
-  securityEvents?: Array<{
-    name: string;
-    createdAt: number;
-    verified?: boolean;
-  }>;
-  passkeys?: Passkey[];
-  metricsOptOutAt?: number | null;
-  createdAt?: number;
-  passwordCreatedAt?: number;
-  hasPassword?: boolean;
 }
 
 /** Transform the consolidated /account endpoint response to AccountState format. */
@@ -174,8 +151,12 @@ async function fetchProfileData(
 
     const headers = { Authorization: `Bearer ${access_token}` };
     const [profileResponse, avatarResponse] = await Promise.all([
-      fetch(`${config.servers.profile.url}/v1/profile`, { headers }),
-      fetch(`${config.servers.profile.url}/v1/avatar`, { headers }),
+      typedFetch<ProfileResponse>(`${config.servers.profile.url}/v1/profile`, {
+        headers,
+      }),
+      typedFetch<AvatarResponse>(`${config.servers.profile.url}/v1/avatar`, {
+        headers,
+      }),
     ]);
 
     if (!profileResponse.ok) {

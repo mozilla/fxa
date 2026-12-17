@@ -647,3 +647,162 @@ describe('#integrationV2 - /oauth/token fxa-credentials with reason', () => {
     expect(clientsAfter[0].refreshTokenId).toBeTruthy();
   });
 });
+
+// Firefox desktop, iOS and Android do not import our types, so these tests
+// pin the response shapes they read. Values are secrets: assert formats only.
+describe('#integration - Firefox contract: OAuth and scoped key routes', () => {
+  const HEX_64 = /^[0-9a-f]{64}$/;
+  const UNKNOWN_KEY = { firefox_contract_unknown_key: 'ignored' };
+  let client: any;
+
+  const keysOf = (body: object) => Object.keys(body).sort();
+
+  async function createCode(extra = {}) {
+    return client.createAuthorizationCode({
+      client_id: PUBLIC_CLIENT_ID,
+      state: 'xyz',
+      code_challenge: MOCK_CODE_CHALLENGE,
+      code_challenge_method: 'S256',
+      scope: OAUTH_SCOPE_OLD_SYNC,
+      access_type: 'offline',
+      ...extra,
+    });
+  }
+
+  async function redeemCode() {
+    const { code } = await createCode();
+    return client.grantOAuthTokens({
+      client_id: PUBLIC_CLIENT_ID,
+      grant_type: 'authorization_code',
+      code,
+      code_verifier: MOCK_CODE_VERIFIER,
+    });
+  }
+
+  function credentialsGrant(extra = {}) {
+    return client.grantOAuthTokensFromSessionToken({
+      grant_type: 'fxa-credentials',
+      client_id: PUBLIC_CLIENT_ID,
+      access_type: 'offline',
+      scope: OAUTH_SCOPE_OLD_SYNC,
+      ...extra,
+    });
+  }
+
+  function expectOfflineTokenResponse(res: any) {
+    expect(keysOf(res)).toEqual([
+      'access_token',
+      'auth_at',
+      'expires_in',
+      'refresh_token',
+      'scope',
+      'token_type',
+    ]);
+    expect(res.access_token).toMatch(HEX_64);
+    expect(res.refresh_token).toMatch(HEX_64);
+    expect(res.scope).toBe(OAUTH_SCOPE_OLD_SYNC);
+    expect(res.token_type).toBe('bearer');
+    expect(typeof res.expires_in).toBe('number');
+    expect(typeof res.auth_at).toBe('number');
+  }
+
+  beforeEach(async () => {
+    client = await Client.createAndVerify(
+      server.publicUrl,
+      server.uniqueEmail(),
+      'test password',
+      server.mailbox,
+      { version: 'V2' }
+    );
+  });
+
+  it('contract: POST /oauth/authorization returns exactly code, redirect, scope, state', async () => {
+    const res = await createCode();
+    expect(keysOf(res)).toEqual(['code', 'redirect', 'scope', 'state']);
+    expect(res.code).toMatch(HEX_64);
+    expect(typeof res.redirect).toBe('string');
+    expect(res.scope).toBe(OAUTH_SCOPE_OLD_SYNC);
+    expect(res.state).toBe('xyz');
+  });
+
+  it('contract: POST /oauth/authorization accepts an unknown key', async () => {
+    const res = await createCode(UNKNOWN_KEY);
+    expect(res.code).toMatch(HEX_64);
+  });
+
+  it('contract: POST /oauth/token fxa-credentials returns the offline token set', async () => {
+    expectOfflineTokenResponse(await credentialsGrant());
+  });
+
+  it('contract: POST /oauth/token accepts an unknown key', async () => {
+    expectOfflineTokenResponse(await credentialsGrant(UNKNOWN_KEY));
+  });
+
+  it('contract: POST /oauth/token authorization_code returns the offline token set', async () => {
+    expectOfflineTokenResponse(await redeemCode());
+  });
+
+  it('contract: POST /oauth/token refresh_token returns the access token set', async () => {
+    const { refresh_token } = await redeemCode();
+    const res = await client.grantOAuthTokens({
+      client_id: PUBLIC_CLIENT_ID,
+      grant_type: 'refresh_token',
+      refresh_token,
+    });
+    expect(keysOf(res)).toEqual([
+      'access_token',
+      'expires_in',
+      'scope',
+      'token_type',
+    ]);
+    expect(res.access_token).toMatch(HEX_64);
+    expect(res.scope).toBe(OAUTH_SCOPE_OLD_SYNC);
+    expect(res.token_type).toBe('bearer');
+    expect(typeof res.expires_in).toBe('number');
+  });
+
+  it('contract: POST /oauth/destroy returns an empty object', async () => {
+    const { refresh_token } = await credentialsGrant();
+    const res = await client.revokeOAuthToken({
+      client_id: PUBLIC_CLIENT_ID,
+      token: refresh_token,
+    });
+    expect(res).toEqual({});
+  });
+
+  it('contract: POST /oauth/destroy accepts an unknown key', async () => {
+    const { refresh_token } = await credentialsGrant();
+    const res = await client.revokeOAuthToken({
+      client_id: PUBLIC_CLIENT_ID,
+      token: refresh_token,
+      ...UNKNOWN_KEY,
+    });
+    expect(res).toEqual({});
+  });
+
+  it('contract: POST /account/scoped-key-data returns identifier, keyRotationSecret, keyRotationTimestamp per scope', async () => {
+    const res = await client.getScopedKeyData({
+      client_id: PUBLIC_CLIENT_ID,
+      scope: OAUTH_SCOPE_OLD_SYNC,
+    });
+    expect(Object.keys(res)).toEqual([OAUTH_SCOPE_OLD_SYNC]);
+    const keyData = res[OAUTH_SCOPE_OLD_SYNC];
+    expect(keysOf(keyData)).toEqual([
+      'identifier',
+      'keyRotationSecret',
+      'keyRotationTimestamp',
+    ]);
+    expect(keyData.identifier).toBe(OAUTH_SCOPE_OLD_SYNC);
+    expect(keyData.keyRotationSecret).toMatch(HEX_64);
+    expect(Number.isInteger(keyData.keyRotationTimestamp)).toBe(true);
+  });
+
+  it('contract: POST /account/scoped-key-data accepts an unknown key', async () => {
+    const res = await client.getScopedKeyData({
+      client_id: PUBLIC_CLIENT_ID,
+      scope: OAUTH_SCOPE_OLD_SYNC,
+      ...UNKNOWN_KEY,
+    });
+    expect(Object.keys(res)).toEqual([OAUTH_SCOPE_OLD_SYNC]);
+  });
+});

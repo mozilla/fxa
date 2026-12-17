@@ -16,6 +16,7 @@ import {
   type InterstitialOfferEngageData,
   type InterstitialOfferSubmitData,
   type InterstitialOfferResultData,
+  type ExploreProductEngageData,
 } from '@fxa/payments/metrics/client';
 import { ConfigContext } from '../providers/ConfigProvider';
 
@@ -55,6 +56,9 @@ export function useGleanMetrics(metricsEnabled: boolean) {
       },
       recordInterstitialOfferResult(data: InterstitialOfferResultData) {
         manager?.recordInterstitialOfferResult(data);
+      },
+      recordExploreProductEngage(data: ExploreProductEngageData) {
+        manager?.recordExploreProductEngage(data);
       },
     }),
     [manager]

@@ -3,22 +3,40 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 const crypto = require('crypto');
-const Joi = require('joi');
 
 const { OauthError } = require('@fxa/accounts/errors');
 const { AppError: AuthError } = require('@fxa/accounts/errors');
 const encrypt = require('@fxa/shared/crypto');
 const validators = require('../../oauth/validators');
 const { getTokenId } = require('../../oauth/token');
-const {
-  authenticateClient,
-  clientAuthValidators,
-} = require('../../oauth/client');
+const { authenticateClient } = require('../../oauth/client');
 const OAUTH_DOCS = require('../../../docs/swagger/oauth-api').default;
+const {
+  oauthDestroyBasicAuthRequestSchemaFor,
+  oauthDestroyHeadersSchema,
+  oauthDestroyRequestSchemaFor,
+  oauthServerDestroyRequestSchemaFor,
+  oauthServerDestroyResponseSchema,
+} = require('@fxa/accounts/dto');
+const { zodClientAuthPayloadValidator, zodValidator } = require('../utils/zod');
+const { config } = require('../../../config');
 const OAUTH_SERVER_DOCS =
   require('../../../docs/swagger/oauth-server-api').default;
-const DESCRIPTION =
-  require('../../../docs/swagger/shared/descriptions').default;
+
+// Hex lengths from config, as the Joi validators had them.
+const oauthHexLengths = {
+  clientId: config.get('oauthServer.unique.id') * 2,
+  clientSecret: config.get('oauthServer.unique.clientSecret') * 2,
+  token: config.get('oauthServer.unique.token') * 2,
+};
+const destroyPayloadValidator = zodClientAuthPayloadValidator(
+  oauthDestroyRequestSchemaFor(oauthHexLengths),
+  oauthDestroyBasicAuthRequestSchemaFor(oauthHexLengths)
+);
+const serverDestroyPayloadValidator = zodClientAuthPayloadValidator(
+  oauthServerDestroyRequestSchemaFor(oauthHexLengths, { basicAuth: false }),
+  oauthServerDestroyRequestSchemaFor(oauthHexLengths, { basicAuth: true })
+);
 
 /*jshint camelcase: false*/
 module.exports = ({ log, oauthDB }) => {
@@ -77,29 +95,11 @@ module.exports = ({ log, oauthDB }) => {
         ...OAUTH_SERVER_DOCS.DESTROY_POST,
         cors: { origin: 'ignore' },
         validate: {
-          headers: clientAuthValidators.headers,
-          payload: Joi.object()
-            .keys({
-              client_id: clientAuthValidators.clientId
-                .optional()
-                .description(DESCRIPTION.clientId),
-              // For historical reasons, we accept and ignore a client_secret if one
-              // is provided without a corresponding client_id.
-              // https://github.com/mozilla/fxa-oauth-server/pull/198
-              client_secret: clientAuthValidators.clientSecret
-                .allow('')
-                .optional()
-                .description(DESCRIPTION.clientSecret),
-              access_token: validators.accessToken.description(
-                DESCRIPTION.accessToken
-              ),
-              refresh_token: validators.token,
-              refresh_token_id: validators.token.description(
-                DESCRIPTION.refreshTokenId
-              ),
-            })
-            .rename('token', 'access_token')
-            .xor('access_token', 'refresh_token', 'refresh_token_id'),
+          headers: zodValidator(oauthDestroyHeadersSchema),
+          payload: serverDestroyPayloadValidator,
+        },
+        response: {
+          schema: zodValidator(oauthServerDestroyResponseSchema),
         },
         handler: destroyHandler,
       },
@@ -110,24 +110,8 @@ module.exports = ({ log, oauthDB }) => {
       config: {
         ...OAUTH_DOCS.OAUTH_DESTROY_POST,
         validate: {
-          headers: clientAuthValidators.headers,
-          payload: Joi.object({
-            client_id: clientAuthValidators.clientId.description(
-              DESCRIPTION.clientId
-            ),
-            client_secret: clientAuthValidators.clientSecret
-              .optional()
-              .description(DESCRIPTION.clientSecret),
-            token: Joi.alternatives()
-              .try(validators.accessToken, validators.refreshToken)
-              .description(DESCRIPTION.token),
-            // The spec says we have to ignore invalid token_type_hint values,
-            // but no way I'm going to accept an arbitrarily-long string here...
-            token_type_hint: Joi.string()
-              .max(64)
-              .optional()
-              .description(DESCRIPTION.tokenTypeHint),
-          }),
+          headers: zodValidator(oauthDestroyHeadersSchema),
+          payload: destroyPayloadValidator,
         },
         response: {},
       },

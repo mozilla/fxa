@@ -107,6 +107,28 @@ describe('PageSecondaryEmailAdd', () => {
       expect(screen.getByTestId('save-button')).toHaveAttribute('disabled');
     });
 
+    it.each([
+      'first.last.@example.com',
+      'fi..rst@example.com',
+      'first@example.c',
+    ])(
+      'disables the "save" button for %s, which signup also rejects',
+      async (email) => {
+        const user = userEvent.setup();
+        renderWithRouter(
+          <AppContext.Provider value={mockAppContext({ account })}>
+            <MfaContext.Provider value="email">
+              <PageSecondaryEmailAdd />
+            </MfaContext.Provider>
+          </AppContext.Provider>
+        );
+
+        await user.type(screen.getByLabelText('Enter email address'), email);
+
+        expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
+      }
+    );
+
     it('should display a banner error when using email mask', async () => {
       renderWithRouter(
         <AppContext.Provider value={mockAppContext({ account })}>

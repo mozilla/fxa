@@ -191,9 +191,14 @@ type PairingChannelSocket = {
 /**
  * Which side a failed pairing was lost on, for telemetry. `peer_closed`: the
  * other device or the channel server ended the channel. `connection_lost`:
- * this device's socket died and could not be resumed. `error`: anything else.
+ * this device's socket died and could not be resumed. `reloaded`: this page
+ * reloaded after joining and lost its TLS session. `error`: anything else.
  */
-export type PairingFailureCause = 'peer_closed' | 'connection_lost' | 'error';
+export type PairingFailureCause =
+  | 'peer_closed'
+  | 'connection_lost'
+  | 'reloaded'
+  | 'error';
 
 export function toFailureCause(closeReason?: CloseReason): PairingFailureCause {
   switch (closeReason) {
@@ -472,7 +477,14 @@ export class PairingChannelClient extends EventTarget {
     if (this.unloading) {
       return;
     }
-    this.captureWithCloseReason((event as CustomEvent).detail);
+    const err = (event as CustomEvent).detail;
+    // A lost socket is an outcome of the flow, not a defect. The integration
+    // reports it with its cause and state when it ends a pairing in progress.
+    if (isChannelClosedError(err)) {
+      console.warn('Pairing channel socket closed', this.closeReason);
+    } else {
+      this.captureWithCloseReason(err);
+    }
     this.dispatchEvent(
       new CustomEvent('error', {
         detail: new PairingChannelError('UNEXPECTED_ERROR'),

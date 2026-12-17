@@ -16,8 +16,9 @@ import { ConfigType } from '../../../config';
 import { AppError as error } from '@fxa/accounts/errors';
 import { StripeHelper } from '../../payments/stripe';
 import { AuthLogger, AuthRequest } from '../../types';
-import validators from '../validators';
+import { activeSubscriptionsResponseSchema } from '@fxa/accounts/dto';
 import { handleAuth } from './utils';
+import { zodValidator } from '../utils/zod';
 import SUBSCRIPTIONS_DOCS from '../../../docs/swagger/subscriptions-api';
 import DESCRIPTIONS from '../../../docs/swagger/shared/descriptions';
 import { CapabilityService } from '../../payments/capability';
@@ -183,9 +184,7 @@ export const stripeRoutes = (
           strategy: 'oauthToken',
         },
         response: {
-          schema: isA
-            .array()
-            .items(validators.activeSubscriptionValidator) as any,
+          schema: zodValidator(activeSubscriptionsResponseSchema),
         },
       },
       handler: (request: AuthRequest) => stripeHandler.listActive(request),

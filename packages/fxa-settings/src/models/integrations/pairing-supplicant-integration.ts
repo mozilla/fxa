@@ -49,6 +49,30 @@ function setChannelComplete(channelId: string): void {
 }
 
 /**
+ * Marks a channel this tab has joined. The TLS session lives only in page
+ * memory and the authority handshakes once, so a reload cannot rejoin.
+ */
+export const PAIR_JOINED_STORAGE_PREFIX = 'fxa.pair.joined.';
+
+function hasJoinedChannel(channelId: string): boolean {
+  try {
+    return (
+      sessionStorage.getItem(PAIR_JOINED_STORAGE_PREFIX + channelId) === '1'
+    );
+  } catch {
+    return false;
+  }
+}
+
+function setChannelJoined(channelId: string): void {
+  try {
+    sessionStorage.setItem(PAIR_JOINED_STORAGE_PREFIX + channelId, '1');
+  } catch {
+    // sessionStorage may be unavailable (private mode, quota, SSR).
+  }
+}
+
+/**
  * Supplicant state — mirrors the Backbone state machine but as a
  * simple enum that React components can switch on.
  */
@@ -277,6 +301,14 @@ export class PairingSupplicantIntegration extends OAuthWebIntegration {
     this._version = version;
     this._canceledByAuthority = false;
     this._failureCause = undefined;
+
+    // A completed channel is the post-OAuth reload, which the connect below
+    // already handles.
+    if (hasJoinedChannel(channelId) && !isChannelComplete(channelId)) {
+      this.fail(new Error('Pairing page reloaded after joining'), 'reloaded');
+      return;
+    }
+
     const channel = new PairingChannelClient();
     this._channel = channel;
 
@@ -338,6 +370,9 @@ export class PairingSupplicantIntegration extends OAuthWebIntegration {
   }
 
   private handleConnected = () => {
+    if (this._channelId) {
+      setChannelJoined(this._channelId);
+    }
     this.setState(SupplicantState.WaitingForMetadata);
 
     // Callback to the browser and get the oauth parameters

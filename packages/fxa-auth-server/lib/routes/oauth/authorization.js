@@ -3,7 +3,12 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 const hex = (v) => (Buffer.isBuffer(v) ? v.toString('hex') : v);
-const Joi = require('joi');
+const {
+  oauthAssertionAuthorizationRequestSchemaFor,
+  oauthAssertionAuthorizationResponseSchemaFor,
+  oauthAuthorizationRequestSchema,
+  oauthAuthorizationResponseSchema,
+} = require('@fxa/accounts/dto');
 
 const { OauthError } = require('@fxa/accounts/errors');
 const { AppError: AuthError } = require('@fxa/accounts/errors');
@@ -13,7 +18,6 @@ const {
   OAuthNativeClients,
 } = require('@fxa/accounts/oauth');
 const ScopeSet = require('@fxa/accounts/oauth').scopeSetHelpers;
-const validators = require('../../oauth/validators');
 const { validateRequestedGrant, generateTokens } = require('../../oauth/grant');
 const { recordStepUpMetrics } = require('../../metrics/step-up');
 const { makeAssertionJWT } = require('../../oauth/util');
@@ -25,20 +29,20 @@ const {
   excludeDauCacheKey,
 } = require('../../oauth/desktop-sync-dau-authorization-bandaid');
 const { pairingCodeCacheKey } = require('../../oauth/pairing-code');
+const { zodValidator } = require('../utils/zod');
+const { config: appConfig } = require('../../../config');
 const OAUTH_DOCS = require('../../../docs/swagger/oauth-api').default;
 const OAUTH_SERVER_DOCS =
   require('../../../docs/swagger/oauth-server-api').default;
-const DESCRIPTION =
-  require('../../../docs/swagger/shared/descriptions').default;
+
+// Hex lengths from config, as the Joi validators had them.
+const oauthHexLengths = {
+  clientId: appConfig.get('oauthServer.unique.id') * 2,
+  token: appConfig.get('oauthServer.unique.token') * 2,
+};
 
 const RESPONSE_TYPE_CODE = 'code';
 const RESPONSE_TYPE_TOKEN = 'token';
-
-const ACCESS_TYPE_ONLINE = 'online';
-const ACCESS_TYPE_OFFLINE = 'offline';
-
-const PKCE_SHA256_CHALLENGE_METHOD = 'S256'; // This server only supports S256 PKCE, no 'plain'
-const PKCE_CODE_CHALLENGE_LENGTH = 43;
 
 // RFC 8252 loopback hosts. Exact match (not substring/suffix) is what keeps
 // `localhost.attacker.com` and friends from becoming an open redirect.
@@ -72,7 +76,7 @@ function isPairingAuthorization(request, clientId) {
   if (!MOBILE_OAUTH_NATIVE_CLIENT_IDS.has(clientId.toLowerCase())) {
     return false;
   }
-  const ua = request.app.ua;
+  const ua = request.app?.ua;
   // deviceType is null only for a desktop; Firefox on an Android tablet would
   // otherwise slip through on `browser` alone.
   return ua?.browser === 'Firefox' && !ua?.deviceType;
@@ -81,6 +85,7 @@ function isPairingAuthorization(request, clientId) {
 module.exports = ({
   log,
   oauthDB,
+  db,
   config,
   statsd,
   glean,
@@ -89,6 +94,9 @@ module.exports = ({
   if (!config) {
     config = require('../../../config').default.getProperties();
   }
+  const otpUtils = require('../utils/otp').default(db, statsd);
+  const PAIRING_SECOND_FACTOR_MAX_AGE_MS =
+    config.oauth.pairingSecondFactorMaxAge;
   const MAX_TTL_S = config.oauthServer.expiration.accessToken / 1000;
   const CODE_EXPIRATION_S = Math.ceil(
     config.oauthServer.expiration.code / 1000
@@ -107,6 +115,36 @@ module.exports = ({
     // TODO: dedupe config param with `oauthServer.disabledClients`
     config.oauth.disableNewConnectionsForClients || []
   );
+
+  /**
+   * A pairing authorization hands the account's Sync keys to another device,
+   * approved from a desktop that may have been left signed in. So for a 2FA
+   * account the session must have passed its second factor recently, not just
+   * once at sign-in. The FxA page re-prompts for the TOTP code before it lets
+   * the user approve; this is what makes that prompt mandatory.
+   */
+  async function assertRecentSecondFactorForPairing(sessionToken) {
+    if (!(await otpUtils.hasTotpToken(sessionToken))) {
+      return;
+    }
+    // `verifiedAt` is refreshed by every AAL2 verification, so it is the time
+    // of the most recent second-factor challenge on this session.
+    const secondFactorAgeMs = Date.now() - (sessionToken.verifiedAt || 0);
+    if (
+      sessionToken.authenticatorAssuranceLevel >= 2 &&
+      secondFactorAgeMs <= PAIRING_SECOND_FACTOR_MAX_AGE_MS
+    ) {
+      return;
+    }
+    log.info('oauth.authorization.pairingSecondFactorStale', {
+      uid: sessionToken.uid,
+      aal: sessionToken.authenticatorAssuranceLevel,
+      secondFactorAgeMs,
+    });
+    throw AuthError.insufficientACRValues(
+      String(sessionToken.authenticatorAssuranceLevel)
+    );
+  }
 
   function checkDisabledClientId(payload) {
     const clientId = payload.client_id;
@@ -471,7 +509,7 @@ module.exports = ({
         return tokens;
       }
       default:
-        // Joi validation means this should never happen.
+        // Validation means this should never happen.
         log.fatal('joi.response_type', {
           response_type: payload.response_type,
         });
@@ -508,122 +546,20 @@ module.exports = ({
         ...OAUTH_SERVER_DOCS.AUTHORIZATION_POST,
         cors: { origin: 'ignore' },
         validate: {
-          payload: Joi.object({
-            client_id: validators.clientId.description(
-              DESCRIPTION.clientId + DESCRIPTION.clientIdRegistration
-            ),
-            assertion: validators.assertion
-              .required()
-              .description(DESCRIPTION.assertion),
-            redirect_uri: Joi.string()
-              .max(256)
-              // uri validation ref: https://github.com/hapijs/joi/blob/master/API.md#stringurioptions
-              .uri({
-                scheme: ALLOWED_SCHEMES,
-              })
-              .description(DESCRIPTION.redirectUri),
-            scope: validators.scope.required().description(DESCRIPTION.scope),
-            response_type: Joi.string()
-              .valid(RESPONSE_TYPE_CODE, RESPONSE_TYPE_TOKEN)
-              .default(RESPONSE_TYPE_CODE)
-              .description(DESCRIPTION.responseTypeOauth),
-            state: Joi.string()
-              .max(512)
-              .when('response_type', {
-                is: RESPONSE_TYPE_TOKEN,
-                then: Joi.optional(),
-                otherwise: Joi.required(),
-              })
-              .description(DESCRIPTION.state),
-            ttl: Joi.number()
-              .positive()
-              .default(MAX_TTL_S)
-              .when('response_type', {
-                is: RESPONSE_TYPE_TOKEN,
-                then: Joi.optional(),
-                otherwise: Joi.forbidden(),
-              })
-              .description(DESCRIPTION.ttlOauth + DESCRIPTION.ttlOAuthPostAuth),
-            access_type: Joi.string()
-              .valid(ACCESS_TYPE_OFFLINE, ACCESS_TYPE_ONLINE)
-              .default(ACCESS_TYPE_ONLINE)
-              .optional()
-              .description(DESCRIPTION.accessType),
-            code_challenge_method: Joi.string()
-              .valid(PKCE_SHA256_CHALLENGE_METHOD)
-              .when('response_type', {
-                is: RESPONSE_TYPE_CODE,
-                then: Joi.optional(),
-                otherwise: Joi.forbidden(),
-              })
-              .when('code_challenge', {
-                is: Joi.string().required(),
-                then: Joi.required(),
-              })
-              .description(DESCRIPTION.codeChallengeMethod),
-            code_challenge: Joi.string()
-              .length(PKCE_CODE_CHALLENGE_LENGTH)
-              .when('response_type', {
-                is: RESPONSE_TYPE_CODE,
-                then: Joi.optional(),
-                otherwise: Joi.forbidden(),
-              })
-              .description(DESCRIPTION.codeChallenge),
-            keys_jwe: validators.jwe
-              .when('response_type', {
-                is: RESPONSE_TYPE_CODE,
-                then: Joi.optional(),
-                otherwise: Joi.forbidden(),
-              })
-              .description(DESCRIPTION.keysJwe),
-            acr_values: Joi.string()
-              .max(256)
-              .optional()
-              .allow(null)
-              .description(DESCRIPTION.acrValues),
-            max_age: Joi.number()
-              .integer()
-              .min(0)
-              .optional()
-              .allow(null)
-              .description(DESCRIPTION.maxAge),
-            resource: validators.resourceUrl
-              .when('response_type', {
-                is: RESPONSE_TYPE_TOKEN,
-                then: Joi.optional(),
-                otherwise: Joi.forbidden(),
-              })
-              .description(DESCRIPTION.resource + DESCRIPTION.resourceOauth),
-            service: validators.service
-              .optional()
-              .description(DESCRIPTION.service),
-            prompt: Joi.string().valid('none', 'login', 'consent').optional(),
-          }),
+          payload: zodValidator(
+            oauthAssertionAuthorizationRequestSchemaFor({
+              clientId: oauthHexLengths.clientId,
+              maxTtl: MAX_TTL_S,
+              allowedSchemes: ALLOWED_SCHEMES,
+            })
+          ),
         },
         response: {
-          schema: Joi.object()
-            .keys({
-              redirect: Joi.string(),
-              code: Joi.string().description(DESCRIPTION.codeOauth),
-              state: Joi.string().description(DESCRIPTION.state),
-              access_token: validators.accessToken.description(
-                DESCRIPTION.accessToken
-              ),
-              token_type: Joi.string()
-                .valid('bearer')
-                .description(DESCRIPTION.tokenType),
-              scope: Joi.string().allow('').description(DESCRIPTION.scope),
-              auth_at: Joi.number().description(DESCRIPTION.authAt),
-              expires_in: Joi.number().description(DESCRIPTION.expiresIn),
+          schema: zodValidator(
+            oauthAssertionAuthorizationResponseSchemaFor({
+              token: oauthHexLengths.token,
             })
-            .with('access_token', [
-              'token_type',
-              'scope',
-              'auth_at',
-              'expires_in',
-            ])
-            .with('code', ['state', 'redirect', 'scope'])
-            .without('code', ['access_token']),
+          ),
         },
         handler: function (req) {
           // Refuse to generate new codes or tokens for disabled clients.
@@ -644,65 +580,10 @@ module.exports = ({
           payload: 'required',
         },
         validate: {
-          payload: Joi.object({
-            response_type: Joi.string()
-              .valid('code')
-              .default('code')
-              .description(DESCRIPTION.responseType),
-            client_id: validators.clientId
-              .required()
-              .description(DESCRIPTION.clientId),
-            redirect_uri: Joi.string()
-              .max(256)
-              .uri({
-                scheme: ['http', 'https'],
-              })
-              .optional()
-              .description(DESCRIPTION.redirectUri),
-            scope: validators.scope.optional().description(DESCRIPTION.scope),
-            state: Joi.string()
-              .max(512)
-              .required()
-              .description(DESCRIPTION.state),
-            access_type: Joi.string()
-              .valid('offline', 'online')
-              .default('online')
-              .description(DESCRIPTION.accessType),
-            code_challenge_method: validators.pkceCodeChallengeMethod
-              .optional()
-              .description(DESCRIPTION.codeChallengeMethod),
-            code_challenge: validators.pkceCodeChallenge
-              .optional()
-              .description(DESCRIPTION.codeChallenge),
-            keys_jwe: validators.jwe
-              .optional()
-              .description(DESCRIPTION.keysJwe),
-            acr_values: Joi.string()
-              .max(256)
-              .allow(null)
-              .optional()
-              .description(DESCRIPTION.acrValues),
-            max_age: Joi.number()
-              .integer()
-              .min(0)
-              .allow(null)
-              .optional()
-              .description(DESCRIPTION.maxAge),
-            assertion: Joi.forbidden(),
-            resource: Joi.forbidden(),
-            service: validators.service
-              .optional()
-              .description(DESCRIPTION.service),
-            prompt: Joi.string().valid('none', 'login', 'consent').optional(),
-          }).and('code_challenge', 'code_challenge_method'),
+          payload: zodValidator(oauthAuthorizationRequestSchema),
         },
         response: {
-          schema: Joi.object({
-            redirect: Joi.string(),
-            code: Joi.string(),
-            state: Joi.string().max(512),
-            scope: Joi.string().description(DESCRIPTION.scope),
-          }),
+          schema: zodValidator(oauthAuthorizationResponseSchema),
         },
       },
       handler: async function (req) {
@@ -766,6 +647,11 @@ module.exports = ({
           throw OauthError.invalidRequestParameter({ keys: ['scope'] });
         }
 
+        const isPairing = isPairingAuthorization(req, clientId);
+        if (isPairing) {
+          await assertRecentSecondFactorForPairing(sessionToken);
+        }
+
         req.payload.assertion = await makeAssertionJWT(config, sessionToken);
         const result = await authorizationHandler(req, payloadOverride);
 
@@ -773,7 +659,7 @@ module.exports = ({
         // have confirmed, so a successful code here is a completed pairing.
         // Not awaited, matching the access_token.created call in token.js: a
         // metrics failure must not fail the authorization.
-        if (isPairingAuthorization(req, clientId)) {
+        if (isPairing) {
           glean.pairing.success(req);
           statsd?.increment('oauth.pairing.code_issued', {
             clientId: clientId.toLowerCase(),

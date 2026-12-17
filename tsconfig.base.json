@@ -41,6 +41,7 @@
       "@fxa/accounts/connected-services": [
         "./libs/accounts/connected-services/src/index.ts"
       ],
+      "@fxa/accounts/dto": ["./libs/accounts/dto/src/index.ts"],
       "@fxa/accounts/email-renderer": [
         "./libs/accounts/email-renderer/src/index.ts"
       ],
@@ -55,14 +56,11 @@
       "@fxa/accounts/recovery-phone": [
         "./libs/accounts/recovery-phone/src/index.ts"
       ],
+      "@fxa/accounts/risk-band": ["./libs/accounts/risk-band/src/index.ts"],
       "@fxa/accounts/subscriptions-legacy/*": [
         "./libs/accounts/subscriptions-legacy/src/*"
       ],
       "@fxa/accounts/two-factor": ["./libs/accounts/two-factor/src/index.ts"],
-      "@fxa/entitlements/metering": ["./libs/entitlements/metering/src/index.ts"],
-      "@fxa/entitlements/metering/testing": [
-        "./libs/entitlements/metering/src/testing.ts"
-      ],
       "@fxa/free-access-program": ["./libs/free-access-program/src/index.ts"],
       "@fxa/google": ["./libs/google/src/index.ts"],
       "@fxa/payments/api-server": ["./libs/payments/api-server/src/index.ts"],

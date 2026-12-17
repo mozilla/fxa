@@ -27,6 +27,11 @@ $s-6: 24px;
 $s-8: 32px;
 $s-10: 40px;
 
+// Nova. Email clients drop CSS custom properties, so these stay Sass variables.
+$nova-accent-primary: $purple-600;
+$nova-button-radius: 9999px;
+$nova-button-padding: $s-3 $s-6;
+
 // Font-size and line-height
 .text {
   &-xs {

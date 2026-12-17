@@ -414,6 +414,7 @@ describe('redis enabled, token-pruning enabled:', () => {
       get: jest.fn(() => Promise.resolve('{}')),
       set: jest.fn(() => Promise.resolve()),
       del: jest.fn(() => Promise.resolve()),
+      deleteSessionTokens: jest.fn(() => Promise.resolve()),
       getSessionTokens: jest.fn(() => Promise.resolve()),
       pruneSessionTokens: jest.fn(() => Promise.resolve()),
       touchSessionToken: jest.fn(() => Promise.resolve()),
@@ -594,16 +595,16 @@ describe('redis enabled, token-pruning enabled:', () => {
     });
   });
 
-  it('should call redis.del in db.deleteAccount', async () => {
+  it('should call redis.deleteSessionTokens in db.deleteAccount', async () => {
     await db.deleteAccount({ uid: 'wibble' });
-    expect(redis.del).toHaveBeenCalledTimes(1);
-    expect(redis.del).toHaveBeenCalledWith('wibble');
+    expect(redis.deleteSessionTokens).toHaveBeenCalledTimes(1);
+    expect(redis.deleteSessionTokens).toHaveBeenCalledWith('wibble');
   });
 
-  it('should call redis.del in db.resetAccount', async () => {
+  it('should call redis.deleteSessionTokens in db.resetAccount', async () => {
     await db.resetAccount({ uid: 'wibble' }, {});
-    expect(redis.del).toHaveBeenCalledTimes(1);
-    expect(redis.del).toHaveBeenCalledWith('wibble');
+    expect(redis.deleteSessionTokens).toHaveBeenCalledTimes(1);
+    expect(redis.deleteSessionTokens).toHaveBeenCalledWith('wibble');
   });
 
   it('should call redis.touchSessionToken in db.touchSessionToken', async () => {

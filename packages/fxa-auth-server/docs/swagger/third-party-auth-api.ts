@@ -3,6 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import TAGS from './swagger-tags';
+import swaggerText from './shared/swagger-text';
 
 const TAGS_THIRD_PARTY_AUTH = {
   tags: TAGS.THIRD_PARTY_AUTH,
@@ -16,7 +17,23 @@ const LINKED_ACCOUNT_LOGIN_POST = {
 const LINKED_ACCOUNT_UNLINK_POST = {
   ...TAGS_THIRD_PARTY_AUTH,
   description: '/linked_account/unlink',
-  notes: ['🔒 Authenticated with session token'],
+  notes: [
+    '🔒 Authenticated with verified session token (requires a verified account and a verified session)',
+  ],
+  plugins: {
+    'hapi-swagger': {
+      responses: {
+        400: {
+          description: swaggerText`
+            Failing requests may be caused by the following errors (this is not an exhaustive list):
+            - \`errno: 104\` - Unverified account
+            - \`errno: 138\` - Unverified session
+            - \`errno: 222\` - Insufficient AAL
+          `,
+        },
+      },
+    },
+  },
 };
 
 const LINKED_ACCOUNT_WEBHOOK_GOOGLE_EVENT_RECEIVER_POST = {

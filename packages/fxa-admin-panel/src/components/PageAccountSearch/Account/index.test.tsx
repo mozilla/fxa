@@ -230,6 +230,16 @@ it('displays the account recovery key status', async () => {
   expect(getByTestId('recovery-keys-enabled')).toBeInTheDocument();
 });
 
+it('hides fraud risk when the server sends no riskBand', () => {
+  render(<Account {...accountResponse} />);
+  expect(screen.queryByText('Fraud Risk')).not.toBeInTheDocument();
+});
+
+it('shows fraud risk as clean when riskBand is null', () => {
+  render(<Account {...accountResponse} riskBand={null} />);
+  expect(screen.getByText('This account is clean.')).toBeInTheDocument();
+});
+
 it('shows "no passkeys" message when passkeys list is empty', () => {
   const { getByTestId } = render(<Account {...accountResponse} />);
   expect(getByTestId('passkeys-none')).toBeInTheDocument();

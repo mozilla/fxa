@@ -49,7 +49,6 @@ const DESCRIPTIONS = {
   clientSecret:
     'The OAuth client secret for the requesting client application. Required for confidential clients, forbidden for public clients.',
   cloudTaskEmailType: 'An email type that can be sent with cloud tasks.',
-  code: 'Time based code to verify secondary email',
   codeOauth:
     'A string that the client will trade with the [token][] endpoint. Codes have a configurable expiration value, default is 15 minutes. Codes are single use only.',
   codeChallenge:
@@ -73,11 +72,7 @@ const DESCRIPTIONS = {
   duration:
     'Time interval in milliseconds until the certificate will expire, up to a maximum of 24 hours.',
   email: 'The primary email for this account.',
-  emailAdd: 'The email address to add to the account.',
-  emailDelete: 'The email address to delete.',
-  emailNewPrimary: 'The new primary email address of the user.',
   emailRecovery: 'Recovery email for the account.',
-  emailSecondaryVerify: 'The secondary email address to verify.',
   excluded:
     'Array of device ids to exclude from the notification. Ignored unless `to:"all"` is specified.',
   exp: 'Integer time of token expiration.',
@@ -235,7 +230,6 @@ const DESCRIPTIONS = {
     the \`fxa-credentials\` and \`authorization_code\` grants.
   `,
   refreshTokenId: 'The specific `refresh_token_id` to be destroyed.',
-  reminder: 'Indicates that verification originates from a reminder email.',
   resource:
     'Indicates the target service or resource at which access is being requested. Its value must be an absolute URI, and may include a query component but must not include a fragment component. Added to the `aud` claim of JWT access tokens.',
   resourceOauth:
@@ -296,7 +290,6 @@ const DESCRIPTIONS = {
   ttlPushNotification: 'Push notification TTL, defaults to `0`.',
   ttlValidate:
     'The desired lifetime of the issued access token, in seconds. The actual lifetime may be smaller than requested depending on server configuration, and will be returned in the `expired_in` property of the response.',
-  type: 'The type of code being verified.',
   uid: 'The user id.',
   unblockCode: 'Alphanumeric code used to unblock certain rate-limitings.',
   user: 'The uid of the respective user.',

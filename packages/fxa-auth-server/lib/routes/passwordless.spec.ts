@@ -4,6 +4,7 @@
 
 import crypto from 'crypto';
 import { createMock } from '@golevelup/ts-jest';
+import Joi from 'joi';
 import { Container } from 'typedi';
 import { StatsD } from 'hot-shots';
 import { AppError as error } from '@fxa/accounts/errors';
@@ -13,16 +14,24 @@ import {
   installMockFxaMailer,
   uninstallMockFxaMailer,
 } from '../../test/fixtures/fxa-mailer';
+import {
+  passwordlessCodeResponseSchema,
+  passwordlessConfirmCodeResponseSchema,
+} from '@fxa/accounts/dto';
+import { schema as METRICS_CONTEXT_SCHEMA } from '../metrics/context';
 
 const mocks = require('../../test/mocks');
 const { getRoute } = require('../../test/routes_helpers');
 const authConfig = require('../../config').default.getProperties();
+const validators = require('./validators');
 
 function hexString(bytes: number) {
   return crypto.randomBytes(bytes).toString('hex');
 }
 
 const TEST_EMAIL = 'test@example.com';
+// Passes validators.email() but fails the strict signup check.
+const GAP_EMAIL = 'fi..rst@example.com';
 
 // Suppress moment-timezone warnings caused by swapped args in
 // constructLocalTimeAndDateStrings (acceptLanguage passed as timeZone).
@@ -38,11 +47,11 @@ afterAll(() => {
 // --- Module-level stubs for mocked dependencies ---
 
 let mockOtpManagerCreate: jest.Mock;
-let mockOtpManagerIsValid: jest.Mock;
+let mockOtpManagerConsume: jest.Mock;
 let mockOtpManagerDelete: jest.Mock;
 let mockOtpManager: {
   create: jest.Mock;
-  isValid: jest.Mock;
+  consume: jest.Mock;
   delete: jest.Mock;
 };
 
@@ -143,12 +152,12 @@ function makeRoutes(options: any = {}) {
 
   // Refresh per-test OtpManager stubs
   mockOtpManagerCreate = jest.fn().mockResolvedValue('123456');
-  mockOtpManagerIsValid = jest.fn().mockResolvedValue(true);
+  mockOtpManagerConsume = jest.fn().mockResolvedValue(true);
   mockOtpManagerDelete = jest.fn().mockResolvedValue(undefined);
 
   mockOtpManager = {
     create: mockOtpManagerCreate,
-    isValid: mockOtpManagerIsValid,
+    consume: mockOtpManagerConsume,
     delete: mockOtpManagerDelete,
   };
 
@@ -165,7 +174,15 @@ function makeRoutes(options: any = {}) {
   // through jest.mock() at the module level, the fresh `require` picks them
   // up automatically.
   const { passwordlessRoutes } = require('./passwordless');
-  return passwordlessRoutes(log, db, config, customs, glean, statsd, redis);
+  return passwordlessRoutes(
+    log,
+    db,
+    { otp: { hashKey: 'test-otp-hash-key' }, ...config },
+    customs,
+    glean,
+    statsd,
+    redis
+  );
 }
 
 function runTest(route: any, request: any, assertions?: (result: any) => void) {
@@ -237,7 +254,7 @@ describe('/account/passwordless/send_code', () => {
 
   afterEach(() => {
     mockOtpManagerCreate.mockClear();
-    mockOtpManagerIsValid.mockClear();
+    mockOtpManagerConsume.mockClear();
     mockOtpManagerDelete.mockClear();
   });
 
@@ -300,6 +317,35 @@ describe('/account/passwordless/send_code', () => {
       error.requestBlocked()
     );
     (DomainBlocklist.findMatchingDomain as jest.Mock).mockResolvedValue(null);
+  });
+
+  it('does not send a code for a new account when the email fails the strict check', async () => {
+    mockRequest.payload.email = GAP_EMAIL;
+    mockDB.accountRecord = jest.fn(() =>
+      Promise.reject(error.unknownAccount())
+    );
+
+    await expect(runTest(route, mockRequest)).rejects.toMatchObject({
+      errno: error.ERRNO.INVALID_PARAMETER,
+    });
+    expect(mockOtpManagerCreate).toHaveBeenCalledTimes(0);
+  });
+
+  it('sends a code for an existing account whose email fails the strict check', async () => {
+    mockRequest.payload.email = GAP_EMAIL;
+    mockDB.accountRecord = jest.fn(() =>
+      Promise.resolve({
+        uid,
+        email: GAP_EMAIL,
+        primaryEmail: { email: GAP_EMAIL, isVerified: true },
+        verifierSetAt: 0,
+        emails: [{ email: GAP_EMAIL, isPrimary: true }],
+      })
+    );
+
+    await runTest(route, mockRequest);
+
+    expect(mockOtpManagerCreate).toHaveBeenCalledTimes(1);
   });
 
   it('should send OTP for existing passwordless account', () => {
@@ -430,7 +476,7 @@ describe('/account/passwordless/confirm_code', () => {
 
   afterEach(() => {
     mockOtpManagerCreate.mockClear();
-    mockOtpManagerIsValid.mockClear();
+    mockOtpManagerConsume.mockClear();
     mockOtpManagerDelete.mockClear();
   });
 
@@ -476,15 +522,12 @@ describe('/account/passwordless/confirm_code', () => {
         'passwordlessVerifyOtpPerDay'
       );
 
-      expect(mockOtpManagerIsValid).toHaveBeenCalledTimes(1);
-      expect(mockOtpManagerIsValid).toHaveBeenNthCalledWith(
+      expect(mockOtpManagerConsume).toHaveBeenCalledTimes(1);
+      expect(mockOtpManagerConsume).toHaveBeenNthCalledWith(
         1,
         TEST_EMAIL,
         '123456'
       );
-
-      expect(mockOtpManagerDelete).toHaveBeenCalledTimes(1);
-      expect(mockOtpManagerDelete).toHaveBeenNthCalledWith(1, TEST_EMAIL);
 
       expect(mockDB.createAccount).toHaveBeenCalledTimes(1);
       expect(mockDB.createAccount).toHaveBeenNthCalledWith(
@@ -559,6 +602,47 @@ describe('/account/passwordless/confirm_code', () => {
     (DomainBlocklist.findMatchingDomain as jest.Mock).mockResolvedValue(null);
   });
 
+  it('does not create a new account when the email fails the strict check', async () => {
+    mockRequest.payload.email = GAP_EMAIL;
+    mockDB.accountRecord = jest.fn(() =>
+      Promise.reject(error.unknownAccount())
+    );
+    mockDB.createAccount = jest.fn();
+
+    await expect(runTest(route, mockRequest)).rejects.toMatchObject({
+      errno: error.ERRNO.INVALID_PARAMETER,
+    });
+    expect(mockDB.createAccount).toHaveBeenCalledTimes(0);
+  });
+
+  it('signs in an existing account whose email fails the strict check', async () => {
+    mockRequest.payload.email = GAP_EMAIL;
+    mockDB.accountRecord = jest.fn(() =>
+      Promise.resolve({
+        uid,
+        email: GAP_EMAIL,
+        primaryEmail: { email: GAP_EMAIL, isVerified: true },
+        emailCode: hexString(16),
+        verifierSetAt: 0,
+      })
+    );
+    mockDB.createSessionToken = jest.fn(() =>
+      Promise.resolve({
+        data: 'sessiontoken123',
+        emailVerified: true,
+        tokenVerified: true,
+        lastAuthAt: () => 1234567890,
+      })
+    );
+
+    const result: any = await runTest(route, mockRequest);
+
+    expect(mockDB.createAccount).toHaveBeenCalledTimes(0);
+    expect(mockDB.createSessionToken).toHaveBeenCalledTimes(1);
+    expect(result.uid).toBe(uid);
+    expect(result.isNewAccount).toBe(false);
+  });
+
   it('should create session for existing account with valid code', () => {
     // Primary differs from the signup email; the login notification must use the primary.
     const currentPrimaryEmail = 'current-primary@mozilla.com';
@@ -582,8 +666,8 @@ describe('/account/passwordless/confirm_code', () => {
     mockDB.sessions = jest.fn(() => Promise.resolve([{}, {}, {}]));
 
     return runTest(route, mockRequest, (result) => {
-      expect(mockOtpManagerIsValid).toHaveBeenCalledTimes(1);
-      expect(mockOtpManagerIsValid).toHaveBeenNthCalledWith(
+      expect(mockOtpManagerConsume).toHaveBeenCalledTimes(1);
+      expect(mockOtpManagerConsume).toHaveBeenNthCalledWith(
         1,
         uid,
         expect.anything()
@@ -730,14 +814,14 @@ describe('/account/passwordless/confirm_code', () => {
         verifierSetAt: 0,
       })
     );
-    mockOtpManagerIsValid.mockResolvedValue(false);
+    mockOtpManagerConsume.mockResolvedValue(false);
 
     return runTest(route, mockRequest).then(
       () => {
         throw new Error('should have thrown');
       },
       (err) => {
-        expect(mockOtpManagerIsValid).toHaveBeenCalledTimes(1);
+        expect(mockOtpManagerConsume).toHaveBeenCalledTimes(1);
         expect(mockOtpManagerDelete).toHaveBeenCalledTimes(0);
         expect(err.errno).toBe(105);
       }
@@ -783,8 +867,7 @@ describe('/account/passwordless/confirm_code', () => {
 
     return runTest(route, mockRequest).then((result: any) => {
       expect(hasTotpToken).toHaveBeenCalledTimes(1);
-      expect(mockOtpManagerIsValid).toHaveBeenCalledTimes(1);
-      expect(mockOtpManagerDelete).toHaveBeenCalledTimes(1);
+      expect(mockOtpManagerConsume).toHaveBeenCalledTimes(1);
       expect(result.uid).toBe(uid);
       expect(result.sessionToken).toBe('sessiontoken123');
       expect(result.verified).toBe(false);
@@ -904,7 +987,7 @@ describe('passwordless CMS customization', () => {
 
   afterEach(() => {
     mockOtpManagerCreate.mockClear();
-    mockOtpManagerIsValid.mockClear();
+    mockOtpManagerConsume.mockClear();
     mockOtpManagerDelete.mockClear();
   });
 
@@ -1194,7 +1277,7 @@ describe('passwordless security events', () => {
 
   afterEach(() => {
     mockOtpManagerCreate.mockClear();
-    mockOtpManagerIsValid.mockClear();
+    mockOtpManagerConsume.mockClear();
     mockOtpManagerDelete.mockClear();
   });
 
@@ -1484,7 +1567,7 @@ describe('passwordless statsd metrics', () => {
 
   afterEach(() => {
     mockOtpManagerCreate.mockClear();
-    mockOtpManagerIsValid.mockClear();
+    mockOtpManagerConsume.mockClear();
     mockOtpManagerDelete.mockClear();
   });
 
@@ -1850,6 +1933,18 @@ describe('/account/passwordless/resend_code', () => {
     expect(mockOtpManagerDelete).toHaveBeenCalledTimes(0);
     expect(mockOtpManagerCreate).toHaveBeenCalledTimes(0);
     (DomainBlocklist.findMatchingDomain as jest.Mock).mockResolvedValue(null);
+  });
+
+  it('blocks resend for a new account when the email fails the strict check', async () => {
+    mockRequest.payload.email = GAP_EMAIL;
+    mockDB.accountRecord = jest.fn(() =>
+      Promise.reject(error.unknownAccount())
+    );
+
+    await expect(runTest(route, mockRequest)).rejects.toMatchObject({
+      errno: error.ERRNO.INVALID_PARAMETER,
+    });
+    expect(mockOtpManagerCreate).toHaveBeenCalledTimes(0);
   });
 
   it('does not check the blocklist when resending for an existing account', async () => {
@@ -2255,7 +2350,7 @@ describe('existing passwordless accounts bypass flag and allowlist', () => {
 
   afterEach(() => {
     mockOtpManagerCreate.mockClear();
-    mockOtpManagerIsValid.mockClear();
+    mockOtpManagerConsume.mockClear();
     mockOtpManagerDelete.mockClear();
   });
 
@@ -2587,5 +2682,122 @@ describe('passwordless metricsContext validation', () => {
         flowBeginTime: undefined,
       })
     );
+  });
+});
+
+describe('Zod DTOs on the passwordless routes', () => {
+  // Request validation runs with the server's stripUnknown: true.
+  const joiResult = (schema: Joi.Schema, value: unknown) => {
+    const { error: joiError, value: out } = schema.validate(value, {
+      stripUnknown: true,
+    });
+    return joiError ? 'invalid' : out;
+  };
+  const zodResult = (validator: any, value: unknown) => {
+    try {
+      return validator.validate(value);
+    } catch {
+      return 'invalid';
+    }
+  };
+  let routes: any;
+  beforeAll(() => {
+    routes = makeRoutes();
+  });
+  afterAll(() => {
+    uninstallMockFxaMailer();
+    Container.reset();
+  });
+  const options = (path: string) => getRoute(routes, path, 'POST').options;
+
+  const SEND_CODE = '/account/passwordless/send_code';
+  const CONFIRM_CODE = '/account/passwordless/confirm_code';
+  const RESEND_CODE = '/account/passwordless/resend_code';
+  const clientId = 'dcdb5ae7add825d2';
+
+  // The Joi schemas the routes had, as the reference for parity.
+  const joiCode = Joi.object({
+    email: validators.email().required(),
+    clientId: validators.clientId.optional(),
+    service: validators.service.optional(),
+    metricsContext: METRICS_CONTEXT_SCHEMA,
+  });
+  const joiConfirmCode = joiCode.keys({
+    code: Joi.string().length(6).regex(validators.DIGITS).required(),
+  });
+
+  it.each([SEND_CODE, CONFIRM_CODE, RESEND_CODE])(
+    '%s has only Zod validators',
+    (path) => {
+      const { validate, response } = options(path);
+      expect(validate.payload.zodSchema).toBeDefined();
+      expect(response.schema.zodSchema).toBeDefined();
+    }
+  );
+
+  it.each([
+    [SEND_CODE, passwordlessCodeResponseSchema],
+    [CONFIRM_CODE, passwordlessConfirmCodeResponseSchema],
+    [RESEND_CODE, passwordlessCodeResponseSchema],
+  ])('%s uses the shared response DTO', (path, schema) => {
+    expect(options(path).response.schema.zodSchema).toBe(schema);
+  });
+
+  it.each(
+    [SEND_CODE, RESEND_CODE].flatMap((path) =>
+      [
+        { email: TEST_EMAIL },
+        { email: TEST_EMAIL, clientId, service: 'sync', unknownKey: 1 },
+        { email: TEST_EMAIL, clientId: 'not-hex' },
+        { email: 'not-an-email' },
+        {},
+      ].map((payload) => [path, payload])
+    )
+  )('%s payload agrees with Joi on %j', (path, payload) => {
+    expect(
+      zodResult(options(path as string).validate.payload, payload)
+    ).toEqual(joiResult(joiCode, payload));
+  });
+
+  it.each([
+    { email: TEST_EMAIL, code: '123456' },
+    { email: TEST_EMAIL, code: '123456', clientId, unknownKey: 1 },
+    { email: 'not-an-email', code: '123456' },
+    { email: TEST_EMAIL, code: '12345' },
+    { email: TEST_EMAIL, code: '12345a' },
+    { email: TEST_EMAIL },
+  ])(`${CONFIRM_CODE} payload agrees with Joi on %j`, (payload) => {
+    expect(zodResult(options(CONFIRM_CODE).validate.payload, payload)).toEqual(
+      joiResult(joiConfirmCode, payload)
+    );
+  });
+
+  // AppError.translate gives errno 108 for any.required and 107 otherwise.
+  it.each([
+    [CONFIRM_CODE, { email: TEST_EMAIL, code: '12345' }, 'zod.too_small'],
+    [CONFIRM_CODE, { email: TEST_EMAIL, code: '12345a' }, 'zod.invalid_format'],
+    [SEND_CODE, {}, 'any.required'],
+    [RESEND_CODE, {}, 'any.required'],
+  ])('%s rejects %j with detail type %s', (path, payload, type) => {
+    expect(() =>
+      options(path as string).validate.payload.validate(payload)
+    ).toThrow(
+      expect.objectContaining({ details: [expect.objectContaining({ type })] })
+    );
+  });
+
+  it.each([
+    {},
+    { verificationMethod: 'totp-2fa', verificationReason: 'login' },
+  ])(`${CONFIRM_CODE} response accepts the extra fields %j`, (extra) => {
+    const body = {
+      uid: 'f9416ce3703e4916a4cd6b1e665a3f1a',
+      sessionToken: 'a'.repeat(64),
+      verified: true,
+      authAt: 1700000000,
+      isNewAccount: false,
+      ...extra,
+    };
+    expect(options(CONFIRM_CODE).response.schema.validate(body)).toEqual(body);
   });
 });

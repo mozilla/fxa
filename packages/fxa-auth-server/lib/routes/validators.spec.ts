@@ -148,6 +148,36 @@ describe('lib/routes/validators:', () => {
     ).toBe(false);
   });
 
+  describe('validators.strictEmail:', () => {
+    const GAP_EMAILS = [
+      'first.last.@example.com',
+      '.first@example.com',
+      'fi..rst@example.com',
+      'first@example.123',
+      'first@example.c',
+    ];
+
+    it.each(GAP_EMAILS)(
+      'rejects %s, which validators.email accepts',
+      (email) => {
+        expect(validators.email().validate(email).error).toBeUndefined();
+        expect(validators.strictEmail().validate(email).error).toBeDefined();
+      }
+    );
+
+    it('accepts a normal address', () => {
+      expect(
+        validators.strictEmail().validate('user@example.com').error
+      ).toBeUndefined();
+    });
+
+    it('keeps the rules of validators.email', () => {
+      expect(
+        validators.strictEmail().validate('Δ٢@example.com').error
+      ).toBeDefined();
+    });
+  });
+
   describe('validators.redirectTo without base hostname:', () => {
     const v = validators.redirectTo();
 
@@ -583,62 +613,6 @@ describe('lib/routes/validators:', () => {
     });
   });
 
-  describe('backup authentication codes', () => {
-    it('allows base32 codes', () => {
-      expect(
-        validators
-          .recoveryCodes(2, 10)
-          .validate({ recoveryCodes: ['123456789A', '123456789B'] }).error
-      ).toBeFalsy();
-    });
-
-    it('allows base36 codes', () => {
-      expect(
-        validators
-          .recoveryCodes(1, 10)
-          .validate({ recoveryCodes: ['012345678L'] }).error
-      ).toBeFalsy();
-    });
-
-    it('detects missing backup authentication codes', () => {
-      expect(
-        validators.recoveryCodes(2, 10).validate({ recoveryCodes: [] }).error
-      ).toBeTruthy();
-      expect(validators.recoveryCodes(2, 10).validate({}).error).toBeTruthy();
-    });
-
-    it('detects improper count', () => {
-      expect(
-        validators.recoveryCodes(2, 10).validate({
-          recoveryCodes: ['123456789A', '123456789B', '123456789C'],
-        }).error
-      ).toBeTruthy();
-    });
-
-    it('detects duplicates', () => {
-      expect(
-        validators
-          .recoveryCodes(2, 10)
-          .validate({ recoveryCodes: ['1234567890', '1234567890'] }).error
-      ).toBeTruthy();
-    });
-
-    it('detects allows less than maximum', () => {
-      expect(
-        validators
-          .recoveryCodes(2, 10)
-          .validate({ recoveryCodes: ['123456789', '123456789'] }).error
-      ).toBeTruthy();
-    });
-
-    it('detects minimum', () => {
-      expect(
-        validators.recoveryCodes(2, 10).validate({ recoveryCodes: ['', ''] })
-          .error
-      ).toBeTruthy();
-    });
-  });
-
   describe('backup authentication code', () => {
     it('validates backup authentication codes', () => {
       expect(
@@ -712,35 +686,6 @@ describe('lib/routes/validators:', () => {
     expect(validators.isValidEmailAddress('foo\u200f@example.com')).toBe(false);
   });
 
-  describe('maskedPhoneNumber:', () => {
-    // The rejection cases are the point: this is what enforces the invariant.
-    it.each([
-      { value: '1234', label: 'the last 4 digits' },
-      {
-        value: '(\u2022\u2022\u2022) \u2022\u2022\u2022-1234',
-        label: 'a masked national format',
-      },
-      {
-        value: '+\u2022\u2022\u2022\u2022\u2022\u2022\u20221234',
-        label: 'a masked E.164 number',
-      },
-      { value: null, label: 'null' },
-    ])('accepts $label', ({ value }) => {
-      expect(
-        validators.maskedPhoneNumber.validate(value).error
-      ).toBeUndefined();
-    });
-
-    it.each([
-      { value: '+14155551234', label: 'a full E.164 number' },
-      { value: '(415) 555-1234', label: 'a full national format' },
-      { value: '4155551234', label: 'bare unmasked digits' },
-      { value: '12345', label: 'more than 4 digits' },
-    ])('rejects $label', ({ value }) => {
-      expect(validators.maskedPhoneNumber.validate(value).error).toBeDefined();
-    });
-  });
-
   describe('jwt:', () => {
     // Shaped like a real Google id_token: a base64url header and an RS256
     // signature, with the payload making up the rest.
@@ -805,31 +750,6 @@ describe('lib/routes/validators:', () => {
       expect(validators.storedScope.validate(value).error).toBeInstanceOf(
         isA.ValidationError
       );
-    });
-  });
-
-  describe('DEVICE_COMMAND_NAME:', () => {
-    it('accepts a URI style command name', () => {
-      expect(
-        validators.DEVICE_COMMAND_NAME.test(
-          'https://identity.mozilla.com/cmd/open-uri'
-        )
-      ).toBe(true);
-    });
-
-    it('rejects names that reach Object.prototype', () => {
-      expect(validators.DEVICE_COMMAND_NAME.test('__proto__')).toBe(false);
-      expect(validators.DEVICE_COMMAND_NAME.test('constructor')).toBe(false);
-      expect(validators.DEVICE_COMMAND_NAME.test('prototype')).toBe(false);
-    });
-
-    it('accepts names that only contain a blocked name', () => {
-      expect(validators.DEVICE_COMMAND_NAME.test('constructor2')).toBe(true);
-      expect(
-        validators.DEVICE_COMMAND_NAME.test(
-          'https://identity.mozilla.com/cmd/prototype'
-        )
-      ).toBe(true);
     });
   });
 });

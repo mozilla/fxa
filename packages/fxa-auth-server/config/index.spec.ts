@@ -7,8 +7,17 @@ describe('Config', () => {
     let originalEnv: Record<string, string | undefined>;
 
     function mockEnv(key: string, value: string) {
-      originalEnv[key] = process.env[key];
+      if (!(key in originalEnv)) {
+        originalEnv[key] = process.env[key];
+      }
       process.env[key] = value;
+    }
+
+    function clearEnv(key: string) {
+      if (!(key in originalEnv)) {
+        originalEnv[key] = process.env[key];
+      }
+      delete process.env[key];
     }
 
     beforeEach(() => {
@@ -39,6 +48,7 @@ describe('Config', () => {
         'production secret here'
       );
       mockEnv('SESSION_TOKEN_HANDLE_KEY', 'production secret here');
+      mockEnv('OTP_HASH_KEY', 'production secret here, 32+ bytes long');
     }
 
     it('errors when secret settings have their default values', () => {
@@ -53,6 +63,36 @@ describe('Config', () => {
       expect(() => {
         require('./index');
       }).not.toThrow();
+    });
+
+    it('masks otp.hashKey in config.toString()', () => {
+      mockOtherProductionSecrets();
+      mockEnv('MFA__JWT__KEY', MFA_JWT_KEY);
+      mockEnv('OTP_HASH_KEY', 'otp hash key under test, 32+ bytes long');
+      const { config } = require('./index');
+      expect(config.toString()).not.toContain(
+        'otp hash key under test, 32+ bytes long'
+      );
+    });
+
+    it('errors when OTP_HASH_KEY is left at its default', () => {
+      mockOtherProductionSecrets();
+      mockEnv('MFA__JWT__KEY', MFA_JWT_KEY);
+      clearEnv('OTP_HASH_KEY');
+      expect(() => {
+        require('./index');
+      }).toThrow(/Config 'otp\.hashKey' must be set in production/);
+    });
+
+    it('errors when OTP_HASH_KEY is shorter than 32 bytes', () => {
+      mockOtherProductionSecrets();
+      mockEnv('MFA__JWT__KEY', MFA_JWT_KEY);
+      mockEnv('OTP_HASH_KEY', 'short-but-not-the-default');
+      expect(() => {
+        require('./index');
+      }).toThrow(
+        /Config 'otp\.hashKey' must be at least 32 bytes in production and stage/
+      );
     });
 
     it('errors when MFA__JWT__KEY is left at its default', () => {
@@ -100,8 +140,17 @@ describe('Config', () => {
     let originalEnv: Record<string, string | undefined>;
 
     function mockEnv(key: string, value: string) {
-      originalEnv[key] = process.env[key];
+      if (!(key in originalEnv)) {
+        originalEnv[key] = process.env[key];
+      }
       process.env[key] = value;
+    }
+
+    function clearEnv(key: string) {
+      if (!(key in originalEnv)) {
+        originalEnv[key] = process.env[key];
+      }
+      delete process.env[key];
     }
 
     beforeEach(() => {
@@ -137,13 +186,33 @@ describe('Config', () => {
 
     it('succeeds with a 32-byte MFA__JWT__KEY', () => {
       mockEnv('MFA__JWT__KEY', 'stage secret here, 32+ bytes long!!');
+      mockEnv('OTP_HASH_KEY', 'stage secret here, 32+ bytes long!!');
       expect(() => {
         require('./index');
       }).not.toThrow();
     });
 
+    it('errors when OTP_HASH_KEY is left at its default', () => {
+      mockEnv('MFA__JWT__KEY', 'stage secret here, 32+ bytes long!!');
+      clearEnv('OTP_HASH_KEY');
+      expect(() => {
+        require('./index');
+      }).toThrow(/Config 'otp\.hashKey' must be set in production and stage/);
+    });
+
+    it('errors when OTP_HASH_KEY is shorter than 32 bytes', () => {
+      mockEnv('MFA__JWT__KEY', 'stage secret here, 32+ bytes long!!');
+      mockEnv('OTP_HASH_KEY', 'short-but-not-the-default');
+      expect(() => {
+        require('./index');
+      }).toThrow(
+        /Config 'otp\.hashKey' must be at least 32 bytes in production and stage/
+      );
+    });
+
     it('errors when AUTH_CLOUDTASKS_USE_LOCAL_EMULATOR is set', () => {
       mockEnv('MFA__JWT__KEY', 'stage secret here, 32+ bytes long!!');
+      mockEnv('OTP_HASH_KEY', 'stage secret here, 32+ bytes long!!');
       mockEnv('AUTH_CLOUDTASKS_USE_LOCAL_EMULATOR', 'true');
       expect(() => {
         require('./index');
@@ -157,7 +226,9 @@ describe('Config', () => {
     let originalEnv: Record<string, string | undefined>;
 
     function mockEnv(key: string, value: string) {
-      originalEnv[key] = process.env[key];
+      if (!(key in originalEnv)) {
+        originalEnv[key] = process.env[key];
+      }
       process.env[key] = value;
     }
 

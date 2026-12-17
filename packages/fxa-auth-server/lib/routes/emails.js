@@ -6,22 +6,37 @@
 
 const butil = require('../crypto/butil');
 const emailUtils = require('./utils/email');
+const {
+  recoveryEmailRequestSchema,
+  recoveryEmailResendCodeQuerySchema,
+  recoveryEmailResendCodeRequestSchema,
+  recoveryEmailStatusQuerySchema,
+  recoveryEmailStatusResponseSchema,
+  recoveryEmailUpdateResponseSchema,
+  recoveryEmailVerifyCodeRequestSchema,
+  recoveryEmailVerifyRequestSchema,
+  recoveryEmailsResponseSchema,
+} = require('@fxa/accounts/dto');
 const { AppError: error } = require('@fxa/accounts/errors');
 const { ReasonForDeletion } = require('@fxa/shared/cloud-tasks');
-const isA = require('joi');
 const random = require('../crypto/random');
 const Sentry = require('@sentry/node');
 const { Container } = require('typedi');
 const { FxaMailer } = require('../senders/fxa-mailer');
 const { FxaMailerFormat } = require('../senders/fxa-mailer-format');
 const validators = require('./validators');
+const { z } = require('zod');
+const { zodValidator } = require('./utils/zod');
 const { reportSentryError } = require('../sentry');
-const { emailsMatch, normalizeEmail } = require('@fxa/shared/email');
+const {
+  emailsMatch,
+  isEmailStrict,
+  normalizeEmail,
+} = require('@fxa/shared/email');
 const { recordSecurityEvent } = require('./utils/security-event');
+const { checkBlocklists } = require('./utils/account');
 const { OAuthClientInfoServiceName } = require('../senders/oauth_client_info');
 const EMAILS_DOCS = require('../../docs/swagger/emails-api').default;
-const DESCRIPTION = require('../../docs/swagger/shared/descriptions').default;
-const HEX_STRING = validators.HEX_STRING;
 const MAX_SECONDARY_EMAILS = 3;
 
 async function updateZendeskPrimaryEmail(
@@ -218,6 +233,8 @@ module.exports = (
         // attempting to add an email that already exists on this account (as secondary)
         throw error.alreadyOwnsEmail();
       }
+
+      await checkBlocklists(normalizedEmail, log, statsd);
 
       // Before reserving this address, attempt to free it if it’s being “held”:
       // - If a verified primary exists for this email: fail (cannot reuse).
@@ -599,6 +616,8 @@ module.exports = (
       // Email not found in DB, which is expected for new reservations
     }
 
+    await checkBlocklists(normalizedEmail, log, statsd);
+
     // Email is available - create a new reservation with a new secret
     const secret = await random.hex(16);
     const uidStr = Buffer.isBuffer(uid) ? uid.toString('base64') : String(uid);
@@ -622,6 +641,32 @@ module.exports = (
     return secret;
   }
 
+  const requestEmail = validators.zodEmail;
+  // Same as validators.strictEmail(); the DTO lib cannot import class-validator.
+  const strictEmail = { email: requestEmail.refine(isEmailStrict) };
+  const createPayload = zodValidator(
+    recoveryEmailRequestSchema.extend(strictEmail)
+  );
+  const emailPayload = zodValidator(
+    recoveryEmailRequestSchema.extend({ email: requestEmail })
+  );
+  const updateResponse = zodValidator(recoveryEmailUpdateResponseSchema);
+  // Desktop Firefox sends no body, which Hapi passes as null.
+  const resendCodePayload = zodValidator(
+    z.preprocess(
+      (value) => value ?? {},
+      recoveryEmailResendCodeRequestSchema.extend({
+        email: requestEmail.optional(),
+        redirectTo: recoveryEmailResendCodeRequestSchema.shape.redirectTo
+          .unwrap()
+          .refine((value) =>
+            validators.isValidRedirectTo(value, config.smtp.redirectDomain)
+          )
+          .optional(),
+      })
+    )
+  );
+
   const routes = [
     {
       method: 'GET',
@@ -632,19 +677,12 @@ module.exports = (
           strategies: ['sessionTokenBearer', 'sessionToken'],
         },
         validate: {
-          query: {
-            reason: isA.string().max(16).optional(),
-          },
+          query: zodValidator(recoveryEmailStatusQuerySchema),
         },
         response: {
-          schema: isA.object({
-            // There's code in the handler that checks for a valid email,
-            // no point adding overhead by doing it again here.
-            email: isA.string().required(),
-            verified: isA.boolean().required(),
-            sessionVerified: isA.boolean().optional(),
-            emailVerified: isA.boolean().optional(),
-          }),
+          // There's code in the handler that checks for a valid email,
+          // no point adding overhead by doing it again here.
+          schema: zodValidator(recoveryEmailStatusResponseSchema),
         },
       },
       handler: async function (request) {
@@ -732,37 +770,13 @@ module.exports = (
         ...EMAILS_DOCS.RECOVERY_EMAIL_RESEND_CODE_POST,
         auth: {
           strategies: ['sessionTokenBearer', 'sessionToken'],
-          payload: 'required',
         },
         validate: {
-          query: isA.object({
-            service: validators.service.description(DESCRIPTION.service),
-            type: isA
-              .string()
-              .max(32)
-              .alphanum()
-              .allow('upgradeSession')
-              .optional(),
-          }),
-          payload: isA.object({
-            email: validators.email().optional(),
-            service: validators.service.description(DESCRIPTION.service),
-            redirectTo: validators
-              .redirectTo(config.smtp.redirectDomain)
-              .optional(),
-            resume: isA
-              .string()
-              .max(2048)
-              .optional()
-              .description(DESCRIPTION.resume),
-            style: isA.string().allow('trailhead').optional(),
-            type: isA
-              .string()
-              .max(32)
-              .alphanum()
-              .allow('upgradeSession')
-              .optional(),
-          }),
+          query: zodValidator(recoveryEmailResendCodeQuerySchema),
+          payload: resendCodePayload,
+        },
+        response: {
+          schema: updateResponse,
         },
       },
       handler: async function (request) {
@@ -900,26 +914,17 @@ module.exports = (
       options: {
         ...EMAILS_DOCS.RECOVERY_EMAIL_VERIFY_CODE_POST,
         validate: {
-          payload: isA.object({
-            uid: isA.string().max(32).regex(HEX_STRING).required(),
-            code: isA.string().min(32).max(32).regex(HEX_STRING).required(),
-            service: validators.service.description(DESCRIPTION.service),
-            reminder: isA
-              .string()
-              .regex(REMINDER_PATTERN)
-              .optional()
-              .description(DESCRIPTION.reminder),
-            type: isA
-              .string()
-              .max(32)
-              .alphanum()
-              .optional()
-              .description(DESCRIPTION.type),
-            style: isA.string().allow('trailhead').optional(),
-            // The `marketingOptIn` is safe to remove after train-167+
-            marketingOptIn: isA.boolean().optional(),
-            newsletters: validators.newsletters,
-          }),
+          payload: zodValidator(
+            recoveryEmailVerifyRequestSchema.extend({
+              reminder: recoveryEmailVerifyRequestSchema.shape.reminder
+                .unwrap()
+                .regex(REMINDER_PATTERN)
+                .optional(),
+            })
+          ),
+        },
+        response: {
+          schema: updateResponse,
         },
       },
       handler: async function (request) {
@@ -1069,16 +1074,10 @@ module.exports = (
       options: {
         ...EMAILS_DOCS.RECOVERY_EMAILS_GET,
         auth: {
-          strategies: ['sessionTokenBearer', 'sessionToken'],
+          strategies: ['verifiedSessionTokenBearer', 'verifiedSessionToken'],
         },
         response: {
-          schema: isA.array().items(
-            isA.object({
-              verified: isA.boolean().required(),
-              isPrimary: isA.boolean().required(),
-              email: validators.email().required(),
-            })
-          ),
+          schema: zodValidator(recoveryEmailsResponseSchema),
         },
       },
       handler: async function (request) {
@@ -1106,14 +1105,11 @@ module.exports = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            email: validators
-              .email()
-              .required()
-              .description(DESCRIPTION.emailAdd),
-          }),
+          payload: createPayload,
         },
-        response: {},
+        response: {
+          schema: updateResponse,
+        },
       },
       handler: handlers.recoveryEmailPost,
     },
@@ -1128,14 +1124,11 @@ module.exports = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            email: validators
-              .email()
-              .required()
-              .description(DESCRIPTION.emailDelete),
-          }),
+          payload: emailPayload,
         },
-        response: {},
+        response: {
+          schema: updateResponse,
+        },
       },
       handler: async function (request) {
         log.begin('Account.RecoveryEmailDestroy', request);
@@ -1199,14 +1192,11 @@ module.exports = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            email: validators
-              .email()
-              .required()
-              .description(DESCRIPTION.emailNewPrimary),
-          }),
+          payload: emailPayload,
         },
-        response: {},
+        response: {
+          schema: updateResponse,
+        },
       },
       handler: async function (request) {
         const sessionToken = request.auth.credentials;
@@ -1231,6 +1221,9 @@ module.exports = (
         if (!newEmailRecord.isVerified) {
           throw error.cannotChangeEmailToUnverifiedEmail();
         }
+
+        // Re-check, as the domain may have been blocked after the email was added.
+        await checkBlocklists(newEmailRecord.normalizedEmail, log, statsd);
 
         if (!newEmailRecord.isPrimary) {
           await db.setPrimaryEmail(uid, newEmailRecord.normalizedEmail);
@@ -1303,18 +1296,12 @@ module.exports = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            email: validators
-              .email()
-              .required()
-              .description(DESCRIPTION.emailSecondaryVerify),
-            code: isA
-              .string()
-              .max(32)
-              .regex(validators.DIGITS)
-              .description(DESCRIPTION.code)
-              .required(),
-          }),
+          payload: zodValidator(
+            recoveryEmailVerifyCodeRequestSchema.extend(strictEmail)
+          ),
+        },
+        response: {
+          schema: updateResponse,
         },
       },
       handler: handlers.recoveryEmailSecondaryVerifyCodePost,
@@ -1330,14 +1317,11 @@ module.exports = (
           payload: false,
         },
         validate: {
-          payload: isA.object({
-            email: validators
-              .email()
-              .required()
-              .description(DESCRIPTION.emailSecondaryVerify),
-          }),
+          payload: createPayload,
         },
-        response: {},
+        response: {
+          schema: updateResponse,
+        },
       },
       handler: async function (request) {
         // This MFA-protected route resends a secondary email verification code
@@ -1408,7 +1392,8 @@ module.exports = (
               err.errno === error.ERRNO.RESEND_EMAIL_CODE_TO_UNOWNED_EMAIL ||
               err.errno === error.ERRNO.EMAIL_EXISTS ||
               err.errno === error.ERRNO.ACCOUNT_OWNS_EMAIL ||
-              err.errno === error.ERRNO.USER_PRIMARY_EMAIL_EXISTS
+              err.errno === error.ERRNO.USER_PRIMARY_EMAIL_EXISTS ||
+              err.errno === error.ERRNO.REQUEST_BLOCKED
             ) {
               throw err;
             }

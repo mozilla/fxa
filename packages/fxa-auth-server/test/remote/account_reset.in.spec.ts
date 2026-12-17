@@ -6,7 +6,6 @@ import {
   createTestServer,
   TestServerInstance,
 } from '../support/helpers/test-server';
-import { AuthServerError } from '../support/helpers/test-utils';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const Client = require('../client')();
@@ -198,14 +197,9 @@ describe.each(testVersions)(
       const templateName = emailData.headers['x-template-name'];
       expect(templateName).toBe('passwordReset');
 
-      try {
-        await resetPassword(client, originalCode, newPassword, undefined);
-        fail('Should not have succeeded password reset');
-      } catch (err: unknown) {
-        const error = err as AuthServerError;
-        expect(error.code).toBe(400);
-        expect(error.errno).toBe(105);
-      }
+      await expect(
+        resetPassword(client, originalCode, newPassword, undefined)
+      ).rejects.toMatchObject({ code: 400, errno: 105 });
     });
 
     it('account reset updates keysChangedAt', async () => {

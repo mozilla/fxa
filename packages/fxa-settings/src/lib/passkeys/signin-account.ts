@@ -36,10 +36,7 @@ export async function resolveSignedInAccount({
 }): Promise<{ email: string; accountHasTotp: boolean } | undefined> {
   // The server returns canonical (lowercased) email; safe to forward as-is.
   const account = await authClient.account(completion.sessionToken);
-  // The auth-client return type isn't formally typed; this is the subset used.
-  const email = account?.emails?.find(
-    (e: { email: string; isPrimary: boolean }) => e.isPrimary
-  )?.email;
+  const email = account?.emails?.find((e) => e.isPrimary)?.email;
   if (typeof email !== 'string') {
     throw new Error('Authenticated account response missing email');
   }

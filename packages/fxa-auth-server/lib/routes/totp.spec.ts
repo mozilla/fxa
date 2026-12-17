@@ -5,6 +5,20 @@
 import { Container } from 'typedi';
 import { AppError as authErrors } from '@fxa/accounts/errors';
 import {
+  sessionVerifyRecoveryCodeRequestSchema,
+  sessionVerifyRecoveryCodeResponseSchema,
+  sessionVerifyTotpRequestSchema,
+  totpCreateRequestSchema,
+  totpCreateResponseSchema,
+  totpDestroyResponseSchema,
+  totpExistsResponseSchema,
+  totpSetupCompleteRequestSchema,
+  totpSetupResponseSchema,
+  totpSetupVerifyRequestSchema,
+  totpVerifyRequestSchema,
+  totpVerifyResponseSchema,
+} from '@fxa/accounts/dto';
+import {
   RecoveryPhoneService,
   RecoveryNumberNotExistsError,
 } from '@fxa/accounts/recovery-phone';
@@ -97,6 +111,9 @@ function setup(results: any, errors: any, routePath: string, reqOpts: any) {
     return Promise.resolve();
   });
   db.totpToken = jest.fn(() => {
+    if (errors.totpToken) {
+      return Promise.reject(errors.totpToken);
+    }
     return Promise.resolve({
       verified: results?.totpTokenVerified || false,
       enabled: results?.totpTokenEnabled || false,
@@ -221,8 +238,7 @@ describe('totp', () => {
         '/mfa/totp/create',
         requestOptions
       ).then((response: any) => {
-        expect(response.qrCodeUrl).toBeTruthy();
-        expect(response.secret).toBeTruthy();
+        expect(totpCreateResponseSchema.safeParse(response).success).toBe(true);
         expect(authServerCacheRedis.set).toHaveBeenCalledTimes(1);
 
         // emits correct metrics
@@ -310,6 +326,63 @@ describe('totp', () => {
         expect(db.totpToken).toHaveBeenCalledTimes(1);
       });
     });
+
+    it('contract: GET /totp/exists accepts session and passwordForgot tokens', () => {
+      const route = getRoute(
+        makeRoutes({ db: mocks.mockDB() }),
+        '/totp/exists'
+      );
+      expect(route.options.auth.strategies).toEqual([
+        'multiStrategySessionTokenBearer',
+        'multiStrategyPasswordForgotTokenBearer',
+        'multiStrategySessionToken',
+        'multiStrategyPasswordForgotToken',
+      ]);
+    });
+
+    it('contract: GET /totp/exists validates its response with the shared DTO', () => {
+      const route = getRoute(
+        makeRoutes({ db: mocks.mockDB() }),
+        '/totp/exists'
+      );
+      expect(route.options.response.schema.zodSchema).toBe(
+        totpExistsResponseSchema
+      );
+    });
+
+    const tokenCredentials = [
+      { token: 'sessionToken', credentials: { uid: 'uid', id: sessionId } },
+      {
+        token: 'passwordForgotToken',
+        credentials: { uid: 'uid', id: 'pfid', passCode: 'code', tries: 3 },
+      },
+    ];
+
+    it.each(tokenCredentials)(
+      'contract: GET /totp/exists returns exists and verified with a $token',
+      async ({ credentials }) => {
+        const response = await setup(
+          { db: { email: TEST_EMAIL }, totpTokenVerified: true },
+          {},
+          '/totp/exists',
+          { ...requestOptions, credentials }
+        );
+        expect(response).toEqual({ exists: true, verified: true });
+      }
+    );
+
+    it.each(tokenCredentials)(
+      'contract: GET /totp/exists returns exists false with a $token and no TOTP',
+      async ({ credentials }) => {
+        const response = await setup(
+          { db: { email: TEST_EMAIL } },
+          { totpToken: authErrors.totpTokenNotFound() },
+          '/totp/exists',
+          { ...requestOptions, credentials }
+        );
+        expect(response).toEqual({ exists: false, verified: false });
+      }
+    );
   });
 
   // Note: this endpoint only verifies sessions; setup flow is covered by /mfa/totp/setup/* tests.
@@ -592,7 +665,9 @@ describe('totp', () => {
         '/mfa/totp/setup/verify',
         requestOptions
       );
-      expect(response.success).toBe(true);
+      expect(totpSetupResponseSchema.parse(response)).toEqual({
+        success: true,
+      });
       // Confirm we touched Redis to claim the code, then set the secret and verified digest
       expect(authServerCacheRedis.set).toHaveBeenCalledTimes(3);
       expect(glean.twoFactorAuth.setupVerifySuccess).toHaveBeenCalledTimes(1);
@@ -664,7 +739,9 @@ describe('totp', () => {
         '/mfa/totp/setup/complete',
         requestOptions
       );
-      expect(response.success).toBe(true);
+      expect(totpSetupResponseSchema.parse(response)).toEqual({
+        success: true,
+      });
       expect(db.replaceTotpToken).toHaveBeenCalledTimes(1);
       expect(db.verifyTokensWithMethod).toHaveBeenCalledTimes(1);
       expect(authServerCacheRedis.del).toHaveBeenCalledTimes(2);
@@ -710,25 +787,134 @@ describe('totp', () => {
         .payload;
     }
 
-    // The auth server validates payloads with stripUnknown:true (see server.js),
-    // so any field not declared in the schema is silently dropped before the
-    // handler reads it. `service` must therefore be declared to reach the
-    // shared completion handler (which uses it for the confirmation email).
-    it('keeps an optional service in the payload under stripUnknown validation', () => {
-      const { error, value } = getPayloadSchema().validate(
-        { service: 'sync' },
-        { stripUnknown: true }
-      );
-      expect(error).toBeUndefined();
-      expect(value.service).toBe('sync');
+    // The auth server strips undeclared payload keys before the handler reads
+    // them, so `service` must be declared to reach the confirmation email.
+    it('keeps an optional service in the payload', () => {
+      expect(getPayloadSchema().validate({ service: 'sync' })).toEqual({
+        service: 'sync',
+      });
     });
 
     it('rejects a service that violates the service validator', () => {
-      const { error } = getPayloadSchema().validate(
-        { service: 'not a valid service!' },
-        { stripUnknown: true }
+      expect(() =>
+        getPayloadSchema().validate({ service: 'not a valid service!' })
+      ).toThrow('"service" is invalid');
+    });
+  });
+
+  describe('/mfa/totp/destroy', () => {
+    it('returns a response the DTO accepts', async () => {
+      const response = await setup(
+        { db: { email: TEST_EMAIL } },
+        {},
+        '/mfa/totp/destroy',
+        requestOptions
       );
-      expect(error).toBeDefined();
+      expect(totpDestroyResponseSchema.parse(response)).toEqual({});
+    });
+  });
+
+  describe('MFA TOTP setup route validation', () => {
+    const options = (path: string) =>
+      getRoute(makeRoutes({}), path, 'POST').options;
+
+    it.each([
+      ['/mfa/totp/create', totpCreateRequestSchema, totpCreateResponseSchema],
+      [
+        '/mfa/totp/setup/verify',
+        totpSetupVerifyRequestSchema,
+        totpSetupResponseSchema,
+      ],
+      [
+        '/mfa/totp/setup/complete',
+        totpSetupCompleteRequestSchema,
+        totpSetupResponseSchema,
+      ],
+      ['/mfa/totp/destroy', undefined, totpDestroyResponseSchema],
+    ])('%s uses the shared DTOs', (path, request, response) => {
+      const { validate, response: responseOptions } = options(path);
+      expect(validate?.payload?.zodSchema).toBe(request);
+      expect(responseOptions.schema.zodSchema).toBe(response);
+    });
+
+    it('/mfa/totp/setup/verify requires a code of up to 32 digits', () => {
+      const { payload } = options('/mfa/totp/setup/verify').validate;
+      expect(payload.validate({ code: '123456' })).toEqual({ code: '123456' });
+      expect(() => payload.validate({})).toThrow('"code" is required');
+      expect(() => payload.validate({ code: '12a456' })).toThrow(
+        '"code" is invalid'
+      );
+      expect(() => payload.validate({ code: '1'.repeat(33) })).toThrow(
+        '"code" is invalid'
+      );
+    });
+
+    it('/mfa/totp/create rejects an undeclared metricsContext key', () => {
+      const { payload } = options('/mfa/totp/create').validate;
+      expect(() => payload.validate({ metricsContext: { foo: 'x' } })).toThrow(
+        '"metricsContext.foo" is not allowed'
+      );
+    });
+  });
+
+  describe('TOTP verify and replace route validation', () => {
+    const options = (path: string) =>
+      getRoute(makeRoutes({}), path, 'POST').options;
+
+    it.each([
+      ['/totp/verify', totpVerifyRequestSchema, totpVerifyResponseSchema],
+      [
+        '/totp/verify/recoveryCode',
+        sessionVerifyRecoveryCodeRequestSchema,
+        sessionVerifyRecoveryCodeResponseSchema,
+      ],
+      [
+        '/session/verify/totp',
+        sessionVerifyTotpRequestSchema,
+        totpSetupResponseSchema,
+      ],
+      [
+        '/mfa/totp/replace/start',
+        totpCreateRequestSchema,
+        totpCreateResponseSchema,
+      ],
+      [
+        '/mfa/totp/replace/confirm',
+        totpVerifyRequestSchema,
+        totpVerifyResponseSchema,
+      ],
+    ])('%s uses the shared DTOs', (path, request, response) => {
+      const { validate, response: responseOptions } = options(path);
+      expect(validate.payload.zodSchema).toBe(request);
+      expect(responseOptions.schema.zodSchema).toBe(response);
+    });
+
+    it.each(['/totp/verify', '/mfa/totp/replace/confirm'])(
+      '%s requires a code of up to 32 digits',
+      (path) => {
+        const { payload } = options(path).validate;
+        expect(payload.validate({ code: '123456' })).toEqual({
+          code: '123456',
+        });
+        expect(() => payload.validate({})).toThrow('"code" is required');
+        expect(() => payload.validate({ code: '1'.repeat(33) })).toThrow(
+          '"code" is invalid'
+        );
+      }
+    );
+
+    it('/session/verify/totp keeps service and metricsContext optional', () => {
+      const { payload } = options('/session/verify/totp').validate;
+      const value = {
+        code: '123456',
+        service: 'sync',
+        metricsContext: { entrypoint: 'preferences' },
+      };
+      expect(payload.validate({ code: '123456' })).toEqual({ code: '123456' });
+      expect(payload.validate(value)).toEqual(value);
+      expect(() =>
+        payload.validate({ code: '123456', service: 'not valid!' })
+      ).toThrow('"service" is invalid');
     });
   });
 

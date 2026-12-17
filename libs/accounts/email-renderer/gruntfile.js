@@ -83,6 +83,7 @@
         'src/templates/postAddAccountRecovery/en.ftl',
         'src/templates/postAddLinkedAccount/en.ftl',
         'src/templates/postAddPasskey/en.ftl',
+        'src/templates/postAddPassword/en.ftl',
         'src/templates/postAddRecoveryPhone/en.ftl',
         'src/templates/postAddTwoStepAuthentication/en.ftl',
         'src/templates/postChangeAccountRecovery/en.ftl',

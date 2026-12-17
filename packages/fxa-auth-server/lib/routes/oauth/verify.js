@@ -2,11 +2,13 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-const Joi = require('joi');
-const DESCRIPTIONS =
-  require('../../../docs/swagger/shared/descriptions').default;
+const {
+  oauthVerifyRequestSchemaFor,
+  oauthVerifyResponseSchema,
+} = require('@fxa/accounts/dto');
+const { config } = require('../../../config');
 const token = require('../../oauth/token');
-const validators = require('../../oauth/validators');
+const { zodValidator } = require('../utils/zod');
 const OAUTH_SERVER_DOCS =
   require('../../../docs/swagger/oauth-server-api').default;
 
@@ -17,20 +19,14 @@ module.exports = ({ log, glean }) => ({
     ...OAUTH_SERVER_DOCS.VERIFY_POST,
     cors: { origin: 'ignore' },
     validate: {
-      payload: Joi.object({
-        token: validators.accessToken
-          .required()
-          .description(DESCRIPTIONS.token),
-      }),
+      payload: zodValidator(
+        oauthVerifyRequestSchemaFor({
+          token: config.get('oauthServer.unique.token') * 2,
+        })
+      ),
     },
     response: {
-      schema: Joi.object({
-        user: Joi.string().required().description(DESCRIPTIONS.user),
-        client_id: Joi.string().required().description(DESCRIPTIONS.clientId),
-        scope: Joi.array().description(DESCRIPTIONS.scope),
-        generation: Joi.number().min(0),
-        profile_changed_at: Joi.number().min(0),
-      }),
+      schema: zodValidator(oauthVerifyResponseSchema),
     },
     handler: async function verify(req) {
       const info = await token.verify(req.payload.token);

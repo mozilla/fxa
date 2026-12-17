@@ -165,6 +165,27 @@ describe('UnitRow', () => {
         expect(screen.queryByRole('img')).not.toBeInTheDocument();
       }
     );
+
+    describe('enabled status icon', () => {
+      afterEach(() => {
+        delete document.documentElement.dataset.theme;
+      });
+
+      it('shows the green check by default', () => {
+        const { container } = renderWithRouter(
+          <UnitRow header="Foxy" statusIcon="checkmark" />
+        );
+        expect(container).toHaveTextContent('icon_checkmark_green.min.svg');
+      });
+
+      it('shows the filled check under Nova', () => {
+        document.documentElement.dataset.theme = 'nova';
+        const { container } = renderWithRouter(
+          <UnitRow header="Foxy" statusIcon="checkmark" />
+        );
+        expect(container).toHaveTextContent('checkmark-circle-fill.min.svg');
+      });
+    });
   });
 
   it('renders the children', () => {

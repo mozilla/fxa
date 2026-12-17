@@ -15,9 +15,25 @@ import { SigninPage } from '../../pages/signin';
 // the current session is also a stub: it was registered on the sign-up
 // session, not the one this browser signed in with, so signing it out does
 // not end the browser's session. The UI path is what's under test.
-async function stubSyncData(page: Page, { isCurrentSession = false } = {}) {
-  await page.route('**/v1/account/attached_clients', async (route) => {
-    const response = await route.fetch();
+async function stubSyncData(
+  page: Page,
+  target: BaseTarget,
+  { isCurrentSession = false } = {}
+) {
+  // Matched on the auth-server origin so the CI token below is never
+  // forwarded anywhere else.
+  const api = `${target.authServerUrl}/v1/account`;
+  await page.route(`${api}/attached_clients`, async (route) => {
+    // route.fetch() is a Node request, so it skips the context route that adds
+    // the WAF bypass header, and the WAF blocks it as a bot if it carries the
+    // browser's Firefox user agent. The bypass token does not exempt that rule.
+    const response = await route.fetch({
+      headers: {
+        authorization: route.request().headers().authorization,
+        'user-agent': 'fxa-functional-tests',
+        ...Object.fromEntries(target.ciHeader ?? []),
+      },
+    });
     const clients: Array<Record<string, unknown>> = await response.json();
     await route.fulfill({
       response,
@@ -28,7 +44,7 @@ async function stubSyncData(page: Page, { isCurrentSession = false } = {}) {
       ),
     });
   });
-  await page.route('**/v1/account/sync_data/destroy', (route) =>
+  await page.route(`${api}/sync_data/destroy`, (route) =>
     route.fulfill({
       status: 200,
       contentType: 'application/json',
@@ -52,7 +68,7 @@ test.describe('severity-2 #smoke', () => {
     testAccountTracker,
   }) => {
     const credentials = await testAccountTracker.signUp();
-    await stubSyncData(page);
+    await stubSyncData(page, target);
     await signInAccount(target, page, settings, signin, credentials);
 
     await settings.goto();
@@ -74,7 +90,7 @@ test.describe('severity-2 #smoke', () => {
     testAccountTracker,
   }) => {
     const credentials = await testAccountTracker.signUp();
-    await stubSyncData(page, { isCurrentSession: true });
+    await stubSyncData(page, target, { isCurrentSession: true });
     await signInAccount(target, page, settings, signin, credentials);
 
     // Firefox opens Settings with these; they must not follow the user to

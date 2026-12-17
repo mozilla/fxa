@@ -21,7 +21,7 @@ export interface InlineRecoverySetupProps {
   generatingCodes: boolean;
   phoneData: {
     phoneNumber: string;
-    nationalFormat: string | undefined;
+    nationalFormat: string | null | undefined;
   };
   navigateForward: () => void;
   navigateBackward: () => void;

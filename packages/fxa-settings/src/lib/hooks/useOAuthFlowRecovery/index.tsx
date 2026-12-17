@@ -10,7 +10,7 @@ import {
 } from '../../../models';
 import firefox from '../../channels/firefox';
 import { hardNavigate } from 'fxa-react/lib/utils';
-import { discardSessionToken } from '../../cache';
+import { currentAccount, discardSessionToken } from '../../cache';
 
 export type OAuthFlowRecoveryResult = {
   isRecovering: boolean;
@@ -47,6 +47,7 @@ export function useOAuthFlowRecovery(
       }
 
       // Start a new OAuth flow in Firefox to get fresh params
+      const tokenBeforeFlowBegin = currentAccount()?.sessionToken;
       const params = await firefox.fxaOAuthFlowBegin(scopes);
       if (!params) {
         setRecoveryFailed(true);
@@ -73,10 +74,20 @@ export function useOAuthFlowRecovery(
           params.code_challenge_method
         );
       }
+      // The old key belongs to the abandoned flow; Firefox can't decrypt
+      // Sync keys sent to it, so the code would be keyless.
+      if (params.keys_jwk) {
+        currentParams.set('keys_jwk', params.keys_jwk);
+      } else {
+        currentParams.delete('keys_jwk');
+      }
 
       // Discard the current session token. We need to do this, otherwise the cached session will be used
       // and the UI will show an option to enter a password. This can lead to an infinite sign in loop.
-      discardSessionToken();
+      // Another tab may have stored a new token while Firefox replied.
+      if (currentAccount()?.sessionToken === tokenBeforeFlowBegin) {
+        discardSessionToken();
+      }
 
       // Redirect to /signin - user will re-enter password
       hardNavigate(`/signin?${currentParams.toString()}`);

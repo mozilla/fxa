@@ -2,7 +2,12 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { Account, AttachedClient, getNextAvatar } from './Account';
+import {
+  Account,
+  AttachedClient,
+  getNextAvatar,
+  mapAttachedClient,
+} from './Account';
 import {
   sessionToken,
   sessionToken as mockSessionToken,
@@ -48,6 +53,7 @@ jest.mock('../lib/channels/firefox', () => ({
   __esModule: true,
   default: {
     passwordChanged: jest.fn(),
+    profileChanged: jest.fn(),
   },
 }));
 
@@ -193,6 +199,69 @@ describe('Account', () => {
       expect(updateExtendedAccountState).toHaveBeenCalledWith(
         expect.objectContaining({ hasPassword: true })
       );
+    });
+  });
+
+  describe('uploadAvatar', () => {
+    let account: Account;
+    const authClient: any = {
+      createOAuthToken: jest.fn().mockResolvedValue({ access_token: 'at' }),
+    };
+    const file = new Blob(['x'], { type: 'image/png' });
+
+    beforeEach(() => {
+      jest.clearAllMocks();
+      (getFullAccountData as jest.Mock).mockReturnValue({ uid: 'abc' });
+      (sessionToken as jest.Mock).mockReturnValue('tok');
+      account = new Account(authClient);
+    });
+
+    it('stores the avatar id and url from the profile server', async () => {
+      global.fetch = jest.fn().mockResolvedValue({
+        ok: true,
+        json: () =>
+          Promise.resolve({
+            id: 'a'.repeat(32),
+            url: 'https://example.com/a.png',
+          }),
+      });
+      await account.uploadAvatar(file);
+      expect(global.fetch).toHaveBeenCalledWith(
+        'default-url/v1/avatar/upload',
+        {
+          method: 'POST',
+          headers: { Authorization: 'Bearer at', 'Content-Type': 'image/png' },
+          body: file,
+        }
+      );
+      expect(updateExtendedAccountState).toHaveBeenCalledWith({
+        avatar: {
+          id: 'a'.repeat(32),
+          url: 'https://example.com/a.png',
+          isDefault: false,
+        },
+      });
+    });
+
+    it('stores a null avatar id when the response has none', async () => {
+      global.fetch = jest.fn().mockResolvedValue({
+        ok: true,
+        json: () => Promise.resolve({ url: 'https://example.com/a.png' }),
+      });
+      await account.uploadAvatar(file);
+      expect(updateExtendedAccountState).toHaveBeenCalledWith({
+        avatar: {
+          id: null,
+          url: 'https://example.com/a.png',
+          isDefault: false,
+        },
+      });
+    });
+
+    it('throws the status when the upload fails', async () => {
+      global.fetch = jest.fn().mockResolvedValue({ ok: false, status: 413 });
+      await expect(account.uploadAvatar(file)).rejects.toThrow('413');
+      expect(updateExtendedAccountState).not.toHaveBeenCalled();
     });
   });
 
@@ -440,6 +509,53 @@ describe('Account', () => {
 
       expect(mockAuthClient.account).not.toHaveBeenCalled();
       expect(updateExtendedAccountState).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('mapAttachedClient', () => {
+    const raw: Parameters<typeof mapAttachedClient>[0] = {
+      clientId: null,
+      deviceId: null,
+      sessionTokenHandle: 'ab',
+      refreshTokenId: null,
+      isCurrentSession: true,
+      isSyncCapable: false,
+      deviceType: null,
+      name: null,
+      createdTime: null,
+      lastAccessTime: null,
+      scope: null,
+      userAgent: '',
+    };
+
+    it('keeps a null clientId and fills the other keys the server can leave out', () => {
+      expect(mapAttachedClient(raw)).toMatchObject({
+        clientId: null,
+        lastAccessTime: 0,
+        lastAccessTimeFormatted: '',
+        approximateLastAccessTime: null,
+        approximateLastAccessTimeFormatted: null,
+        os: null,
+      });
+    });
+
+    it('sends a null clientId when it disconnects a mapped client', async () => {
+      const authClient = {
+        attachedClientDestroy: jest.fn().mockResolvedValue({}),
+      };
+      (sessionToken as jest.Mock).mockReturnValue('tok');
+      (getFullAccountData as jest.Mock).mockReturnValue({
+        uid: 'uid',
+        attachedClients: [],
+      });
+      const account = new Account(authClient as unknown as AuthClient);
+
+      await account.disconnectClient(mapAttachedClient(raw));
+
+      expect(authClient.attachedClientDestroy).toHaveBeenCalledWith(
+        'tok',
+        expect.objectContaining({ clientId: null, sessionTokenHandle: 'ab' })
+      );
     });
   });
 });

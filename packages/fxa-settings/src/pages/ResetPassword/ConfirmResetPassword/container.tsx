@@ -170,7 +170,7 @@ const ConfirmResetPasswordContainer = ({
         uid,
         estimatedSyncDeviceCount,
         recoveryKeyExists,
-        recoveryKeyHint,
+        recoveryKeyHint: recoveryKeyHint ?? undefined,
         totpExists,
         hasPasskey,
         hasPasskeyWraps,

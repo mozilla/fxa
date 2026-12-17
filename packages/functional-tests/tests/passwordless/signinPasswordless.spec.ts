@@ -314,7 +314,7 @@ test.describe('severity-1 #smoke', () => {
             result.sessionToken
           );
           expect(status.state).toBe('verified');
-          expect(status.details.sessionVerified).toBe(true);
+          expect(status.details?.sessionVerified).toBe(true);
 
           // Cleanup
           await target.authClient.createPassword(
@@ -345,7 +345,7 @@ test.describe('severity-1 #smoke', () => {
             result.sessionToken
           );
           expect(status.state).toBe('verified');
-          expect(status.details.sessionVerified).toBe(true);
+          expect(status.details?.sessionVerified).toBe(true);
 
           // Cleanup
           await target.authClient.createPassword(
@@ -424,7 +424,7 @@ test.describe('severity-1 #smoke', () => {
             result.sessionToken
           );
           expect(status.state).toBe('unverified');
-          expect(status.details.sessionVerified).toBe(false);
+          expect(status.details?.sessionVerified).toBe(false);
 
           // Cleanup
           await cleanupPasswordlessAccount(
@@ -528,7 +528,7 @@ test.describe('severity-1 #smoke', () => {
             result.sessionToken
           );
           expect(statusBefore.state).toBe('unverified');
-          expect(statusBefore.details.sessionVerified).toBe(false);
+          expect(statusBefore.details?.sessionVerified).toBe(false);
 
           // Verify TOTP
           const totpCode = await getTotpCode(secret);
@@ -539,7 +539,7 @@ test.describe('severity-1 #smoke', () => {
             result.sessionToken
           );
           expect(statusAfter.state).toBe('verified');
-          expect(statusAfter.details.sessionVerified).toBe(true);
+          expect(statusAfter.details?.sessionVerified).toBe(true);
 
           // OAuth should now succeed
           const oauthResult = await target.authClient.createOAuthCode(

@@ -6,7 +6,10 @@ import crypto from 'crypto';
 import { createMock } from '@golevelup/ts-jest';
 import { AuthLogger } from '../types';
 
+import Joi from 'joi';
+
 const mocks = require('../../test/mocks');
+const validators = require('./validators');
 const { getRoute } = require('../../test/routes_helpers');
 const { AppError: error } = require('@fxa/accounts/errors');
 const { computeSessionTokenHandle } = require('./utils/session-token-handle');
@@ -94,6 +97,17 @@ describe('/account/attached_clients', () => {
       db,
     });
     route = getRoute(accountRoutes, '/account/attached_clients').handler;
+  });
+
+  it('requires verifiedSessionToken auth strategy', () => {
+    const routeConfig = getRoute(
+      makeRoutes({ config, log, db }),
+      '/account/attached_clients'
+    );
+    expect(routeConfig.options.auth.strategies).toEqual([
+      'verifiedSessionTokenBearer',
+      'verifiedSessionToken',
+    ]);
   });
 
   it('creates a merged list of all the things attached to the account', async () => {
@@ -433,6 +447,117 @@ describe('/account/attached_clients', () => {
 
     expect(result).toHaveLength(1);
   });
+
+  it('accepts the same query and responses as the Joi schemas it replaces', () => {
+    const hex = Joi.string().regex(validators.HEX_STRING);
+    const timestamp = Joi.number().min(0);
+    const nullableString = Joi.string().optional().allow(null);
+    const joiQuery = Joi.object({
+      filterIdleDevicesTimestamp: Joi.number().optional(),
+    });
+    const joiResponse = Joi.array().items(
+      Joi.object({
+        clientId: hex.allow(null).required(),
+        deviceId: hex.length(32).allow(null).required(),
+        sessionTokenHandle: hex.allow(null).required(),
+        refreshTokenId: hex.allow(null).required(),
+        isCurrentSession: Joi.boolean().required(),
+        isSyncCapable: Joi.boolean().required(),
+        deviceType: Joi.string().max(16).allow(null).required(),
+        name: Joi.string().max(255).allow('').allow(null).required(),
+        createdTime: timestamp.required().allow(null),
+        createdTimeFormatted: Joi.string().optional().allow(''),
+        lastAccessTime: timestamp.required().allow(null),
+        lastAccessTimeFormatted: Joi.string().optional().allow(''),
+        approximateLastAccessTime: timestamp.optional(),
+        approximateLastAccessTimeFormatted: Joi.string().optional().allow(''),
+        scope: Joi.array().items(validators.storedScope).required().allow(null),
+        location: Joi.object({
+          city: nullableString,
+          country: nullableString,
+          state: nullableString,
+          stateCode: nullableString,
+        }),
+        userAgent: Joi.string().max(255).required().allow(''),
+        os: Joi.string().max(255).allow('').allow(null),
+      })
+    );
+    const { validate, response } = getRoute(
+      makeRoutes({ config, log, db }),
+      '/account/attached_clients'
+    ).options;
+    const answer = (
+      joi: Joi.Schema,
+      zod: any,
+      input: unknown,
+      strip: boolean
+    ) => {
+      const { error, value } = joi.validate(input, { stripUnknown: strip });
+      let out: unknown;
+      try {
+        out = zod.validate(input);
+      } catch {
+        out = 'invalid';
+      }
+      expect([input, out]).toEqual([input, error ? 'invalid' : value]);
+    };
+
+    for (const query of [
+      {},
+      { filterIdleDevicesTimestamp: '1700000000000' },
+      { filterIdleDevicesTimestamp: ' 1e3 ' },
+      { filterIdleDevicesTimestamp: 5 },
+      { filterIdleDevicesTimestamp: '' },
+      { filterIdleDevicesTimestamp: 'abc' },
+      { filterIdleDevicesTimestamp: '1', extra: 'x' },
+    ]) {
+      answer(joiQuery, validate.query, query, true);
+    }
+
+    const client = {
+      clientId: null,
+      deviceId: 'a'.repeat(32),
+      sessionTokenHandle: 'b'.repeat(64),
+      refreshTokenId: null,
+      isCurrentSession: true,
+      isSyncCapable: false,
+      deviceType: 'mobile',
+      name: 'test device \ud83c\udf53',
+      createdTime: 1700000000000,
+      createdTimeFormatted: 'a few seconds ago',
+      lastAccessTime: 1700000000000,
+      lastAccessTimeFormatted: 'a few seconds ago',
+      approximateLastAccessTime: 1700000000000,
+      approximateLastAccessTimeFormatted: '',
+      scope: null,
+      location: { country: 'United States', stateCode: null },
+      userAgent: 'Firefox 120, Ubuntu',
+      os: 'Ubuntu',
+    };
+    for (const body of [
+      [client],
+      [{ ...client, location: undefined, os: undefined }],
+      [{ ...client, name: '', userAgent: '', os: null, location: {} }],
+      [{ ...client, scope: ['profile', ''], clientId: '1234567890abcdef' }],
+      [{ ...client, createdTime: null, lastAccessTime: null }],
+      [{ ...client, deviceType: '' }],
+      [{ ...client, deviceType: 'x'.repeat(17) }],
+      [{ ...client, deviceId: 'a'.repeat(30) }],
+      [{ ...client, clientId: '' }],
+      [{ ...client, createdTime: -1 }],
+      [{ ...client, scope: ['bad"scope'] }],
+      [{ ...client, location: { city: '' } }],
+      [{ ...client, location: null }],
+      [{ ...client, location: { zip: '1' } }],
+      [{ ...client, approximateLastAccessTime: null }],
+      [{ ...client, os: 'x'.repeat(256) }],
+      [{ ...client, sessionTokenId: 'c'.repeat(64) }],
+      [{ ...client, isSyncCapable: undefined }],
+      [],
+    ]) {
+      answer(joiResponse, response.schema, body, false);
+    }
+  });
 });
 
 describe('/account/attached_client/destroy', () => {
@@ -543,12 +668,13 @@ describe('/account/attached_client/destroy', () => {
     ).options.validate;
     const deviceId = crypto.randomBytes(16).toString('hex');
 
-    expect(payload.validate({ deviceId, reason: 'other' }).error?.message).toBe(
-      '"reason" must be one of [suspicious, lost, old, duplicate, no, no-reason]'
+    expect(() => payload.validate({ deviceId, reason: 'other' })).toThrow(
+      '"reason" is invalid'
     );
-    expect(
-      payload.validate({ deviceId, reason: 'lost' }).error
-    ).toBeUndefined();
+    expect(payload.validate({ deviceId, reason: 'lost' })).toEqual({
+      deviceId,
+      reason: 'lost',
+    });
   });
 
   it('checks that sessionTokenHandle matches device record, if given', async () => {
@@ -773,6 +899,77 @@ describe('/account/attached_client/destroy', () => {
     expect(db.sessionToken).toHaveBeenCalledTimes(1);
     expect(db.sessionToken).toHaveBeenCalledWith(sessionTokenId);
     expect(db.deleteSessionToken).not.toHaveBeenCalled();
+  });
+
+  describe('Zod schemas match the Joi schemas they replace', () => {
+    // Each side gives [input, the stripped value or 'invalid'].
+    const answers = (
+      joi: Joi.Schema,
+      zod: any,
+      inputs: unknown[],
+      strip: boolean
+    ) =>
+      inputs.map((input) => {
+        const { error, value } = joi.validate(input, { stripUnknown: strip });
+        let out: unknown;
+        try {
+          out = zod.validate(input);
+        } catch {
+          out = 'invalid';
+        }
+        return { zod: [input, out], joi: [input, error ? 'invalid' : value] };
+      });
+
+    it('accepts and rejects the same payloads and responses', () => {
+      const hex = Joi.string().regex(validators.HEX_STRING);
+      const joiPayload = Joi.object({
+        clientId: hex.length(16).allow(null).optional(),
+        sessionTokenHandle: hex.allow(null).optional(),
+        refreshTokenId: hex.length(64).allow(null).optional(),
+        deviceId: hex.length(32).allow(null).optional(),
+        reason: Joi.string()
+          .valid('suspicious', 'lost', 'old', 'duplicate', 'no', 'no-reason')
+          .optional(),
+      })
+        .or('clientId', 'sessionTokenHandle', 'refreshTokenId', 'deviceId')
+        .with('refreshTokenId', ['clientId']);
+      const { validate, response } = getRoute(
+        accountRoutes,
+        '/account/attached_client/destroy'
+      ).options;
+      const clientId = 'a'.repeat(16);
+      const refreshTokenId = 'c'.repeat(64);
+      const inputs = [
+        { clientId },
+        { clientId, refreshTokenId, reason: 'lost' },
+        { deviceId: 'b'.repeat(32), sessionTokenHandle: 'abcd' },
+        { sessionTokenHandle: 'abcd', extra: 1 },
+        { clientId: null },
+        { refreshTokenId: null },
+        { refreshTokenId: null, clientId: null },
+        { refreshTokenId },
+        { reason: 'lost' },
+        {},
+        { clientId: 'abcd' },
+        { clientId: '' },
+        { sessionTokenHandle: 'abc' },
+        { sessionTokenHandle: 'xyz1' },
+        { deviceId: 'b'.repeat(30) },
+        { clientId, reason: 'bored' },
+        { clientId, reason: null },
+      ];
+      for (const pair of answers(joiPayload, validate.payload, inputs, true)) {
+        expect(pair.zod).toEqual(pair.joi);
+      }
+      for (const pair of answers(
+        Joi.object({}),
+        response.schema,
+        [{}, { x: 1 }],
+        false
+      )) {
+        expect(pair.zod).toEqual(pair.joi);
+      }
+    });
   });
 });
 

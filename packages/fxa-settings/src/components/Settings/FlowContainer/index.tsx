@@ -53,31 +53,33 @@ export const FlowContainer = ({
     >
       {!inAppLayout && <Head title={headTitle} />}
 
-      <div className="relative flex items-center">
-        {!hideBackButton && (
-          <ButtonBack
-            onClick={onBackButtonClick}
-            dataTestId="flow-container-back-btn"
-            localizedTitle={backButtonTitle}
-            localizedAriaLabel={backButtonTitle}
-          />
-        )}
-        {title && (
-          <TitleTag
-            className="font-header text-md text-deemphasized nova:font-semibold"
-            aria-hidden={titleAriaHidden}
-          >
-            {title}
-          </TitleTag>
-        )}
-      </div>
+      {(!hideBackButton || title) && (
+        <div className="relative flex items-center">
+          {!hideBackButton && (
+            <ButtonBack
+              onClick={onBackButtonClick}
+              dataTestId="flow-container-back-btn"
+              localizedTitle={backButtonTitle}
+              localizedAriaLabel={backButtonTitle}
+            />
+          )}
+          {title && (
+            <TitleTag
+              className="font-header text-md text-deemphasized nova:font-semibold"
+              aria-hidden={titleAriaHidden}
+            >
+              {title}
+            </TitleTag>
+          )}
+        </div>
+      )}
       {subtitle && (
         <h2 className="text-xs text-deemphasized font-semibold uppercase mt-1">
           {subtitle}
         </h2>
       )}
       <div
-        className={classNames('w-full flex flex-col', {
+        className={classNames('flow-container-body w-full flex flex-col', {
           'mt-2': title || subtitle,
         })}
       >

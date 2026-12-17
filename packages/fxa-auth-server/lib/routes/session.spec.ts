@@ -2,8 +2,19 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+import {
+  sessionDestroyRequestSchema,
+  sessionDuplicateRequestSchema,
+  sessionDuplicateResponseSchema,
+  sessionReauthQuerySchema,
+  sessionReauthResponseSchema,
+  sessionStatusResponseSchema,
+  sessionVerifyCodeRequestSchema,
+  sessionVerifyCodeResponseSchema,
+} from '@fxa/accounts/dto';
 import { createMock } from '@golevelup/ts-jest';
 import { StatsD } from 'hot-shots';
+import Joi from 'joi';
 import { AuthLogger } from '../types';
 import {
   installMockFxaMailer,
@@ -17,6 +28,8 @@ const mocks = require('../../test/mocks');
 const { computeSessionTokenHandle } = require('./utils/session-token-handle');
 const { AppError: error } = require('@fxa/accounts/errors');
 const otplib = require('otplib');
+const validators = require('./validators');
+const METRICS_CONTEXT_SCHEMA = require('../metrics/context').schema;
 const gleanMock = mocks.mockGlean();
 const { Container } = require('typedi');
 const { AccountEventsManager } = require('../account-events');
@@ -502,7 +515,7 @@ describe('/session/reauth', () => {
     signinUtils.checkEmailAddress = jest.fn(() => Promise.resolve(true));
     signinUtils.checkPassword = jest.fn(() => Promise.resolve(true));
     signinUtils.checkCustomsAndLoadAccount = jest.fn(async () => {
-      const accountRecord = await db.accountRecord(TEST_EMAIL);
+      const accountRecord = await db.account(TEST_UID);
       return { accountRecord };
     });
     signinUtils.sendSigninNotifications = jest.fn(() => Promise.resolve());
@@ -521,9 +534,9 @@ describe('/session/reauth', () => {
       expect(checkCustomsArgs.length).toBe(3);
       expect(checkCustomsArgs[0]).toBe(request);
       expect(checkCustomsArgs[1]).toBe(TEST_EMAIL);
+      expect(checkCustomsArgs[2]).toBe(TEST_UID);
 
-      expect(db.accountRecord).toHaveBeenCalledTimes(2);
-      expect(db.accountRecord).toHaveBeenNthCalledWith(1, TEST_EMAIL);
+      expect(db.accountRecord).not.toHaveBeenCalled();
 
       expect(signinUtils.checkEmailAddress).toHaveBeenCalledTimes(1);
       const checkEmailArgs = signinUtils.checkEmailAddress.mock.calls[0];
@@ -578,33 +591,33 @@ describe('/session/reauth', () => {
     });
   });
 
-  it('erorrs when session uid and email account uid mismatch', () => {
-    db = mocks.mockDB({
-      email: 'hello@bs.gg',
-      uid: 'quux',
-    });
-    const routes = makeRoutes({
-      log,
-      config,
-      customs,
-      db,
-      mailer,
-      signinUtils,
-    });
-    const route = getRoute(routes, '/session/reauth');
+  it('reauths the session account when the payload email now belongs to another account', () => {
+    // The signup email was removed from this account and re-registered
+    // elsewhere; it is still the v1 password salt the client sends.
+    const movedEmail = 'moved@example.com';
+    db.accountRecord = jest.fn(() =>
+      Promise.resolve({ uid: 'someone-else', email: movedEmail })
+    );
+    customs.checkAuthenticated = jest.fn(() => Promise.resolve(true));
+    signinUtils.checkEmailAddress = jest.fn(() => Promise.resolve(true));
+    signinUtils.checkPassword = jest.fn(() => Promise.resolve(true));
     const req = {
       ...request,
-      payload: { ...request.payload, email: 'hello@bs.gg' },
+      payload: { ...request.payload, email: movedEmail },
     };
-    return runTest(route, req).then(
-      () => {
-        throw new Error('request should have been rejected');
-      },
-      (err: any) => {
-        expect(db.accountRecord).toHaveBeenCalledTimes(1);
-        expect(err.errno).toBe(error.ERRNO.ACCOUNT_UNKNOWN);
-      }
-    );
+    return runTest(route, req).then((res: any) => {
+      expect(res.uid).toBe(TEST_UID);
+      expect(db.accountRecord).not.toHaveBeenCalled();
+      expect(db.account).toHaveBeenCalledWith(TEST_UID);
+      expect(signinUtils.checkPassword.mock.calls[0][0].uid).toBe(TEST_UID);
+      // Customs must key on the session's email, not the payload one.
+      expect(customs.checkAuthenticated).toHaveBeenCalledWith(
+        expect.anything(),
+        TEST_UID,
+        TEST_EMAIL,
+        expect.any(String)
+      );
+    });
   });
 
   it('correctly updates sessionToken details', () => {
@@ -885,6 +898,7 @@ describe('/session/destroy', () => {
           email: 'foo@example.org',
           uid: 'foo',
           id: callerTokenId,
+          emailVerified: true,
           ...credentials,
         },
         log,
@@ -1055,6 +1069,24 @@ describe('/session/duplicate', () => {
       expect(sessionTokenOptions.uaDeviceType).toBe('desktop');
       expect(sessionTokenOptions.uaFormFactor).toBe('womble');
     });
+  });
+
+  it('accepts the mobile payload and returns uid, sessionToken, verified and authAt', async () => {
+    const { validate, response } = route.options;
+    // The fixture's uid is not hex, so the response schema would reject it.
+    request.auth.credentials.uid = 'ab'.repeat(16);
+    expect(
+      validate.payload.validate({ reason: 'migration', extra: 1 })
+    ).toEqual({ reason: 'migration' });
+    const res = response.schema.validate(await runTest(route, request));
+    expect(res).toEqual(
+      expect.objectContaining({
+        uid: request.auth.credentials.uid,
+        sessionToken: expect.stringMatching(/^[0-9a-f]{64}$/),
+        verified: true,
+        authAt: request.auth.credentials.createdAt,
+      })
+    );
   });
 
   it('correctly generates new codes for unverified sessions', () => {
@@ -1494,5 +1526,296 @@ describe('/session/resend_code', () => {
     expect(response).toEqual({});
     expect(fxaMailer.sendVerifyLoginCodeEmail).not.toHaveBeenCalled();
     expect(fxaMailer.sendVerifyShortCodeEmail).not.toHaveBeenCalled();
+  });
+});
+
+describe('session route validation', () => {
+  let routes: any;
+  beforeAll(() => {
+    installMockFxaMailer();
+    mocks.mockOAuthClientInfo();
+    routes = makeRoutes({
+      config: {
+        smtp: { redirectDomain: 'example.com' },
+        signinUnblock: { codeLength: 8 },
+      },
+    });
+  });
+  const options = (path: string) => getRoute(routes, path, 'POST').options;
+  const statusResponse = () =>
+    getRoute(routes, '/session/status', 'GET').options.response.schema;
+
+  // Joi reference schemas for the parity checks.
+  const unblockCode = Joi.string().regex(validators.BASE_36).length(8);
+  const joiReauthQuery = Joi.object({
+    keys: Joi.boolean().optional(),
+    service: validators.service,
+    verificationMethod: validators.verificationMethod.optional(),
+  });
+  const joiReauthPayload = Joi.object({
+    email: validators.email().required(),
+    authPW: validators.authPW,
+    service: validators.service,
+    redirectTo: validators.redirectTo('example.com').optional(),
+    resume: Joi.string().optional(),
+    reason: Joi.string().max(16).optional(),
+    unblockCode: unblockCode.optional(),
+    metricsContext: METRICS_CONTEXT_SCHEMA,
+    originalLoginEmail: validators.email().optional(),
+    verificationMethod: validators.verificationMethod.optional(),
+    sendSigninVerificationEmail: Joi.boolean().optional(),
+  });
+  const joiDestroyPayload = Joi.object({
+    customSessionTokenHandle: Joi.string()
+      .min(64)
+      .max(64)
+      .regex(validators.HEX_STRING)
+      .optional(),
+  }).allow(null);
+  const joiStatusResponse = Joi.object({
+    state: Joi.string().required(),
+    uid: Joi.string().regex(validators.HEX_STRING).required(),
+    details: Joi.object({
+      accountEmailVerified: Joi.boolean(),
+      sessionVerificationMethod: Joi.string().allow(null),
+      sessionVerified: Joi.boolean(),
+      sessionVerificationMeetsMinimumAAL: Joi.boolean(),
+      verified: Joi.boolean(),
+    }),
+  });
+  const joiDuplicatePayload = Joi.object({
+    reason: Joi.string().max(16).optional(),
+  });
+  const joiDuplicateResponse = Joi.object({
+    uid: Joi.string().regex(validators.HEX_STRING).required(),
+    sessionToken: Joi.string().regex(validators.HEX_STRING).required(),
+    authAt: Joi.number().integer(),
+    emailVerified: Joi.boolean(),
+    sessionVerified: Joi.boolean(),
+    verificationMethod: Joi.string().allow(null),
+    verificationReason: Joi.string().allow(null),
+    verified: Joi.boolean(),
+  });
+  const joiVerifyCodePayload = Joi.object({
+    code: validators.DIGITS,
+    service: validators.service,
+    scopes: validators.scopes,
+    marketingOptIn: Joi.boolean().optional(),
+    newsletters: validators.newsletters,
+    metricsContext: METRICS_CONTEXT_SCHEMA,
+  });
+
+  // Request validation runs with the server's stripUnknown: true.
+  const joiResult = (schema: Joi.Schema, value: unknown) => {
+    const { error, value: out } = schema.validate(value, {
+      stripUnknown: true,
+    });
+    return error ? 'invalid' : out;
+  };
+  const zodResult = (validator: any, value: unknown) => {
+    try {
+      return validator.validate(value);
+    } catch {
+      return 'invalid';
+    }
+  };
+
+  it('uses the shared DTOs', () => {
+    const reauth = options('/session/reauth');
+    expect(reauth.validate.query.zodSchema).toBe(sessionReauthQuerySchema);
+    expect(reauth.response.schema.zodSchema).toBe(sessionReauthResponseSchema);
+    const verify = options('/session/verify_code');
+    expect(verify.validate.payload.zodSchema).toBe(
+      sessionVerifyCodeRequestSchema
+    );
+    expect(options('/session/destroy').validate.payload.zodSchema).toBe(
+      sessionDestroyRequestSchema
+    );
+    expect(statusResponse().zodSchema).toBe(sessionStatusResponseSchema);
+    const duplicate = options('/session/duplicate');
+    expect(duplicate.validate.payload.zodSchema).toBe(
+      sessionDuplicateRequestSchema
+    );
+    expect(duplicate.response.schema.zodSchema).toBe(
+      sessionDuplicateResponseSchema
+    );
+    for (const path of ['/session/verify_code', '/session/resend_code']) {
+      expect(options(path).response.schema.zodSchema).toBe(
+        sessionVerifyCodeResponseSchema
+      );
+    }
+  });
+
+  it.each([
+    {},
+    { keys: 'true' },
+    { keys: 'False' },
+    { keys: '1' },
+    { service: 'sync' },
+    { service: '' },
+    { verificationMethod: 'email-otp' },
+    { verificationMethod: 'sms' },
+    { other: 'x' },
+  ])('/session/reauth query %p matches Joi', (query) => {
+    const { validate } = options('/session/reauth');
+    expect(zodResult(validate.query, query)).toEqual(
+      joiResult(joiReauthQuery, query)
+    );
+  });
+
+  const reauthBase = { email: 'user@example.com', authPW: 'a'.repeat(64) };
+  it.each([
+    {},
+    { other: 'x' },
+    { email: 'user@é' },
+    { email: 'andrée@example.com' },
+    { email: undefined },
+    { authPW: 'a'.repeat(63) },
+    { redirectTo: 'https://accounts.example.com/settings' },
+    { redirectTo: 'https://evil.test/' },
+    { redirectTo: 'not a url' },
+    { redirectTo: '' },
+    { resume: '' },
+    { resume: 'abc' },
+    { reason: 'r'.repeat(16) },
+    { reason: 'r'.repeat(17) },
+    { unblockCode: 'ABCD1234' },
+    { unblockCode: 'abc' },
+    { unblockCode: 'ABCD-123' },
+    { metricsContext: { flowId: 'x' } },
+    { originalLoginEmail: 'other@example.com' },
+    { originalLoginEmail: 'bad' },
+    { verificationMethod: 'totp-2fa' },
+    { sendSigninVerificationEmail: false },
+    {
+      metricsContext: {
+        flowId: 'a'.repeat(64),
+        flowBeginTime: '1700000000000',
+      },
+      sendSigninVerificationEmail: 'false',
+    },
+    { metricsContext: { flowId: 'a'.repeat(64), flowBeginTime: 'abc' } },
+    { metricsContext: { flowId: 'a'.repeat(64), flowBeginTime: '-5' } },
+    { sendSigninVerificationEmail: 'False' },
+    { sendSigninVerificationEmail: 'yes' },
+  ])('/session/reauth payload %p matches Joi', (override) => {
+    const { validate } = options('/session/reauth');
+    const input = { ...reauthBase, ...override };
+    expect(zodResult(validate.payload, input)).toEqual(
+      joiResult(joiReauthPayload, input)
+    );
+  });
+
+  it.each([
+    {},
+    { code: '123456' },
+    { code: '12a' },
+    { code: '' },
+    { code: 123456 },
+    { scopes: ['profile', 'https://identity.mozilla.com/apps/oldsync'] },
+    { scopes: [''] },
+    { scopes: ['bad!'] },
+    { newsletters: ['mozilla-accounts'] },
+    { newsletters: ['spam'] },
+    { marketingOptIn: true },
+    { marketingOptIn: 'true' },
+    { marketingOptIn: 'TRUE' },
+    { marketingOptIn: 'yes' },
+    { service: 'sync', metricsContext: {} },
+    { other: 'x' },
+  ])('/session/verify_code payload %p matches Joi', (payload) => {
+    const { validate } = options('/session/verify_code');
+    expect(zodResult(validate.payload, payload)).toEqual(
+      joiResult(joiVerifyCodePayload, payload)
+    );
+  });
+
+  it.each([
+    null,
+    undefined,
+    {},
+    { customSessionTokenHandle: 'a'.repeat(64) },
+    { customSessionTokenHandle: 'a'.repeat(63) },
+    { customSessionTokenHandle: 'g'.repeat(64) },
+    { customSessionTokenHandle: '' },
+    { unknownKey: true },
+  ])('/session/destroy payload %p matches Joi', (payload) => {
+    const { validate } = options('/session/destroy');
+    expect(zodResult(validate.payload, payload)).toEqual(
+      joiResult(joiDestroyPayload, payload)
+    );
+  });
+
+  const statusBase = {
+    state: 'verified',
+    uid: 'ab'.repeat(16),
+    details: {
+      accountEmailVerified: true,
+      sessionVerificationMethod: null,
+      sessionVerified: true,
+      sessionVerificationMeetsMinimumAAL: true,
+      verified: true,
+    },
+  };
+  it.each([
+    {},
+    { state: '' },
+    { state: undefined },
+    { uid: 'xyz' },
+    { details: undefined },
+    { details: {} },
+    { details: { ...statusBase.details, sessionVerificationMethod: 'email' } },
+    { details: { ...statusBase.details, sessionVerificationMethod: '' } },
+    { details: { ...statusBase.details, extra: 1 } },
+    { extra: 1 },
+  ])('/session/status response %p matches Joi', (override) => {
+    const response = { ...statusBase, ...override };
+    // Hapi validates responses without stripUnknown.
+    const joi = joiStatusResponse.validate(response).error
+      ? 'invalid'
+      : response;
+    expect(zodResult(statusResponse(), response)).toEqual(joi);
+  });
+
+  it.each([
+    {},
+    { reason: 'migration' },
+    { reason: 'r'.repeat(16) },
+    { reason: 'r'.repeat(17) },
+    { reason: '' },
+    { reason: 1 },
+  ])('/session/duplicate payload %p matches Joi', (payload) => {
+    const { validate } = options('/session/duplicate');
+    expect(zodResult(validate.payload, payload)).toEqual(
+      joiResult(joiDuplicatePayload, payload)
+    );
+  });
+
+  const duplicateBase = {
+    uid: 'ab'.repeat(16),
+    sessionToken: 'cd'.repeat(32),
+    authAt: 1700000000,
+    emailVerified: true,
+    sessionVerified: true,
+    verified: true,
+  };
+  it.each([
+    {},
+    { verificationMethod: 'email', verificationReason: 'signup' },
+    { verificationMethod: null, verificationReason: null },
+    { verificationMethod: '' },
+    { authAt: undefined, verified: undefined },
+    { authAt: 1.5 },
+    { uid: undefined },
+    { sessionToken: 'xyz' },
+    { extra: 1 },
+  ])('/session/duplicate response %p matches Joi', (override) => {
+    const response = { ...duplicateBase, ...override };
+    const joi = joiDuplicateResponse.validate(response).error
+      ? 'invalid'
+      : response;
+    expect(
+      zodResult(options('/session/duplicate').response.schema, response)
+    ).toEqual(joi);
   });
 });

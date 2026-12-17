@@ -4,6 +4,7 @@
 
 import crypto from 'node:crypto';
 import { createMock } from '@golevelup/ts-jest';
+import { securityEventsResponseSchema } from '@fxa/accounts/dto';
 import { AuthLogger } from '../types';
 
 const mocks = require('../../test/mocks');
@@ -53,5 +54,36 @@ describe('GET /securityEvents', () => {
     expect(res[2].name).toBe('account.reset');
     expect(res[2].verified).toBe(1);
     expect(res[2].createdAt).toBeLessThan(Date.now());
+  });
+
+  it('validates its response with the shared DTO', () => {
+    routes = makeRoutes({});
+    route = getRoute(routes, '/securityEvents', 'GET');
+    expect(route.options.response.schema.zodSchema).toBe(
+      securityEventsResponseSchema
+    );
+  });
+
+  it('returns only the selected columns, so the response schema accepts it', async () => {
+    const event = {
+      name: 'account.login',
+      verified: false,
+      createdAt: 1700000000000,
+      ipAddr: null,
+      additionalInfo: null,
+    };
+    // Like an Objection model instance: extra enumerable fields.
+    const db = mocks.mockDB();
+    db.securityEventsByUid = jest
+      .fn()
+      .mockResolvedValue([{ ...event, $uuidFields: ['uid'] }]);
+    routes = makeRoutes({ db });
+    route = getRoute(routes, '/securityEvents', 'GET');
+    const res = await runTest(
+      route,
+      mocks.mockRequest({ credentials: { uid: UID } })
+    );
+    expect(res).toEqual([event]);
+    expect(() => route.options.response.schema.validate(res)).not.toThrow();
   });
 });

@@ -5,14 +5,23 @@
 'use strict';
 
 const { AppError: error } = require('@fxa/accounts/errors');
-const isA = require('joi');
 const requestHelper = require('../routes/utils/request_helper');
-const METRICS_CONTEXT_SCHEMA = require('../metrics/context').schema;
 const validators = require('./validators');
 const SESSION_DOCS = require('../../docs/swagger/session-api').default;
-const DESCRIPTION = require('../../docs/swagger/shared/descriptions').default;
-const HEX_STRING = validators.HEX_STRING;
 const { recordSecurityEvent } = require('./utils/security-event');
+const { zodValidator } = require('./utils/zod');
+const {
+  sessionDestroyRequestSchema,
+  sessionDuplicateRequestSchema,
+  sessionDuplicateResponseSchema,
+  sessionReauthQuerySchema,
+  sessionReauthRequestSchema,
+  sessionReauthResponseSchema,
+  sessionStatusResponseSchema,
+  sessionVerifyCodeRequestSchema,
+  sessionVerifyCodeResponseSchema,
+  unblockCode,
+} = require('@fxa/accounts/dto');
 const { platformFromOS } = require('@fxa/shared/user-agent');
 const { getOptionalCmsEmailConfig } = require('./utils/account');
 const { computeSessionTokenHandle } = require('./utils/session-token-handle');
@@ -51,6 +60,13 @@ module.exports = function (
   );
 
   const otpOptions = config.otp;
+  const verifyCodeResponse = zodValidator(sessionVerifyCodeResponseSchema);
+  const reauthRedirectTo = sessionReauthRequestSchema.shape.redirectTo
+    .unwrap()
+    .refine((value) =>
+      validators.isValidRedirectTo(value, config.smtp.redirectDomain)
+    )
+    .optional();
 
   const cmsManager = Container.has(RelyingPartyConfigurationManager)
     ? Container.get(RelyingPartyConfigurationManager)
@@ -71,17 +87,7 @@ module.exports = function (
           // do hawk payload validation otherwise we may break existing clients
         },
         validate: {
-          payload: isA
-            .object({
-              customSessionTokenHandle: isA
-                .string()
-                .min(64)
-                .max(64)
-                .regex(HEX_STRING)
-                .optional()
-                .description(DESCRIPTION.customSessionTokenHandle),
-            })
-            .allow(null),
+          payload: zodValidator(sessionDestroyRequestSchema),
         },
       },
       handler: async function (request) {
@@ -159,41 +165,22 @@ module.exports = function (
           payload: 'required',
         },
         validate: {
-          query: isA.object({
-            keys: isA.boolean().optional(),
-            service: validators.service,
-            verificationMethod: validators.verificationMethod.optional(),
-          }),
-          payload: isA.object({
-            email: validators.email().required(),
-            authPW: validators.authPW,
-            service: validators.service,
-            redirectTo: validators
-              .redirectTo(config.smtp.redirectDomain)
-              .optional(),
-            resume: isA.string().optional(),
-            reason: isA.string().max(16).optional(),
-            unblockCode: signinUtils.validators.UNBLOCK_CODE,
-            metricsContext: METRICS_CONTEXT_SCHEMA,
-            originalLoginEmail: validators.email().optional(),
-            verificationMethod: validators.verificationMethod.optional(),
-            // Reauth shares `sendSigninNotifications` with /account/login, so it
-            // honours the same flag for clients that send the code themselves.
-            sendSigninVerificationEmail: isA.boolean().optional(),
-          }),
+          query: zodValidator(sessionReauthQuerySchema),
+          // Reauth shares `sendSigninNotifications` with /account/login, so it
+          // honours `sendSigninVerificationEmail` the same way.
+          payload: zodValidator(
+            sessionReauthRequestSchema.extend({
+              email: validators.zodEmail,
+              originalLoginEmail: validators.zodEmail.optional(),
+              redirectTo: reauthRedirectTo,
+              unblockCode: unblockCode
+                .length(signinUtils.validators.unblockCodeLength)
+                .optional(),
+            })
+          ),
         },
         response: {
-          schema: isA.object({
-            uid: isA.string().regex(HEX_STRING).required(),
-            keyFetchToken: isA.string().regex(HEX_STRING).optional(),
-            verificationMethod: isA.string().optional(),
-            verificationReason: isA.string().optional(),
-            emailVerified: isA.boolean().required(),
-            sessionVerified: isA.boolean().required(),
-            authAt: isA.number().integer(),
-            metricsEnabled: isA.boolean().required(),
-            verified: isA.boolean().required(), // Deprecated!
-          }),
+          schema: zodValidator(sessionReauthResponseSchema),
         },
       },
       handler: async function (request) {
@@ -210,19 +197,16 @@ module.exports = function (
           throw error.disabledClientId(service);
         }
 
-        const account = await db.accountRecord(email);
-        if (account.uid !== sessionToken.uid) {
-          throw error.unknownAccount(email);
-        }
-
+        // Customs keys on the session's own email. The payload email is only
+        // the password salt input and may belong to someone else by now.
         const { accountRecord } = await signinUtils.checkCustomsAndLoadAccount(
           request,
-          email,
+          sessionToken.email,
           sessionToken.uid
         );
 
         // Start temporary metrics section
-        if (!account?.primaryEmail?.isVerified) {
+        if (!accountRecord?.primaryEmail?.isVerified) {
           statsd.increment(
             'session_reauth.primary_email_not_verified',
             getClientServiceTags(request)
@@ -234,7 +218,10 @@ module.exports = function (
             getClientServiceTags(request)
           );
         }
-        const requiresAal2 = await authMethods.accountRequiresAAL2(db, account);
+        const requiresAal2 = await authMethods.accountRequiresAAL2(
+          db,
+          accountRecord
+        );
         const sessionAal = sessionToken.authenticatorAssuranceLevel;
         if (requiresAal2 && sessionAal < 2) {
           statsd.increment(
@@ -357,17 +344,7 @@ module.exports = function (
           strategies: ['sessionTokenBearer', 'sessionToken'],
         },
         response: {
-          schema: isA.object({
-            state: isA.string().required(),
-            uid: isA.string().regex(HEX_STRING).required(),
-            details: isA.object({
-              accountEmailVerified: isA.boolean(),
-              sessionVerificationMethod: isA.string().allow(null),
-              sessionVerified: isA.boolean(),
-              sessionVerificationMeetsMinimumAAL: isA.boolean(),
-              verified: isA.boolean(), // Deprecated!
-            }),
-          }),
+          schema: zodValidator(sessionStatusResponseSchema),
         },
       },
       handler: async function (request) {
@@ -423,21 +400,10 @@ module.exports = function (
           payload: 'required',
         },
         validate: {
-          payload: isA.object({
-            reason: isA.string().max(16).optional(),
-          }),
+          payload: zodValidator(sessionDuplicateRequestSchema),
         },
         response: {
-          schema: isA.object({
-            uid: isA.string().regex(HEX_STRING).required(),
-            sessionToken: isA.string().regex(HEX_STRING).required(),
-            authAt: isA.number().integer(),
-            emailVerified: isA.boolean(),
-            sessionVerified: isA.boolean(),
-            verificationMethod: isA.string().allow(null),
-            verificationReason: isA.string().allow(null),
-            verified: isA.boolean(), // Deprecated
-          }),
+          schema: zodValidator(sessionDuplicateResponseSchema),
         },
       },
       handler: async function (request) {
@@ -505,15 +471,10 @@ module.exports = function (
           payload: 'required',
         },
         validate: {
-          payload: isA.object({
-            code: validators.DIGITS,
-            service: validators.service,
-            scopes: validators.scopes,
-            // The `marketingOptIn` is safe to remove after train-167+
-            marketingOptIn: isA.boolean().optional(),
-            newsletters: validators.newsletters,
-            metricsContext: METRICS_CONTEXT_SCHEMA,
-          }),
+          payload: zodValidator(sessionVerifyCodeRequestSchema),
+        },
+        response: {
+          schema: verifyCodeResponse,
         },
       },
       handler: async function (request) {
@@ -628,6 +589,9 @@ module.exports = function (
         ...SESSION_DOCS.SESSION_RESEND_CODE_POST,
         auth: {
           strategies: ['sessionTokenBearer', 'sessionToken'],
+        },
+        response: {
+          schema: verifyCodeResponse,
         },
       },
       handler: async function (request) {

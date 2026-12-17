@@ -35,7 +35,12 @@ exports.token = Joi.string()
 exports.sessionTokenId = authServerValidators.sessionTokenId;
 exports.sessionToken = authServerValidators.sessionToken;
 
-const scopeString = Joi.string().max(256).allow('');
+// Matches the refreshTokens.scope and codes.scope columns. Requests and
+// responses share it so clients can send back any scope we return. Raising
+// it also grows JWT access tokens, so check the `jwt` bound below.
+const MAX_SCOPE_LENGTH = 512;
+exports.MAX_SCOPE_LENGTH = MAX_SCOPE_LENGTH;
+const scopeString = Joi.string().max(MAX_SCOPE_LENGTH).allow('');
 exports.scope = Joi.extend({
   type: 'scope',
   base: Joi.any(), // We're not returning a string, so don't base this on Joi.string().
@@ -55,6 +60,10 @@ exports.scope = Joi.extend({
     }
   },
 }).scope();
+
+// For responses only: a plain string, since stored scopes were already parsed
+// when loaded.
+exports.responseScope = Joi.string().max(MAX_SCOPE_LENGTH).allow('');
 
 exports.redirectUri = Joi.string()
   .max(256)

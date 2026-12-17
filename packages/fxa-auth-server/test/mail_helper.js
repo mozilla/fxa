@@ -13,6 +13,7 @@ const simplesmtp = require('simplesmtp');
 const Redis = require('ioredis');
 const config = require('../config').default.getProperties();
 const { RECOVERY_PHONE_REDIS_PREFIX } = require('@fxa/accounts/recovery-phone');
+const { findRecoveryPhoneCode } = require('./recovery-phone-code');
 
 const TEMPLATES_WITH_NO_CODE = new Set(['passwordResetEmail']);
 
@@ -67,13 +68,13 @@ async function printMatchingKeys(startUp = false) {
 
     for (const key of keys) {
       const value = await redis.get(key);
-      let code;
+      let codeHash;
       try {
-        code = value && JSON.parse(value).code;
+        codeHash = value && JSON.parse(value).codeHash;
       } catch (err) {
         // Skip a malformed record rather than abort the whole tick.
       }
-      if (!code) {
+      if (!codeHash) {
         continue;
       }
 
@@ -84,12 +85,20 @@ async function printMatchingKeys(startUp = false) {
       }
 
       // Check if this code was already printed for this user
-      if (!usersLastSms[uid][code]) {
+      if (!usersLastSms[uid][codeHash]) {
         if (!startUp) {
-          console.log('\x1B[36mRecovery Phone Otp:', code, '\x1B[39m');
-          copyToClipboard(code);
+          const code = findRecoveryPhoneCode(
+            config.otp.hashKey,
+            uid,
+            codeHash,
+            config.recoveryPhone.otp.digits
+          );
+          if (code) {
+            console.log('\x1B[36mRecovery Phone Otp:', code, '\x1B[39m');
+            copyToClipboard(code);
+          }
         }
-        usersLastSms[uid][code] = true;
+        usersLastSms[uid][codeHash] = true;
       }
     }
   } catch (error) {

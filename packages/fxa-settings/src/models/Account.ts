@@ -9,6 +9,13 @@ import AuthClient, {
 } from 'fxa-auth-client/browser';
 import type { Passkey } from 'fxa-auth-client/browser';
 import { MetricsContext } from '@fxa/shared/metrics/glean';
+import type {
+  AttachedClientDestroyRequest,
+  AvatarUploadResponse,
+  ProfileEmptyResponse,
+  RecoveryPhoneGetResponse,
+} from '@fxa/accounts/dto';
+import { typedFetch } from '../lib/typed-fetch';
 import {
   currentAccount,
   sessionToken,
@@ -60,13 +67,6 @@ export interface SecurityEvent {
   verified?: boolean;
 }
 
-/** Response shape from auth-client recoveryPhoneGet */
-interface RecoveryPhoneGetResponse {
-  exists: boolean;
-  phoneNumber?: string;
-  nationalFormat?: string;
-}
-
 /** Response shape from auth-client recoveryPhoneAvailable */
 interface RecoveryPhoneAvailableResponse {
   available: boolean;
@@ -92,17 +92,18 @@ export function mapAttachedClient(c: RawAttachedClient): AttachedClient {
     deviceType: c.deviceType,
     deviceId: c.deviceId,
     name: c.name,
-    lastAccessTime: c.lastAccessTime,
-    lastAccessTimeFormatted: c.lastAccessTimeFormatted,
-    approximateLastAccessTime: c.approximateLastAccessTime,
-    approximateLastAccessTimeFormatted: c.approximateLastAccessTimeFormatted,
+    lastAccessTime: c.lastAccessTime ?? 0,
+    lastAccessTimeFormatted: c.lastAccessTimeFormatted ?? '',
+    approximateLastAccessTime: c.approximateLastAccessTime ?? null,
+    approximateLastAccessTimeFormatted:
+      c.approximateLastAccessTimeFormatted ?? null,
     location: {
       city: c.location?.city ?? null,
       country: c.location?.country ?? null,
       state: c.location?.state ?? null,
       stateCode: c.location?.stateCode ?? null,
     },
-    os: c.os,
+    os: c.os ?? null,
     sessionTokenHandle: c.sessionTokenHandle,
     refreshTokenId: c.refreshTokenId,
     scope: c.scope,
@@ -110,7 +111,7 @@ export function mapAttachedClient(c: RawAttachedClient): AttachedClient {
 }
 
 export interface AttachedClient {
-  clientId: string;
+  clientId: string | null;
   isCurrentSession: boolean;
   /** True when the device holds the Sync key (registered the send-tab command). */
   isSyncCapable?: boolean;
@@ -594,7 +595,7 @@ export class Account implements AccountData {
 
   async getAccountStatusByEmail(email: string): Promise<boolean> {
     return this.withLoadingStatus(
-      (await this.authClient.accountStatusByEmail(email)).exists
+      this.authClient.accountStatusByEmail(email).then(({ exists }) => exists)
     );
   }
 
@@ -707,18 +708,23 @@ export class Account implements AccountData {
     );
 
     const response = await this.withLoadingStatus(
-      fetch(`${config.servers.profile.url}/v1/display_name`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${access_token}`,
-        },
-        body: JSON.stringify({ displayName }),
-      })
+      typedFetch<ProfileEmptyResponse>(
+        `${config.servers.profile.url}/v1/display_name`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${access_token}`,
+          },
+          body: JSON.stringify({ displayName }),
+        }
+      )
     );
 
     if (!response.ok) {
-      const error = await response.json().catch(() => ({}));
+      const error: { message?: string } = await response
+        .json()
+        .catch(() => ({}));
       throw new Error(error.message || 'Failed to update display name');
     }
 
@@ -760,12 +766,15 @@ export class Account implements AccountData {
     );
 
     await this.withLoadingStatus(
-      fetch(`${config.servers.profile.url}/v1/avatar/${avatarId}`, {
-        method: 'DELETE',
-        headers: {
-          Authorization: `Bearer ${access_token}`,
-        },
-      })
+      typedFetch<ProfileEmptyResponse>(
+        `${config.servers.profile.url}/v1/avatar/${avatarId}`,
+        {
+          method: 'DELETE',
+          headers: {
+            Authorization: `Bearer ${access_token}`,
+          },
+        }
+      )
     );
 
     const newAvatar = getNextAvatar(
@@ -781,7 +790,10 @@ export class Account implements AccountData {
     firefox.profileChanged({ uid: this.uid });
   }
 
-  async disconnectClient(client: AttachedClient, reason?: string) {
+  async disconnectClient(
+    client: AttachedClient,
+    reason?: AttachedClientDestroyRequest['reason']
+  ) {
     const token = sessionToken();
     if (!token) throw AuthUiErrors.INVALID_TOKEN;
 
@@ -1062,22 +1074,25 @@ export class Account implements AccountData {
       })
     );
     const response = await this.withLoadingStatus(
-      fetch(`${config.servers.profile.url}/v1/avatar/upload`, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${access_token}`,
-          'Content-Type': file.type,
-        },
-        body: file,
-      })
+      typedFetch<AvatarUploadResponse>(
+        `${config.servers.profile.url}/v1/avatar/upload`,
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${access_token}`,
+            'Content-Type': file.type,
+          },
+          body: file,
+        }
+      )
     );
     if (!response.ok) {
       throw new Error(`${response.status}`);
     }
-    const newAvatar = (await response.json()) as Account['avatar'];
+    const { id, url } = await response.json();
 
     updateExtendedAccountState({
-      avatar: { ...newAvatar, isDefault: false },
+      avatar: { id: id ?? null, url, isDefault: false },
     });
 
     firefox.profileChanged({ uid: this.uid });
@@ -1149,12 +1164,6 @@ export class Account implements AccountData {
     const jwt = this.getCachedJwtByScope('2fa');
     return this.withLoadingStatus(
       this.authClient.recoveryPhoneChangeWithJwt(jwt, code)
-    );
-  }
-
-  async changeRecoveryPhone(code: string) {
-    return this.withLoadingStatus(
-      this.authClient.recoveryPhoneChange(sessionToken()!, code)
     );
   }
 

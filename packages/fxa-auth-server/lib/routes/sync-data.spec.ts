@@ -4,6 +4,7 @@
 
 import { createMock, DeepMocked } from '@golevelup/ts-jest';
 import type { StatsD } from 'hot-shots';
+import Joi from 'joi';
 import type { PartialFuncReturn } from '@golevelup/ts-jest';
 import { AppError, ERRNO } from '@fxa/accounts/errors';
 import type { ConfigType } from '../../config';
@@ -303,5 +304,45 @@ describe('sync data routes', () => {
       'result:failed',
       'reason:timeout',
     ]);
+  });
+
+  describe('Zod schemas match the Joi schemas they replace', () => {
+    // Each side gives [input, the stripped value or 'invalid'].
+    const answers = (
+      joi: Joi.Schema,
+      zod: any,
+      inputs: unknown[],
+      strip: boolean
+    ) =>
+      inputs.map((input) => {
+        const { error, value } = joi.validate(input, { stripUnknown: strip });
+        let out: unknown;
+        try {
+          out = zod.validate(input);
+        } catch {
+          out = 'invalid';
+        }
+        return { zod: [input, out], joi: [input, error ? 'invalid' : value] };
+      });
+
+    it('validates the same responses', () => {
+      const joiResponse = Joi.object({ deleted: Joi.boolean().required() });
+      const { response } = buildRoute().options as any;
+      const outputs = [
+        { deleted: true },
+        { deleted: false },
+        {},
+        { deleted: 1 },
+        { deleted: true, x: 1 },
+      ];
+      for (const pair of answers(
+        joiResponse,
+        response.schema,
+        outputs,
+        false
+      )) {
+        expect(pair.zod).toEqual(pair.joi);
+      }
+    });
   });
 });

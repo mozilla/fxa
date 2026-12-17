@@ -2,16 +2,19 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-const Joi = require('joi');
+const {
+  scopedKeyDataRequestSchema,
+  scopedKeyDataResponseSchema,
+} = require('@fxa/accounts/dto');
 const { OauthError } = require('@fxa/accounts/errors');
 const { AppError: AuthError } = require('@fxa/accounts/errors');
 const config = require('../../../config').default.getProperties();
-const validators = require('../../oauth/validators');
 const verifyAssertion = require('../../oauth/assertion');
 const { validateRequestedGrant } = require('../../oauth/grant');
 const { makeAssertionJWT } = require('../../oauth/util');
 const OAUTH_DOCS = require('../../../docs/swagger/oauth-api').default;
 const { getClientServiceTags } = require('../../metrics/client-tags');
+const { zodValidator } = require('../utils/zod');
 
 /**
  * We don't yet support rotating individual scoped keys,
@@ -103,21 +106,10 @@ module.exports = ({ log, oauthDB, statsd }) => {
           payload: 'required',
         },
         validate: {
-          payload: Joi.object({
-            client_id: validators.clientId.required(),
-            scope: validators.scope.required(),
-            assertion: Joi.forbidden(),
-          }),
+          payload: zodValidator(scopedKeyDataRequestSchema),
         },
         response: {
-          schema: Joi.object().pattern(
-            Joi.any(),
-            Joi.object({
-              identifier: validators.scope.required(),
-              keyRotationSecret: validators.hexString.length(64).required(),
-              keyRotationTimestamp: Joi.number().required(),
-            })
-          ),
+          schema: zodValidator(scopedKeyDataResponseSchema),
         },
       },
       handler: async function (req) {

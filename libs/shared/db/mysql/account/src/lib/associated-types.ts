@@ -8,6 +8,7 @@ import { Insertable, Selectable, Updateable } from 'kysely';
 
 import {
   AccountCustomers,
+  AccountRiskBands,
   Accounts,
   Carts,
   Passkeys,
@@ -52,3 +53,5 @@ export type PasskeyUpdate = Updateable<Passkeys>;
 
 export type PasskeyWrap = Selectable<PasskeyWraps>;
 export type NewPasskeyWrap = Insertable<PasskeyWraps>;
+
+export type AccountRiskBand = Selectable<AccountRiskBands>;

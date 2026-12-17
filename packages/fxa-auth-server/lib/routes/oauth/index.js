@@ -15,6 +15,7 @@ module.exports = (
     require('./authorization')({
       log,
       oauthDB,
+      db,
       config,
       statsd,
       glean,
@@ -47,7 +48,7 @@ module.exports = (
     'Retrieve metadata about the specified OAuth client, such as its display name and redirect URI.',
   ];
   clientGetAlias.config.tags = ['api', 'Oauth'];
-  // Prevents hapi-swagger from including /v1/client/{client_id}'s response example
+  // Prevents lib/api-docs.ts from including /v1/client/{client_id}'s response example
   clientGetAlias.config.plugins = {};
   routes.push(clientGetAlias);
 

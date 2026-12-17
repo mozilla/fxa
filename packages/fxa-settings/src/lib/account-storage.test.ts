@@ -15,6 +15,7 @@ import {
   isSignedIn,
   getSessionVerified,
   setSessionVerified,
+  recordTotpVerified,
   getFullAccountData,
   UnifiedAccountData,
 } from './account-storage';
@@ -168,6 +169,14 @@ describe('account-storage', () => {
     mockStore({ [UID]: base });
     setSessionVerified(false);
     expect(savedAccount().sessionVerified).toBe(false);
+  });
+
+  it('recordTotpVerified writes totpVerifiedAt', () => {
+    mockStore({ [UID]: base });
+    recordTotpVerified(UID);
+    expect(store.set).toHaveBeenCalledWith('accounts', {
+      [UID]: { ...base, totpVerifiedAt: expect.any(Number) },
+    });
   });
 
   it('getFullAccountData derives primaryEmail', () => {

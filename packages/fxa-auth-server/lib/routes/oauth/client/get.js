@@ -2,12 +2,12 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-const Joi = require('joi');
-
 const { AppError } = require('@fxa/accounts/errors');
-const validators = require('../../../oauth/validators');
-const DESCRIPTION =
-  require('../../../../docs/swagger/shared/descriptions').default;
+const {
+  oauthClientParamsSchema,
+  oauthClientResponseSchema,
+} = require('@fxa/accounts/dto');
+const { zodValidator } = require('../../utils/zod');
 const OAUTH_SERVER_DOCS =
   require('../../../../docs/swagger/oauth-server-api').default;
 
@@ -18,25 +18,10 @@ module.exports = ({ log, oauthDB }) => ({
     ...OAUTH_SERVER_DOCS.CLIENT_CLIENTID_GET,
     cors: { origin: 'ignore' },
     validate: {
-      params: {
-        client_id: validators.clientId
-          .required()
-          .description(DESCRIPTION.clientId + DESCRIPTION.clientIdPermission),
-      },
+      params: zodValidator(oauthClientParamsSchema),
     },
     response: {
-      schema: Joi.object({
-        id: validators.clientId.description(
-          DESCRIPTION.clientId + DESCRIPTION.clientIdPermission
-        ),
-        name: Joi.string().required().description(DESCRIPTION.name),
-        trusted: Joi.boolean().required().description(DESCRIPTION.trusted),
-        image_uri: Joi.any().description(DESCRIPTION.imageUri),
-        redirect_uri: Joi.string()
-          .required()
-          .allow('')
-          .description(DESCRIPTION.redirectUri),
-      }),
+      schema: zodValidator(oauthClientResponseSchema),
     },
     handler: async function requestInfoEndpoint(req) {
       const params = req.params;

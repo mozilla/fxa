@@ -6,10 +6,7 @@ import {
   createTestServer,
   TestServerInstance,
 } from '../support/helpers/test-server';
-import {
-  generateMetricsContext,
-  AuthServerError,
-} from '../support/helpers/test-utils';
+import { generateMetricsContext } from '../support/helpers/test-utils';
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const Client = require('../client')();
 
@@ -257,14 +254,11 @@ describe.each(testVersions)(
       expect(tokenCode).toBeTruthy();
 
       // Unverified accounts can not retrieve keys
-      try {
-        await client.keys();
-        fail('should have thrown');
-      } catch (err: unknown) {
-        expect((err as AuthServerError).errno).toBe(104);
-        expect((err as AuthServerError).code).toBe(400);
-        expect((err as AuthServerError).message).toBe('Unconfirmed account');
-      }
+      await expect(client.keys()).rejects.toMatchObject({
+        errno: 104,
+        code: 400,
+        message: 'Unconfirmed account',
+      });
 
       // Verify the account
       await client.verifyEmail(tokenCode);
@@ -302,14 +296,11 @@ describe.each(testVersions)(
       expect(tokenCode).toBeTruthy();
 
       // Because of unverified sign-in, requests for keys will fail
-      try {
-        await client.keys();
-        fail('should have thrown');
-      } catch (err: unknown) {
-        expect((err as AuthServerError).errno).toBe(104);
-        expect((err as AuthServerError).code).toBe(400);
-        expect((err as AuthServerError).message).toBe('Unconfirmed account');
-      }
+      await expect(client.keys()).rejects.toMatchObject({
+        errno: 104,
+        code: 400,
+        message: 'Unconfirmed account',
+      });
 
       let status = await client.emailStatus();
       expect(status.verified).toBe(false);

@@ -10,6 +10,82 @@ import { SaltVersion, createSaltV2 } from './salt';
 import { base64UrlToUint8, uint8ToBase64Url } from './utils';
 import * as Sentry from '@sentry/browser';
 import { MetricsContext } from '@fxa/shared/metrics/glean';
+import type {
+  AccountCreateResponse,
+  AccountEmailBounceStatusResponse,
+  AccountEmailsResponse,
+  AccountLoginResponse,
+  AccountMetricsOptRequest,
+  AccountMetricsOptResponse,
+  AccountProfileResponse,
+  AccountResponse,
+  AccountStatusRequest,
+  AccountStatusResponse,
+  ActiveSubscriptionsResponse,
+  AttachedClientDestroyRequest,
+  AttachedClientDestroyResponse,
+  AttachedClientsResponse,
+  DeviceEmptyResponse,
+  DeviceListItem,
+  DeviceRequest,
+  DeviceResponse,
+  IdTokenVerifyRequest,
+  IdTokenVerifyResponse,
+  LinkedAccountLoginResponse,
+  LinkedAccountUnlinkResponse,
+  MfaOtpRequestResponse,
+  MfaOtpVerifyResponse,
+  OAuthAuthorizationRequest,
+  OAuthAuthorizationResponse,
+  OAuthCredentialsTokenRequest,
+  OAuthTokenResponse,
+  PasskeyAuthenticationFinishResponse,
+  PasskeyDeleteResponse,
+  PasskeyListResponse,
+  PasskeyRegistrationStartResponse,
+  PasskeyResponse,
+  PasskeyVerificationFinishResponse,
+  PasskeyWrapCreateResponse,
+  PasskeyWrapGetResponse,
+  PasswordForgotVerifyOtpResponse,
+  PasswordlessCodeRequest,
+  PasswordlessCodeResponse,
+  PasswordlessConfirmCodeRequest,
+  PasswordlessConfirmCodeResponse,
+  PublicKeyCredentialJSON,
+  PublicKeyCredentialRequestOptionsJSON,
+  RecoveryCodesExistsResponse,
+  RecoveryCodesResponse,
+  RecoveryCodesSetResponse,
+  RecoveryEmailResendCodeRequest,
+  RecoveryEmailStatusResponse,
+  RecoveryEmailUpdateResponse,
+  RecoveryEmailsResponse,
+  RecoveryKeyCreateRequest,
+  RecoveryKeyExistsResponse,
+  RecoveryKeyGetResponse,
+  RecoveryKeyHintRequest,
+  RecoveryKeyUpdateResponse,
+  RecoveryPhoneConfirmResponse,
+  RecoveryPhoneCreateResponse,
+  RecoveryPhoneDeleteResponse,
+  RecoveryPhoneGetResponse,
+  RecoveryPhoneStatusResponse,
+  ScopedKeyDataResponse,
+  SecurityEventsResponse,
+  SessionDestroyRequest,
+  SessionReauthResponse,
+  SessionStatusResponse,
+  SessionVerifyCodeResponse,
+  SessionVerifyRecoveryCodeResponse,
+  SyncDataDestroyResponse,
+  TotpCreateResponse,
+  TotpDestroyResponse,
+  TotpExistsResponse,
+  TotpSetupResponse,
+  TotpVerifyResponse,
+  UnblockCodeResponse,
+} from '@fxa/accounts/dto';
 
 enum ERRORS {
   INCORRECT_PASSWORD = 103,
@@ -51,39 +127,7 @@ export type CredentialStatus = {
   clientSalt?: string;
 };
 
-export interface SecurityEvent {
-  name: string;
-  createdAt: number;
-  verified?: boolean;
-}
-
-export interface AttachedClient {
-  clientId: string;
-  isCurrentSession: boolean;
-  isSyncCapable: boolean;
-  userAgent: string;
-  deviceType: string | null;
-  deviceId: string | null;
-  name: string | null;
-  lastAccessTime: number;
-  lastAccessTimeFormatted: string;
-  approximateLastAccessTime: number | null;
-  approximateLastAccessTimeFormatted: string | null;
-  location?: {
-    city?: string | null;
-    country?: string | null;
-    state?: string | null;
-    stateCode?: string | null;
-  };
-  os: string | null;
-  sessionTokenHandle: string | null;
-  refreshTokenId: string | null;
-  scope: string[] | null;
-}
-
-export interface RecoveryKeyData {
-  recoveryData: string;
-}
+export type { AttachedClient } from '@fxa/accounts/dto';
 
 export type SignUpOptions = {
   keys?: boolean;
@@ -96,12 +140,12 @@ export type SignUpOptions = {
   metricsContext?: MetricsContext;
 };
 
-export type SignedUpAccountData = {
-  uid: hexstring;
-  sessionToken: hexstring;
-  keyFetchToken?: hexstring;
+export type SignedUpAccountData = Omit<
+  AccountCreateResponse,
+  'keyFetchTokenVersion2' | 'authAt'
+> & {
+  // Optional in the schema, but the handler always sends it.
   authAt: number;
-  verificationMethod?: string;
   unwrapBKey?: hexstring;
 };
 
@@ -125,16 +169,12 @@ export type SignInOptions = {
   sendSigninVerificationEmail?: boolean;
 };
 
-export type SignedInAccountData = {
-  uid: hexstring;
-  sessionToken: hexstring;
-  emailVerified: boolean;
-  sessionVerified: boolean;
+export type SignedInAccountData = Omit<
+  AccountLoginResponse,
+  'keyFetchTokenVersion2' | 'authAt'
+> & {
+  // Optional in the schema, but the handler always sends it.
   authAt: number;
-  metricsEnabled: boolean;
-  keyFetchToken?: hexstring;
-  verificationMethod?: string;
-  verificationReason?: string;
   unwrapBKey?: hexstring;
 };
 
@@ -148,20 +188,8 @@ export type PasswordChangePayload = {
 };
 
 export type SessionReauthOptions = SignInOptions;
-export type SessionReauthedAccountData = Omit<
-  SignedInAccountData,
-  'sessionToken'
-> & { originalEmail: string; primaryEmail: string };
-
-export type SessionStatus = {
-  state: 'verified' | 'unverified';
-  uid: string;
-  details: {
-    accountEmailVerified: boolean;
-    sessionVerificationMethod: string | null;
-    sessionVerified: boolean;
-    sessionVerificationMeetsMinimumAAL: boolean;
-  };
+export type SessionReauthedAccountData = SessionReauthResponse & {
+  unwrapBKey?: hexstring;
 };
 
 export type AuthServerError = Error & {
@@ -180,106 +208,8 @@ export type VerificationMethod =
   | 'email-captcha'
   | 'totp-2fa';
 
-// NOTE: These passkey/webauthn related types are duplicated from fxa-settings.
-// We cannot import them because it will cause circular dependencies, which nx
-// does not allow.
-// TODO: We should consider moving these types to a shared package
-export interface Passkey {
-  credentialId: string;
-  name: string;
-  createdAt: number;
-  lastUsedAt: number | null;
-  transports: string[];
-  aaguid: string;
-  backupEligible: boolean;
-  backupState: boolean;
-  prfEnabled: boolean;
-}
-
-type Base64URLString = string;
-
-interface AuthenticatorAttestationResponseJSON {
-  clientDataJSON: Base64URLString;
-  attestationObject: Base64URLString;
-  transports?: string[];
-}
-
-interface AuthenticatorAssertionResponseJSON {
-  clientDataJSON: Base64URLString;
-  authenticatorData: Base64URLString;
-  signature: Base64URLString;
-  userHandle?: Base64URLString;
-}
-
-type AuthenticatorResponseJSON =
-  | AuthenticatorAttestationResponseJSON
-  | AuthenticatorAssertionResponseJSON;
-
-interface PrfEvalInput {
-  first: Base64URLString;
-  second?: Base64URLString;
-}
-interface AuthenticationExtensionsJSON {
-  prf?: {
-    eval?: PrfEvalInput;
-    evalByCredential?: Record<string, PrfEvalInput>;
-  };
-  [key: string]: unknown;
-}
-
-interface PublicKeyCredentialDescriptorJSON {
-  id: Base64URLString;
-  type: 'public-key';
-  transports?: string[];
-}
-
-export interface PublicKeyCredentialCreationOptionsJSON {
-  rp: { id?: string; name: string };
-  user: {
-    id: Base64URLString;
-    name: string;
-    displayName: string;
-  };
-  challenge: Base64URLString;
-  pubKeyCredParams: PublicKeyCredentialParameters[];
-  timeout?: number;
-  excludeCredentials?: PublicKeyCredentialDescriptorJSON[];
-  authenticatorSelection?: {
-    authenticatorAttachment?: AuthenticatorAttachment;
-    requireResidentKey?: boolean;
-    residentKey?: ResidentKeyRequirement;
-    userVerification?: UserVerificationRequirement;
-  };
-  attestation?: AttestationConveyancePreference;
-  extensions?: AuthenticationExtensionsJSON;
-}
-
-export interface PublicKeyCredentialRequestOptionsJSON {
-  challenge: Base64URLString;
-  timeout?: number;
-  rpId?: string;
-  allowCredentials?: PublicKeyCredentialDescriptorJSON[];
-  userVerification?: UserVerificationRequirement;
-  hints?: ('hybrid' | 'security-key' | 'client-device')[];
-  extensions?: AuthenticationExtensionsJSON;
-}
-
-/**
- * What a passkey MFA step-up returns: a scoped token for the caller's existing
- * session. No session token, since the caller already has one.
- */
-export type PasskeyVerificationResult = {
-  mfaToken: string;
-};
-
-export type PasskeyAuthenticationResult = {
-  uid: hexstring;
-  sessionToken: hexstring;
-  verified: boolean;
-  hasPassword: boolean;
-  /** `mfa:passkey:wraps` token bound to this session and the credential that signed. */
-  mfaToken: string;
-};
+export type Passkey = PasskeyResponse;
+export type { PublicKeyCredentialJSON };
 
 /**
  * Field list for the wrap envelope, shared by the encode and decode paths so
@@ -320,15 +250,6 @@ function decodeWrapEnvelope(
   return Object.fromEntries(
     WRAP_ENVELOPE_FIELDS.map((name) => [name, base64UrlToUint8(envelope[name])])
   ) as PasskeyWrapEnvelope;
-}
-
-export interface PublicKeyCredentialJSON {
-  id: Base64URLString;
-  rawId: Base64URLString;
-  type: 'public-key';
-  authenticatorAttachment?: string;
-  response: AuthenticatorResponseJSON;
-  clientExtensionResults: Record<string, unknown>;
 }
 
 function createHeaders(
@@ -1051,7 +972,7 @@ export default class AuthClient {
       style?: string;
     } = {},
     headers?: Headers
-  ) {
+  ): Promise<RecoveryEmailUpdateResponse> {
     return this.request(
       'POST',
       '/recovery_email/verify_code',
@@ -1064,22 +985,18 @@ export default class AuthClient {
     );
   }
 
-  async recoveryEmailStatus(sessionToken: hexstring, headers?: Headers) {
+  async recoveryEmailStatus(
+    sessionToken: hexstring,
+    headers?: Headers
+  ): Promise<RecoveryEmailStatusResponse> {
     return this.sessionGet('/recovery_email/status', sessionToken, headers);
   }
 
   async recoveryEmailResendCode(
     sessionToken: hexstring,
-    options: {
-      email?: string;
-      service?: string;
-      redirectTo?: string;
-      resume?: string;
-      type?: string;
-      lang?: string;
-    } = {},
+    options: RecoveryEmailResendCodeRequest & { lang?: string } = {},
     headers?: Headers
-  ) {
+  ): Promise<RecoveryEmailUpdateResponse> {
     const payloadOptions = ({ lang, ...rest }: any) => rest;
     return this.sessionPost(
       '/recovery_email/resend_code',
@@ -1116,14 +1033,7 @@ export default class AuthClient {
       metricsContext?: MetricsContext;
     } = {},
     headers?: Headers
-  ): Promise<{
-    code: string;
-    emailToHashWith: string;
-    token: string;
-    uid: string;
-    hasPasskey?: boolean;
-    hasPasskeyWraps?: boolean;
-  }> {
+  ): Promise<PasswordForgotVerifyOtpResponse> {
     const payload = {
       email,
       code,
@@ -1224,7 +1134,7 @@ export default class AuthClient {
   async passwordForgotRecoveryKeyStatus(
     passwordForgotToken: hexstring,
     headers?: Headers
-  ) {
+  ): Promise<RecoveryKeyExistsResponse> {
     return this.authedRequest(
       'POST',
       '/recoveryKey/exists',
@@ -1322,13 +1232,7 @@ export default class AuthClient {
     service: string | undefined,
     metricsContext: MetricsContext | undefined,
     headers?: Headers
-  ): Promise<{
-    uid: hexstring;
-    sessionToken: hexstring;
-    providerUid: hexstring;
-    email: string;
-    verificationMethod?: string;
-  }> {
+  ): Promise<LinkedAccountLoginResponse> {
     metricsContext = metricsContext || {};
     const payload = {
       code,
@@ -1348,7 +1252,7 @@ export default class AuthClient {
     sessionToken: hexstring,
     providerId: number,
     headers?: Headers
-  ): Promise<{ success: boolean }> {
+  ): Promise<LinkedAccountUnlinkResponse> {
     let provider: AUTH_PROVIDER;
 
     switch (providerId) {
@@ -1489,13 +1393,9 @@ export default class AuthClient {
 
   async accountStatusByEmail(
     email: string,
-    options: {
-      thirdPartyAuthStatus?: boolean;
-      clientId?: string;
-      service?: string;
-    } = {},
+    options: Omit<AccountStatusRequest, 'email'> = {},
     headers?: Headers
-  ) {
+  ): Promise<AccountStatusResponse> {
     return this.request(
       'POST',
       '/account/status',
@@ -1509,13 +1409,9 @@ export default class AuthClient {
    */
   async passwordlessSendCode(
     email: string,
-    options: {
-      clientId?: string;
-      service?: string;
-      metricsContext?: MetricsContext;
-    } = {},
+    options: Omit<PasswordlessCodeRequest, 'email'> = {},
     headers?: Headers
-  ): Promise<{}> {
+  ): Promise<PasswordlessCodeResponse> {
     return this.request(
       'POST',
       '/account/passwordless/send_code',
@@ -1530,21 +1426,9 @@ export default class AuthClient {
   async passwordlessConfirmCode(
     email: string,
     code: string,
-    options: {
-      clientId?: string;
-      service?: string;
-      metricsContext?: MetricsContext;
-    } = {},
+    options: Omit<PasswordlessConfirmCodeRequest, 'email' | 'code'> = {},
     headers?: Headers
-  ): Promise<{
-    uid: string;
-    sessionToken: string;
-    verified: boolean;
-    authAt: number;
-    isNewAccount: boolean;
-    verificationMethod?: string;
-    verificationReason?: string;
-  }> {
+  ): Promise<PasswordlessConfirmCodeResponse> {
     return this.request(
       'POST',
       '/account/passwordless/confirm_code',
@@ -1558,13 +1442,9 @@ export default class AuthClient {
    */
   async passwordlessResendCode(
     email: string,
-    options: {
-      clientId?: string;
-      service?: string;
-      metricsContext?: MetricsContext;
-    } = {},
+    options: Omit<PasswordlessCodeRequest, 'email'> = {},
     headers?: Headers
-  ): Promise<{}> {
+  ): Promise<PasswordlessCodeResponse> {
     return this.request(
       'POST',
       '/account/passwordless/resend_code',
@@ -1576,7 +1456,7 @@ export default class AuthClient {
   async emailBounceStatus(
     email: string,
     headers?: Headers
-  ): Promise<{ hasHardBounce: boolean }> {
+  ): Promise<AccountEmailBounceStatusResponse> {
     return this.request(
       'POST',
       '/account/email_bounce_status',
@@ -1585,19 +1465,25 @@ export default class AuthClient {
     );
   }
 
-  async accountProfile(sessionToken: hexstring, headers?: Headers) {
+  async accountProfile(
+    sessionToken: hexstring,
+    headers?: Headers
+  ): Promise<AccountProfileResponse> {
     return this.sessionGet('/account/profile', sessionToken, headers);
   }
 
-  async account(sessionToken: hexstring, headers?: Headers) {
+  async account(
+    sessionToken: hexstring,
+    headers?: Headers
+  ): Promise<AccountResponse> {
     return this.sessionGet('/account', sessionToken, headers);
   }
 
   async metricsOpt(
     sessionToken: hexstring,
-    state: 'in' | 'out',
+    state: AccountMetricsOptRequest['state'],
     headers?: Headers
-  ): Promise<{}> {
+  ): Promise<AccountMetricsOptResponse> {
     return this.sessionPost(
       '/account/metrics_opt',
       sessionToken,
@@ -1608,9 +1494,7 @@ export default class AuthClient {
 
   async sessionDestroy(
     sessionToken: hexstring,
-    options: {
-      customSessionTokenHandle?: string;
-    } = {},
+    options: NonNullable<SessionDestroyRequest> = {},
     headers?: Headers
   ) {
     return this.sessionPost('/session/destroy', sessionToken, options, headers);
@@ -1619,7 +1503,7 @@ export default class AuthClient {
   async sessionStatus(
     sessionToken: hexstring,
     headers?: Headers
-  ): Promise<SessionStatus> {
+  ): Promise<SessionStatusResponse> {
     return this.sessionGet('/session/status', sessionToken, headers);
   }
 
@@ -1633,7 +1517,7 @@ export default class AuthClient {
       newsletters?: string[];
     } = {},
     headers?: Headers
-  ): Promise<{}> {
+  ): Promise<SessionVerifyCodeResponse> {
     return this.sessionPost(
       '/session/verify_code',
       sessionToken,
@@ -1648,7 +1532,7 @@ export default class AuthClient {
   async sessionResendVerifyCode(
     sessionToken: hexstring,
     headers?: Headers
-  ): Promise<{}> {
+  ): Promise<SessionVerifyCodeResponse> {
     return this.sessionPost('/session/resend_code', sessionToken, {}, headers);
   }
 
@@ -2220,8 +2104,8 @@ export default class AuthClient {
       deviceAuthKey?: string;
     } = {},
     headers?: Headers
-  ) {
-    const payload = {
+  ): Promise<DeviceResponse> {
+    const payload: DeviceRequest = {
       name,
       type,
       ...options,
@@ -2239,8 +2123,8 @@ export default class AuthClient {
       deviceAuthKey?: string;
     } = {},
     headers?: Headers
-  ) {
-    const payload = {
+  ): Promise<DeviceResponse> {
+    const payload: DeviceRequest = {
       id,
       name,
       ...options,
@@ -2248,7 +2132,11 @@ export default class AuthClient {
     return this.sessionPost('/account/device', sessionToken, payload, headers);
   }
 
-  async deviceDestroy(sessionToken: hexstring, id: string, headers?: Headers) {
+  async deviceDestroy(
+    sessionToken: hexstring,
+    id: string,
+    headers?: Headers
+  ): Promise<DeviceEmptyResponse> {
     return this.sessionPost(
       '/account/device/destroy',
       sessionToken,
@@ -2261,7 +2149,7 @@ export default class AuthClient {
     sessionToken: hexstring,
     action: string,
     headers?: Headers
-  ): Promise<{ status: string }> {
+  ): Promise<MfaOtpRequestResponse> {
     return this.sessionPost(
       '/mfa/otp/request',
       sessionToken,
@@ -2277,7 +2165,7 @@ export default class AuthClient {
     code: string,
     action: string,
     headers?: Headers
-  ): Promise<{ accessToken: string }> {
+  ): Promise<MfaOtpVerifyResponse> {
     return this.sessionPost(
       '/mfa/otp/verify',
       sessionToken,
@@ -2289,21 +2177,24 @@ export default class AuthClient {
     );
   }
 
-  async deviceList(sessionToken: hexstring, headers?: Headers) {
+  async deviceList(
+    sessionToken: hexstring,
+    headers?: Headers
+  ): Promise<DeviceListItem[]> {
     return this.sessionGet('/account/devices', sessionToken, headers);
   }
 
   async securityEvents(
     sessionToken: hexstring,
     headers?: Headers
-  ): Promise<SecurityEvent[]> {
+  ): Promise<SecurityEventsResponse> {
     return this.sessionGet('/securityEvents', sessionToken, headers);
   }
 
   async attachedClients(
     sessionToken: hexstring,
     headers?: Headers
-  ): Promise<AttachedClient[]> {
+  ): Promise<AttachedClientsResponse> {
     return this.sessionGet('/account/attached_clients', sessionToken, headers);
   }
 
@@ -2317,9 +2208,9 @@ export default class AuthClient {
 
   async attachedClientDestroy(
     sessionToken: hexstring,
-    clientInfo: any,
+    clientInfo: AttachedClientDestroyRequest,
     headers?: Headers
-  ) {
+  ): Promise<AttachedClientDestroyResponse> {
     return this.sessionPost(
       '/account/attached_client/destroy',
       sessionToken,
@@ -2340,7 +2231,7 @@ export default class AuthClient {
       metricsContext?: MetricsContext;
     } = {},
     headers?: Headers
-  ) {
+  ): Promise<UnblockCodeResponse> {
     return this.request(
       'POST',
       '/account/login/send_unblock_code',
@@ -2356,7 +2247,7 @@ export default class AuthClient {
     uid: hexstring,
     unblockCode: string,
     headers?: Headers
-  ) {
+  ): Promise<UnblockCodeResponse> {
     return this.request(
       'POST',
       '/account/login/reject_unblock_code',
@@ -2398,7 +2289,10 @@ export default class AuthClient {
     return this.sessionPost('/emails/reminders/cad', sessionToken, {}, headers);
   }
 
-  async recoveryEmails(sessionToken: hexstring, headers?: Headers) {
+  async recoveryEmails(
+    sessionToken: hexstring,
+    headers?: Headers
+  ): Promise<RecoveryEmailsResponse> {
     return this.sessionGet('/recovery_emails', sessionToken, headers);
   }
 
@@ -2409,7 +2303,11 @@ export default class AuthClient {
    * @param headers
    * @returns Response
    */
-  async recoveryEmailCreate(jwt: string, email: string, headers?: Headers) {
+  async recoveryEmailCreate(
+    jwt: string,
+    email: string,
+    headers?: Headers
+  ): Promise<RecoveryEmailUpdateResponse> {
     return this.jwtPost('/mfa/recovery_email', jwt, { email }, headers);
   }
 
@@ -2417,7 +2315,7 @@ export default class AuthClient {
     jwt: string,
     email: string,
     headers?: Headers
-  ) {
+  ): Promise<RecoveryEmailUpdateResponse> {
     return this.jwtPost('/mfa/recovery_email/destroy', jwt, { email }, headers);
   }
 
@@ -2448,7 +2346,7 @@ export default class AuthClient {
     jwt: string,
     email: string,
     headers?: Headers
-  ) {
+  ): Promise<RecoveryEmailUpdateResponse> {
     return this.jwtPost(
       '/mfa/recovery_email/set_primary',
       jwt,
@@ -2470,7 +2368,7 @@ export default class AuthClient {
     email: string,
     code: string,
     headers?: Headers
-  ): Promise<{}> {
+  ): Promise<RecoveryEmailUpdateResponse> {
     return this.jwtPost(
       '/mfa/recovery_email/secondary/verify_code',
       jwt,
@@ -2505,7 +2403,7 @@ export default class AuthClient {
     jwt: string,
     email: string,
     headers?: Headers
-  ) {
+  ): Promise<RecoveryEmailUpdateResponse> {
     return this.jwtPost(
       '/mfa/recovery_email/secondary/resend_code',
       jwt,
@@ -2532,10 +2430,7 @@ export default class AuthClient {
       metricsContext?: MetricsContext;
     } = {},
     headers?: Headers
-  ): Promise<{
-    qrCodeUrl: string;
-    secret: string;
-  }> {
+  ): Promise<TotpCreateResponse> {
     return this.jwtPost('/mfa/totp/create', jwt, options, headers);
   }
 
@@ -2557,7 +2452,7 @@ export default class AuthClient {
     code: string,
     options: { metricsContext?: MetricsContext } = {},
     headers?: Headers
-  ): Promise<{ success: boolean }> {
+  ): Promise<TotpSetupResponse> {
     return this.jwtPost(
       '/mfa/totp/setup/verify',
       jwt,
@@ -2582,7 +2477,7 @@ export default class AuthClient {
     jwt: string,
     options: { service?: string; metricsContext?: MetricsContext } = {},
     headers?: Headers
-  ): Promise<{ success: boolean }> {
+  ): Promise<TotpSetupResponse> {
     return this.jwtPost(
       '/mfa/totp/setup/complete',
       jwt,
@@ -2635,10 +2530,7 @@ export default class AuthClient {
       metricsContext?: MetricsContext;
     } = {},
     headers?: Headers
-  ): Promise<{
-    qrCodeUrl: string;
-    secret: string;
-  }> {
+  ): Promise<TotpCreateResponse> {
     return this.jwtPost('/mfa/totp/replace/start', jwt, options, headers);
   }
 
@@ -2678,7 +2570,7 @@ export default class AuthClient {
     jwt: string,
     code: string,
     headers?: Headers
-  ): Promise<void> {
+  ): Promise<TotpVerifyResponse> {
     return this.jwtPost('/mfa/totp/replace/confirm', jwt, { code }, headers);
   }
 
@@ -2689,21 +2581,24 @@ export default class AuthClient {
    * @param headers - Optional additional headers for the request
    * @returns A promise that resolves when the 2FA has been removed
    */
-  async deleteTotpTokenWithJwt(jwt: string, headers?: Headers) {
+  async deleteTotpTokenWithJwt(
+    jwt: string,
+    headers?: Headers
+  ): Promise<TotpDestroyResponse> {
     return this.jwtPost('/mfa/totp/destroy', jwt, {}, headers);
   }
 
   async checkTotpTokenExists(
     sessionToken: hexstring,
     headers?: Headers
-  ): Promise<{ exists: boolean; verified: boolean }> {
+  ): Promise<TotpExistsResponse> {
     return this.sessionGet('/totp/exists', sessionToken, headers);
   }
 
   async checkTotpTokenExistsWithPasswordForgotToken(
     token: hexstring,
     headers?: Headers
-  ): Promise<{ exists: boolean; verified: boolean }> {
+  ): Promise<TotpExistsResponse> {
     return this.authedRequest(
       'GET',
       '/totp/exists',
@@ -2718,7 +2613,7 @@ export default class AuthClient {
     token: hexstring,
     code: string,
     headers?: Headers
-  ): Promise<{ success: boolean }> {
+  ): Promise<TotpVerifyResponse> {
     return this.authedRequest(
       'POST',
       '/totp/verify',
@@ -2733,7 +2628,7 @@ export default class AuthClient {
     token: hexstring,
     code: string,
     headers?: Headers
-  ): Promise<{ success: boolean }> {
+  ): Promise<SessionVerifyRecoveryCodeResponse> {
     return this.authedRequest(
       'POST',
       '/totp/verify/recoveryCode',
@@ -2752,7 +2647,7 @@ export default class AuthClient {
       metricsContext?: MetricsContext;
     } = {},
     headers?: Headers
-  ) {
+  ): Promise<TotpSetupResponse> {
     return this.sessionPost(
       '/session/verify/totp',
       sessionToken,
@@ -2776,7 +2671,7 @@ export default class AuthClient {
     sessionToken: hexstring,
     recoveryCodes: string[],
     headers?: Headers
-  ): Promise<{ success: boolean }> {
+  ): Promise<RecoveryCodesSetResponse> {
     return this.sessionPost(
       '/recoveryCodes',
       sessionToken,
@@ -2796,7 +2691,7 @@ export default class AuthClient {
     jwt: string,
     recoveryCodes: string[],
     headers?: Headers
-  ): Promise<{ success: boolean }> {
+  ): Promise<RecoveryCodesSetResponse> {
     return this.jwtPost('/mfa/recoveryCodes', jwt, { recoveryCodes }, headers);
   }
 
@@ -2804,7 +2699,7 @@ export default class AuthClient {
   async replaceRecoveryCodes(
     sessionToken: hexstring,
     headers?: Headers
-  ): Promise<{ recoveryCodes: string[] }> {
+  ): Promise<RecoveryCodesResponse> {
     return this.sessionGet('/recoveryCodes', sessionToken, headers);
   }
 
@@ -2815,7 +2710,7 @@ export default class AuthClient {
     sessionToken: hexstring,
     recoveryCodes: string[],
     headers?: Headers
-  ): Promise<{ success: boolean }> {
+  ): Promise<RecoveryCodesSetResponse> {
     return this.sessionPut(
       '/recoveryCodes',
       sessionToken,
@@ -2835,21 +2730,21 @@ export default class AuthClient {
     jwt: hexstring,
     recoveryCodes: string[],
     headers?: Headers
-  ): Promise<{ success: boolean }> {
+  ): Promise<RecoveryCodesSetResponse> {
     return this.jwtPut('/mfa/recoveryCodes', jwt, { recoveryCodes }, headers);
   }
 
   async getRecoveryCodesExist(
     sessionToken: hexstring,
     headers?: Headers
-  ): Promise<{ hasBackupCodes?: boolean; count?: number }> {
+  ): Promise<RecoveryCodesExistsResponse> {
     return this.sessionGet('/recoveryCodes/exists', sessionToken, headers);
   }
 
   async getRecoveryCodesExistWithPasswordForgotToken(
     passwordForgotToken: hexstring,
     headers?: Headers
-  ): Promise<{ hasBackupCodes?: boolean; count?: number }> {
+  ): Promise<RecoveryCodesExistsResponse> {
     return this.authedRequest(
       'GET',
       '/recoveryCodes/exists',
@@ -2864,7 +2759,7 @@ export default class AuthClient {
     sessionToken: hexstring,
     code: string,
     headers?: Headers
-  ) {
+  ): Promise<SessionVerifyRecoveryCodeResponse> {
     return this.sessionPost(
       '/session/verify/recoveryCode',
       sessionToken,
@@ -2888,11 +2783,11 @@ export default class AuthClient {
   async createRecoveryKey(
     sessionToken: hexstring,
     recoveryKeyId: string,
-    recoveryData: any,
+    recoveryData: RecoveryKeyCreateRequest['recoveryData'],
     enabled: boolean = true,
     replaceKey: boolean = false,
     headers?: Headers
-  ): Promise<{}> {
+  ): Promise<RecoveryKeyUpdateResponse> {
     return this.sessionPost(
       '/recoveryKey',
       sessionToken,
@@ -2919,11 +2814,11 @@ export default class AuthClient {
   async createRecoveryKeyWithJwt(
     jwt: string,
     recoveryKeyId: string,
-    recoveryData: any,
+    recoveryData: RecoveryKeyCreateRequest['recoveryData'],
     enabled: boolean = true,
     replaceKey: boolean = false,
     headers?: Headers
-  ): Promise<{}> {
+  ): Promise<RecoveryKeyUpdateResponse> {
     return this.jwtPost(
       '/mfa/recoveryKey',
       jwt,
@@ -2941,7 +2836,7 @@ export default class AuthClient {
     accountResetToken: hexstring,
     recoveryKeyId: string,
     headers?: Headers
-  ): Promise<RecoveryKeyData> {
+  ): Promise<RecoveryKeyGetResponse> {
     return this.authedRequest(
       'GET',
       `/recoveryKey/${recoveryKeyId}`,
@@ -2954,9 +2849,9 @@ export default class AuthClient {
 
   async updateRecoveryKeyHint(
     sessionToken: hexstring,
-    hint: string,
+    hint: RecoveryKeyHintRequest['hint'],
     headers?: Headers
-  ): Promise<{}> {
+  ): Promise<RecoveryKeyUpdateResponse> {
     return this.sessionPost(
       '/recoveryKey/hint',
       sessionToken,
@@ -3049,11 +2944,17 @@ export default class AuthClient {
    * @param headers
    * @returns
    */
-  async deleteRecoveryKeyWithJwt(jwt: string, headers?: Headers) {
+  async deleteRecoveryKeyWithJwt(
+    jwt: string,
+    headers?: Headers
+  ): Promise<RecoveryKeyUpdateResponse> {
     return this.jwtDelete('/mfa/recoveryKey', jwt, {}, headers);
   }
 
-  async recoveryKeyExists(sessionToken: hexstring, headers?: Headers) {
+  async recoveryKeyExists(
+    sessionToken: hexstring,
+    headers?: Headers
+  ): Promise<RecoveryKeyExistsResponse> {
     return this.sessionPost('/recoveryKey/exists', sessionToken, {}, headers);
   }
 
@@ -3072,34 +2973,14 @@ export default class AuthClient {
     );
   }
 
+  // The route accepts only response_type=code, which returns every field.
   async createOAuthCode(
     sessionToken: hexstring,
     clientId: string,
     state: string,
-    options: {
-      access_type?: string;
-      acr_values?: string;
-      max_age?: number;
-      keys_jwe?: string;
-      redirect_uri?: string;
-      response_type?: string;
-      scope?: string;
-      service?: string;
-      prompt?: string;
-      code_challenge_method?: string;
-      code_challenge?: string;
-    } = {},
+    options: Omit<OAuthAuthorizationRequest, 'client_id' | 'state'> = {},
     headers?: Headers
-  ): Promise<{
-    code: string;
-    state: string;
-    redirect: string;
-    // Granted scope, returned even when the client passed `scope`
-    // explicitly so the caller has a single source of truth for what
-    // was actually authorized. Currently only Firefox (via fxaOAuthLogin)
-    // consumes this field downstream; other RPs may ignore it.
-    scope: string;
-  }> {
+  ): Promise<Required<OAuthAuthorizationResponse>> {
     return this.sessionPost(
       '/oauth/authorization',
       sessionToken,
@@ -3125,14 +3006,12 @@ export default class AuthClient {
   async createOAuthToken(
     sessionToken: hexstring,
     clientId: string,
-    options: {
-      access_type?: string;
-      scope?: string;
-      ttl?: number;
-      exclude_dau?: boolean;
-    } = {},
+    options: Pick<
+      OAuthCredentialsTokenRequest,
+      'access_type' | 'scope' | 'ttl' | 'exclude_dau'
+    > = {},
     headers?: Headers
-  ) {
+  ): Promise<OAuthTokenResponse> {
     return this.sessionPost(
       '/oauth/token',
       sessionToken,
@@ -3153,7 +3032,7 @@ export default class AuthClient {
     clientId: string,
     scope: string,
     headers?: Headers
-  ) {
+  ): Promise<ScopedKeyDataResponse> {
     return this.sessionPost(
       '/account/scoped-key-data',
       sessionToken,
@@ -3165,7 +3044,9 @@ export default class AuthClient {
     );
   }
 
-  async getActiveSubscriptions(accessToken: string) {
+  async getActiveSubscriptions(
+    accessToken: string
+  ): Promise<ActiveSubscriptionsResponse> {
     return this.request(
       'GET',
       '/oauth/subscriptions/active',
@@ -3214,8 +3095,8 @@ export default class AuthClient {
     clientId: string,
     expiryGracePeriod: number | undefined,
     headers?: Headers
-  ) {
-    const payload: any = {
+  ): Promise<IdTokenVerifyResponse> {
+    const payload: IdTokenVerifyRequest = {
       id_token: idToken,
       client_id: clientId,
     };
@@ -3236,7 +3117,7 @@ export default class AuthClient {
     sessionToken: string,
     phoneNumber: string,
     headers?: Headers
-  ): Promise<{ nationalFormat?: string; success: boolean }> {
+  ): Promise<RecoveryPhoneCreateResponse> {
     return this.sessionPost(
       '/recovery_phone/create',
       sessionToken,
@@ -3256,7 +3137,7 @@ export default class AuthClient {
     jwt: string,
     phoneNumber: string,
     headers?: Headers
-  ): Promise<{ nationalFormat?: string; success: boolean }> {
+  ): Promise<RecoveryPhoneCreateResponse> {
     return this.jwtPost(
       '/mfa/recovery_phone/create',
       jwt,
@@ -3291,7 +3172,7 @@ export default class AuthClient {
     sessionToken: string,
     code: string,
     headers?: Headers
-  ): Promise<{ nationalFormat?: string }> {
+  ): Promise<RecoveryPhoneConfirmResponse> {
     return this.sessionPost(
       '/recovery_phone/confirm',
       sessionToken,
@@ -3313,31 +3194,8 @@ export default class AuthClient {
     jwt: string,
     code: string,
     headers?: Headers
-  ): Promise<{ success: boolean }> {
+  ): Promise<RecoveryPhoneConfirmResponse> {
     return this.jwtPost('/mfa/recovery_phone/confirm', jwt, { code }, headers);
-  }
-
-  /**
-   * @deprecated Prefer recoveryPhoneChangeWithJwt where possible
-   * Confirms the code sent to the new recovery phone and replaces the phone.
-   *
-   * @param sessionToken The user's current session token
-   * @param code The otp code sent to the user's phone
-   * @param headers
-   */
-  async recoveryPhoneChange(
-    sessionToken: string,
-    code: string,
-    headers?: Headers
-  ): Promise<{ nationalFormat?: string }> {
-    return this.sessionPost(
-      '/recovery_phone/change',
-      sessionToken,
-      {
-        code,
-      },
-      headers
-    );
   }
 
   /**
@@ -3352,7 +3210,7 @@ export default class AuthClient {
     jwt: string,
     code: string,
     headers?: Headers
-  ): Promise<{ nationalFormat?: string }> {
+  ): Promise<RecoveryPhoneConfirmResponse> {
     return this.jwtPost('/mfa/recovery_phone/change', jwt, { code }, headers);
   }
 
@@ -3362,7 +3220,10 @@ export default class AuthClient {
    * @param sessionToken The user's current session token
    * @param headers
    */
-  async recoveryPhoneSigninSendCode(sessionToken: string, headers?: Headers) {
+  async recoveryPhoneSigninSendCode(
+    sessionToken: string,
+    headers?: Headers
+  ): Promise<RecoveryPhoneStatusResponse> {
     return this.sessionPost(
       '/recovery_phone/signin/send_code',
       sessionToken,
@@ -3382,7 +3243,7 @@ export default class AuthClient {
     sessionToken: string,
     code: string,
     headers?: Headers
-  ) {
+  ): Promise<RecoveryPhoneStatusResponse> {
     return this.sessionPost(
       '/recovery_phone/signin/confirm',
       sessionToken,
@@ -3402,7 +3263,7 @@ export default class AuthClient {
   async recoveryPhonePasswordResetSendCode(
     passwordForgotToken: string,
     headers?: Headers
-  ) {
+  ): Promise<RecoveryPhoneStatusResponse> {
     return this.authedRequest(
       'POST',
       '/recovery_phone/reset_password/send_code',
@@ -3425,7 +3286,7 @@ export default class AuthClient {
     passwordForgotToken: string,
     code: string,
     headers?: Headers
-  ) {
+  ): Promise<RecoveryPhoneStatusResponse> {
     return this.authedRequest(
       'POST',
       '/recovery_phone/reset_password/confirm',
@@ -3455,7 +3316,10 @@ export default class AuthClient {
    * @param headers - Optional additional headers for the request
    * @returns A promise that resolves when the 2FA has been removed
    */
-  async recoveryPhoneDeleteWithJwt(jwt: string, headers?: Headers) {
+  async recoveryPhoneDeleteWithJwt(
+    jwt: string,
+    headers?: Headers
+  ): Promise<RecoveryPhoneDeleteResponse> {
     return this.jwtDelete('/mfa/recovery_phone', jwt, {}, headers);
   }
 
@@ -3465,18 +3329,17 @@ export default class AuthClient {
    * @param headers
    * @returns { exists:boolean, phoneNumber: string }
    */
-  async recoveryPhoneGet(sessionToken: string, headers?: Headers) {
+  async recoveryPhoneGet(
+    sessionToken: string,
+    headers?: Headers
+  ): Promise<RecoveryPhoneGetResponse> {
     return this.sessionGet('/recovery_phone', sessionToken, headers);
   }
 
   async recoveryPhoneGetWithPasswordForgotToken(
     passwordForgotToken: string,
     headers?: Headers
-  ): Promise<{
-    exists: boolean;
-    phoneNumber?: string;
-    nationalFormat?: string;
-  }> {
+  ): Promise<RecoveryPhoneGetResponse> {
     return this.authedRequest(
       'GET',
       '/recovery_phone',
@@ -3531,7 +3394,7 @@ export default class AuthClient {
   async beginPasskeyRegistration(
     jwt: string,
     headers?: Headers
-  ): Promise<PublicKeyCredentialCreationOptionsJSON> {
+  ): Promise<PasskeyRegistrationStartResponse> {
     return this.jwtPost('/passkey/registration/start', jwt, {}, headers);
   }
 
@@ -3567,7 +3430,7 @@ export default class AuthClient {
   async listPasskeys(
     sessionToken: hexstring,
     headers?: Headers
-  ): Promise<Passkey[]> {
+  ): Promise<PasskeyListResponse> {
     return this.sessionGet('/passkeys', sessionToken, headers);
   }
 
@@ -3582,7 +3445,7 @@ export default class AuthClient {
     jwt: string,
     credentialId: string,
     headers?: Headers
-  ): Promise<{}> {
+  ): Promise<PasskeyDeleteResponse> {
     return this.jwtDelete(
       `/passkey/${encodeURIComponent(credentialId)}`,
       jwt,
@@ -3604,7 +3467,7 @@ export default class AuthClient {
     credentialId: string,
     name: string,
     headers?: Headers
-  ): Promise<Passkey> {
+  ): Promise<PasskeyResponse> {
     return this.sessionPatch(
       `/passkey/${encodeURIComponent(credentialId)}`,
       sessionToken,
@@ -3627,7 +3490,7 @@ export default class AuthClient {
     credentialId: string,
     envelope: PasskeyWrapEnvelope,
     headers?: Headers
-  ): Promise<{ created: boolean }> {
+  ): Promise<PasskeyWrapCreateResponse> {
     return this.jwtPost(
       '/passkey/wraps',
       jwt,
@@ -3647,7 +3510,7 @@ export default class AuthClient {
   async destroySyncData(
     jwt: string,
     headers?: Headers
-  ): Promise<{ deleted: boolean }> {
+  ): Promise<SyncDataDestroyResponse> {
     // Outlives the server's 62s wait on the Sync storage service, so its
     // answer arrives instead of a client-side abort.
     return this.jwtPost('/account/sync_data/destroy', jwt, {}, headers, 64000);
@@ -3669,11 +3532,12 @@ export default class AuthClient {
     credentialId: string,
     headers?: Headers
   ): Promise<StoredPasskeyWrap> {
-    const { createdAt, ...envelope } = await this.jwtGet(
-      `/passkey/wraps/${encodeURIComponent(credentialId)}`,
-      jwt,
-      headers
-    );
+    const { createdAt, ...envelope }: PasskeyWrapGetResponse =
+      await this.jwtGet(
+        `/passkey/wraps/${encodeURIComponent(credentialId)}`,
+        jwt,
+        headers
+      );
     return { ...decodeWrapEnvelope(envelope), createdAt };
   }
 
@@ -3757,7 +3621,7 @@ export default class AuthClient {
       metricsContext?: MetricsContext;
     },
     headers?: Headers
-  ): Promise<PasskeyAuthenticationResult> {
+  ): Promise<PasskeyAuthenticationFinishResponse> {
     const payload: {
       response: PublicKeyCredentialJSON;
       challenge: string;
@@ -3826,7 +3690,7 @@ export default class AuthClient {
     response: PublicKeyCredentialJSON,
     challenge: string,
     headers?: Headers
-  ): Promise<PasskeyVerificationResult> {
+  ): Promise<PasskeyVerificationFinishResponse> {
     return this.sessionPost(
       '/passkey/verification/finish',
       sessionToken,
@@ -3990,7 +3854,7 @@ export default class AuthClient {
     sessionToken: hexstring,
     headers?: Headers
   ): Promise<{ original: string; primary: string }> {
-    const result = await this.sessionGet(
+    const result: AccountEmailsResponse = await this.sessionGet(
       '/account/emails',
       sessionToken,
       headers

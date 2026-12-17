@@ -73,18 +73,20 @@ export const SigninRecoveryChoiceContainer = ({
         const { phoneNumber, nationalFormat } =
           await authClient.recoveryPhoneGet(signinState.sessionToken);
 
-        const { maskedPhoneNumber, lastFourPhoneDigits } = formatPhoneNumber({
-          phoneNumber,
-          nationalFormat,
-          ftlMsgResolver,
-        });
-        setPhoneData({
-          phoneNumber,
-          nationalFormat,
-          maskedPhoneNumber,
-          lastFourPhoneDigits,
-        });
-        phoneSuccess = true;
+        if (phoneNumber) {
+          const { maskedPhoneNumber, lastFourPhoneDigits } = formatPhoneNumber({
+            phoneNumber,
+            nationalFormat: nationalFormat ?? null,
+            ftlMsgResolver,
+          });
+          setPhoneData({
+            phoneNumber,
+            nationalFormat: nationalFormat ?? '',
+            maskedPhoneNumber,
+            lastFourPhoneDigits,
+          });
+          phoneSuccess = true;
+        }
       } catch (err) {
         const handledError = getHandledError(err);
         // Critical errors should stop everything

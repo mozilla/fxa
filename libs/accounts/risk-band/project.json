@@ -1,0 +1,49 @@
+{
+  "name": "accounts-risk-band",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/accounts/risk-band/src",
+  "projectType": "library",
+  "tags": ["scope:shared:lib"],
+  "targets": {
+    "build": {
+      "dependsOn": ["build-ts"],
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "echo Build complete"
+      }
+    },
+    "build-ts": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/accounts/risk-band",
+        "main": "libs/accounts/risk-band/src/index.ts",
+        "tsConfig": "libs/accounts/risk-band/tsconfig.lib.json",
+        "assets": ["libs/accounts/risk-band/*.md"]
+      }
+    },
+    "test-unit": {
+      "executor": "@nx/jest:jest",
+      "outputs": [
+        "{workspaceRoot}/coverage/{projectRoot}",
+        "{workspaceRoot}/artifacts/tests/{projectName}"
+      ],
+      "options": {
+        "jestConfig": "libs/accounts/risk-band/jest.config.ts",
+        "passWithNoTests": true,
+        "testPathPatterns": ["^(?!.*\\.in\\.spec\\.ts$).*$"]
+      }
+    },
+    "test-integration": {
+      "executor": "@nx/jest:jest",
+      "outputs": [
+        "{workspaceRoot}/coverage/{projectRoot}",
+        "{workspaceRoot}/artifacts/tests/{projectName}"
+      ],
+      "options": {
+        "jestConfig": "libs/accounts/risk-band/jest.config.ts",
+        "testPathPatterns": ["\\.in\\.spec\\.ts$"]
+      }
+    }
+  }
+}

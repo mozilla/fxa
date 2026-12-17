@@ -4,7 +4,20 @@
 
 import { createMock, DeepMocked } from '@golevelup/ts-jest';
 import { PasskeyService } from '@fxa/accounts/passkey';
-import type { Schema } from 'joi';
+import {
+  accountCreateResponseSchema,
+  accountEmailBounceStatusResponseSchema,
+  accountEmailsResponseSchema,
+  accountKeysResponseSchema,
+  accountLoginResponseSchema,
+  accountProfileResponseSchema,
+  accountResponseSchema,
+  accountStatusQuerySchema,
+  accountStatusRequestSchema,
+  accountStatusResponseSchema,
+} from '@fxa/accounts/dto';
+import { zodValidator } from './utils/zod';
+import Joi from 'joi';
 import { StatsD } from 'hot-shots';
 import { AuthLogger as AuthLoggerType } from '../types';
 import {
@@ -14,6 +27,7 @@ import {
 
 const mocks = require('../../test/mocks');
 const { getRoute } = require('../../test/routes_helpers');
+const validators = require('./validators');
 const {
   DeleteAccountTasks,
   ReasonForDeletion,
@@ -578,6 +592,20 @@ describe('/account/reset', () => {
         errno: error.recoveryKeyNotFound().errno,
       });
       expect(mockDB.resetAccount).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('reset account with an already-consumed account reset token', () => {
+    beforeEach(() => {
+      mockDB.consumeAccountResetToken = jest.fn(() =>
+        Promise.reject(error.invalidToken())
+      );
+    });
+
+    it('rejects with invalidToken', async () => {
+      await expect(runTest(route, mockRequest)).rejects.toMatchObject({
+        errno: error.invalidToken().errno,
+      });
     });
   });
 
@@ -1533,6 +1561,30 @@ describe('/account/create', () => {
       })
     );
   });
+
+  it.each([
+    'first.last.@example.com',
+    'fi..rst@example.com',
+    'first@example.123',
+  ])('rejects %s in the payload schema', (email) => {
+    const { route } = setup();
+    expect(() =>
+      (route.options as any).validate.payload.validate({
+        email,
+        authPW: new Array(65).join('f'),
+      })
+    ).toThrow();
+  });
+
+  it('accepts a normal address in the payload schema', () => {
+    const { route } = setup();
+    expect(() =>
+      (route.options as any).validate.payload.validate({
+        email: 'user@example.com',
+        authPW: new Array(65).join('f'),
+      })
+    ).not.toThrow();
+  });
 });
 
 describe('/account/status', () => {
@@ -1791,14 +1843,19 @@ describe('/account/status', () => {
     it('is rejected by the response schema', () => {
       const { route } = setupStatusRoute();
 
-      const { error } = route.options.response.schema.validate({
-        exists: true,
-        hasPasskeyWraps: true,
-      });
+      let error: any;
+      try {
+        route.options.response.schema.validate({
+          exists: true,
+          hasPasskeyWraps: true,
+        });
+      } catch (err) {
+        error = err;
+      }
 
       expect(
         error?.details.some(
-          (detail) => detail.context?.key === 'hasPasskeyWraps'
+          (detail: any) => detail.context?.key === 'hasPasskeyWraps'
         )
       ).toBe(true);
     });
@@ -4156,8 +4213,8 @@ describe('/account/destroy', () => {
     const route = buildRoute();
 
     return runTest(route, mockRequest, () => {
-      expect(mockDB.accountRecord).toHaveBeenCalledTimes(1);
-      expect(mockDB.accountRecord).toHaveBeenCalledWith(email);
+      expect(mockDB.account).toHaveBeenCalledTimes(1);
+      expect(mockDB.account).toHaveBeenCalledWith(uid);
 
       expect(mockAccountQuickDelete).toHaveBeenCalledTimes(1);
       expect(mockAccountQuickDelete).toHaveBeenCalledWith(
@@ -4196,8 +4253,8 @@ describe('/account/destroy', () => {
       output: { statusCode: 500 },
     });
 
-    expect(mockDB.accountRecord).toHaveBeenCalledTimes(1);
-    expect(mockDB.accountRecord).toHaveBeenCalledWith(email);
+    expect(mockDB.account).toHaveBeenCalledTimes(1);
+    expect(mockDB.account).toHaveBeenCalledWith(uid);
     expect(mockAccountQuickDelete).toHaveBeenCalledTimes(1);
     // Crucially: the cloud task is NOT enqueued and the user is NOT told
     // the deletion succeeded when the immediate cleanup failed.
@@ -4207,7 +4264,7 @@ describe('/account/destroy', () => {
 
   it('should surface ACCOUNT_UNKNOWN and skip deletion when checkPassword races a concurrent destroy', async () => {
     // Reproduce FXA-11660: the row is deleted by a concurrent /account/destroy
-    // between accountRecord() and checkPassword(). DB.checkPassword translates
+    // between account() and checkPassword(). DB.checkPassword translates
     // the resulting notFound into ACCOUNT_UNKNOWN; the route must propagate it
     // without enqueueing follow-up work or claiming success.
     const accountRoutes = makeRoutes({
@@ -4233,7 +4290,7 @@ describe('/account/destroy', () => {
       output: { statusCode: 400 },
     });
 
-    expect(mockDB.accountRecord).toHaveBeenCalledTimes(1);
+    expect(mockDB.account).toHaveBeenCalledTimes(1);
     expect(mockAccountQuickDelete).not.toHaveBeenCalled();
     expect(mockAccountTasksDeleteAccount).not.toHaveBeenCalled();
     expect(glean.account.deleteComplete).not.toHaveBeenCalled();
@@ -4269,15 +4326,13 @@ describe('/account/destroy', () => {
     });
 
     it('accepts originalLoginEmail in the payload schema', () => {
-      const { error: validationError } = (
-        buildRoute().options as any
-      ).validate.payload.validate({
-        email: 'primary@example.com',
-        authPW: new Array(65).join('f'),
-        originalLoginEmail: 'primary@example.com',
-      });
-
-      expect(validationError).toBeUndefined();
+      expect(() =>
+        (buildRoute().options as any).validate.payload.validate({
+          email: 'primary@example.com',
+          authPW: new Array(65).join('f'),
+          originalLoginEmail: 'primary@example.com',
+        })
+      ).not.toThrow();
     });
   });
 
@@ -4293,8 +4348,8 @@ describe('/account/destroy', () => {
     const route = buildRoute();
 
     return runTest(route, mockRequest, () => {
-      expect(mockDB.accountRecord).toHaveBeenCalledTimes(1);
-      expect(mockDB.accountRecord).toHaveBeenCalledWith(email);
+      expect(mockDB.account).toHaveBeenCalledTimes(1);
+      expect(mockDB.account).toHaveBeenCalledWith(uid);
       expect(mockAccountQuickDelete).toHaveBeenCalledTimes(1);
       expect(mockAccountQuickDelete).toHaveBeenCalledWith(
         uid,
@@ -4313,29 +4368,23 @@ describe('/account/destroy', () => {
     });
   });
 
-  it('should fail for mismatch session and account uid', async () => {
-    mockDB = { ...mocks.mockDB({ email, uid }) };
-    mockRequest = mocks.mockRequest({
-      credentials: {
-        uid: 'anotherone',
-        email: `another@one.net`,
-        tokenVerified,
-      },
-      log: mockLog,
-      payload: {
-        email,
-      },
-    });
+  it('deletes the session account when the payload email now belongs to another account', async () => {
+    // The signup email was removed from this account and re-registered
+    // elsewhere; it is still the v1 password salt the client sends.
+    mockDB.accountRecord = jest.fn(() =>
+      Promise.resolve({ uid: 'someone-else', email })
+    );
     const route = buildRoute();
 
-    await expect(runTest(route, mockRequest)).rejects.toMatchObject({
-      errno: 102,
-    });
-    expect(mockCustoms.flag).toHaveBeenCalledTimes(1);
-    expect(mockCustoms.flag).toHaveBeenCalledWith('63.245.221.32', {
-      email,
-      errno: 102,
-    });
+    await runTest(route, mockRequest);
+
+    expect(mockDB.accountRecord).not.toHaveBeenCalled();
+    expect(mockDB.account).toHaveBeenCalledWith(uid);
+    expect(mockAccountQuickDelete).toHaveBeenCalledWith(
+      uid,
+      ReasonForDeletion.UserRequested
+    );
+    expect(mockCustoms.flag).not.toHaveBeenCalled();
   });
 });
 
@@ -4699,6 +4748,330 @@ describe('/account/email_bounce_status', () => {
       );
     });
   });
+
+  it('validates with the shared DTOs and matches the Joi payload', () => {
+    const { validate, response } = buildRoute().options;
+    expect(response.schema.zodSchema).toBe(
+      accountEmailBounceStatusResponseSchema
+    );
+    // Joi reference schema for the parity check.
+    const joiPayload = Joi.object({ email: validators.email().required() });
+    for (const payload of [
+      { email },
+      { email, other: 'x' },
+      { email: 'user@é' },
+      { email: 'bad' },
+      { email: '' },
+      {},
+    ]) {
+      const joi = joiPayload.validate(payload, { stripUnknown: true });
+      let zod;
+      try {
+        zod = validate.payload.validate(payload);
+      } catch {
+        zod = 'invalid';
+      }
+      expect([payload, zod]).toEqual([
+        payload,
+        joi.error ? 'invalid' : joi.value,
+      ]);
+    }
+  });
+});
+
+describe('/account/status validation', () => {
+  const routes = makeRoutes({});
+  const options = (method: string) =>
+    getRoute(routes, '/account/status', method).options;
+  // Request validation runs with the server's stripUnknown: true.
+  const joiResult = (schema: Joi.Schema, value: unknown) => {
+    const { error, value: out } = schema.validate(value, {
+      stripUnknown: true,
+    });
+    return error ? 'invalid' : out;
+  };
+  const zodResult = (validator: any, value: unknown) => {
+    try {
+      return validator.validate(value);
+    } catch {
+      return 'invalid';
+    }
+  };
+  // Joi reference schemas for the parity checks.
+  const joiQuery = Joi.object({
+    uid: Joi.string().min(32).max(32).regex(validators.HEX_STRING),
+  });
+  const joiPayload = Joi.object({
+    email: validators.email().required(),
+    thirdPartyAuthStatus: Joi.boolean().optional().default(false),
+    checkDomain: Joi.optional(),
+    clientId: Joi.string().optional(),
+    service: validators.service.optional(),
+  });
+
+  it('uses the shared DTOs', () => {
+    expect(options('GET').validate.query.zodSchema).toBe(
+      accountStatusQuerySchema
+    );
+    expect(options('POST').response.schema.zodSchema).toBe(
+      accountStatusResponseSchema
+    );
+  });
+
+  it.each([
+    'thirdPartyAuthStatus',
+    'checkDomain',
+    'clientId',
+    'service',
+  ] as const)('uses the shared DTO for the POST payload field %s', (key) => {
+    expect(options('POST').validate.payload.zodSchema.shape[key]).toBe(
+      accountStatusRequestSchema.shape[key]
+    );
+  });
+
+  it.each([
+    {},
+    { uid: '0123456789abcdef0123456789abcdef' },
+    { uid: '0123456789ABCDEF0123456789ABCDEF' },
+    { uid: 'abc' },
+    { uid: 'z'.repeat(32) },
+    { uid: '' },
+    { uid: '0123456789abcdef0123456789abcdef', unknownKey: '1' },
+  ])('GET query %p matches Joi', (query) => {
+    expect(zodResult(options('GET').validate.query, query)).toEqual(
+      joiResult(joiQuery, query)
+    );
+  });
+
+  it.each([
+    {},
+    { email: 'user@example.com' },
+    { email: 'bad' },
+    { email: 'user@é' },
+    { email: 'user@example.com', unknownKey: true },
+    { email: 'user@example.com', thirdPartyAuthStatus: true },
+    { email: 'user@example.com', thirdPartyAuthStatus: 'FALSE' },
+    { email: 'user@example.com', thirdPartyAuthStatus: 'yes' },
+    { email: 'user@example.com', checkDomain: true },
+    { email: 'user@example.com', checkDomain: 'x' },
+    { email: 'user@example.com', clientId: 'abc' },
+    { email: 'user@example.com', clientId: '' },
+    { email: 'user@example.com', service: 'sync' },
+    { email: 'user@example.com', service: 's'.repeat(17) },
+  ])('POST payload %p matches Joi', (payload) => {
+    expect(zodResult(options('POST').validate.payload, payload)).toEqual(
+      joiResult(joiPayload, payload)
+    );
+  });
+
+  it.each([
+    { exists: false },
+    {
+      exists: true,
+      hasLinkedAccount: false,
+      hasPassword: true,
+      hasPasskey: false,
+      invalidDomain: undefined,
+      passwordlessSupported: true,
+    },
+  ])('POST accepts the handler response %p', (response) => {
+    expect(() =>
+      options('POST').response.schema.validate(response)
+    ).not.toThrow();
+  });
+});
+
+describe('account create, login, keys, reset and destroy validation', () => {
+  const routes = makeRoutes({
+    config: { smtp: { redirectDomain: 'example.com' } },
+  });
+  const options = (path: string, method = 'POST') =>
+    getRoute(routes, path, method).options;
+  // Request validation runs with the server's stripUnknown: true.
+  const joiResult = (schema: Joi.Schema, value: unknown) => {
+    const { error, value: out } = schema.validate(value, {
+      stripUnknown: true,
+    });
+    return error ? 'invalid' : out;
+  };
+  const zodResult = (validator: any, value: unknown) => {
+    try {
+      return validator.validate(value);
+    } catch {
+      return 'invalid';
+    }
+  };
+  const hex = (c: string) => c.repeat(64);
+  const email = 'user@example.com';
+  const authPW = hex('a');
+  const clientSalt =
+    'identity.mozilla.com/picl/v1/quickStretchV2:0123456789abcdef0123456789abcdef';
+  const v2 = {
+    authPWVersion2: hex('b'),
+    wrapKb: hex('c'),
+    wrapKbVersion2: hex('d'),
+    clientSalt,
+  };
+  // Joi reference schemas for the parity checks.
+  const redirectTo = validators.redirectTo('example.com').optional();
+  const metricsContext = require('../metrics/context').schema;
+  const joiCreatePayload = Joi.object({
+    email: validators.strictEmail().required(),
+    authPW: validators.authPW,
+    authPWVersion2: validators.authPWVersion2.optional(),
+    wrapKb: validators.wrapKb.optional(),
+    wrapKbVersion2: validators.wrapKb.optional(),
+    clientSalt: validators.clientSalt.optional(),
+    service: validators.service,
+    redirectTo,
+    resume: Joi.string().max(2048).optional(),
+    metricsContext,
+    style: Joi.string().allow('trailhead').optional(),
+    verificationMethod: validators.verificationMethod.optional(),
+  }).and('authPWVersion2', 'wrapKb', 'wrapKbVersion2', 'clientSalt');
+  const joiLoginPayload = Joi.object({
+    email: validators.email().required(),
+    authPW: validators.authPW,
+    service: validators.service,
+    redirectTo,
+    resume: Joi.string().optional(),
+    reason: Joi.string().max(16).optional(),
+    unblockCode: Joi.string().regex(validators.BASE_36).length(8).optional(),
+    metricsContext,
+    originalLoginEmail: validators.email().optional(),
+    verificationMethod: validators.verificationMethod.optional(),
+    sendSigninVerificationEmail: Joi.boolean().optional(),
+  });
+  const joiKeysQuery = Joi.object({
+    keys: Joi.boolean().optional(),
+    service: validators.service,
+  });
+  const joiResetPayload = Joi.object({
+    authPW: validators.authPW,
+    authPWVersion2: validators.authPW.optional(),
+    wrapKb: validators.wrapKb.optional(),
+    wrapKbVersion2: validators.wrapKb.optional(),
+    clientSalt: validators.clientSalt.optional(),
+    recoveryKeyId: validators.recoveryKeyId.optional(),
+    sessionToken: Joi.boolean().optional(),
+    isFirefoxMobileClient: Joi.boolean().optional(),
+    includeRecoveryKeyPrompt: Joi.boolean().optional(),
+  }).custom((value, helper) => {
+    if (value.authPWVersion2 && !value.wrapKb) {
+      return helper.error('any.invalid');
+    }
+    if (value.authPWVersion2 && !value.wrapKbVersion2) {
+      return helper.error('any.invalid');
+    }
+    if (value.authPWVersion2 && !value.clientSalt) {
+      return helper.error('any.invalid');
+    }
+    if (!value.authPWVersion2 && value.recoveryKeyId && !value.wrapKb) {
+      return helper.error('any.invalid');
+    }
+    if (!value.authPWVersion2 && value.wrapKb && !value.recoveryKeyId) {
+      return helper.error('any.invalid');
+    }
+    return value;
+  });
+  const joiDestroyPayload = Joi.object({
+    email: validators.email().required(),
+    authPW: validators.authPW,
+    originalLoginEmail: validators.email().optional(),
+  });
+
+  it.each([
+    { keys: 'FALSE', service: 'sync' },
+    { keys: 'yes' },
+    { keys: true, unknownKey: '1' },
+  ])('create query %p matches Joi', (query) => {
+    expect(zodResult(options('/account/create').validate.query, query)).toEqual(
+      joiResult(joiKeysQuery, query)
+    );
+  });
+
+  it.each([
+    {},
+    { email, authPW },
+    { email, authPW, unknownKey: 1 },
+    { email, authPW, ...v2 },
+    { email, authPW, ...v2, clientSalt: undefined },
+    { email, authPW, wrapKb: hex('c') },
+    { email, authPW, ...v2, clientSalt: 'nope' },
+    { email: 'first.last.@example.com', authPW },
+    { email, authPW: 'abc' },
+    { email, authPW, redirectTo: 'https://example.com/x' },
+    { email, authPW, redirectTo: 'https://evil.com/x' },
+    { email, authPW, resume: '' },
+    { email, authPW, style: 'trailhead' },
+    { email, authPW, verificationMethod: 'email-otp' },
+    { email, authPW, verificationMethod: 'sms' },
+    { email, authPW, metricsContext: { flowId: hex('e'), flowBeginTime: 1 } },
+  ])('create payload %p matches Joi', (payload) => {
+    expect(
+      zodResult(options('/account/create').validate.payload, payload)
+    ).toEqual(joiResult(joiCreatePayload, payload));
+  });
+
+  it.each([
+    {},
+    { email, authPW },
+    { email, authPW, unknownKey: 1 },
+    { email: 'bad', authPW },
+    { email, authPW, unblockCode: 'ABCD1234' },
+    { email, authPW, unblockCode: 'ABC' },
+    { email, authPW, reason: 'r'.repeat(17) },
+    { email, authPW, sendSigninVerificationEmail: 'false' },
+    { email, authPW, originalLoginEmail: email },
+    { email, authPW, redirectTo: 'https://evil.com/x' },
+  ])('login payload %p matches Joi', (payload) => {
+    expect(
+      zodResult(options('/account/login').validate.payload, payload)
+    ).toEqual(joiResult(joiLoginPayload, payload));
+  });
+
+  it.each([
+    { authPW },
+    { authPW, unknownKey: 1 },
+    { authPW, ...v2 },
+    { authPW, ...v2, wrapKbVersion2: undefined },
+    { authPW, authPWVersion2: hex('b') },
+    { authPW, wrapKb: hex('c') },
+    { authPW, recoveryKeyId: 'ab' },
+    { authPW, wrapKb: hex('c'), recoveryKeyId: 'ab' },
+    { authPW, ...v2, recoveryKeyId: 'ab' },
+    { authPW, sessionToken: 'true', isFirefoxMobileClient: 'false' },
+    { authPW, includeRecoveryKeyPrompt: 'yes' },
+    {},
+  ])('reset payload %p matches Joi', (payload) => {
+    expect(
+      zodResult(options('/account/reset').validate.payload, payload)
+    ).toEqual(joiResult(joiResetPayload, payload));
+  });
+
+  it.each([
+    {},
+    { email, authPW },
+    { email, authPW, unknownKey: 1 },
+    { email, authPW, originalLoginEmail: 'bad' },
+    { email: 'user@é', authPW },
+  ])('destroy payload %p matches Joi', (payload) => {
+    expect(
+      zodResult(options('/account/destroy').validate.payload, payload)
+    ).toEqual(joiResult(joiDestroyPayload, payload));
+  });
+
+  it('uses the shared response DTOs', () => {
+    expect(options('/account/create').response.schema.zodSchema).toBe(
+      accountCreateResponseSchema
+    );
+    expect(options('/account/login').response.schema.zodSchema).toBe(
+      accountLoginResponseSchema
+    );
+    expect(options('/account/keys', 'GET').response.schema.zodSchema).toBe(
+      accountKeysResponseSchema
+    );
+  });
 });
 
 describe('/account/metrics_opt', () => {
@@ -4763,6 +5136,44 @@ describe('/account/metrics_opt', () => {
       expect(setMetricsOptStub).toHaveBeenCalledWith(uid, 'in');
     });
   });
+
+  describe('Zod schemas match the Joi schemas they replace', () => {
+    // Each side gives [input, the stripped value or 'invalid'].
+    const answers = (
+      joi: Joi.Schema,
+      zod: any,
+      inputs: unknown[],
+      strip: boolean
+    ) =>
+      inputs.map((input) => {
+        const { error, value } = joi.validate(input, { stripUnknown: strip });
+        let out: unknown;
+        try {
+          out = zod.validate(input);
+        } catch {
+          out = 'invalid';
+        }
+        return { zod: [input, out], joi: [input, error ? 'invalid' : value] };
+      });
+
+    it('accepts and rejects the same payloads', () => {
+      const joiPayload = Joi.object({
+        state: Joi.string().valid('in', 'out').required(),
+      });
+      const { validate } = buildRoute(jest.fn()).options;
+      const inputs = [
+        { state: 'in' },
+        { state: 'out', metricsContext: { flowId: 'x' } },
+        { state: 'maybe' },
+        { state: '' },
+        { state: 1 },
+        {},
+      ];
+      for (const pair of answers(joiPayload, validate.payload, inputs, true)) {
+        expect(pair.zod).toEqual(pair.joi);
+      }
+    });
+  });
 });
 
 describe('/account/emails', () => {
@@ -4795,10 +5206,26 @@ describe('/account/emails', () => {
       originalEmail: 'signup@example.com',
       primaryEmail: 'signup+1@example.com',
     });
+    expect(() => route.options.response.schema.validate(resp)).not.toThrow();
+  });
+
+  it('validates its response with the shared DTO', () => {
+    expect(route.options.response.schema.zodSchema).toBe(
+      accountEmailsResponseSchema
+    );
   });
 });
 
-describe('/account response schema - passkeys', () => {
+describe('/account/profile response schema', () => {
+  it('validates its response with the shared DTO', () => {
+    const route = getRoute(makeRoutes({}), '/account/profile', 'GET');
+    expect(route.options.response.schema.zodSchema).toBe(
+      accountProfileResponseSchema
+    );
+  });
+});
+
+describe('/account response schema', () => {
   const VALID_PASSKEY = {
     credentialId: 'A_z-09Aa',
     name: 'Work laptop',
@@ -4812,30 +5239,29 @@ describe('/account response schema - passkeys', () => {
     hasPasswordlessSync: false,
   };
 
-  let schema: Schema;
+  let schema: ReturnType<typeof zodValidator>;
 
   beforeEach(() => {
     const routes = makeRoutes({});
     schema = getRoute(routes, '/account', 'GET').options.response.schema;
   });
 
-  it('accepts a well-formed passkey', () => {
-    const { error } = schema.validate({ passkeys: [VALID_PASSKEY] });
-    expect(error).toBeUndefined();
+  it('validates its response with the shared DTO', () => {
+    expect(schema.zodSchema).toBe(accountResponseSchema);
   });
 
-  // The shared schema itself is covered in passkeys.spec.ts; this checks wiring.
+  it('accepts a well-formed passkey', () => {
+    expect(() => schema.validate({ passkeys: [VALID_PASSKEY] })).not.toThrow();
+  });
+
+  // The shared schema itself is covered in accounts-dto; this checks wiring.
   it('rejects an aaguid that is not a hyphenated UUID', () => {
-    const { error } = schema.validate({
-      passkeys: [
-        { ...VALID_PASSKEY, aaguid: 'adce000235bcc60a648b0b25f1f05503' },
-      ],
-    });
-    expect(error?.details).toEqual([
-      expect.objectContaining({
-        context: expect.objectContaining({ key: 'aaguid' }),
-        type: 'string.pattern.base',
-      }),
-    ]);
+    expect(() =>
+      schema.validate({
+        passkeys: [
+          { ...VALID_PASSKEY, aaguid: 'adce000235bcc60a648b0b25f1f05503' },
+        ],
+      })
+    ).toThrow('"passkeys[0].aaguid" is invalid');
   });
 });

@@ -7,8 +7,11 @@ import { createTestServer, TestServerInstance } from '../support/helpers/test-se
 const Client = require('../client')();
 
 let server: TestServerInstance;
+let tokens: any;
 
 beforeAll(async () => {
+  const config = require('../../config').default.getProperties();
+  tokens = require('../../lib/tokens')({ trace: () => {} }, config);
   server = await createTestServer({
     configOverrides: {
       securityHistory: { ipProfiling: { allowedRecency: 0 } },
@@ -124,13 +127,10 @@ describe.each(testVersions)(
 
       client.options = { ...client.options, email: secondEmail };
 
-      try {
-        await client.requestVerifyEmail();
-        fail('Should not have succeeded in sending verification code');
-      } catch (err: any) {
-        expect(err.code).toBe(400);
-        expect(err.errno).toBe(150);
-      }
+      await expect(client.requestVerifyEmail()).rejects.toMatchObject({
+        code: 400,
+        errno: 150,
+      });
     });
 
     it('should be able to upgrade unverified session to verified session', async () => {
@@ -169,5 +169,46 @@ describe.each(testVersions)(
       result = await client.sessionStatus();
       expect(result.state).toBe('verified');
     });
+
+    it('contract: GET /recovery_email/status returns email and verification flags', async () => {
+      const email = server.uniqueEmail();
+      const client = await Client.create(
+        server.publicUrl,
+        email,
+        'something',
+        testOptions
+      );
+      expect(await client.api.recoveryEmailStatus(client.sessionToken)).toEqual(
+        {
+          email,
+          verified: false,
+          sessionVerified: false,
+          emailVerified: false,
+        }
+      );
+    });
+
+    it.each([
+      { body: 'an empty body', payload: {} },
+      { body: 'an unknown key', payload: { unknownKey: true } },
+    ])(
+      'contract: POST /recovery_email/resend_code succeeds with $body',
+      async ({ payload }) => {
+        const client = await Client.create(
+          server.publicUrl,
+          server.uniqueEmail(),
+          'something',
+          testOptions
+        );
+        const token = await tokens.SessionToken.fromHex(client.sessionToken);
+        const response = await client.api.doRequest(
+          'POST',
+          `${client.api.baseURL}/recovery_email/resend_code`,
+          token,
+          payload
+        );
+        expect(response).toEqual({});
+      }
+    );
   }
 );

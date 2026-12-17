@@ -10,15 +10,26 @@ const ajv = new Ajv();
 const hex = (v) => (Buffer.isBuffer(v) ? v.toString('hex') : v);
 const { AppError: error } = require('@fxa/accounts/errors');
 const fs = require('fs');
-const isA = require('joi');
 const path = require('path');
-const validators = require('./validators');
+const {
+  deviceCommandsQuerySchema,
+  deviceCommandsResponseSchema,
+  deviceDestroyRequestSchema,
+  deviceEmptyResponseSchema,
+  deviceInvokeCommandRequestSchema,
+  deviceInvokeCommandResponseSchema,
+  deviceListItemSchema,
+  deviceRequestSchema,
+  deviceResponseSchema,
+  devicesNotifyRequestSchema,
+  devicesQuerySchema,
+} = require('@fxa/accounts/dto');
+const { z } = require('zod');
+const { zodValidator } = require('./utils/zod');
 
 const DEVICES_AND_SERVICES_DOCS =
   require('../../docs/swagger/devices-and-sessions-api').default;
-const DESCRIPTION = require('../../docs/swagger/shared/descriptions').default;
-const HEX_STRING = validators.HEX_STRING;
-const DEVICES_SCHEMA = require('../devices').schema;
+const { pushCallback } = require('../devices');
 const PUSH_PAYLOADS_SCHEMA_PATH = path.resolve(
   __dirname,
   '../pushpayloads.schema.json'
@@ -102,37 +113,18 @@ module.exports = (
           strategies: ['sessionTokenBearer', 'sessionToken', 'refreshToken'],
         },
         validate: {
-          payload: isA
-            .object({
-              id: DEVICES_SCHEMA.id.optional(),
-              name: DEVICES_SCHEMA.name.optional(),
-              type: DEVICES_SCHEMA.type.optional(),
-              pushCallback: DEVICES_SCHEMA.pushCallback.optional(),
-              pushPublicKey: DEVICES_SCHEMA.pushPublicKey.optional(),
-              pushAuthKey: DEVICES_SCHEMA.pushAuthKey.optional(),
-              availableCommands: DEVICES_SCHEMA.availableCommands.optional(),
-              // Some versions of desktop firefox send a zero-length
-              // "capabilities" array, for historical reasons.
-              // We accept but ignore it.
-              capabilities: isA.array().length(0).optional(),
+          payload: zodValidator(
+            deviceRequestSchema.safeExtend({
+              pushCallback: pushCallback.optional(),
             })
-            .and('pushCallback', 'pushPublicKey', 'pushAuthKey'),
+          ),
         },
         response: {
-          schema: isA
-            .object({
-              id: DEVICES_SCHEMA.id.required(),
-              createdAt: isA.number().positive().optional(),
-              name: DEVICES_SCHEMA.nameResponse.optional(),
-              type: DEVICES_SCHEMA.type.optional(),
-              pushCallback: DEVICES_SCHEMA.pushCallback.optional(),
-              pushPublicKey: DEVICES_SCHEMA.pushPublicKey.optional(),
-              pushAuthKey: DEVICES_SCHEMA.pushAuthKey.optional(),
-              pushEndpointExpired:
-                DEVICES_SCHEMA.pushEndpointExpired.optional(),
-              availableCommands: DEVICES_SCHEMA.availableCommands.optional(),
+          schema: zodValidator(
+            deviceResponseSchema.safeExtend({
+              pushCallback: pushCallback.optional(),
             })
-            .and('pushCallback', 'pushPublicKey', 'pushAuthKey'),
+          ),
         },
       },
       handler: async function (request) {
@@ -194,46 +186,13 @@ module.exports = (
       options: {
         ...DEVICES_AND_SERVICES_DOCS.ACCOUNT_DEVICE_COMMANDS_GET,
         validate: {
-          query: isA.object({
-            index: isA.number().optional().description(DESCRIPTION.indexQuery),
-            limit: isA
-              .number()
-              .optional()
-              .min(0)
-              .max(100)
-              .default(100)
-              .description(DESCRIPTION.limit),
-          }),
+          query: zodValidator(deviceCommandsQuerySchema),
         },
         auth: {
           strategies: ['sessionTokenBearer', 'sessionToken', 'refreshToken'],
         },
         response: {
-          schema: isA
-            .object({
-              index: isA
-                .number()
-                .required()
-                .description(DESCRIPTION.indexSchema),
-              last: isA.boolean().optional().description(DESCRIPTION.last),
-              messages: isA
-                .array()
-                .items(
-                  isA.object({
-                    index: isA.number().required(),
-                    data: isA
-                      .object({
-                        command: isA.string().max(255).required(),
-                        payload: isA.object().required(),
-                        sender: DEVICES_SCHEMA.id.optional(),
-                      })
-                      .required(),
-                  })
-                )
-                .optional()
-                .description(DESCRIPTION.messages),
-            })
-            .and('last', 'messages'),
+          schema: zodValidator(deviceCommandsResponseSchema),
         },
       },
       handler: async function (request) {
@@ -299,27 +258,10 @@ module.exports = (
           strategies: ['sessionTokenBearer', 'sessionToken', 'refreshToken'],
         },
         validate: {
-          payload: isA.object({
-            target: DEVICES_SCHEMA.id
-              .required()
-              .description(DESCRIPTION.target),
-            command: isA.string().required().description(DESCRIPTION.command),
-            payload: isA.object().required().description(DESCRIPTION.payload),
-            ttl: isA
-              .number()
-              .integer()
-              .min(0)
-              .max(10000000)
-              .optional()
-              .description(DESCRIPTION.ttl),
-          }),
+          payload: zodValidator(deviceInvokeCommandRequestSchema),
         },
         response: {
-          schema: isA.object({
-            enqueued: isA.boolean().optional(),
-            notified: isA.boolean().optional(),
-            notifyError: isA.string().optional(),
-          }),
+          schema: zodValidator(deviceInvokeCommandResponseSchema),
         },
       },
       handler: async function (request) {
@@ -448,51 +390,10 @@ module.exports = (
           strategies: ['sessionTokenBearer', 'sessionToken', 'refreshToken'],
         },
         validate: {
-          payload: isA.alternatives().try(
-            isA.object({
-              to: isA
-                .string()
-                .valid('all')
-                .required()
-                .description(DESCRIPTION.to),
-              _endpointAction: isA.string().valid('accountVerify').optional(),
-              excluded: isA
-                .array()
-                .items(isA.string().length(32).regex(HEX_STRING))
-                .optional()
-                .description(DESCRIPTION.excluded),
-              payload: isA
-                .object()
-                .when('_endpointAction', {
-                  is: 'accountVerify',
-                  then: isA.required(),
-                  otherwise: isA.required(),
-                })
-                .description(DESCRIPTION.pushPayload),
-              TTL: isA
-                .number()
-                .integer()
-                .min(0)
-                .optional()
-                .description(DESCRIPTION.ttlPushNotification),
-            }),
-            isA.object({
-              to: isA
-                .array()
-                .items(isA.string().length(32).regex(HEX_STRING))
-                .required(),
-              _endpointAction: isA.string().valid('accountVerify').optional(),
-              payload: isA.object().when('_endpointAction', {
-                is: 'accountVerify',
-                then: isA.required(),
-                otherwise: isA.required(),
-              }),
-              TTL: isA.number().integer().min(0).optional(),
-            })
-          ),
+          payload: zodValidator(devicesNotifyRequestSchema),
         },
         response: {
-          schema: isA.object({}),
+          schema: zodValidator(deviceEmptyResponseSchema),
         },
       },
       handler: async function (request) {
@@ -587,41 +488,15 @@ module.exports = (
           strategies: ['sessionTokenBearer', 'sessionToken', 'refreshToken'],
         },
         validate: {
-          query: isA.object({
-            filterIdleDevicesTimestamp: isA
-              .number()
-              .description(DESCRIPTION.filterIdleDevicesTimestamp)
-              .optional(),
-          }),
+          query: zodValidator(devicesQuerySchema),
         },
         response: {
-          schema: isA.array().items(
-            isA
-              .object({
-                id: DEVICES_SCHEMA.id.required(),
-                isCurrentDevice: isA.boolean().required(),
-                lastAccessTime: isA.number().min(0).required().allow(null),
-                lastAccessTimeFormatted: isA.string().optional().allow(''),
-                approximateLastAccessTime: isA.number().min(0).optional(),
-                approximateLastAccessTimeFormatted: isA
-                  .string()
-                  .optional()
-                  .allow(''),
-                location: DEVICES_SCHEMA.location,
-                name: DEVICES_SCHEMA.nameResponse.allow('').required(),
-                type: DEVICES_SCHEMA.type.required(),
-                pushCallback: DEVICES_SCHEMA.pushCallback
-                  .allow(null)
-                  .optional(),
-                pushPublicKey: DEVICES_SCHEMA.pushPublicKey
-                  .allow(null)
-                  .optional(),
-                pushAuthKey: DEVICES_SCHEMA.pushAuthKey.allow(null).optional(),
-                pushEndpointExpired:
-                  DEVICES_SCHEMA.pushEndpointExpired.optional(),
-                availableCommands: DEVICES_SCHEMA.availableCommands.optional(),
+          schema: zodValidator(
+            z.array(
+              deviceListItemSchema.safeExtend({
+                pushCallback: pushCallback.nullable().optional(),
               })
-              .and('pushPublicKey', 'pushAuthKey')
+            )
           ),
         },
       },
@@ -728,12 +603,10 @@ module.exports = (
           ],
         },
         validate: {
-          payload: isA.object({
-            id: DEVICES_SCHEMA.id.required(),
-          }),
+          payload: zodValidator(deviceDestroyRequestSchema),
         },
         response: {
-          schema: isA.object({}),
+          schema: zodValidator(deviceEmptyResponseSchema),
         },
       },
       handler: async function (request) {

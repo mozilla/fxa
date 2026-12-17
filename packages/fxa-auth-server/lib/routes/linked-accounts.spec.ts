@@ -65,6 +65,8 @@ jest.mock('./utils/security-event', () => ({
   recordSecurityEvent: jest.fn(),
 }));
 
+import Joi from 'joi';
+
 const mocks = require('../../test/mocks');
 const { getRoute } = require('../../test/routes_helpers');
 const { recordSecurityEvent } = require('./utils/security-event');
@@ -1139,6 +1141,13 @@ describe('/linked_account', () => {
       );
     });
 
+    it('requires verifiedSessionToken auth strategy', () => {
+      expect(route.options.auth.strategies).toEqual([
+        'verifiedSessionTokenBearer',
+        'verifiedSessionToken',
+      ]);
+    });
+
     it('calls deleteLinkedAccount', async () => {
       const result: any = await runTest(route, mockRequest);
       expect(mockDB.deleteLinkedAccount).toHaveBeenCalledTimes(1);
@@ -1159,6 +1168,136 @@ describe('/linked_account', () => {
         errno: 138,
       });
       expect(mockDB.deleteLinkedAccount).not.toHaveBeenCalled();
+    });
+
+    describe('Zod schemas match the Joi schemas they replace', () => {
+      // Each side gives [input, the stripped value or 'invalid'].
+      const answers = (
+        joi: Joi.Schema,
+        zod: any,
+        inputs: unknown[],
+        strip: boolean
+      ) =>
+        inputs.map((input) => {
+          const { error, value } = joi.validate(input, { stripUnknown: strip });
+          let out: unknown;
+          try {
+            out = zod.validate(input);
+          } catch {
+            out = 'invalid';
+          }
+          return { zod: [input, out], joi: [input, error ? 'invalid' : value] };
+        });
+
+      it('accepts and rejects the same payloads and responses', () => {
+        const joiPayload = Joi.object({
+          provider: Joi.string().max(256).allow('google', 'apple').required(),
+        });
+        const joiResponse = Joi.object({ success: Joi.boolean().required() });
+        const { validate, response } = route.options;
+        const inputs = [
+          { provider: 'google' },
+          { provider: 'apple', extra: 1 },
+          { provider: 'other' },
+          { provider: 'a'.repeat(256) },
+          { provider: 'a'.repeat(257) },
+          { provider: '' },
+          { provider: 2 },
+          {},
+        ];
+        for (const pair of answers(
+          joiPayload,
+          validate.payload,
+          inputs,
+          true
+        )) {
+          expect(pair.zod).toEqual(pair.joi);
+        }
+        const outputs = [
+          { success: true },
+          {},
+          { success: 'x' },
+          { success: true, x: 1 },
+        ];
+        for (const pair of answers(
+          joiResponse,
+          response.schema,
+          outputs,
+          false
+        )) {
+          expect(pair.zod).toEqual(pair.joi);
+        }
+      });
+    });
+  });
+
+  describe('/linked_account/login validation', () => {
+    const validators = require('./validators');
+    const { validate, response } = getRoute(
+      makeRoutes({
+        config: { googleAuthConfig: { clientId: 'OooOoo' } },
+        db: mocks.mockDB({ uid: UID }),
+        log: createMock<AuthLogger>(),
+        statsd: createMock<StatsD>(),
+      }),
+      '/linked_account/login'
+    ).options;
+    const result = (schema: any, input: unknown) => {
+      try {
+        return schema.validate(input);
+      } catch {
+        return 'invalid';
+      }
+    };
+    // Joi reference schemas for the parity checks.
+    const joiPayload = Joi.object({
+      idToken: validators.thirdPartyIdToken,
+      provider: validators.thirdPartyProvider,
+      code: validators.thirdPartyOAuthCode,
+      metricsContext: require('../metrics/context').schema,
+      service: validators.service.optional(),
+    });
+    const joiResponse = Joi.object({
+      uid: Joi.string().regex(validators.HEX_STRING).required(),
+      sessionToken: Joi.string().regex(validators.HEX_STRING).required(),
+      providerUid: Joi.string().required(),
+      email: Joi.string().required(),
+      verificationMethod: Joi.string().optional(),
+    });
+
+    it.each([
+      { provider: 'google', code: '123' },
+      { provider: 'apple', code: '123', unknownKey: 1 },
+      { provider: 'other', idToken: 'a.b.c', service: 'sync' },
+      { provider: 'google', idToken: 'not-a-jwt' },
+      { provider: 'google', code: '' },
+      { provider: '' },
+      { provider: 'google', service: 's'.repeat(17) },
+      {},
+    ])('payload %p matches Joi', (payload) => {
+      const joi = joiPayload.validate(payload, { stripUnknown: true });
+      expect(result(validate.payload, payload)).toEqual(
+        joi.error ? 'invalid' : joi.value
+      );
+    });
+
+    it.each([
+      { uid: 'ab', sessionToken: 'cd', providerUid: '1', email: 'a@b.c' },
+      {
+        uid: 'ab',
+        sessionToken: 'cd',
+        providerUid: '1',
+        email: 'a@b.c',
+        verificationMethod: 'email-otp',
+      },
+      { uid: 'ab', sessionToken: 'cd', providerUid: '', email: 'a@b.c' },
+      { uid: 'ab', sessionToken: 'cd', providerUid: '1' },
+      { uid: 'ab', sessionToken: 'cd', providerUid: '1', email: 'x', x: 1 },
+    ])('response %p matches Joi', (body) => {
+      const joi = joiResponse.validate(body);
+      expect(result(response.schema, body)).toEqual(
+        joi.error ? 'invalid' : joi.value
+      );
     });
   });
 

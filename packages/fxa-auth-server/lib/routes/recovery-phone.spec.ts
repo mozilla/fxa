@@ -3,6 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import { Container } from 'typedi';
+import Joi from 'joi';
 import { createMock, DeepMocked } from '@golevelup/ts-jest';
 import { StatsD } from 'hot-shots';
 import { AppError } from '@fxa/accounts/errors';
@@ -11,6 +12,7 @@ import {
   VerificationMethods,
 } from '@fxa/shared/account/account';
 import { AuthLogger } from '../types';
+import { recoveryPhoneGetResponseSchema } from '@fxa/accounts/dto';
 import { installMockFxaMailer } from '../../test/fixtures/fxa-mailer';
 import {
   RecoveryNumberNotSupportedError,
@@ -25,6 +27,7 @@ const { OtpUtils } = require('./utils/otp');
 const { getRoute } = require('../../test/routes_helpers');
 const { mockRequest } = require('../../test/mocks');
 const { AccountEventsManager } = require('../account-events');
+const { E164_NUMBER } = require('./validators');
 
 describe('/recovery_phone', () => {
   const uid = '123435678123435678123435678123435678';
@@ -123,7 +126,11 @@ describe('/recovery_phone', () => {
     expect(route).toBeDefined();
     request = mockRequest(req);
     request.emitMetricsEvent = jest.fn().mockResolvedValue(undefined);
-    return await route.handler(request);
+    const response = await route.handler(request);
+    // Hapi validates the response after the handler, so do the same here.
+    return route.options.response?.schema
+      ? route.options.response.schema.validate(response)
+      : response;
   }
 
   it.each([
@@ -628,21 +635,6 @@ describe('/recovery_phone', () => {
       expect(mockGlean.twoStepAuthPhoneCode.sendError).toHaveBeenCalledTimes(1);
     });
 
-    it('validates incoming phone number', () => {
-      const route = getRoute(routes, '/recovery_phone/create', 'POST');
-      const joiSchema = route.options.validate.payload;
-
-      const validNumber = joiSchema.validate({ phoneNumber: '+15550005555' });
-      const missingNumber = joiSchema.validate({});
-      const invalidNumber = joiSchema.validate({ phoneNumber: '5550005555' });
-
-      expect(validNumber.error).toBeUndefined();
-      expect(missingNumber.error.message).toContain('is required');
-      expect(invalidNumber.error.message).toContain(
-        'fails to match the required pattern'
-      );
-    });
-
     it('requires verified session authorization', () => {
       const route = getRoute(routes, '/recovery_phone/create', 'POST');
       expect(route.options.auth.strategies).toEqual([
@@ -1031,6 +1023,58 @@ describe('/recovery_phone', () => {
     });
   });
 
+  describe('POST /mfa/recovery_phone/change', () => {
+    beforeEach(() => {
+      mockRecoveryPhoneService.validateSetupCode = jest
+        .fn()
+        .mockResolvedValue(true);
+    });
+
+    it('replaces the phone and returns the new number', async () => {
+      mockRecoveryPhoneService.hasConfirmed = jest.fn().mockResolvedValue({
+        exists: true,
+        phoneNumber,
+        nationalFormat,
+      });
+      mockRecoveryPhoneService.changePhoneNumber = jest
+        .fn()
+        .mockResolvedValue(true);
+
+      const resp = await makeRequest({
+        method: 'POST',
+        path: '/mfa/recovery_phone/change',
+        credentials: { uid, email },
+        payload: { code },
+      });
+
+      expect(resp).toEqual({ status: 'success', phoneNumber, nationalFormat });
+      expect(mockGlean.twoStepAuthPhoneReplace.success).toHaveBeenCalledTimes(
+        1
+      );
+    });
+
+    it('returns a failure status when the replace fails', async () => {
+      mockRecoveryPhoneService.hasConfirmed = jest
+        .fn()
+        .mockResolvedValue({ exists: true, phoneNumber });
+      mockRecoveryPhoneService.changePhoneNumber = jest
+        .fn()
+        .mockResolvedValue(false);
+
+      const resp = await makeRequest({
+        method: 'POST',
+        path: '/mfa/recovery_phone/change',
+        credentials: { uid, email },
+        payload: { code },
+      });
+
+      expect(resp).toEqual({ status: 'failure' });
+      expect(mockGlean.twoStepAuthPhoneReplace.failure).toHaveBeenCalledTimes(
+        1
+      );
+    });
+  });
+
   describe('DELETE /recovery_phone', () => {
     it('removes a recovery phone', async () => {
       mockRecoveryPhoneService.removePhoneNumber = jest
@@ -1081,6 +1125,22 @@ describe('/recovery_phone', () => {
         'account.recoveryPhone.phoneRemoved.success',
         {}
       );
+    });
+
+    it('returns what the DELETE /mfa/recovery_phone schema allows', async () => {
+      mockRecoveryPhoneService.removePhoneNumber = jest
+        .fn()
+        .mockResolvedValue(true);
+      const resp = await makeRequest({
+        method: 'DELETE',
+        path: '/recovery_phone',
+        credentials: { uid, email },
+      });
+      const schema = getRoute(routes, '/mfa/recovery_phone', 'DELETE').options
+        .response.schema;
+
+      expect(schema.validate(resp)).toEqual({});
+      expect(() => schema.validate({ uid })).toThrow('"uid" is not allowed');
     });
 
     it('indicates service failure while removing phone', async () => {
@@ -1141,6 +1201,16 @@ describe('/recovery_phone', () => {
 
   describe('GET /recovery_phone', () => {
     const maskedPhone = { exists: true, phoneNumber: '1234' };
+
+    it('validates its response with the shared DTO', () => {
+      const schema = getRoute(routes, '/recovery_phone', 'GET').options.response
+        .schema;
+      expect(schema.zodSchema).toBe(recoveryPhoneGetResponseSchema);
+      expect(schema.validate(maskedPhone)).toEqual(maskedPhone);
+      expect(() =>
+        schema.validate({ exists: true, phoneNumber: '+14155551234' })
+      ).toThrow('"phoneNumber" is invalid');
+    });
 
     // Masking itself is asserted in the service spec; this covers the wiring.
     it.each([
@@ -1309,6 +1379,104 @@ describe('/recovery_phone', () => {
           payload: {},
         })
       ).rejects.toEqual(AppError.unauthorized('Signature Invalid'));
+    });
+  });
+
+  describe('Zod schemas match the Joi schemas they replace', () => {
+    // Copies of the Joi request schemas before the port.
+    const joiCreate = Joi.object({
+      phoneNumber: Joi.string().regex(E164_NUMBER).required(),
+    });
+    const joiConfirm = Joi.object({ code: Joi.string().min(6).max(8) });
+
+    // Request validation runs with the server's stripUnknown: true.
+    const joiResult = (schema: Joi.Schema, value: unknown) => {
+      const { error, value: out } = schema.validate(value, {
+        stripUnknown: true,
+      });
+      return error ? 'invalid' : out;
+    };
+    const zodResult = (validator: any, value: unknown) => {
+      try {
+        return validator.validate(value);
+      } catch {
+        return 'invalid';
+      }
+    };
+    const payloadOf = (path: string) =>
+      getRoute(routes, path, 'POST').options.validate.payload;
+
+    it.each(['/recovery_phone/create', '/mfa/recovery_phone/create'])(
+      '%s accepts and rejects the same payloads',
+      (path) => {
+        for (const input of [
+          { phoneNumber },
+          { phoneNumber: '+1' },
+          { phoneNumber: '+12' },
+          { phoneNumber: '+123456789012345' },
+          { phoneNumber: '+1234567890123456' },
+          { phoneNumber: '+00000000000' },
+          { phoneNumber: '5550005555' },
+          { phoneNumber: ' +14155550123' },
+          { phoneNumber: 15550005555 },
+          { phoneNumber, metricsContext: { flowId: 'x' } },
+          {},
+        ]) {
+          expect([input, zodResult(payloadOf(path), input)]).toEqual([
+            input,
+            joiResult(joiCreate, input),
+          ]);
+        }
+      }
+    );
+
+    it.each([
+      '/recovery_phone/confirm',
+      '/mfa/recovery_phone/confirm',
+      '/recovery_phone/signin/confirm',
+    ])('%s accepts and rejects the same payloads', (path) => {
+      for (const input of [
+        { code: '123456' },
+        { code: '12345678' },
+        { code: '12345' },
+        { code: '123456789' },
+        { code: '' },
+        { code: 123456 },
+        { code: '123456', extra: 1 },
+        {},
+      ]) {
+        expect([input, zodResult(payloadOf(path), input)]).toEqual([
+          input,
+          joiResult(joiConfirm, input),
+        ]);
+      }
+    });
+
+    it.each([
+      [{ code: '123456' }, { code: '123456' }],
+      [{ code: '1' }, { code: '1' }],
+      [{}, {}],
+      [{ code: '123456', extra: 1 }, { code: '123456' }],
+    ])(
+      '/recovery_phone/reset_password/confirm accepts %j as %j',
+      (input, expected) => {
+        expect(
+          zodResult(payloadOf('/recovery_phone/reset_password/confirm'), input)
+        ).toEqual(expected);
+      }
+    );
+
+    it.each([
+      '/recovery_phone/signin/send_code',
+      '/recovery_phone/reset_password/send_code',
+    ])('%s still has no payload schema', (path) => {
+      expect(getRoute(routes, path, 'POST').options.validate).toBeUndefined();
+    });
+
+    it('POST /mfa/recovery_phone/change still has no payload schema', () => {
+      expect(
+        getRoute(routes, '/mfa/recovery_phone/change', 'POST').options.validate
+      ).toBeUndefined();
     });
   });
 });

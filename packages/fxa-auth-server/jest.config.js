@@ -24,6 +24,8 @@ const base = {
   clearMocks: true,
   workerIdleMemoryLimit: '512MB',
   moduleNameMapper: {
+    // @sentry/nextjs, loaded via @fxa/shared/error, leaves an async handle open.
+    '^@sentry/nextjs$': '@sentry/node',
     '^@fxa/free-access-program$':
       '<rootDir>/../../libs/free-access-program/src',
     '^@fxa/shared/db/mysql/legacy/(.*)$':

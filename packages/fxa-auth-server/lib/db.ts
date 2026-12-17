@@ -1015,7 +1015,7 @@ export const createDB = (
       // telemetry deletion request ping needs to be sent here.
       submitServerDeletionRequest(uid);
       if (this.redis) {
-        await this.redis.del(uid);
+        await this.redis.deleteSessionTokens(uid);
       }
       // reason is a bounded enum, so it is safe to use as a metric tag.
       this.metrics?.increment('db.account.delete', {
@@ -1049,6 +1049,21 @@ export const createDB = (
       log.trace('DB.deleteAccountResetToken', { uid });
       this.metrics?.increment('db.accountResetToken.delete');
       return RawAccountResetToken.delete(id);
+    }
+
+    /** Delete the token; throw if it was already gone. */
+    async consumeAccountResetToken(accountResetToken: {
+      id: string;
+      uid: string;
+    }) {
+      const { id, uid } = accountResetToken;
+      log.trace('DB.consumeAccountResetToken', { uid });
+      const deleted = await RawAccountResetToken.query()
+        .delete()
+        .where('tokenId', uuidTransformer.to(id));
+      if (!deleted) {
+        throw error.invalidToken('The authentication token could not be found');
+      }
     }
 
     async deletePasswordForgotToken(passwordForgotToken: {
@@ -1100,7 +1115,7 @@ export const createDB = (
 
       log.trace('DB.resetAccount', { uid });
       if (this.redis && keepSessions !== true) {
-        await this.redis.del(uid);
+        await this.redis.deleteSessionTokens(uid);
       }
       data.verifierSetAt = Date.now();
 
@@ -1179,6 +1194,11 @@ export const createDB = (
         verificationMethod,
       });
       await RawPasswordForgotToken.verify(id, accountResetToken);
+      // Discard the new token if the forgot token is gone.
+      if (!(await RawPasswordForgotToken.findByTokenId(id))) {
+        await RawAccountResetToken.delete(accountResetToken.id);
+        throw error.invalidToken('The authentication token could not be found');
+      }
       this.metrics?.increment('db.forgotPasswordVerified');
       return accountResetToken;
     }

@@ -858,36 +858,20 @@ describe('lib/devices:', () => {
     });
   });
 
-  describe('schema.availableCommands:', () => {
-    const schema = devicesModule.schema.availableCommands;
-
-    it('accepts a URI style command name', () => {
-      expect(
-        schema.validate({
-          'https://identity.mozilla.com/cmd/open-uri': 'payload',
-        }).error
-      ).toBeUndefined();
+  describe('pushCallback:', () => {
+    it.each([
+      '',
+      'https://updates.push.services.mozilla.com/wpush/v2/gAAAA',
+      'https://updates.push.services.mozilla.com:443/wpush/v1/abc',
+    ])('accepts %j', (value) => {
+      expect(devicesModule.pushCallback.safeParse(value).success).toBe(true);
     });
 
-    it('rejects constructor and prototype command names', () => {
-      expect(schema.validate({ constructor: 'x' }).error).toBeDefined();
-      expect(schema.validate({ prototype: 'x' }).error).toBeDefined();
-    });
-
-    // The server validates with stripUnknown, so a blocked name drops out of
-    // the payload rather than failing the request. Joi also drops an own
-    // __proto__ key while it clones the object, so that name never errors.
-    it('drops blocked command names under the server stripUnknown option', () => {
-      const payload = JSON.parse(
-        '{"__proto__": "a", "constructor": "b", "prototype": "c", "https://identity.mozilla.com/cmd/open-uri": "d"}'
-      );
-
-      const { error, value } = schema.validate(payload, { stripUnknown: true });
-
-      expect(error).toBeUndefined();
-      expect(Object.getOwnPropertyNames(value)).toEqual([
-        'https://identity.mozilla.com/cmd/open-uri',
-      ]);
+    it.each([
+      'https://example.com/push',
+      'https://updates.push.services.mozilla.com@evil.example/push',
+    ])('rejects %j, which is outside push.allowedServerRegex', (value) => {
+      expect(devicesModule.pushCallback.safeParse(value).success).toBe(false);
     });
   });
 });

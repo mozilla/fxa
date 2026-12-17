@@ -35,7 +35,7 @@ export const PageRecoveryPhoneSetup = () => {
 
   const [phoneData, setPhoneData] = useState<{
     phoneNumber: string;
-    nationalFormat: string | undefined;
+    nationalFormat: string | null | undefined;
   }>({
     phoneNumber: '',
     nationalFormat: '',

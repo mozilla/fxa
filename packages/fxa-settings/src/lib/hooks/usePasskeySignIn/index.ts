@@ -21,6 +21,7 @@ import { isWebAuthnSupported } from '../../passkeys';
 import { authenticateWithPasskey } from '../../passkeys/signin-passkey-auth';
 import { resolveSignedInAccount } from '../../passkeys/signin-account';
 import { recoverPasswordlessKb } from '../../passkeys/wrap/recover';
+import { recordTotpVerified } from '../../account-storage';
 import { useConfig, useSensitiveDataClient } from '../../../models';
 import {
   PASSKEY_SIGNIN_SURFACES,
@@ -112,8 +113,9 @@ export function usePasskeySignIn({
       setBanner(
         passkeyErrorBanner(
           ftlMsgResolver,
-          'passkey-authentication-error-not-supported-v2',
-          'Your browser or device doesn’t support passkeys.'
+          'passkey-authentication-error-not-supported-v3',
+          'Your browser or device may not support passkeys.',
+          surface
         )
       );
       return;
@@ -178,6 +180,10 @@ export function usePasskeySignIn({
           finish();
           return;
         }
+        // A UV passkey is AAL2, so pairing need not ask a TOTP account for a code.
+        if (account.accountHasTotp) {
+          recordTotpVerified(completion.uid);
+        }
 
         // Same path as password sign-in. `kB` is set when a passkey wrap
         // supplied it, so no password step is needed.
@@ -212,7 +218,7 @@ export function usePasskeySignIn({
             Sentry.captureException(new Error('passkey-signin nav error'), {
               tags: { errno: String(navError.errno ?? 'none') },
             });
-            setBanner(passkeyUnexpectedBanner(ftlMsgResolver));
+            setBanner(passkeyUnexpectedBanner(ftlMsgResolver, surface));
             finish();
             return;
           }
@@ -298,8 +304,9 @@ export function usePasskeySignIn({
         setBanner(
           passkeyErrorBanner(
             ftlMsgResolver,
-            'passkey-authentication-error-not-found',
-            'Passkey not recognized. Use another sign-in method.'
+            'passkey-authentication-error-not-found-v2',
+            'Passkey not recognized. Try signing in with a different method.',
+            surface
           )
         );
       } else if (
@@ -329,7 +336,7 @@ export function usePasskeySignIn({
             ? 'authentication_failed'
             : 'challenge_expired'
         );
-        setBanner(passkeyUnexpectedBanner(ftlMsgResolver));
+        setBanner(passkeyUnexpectedBanner(ftlMsgResolver, surface));
       } else {
         // Drop upstream err.message — backend shapes may include identifiers
         // (uid, email) we can't enforce from here. errno tag + Sentry stack
@@ -338,7 +345,7 @@ export function usePasskeySignIn({
         Sentry.captureException(new Error('passkey-signin error'), {
           tags: { errno: String(errno ?? 'none') },
         });
-        setBanner(passkeyUnexpectedBanner(ftlMsgResolver));
+        setBanner(passkeyUnexpectedBanner(ftlMsgResolver, surface));
       }
       finish();
     }

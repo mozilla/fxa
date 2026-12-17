@@ -27,6 +27,10 @@
   }
 }
 
+:root[data-theme='nova'] .card {
+  border-radius: var(--border-radius-large);
+}
+
 /* Nova: Figma's card surface and shadow. dark:bg-grey-700 above maps to Acorn's
  * near-black gray-100 under the flag, so the box token is set explicitly. Below
  * mobileLandscape the card is full-bleed with no surface of its own. */

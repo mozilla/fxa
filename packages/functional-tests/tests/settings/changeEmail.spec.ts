@@ -247,6 +247,24 @@ test.describe('severity-1 #smoke', () => {
       await expect(settings.alertBar).toHaveText(/successfully deleted/);
     });
 
+    test('cannot add a secondary email that signup rejects', async ({
+      target,
+      pages: { page, secondaryEmail, settings, signin },
+      testAccountTracker,
+    }) => {
+      const credentials = await testAccountTracker.signUpAndPrimeMfa({
+        scopes: 'email',
+      });
+      await signInAccount(target, page, settings, signin, credentials);
+
+      await settings.goto();
+      await settings.secondaryEmail.addButton.click();
+      await expect(secondaryEmail.step1Heading).toBeVisible();
+      await secondaryEmail.emailTextbox.fill('fi..rst@example.com');
+
+      await expect(secondaryEmail.saveButton).toBeDisabled();
+    });
+
     test('resend secondary email code and verify', async ({
       target,
       pages: { page, secondaryEmail, settings, signin },

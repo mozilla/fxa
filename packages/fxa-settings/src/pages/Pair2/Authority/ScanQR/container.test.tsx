@@ -5,6 +5,7 @@
 import { act, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
+import AppLocalizationProvider from 'fxa-react/lib/AppLocalizationProvider';
 import { MemoryRouter } from 'react-router';
 import * as Sentry from '@sentry/react';
 import ScanQRContainer, { SIGNED_IN_POLL_MS } from './container';
@@ -720,10 +721,58 @@ describe('Pair2/Authority/ScanQR container', () => {
     });
   });
 
-  it('throws when handed an integration that is not the pairing authority', () => {
-    expect(() => renderContainer(MOCK_NON_PAIRING_INTEGRATION)).toThrow(
-      'Invalid integration type. Expected PairingAuthorityIntegration.'
-    );
+  // Back after Skip re-enters the page client-side with the integration that
+  // was built for /settings.
+  describe('an integration that is not the pairing authority', () => {
+    let hardNavigate: jest.SpyInstance;
+
+    beforeEach(() => {
+      hardNavigate = jest
+        .spyOn(ReactUtils, 'hardNavigate')
+        .mockImplementation(() => {});
+    });
+
+    it('reloads the page in place, keeping the query', () => {
+      renderContainer(MOCK_NON_PAIRING_INTEGRATION);
+
+      expect(hardNavigate).toHaveBeenCalledWith(
+        '/pair/authority/scan_qr',
+        {},
+        true,
+        true
+      );
+    });
+
+    it('shows a spinner, not the QR card, while it reloads', () => {
+      renderContainer(MOCK_NON_PAIRING_INTEGRATION);
+
+      expect(screen.getByTestId('loading-spinner')).toBeInTheDocument();
+      expect(screen.queryByTestId('scan-qr-code')).not.toBeInTheDocument();
+    });
+
+    it('does not open a channel when the pairing integration arrives before the reload', () => {
+      const { rerender } = renderContainer(MOCK_NON_PAIRING_INTEGRATION);
+
+      // Same tree as renderContainer, so the container updates in place.
+      rerender(
+        <AppLocalizationProvider
+          messages={{ en: ['testo: lol'] }}
+          reportError={() => {}}
+        >
+          <MemoryRouter initialEntries={['/pair/authority/scan_qr']}>
+            <ScanQRContainer
+              integration={integration}
+              fxaStatusResult={signedInStatus(MOCK_SIGNED_IN_USER)}
+            />
+          </MemoryRouter>
+        </AppLocalizationProvider>
+      );
+
+      expect(screen.getByTestId('loading-spinner')).toBeInTheDocument();
+
+      expect(integration.createChannel).not.toHaveBeenCalled();
+      expect(mockAccountProfile).not.toHaveBeenCalled();
+    });
   });
 
   // The authority is the already-signed-in desktop browser; a phone cannot

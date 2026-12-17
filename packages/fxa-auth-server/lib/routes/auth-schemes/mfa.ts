@@ -6,9 +6,8 @@ import { Request, ResponseToolkit } from '@hapi/hapi';
 import { AppError } from '@fxa/accounts/errors';
 import { ConfigType } from '../../../config/index';
 import * as jwt from 'jsonwebtoken';
-import { Account } from '@fxa/shared/db/mysql/legacy/models/auth';
 import { StatsD } from 'hot-shots';
-import * as authMethods from '../../authMethods';
+import { makePostLookupGuard } from './verified-session-token';
 
 export type Credentials = {
   data?: string | null;
@@ -54,7 +53,6 @@ export type Credentials = {
 };
 
 export interface VerifiedSessionTokenStrategyDb {
-  account(uid: string): Promise<Account>;
   totpToken(uid: string): Promise<{
     verified?: boolean;
     enabled?: boolean;
@@ -67,29 +65,7 @@ export const strategy = (
   db: VerifiedSessionTokenStrategyDb,
   statsd: StatsD
 ) => {
-  // TODO: FXA-12494 - This was copied from verified-session-token.js. We should
-  // convert verified-session-token.js to typescript and make the following logic reusable.
-
-  // Extract regular expressions to allow for optional skipping of certain routes for certain checks.
-  // We reuse the verified session token configuration here, since it's a single point of config
-  // to control which routes deviate from the default set of checks.
-  const verifiedSessionTokenConfig =
-    config?.authStrategies?.verifiedSessionToken;
-
-  const skipEmailVerifiedCheckForRoutes =
-    verifiedSessionTokenConfig?.skipEmailVerifiedCheckForRoutes
-      ? new RegExp(verifiedSessionTokenConfig.skipEmailVerifiedCheckForRoutes)
-      : null;
-
-  const skipTokenVerifiedCheckForRoutes =
-    verifiedSessionTokenConfig?.skipTokenVerifiedCheckForRoutes
-      ? new RegExp(verifiedSessionTokenConfig.skipTokenVerifiedCheckForRoutes)
-      : null;
-
-  const skipAalCheckForRoutes =
-    verifiedSessionTokenConfig?.skipAalCheckForRoutes
-      ? new RegExp(verifiedSessionTokenConfig.skipAalCheckForRoutes)
-      : null;
+  const postLookupGuard = makePostLookupGuard(db, config, statsd);
 
   return () => ({
     async authenticate(req: Request, h: ResponseToolkit) {
@@ -151,60 +127,7 @@ export const strategy = (
         throw AppError.invalidMfaToken();
       }
 
-      // TODO: FXA-12494 - This was copied from verified-session-token.js. We should
-      // convert verified-session-token.js to typescript and make the following logic reusable.
-      const account = await db.account(sessionToken.uid);
-
-      // 1) account email is verified
-      if (!account?.primaryEmail?.isVerified) {
-        if (skipEmailVerifiedCheckForRoutes?.test(req.route.path)) {
-          // Important! Using req.route.path which has much lower cardinality than req.path
-          statsd?.increment(
-            'verified_session_token.primary_email_not_verified.skipped',
-            [`path:${req.route.path}`]
-          );
-        } else {
-          statsd?.increment(
-            'verified_session_token.primary_email_not_verified.error',
-            [`path:${req.route.path}`]
-          );
-          throw AppError.unverifiedAccount();
-        }
-      }
-
-      // 2) session token is verified
-      if (!sessionToken.tokenVerified) {
-        if (skipTokenVerifiedCheckForRoutes?.test(req.route.path)) {
-          statsd?.increment('verified_session_token.token_verified.skipped', [
-            `path:${req.route.path}`,
-          ]);
-        } else {
-          statsd?.increment('verified_session_token.token_verified.error', [
-            `path:${req.route.path}`,
-          ]);
-          throw AppError.unverifiedSession();
-        }
-      }
-
-      // 3) session AAL satisfies account requirements
-      const accountRequiresAal2 = await authMethods.accountRequiresAAL2(
-        db,
-        account
-      );
-      const sessionAal = sessionToken.authenticatorAssuranceLevel;
-
-      if (accountRequiresAal2 && sessionAal < 2) {
-        if (skipAalCheckForRoutes?.test(req.route.path)) {
-          statsd?.increment('verified_session_token.aal.skipped', [
-            `path:${req.route.path}`,
-          ]);
-        } else {
-          statsd?.increment('verified_session_token.aal.error', [
-            `path:${req.route.path}`,
-          ]);
-          throw AppError.insufficientAal();
-        }
-      }
+      await postLookupGuard(req, sessionToken);
 
       // Decorate session token with scope
       sessionToken.scope = decoded.scope;

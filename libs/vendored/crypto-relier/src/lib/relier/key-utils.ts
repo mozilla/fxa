@@ -8,7 +8,6 @@ import {
   exportJWK,
   generateKeyPair,
 } from 'jose';
-import type { KeyLike } from 'jose';
 
 /**
  * Scoped key utilities
@@ -19,15 +18,15 @@ export class KeyUtils {
   /**
    * @constructor
    */
-  constructor(public keystore: KeyLike | Uint8Array | null = null) {}
+  constructor(public keystore: CryptoKey | Uint8Array | null = null) {}
   /**
    * @method createApplicationKeyPair
    * @desc Returns a JWK public key
    * @returns {Promise}
    */
-  async createApplicationKeyPair() {
+  async createApplicationKeyPair(crv: 'P-256' | 'P-384' = 'P-384') {
     const { publicKey, privateKey } = await generateKeyPair('ECDH-ES', {
-      crv: 'P-256',
+      crv,
     });
     this.keystore = privateKey;
 

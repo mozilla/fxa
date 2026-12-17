@@ -3,19 +3,16 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import { Redis } from 'ioredis';
-import * as isA from 'joi';
 import { StatsD } from 'hot-shots';
 import Container from 'typedi';
 
-import { OtpManager, OtpStorage } from '@fxa/shared/otp';
+import { DEL_IF_EQUAL_SCRIPT, OtpManager, OtpStorage } from '@fxa/shared/otp';
 import { AppError as error } from '@fxa/accounts/errors';
 import { constructLocalTimeAndDateStrings } from '@fxa/accounts/email-renderer';
 
 import { ConfigType } from '../../config';
 import PASSWORDLESS_DOCS from '../../docs/swagger/passwordless-api';
-import DESCRIPTION from '../../docs/swagger/shared/descriptions';
 import * as random from '../crypto/random';
-import { schema as METRICS_CONTEXT_SCHEMA } from '../metrics/context';
 import { gleanMetrics } from '../metrics/glean';
 import { AuthLogger, AuthRequest } from '../types';
 import { recordSecurityEvent } from './utils/security-event';
@@ -30,7 +27,7 @@ import {
   PASSWORDLESS_SEND_OTP_SIGNIN,
   PASSWORDLESS_SEND_OTP_SIGNUP,
 } from './utils/passwordless';
-import { normalizeEmail } from '@fxa/shared/email';
+import { isEmailStrict, normalizeEmail } from '@fxa/shared/email';
 import { RelyingPartyConfigurationManager } from '@fxa/shared/cms';
 import {
   checkBlocklists,
@@ -39,6 +36,13 @@ import {
 } from './utils/account';
 import { FxaMailerFormat } from '../senders/fxa-mailer-format';
 import { getClientServiceTags } from '../metrics/client-tags';
+import { zodValidator } from './utils/zod';
+import {
+  passwordlessCodeRequestSchema,
+  passwordlessCodeResponseSchema,
+  passwordlessConfirmCodeRequestSchema,
+  passwordlessConfirmCodeResponseSchema,
+} from '@fxa/accounts/dto';
 
 /**
  * Redis adapter for OTP storage
@@ -58,7 +62,16 @@ class OtpRedisAdapter implements OtpStorage {
   }
 
   async del(key: string) {
-    await this.redis.del(key);
+    return this.redis.del(key);
+  }
+
+  async delIfEqual(key: string, value: string) {
+    return (await this.redis.eval(
+      DEL_IF_EQUAL_SCRIPT,
+      1,
+      key,
+      value
+    )) as number;
   }
 }
 
@@ -85,7 +98,11 @@ class PasswordlessHandler {
       config.passwordlessOtp.ttl
     );
     this.otpManager = new OtpManager(
-      { kind: 'passwordless', digits: config.passwordlessOtp.digits },
+      {
+        kind: 'passwordless',
+        digits: config.passwordlessOtp.digits,
+        hashKey: config.otp.hashKey,
+      },
       otpRedisAdapter
     );
     this.fxaMailer = Container.get(FxaMailer);
@@ -190,7 +207,7 @@ class PasswordlessHandler {
     );
 
     if (isNewAccount) {
-      await this.checkBlocklists(email);
+      await this.checkNewAccountEmail(email);
     }
 
     return this.generateAndSendOtp(
@@ -218,8 +235,11 @@ class PasswordlessHandler {
     );
   }
 
-  /** Normalize the email and run the shared blocklist check. */
-  private async checkBlocklists(email: string): Promise<void> {
+  /** Reject a new-account email that fails the strict check or a blocklist. */
+  private async checkNewAccountEmail(email: string): Promise<void> {
+    if (!isEmailStrict(email)) {
+      throw error.invalidRequestParameter({ keys: ['email'] });
+    }
     await checkBlocklists(normalizeEmail(email), this.log, this.statsd);
   }
 
@@ -253,7 +273,7 @@ class PasswordlessHandler {
 
     // Verify OTP
     const otpKey = account ? account.uid : email;
-    const isValidCode = await this.otpManager.isValid(otpKey, code);
+    const isValidCode = await this.otpManager.consume(otpKey, code);
 
     if (!isValidCode) {
       this.statsd.increment(
@@ -267,9 +287,6 @@ class PasswordlessHandler {
       });
       throw error.invalidVerificationCode();
     }
-
-    // Delete OTP (single use)
-    await this.otpManager.delete(otpKey);
 
     // Check if account has 2FA (TOTP) enabled
     // If so, create an unverified session that requires TOTP verification
@@ -425,7 +442,7 @@ class PasswordlessHandler {
     );
 
     if (isNewAccount) {
-      await this.checkBlocklists(email);
+      await this.checkNewAccountEmail(email);
     }
 
     // Delete existing code before sending a new one
@@ -551,7 +568,7 @@ class PasswordlessHandler {
     request: AuthRequest
   ): Promise<any> {
     // Chokepoint: block creation regardless of which OTP path was used.
-    await this.checkBlocklists(email);
+    await this.checkNewAccountEmail(email);
 
     const emailCode = await random.hex(16);
     const authSalt = await random.hex(32);
@@ -634,6 +651,9 @@ export function passwordlessRoutes(
 
   // Enable CORS credentials only when using explicit origins (not wildcard, per CORS spec)
   const enableCredentials = config.corsOrigin && config.corsOrigin[0] !== '*';
+  const codeRequestSchema = passwordlessCodeRequestSchema.extend({
+    email: validators.zodEmail,
+  });
 
   return [
     {
@@ -648,19 +668,10 @@ export function passwordlessRoutes(
         }),
         auth: false,
         validate: {
-          payload: isA.object({
-            email: validators.email().required().description(DESCRIPTION.email),
-            clientId: validators.clientId
-              .optional()
-              .description(DESCRIPTION.clientId),
-            service: validators.service
-              .optional()
-              .description(DESCRIPTION.service),
-            metricsContext: METRICS_CONTEXT_SCHEMA,
-          }),
+          payload: zodValidator(codeRequestSchema),
         },
         response: {
-          schema: isA.object({}),
+          schema: zodValidator(passwordlessCodeResponseSchema),
         },
       },
       handler: (request: AuthRequest) => handler.sendCode(request),
@@ -677,33 +688,17 @@ export function passwordlessRoutes(
         }),
         auth: false,
         validate: {
-          payload: isA.object({
-            email: validators.email().required().description(DESCRIPTION.email),
-            code: isA
-              .string()
-              .length(config.passwordlessOtp.digits)
-              .regex(validators.DIGITS)
-              .required()
-              .description('The OTP code sent to the user email'),
-            clientId: validators.clientId
-              .optional()
-              .description(DESCRIPTION.clientId),
-            service: validators.service
-              .optional()
-              .description(DESCRIPTION.service),
-            metricsContext: METRICS_CONTEXT_SCHEMA,
-          }),
+          payload: zodValidator(
+            passwordlessConfirmCodeRequestSchema.extend({
+              email: validators.zodEmail,
+              code: passwordlessConfirmCodeRequestSchema.shape.code.length(
+                config.passwordlessOtp.digits
+              ),
+            })
+          ),
         },
         response: {
-          schema: isA.object({
-            uid: isA.string().required(),
-            sessionToken: isA.string().required(),
-            verified: isA.boolean().required(),
-            authAt: isA.number().required(),
-            isNewAccount: isA.boolean().required(),
-            verificationMethod: isA.string().valid('totp-2fa').optional(),
-            verificationReason: isA.string().valid('login').optional(),
-          }),
+          schema: zodValidator(passwordlessConfirmCodeResponseSchema),
         },
       },
       handler: (request: AuthRequest) => handler.confirmCode(request),
@@ -720,19 +715,10 @@ export function passwordlessRoutes(
         }),
         auth: false,
         validate: {
-          payload: isA.object({
-            email: validators.email().required().description(DESCRIPTION.email),
-            clientId: validators.clientId
-              .optional()
-              .description(DESCRIPTION.clientId),
-            service: validators.service
-              .optional()
-              .description(DESCRIPTION.service),
-            metricsContext: METRICS_CONTEXT_SCHEMA,
-          }),
+          payload: zodValidator(codeRequestSchema),
         },
         response: {
-          schema: isA.object({}),
+          schema: zodValidator(passwordlessCodeResponseSchema),
         },
       },
       handler: (request: AuthRequest) => handler.resendCode(request),

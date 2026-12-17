@@ -197,6 +197,10 @@ describe('DataCollection', () => {
       expect(
         screen.getByRole('link', { name: 'Delete synced data' })
       ).toHaveAttribute('href', '/settings/delete_sync_data');
+      expect(screen.getByTestId('link-external-synced-data')).toHaveAttribute(
+        'href',
+        'https://support.mozilla.org/kb/delete-synced-data-mozilla-servers'
+      );
     });
 
     it('hides the row when no attached client can sync', () => {

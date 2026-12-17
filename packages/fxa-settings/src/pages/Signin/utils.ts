@@ -211,14 +211,15 @@ export const cachedSignIn = async (
     const { authenticationMethods } =
       await authClient.accountProfile(sessionToken);
 
-    const totpIsActive = authenticationMethods.includes(
+    // A session token has every profile scope, so the server always sends it.
+    const totpIsActive = authenticationMethods!.includes(
       AuthenticationMethods.OTP
     );
 
     // after accountProfile data is retrieved we must check verified status
     const { details } = await authClient.sessionStatus(sessionToken);
-    const sessionVerified = details.sessionVerified;
-    const emailVerified = details.accountEmailVerified;
+    const sessionVerified = !!details?.sessionVerified;
+    const emailVerified = !!details?.accountEmailVerified;
 
     let verificationMethod;
     let verificationReason;

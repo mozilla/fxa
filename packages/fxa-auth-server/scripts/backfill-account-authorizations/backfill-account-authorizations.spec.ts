@@ -852,7 +852,7 @@ describe('batchUpsert', () => {
     ]);
     const [sql] = query.mock.calls[0];
     expect(sql).toMatch(
-      /VALUES\(firstAuthorizedTosAt\) \+ 999 < firstAuthorizedTosAt/
+      /new\.firstAuthorizedTosAt \+ 999 < accountAuthorizations\.firstAuthorizedTosAt/
     );
     expect(sql).not.toMatch(/lastAuthorizedTosAt\s*=/);
     expect(sql).not.toMatch(/GREATEST/);

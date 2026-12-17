@@ -6,7 +6,6 @@ import {
   createTestServer,
   TestServerInstance,
 } from '../support/helpers/test-server';
-import { AuthServerError } from '../support/helpers/test-utils';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const Client = require('../client')();
@@ -50,13 +49,9 @@ describe.each(testVersions)(
         testOptions
       );
 
-      try {
-        await client.changePassword('hello');
-        fail('should have thrown');
-      } catch (err: unknown) {
-        const e = err as AuthServerError;
-        expect(e.errno).toBe(110);
-      }
+      await expect(client.changePassword('hello')).rejects.toMatchObject({
+        errno: 110,
+      });
     });
 
     it('session token expires', async () => {
@@ -69,13 +64,9 @@ describe.each(testVersions)(
         testOptions
       );
 
-      try {
-        await client.sessionStatus();
-        fail('client.sessionStatus should have failed');
-      } catch (err: unknown) {
-        const e = err as AuthServerError;
-        expect(e.errno).toBe(110);
-      }
+      await expect(client.sessionStatus()).rejects.toMatchObject({
+        errno: 110,
+      });
     });
   }
 );

@@ -3,6 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import React from 'react';
+import classNames from 'classnames';
 import { ChevronRightIcon, LoadingArrowIcon } from '../Icons';
 
 export interface BoxButtonProps
@@ -70,7 +71,14 @@ const BoxButton = ({
           {leadingIcon}
         </span>
       )}
-      <span className="flex-1 min-w-0 break-words">{children}</span>
+      {/* Nova design: an optical inset so the label lines up with the icon variant. */}
+      <span
+        className={classNames('flex-1 min-w-0 break-words', {
+          'nova:ps-1': leadingIcon === undefined,
+        })}
+      >
+        {children}
+      </span>
       <span className="w-8 h-8 shrink-0 flex items-center justify-center ms-auto">
         {resolvedTrailingIcon}
       </span>

@@ -149,9 +149,10 @@ export interface VerifiedRegistrationData {
   prfEnabled: boolean;
 }
 
-export type RegistrationVerificationResult =
-  | { verified: false; data?: never }
-  | { verified: true; data: VerifiedRegistrationData };
+export type RegistrationVerificationResult = {
+  verified: true;
+  data: VerifiedRegistrationData;
+};
 
 /**
  * Extract the PRF `enabled` flag from the browser's client extension results.
@@ -177,6 +178,14 @@ export class UserVerificationRequiredError extends Error {
   }
 }
 
+/** SimpleWebAuthn rejected a registration response for a reason other than UV. */
+export class RegistrationVerificationError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'RegistrationVerificationError';
+  }
+}
+
 /**
  * SimpleWebAuthn throws a generic `Error` (it exposes no error code) when UV was
  * required but the authenticator did not verify the user. "user could not be
@@ -197,12 +206,11 @@ function isUserVerificationError(err: unknown): boolean {
  *
  * @param config - PasskeyConfig instance
  * @param input  - Per-request inputs
- * @returns a discriminated union indicating verification success or failure;
- * `data` contains extracted credential info on success.
+ * @returns the verified result; `data` contains extracted credential info.
  * @throws {UserVerificationRequiredError} when the authenticator did not perform
  *   user verification (UV flag unset).
- * @throws wrapped library function throws `Error` on other invalid input.
- * See source code for possible errors: https://github.com/MasterKale/SimpleWebAuthn/blob/320757144749c742e58ab3bb181087f9fbcac074/packages/server/src/registration/verifyRegistrationResponse.ts
+ * @throws {RegistrationVerificationError} when the library rejects the response
+ *   for any other reason, or returns `verified: false`. See source code for possible errors: https://github.com/MasterKale/SimpleWebAuthn/blob/320757144749c742e58ab3bb181087f9fbcac074/packages/server/src/registration/verifyRegistrationResponse.ts
  */
 export async function verifyWebauthnRegistrationResponse(
   config: PasskeyConfig,
@@ -222,13 +230,17 @@ export async function verifyWebauthnRegistrationResponse(
     if (isUserVerificationError(err)) {
       throw new UserVerificationRequiredError();
     }
-    throw err;
+    throw new RegistrationVerificationError(
+      err instanceof Error ? err.message : String(err)
+    );
   }
 
   const { verified, registrationInfo } = result;
 
   if (!verified) {
-    return { verified: false };
+    throw new RegistrationVerificationError(
+      'Attestation signature not verified'
+    );
   }
 
   const { credential, aaguid, credentialDeviceType, credentialBackedUp } =

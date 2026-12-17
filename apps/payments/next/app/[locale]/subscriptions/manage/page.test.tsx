@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import {
   DefaultPaymentMethodFactory,
@@ -108,6 +108,28 @@ jest.mock('@fxa/payments/ui', () => ({
     Success: 'success',
     Warning: 'warning',
   },
+  constructHrefWithUtm: (
+    pathname: string,
+    utmMedium: string,
+    utmSource: string,
+    utmTerm: string,
+    utmContent: string,
+    utmCampaign: string
+  ) =>
+    `${pathname}?utm_source=${utmSource}&utm_medium=${utmMedium}&utm_term=${utmTerm}&utm_content=${utmContent}&utm_campaign=${utmCampaign}`,
+  ExploreProductLink: ({
+    children,
+    hasActiveSubscription,
+    href,
+  }: {
+    children: React.ReactNode;
+    hasActiveSubscription: boolean;
+    href: string;
+  }) => (
+    <a href={href} data-has-active-subscription={String(hasActiveSubscription)}>
+      {children}
+    </a>
+  ),
   formatPlanInterval: jest.fn(() => 'monthly'),
   FreeTrialContent: () => <div data-testid="free-trial-content" />,
   getCardIcon: jest.fn(() => ({
@@ -117,6 +139,11 @@ jest.mock('@fxa/payments/ui', () => ({
     height: 24,
   })),
   GleanPageView: () => null,
+  OFFERING_LINKS: {
+    mdnPlus: 'https://developer.mozilla.org/plus',
+    relay: 'https://relay.firefox.com/',
+    vpn: 'https://vpn.mozilla.org/',
+  },
   SubscriptionContent: () => <div data-testid="subscription-content" />,
 }));
 
@@ -385,5 +412,80 @@ describe('Manage page — payment method error banner', () => {
         /There is an issue with your PayPal account\. Please resolve the issue to maintain your active subscriptions\./
       )
     ).toBeInTheDocument();
+  });
+});
+
+describe('Manage page — explore Mozilla products', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+    mockHeaders.mockResolvedValue({ get: () => 'en-US' });
+    mockAuth.mockResolvedValue(baseSession);
+    mockGetL10n.mockReturnValue(mockL10n);
+    mockGetExperimentsAction.mockResolvedValue({ Features: {} });
+    mockGetSubManPageContentAction.mockResolvedValue(basePageContent);
+  });
+
+  it('renders the section for a customer with no subscriptions', async () => {
+    await renderPage();
+
+    const section = screen.getByRole('region', {
+      name: 'Explore Mozilla products',
+    });
+    const headings = within(section)
+      .getAllByRole('heading', { level: 3 })
+      .map((heading) => heading.textContent);
+    expect(headings).toEqual(['Mozilla VPN', 'Firefox Relay', 'MDN Plus']);
+    expect(
+      within(section).getByText(
+        'Protect your real email address to help control your inbox.'
+      )
+    ).toBeInTheDocument();
+  });
+
+  it('links to the section from the jump to menu for a customer with no subscriptions', async () => {
+    await renderPage();
+
+    const jumpTo = screen.getByRole('navigation', { name: 'Jump to' });
+    expect(
+      within(jumpTo).getByRole('link', { name: 'Explore Mozilla products' })
+    ).toHaveAttribute('href', '#explore-products');
+  });
+
+  it('links each product with the subplat explore-products utm parameters', async () => {
+    await renderPage();
+
+    const utm = (content: string) =>
+      `utm_source=moz-subplat&utm_medium=mozilla-websites&utm_term=subscription-management&utm_content=${content}&utm_campaign=explore-products`;
+    expect(
+      screen.getByRole('link', { name: 'Explore Mozilla VPN' })
+    ).toHaveAttribute('href', `https://vpn.mozilla.org/?${utm('vpn')}`);
+    expect(
+      screen.getByRole('link', { name: 'Explore Firefox Relay' })
+    ).toHaveAttribute('href', `https://relay.firefox.com/?${utm('relay')}`);
+    expect(screen.getByRole('link', { name: 'Support MDN' })).toHaveAttribute(
+      'href',
+      `https://developer.mozilla.org/plus?${utm('mdn-plus')}`
+    );
+  });
+
+  it('flags the product links when the customer has no active subscription', async () => {
+    await renderPage();
+
+    expect(
+      screen.getByRole('link', { name: 'Explore Mozilla VPN' })
+    ).toHaveAttribute('data-has-active-subscription', 'false');
+  });
+
+  it('flags the product links when the customer has an active subscription', async () => {
+    mockGetSubManPageContentAction.mockResolvedValue({
+      ...basePageContent,
+      subscriptions: [SubscriptionContentFactory()],
+    });
+
+    await renderPage();
+
+    expect(
+      screen.getByRole('link', { name: 'Explore Mozilla VPN' })
+    ).toHaveAttribute('data-has-active-subscription', 'true');
   });
 });

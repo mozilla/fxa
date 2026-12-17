@@ -112,18 +112,37 @@ describe('DeriverUtils', () => {
       ).rejects.toThrow('appJwk is not an EC key');
     });
 
-    it('rejects keys on curves other than P-256', async () => {
+    it('encrypts to a P-384 key with a P-384 ephemeral key', async () => {
+      const appJwk = {
+        kty: 'EC',
+        crv: 'P-384',
+        x: 'Txvn927uYdiqgSRtHgX3aTVH1_3bMyDM08yN-SRF7Q-2wouLoI70vawCO8i2UaAv',
+        y: '38oIUqk9a6qtAyq25PAvxwApdPcHg6RaXN3Du70E3sIHKbGtXBX0KBbcFh4yYKUu',
+      };
+
+      const enc = await deriverUtils.encryptBundle(
+        b64urlencode(JSON.stringify(appJwk)),
+        JSON.stringify(keySample)
+      );
+
+      expect(decodeProtectedHeader(enc).epk).toMatchObject({
+        kty: 'EC',
+        crv: 'P-384',
+      });
+    });
+
+    it('rejects keys on unsupported curves', async () => {
       const appPublicKeyJwk = b64urlencode(
         JSON.stringify({
           kty: 'EC',
-          crv: 'P-384',
-          x: 'Txvn927uYdiqgSRtHgX3aTVH1_3bMyDM08yN-SRF7Q-2wouLoI70vawCO8i2UaAv',
-          y: '38oIUqk9a6qtAyq25PAvxwApdPcHg6RaXN3Du70E3sIHKbGtXBX0KBbcFh4yYKUu',
+          crv: 'secp256k1',
+          x: 'SiBn6uebjigmQqw4TpNzs3AUyCae1_sG2b9Fzhq3Fyo',
+          y: 'q99Xq1RWNTFpk99pdQOSjUvwELss51PkmAGCXhLfMV4',
         })
       );
       await expect(
         deriverUtils.encryptBundle(appPublicKeyJwk, JSON.stringify(keySample))
-      ).rejects.toThrow('appJwk is not on curve P-256');
+      ).rejects.toThrow('appJwk is not on a supported curve');
     });
 
     it('rejects public keys whose points are not on the curve', async () => {

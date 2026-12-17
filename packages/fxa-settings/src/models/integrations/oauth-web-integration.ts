@@ -314,7 +314,7 @@ export class OAuthWebIntegration extends GenericIntegration<
 
     // If `id_token_hint` is present, ignore `login_hint` / `email`.
     if (this.data.idTokenHint) {
-      let claims: { sub: string };
+      let claims: { sub?: string };
       try {
         claims = await account.verifyIdToken(
           this.data.idTokenHint,

@@ -44,12 +44,9 @@ describe.each(testVersions)(
       let status = await client.emailStatus();
       expect(status.verified).toBe(false);
 
-      try {
-        await client.verifyEmail('00000000000000000000000000000000');
-        fail('verified email with bad code');
-      } catch (err: any) {
-        expect(err.message.toString()).toBe('Invalid confirmation code');
-      }
+      await expect(
+        client.verifyEmail('00000000000000000000000000000000')
+      ).rejects.toMatchObject({ message: 'Invalid confirmation code' });
 
       status = await client.emailStatus();
       expect(status.verified).toBe(false);

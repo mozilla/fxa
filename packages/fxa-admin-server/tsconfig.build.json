@@ -6,6 +6,7 @@
       "@fxa/accounts/connected-services": [
         "libs/accounts/connected-services/src/index"
       ],
+      "@fxa/accounts/dto": ["libs/accounts/dto/src/index"],
       "@fxa/accounts/email-sender": ["libs/accounts/email-sender/src/index"],
       "@fxa/accounts/email-renderer": [
         "libs/accounts/email-renderer/src/index"

@@ -4,13 +4,9 @@
 
 'use strict';
 
-const isA = require('joi');
 const Sentry = require('@sentry/node');
-const DESCRIPTION = require('../docs/swagger/shared/descriptions').default;
-const validators = require('./routes/validators');
 const oauthDB = require('./oauth/db');
-const { DISPLAY_SAFE_UNICODE_WITH_NON_BMP, HEX_STRING, URL_SAFE_BASE_64 } =
-  validators;
+const { pushCallback: dtoPushCallback } = require('@fxa/accounts/dto');
 const PUSH_SERVER_REGEX = require('../config').default.get(
   'push.allowedServerRegex'
 );
@@ -21,34 +17,10 @@ const {
   revokeDeviceRefreshToken,
 } = require('./oauth/revoke-device-refresh-token');
 
-const SCHEMA = {
-  id: isA.string().length(32).regex(HEX_STRING),
-  location: isA
-    .object({
-      city: isA.string().optional().allow(null),
-      country: isA.string().optional().allow(null),
-      state: isA.string().optional().allow(null),
-      stateCode: isA.string().optional().allow(null),
-    })
-    .description(DESCRIPTION.location),
-  name: isA.string().max(255).regex(DISPLAY_SAFE_UNICODE_WITH_NON_BMP),
-  // We previously allowed devices to register with arbitrary unicode names,
-  // so we can't assert DISPLAY_SAFE_UNICODE_WITH_NON_BMP in the response schema.
-  nameResponse: isA.string().max(255).allow(''),
-  type: isA.string().max(16),
-  pushCallback: validators
-    .pushCallbackUrl({ scheme: 'https' })
-    .regex(PUSH_SERVER_REGEX)
-    .max(255)
-    .allow(''),
-  pushPublicKey: isA.string().max(88).regex(URL_SAFE_BASE_64).allow(''),
-  pushAuthKey: isA.string().max(24).regex(URL_SAFE_BASE_64).allow(''),
-  pushEndpointExpired: isA.boolean().strict(),
-  // An object mapping command names to metadata bundles.
-  availableCommands: isA
-    .object()
-    .pattern(validators.DEVICE_COMMAND_NAME, isA.string().max(2048)),
-};
+// The DTO lib cannot read config, so the push server check is added here.
+const pushCallback = dtoPushCallback.refine(
+  (value) => value === '' || PUSH_SERVER_REGEX.test(value)
+);
 
 module.exports = (log, db, push, pushbox, glean) => {
   return { isSpuriousUpdate, upsert, destroy, synthesizeName };
@@ -229,7 +201,7 @@ module.exports = (log, db, push, pushbox, glean) => {
   }
 };
 
-module.exports.schema = SCHEMA;
+module.exports.pushCallback = pushCallback;
 
 function isLike(object, archetype) {
   return Object.entries(archetype).every(

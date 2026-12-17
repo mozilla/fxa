@@ -10,26 +10,21 @@ const authorizedClients = require('../oauth/authorized_clients');
 const { AppError: error } = require('@fxa/accounts/errors');
 
 const HEX_STRING = validators.HEX_STRING;
-const DEVICES_SCHEMA = require('../devices').schema;
 const DEVICES_AND_SESSIONS_DOC =
   require('../../docs/swagger/devices-and-sessions-api').default;
 
 const {
   ConnectedServicesFactory,
 } = require('@fxa/accounts/connected-services');
-const DESCRIPTIONS = require('../../docs/swagger/shared/descriptions').default;
 const { computeSessionTokenHandle } = require('./utils/session-token-handle');
 const { recordSecurityEvent } = require('./utils/security-event');
-
-// Values of the Sync disconnect survey in Settings > Connected Services.
-const DISCONNECT_REASONS = [
-  'suspicious',
-  'lost',
-  'old',
-  'duplicate',
-  'no',
-  'no-reason',
-];
+const {
+  attachedClientDestroyRequestSchema,
+  attachedClientDestroyResponseSchema,
+  attachedClientsQuerySchema,
+  attachedClientsResponseSchema,
+} = require('@fxa/accounts/dto');
+const { zodValidator } = require('./utils/zod');
 
 module.exports = (log, db, devices, clientUtils, config) => {
   const sessionTokenHandleKey = config.sessionTokenHandle.key;
@@ -40,57 +35,13 @@ module.exports = (log, db, devices, clientUtils, config) => {
       options: {
         ...DEVICES_AND_SESSIONS_DOC.ACCOUNT_ATTACHED_CLIENTS_GET,
         auth: {
-          strategies: ['sessionTokenBearer', 'sessionToken'],
+          strategies: ['verifiedSessionTokenBearer', 'verifiedSessionToken'],
         },
         validate: {
-          query: isA.object({
-            filterIdleDevicesTimestamp: isA
-              .number()
-              .description(DESCRIPTIONS.filterIdleDevicesTimestamp)
-              .optional(),
-          }),
+          query: zodValidator(attachedClientsQuerySchema),
         },
         response: {
-          schema: isA.array().items(
-            isA.object({
-              clientId: isA.string().regex(HEX_STRING).allow(null).required(),
-              deviceId: DEVICES_SCHEMA.id.allow(null).required(),
-              sessionTokenHandle: isA
-                .string()
-                .regex(HEX_STRING)
-                .allow(null)
-                .required(),
-              refreshTokenId: isA
-                .string()
-                .regex(HEX_STRING)
-                .allow(null)
-                .required(),
-              isCurrentSession: isA.boolean().required(),
-              isSyncCapable: isA.boolean().required(),
-              deviceType: DEVICES_SCHEMA.type.allow(null).required(),
-              name: DEVICES_SCHEMA.nameResponse
-                .allow('')
-                .allow(null)
-                .required(),
-              createdTime: isA.number().min(0).required().allow(null),
-              createdTimeFormatted: isA.string().optional().allow(''),
-              lastAccessTime: isA.number().min(0).required().allow(null),
-              lastAccessTimeFormatted: isA.string().optional().allow(''),
-              approximateLastAccessTime: isA.number().min(0).optional(),
-              approximateLastAccessTimeFormatted: isA
-                .string()
-                .optional()
-                .allow(''),
-              scope: isA
-                .array()
-                .items(validators.storedScope)
-                .required()
-                .allow(null),
-              location: DEVICES_SCHEMA.location,
-              userAgent: isA.string().max(255).required().allow(''),
-              os: isA.string().max(255).allow('').allow(null),
-            })
-          ),
+          schema: zodValidator(attachedClientsResponseSchema),
         },
       },
       handler: async function (request) {
@@ -229,26 +180,10 @@ module.exports = (log, db, devices, clientUtils, config) => {
           payload: false,
         },
         validate: {
-          payload: isA
-            .object({
-              clientId: validators.clientId.allow(null).optional(),
-              sessionTokenHandle: isA
-                .string()
-                .regex(HEX_STRING)
-                .allow(null)
-                .optional(),
-              refreshTokenId: validators.refreshToken.allow(null).optional(),
-              deviceId: DEVICES_SCHEMA.id.allow(null).optional(),
-              reason: isA
-                .string()
-                .valid(...DISCONNECT_REASONS)
-                .optional(),
-            })
-            .or('clientId', 'sessionTokenHandle', 'refreshTokenId', 'deviceId')
-            .with('refreshTokenId', ['clientId']),
+          payload: zodValidator(attachedClientDestroyRequestSchema),
         },
         response: {
-          schema: isA.object({}),
+          schema: zodValidator(attachedClientDestroyResponseSchema),
         },
       },
       handler: async function (request) {

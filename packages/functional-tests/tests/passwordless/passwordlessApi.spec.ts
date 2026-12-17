@@ -448,7 +448,7 @@ test.describe('severity-2', () => {
           result.sessionToken
         );
         expect(status.state).toBe('verified');
-        expect(status.details.sessionVerified).toBe(true);
+        expect(status.details?.sessionVerified).toBe(true);
 
         await target.authClient.createPassword(
           result.sessionToken,
@@ -479,6 +479,15 @@ test.describe('severity-2', () => {
           password
         );
         expect(createResult).toBeDefined();
+        await expect
+          .poll(
+            async () =>
+              (await target.emailClient.getEmailsByType(email)).map(
+                (m) => m.template
+              ),
+            { timeout: 45000 }
+          )
+          .toContain('postAddPassword');
 
         if (account) {
           account.isPasswordless = false;

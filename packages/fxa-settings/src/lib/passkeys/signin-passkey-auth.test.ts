@@ -198,55 +198,32 @@ describe('authenticateWithPasskey', () => {
   });
 
   describe('WebAuthn failures', () => {
-    // Device/platform DOMExceptions keep the red error banner. Locks the
-    // contract: each name maps to its expected FTL id AND its fallback string.
     it.each([
-      [
-        'NotSupportedError',
-        'passkey-authentication-error-not-supported-v2',
-        'support passkeys',
-        'not_supported',
-      ],
-      [
-        'SecurityError',
-        'passkey-authentication-error-security',
-        'this page',
-        'security',
-      ],
-      [
-        'InvalidStateError',
-        'passkey-authentication-error-invalid-state',
-        'wrong with your passkey',
-        'not_allowed',
-      ],
-      [
-        'NotReadableError',
-        'passkey-authentication-error-not-readable',
-        'access the authenticator',
-        'not_readable',
-      ],
-      [
-        'UnknownError',
-        'passkey-authentication-error-unexpected',
-        'Something went wrong',
-        'unexpected',
-      ],
+      ['NotSupportedError', 'not_supported'],
+      ['SecurityError', 'security'],
+      ['InvalidStateError', 'not_allowed'],
+      ['NotReadableError', 'not_readable'],
+      ['UnknownError', 'unexpected'],
     ])(
-      'returns the error banner for %s (%s)',
-      async (errorName, expectedFtlId, fallbackSubstring, expectedReason) => {
+      'returns the error banner with the troubleshooting link for %s (reason %s)',
+      async (errorName, expectedReason) => {
         (getCredential as jest.Mock).mockRejectedValue(
           new DOMException('failed', errorName)
         );
-        const { args, spies, ftlMsgResolver } = build();
+        const { args, spies } = build();
 
         const result = await authenticateWithPasskey(args);
 
         expect(result.ok).toBe(false);
-        expect(!result.ok && result.banner.type).toBe('error');
+        if (result.ok) return;
+        expect(result.banner.type).toBe('error');
         expect(spies.completePasskeyAuthentication).not.toHaveBeenCalled();
-        expect(ftlMsgResolver.getMsg).toHaveBeenCalledWith(
-          expectedFtlId,
-          expect.stringContaining(fallbackSubstring)
+        expect(result.banner.content).toEqual({
+          localizedHeading: 'Couldn’t sign in with a passkey',
+          localizedDescription: 'Try again or use another sign-in option.',
+        });
+        expect((result.banner.link as ExternalLinkProps).url).toBe(
+          PASSKEY_TROUBLESHOOT_URL
         );
         expect(
           GleanMetrics.emailFirst.passkeySubmitFrontendError
@@ -263,7 +240,7 @@ describe('authenticateWithPasskey', () => {
         (getCredential as jest.Mock).mockRejectedValue(
           new DOMException('cancelled', errorName)
         );
-        const { args, ftlMsgResolver } = build();
+        const { args } = build();
 
         const result = await authenticateWithPasskey(args);
 
@@ -276,10 +253,6 @@ describe('authenticateWithPasskey', () => {
         });
         expect((result.banner.link as ExternalLinkProps).localizedText).toBe(
           'How to use passkeys'
-        );
-        expect(ftlMsgResolver.getMsg).not.toHaveBeenCalledWith(
-          'passkey-authentication-error-not-allowed',
-          expect.anything()
         );
         expect(
           GleanMetrics.emailFirst.passkeySubmitFrontendError

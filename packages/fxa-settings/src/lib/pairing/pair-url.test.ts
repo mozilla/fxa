@@ -130,10 +130,19 @@ describe('isPairingChannelInfo', () => {
 describe('buildPairUrl', () => {
   it('builds the URL the authority encodes into its QR code', () => {
     expect(buildPairUrl(MOCK_CHANNEL, MOCK_ORIGIN)).toBe(
-      `${MOCK_ORIGIN}/pair` +
+      `${MOCK_ORIGIN}/pair?utm_content=DTM_SYNC_PAIR_V2` +
         `#channel_id=${MOCK_CHANNEL.channelId}` +
         `&channel_key=${MOCK_CHANNEL.channelKey}` +
         `&v=2`
+    );
+  });
+
+  it('leaves the v1 URL without a query', () => {
+    expect(buildPairUrl({ ...MOCK_CHANNEL, version: '1' }, MOCK_ORIGIN)).toBe(
+      `${MOCK_ORIGIN}/pair` +
+        `#channel_id=${MOCK_CHANNEL.channelId}` +
+        `&channel_key=${MOCK_CHANNEL.channelKey}` +
+        `&v=1`
     );
   });
 

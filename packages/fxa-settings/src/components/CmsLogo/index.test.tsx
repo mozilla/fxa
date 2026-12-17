@@ -3,7 +3,8 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import { render, screen } from '@testing-library/react';
-import CmsLogo from '.';
+import CmsLogo, { CmsLogoImage } from '.';
+import { ThemeContext } from '../../models/contexts/ThemeContext';
 
 describe('CmsLogo', () => {
   it('renders correctly with default left positioning', () => {
@@ -165,5 +166,35 @@ describe('CmsLogo', () => {
 
     const img = screen.queryByRole('img');
     expect(img).not.toBeInTheDocument();
+  });
+});
+
+describe('CmsLogoImage', () => {
+  const renderWithTheme = (effectiveTheme: 'light' | 'dark') =>
+    render(
+      <ThemeContext.Provider
+        value={{
+          effectiveTheme,
+          themePreference: effectiveTheme,
+          setThemePreference: jest.fn(),
+        }}
+      >
+        <CmsLogoImage src="/logo.svg" alt="logo" />
+      </ThemeContext.Provider>
+    );
+
+  it('appends #dark to the src in the dark theme', () => {
+    renderWithTheme('dark');
+    expect(screen.getByRole('img')).toHaveAttribute('src', '/logo.svg#dark');
+  });
+
+  it('leaves the src unchanged in the light theme', () => {
+    renderWithTheme('light');
+    expect(screen.getByRole('img')).toHaveAttribute('src', '/logo.svg');
+  });
+
+  it('leaves the src unchanged without a ThemeProvider', () => {
+    render(<CmsLogoImage src="/logo.svg" alt="logo" />);
+    expect(screen.getByRole('img')).toHaveAttribute('src', '/logo.svg');
   });
 });

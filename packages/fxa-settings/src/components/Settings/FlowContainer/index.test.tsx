@@ -22,6 +22,20 @@ it('calls the given on back button click handler', async () => {
   expect(cb).toHaveBeenCalledTimes(1);
 });
 
+it('puts the content first when it has no back button or title', () => {
+  renderWithRouter(
+    <FlowContainer hideBackButton>
+      <p>Content</p>
+    </FlowContainer>
+  );
+  expect(
+    screen.queryByTestId('flow-container-back-btn')
+  ).not.toBeInTheDocument();
+  expect(
+    screen.getByTestId('flow-container').firstElementChild
+  ).toContainElement(screen.getByText('Content'));
+});
+
 it('sets the page title from its title outside AppLayout', () => {
   renderWithRouter(<FlowContainer title="Flow Title" />);
   expect(document.title).toBe('Flow Title – Mozilla accounts');

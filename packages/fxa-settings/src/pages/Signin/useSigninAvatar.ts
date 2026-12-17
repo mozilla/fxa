@@ -5,6 +5,8 @@
 import { useEffect, useState } from 'react';
 import { useAuthClient, useConfig } from '../../models';
 import { PROFILE_OAUTH_TOKEN_TTL_SECONDS } from '../../lib/oauth';
+import type { AvatarResponse } from '@fxa/accounts/dto';
+import { typedFetch } from '../../lib/typed-fetch';
 
 export type SigninAvatarData =
   | { account: { avatar: { id: string; url: string } } }
@@ -54,20 +56,21 @@ export const useSigninAvatar = (sessionToken?: string) => {
             exclude_dau: true,
           }
         );
-        const response = await fetch(`${profileUrl}/v1/avatar`, {
-          method: 'GET',
-          headers: {
-            Authorization: `Bearer ${access_token}`,
-            'Content-Type': 'application/json',
-          },
-        });
+        const response = await typedFetch<AvatarResponse>(
+          `${profileUrl}/v1/avatar`,
+          {
+            method: 'GET',
+            headers: {
+              Authorization: `Bearer ${access_token}`,
+              'Content-Type': 'application/json',
+            },
+          }
+        );
         if (!response.ok) throw new Error('Failed to fetch avatar');
-        const data: { id: string; url: string; avatar?: string } =
-          await response.json();
+        const { id, avatar } = await response.json();
+        if (!id || !avatar) throw new Error('Failed to fetch avatar');
         if (!cancelled) {
-          setAvatarData({
-            account: { avatar: { id: data.id, url: data.avatar || data.url } },
-          });
+          setAvatarData({ account: { avatar: { id, url: avatar } } });
         }
       } catch {
         if (!cancelled) setAvatarData(undefined);

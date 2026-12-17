@@ -101,6 +101,25 @@ describe('FxA Email Renderer', () => {
     expect(email.html).toContain(mockIosUrl);
   });
 
+  // Unlike a snapshot, `-u` can't rewrite this, so inlining can't regress silently.
+  it('inlines the primary button background from the template CSS in renderCadReminderFirst', async () => {
+    const email = await renderer.renderCadReminderFirst({
+      link: mockLink,
+      oneClickLink: mockLinkOneClick,
+      productName: 'Firefox',
+      cssPath: mockCssPath,
+      hideDeviceLink: false,
+      onDesktopOrTabletDevice: false,
+      androidUrl: mockAndroidUrl,
+      iosUrl: mockIosUrl,
+      ...defaultLayoutTemplateValues,
+    });
+    const button = email.html.match(
+      new RegExp(`<a href="${mockLink}"[^>]*>`)
+    )?.[0];
+    expect(button).toMatch(/style="[^"]*background:\s*#7542e5;/);
+  });
+
   it('should render renderCadReminderSecond', async () => {
     const email = await renderer.renderCadReminderSecond({
       link: mockLink,
@@ -458,6 +477,21 @@ describe('FxA Email Renderer', () => {
       time: '12:00 PM',
       passkeySupportUrl: mockLinkSupport,
       showSyncPasswordNote: false,
+      ...defaultLayoutTemplateValues,
+    });
+    expect(email).toBeDefined();
+    expect(email.html).toMatchSnapshot('matches full email snapshot');
+  });
+
+  it('should render renderPostAddPassword', async () => {
+    const email = await renderer.renderPostAddPassword({
+      date: 'Jan 1, 2024',
+      device: mockDevice,
+      location: mockLocation,
+      link: mockLink,
+      securitySettingsLink: mockLink,
+      reviewActivitySupportUrl: mockLinkSupport,
+      time: '12:00 PM',
       ...defaultLayoutTemplateValues,
     });
     expect(email).toBeDefined();

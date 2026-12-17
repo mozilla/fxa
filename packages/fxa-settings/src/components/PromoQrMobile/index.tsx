@@ -3,6 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import React, { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { useLocation } from 'react-router';
 import { FtlMsg } from 'fxa-react/lib/utils';
 import foxBodySrc from './fox-body.svg';
@@ -46,10 +47,13 @@ export const PromoQrMobile = ({
   integration,
   promoQrImageUrl,
   cmsLoading = false,
+  anchor,
 }: {
   integration: PromoQrMobileIntegration;
   promoQrImageUrl?: string | null;
   cmsLoading?: boolean;
+  /** AppLayout's element above the unified footer; without it the promo is pinned to the viewport. */
+  anchor?: HTMLElement | null;
 }) => {
   const location = useLocation();
   const hasLoggedView = useRef(false);
@@ -99,8 +103,14 @@ export const PromoQrMobile = ({
 
   const heading = ftlMsgResolver.getMsg(promo.ftlId, promo.heading);
 
-  return (
-    <aside className="hidden desktop:fixed desktop:flex desktop:flex-col desktop:items-center desktop:bottom-8 desktop:end-12 w-60 gap-3">
+  const position = anchor
+    ? 'desktop:absolute desktop:bottom-full desktop:mb-8'
+    : 'desktop:fixed desktop:bottom-8';
+
+  const aside = (
+    <aside
+      className={`hidden ${position} desktop:flex desktop:flex-col desktop:items-center desktop:end-12 w-60 gap-3`}
+    >
       <div className="py-2 text-center">
         <h2 className="text-sm font-heading leading-snug text-grey-900 dark:text-white nova:text-default">
           {heading}
@@ -116,7 +126,7 @@ export const PromoQrMobile = ({
           aria-hidden="true"
           className="absolute bottom-[5px] end-[-5px] h-[140px] select-none"
         />
-        <div className="relative rounded-xl bg-white p-4 shadow-card-grey-drop">
+        <div className="relative rounded-xl nova:rounded-2xl bg-white p-4 shadow-card-grey-drop">
           <div className="w-[104px] h-[104px] overflow-hidden">
             <FtlMsg id="promo-qr-mobile-qr-alt" attrs={{ alt: true }}>
               <img
@@ -142,6 +152,8 @@ export const PromoQrMobile = ({
       </FtlMsg>
     </aside>
   );
+
+  return anchor ? createPortal(aside, anchor) : aside;
 };
 
 export default PromoQrMobile;

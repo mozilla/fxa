@@ -11,7 +11,10 @@ import { Redis } from 'ioredis';
 export const OtpConfigProvider = {
   provide: OtpManagerConfig,
   useFactory: (config: ConfigService) => {
-    return config.get('recoveryPhone.otp');
+    return {
+      ...config.get('recoveryPhone.otp'),
+      hashKey: config.get('otp.hashKey'),
+    };
   },
   inject: [ConfigService],
 };

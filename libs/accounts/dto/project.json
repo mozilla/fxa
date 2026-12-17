@@ -1,0 +1,54 @@
+{
+  "name": "accounts-dto",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/accounts/dto/src",
+  "projectType": "library",
+  "tags": ["scope:shared:lib"],
+  "targets": {
+    "build": {
+      "dependsOn": ["build-ts"],
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "echo Build complete"
+      }
+    },
+    "build-ts": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "main": "libs/accounts/dto/src/index.ts",
+        "outputPath": "dist/libs/accounts/dto",
+        "tsConfig": "libs/accounts/dto/tsconfig.lib.json",
+        "assets": [
+          {
+            "glob": "libs/accounts/dto/*.md",
+            "input": ".",
+            "output": "."
+          }
+        ]
+      }
+    },
+    "test-unit": {
+      "executor": "@nx/jest:jest",
+      "outputs": [
+        "{workspaceRoot}/coverage/{projectRoot}",
+        "{workspaceRoot}/artifacts/tests/{projectName}"
+      ],
+      "options": {
+        "jestConfig": "libs/accounts/dto/jest.config.ts",
+        "testPathPatterns": ["^(?!.*\\.in\\.spec\\.ts$).*$"]
+      }
+    },
+    "test-integration": {
+      "executor": "@nx/jest:jest",
+      "outputs": [
+        "{workspaceRoot}/coverage/{projectRoot}",
+        "{workspaceRoot}/artifacts/tests/{projectName}"
+      ],
+      "options": {
+        "jestConfig": "libs/accounts/dto/jest.config.ts",
+        "testPathPatterns": ["\\.in\\.spec\\.ts$"]
+      }
+    }
+  }
+}

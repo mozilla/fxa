@@ -5,6 +5,8 @@ pairing E2E tests in this directory. Everything needed is here.
 (`docs/pairing/README.md` covers
 the same ground framed for developers doing manual, by-hand device testing.)
 
+Paths that start with `lib/` are relative to `packages/functional-tests`, not to this directory.
+
 ## What these tests do
 
 Pairing connects a signed-in desktop Firefox (the **authority**) to a mobile

@@ -31,13 +31,14 @@ const ButtonBack = ({
     localizedAriaLabel ||
     ftlMsgResolver.getMsg('button-back-aria-label', 'Back');
 
+  // Nova: -ms-2 puts the start padding outside the content edge and keeps the hover circle centered.
   return (
     <button
       {...{ onClick }}
       data-testid={dataTestId}
       title={localizedButtonTitle}
       aria-label={localizedButtonAriaLabel}
-      className="me-4 p-2 rounded nova:rounded-full focus-visible-default text-deemphasized hover:bg-hover-tint"
+      className="me-4 p-2 nova:-ms-2 rounded nova:rounded-full focus-visible-default text-deemphasized hover:bg-hover-tint"
     >
       <BackArrow className="w-6 h-auto rtl:transform rtl:-scale-x-100" />
     </button>

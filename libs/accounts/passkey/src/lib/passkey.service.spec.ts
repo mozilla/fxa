@@ -7,8 +7,10 @@ import type { AuthenticationResponseJSON } from '@simplewebauthn/server';
 import { LOGGER_PROVIDER } from '@fxa/shared/log';
 import { StatsDService } from '@fxa/shared/metrics/statsd';
 import type {
+  AuthenticatorTransportFuture,
   PublicKeyCredentialCreationOptionsJSON,
   RegistrationResponseJSON,
+  VerifiedRegistrationResponse,
 } from '@simplewebauthn/server';
 import { PasskeyConfig, MAX_PASSKEY_NAME_LENGTH } from './passkey.config';
 import { PasskeyService, isWrapStale } from './passkey.service';
@@ -20,12 +22,16 @@ import type { PasskeyWrap } from '@fxa/shared/db/mysql/account';
 import { AppError, ERRNO } from '@fxa/accounts/errors';
 import * as Sentry from '@sentry/nestjs';
 
-// Keep the real UserVerificationRequiredError class (used for instanceof checks
-// in the service) while stubbing the adapter's ceremony functions.
+// Registration verification runs the real adapter against a mocked library
+// call, so the adapter's error mapping is covered too.
+jest.mock('@simplewebauthn/server', () => ({
+  ...jest.requireActual('@simplewebauthn/server'),
+  verifyRegistrationResponse: jest.fn(),
+}));
+
 jest.mock('./webauthn-adapter', () => ({
   ...jest.requireActual('./webauthn-adapter'),
   generateWebauthnRegistrationOptions: jest.fn(),
-  verifyWebauthnRegistrationResponse: jest.fn(),
   generateWebauthnAuthenticationOptions: jest.fn(),
   verifyWebauthnAuthenticationResponse: jest.fn(),
 }));
@@ -36,6 +42,7 @@ jest.mock('@sentry/nestjs', () => ({
   captureException: jest.fn(),
 }));
 
+import { verifyRegistrationResponse } from '@simplewebauthn/server';
 import * as webauthnAdapter from './webauthn-adapter';
 import { UserVerificationRequiredError } from './webauthn-adapter';
 
@@ -43,8 +50,7 @@ const mockCaptureException = Sentry.captureException as jest.Mock;
 
 const mockGenerateWebauthnRegistrationOptions =
   webauthnAdapter.generateWebauthnRegistrationOptions as jest.Mock;
-const mockVerifyWebauthnRegistrationResponse =
-  webauthnAdapter.verifyWebauthnRegistrationResponse as jest.Mock;
+const mockVerifyRegistrationResponse = jest.mocked(verifyRegistrationResponse);
 
 describe('PasskeyService', () => {
   let service: PasskeyService;
@@ -337,7 +343,9 @@ describe('PasskeyService', () => {
   });
 
   describe('createPasskeyFromRegistrationResponse', () => {
-    const mockResponse = {} as unknown as RegistrationResponseJSON;
+    const mockResponse = {
+      clientExtensionResults: { prf: { enabled: true } },
+    } as unknown as RegistrationResponseJSON;
 
     const mockVerifiedData = {
       credentialId: MOCK_CREDENTIAL_ID,
@@ -350,6 +358,30 @@ describe('PasskeyService', () => {
       prfEnabled: true,
     };
 
+    const libraryVerified = (
+      transports: AuthenticatorTransportFuture[] = ['internal']
+    ) =>
+      ({
+        verified: true,
+        registrationInfo: {
+          fmt: 'none',
+          aaguid: MOCK_AAGUID_ZEROS,
+          credential: {
+            id: MOCK_CREDENTIAL_ID,
+            publicKey: new Uint8Array(MOCK_PUBLIC_KEY),
+            counter: 0,
+            transports,
+          },
+          credentialType: 'public-key',
+          attestationObject: new Uint8Array(0),
+          userVerified: true,
+          credentialDeviceType: 'singleDevice',
+          credentialBackedUp: false,
+          origin: 'https://accounts.firefox.com',
+          rpID: 'accounts.firefox.com',
+        },
+      }) satisfies VerifiedRegistrationResponse;
+
     beforeEach(() => {
       mockChallengeManager.consumeRegistrationChallenge.mockResolvedValue({
         challenge: MOCK_CHALLENGE,
@@ -358,10 +390,7 @@ describe('PasskeyService', () => {
         createdAt: Date.now() - 1000,
         expiresAt: Date.now() + 299000,
       });
-      mockVerifyWebauthnRegistrationResponse.mockResolvedValue({
-        verified: true,
-        data: mockVerifiedData,
-      });
+      mockVerifyRegistrationResponse.mockResolvedValue(libraryVerified());
       mockManager.registerPasskey.mockResolvedValue(undefined);
       mockManager.listPasskeysForUser.mockResolvedValue([]);
     });
@@ -380,13 +409,11 @@ describe('PasskeyService', () => {
         message: 'Passkey challenge not found',
         code: 404,
       });
-      expect(mockVerifyWebauthnRegistrationResponse).not.toHaveBeenCalled();
+      expect(mockVerifyRegistrationResponse).not.toHaveBeenCalled();
     });
 
-    it('throws passkeyRegistrationFailed AppError when adapter returns verified: false', async () => {
-      mockVerifyWebauthnRegistrationResponse.mockResolvedValue({
-        verified: false,
-      });
+    it('throws passkeyRegistrationFailed AppError and reports to Sentry once when the library returns verified: false', async () => {
+      mockVerifyRegistrationResponse.mockResolvedValue({ verified: false });
       await expect(
         service.createPasskeyFromRegistrationResponse(
           MOCK_UID,
@@ -397,13 +424,24 @@ describe('PasskeyService', () => {
       ).rejects.toMatchObject({
         errno: 228,
         message: 'Passkey registration failed',
-        code: 500,
+        output: { statusCode: 400 },
       });
+      expect(mockCaptureException).toHaveBeenCalledTimes(1);
+      expect(mockCaptureException).toHaveBeenCalledWith(
+        expect.objectContaining({
+          message: 'Attestation signature not verified',
+        }),
+        { fingerprint: ['passkey.registration.verificationError'] }
+      );
+      expect(mockMetrics.increment).toHaveBeenCalledWith(
+        'passkey.registration.failed',
+        { reason: 'verificationError' }
+      );
     });
 
-    it('throws passkeyRegistrationFailed AppError when adapter throws', async () => {
-      mockVerifyWebauthnRegistrationResponse.mockRejectedValue(
-        new Error('Invalid attestation format')
+    it('returns errno 228 with status 400 when the library throws', async () => {
+      mockVerifyRegistrationResponse.mockRejectedValue(
+        new Error('Credential ID was not base64url-encoded')
       );
       await expect(
         service.createPasskeyFromRegistrationResponse(
@@ -414,14 +452,14 @@ describe('PasskeyService', () => {
         )
       ).rejects.toMatchObject({
         errno: 228,
-        message: 'Passkey registration failed',
-        code: 500,
+        output: { statusCode: 400 },
       });
     });
 
-    it('captures an unexpected verification error in Sentry and increments the verificationError metric', async () => {
-      const err = new Error('Invalid attestation format');
-      mockVerifyWebauthnRegistrationResponse.mockRejectedValue(err);
+    it('logs passkey.registration.verificationError and reports to Sentry once when the library throws', async () => {
+      mockVerifyRegistrationResponse.mockRejectedValue(
+        new Error('Credential ID was not base64url-encoded')
+      );
       await expect(
         service.createPasskeyFromRegistrationResponse(
           MOCK_UID,
@@ -430,16 +468,67 @@ describe('PasskeyService', () => {
           MOCK_DEFAULT_NAMES
         )
       ).rejects.toThrow();
-      expect(mockCaptureException).toHaveBeenCalledWith(err);
+      expect(mockLogger.warn).toHaveBeenCalledWith(
+        'passkey.registration.verificationError',
+        { uid: MOCK_UID, error: 'Credential ID was not base64url-encoded' }
+      );
       expect(mockMetrics.increment).toHaveBeenCalledWith(
         'passkey.registration.failed',
         { reason: 'verificationError' }
       );
+      expect(mockCaptureException).toHaveBeenCalledTimes(1);
+      expect(mockCaptureException).toHaveBeenCalledWith(
+        expect.objectContaining({
+          message: 'Credential ID was not base64url-encoded',
+        }),
+        { fingerprint: ['passkey.registration.verificationError'] }
+      );
+    });
+
+    it('rethrows an error after verification and counts it as unexpected', async () => {
+      // No registrationInfo makes the adapter's destructure throw a TypeError.
+      mockVerifyRegistrationResponse.mockResolvedValue({
+        verified: true,
+      } as VerifiedRegistrationResponse);
+      await expect(
+        service.createPasskeyFromRegistrationResponse(
+          MOCK_UID,
+          mockResponse,
+          MOCK_CHALLENGE,
+          MOCK_DEFAULT_NAMES
+        )
+      ).rejects.toThrow(TypeError);
+      expect(mockMetrics.increment).toHaveBeenCalledWith(
+        'passkey.registration.failed',
+        { reason: 'unexpected' }
+      );
+      expect(mockLogger.warn).not.toHaveBeenCalled();
+      expect(mockCaptureException).not.toHaveBeenCalled();
+    });
+
+    it('caps the logged library error at 200 characters', async () => {
+      mockVerifyRegistrationResponse.mockRejectedValue(
+        new Error('x'.repeat(300))
+      );
+      await expect(
+        service.createPasskeyFromRegistrationResponse(
+          MOCK_UID,
+          mockResponse,
+          MOCK_CHALLENGE,
+          MOCK_DEFAULT_NAMES
+        )
+      ).rejects.toThrow();
+      expect(mockLogger.warn).toHaveBeenCalledWith(
+        'passkey.registration.verificationError',
+        { uid: MOCK_UID, error: 'x'.repeat(200) }
+      );
     });
 
     it('throws passkeyUserVerificationRequired AppError when the authenticator does not verify the user', async () => {
-      mockVerifyWebauthnRegistrationResponse.mockRejectedValue(
-        new UserVerificationRequiredError()
+      mockVerifyRegistrationResponse.mockRejectedValue(
+        new Error(
+          'User verification was required, but user could not be verified'
+        )
       );
       await expect(
         service.createPasskeyFromRegistrationResponse(
@@ -452,8 +541,10 @@ describe('PasskeyService', () => {
     });
 
     it('does not capture a user-verification failure in Sentry and increments the userVerificationFailed metric', async () => {
-      mockVerifyWebauthnRegistrationResponse.mockRejectedValue(
-        new UserVerificationRequiredError()
+      mockVerifyRegistrationResponse.mockRejectedValue(
+        new Error(
+          'User verification was required, but user could not be verified'
+        )
       );
       await expect(
         service.createPasskeyFromRegistrationResponse(
@@ -563,12 +654,11 @@ describe('PasskeyService', () => {
 
     describe('passkey name generation (via createPasskeyFromRegistrationResponse)', () => {
       async function getRegisteredPasskeyName(
-        transports: string[]
+        transports: AuthenticatorTransportFuture[]
       ): Promise<string> {
-        mockVerifyWebauthnRegistrationResponse.mockResolvedValue({
-          verified: true,
-          data: { ...mockVerifiedData, transports },
-        });
+        mockVerifyRegistrationResponse.mockResolvedValue(
+          libraryVerified(transports)
+        );
         await service.createPasskeyFromRegistrationResponse(
           MOCK_UID,
           mockResponse,
@@ -579,7 +669,7 @@ describe('PasskeyService', () => {
         return data.name;
       }
 
-      it.each([
+      it.each<{ transports: AuthenticatorTransportFuture[] }>([
         { transports: ['usb'] },
         { transports: ['nfc'] },
         { transports: ['usb', 'nfc'] },
@@ -593,12 +683,12 @@ describe('PasskeyService', () => {
         }
       );
 
-      it.each([
+      it.each<{ transports: AuthenticatorTransportFuture[] }>([
         { transports: ['internal'] },
         { transports: ['hybrid'] },
         { transports: ['internal', 'hybrid'] },
         { transports: ['hybrid', 'usb'] },
-        { transports: [] as string[] },
+        { transports: [] },
         { transports: ['cable'] },
         { transports: ['cable', 'usb'] },
       ])(

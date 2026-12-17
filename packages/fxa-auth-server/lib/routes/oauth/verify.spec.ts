@@ -7,12 +7,6 @@ const ScopeSet = require('@fxa/accounts/oauth').scopeSetHelpers;
 const TOKEN =
   'df6dcfe7bf6b54a65db5742cbcdce5c0a84a5da81a0bb6bdf5fc793eef041fc6';
 
-function joiRequired(err: any, param: string) {
-  expect(err.isJoi).toBe(true);
-  expect(err.name).toBe('ValidationError');
-  expect(err.details[0].message).toBe(`"${param}" is required`);
-}
-
 describe('/verify POST', () => {
   let mocks: any;
   let route: any;
@@ -46,26 +40,72 @@ describe('/verify POST', () => {
   });
 
   describe('validation', () => {
-    function validate(req: any, context = {}) {
-      const validationSchema = route.config.validate.payload;
-      const result = validationSchema.validate(req, {
-        context,
-      });
-      return result.error;
-    }
+    const validate = (payload: any) =>
+      route.config.validate.payload.validate(payload);
 
     it('fails with no token', () => {
-      const err = validate({
-        token: undefined,
-      });
-      joiRequired(err, 'token');
+      expect(() => validate({ token: undefined })).toThrow(
+        expect.objectContaining({
+          name: 'ValidationError',
+          details: [expect.objectContaining({ path: ['token'] })],
+        })
+      );
     });
 
-    it('no validation errors', () => {
-      const err = validate({
-        token: TOKEN,
-      });
-      expect(err).toBeUndefined();
+    it('accepts a token and drops an unknown key', () => {
+      expect(validate({ token: TOKEN, extra: 1 })).toEqual({ token: TOKEN });
+    });
+  });
+
+  describe('DTO parity with Joi', () => {
+    const Joi = require('joi');
+    const validators = require('../../oauth/validators');
+    const {
+      oauthVerifyRequestSchemaFor,
+      oauthVerifyResponseSchema,
+    } = require('@fxa/accounts/dto');
+    const oauthVerifyRequestSchema = oauthVerifyRequestSchemaFor({
+      token: 64,
+    });
+
+    // The Joi schemas the route had, as the reference for parity.
+    const joiRequest = Joi.object({ token: validators.accessToken.required() });
+    const joiResponse = Joi.object({
+      user: Joi.string().required(),
+      client_id: Joi.string().required(),
+      scope: Joi.array(),
+      generation: Joi.number().min(0),
+      profile_changed_at: Joi.number().min(0),
+    });
+
+    it.each([
+      ['a hex token', { token: TOKEN }],
+      ['a JWT', { token: 'aaa.bbb.ccc' }],
+      ['an uppercase hex token', { token: TOKEN.toUpperCase() }],
+      ['a short token', { token: 'abc' }],
+      ['no token', {}],
+    ])('request matches Joi for %s', (_, value) => {
+      expect(oauthVerifyRequestSchema.safeParse(value).success).toBe(
+        !joiRequest.validate(value, { stripUnknown: true }).error
+      );
+    });
+
+    const info = { user: 'bar', client_id: 'foo' };
+    it.each([
+      ['the required keys', info],
+      [
+        'every key',
+        { ...info, scope: ['profile'], generation: 0, profile_changed_at: 1 },
+      ],
+      ['no user', { client_id: 'foo' }],
+      ['an empty client_id', { ...info, client_id: '' }],
+      ['a negative generation', { ...info, generation: -1 }],
+      ['a scope string', { ...info, scope: 'profile' }],
+      ['an undeclared key', { ...info, email: 'user@example.com' }],
+    ])('response matches Joi for %s', (_, value) => {
+      expect(oauthVerifyResponseSchema.safeParse(value).success).toBe(
+        !joiResponse.validate(value).error
+      );
     });
   });
 

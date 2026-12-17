@@ -7,8 +7,13 @@ import { ConfigType } from '../../config';
 import { AuthLogger, AuthRequest } from '../types';
 import { Container } from 'typedi';
 import { AppError } from '@fxa/accounts/errors';
-import isA from 'joi';
-import validators from './validators';
+import {
+  cmsConfigQuerySchema,
+  cmsConfigResponseSchema,
+  cmsDefaultResponseSchema,
+  cmsLegalTermsQuerySchema,
+  cmsLegalTermsResponseSchema,
+} from '@fxa/accounts/dto';
 import { StatsD } from 'hot-shots';
 import {
   RelyingPartyConfigurationManager,
@@ -16,6 +21,7 @@ import {
   DefaultCmsConfigurationManager,
 } from '@fxa/shared/cms';
 import { CMSLocalization, StrapiWebhookPayload } from './utils/cms';
+import { zodValidator } from './utils/zod';
 
 export class CMSHandler {
   private readonly cmsManager: RelyingPartyConfigurationManager;
@@ -559,10 +565,10 @@ export const cmsRoutes = (
       options: {
         pre: [{ method: featureEnabledCheck }],
         validate: {
-          query: isA.object({
-            clientId: validators.clientId.required(),
-            entrypoint: validators.entrypoint,
-          }),
+          query: zodValidator(cmsConfigQuerySchema),
+        },
+        response: {
+          schema: zodValidator(cmsConfigResponseSchema),
         },
       },
       handler: (request: AuthRequest) => cmsHandler.getLocalizedConfig(request),
@@ -572,6 +578,9 @@ export const cmsRoutes = (
       path: '/cms/default',
       options: {
         pre: [{ method: featureEnabledCheck }],
+        response: {
+          schema: zodValidator(cmsDefaultResponseSchema),
+        },
       },
       handler: (request: AuthRequest) => cmsHandler.getDefault(request),
     },
@@ -581,10 +590,10 @@ export const cmsRoutes = (
       options: {
         pre: [{ method: featureEnabledCheck }],
         validate: {
-          query: isA.object({
-            clientId: validators.clientId.optional(),
-            service: validators.service.optional(),
-          }),
+          query: zodValidator(cmsLegalTermsQuerySchema),
+        },
+        response: {
+          schema: zodValidator(cmsLegalTermsResponseSchema),
         },
       },
       handler: (request: AuthRequest) => cmsHandler.getLegalTerms(request),
