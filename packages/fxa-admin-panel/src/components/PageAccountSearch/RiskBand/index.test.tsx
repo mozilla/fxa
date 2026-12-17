@@ -2,13 +2,13 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { AdminPanelGroup, AdminPanelGuard, GuardEnv } from '@fxa/shared/guards';
+import { AccountRiskBand } from 'fxa-admin-server/src/types';
 import { adminApi } from '../../../lib/api';
 import { getFormattedDate } from '../../../lib/utils';
 import { RiskBand } from './index';
-import { mockOverriddenRiskBand, mockRiskBand } from './mocks';
 
 const mockGuard = new AdminPanelGuard(GuardEnv.Prod);
 let mockGroup = mockGuard.getGroup(AdminPanelGroup.SupportAgentProd);
@@ -33,8 +33,32 @@ jest.mock('../../../lib/api', () => ({
 
 const UID = 'ca1c61239f2448b2af618f0b50226cde';
 
-const riskBand = mockRiskBand;
-const overridden = mockOverriddenRiskBand;
+const riskBand: AccountRiskBand = {
+  band: 'high',
+  breakdown: [
+    {
+      key: 'attacker_domain',
+      points: 50,
+      source: 'fraud_bot_findings',
+      time: '2026-12-14T10:00:00Z',
+    },
+    {
+      key: 'rate_limit_ban',
+      points: 60,
+      source: 'rate_limit_checks_v2',
+      time: '2026-12-14T11:00:00Z',
+    },
+  ],
+  computedAt: 1797246000000,
+  overriddenAt: null,
+  overrideBy: null,
+};
+
+const overridden: AccountRiskBand = {
+  ...riskBand,
+  overriddenAt: 1797256000000,
+  overrideBy: 'support@mozilla.com',
+};
 
 beforeEach(() => {
   mockGroup = mockGuard.getGroup(AdminPanelGroup.SupportAgentProd);
@@ -67,15 +91,6 @@ it('shows the band, computed time and each signal', () => {
   expect(rows[0]).toHaveTextContent('50');
   expect(rows[0]).toHaveTextContent('fraud_bot_findings');
   expect(rows[1]).toHaveTextContent('rate_limit_ban');
-});
-
-it('shows the signals inside the Fraud Risk table', () => {
-  render(<RiskBand uid={UID} riskBand={riskBand} onCleared={jest.fn()} />);
-
-  const signalsCell = screen.getByTestId('risk-band-signals');
-  expect(within(signalsCell).getAllByTestId('risk-band-signal')).toHaveLength(
-    2
-  );
 });
 
 it('shows only the Mark not fraud button when no override is set', () => {

@@ -32,8 +32,6 @@ export const accountActionStubs: Partial<typeof adminApi> = {
   removePasskey: succeed,
   removePasskeyWrap: succeed,
   removePasskeys: succeed,
-  removeRiskBandOverride: succeed,
-  setRiskBandOverride: succeed,
   unlinkAccount: succeed,
   unsubscribeFromMailingLists: succeed,
   unverifyEmail: succeed,
