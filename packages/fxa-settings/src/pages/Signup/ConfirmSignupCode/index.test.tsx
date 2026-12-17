@@ -2,14 +2,19 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider'; // import { getFtlBundle, testAllL10n } from 'fxa-react/lib/test-utils';
 // import { FluentBundle } from '@fluent/bundle';
 import { logViewEvent, usePageViewEvent } from '../../../lib/metrics';
 import { viewName } from '.';
-import { REACT_ENTRYPOINT } from '../../../constants';
+import { ENTRYPOINTS, REACT_ENTRYPOINT } from '../../../constants';
 import { OAuthNativeServices } from '@fxa/accounts/oauth';
-import { Session, AppContext } from '../../../models';
+import {
+  AlertBarInfo,
+  AppContext,
+  Session,
+  SyncBasicIntegration,
+} from '../../../models';
 import { mockAppContext, mockSession } from '../../../models/mocks';
 import {
   MOCK_AUTH_ERROR,
@@ -23,8 +28,13 @@ import {
 } from './mocks';
 import {
   MOCK_CMS_INFO,
+  MOCK_EMAIL,
+  MOCK_KEY_FETCH_TOKEN,
   MOCK_OAUTH_FLOW_HANDLER_RESPONSE,
+  MOCK_SESSION_TOKEN,
   MOCK_STORED_ACCOUNT,
+  MOCK_UID,
+  MOCK_UNWRAP_BKEY,
   mockFinishOAuthFlowHandler,
 } from '../../mocks';
 import GleanMetrics from '../../../lib/glean';
@@ -39,6 +49,8 @@ import firefox from '../../../lib/channels/firefox';
 import { AuthUiErrors } from '../../../lib/auth-errors/auth-errors';
 import { mockWebIntegration } from '../../Signin/SigninRecoveryCode/mocks';
 import userEvent from '@testing-library/user-event';
+import { createMockSyncDesktopV3Integration } from '../../../lib/integrations/mocks';
+import { GenericData } from '../../../lib/model-data';
 
 jest.mock('../../../lib/metrics', () => ({
   usePageViewEvent: jest.fn(),
@@ -432,6 +444,32 @@ describe('ConfirmSignupCode page', () => {
         );
       });
     });
+    it('navigates to inline_totp_setup without finishing the OAuth flow when acr_values asks for AAL2', async () => {
+      const integration = createMockOAuthWebIntegration();
+      integration.data.acrValues = 'AAL2';
+      const finishOAuthFlowHandler = jest.fn();
+      renderWithSession({ session, integration, finishOAuthFlowHandler });
+      submit(
+        MOCK_SIGNUP_CODE,
+        MOCK_CMS_INFO.SignupConfirmCodePage.primaryButtonText
+      );
+
+      await waitFor(() => {
+        expect(mockNavigate).toHaveBeenCalledWith('/inline_totp_setup', {
+          state: {
+            email: MOCK_EMAIL,
+            uid: MOCK_UID,
+            sessionToken: MOCK_SESSION_TOKEN,
+            keyFetchToken: MOCK_KEY_FETCH_TOKEN,
+            unwrapBKey: MOCK_UNWRAP_BKEY,
+            verificationReason: 'signup',
+            verified: true,
+          },
+        });
+      });
+      expect(finishOAuthFlowHandler).not.toHaveBeenCalled();
+      expect(ReactUtils.hardNavigate).not.toHaveBeenCalled();
+    });
   });
 
   describe('OAuth native integration', () => {
@@ -550,6 +588,69 @@ describe('ConfirmSignupCode page', () => {
       expect(session.verifySession).not.toHaveBeenCalled();
     });
 
+    it('navigates to signup_confirmed_sync after fxaOAuthLogin when service=sync on desktop', async () => {
+      const integration = createMockOAuthNativeIntegration();
+      renderWithSession({
+        session,
+        integration,
+        finishOAuthFlowHandler: mockFinishOAuthFlowHandler,
+      });
+      submit(MOCK_SIGNUP_CODE, 'Start syncing');
+
+      await waitFor(() => {
+        expect(mockNavigate).toHaveBeenCalledWith(
+          '/signup_confirmed_sync?pairReason=password_reg'
+        );
+      });
+      expect(fxaOAuthLoginSpy.mock.invocationCallOrder[0]).toBeLessThan(
+        mockNavigate.mock.invocationCallOrder[0]
+      );
+    });
+
+    it('navigates to pair with signup state when service=sync on desktop from a send-tab entrypoint', async () => {
+      const integration = createMockOAuthNativeIntegration();
+      integration.data.entrypoint = ENTRYPOINTS.SEND_TAB_TAB_CONTEXT_MENU;
+      renderWithSession({
+        session,
+        integration,
+        finishOAuthFlowHandler: mockFinishOAuthFlowHandler,
+      });
+      submit(MOCK_SIGNUP_CODE, 'Start syncing');
+
+      await waitFor(() => {
+        expect(mockNavigate).toHaveBeenCalledWith('/pair', {
+          state: { origin: 'signup', pairReason: 'password_reg' },
+        });
+      });
+      expect(fxaOAuthLoginSpy.mock.invocationCallOrder[0]).toBeLessThan(
+        mockNavigate.mock.invocationCallOrder[0]
+      );
+    });
+
+    it('navigates to settings with a success alert after fxaOAuthLogin when service=relay', async () => {
+      const alertSuccessSpy = jest.spyOn(AlertBarInfo.prototype, 'success');
+      const integration = createMockOAuthNativeIntegration(false);
+      renderWithSession({
+        session,
+        integration,
+        finishOAuthFlowHandler: mockFinishOAuthFlowHandler,
+      });
+      submit();
+
+      await waitFor(() => {
+        expect(mockNavigate).toHaveBeenCalledWith('/settings', {
+          replace: true,
+        });
+      });
+      expect(alertSuccessSpy).toHaveBeenCalledWith(
+        'Account confirmed successfully'
+      );
+      alertSuccessSpy.mockRestore();
+      expect(fxaOAuthLoginSpy.mock.invocationCallOrder[0]).toBeLessThan(
+        mockNavigate.mock.invocationCallOrder[0]
+      );
+    });
+
     it('does not navigate to the confirmed page if integration is mobile sync', async () => {
       const integration = createMockOAuthNativeIntegration(true);
       jest.spyOn(integration, 'isFirefoxMobileClient').mockReturnValue(true);
@@ -565,6 +666,47 @@ describe('ConfirmSignupCode page', () => {
         expect(mockNavigate).not.toHaveBeenCalled();
         expect(ReactUtils.hardNavigate).not.toHaveBeenCalled();
       });
+    });
+  });
+
+  describe('Sync integrations without OAuth', () => {
+    it('navigates to signup_confirmed_sync without OAuth messages for Sync desktop v3', async () => {
+      const fxaOAuthLoginSpy = jest.spyOn(firefox, 'fxaOAuthLogin');
+      const finishOAuthFlowHandler = jest.fn();
+      renderWithSession({
+        session,
+        integration:
+          createMockSyncDesktopV3Integration() as ConfirmSignupCodeIntegration,
+        finishOAuthFlowHandler,
+      });
+      submit(MOCK_SIGNUP_CODE, 'Start syncing');
+
+      await waitFor(() => {
+        expect(mockNavigate).toHaveBeenCalledWith(
+          '/signup_confirmed_sync?pairReason=password_reg'
+        );
+      });
+      expect(fxaOAuthLoginSpy).not.toHaveBeenCalled();
+      expect(finishOAuthFlowHandler).not.toHaveBeenCalled();
+      fxaOAuthLoginSpy.mockRestore();
+    });
+
+    it('does not navigate for a SyncBasic integration', async () => {
+      renderWithSession({
+        session,
+        integration: new SyncBasicIntegration(
+          new GenericData({})
+        ) as ConfirmSignupCodeIntegration,
+      });
+      submit(MOCK_SIGNUP_CODE, 'Start syncing');
+
+      await waitFor(() => {
+        expect(GleanMetrics.registration.successView).toHaveBeenCalledTimes(1);
+      });
+      // Routing runs after `await GleanMetrics.isDone()`, so let it settle first.
+      await act(async () => {});
+      expect(mockNavigate).not.toHaveBeenCalled();
+      expect(ReactUtils.hardNavigate).not.toHaveBeenCalled();
     });
   });
 
