@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit b9ed81da2fb25470e862001fb172d45ebee3d273</title>
+  <title>Storybooks for commit eeb58ddc7b288d713030b657b68a6f6f79b6e454</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit b9ed81da2fb25470e862001fb172d45ebee3d273</h1>
+  <h1>Storybooks for commit eeb58ddc7b288d713030b657b68a6f6f79b6e454</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,20 +32,27 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/16/2026, 7:27:03 PM UTC</dd>
+    <dd>12/17/2026, 4:34:53 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>fix(settings): keep the Monitor logo wordmark visible in dark mode and HCM (#22014)</pre></dd>
+    <dd><pre>fix(auth): make OTP consume atomic, fix unblock account lookup (#22026)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-- The Monitor logo&#039;s wordmark was hardcoded black, so it vanished in Windows High Contrast Mode and on Nova dark backgrounds
+- OtpManager.consume did a GET, then a separate DEL, so a resend
+  between the two let the old code pass and deleted the new code.
+- otp.hashKey was not sensitive, and the unblock branch loaded a
+  different account than the normal sign-in path.
 
 This commit:
 
-- Recolors the wordmark in HCM and when loaded as monitor-logo.svg#dark
-- Adds CmsLogoImage, which appends #dark to CMS logo URLs in the dark app theme
+- Adds OtpStorage.delIfEqual (Lua via eval) and FxaRedis.eval.
+- Marks otp.hashKey sensitive.
+- Loads the unblock account by originalLoginEmail; email must be its own.
+- Makes the pairing tests assert the code and fixes config test env restore.
 
-Closes #FXA-15113</pre></dd>
+Closes FXA-15418
+
+Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
 </body>
 </html>

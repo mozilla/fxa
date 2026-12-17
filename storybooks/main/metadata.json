@@ -1,8 +1,8 @@
 {
-  "commit": "b9ed81da2fb25470e862001fb172d45ebee3d273",
-  "summary": "fix(settings): keep the Monitor logo wordmark visible in dark mode and HCM (#22014)",
-  "description": "Because:\n\n- The Monitor logo's wordmark was hardcoded black, so it vanished in Windows High Contrast Mode and on Nova dark backgrounds\n\nThis commit:\n\n- Recolors the wordmark in HCM and when loaded as monitor-logo.svg#dark\n- Adds CmsLogoImage, which appends #dark to CMS logo URLs in the dark app theme\n\nCloses #FXA-15113",
-  "timestamp": 1797449223000,
+  "commit": "eeb58ddc7b288d713030b657b68a6f6f79b6e454",
+  "summary": "fix(auth): make OTP consume atomic, fix unblock account lookup (#22026)",
+  "description": "Because:\n\n- OtpManager.consume did a GET, then a separate DEL, so a resend\n  between the two let the old code pass and deleted the new code.\n- otp.hashKey was not sensitive, and the unblock branch loaded a\n  different account than the normal sign-in path.\n\nThis commit:\n\n- Adds OtpStorage.delIfEqual (Lua via eval) and FxaRedis.eval.\n- Marks otp.hashKey sensitive.\n- Loads the unblock account by originalLoginEmail; email must be its own.\n- Makes the pairing tests assert the code and fixes config test env restore.\n\nCloses FXA-15418\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797525293000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
