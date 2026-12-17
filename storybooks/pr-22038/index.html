@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit e65582a7445266f41960d7a99ab4bfcd275548c0</title>
+  <title>Storybooks for commit b5f3ceb5d7092ca93f73ea19391ec06bcb547673</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,26 +23,24 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit e65582a7445266f41960d7a99ab4bfcd275548c0</h1>
+  <h1>Storybooks for commit b5f3ceb5d7092ca93f73ea19391ec06bcb547673</h1>
   <ul>
     <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/17/2026, 10:17:53 PM UTC</dd>
+    <dd>12/17/2026, 10:29:02 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>fix(admin-panel): show risk signals inside the Fraud Risk section</pre></dd>
+    <dd><pre>chore(admin-panel): drop RiskBand stories and shared mocks</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* The signal list rendered as a separate bordered table with no heading, so it looked like its own section
+* The stories and shared mocks were only needed for screenshots, and the PR should stay small
 
 This commit:
 
-* Moves the signal table into a &quot;Signals&quot; row of the Fraud Risk table
-* Puts the override row last as &quot;Fraud Risk Override&quot;: only the button when unset, hidden from groups that can&#039;t override
-* Tints the band cell for high and medium bands and the override cell when set, and changes the clean text to &quot;No risk signals.&quot;
-* Adds RiskBand stories, mocks shared with the tests, and Storybook stubs for the override calls
+* Removes the RiskBand stories, mocks and Storybook override stubs
+* Restores the inline test fixtures and drops the signals-nesting test
 
 Closes #FXA-15441</pre></dd>
   </dl>
