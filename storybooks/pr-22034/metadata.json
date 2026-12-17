@@ -1,0 +1,10 @@
+{
+  "commit": "ca77f2292fc9fc62b39a1b7eede0357d6e4876f4",
+  "summary": "feat(settings): add authStateMachineFlows flag and reader",
+  "description": "Because:\n* The auth navigation state machine needs a per-flow switch.\n* fxa-settings cannot read such a switch yet.\n\nThis commit:\n* Adds the authStateMachineFlows and authStateMachineUrlOverride config keys.\n* Serves both keys in the fxa-config meta tag.\n* Adds both keys to Config and getDefault in fxa-settings.\n* Adds isAuthMachineFlowEnabled and useAuthMachineFlow in auth-machine/flag.ts.\n* Enables the URL override in local.json-dist only.\n\nCloses FXA-15350",
+  "timestamp": 1797526306000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
