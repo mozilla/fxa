@@ -1,8 +1,8 @@
 {
-  "commit": "b5f3ceb5d7092ca93f73ea19391ec06bcb547673",
-  "summary": "chore(admin-panel): drop RiskBand stories and shared mocks",
-  "description": "Because:\n\n* The stories and shared mocks were only needed for screenshots, and the PR should stay small\n\nThis commit:\n\n* Removes the RiskBand stories, mocks and Storybook override stubs\n* Restores the inline test fixtures and drops the signals-nesting test\n\nCloses #FXA-15441",
-  "timestamp": 1797546542000,
+  "commit": "245be2c89bea6a881d99409241f7d30453b6f444",
+  "summary": "chore(admin-panel): label the risk override row \"Override\"",
+  "description": "Because:\n\n* The row sits under the Fraud Risk heading, so the longer label repeated it\n\nThis commit:\n\n* Renames the \"Fraud Risk Override\" row to \"Override\"\n\nCloses #FXA-15441",
+  "timestamp": 1797546681000,
   "storybooks": [
     "fxa-admin-panel"
   ],
