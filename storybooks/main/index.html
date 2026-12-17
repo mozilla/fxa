@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit eeb58ddc7b288d713030b657b68a6f6f79b6e454</title>
+  <title>Storybooks for commit 209a0640c23bfcf04f4a449ac385b244066149ad</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit eeb58ddc7b288d713030b657b68a6f6f79b6e454</h1>
+  <h1>Storybooks for commit 209a0640c23bfcf04f4a449ac385b244066149ad</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,27 +32,49 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/17/2026, 4:34:53 PM UTC</dd>
+    <dd>12/17/2026, 4:35:15 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>fix(auth): make OTP consume atomic, fix unblock account lookup (#22026)</pre></dd>
+    <dd><pre>chore(deps): bump the codeql-action group with 3 updates (#22029)</pre></dd>
     <dt>Description</dt>
-    <dd><pre>Because:
+    <dd><pre>Bumps the codeql-action group with 3 updates: [github/codeql-action/init](https://github.com/github/codeql-action), [github/codeql-action/autobuild](https://github.com/github/codeql-action) and [github/codeql-action/analyze](https://github.com/github/codeql-action).
 
-- OtpManager.consume did a GET, then a separate DEL, so a resend
-  between the two let the old code pass and deleted the new code.
-- otp.hashKey was not sensitive, and the unblock branch loaded a
-  different account than the normal sign-in path.
 
-This commit:
+Updates `github/codeql-action/init` from 4.39.5 to 4.39.6
+- [Release notes](https://github.com/github/codeql-action/releases)
+- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/github/codeql-action/compare/915412ff23e8b7659517e607487dbeae018f2934...819595899d1cfe1cc8699600736abce75d59edb3)
 
-- Adds OtpStorage.delIfEqual (Lua via eval) and FxaRedis.eval.
-- Marks otp.hashKey sensitive.
-- Loads the unblock account by originalLoginEmail; email must be its own.
-- Makes the pairing tests assert the code and fixes config test env restore.
+Updates `github/codeql-action/autobuild` from 4.39.5 to 4.39.6
+- [Release notes](https://github.com/github/codeql-action/releases)
+- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/github/codeql-action/compare/915412ff23e8b7659517e607487dbeae018f2934...819595899d1cfe1cc8699600736abce75d59edb3)
 
-Closes FXA-15418
+Updates `github/codeql-action/analyze` from 4.39.5 to 4.39.6
+- [Release notes](https://github.com/github/codeql-action/releases)
+- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/github/codeql-action/compare/915412ff23e8b7659517e607487dbeae018f2934...819595899d1cfe1cc8699600736abce75d59edb3)
 
-Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
+---
+updated-dependencies:
+- dependency-name: github/codeql-action/init
+  dependency-version: 4.39.6
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: codeql-action
+- dependency-name: github/codeql-action/autobuild
+  dependency-version: 4.39.6
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: codeql-action
+- dependency-name: github/codeql-action/analyze
+  dependency-version: 4.39.6
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: codeql-action
+...
+
+Signed-off-by: dependabot[bot] &lt;support@github.com&gt;
+Co-authored-by: dependabot[bot] &lt;49699333+dependabot[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
 </body>
 </html>
