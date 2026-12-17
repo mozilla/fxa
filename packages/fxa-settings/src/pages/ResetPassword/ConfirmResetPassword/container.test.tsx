@@ -50,13 +50,14 @@ jest.mock('../../../lib/hooks/useNavigateWithQuery', () => ({
   useNavigateWithQuery: () => mockNavigate,
 }));
 
+let mockLocationState: Record<string, unknown> = {};
 jest.mock('react-router', () => {
   const actual = jest.requireActual('react-router');
   return {
     ...actual,
     useLocation: () => ({
       pathname: '/confirm_reset_password',
-      state: { email: MOCK_EMAIL, metricsContext: {} },
+      state: mockLocationState,
     }),
   };
 });
@@ -83,6 +84,7 @@ async function renderComponent() {
 describe('ConfirmResetPasswordContainer', () => {
   beforeEach(() => {
     capturedProps = undefined;
+    mockLocationState = { email: MOCK_EMAIL, metricsContext: {} };
     mockVerifyOtp.mockReset();
     mockRecoveryKeyStatus.mockReset();
     mockTotpExists.mockReset();
@@ -131,5 +133,145 @@ describe('ConfirmResetPasswordContainer', () => {
 
     expect(capturedProps!.errorMessage).toBe('Unexpected error');
     expect(mockNavigate).not.toHaveBeenCalled();
+  });
+
+  describe('post-OTP navigation', () => {
+    const verifyOtpResult = {
+      code: 'the-code',
+      emailToHashWith: MOCK_EMAIL,
+      token: MOCK_PASSWORD_CHANGE_TOKEN,
+      uid: MOCK_UID,
+      hasPasskey: false,
+      hasPasskeyWraps: false,
+    };
+    const baseState = {
+      code: 'the-code',
+      email: MOCK_EMAIL,
+      emailToHashWith: MOCK_EMAIL,
+      token: MOCK_PASSWORD_CHANGE_TOKEN,
+      uid: MOCK_UID,
+      hasPasskey: false,
+      hasPasskeyWraps: false,
+    };
+
+    it.each([
+      {
+        name: 'key false and TOTP verified goes to the TOTP page',
+        keyStatus: {
+          exists: false,
+          hint: 'a hint',
+          estimatedSyncDeviceCount: 2,
+        },
+        totp: { exists: true, verified: true },
+        route: '/confirm_totp_reset_password',
+        state: {
+          ...baseState,
+          estimatedSyncDeviceCount: 2,
+          recoveryKeyExists: false,
+          recoveryKeyHint: 'a hint',
+        },
+      },
+      {
+        name: 'key true and TOTP verified goes to the recovery-key page',
+        keyStatus: {
+          exists: true,
+          hint: 'a hint',
+          estimatedSyncDeviceCount: 2,
+        },
+        totp: { exists: true, verified: true },
+        route: '/account_recovery_confirm_key',
+        state: {
+          ...baseState,
+          estimatedSyncDeviceCount: 2,
+          recoveryKeyExists: true,
+          recoveryKeyHint: 'a hint',
+          totpExists: true,
+        },
+      },
+      {
+        name: 'key true and no TOTP goes to the recovery-key page',
+        keyStatus: {
+          exists: true,
+          hint: 'a hint',
+          estimatedSyncDeviceCount: 2,
+        },
+        totp: { exists: false, verified: false },
+        route: '/account_recovery_confirm_key',
+        state: {
+          ...baseState,
+          estimatedSyncDeviceCount: 2,
+          recoveryKeyExists: true,
+          recoveryKeyHint: 'a hint',
+          totpExists: false,
+        },
+      },
+      {
+        name: 'key status rejects and TOTP verified goes to the complete page',
+        keyStatus: new Error('key status failed'),
+        totp: { exists: true, verified: true },
+        route: '/complete_reset_password',
+        state: {
+          ...baseState,
+          estimatedSyncDeviceCount: undefined,
+          recoveryKeyExists: undefined,
+        },
+      },
+      {
+        name: 'key false and TOTP unverified goes to the complete page',
+        keyStatus: {
+          exists: false,
+          hint: 'a hint',
+          estimatedSyncDeviceCount: 2,
+        },
+        totp: { exists: true, verified: false },
+        route: '/complete_reset_password',
+        state: {
+          ...baseState,
+          estimatedSyncDeviceCount: 2,
+          recoveryKeyExists: false,
+        },
+      },
+    ])('$name', async ({ keyStatus, totp, route, state }) => {
+      mockVerifyOtp.mockResolvedValueOnce(verifyOtpResult);
+      if (keyStatus instanceof Error) {
+        mockRecoveryKeyStatus.mockRejectedValueOnce(keyStatus);
+      } else {
+        mockRecoveryKeyStatus.mockResolvedValueOnce(keyStatus);
+      }
+      mockTotpExists.mockResolvedValueOnce(totp);
+
+      await renderComponent();
+      await act(async () => {
+        await capturedProps!.verifyCode('12345678');
+      });
+
+      // toStrictEqual so that an extra key, such as totpExists, fails the test.
+      expect(mockNavigate.mock.calls).toStrictEqual([
+        [route, { state, replace: true }],
+      ]);
+    });
+
+    it('sets an error and does not navigate when the TOTP check rejects', async () => {
+      mockVerifyOtp.mockResolvedValueOnce(verifyOtpResult);
+      mockRecoveryKeyStatus.mockResolvedValueOnce({ exists: false });
+      mockTotpExists.mockRejectedValueOnce('Some error');
+
+      await renderComponent();
+      await act(async () => {
+        await capturedProps!.verifyCode('12345678');
+      });
+
+      expect(capturedProps!.errorMessage).toBe('Unexpected error');
+      expect(mockNavigate).not.toHaveBeenCalled();
+    });
+
+    it('redirects to /reset_password with no options and renders nothing when state has no email', async () => {
+      mockLocationState = { metricsContext: {} };
+
+      await renderComponent();
+
+      expect(mockNavigate.mock.calls).toStrictEqual([['/reset_password']]);
+      expect(capturedProps).toBeUndefined();
+    });
   });
 });
