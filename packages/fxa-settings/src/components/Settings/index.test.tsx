@@ -18,6 +18,7 @@ import { Config } from '../../lib/config';
 import { SETTINGS_PATH } from '../../constants';
 import AppLocalizationProvider from 'fxa-react/lib/AppLocalizationProvider';
 import * as utils from 'fxa-react/lib/utils';
+import { InvalidTokenError } from '../../lib/hooks/useAccountData';
 import { Subject } from './mocks';
 
 const mockSessionStatus = jest.fn();
@@ -126,9 +127,11 @@ jest.mock('@sentry/browser', () => ({
 }));
 
 const mockCurrentAccount = jest.fn();
+const mockIsSigningOut = jest.fn();
 jest.mock('../../lib/cache', () => ({
   ...jest.requireActual('../../lib/cache'),
   currentAccount: () => mockCurrentAccount(),
+  isSigningOut: () => mockIsSigningOut(),
 }));
 
 describe('Settings App', () => {
@@ -160,6 +163,7 @@ describe('Settings App', () => {
       uid: 'mock-uid',
       verified: true,
     });
+    mockIsSigningOut.mockReturnValue(false);
   });
 
   it('renders `LoadingSpinner` component when loading initial state is true', () => {
@@ -458,6 +462,129 @@ describe('Settings App', () => {
       });
     });
     warnSpy.mockRestore();
+  });
+
+  describe('access guard characterization', () => {
+    const renderSettings = (account?: Account) =>
+      renderWithRouter(
+        <AppContext.Provider
+          value={mockAppContext(account ? { account } : undefined)}
+        >
+          <Subject />
+        </AppContext.Provider>,
+        { route: SETTINGS_PATH }
+      );
+    const mockInvalidToken = () =>
+      mockUseAccountData.mockReturnValue({
+        isLoading: false,
+        error: new InvalidTokenError(),
+        data: mockAccountState,
+        refetch: jest.fn(),
+        refetchField: jest.fn(),
+      });
+
+    it('redirects to signin on an invalid token when not signing out', async () => {
+      mockInvalidToken();
+
+      const { getByLabelText } = renderSettings();
+
+      await waitFor(() => {
+        expect(mockNavigateWithQuery).toHaveBeenCalledWith(
+          '/signin',
+          undefined
+        );
+      });
+      expect(getByLabelText('Loading…')).toBeInTheDocument();
+    });
+
+    it('shows the spinner and does not navigate on an invalid token while signing out', async () => {
+      mockInvalidToken();
+      mockIsSigningOut.mockReturnValue(true);
+
+      const { getByLabelText } = renderSettings();
+
+      await waitFor(() => expect(mockSessionStatus).toHaveBeenCalled());
+      await waitFor(() => {
+        expect(getByLabelText('Loading…')).toBeInTheDocument();
+      });
+      expect(mockNavigateWithQuery).not.toHaveBeenCalled();
+    });
+
+    it('renders Settings when primaryEmail.verified is undefined', async () => {
+      const account = {
+        ...MOCK_ACCOUNT,
+        primaryEmail: { ...MOCK_ACCOUNT.primaryEmail, verified: undefined },
+      } as unknown as Account;
+
+      const { getByTestId } = renderSettings(account);
+
+      await waitFor(() => {
+        expect(getByTestId('settings-profile')).toBeInTheDocument();
+      });
+      expect(mockNavigateWithQuery).not.toHaveBeenCalled();
+    });
+
+    it('redirects to root, not signin_totp_code, when email is unverified and AAL is not met', async () => {
+      const warnSpy = jest.spyOn(console, 'warn').mockImplementation(() => {});
+      mockSessionStatus.mockResolvedValue({
+        details: {
+          sessionVerified: true,
+          sessionVerificationMeetsMinimumAAL: false,
+        },
+      });
+      const account = {
+        ...MOCK_ACCOUNT,
+        primaryEmail: { ...MOCK_ACCOUNT.primaryEmail, verified: false },
+      } as unknown as Account;
+
+      renderSettings(account);
+
+      await waitFor(() => {
+        expect(mockNavigateWithQuery).toHaveBeenCalledWith('/', undefined);
+      });
+      expect(mockNavigateWithQuery).not.toHaveBeenCalledWith(
+        '/signin_totp_code',
+        expect.anything()
+      );
+      expect(warnSpy).toHaveBeenCalledWith(
+        'Account or email verification is required to access /settings!'
+      );
+
+      warnSpy.mockRestore();
+    });
+
+    it('redirects to signin_totp_code with undefined state fields when no account is stored', async () => {
+      const warnSpy = jest.spyOn(console, 'warn').mockImplementation(() => {});
+      mockSessionStatus.mockResolvedValue({
+        details: {
+          sessionVerified: true,
+          sessionVerificationMeetsMinimumAAL: false,
+        },
+      });
+      mockCurrentAccount.mockReturnValue(undefined);
+
+      renderSettings();
+
+      await waitFor(() => {
+        expect(mockNavigateWithQuery).toHaveBeenCalledWith(
+          '/signin_totp_code',
+          {
+            state: {
+              email: undefined,
+              sessionToken: undefined,
+              uid: undefined,
+              verified: undefined,
+              isSessionAALUpgrade: true,
+            },
+          }
+        );
+      });
+      expect(warnSpy).toHaveBeenCalledWith(
+        '2FA must be entered to access /settings!'
+      );
+
+      warnSpy.mockRestore();
+    });
   });
 
   it('routes to PageSettings', async () => {
