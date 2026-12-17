@@ -5265,3 +5265,29 @@ describe('/account response schema', () => {
     ).toThrow('"passkeys[0].aaguid" is invalid');
   });
 });
+
+describe('/account/status CORS credentials', () => {
+  const corsOf = (corsOrigin: string[], method: string) => {
+    const routes = makeRoutes({ config: { corsOrigin } });
+    return (
+      getRoute(routes, '/account/status', method) as {
+        options: { cors?: object };
+      }
+    ).options.cors;
+  };
+
+  it('allows credentials on POST for an explicit origin', () => {
+    expect(corsOf(['https://accounts.firefox.com'], 'POST')).toEqual({
+      credentials: true,
+    });
+  });
+
+  it('sets no CORS override on POST for a wildcard origin', () => {
+    expect(corsOf(['*'], 'POST')).toBeUndefined();
+  });
+
+  // GET takes a uid or a session token and must not send the challenge cookie.
+  it('sets no CORS override on GET', () => {
+    expect(corsOf(['https://accounts.firefox.com'], 'GET')).toBeUndefined();
+  });
+});

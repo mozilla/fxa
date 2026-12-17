@@ -2449,6 +2449,11 @@ export const accountRoutes = (
       path: '/account/status',
       options: {
         ...ACCOUNT_DOCS.ACCOUNT_STATUS_POST,
+        ...(enableCredentials && {
+          cors: {
+            credentials: true,
+          },
+        }),
         validate: {
           payload: zodValidator(
             accountStatusRequestSchema.extend({ email: validators.zodEmail })
