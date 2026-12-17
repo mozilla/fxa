@@ -116,7 +116,7 @@ export const RiskBand = ({
         testId="risk-band-signals"
       />
       <TableRowYHeader
-        header="Fraud Risk Override"
+        header="Override"
         className={overridden ? 'bg-green-50' : undefined}
         children={
           overridden || canOverride ? (
