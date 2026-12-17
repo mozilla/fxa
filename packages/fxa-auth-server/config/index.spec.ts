@@ -7,8 +7,17 @@ describe('Config', () => {
     let originalEnv: Record<string, string | undefined>;
 
     function mockEnv(key: string, value: string) {
-      originalEnv[key] = process.env[key];
+      if (!(key in originalEnv)) {
+        originalEnv[key] = process.env[key];
+      }
       process.env[key] = value;
+    }
+
+    function clearEnv(key: string) {
+      if (!(key in originalEnv)) {
+        originalEnv[key] = process.env[key];
+      }
+      delete process.env[key];
     }
 
     beforeEach(() => {
@@ -56,10 +65,20 @@ describe('Config', () => {
       }).not.toThrow();
     });
 
+    it('masks otp.hashKey in config.toString()', () => {
+      mockOtherProductionSecrets();
+      mockEnv('MFA__JWT__KEY', MFA_JWT_KEY);
+      mockEnv('OTP_HASH_KEY', 'otp hash key under test, 32+ bytes long');
+      const { config } = require('./index');
+      expect(config.toString()).not.toContain(
+        'otp hash key under test, 32+ bytes long'
+      );
+    });
+
     it('errors when OTP_HASH_KEY is left at its default', () => {
       mockOtherProductionSecrets();
       mockEnv('MFA__JWT__KEY', MFA_JWT_KEY);
-      delete process.env.OTP_HASH_KEY;
+      clearEnv('OTP_HASH_KEY');
       expect(() => {
         require('./index');
       }).toThrow(/Config 'otp\.hashKey' must be set in production/);
@@ -121,8 +140,17 @@ describe('Config', () => {
     let originalEnv: Record<string, string | undefined>;
 
     function mockEnv(key: string, value: string) {
-      originalEnv[key] = process.env[key];
+      if (!(key in originalEnv)) {
+        originalEnv[key] = process.env[key];
+      }
       process.env[key] = value;
+    }
+
+    function clearEnv(key: string) {
+      if (!(key in originalEnv)) {
+        originalEnv[key] = process.env[key];
+      }
+      delete process.env[key];
     }
 
     beforeEach(() => {
@@ -166,7 +194,7 @@ describe('Config', () => {
 
     it('errors when OTP_HASH_KEY is left at its default', () => {
       mockEnv('MFA__JWT__KEY', 'stage secret here, 32+ bytes long!!');
-      delete process.env.OTP_HASH_KEY;
+      clearEnv('OTP_HASH_KEY');
       expect(() => {
         require('./index');
       }).toThrow(/Config 'otp\.hashKey' must be set in production and stage/);
@@ -198,7 +226,9 @@ describe('Config', () => {
     let originalEnv: Record<string, string | undefined>;
 
     function mockEnv(key: string, value: string) {
-      originalEnv[key] = process.env[key];
+      if (!(key in originalEnv)) {
+        originalEnv[key] = process.env[key];
+      }
       process.env[key] = value;
     }
 

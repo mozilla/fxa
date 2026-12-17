@@ -7,7 +7,7 @@ import { StatsD } from 'hot-shots';
 import { Redis } from 'ioredis';
 import Container from 'typedi';
 
-import { OtpManager, OtpStorage } from '@fxa/shared/otp';
+import { DEL_IF_EQUAL_SCRIPT, OtpManager, OtpStorage } from '@fxa/shared/otp';
 import { FxaMailer } from '../senders/fxa-mailer';
 import { FxaMailerFormat } from '../senders/fxa-mailer-format';
 
@@ -54,6 +54,15 @@ class OtpRedisAdapter implements OtpStorage {
 
   async del(key: string) {
     return this.redis.del(key);
+  }
+
+  async delIfEqual(key: string, value: string) {
+    return (await this.redis.eval(
+      DEL_IF_EQUAL_SCRIPT,
+      1,
+      key,
+      value
+    )) as number;
   }
 }
 

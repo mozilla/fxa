@@ -1,9 +1,10 @@
 # otp
 
 A lib for stored OTPs. These are _not_ HOTPs or TOTPs. They are generated with
-nodejs's `crypto.randomInt`. The API accepts an object with three storage
+nodejs's `crypto.randomInt`. The API accepts an object with four storage
 handling functions, but you could just as well squint and view them as general
-callbacks.
+callbacks. `delIfEqual` must be atomic: it deletes the key only if the key
+still holds the given value, and returns the number of keys it deleted.
 
 ## Building
 
@@ -16,6 +17,9 @@ const storageAdapter = {
   set: async (key, value) => await store.upsert(key, value, config.ttl),
   get: async (key) => await store.get(key),
   del: async (key) => await store.del(key),
+  // One Redis step, so a resend cannot write a new code between the GET and the DEL.
+  delIfEqual: async (key, value) =>
+    await redis.eval(DEL_IF_EQUAL_SCRIPT, 1, key, value),
 };
 
 const otpManager = new OtpManager(

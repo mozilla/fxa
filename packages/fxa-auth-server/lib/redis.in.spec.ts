@@ -3,6 +3,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 
 import { createMock } from '@golevelup/ts-jest';
+import { DEL_IF_EQUAL_SCRIPT } from '@fxa/shared/otp';
 import { AuthLogger } from './types';
 
 const AccessToken = require('./oauth/db/accessToken');
@@ -692,6 +693,32 @@ describe('#integration - Redis', () => {
         const tokens = await redis.getRefreshTokens(rtUid);
         expect(tokens).toEqual({ [tokenId1]: metadata });
       });
+    });
+  });
+
+  describe('eval with DEL_IF_EQUAL_SCRIPT', () => {
+    const otpKey = 'otp:check:uid1';
+
+    beforeEach(async () => {
+      await redis.set(otpKey, 'stored-hash');
+    });
+
+    afterAll(async () => {
+      await redis.del(otpKey);
+    });
+
+    it('deletes the key when it holds the value', async () => {
+      expect(
+        await redis.eval(DEL_IF_EQUAL_SCRIPT, 1, otpKey, 'stored-hash')
+      ).toBe(1);
+      expect(await redis.get(otpKey)).toBeNull();
+    });
+
+    it('keeps the key when it holds another value', async () => {
+      expect(
+        await redis.eval(DEL_IF_EQUAL_SCRIPT, 1, otpKey, 'other-hash')
+      ).toBe(0);
+      expect(await redis.get(otpKey)).toBe('stored-hash');
     });
   });
 });

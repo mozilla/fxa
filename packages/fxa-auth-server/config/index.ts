@@ -2352,6 +2352,7 @@ const convictConf = convict({
       doc: 'HMAC key for the password reset, passwordless and recovery phone OTP codes that are stored in Redis. A plain hash of a 6 to 8 digit code is easy to reverse, so the key must stay secret.',
       env: 'OTP_HASH_KEY',
       format: String,
+      sensitive: true,
     },
     step: {
       doc: 'Default time step size (seconds)',

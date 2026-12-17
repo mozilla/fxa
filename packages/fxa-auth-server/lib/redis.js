@@ -179,6 +179,9 @@ class FxaRedis extends RedisShared {
   set(key, val, ...args) {
     return this.redis.set(key, val, ...args);
   }
+  eval(script, numKeys, ...args) {
+    return this.redis.eval(script, numKeys, ...args);
+  }
   zadd(key, ...args) {
     return this.redis.zadd(key, ...args);
   }

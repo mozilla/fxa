@@ -5,7 +5,7 @@
 import { Container } from 'typedi';
 import { StatsD } from 'hot-shots';
 import { Redis } from 'ioredis';
-import { OtpManager, OtpStorage } from '@fxa/shared/otp';
+import { DEL_IF_EQUAL_SCRIPT, OtpManager, OtpStorage } from '@fxa/shared/otp';
 import { SecurityEvent } from '@fxa/shared/db/mysql/legacy/models/auth/security-event';
 import { Account, Email } from '@fxa/shared/db/mysql/legacy/models/auth';
 import { AuthRequest, SessionTokenAuthCredential } from '../types';
@@ -70,6 +70,15 @@ class OtpRedisAdapter implements OtpStorage {
 
   async del(key: string) {
     return this.redis.del(key);
+  }
+
+  async delIfEqual(key: string, value: string) {
+    return (await this.redis.eval(
+      DEL_IF_EQUAL_SCRIPT,
+      1,
+      key,
+      value
+    )) as number;
   }
 }
 
