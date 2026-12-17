@@ -500,7 +500,11 @@ describe('PageSettings', () => {
       const originalLocation = window.location;
 
       afterEach(() => {
-        Object.defineProperty(window, 'location', originalLocation);
+        Object.defineProperty(window, 'location', {
+          configurable: true,
+          writable: true,
+          value: originalLocation,
+        });
       });
 
       it('does not redirect on email match', async () => {
