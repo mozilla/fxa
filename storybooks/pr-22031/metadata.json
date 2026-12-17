@@ -1,0 +1,10 @@
+{
+  "commit": "14f7a29f94faf1310272737336715b7ee6178bcb",
+  "summary": "refactor(settings): move Settings access guard to routeSettingsAccess",
+  "description": "Because:\n\n* The Settings access guard mixes routing rules with React and navigation code.\n* Later navigation work needs the rules as a pure, testable function.\n\nThis commit:\n\n* Adds five characterization tests for the Settings access guard.\n* Adds the pure routeSettingsAccess with an 11-row truth-table test.\n* Makes the Settings memo call routeSettingsAccess, with no behavior change.\n\nCloses FXA-15352",
+  "timestamp": 1797526082000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
