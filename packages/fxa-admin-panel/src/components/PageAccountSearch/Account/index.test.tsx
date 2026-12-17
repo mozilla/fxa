@@ -235,9 +235,9 @@ it('hides fraud risk when the server sends no riskBand', () => {
   expect(screen.queryByText('Fraud Risk')).not.toBeInTheDocument();
 });
 
-it('shows fraud risk as clean when riskBand is null', () => {
+it('shows no risk signals when riskBand is null', () => {
   render(<Account {...accountResponse} riskBand={null} />);
-  expect(screen.getByText('This account is clean.')).toBeInTheDocument();
+  expect(screen.getByText('No risk signals.')).toBeInTheDocument();
 });
 
 it('shows "no passkeys" message when passkeys list is empty', () => {

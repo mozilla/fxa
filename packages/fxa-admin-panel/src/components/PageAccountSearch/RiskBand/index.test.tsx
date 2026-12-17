@@ -71,10 +71,10 @@ afterEach(() => {
   jest.clearAllMocks();
 });
 
-it('shows clean when the account has no band', () => {
+it('shows no risk signals when the account has no band', () => {
   render(<RiskBand uid={UID} riskBand={null} onCleared={jest.fn()} />);
 
-  expect(screen.getByText('This account is clean.')).toBeInTheDocument();
+  expect(screen.getByText('No risk signals.')).toBeInTheDocument();
   expect(screen.queryByRole('button')).not.toBeInTheDocument();
 });
 
@@ -93,17 +93,19 @@ it('shows the band, computed time and each signal', () => {
   expect(rows[1]).toHaveTextContent('rate_limit_ban');
 });
 
-it('shows no override when none is set', () => {
+it('shows only the Mark not fraud button when no override is set', () => {
   render(<RiskBand uid={UID} riskBand={riskBand} onCleared={jest.fn()} />);
 
-  expect(screen.getByTestId('risk-band-override')).toHaveTextContent('None');
+  expect(screen.getByTestId('risk-band-override').textContent).toBe(
+    'Mark not fraud'
+  );
 });
 
 it('shows who set the override', () => {
   render(<RiskBand uid={UID} riskBand={overridden} onCleared={jest.fn()} />);
 
   expect(screen.getByTestId('risk-band-override')).toHaveTextContent(
-    `Set by support@mozilla.com at ${getFormattedDate(overridden.overriddenAt)}`
+    `Marked not fraud by support@mozilla.com at ${getFormattedDate(overridden.overriddenAt)}`
   );
 });
 
@@ -210,4 +212,11 @@ it('hides the override buttons from a group without OverrideRiskBand', () => {
   render(<RiskBand uid={UID} riskBand={riskBand} onCleared={jest.fn()} />);
 
   expect(screen.queryByRole('button')).not.toBeInTheDocument();
+});
+
+it('hides the override row from a group without OverrideRiskBand when no override is set', () => {
+  mockGroup = mockGuard.getGroup(AdminPanelGroup.ReadOnlyProd);
+  render(<RiskBand uid={UID} riskBand={riskBand} onCleared={jest.fn()} />);
+
+  expect(screen.queryByTestId('risk-band-override')).not.toBeInTheDocument();
 });
