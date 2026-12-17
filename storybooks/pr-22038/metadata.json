@@ -1,0 +1,10 @@
+{
+  "commit": "e65582a7445266f41960d7a99ab4bfcd275548c0",
+  "summary": "fix(admin-panel): show risk signals inside the Fraud Risk section",
+  "description": "Because:\n\n* The signal list rendered as a separate bordered table with no heading, so it looked like its own section\n\nThis commit:\n\n* Moves the signal table into a \"Signals\" row of the Fraud Risk table\n* Puts the override row last as \"Fraud Risk Override\": only the button when unset, hidden from groups that can't override\n* Tints the band cell for high and medium bands and the override cell when set, and changes the clean text to \"No risk signals.\"\n* Adds RiskBand stories, mocks shared with the tests, and Storybook stubs for the override calls\n\nCloses #FXA-15441",
+  "timestamp": 1797545873000,
+  "storybooks": [
+    "fxa-admin-panel"
+  ],
+  "deployDir": "deploy/"
+}
