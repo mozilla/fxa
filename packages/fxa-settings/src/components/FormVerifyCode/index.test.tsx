@@ -194,6 +194,19 @@ describe('FormVerifyCode component', () => {
   });
 
   describe('Input validation', () => {
+    it('does not show the required error when the empty field loses focus', async () => {
+      const user = userEvent.setup();
+      renderWithLocalizationProvider(<Subject />);
+      await user.click(
+        screen.getByRole('textbox', { name: 'Enter your 4-digit code' })
+      );
+      await user.tab();
+      // Validation is async, so wait long enough for an error to render.
+      await expect(
+        screen.findByText('This field is required')
+      ).rejects.toThrow();
+    });
+
     it('should validate code pattern in real-time', async () => {
       const user = userEvent.setup();
       renderWithLocalizationProvider(<Subject />);

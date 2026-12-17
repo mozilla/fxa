@@ -103,7 +103,7 @@ const FormVerifyCode = ({
     formState: { errors },
     setValue,
   } = useForm<FormData>({
-    mode: 'onBlur',
+    mode: 'onSubmit',
     criteriaMode: 'all',
     defaultValues: {
       code: '',
