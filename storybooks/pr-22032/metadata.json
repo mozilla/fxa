@@ -1,8 +1,8 @@
 {
-  "commit": "c489497fe788da7b510824edc466364527637f57",
+  "commit": "aeedafcc63de45eb3ec3fded530c1ae87f6de1d8",
   "summary": "test(settings): add characterization tests for ConfirmSignupCode routing",
   "description": "Because:\n\n- The ConfirmSignupCode routing after a successful code check has no tests for several integration types.\n- FXA‑15357 moves this routing into a router, so the current behavior must be pinned first.\n\nThis commit:\n\n- Adds six characterization tests to ConfirmSignupCode/index.test.tsx for Sync desktop v3, OAuth web AAL2, OAuth native Sync desktop, send-tab, Relay and SyncBasic.\n\nCloses FXA-15356",
-  "timestamp": 1797526109000,
+  "timestamp": 1797527921000,
   "storybooks": [
     "fxa-settings"
   ],
