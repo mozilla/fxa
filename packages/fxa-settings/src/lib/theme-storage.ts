@@ -19,7 +19,7 @@ export function getStoredTheme(): ThemePreference {
   } catch {
     // localStorage may be unavailable (disabled, private browsing, etc.)
   }
-  return 'light';
+  return 'system';
 }
 
 export function setStoredTheme(theme: ThemePreference): void {
@@ -43,4 +43,20 @@ export function getEffectiveTheme(
   preference: ThemePreference
 ): 'light' | 'dark' {
   return preference === 'system' ? getSystemTheme() : preference;
+}
+
+const DARK_MODE_NOTICE_KEY = 'dark_mode_notice_seen';
+
+export function hasSeenDarkModeNotice(): boolean {
+  // Without localStorage, storage falls back to memory and would forget the
+  // notice on every load, so count it as seen.
+  return storage.isNull() || storage.get(DARK_MODE_NOTICE_KEY) === true;
+}
+
+export function markDarkModeNoticeSeen(): void {
+  try {
+    storage.set(DARK_MODE_NOTICE_KEY, true);
+  } catch {
+    // localStorage may be unavailable
+  }
 }

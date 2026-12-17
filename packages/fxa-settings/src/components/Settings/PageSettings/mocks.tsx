@@ -7,6 +7,7 @@ import { Account } from '../../../models';
 import { MOCK_ACCOUNT, mockEmail } from '../../../models/mocks';
 import { MOCK_SERVICES, OAUTH_SERVICE_MOCKS } from '../ConnectedServices/mocks';
 import { MOCK_LINKED_ACCOUNTS } from '../LinkedAccounts/mocks';
+import { MOCK_AVATAR_NON_DEFAULT } from '../../../pages/mocks';
 
 const SERVICES_NON_MOBILE = MOCK_SERVICES.filter((d) => !isMobileDevice(d));
 
@@ -50,6 +51,7 @@ export const linkedAccountNoPassword = {
 export const completelyFilledOutAccount = {
   ...MOCK_ACCOUNT,
   hasPassword: true,
+  avatar: MOCK_AVATAR_NON_DEFAULT,
   emails: [mockEmail(), mockEmail('johndope2@example.com', false)],
   // Firefox devices are Sync-capable, so the "Synced data" row shows.
   attachedClients: SERVICES_NON_MOBILE.map((client) => ({

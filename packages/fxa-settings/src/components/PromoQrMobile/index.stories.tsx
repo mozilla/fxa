@@ -73,8 +73,8 @@ export const WithCardAppLayout = () => (
   </MemoryRouter>
 );
 
-// The unifiedFooter flag on, so the promo portals into AppLayout's anchor above the footer.
-const UnifiedFooterStory = ({
+// The novaFooter flag on, so the promo portals into AppLayout's anchor above the footer.
+const NovaFooterStory = ({
   splitLayout,
   children,
 }: {
@@ -90,7 +90,7 @@ const UnifiedFooterStory = ({
           ...config,
           featureFlags: {
             ...config.featureFlags,
-            unifiedFooter: true,
+            novaFooter: true,
             showLocaleToggle: true,
           },
           darkMode: { enabled: true },
@@ -110,30 +110,30 @@ const UnifiedFooterStory = ({
   );
 };
 
-export const WithUnifiedFooter = () => (
-  <UnifiedFooterStory>
+export const WithNovaFooter = () => (
+  <NovaFooterStory>
     <h1 className="card-header">Sign in</h1>
     <p className="mt-2">Continue to account settings</p>
-  </UnifiedFooterStory>
+  </NovaFooterStory>
 );
 
 // Taller than the screen: the promo stays 2rem above the screen bottom, then rests 2rem above the footer.
-export const WithUnifiedFooterLongContent = () => (
-  <UnifiedFooterStory>
+export const WithNovaFooterLongContent = () => (
+  <NovaFooterStory>
     <h1 className="card-header">Sign in</h1>
     {Array.from({ length: 30 }, (_, i) => (
       <p key={i} className="mt-2">
         Paragraph {i + 1} of page content.
       </p>
     ))}
-  </UnifiedFooterStory>
+  </NovaFooterStory>
 );
 
-export const WithUnifiedFooterSplitLayout = () => (
-  <UnifiedFooterStory splitLayout>
+export const WithNovaFooterSplitLayout = () => (
+  <NovaFooterStory splitLayout>
     <h1 className="card-header">Sign in</h1>
     <p className="mt-2">Continue to account settings</p>
-  </UnifiedFooterStory>
+  </NovaFooterStory>
 );
 
 export const DesktopSync = () => (

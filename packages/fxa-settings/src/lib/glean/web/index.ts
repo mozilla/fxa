@@ -30,6 +30,9 @@ export const stringEventExtraPropertyNames = [
   'firefox_version',
   'cause',
   'flow',
+  'page',
+  'locale',
+  'theme',
 ] as const;
 
 export type PropertyNameStringT = typeof stringEventPropertyNames;
@@ -219,6 +222,11 @@ export const eventsMap = {
 
   banner: {
     view: 'banner_view',
+  },
+
+  footer: {
+    languageChange: 'footer_language_change',
+    themeChange: 'footer_theme_change',
   },
 
   cad: {

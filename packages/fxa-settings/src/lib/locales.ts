@@ -85,7 +85,9 @@ export const getAvailableLocales = (): LocaleOption[] => {
   return supportedLanguages
     .filter((code: string) => LOCALE_MAPPINGS[code])
     .map((code: string) => LOCALE_MAPPINGS[code])
-    .sort((a: LocaleOption, b: LocaleOption) => a.name.localeCompare(b.name));
+    .sort((a: LocaleOption, b: LocaleOption) =>
+      a.nativeName.localeCompare(b.nativeName)
+    );
 };
 
 // Helper function to check if locale is RTL

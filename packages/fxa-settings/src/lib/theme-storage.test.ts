@@ -9,7 +9,7 @@ describe('theme-storage', () => {
     localStorage.clear();
   });
 
-  it('returns light when localStorage is unavailable', () => {
+  it('returns system when localStorage is unavailable', () => {
     jest.isolateModules(() => {
       jest.doMock('./storage', () => ({
         __esModule: true,
@@ -24,7 +24,7 @@ describe('theme-storage', () => {
       }));
 
       const { getStoredTheme } = require('./theme-storage');
-      expect(getStoredTheme()).toBe('light');
+      expect(getStoredTheme()).toBe('system');
     });
   });
 
@@ -47,13 +47,31 @@ describe('theme-storage', () => {
     });
   });
 
+  it('treats the dark mode notice as seen when storage falls back to memory', () => {
+    jest.isolateModules(() => {
+      jest.doMock('./storage', () => ({
+        __esModule: true,
+        default: {
+          factory: () => ({
+            get: () => undefined,
+            set: jest.fn(),
+            isNull: () => true,
+          }),
+        },
+      }));
+
+      const { hasSeenDarkModeNotice } = require('./theme-storage');
+      expect(hasSeenDarkModeNotice()).toBe(true);
+    });
+  });
+
   it('round-trips a stored theme', () => {
     setStoredTheme('dark');
     expect(getStoredTheme()).toBe('dark');
   });
 
-  it('returns light for unknown stored values', () => {
-    expect(getStoredTheme()).toBe('light');
+  it('returns system for unknown stored values', () => {
+    expect(getStoredTheme()).toBe('system');
   });
 
   describe('under the Nova theme', () => {
@@ -65,16 +83,16 @@ describe('theme-storage', () => {
       delete document.documentElement.dataset.theme;
     });
 
-    it('returns light when nothing is stored', () => {
-      expect(getStoredTheme()).toBe('light');
+    it('returns system when nothing is stored', () => {
+      expect(getStoredTheme()).toBe('system');
     });
 
-    it('returns the stored theme over the light default', () => {
+    it('returns the stored theme over the system default', () => {
       setStoredTheme('dark');
       expect(getStoredTheme()).toBe('dark');
     });
 
-    it('returns light when localStorage is unavailable', () => {
+    it('returns system when localStorage is unavailable', () => {
       jest.isolateModules(() => {
         jest.doMock('./storage', () => ({
           __esModule: true,
@@ -89,7 +107,7 @@ describe('theme-storage', () => {
         }));
 
         const { getStoredTheme } = require('./theme-storage');
-        expect(getStoredTheme()).toBe('light');
+        expect(getStoredTheme()).toBe('system');
       });
     });
   });

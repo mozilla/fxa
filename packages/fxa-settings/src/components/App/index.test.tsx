@@ -235,6 +235,7 @@ describe('metrics', () => {
       getServiceName: jest.fn(),
       getClientId: jest.fn(),
       getCmsInfo: jest.fn(),
+      isFirefoxMobileClient: () => false,
       getLegalTerms: jest.fn(),
       data: {},
     });
@@ -286,6 +287,7 @@ describe('glean', () => {
       getClientId: jest.fn(),
       data: {},
       getCmsInfo: jest.fn(),
+      isFirefoxMobileClient: () => false,
       getLegalTerms: jest.fn(),
     };
     (useIntegration as jest.Mock).mockReturnValue(mockIntegration);
@@ -337,6 +339,7 @@ describe('metrics when signed out', () => {
       getServiceName: jest.fn(),
       getClientId: jest.fn(),
       getCmsInfo: jest.fn(),
+      isFirefoxMobileClient: () => false,
       getLegalTerms: jest.fn(),
       data: {},
     });
@@ -474,6 +477,7 @@ describe('sentry', () => {
     getServiceName: jest.fn(),
     getClientId: jest.fn(),
     getCmsInfo: jest.fn(),
+    isFirefoxMobileClient: () => false,
     getLegalTerms: jest.fn(),
     data: {},
   };
@@ -601,6 +605,7 @@ describe('loading spinner states', () => {
       isDesktopSync: jest.fn(),
       isFirefoxClientServiceRelay: jest.fn().mockReturnValueOnce(false),
       getCmsInfo: jest.fn(),
+      isFirefoxMobileClient: () => false,
       getLegalTerms: jest.fn(),
       data: {
         context: {},
@@ -651,6 +656,7 @@ describe('AuthAndAccountSetupRoutes', () => {
       isFirefoxClientServiceRelay: () => false,
       getClientId: () => {},
       getCmsInfo: () => undefined,
+      isFirefoxMobileClient: () => false,
       getLegalTerms: () => undefined,
     };
 
@@ -689,6 +695,7 @@ describe('AuthAndAccountSetupRoutes', () => {
       isFirefoxClientServiceRelay: () => false,
       getClientId: () => {},
       getCmsInfo: () => undefined,
+      isFirefoxMobileClient: () => false,
       getLegalTerms: () => undefined,
     });
     (useInitialMetricsQueryState as jest.Mock).mockReturnValue({
@@ -725,6 +732,7 @@ describe('AuthAndAccountSetupRoutes', () => {
       isFirefoxClientServiceRelay: () => false,
       isFirefoxDesktopClient: () => true,
       getCmsInfo: jest.fn(),
+      isFirefoxMobileClient: () => false,
       getLegalTerms: jest.fn(),
       data: {
         context: {},
@@ -776,6 +784,7 @@ describe('AuthAndAccountSetupRoutes', () => {
       isDesktopSync: () => false,
       isFirefoxClientServiceRelay: () => false,
       isFirefoxDesktopClient: () => true,
+      isFirefoxMobileClient: () => false,
       getCmsInfo: jest.fn(),
       getLegalTerms: jest.fn(),
       data: { context: 'oauth_webchannel_v1', service: 'first' },
@@ -854,6 +863,7 @@ describe('AuthAndAccountSetupRoutes', () => {
       isFirefoxClientServiceRelay: () => false,
       isFirefoxDesktopClient: () => true,
       getCmsInfo: jest.fn(),
+      isFirefoxMobileClient: () => false,
       getLegalTerms: jest.fn(),
       data: {
         context: {},
@@ -907,6 +917,7 @@ describe('SettingsRoutes', () => {
       isFirefoxClientServiceRelay: jest.fn().mockReturnValueOnce(false),
       getServiceName: jest.fn(),
       getCmsInfo: jest.fn(),
+      isFirefoxMobileClient: () => false,
       getLegalTerms: jest.fn(),
     });
     (useLocalSignedInQueryState as jest.Mock).mockReturnValue({
@@ -955,6 +966,7 @@ describe('SettingsRoutes', () => {
       isDesktopSync: () => false,
       isFirefoxClientServiceRelay: () => false,
       getCmsInfo: jest.fn(),
+      isFirefoxMobileClient: () => false,
       getLegalTerms: jest.fn(),
       data: {
         context: {},
@@ -984,6 +996,7 @@ describe('SettingsRoutes', () => {
       isDesktopSync: () => false,
       isFirefoxClientServiceRelay: () => false,
       getCmsInfo: jest.fn(),
+      isFirefoxMobileClient: () => false,
       getLegalTerms: jest.fn(),
       data: {
         context: {},
@@ -1027,6 +1040,7 @@ describe('SettingsRoutes', () => {
       isFirefoxClientServiceRelay: () => false,
       isFirefoxDesktopClient: () => true,
       getCmsInfo: jest.fn(),
+      isFirefoxMobileClient: () => false,
       getLegalTerms: jest.fn(),
       data: {
         context: {},
@@ -1082,6 +1096,7 @@ describe('SettingsRoutes', () => {
       isDesktopSync: () => false,
       isFirefoxClientServiceRelay: () => false,
       isFirefoxDesktopClient: () => true,
+      isFirefoxMobileClient: () => false,
       getCmsInfo: jest.fn(),
       getLegalTerms: jest.fn(),
       data: { context: {} },
@@ -1235,6 +1250,7 @@ describe('Integration serviceName error handling', () => {
       getClientId: jest.fn(),
       data: {},
       getCmsInfo: jest.fn(),
+      isFirefoxMobileClient: () => false,
       getLegalTerms: jest.fn(),
     };
 
@@ -1279,6 +1295,7 @@ describe('Integration serviceName error handling', () => {
       getClientId: jest.fn(),
       data: {},
       getCmsInfo: jest.fn(),
+      isFirefoxMobileClient: () => false,
       getLegalTerms: jest.fn(),
     };
 
@@ -1313,6 +1330,7 @@ describe('Integration serviceName error handling', () => {
       getClientId: jest.fn(),
       data: {},
       getCmsInfo: jest.fn(),
+      isFirefoxMobileClient: () => false,
       getLegalTerms: jest.fn(),
     };
 
@@ -1357,6 +1375,7 @@ describe('Integration serviceName error handling', () => {
       getClientId: jest.fn(),
       data: {},
       getCmsInfo: jest.fn(),
+      isFirefoxMobileClient: () => false,
       getLegalTerms: jest.fn(),
     };
 
@@ -1376,5 +1395,90 @@ describe('Integration serviceName error handling', () => {
 
     expect(screen.getByText('Bad Request')).toBeInTheDocument();
     expect(screen.getByText(mockError.message)).toBeInTheDocument();
+  });
+});
+
+describe('Nova footer visibility', () => {
+  beforeEach(() => {
+    (useInitialMetricsQueryState as jest.Mock).mockReturnValue({
+      loading: true,
+    });
+    (useLocalSignedInQueryState as jest.Mock).mockReturnValue({
+      data: { isSignedIn: false },
+    });
+    (useFxAStatus as jest.Mock).mockReturnValue(mockUseFxAStatus());
+    document.documentElement.dataset.theme = 'nova';
+  });
+
+  afterEach(() => {
+    (useIntegration as jest.Mock).mockReset();
+    (useFxAStatus as jest.Mock).mockReset();
+    delete document.documentElement.dataset.theme;
+  });
+
+  const renderLoadingApp = () =>
+    renderWithLocalizationProvider(
+      <MemoryRouter>
+        <AppContext.Provider
+          value={{
+            ...mockAppContext(),
+            ...createAppContext(),
+            config: {
+              ...config,
+              featureFlags: {
+                ...config.featureFlags,
+                novaFooter: true,
+                novaFooterAuth: true,
+              },
+            },
+          }}
+        >
+          <App flowQueryParams={updatedFlowQueryParams} />
+        </AppContext.Provider>
+      </MemoryRouter>
+    );
+
+  const integrationFor = (isFirefoxMobileClient: boolean) => ({
+    isSync: () => false,
+    getCmsInfo: () => undefined,
+    isFirefoxMobileClient: () => isFirefoxMobileClient,
+    data: {},
+  });
+
+  it('hides the footer while the integration loads', () => {
+    (useIntegration as jest.Mock).mockReturnValue(null);
+    renderLoadingApp();
+
+    expect(screen.queryByRole('contentinfo')).not.toBeInTheDocument();
+  });
+
+  it('hides the footer for a Firefox mobile client', () => {
+    (useIntegration as jest.Mock).mockReturnValue(integrationFor(true));
+    renderLoadingApp();
+
+    expect(screen.queryByRole('contentinfo')).not.toBeInTheDocument();
+  });
+
+  it('shows the footer for any other client', () => {
+    (useIntegration as jest.Mock).mockReturnValue(integrationFor(false));
+    renderLoadingApp();
+
+    expect(screen.getByRole('contentinfo')).toBeInTheDocument();
+  });
+
+  it('hides the footer on the error page when client info fails to load', async () => {
+    (useIntegration as jest.Mock).mockReturnValue({
+      ...integrationFor(false),
+      type: IntegrationType.OAuthWeb,
+      clientInfoLoadFailed: true,
+      checkClientInfo: () => {
+        throw new OAuthError(OAUTH_ERRORS.SERVICE_UNAVAILABLE.errno);
+      },
+      getLegalTerms: jest.fn(),
+    });
+    renderLoadingApp();
+
+    expect(await screen.findByText('Bad Request')).toBeInTheDocument();
+    expect(screen.queryByRole('contentinfo')).not.toBeInTheDocument();
   });
 });

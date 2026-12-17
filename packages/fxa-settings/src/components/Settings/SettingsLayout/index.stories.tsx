@@ -21,14 +21,14 @@ export const Basic = () => (
   </SettingsLayout>
 );
 
-export const WithUnifiedFooter = () => {
+export const WithNovaFooter = () => {
   const config = getDefault();
   return (
     <AppContext.Provider
       value={mockAppContext({
         config: {
           ...config,
-          featureFlags: { ...config.featureFlags, unifiedFooter: true },
+          featureFlags: { ...config.featureFlags, novaFooter: true },
         },
       })}
     >

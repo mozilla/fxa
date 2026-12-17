@@ -5380,6 +5380,58 @@ banner:
           'passkey_signin_trouble'.
         type: string
 
+footer:
+  language_change:
+    type: event
+    description: |
+      User picked a page language from the footer language menu.
+    send_in_pings:
+      - events
+    notification_emails:
+      - fxa-staff@mozilla.com
+    bugs:
+      - https://mozilla-hub.atlassian.net/browse/FXA-15408
+    data_reviews:
+      - https://bugzilla.mozilla.org/show_bug.cgi?id=1830504
+      - https://bugzilla.mozilla.org/show_bug.cgi?id=1844121
+    expires: never
+    data_sensitivity:
+      - interaction
+    extra_keys:
+      page:
+        description: |
+          Which footer the user was on: 'auth' or 'settings'.
+        type: string
+      locale:
+        description: |
+          The picked locale code, such as 'fr', or 'browser_default'.
+        type: string
+  theme_change:
+    type: event
+    description: |
+      User picked a theme from the footer theme menu.
+    send_in_pings:
+      - events
+    notification_emails:
+      - fxa-staff@mozilla.com
+    bugs:
+      - https://mozilla-hub.atlassian.net/browse/FXA-15408
+    data_reviews:
+      - https://bugzilla.mozilla.org/show_bug.cgi?id=1830504
+      - https://bugzilla.mozilla.org/show_bug.cgi?id=1844121
+    expires: never
+    data_sensitivity:
+      - interaction
+    extra_keys:
+      page:
+        description: |
+          Which footer the user was on: 'auth' or 'settings'.
+        type: string
+      theme:
+        description: |
+          The picked theme: 'system', 'light' or 'dark'.
+        type: string
+
 recovery_key:
   info_view:
     type: event
