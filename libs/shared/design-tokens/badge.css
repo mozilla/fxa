@@ -1,0 +1,25 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* Badge colors, flag on and off. The --fxa- prefix keeps them clear of Acorn's
+ * names. Values come from the Figma screenshot.
+ * TODO(design): confirm the values against the Figma variables. */
+:root {
+  --fxa-badge-border-color: #8f8f9d;
+  --fxa-badge-text-color: #180e30;
+  --fxa-badge-background-color-new: #008765;
+  --fxa-badge-text-color-new: #ffffff;
+  --fxa-badge-background-color-warning: #fde8b5;
+  --fxa-badge-text-color-warning: #180e30;
+}
+
+/* ThemeProvider sets .dark on <html>. */
+:root.dark {
+  --fxa-badge-border-color: #bfbfc9;
+  --fxa-badge-text-color: #f2f0f8;
+  --fxa-badge-background-color-new: #90e3c6;
+  --fxa-badge-text-color-new: #252428;
+  --fxa-badge-background-color-warning: #5f3100;
+  --fxa-badge-text-color-warning: #f2f0f8;
+}
