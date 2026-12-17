@@ -25,6 +25,7 @@ import * as PasswordResetWithRecoveryKeyPrompt from '../templates/passwordResetW
 import * as PostAddAccountRecovery from '../templates/postAddAccountRecovery';
 import * as PostAddLinkedAccount from '../templates/postAddLinkedAccount';
 import * as PostAddPasskey from '../templates/postAddPasskey';
+import * as PostAddPassword from '../templates/postAddPassword';
 import * as PostAddRecoveryPhone from '../templates/postAddRecoveryPhone';
 import * as PostAddTwoStepAuthentication from '../templates/postAddTwoStepAuthentication';
 import * as PostChangeAccountRecovery from '../templates/postChangeAccountRecovery';
@@ -305,6 +306,18 @@ export class FxaEmailRenderer extends EmailRenderer {
       version: PostAddPasskey.version,
       layout: PostAddPasskey.layout,
       includes: PostAddPasskey.includes,
+      ...opts,
+    });
+  }
+
+  async renderPostAddPassword(
+    opts: WithFxaLayouts<PostAddPassword.TemplateData>
+  ) {
+    return this.renderEmail({
+      template: PostAddPassword.template,
+      version: PostAddPassword.version,
+      layout: PostAddPassword.layout,
+      includes: PostAddPassword.includes,
       ...opts,
     });
   }
