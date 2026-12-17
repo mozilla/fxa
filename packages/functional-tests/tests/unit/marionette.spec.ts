@@ -31,7 +31,7 @@ function createMockServer(
 
     let buffer = Buffer.alloc(0);
     sock.on('data', (chunk) => {
-      buffer = Buffer.concat([buffer, chunk as Buffer]);
+      buffer = Buffer.concat([buffer, chunk]);
 
       // Try to parse complete packets
       for (;;) {

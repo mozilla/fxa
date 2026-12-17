@@ -3,7 +3,13 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import { renderSync } from 'sass';
-import { writeFileSync, mkdirSync, existsSync, rmSync, readdirSync } from 'fs';
+import {
+  writeFileSync,
+  mkdirSync,
+  existsSync,
+  rmdirSync,
+  readdirSync,
+} from 'fs';
 import path from 'path';
 
 const getDirectories = (source: string) =>
@@ -32,7 +38,7 @@ async function compileSass(dir: string, subdir: string) {
 async function main(directories: Record<any, any>) {
   // remove css directory if already present
   if (existsSync(path.join(__dirname, 'css'))) {
-    rmSync(path.join(__dirname, 'css'), { recursive: true });
+    rmdirSync(path.join(__dirname, 'css'), { recursive: true });
   }
   mkdirSync(path.join(__dirname, 'css'));
 
