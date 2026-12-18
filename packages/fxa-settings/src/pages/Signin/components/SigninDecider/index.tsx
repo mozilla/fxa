@@ -22,6 +22,7 @@ import {
   SendUnblockEmailHandler,
   SigninIntegration,
 } from '../../interfaces';
+import { decideSigninView, passwordlessSigninPath } from './decide';
 
 export interface SigninDeciderProps {
   integration: SigninIntegration;
@@ -101,26 +102,27 @@ export const SigninDecider = ({
     setHasCachedSession(false);
   }, []);
 
-  // Passwordless + no-linked-account + no-cached-session has no valid path
-  // through any of the three signin views — redirect to the OTP page. Gates
-  // on `hasCachedSession` (not the `sessionToken` prop) so SESSION_EXPIRED
-  // also routes the user to OTP instead of falling through to a dead-end
-  // password input they can't fill. Cached takes precedence on initial
-  // render because hasCachedSession starts as `!!sessionToken`.
-  const shouldRedirectToPasswordless = !!(
-    passwordlessSupported &&
-    !hasPassword &&
-    !hasLinkedAccount &&
-    !hasCachedSession &&
-    !skipPasswordlessRedirect
-  );
+  const view = decideSigninView({
+    hasCachedSession,
+    hasPassword,
+    hasLinkedAccount,
+    passwordlessSupported: !!passwordlessSupported,
+    skipPasswordlessRedirect: !!skipPasswordlessRedirect,
+    supportsKeysOptionalLogin: useFxAStatusResult.supportsKeysOptionalLogin,
+    isSignedIntoFirefox: !!isSignedIntoFirefox,
+    isFirefoxMobileClient: integration.isFirefoxMobileClient(),
+    wantsKeysIfPasswordEntered: integration.wantsKeysIfPasswordEntered(),
+    requiresKeys: integration.requiresKeys(),
+    redirectRpRequiresKeys:
+      isOAuthWebIntegration(integration) && integration.wantsKeys(),
+    oauthWantsLogin:
+      isOAuthIntegration(integration) && integration.wantsLogin(),
+  });
+  const shouldRedirectToPasswordless = view === 'redirect-passwordless';
 
   useEffect(() => {
     if (!shouldRedirectToPasswordless) return;
-    const passwordlessRoute = location.pathname.startsWith('/oauth')
-      ? '/oauth/signin_passwordless_code'
-      : '/signin_passwordless_code';
-    navigateWithQuery(passwordlessRoute, {
+    navigateWithQuery(passwordlessSigninPath(location.pathname), {
       state: { email, clientId: integration.getClientId(), hasPasskey },
     });
   }, [
@@ -136,56 +138,7 @@ export const SigninDecider = ({
     return null;
   }
 
-  const isOAuth = isOAuthIntegration(integration);
-
-  // Relay browser service login launched in Firefox desktop 135, and the "keys optional"
-  // capability (Sync decoupling) launched in Fx desktop 147, meaning all Relay service users
-  // in those Fx versions require a password.
-  // This also covers Mobile until Sync is decoupled except for the authorization state below.
-  const syncNotDecoupledRequiresPassword =
-    !useFxAStatusResult.supportsKeysOptionalLogin &&
-    integration.wantsKeysIfPasswordEntered();
-
-  // In Firefox Android 153, Sync is not decoupled, but we need to show cached sign-in
-  // for signed-in users (e.g., signed into Sync) that are authorizing VPN.
-  const isMobileAuthorizationFlow =
-    syncNotDecoupledRequiresPassword &&
-    !!isSignedIntoFirefox &&
-    integration.isFirefoxMobileClient();
-
-  // Redirect-based RPs (OAuthWeb) that request scoped keys always need a password for key
-  // derivation. In practice today, we don't have RPs that need this, but we do support it.
-  const redirectRpRequiresKeys =
-    isOAuthWebIntegration(integration) && integration.wantsKeys();
-
-  const passwordNeeded =
-    !hasCachedSession ||
-    integration.requiresKeys() ||
-    syncNotDecoupledRequiresPassword ||
-    redirectRpRequiresKeys ||
-    // The password is forced when the RP requests prompt=login
-    (isOAuth && integration.wantsLogin());
-
-  // Do we have a session token, and can we defer the key fetch because sync is decoupled?
-  const keysOptional =
-    hasCachedSession && useFxAStatusResult.supportsKeysOptionalLogin;
-
-  // Determine whether to show the cached view (no password input). Keys always
-  // require a password for derivation, but we can skip it when:
-  // - The user is already signed into Firefox (authorization flow) AND the
-  //   service doesn't require keys (Sync always requires them), OR
-  // - The browser supports "keys optional" (Sync decoupled from other services)
-  //
-  // Passwordless users always see cached sign-in and are redirected to set a
-  // password after signing in, if a password is required (e.g. for Sync).
-  const showCached =
-    hasCachedSession &&
-    (isMobileAuthorizationFlow ||
-      !hasPassword ||
-      !passwordNeeded ||
-      keysOptional);
-
-  if (showCached) {
+  if (view === 'cached') {
     return (
       <SigninCached
         {...{
@@ -220,9 +173,7 @@ export const SigninDecider = ({
   const initialBannerError =
     sessionExpiredErrorRef.current ?? localizedErrorFromLocationState;
 
-  // Linked-account-passwordless without a cached session. If keys are required
-  // users will be taken to "Set password" after signing in.
-  if (hasLinkedAccount && !hasPassword) {
+  if (view === 'alternative-auth') {
     return (
       <SigninAlternativeAuthOptions
         {...{
