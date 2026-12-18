@@ -16,6 +16,7 @@ describe('RateLimitingController', () => {
   let controller: RateLimitingController;
   let logger: any;
   let rateLimit: any;
+  let config: { get: jest.Mock };
 
   const mockBlockStatus: BlockStatus = {
     retryAfter: 3600,
@@ -30,6 +31,7 @@ describe('RateLimitingController', () => {
 
   beforeEach(async () => {
     logger = { debug: jest.fn(), error: jest.fn(), info: jest.fn() };
+    config = { get: jest.fn().mockReturnValue({ authHeader: 'test' }) };
     rateLimit = {
       search: jest.fn(),
       searchAndClear: jest.fn(),
@@ -42,9 +44,7 @@ describe('RateLimitingController', () => {
 
     const MockConfig: Provider = {
       provide: ConfigService,
-      useValue: {
-        get: jest.fn().mockReturnValue({ authHeader: 'test' }),
-      },
+      useValue: config,
     };
 
     const MockMetricsFactory: Provider = {
@@ -89,6 +89,58 @@ describe('RateLimitingController', () => {
         user: 'testUser',
         query: { ip: testIp, email: undefined, uid: undefined },
       });
+    });
+  });
+
+  describe('rules', () => {
+    it('returns the configured rules parsed into structured form', () => {
+      config.get.mockReturnValue(
+        'verifyTotpCodeFailed : ip : 50 : 24 hours : 15 minutes : ban'
+      );
+
+      const result = controller.rules();
+
+      expect(result.rulesConfigured).toBe(true);
+      expect(result.hasDefaultRule).toBe(false);
+      expect(result.rules).toEqual([
+        {
+          action: 'verifyTotpCodeFailed',
+          routes: ['POST /session/verify/totp'],
+          checkedInternally: false,
+          rules: [
+            {
+              blockingOn: 'ip',
+              maxAttempts: 50,
+              windowDurationInSeconds: 86400,
+              blockDurationInSeconds: 900,
+              blockPolicy: 'ban',
+            },
+          ],
+        },
+      ]);
+    });
+
+    it('reports no rules configured when the rules setting is empty', () => {
+      config.get.mockReturnValue('');
+
+      const result = controller.rules();
+
+      expect(result.rulesConfigured).toBe(false);
+      expect(result.rules).toEqual([]);
+      expect(logger.error).toHaveBeenCalledWith(
+        'rateLimitRules.notConfigured',
+        expect.anything()
+      );
+    });
+
+    it('reports no rules configured when the rules setting is missing', () => {
+      config.get.mockReturnValue(undefined);
+
+      expect(controller.rules().rulesConfigured).toBe(false);
+      expect(logger.error).toHaveBeenCalledWith(
+        'rateLimitRules.notConfigured',
+        expect.anything()
+      );
     });
   });
 
