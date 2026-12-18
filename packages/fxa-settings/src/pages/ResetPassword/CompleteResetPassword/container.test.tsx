@@ -5,6 +5,11 @@
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
 import CompleteResetPasswordContainer from './container';
 import { mockOAuthNativeSigninIntegration } from '../../Signin/SigninTotpCode/mocks';
+import {
+  createMockSigninOAuthIntegration,
+  createMockSigninOAuthNativeIntegration,
+} from '../../Signin/mocks';
+import { createMockWebIntegration } from './mocks';
 import { Integration } from '../../../models';
 import {
   MOCK_AUTH_PW_V2,
@@ -119,12 +124,12 @@ const MOCK_RESET_RESPONSE = {
   authAt: 1_700_000_000,
 };
 
-function renderComponent() {
+function renderComponent(
+  integration = mockOAuthNativeSigninIntegration(false) as Integration
+) {
   renderWithLocalizationProvider(
     <MemoryRouter>
-      <CompleteResetPasswordContainer
-        integration={mockOAuthNativeSigninIntegration(false) as Integration}
-      />
+      <CompleteResetPasswordContainer integration={integration} />
     </MemoryRouter>
   );
 }
@@ -309,6 +314,145 @@ describe('CompleteResetPasswordContainer', () => {
     expect(mockAuthClient.accountResetAuthPW).not.toHaveBeenCalled();
   });
 
+  describe('without a recovery key', () => {
+    it('navigates to signin with a banner when the session is unverified', async () => {
+      mockAuthClient.accountResetAuthPW.mockResolvedValue({
+        ...MOCK_RESET_RESPONSE,
+        sessionVerified: false,
+      });
+      renderComponent();
+      await submitNewPassword();
+
+      await waitFor(() =>
+        expect(mockNavigateWithQuery).toHaveBeenCalledWith('/signin', {
+          replace: true,
+          state: {
+            email: MOCK_EMAIL,
+            successBanner: {
+              localizedSuccessBannerHeading: 'Your password has been reset.',
+            },
+          },
+        })
+      );
+      expect(fxaLoginSignedInUserSpy).not.toHaveBeenCalled();
+      expect(mockAlertBar.success).not.toHaveBeenCalled();
+    });
+
+    it('stores the keys and navigates to the verified page for OAuth web', async () => {
+      renderComponent(createMockSigninOAuthIntegration() as Integration);
+      await submitNewPassword();
+
+      await waitFor(() =>
+        expect(mockNavigateWithQuery).toHaveBeenCalledWith(
+          '/reset_password_verified',
+          { replace: true }
+        )
+      );
+      expect(mockSensitiveDataClient.AccountResetData).toEqual({
+        keyFetchToken: MOCK_RESET_RESPONSE.keyFetchToken,
+        unwrapBKey: expect.any(String),
+      });
+      expect(mockAlertBar.success).not.toHaveBeenCalled();
+      expect(fxaLoginSignedInUserSpy).not.toHaveBeenCalled();
+    });
+
+    it('shows the alert and navigates to settings for web', async () => {
+      renderComponent(createMockWebIntegration({}) as Integration);
+      await submitNewPassword();
+
+      await waitFor(() =>
+        expect(mockNavigateWithQuery).toHaveBeenCalledWith(SETTINGS_PATH, {
+          replace: true,
+        })
+      );
+      expect(mockAlertBar.success).toHaveBeenCalledWith(
+        'Your password has been reset'
+      );
+      expect(fxaLoginSignedInUserSpy).not.toHaveBeenCalled();
+    });
+
+    describe('for Sync OAuth native', () => {
+      let fxaOAuthLoginSpy: jest.SpyInstance;
+
+      beforeEach(() => {
+        fxaOAuthLoginSpy = jest
+          .spyOn(firefox, 'fxaOAuthLogin')
+          .mockImplementation(() => {});
+      });
+
+      afterEach(() => {
+        fxaOAuthLoginSpy.mockRestore();
+      });
+
+      it('sends the login messages and then navigates to settings', async () => {
+        renderComponent(mockOAuthNativeSigninIntegration(true) as Integration);
+        await submitNewPassword();
+
+        await waitFor(() =>
+          expect(mockNavigateWithQuery).toHaveBeenCalledWith(SETTINGS_PATH, {
+            replace: true,
+          })
+        );
+        const loginArgs = fxaLoginSignedInUserSpy.mock.calls[0][0];
+        expect(loginArgs).not.toHaveProperty('keyFetchToken');
+        expect(loginArgs).not.toHaveProperty('unwrapBKey');
+        expect(fxaOAuthLoginSpy).toHaveBeenCalledWith(
+          expect.objectContaining({ action: 'signin' })
+        );
+        const navigateOrder = mockNavigateWithQuery.mock.invocationCallOrder[0];
+        expect(
+          fxaLoginSignedInUserSpy.mock.invocationCallOrder[0]
+        ).toBeLessThan(fxaOAuthLoginSpy.mock.invocationCallOrder[0]);
+        expect(fxaOAuthLoginSpy.mock.invocationCallOrder[0]).toBeLessThan(
+          navigateOrder
+        );
+      });
+
+      it('still navigates to settings when the OAuth flow fails', async () => {
+        (useFinishOAuthFlowHandler as jest.Mock).mockReturnValue({
+          finishOAuthFlowHandler: jest
+            .fn()
+            .mockResolvedValue({ error: AuthUiErrors.UNEXPECTED_ERROR }),
+          oAuthDataError: null,
+        });
+        renderComponent(mockOAuthNativeSigninIntegration(true) as Integration);
+        await submitNewPassword();
+
+        await waitFor(() =>
+          expect(mockNavigateWithQuery).toHaveBeenCalledWith(SETTINGS_PATH, {
+            replace: true,
+          })
+        );
+        expect(fxaOAuthLoginSpy).not.toHaveBeenCalled();
+      });
+    });
+  });
+
+  describe('guard', () => {
+    it('redirects to reset_password without location state', () => {
+      mockLocationState = null as unknown as Record<string, unknown>;
+      renderComponent();
+
+      expect(mockNavigateWithQuery).toHaveBeenCalledWith('/reset_password', {
+        replace: true,
+      });
+    });
+
+    it('redirects to reset_password when the decrypted recovery key data is missing', () => {
+      mockLocationState = {
+        accountResetToken: MOCK_RESET_TOKEN,
+        email: MOCK_EMAIL,
+        recoveryKeyId: 'oldRecoveryKeyId',
+        uid: MOCK_UID,
+      };
+      renderComponent();
+
+      expect(mockNavigateWithQuery).toHaveBeenCalledWith('/reset_password', {
+        replace: true,
+      });
+    });
+  });
+
   describe('with a confirmed recovery key', () => {
     beforeEach(() => {
       mockLocationState = {
@@ -431,6 +575,57 @@ describe('CompleteResetPasswordContainer', () => {
       expect(
         screen.queryByText(AuthUiErrors.UNEXPECTED_ERROR.message)
       ).not.toBeInTheDocument();
+    });
+
+    it('navigates to signin with the recovery key banner when the session is unverified', async () => {
+      mockAuthClient.resetPasswordWithRecoveryKey.mockResolvedValue({
+        ...MOCK_RESET_RESPONSE,
+        sessionVerified: false,
+      });
+      renderComponent();
+      await submitNewPassword();
+
+      await waitFor(() =>
+        expect(mockNavigateWithQuery).toHaveBeenCalledWith('/signin', {
+          replace: true,
+          state: {
+            email: MOCK_EMAIL,
+            successBanner: {
+              localizedSuccessBannerHeading: 'Your password has been reset.',
+              localizedSuccessBannerDescription:
+                'Don’t forget to generate a new account recovery key from your Mozilla account settings to prevent future sign-in issues.',
+            },
+          },
+        })
+      );
+    });
+
+    describe('for a Firefox mobile client', () => {
+      let fxaOAuthLoginSpy: jest.SpyInstance;
+
+      beforeEach(() => {
+        fxaOAuthLoginSpy = jest
+          .spyOn(firefox, 'fxaOAuthLogin')
+          .mockImplementation(() => {});
+      });
+
+      afterEach(() => {
+        fxaOAuthLoginSpy.mockRestore();
+      });
+
+      it('does not navigate after the reset', async () => {
+        renderComponent(
+          createMockSigninOAuthNativeIntegration({
+            isMobile: true,
+          }) as Integration
+        );
+        await submitNewPassword();
+
+        await waitFor(() => expect(fxaOAuthLoginSpy).toHaveBeenCalled());
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(mockNavigateWithQuery).not.toHaveBeenCalled();
+        expect(mockSensitiveDataClient.AccountResetData).toBeUndefined();
+      });
     });
   });
 });

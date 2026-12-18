@@ -41,6 +41,7 @@ import { LocationState } from '../../Signin/interfaces';
 import { useFinishOAuthFlowHandler } from '../../../lib/oauth/hooks';
 import OAuthDataError from '../../../components/OAuthDataError';
 import { shouldShowPasskeyResetOption } from '../../../lib/passkeys';
+import { routeAfterResetComplete } from '../../../lib/auth-machine/reset';
 
 // This component is used for both /complete_reset_password and /account_recovery_reset_password routes
 // for easier maintenance
@@ -131,77 +132,62 @@ const CompleteResetPasswordContainer = ({
     requireHasPasskey: true,
   });
 
-  const handleNavigationWithRecoveryKey = (
-    state: Record<string, any>,
-    hasVerifiedSession: boolean
+  const navigateAfterReset = (
+    accountResetData: AccountResetData,
+    usedRecoveryKey: boolean,
+    emailToUse: string
   ) => {
-    if (!hasVerifiedSession) {
-      return navigateWithQuery('/signin', {
-        replace: true,
-        state: {
-          email,
-          successBanner: {
-            localizedSuccessBannerHeading: ftlMsgResolver.getMsg(
-              'reset-password-complete-banner-heading',
-              'Your password has been reset.'
-            ),
-            localizedSuccessBannerDescription: ftlMsgResolver.getMsg(
-              'reset-password-complete-banner-message',
-              'Don’t forget to generate a new account recovery key from your Mozilla account settings to prevent future sign-in issues.'
-            ),
-          } as LocationState,
-        },
-      });
-    } else {
-      return navigateWithQuery('/reset_password_with_recovery_key_verified', {
-        state,
-      });
-    }
-  };
+    const route = routeAfterResetComplete({
+      usedRecoveryKey,
+      sessionVerified: accountResetData.sessionVerified,
+      isOAuth,
+      isSync: integration.isSync(),
+      isFirefoxNonSync: integration.isFirefoxNonSync(),
+      isFirefoxMobileClient: integration.isFirefoxMobileClient(),
+    });
 
-  const handleNavigationWithoutRecoveryKey = async (
-    accountResetData: AccountResetData
-  ) => {
-    if (accountResetData.sessionVerified) {
-      // For verified users with OAuth integration, navigate to confirmation page then to the relying party
-      if (
-        isOAuth &&
-        !(integration.isSync() || integration.isFirefoxNonSync())
-      ) {
+    switch (route) {
+      case '/signin':
+        // An unverified session (e.g., 2FA is required) must sign in again
+        return navigateWithQuery('/signin', {
+          replace: true,
+          state: {
+            email,
+            successBanner: {
+              localizedSuccessBannerHeading: ftlMsgResolver.getMsg(
+                'reset-password-complete-banner-heading',
+                'Your password has been reset.'
+              ),
+              ...(usedRecoveryKey && {
+                localizedSuccessBannerDescription: ftlMsgResolver.getMsg(
+                  'reset-password-complete-banner-message',
+                  'Don’t forget to generate a new account recovery key from your Mozilla account settings to prevent future sign-in issues.'
+                ),
+              }),
+            },
+          } as LocationState,
+        });
+      case '/reset_password_with_recovery_key_verified':
+        return navigateWithQuery(route, { state: { email: emailToUse } });
+      case '/reset_password_verified':
+        // For verified users with OAuth integration, navigate to confirmation page then to the relying party
         sensitiveDataClient.AccountResetData = {
           keyFetchToken: accountResetData.keyFetchToken,
           unwrapBKey: accountResetData.unwrapBKey,
         };
-        return navigateWithQuery('/reset_password_verified', {
-          replace: true,
-        });
-      }
-
-      // For web integration and sync/relay/smart window navigate to settings
-      // Sync users will see an account recovery key promotion banner in settings
-      // if they don't have one configured
-      alertBar.success(
-        ftlMsgResolver.getMsg(
-          'reset-password-complete-header',
-          'Your password has been reset'
-        )
-      );
-      return navigateWithQuery(SETTINGS_PATH, { replace: true });
+        return navigateWithQuery(route, { replace: true });
+      case '/settings':
+        // For web integration and sync/relay/smart window navigate to settings
+        // Sync users will see an account recovery key promotion banner in settings
+        // if they don't have one configured
+        alertBar.success(
+          ftlMsgResolver.getMsg(
+            'reset-password-complete-header',
+            'Your password has been reset'
+          )
+        );
+        return navigateWithQuery(SETTINGS_PATH, { replace: true });
     }
-
-    // if the session is not verified (e.g., 2FA verification is required), navigate to the sign-in page
-    return navigateWithQuery('/signin', {
-      replace: true,
-      state: {
-        email,
-        successBanner: {
-          localizedSuccessBannerHeading: ftlMsgResolver.getMsg(
-            'reset-password-complete-banner-heading',
-            'Your password has been reset.'
-          ),
-        },
-      } as LocationState,
-    });
   };
 
   const resetPasswordWithRecoveryKey = async (
@@ -385,12 +371,8 @@ const CompleteResetPasswordContainer = ({
               accountResetData.uid
             );
           }
-
-          handleNavigationWithRecoveryKey(
-            { email: emailToUse },
-            accountResetData.sessionVerified
-          );
         }
+        navigateAfterReset(accountResetData, true, emailToUse);
       } else if (isResetWithoutRecoveryKey) {
         const reason = recoveryKeyExists ? 'with key' : 'without key';
         GleanMetrics.passwordReset.createNewSubmit({ event: { reason } });
@@ -410,7 +392,7 @@ const CompleteResetPasswordContainer = ({
         // the apollo client cache does not seem to update before the re-render
         // from the navigate call.
         await new Promise((resolve) => setTimeout(resolve, 0));
-        await handleNavigationWithoutRecoveryKey(accountResetData);
+        await navigateAfterReset(accountResetData, false, emailToUse);
       }
     } catch (err) {
       const localizedBannerMessage = getLocalizedErrorMessage(
