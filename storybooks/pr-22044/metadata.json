@@ -1,0 +1,10 @@
+{
+  "commit": "5a7f71bf0d6143ea104b263642387fe02e5c5533",
+  "summary": "refactor(settings): extract reset completion router",
+  "description": "Because:\n\n* The reset completion route choice is mixed with side effects in\n  two container handlers.\n\nThis commit:\n\n* Adds the pure routeAfterResetComplete router with a truth table test.\n* Routes CompleteResetPassword through one switch on the router result.\n* Adds characterization tests for each reset completion path.\n\nCloses FXA-15359",
+  "timestamp": 1797618712000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
