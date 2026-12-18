@@ -1,8 +1,8 @@
 {
-  "commit": "75cf71400bed5eea2a101125051088dec6e1bf16",
-  "summary": "feat(settings): add authStateMachineFlows flag and reader (#22034)",
-  "description": "Because:\n* The auth navigation state machine needs a per-flow switch.\n* fxa-settings cannot read such a switch yet.\n\nThis commit:\n* Adds the authStateMachineFlows and authStateMachineUrlOverride config keys.\n* Serves both keys in the fxa-config meta tag.\n* Adds both keys to Config and getDefault in fxa-settings.\n* Adds isAuthMachineFlowEnabled and useAuthMachineFlow in auth-machine/flag.ts.\n* Enables the URL override in local.json-dist only.\n\nCloses FXA-15350\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797616400000,
+  "commit": "b1adb9c25e2f642b04fb9ed94063bea0b19c80d9",
+  "summary": "refactor(settings): extract post-OTP reset router (#22035)",
+  "description": "Because:\n\n* The post-OTP reset route choice was inline in the container\n* Phase 1 of the auth state machine needs pure routers to build on\n\nThis commit:\n\n* Adds routeAfterResetOtp in lib/auth-machine/reset.ts\n* Makes handleNavigation switch on it, with the same calls and state\n* Pins the current post-OTP navigation with container tests\n\nCloses FXA-15358\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797616542000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
