@@ -2,7 +2,12 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { routeAfterResetComplete, routeAfterResetOtp } from './reset';
+import { AuthUiErrors } from '../auth-errors/auth-errors';
+import {
+  decideRecoveryChoice,
+  routeAfterResetComplete,
+  routeAfterResetOtp,
+} from './reset';
 
 describe('routeAfterResetOtp', () => {
   it.each`
@@ -66,4 +71,43 @@ describe('routeAfterResetComplete', () => {
       expect(routeAfterResetComplete({ ...base, ...facts })).toBe(expected);
     }
   );
+});
+
+describe('decideRecoveryChoice', () => {
+  const INVALID_TOKEN = AuthUiErrors.INVALID_TOKEN.errno;
+  const base = {
+    hasToken: true,
+    dataFetchErrno: undefined,
+    loading: false,
+    hasPhone: true,
+    autoSendAttempted: false,
+    numBackupCodes: 3,
+  };
+
+  it.each`
+    row  | facts                                | expected
+    ${1} | ${{ hasToken: false }}               | ${'redirect-reset'}
+    ${2} | ${{ dataFetchErrno: INVALID_TOKEN }} | ${'redirect-reset'}
+    ${3} | ${{ dataFetchErrno: 999 }}           | ${'backup-codes'}
+    ${4} | ${{ loading: true }}                 | ${'none'}
+    ${5} | ${{ hasPhone: false }}               | ${'backup-codes'}
+    ${6} | ${{ numBackupCodes: 0 }}             | ${'auto-send-phone'}
+    ${7} | ${{}}                                | ${'none'}
+  `('row $row: $facts -> $expected', ({ facts, expected }) => {
+    expect(decideRecoveryChoice({ ...base, ...facts })).toBe(expected);
+  });
+
+  it.each`
+    name                                                | facts                                                                     | expected
+    ${'no token beats a fetch error'}                   | ${{ hasToken: false, dataFetchErrno: 999 }}                               | ${'redirect-reset'}
+    ${'no token beats loading, no phone and auto-send'} | ${{ hasToken: false, loading: true, hasPhone: false, numBackupCodes: 0 }} | ${'redirect-reset'}
+    ${'INVALID_TOKEN beats loading'}                    | ${{ dataFetchErrno: INVALID_TOKEN, loading: true }}                       | ${'redirect-reset'}
+    ${'another fetch error beats loading'}              | ${{ dataFetchErrno: 999, loading: true }}                                 | ${'backup-codes'}
+    ${'loading beats no phone'}                         | ${{ loading: true, hasPhone: false }}                                     | ${'none'}
+    ${'no phone beats auto-send'}                       | ${{ hasPhone: false, numBackupCodes: 0 }}                                 | ${'backup-codes'}
+    ${'auto-send already tried with 0 codes'}           | ${{ autoSendAttempted: true, numBackupCodes: 0 }}                         | ${'none'}
+    ${'phone and 3 codes'}                              | ${{ hasPhone: true, numBackupCodes: 3 }}                                  | ${'none'}
+  `('$name -> $expected', ({ facts, expected }) => {
+    expect(decideRecoveryChoice({ ...base, ...facts })).toBe(expected);
+  });
 });

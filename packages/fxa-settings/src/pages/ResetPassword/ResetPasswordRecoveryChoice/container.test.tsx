@@ -295,5 +295,73 @@ describe('ResetPasswordRecoveryChoice container', () => {
         );
       });
     });
+
+    it('redirects to reset password and skips the phone fetch when backup codes fetch rejects with INVALID_TOKEN', async () => {
+      mockModelsModule({
+        mockGetRecoveryCodesExist: jest
+          .fn()
+          .mockRejectedValue(AuthUiErrors.INVALID_TOKEN),
+      });
+      render();
+      await waitFor(() => {
+        expect(mockNavigate).toHaveBeenCalledWith('/reset_password');
+      });
+      expect(
+        mockAuthClient.recoveryPhoneGetWithPasswordForgotToken
+      ).not.toHaveBeenCalled();
+      expect(mockResetPasswordRecoveryChoice).not.toHaveBeenCalled();
+    });
+
+    it('redirects to reset password when phone fetch rejects with INVALID_TOKEN', async () => {
+      mockModelsModule({
+        mockRecoveryPhoneGet: jest
+          .fn()
+          .mockRejectedValue(AuthUiErrors.INVALID_TOKEN),
+      });
+      render();
+      await waitFor(() => {
+        expect(mockNavigate).toHaveBeenCalledWith('/reset_password');
+      });
+      expect(mockResetPasswordRecoveryChoice).not.toHaveBeenCalled();
+    });
+
+    // Pins current behavior: both navigations run.
+    it('navigates to reset password, then to the phone page, when auto-send rejects with INVALID_TOKEN', async () => {
+      mockModelsModule({
+        mockGetRecoveryCodesExist: jest.fn().mockResolvedValue({
+          hasBackupCodes: false,
+          count: 0,
+        }),
+        mockRecoveryPhonePasswordResetSendCode: jest
+          .fn()
+          .mockRejectedValue(AuthUiErrors.INVALID_TOKEN),
+      });
+      render();
+      await waitFor(() => {
+        expect(mockNavigate).toHaveBeenCalledTimes(2);
+      });
+      expect(mockNavigate).toHaveBeenNthCalledWith(1, '/reset_password');
+      expect(mockNavigate).toHaveBeenNthCalledWith(
+        2,
+        '/reset_password_recovery_phone',
+        {
+          state: {
+            token: 'tok',
+            lastFourPhoneDigits: '1234',
+            numBackupCodes: 0,
+            sendError: undefined,
+          },
+          replace: true,
+        }
+      );
+    });
+
+    it('renders the choice view and does not navigate when phone and backup codes exist', async () => {
+      render();
+      await waitFor(() => {
+        expect(mockResetPasswordRecoveryChoice).toHaveBeenCalled();
+      });
+      expect(mockNavigate).not.toHaveBeenCalled();
+    });
   });
 });
