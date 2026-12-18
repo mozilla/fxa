@@ -15,7 +15,7 @@ import {
   MOCK_SIGNIN_LOCATION_STATE,
   MOCK_SIGNIN_LOCATION_STATE_PASSKEY,
 } from './mocks';
-import { screen, waitFor } from '@testing-library/react';
+import { act, screen, waitFor } from '@testing-library/react';
 import { AuthUiError } from '../../lib/auth-errors/auth-errors';
 import { MOCK_FLOW_ID } from '../Signin/mocks';
 
@@ -196,6 +196,64 @@ describe('InlineTotpSetupContainer', () => {
           { state: MOCK_SIGNIN_LOCATION_STATE }
         );
       });
+    });
+
+    it('sends a code and redirects to /signin_token_code when the session is unverified before the TOTP check settles', async () => {
+      mockCheckTotpTokenExists.mockImplementation(() => new Promise(() => {}));
+      mockSessionHook.mockReturnValue({
+        isSessionVerified: async () => false,
+        sendVerificationCode: mockSendVerificationCode,
+      });
+      render();
+      const location = mockLocationHook();
+      await waitFor(() => {
+        expect(mockSendVerificationCode).toHaveBeenCalled();
+        expect(mockNavigateHook).toHaveBeenCalledWith(
+          `/signin_token_code${location.search}`,
+          { state: MOCK_SIGNIN_LOCATION_STATE }
+        );
+      });
+    });
+
+    it('does not redirect when the session is verified and the TOTP check is pending', async () => {
+      const isSessionVerified = jest.fn().mockResolvedValue(true);
+      mockSessionHook.mockReturnValue({
+        isSessionVerified,
+        sendVerificationCode: mockSendVerificationCode,
+      });
+      mockCheckTotpTokenExists.mockImplementation(() => new Promise(() => {}));
+      render();
+      await waitFor(() => expect(isSessionVerified).toHaveBeenCalled());
+      await act(async () => {});
+      expect(mockNavigateHook).not.toHaveBeenCalled();
+    });
+
+    it('does not redirect when the session check is pending and TOTP is not verified', async () => {
+      mockSessionHook.mockReturnValue({
+        isSessionVerified: () => new Promise(() => {}),
+        sendVerificationCode: mockSendVerificationCode,
+      });
+      render();
+      await waitFor(() => expect(mockCheckTotpTokenExists).toHaveBeenCalled());
+      await act(async () => {});
+      expect(mockNavigateHook).not.toHaveBeenCalled();
+    });
+
+    it('redirects to / and never to /signin_totp_code when not signed in and TOTP is verified', async () => {
+      mockCheckTotpTokenExists.mockResolvedValue({
+        exists: true,
+        verified: true,
+      });
+      render({ isSignedIn: false });
+      const location = mockLocationHook();
+      await waitFor(() => expect(mockCheckTotpTokenExists).toHaveBeenCalled());
+      await act(async () => {});
+      expect(mockNavigateHook).toHaveBeenCalledWith(`/${location.search}`, {
+        state: undefined,
+      });
+      expect(mockNavigateHook.mock.calls.map(([path]) => path)).not.toContain(
+        `/signin_totp_code${location.search}`
+      );
     });
 
     it('does not render enrolment while TOTP status is loading', async () => {
