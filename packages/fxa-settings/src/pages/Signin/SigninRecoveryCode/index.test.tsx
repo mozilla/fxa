@@ -459,6 +459,67 @@ describe('PageSigninRecoveryCode', () => {
         );
       });
     });
+
+    it('redirects with reason third_party_auth when both passwordless markers are set', async () => {
+      const user = userEvent.setup();
+      renderWithLocalizationProvider(
+        <MemoryRouter>
+          <SigninRecoveryCode
+            finishOAuthFlowHandler={mockFinishOAuthFlowHandler}
+            integration={keysRequiredIntegration()}
+            navigateToRecoveryPhone={jest.fn()}
+            signinState={{
+              ...mockSigninLocationState,
+              isPasswordlessOtpSignin: true,
+              isSignInWithThirdPartyAuth: true,
+            }}
+            submitRecoveryCode={submitSuccess()}
+            supportsKeysOptionalLogin={false}
+          />
+        </MemoryRouter>
+      );
+      await user.type(screen.getByRole('textbox'), MOCK_BACKUP_CODE);
+      await user.click(screen.getByRole('button', { name: 'Confirm' }));
+
+      await waitFor(() => {
+        expect(mockNavigateWithQuery).toHaveBeenCalledWith(
+          '/post_verify/set_password',
+          {
+            replace: true,
+            state: { passwordCreationReason: 'third_party_auth' },
+          }
+        );
+      });
+    });
+
+    it('continues through handleNavigation for a password sign-in when keys are required', async () => {
+      const user = userEvent.setup();
+      const handleNavigationSpy = jest
+        .spyOn(SigninUtils, 'handleNavigation')
+        .mockResolvedValue({ error: undefined });
+      renderWithLocalizationProvider(
+        <MemoryRouter>
+          <SigninRecoveryCode
+            finishOAuthFlowHandler={mockFinishOAuthFlowHandler}
+            integration={keysRequiredIntegration()}
+            navigateToRecoveryPhone={jest.fn()}
+            signinState={mockSigninLocationState}
+            submitRecoveryCode={submitSuccess()}
+            supportsKeysOptionalLogin={false}
+          />
+        </MemoryRouter>
+      );
+      await user.type(screen.getByRole('textbox'), MOCK_BACKUP_CODE);
+      await user.click(screen.getByRole('button', { name: 'Confirm' }));
+
+      await waitFor(() => {
+        expect(handleNavigationSpy).toHaveBeenCalled();
+      });
+      expect(mockNavigateWithQuery).not.toHaveBeenCalledWith(
+        '/post_verify/set_password',
+        expect.anything()
+      );
+    });
   });
 
   describe('submit with error', () => {
