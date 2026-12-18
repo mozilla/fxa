@@ -1,8 +1,8 @@
 {
-  "commit": "172d77f80d907ece0a0b37efcc96fe15139ce74c",
-  "summary": "fix(ci): pull buildkit and Docker Hub base images from mirror.gcr.io (#22028)",
-  "description": "Image builds failed in setup-buildx-action: Docker Hub answered 429 Too\nMany Requests to the anonymous buildkit pull from the shared runner. The\nDocker Hub login runs after this step, so it does not cover that pull.\n\nsetup-buildx-action now runs buildkit from Google's Docker Hub mirror, and\nbuildkitd uses the mirror for docker.io pulls, so the node base image\ncomes from it too. Buildkit falls back to docker.io when the mirror lacks\nan image.",
-  "timestamp": 1797628075000,
+  "commit": "28e3a3cdf74464bc9a90ac736140aa0f1aa85a1b",
+  "summary": "refactor(settings): extract InlineRecoverySetup guard into a pure router (#22048)",
+  "description": "Because:\n\n* The InlineRecoverySetup redirect guard was three chained booleans that only a container render could test.\n\nThis commit:\n\n* Adds routeInlineRecoverySetupGuard to lib/auth-machine/inline.ts, with a table test for every truth-table row.\n* Calls the router from the InlineRecoverySetupFlow container in place of the booleans, with no behavior change.\n* Adds a characterization test for going back from step 1 to /inline_totp_setup.\n\nCloses FXA-15355\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797628124000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
