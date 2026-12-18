@@ -393,12 +393,9 @@ describe('CompleteResetPasswordContainer', () => {
             replace: true,
           })
         );
-        expect(fxaLoginSignedInUserSpy).toHaveBeenCalledWith(
-          expect.not.objectContaining({
-            keyFetchToken: expect.anything(),
-            unwrapBKey: expect.anything(),
-          })
-        );
+        const loginArgs = fxaLoginSignedInUserSpy.mock.calls[0][0];
+        expect(loginArgs).not.toHaveProperty('keyFetchToken');
+        expect(loginArgs).not.toHaveProperty('unwrapBKey');
         expect(fxaOAuthLoginSpy).toHaveBeenCalledWith(
           expect.objectContaining({ action: 'signin' })
         );
