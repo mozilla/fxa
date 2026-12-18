@@ -1,8 +1,8 @@
 {
-  "commit": "82ecd852571591b7e7c8b214cb7eaa2acd2bee02",
-  "summary": "refactor(settings): extract reset recovery-choice router (#22049)",
-  "description": "Because:\n\n- The recovery-choice navigation rules lived inline in one effect and could only be tested through a rendered container.\n\nThis commit:\n\n- Adds decideRecoveryChoice to lib/auth-machine/reset.ts with table and priority tests.\n- Switches the container navigation effect on it and deletes handleDataFetchError.\n- Adds characterization tests to container.test.tsx, written before the refactor.\n\nCloses FXA-15360\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797628297000,
+  "commit": "feba2e125391162abd0a055f089b659cc4b5ea30",
+  "summary": "refactor(settings): extract the post-2FA set-password check (#22050)",
+  "description": "Because:\n- The post-2FA set-password rule was written 3 times in fxa-settings.\n- The 3 copies can drift apart.\n\nThis commit:\n- Adds the pure function needsPasswordAfterSecondFactor.\n- Uses it in the TOTP, recovery code and recovery phone pages.\n- Removes the unused local isPasswordlessSignin variables.\n- Adds characterization tests for each page and a table test.\n\nCloses FXA-15365\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797628455000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
