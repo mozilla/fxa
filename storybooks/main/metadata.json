@@ -1,8 +1,8 @@
 {
-  "commit": "2ea0ae74343277e68017e54379b454001780d0b4",
-  "summary": "feat(settings): switch the integration in-app instead of hard-reloading (#21684)",
-  "description": "Because:\n\n* Routes called hardNavigate only to rebuild the integration, which\n  dropped location state and restarted the app.\n* After an in-app switch, a superseded session check could write stale\n  signed-in state.\n\nThis commit:\n\n* Lets a route switch the integration in-app and then navigate.\n* Uses the switch in place of hardNavigate on eight call sites.\n* Stops waiting for a Glean flush before the pair and scan QR switches.\n* Keeps the emit-time integration on queued Glean events.\n* Stops a superseded App session check from writing state.\n\nCloses FXA-14791\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797617582000,
+  "commit": "d7c2d21a1c113473d3fa63dc3ad50cec61eb4eed",
+  "summary": "refactor(settings): extract ConfirmSignupCode post-confirm routing (#22041)",
+  "description": "Because:\n\n- The ConfirmSignupCode post-confirm routing is one long if chain that is hard to test.\n\nThis commit:\n\n- Adds routeSignupCategory and routeSignupOAuthResolved in lib/auth-machine/signup.ts.\n- Switches verifySession on those decisions with the same statements and payloads.\n- Adds table-driven tests with one case for each routing table row.\n\nCloses FXA-15357\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797621512000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
