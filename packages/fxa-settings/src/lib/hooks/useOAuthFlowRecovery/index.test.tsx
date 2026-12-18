@@ -5,7 +5,6 @@
 import { renderHook, act } from '@testing-library/react';
 import { useOAuthFlowRecovery } from '.';
 import firefox from '../../channels/firefox';
-import * as ReactUtils from 'fxa-react/lib/utils';
 import { currentAccount, discardSessionToken } from '../../cache';
 import {
   IntegrationType,
@@ -20,6 +19,7 @@ jest.mock('../../channels/firefox', () => ({
   },
 }));
 
+const mockSwitchIntegration = jest.fn();
 jest.mock('../../cache', () => ({
   ...jest.requireActual('../../cache'),
   currentAccount: jest.fn(),
@@ -32,6 +32,7 @@ jest.mock('../../../models', () => {
     ...actual,
     isProbablyFirefox: jest.fn(() => true),
     isOAuthNativeIntegration: jest.fn(() => true),
+    useSwitchIntegration: () => mockSwitchIntegration,
   };
 });
 
@@ -51,24 +52,15 @@ const mockIntegration = (isOAuthNative: boolean = true) => {
 };
 
 describe('useOAuthFlowRecovery', () => {
-  let hardNavigateSpy: jest.SpyInstance;
-
   beforeEach(() => {
     jest.clearAllMocks();
     (isProbablyFirefox as unknown as jest.Mock).mockReturnValue(true);
     (isOAuthNativeIntegration as unknown as jest.Mock).mockReturnValue(true);
-    hardNavigateSpy = jest
-      .spyOn(ReactUtils, 'hardNavigate')
-      .mockImplementation(() => {});
 
     Object.defineProperty(window, 'location', {
       value: { search: '?flowId=abc123&utm_source=firefox' },
       writable: true,
     });
-  });
-
-  afterEach(() => {
-    hardNavigateSpy.mockRestore();
   });
 
   it('skips recovery for non-OAuth Native integrations', async () => {
@@ -124,7 +116,7 @@ describe('useOAuthFlowRecovery', () => {
     });
 
     expect(response.success).toBe(true);
-    const url = hardNavigateSpy.mock.calls[0][0];
+    const url = mockSwitchIntegration.mock.calls[0][0];
     expect(url).toContain('/signin?');
     expect(url).toContain('client_id=new-client-id');
     expect(url).toContain('state=new-state');
@@ -152,7 +144,10 @@ describe('useOAuthFlowRecovery', () => {
       await result.current.attemptOAuthFlowRecovery();
     });
 
-    const url = new URL(hardNavigateSpy.mock.calls[0][0], 'http://localhost');
+    const url = new URL(
+      mockSwitchIntegration.mock.calls[0][0],
+      'http://localhost'
+    );
     expect(url.searchParams.get('keys_jwk')).toBe(expected);
   });
 
@@ -213,7 +208,7 @@ describe('useOAuthFlowRecovery', () => {
     });
 
     expect(result.current.recoveryFailed).toBe(true);
-    expect(hardNavigateSpy).not.toHaveBeenCalled();
+    expect(mockSwitchIntegration).not.toHaveBeenCalled();
   });
 
   it('sets recoveryFailed when fxaOAuthFlowBegin throws', async () => {

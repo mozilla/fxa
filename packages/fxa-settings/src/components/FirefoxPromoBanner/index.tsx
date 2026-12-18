@@ -4,10 +4,14 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
-import { FtlMsg, hardNavigate } from 'fxa-react/lib/utils';
+import { FtlMsg } from 'fxa-react/lib/utils';
 import LinkExternal from 'fxa-react/components/LinkExternal';
 import { ReactComponent as IconCloseLegacy } from '@fxa/shared/assets/images/close.svg';
-import { isProbablyFirefox, useAccount } from '../../models';
+import {
+  isProbablyFirefox,
+  useAccount,
+  useSwitchIntegration,
+} from '../../models';
 import { Constants } from '../../lib/constants';
 import { isMobileDevice, isMobileOrTabletDevice } from '../../lib/utilities';
 import GleanMetrics from '../../lib/glean';
@@ -21,9 +25,6 @@ const IconClose = withNova(IconCloseLegacy, Close);
 
 type VisibleBannerState = Exclude<BannerState, 'hidden'>;
 type PromoAction = 'view' | 'submit' | 'dismiss';
-
-// Upper bound on the wait for the lazy Glean chunk before the pair navigation.
-export const GLEAN_FLUSH_TIMEOUT_MS = 500;
 
 // Each variant maps its actions to the Glean events it emits.
 const VARIANTS = {
@@ -69,6 +70,7 @@ export const FirefoxPromoBannerView = ({
   mobileDeviceCount: number;
 }) => {
   const location = useLocation();
+  const switchIntegration = useSwitchIntegration();
 
   // Drives the slide-out animation on dismiss.
   const [isClosing, setIsClosing] = useState(false);
@@ -125,16 +127,7 @@ export const FirefoxPromoBannerView = ({
           onClick={(e) => {
             e.preventDefault();
             emitMetric('submit');
-            // Full page load so the app re-bootstraps and rebuilds the
-            // integration from the /pair URL, as if the user had just arrived.
-            Promise.race([
-              GleanMetrics.isDone(),
-              new Promise((resolve) =>
-                setTimeout(resolve, GLEAN_FLUSH_TIMEOUT_MS)
-              ),
-            ])
-              .catch(() => {})
-              .then(() => hardNavigate(pairHref));
+            switchIntegration(pairHref);
           }}
         >
           {variant.cta}
