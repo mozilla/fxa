@@ -38,7 +38,7 @@ import { persistAccount, setCurrentAccount } from '../../lib/storage-utils';
 import Index from '.';
 import { getLocalizedEmailValidationErrorMessage } from './errorMessageMapper';
 import { IndexContainerProps, LocationState } from './interfaces';
-import { PasswordlessLocationState } from '../Signin/SigninPasswordlessCode/interfaces';
+import { decideEmailFirstDestination } from './routing';
 import { hardNavigate } from 'fxa-react/lib/utils';
 import { isMobileDevice } from '../../lib/utilities';
 import AppLayout from '../../components/AppLayout';
@@ -201,82 +201,30 @@ const IndexContainer = ({
       passwordlessSupported: boolean | undefined = undefined,
       hasPasskey: boolean | undefined = undefined
     ) => {
-      const isOAuth = isOAuthWebIntegration(integration);
-
-      // Passwordless eligibility (enabled via config or query param for testing):
-      // - For EXISTING accounts: use passwordless if passwordlessSupported && !hasPassword
-      //   (Sync users with existing passwordless accounts will verify via OTP, then set password)
-      // - For NEW accounts: use passwordless if passwordlessSupported && integration.isFirefoxNonSync()
-      //   (Firefox non-Sync flows can use passwordless OTP; Sync users should go through traditional password-first signup)
-      const passwordlessEnabled =
-        (config.featureFlags?.passwordlessEnabled === true &&
-          queryParamModel.forcePasswordless !== false) ||
-        queryParamModel.forcePasswordless === true;
-      // Skip passwordless redirect if the user has a cached session
       const storedAccount = currentAccount() || lastStoredAccount();
-      const hasCachedSession = !!storedAccount?.sessionToken;
-      const canUsePasswordlessExisting =
-        passwordlessSupported &&
-        !hasPassword &&
-        !hasLinkedAccount &&
-        !hasCachedSession;
-      const canUsePasswordlessNew =
-        passwordlessEnabled && passwordlessSupported && !integration.isSync();
+      const destination = decideEmailFirstDestination({
+        exists,
+        hasPassword,
+        hasLinkedAccount,
+        passwordlessSupported,
+        hasCachedSession: !!storedAccount?.sessionToken,
+        passwordlessFlag: config.featureFlags?.passwordlessEnabled,
+        forcePasswordless: queryParamModel.forcePasswordless,
+        isOAuthWeb: isOAuthWebIntegration(integration),
+        isSync: integration.isSync(),
+        email,
+        service: integration.getService(),
+        hasPasskey,
+        canLinkAccountOk,
+      });
 
-      const goToPasswordlessCode = async (
-        extraState: Partial<PasswordlessLocationState>
-      ) => {
+      if (destination.kind === 'passwordless-code') {
         const codeSent = await sendPasswordlessCode(email);
-        navigateWithQuery(
-          isOAuth
-            ? '/oauth/signin_passwordless_code'
-            : '/signin_passwordless_code',
-          {
-            state: {
-              ...extraState,
-              email,
-              service: integration.getService(),
-              codeSent,
-            },
-          }
-        );
-      };
-
-      if (exists) {
-        if (canUsePasswordlessExisting) {
-          // Existing passwordless account - go to passwordless code page
-          // For Sync, SigninPasswordlessCode will redirect to SetPassword after OTP
-          await goToPasswordlessCode({ hasPasskey });
-        } else {
-          const signinRoute = isOAuthWebIntegration(integration)
-            ? '/oauth/signin'
-            : '/signin';
-          navigateWithQuery(signinRoute, {
-            state: {
-              email,
-              hasLinkedAccount,
-              hasPassword,
-              hasPasskey,
-              canLinkAccountOk,
-            },
-          });
-        }
+        navigateWithQuery(destination.to, {
+          state: { ...destination.state, codeSent },
+        });
       } else {
-        if (canUsePasswordlessNew) {
-          // New account with passwordless support (non-Sync only)
-          await goToPasswordlessCode({ isSignup: true });
-        } else {
-          const signupRoute = isOAuthWebIntegration(integration)
-            ? '/oauth/signup'
-            : '/signup';
-          navigateWithQuery(signupRoute, {
-            state: {
-              email,
-              emailStatusChecked: true,
-              canLinkAccountOk,
-            },
-          });
-        }
+        navigateWithQuery(destination.to, { state: destination.state });
       }
     },
     [
