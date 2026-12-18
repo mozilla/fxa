@@ -1,0 +1,282 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+import React from 'react';
+import { act, render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
+import { AppContext } from '../../models';
+import { mockAppContext } from '../../models/mocks';
+import { AuthUiErrors } from '../auth-errors/auth-errors';
+import { getDefault } from '../config';
+import { AuthMachineProvider } from './AuthMachineProvider';
+import type { EffectEnv } from './effects';
+import type {
+  AuthMachineEvent,
+  AuthMachineSlice,
+  AuthMachineState,
+  EffectResult,
+  Transition,
+} from './types';
+import { useAuthMachine } from './useAuthMachine';
+
+// Compile-time guard: state, events and transitions carry no token-named field.
+type TokenKey<T> = Extract<keyof T, `${string}${'token' | 'Token'}${string}`>;
+const noTokenFields: [
+  TokenKey<AuthMachineState>,
+  TokenKey<AuthMachineEvent>,
+  TokenKey<Transition>,
+] extends [never, never, never]
+  ? true
+  : false = true;
+
+const ROUTE_STATES: Record<string, AuthMachineState> = {
+  '/signin': { name: 'enterPassword' },
+  '/signin_token_code': { name: 'tokenCode' },
+};
+
+function createSlice(
+  execute?: AuthMachineSlice['execute']
+): jest.Mocked<AuthMachineSlice> {
+  return {
+    name: 'fake',
+    flows: ['signin'],
+    stateFromRoute: jest.fn<AuthMachineState | null, [string, unknown]>(
+      (pathname) => ROUTE_STATES[pathname] ?? null
+    ),
+    reduce: jest.fn<Transition | null, Parameters<AuthMachineSlice['reduce']>>(
+      (_state, event) => {
+        switch (event.type) {
+          case 'SUBMIT':
+            return {
+              state: { name: 'tokenCode' },
+              effects: [{ type: 'NAVIGATE', to: '/signin_token_code' }],
+            };
+          case 'RESEND':
+            return {
+              state: { name: 'resending' },
+              effects: [{ type: 'RESEND_VERIFY_CODE' }],
+            };
+          case 'START':
+            return { state: { name: 'started' }, effects: [] };
+          case 'NEXT':
+            return { state: { name: `round${event.round}` }, effects: [] };
+          default:
+            return null;
+        }
+      }
+    ),
+    ...(execute && { execute: jest.fn(execute) }),
+  } as jest.Mocked<AuthMachineSlice>;
+}
+
+function createEnv() {
+  const env = {
+    navigate: jest.fn(),
+    authClient: { sessionResendVerifyCode: jest.fn() },
+  };
+  return env as typeof env & EffectEnv;
+}
+
+let machine: ReturnType<typeof useAuthMachine>;
+const Probe = () => {
+  machine = useAuthMachine();
+  return <p>state: {machine?.state?.name ?? 'none'}</p>;
+};
+
+function renderProvider({
+  slices,
+  env = createEnv(),
+  path = '/signin',
+  flows = ['signin'],
+}: {
+  slices: AuthMachineSlice[];
+  env?: EffectEnv;
+  path?: string;
+  flows?: string[];
+}) {
+  const config = {
+    ...getDefault(),
+    featureFlags: { authStateMachineFlows: flows },
+  };
+  return render(
+    <AppContext.Provider value={mockAppContext({ config })}>
+      <MemoryRouter initialEntries={[path]}>
+        <AuthMachineProvider slices={slices} env={env}>
+          <Probe />
+        </AuthMachineProvider>
+      </MemoryRouter>
+    </AppContext.Provider>
+  );
+}
+
+const { dataset } = document.documentElement;
+
+describe('AuthMachineProvider', () => {
+  beforeEach(() => {
+    delete dataset.authMachine;
+    delete dataset.authMachineState;
+  });
+
+  it('is null outside a provider', () => {
+    render(<Probe />);
+    expect(machine).toBeNull();
+  });
+
+  it('renders children and sets no marker with no slices', async () => {
+    renderProvider({ slices: [] });
+
+    expect(screen.getByText('state: none')).toBeInTheDocument();
+    expect(dataset.authMachine).toBeUndefined();
+    await act(async () => {
+      expect(await machine!.send({ type: 'SUBMIT' })).toEqual({});
+    });
+    expect(dataset.authMachineState).toBeUndefined();
+  });
+
+  it('takes its state from the route and marks the active flows', () => {
+    const slice = createSlice();
+    renderProvider({ slices: [slice] });
+
+    expect(screen.getByText('state: enterPassword')).toBeInTheDocument();
+    expect(dataset.authMachine).toBe('signin');
+  });
+
+  it('derives the state again on a deep-link mount', () => {
+    renderProvider({ slices: [createSlice()], path: '/signin_token_code' });
+
+    expect(screen.getByText('state: tokenCode')).toBeInTheDocument();
+  });
+
+  it('applies the transition, runs its effects and marks the new state on send', async () => {
+    const env = createEnv();
+    renderProvider({ slices: [createSlice()], env });
+
+    let result: Pick<EffectResult, 'error'> | undefined;
+    await act(async () => {
+      result = await machine!.send({ type: 'SUBMIT' });
+    });
+
+    expect(result).toEqual({ error: undefined });
+    expect(env.navigate).toHaveBeenCalledWith('/signin_token_code', {
+      state: undefined,
+      replace: undefined,
+    });
+    expect(screen.getByText('state: tokenCode')).toBeInTheDocument();
+    expect(dataset.authMachineState).toBe('tokenCode');
+  });
+
+  it('resolves {} and calls nothing when the slice flow is disabled', async () => {
+    const slice = createSlice();
+    const env = createEnv();
+    renderProvider({ slices: [slice], env, flows: [] });
+
+    await act(async () => {
+      expect(await machine!.send({ type: 'SUBMIT' })).toEqual({});
+    });
+
+    expect(slice.stateFromRoute).not.toHaveBeenCalled();
+    expect(slice.reduce).not.toHaveBeenCalled();
+    expect(env.navigate).not.toHaveBeenCalled();
+    expect(dataset.authMachine).toBeUndefined();
+  });
+
+  it('resolves {} and keeps the state when no slice takes the event', async () => {
+    const env = createEnv();
+    renderProvider({ slices: [createSlice()], env });
+
+    await act(async () => {
+      expect(await machine!.send({ type: 'UNKNOWN' })).toEqual({});
+    });
+
+    expect(screen.getByText('state: enterPassword')).toBeInTheDocument();
+    expect(dataset.authMachineState).toBeUndefined();
+    expect(env.navigate).not.toHaveBeenCalled();
+  });
+
+  it('resolves the effect error', async () => {
+    const error = AuthUiErrors.UNEXPECTED_ERROR;
+    const env = createEnv();
+    env.authClient.sessionResendVerifyCode.mockRejectedValue(error);
+    renderProvider({ slices: [createSlice()], env });
+
+    await act(async () => {
+      expect(
+        await machine!.send({ type: 'RESEND' }, { sessionToken: 'st' })
+      ).toEqual({ error });
+    });
+  });
+
+  it('reduces and executes a follow-up event', async () => {
+    const execute = async (transition: Transition): Promise<EffectResult> =>
+      transition.state.name === 'started'
+        ? { followUp: { type: 'NEXT', round: 1 } }
+        : {};
+    const slice = createSlice(execute);
+    renderProvider({ slices: [slice] });
+
+    await act(async () => {
+      await machine!.send({ type: 'START' });
+    });
+
+    expect(slice.execute).toHaveBeenCalledTimes(2);
+    expect(screen.getByText('state: round1')).toBeInTheDocument();
+    expect(dataset.authMachineState).toBe('round1');
+  });
+
+  it('throws on a sixth round', async () => {
+    let round = 0;
+    const execute = async (): Promise<EffectResult> => ({
+      followUp: { type: 'NEXT', round: ++round },
+    });
+    const slice = createSlice(execute);
+    renderProvider({ slices: [slice] });
+
+    await act(async () => {
+      await expect(machine!.send({ type: 'START' })).rejects.toThrow(
+        'Auth machine follow-up events exceeded 5'
+      );
+    });
+    expect(slice.execute).toHaveBeenCalledTimes(5);
+  });
+
+  it('passes secrets to execute but never to reduce', async () => {
+    const execute = jest.fn(async (): Promise<EffectResult> => ({}));
+    const slice = createSlice(execute);
+    const secrets = { sessionToken: 'st' };
+    const env = createEnv();
+    renderProvider({ slices: [slice], env });
+
+    await act(async () => {
+      await machine!.send({ type: 'START' }, secrets);
+    });
+
+    expect(slice.reduce).toHaveBeenCalledWith(
+      { name: 'enterPassword' },
+      { type: 'START' },
+      undefined
+    );
+    expect(slice.execute).toHaveBeenCalledWith(
+      { state: { name: 'started' }, effects: [] },
+      { type: 'START' },
+      secrets,
+      env
+    );
+  });
+
+  it('keeps token-named fields out of state, events and transitions', () => {
+    expect(noTokenFields).toBe(true);
+  });
+
+  it('removes both markers on unmount', async () => {
+    const { unmount } = renderProvider({ slices: [createSlice()] });
+    await act(async () => {
+      await machine!.send({ type: 'SUBMIT' });
+    });
+
+    unmount();
+
+    expect(dataset.authMachine).toBeUndefined();
+    expect(dataset.authMachineState).toBeUndefined();
+  });
+});

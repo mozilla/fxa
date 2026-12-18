@@ -1,0 +1,145 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+import React, {
+  createContext,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import { useLocation } from 'react-router';
+import { useConfig } from '../../models';
+import { EffectEnv, runEffects } from './effects';
+import { isAuthMachineFlowEnabled } from './flag';
+import type {
+  AuthMachineEvent,
+  AuthMachineSlice,
+  AuthMachineState,
+  AuthSecrets,
+  EffectResult,
+} from './types';
+
+const MAX_ROUNDS = 5;
+
+export interface AuthMachineContextValue {
+  state: AuthMachineState | null;
+  send: (
+    event: AuthMachineEvent,
+    secrets?: AuthSecrets
+  ) => Promise<Pick<EffectResult, 'error'>>;
+}
+
+export const AuthMachineContext = createContext<AuthMachineContextValue | null>(
+  null
+);
+
+export const AuthMachineProvider = ({
+  slices,
+  env,
+  facts,
+  children,
+}: {
+  slices: AuthMachineSlice[];
+  env: EffectEnv;
+  facts?: unknown;
+  children: React.ReactNode;
+}) => {
+  const location = useLocation();
+  const config = useConfig();
+
+  const enabledFlows = useMemo(
+    () =>
+      Array.from(
+        new Set(
+          slices
+            .flatMap((slice) => slice.flows)
+            .filter((flow) =>
+              isAuthMachineFlowEnabled(flow, location.search, config)
+            )
+        )
+      ),
+    [slices, location.search, config]
+  );
+  const activeSlices = useMemo(
+    () =>
+      slices.filter((slice) =>
+        slice.flows.some((flow) => enabledFlows.includes(flow))
+      ),
+    [slices, enabledFlows]
+  );
+
+  const routeState = useMemo(() => {
+    for (const slice of activeSlices) {
+      const state = slice.stateFromRoute(location.pathname, location.state);
+      if (state) return state;
+    }
+    return null;
+  }, [activeSlices, location.pathname, location.state]);
+
+  // The route is the source of truth; a sent state only holds until the next location.
+  const [sent, setSent] = useState<{
+    key: string;
+    state: AuthMachineState;
+  } | null>(null);
+  const state = sent?.key === location.key ? sent.state : routeState;
+
+  const latest = useRef({ state, activeSlices, facts, env, key: location.key });
+  latest.current = { state, activeSlices, facts, env, key: location.key };
+
+  const hasActiveSlice = activeSlices.length > 0;
+  const flowKeys = enabledFlows.join(',');
+  useEffect(() => {
+    if (!hasActiveSlice) return;
+    const { dataset } = document.documentElement;
+    dataset.authMachine = flowKeys;
+    return () => {
+      delete dataset.authMachine;
+      delete dataset.authMachineState;
+    };
+  }, [hasActiveSlice, flowKeys]);
+
+  const send = useCallback<AuthMachineContextValue['send']>(
+    async (event, secrets = {}) => {
+      const { activeSlices, facts, env, key } = latest.current;
+      let current = latest.current.state;
+      let nextEvent = event;
+      for (let round = 0; round < MAX_ROUNDS; round++) {
+        if (!current) return {};
+        let slice: AuthMachineSlice | undefined;
+        let transition = null;
+        for (const candidate of activeSlices) {
+          transition = candidate.reduce(current, nextEvent, facts);
+          if (transition) {
+            slice = candidate;
+            break;
+          }
+        }
+        if (!slice || !transition) return {};
+
+        current = transition.state;
+        setSent({ key, state: current });
+        document.documentElement.dataset.authMachineState = current.name;
+
+        const result = slice.execute
+          ? await slice.execute(transition, nextEvent, secrets, env)
+          : await runEffects(transition.effects, secrets, env);
+        const error = result.error ?? transition.error;
+        if (error || !result.followUp) return { error };
+        nextEvent = result.followUp;
+      }
+      throw new Error(`Auth machine follow-up events exceeded ${MAX_ROUNDS}`);
+    },
+    []
+  );
+
+  const value = useMemo(() => ({ state, send }), [state, send]);
+
+  return (
+    <AuthMachineContext.Provider value={value}>
+      {children}
+    </AuthMachineContext.Provider>
+  );
+};
