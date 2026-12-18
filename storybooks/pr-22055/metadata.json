@@ -1,0 +1,10 @@
+{
+  "commit": "e76fee4e3fbb5986866581c893ebe1104d009dbd",
+  "summary": "feat(settings): add reset slice to auth-machine",
+  "description": "Because:\n\n* The auth-machine has no reducer for the password reset flow.\n\nThis commit:\n\n* Adds resetSlice with a route adapter and a pure reducer.\n* Keeps tokens out of reducer state and writes them to history state.\n* Registers resetSlice in AUTH_MACHINE_SLICES.\n\nCloses FXA-15376",
+  "timestamp": 1797630576000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
