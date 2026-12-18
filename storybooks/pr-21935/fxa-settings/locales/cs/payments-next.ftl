@@ -156,6 +156,7 @@ subscription-management-jump-to-heading = Přejít na
 subscription-management-nav-free-trials = Zkušební verze zdarma
 subscription-management-nav-payment-details = Detaily platby
 subscription-management-nav-active-subscriptions = Aktivní předplatná
+subscription-management-nav-explore-products = Prozkoumejte { -brand-mozilla } produkty
 subscription-management-payment-details-heading = Detaily platby
 subscription-management-email-label = E-mail
 subscription-management-credit-balance-label = Zůstatek kreditu
@@ -186,6 +187,20 @@ subscription-management-iap-sub-expires-on-expiry-date = Vyprší dne { $date }
 # $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscription-management-button-manage-subscription-aria = Spravovat předplatné pro { $productName }
 subscription-management-button-manage-subscription-1 = Spravovat předplatné
+# Heading for a section that lists other Mozilla products the customer can explore
+subscription-management-explore-products-heading = Prozkoumejte { -brand-mozilla } produkty
+# Accessible label for the list of Mozilla products the customer can explore
+subscription-management-explore-products-aria = { -brand-mozilla } produkty k prozkoumání
+subscription-management-explore-vpn-name = { -product-mozilla-vpn }
+subscription-management-explore-vpn-description = Brouzdejte, streamujte nebo pracujte na internetu díky serverům, které vám zajistí bezpečné připojení k internetu, umístěných ve více než 30 zemích.
+subscription-management-explore-vpn-button = Prozkoumat { -product-mozilla-vpn }
+subscription-management-explore-relay-name = { -product-firefox-relay }
+subscription-management-explore-relay-description = Chraňte svou skutečnou e-mailovou adresu, abyste měli svou doručenou poštu pod kontrolou.
+subscription-management-explore-relay-button = Prozkoumat { -product-firefox-relay }
+subscription-management-explore-mdn-plus-name = { -product-mdn-plus }
+subscription-management-explore-mdn-plus-description = Zdroje pro vývojáře, od vývojářů. Podpořte aplikaci { -product-mdn } a přizpůsobte si jej pomocí sbírek, upozornění a hřišť.
+# Button that links to the MDN Plus page, where people can support MDN
+subscription-management-explore-mdn-plus-button = Podpora { -product-mdn }
 error-payment-method-banner-title-expired-card = Platnost karty skončila
 error-payment-method-banner-message-add-new-card = Abyste se vyhnuli přerušení svých předplatných, přidejte novou kartu nebo platební metodu.
 error-payment-method-banner-label-update-payment-method = Aktualizovat platební metodu
@@ -340,18 +355,12 @@ next-coupon-submit = Použít
 
 free-trial-content-trial-expires = Vaše bezplatná zkušební verze vyprší dne { $date }.
 free-trial-content-trial-cancelled = Vaše bezplatná zkušební verze byla zrušena.
-
-# Charge info strings - with tax, per interval
-
 free-trial-content-charge-info-with-tax-day = Po skončení bezplatné zkušební doby dne { $date } vám bude účtována částka { $amount } + { $tax } za den.
 free-trial-content-charge-info-with-tax-week = Po skončení bezplatné zkušební doby dne { $date } vám bude účtována částka { $amount } + { $tax } za týden.
 free-trial-content-charge-info-with-tax-month = Po skončení bezplatné zkušební doby dne { $date } vám bude každý měsíc účtována částka { $amount } + { $tax } (včetně daně).
 free-trial-content-charge-info-with-tax-halfyear = Po skončení bezplatné zkušební doby dne { $date } vám bude každých šest měsíců účtována částka { $amount } + { $tax } (včetně daně).
 free-trial-content-charge-info-with-tax-year = Po skončení bezplatné zkušební doby dne { $date } vám bude účtována částka { $amount } + { $tax } za rok.
 free-trial-content-charge-info-with-tax-default = Po skončení bezplatné zkušební doby dne { $date } vám bude účtována částka { $amount } + { $tax } (včetně daně).
-
-# Charge info strings - no tax, per interval
-
 free-trial-content-charge-info-no-tax-day = Po skončení bezplatné zkušební doby dne { $date } vám bude účtováno { $amount } za den.
 free-trial-content-charge-info-no-tax-week = Po skončení bezplatné zkušební doby dne { $date } vám bude účtováno { $amount } za týden.
 free-trial-content-charge-info-no-tax-month = Po skončení bezplatné zkušební doby dne { $date } vám bude účtována částka { $amount } měsíčně.
@@ -385,17 +394,14 @@ free-trial-content-link-view-invoice-aria = Zobrazit fakturu za { $productName }
 free-trial-content-trial-ended = Vaše bezplatná zkušební verze skončila dne <bold>{ $date }</bold>.
 free-trial-content-could-not-process-payment = Vaši platbu se nám nepodařilo zpracovat. Chcete-li obnovit přístup, aktualizujte svůj způsob platby. Zpracování může trvat až 24 hodin a doba zpracování se může lišit v závislosti na bance nebo způsobu platby.
 free-trial-content-button-update-payment = Aktualizovat platební metodu
-
-# Component - Header
-
 payments-header-help =
-    .title = Nápověda
-    .aria-label = Nápověda
     .alt = Nápověda
+    .aria-label = Nápověda
+    .title = Nápověda
 payments-header-bento =
-    .title = Produkty { -brand-mozilla }
-    .aria-label = Produkty { -brand-mozilla }
     .alt = Logo { -brand-mozilla }
+    .aria-label = Produkty { -brand-mozilla }
+    .title = Produkty { -brand-mozilla }
 payments-header-bento-close =
     .alt = Zavřít
 payments-header-bento-tagline = Další produkty od { -brand-mozilla(case: "gen") }, které chrání vaše soukromí
@@ -406,7 +412,7 @@ payments-header-bento-firefox-relay = { -product-firefox-relay }
 payments-header-bento-vpn = { -product-mozilla-vpn }
 payments-header-bento-made-by-mozilla = Od { -brand-mozilla(case: "gen") }
 payments-header-avatar =
-    .title = Nabídka { -product-mozilla-account(case: "gen", capitalization: "lower") }
+    .title = Nabídka { -product-mozilla-account(capitalization: "lower", case: "gen") }
 payments-header-avatar-icon =
     .alt = Profilový obrázek účtu
 payments-header-avatar-expanded-signed-in-as = Přihlášen(a) jako
@@ -435,8 +441,8 @@ interstitial-offer-button-keep-subscription = Ponechat předplatné
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Načítání…
     .alt = Načítání…
+    .aria-label = Načítání…
 
 ## Payment method management page - Stripe
 

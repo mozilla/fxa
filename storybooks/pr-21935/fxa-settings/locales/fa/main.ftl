@@ -743,7 +743,6 @@ page-passkey-add-cancel = انصراف
 
 
 page-passkey-add-success = کلید عبور ساخته شد
-page-passkey-add-error-system-v2 = در ساختن کلید عبورتان مشکلی پیش آمد. بعداً دوباره امتحان کنید.
 
 
 recent-activity-title = فعالیت‌های اخیر حساب
@@ -1055,7 +1054,6 @@ auth-error-218 = نمی‌توان تلفن بازیابی را برداشت، �
 auth-error-219 = این شماره تلفن با تعداد بیش از حدی حساب ثبت شده است. لطفاً شمارهٔ دیگری را امتحان کنید.
 auth-error-224 = کلید عبور پیدا نشد
 auth-error-225 = کلید عبور قبلاً ثبت شده است
-auth-error-226 = به سقف تعداد کلیدهای عبور رسیده‌اید
 auth-error-227 = احراز هویت با کلید عبور ناموفق بود
 auth-error-228 = ثبت کلید عبور ناموفق بود
 auth-error-233 = برای ساختن کلید عبور، روی دستگاه یا کلید امنیتی‌تان قفل صفحه، PIN، اثر انگشت یا تشخیص چهره را راه‌اندازی کنید. سپس دوباره امتحان کنید.
@@ -1083,33 +1081,12 @@ recovery-phone-number-ending-digits = شماره‌ای که به { $lastFourPho
 oauth-error-1000 = مشکلی پیش آمد. لطفاً این زبانه را ببندید و دوباره امتحان کنید.
 
 
-passkey-registration-error-not-allowed = راه‌اندازی کلید عبور ناموفق بود یا در دسترس نیست. دوباره امتحان کنید یا روش دیگری انتخاب کنید.
-passkey-registration-error-not-allowed-existing = راه‌اندازی کلید عبور با این دستگاه ممکن نیست. یا این دستگاه قبلاً ثبت شده یا فرایند راه‌اندازی لغو شده است.
-passkey-registration-error-timeout = راه‌اندازی کلید عبور لغو شد. دوباره امتحان کنید.
-passkey-registration-canceled-v2 = زمان راه‌اندازی کلید عبور به پایان رسید یا لغو شد.
-passkey-registration-canceled-link = بیشتر بدانید
-passkey-registration-error-not-supported-v2 = مرورگر یا دستگاه شما از کلید عبور پشتیبانی نمی‌کند.
 passkey-registration-error-not-supported-link = بیشتر بدانید
-passkey-registration-error-could-not-complete = راه‌اندازی کلید عبور کامل نشد. روش یا دستگاه دیگری را امتحان کنید.
 passkey-registration-error-could-not-complete-link = بیشتر بدانید
-passkey-registration-error-security = در این صفحه نمی‌توان کلید عبور راه‌اندازی کرد. از وبگاه امن استفاده کنید و دوباره امتحان کنید.
-passkey-registration-error-invalid-state = این کلید عبور قبلاً ثبت شده است. با آن وارد شوید یا کلید عبور دیگری اضافه کنید.
-passkey-registration-error-not-readable = نتوانستیم به احرازگر دسترسی پیدا کنیم. دوباره امتحان کنید یا روش دیگری انتخاب کنید.
-passkey-registration-error-constraint = راه‌اندازی کلید عبور با این دستگاه ممکن نیست. روش یا دستگاه دیگری را امتحان کنید.
-passkey-registration-error-unexpected = راه‌اندازی کلید عبور ناموفق بود. دوباره امتحان کنید یا روش دیگری انتخاب کنید.
 passkey-authentication-trouble-heading = ورود با کلید عبور ممکن نشد
 passkey-authentication-trouble-description = دوباره امتحان کنید یا از روش دیگری برای ورود استفاده کنید.
 passkey-authentication-trouble-link = چطور از کلید عبور استفاده کنیم
-passkey-authentication-error-not-allowed = ورود با کلید عبور ناموفق بود یا در دسترس نیست. دوباره امتحان کنید یا روش دیگری انتخاب کنید.
-passkey-authentication-error-not-allowed-existing = راه‌اندازی کلید عبور با این دستگاه ممکن نیست. لطفاً دوباره امتحان کنید یا روش دیگری انتخاب کنید.
-passkey-authentication-error-timeout = زمان درخواست کلید عبور به پایان رسید. لطفاً دوباره امتحان کنید.
 passkey-authentication-error-timeout-v2 = زمان ورود با کلید عبور به پایان رسید. دوباره امتحان کنید.
-passkey-authentication-error-not-supported-v2 = مرورگر یا دستگاه شما از کلید عبور پشتیبانی نمی‌کند.
-passkey-authentication-error-security = در این صفحه نمی‌توان از کلید عبور استفاده کرد. مطمئن شوید در وبگاه امن درست هستید و دوباره امتحان کنید.
-passkey-authentication-error-invalid-state = مشکلی در کلید عبورتان پیش آمد. دوباره امتحان کنید یا از روش دیگری برای ورود استفاده کنید.
-passkey-authentication-error-not-readable = نتوانستیم به احرازگر دسترسی پیدا کنیم. دوباره امتحان کنید یا از روش دیگری برای ورود استفاده کنید.
-passkey-authentication-error-unexpected = مشکلی پیش آمد. دوباره امتحان کنید یا روش دیگری برای ورود انتخاب کنید.
-passkey-authentication-error-not-found = کلید عبور شناسایی نشد. از روش دیگری برای ورود استفاده کنید.
 
 
 connect-another-device-signed-in-header = وارد { -brand-firefox } شده‌اید

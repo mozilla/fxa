@@ -116,6 +116,21 @@ firefox-promo-banner-switch-heading = Rask å bytte til. Enkel å ta i bruk.
 firefox-promo-banner-switch-description = Når du bytter til { -brand-firefox }, kan du ta med bokmerker, passord, historikk og mer, slik at du kan fortsette å surfe uten avbrudd.
 firefox-promo-banner-switch-cta = Bytt til { -brand-firefox }
 
+## Footer
+
+# Accessible name of the navigation landmark that holds the footer links
+footer-nav-label = Bunntekst
+# Link to the Mozilla accounts help site
+footer-help-link = Hjelp
+# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
+footer-preferences-button = Språk og tema
+# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
+footer-preferences-button-language = Språk
+# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+footer-preferences-button-theme = Tema
+# Label for the group of theme choices: System, Light, Dark
+footer-theme-legend = Tema
+
 ## FormPasswordInlineCriteria
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -328,6 +343,9 @@ signin-link-damaged-header = Bekreftelseslenken er skadet
 # The user followed a link to report an invalid signin attempt that was received by email
 # but the link was damaged (for example mistyped or broken by the email client).
 report-signin-link-damaged-header = Ødelagt lenke
+# Browser tab title for the page shown when the user followed a link to report an unauthorized sign-in, but the link was damaged.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+report-signin-link-damaged-page-title = Rapporter ødelagt lenke
 # The user followed a link received by email, but the link was damaged.
 reset-pwd-link-damaged-message = Lenken du klikket på mangler noen tegn, og kan ha blitt forandret av e-postklienten. Sjekk at du kopierte riktig, og prøv igjen.
 
@@ -351,6 +369,9 @@ locale-toggle-select-label = Velg språk
 locale-toggle-browser-default = Nettleser-standard
 # Users will see this heading when the URL or network request is malformed, e.g. a query parameter is required and is invalid
 error-bad-request = Ugyldig forespørsel
+# Browser tab title for the page shown when the URL or network request is malformed, e.g. a required query parameter is invalid.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+error-bad-request-page-title = Ugyldig forespørsel
 
 ## PairUnsupportedHint - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device when they open the pairing link
@@ -432,6 +453,15 @@ ready-continue = Fortsett
 sign-in-complete-header = Innlogging bekreftet
 sign-up-complete-header = Konto bekreftet
 primary-email-verified-header = Primær e-postadresse bekreftet
+# Browser tab title for the page confirming the user’s sign-in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+sign-in-complete-page-title = Innlogging bekreftet
+# Browser tab title for the page confirming the user’s new account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+sign-up-complete-page-title = Konto bekreftet
+# Browser tab title for the page confirming the user’s primary email address.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+primary-email-verified-page-title = Primær e-postadresse bekreftet
 
 ## Users see this view when they are generating a new account recovery key
 ## This screen displays the generated key and allows users to download or copy the key
@@ -591,6 +621,10 @@ dc-learn-more = Les mer
 
 ## Synced data row
 
+dc-subheader-synced-data = Synkroniserte data
+# <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
+dc-synced-data-content = Slett synkroniserte data som er lagret på { -brand-mozilla } sine servere. Dette vil ikke automatisk slette data på enhetene dine eller slå av synkronisering. For å behandle hva som synkroniseres på denne enheten, <accountSettingsLink>gå til «Konto og synkroniser»</accountSettingsLink> i { -brand-firefox } Innstillinger.
+dc-synced-data-delete-button = Slett synkroniserte data
 drop-down-menu-title-2 = { -product-mozilla-account }-meny
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -601,6 +635,30 @@ drop-down-menu-sign-out-error-2 = Beklager, det oppstod et problem med å logge 
 ## Flow Container
 
 flow-container-back = Tilbake
+
+## Delete synced data flow, step 1: confirm password
+
+delete-sync-data-step-1 = Trinn 1 av 2
+delete-sync-data-confirm-pwd-heading = Skriv inn passordet ditt på nytt av sikkerhetshensyn
+delete-sync-data-confirm-pwd-input-label = Skriv inn passordet
+delete-sync-data-confirm-pwd-submit-button = Fortsett
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = Trinn 2 av 2
+delete-sync-data-heading = Slette synkroniserte data?
+delete-sync-data-content = Dette sletter de synkroniserte dataene dine fra serverne til { -brand-mozilla }, ikke fra enhetene dine. Hvis synkronisering er aktivert, synkroniseres dataene dine tilbake til serverne til { -brand-mozilla }. Synkronisering fortsetter uansett hvor du er logget på.
+# $deviceName (String) - the name of the device the user is currently using
+delete-sync-data-this-device = { $deviceName } (denne enheten)
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = Ukjent enhet
+# Heading above the list of devices the user can choose to sign out of
+delete-sync-data-sign-out-heading = Logg ut for å stoppe synkronisering av data
+# Shown beside a device the user checked to sign out of
+delete-sync-data-sign-out-badge = Logg ut
+delete-sync-data-cancel = Avbryt
+delete-sync-data-delete = Slett
+delete-sync-data-delete-and-sign-out = Slett og logg ut
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -813,6 +871,8 @@ modal-mfa-protected-confirm-button = Bekreft
 modal-mfa-protected-code-expired = Har koden utløpt?
 # Link to resend a new code to the user's email.
 modal-mfa-protected-resend-code-link = Send ny kode på e-post.
+# Error shown when the code is correct but the device clock is too far ahead of the server time.
+modal-mfa-protected-clock-skew-error = Klokken på enheten din er feil. Korriger dato og klokkeslett på enheten, og prøv deretter på nytt.
 
 ## Modal Verify Session
 
@@ -962,6 +1022,18 @@ delete-account-password-input =
 delete-account-cancel-button = Avbryt
 delete-account-delete-button-2 = Slett
 
+## Delete synced data flow
+## Reached from the "Synced data" row in Settings > Data Collection and Use.
+
+delete-sync-data-page-title = Slett synkroniserte data
+delete-sync-data-back-button-title = Tilbake til innstillinger
+# Shown in Settings after the user deletes their synced data and signs out of every device
+delete-sync-data-success = Dine synkroniserte data er slettet fra serverne til { -brand-mozilla }.
+# Shown in Settings after the user deletes their synced data but stays signed in on at least one device
+delete-sync-data-success-still-signed-in = Dine synkroniserte data er slettet fra serverne til { -brand-mozilla }. Dataene vil bli synkronisert tilbake der du fortsatt er logget på.
+delete-sync-data-error = Vi kunne ikke slette de synkroniserte dataene dine fra serverne til { -brand-mozilla }. Prøv på nytt senere.
+delete-sync-data-sign-out-error = Dine synkroniserte data er slettet fra serverne til { -brand-mozilla }. Vi kunne ikke logge av enkelte enheter. Prøv på nytt senere.
+
 ## Display name page
 
 display-name-page-title =
@@ -982,7 +1054,6 @@ page-passkey-add-cancel = Avbryt
 ## Success / Error messages (shown in alert bar after returning to settings)
 
 page-passkey-add-success = Passnøkkel opprettet
-page-passkey-add-error-system-v2 = Det oppstod et problem med å opprette passnøkkelen din. Prøv igjen senere.
 
 ## Recent account activity
 ## All strings except title indicate an event that occurred from the user's account
@@ -1182,6 +1253,9 @@ security-set-password = Angi et passord for å synkronisere og bruke visse sikke
 security-recent-activity-link = Vis nylig kontoaktivitet
 signout-sync-header = Økten har utløpt
 signout-sync-session-expired = Beklager, noe gikk galt. Logg ut fra nettlesermenyen og prøv på nytt.
+# Browser tab title for the page telling the user their session expired and they need to sign out from the browser menu.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signout-sync-page-title = Økten har utløpt
 
 ## SubRow component
 
@@ -1232,6 +1306,12 @@ passkey-sub-row-created-date = Opprettet: { $createdDate }
 #   $lastUsedDate (String) - a localized date string
 passkey-sub-row-last-used-date = Sist brukt: { $lastUsedDate }
 passkey-sub-row-delete-title = Slett passnøkkel
+# Screen reader label for the icon button that deletes a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-delete-label = Fjern { $nickname }
+# Button to remove a passkey from the user's account, shown on narrow screens
+passkey-sub-row-remove-button = Fjern
 passkey-delete-modal-heading = Slette passnøkkelen din?
 passkey-delete-modal-content-v3 = Denne passnøkkelen vil bli fjernet fra kontoen din. Du må logge på med et passord, en annen passnøkkel eller en tilknyttet konto.
 passkey-delete-modal-cancel-button = Avbryt
@@ -1239,6 +1319,10 @@ passkey-delete-modal-confirm-button = Slett passnøkkel
 passkey-delete-success = Passnøkkel slettet
 passkey-delete-error = Det oppstod et problem med å slette passnøkkelen din. Prøv igjen om noen minutter.
 passkey-sub-row-rename-title = Endre navn på passnøkkel
+# Screen reader label for the icon button that renames a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-rename-label = Gi nytt navn til { $nickname }
 passkey-rename-modal-heading = Endre navn på passnøkkel
 passkey-rename-modal-description = Skriv inn et nytt navn for denne passnøkkelen.
 passkey-rename-input-label = Passnøkkelnavn
@@ -1275,6 +1359,8 @@ passkey-row-header = Passnøkkler
 passkey-row-enabled = Påslått
 passkey-row-not-set = Ikke angitt
 passkey-row-action-create = Opprett
+# Screen reader label for the button that creates a passkey. Must start with the passkey-row-action-create text.
+passkey-row-action-create-label = Opprett passnøkkel
 passkey-row-description = Gjør innlogging enklere og sikrere ved å bruke telefonen din eller en annen støttet enhet for å få tilgang til kontoen din.
 # External link to a support article about passkeys.
 passkey-row-info-link-2 = Les mer
@@ -1427,7 +1513,6 @@ auth-error-218 = Kan ikke fjerne gjenopprettingstelefonen, mangler reserve-auten
 auth-error-219 = Dette telefonnummeret er registrert med for mange kontoer. Prøv et annet nummer.
 auth-error-224 = Fant ikke passnøkkel
 auth-error-225 = Passnøkkelen er allerede registrert
-auth-error-226 = Passnøkkelgrensen er nådd
 auth-error-227 = Passnøkkelautentisering mislyktes
 auth-error-228 = Registrering av passnøkkel mislyktes
 auth-error-233 = For å opprette en passnøkkel må du konfigurere skjermlås, PIN-kode, fingeravtrykk eller ansiktsgjenkjenning på enheten eller sikkerhetsnøkkelen. Prøv deretter på nytt.
@@ -1462,69 +1547,20 @@ oauth-error-1000 = Noe gikk galt. Lukk denne fanen og prøv på nytt.
 ## Passkey error messages
 ## Surfaced when a WebAuthn ceremony (registration or sign-in) fails.
 
-# User cancelled or dismissed the browser prompt, or the authenticator could not satisfy the options
-passkey-registration-error-not-allowed = Oppsett av passnøkkel mislyktes eller er ikke tilgjengelig. Prøv igjen eller velg en annen metode.
-# Shown on NotAllowedError when the account already has passkeys (excludeCredentials was sent).
-# Firefox collapses user-cancel and duplicate-authenticator into the same error, but duplicate is
-# the far more likely cause when the user has existing passkeys, so we state it plainly.
-passkey-registration-error-not-allowed-existing = Oppsett av passnøkkel er ikke tilgjengelig på denne enheten. Enten er enheten allerede registrert, eller så ble oppsettet avbrutt.
-# The ceremony timed out before the user responded
-passkey-registration-error-timeout = Oppsett av passnøkkel ble avbrutt. Prøv igjen.
-passkey-registration-canceled-v2 = Oppsett av passnøkkel fikk tidsavbrudd eller ble avbrutt.
-# Link label appended after passkey-registration-canceled-v2, opens a SUMO support article.
-passkey-registration-canceled-link = Les mer
-# Browser or platform does not support passkeys or the requested options (e.g., user verification, discoverable credential).
-passkey-registration-error-not-supported-v2 = Nettleseren eller enheten din støtter ikke passnøkler.
-# Link label appended after passkey-registration-error-not-supported-v2, opens a SUMO support article.
+# Link label appended after passkey-registration-error-not-supported-v3, opens a SUMO support article.
 passkey-registration-error-not-supported-link = Les mer
-# Generic fallback shown when passkey setup fails for an indeterminate reason.
-# Keep the tone neutral; do not imply the device is unsupported or that the user cancelled.
-# "method" here means an alternative way to create the passkey (e.g. another password manager or security key), not a different account or sign-in option.
-passkey-registration-error-could-not-complete = Oppsett av passnøkkel kunne ikke fullføres. Prøv en annen metode eller en annen enhet.
-# Link label appended after passkey-registration-error-could-not-complete, opens a SUMO support article.
+# Link label appended after a passkey setup error message, opens a SUMO support article.
 passkey-registration-error-could-not-complete-link = Les mer
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe, wrong domain)
-passkey-registration-error-security = Passnøkler kan ikke settes opp på denne siden. Bruk det sikre nettstedet og prøv igjen.
-# A credential for this RP already exists on the authenticator (excludeCredentials match)
-passkey-registration-error-invalid-state = Denne passnøkkelen er allerede registrert. Bruk den til å logge inn eller legg til en annen passnøkkel.
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-registration-error-not-readable = Vi fikk ikke tilgang til autentiseringsenheten. Prøv igjen eller velg en annen metode.
-# Attestation constraints or device-specific restrictions can't be met
-passkey-registration-error-constraint = Oppsett av passnøkkel er ikke tilgjengelig på denne enheten. Prøv en annen metode eller enhet.
-# Catch-all for unexpected errors during registration (TypeError, DataError, EncodingError, OperationError, UnknownError)
-passkey-registration-error-unexpected = Oppsett av passnøkkel mislyktes. Prøv igjen eller velg en annen metode.
-# Shown as a warning (not error) banner when a passkey sign-in is cancelled, no passkey is
-# available on this device, or the authenticator can't satisfy the request. Copy stays neutral and
-# points the user to another way to sign in.
+# Heading of the banner shown when passkey sign-in fails or is cancelled.
 passkey-authentication-trouble-heading = Kunne ikke logge inn med en passnøkkel
 # Shown when a passkey sign-in doesn't complete. "Try again" means retry signing in with the
 # passkey; "another sign-in option" means one of the other sign-in methods offered alongside it.
 passkey-authentication-trouble-description = Prøv på nytt eller bruk en annen påloggingsmetode.
-# Label for the support link in the passkey sign-in trouble message; opens a SUMO article about
-# using passkeys.
+# Label for the support link in passkey sign-in warning and error messages; opens a SUMO article
+# about using passkeys.
 passkey-authentication-trouble-link = Slik bruker du passnøkler
-# User cancelled or dismissed the browser prompt, or no passkey is available / verification failed
-passkey-authentication-error-not-allowed = Innlogging med passnøkkel mislyktes eller er ikke tilgjengelig. Prøv igjen eller velg en annen metode.
-# User already registered a device
-passkey-authentication-error-not-allowed-existing = Oppsett av passnøkkel er ikke tilgjengelig på denne enheten. Prøv igjen eller velg en annen metode.
-# The ceremony timed out before the user responded
-passkey-authentication-error-timeout = Forespørselen om passnøkkel ble tidsavbrutt. Prøv igjen.
 # Shown in a warning (not error) banner when the passkey sign-in ceremony times out.
 passkey-authentication-error-timeout-v2 = Tidsavbrudd ved pålogging med passnøkkel. Prøv på nytt.
-# Browser or platform does not support passkeys
-passkey-authentication-error-not-supported-v2 = Nettleseren eller enheten din støtter ikke passnøkler.
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe)
-passkey-authentication-error-security = Passnøkler kan ikke brukes på denne siden. Kontroller at du er på riktig sikkert nettsted og prøv igjen.
-# Unexpected credential state during authentication
-passkey-authentication-error-invalid-state = Noe gikk galt med passnøkkelen din. Prøv igjen eller bruk en annen innloggingsmetode.
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-authentication-error-not-readable = Vi fikk ikke tilgang til autentiseringsenheten. Prøv igjen eller bruk en annen innloggingsmetode.
-# Catch-all for unexpected errors during authentication (TypeError, DataError, EncodingError, ConstraintError, OperationError, UnknownError)
-passkey-authentication-error-unexpected = Noe gikk galt. Prøv igjen eller velg en annen innloggingsmetode.
-# Server returned 404 PASSKEY_NOT_FOUND — the assertion was for a credential
-# that no longer exists on the account (e.g., the user deleted the passkey
-# from their account but the authenticator still has the credential).
-passkey-authentication-error-not-found = Passnøkkelen ble ikke gjenkjent. Bruk en annen innloggingsmetode.
 
 ## Connect Another Device page
 
@@ -1552,6 +1588,9 @@ connect-another-device-not-now-link = Ikke nå
 connect-another-device-android-complete-setup-message = Logg inn på { -brand-firefox } for Android for å fullføre oppsettet.
 # This is a message for Firefox iOS users, prompting them to complete the process of connecting another device by signing into Firefox for iOS
 connect-another-device-ios-complete-setup-message = Logg inn på { -brand-firefox } for iOS for å fullføre oppsettet.
+# Browser tab title for the page that invites the user to connect another device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+connect-another-device-page-title = Koble til en annen enhet
 
 ## Cookies disabled page
 ## Users will see this page if they have local storage or cookies disabled.
@@ -1562,9 +1601,15 @@ cookies-disabled-enable-prompt-2 = Slå på infokapsler og lokal lagring i nettl
 cookies-disabled-button-try-again = Prøv igjen
 # An external link going to: https://support.mozilla.org/kb/cookies-information-websites-store-on-your-computer
 cookies-disabled-learn-more = Les mer
+# Browser tab title for the page shown when cookies or local storage are disabled in the browser.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+cookies-disabled-page-title = Infokapsler og lokal lagring kreves
 
 ## Index / home page
 
+# Browser tab title for the page where the user enters their email to sign in or create an account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+index-page-title = Logg inn eller opprett en konto
 index-header = Skriv inn e-postadressen din
 index-sync-header = Fortsett til din { -product-mozilla-account }
 index-sync-subheader = Synkroniser passordene, fanene og bokmerkene dine overalt hvor du bruker { -brand-firefox }.
@@ -1579,6 +1624,10 @@ index-email-input =
     .label = Skriv inn e-postadressen din
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
 index-account-delete-success = Kontoen er nå slettet
+# When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
+index-delete-sync-data-success = Dine synkroniserte data er slettet fra serverne til { -brand-mozilla }.
+# Like index-delete-sync-data-success, shown when the user kept at least one other syncing device signed in
+index-delete-sync-data-success-still-signed-in = Dine synkroniserte data er slettet fra serverne til { -brand-mozilla }. Dataene vil bli synkronisert tilbake der du fortsatt er logget på.
 # Displayed when users try to sign up for an account and their confirmation code email bounces
 index-email-bounced = Bekreftelsesmeldingen kom i retur. Feilstavet e-postadresse?
 
@@ -1612,6 +1661,18 @@ inline-recovery-key-setup-download-header = Sikre kontoen din
 inline-recovery-key-setup-download-subheader = Last ned og oppbevar den nå
 inline-recovery-key-setup-download-info = Oppbevar denne nøkkelen et sted du husker — du vil ikke kunne komme tilbake til denne siden senere.
 inline-recovery-key-setup-hint-header = Sikkerhetsanbefaling
+# Browser tab title for the page where the user creates an account recovery key.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-key-setup-create-page-title = Opprett en kontogjenopprettingsnøkkel
+# Browser tab title for the page where the user downloads their account recovery key.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-key-setup-download-page-title = Last ned kontogjenopprettingsnøkkelen
+# Browser tab title for the page where the user saves their backup authentication codes.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-download-codes-page-title = Lagre reservekodene dine
+# Browser tab title for the page where the user confirms one of their backup authentication codes.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-confirm-code-page-title = Bekreft en reservekode
 
 ## InlineTotpSetup page
 ## TOTP (time-based one-time password) is a form of two-factor authentication (2FA).
@@ -1718,6 +1779,9 @@ pair-wait-for-supp-heading-text = Godkjenning kreves nå <span>fra den andre enh
 pair-failure-header-v2 = Enhetsparing mislyktes
 pair-failure-message-v2 = Konfigurasjonen kunne ikke fullføres. Logg inn med e-postadressen din.
 pair-failure-try-again-link = Prøv igjen
+# Browser tab title for the page shown when device pairing fails.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-failure-page-title = Enhetsparing mislyktes
 
 ## Pair index page
 
@@ -1777,12 +1841,24 @@ pair-download-step-scan-qr = <b>Trinn { $stepNumber }</b>: Last ned { -brand-fir
 pair-download-step-continue-sync = <b>Trinn { $stepNumber }</b>: Velg «Fortsett til synkroniseringe» for å synkronisere { -brand-firefox }-opplevelsen på mobilenheten din.
 # Button on the download screen that opens about:preferences for pairing
 pair-continue-to-sync-button = Fortsett til synkronisering
+# Browser tab title for the page where the user chooses how to connect another device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-choice-page-title = Koble til en annen enhet
+# Browser tab title for the page where the user chooses how to set up another device to send tabs to.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-choice-send-tab-page-title = Send faner til en annen enhet
+# Browser tab title for the page that explains how to download { -brand-firefox } on a mobile device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-download-page-title = Last ned { -brand-firefox } for mobil
 
 ## PairSuccess - a view which displays  on successful completion of the device pairing process
 
 pair-success-header-2 = Enhet tilkoblet
 pair-success-message-2 = Paring vellykket.
 pair-success-tab-close-message = Denne fanen vil bli lukket automatisk av { -brand-firefox }.
+# Browser tab title for the page shown when a device has been paired successfully.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-success-page-title = Enhet tilkoblet
 
 ## SuppAllow page - Part of the device pairing flow
 ## Users see this page when they have started to pair a second (or more) device to their account
@@ -1793,6 +1869,9 @@ pair-success-tab-close-message = Denne fanen vil bli lukket automatisk av { -bra
 pair-supp-allow-heading-text = Bekreft paring <span>for { $email }</span>
 pair-supp-allow-confirm-button = Bekreft paring
 pair-supp-allow-cancel-link = Avbryt
+# Browser tab title for the page where the user confirms pairing a device with their account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-supp-allow-page-title = Bekreft paring
 
 ## WaitForAuth page - Part of the devide pairing flow
 ## Users see this page when they have started to pair a second (or more) device to their account
@@ -1801,6 +1880,9 @@ pair-supp-allow-cancel-link = Avbryt
 # The "other device" is non-specific and could be a desktop computer, laptop, tablet, mobile phone, etc.
 # Strings within the <span> elements appear as a subheading.
 pair-wait-for-auth-heading-text = Godkjenning kreves nå <span>fra den andre enheten din</span>
+# Browser tab title for the page that asks the user to approve device pairing on their other device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-wait-for-auth-page-title = Godkjenn på den andre enheten din
 
 ## PairUnsupported - a view which is shown when the user tries to scan the pairing QR code any way other than through a Firefox app
 
@@ -1824,6 +1906,18 @@ pair-unsupported-learn-more-link-v2 = Les mer
 # Matches the legacy Backbone "Oops! Something went wrong." message.
 pair-unsupported-desktop-firefox-fallback-header-v2 = Ups! Noe gikk galt.
 pair-unsupported-desktop-firefox-fallback-message-v2 = Lukk denne fanen og prøv igjen.
+# Browser tab title for the page shown to a desktop user who is not using { -brand-firefox } and must switch browsers to pair a device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-unsupported-desktop-non-firefox-page-title = { -brand-firefox } kreves
+# Browser tab title for the page shown when a mobile user scans the pairing code with the system camera and must pair from within a { -brand-firefox } app instead.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-unsupported-system-camera-page-title = Paring via en app
+# Browser tab title for the page that explains how to connect a mobile device by starting from { -brand-firefox } on a computer.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-unsupported-mobile-page-title = Koble til din mobile enhet
+# Browser tab title for the page shown to a desktop { -brand-firefox } user when something went wrong and device pairing cannot continue.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-unsupported-desktop-firefox-fallback-page-title = Noe gikk galt
 
 ## ApproveSignIn page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their computer, which is already signed in, after their
@@ -1838,6 +1932,9 @@ pair2-authority-approve-sign-in-confirm-button = Ja, godkjenn pålogging
 # "Not you?" asks whether someone other than the user started this sign-in.
 # The text inside <changePassword> links to the page for changing the password.
 pair2-authority-approve-sign-in-change-password = Ikke deg? <changePassword>Endre passordet ditt</changePassword>
+# Browser tab title for the page where the user approves a sign-in requested from their mobile device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-approve-sign-in-page-title = Godkjenn pålogging
 
 ## ContinueOnMobile page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their computer after scanning the pairing QR code with
@@ -1848,6 +1945,9 @@ pair2-authority-continue-on-mobile-heading = Fortsett på mobilenheten din
 pair2-authority-continue-on-mobile-description = Følg stegene på telefonen eller nettbrettet ditt.
 # Dismisses the pairing attempt
 pair2-authority-continue-on-mobile-cancel-button = Avbryt
+# Browser tab title for the page telling the user to continue connecting their device on their mobile device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-continue-on-mobile-page-title = Fortsett på mobilenheten din
 
 ## DownloadFirefox page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their computer when Firefox is needed to continue pairing.
@@ -1859,6 +1959,9 @@ pair2-authority-download-firefox-heading = Åpne { -brand-firefox } for å synkr
 pair2-authority-download-firefox-instruction-v2 = For å konfigurere synkronisering på tvers av enheter, åpne { -brand-firefox } på denne enheten og gå til <b>firefox.com/pair</b>.
 # Links out to the Firefox download page
 pair2-authority-download-firefox-cta = Last ned { -brand-firefox }
+# Browser tab title for the page telling the user to open { -brand-firefox } on this device to start syncing.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-download-firefox-page-title = Åpne { -brand-firefox } for å synkronisere
 
 ## ScanQR page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their computer. It shows a QR code that they scan with
@@ -1873,6 +1976,9 @@ pair2-authority-scan-qr-code-aria-label = QR-kode for å koble til mobilenheten 
 pair2-authority-scan-qr-other-ways-link = Andre måter å logge inn på
 # Button shown below the QR code card. Leaves the pairing flow and takes the user to their account settings.
 pair2-authority-scan-qr-skip-button = Hopp over foreløpig
+# Browser tab title for the page showing a QR code the user scans with their mobile device to connect it.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-scan-qr-page-title = Skann for å koble til mobilenheten din
 
 ## SyncSuccess page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their computer once the mobile device has been paired.
@@ -1883,6 +1989,9 @@ pair2-authority-sync-success-heading-v2 = Enheten din er tilkoblet
 pair2-authority-sync-success-description-v2 = Synkronisering pågår. Det kan ta litt tid før dine synkroniserte data vises. Du kan gjerne fortsette å surfe.
 # Opens the browser settings that control what is synced
 pair2-authority-sync-success-sync-settings-button-v2 = Behandle synkroniseringsinnstillinger
+# Browser tab title for the page shown when a mobile device has been connected and syncing has started.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-sync-success-page-title = Enhet tilkoblet
 
 ## TimeoutAndCancel page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their computer when pairing stopped without succeeding,
@@ -1899,6 +2008,12 @@ pair2-authority-timeout-and-cancel-canceled-description = Hvis du ombestemmer de
 pair2-authority-timeout-and-cancel-try-again-button = Prøv på nytt
 # Takes the user to their Sync settings. "Sync" names the Firefox feature here, not the action.
 pair2-authority-timeout-and-cancel-sync-settings-button = Synkroniseringsinnstillinger
+# Browser tab title for the page shown on the computer when the device pairing attempt timed out.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-timeout-and-cancel-timeout-page-title = Tilkoblingen fikk tidsavbrudd
+# Browser tab title for the page shown on the computer when the device pairing attempt was cancelled.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-timeout-and-cancel-cancelled-page-title = Paring avbrutt
 
 ## ApproveSignIn page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device after scanning the pairing QR code
@@ -1910,6 +2025,9 @@ pair2-supplicant-approve-sign-in-heading = Et siste trinn for å synkronisere
 pair2-supplicant-approve-sign-in-instruction = Godkjenn innloggingen på datamaskinen din.
 # Dismisses the pairing attempt
 pair2-supplicant-approve-sign-in-cancel-button = Avbryt
+# Browser tab title for the page shown on the mobile device while the user approves the sign-in on their computer. "sync" is a verb, referring to syncing data between the user’s devices.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-approve-sign-in-page-title = Et siste trinn for å synkronisere
 
 ## ConnectThisDevice page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device after scanning the pairing QR code
@@ -1924,6 +2042,9 @@ pair2-supplicant-connect-this-device-heading = Koble denne enheten til kontoen d
 pair2-supplicant-connect-this-device-connect-button = Koble til
 # Dismisses the pairing attempt
 pair2-supplicant-connect-this-device-cancel-button = Avbryt
+# Browser tab title for the page shown on the mobile device where the user confirms connecting it to their account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-connect-this-device-page-title = Koble til denne enheten
 
 ## DownloadFirefox page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device when pairing reaches a browser that is
@@ -1945,6 +2066,15 @@ pair2-supplicant-download-firefox-download-button = Last ned { -brand-firefox }
 pair2-supplicant-download-firefox-have-firefox-button = Jeg har allerede { -brand-firefox }
 # Opens a page explaining what sync does
 pair2-supplicant-download-firefox-learn-more-link = Les mer
+# Browser tab title for the page shown on the mobile device asking the user to open { -brand-firefox } on it to continue pairing.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-download-firefox-page-title = Åpne { -brand-firefox } på denne enheten
+
+## PairConnectHint page - Part of the desktop-to-mobile pairing flow
+
+# Browser tab title for the page shown on the mobile device telling the user to finish pairing in the { -brand-firefox } app.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-connect-hint-page-title = Fullfør sammenkoblingen i appen
 
 ## ReadyToScan page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device before pairing starts. It tells them
@@ -1957,6 +2087,9 @@ pair2-supplicant-ready-to-scan-heading = For å koble til en enhet
 pair2-supplicant-ready-to-scan-instruction = Åpne { -brand-firefox } på datamaskinen din, gå til <b>firefox.com/pair</b> og følg instruksjonene på skjermen for å koble til denne mobile enheten.
 # Opens a Mozilla support article about setting up sync
 pair2-supplicant-ready-to-scan-learn-more-link = Les mer
+# Browser tab title for the page shown on the mobile device before pairing starts, telling the user to open firefox.com/pair on their computer.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-ready-to-scan-page-title = Klar til å skanne
 
 ## SyncSuccess page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device once pairing has completed: the device
@@ -1965,6 +2098,9 @@ pair2-supplicant-ready-to-scan-learn-more-link = Les mer
 pair2-supplicant-sync-success-heading = Enheten din er tilkoblet
 # "Syncing" here means copying data between the user's devices
 pair2-supplicant-sync-success-description-v2 = Synkronisering pågår. Det kan ta litt tid før dine synkroniserte data vises. Du kan gjerne fortsette å surfe.
+# Browser tab title for the page shown on the mobile device when it has been connected and syncing has started.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-sync-success-page-title = Enhet tilkoblet
 
 ## TimeoutAndCancel page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device when pairing ends without connecting,
@@ -1984,6 +2120,15 @@ pair2-supplicant-timeout-and-cancel-canceled-description = For å koble til en e
 pair2-supplicant-timeout-and-cancel-signed-in-heading = Denne enheten er allerede logget inn
 # "firefox.com/pair" is a URL and should not be translated
 pair2-supplicant-timeout-and-cancel-signed-in-description = For å koble til kontoen din på datamaskinen må du logge ut av { -brand-firefox } på denne enheten og deretter gå til <b>firefox.com/pair</b> på datamaskinen for å fullføre påloggingen.
+# Browser tab title for the page shown on the mobile device when the device pairing attempt timed out.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-timeout-and-cancel-timeout-page-title = Tilkoblingen fikk tidsavbrudd
+# Browser tab title for the page shown on the mobile device when the device pairing attempt was cancelled.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-timeout-and-cancel-cancelled-page-title = Paring avbrutt
+# Browser tab title for the page shown on the mobile device when it is already signed in to an account and cannot be paired.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-timeout-and-cancel-signed-in-page-title = Enheten er allerede logget på
 
 ## Permissions page
 ## Users see this page during sign-in or sign-up when a relying party is not a
@@ -1998,6 +2143,9 @@ permissions-label-display-name = Visningsnavn
 permissions-label-avatar = Kontobilde
 permissions-continue-button = Fortsett
 permissions-cancel-button = Avbryt
+# Browser tab title for the page where the user reviews the profile information an app or service is asking to access.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+permissions-page-title = Gjennomgå tillatelser
 
 ## ForcePasswordChange page
 ## Users are sent here when suspicious activity on the account requires a new password before they can continue.
@@ -2005,6 +2153,9 @@ permissions-cancel-button = Avbryt
 force-password-change-heading = Endre passordet ditt
 force-password-change-info = Vi oppdaget mistenkelig oppførsel på { -product-mozilla-account } din. Opprett et nytt passord for å beskytte kontoen din. Du bruker dette passordet for å logge deg på alle { -product-mozilla-account }tjenestene dine.
 force-password-change-data-info = Synkronisert historikk, bokmerker, innlogginger og andre personlige data vil ikke gå tapt.
+# Browser tab title for the page where the user must change their password because of suspicious activity on their account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+force-password-change-page-title = Endre passordet ditt
 
 ## ServiceWelcome page
 ## Shown to users after signup/signin for services like VPN
@@ -2014,6 +2165,9 @@ service-welcome-signin-success-banner = Du er logget inn!
 # In this context, "VPN" is a VPN service built into the Firefox browser, and generally isn't localized differently than "VPN"
 service-welcome-vpn-heading = Neste: Slå på VPN
 service-welcome-vpn-description = Ett steg til for å forbedre nettleserens personvern. Gå til det åpne panelet og slå det på.
+# Browser tab title for the page telling the user to turn on VPN as their next step after signing up or signing in. "VPN" is a VPN service built into the Firefox browser.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+service-welcome-vpn-page-title = Slå på VPN
 
 ## SetPassword page
 ## Third party auth users that do not have a password set yet are prompted for a
@@ -2026,6 +2180,9 @@ set-password-info-v2 = Dette krypterer dataene dine. Det må være forskjellig f
 ## Users who signed in via passwordless OTP and need to create a password for Sync
 
 set-password-passwordless-info = Dette passordet krypterer de synkroniserte dataene dine og holder dem sikre.
+# Browser tab title for the page where the user creates a password so they can sync.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+set-password-page-title = Opprett et passord for å synkronisere
 
 ## ThirdPartyAuthCallback Page
 ## This page is called after a user completes the third party authentication flow from Google or Apple.
@@ -2046,6 +2203,9 @@ account-recovery-confirm-key-hint = Oppbevaringshintet ditt er:
 account-recovery-confirm-key-button-2 = Fortsett
 # Link that leads to the password reset page (without recovery code)
 account-recovery-lost-recovery-key-link-2 = Finner du ikke kontogjenopprettingsnøkkelen din?
+# Browser tab title for the page where the user enters their account recovery key to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+account-recovery-confirm-key-page-title = Nullstill passord med gjenopprettingsnøkkel
 
 ## CompleteResetPassword component
 ## User followed a password reset link and is now prompted to create a new password
@@ -2067,12 +2227,18 @@ reset-password-complete-banner-message = Ikke glem å generere en ny kontogjenop
 # tab. Firefox will attempt to send the user back to their original tab to use an email mask after
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
 complete-reset-password-desktop-relay = { -brand-firefox } vil prøve å sende deg tilbake til å bruke et e-postalias etter at du har logget inn.
+# Browser tab title for the page where the user creates a new password while resetting it.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+complete-reset-password-page-title = Opprett et nytt passord
 confirm-backup-code-reset-password-input-label = Skriv inn kode på 10 tegn
 confirm-backup-code-reset-password-confirm-button = Bekreft
 confirm-backup-code-reset-password-subheader = Skriv inn reserve-autentiseringskode
 confirm-backup-code-reset-password-instruction = Skriv inn en av engangskodene du lagret da du konfigurerte totrinns-autentisering.
 # Link out to support article: https://support.mozilla.org/kb/what-if-im-locked-out-two-step-authentication
 confirm-backup-code-reset-password-locked-out-link = Er du utestengt?
+# Browser tab title for the page where the user enters a backup authentication code to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+confirm-backup-code-reset-password-page-title = Nullstill passordet med en reservekode
 
 ## Confirm Reset Password With Code
 
@@ -2112,6 +2278,9 @@ password-reset-email-input =
 password-reset-submit-button-2 = Fortsett
 # Small print below the Continue button. <learnMoreLink> links to a support article about password resets.
 password-reset-data-recovery-warning = Tilbakestilling av passordet ditt kan påvirke om du kan gjenopprette synkroniserte nettleserdata. <learnMoreLink>Les mer</learnMoreLink>
+# Browser tab title for the page where the user starts a password reset by entering their email.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+password-reset-flow-page-title = Tilbakestill passord
 
 ## ResetPasswordConfirmed
 
@@ -2172,6 +2341,9 @@ reset-password-complete-recovery-key-download-info =
 server-error-heading = Feil 500
 server-error-description = Oi da, noe gikk galt. Vi har fått beskjed om problemet og skal jobbe med å løse det.
 server-error-home-button = Hjem
+# Browser tab title for the page shown when the server fails to handle a request.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+server-error-page-title = Serverfeil
 
 ## CompleteSignin component
 
@@ -2336,6 +2508,9 @@ signin-recovery-code-required-error = Reserve-autentiseringskode påkrevd
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
 signin-recovery-code-use-phone-failure = Det oppstod et problem da en kode skulle sendes til gjenopprettingstelefonen din
 signin-recovery-code-use-phone-failure-description = Prøv igjen senere.
+# Browser tab title for the page where the user enters a backup authentication code to sign in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-recovery-code-page-title = Logg inn med en reservekode
 
 ## SigninRecoveryPhone page
 

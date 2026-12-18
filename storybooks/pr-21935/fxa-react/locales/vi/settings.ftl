@@ -964,7 +964,6 @@ page-passkey-add-cancel = Huỷ bỏ
 ## Success / Error messages (shown in alert bar after returning to settings)
 
 page-passkey-add-success = Đã tạo passkey
-page-passkey-add-error-system-v2 = Đã xảy ra lỗi khi tạo passkey cho bạn. Vui lòng thử lại sau.
 
 ## Recent account activity
 ## All strings except title indicate an event that occurred from the user's account
@@ -1413,7 +1412,6 @@ auth-error-218 = Không thể xóa số điện thoại khôi phục, chưa có 
 auth-error-219 = Số điện thoại này đã được đăng ký cho quá nhiều tài khoản. Vui lòng thử số khác.
 auth-error-224 = Không tìm thấy passkey
 auth-error-225 = Passkey đã được đăng ký trước đó
-auth-error-226 = Đã đạt giới hạn passkey
 auth-error-227 = Xác thực bằng passkey không thành công
 auth-error-228 = Đăng ký passkey không thành công
 auth-error-233 = Để tạo passkey, hãy thiết lập khóa màn hình, mã PIN, vân tay hoặc nhận diện khuôn mặt trên thiết bị hoặc khóa bảo mật của bạn. Sau đó thử lại.
@@ -1448,69 +1446,20 @@ oauth-error-1000 = Đã xảy ra lỗi. Vui lòng đóng thẻ này và thử l�
 ## Passkey error messages
 ## Surfaced when a WebAuthn ceremony (registration or sign-in) fails.
 
-# User cancelled or dismissed the browser prompt, or the authenticator could not satisfy the options
-passkey-registration-error-not-allowed = Thiết lập mật khẩu không thành công hoặc không khả dụng. Hãy thử lại hoặc chọn phương pháp khác.
-# Shown on NotAllowedError when the account already has passkeys (excludeCredentials was sent).
-# Firefox collapses user-cancel and duplicate-authenticator into the same error, but duplicate is
-# the far more likely cause when the user has existing passkeys, so we state it plainly.
-passkey-registration-error-not-allowed-existing = Thiết lập passkey không khả dụng với thiết bị này. Có thể thiết bị đã được đăng ký hoặc quá trình thiết lập đã bị huỷ bỏ.
-# The ceremony timed out before the user responded
-passkey-registration-error-timeout = Đã huỷ quá trình thiết lập passkey. Thử lại.
-passkey-registration-canceled-v2 = Quá trình thiết lập passkey đã hết hạn hoặc bị hủy.
-# Link label appended after passkey-registration-canceled-v2, opens a SUMO support article.
-passkey-registration-canceled-link = Tìm hiểu thêm
-# Browser or platform does not support passkeys or the requested options (e.g., user verification, discoverable credential).
-passkey-registration-error-not-supported-v2 = Trình duyệt hoặc thiết bị của bạn không hỗ trợ passkey.
-# Link label appended after passkey-registration-error-not-supported-v2, opens a SUMO support article.
+# Link label appended after passkey-registration-error-not-supported-v3, opens a SUMO support article.
 passkey-registration-error-not-supported-link = Tìm hiểu thêm
-# Generic fallback shown when passkey setup fails for an indeterminate reason.
-# Keep the tone neutral; do not imply the device is unsupported or that the user cancelled.
-# "method" here means an alternative way to create the passkey (e.g. another password manager or security key), not a different account or sign-in option.
-passkey-registration-error-could-not-complete = Không thể hoàn tất thiết lập passkey. Hãy thử phương pháp hoặc thiết bị khác.
-# Link label appended after passkey-registration-error-could-not-complete, opens a SUMO support article.
+# Link label appended after a passkey setup error message, opens a SUMO support article.
 passkey-registration-error-could-not-complete-link = Tìm hiểu thêm
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe, wrong domain)
-passkey-registration-error-security = Không thể thiết lập passkey trên trang này. Vui lòng sử dụng trang web an toàn và thử lại.
-# A credential for this RP already exists on the authenticator (excludeCredentials match)
-passkey-registration-error-invalid-state = Passkey này đã được đăng ký trước đó. Hãy sử dụng mã này để đăng nhập hoặc thêm passkey khác.
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-registration-error-not-readable = Chúng tôi không thể truy cập vào hệ thống xác thực. Vui lòng thử lại hoặc chọn phương thức khác.
-# Attestation constraints or device-specific restrictions can't be met
-passkey-registration-error-constraint = Thiết lập passkey không khả dụng với thiết bị này. Hãy thử phương pháp hoặc thiết bị khác.
-# Catch-all for unexpected errors during registration (TypeError, DataError, EncodingError, OperationError, UnknownError)
-passkey-registration-error-unexpected = Thiết lập passkey không thành công. Vui lòng thử lại hoặc chọn phương pháp khác.
-# Shown as a warning (not error) banner when a passkey sign-in is cancelled, no passkey is
-# available on this device, or the authenticator can't satisfy the request. Copy stays neutral and
-# points the user to another way to sign in.
+# Heading of the banner shown when passkey sign-in fails or is cancelled.
 passkey-authentication-trouble-heading = Không thể đăng nhập bằng passkey
 # Shown when a passkey sign-in doesn't complete. "Try again" means retry signing in with the
 # passkey; "another sign-in option" means one of the other sign-in methods offered alongside it.
 passkey-authentication-trouble-description = Hãy thử lại hoặc sử dụng tùy chọn đăng nhập khác.
-# Label for the support link in the passkey sign-in trouble message; opens a SUMO article about
-# using passkeys.
+# Label for the support link in passkey sign-in warning and error messages; opens a SUMO article
+# about using passkeys.
 passkey-authentication-trouble-link = Cách sử dụng passkey
-# User cancelled or dismissed the browser prompt, or no passkey is available / verification failed
-passkey-authentication-error-not-allowed = Đăng nhập bằng passkey không thành công hoặc không khả dụng. Vui lòng thử lại hoặc chọn phương thức khác.
-# User already registered a device
-passkey-authentication-error-not-allowed-existing = Thiết lập passkey không khả dụng với thiết bị này. Vui lòng thử lại hoặc chọn phương pháp khác.
-# The ceremony timed out before the user responded
-passkey-authentication-error-timeout = Yêu cầu passkey đã hết hạn. Vui lòng thử lại.
 # Shown in a warning (not error) banner when the passkey sign-in ceremony times out.
 passkey-authentication-error-timeout-v2 = Đăng nhập bằng passkey đã hết hạn. Vui lòng thử lại.
-# Browser or platform does not support passkeys
-passkey-authentication-error-not-supported-v2 = Trình duyệt hoặc thiết bị của bạn không hỗ trợ passkey.
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe)
-passkey-authentication-error-security = Không thể sử dụng passkey trên trang này. Hãy kiểm tra xem bạn đã truy cập đúng trang web an toàn chưa và thử lại.
-# Unexpected credential state during authentication
-passkey-authentication-error-invalid-state = Đã xảy ra lỗi với passkey của bạn. Vui lòng thử lại hoặc sử dụng phương thức đăng nhập khác.
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-authentication-error-not-readable = Chúng tôi không thể truy cập vào hệ thống xác thực. Vui lòng thử lại hoặc sử dụng phương thức đăng nhập khác.
-# Catch-all for unexpected errors during authentication (TypeError, DataError, EncodingError, ConstraintError, OperationError, UnknownError)
-passkey-authentication-error-unexpected = Đã xảy ra lỗi. Vui lòng thử lại hoặc chọn phương thức đăng nhập khác.
-# Server returned 404 PASSKEY_NOT_FOUND — the assertion was for a credential
-# that no longer exists on the account (e.g., the user deleted the passkey
-# from their account but the authenticator still has the credential).
-passkey-authentication-error-not-found = Không nhận dạng được passkey. Vui lòng sử dụng phương thức đăng nhập khác.
 
 ## Connect Another Device page
 

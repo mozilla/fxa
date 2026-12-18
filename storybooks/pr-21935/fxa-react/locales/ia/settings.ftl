@@ -1058,7 +1058,6 @@ page-passkey-add-cancel = Cancellar
 ## Success / Error messages (shown in alert bar after returning to settings)
 
 page-passkey-add-success = Clave-contrasigno create
-page-passkey-add-error-system-v2 = Il habeva un problema a crear tu clave-contrasigno. Retenta plus tarde.
 
 ## Recent account activity
 ## All strings except title indicate an event that occurred from the user's account
@@ -1530,7 +1529,6 @@ auth-error-218 = Impossibile remover telephono de recuperation, codices de authe
 auth-error-219 = Iste numero de telephono ha essite registrate con troppe contos. Tenta un numero differente.
 auth-error-224 = Clave-contrasigno non trovate
 auth-error-225 = Clave-contrasigno jam registrate
-auth-error-226 = Limite de claves-contrasigno attingite
 auth-error-227 = Authentication de clave-contrasigno fallite
 auth-error-228 = Registration de clave-contrasigno fallite
 auth-error-233 = Pro crear un clave-contrasigno, configura un blocada de schermo, PIN, dactylogramma, o recognition de facie sur tu apparato o clave de securitate. Pois retenta.
@@ -1565,69 +1563,20 @@ oauth-error-1000 = Un error ha occurrite. Per favor claude iste scheda e retenta
 ## Passkey error messages
 ## Surfaced when a WebAuthn ceremony (registration or sign-in) fails.
 
-# User cancelled or dismissed the browser prompt, or the authenticator could not satisfy the options
-passkey-registration-error-not-allowed = Installation de clave-contrasigno fallite o il es indisponibile. Retenta o elige un altere methodo.
-# Shown on NotAllowedError when the account already has passkeys (excludeCredentials was sent).
-# Firefox collapses user-cancel and duplicate-authenticator into the same error, but duplicate is
-# the far more likely cause when the user has existing passkeys, so we state it plainly.
-passkey-registration-error-not-allowed-existing = Le configuration del clave-contrasigno non es disponibile in iste apparato. Le apparato ha jam essite registrate o le processo de configuration cancellate.
-# The ceremony timed out before the user responded
-passkey-registration-error-timeout = Le installation de clave-contrasigno era cancellate. Retenta.
-passkey-registration-canceled-v2 = Configuration de contrasigno expirate o era cancellate.
-# Link label appended after passkey-registration-canceled-v2, opens a SUMO support article.
-passkey-registration-canceled-link = Pro saper plus
-# Browser or platform does not support passkeys or the requested options (e.g., user verification, discoverable credential).
-passkey-registration-error-not-supported-v2 = Tu navigator o apparato non supporta clave-contrasigno
-# Link label appended after passkey-registration-error-not-supported-v2, opens a SUMO support article.
+# Link label appended after passkey-registration-error-not-supported-v3, opens a SUMO support article.
 passkey-registration-error-not-supported-link = Pro saper plus
-# Generic fallback shown when passkey setup fails for an indeterminate reason.
-# Keep the tone neutral; do not imply the device is unsupported or that the user cancelled.
-# "method" here means an alternative way to create the passkey (e.g. another password manager or security key), not a different account or sign-in option.
-passkey-registration-error-could-not-complete = Impossibile completar configuration de clave-contrasigno. Tenta un methodo o apparato differente.
-# Link label appended after passkey-registration-error-could-not-complete, opens a SUMO support article.
+# Link label appended after a passkey setup error message, opens a SUMO support article.
 passkey-registration-error-could-not-complete-link = Pro saper plus
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe, wrong domain)
-passkey-registration-error-security = Le claves-contrasigno non pote esser configurate sur iste pagina. Usa le sito secur e retenta.
-# A credential for this RP already exists on the authenticator (excludeCredentials match)
-passkey-registration-error-invalid-state = Iste clave-contrasigno es jam registrate. Usa lo pro acceder o adde un clave-contrasigno differente.
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-registration-error-not-readable = Nos non poteva acceder al authenticator. Retenta o elige un altere methodo.
-# Attestation constraints or device-specific restrictions can't be met
-passkey-registration-error-constraint = Le configuration del claves-contrasigno non es disponibile con iste apparato. Tenta un altere methodo o apparato.
-# Catch-all for unexpected errors during registration (TypeError, DataError, EncodingError, OperationError, UnknownError)
-passkey-registration-error-unexpected = Le configuration del clave-contrasigno falleva. Retenta o elige un altere methodo.
-# Shown as a warning (not error) banner when a passkey sign-in is cancelled, no passkey is
-# available on this device, or the authenticator can't satisfy the request. Copy stays neutral and
-# points the user to another way to sign in.
+# Heading of the banner shown when passkey sign-in fails or is cancelled.
 passkey-authentication-trouble-heading = Impossibile acceder con un clave-contrasigno
 # Shown when a passkey sign-in doesn't complete. "Try again" means retry signing in with the
 # passkey; "another sign-in option" means one of the other sign-in methods offered alongside it.
 passkey-authentication-trouble-description = Retenta o usa un altere option de authentication.
-# Label for the support link in the passkey sign-in trouble message; opens a SUMO article about
-# using passkeys.
+# Label for the support link in passkey sign-in warning and error messages; opens a SUMO article
+# about using passkeys.
 passkey-authentication-trouble-link = Como usar claves-contrasigno
-# User cancelled or dismissed the browser prompt, or no passkey is available / verification failed
-passkey-authentication-error-not-allowed = Le authentication con clave-contrasigno falleva o es indisponibile. Retenta o elige un altere methodo.
-# User already registered a device
-passkey-authentication-error-not-allowed-existing = Le configuration del clave-contrasigno non es disponibile in iste apparato. Retenta o elige un altere methodo.
-# The ceremony timed out before the user responded
-passkey-authentication-error-timeout = Le petition de clave-contrasigno exiva del tempore limite. Retenta.
 # Shown in a warning (not error) banner when the passkey sign-in ceremony times out.
 passkey-authentication-error-timeout-v2 = Authentication de clave-contrasigno foras tempore limite. Retenta.
-# Browser or platform does not support passkeys
-passkey-authentication-error-not-supported-v2 = Tu navigator o apparato non supporta clave-contrasigno
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe)
-passkey-authentication-error-security = Le claves-contrasigno non pote esser usate sur iste pagina. Verifica que tu es sur le sito secur correcte e retenta.
-# Unexpected credential state during authentication
-passkey-authentication-error-invalid-state = Alco errate eveniva con tu clave-contrasigno. Retenta o usa un altere methodo de authentication.
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-authentication-error-not-readable = Nos non poteva acceder al authenticator. Retenta o usa un altere methodo de authentication.
-# Catch-all for unexpected errors during authentication (TypeError, DataError, EncodingError, ConstraintError, OperationError, UnknownError)
-passkey-authentication-error-unexpected = Alco errate eveniva. Retenta o elige un altere methodo de authentication.
-# Server returned 404 PASSKEY_NOT_FOUND — the assertion was for a credential
-# that no longer exists on the account (e.g., the user deleted the passkey
-# from their account but the authenticator still has the credential).
-passkey-authentication-error-not-found = Clave-contrasigno non recognoscite. Usa un altere metodo de accesso
 
 ## Connect Another Device page
 

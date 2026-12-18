@@ -785,7 +785,6 @@ page-passkey-add-cancel = Vazgeç
 
 
 page-passkey-add-success = Geçiş anahtarı oluşturuldu
-page-passkey-add-error-system-v2 = Geçiş anahtarınız oluşturulurken bir sorun oluştu. Daha sonra yeniden deneyin.
 
 
 recent-activity-title = Son hesap etkinlikleri
@@ -1105,7 +1104,6 @@ auth-error-218 = Yedek kimlik doğrulama kodları eksik olduğu için kurtarma t
 auth-error-219 = Bu telefon numarası çok fazla hesaba kayıtlı. Lütfen farklı bir numara deneyin.
 auth-error-224 = Geçiş anahtarı bulunamadı
 auth-error-225 = Geçiş anahtarı zaten kayıtlı
-auth-error-226 = Geçiş anahtarı sınırına ulaşıldı
 auth-error-227 = Geçiş anahtarı doğrulaması başarısız oldu
 auth-error-228 = Geçiş anahtarı kaydı başarısız
 auth-error-233 = Geçiş anahtarı oluşturmak için cihazınızda veya güvenlik anahtarınızda ekran kilidi, PIN, parmak izi ya da yüz tanıma özelliğini ayarlayın. Ardından tekrar deneyin.
@@ -1133,27 +1131,12 @@ recovery-phone-number-ending-digits = { $lastFourPhoneNumber } ile biten numara
 oauth-error-1000 = Bir şeyler yanlış gitti. Lütfen bu sekmeyi kapatıp yeniden deneyin.
 
 
-passkey-registration-error-not-allowed = Geçiş anahtarı kurulamadı veya kullanılamıyor. Yeniden deneyin ya da başka bir yöntem seçin.
-passkey-registration-error-not-allowed-existing = Bu cihazda geçiş anahtarı kurulamıyor. Cihaz zaten kaydedilmiş veya kurulum işlemi iptal edilmiş olabilir.
-passkey-registration-error-timeout = Geçiş anahtarı kurulumu iptal edildi. Yeniden deneyin.
-passkey-registration-canceled-v2 = Geçiş anahtarı kurulumu zaman aşımına uğradı veya iptal edildi.
-passkey-registration-canceled-link = Daha fazla bilgi alın
-passkey-registration-error-not-supported-v2 = Tarayıcınız veya cihazınız geçiş anahtarlarını desteklemiyor.
 passkey-registration-error-not-supported-link = Daha fazla bilgi al
-passkey-registration-error-could-not-complete = Geçiş anahtarı kurulumu tamamlanamadı. Başka bir yöntem veya cihaz deneyin.
 passkey-registration-error-could-not-complete-link = Daha fazla bilgi alın
-passkey-registration-error-security = Bu sayfada geçiş anahtarı oluşturulamaz. Güvenli siteyi kullanarak tekrar deneyin.
-passkey-registration-error-invalid-state = Bu geçiş anahtarı zaten kayıtlı. Giriş yapmak için bu anahtarı kullanın veya farklı bir geçiş anahtarı ekleyin.
-passkey-registration-error-not-readable = Kimlik doğrulama uygulamasına erişilemedi. Yeniden deneyin veya başka bir yöntem seçin.
-passkey-registration-error-constraint = Bu cihazda geçiş anahtarı kurulamıyor. Başka bir yöntem veya cihaz deneyin.
-passkey-registration-error-unexpected = Geçiş anahtarı kurulamadı. Yeniden deneyin veya başka bir yöntem seçin.
 passkey-authentication-trouble-heading = Geçiş anahtarıyla giriş yapılamadı
 passkey-authentication-trouble-description = Yeniden deneyin veya farklı bir giriş yöntemi kullanın.
 passkey-authentication-trouble-link = Geçiş anahtarları nasıl kullanılır?
-passkey-authentication-error-not-allowed = Geçiş anahtarıyla giriş yapılamadı veya bu seçenek kullanılamıyor. Yeniden deneyin ya da başka bir yöntem seçin.
-passkey-authentication-error-timeout = Geçiş anahtarı isteği zaman aşımına uğradı. Lütfen yeniden deneyin.
 passkey-authentication-error-timeout-v2 = Geçiş anahtarıyla giriş zaman aşımına uğradı. Yeniden deneyin.
-passkey-authentication-error-not-supported-v2 = Tarayıcınız veya cihazınız geçiş anahtarlarını desteklemiyor.
 
 
 connect-another-device-signed-in-header = { -brand-firefox }’a giriş yaptınız

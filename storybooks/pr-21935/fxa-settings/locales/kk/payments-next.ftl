@@ -340,18 +340,12 @@ next-coupon-submit = Іске асыру
 
 free-trial-content-trial-expires = Сіздің тегін сынақ мерзімі { $date } күні аяқталады.
 free-trial-content-trial-cancelled = Сіздің тегін сынақ нұсқаңыз тоқтатылды.
-
-# Charge info strings - with tax, per interval
-
 free-trial-content-charge-info-with-tax-day = Тегін сынақ мерзімі { $date } күні аяқталғаннан кейін сізден күніне { $amount } + { $tax } салық алынады.
 free-trial-content-charge-info-with-tax-week = Тегін сынақ мерзімі { $date } күні аяқталғаннан кейін сізден апта сайын { $amount } + { $tax } салық алынады.
 free-trial-content-charge-info-with-tax-month = Тегін сынақ мерзімі { $date } күні аяқталғаннан кейін сізден ай сайын { $amount } + { $tax } салық алынады.
 free-trial-content-charge-info-with-tax-halfyear = Тегін сынақ мерзімі { $date } күні аяқталғаннан кейін сізден әр 6 ай сайын { $amount } + { $tax } салық алынады.
 free-trial-content-charge-info-with-tax-year = Тегін сынақ мерзімі { $date } күні аяқталғаннан кейін сізден жыл сайын { $amount } + { $tax } салық алынады.
 free-trial-content-charge-info-with-tax-default = Тегін сынақ мерзімі { $date } күні аяқталғаннан кейін сізден { $amount } + { $tax } салық алынады.
-
-# Charge info strings - no tax, per interval
-
 free-trial-content-charge-info-no-tax-day = Тегін сынақ мерзімі { $date } күні аяқталғаннан кейін сізден күніне { $amount } төлем алынады.
 free-trial-content-charge-info-no-tax-week = Тегін сынақ мерзімі { $date } күні аяқталғаннан кейін сізден апта сайын { $amount } төлем алынады.
 free-trial-content-charge-info-no-tax-month = Тегін сынақ мерзімі { $date } күні аяқталғаннан кейін сізден ай сайын { $amount } төлем алынады.
@@ -385,17 +379,14 @@ free-trial-content-link-view-invoice-aria = { $productName } үшін шотты
 free-trial-content-trial-ended = Сіздің тегін сынақ мерзімі <bold>{ $date }</bold> күні аяқталды.
 free-trial-content-could-not-process-payment = Сіздің төлеміңізді өңдей алмадық. Қол жеткізуді қалпына келтіру үшін төлем әдісіңізді жаңартыңыз. Өңдеу 24 сағатқа дейін созылуы мүмкін және банкке немесе төлем әдісіне байланысты өзгеруі мүмкін.
 free-trial-content-button-update-payment = Төлем әдісін жаңарту
-
-# Component - Header
-
 payments-header-help =
-    .title = Көмек
-    .aria-label = Көмек
     .alt = Көмек
+    .aria-label = Көмек
+    .title = Көмек
 payments-header-bento =
-    .title = { -brand-mozilla } өнімдері
-    .aria-label = { -brand-mozilla } өнімдері
     .alt = { -brand-mozilla } логотипі
+    .aria-label = { -brand-mozilla } өнімдері
+    .title = { -brand-mozilla } өнімдері
 payments-header-bento-close =
     .alt = Жабу
 payments-header-bento-tagline = Жекелігіңізді қорғайтын басқа да { -brand-mozilla } өнімдері
@@ -435,8 +426,8 @@ interstitial-offer-button-keep-subscription = Жазылымды сақтау
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Жүктелуде…
     .alt = Жүктелуде…
+    .aria-label = Жүктелуде…
 
 ## Payment method management page - Stripe
 

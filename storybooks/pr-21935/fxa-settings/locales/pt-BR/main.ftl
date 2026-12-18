@@ -644,7 +644,6 @@ page-passkey-add-creating-heading = Criando chave de acesso…
 
 
 page-passkey-add-success = Chave de acesso criada
-page-passkey-add-error-system-v2 = Houve um problema ao criar sua chave de acesso. Tente novamente mais tarde.
 
 
 recent-activity-title = Atividade recente da conta
@@ -915,7 +914,6 @@ auth-error-218 = Não foi possível remover o celular de recuperação de conta,
 auth-error-219 = Este número de celular foi registrado em contas demais. Tente outro número.
 auth-error-224 = Chave de acesso não encontrada
 auth-error-225 = Chave de acesso já registrada
-auth-error-226 = Atingido o limite de chaves de acesso
 auth-error-227 = Falha na autenticação com chave de acesso
 auth-error-228 = Falha ao registrar chave de acesso
 auth-error-238 = Falha na verificação de chave de acesso

@@ -159,6 +159,7 @@ subscription-management-jump-to-heading = Skočić k
 subscription-management-nav-free-trials = Darmotne testowe časy
 subscription-management-nav-payment-details = Płaćenske podrobnosće
 subscription-management-nav-active-subscriptions = Aktiwne abonementy
+subscription-management-nav-explore-products = Produkty { -brand-mozilla } wuslědźić
 subscription-management-payment-details-heading = Płaćenske podrobnosće
 subscription-management-email-label = E-mejlowa adresa
 subscription-management-credit-balance-label = Kreditne saldo
@@ -189,6 +190,20 @@ subscription-management-iap-sub-expires-on-expiry-date = Spadnje { $date }
 # $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscription-management-button-manage-subscription-aria = Abonement za { $productName } rjadować
 subscription-management-button-manage-subscription-1 = Abonement zrjadować
+# Heading for a section that lists other Mozilla products the customer can explore
+subscription-management-explore-products-heading = Produkty { -brand-mozilla } wuslědźić
+# Accessible label for the list of Mozilla products the customer can explore
+subscription-management-explore-products-aria = Produkty { -brand-mozilla }, kotrež so maja wuslědźić
+subscription-management-explore-vpn-name = { -product-mozilla-vpn }
+subscription-management-explore-vpn-description = Přehladujće, streamujće a sčińće dźěło na serwerach we wjace hač 30 krajach za wěsty internetny zwisk z nowej perspektiwu.
+subscription-management-explore-vpn-button = { -product-mozilla-vpn } wuslědźić
+subscription-management-explore-relay-name = { -product-firefox-relay }
+subscription-management-explore-relay-description = Škitajće swoju woprawdźitu e-mejlowu adresu, zo byšće swój póstowy dochad lěpje kontrolował.
+subscription-management-explore-relay-button = { -product-firefox-relay } wuslědźić
+subscription-management-explore-mdn-plus-name = { -product-mdn-plus }
+subscription-management-explore-mdn-plus-description = Resursy za wuwiwarjow, wot wuwiwarjow. Podpěrajće { -product-mdn } a přiswojće sej ze zběrkami, zdźělenkami a hrajkanišćemi.
+# Button that links to the MDN Plus page, where people can support MDN
+subscription-management-explore-mdn-plus-button = { -product-mdn } podpěrać
 error-payment-method-banner-title-expired-card = Spadnjena karta
 error-payment-method-banner-message-add-new-card = Přidajće nowu kartu abo płaćensku metodu, zo byšće přetorhnjenje swojich abonementow wobešoł.
 error-payment-method-banner-label-update-payment-method = Płaćensku metodu aktualizować
@@ -345,18 +360,12 @@ next-coupon-submit = Nałožić
 
 free-trial-content-trial-expires = Waš darmotny testowy čas { $date } spadnje.
 free-trial-content-trial-cancelled = Waš darmotny testowy čas je so wupowědźił.
-
-# Charge info strings - with tax, per interval
-
 free-trial-content-charge-info-with-tax-day = Po kóncu darmotneho testoweho časa  { $date } so wam suma { $amount } + { $tax } dawka na dźeń wobličuje.
 free-trial-content-charge-info-with-tax-week = Po kóncu darmotneho testoweho časa  { $date } so wam suma { $amount } + { $tax } dawka na tydźeń wobličuje.
 free-trial-content-charge-info-with-tax-month = Po kóncu darmotneho testoweho časa  { $date } so wam suma { $amount } + { $tax } dawka na měsac wobličuje.
 free-trial-content-charge-info-with-tax-halfyear = Po kóncu darmotneho testoweho časa  { $date } so wam suma { $amount } + { $tax } dawka kóžde šěsć měsacow wobličuje.
 free-trial-content-charge-info-with-tax-year = Po kóncu darmotneho testoweho časa  { $date } so wam suma { $amount } + { $tax } dawka na lěto wobličuje.
 free-trial-content-charge-info-with-tax-default = Po kóncu darmotneho testoweho časa  { $date } so wam suma { $amount } + { $tax } dawka wobličuje.
-
-# Charge info strings - no tax, per interval
-
 free-trial-content-charge-info-no-tax-day = Po kóncu darmotneho testoweho časa  { $date } so wam suma { $amount } na dźeń wobličuje.
 free-trial-content-charge-info-no-tax-week = Po kóncu darmotneho testoweho časa  { $date } so wam suma { $amount } na tydźeń wobličuje.
 free-trial-content-charge-info-no-tax-month = Po kóncu darmotneho testoweho časa  { $date } so wam suma { $amount } na měsac wobličuje.
@@ -390,17 +399,14 @@ free-trial-content-link-view-invoice-aria = Zličbowanku za { $productName } wob
 free-trial-content-trial-ended = Waš darmotny test je <bold>{ $date }</bold> spadnył.
 free-trial-content-could-not-process-payment = Njemóžachmy waše płaćenje předźěłać. Aktualizujće swoju płaćensku metodu, zo byšće přistup wobnowił. Předźěłanje móže do 24 hodźin trać a móže po bance abo płaćenskej metodźe wariěrować.
 free-trial-content-button-update-payment = Płaćensku metodu aktualizować
-
-# Component - Header
-
 payments-header-help =
-    .title = Pomoc
-    .aria-label = Pomoc
     .alt = Pomoc
+    .aria-label = Pomoc
+    .title = Pomoc
 payments-header-bento =
-    .title = Produkty { -brand-mozilla }
-    .aria-label = Produkty { -brand-mozilla }
     .alt = Logo { -brand-mozilla }
+    .aria-label = Produkty { -brand-mozilla }
+    .title = Produkty { -brand-mozilla }
 payments-header-bento-close =
     .alt = Začinić
 payments-header-bento-tagline = Dalše produkty wot { -brand-mozilla }, kotrež wašu priwatnosć škitaja
@@ -411,7 +417,7 @@ payments-header-bento-firefox-relay = { -product-firefox-relay }
 payments-header-bento-vpn = { -product-mozilla-vpn }
 payments-header-bento-made-by-mozilla = Wot { -brand-mozilla } wuwity
 payments-header-avatar =
-    .title = Meni { -product-mozilla-account(case: "gen", capitalization: "lower") }
+    .title = Meni { -product-mozilla-account(capitalization: "lower", case: "gen") }
 payments-header-avatar-icon =
     .alt = Kontowy profilowy wobraz
 payments-header-avatar-expanded-signed-in-as = Přizjewjeny jako
@@ -440,8 +446,8 @@ interstitial-offer-button-keep-subscription = Abonement wobchować
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Začituje so…
     .alt = Začituje so…
+    .aria-label = Začituje so…
 
 ## Payment method management page - Stripe
 

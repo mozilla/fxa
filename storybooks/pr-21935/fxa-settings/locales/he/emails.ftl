@@ -254,6 +254,13 @@ postAddPasskey-sync-note = לתשומת לבך, הססמה שלך תמשיך ל�
 postAddPasskey-learn-more = מידע נוסף
 postAddPasskey-requested-from = ביקשת את זה מ:
 postAddPasskey-action = ניהול חשבון
+postAddPassword-subject = ססמה נוצרה
+postAddPassword-preview = כעת באפשרותך להתחבר באמצעות הססמה שלך
+postAddPassword-title = יצרת ססמה
+postAddPassword-description = כעת באפשרותך להשתמש בססמה שלך כדי להתחבר ל{ -product-mozilla-account(case: "the") } שלך.
+# Colon is followed by user device info on a separate line (e.g., "Firefox Nightly on Mac OSX 10.11")
+postAddPassword-requested-from = ביקשת את זה מ:
+postAddPassword-action = ניהול חשבון
 postAddRecoveryPhone-subject = נוסף טלפון לשחזור
 postAddRecoveryPhone-preview = החשבון מוגן באמצעות אימות דו־שלבי
 postAddRecoveryPhone-title-v2 = הוספת מספר טלפון לשחזור

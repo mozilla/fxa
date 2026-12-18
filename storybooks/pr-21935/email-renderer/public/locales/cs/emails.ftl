@@ -7,7 +7,7 @@ fxa-header-sync-devices-image = <img data-l10n-name="sync-devices-image" alt="Sy
 body-devices-image = <img data-l10n-name="devices-image" alt="Zařízení">
 fxa-privacy-url = { -brand-mozilla } a soukromí
 moz-accounts-privacy-url-2 = Oznámení o ochraně osobních údajů { -product-mozilla-accounts(capitalization: "uppercase", case: "gen") }
-moz-accounts-terms-url = Podmínky služby { -product-mozilla-accounts(case: "gen", capitalization: "lowercase") }
+moz-accounts-terms-url = Podmínky služby { -product-mozilla-accounts(capitalization: "lowercase", case: "gen") }
 account-deletion-info-block-communications = Pokud bude váš účet smazán, budete přesto nadále dostávat e-maily od společností Mozilla Corporation a Mozilla Foundation, pokud <a data-l10n-name="unsubscribeLink">nepožádáte o odhlášení</a>.
 account-deletion-info-block-support = Pokud máte jakékoliv otázky nebo potřebujete pomoci, neváhejte kontaktovat <a data-l10n-name="supportLink">náš tým podpory</a>.
 account-deletion-info-block-communications-plaintext = Pokud bude váš účet smazán, budete stále dostávat e-maily od Mozilla Corporation a Mozilla Foundation, pokud ovšem nepožádáte o odhlášení:
@@ -39,7 +39,7 @@ automated-email-support = Další informace nalezete na stránkách <a data-l10n
 automated-email-change-plaintext-2 = Pokud jste tuto akci neprovedli, okamžitě si změňte heslo:
 #  After the colon, there's a link to https://support.mozilla.org/kb/im-having-problems-my-firefox-account
 automated-email-support-plaintext = Pro více informací navštivte podporu { -brand-mozilla(case: "gen") }:
-automated-email-inactive-account = Toto je automatický e-mail. Dostali jste ji, protože máte založený { -product-mozilla-account(case: "acc", capitalization: "lower") } a uběhly 2 roky od vašeho posledního přihlášení.
+automated-email-inactive-account = Toto je automatický e-mail. Dostali jste ji, protože máte založený { -product-mozilla-account(capitalization: "lower", case: "acc") } a uběhly 2 roky od vašeho posledního přihlášení.
 # supportLink - https://support.mozilla.org/kb/im-having-problems-my-firefox-account
 automated-email-no-action = { automated-email-no-action-plaintext } Další informace naleznete na stránkách <a data-l10n-name="supportLink">Podpory { -brand-mozilla(case: "gen") }</a>.
 automated-email-no-action-plaintext = Tento e-mail byl zaslán automaticky. Pokud jste jej obdrželi omylem, nemusíte nic dělat.
@@ -197,7 +197,7 @@ lowRecoveryCodes-subject-2 =
 # Variables:
 # $clientName (String) - A client the user hasn't signed into before (e.g. Firefox, Sync)
 newDeviceLogin-subject = Nové přihlášení skrze { $clientName }
-newDeviceLogin-subjectForMozillaAccount = Nové přihlášení k vašemu { -product-mozilla-account(case: "dat", capitalization: "lower") }
+newDeviceLogin-subjectForMozillaAccount = Nové přihlášení k vašemu { -product-mozilla-account(capitalization: "lower", case: "dat") }
 newDeviceLogin-title-3 = K přihlášení byl použit váš { -product-mozilla-account(capitalization: "lower") }
 # The "Not you?" question is asking whether the recipient of the email is the
 # person who performed the action that triggered the email.
@@ -217,23 +217,23 @@ passwordChangeRequired-action = Obnovit heslo
 passwordChangeRequired-action-plaintext = { passwordChangeRequired-action }:
 passwordChanged-subject = Heslo změněno
 passwordChanged-title = Heslo bylo úspěšně změněno
-passwordChanged-description-2 = Heslo k vašemu { -product-mozilla-account(case: "dat", capitalization: "lower") } bylo úspěšně změněno z následujícího zařízení:
+passwordChanged-description-2 = Heslo k vašemu { -product-mozilla-account(capitalization: "lower", case: "dat") } bylo úspěšně změněno z následujícího zařízení:
 # Variables:
 #  $code (String) - The confirmation code for sign-in
 password-forgot-otp-subject-2 = Pro změnu hesla použijte { $code }
 password-forgot-otp-preview = Platnost kódu vyprší za 10 minut
 password-forgot-otp-title = Zapomněli jste heslo?
-password-forgot-otp-request = Obdrželi jsme žádost o změnu hesla k vašemu { -product-mozilla-account(case: "dat", capitalization: "lowercase") } z:
+password-forgot-otp-request = Obdrželi jsme žádost o změnu hesla k vašemu { -product-mozilla-account(capitalization: "lowercase", case: "dat") } z:
 password-forgot-otp-code-2 = Pokud jste to byli vy, zde je váš potvrzovací kód:
 password-forgot-otp-expiry-notice = Platnost kódu vyprší za 10 minut.
 passwordReset-subject-2 = Vaše heslo bylo obnoveno
 passwordReset-title-2 = Vaše heslo bylo obnoveno
 # This sentence is followed by information about the device and time of the password reset
-passwordReset-description-2 = Heslo ke svému { -product-mozilla-account(case: "dat", capitalization: "lower") } jste obnovili:
+passwordReset-description-2 = Heslo ke svému { -product-mozilla-account(capitalization: "lower", case: "dat") } jste obnovili:
 passwordResetAccountRecovery-subject-2 = Vaše heslo bylo obnoveno
 passwordResetAccountRecovery-title-3 = Vaše heslo bylo obnoveno
 # Followed by details on the device, location, and date/time of the password reset.
-passwordResetAccountRecovery-description-3 = Pomocí obnovovacího klíče k účtu jste obnovili heslo k { -product-mozilla-account(case: "dat", capitalization: "lower") }:
+passwordResetAccountRecovery-description-3 = Pomocí obnovovacího klíče k účtu jste obnovili heslo k { -product-mozilla-account(capitalization: "lower", case: "dat") }:
 passwordResetAccountRecovery-information = Odhlásili jsme vás ze všech vašich synchronizovaných zařízení. Vytvořili jsme nový obnovovací klíč k účtu, jako náhradu toho, který jste používali dříve. Můžete to změnit v nastavení účtu.
 # After the colon there is a link to account settings
 passwordResetAccountRecovery-information-txt = Odhlásili jsme vás ze všech vašich synchronizovaných zařízení. Vytvořili jsme nový obnovovací klíč k účtu, jako náhradu toho, který jste používali dříve. Můžete to změnit v nastavení účtu:
@@ -246,7 +246,7 @@ passwordResetRecoveryPhone-action = Správa účtu
 passwordResetWithRecoveryKeyPrompt-subject = Vaše heslo bylo obnoveno
 passwordResetWithRecoveryKeyPrompt-title = Vaše heslo bylo obnoveno
 # Details of the device and date/time where the password was reset
-passwordResetWithRecoveryKeyPrompt-description = Heslo ke svému { -product-mozilla-account(case: "dat", capitalization: "lower") } jste obnovili:
+passwordResetWithRecoveryKeyPrompt-description = Heslo ke svému { -product-mozilla-account(capitalization: "lower", case: "dat") } jste obnovili:
 # Text for button action to create a new account recovery key
 passwordResetWithRecoveryKeyPrompt-action = Vytvořit obnovovací klíč k účtu
 # colon is followed by a link to create an account recovery key from the account settings page
@@ -259,7 +259,7 @@ postAddAccountRecovery-body-part1 = Uložte si tento klíč na bezpečné místo
 # Key here refers to account recovery key
 postAddAccountRecovery-body-part2 = Tento klíč lze použít pouze jednou. Jakmile ho začnete používat, automaticky vám vytvoříme nový. Nebo si můžete kdykoli vytvořit nový v nastavení účtu.
 postAddAccountRecovery-action = Správa účtu
-postAddLinkedAccount-subject-2 = Nový účet propojený s vaším { -product-mozilla-account(case: "ins", capitalization: "lowercase") }
+postAddLinkedAccount-subject-2 = Nový účet propojený s vaším { -product-mozilla-account(capitalization: "lowercase", case: "ins") }
 #  Variables:
 #  $providerName (String) - The name of the provider, e.g. Apple, Google
 postAddLinkedAccount-title-2 = Váš účet { $providerName } byl propojen s vaším účtem { -product-mozilla-account(case: "ins") }
@@ -273,6 +273,13 @@ postAddPasskey-sync-note = Upozorňujeme, že pro přístup k vašim synchronizo
 postAddPasskey-learn-more = Zjistit více
 postAddPasskey-requested-from = Požádali jste o to z:
 postAddPasskey-action = Správa účtu
+postAddPassword-subject = Heslo vytvořeno
+postAddPassword-preview = Nyní se můžete přihlašovat svým heslem
+postAddPassword-title = Vytvořili jste heslo
+postAddPassword-description = Nyní se můžete ke svému { -product-mozilla-account } přihlašovat pomocí hesla.
+# Colon is followed by user device info on a separate line (e.g., "Firefox Nightly on Mac OSX 10.11")
+postAddPassword-requested-from = Vyžádali jste o to z:
+postAddPassword-action = Správa účtu
 postAddRecoveryPhone-subject = Telefon pro obnovení byl přidán
 postAddRecoveryPhone-preview = Účet chráněn pomocí dvoufázového ověřování
 postAddRecoveryPhone-title-v2 = Přidali jste telefonní číslo pro obnovení
@@ -388,7 +395,7 @@ postVerifySecondary-subject = Záložní e-mailová adresa byla přidána
 postVerifySecondary-title = Záložní e-mailová adresa byla přidána
 # Variables:
 #  $secondaryEmail (String) - A user's secondary email address
-postVerifySecondary-content-3 = Úspěšně jste potvrdili { $secondaryEmail } jako záložní e-mailovou adresu pro váš { -product-mozilla-account(case: "acc", capitalization: "lower") }. Bezpečnostní oznámení a potvrzení o přihlášení budou nyní doručována na obě e-mailové adresy.
+postVerifySecondary-content-3 = Úspěšně jste potvrdili { $secondaryEmail } jako záložní e-mailovou adresu pro váš { -product-mozilla-account(capitalization: "lower", case: "acc") }. Bezpečnostní oznámení a potvrzení o přihlášení budou nyní doručována na obě e-mailové adresy.
 postVerifySecondary-action = Správa účtu
 recovery-subject = Obnovit heslo
 recovery-title-2 = Zapomněli jste heslo?

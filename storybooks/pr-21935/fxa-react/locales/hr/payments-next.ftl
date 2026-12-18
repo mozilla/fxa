@@ -133,6 +133,7 @@ subscription-management-jump-to-heading = Skoči na
 subscription-management-nav-free-trials = Besplatna probna razdoblja
 subscription-management-nav-payment-details = Podaci o plaćanju
 subscription-management-nav-active-subscriptions = Aktivne pretplate
+subscription-management-nav-explore-products = Istraži { -brand-mozilla } proizvode
 subscription-management-payment-details-heading = Podaci o plaćanju
 subscription-management-email-label = E-mail adresa
 subscription-management-credit-balance-label = Stanje kredita
@@ -163,6 +164,18 @@ subscription-management-iap-sub-expires-on-expiry-date = Isteče { $date }
 # $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscription-management-button-manage-subscription-aria = Upravljaj pretplatom na { $productName }
 subscription-management-button-manage-subscription-1 = Upravljaj pretplatom
+# Heading for a section that lists other Mozilla products the customer can explore
+subscription-management-explore-products-heading = Istraži { -brand-mozilla } proizvode
+# Accessible label for the list of Mozilla products the customer can explore
+subscription-management-explore-products-aria = { -brand-mozilla } proizvodi za istraživanje
+subscription-management-explore-vpn-name = { -product-mozilla-vpn }
+subscription-management-explore-vpn-button = Istraži { -product-mozilla-vpn }
+subscription-management-explore-relay-name = { -product-firefox-relay }
+subscription-management-explore-relay-description = Zaštiti svoju pravu e-mail adresu za kontroliranje tvog sandučića dolazne pošte.
+subscription-management-explore-relay-button = Istraži { -product-firefox-relay }
+subscription-management-explore-mdn-plus-name = { -product-mdn-plus }
+# Button that links to the MDN Plus page, where people can support MDN
+subscription-management-explore-mdn-plus-button = Podrži { -product-mdn }
 error-payment-method-banner-title-expired-card = Istekla kartica
 error-payment-method-banner-label-update-payment-method = Aktualiziraj način plaćanja
 error-payment-method-banner-title-invalid-payment-information = Neispravni podaci za plaćanje

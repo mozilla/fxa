@@ -902,7 +902,6 @@ page-passkey-add-cancel = 取消
 ## Success / Error messages (shown in alert bar after returning to settings)
 
 page-passkey-add-success = 通行密钥创建成功
-page-passkey-add-error-system-v2 = 创建通行密钥时出现问题，请稍后再试。
 
 ## Recent account activity
 ## All strings except title indicate an event that occurred from the user's account
@@ -1315,7 +1314,6 @@ auth-error-218 = 由于缺少备用验证码，无法移除恢复电话号码。
 auth-error-219 = 此电话号码已用于注册过多账户，请尝试使用其他号码。
 auth-error-224 = 未找到通行密钥
 auth-error-225 = 已经注册过通行密钥
-auth-error-226 = 通行密钥数量已达限制
 auth-error-227 = 通行密钥身份验证失败
 auth-error-228 = 通行密钥注册失败
 auth-error-238 = 通行密钥质询失败
@@ -1348,57 +1346,10 @@ oauth-error-1000 = 出了点问题。请关闭此标签页，然后再试一次�
 ## Passkey error messages
 ## Surfaced when a WebAuthn ceremony (registration or sign-in) fails.
 
-# User cancelled or dismissed the browser prompt, or the authenticator could not satisfy the options
-passkey-registration-error-not-allowed = 通行密钥设置失败或不可用，请重试或选择其他方式。
-# Shown on NotAllowedError when the account already has passkeys (excludeCredentials was sent).
-# Firefox collapses user-cancel and duplicate-authenticator into the same error, but duplicate is
-# the far more likely cause when the user has existing passkeys, so we state it plainly.
-passkey-registration-error-not-allowed-existing = 此设备无法设置通行密钥，因为此设备已经注册过，或设置过程被取消。
-# The ceremony timed out before the user responded
-passkey-registration-error-timeout = 已取消设置通行密钥，请重试。
-passkey-registration-canceled-v2 = 通行密钥设置超时或已取消。
-# Link label appended after passkey-registration-canceled-v2, opens a SUMO support article.
-passkey-registration-canceled-link = 详细了解
-# Browser or platform does not support passkeys or the requested options (e.g., user verification, discoverable credential).
-passkey-registration-error-not-supported-v2 = 您的浏览器或设备不支持通行密钥。
-# Link label appended after passkey-registration-error-not-supported-v2, opens a SUMO support article.
+# Link label appended after passkey-registration-error-not-supported-v3, opens a SUMO support article.
 passkey-registration-error-not-supported-link = 详细了解
-# Generic fallback shown when passkey setup fails for an indeterminate reason.
-# Keep the tone neutral; do not imply the device is unsupported or that the user cancelled.
-# "method" here means an alternative way to create the passkey (e.g. another password manager or security key), not a different account or sign-in option.
-passkey-registration-error-could-not-complete = 无法完成通行密钥设置，请尝试其他方式或设备。
-# Link label appended after passkey-registration-error-could-not-complete, opens a SUMO support article.
+# Link label appended after a passkey setup error message, opens a SUMO support article.
 passkey-registration-error-could-not-complete-link = 详细了解
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe, wrong domain)
-passkey-registration-error-security = 无法在此页面设置通行密钥，请在安全网站上重试。
-# A credential for this RP already exists on the authenticator (excludeCredentials match)
-passkey-registration-error-invalid-state = 此通行密钥已经注册过。请使用它来登录，或添加其他通行密钥。
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-registration-error-not-readable = 无法访问身份验证器，请重试或选择其他方式。
-# Attestation constraints or device-specific restrictions can't be met
-passkey-registration-error-constraint = 此设备不支持设置通行密钥。请尝试其他方式，或换用其他设备。
-# Catch-all for unexpected errors during registration (TypeError, DataError, EncodingError, OperationError, UnknownError)
-passkey-registration-error-unexpected = 通行密钥设置失败，请重试或选择其他方式。
-# User cancelled or dismissed the browser prompt, or no passkey is available / verification failed
-passkey-authentication-error-not-allowed = 使用通行密钥登录失败，或该登录方式不可用。请重试或选择其他方式。
-# User already registered a device
-passkey-authentication-error-not-allowed-existing = 此设备不支持设置通行密钥，请重试或选择其他方式。
-# The ceremony timed out before the user responded
-passkey-authentication-error-timeout = 密钥请求超时，请重试。
-# Browser or platform does not support passkeys
-passkey-authentication-error-not-supported-v2 = 您的浏览器或设备不支持通行密钥。
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe)
-passkey-authentication-error-security = 无法在此页面使用通行密钥。请确认您访问的是正确的安全网站，然后重试。
-# Unexpected credential state during authentication
-passkey-authentication-error-invalid-state = 您的通行密钥存在问题，请重试或使用其他登录方式。
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-authentication-error-not-readable = 我们无法访问身份验证器，请重试或使用其他登录方式。
-# Catch-all for unexpected errors during authentication (TypeError, DataError, EncodingError, ConstraintError, OperationError, UnknownError)
-passkey-authentication-error-unexpected = 出了点问题，请重试或选择其他登录方式。
-# Server returned 404 PASSKEY_NOT_FOUND — the assertion was for a credential
-# that no longer exists on the account (e.g., the user deleted the passkey
-# from their account but the authenticator still has the credential).
-passkey-authentication-error-not-found = 无法识别通行密钥，请使用其他登录方式。
 
 ## Connect Another Device page
 

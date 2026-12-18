@@ -70,6 +70,10 @@ app-logo-alt-3 =
 
 
 
+badge-beta = Beta
+badge-new = חדש
+
+
 resend-code-success-banner-heading = קוד חדש נשלח לדוא״ל שלך.
 resend-link-success-banner-heading = קישור חדש נשלח לדוא״ל שלך.
 resend-success-banner-description = מומלץ להוסיף את { $accountsEmail } לרשימת אנשי הקשר שלך כדי לוודא העברה חלקה.
@@ -767,7 +771,7 @@ page-passkey-add-cancel = ביטול
 
 
 page-passkey-add-success = מפתח הגישה נוצר
-page-passkey-add-error-system-v2 = הייתה בעיה ביצירת מפתח הגישה שלך. נא לנסות שוב מאוחר יותר.
+page-passkey-add-error-system-v3 = לא ניתן היה להשלים את הגדרת מפתח הגישה. נא לנסות שוב מאוחר יותר.
 
 
 recent-activity-title = פעילות אחרונה בחשבון
@@ -1010,6 +1014,7 @@ se-remove-email =
 se-refresh-email =
     .title = ריענון דוא״ל
 se-unverified-2 = לא מאומת
+se-unverified-3 = לא מאומת
 se-resend-code-2 = נדרש אימות. ניתן <button>לשלוח מחדש את קוד האימות</button> אם הוא לא נמצא בתיבת הדואר הנכנס או בתיקיית הספאם שלך.
 se-make-primary = הפיכה לכתובת הראשית
 se-default-content = קבלת גישה לחשבון שלך אם אין באפשרותך להתחבר לדוא״ל הראשי שלך.
@@ -1071,7 +1076,7 @@ auth-error-216 = הושגה מכסת הודעות הטקסט
 auth-error-219 = מספר טלפון זה נרשם עם יותר מדי חשבונות. נא לנסות מספר אחר.
 auth-error-224 = מפתח הגישה לא נמצא
 auth-error-225 = מפתח הגישה כבר רשום
-auth-error-226 = הגעת למכסת מפתחות הגישה
+auth-error-226-2 = הגעת למגבלת מפתחות הגישה. יש למחוק אחד כדי ליצור אחר.
 auth-error-227 = אימות מפתח הגישה נכשל
 auth-error-228 = רישום מפתח הגישה נכשל
 auth-error-233 = כדי ליצור מפתח גישה, יש להגדיר נעילת מסך, קוד סודי, טביעת אצבע או זיהוי פנים במכשיר או במפתח האבטחה שלך, ולאחר מכן לנסות שוב.
@@ -1098,33 +1103,22 @@ recovery-phone-number-ending-digits = מספר המסתיים ב־{ $lastFourPho
 oauth-error-1000 = משהו השתבש. נא לסגור לשונית זו ולנסות שוב.
 
 
-passkey-registration-error-not-allowed = הגדרת מפתח הגישה נכשלה או שאינה זמינה. נא לנסות שוב או לבחור בשיטה אחרת.
-passkey-registration-error-not-allowed-existing = הגדרת מפתחות גישה אינה זמינה במכשיר זה. ייתכן שהמכשיר כבר נרשם או שתהליך ההגדרה בוטל.
-passkey-registration-error-timeout = הגדרת מפתח הגישה בוטלה. נא לנסות שוב.
-passkey-registration-canceled-v2 = זמן ההמתנה להגדרת מפתח הגישה פג או שהתהליך בוטל.
-passkey-registration-canceled-link = מידע נוסף
-passkey-registration-error-not-supported-v2 = הדפדפן או המכשיר שלך אינם תומכים במפתחות גישה (passkeys).
+passkey-registration-canceled-v3 = הגדרת מפתח הגישה בוטלה. נא לנסות שוב.
+passkey-registration-error-try-again = לא ניתן היה להשלים את הגדרת מפתח הגישה. נא לנסות שוב.
+passkey-registration-error-not-allowed-existing-v2 = לא ניתן היה להשלים את הגדרת מפתח הגישה. ייתכן שמפתח גישה זה כבר רשום.
+passkey-registration-error-timeout-v2 = תם הזמן שהוקצב להגדרת מפתח הגישה. נא לנסות שוב.
+passkey-registration-error-not-supported-v3 = ייתכן שהדפדפן או המכשיר שלך אינם תומכים במפתחות גישה (passkeys).
 passkey-registration-error-not-supported-link = מידע נוסף
-passkey-registration-error-could-not-complete = לא ניתן היה להשלים את הגדרת מפתח הגישה. נא לנסות שיטה או מכשיר אחרים.
+passkey-registration-error-could-not-complete-v2 = לא ניתן היה להשלים את הגדרת מפתח הגישה.
 passkey-registration-error-could-not-complete-link = מידע נוסף
-passkey-registration-error-security = לא ניתן להגדיר מפתחות גישה בדף זה. יש להשתמש באתר המאובטח ולנסות שוב.
-passkey-registration-error-invalid-state = מפתח גישה זה כבר רשום. יש להשתמש בו כדי להיכנס, או להוסיף מפתח גישה אחר.
-passkey-registration-error-not-readable = לא הצלחנו לגשת ליישומון המאמת. נא לנסות שוב או לבחור בשיטה אחרת.
-passkey-registration-error-constraint = הגדרת מפתח הגישה אינה זמינה עם מכשיר זה. נא לנסות שיטה או מכשיר אחרים.
-passkey-registration-error-unexpected = הגדרת מפתח הגישה נכשלה. נא לנסות שוב או לבחור בשיטה אחרת.
+passkey-registration-error-invalid-state-v2 = לא ניתן היה להשלים את הגדרת מפתח הגישה. מפתח גישה זה כבר רשום.
+passkey-registration-error-constraint-v2 = לא ניתן היה להשלים את הגדרת מפתח הגישה. נא לנסות שוב עם יישומון מאמת אחר.
 passkey-authentication-trouble-heading = לא ניתן היה להיכנס עם מפתח גישה
 passkey-authentication-trouble-description = נא לנסות שוב או להשתמש באפשרות כניסה אחרת.
 passkey-authentication-trouble-link = כיצד להשתמש במפתחות גישה
-passkey-authentication-error-not-allowed = הכניסה באמצעות מפתח הגישה נכשלה או שאינה זמינה. נא לנסות שוב או לבחור בשיטה אחרת.
-passkey-authentication-error-not-allowed-existing = הגדרת מפתח הגישה אינה זמינה עם מכשיר זה. נא לנסות שוב או לבחור בשיטה אחרת.
-passkey-authentication-error-timeout = תם הזמן שהוקצב לבקשת מפתח הגישה. נא לנסות שוב.
 passkey-authentication-error-timeout-v2 = תם הזמן שהוקצב לכניסה עם מפתח גישה. נא לנסות שוב.
-passkey-authentication-error-not-supported-v2 = הדפדפן או המכשיר שלך אינם תומכים במפתחות גישה (passkeys).
-passkey-authentication-error-security = לא ניתן להשתמש במפתחות גישה בדף זה. יש לוודא שהינך באתר המאובטח הנכון ולנסות שוב.
-passkey-authentication-error-invalid-state = משהו השתבש עם מפתח הגישה שלך. נא לנסות שוב או להשתמש בשיטת כניסה אחרת.
-passkey-authentication-error-not-readable = לא הצלחנו לגשת ליישומון המאמת. נא לנסות שוב או להשתמש בשיטת כניסה אחרת.
-passkey-authentication-error-unexpected = משהו השתבש. נא לנסות שוב או לבחור בשיטת כניסה אחרת.
-passkey-authentication-error-not-found = מפתח הגישה לא מזוהה. נא להשתמש בשיטת כניסה אחרת.
+passkey-authentication-error-not-supported-v3 = ייתכן שהדפדפן או המכשיר שלך אינם תומכים במפתחות גישה (passkeys).
+passkey-authentication-error-not-found-v2 = מפתח הגישה לא מזוהה. נא לנסות להיכנס באמצעות שיטה אחרת.
 
 
 connect-another-device-signed-in-header = התחברת ל־{ -brand-firefox }

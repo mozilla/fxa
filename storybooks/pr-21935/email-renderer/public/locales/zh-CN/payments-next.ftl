@@ -339,18 +339,12 @@ next-coupon-submit = 应用
 
 free-trial-content-trial-expires = 您的免费试用将于 { $date } 到期。
 free-trial-content-trial-cancelled = 已取消您的免费试用。
-
-# Charge info strings - with tax, per interval
-
 free-trial-content-charge-info-with-tax-day = { $date } 免费使用期结束后，将每天向您收费 { $amount } + 税款 { $tax }。
 free-trial-content-charge-info-with-tax-week = { $date } 免费试用期结束后，将每周向您收费 { $amount } + 税款 { $tax }。
 free-trial-content-charge-info-with-tax-month = { $date } 免费试用期结束后，将每月向您收费 { $amount } + 税款 { $tax }。
 free-trial-content-charge-info-with-tax-halfyear = { $date } 免费试用期结束后，将每半年向您收费 { $amount } + 税款 { $tax }。
 free-trial-content-charge-info-with-tax-year = { $date } 免费试用期结束后，将每年向您收费 { $amount } + 税款 { $tax }。
 free-trial-content-charge-info-with-tax-default = { $date } 免费试用期结束后，将向您收费 { $amount } + 税款 { $tax }。
-
-# Charge info strings - no tax, per interval
-
 free-trial-content-charge-info-no-tax-day = { $date } 免费试用期结束后，将每天向您收费 { $amount }。
 free-trial-content-charge-info-no-tax-week = { $date } 免费试用期结束后，将每周向您收费 { $amount }。
 free-trial-content-charge-info-no-tax-month = { $date } 免费试用期结束后，将每月向您收费 { $amount }。
@@ -384,17 +378,14 @@ free-trial-content-link-view-invoice-aria = 查看 { $productName } 的发票
 free-trial-content-trial-ended = 您的免费试用于 <bold>{ $date }</bold> 结束。
 free-trial-content-could-not-process-payment = 无法处理您的付款，请更新您的付款方式以恢复使用。处理过程最多需要 24 小时，具体可能因银行和付款方式而异。
 free-trial-content-button-update-payment = 更新付款方式
-
-# Component - Header
-
 payments-header-help =
-    .title = 帮助
-    .aria-label = 帮助
     .alt = 帮助
+    .aria-label = 帮助
+    .title = 帮助
 payments-header-bento =
-    .title = { -brand-mozilla } 产品
-    .aria-label = { -brand-mozilla } 产品
     .alt = { -brand-mozilla } 徽标
+    .aria-label = { -brand-mozilla } 产品
+    .title = { -brand-mozilla } 产品
 payments-header-bento-close =
     .alt = 关闭
 payments-header-bento-tagline = { -brand-mozilla } 的更多保护您隐私的产品。
@@ -434,8 +425,8 @@ interstitial-offer-button-keep-subscription = 保持订阅
 ##
 
 payments-client-loading-spinner =
-    .aria-label = 正在加载…
     .alt = 正在加载…
+    .aria-label = 正在加载…
 
 ## Payment method management page - Stripe
 

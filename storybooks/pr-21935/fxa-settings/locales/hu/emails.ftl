@@ -271,6 +271,13 @@ postAddPasskey-sync-note = Felhívjuk figyelmét, hogy a jelszava továbbra is s
 postAddPasskey-learn-more = További tudnivalók
 postAddPasskey-requested-from = Ezt kérte a következőtől:
 postAddPasskey-action = Fiók kezelése
+postAddPassword-subject = Jelszó létrehozva
+postAddPassword-preview = Most már bejelentkezhet a jelszavával
+postAddPassword-title = Létrehozott egy jelszót
+postAddPassword-description = Most már használhatja a jelszavát, hogy bejelentkezzen a következőhöz: { -product-mozilla-account }.
+# Colon is followed by user device info on a separate line (e.g., "Firefox Nightly on Mac OSX 10.11")
+postAddPassword-requested-from = Ezt kérte a következőtől:
+postAddPassword-action = Fiók kezelése
 postAddRecoveryPhone-subject = Helyreállítási telefonszám hozzáadva
 postAddRecoveryPhone-preview = Kétlépcsős hitelesítéssel védett fiók
 postAddRecoveryPhone-title-v2 = Hozzáadott egy helyreállítási telefonszámot

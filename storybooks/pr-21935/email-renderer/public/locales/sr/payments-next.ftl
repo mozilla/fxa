@@ -336,18 +336,12 @@ next-coupon-submit = Примени
 
 free-trial-content-trial-expires = Ваш бесплатни пробни период истиче { $date }.
 free-trial-content-trial-cancelled = Ваш бесплатни пробни период је отказан.
-
-# Charge info strings - with tax, per interval
-
 free-trial-content-charge-info-with-tax-day = Биће вам наплаћено { $amount } + { $tax } пореза дневно након што се бесплатни пробни период заврши { $date }.
 free-trial-content-charge-info-with-tax-week = Биће вам наплаћено { $amount } + { $tax } пореза седмично након што се бесплатни пробни период заврши { $date }.
 free-trial-content-charge-info-with-tax-month = Биће вам наплаћено { $amount } + { $tax } пореза месечно након што се бесплатни пробни период заврши { $date }.
 free-trial-content-charge-info-with-tax-halfyear = Биће вам наплаћено { $amount } + { $tax } пореза сваких шест месеци након што се бесплатни пробни период заврши { $date }.
 free-trial-content-charge-info-with-tax-year = Биће вам наплаћено { $amount } + { $tax } пореза годишње након што се бесплатни пробни период заврши { $date }.
 free-trial-content-charge-info-with-tax-default = Биће вам наплаћено { $amount } + { $tax } пореза након што се бесплатни пробни период заврши { $date }.
-
-# Charge info strings - no tax, per interval
-
 free-trial-content-charge-info-no-tax-day = Биће вам наплаћено { $amount } дневно након што се бесплатни пробни период заврши { $date }.
 free-trial-content-charge-info-no-tax-week = Биће вам наплаћено { $amount } седмично након што се бесплатни пробни период заврши { $date }.
 free-trial-content-charge-info-no-tax-month = Биће вам наплаћено { $amount } месечно након што се бесплатни пробни период заврши { $date }.
@@ -381,17 +375,14 @@ free-trial-content-link-view-invoice-aria = Погледај рачун за { $
 free-trial-content-trial-ended = Ваш бесплатни пробни период је завршен <bold>{ $date }</bold>.
 free-trial-content-could-not-process-payment = Нисмо могли да обрадимо вашу уплату. Ажурирајте начин плаћања да бисте поново добили приступ. Обрада може трајати до 24 сата и може варирати у зависности од банке или начина плаћања.
 free-trial-content-button-update-payment = Ажурирај начин плаћања
-
-# Component - Header
-
 payments-header-help =
-    .title = Помоћ
-    .aria-label = Помоћ
     .alt = Помоћ
+    .aria-label = Помоћ
+    .title = Помоћ
 payments-header-bento =
-    .title = { -brand-mozilla } производи
-    .aria-label = { -brand-mozilla } производи
     .alt = { -brand-mozilla } логотип
+    .aria-label = { -brand-mozilla } производи
+    .title = { -brand-mozilla } производи
 payments-header-bento-close =
     .alt = Затвори
 payments-header-bento-tagline = Више производа из { -brand-mozilla } који штите вашу приватност
@@ -431,8 +422,8 @@ interstitial-offer-button-keep-subscription = Задржи претплату
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Учитавање…
     .alt = Учитавање…
+    .aria-label = Учитавање…
 
 ## Payment method management page - Stripe
 

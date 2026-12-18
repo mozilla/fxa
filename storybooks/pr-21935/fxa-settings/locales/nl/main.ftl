@@ -786,7 +786,6 @@ page-passkey-add-cancel = Annuleren
 
 
 page-passkey-add-success = Wachtwoordsleutel aangemaakt
-page-passkey-add-error-system-v2 = Er is een probleem opgetreden bij het aanmaken van uw wachtwoordsleutel. Probeer het later nog eens.
 
 
 recent-activity-title = Recente accountactiviteit
@@ -1114,7 +1113,6 @@ auth-error-218 = Kan hersteltelefoonnummer niet verwijderen; reserve-authenticat
 auth-error-219 = Dit telefoonnummer is bij te veel accounts geregistreerd. Probeer een ander nummer.
 auth-error-224 = Wachtwoordsleutel niet gevonden
 auth-error-225 = Wachtwoordsleutel al geregistreerd
-auth-error-226 = Wachtwoordsleutellimiet bereikt
 auth-error-227 = Wachtwoordsleutelauthenticatie mislukt
 auth-error-228 = Registratie wachtwoordsleutel mislukt
 auth-error-233 = Stel een schermvergrendeling, pincode, vingerafdruk of gezichtsherkenning op uw apparaat of beveiligingssleutel in om een wachtwoordsleutel aan te maken. Probeer het daarna opnieuw.
@@ -1142,33 +1140,12 @@ recovery-phone-number-ending-digits = Nummer eindigend op { $lastFourPhoneNumber
 oauth-error-1000 = Er is iets misgegaan. Sluit dit tabblad en probeer het opnieuw.
 
 
-passkey-registration-error-not-allowed = Instellen van wachtwoordsleutel mislukt of niet beschikbaar. Probeer het opnieuw of kies een andere methode.
-passkey-registration-error-not-allowed-existing = Instellen van wachtwoordsleutel is niet beschikbaar op dit apparaat. Het apparaat is al geregistreerd, of het instelproces is geannuleerd.
-passkey-registration-error-timeout = Instellen van wachtwoordsleutel is geannuleerd. Probeer het opnieuw.
-passkey-registration-canceled-v2 = Instellen van wachtwoordsleutel verlopen of geannuleerd.
-passkey-registration-canceled-link = Meer info
-passkey-registration-error-not-supported-v2 = Uw browser of apparaat ondersteunt geen wachtwoordsleutels.
 passkey-registration-error-not-supported-link = Meer info
-passkey-registration-error-could-not-complete = Het instellen van de wachtwoordsleutel kon niet worden voltooid. Probeer een andere methode of een ander apparaat.
 passkey-registration-error-could-not-complete-link = Meer info
-passkey-registration-error-security = Wachtwoordsleutels kunnen niet op deze pagina worden ingesteld. Gebruik de beveiligde website en probeer het opnieuw.
-passkey-registration-error-invalid-state = Deze wachtwoordsleutel is al geregistreerd. Gebruik deze om u aan te melden of voeg een andere wachtwoordsleutel toe.
-passkey-registration-error-not-readable = We krijgen geen toegang tot de authenticator. Probeer het opnieuw of kies een andere methode.
-passkey-registration-error-constraint = Instellen van wachtwoordsleutel is niet beschikbaar met dit apparaat. Probeer een andere methode of een ander apparaat.
-passkey-registration-error-unexpected = Instellen wachtwoordsleutel mislukt. Probeer het opnieuw of kies een andere methode.
 passkey-authentication-trouble-heading = Kan niet aanmelden met een wachtwoordsleutel
 passkey-authentication-trouble-description = Probeer het opnieuw of gebruik een andere aanmeldingsoptie.
 passkey-authentication-trouble-link = Wachtwoordsleutels gebruiken
-passkey-authentication-error-not-allowed = Aanmelding met wachtwoordsleutel is mislukt of niet beschikbaar. Probeer het opnieuw of kies een andere methode.
-passkey-authentication-error-not-allowed-existing = Instellen van wachtwoordsleutel is niet beschikbaar op dit apparaat. Probeer het opnieuw of kies een andere methode.
-passkey-authentication-error-timeout = Wachtwoordsleutelverzoek verlopen. Probeer het opnieuw.
 passkey-authentication-error-timeout-v2 = Wachttijd voor aanmelden met wachtwoordsleutel is verlopen. Probeer het opnieuw.
-passkey-authentication-error-not-supported-v2 = Uw browser of apparaat ondersteunt geen wachtwoordsleutels.
-passkey-authentication-error-security = Wachtwoordsleutels kunnen niet op deze pagina worden gebruikt. Controleer of u de juiste beveiligde website gebruikt en probeer het opnieuw.
-passkey-authentication-error-invalid-state = Er is iets misgegaan met uw wachtwoordsleutel. Probeer het opnieuw of gebruik een andere aanmeldingsmethode.
-passkey-authentication-error-not-readable = We krijgen geen toegang tot de authenticator. Probeer het opnieuw of gebruik een andere aanmeldingsmethode.
-passkey-authentication-error-unexpected = Er is iets misgegaan. Probeer het opnieuw of kies een andere aanmeldingsmethode.
-passkey-authentication-error-not-found = Wachtwoordsleutel niet herkend. Gebruik een andere aanmeldingsmethode.
 
 
 connect-another-device-signed-in-header = U bent aangemeld bij { -brand-firefox }

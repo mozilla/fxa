@@ -749,7 +749,6 @@ page-passkey-add-cancel = Annuller
 
 
 page-passkey-add-success = Adgangsnøgle oprettet
-page-passkey-add-error-system-v2 = Der opstod et problem med at oprette din adgangsnøgle. Prøv igen senere.
 
 
 recent-activity-title = Seneste kontoaktivitet
@@ -1072,7 +1071,6 @@ auth-error-218 = Kunne ikke fjerne telefonnummer til genoprettelse, mangler rese
 auth-error-219 = Dette telefonnummer er blevet registreret med for mange konti. Prøv et andet nummer.
 auth-error-224 = Adgangsnøgle ikke fundet
 auth-error-225 = Adgangsnøglen er allerede registreret
-auth-error-226 = Grænsen for adgangsnøgle nået
 auth-error-227 = Godkendelse med adgangsnøgle mislykkedes
 auth-error-228 = Registrering af adgangsnøgle mislykkedes
 auth-error-233 = For at oprette en adgangsnøgle skal du oprette en skærmlås, pinkode, fingeraftryk eller ansigtsgenkendelse på din enhed eller sikkerhedsnøgle. Prøv derefter igen.
@@ -1100,33 +1098,12 @@ recovery-phone-number-ending-digits = Nummer, der ender på { $lastFourPhoneNumb
 oauth-error-1000 = Noget gik galt. Luk dette faneblad og prøv igen.
 
 
-passkey-registration-error-not-allowed = Opsætning af adgangsnøgle mislykkedes eller er ikke tilgængelig. Prøv igen, eller vælg en anden metode.
-passkey-registration-error-not-allowed-existing = Opsætning af adgangsnøgle er ikke tilgængelig med denne enhed. Enten er enheden allerede registreret, eller også blev opsætningsprocessen annulleret.
-passkey-registration-error-timeout = Opsætning af adgangsnøgle blev annulleret. Prøv igen.
-passkey-registration-canceled-v2 = Tidsfristen for opsætning af adgangsnøgle udløb eller opsætningen blev annulleret.
-passkey-registration-canceled-link = Læs mere
-passkey-registration-error-not-supported-v2 = Din browser eller enhed understøtter ikke adgangsnøgler.
 passkey-registration-error-not-supported-link = Læs mere
-passkey-registration-error-could-not-complete = Opsætning af adgangsnøgle kunne ikke fuldføres. Prøv en anden metode eller enhed.
 passkey-registration-error-could-not-complete-link = Læs mere
-passkey-registration-error-security = Adgangsnøgler kan ikke opsættes på denne side. Brug det sikre websted, og prøv igen.
-passkey-registration-error-invalid-state = Denne adgangsnøgle er allerede registreret. Brug den til at logge ind eller tilføj en anden adgangsnøgle.
-passkey-registration-error-not-readable = Vi kunne ikke få adgang til godkendelsesfunktionen. Prøv igen, eller vælg en anden metode.
-passkey-registration-error-constraint = Opsætning af adgangsnøgle er ikke tilgængelig med denne enhed. Prøv en anden metode eller enhed.
-passkey-registration-error-unexpected = Opsætning af adgangsnøgle mislykkedes. Prøv igen, eller vælg en anden metode.
 passkey-authentication-trouble-heading = Kunne ikke logge ind med en adgangsnøgle
 passkey-authentication-trouble-description = Prøv igen, eller brug en anden loginmetode.
 passkey-authentication-trouble-link = Sådan bruger du adgangsnøgler
-passkey-authentication-error-not-allowed = Log ind med adgangsnøgle mislykkedes eller er ikke tilgængelig. Prøv igen, eller vælg en anden metode.
-passkey-authentication-error-not-allowed-existing = Opsætning af adgangsnøgle er ikke tilgængelig med denne enhed. Prøv igen eller vælg en anden metode.
-passkey-authentication-error-timeout = Tidsfristen for adgangsnøgleforespørgslen udløb. Prøv igen.
 passkey-authentication-error-timeout-v2 = Tidsfristen for login med adgangsnøgle udløb. Prøv igen.
-passkey-authentication-error-not-supported-v2 = Din browser eller enhed understøtter ikke adgangsnøgler.
-passkey-authentication-error-security = Adgangsnøgler kan ikke bruges på denne side. Kontroller, at du er på det korrekte sikre websted, og prøv igen.
-passkey-authentication-error-invalid-state = Noget gik galt med din adgangsnøgle. Prøv igen, eller brug en anden loginmetode.
-passkey-authentication-error-not-readable = Vi kunne ikke få adgang til godkendelsesfunktionen. Prøv igen, eller vælg en anden loginmetode.
-passkey-authentication-error-unexpected = Noget gik galt. Prøv igen, eller vælg en anden loginmetode.
-passkey-authentication-error-not-found = Adgangsnøglen genkendes ikke. Brug en anden loginmetode.
 
 
 connect-another-device-signed-in-header = Du er logget ind på { -brand-firefox }

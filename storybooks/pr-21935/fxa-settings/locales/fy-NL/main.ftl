@@ -790,7 +790,6 @@ page-passkey-add-cancel = Annulearje
 
 
 page-passkey-add-success = Wachtwurdkaai oanmakke
-page-passkey-add-error-system-v2 = Der is in probleem bard by it oanmeitsjen fan jo wachtwurdkaai. Probearje it letter nochris.
 
 
 recent-activity-title = Resinte accountaktiveit
@@ -1118,7 +1117,6 @@ auth-error-218 = Kin wersteltelefoannûmer net fuortsmite, reservekopy-autentika
 auth-error-219 = Dit telefoannûmer is by tefolle accounts registrearre. Probearje in oar nûmer.
 auth-error-224 = Wachtwurdkaai net fûn
 auth-error-225 = Wachtwurdkaai al registrearre
-auth-error-226 = Wachtwurdkaailimyt berikt
 auth-error-227 = Wachtwurdkaaiautentikaasje mislearre
 auth-error-228 = Registraasje wachtwurdkaai mislearre
 auth-error-233 = Stel in skermbeskoatteling, pinkoade, fingerôfdruk of gesichtswerkenning op jo apparaat of befeiligingskaai yn om in wachtwurdkaai oan te meitsjen. Probearje it dêrnei opnij.
@@ -1146,33 +1144,12 @@ recovery-phone-number-ending-digits = Nûmer dat einiget op { $lastFourPhoneNumb
 oauth-error-1000 = Der is wat misgien. Slút dit ljepblêd en probearje it opnij.
 
 
-passkey-registration-error-not-allowed = Ynstellen fan wachtwurd mislearre of is net beskikber. Probearje it opnij of kies in oare metoade.
-passkey-registration-error-not-allowed-existing = Ynstellen fan wachtwurdkaai is net beskikber op dit apparaat. It apparaat is al registrearre, of it ynstelproses is annulearre.
-passkey-registration-error-timeout = Ynstellen fan wachtwurdkaai is annulearre. Probearje it opnij.
-passkey-registration-canceled-v2 = Ynstellen fan wachtwurdkaai ferrûn of annulearre.
-passkey-registration-canceled-link = Mear ynfo
-passkey-registration-error-not-supported-v2 = Jo browser of apparaat stipet gjin wachtwurdkaaien.
 passkey-registration-error-not-supported-link = Mear ynfo
-passkey-registration-error-could-not-complete = It ynstellen fan de wachtwurdkaai koe net foltôge wurde. Probearje in oare metoade of in oar apparaat.
 passkey-registration-error-could-not-complete-link = Mear ynfo
-passkey-registration-error-security = Wachtwurdkaaien kinne net op dizze side ynsteld wurde. Brûk de befeilige website en probearje it opnij.
-passkey-registration-error-invalid-state = Dizze wachtwurdkaai is al registrearre. Brûk it om jo oan te melden of foegje in oare wachtwurdkaai ta.
-passkey-registration-error-not-readable = Wy krije gjin tagong krije ta de authenticator. Probearje it opnij of kies in oare metoade.
-passkey-registration-error-constraint = It ynstellen fan in wachtwurdkaai is net beskikber mei dit apparaat. Probearje in oare metoade of apparaat.
-passkey-registration-error-unexpected = Ynstellen fan wachtwurdkaai mislearre. Probearje it opnij of kies in oare metoade.
 passkey-authentication-trouble-heading = Kin net oanmelde mei in wachtwurdkaai
 passkey-authentication-trouble-description = Probearje it opnij of brûk in oare oanmeldingsopsje.
 passkey-authentication-trouble-link = Wachtwurdkaaien brûke
-passkey-authentication-error-not-allowed = Oanmelding mei wachtwurdkaai mislearre of is net beskikber. Probearje it opnij of kies in oare metoade.
-passkey-authentication-error-not-allowed-existing = It ynstellen fan in wachtwurdkaai is net beskikber op dit apparaat. Probearje it opnij of kies in oare metoade.
-passkey-authentication-error-timeout = Wachtwurdkaaifersyk ferrûn. Probearje it opnij.
 passkey-authentication-error-timeout-v2 = Wachttiid foar oanmelden mei wachtwurdkaai is ferrûn. Probearje it opnij.
-passkey-authentication-error-not-supported-v2 = Jo browser of apparaat stipet gjin wachtwurdkaaien.
-passkey-authentication-error-security = Wachtwurdkaaien kinne net op dizze side brûkt wurde. Kontrolearje oft jo op de krekte befeilige website binne en probearje it opnij.
-passkey-authentication-error-invalid-state = Der is wat misgien mei jo wachtwurdkaai. Probearje it opnij of brûk in oare oanmeldingsmetoade.
-passkey-authentication-error-not-readable = Wy krije gjin tagong krije ta de authenticator. Probearje it opnij of brûk in oare oanmeldingsmetoade.
-passkey-authentication-error-unexpected = Der is wat misgien. Probearje it opnij of brûk in oare oanmeldingsmetoade.
-passkey-authentication-error-not-found = Wachtwurdkaai wurdt net werkend. Brûk in oare oanmeldmetoade.
 
 
 connect-another-device-signed-in-header = Jo binne oanmeld by { -brand-firefox }

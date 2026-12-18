@@ -62,6 +62,10 @@ app-logo-alt-3 =
 
 
 
+badge-beta = Beta
+badge-new = Newydd
+
+
 resend-code-success-banner-heading = Anfonwyd cod newydd i'ch e-bost.
 resend-link-success-banner-heading = Anfonwyd dolen newydd i'ch e-bost.
 resend-success-banner-description = Ychwanegu { $accountsEmail } i'ch cysylltiadau i sicrhau anfon llwyddiannus.
@@ -804,7 +808,7 @@ page-passkey-add-cancel = Diddymu
 
 
 page-passkey-add-success = Cyfrinallwedd wedi'i greu
-page-passkey-add-error-system-v2 = Bu problem wrth greu eich cyfrinair. Ceisiwch eto yn nes ymlaen.
+page-passkey-add-error-system-v3 = Ni fu modd cwblhau gosod y tocyn. Ceisiwch eto yn nes ymlaen.
 
 
 recent-activity-title = Gweithgaredd Cyfrif Diweddar
@@ -1068,6 +1072,7 @@ se-remove-email =
 se-refresh-email =
     .title = Adnewyddu e-bost
 se-unverified-2 = heb ei gadarnhau
+se-unverified-3 = Heb ei gadarnhau
 se-resend-code-2 =
     Mae angen cadarnhau. <button>Ail anfonwch y cod cadarnhau</button>
     os nad yw yn eich blwch derbyn neu'ch ffolder sbam.
@@ -1136,7 +1141,7 @@ auth-error-218 = Methu tynnu ffôn adfer, codau dilysu wrth gefn ar goll.
 auth-error-219 = Mae'r rhif ffôn hwn wedi'i gofrestru gyda gormod o gyfrifon. Rhowch gynnig ar rif gwahanol.
 auth-error-224 = Heb ddod o hyd i'r cyfrinallwedd
 auth-error-225 = Cyfrinallwedd eisoes wedi'i gofrestru
-auth-error-226 = Wedi cyrraedd terfyn y cyfrinallwedd
+auth-error-226-2 = Cyrhaeddwyd terfyn y tocyn. Dileu un i greu un arall.
 auth-error-227 = Wedi methu dilysu'r cyfrinallwedd
 auth-error-228 = Wedi methu cofrestri'r cyfrinallwedd
 auth-error-233 = I greu cyfrinallwedd, gosodwch glo sgrin, PIN, ôl bys, neu adnabod wyneb ar eich dyfais neu allwedd ddiogelwch. Yna ceisiwch eto.
@@ -1164,33 +1169,22 @@ recovery-phone-number-ending-digits = Rhif sy'n gorffen gyda { $lastFourPhoneNum
 oauth-error-1000 = Aeth rhywbeth o'i le. Caewch y tab hwn a cheisio eto.
 
 
-passkey-registration-error-not-allowed = Methodd gosod y cyfrinallwedd neu nid yw ar gael. Ceisiwch eto neu dewiswch ddull arall.
-passkey-registration-error-not-allowed-existing = Dyw gosod cyfrinallwedd ddim yn bosib gyda'r ddyfais hon. Naill ai mae'r ddyfais eisoes wedi'i chofrestru neu cafodd y broses osod ei diddymu.
-passkey-registration-error-timeout = Wedi diddymu gosod y cyfrinallwedd. Ceisiwch eto.
-passkey-registration-canceled-v2 = Daeth yr amser gosod cyfrinallwedd i ben neu cafodd ei diddymu.
-passkey-registration-canceled-link = Dysgu rhagor
-passkey-registration-error-not-supported-v2 = Dyw eich porwr neu ddyfais ddim yn cefnogi cyfrinallweddi.
+passkey-registration-canceled-v3 = Canslo gosodiad paskey. Ceisiwch eto.
+passkey-registration-error-try-again = Ni fu modd cwblhau gosod y tocyn. Ceisiwch eto.
+passkey-registration-error-not-allowed-existing-v2 = Ni fu modd cwblhau gosod y tocyn. Mae'n bosibl bod y cyfrinair hwn eisoes wedi'i gofrestru.
+passkey-registration-error-timeout-v2 = Daeth y terfyn amser ar gyfer gosod paskey. Ceisiwch eto.
+passkey-registration-error-not-supported-v3 = Mae'n bosibl na fydd eich porwr neu ddyfais yn cynnal allweddi cyfrin.
 passkey-registration-error-not-supported-link = Dysgu rhagor
-passkey-registration-error-could-not-complete = Doedd dim modd cwblhau gosod y cyfrinallwedd. Rhowch gynnig ar ddull neu ddyfais wahanol.
+passkey-registration-error-could-not-complete-v2 = Ni fu modd cwblhau gosod y tocyn.
 passkey-registration-error-could-not-complete-link = Dysgu rhagor
-passkey-registration-error-security = Does dim modd gosod cyfrinallweddi  ar y dudalen hon. Defnyddiwch y wefan ddiogel a cheisiwch eto.
-passkey-registration-error-invalid-state = Mae'r cyfrinallwedd hwn eisoes wedi'i gofrestru. Defnyddiwch ef i fewngofnodi neu ychwanegu cyfrinallwedd gwahanol.
-passkey-registration-error-not-readable = Doedd dim modd cael mynediad i'r dilysydd. Ceisiwch eto neu dewiswch ddull arall.
-passkey-registration-error-constraint = Dyw gosod cyfrinallweddi ddim ar gael gyda'r ddyfais hon. Rhowch gynnig ar ddull neu ddyfais arall.
-passkey-registration-error-unexpected = Wedi methu gosod y cyfrinallwedd. Ceisiwch eto neu dewiswch ddull arall.
+passkey-registration-error-invalid-state-v2 = Ni fu modd cwblhau gosod y tocyn. Mae'r cyfrinair hwn eisoes wedi'i gofrestru.
+passkey-registration-error-constraint-v2 = Ni fu modd cwblhau gosod y tocyn. Ceisiwch eto gyda dilysydd gwahanol.
 passkey-authentication-trouble-heading = Methu mewngofnodi gyda chyfrinallwedd
 passkey-authentication-trouble-description = Ceisiwch eto neu ddefnyddio dewis mewngofnodi arall.
 passkey-authentication-trouble-link = Sut i ddefnyddio cyfrinallweddi
-passkey-authentication-error-not-allowed = Wedi methu mewngofnodi gyda'r cyfrinallwedd neu nid yw ar gael. Ceisiwch eto neu dewiswch ddull arall.
-passkey-authentication-error-not-allowed-existing = Dyw gosod cyfrinallwedd ddim yn bosib gyda'r ddyfais hon. Ceisiwch eto neu dewiswch ddull arall.
-passkey-authentication-error-timeout = Daeth y terfyn amser ar y cais am gyfrinallwedd. Ceisiwch eto.
 passkey-authentication-error-timeout-v2 = Daeth terfyn amser ar gyfer mewngofnodi gyda'r cyfrinallwedd. Ceisiwch eto.
-passkey-authentication-error-not-supported-v2 = Dyw eich porwr neu ddyfais ddim yn cefnogi cyfrinallweddi.
-passkey-authentication-error-security = Does dim modd defnyddio cyfrinallweddi ar y dudalen hon. Gwiriwch eich bod ar y wefan ddiogel gywir a rhowch gynnig arall arni. diogel cywir a rhowch gynnig arall arni.
-passkey-authentication-error-invalid-state = Aeth rhywbeth o'i le gyda'ch cyfrinallwedd. Ceisiwch eto neu defnyddiwch ddull mewngofnodi arall.
-passkey-authentication-error-not-readable = Doedd dim modd cael mynediad i'r dilysydd. Ceisiwch eto neu defnyddiwch ddull mewngofnodi arall.
-passkey-authentication-error-unexpected = Aeth rhywbeth o'i le. Ceisiwch eto neu dewiswch ddull mewngofnodi arall.
-passkey-authentication-error-not-found = Cyfrinallwedd heb ei adnabod. Defnyddiwch ddull mewngofnodi arall.
+passkey-authentication-error-not-supported-v3 = Mae'n bosibl na fydd eich porwr neu ddyfais yn cynnal allweddi cyfrin.
+passkey-authentication-error-not-found-v2 = Paskey heb ei adnabod. Ceisiwch fewngofnodi gyda dull gwahanol.
 
 
 connect-another-device-signed-in-header = Rydych wedi mewngofnodi i { -brand-firefox }

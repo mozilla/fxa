@@ -214,6 +214,10 @@ app-logo-alt-3 =
 
 
 
+badge-beta = Beta
+badge-new = Nowe
+
+
 resend-code-success-banner-heading = Nowy kod został wysłany na Twój adres e-mail.
 resend-link-success-banner-heading = Nowy odnośnik został wysłany na Twój adres e-mail.
 resend-success-banner-description = Dodaj { $accountsEmail } do kontaktów, aby zapewnić odbiór wiadomości.

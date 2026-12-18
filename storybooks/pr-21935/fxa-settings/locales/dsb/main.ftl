@@ -62,6 +62,10 @@ app-logo-alt-3 =
 
 
 
+badge-beta = Beta
+badge-new = Nowy
+
+
 resend-code-success-banner-heading = Nowy kod jo se pósłał na wašu e-mailowu adresu.
 resend-link-success-banner-heading = Nowy wótkaz jo se pósłał na wašu e-mailowu adresu.
 resend-success-banner-description = Pśidajśo swójim kontaktam { $accountsEmail }, aby dodaśe bźez problemow zawěsćił.
@@ -796,7 +800,7 @@ page-passkey-add-cancel = Pśetergnuś
 
 
 page-passkey-add-success = Gronidłowy kluc jo se napórał
-page-passkey-add-error-system-v2 = Pśi napóranju wašogo gronidłowego kluca jo problem nastał. Wopytajśo pózdźej hyšći raz.
+page-passkey-add-error-system-v3 = Konfiguracija gronidłowego kluca njedajo se dokóńcyś. Wopytajśo pózdźej hyšći raz.
 
 
 recent-activity-title = Nejnowša kontowa aktiwita
@@ -1056,6 +1060,7 @@ se-remove-email =
 se-refresh-email =
     .title = E-mailowu adresu aktualizěrowaś
 se-unverified-2 = njewobkšuśony
+se-unverified-3 = Njewobkšuśony
 se-resend-code-2 =
     Wobkšuśenje trjebne. <button>Sćelśo wobkšuśeński kod znowego</button>,
     jolic njejo we wašom zarědniku dochada pósta abo w spamowem zarědniku.
@@ -1128,7 +1133,7 @@ auth-error-218 = Njejo móžno wótnowjeński telefon wótwónoźeś, awtentifik
 auth-error-219 = Toś ten telefonowy numer jo se zregistrěrował z pśewjele kontami. Pšosym wopytajśo drugi numer.
 auth-error-224 = Gronidłowy kluc njejo se namakał
 auth-error-225 = Gronidłowy kluc jo južo zregistrěrowany
-auth-error-226 = Limit za gronidłowy kluc dojśpity
+auth-error-226-2 = Limit za gronidłowe kluce jo dojśpity. Wulašujśo jaden, aby drugi napórał.
 auth-error-227 = Awtentifikacija gronidłowego kluca njejo se raźiła
 auth-error-228 = Registracija gronidłowego kluca njejo se raźiła
 auth-error-233 = Aby gronidłowy kluc napórał, konfigurěrujśo zawěru wobrazowki, PIN, palcowy wótśišć abo woblicowe spóznaśe na swójom rěźe abo wěstotnem klucu. Wopytajśo pón hyšći raz.
@@ -1156,33 +1161,22 @@ recovery-phone-number-ending-digits = Numer, kótaryž se na { $lastFourPhoneNum
 oauth-error-1000 = Něco njejo se raźiło. Pšosym zacyńśo toś ten rejtarik a wopytajśo hyšći raz.
 
 
-passkey-registration-error-not-allowed = Konfiguracija gronidłowego kluca njejo se raźiła abo njejo k dispoziciji. Wopytajśo hyšći raz abo wubjeŕśo drugu metodu.
-passkey-registration-error-not-allowed-existing = Konfiguracija gronidłowego kluca njejo z toś tym rědom k dispoziciji. Pak jo rěd južo zregistrěrowany pak proces konfiguracije jo se pśetergnuł.
-passkey-registration-error-timeout = Konfiguracija gronidłowego kluca jo se pśetergnuła. Wopytajśo hyšći raz.
-passkey-registration-canceled-v2 = Konfiguracija gronidłowego kluca jo cas pśekšocyła abo jo se pśetergnuła.
-passkey-registration-canceled-link = Dalšne informacije
-passkey-registration-error-not-supported-v2 = Waš wobglědowak abo rěd gronidłowy kluce njepódpěra.
+passkey-registration-canceled-v3 = Konfiguracija gronidłowego kluca jo se pśetergnuła. Wopytajśo hyšći raz.
+passkey-registration-error-try-again = Konfiguracija gronidłowego kluca njedajo se dokóńcyś. Wopytajśo pózdźej.
+passkey-registration-error-not-allowed-existing-v2 = Konfiguracija gronidłowego kluca njedajo se dokóńcyś. Toś ten gronidłowy kluc jo snaź južo zregistrěrowany.
+passkey-registration-error-timeout-v2 = Konfiguracija gronidłowego kluca jo pśekšocyła cas. Wopytajśo hyšći raz.
+passkey-registration-error-not-supported-v3 = Waš wobglědowak abo rěd gronidłowy kluce snaź njepódpěra.
 passkey-registration-error-not-supported-link = Dalšne informacije
-passkey-registration-error-could-not-complete = Konfiguracija gronidłowego kluca njedajo se dokóńcyś. Wopytajśo drugu metodu abo drugi rěd.
+passkey-registration-error-could-not-complete-v2 = Konfiguracija gronidłowego kluca njedajo se dokóńcyś.
 passkey-registration-error-could-not-complete-link = Dalšne informacije
-passkey-registration-error-security = Gronidłowe kluce njedaju se na toś tom boku konfigurěrowaś. Wužywajśo wěste sedło a wopytajśo hyšći raz.
-passkey-registration-error-invalid-state = Toś ten gronidłowy kluc jo južo zregistrěrowany. Wužywajśo jen, aby se pśizjawił abo pśidajśo drugi gronidłowy kluc.
-passkey-registration-error-not-readable = Njejsmy mógli pśistup k awtentifikatoroju dostaś. Wopytajśo hyšći raz abo wubjeŕśo drugu metodu.
-passkey-registration-error-constraint = Konfiguracija gronidłowego kluca njejo z toś tym rědom k dispoziciji. Wopytajśo drugu metodu abo drugi rěd.
-passkey-registration-error-unexpected = Konfiguracija gronidłowego kluca njejo se raźiła. Wopytajśo hyšći raz abo wubjeŕśo drugu metodu.
+passkey-registration-error-invalid-state-v2 = Konfiguracija gronidłowego kluca njedajo se dokóńcyś. Toś ten gronidłowy kluc jo južo zregistrěrowany.
+passkey-registration-error-constraint-v2 = Konfiguracija gronidłowego kluca njedajo se dokóńcyś. Wopytajśo drugi srědk awtentifikacije hyšći raz.
 passkey-authentication-trouble-heading = Pśizjawjenje z gronidłowym klucom njejo móžne
 passkey-authentication-trouble-description = Wopytajśo hyšći raz abo wužywajśo drugu pśizjawjeńsku móžnosć.
 passkey-authentication-trouble-link = Kak se gronidłowe kluce wužywaju
-passkey-authentication-error-not-allowed = Pśizjawjenje z gronidłowym klucom njejo se raźiło abo njejo k dispoziciji. Wopytajśo hyšći raz abo wubjeŕśo drugu metodu.
-passkey-authentication-error-not-allowed-existing = Konfiguracija gronidłowego kluca njejo z toś tym rědom k dispoziciji. Wopytajśo hyšći raz abo wubjeŕśo drugu metodu.
-passkey-authentication-error-timeout = Pśekšocenje casa pśi napšašowanju gronidłowego kluca. Wopytajśo pšosym hyšći raz.
 passkey-authentication-error-timeout-v2 = Pśizjawjenje z gronidłowym klucom jo pśekšocył cas. Wopytajśo hyšći raz.
-passkey-authentication-error-not-supported-v2 = Waš wobglědowak abo rěd gronidłowy kluce njepódpěra.
-passkey-authentication-error-security = Gronidłowe kluce njedaju se na toś tom boku wužywaś. Pśeglědajśo, lěc sćo na korektnem wěstem sedle a wopytajśo hyšći raz.
-passkey-authentication-error-invalid-state = Něco njejo se raźiło z wašym gronidłowym klucom. Wopytajśo hyšći raz abo wužywajśo drugu pśizjawjeńsku metodu.
-passkey-authentication-error-not-readable = Njejsmy mógli pśistup k awtentifikatoroju dostaś. Wopytajśo hyšći raz abo wubjeŕśo drugu pśizjawjeńsku metodu.
-passkey-authentication-error-unexpected = Něco njejo se raźiło. Wopytajśo hyšći raz abo wubjeŕśo drugu pśizjawjeńsku metodu.
-passkey-authentication-error-not-found = Gronidłowy kluc njejo se spóznał. Wužywajśo drugu pśizjawjeńsku metodu.
+passkey-authentication-error-not-supported-v3 = Waš wobglědowak abo rěd gronidłowy kluce snaź njepódpěra.
+passkey-authentication-error-not-found-v2 = Gronidłowy kluc njejo se spóznał. Wopytajśo se z drugeju metodu pśizjawiś.
 
 
 connect-another-device-signed-in-header = Sćo pla { -brand-firefox } pśizjawjony

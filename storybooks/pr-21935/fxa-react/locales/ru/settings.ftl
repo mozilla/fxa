@@ -3,6 +3,14 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 
+## Badge component
+## A small inline label for a short status or descriptor.
+
+# Label of a badge that marks a feature as in beta
+badge-beta = Бета
+# Label of a badge that marks a feature as new
+badge-new = Новое
+
 ## Banner component
 
 resend-code-success-banner-heading = Новый код был отправлен на вашу электронную почту.
@@ -1059,7 +1067,7 @@ page-passkey-add-cancel = Отменить
 ## Success / Error messages (shown in alert bar after returning to settings)
 
 page-passkey-add-success = Ключ доступа создан
-page-passkey-add-error-system-v2 = При создании вашего ключа доступа произошла ошибка. Подождите некоторое время и попробуйте снова.
+page-passkey-add-error-system-v3 = Установка ключа доступа не может быть завершена. Подождите некоторое время и попробуйте снова.
 
 ## Recent account activity
 ## All strings except title indicate an event that occurred from the user's account
@@ -1430,6 +1438,8 @@ se-remove-email =
 se-refresh-email =
     .title = Обновить электронную почту
 se-unverified-2 = не подтверждено
+# Badge shown next to a secondary email that is not confirmed yet
+se-unverified-3 = Не подтверждён
 se-resend-code-2 =
     Требуется подтверждение. <button>Повторно отправьте код подтверждения</button>
     если его нет в вашей папке «Входящие» или «Спам».
@@ -1530,7 +1540,8 @@ auth-error-218 = Не удалось удалить телефон для вос
 auth-error-219 = Этот телефонный номер был зарегистрирован в слишком большом количестве аккаунтов. Пожалуйста, попробуйте другой номер.
 auth-error-224 = Ключ доступа не найден
 auth-error-225 = Ключ доступа уже зарегистрирован
-auth-error-226 = Достигнут предел ключей доступа
+# "one" means one of the user's existing passkeys, which they can delete in account settings.
+auth-error-226-2 = Достигнут лимит ключей доступа. Удалите один из них, чтобы создать новый.
 auth-error-227 = Аутентификация по ключу доступа не удалась
 auth-error-228 = Регистрация ключа доступа не удалась
 auth-error-233 = Чтобы создать ключ доступа, настройте блокировку экрана, ПИН-код, отпечаток пальца или распознавание лица на вашем устройстве или ключе безопасности. Затем попробуйте снова.
@@ -1565,69 +1576,52 @@ oauth-error-1000 = Что-то пошло не так. Пожалуйста, з�
 ## Passkey error messages
 ## Surfaced when a WebAuthn ceremony (registration or sign-in) fails.
 
-# User cancelled or dismissed the browser prompt, or the authenticator could not satisfy the options
-passkey-registration-error-not-allowed = Ошибка установки ключа доступа или он недоступен. Попробуйте ещё раз или выберите другой метод.
-# Shown on NotAllowedError when the account already has passkeys (excludeCredentials was sent).
-# Firefox collapses user-cancel and duplicate-authenticator into the same error, but duplicate is
-# the far more likely cause when the user has existing passkeys, so we state it plainly.
-passkey-registration-error-not-allowed-existing = Установка ключа доступа недоступна с этим устройством. Либо устройство уже зарегистрировано, либо процесс настройки был отменен.
-# The ceremony timed out before the user responded
-passkey-registration-error-timeout = Установка ключа доступа была отменена. Попробуйте снова.
-passkey-registration-canceled-v2 = Для установки ключа доступа истекло время ожидания или она была отменена.
-# Link label appended after passkey-registration-canceled-v2, opens a SUMO support article.
-passkey-registration-canceled-link = Узнать больше
-# Browser or platform does not support passkeys or the requested options (e.g., user verification, discoverable credential).
-passkey-registration-error-not-supported-v2 = Браузер или устройство не поддерживают ключ доступа.
-# Link label appended after passkey-registration-error-not-supported-v2, opens a SUMO support article.
+# Shown as a warning when the user cancels passkey setup, from the page or the browser prompt.
+passkey-registration-canceled-v3 = Настройка ключа доступа отменена. Повторите попытку.
+# Shown as a warning when the browser prompt was dismissed, verification failed, or no authenticator was available.
+# Also shown as an error when the authenticator stopped responding partway through setup.
+passkey-registration-error-try-again = Не удалось настроить ключ доступа. Повторите попытку.
+# Shown as a warning when the account already has passkeys and the browser prompt fails. Some browsers
+# report a duplicate passkey and a cancelled prompt the same way, so either may be the cause.
+# "Registered" means already saved to this Mozilla account. "This passkey" is the passkey that the
+# device or password manager already holds for the account.
+passkey-registration-error-not-allowed-existing-v2 = Не удалось завершить настройку ключа доступа. Возможно, этот ключ доступа уже зарегистрирован.
+# Shown as a warning when the browser prompt was left open until it expired.
+passkey-registration-error-timeout-v2 = Время ожидания установки ключа доступа истекло. Попробуйте снова.
+# Shown before setup starts, when the browser reports no passkey support.
+# "may" expresses uncertainty, not permission.
+passkey-registration-error-not-supported-v3 = Ваш браузер или устройство могут не поддерживать ключи доступа.
+# Link label appended after passkey-registration-error-not-supported-v3, opens a SUMO support article.
 passkey-registration-error-not-supported-link = Подробнее
-# Generic fallback shown when passkey setup fails for an indeterminate reason.
-# Keep the tone neutral; do not imply the device is unsupported or that the user cancelled.
-# "method" here means an alternative way to create the passkey (e.g. another password manager or security key), not a different account or sign-in option.
-passkey-registration-error-could-not-complete = Установка ключа доступа не может быть завершена. Попробуйте другой метод или устройство.
-# Link label appended after passkey-registration-error-could-not-complete, opens a SUMO support article.
+# Shown when passkey setup fails and retrying is unlikely to help.
+passkey-registration-error-could-not-complete-v2 = Установка ключа доступа не может быть завершена.
+# Link label appended after a passkey setup error message, opens a SUMO support article.
 passkey-registration-error-could-not-complete-link = Узнать больше
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe, wrong domain)
-passkey-registration-error-security = На этой странице нельзя устанавливать ключи доступа. Используйте безопасный сайт и попробуйте снова.
-# A credential for this RP already exists on the authenticator (excludeCredentials match)
-passkey-registration-error-invalid-state = Этот ключ доступа уже зарегистрирован. Используйте его, чтобы войти или добавить другой ключ доступа.
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-registration-error-not-readable = Мы не смогли получить доступ к аутентификатору. Попробуйте ещё раз или выберите другой метод.
-# Attestation constraints or device-specific restrictions can't be met
-passkey-registration-error-constraint = Установка ключа доступа недоступна с этим устройством. Попробуйте другой метод или устройство.
-# Catch-all for unexpected errors during registration (TypeError, DataError, EncodingError, OperationError, UnknownError)
-passkey-registration-error-unexpected = Не удалось установить ключ доступа. Попробуйте ещё раз или выберите другой метод.
-# Shown as a warning (not error) banner when a passkey sign-in is cancelled, no passkey is
-# available on this device, or the authenticator can't satisfy the request. Copy stays neutral and
-# points the user to another way to sign in.
+# Shown when this device already holds a passkey for this account.
+# "Registered" means already saved to this Mozilla account. "This passkey" is the passkey that the
+# device or password manager already holds for the account.
+passkey-registration-error-invalid-state-v2 = Установка ключа доступа не может быть завершена. Этот ключ доступа уже зарегистрирован.
+# Shown when the chosen authenticator (for example, a security key or password manager) can’t meet the passkey requirements.
+# "Authenticator" means whatever stores the passkey (a device, security key, or password manager),
+# not an authenticator app that generates two-step authentication codes.
+passkey-registration-error-constraint-v2 = Не удалось настроить ключ доступа. Попробуйте использовать другое средство аутентификации.
+# Heading of the banner shown when passkey sign-in fails or is cancelled.
 passkey-authentication-trouble-heading = Не удалось войти с помощью ключа доступа
 # Shown when a passkey sign-in doesn't complete. "Try again" means retry signing in with the
 # passkey; "another sign-in option" means one of the other sign-in methods offered alongside it.
 passkey-authentication-trouble-description = Попробуйте ещё раз или используйте другой способ входа.
-# Label for the support link in the passkey sign-in trouble message; opens a SUMO article about
-# using passkeys.
+# Label for the support link in passkey sign-in warning and error messages; opens a SUMO article
+# about using passkeys.
 passkey-authentication-trouble-link = Как использовать ключи доступа
-# User cancelled or dismissed the browser prompt, or no passkey is available / verification failed
-passkey-authentication-error-not-allowed = Вход с ключом доступа не удался или недоступен. Попробуйте ещё раз или выберите другой метод.
-# User already registered a device
-passkey-authentication-error-not-allowed-existing = Установка ключа доступа недоступна с этим устройством. Пожалуйста, попробуйте ещё раз или выберите другой метод.
-# The ceremony timed out before the user responded
-passkey-authentication-error-timeout = Время ожидания запроса ключа истекло. Повторите попытку.
 # Shown in a warning (not error) banner when the passkey sign-in ceremony times out.
 passkey-authentication-error-timeout-v2 = Время ожидания входа по ключу доступа истекло. Попробуйте снова.
-# Browser or platform does not support passkeys
-passkey-authentication-error-not-supported-v2 = Браузер или устройство не поддерживают ключ доступа.
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe)
-passkey-authentication-error-security = На этой странице нельзя использовать ключи доступа. Убедитесь, что вы находитесь на правильном защищённом сайте, и попробуйте снова.
-# Unexpected credential state during authentication
-passkey-authentication-error-invalid-state = Что-то пошло не так с вашим ключом доступа. Попробуйте ещё раз или используйте другой способ входа.
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-authentication-error-not-readable = Мы не смогли получить доступ к аутентификатору. Попробуйте ещё раз или используйте другой способ входа.
-# Catch-all for unexpected errors during authentication (TypeError, DataError, EncodingError, ConstraintError, OperationError, UnknownError)
-passkey-authentication-error-unexpected = Что-то пошло не так. Попробуйте ещё раз или выберите другой способ входа.
-# Server returned 404 PASSKEY_NOT_FOUND — the assertion was for a credential
-# that no longer exists on the account (e.g., the user deleted the passkey
-# from their account but the authenticator still has the credential).
-passkey-authentication-error-not-found = Ключ доступа не распознан. Используйте другой способ входа.
+# Shown when the user tries to sign in with a passkey and the browser reports no passkey support.
+# "may" expresses uncertainty, not permission.
+passkey-authentication-error-not-supported-v3 = Ваш браузер или устройство могут не поддерживать ключи доступа.
+# Shown when the passkey the user picked no longer exists on their account
+# (for example, they deleted it in account settings but it is still on their device).
+# "method" means another sign-in option on the page, such as a password.
+passkey-authentication-error-not-found-v2 = Ключ доступа не найден. Попробуйте войти другим способом.
 
 ## Connect Another Device page
 

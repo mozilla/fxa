@@ -6,8 +6,8 @@ fxa-header-mozilla-logo = <img data-l10n-name="mozilla-logo" alt="Логотип
 fxa-header-sync-devices-image = <img data-l10n-name="sync-devices-image" alt="Синхронізовані пристрої">
 body-devices-image = <img data-l10n-name="devices-image" alt="Пристрої">
 fxa-privacy-url = Політика приватності { -brand-mozilla }
-moz-accounts-privacy-url-2 = Положення про приватність { -product-mozilla-accounts(case: "gen", capitalization: "upper") }
-moz-accounts-terms-url = Умови надання послуг { -product-mozilla-accounts(case: "gen", capitalization: "upper") }
+moz-accounts-privacy-url-2 = Положення про приватність { -product-mozilla-accounts(capitalization: "upper", case: "gen") }
+moz-accounts-terms-url = Умови надання послуг { -product-mozilla-accounts(capitalization: "upper", case: "gen") }
 account-deletion-info-block-communications = У разі видалення облікового запису ви й надалі отримуватимете електронні листи від Mozilla Corporation і Mozilla Foundation, якщо не <a data-l10n-name="unsubscribeLink">відпишетесь</a>.
 account-deletion-info-block-support = Якщо у вас виникли запитання або вам потрібна допомога, зверніться до нашої <a data-l10n-name="supportLink">служби підтримки</a>.
 account-deletion-info-block-communications-plaintext = У разі видалення облікового запису ви й надалі отримуватимете електронні листи від Mozilla Corporation і Mozilla Foundation, якщо не відпишетесь.

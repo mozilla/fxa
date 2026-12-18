@@ -262,6 +262,13 @@ postAddLinkedAccount-subject-2 = Nowe konto powiązane z { -product-mozilla-acc
 postAddLinkedAccount-title-2 = Konto { $providerName } zostało powiązane z { -product-mozilla-account(capitalization: "lower", case: "ins") }
 postAddLinkedAccount-action = Zarządzaj kontem
 postAddPasskey-subject = Utworzono klucz dostępu
+postAddPassword-subject = Utworzono hasło
+postAddPassword-preview = Możesz teraz zalogować się za pomocą swojego hasła
+postAddPassword-title = Hasło zostało utworzone
+postAddPassword-description = Możesz teraz użyć swojego hasła, aby zalogować się do { -product-mozilla-account(capitalization: "lower", case: "gen") }.
+# Colon is followed by user device info on a separate line (e.g., "Firefox Nightly on Mac OSX 10.11")
+postAddPassword-requested-from = Zażądano z urządzenia:
+postAddPassword-action = Zarządzaj kontem
 postAddRecoveryPhone-subject = Dodano telefon odzyskiwania
 postAddRecoveryPhone-preview = Konto chronione przez uwierzytelnianie dwuetapowe
 postAddRecoveryPhone-title-v2 = Dodano numer telefonu odzyskiwania

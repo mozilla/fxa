@@ -156,6 +156,7 @@ subscription-management-jump-to-heading = Перейти к
 subscription-management-nav-free-trials = Бесплатные пробные подписки
 subscription-management-nav-payment-details = Детали оплаты
 subscription-management-nav-active-subscriptions = Активные подписки
+subscription-management-nav-explore-products = Ознакомьтесь с продуктами { -brand-mozilla }
 subscription-management-payment-details-heading = Детали оплаты
 subscription-management-email-label = Эл. почта
 subscription-management-credit-balance-label = Кредитный баланс
@@ -186,6 +187,20 @@ subscription-management-iap-sub-expires-on-expiry-date = Истекает { $dat
 # $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscription-management-button-manage-subscription-aria = Управление подпиской на { $productName }
 subscription-management-button-manage-subscription-1 = Управление подпиской
+# Heading for a section that lists other Mozilla products the customer can explore
+subscription-management-explore-products-heading = Ознакомьтесь с продуктами { -brand-mozilla }
+# Accessible label for the list of Mozilla products the customer can explore
+subscription-management-explore-products-aria = Продукты { -brand-mozilla } для ознакомления
+subscription-management-explore-vpn-name = { -product-mozilla-vpn }
+subscription-management-explore-vpn-description = Пользуйтесь интернетом, смотрите потоковое видео и работайте через серверы более чем в 30 странах, обеспечивая безопасное интернет-соединение и открывая новые возможности.
+subscription-management-explore-vpn-button = Познакомьтесь с { -product-mozilla-vpn }
+subscription-management-explore-relay-name = { -product-firefox-relay }
+subscription-management-explore-relay-description = Защитите свой настоящий адрес электронной почты, чтобы лучше контролировать входящие сообщения.
+subscription-management-explore-relay-button = Познакомьтесь с { -product-firefox-relay }
+subscription-management-explore-mdn-plus-name = { -product-mdn-plus }
+subscription-management-explore-mdn-plus-description = Ресурсы для разработчиков, созданные разработчиками. Поддержите { -product-mdn } и настройте его под себя с помощью коллекций, уведомлений и песочниц.
+# Button that links to the MDN Plus page, where people can support MDN
+subscription-management-explore-mdn-plus-button = Поддержать { -product-mdn }
 error-payment-method-banner-title-expired-card = Просроченная карта
 error-payment-method-banner-message-add-new-card = Добавьте новую карту или способ оплаты, чтобы не прерывать ваши подписки.
 error-payment-method-banner-label-update-payment-method = Обновить способ оплаты
@@ -340,18 +355,12 @@ next-coupon-submit = Применить
 
 free-trial-content-trial-expires = Ваш бесплатный период истекает { $date }.
 free-trial-content-trial-cancelled = Ваш бесплатный период был отменен.
-
-# Charge info strings - with tax, per interval
-
 free-trial-content-charge-info-with-tax-day = С вас будет списываться { $amount } + { $tax } налог в день после окончания бесплатной пробной подписки { $date }.
 free-trial-content-charge-info-with-tax-week = С вас будет сниматься { $amount } + { $tax } налог в неделю после окончания бесплатной пробной подписки { $date }.
 free-trial-content-charge-info-with-tax-month = С вас будет сниматься { $amount } + { $tax } налог в месяц после окончания бесплатной пробной подписки { $date }.
 free-trial-content-charge-info-with-tax-halfyear = С вас будет сниматься { $amount } + { $tax } налог каждые шесть месяцев после окончания бесплатной пробной подписки { $date }.
 free-trial-content-charge-info-with-tax-year = С вас будет сниматься { $amount } + { $tax } налог в год после окончания бесплатной пробной подписки { $date }.
 free-trial-content-charge-info-with-tax-default = С вас будет списано { $amount } + { $tax } налог после окончания бесплатной пробной подписки { $date }.
-
-# Charge info strings - no tax, per interval
-
 free-trial-content-charge-info-no-tax-day = С вас будет сниматься { $amount } в день после окончания бесплатной пробной подписки { $date }.
 free-trial-content-charge-info-no-tax-week = С вас будет сниматься { $amount } в неделю после того, как закончится бесплатная пробная подписка { $date }.
 free-trial-content-charge-info-no-tax-month = С вас будет сниматься { $amount } в месяц после окончания бесплатной пробной подписки { $date }.
@@ -385,17 +394,14 @@ free-trial-content-link-view-invoice-aria = Просмотреть счёт-фа
 free-trial-content-trial-ended = Ваш бесплатный период закончился <bold>{ $date }</bold>.
 free-trial-content-could-not-process-payment = Мы не смогли обработать ваш платёж. Обновите способ оплаты, чтобы восстановить доступ. Обработка может занять до 24 часов и зависит от банка и способа оплаты.
 free-trial-content-button-update-payment = Обновить способ оплаты
-
-# Component - Header
-
 payments-header-help =
-    .title = Справка
-    .aria-label = Справка
     .alt = Справка
+    .aria-label = Справка
+    .title = Справка
 payments-header-bento =
-    .title = Продукты { -brand-mozilla }
-    .aria-label = Продукты { -brand-mozilla }
     .alt = Лого { -brand-mozilla }
+    .aria-label = Продукты { -brand-mozilla }
+    .title = Продукты { -brand-mozilla }
 payments-header-bento-close =
     .alt = Закрыть
 payments-header-bento-tagline = Больше продуктов от { -brand-mozilla }, которые защищают вашу конфиденциальность
@@ -435,8 +441,8 @@ interstitial-offer-button-keep-subscription = Сохранить подписк�
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Загрузка…
     .alt = Загрузка…
+    .aria-label = Загрузка…
 
 ## Payment method management page - Stripe
 

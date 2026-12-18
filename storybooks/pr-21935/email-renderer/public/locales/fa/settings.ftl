@@ -980,7 +980,6 @@ page-passkey-add-cancel = انصراف
 ## Success / Error messages (shown in alert bar after returning to settings)
 
 page-passkey-add-success = کلید عبور ساخته شد
-page-passkey-add-error-system-v2 = در ساختن کلید عبورتان مشکلی پیش آمد. بعداً دوباره امتحان کنید.
 
 ## Recent account activity
 ## All strings except title indicate an event that occurred from the user's account
@@ -1425,7 +1424,6 @@ auth-error-218 = نمی‌توان تلفن بازیابی را برداشت، �
 auth-error-219 = این شماره تلفن با تعداد بیش از حدی حساب ثبت شده است. لطفاً شمارهٔ دیگری را امتحان کنید.
 auth-error-224 = کلید عبور پیدا نشد
 auth-error-225 = کلید عبور قبلاً ثبت شده است
-auth-error-226 = به سقف تعداد کلیدهای عبور رسیده‌اید
 auth-error-227 = احراز هویت با کلید عبور ناموفق بود
 auth-error-228 = ثبت کلید عبور ناموفق بود
 auth-error-233 = برای ساختن کلید عبور، روی دستگاه یا کلید امنیتی‌تان قفل صفحه، PIN، اثر انگشت یا تشخیص چهره را راه‌اندازی کنید. سپس دوباره امتحان کنید.
@@ -1460,69 +1458,20 @@ oauth-error-1000 = مشکلی پیش آمد. لطفاً این زبانه را �
 ## Passkey error messages
 ## Surfaced when a WebAuthn ceremony (registration or sign-in) fails.
 
-# User cancelled or dismissed the browser prompt, or the authenticator could not satisfy the options
-passkey-registration-error-not-allowed = راه‌اندازی کلید عبور ناموفق بود یا در دسترس نیست. دوباره امتحان کنید یا روش دیگری انتخاب کنید.
-# Shown on NotAllowedError when the account already has passkeys (excludeCredentials was sent).
-# Firefox collapses user-cancel and duplicate-authenticator into the same error, but duplicate is
-# the far more likely cause when the user has existing passkeys, so we state it plainly.
-passkey-registration-error-not-allowed-existing = راه‌اندازی کلید عبور با این دستگاه ممکن نیست. یا این دستگاه قبلاً ثبت شده یا فرایند راه‌اندازی لغو شده است.
-# The ceremony timed out before the user responded
-passkey-registration-error-timeout = راه‌اندازی کلید عبور لغو شد. دوباره امتحان کنید.
-passkey-registration-canceled-v2 = زمان راه‌اندازی کلید عبور به پایان رسید یا لغو شد.
-# Link label appended after passkey-registration-canceled-v2, opens a SUMO support article.
-passkey-registration-canceled-link = بیشتر بدانید
-# Browser or platform does not support passkeys or the requested options (e.g., user verification, discoverable credential).
-passkey-registration-error-not-supported-v2 = مرورگر یا دستگاه شما از کلید عبور پشتیبانی نمی‌کند.
-# Link label appended after passkey-registration-error-not-supported-v2, opens a SUMO support article.
+# Link label appended after passkey-registration-error-not-supported-v3, opens a SUMO support article.
 passkey-registration-error-not-supported-link = بیشتر بدانید
-# Generic fallback shown when passkey setup fails for an indeterminate reason.
-# Keep the tone neutral; do not imply the device is unsupported or that the user cancelled.
-# "method" here means an alternative way to create the passkey (e.g. another password manager or security key), not a different account or sign-in option.
-passkey-registration-error-could-not-complete = راه‌اندازی کلید عبور کامل نشد. روش یا دستگاه دیگری را امتحان کنید.
-# Link label appended after passkey-registration-error-could-not-complete, opens a SUMO support article.
+# Link label appended after a passkey setup error message, opens a SUMO support article.
 passkey-registration-error-could-not-complete-link = بیشتر بدانید
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe, wrong domain)
-passkey-registration-error-security = در این صفحه نمی‌توان کلید عبور راه‌اندازی کرد. از وبگاه امن استفاده کنید و دوباره امتحان کنید.
-# A credential for this RP already exists on the authenticator (excludeCredentials match)
-passkey-registration-error-invalid-state = این کلید عبور قبلاً ثبت شده است. با آن وارد شوید یا کلید عبور دیگری اضافه کنید.
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-registration-error-not-readable = نتوانستیم به احرازگر دسترسی پیدا کنیم. دوباره امتحان کنید یا روش دیگری انتخاب کنید.
-# Attestation constraints or device-specific restrictions can't be met
-passkey-registration-error-constraint = راه‌اندازی کلید عبور با این دستگاه ممکن نیست. روش یا دستگاه دیگری را امتحان کنید.
-# Catch-all for unexpected errors during registration (TypeError, DataError, EncodingError, OperationError, UnknownError)
-passkey-registration-error-unexpected = راه‌اندازی کلید عبور ناموفق بود. دوباره امتحان کنید یا روش دیگری انتخاب کنید.
-# Shown as a warning (not error) banner when a passkey sign-in is cancelled, no passkey is
-# available on this device, or the authenticator can't satisfy the request. Copy stays neutral and
-# points the user to another way to sign in.
+# Heading of the banner shown when passkey sign-in fails or is cancelled.
 passkey-authentication-trouble-heading = ورود با کلید عبور ممکن نشد
 # Shown when a passkey sign-in doesn't complete. "Try again" means retry signing in with the
 # passkey; "another sign-in option" means one of the other sign-in methods offered alongside it.
 passkey-authentication-trouble-description = دوباره امتحان کنید یا از روش دیگری برای ورود استفاده کنید.
-# Label for the support link in the passkey sign-in trouble message; opens a SUMO article about
-# using passkeys.
+# Label for the support link in passkey sign-in warning and error messages; opens a SUMO article
+# about using passkeys.
 passkey-authentication-trouble-link = چطور از کلید عبور استفاده کنیم
-# User cancelled or dismissed the browser prompt, or no passkey is available / verification failed
-passkey-authentication-error-not-allowed = ورود با کلید عبور ناموفق بود یا در دسترس نیست. دوباره امتحان کنید یا روش دیگری انتخاب کنید.
-# User already registered a device
-passkey-authentication-error-not-allowed-existing = راه‌اندازی کلید عبور با این دستگاه ممکن نیست. لطفاً دوباره امتحان کنید یا روش دیگری انتخاب کنید.
-# The ceremony timed out before the user responded
-passkey-authentication-error-timeout = زمان درخواست کلید عبور به پایان رسید. لطفاً دوباره امتحان کنید.
 # Shown in a warning (not error) banner when the passkey sign-in ceremony times out.
 passkey-authentication-error-timeout-v2 = زمان ورود با کلید عبور به پایان رسید. دوباره امتحان کنید.
-# Browser or platform does not support passkeys
-passkey-authentication-error-not-supported-v2 = مرورگر یا دستگاه شما از کلید عبور پشتیبانی نمی‌کند.
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe)
-passkey-authentication-error-security = در این صفحه نمی‌توان از کلید عبور استفاده کرد. مطمئن شوید در وبگاه امن درست هستید و دوباره امتحان کنید.
-# Unexpected credential state during authentication
-passkey-authentication-error-invalid-state = مشکلی در کلید عبورتان پیش آمد. دوباره امتحان کنید یا از روش دیگری برای ورود استفاده کنید.
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-authentication-error-not-readable = نتوانستیم به احرازگر دسترسی پیدا کنیم. دوباره امتحان کنید یا از روش دیگری برای ورود استفاده کنید.
-# Catch-all for unexpected errors during authentication (TypeError, DataError, EncodingError, ConstraintError, OperationError, UnknownError)
-passkey-authentication-error-unexpected = مشکلی پیش آمد. دوباره امتحان کنید یا روش دیگری برای ورود انتخاب کنید.
-# Server returned 404 PASSKEY_NOT_FOUND — the assertion was for a credential
-# that no longer exists on the account (e.g., the user deleted the passkey
-# from their account but the authenticator still has the credential).
-passkey-authentication-error-not-found = کلید عبور شناسایی نشد. از روش دیگری برای ورود استفاده کنید.
 
 ## Connect Another Device page
 

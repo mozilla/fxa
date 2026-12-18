@@ -342,18 +342,12 @@ next-coupon-submit = Jejapopy
 
 free-trial-content-trial-expires = Nde jeporu rei opáta ohupytývo { $date }.
 free-trial-content-trial-cancelled = Ne jeporu reiguáva ojejokóma.
-
-# Charge info strings - with tax, per interval
-
 free-trial-content-charge-info-with-tax-day = Ehepyme’ẽta { $amount } + { $tax } impuesto peteĩ ára rehegua opávo pe jeporu reiha { $date }.
 free-trial-content-charge-info-with-tax-week = Ehepyme’ẽta { $amount } + { $tax } impuesto arapokõindy rehegua opávo pe jeporu reiha { $date }.
 free-trial-content-charge-info-with-tax-month = Ehepyme’ẽta { $amount } + { $tax } impuesto pe jasy rehegua opávo pe jeporu reiha { $date }.
 free-trial-content-charge-info-with-tax-halfyear = Ehepyme’ẽta { $amount } + { $tax } impuesto pe poteĩ jasy rehegua opávo pe jeporu reiha { $date }.
 free-trial-content-charge-info-with-tax-year = Ehepyme’ẽta { $amount } + { $tax } impuesto pe ary rehegua opávo pe jeporu reiha { $date }.
 free-trial-content-charge-info-with-tax-default = Ehepyme’ẽta { $amount } + { $tax } impuesto opávo pe jeporu reiha { $date }.
-
-# Charge info strings - no tax, per interval
-
 free-trial-content-charge-info-no-tax-day = Ehepyme’ẽta { $amount } peteĩ ára rehegua opávo pe jeporu reiha { $date }.
 free-trial-content-charge-info-no-tax-week = Ehepyme’ẽta { $amount } arapokõindy rehegua opávo pe jeporu reiha { $date }.
 free-trial-content-charge-info-no-tax-month = Ehepyme’ẽta { $amount } jasy rehegua opávo pe jeporu reiha og̃uahẽvo { $date }.
@@ -387,17 +381,14 @@ free-trial-content-link-view-invoice-aria = Ehecha kuatiañemure { $productName 
 free-trial-content-trial-ended = Nde jeporu rei opa ohupytývo <bold>{ $date }</bold>.
 free-trial-content-could-not-process-payment = Ndaikatúi romongu’e nde jehepyme’ẽrã. Embopyahu nde jehepyme’ẽrã eike jey hag̃ua. Pe ñemongu’e ohupytykuaa 24 aravo ha iñambuekuaa banco térã nde jehepyme’ẽrãme.
 free-trial-content-button-update-payment = Embohekopyahu nde jehepyme’ẽrã
-
-# Component - Header
-
 payments-header-help =
-    .title = Pytyvõ
-    .aria-label = Pytyvõ
     .alt = Pytyvõ
+    .aria-label = Pytyvõ
+    .title = Pytyvõ
 payments-header-bento =
-    .title = { -brand-mozilla } apopyre
-    .aria-label = { -brand-mozilla } apopyrekuéra
     .alt = { -brand-mozilla } Ra’ãnga’i
+    .aria-label = { -brand-mozilla } apopyrekuéra
+    .title = { -brand-mozilla } apopyre
 payments-header-bento-close =
     .alt = Mboty
 payments-header-bento-tagline = { -brand-mozilla } apopyrekuéra omo’ãva añetehápe nde rekoñemi
@@ -437,8 +428,8 @@ interstitial-offer-button-keep-subscription = Erekomeme ñemboheraguapy
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Henyhẽhína…
     .alt = Henyhẽhína…
+    .aria-label = Henyhẽhína…
 
 ## Payment method management page - Stripe
 

@@ -87,13 +87,10 @@ next-coupon-submit = 適用
 
 ##
 
-
-# Component - Header
-
 payments-header-bento =
-    .title = { -brand-mozilla } 製品
-    .aria-label = { -brand-mozilla } 製品
     .alt = { -brand-mozilla } ロゴ
+    .aria-label = { -brand-mozilla } 製品
+    .title = { -brand-mozilla } 製品
 payments-header-bento-close =
     .alt = 閉じる
 payments-header-bento-tagline = プライバシーを保護する他の { -brand-mozilla } の製品
@@ -113,8 +110,8 @@ payments-header-avatar-expanded-sign-out = ログアウト
 ##
 
 payments-client-loading-spinner =
-    .aria-label = 読み込み中...
     .alt = 読み込み中...
+    .aria-label = 読み込み中...
 
 ## Component - PurchaseDetails
 

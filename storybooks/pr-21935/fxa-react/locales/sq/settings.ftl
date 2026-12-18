@@ -1248,7 +1248,6 @@ auth-error-218 = S’arrihet të hiqet telefon rikthimi, mungojnë kode kopjerua
 auth-error-219 = Ky numër telefoni është regjistruar me shumë llogari. Ju lutemi, provoni një numër tjetër.
 auth-error-224 = S’u gjet kyçkalim
 auth-error-225 = Kyçkalim tashmë i regjistruar
-auth-error-226 = U mbërrit në kufij kyçkalimi
 auth-error-227 = Mirëfilltësimi me kyçkalim dështoi
 auth-error-228 = Regjistrimi i kyçkalimit dështoi
 auth-error-999 = Gabim i papritur
@@ -1275,36 +1274,6 @@ auth-error-1067 = Email i shkruar gabim?
 #  $lastFourPhoneNumber (Number) - The last 4 digits of the user's recovery phone number
 recovery-phone-number-ending-digits = Numër që përfundon me { $lastFourPhoneNumber }
 oauth-error-1000 = Diç shkoi ters. Ju lutemi, mbylleni këtë skedë dhe riprovoni.
-
-## Passkey error messages
-## Surfaced when a WebAuthn ceremony (registration or sign-in) fails.
-
-# User cancelled or dismissed the browser prompt, or the authenticator could not satisfy the options
-passkey-registration-error-not-allowed = Ujdisja e kyçkalimit dështoi, ose s’është e mundshme. Riprovoni, ose zgjidhni tjetër metodë.
-# The ceremony timed out before the user responded
-passkey-registration-error-timeout = Ujdisja e kyçkalimit qe anuluar. Riprovoni.
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe, wrong domain)
-passkey-registration-error-security = Në këtë faqe s’mund të ujdisen kyçkalime. Përdorni sajtin e siguruar dhe riprovoni.
-# A credential for this RP already exists on the authenticator (excludeCredentials match)
-passkey-registration-error-invalid-state = Ky kyçkalim është i regjistruar tashmë. Përdoreni që të bëni hyrjen, ose shtoni një kyçkalim tjetër.
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-registration-error-not-readable = S’hymë dot te aplikacioni mirëfilltësues. Riprovoni, ose zgjidhni metodë tjetër
-# Attestation constraints or device-specific restrictions can't be met
-passkey-registration-error-constraint = Ujdisja e kyçkalimit s’është e përdorshme me këtë pajisje. Provoni metodë ose pajisje tjetër.
-# Catch-all for unexpected errors during registration (TypeError, DataError, EncodingError, OperationError, UnknownError)
-passkey-registration-error-unexpected = Ujdisja e kyçkalimit dështoi. Riprovoni, ose zgjidhni tjetër metodë.
-# User cancelled or dismissed the browser prompt, or no passkey is available / verification failed
-passkey-authentication-error-not-allowed = Hyrja me kyçkalim dështoi, ose s’është e përdorshme. Riprovoni, ose zgjidhni tjetër metodë.
-# The ceremony timed out before the user responded
-passkey-authentication-error-timeout = Kërkesës për kyçkalim i mbaroi koha. Ju lutemi, riprovoni.
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe)
-passkey-authentication-error-security = Në këtë faqe s’mund të përdoren kyçkalime. Kontrolloni nëse jeni në sajtin e saktë të siguruar dhe riprovoni.
-# Unexpected credential state during authentication
-passkey-authentication-error-invalid-state = Diç shkoi ters me kyçkalimin tuaj. Riprovoni, ose përdorni tjetër metodë hyrjesh.
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-authentication-error-not-readable = S’hymë dot te aplikacioni mirëfilltësues. Riprovoni, ose përdorni tjetër metodë hyrjesh.
-# Catch-all for unexpected errors during authentication (TypeError, DataError, EncodingError, ConstraintError, OperationError, UnknownError)
-passkey-authentication-error-unexpected = Diç shkoi ters. Riprovoni, ose përdorni tjetër metodë hyrjesh.
 
 ## Connect Another Device page
 

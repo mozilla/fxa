@@ -1048,7 +1048,6 @@ page-passkey-add-cancel = Vazgeç
 ## Success / Error messages (shown in alert bar after returning to settings)
 
 page-passkey-add-success = Geçiş anahtarı oluşturuldu
-page-passkey-add-error-system-v2 = Geçiş anahtarınız oluşturulurken bir sorun oluştu. Daha sonra yeniden deneyin.
 
 ## Recent account activity
 ## All strings except title indicate an event that occurred from the user's account
@@ -1511,7 +1510,6 @@ auth-error-218 = Yedek kimlik doğrulama kodları eksik olduğu için kurtarma t
 auth-error-219 = Bu telefon numarası çok fazla hesaba kayıtlı. Lütfen farklı bir numara deneyin.
 auth-error-224 = Geçiş anahtarı bulunamadı
 auth-error-225 = Geçiş anahtarı zaten kayıtlı
-auth-error-226 = Geçiş anahtarı sınırına ulaşıldı
 auth-error-227 = Geçiş anahtarı doğrulaması başarısız oldu
 auth-error-228 = Geçiş anahtarı kaydı başarısız
 auth-error-233 = Geçiş anahtarı oluşturmak için cihazınızda veya güvenlik anahtarınızda ekran kilidi, PIN, parmak izi ya da yüz tanıma özelliğini ayarlayın. Ardından tekrar deneyin.
@@ -1546,55 +1544,20 @@ oauth-error-1000 = Bir şeyler yanlış gitti. Lütfen bu sekmeyi kapatıp yenid
 ## Passkey error messages
 ## Surfaced when a WebAuthn ceremony (registration or sign-in) fails.
 
-# User cancelled or dismissed the browser prompt, or the authenticator could not satisfy the options
-passkey-registration-error-not-allowed = Geçiş anahtarı kurulamadı veya kullanılamıyor. Yeniden deneyin ya da başka bir yöntem seçin.
-# Shown on NotAllowedError when the account already has passkeys (excludeCredentials was sent).
-# Firefox collapses user-cancel and duplicate-authenticator into the same error, but duplicate is
-# the far more likely cause when the user has existing passkeys, so we state it plainly.
-passkey-registration-error-not-allowed-existing = Bu cihazda geçiş anahtarı kurulamıyor. Cihaz zaten kaydedilmiş veya kurulum işlemi iptal edilmiş olabilir.
-# The ceremony timed out before the user responded
-passkey-registration-error-timeout = Geçiş anahtarı kurulumu iptal edildi. Yeniden deneyin.
-passkey-registration-canceled-v2 = Geçiş anahtarı kurulumu zaman aşımına uğradı veya iptal edildi.
-# Link label appended after passkey-registration-canceled-v2, opens a SUMO support article.
-passkey-registration-canceled-link = Daha fazla bilgi alın
-# Browser or platform does not support passkeys or the requested options (e.g., user verification, discoverable credential).
-passkey-registration-error-not-supported-v2 = Tarayıcınız veya cihazınız geçiş anahtarlarını desteklemiyor.
-# Link label appended after passkey-registration-error-not-supported-v2, opens a SUMO support article.
+# Link label appended after passkey-registration-error-not-supported-v3, opens a SUMO support article.
 passkey-registration-error-not-supported-link = Daha fazla bilgi al
-# Generic fallback shown when passkey setup fails for an indeterminate reason.
-# Keep the tone neutral; do not imply the device is unsupported or that the user cancelled.
-# "method" here means an alternative way to create the passkey (e.g. another password manager or security key), not a different account or sign-in option.
-passkey-registration-error-could-not-complete = Geçiş anahtarı kurulumu tamamlanamadı. Başka bir yöntem veya cihaz deneyin.
-# Link label appended after passkey-registration-error-could-not-complete, opens a SUMO support article.
+# Link label appended after a passkey setup error message, opens a SUMO support article.
 passkey-registration-error-could-not-complete-link = Daha fazla bilgi alın
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe, wrong domain)
-passkey-registration-error-security = Bu sayfada geçiş anahtarı oluşturulamaz. Güvenli siteyi kullanarak tekrar deneyin.
-# A credential for this RP already exists on the authenticator (excludeCredentials match)
-passkey-registration-error-invalid-state = Bu geçiş anahtarı zaten kayıtlı. Giriş yapmak için bu anahtarı kullanın veya farklı bir geçiş anahtarı ekleyin.
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-registration-error-not-readable = Kimlik doğrulama uygulamasına erişilemedi. Yeniden deneyin veya başka bir yöntem seçin.
-# Attestation constraints or device-specific restrictions can't be met
-passkey-registration-error-constraint = Bu cihazda geçiş anahtarı kurulamıyor. Başka bir yöntem veya cihaz deneyin.
-# Catch-all for unexpected errors during registration (TypeError, DataError, EncodingError, OperationError, UnknownError)
-passkey-registration-error-unexpected = Geçiş anahtarı kurulamadı. Yeniden deneyin veya başka bir yöntem seçin.
-# Shown as a warning (not error) banner when a passkey sign-in is cancelled, no passkey is
-# available on this device, or the authenticator can't satisfy the request. Copy stays neutral and
-# points the user to another way to sign in.
+# Heading of the banner shown when passkey sign-in fails or is cancelled.
 passkey-authentication-trouble-heading = Geçiş anahtarıyla giriş yapılamadı
 # Shown when a passkey sign-in doesn't complete. "Try again" means retry signing in with the
 # passkey; "another sign-in option" means one of the other sign-in methods offered alongside it.
 passkey-authentication-trouble-description = Yeniden deneyin veya farklı bir giriş yöntemi kullanın.
-# Label for the support link in the passkey sign-in trouble message; opens a SUMO article about
-# using passkeys.
+# Label for the support link in passkey sign-in warning and error messages; opens a SUMO article
+# about using passkeys.
 passkey-authentication-trouble-link = Geçiş anahtarları nasıl kullanılır?
-# User cancelled or dismissed the browser prompt, or no passkey is available / verification failed
-passkey-authentication-error-not-allowed = Geçiş anahtarıyla giriş yapılamadı veya bu seçenek kullanılamıyor. Yeniden deneyin ya da başka bir yöntem seçin.
-# The ceremony timed out before the user responded
-passkey-authentication-error-timeout = Geçiş anahtarı isteği zaman aşımına uğradı. Lütfen yeniden deneyin.
 # Shown in a warning (not error) banner when the passkey sign-in ceremony times out.
 passkey-authentication-error-timeout-v2 = Geçiş anahtarıyla giriş zaman aşımına uğradı. Yeniden deneyin.
-# Browser or platform does not support passkeys
-passkey-authentication-error-not-supported-v2 = Tarayıcınız veya cihazınız geçiş anahtarlarını desteklemiyor.
 
 ## Connect Another Device page
 
