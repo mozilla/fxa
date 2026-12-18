@@ -2,6 +2,8 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+import type { StoredAccountData } from '../storage-utils';
+
 export type SettingsAccessError = 'none' | 'invalid-token' | 'other';
 
 export interface SettingsAccessFacts {
@@ -58,4 +60,21 @@ export function routeSettingsAccess(
   }
 
   return { kind: 'allow' };
+}
+
+export function buildAalUpgradeNavigation(
+  stored: StoredAccountData | undefined
+) {
+  return {
+    to: '/signin_totp_code' as const,
+    options: {
+      state: {
+        email: stored?.email,
+        sessionToken: stored?.sessionToken,
+        uid: stored?.uid,
+        verified: stored?.verified,
+        isSessionAALUpgrade: true,
+      },
+    },
+  };
 }
