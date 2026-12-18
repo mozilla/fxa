@@ -4,6 +4,7 @@
 
 import VerificationMethods from '../../constants/verification-methods';
 import VerificationReasons from '../../constants/verification-reasons';
+import { AuthUiErrors } from '../../lib/auth-errors/auth-errors';
 import { IntegrationType } from '../../models';
 import { MOCK_EMAIL, MOCK_SESSION_TOKEN, MOCK_UID } from '../mocks';
 import { NavigationOptions } from './interfaces';
@@ -15,6 +16,10 @@ import {
 import {
   getPromoOverrides,
   NavPlan,
+  OAuthDecision,
+  OAuthFinishResult,
+  OAuthMode,
+  routeOAuthResult,
   routeSignin,
   SigninCategory,
   SigninDecision,
@@ -49,6 +54,12 @@ const verified = (overrides: Partial<SigninFacts> = {}): SigninFacts => ({
   isSignInWithThirdPartyAuth: false,
   isPasswordlessOtpSignin: false,
   isPasskeySession: false,
+  syncHidePromoAfterLogin: false,
+  handleFxaOAuthLogin: false,
+  thirdPartyAuthNeedsPassword: false,
+  canRelayPromptNoneError: false,
+  promptNoneNeedsConsent: false,
+  isVpnService: false,
   ...overrides,
 });
 
@@ -104,6 +115,34 @@ const toCodePage = (
     hard: false,
     replace: false,
     state: 'signin',
+    ignoresPerformNavigation,
+  },
+});
+
+const toOAuthPage = (
+  category: SigninCategory,
+  to: string,
+  {
+    sendFxaLogin = false,
+    state = 'signin',
+    syncState,
+    ignoresPerformNavigation = false,
+  }: Partial<
+    Pick<NavPlan, 'state' | 'syncState' | 'ignoresPerformNavigation'>
+  > & {
+    sendFxaLogin?: boolean;
+  } = {}
+): SigninDecision => ({
+  kind: 'navigate',
+  sendFxaLogin,
+  resendVerifyCode: false,
+  nav: {
+    category,
+    to,
+    hard: false,
+    replace: true,
+    state,
+    ...(syncState && { syncState }),
     ignoresPerformNavigation,
   },
 });
@@ -298,18 +337,98 @@ describe('routeSignin', () => {
       },
     ],
     [
-      'V4 verified OAuth rows stay on the legacy helpers, with fxaLogin',
+      'V4 verified OAuth native Sync resolves OAuth, with fxaLogin',
       verified({
         integrationKind: 'oauthNative',
         isSync: true,
         handleFxaLogin: true,
       }),
-      { kind: 'legacy', sendFxaLogin: true },
+      { kind: 'oauth-resolve', sendFxaLogin: true, mode: 'verified' },
     ],
     [
-      'V4 verified OAuth web stays on the legacy helpers, with no fxaLogin',
+      'V4 verified OAuth web resolves OAuth, with no fxaLogin',
       verified({ integrationKind: 'oauthWeb', handleFxaLogin: true }),
-      { kind: 'legacy', sendFxaLogin: false },
+      { kind: 'oauth-resolve', sendFxaLogin: false, mode: 'verified' },
+    ],
+    [
+      'V4 verified pairing resolves OAuth',
+      verified({ integrationKind: 'pairing' }),
+      { kind: 'oauth-resolve', sendFxaLogin: false, mode: 'verified' },
+    ],
+    [
+      'O1 third-party auth that needs a password goes to set_password first',
+      verified({
+        integrationKind: 'oauthNative',
+        isSync: true,
+        handleFxaLogin: true,
+        isSignInWithThirdPartyAuth: true,
+        thirdPartyAuthNeedsPassword: true,
+      }),
+      toOAuthPage('set-password', `/post_verify/set_password?${QP.slice(1)}`, {
+        sendFxaLogin: true,
+        state: 'signin+sync',
+        syncState: { passwordCreationReason: 'third_party_auth' },
+      }),
+    ],
+    [
+      'O1 in the U4 passthrough ignores performNavigation',
+      unverified({
+        integrationKind: 'oauthWeb',
+        isSignInWithThirdPartyAuth: true,
+        thirdPartyAuthNeedsPassword: true,
+      }),
+      toOAuthPage('set-password', `/post_verify/set_password?${QP.slice(1)}`, {
+        state: 'signin+sync',
+        syncState: { passwordCreationReason: 'third_party_auth' },
+        ignoresPerformNavigation: true,
+      }),
+    ],
+    [
+      'O1 needs thirdPartyAuthNeedsPassword, not only third-party auth',
+      verified({
+        integrationKind: 'oauthWeb',
+        isSignInWithThirdPartyAuth: true,
+      }),
+      { kind: 'oauth-resolve', sendFxaLogin: false, mode: 'verified' },
+    ],
+    [
+      'O2 an AAL2 RP with no account TOTP goes to inline_totp_setup',
+      verified({
+        integrationKind: 'oauthWeb',
+        wantsTwoStepAuthentication: true,
+        accountHasTotp: false,
+      }),
+      toOAuthPage('inline-totp-setup', `/inline_totp_setup${QP}`),
+    ],
+    [
+      'O2 needs accountHasTotp false, not unknown',
+      verified({
+        integrationKind: 'oauthWeb',
+        wantsTwoStepAuthentication: true,
+      }),
+      { kind: 'oauth-resolve', sendFxaLogin: false, mode: 'verified' },
+    ],
+    [
+      'O3 prompt=none that needs consent is an error',
+      verified({
+        integrationKind: 'oauthWeb',
+        canRelayPromptNoneError: true,
+        promptNoneNeedsConsent: true,
+      }),
+      {
+        kind: 'error',
+        sendFxaLogin: false,
+        error: 'PROMPT_NONE_CONSENT_REQUIRED',
+      },
+    ],
+    [
+      'O3 also applies in the U4 passthrough',
+      unverified({ integrationKind: 'oauthWeb', promptNoneNeedsConsent: true }),
+      {
+        kind: 'error',
+        sendFxaLogin: false,
+        error: 'PROMPT_NONE_CONSENT_REQUIRED',
+      },
     ],
     [
       'V2, N3 no fxaLogin outside the web channel, soft /settings',
@@ -464,6 +583,249 @@ describe('routeSignin', () => {
   });
 });
 
+describe('routeOAuthResult', () => {
+  const UNVERIFIED = AuthUiErrors.UNVERIFIED_SESSION.errno!;
+  const TOTP_REQUIRED = AuthUiErrors.TOTP_REQUIRED.errno!;
+  const ACR = AuthUiErrors.INSUFFICIENT_ACR_VALUES.errno!;
+  const REDIRECT = 'https://rp.example.com/?code=c';
+  const ok: OAuthFinishResult = { ok: true, redirect: REDIRECT };
+  const failed = (errno?: number): OAuthFinishResult => ({ ok: false, errno });
+  const oauthWeb = (overrides: Partial<SigninFacts> = {}) =>
+    verified({ integrationKind: 'oauthWeb', ...overrides });
+  const nativeSync = (overrides: Partial<SigninFacts> = {}) =>
+    verified({
+      integrationKind: 'oauthNative',
+      isSync: true,
+      handleFxaOAuthLogin: true,
+      ...overrides,
+    });
+
+  const toPage = (
+    category: SigninCategory,
+    to: string,
+    {
+      sendFxaOAuthLogin = false,
+      logLoginError = false,
+      resendVerifyCode = false,
+      ...nav
+    }: Partial<NavPlan> & {
+      sendFxaOAuthLogin?: boolean;
+      logLoginError?: boolean;
+      resendVerifyCode?: boolean;
+    } = {}
+  ): OAuthDecision => ({
+    kind: 'navigate',
+    sendFxaOAuthLogin,
+    logLoginError,
+    resendVerifyCode,
+    nav: {
+      category,
+      to,
+      hard: false,
+      replace: true,
+      state: 'no-state',
+      ignoresPerformNavigation: false,
+      ...nav,
+    },
+  });
+
+  it.each<[string, SigninFacts, OAuthMode, OAuthFinishResult, OAuthDecision]>([
+    [
+      'O4-e7 any other error passes through with no Glean error',
+      oauthWeb(),
+      'verified',
+      failed(110),
+      { kind: 'error', logLoginError: false, error: 'passthrough' },
+    ],
+    [
+      'O4-e7 an error with no errno passes through',
+      oauthWeb(),
+      'verified',
+      failed(),
+      { kind: 'error', logLoginError: false, error: 'passthrough' },
+    ],
+    [
+      'O4-e2 an unmet ACR level is an error when the RP takes error redirects',
+      oauthWeb({ canRelayPromptNoneError: true }),
+      'verified',
+      failed(ACR),
+      {
+        kind: 'error',
+        logLoginError: true,
+        error: 'UNMET_AUTHENTICATION_REQUIREMENTS',
+      },
+    ],
+    [
+      'O4-e3 prompt=none with an unverified session is an error',
+      oauthWeb({ isPromptNoneRequest: true }),
+      'verified',
+      failed(UNVERIFIED),
+      { kind: 'error', logLoginError: true, error: 'PROMPT_NONE_UNVERIFIED' },
+    ],
+    [
+      'O4-e4 quirk: an unverified session goes to signin_token_code with no resend',
+      oauthWeb({ verificationMethod: VerificationMethods.EMAIL_OTP }),
+      'verified',
+      failed(UNVERIFIED),
+      toPage('verify-token-code', `/signin_token_code${QP}`, {
+        state: 'signin',
+        logLoginError: true,
+      }),
+    ],
+    [
+      'U7, U5 the passthrough resends the code and ignores performNavigation',
+      unverified({ integrationKind: 'oauthWeb' }),
+      'unverified-passthrough',
+      failed(UNVERIFIED),
+      toPage('verify-token-code', `/signin_token_code${QP}`, {
+        state: 'signin',
+        logLoginError: true,
+        resendVerifyCode: true,
+        ignoresPerformNavigation: true,
+      }),
+    ],
+    [
+      'O4-e5 a TOTP account goes to signin_totp_code',
+      oauthWeb({ verificationMethod: VerificationMethods.TOTP_2FA }),
+      'verified',
+      failed(UNVERIFIED),
+      toPage('verify-totp', `/signin_totp_code${QP}`, {
+        state: 'signin',
+        logLoginError: true,
+      }),
+    ],
+    [
+      'O4-e6 TOTP required with no TOTP method goes to inline_totp_setup',
+      oauthWeb(),
+      'verified',
+      failed(TOTP_REQUIRED),
+      toPage('inline-totp-setup', `/inline_totp_setup${QP}`, {
+        state: 'signin',
+        logLoginError: true,
+      }),
+    ],
+    [
+      'O4-e6 quirk: an unmet ACR level with no error redirect goes to inline_totp_setup',
+      oauthWeb(),
+      'verified',
+      failed(ACR),
+      toPage('inline-totp-setup', `/inline_totp_setup${QP}`, {
+        state: 'signin',
+        logLoginError: true,
+      }),
+    ],
+    [
+      'O5, V5 passwordless Sync setup sends fxaOAuthLogin',
+      nativeSync({ offersPasswordlessSyncSetup: true }),
+      'verified',
+      ok,
+      toPage(
+        'inline-passwordless-sync-setup',
+        `/inline_passwordless_sync_setup${QP}`,
+        { sendFxaOAuthLogin: true }
+      ),
+    ],
+    [
+      'O5 skipped for a Send Tab entrypoint, O6 goes to /pair',
+      nativeSync({
+        offersPasswordlessSyncSetup: true,
+        isSendTabEntrypoint: true,
+      }),
+      'verified',
+      ok,
+      toPage('pair', `/pair${QP}`, {
+        state: 'signin+sync',
+        syncState: { origin: 'signin', pairReason: 'password_login' },
+        sendFxaOAuthLogin: true,
+      }),
+    ],
+    [
+      'O6 V5 Sync goes to /pair, no fxaOAuthLogin when handleFxaOAuthLogin is false',
+      nativeSync({ handleFxaOAuthLogin: false }),
+      'verified',
+      ok,
+      toPage('pair', `/pair${QP}`, {
+        state: 'signin+sync',
+        syncState: { origin: 'signin', pairReason: 'password_login' },
+      }),
+    ],
+    [
+      'O6 OAuth Sync with the CMS promo flag goes to /settings',
+      nativeSync({
+        cmsHidePromoAfterLogin: true,
+        showSignupConfirmedSync: true,
+      }),
+      'verified',
+      ok,
+      toPage('settings', `/settings${QP}`, {
+        state: 'signin+sync',
+        sendFxaOAuthLogin: true,
+      }),
+    ],
+    [
+      'O6 Sync shows the recovery key promo',
+      nativeSync({ showInlineRecoveryKeySetup: true }),
+      'verified',
+      ok,
+      toPage(
+        'inline-recovery-key-setup',
+        `/inline_recovery_key_setup${QP}&pairReason=password_login`,
+        { state: 'signin+sync', sendFxaOAuthLogin: true }
+      ),
+    ],
+    [
+      'O7 a Firefox non-Sync client (Relay) goes to /settings',
+      nativeSync({ isSync: false, isFirefoxNonSync: true }),
+      'verified',
+      ok,
+      toPage('settings', '/settings', { sendFxaOAuthLogin: true }),
+    ],
+    [
+      'O7 VPN goes to service_welcome',
+      nativeSync({ isSync: false, isFirefoxNonSync: true, isVpnService: true }),
+      'verified',
+      ok,
+      toPage('service-welcome', '/post_verify/service_welcome', {
+        state: 'service-welcome',
+        sendFxaOAuthLogin: true,
+      }),
+    ],
+    [
+      'O7 no fxaOAuthLogin in the passthrough mode',
+      nativeSync({ isSync: false, isFirefoxNonSync: true }),
+      'unverified-passthrough',
+      ok,
+      toPage('settings', '/settings', { ignoresPerformNavigation: true }),
+    ],
+    [
+      'O8 an OAuth web RP gets a hard redirect and no fxaOAuthLogin',
+      oauthWeb({ handleFxaOAuthLogin: true }),
+      'verified',
+      ok,
+      toPage('rp-redirect', REDIRECT, { hard: true }),
+    ],
+    [
+      'O8 an untrusted RP gets the signin_permissions pseudo-redirect',
+      oauthWeb(),
+      'verified',
+      { ok: true, redirect: `/signin_permissions${QP}` },
+      toPage('rp-redirect', `/signin_permissions${QP}`, { hard: true }),
+    ],
+    [
+      'U7 the passthrough redirect ignores performNavigation',
+      unverified({ integrationKind: 'oauthWeb' }),
+      'unverified-passthrough',
+      ok,
+      toPage('rp-redirect', REDIRECT, {
+        hard: true,
+        ignoresPerformNavigation: true,
+      }),
+    ],
+  ])('%s', (_name, facts, mode, result, expected) => {
+    expect(routeOAuthResult(facts, mode, result)).toEqual(expected);
+  });
+});
+
 describe('getPromoOverrides', () => {
   const cleared = {
     showInlinePasswordlessSyncSetup: false,
@@ -566,6 +928,28 @@ describe('toSigninFacts', () => {
     expect(toSigninFacts(baseOptions({ integration })).integrationKind).toEqual(
       kind
     );
+  });
+
+  it('sets the stage O facts from the caller and the integration', () => {
+    expect(
+      toSigninFacts(
+        baseOptions({
+          integration: createMockSigninOAuthNativeSyncIntegration(),
+          isSignInWithThirdPartyAuth: true,
+          accountHasTotp: false,
+          handleFxaOAuthLogin: true,
+          syncHidePromoAfterLogin: true,
+        })
+      )
+    ).toMatchObject({
+      thirdPartyAuthNeedsPassword: true,
+      accountHasTotp: false,
+      handleFxaOAuthLogin: true,
+      syncHidePromoAfterLogin: true,
+      canRelayPromptNoneError: false,
+      promptNoneNeedsConsent: false,
+      isVpnService: false,
+    });
   });
 
   it('sets cmsHidePromoAfterLogin from the CMS feature flag', () => {
