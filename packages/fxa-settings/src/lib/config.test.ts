@@ -49,6 +49,36 @@ describe('readConfigMeta', () => {
     expect((config as any).widow).toBeDefined();
     expect((config as any).widow).toStrictEqual(data.widow);
   });
+
+  it('keeps the auth state machine flags and replaces the flow list whole', () => {
+    update({ featureFlags: { authStateMachineFlows: ['reset', 'signup'] } });
+    const featureFlags = {
+      authStateMachineFlows: ['signin'],
+      authStateMachineUrlOverride: true,
+    };
+
+    readConfigMeta(() => {
+      return {
+        getAttribute() {
+          return encodeURIComponent(JSON.stringify({ featureFlags }));
+        },
+      };
+    });
+
+    expect(config.featureFlags?.authStateMachineFlows).toStrictEqual([
+      'signin',
+    ]);
+    expect(config.featureFlags?.authStateMachineUrlOverride).toBe(true);
+  });
+});
+
+describe('getDefault', () => {
+  it('turns the auth state machine flows and the URL override off', () => {
+    expect(getDefault().featureFlags).toMatchObject({
+      authStateMachineFlows: [],
+      authStateMachineUrlOverride: false,
+    });
+  });
 });
 
 describe('decode', () => {

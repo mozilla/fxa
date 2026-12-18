@@ -105,6 +105,37 @@ describe('settings', () => {
     });
   });
 
+  describe('auth state machine flags', () => {
+    it('serves both flags in the meta config', () => {
+      const { modifySettingsStatic } = proxyquire('./settings', {
+        fs: {
+          readFileSync: () =>
+            '<meta name="fxa-config" content="__SERVER_CONFIG__" />',
+        },
+        './configuration': {
+          get: (key) =>
+            ({
+              env: 'production',
+              flow_id_key: 'key',
+              'featureFlags.authStateMachineFlows': ['signin'],
+              'featureFlags.authStateMachineUrlOverride': true,
+            })[key] || '',
+        },
+        '../../../../dist/libs/shared/l10n': {
+          supportedLanguages: [],
+          rtlLocales: [],
+          '@noCallThru': true,
+        },
+      });
+      const res = mockRes();
+      modifySettingsStatic({ path: '/' }, res);
+
+      const { featureFlags } = injectedConfig(res.send.args[0][0]);
+      assert.deepStrictEqual(featureFlags.authStateMachineFlows, ['signin']);
+      assert.strictEqual(featureFlags.authStateMachineUrlOverride, true);
+    });
+  });
+
   describe('nova theme flag', () => {
     const novaHtml =
       '<html data-theme="__NOVA_THEME__"><meta name="fxa-config" content="__SERVER_CONFIG__" /></html>';
