@@ -55,6 +55,7 @@ import firefox from '../../../lib/channels/firefox';
 import VerificationMethods from '../../../constants/verification-methods';
 import VerificationReasons from '../../../constants/verification-reasons';
 import GleanMetrics from '../../../lib/glean';
+import { routePasswordlessConfirmed } from './routing';
 
 export const viewName = 'signin-passwordless-code';
 
@@ -302,13 +303,31 @@ const SigninPasswordlessCode = ({
         authClient,
       };
 
+      const routingFacts = {
+        isSignup,
+        isSync: integration.isSync(),
+        isFirefoxNonSync: integration.isFirefoxNonSync(),
+        mergePromptPassed: false,
+        requiresPassword: integration.requiresPasswordForLogin(
+          useFxAStatusResult.supportsKeysOptionalLogin
+        ),
+        isTotpAccount: result.verificationMethod === 'totp-2fa',
+        isSyncDesktopV3: isSyncDesktopV3Integration(integration),
+        isOAuth: isOAuthIntegration(integration),
+        wantsTwoStepAuthentication:
+          isOAuthIntegration(integration) &&
+          integration.wantsTwoStepAuthentication(),
+        isWeb: isWebIntegration(integration),
+        hasRedirectTo:
+          isWebIntegration(integration) && !!integration.data.redirectTo,
+        isRedirectToValid: webRedirectCheck.isValid,
+      };
+      let route = routePasswordlessConfirmed(routingFacts);
+
       // For existing users signing into Sync (signin flow), show merge warning
       // before navigating to set password. For signup flows, the warning was
       // already shown on the email-first page.
-      if (
-        (integration.isSync() || integration.isFirefoxNonSync()) &&
-        !isSignup
-      ) {
+      if (route === 'merge-prompt') {
         const canLink = await ensureCanLinkAcountOrRedirect({
           email,
           uid: result.uid,
@@ -318,144 +337,150 @@ const SigninPasswordlessCode = ({
         if (!canLink) {
           return;
         }
+        route = routePasswordlessConfirmed({
+          ...routingFacts,
+          mergePromptPassed: true,
+        });
       }
 
-      // Flows that need encryption keys (unwrapBKey) require a password first:
-      // Sync always, and non-Sync Firefox clients that want keys (e.g. VPN) when
-      // the browser hasn't decoupled Sync. Route to set_password without sending
-      // any web channel messages — they're sent after the password is created,
-      // once keys are available. TOTP accounts must verify first
-      // since /password/create requires a verifiedSessionToken.
-      if (
-        integration.requiresPasswordForLogin(
-          useFxAStatusResult.supportsKeysOptionalLogin
-        )
-      ) {
-        const accountData = {
-          uid: result.uid,
-          sessionToken: result.sessionToken,
-          email,
-          verified: result.verified,
-          lastLogin: Date.now(),
-        };
-        currentAccount(accountData);
-        setCurrentAccount(result.uid);
+      switch (route) {
+        // Flows that need encryption keys (unwrapBKey) require a password first:
+        // Sync always, and non-Sync Firefox clients that want keys (e.g. VPN) when
+        // the browser hasn't decoupled Sync. Route to set_password without sending
+        // any web channel messages — they're sent after the password is created,
+        // once keys are available. TOTP accounts must verify first
+        // since /password/create requires a verifiedSessionToken.
+        case 'totp-code':
+        case 'set-password': {
+          const accountData = {
+            uid: result.uid,
+            sessionToken: result.sessionToken,
+            email,
+            verified: result.verified,
+            lastLogin: Date.now(),
+          };
+          currentAccount(accountData);
+          setCurrentAccount(result.uid);
 
-        if (result.verificationMethod === 'totp-2fa') {
-          navigateWithQuery('/signin_totp_code', {
-            replace: true,
-            state: {
-              email,
-              uid: result.uid,
-              sessionToken: result.sessionToken,
-              emailVerified: true,
-              sessionVerified: false,
-              verificationMethod: result.verificationMethod,
-              verificationReason: result.verificationReason || 'login',
-              isPasswordlessOtpSignin: true,
-            },
-          });
-        } else {
-          navigateWithQuery('/post_verify/set_password', {
-            replace: true,
-            state: {
-              passwordCreationReason: 'otp',
-            },
-          });
+          if (route === 'totp-code') {
+            navigateWithQuery('/signin_totp_code', {
+              replace: true,
+              state: {
+                email,
+                uid: result.uid,
+                sessionToken: result.sessionToken,
+                emailVerified: true,
+                sessionVerified: false,
+                verificationMethod: result.verificationMethod,
+                verificationReason: result.verificationReason || 'login',
+                isPasswordlessOtpSignin: true,
+              },
+            });
+          } else {
+            navigateWithQuery('/post_verify/set_password', {
+              replace: true,
+              state: {
+                passwordCreationReason: 'otp',
+              },
+            });
+          }
+          return;
         }
-        return;
-      }
-
-      if (isSignup) {
-        if (isSyncDesktopV3Integration(integration)) {
+        case 'signup-sync-v3': {
           const { to } = getSyncNavigate(location.search, {
             showSignupConfirmedSync: true,
             origin: 'signup',
           });
           navigate(to);
-        } else if (isOAuthIntegration(integration)) {
-          // Check to see if the relier wants TOTP
+          break;
+        }
+        case 'signup-inline-totp':
           // Certain reliers (currently AMO only) may require users to set up 2FA / TOTP
           // before they can be redirected back to the RP.
           // Newly created accounts wouldn't have this so let's redirect them to inline_totp_setup.
-          if (integration.wantsTwoStepAuthentication()) {
-            navigateWithQuery('/inline_totp_setup', {
-              state: {
-                email,
-                uid: result.uid,
-                sessionToken: result.sessionToken,
-                verificationReason: 'signup',
-                verified: true,
-              },
+          navigateWithQuery('/inline_totp_setup', {
+            state: {
+              email,
+              uid: result.uid,
+              sessionToken: result.sessionToken,
+              verificationReason: 'signup',
+              verified: true,
+            },
+          });
+          return;
+        case 'signup-oauth-resolve': {
+          // `scope` is the server-resolved scope per ADR 0049, only
+          // forwarded to Firefox via fxaOAuthLogin; ignored otherwise.
+          const { redirect, code, state, scope, error } =
+            await finishOAuthFlowHandler(
+              result.uid,
+              result.sessionToken,
+              undefined,
+              undefined
+            );
+          if (error) {
+            setLocalizedErrorBannerMessage(
+              getLocalizedErrorMessage(ftlMsgResolver, error)
+            );
+            return;
+          }
+
+          if (integration.isFirefoxNonSync()) {
+            firefox.fxaOAuthLogin({
+              action: 'signup',
+              code,
+              redirect,
+              state,
+              scope,
+              services: integration.getWebChannelServices(),
+            });
+            const { error: navError } =
+              await handleNavigation(navigationOptions);
+            if (navError) {
+              setLocalizedErrorBannerMessage(
+                getLocalizedErrorMessage(ftlMsgResolver, navError)
+              );
+            }
+          } else {
+            // Navigate to relying party
+            hardNavigate(redirect, {
+              newAccountVerification: 'true',
             });
             return;
-          } else {
-            // `scope` is the server-resolved scope per ADR 0049, only
-            // forwarded to Firefox via fxaOAuthLogin; ignored otherwise.
-            const { redirect, code, state, scope, error } =
-              await finishOAuthFlowHandler(
-                result.uid,
-                result.sessionToken,
-                undefined,
-                undefined
-              );
-            if (error) {
-              setLocalizedErrorBannerMessage(
-                getLocalizedErrorMessage(ftlMsgResolver, error)
-              );
-              return;
-            }
-
-            if (integration.isFirefoxNonSync()) {
-              firefox.fxaOAuthLogin({
-                action: 'signup',
-                code,
-                redirect,
-                state,
-                scope,
-                services: integration.getWebChannelServices(),
-              });
-              const { error: navError } =
-                await handleNavigation(navigationOptions);
-              if (navError) {
-                setLocalizedErrorBannerMessage(
-                  getLocalizedErrorMessage(ftlMsgResolver, navError)
-                );
-              }
-            } else {
-              // Navigate to relying party
-              hardNavigate(redirect, {
-                newAccountVerification: 'true',
-              });
-              return;
-            }
           }
-        } else if (isWebIntegration(integration)) {
-          if (integration.data.redirectTo) {
-            if (webRedirectCheck.isValid) {
-              hardNavigate(integration.data.redirectTo);
-            } else if (webRedirectCheck?.localizedInvalidRedirectError) {
-              // Even if the code submission is successful, show the user this error
-              // message if the redirect is invalid to match parity with content-server.
-              // This may but may be revisited when we look at our signup flows as a whole.
-              console.error(
-                'webRedirectCheckError',
-                webRedirectCheck.localizedInvalidRedirectError
-              );
-              setLocalizedErrorBannerMessage(
-                webRedirectCheck.localizedInvalidRedirectError
-              );
-            }
-          } else {
-            goToSettingsWithAlertSuccess();
-          }
+          break;
         }
-      } else {
-        const { error: navError } = await handleNavigation(navigationOptions);
-        if (navError) {
-          setLocalizedErrorBannerMessage(
-            getLocalizedErrorMessage(ftlMsgResolver, navError)
-          );
+        case 'signup-web-redirect':
+          // The router returns this only when redirectTo is set.
+          hardNavigate(integration.data.redirectTo!);
+          break;
+        case 'signup-web-redirect-invalid':
+          if (webRedirectCheck?.localizedInvalidRedirectError) {
+            // Even if the code submission is successful, show the user this error
+            // message if the redirect is invalid to match parity with content-server.
+            // This may but may be revisited when we look at our signup flows as a whole.
+            console.error(
+              'webRedirectCheckError',
+              webRedirectCheck.localizedInvalidRedirectError
+            );
+            setLocalizedErrorBannerMessage(
+              webRedirectCheck.localizedInvalidRedirectError
+            );
+          }
+          break;
+        case 'signup-web-settings':
+          goToSettingsWithAlertSuccess();
+          break;
+        case 'signup-none':
+          break;
+        case 'signin': {
+          const { error: navError } = await handleNavigation(navigationOptions);
+          if (navError) {
+            setLocalizedErrorBannerMessage(
+              getLocalizedErrorMessage(ftlMsgResolver, navError)
+            );
+          }
+          break;
         }
       }
     } catch (error: any) {
