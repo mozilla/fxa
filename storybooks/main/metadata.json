@@ -1,8 +1,8 @@
 {
-  "commit": "feba2e125391162abd0a055f089b659cc4b5ea30",
-  "summary": "refactor(settings): extract the post-2FA set-password check (#22050)",
-  "description": "Because:\n- The post-2FA set-password rule was written 3 times in fxa-settings.\n- The 3 copies can drift apart.\n\nThis commit:\n- Adds the pure function needsPasswordAfterSecondFactor.\n- Uses it in the TOTP, recovery code and recovery phone pages.\n- Removes the unused local isPasswordlessSignin variables.\n- Adds characterization tests for each page and a table test.\n\nCloses FXA-15365\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797628455000,
+  "commit": "d574f2a36051f518e4260b32b21f907f43a27a36",
+  "summary": "refactor(settings): route verified non-OAuth sign-in through routeSignin (#22051)",
+  "description": "Because:\n\n* Verified non-OAuth sign-in still used getNonOAuthNavigationTarget outside the pure router.\n\nThis commit:\n\n* Makes routeSignin decide rows V2 and N1-N3, with N1 through getSyncNavigate.\n* Adds a 'no-state' NavPlan state and builds the signin+sync state in the executor.\n* Deletes getNonOAuthNavigationTarget.\n* Adds routeSignin.test.ts rows for V2 and N1-N3.\n\nCloses FXA-15363\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797628579000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

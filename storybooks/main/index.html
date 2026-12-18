@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit feba2e125391162abd0a055f089b659cc4b5ea30</title>
+  <title>Storybooks for commit d574f2a36051f518e4260b32b21f907f43a27a36</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit feba2e125391162abd0a055f089b659cc4b5ea30</h1>
+  <h1>Storybooks for commit d574f2a36051f518e4260b32b21f907f43a27a36</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,21 +32,22 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/18/2026, 9:14:15 PM UTC</dd>
+    <dd>12/18/2026, 9:16:19 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>refactor(settings): extract the post-2FA set-password check (#22050)</pre></dd>
+    <dd><pre>refactor(settings): route verified non-OAuth sign-in through routeSignin (#22051)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
-- The post-2FA set-password rule was written 3 times in fxa-settings.
-- The 3 copies can drift apart.
+
+* Verified non-OAuth sign-in still used getNonOAuthNavigationTarget outside the pure router.
 
 This commit:
-- Adds the pure function needsPasswordAfterSecondFactor.
-- Uses it in the TOTP, recovery code and recovery phone pages.
-- Removes the unused local isPasswordlessSignin variables.
-- Adds characterization tests for each page and a table test.
 
-Closes FXA-15365
+* Makes routeSignin decide rows V2 and N1-N3, with N1 through getSyncNavigate.
+* Adds a &#039;no-state&#039; NavPlan state and builds the signin+sync state in the executor.
+* Deletes getNonOAuthNavigationTarget.
+* Adds routeSignin.test.ts rows for V2 and N1-N3.
+
+Closes FXA-15363
 
 Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
