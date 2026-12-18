@@ -18,7 +18,6 @@ import {
   useAuthClient,
   isOAuthWebIntegration,
 } from '../../models';
-import { isSendTabEntrypoint } from '../../lib/utilities';
 import { FtlMsgResolver } from 'fxa-react/lib/utils';
 import { useNavigateWithQuery } from '../../lib/hooks';
 import { hardNavigate } from 'fxa-react/lib/utils';
@@ -29,6 +28,14 @@ import { integrationNeedsPermissions } from '../../lib/oauth/permissions';
 import GleanMetrics from '../../lib/glean';
 import { OAuthData } from '../../lib/oauth/hooks';
 import AuthenticationMethods from '../../constants/authentication-methods';
+import {
+  getPromoOverrides,
+  routeSignin,
+  shouldResendVerifyCode,
+  SigninDecision,
+  SigninFacts,
+  toSigninFacts,
+} from './routeSignin';
 
 interface NavigationTarget {
   to: string;
@@ -270,27 +277,8 @@ export const cachedSignIn = async (
   }
 };
 
-/**
- * Whether the password-free passkey opt-in may follow this sign-in: the wrap
- * material has to belong to the account that just signed in, and the offer only
- * makes sense on the OAuth Sync destination it enrols for.
- */
-export function shouldShowPasswordlessSyncSetup(
-  pendingWrap: { uid: hexstring } | undefined,
-  signinData: Pick<
-    NavigationOptions['signinData'],
-    'uid' | 'emailVerified' | 'sessionVerified'
-  >,
-  integration: NavigationOptions['integration']
-): boolean {
-  return (
-    pendingWrap?.uid === signinData.uid &&
-    isOAuthIntegration(integration) &&
-    integration.isSync() &&
-    signinData.emailVerified &&
-    signinData.sessionVerified
-  );
-}
+// utils.test.ts imports it from here.
+export { shouldShowPasswordlessSyncSetup } from './routeSignin';
 
 // In Backbone and React, 'confirm_signup_code' and 'signin_token_code' send key
 // and token data up to Sync with fxa_login and then the CAD/pair page (currently
@@ -303,193 +291,79 @@ export function shouldShowPasswordlessSyncSetup(
 // data back to Backbone. This means temporarily we need to send the sync data up
 // _before_ we hard navigate to CAD/pair in these flows.
 export async function handleNavigation(navigationOptions: NavigationOptions) {
-  const { navigate, integration } = navigationOptions;
-  const isOAuth = isOAuthIntegration(integration);
-  const isWebChannelIntegration =
-    integration.isSync() || integration.isFirefoxNonSync();
-  const wantsTwoStepAuthentication =
-    isOAuthWebIntegration(integration) &&
-    integration.wantsTwoStepAuthentication();
-  const wantsKeys = integration.wantsKeys();
+  const facts = toSigninFacts(navigationOptions);
+  // A copy keeps the caller's object as it was; the legacy helpers read the overrides.
+  const options = { ...navigationOptions, ...getPromoOverrides(facts) };
+  return executeSigninDecision(options, facts, routeSignin(facts));
+}
 
-  // Settings-originated AAL upgrades return to /settings. This is the one
-  // carve-out: the user was redirected from Settings to enter TOTP (they don't
-  // have the OAuth query parameters to begin a sign-in flow). Every other
-  // step-up — RP-initiated, i.e. acr_values/max_age — is NOT flagged
-  // isSessionAALUpgrade and falls through to complete the OAuth flow back to the
-  // RP below. This flow also doesn't need Sync web channel messages.
-  if (navigationOptions.isSessionAALUpgrade) {
-    navigate('/settings');
-    return { error: undefined };
+// Effect order: fxaLogin, finishOAuthFlowHandler (with its Glean error),
+// sessionResendVerifyCode, fxaOAuthLogin, then navigation.
+async function executeSigninDecision(
+  options: NavigationOptions,
+  facts: SigninFacts,
+  decision: SigninDecision
+): Promise<{ error?: AuthError }> {
+  const { navigate } = options;
+  if (decision.sendFxaLogin) {
+    sendFxaLogin(options);
   }
 
-  // A passkey ceremony leaves wrap material only when the password-free
-  // offer should follow; the overrides below may still withdraw it.
-  navigationOptions.showInlinePasswordlessSyncSetup =
-    shouldShowPasswordlessSyncSetup(
-      navigationOptions.sensitiveDataClient?.PasskeyWrapData,
-      navigationOptions.signinData,
-      integration
-    );
+  switch (decision.kind) {
+    case 'error':
+      return { error: new OAuthError(decision.error) };
 
-  // Check CMS fleature flags to determine if we should hide promos, the
-  // default is to navigate to settings
-  const cmsInfo = integration?.getCmsInfo();
-  if (
-    cmsInfo?.shared.featureFlags?.syncHidePromoAfterLogin &&
-    integration.isSync()
-  ) {
-    navigationOptions.showInlinePasswordlessSyncSetup = false;
-    navigationOptions.showInlineRecoveryKeySetup = false;
-    navigationOptions.showSignupConfirmedSync = false;
-    navigationOptions.syncHidePromoAfterLogin = true;
-  }
-
-  // Send Tab entrypoints skip intermediate pages (inline recovery key, signup
-  // confirmed sync) and go directly to the /pair choice screen.
-  if (
-    isSendTabEntrypoint(integration.data?.entrypoint) &&
-    integration.isSync()
-  ) {
-    navigationOptions.showInlinePasswordlessSyncSetup = false;
-    navigationOptions.showInlineRecoveryKeySetup = false;
-    navigationOptions.showSignupConfirmedSync = false;
-  }
-
-  // When a session is unverified, we need to redirect to the appropriate page depending on status of
-  // the account and the integration being used.
-  // There are 3 types of unverified sessions:
-  // A. User has 2FA and hasn't entered their code yet
-  // B. User has requested scoped keys (Sync flow) and needs to enter an OTP code
-  // C. User hasn't logged in in a while, or other heiruistics determined by auth-server
-  //
-  // The following cases are handled:
-  // 1. Users that don't have a verified _email_ always get redirected to confirm signup
-  // 2. Users with type A session always get redirected to confirm TOTP
-  // 3. Users with type B session always get redirected to confirm email
-  // 4. Users with type C session going through an RP flow that requires two-step authentication
-  //    always get redirected to confirm email, before setting up TOTP
-  // 5. Users with type C session going through a normal RP redirect flow will be allowed to
-  //    continue onward without getting prompted for a code, unless the RP is in `servicesWithEmailVerification`.
-  //    If they try to use Settings with this session later, they will be prompted then.
-  // 6. WebIntegrations (ie Settings) are always redirected to confirm email
-  // 7. Users that are forced to change their password always get redirected to confirm email
-  const isFullyVerified =
-    navigationOptions.signinData.emailVerified &&
-    navigationOptions.signinData.sessionVerified;
-
-  if (!isFullyVerified) {
-    const { to, locationState } =
-      getUnverifiedNavigationTarget(navigationOptions);
-
-    if (
-      isWebChannelIntegration &&
-      navigationOptions.handleFxaLogin === true &&
-      // If the _next page_ is `signin_totp_code`, we don't want to send this
-      // because we end up sending it twice with the first message containing
-      // `verified: false`, causing a Sync sign-in issue (see FXA-9837).
-      !to?.includes('signin_totp_code')
-    ) {
-      sendFxaLogin(navigationOptions);
-    }
-
-    const requiresVerificationPage =
-      navigationOptions.signinData.verificationReason ===
-        VerificationReasons.SIGN_UP ||
-      navigationOptions.signinData.verificationMethod ===
-        VerificationMethods.TOTP_2FA ||
-      navigationOptions.signinData.verificationReason ===
-        VerificationReasons.CHANGE_PASSWORD ||
-      navigationOptions.isServiceWithEmailVerification ||
-      wantsTwoStepAuthentication ||
-      wantsKeys;
-
-    // prompt=none forbids interaction, and every destination behind this flag
-    // is a verification page. Fail before a code is sent, whether the container
-    // relays that to the RP or renders it. An unverified session is not an
-    // unmet authentication _level_ — that's errno 170, in
-    // getOAuthNavigationTarget.
-    if (requiresVerificationPage && navigationOptions.isPromptNoneRequest) {
-      return { error: new OAuthError('PROMPT_NONE_UNVERIFIED') };
-    }
-
-    // Case 5 above: an RP flow outside servicesWithEmailVerification goes
-    // straight to the grant. The server refuses it for a mustVerify session
-    // (errno 138) and the destination becomes the code page instead.
-    const oauthTarget =
-      !requiresVerificationPage && isOAuthWebIntegration(integration)
-        ? await getOAuthNavigationTarget(navigationOptions)
-        : undefined;
-    if (oauthTarget?.error) {
-      return { error: oauthTarget.error };
-    }
-
-    // If we are about to direct a user to an email-OTP verification page
-    // (/signin_token_code for an unverified session, or /confirm_signup_code for an
-    // unverified email) and we know their session isn't fully verified, then send them
-    // an otp code. Sending here couples the email with the actual navigation action.
-    // For /signin_token_code this is the only send: the login/reauth calls that
-    // reach here pass `sendSigninVerificationEmail: false` so the auth-server does
-    // not send its own copy, and the cached-signin paths perform no server-side
-    // login at all. /confirm_signup_code is unchanged from before — the server
-    // still sends there, because this resend produces a different template
-    // (`verifyShortCode`) for an unverified primary email (FXA-14109).
-    //
-    // prompt=none forbids mail as well as UI. It reaches neither page — it is
-    // failed above, or granted silently without one — and the guard keeps that
-    // true if a future destination lands here.
-    const destination = oauthTarget ? oauthTarget.to : to;
-    if (
-      !navigationOptions.isPromptNoneRequest &&
-      (destination?.includes('signin_token_code') ||
-        destination?.includes('confirm_signup_code')) &&
-      navigationOptions.signinData.sessionToken &&
-      navigationOptions.signinData.verificationMethod ===
-        VerificationMethods.EMAIL_OTP
-    ) {
-      await navigationOptions.authClient.sessionResendVerifyCode(
-        navigationOptions.signinData.sessionToken
-      );
-    }
-
-    if (requiresVerificationPage) {
-      performNavigation({ navigate, to, locationState });
+    case 'navigate': {
+      const { nav } = decision;
+      if (decision.resendVerifyCode) {
+        await options.authClient.sessionResendVerifyCode(
+          options.signinData.sessionToken
+        );
+      }
+      if (nav.ignoresPerformNavigation || facts.performNavigation) {
+        // routeSignin produces only 'none' and 'signin' until stages N and O move there.
+        if (nav.state === 'none') {
+          navigate(nav.to);
+        } else {
+          performNavigation({
+            navigate,
+            to: nav.to,
+            locationState: createSigninLocationState(options),
+            shouldHardNavigate: nav.hard,
+            replace: nav.replace,
+          });
+        }
+      }
       return { error: undefined };
     }
 
-    if (oauthTarget) {
+    case 'oauth-resolve': {
+      const oauthTarget = await getOAuthNavigationTarget(options);
+      if (oauthTarget.error) {
+        return { error: oauthTarget.error };
+      }
+      if (shouldResendVerifyCode(facts, oauthTarget.to)) {
+        await options.authClient.sessionResendVerifyCode(
+          options.signinData.sessionToken
+        );
+      }
       if (oauthTarget.to) {
         performNavigation({ navigate, ...oauthTarget, replace: true });
       }
       return { error: undefined };
     }
 
-    if (navigationOptions.performNavigation !== false) {
-      performNavigation({ navigate, to, locationState });
-    }
-    return { error: undefined };
+    case 'legacy':
+      return navigateVerifiedLegacy(options);
   }
+}
 
-  // Account and session are verified
-  if (
-    navigationOptions.signinData.verificationReason ===
-    VerificationReasons.CHANGE_PASSWORD
-  ) {
-    navigationOptions.navigate(
-      `/post_verify/password/force_password_change${
-        navigationOptions.queryParams || ''
-      }`
-    );
-    return { error: undefined };
-  }
+async function navigateVerifiedLegacy(
+  navigationOptions: NavigationOptions
+): Promise<{ error?: AuthError }> {
+  const { navigate, integration } = navigationOptions;
 
-  if (isWebChannelIntegration && navigationOptions.handleFxaLogin === true) {
-    // This _must_ be sent before fxaOAuthLogin for Desktop OAuth flow.
-    // Mobile doesn't care about this message (see FXA-10388)
-    sendFxaLogin(navigationOptions);
-  }
-
-  if (!isOAuth) {
+  if (!isOAuthIntegration(integration)) {
     if (navigationOptions.performNavigation !== false) {
       const { to, locationState, shouldHardNavigate } =
         await getNonOAuthNavigationTarget(navigationOptions);
@@ -506,47 +380,44 @@ export async function handleNavigation(navigationOptions: NavigationOptions) {
 
   // Note that OAuth redirect can only be obtained when the session is verified,
   // otherwise oauth/authorization endpoint throws an "unconfirmed session" error.
-  // The only exception to this is the type C unverified session noted above.
-  if (isOAuth) {
-    const { to, locationState, oauthData, shouldHardNavigate, error } =
-      await getOAuthNavigationTarget(navigationOptions);
+  // The only exception is the unverified-passthrough decision in routeSignin.
+  const { to, locationState, oauthData, shouldHardNavigate, error } =
+    await getOAuthNavigationTarget(navigationOptions);
 
-    if (error) {
-      return { error };
-    }
-    if (
-      isOAuthNativeIntegration(integration) &&
-      navigationOptions.handleFxaOAuthLogin === true &&
-      oauthData
-    ) {
-      // If this is a Sync (with password) sign-in, the scoped keys will be bundled
-      // with the 'code'.
-      // If this is a third party auth sign-in prior to setting a password,
-      // the oauthLogin will be deferred until after the password is set.
-      firefox.fxaOAuthLogin({
-        action: 'signin',
-        code: oauthData.code,
-        redirect: oauthData.redirect,
-        state: oauthData.state,
-        scope: oauthData.scope,
-        services: integration.getWebChannelServices(),
+  if (error) {
+    return { error };
+  }
+  if (
+    isOAuthNativeIntegration(integration) &&
+    navigationOptions.handleFxaOAuthLogin === true &&
+    oauthData
+  ) {
+    // If this is a Sync (with password) sign-in, the scoped keys will be bundled
+    // with the 'code'.
+    // If this is a third party auth sign-in prior to setting a password,
+    // the oauthLogin will be deferred until after the password is set.
+    firefox.fxaOAuthLogin({
+      action: 'signin',
+      code: oauthData.code,
+      redirect: oauthData.redirect,
+      state: oauthData.state,
+      scope: oauthData.scope,
+      services: integration.getWebChannelServices(),
+    });
+  }
+  if (navigationOptions.performNavigation !== false) {
+    if (to === '/post_verify/service_welcome') {
+      navigate(to, { state: { origin: 'signin' }, replace: true });
+    } else {
+      performNavigation({
+        navigate,
+        to,
+        locationState,
+        shouldHardNavigate,
+        replace: true,
       });
     }
-    if (navigationOptions.performNavigation !== false) {
-      if (to === '/post_verify/service_welcome') {
-        navigate(to, { state: { origin: 'signin' }, replace: true });
-      } else {
-        performNavigation({
-          navigate,
-          to,
-          locationState,
-          shouldHardNavigate,
-          replace: true,
-        });
-      }
-    }
   }
-
   return { error: undefined };
 }
 
@@ -608,35 +479,6 @@ function sendFxaLogin(navigationOptions: NavigationOptions) {
     ),
   });
 }
-
-const getUnverifiedNavigationTarget = (
-  navigationOptions: NavigationOptions
-) => {
-  const { verificationMethod, verificationReason } =
-    navigationOptions.signinData;
-  const { queryParams } = navigationOptions;
-
-  const getUnverifiedNavTo = () => {
-    if (verificationMethod === VerificationMethods.TOTP_2FA) {
-      return `/signin_totp_code${queryParams || ''}`;
-    }
-
-    if (
-      // Note that now that we explicitely return 'emailVerified', we may
-      // not even need this verificationReason check.
-      verificationReason === VerificationReasons.SIGN_UP ||
-      !navigationOptions.signinData.emailVerified
-    ) {
-      return `/confirm_signup_code${queryParams || ''}`;
-    }
-    return `/signin_token_code${queryParams || ''}`;
-  };
-
-  return {
-    to: getUnverifiedNavTo(),
-    locationState: createSigninLocationState(navigationOptions),
-  };
-};
 
 function performNavigation({
   navigate,
