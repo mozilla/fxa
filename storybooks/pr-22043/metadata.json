@@ -1,0 +1,10 @@
+{
+  "commit": "d24300aa80fd0d6aad2cf315b0a43b5c3139bc49",
+  "summary": "feat(settings): add AuthMachineProvider and shared machine types",
+  "description": "Because:\n\n* The sign-in, entry, reset and signup flows need one shared place to run navigation and OAuth effects.\n* These shared parts must land first, with no change in behavior.\n\nThis commit:\n\n* Adds the auth-machine types, EffectEnv and runEffects.\n* Adds AuthMachineProvider, useAuthMachine and an empty AUTH_MACHINE_SLICES.\n* Wraps the inner Routes of AuthAndAccountSetupRoutes in the provider; /settings is not wrapped.\n* Adds unit tests for the provider and each effect.\n\nCloses FXA-15375",
+  "timestamp": 1797618677000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
