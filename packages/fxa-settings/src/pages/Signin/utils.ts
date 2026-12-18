@@ -6,11 +6,6 @@ import type { NavigateFunction } from 'react-router';
 import VerificationMethods from '../../constants/verification-methods';
 import VerificationReasons from '../../constants/verification-reasons';
 import { NavigationOptions, SigninLocationState } from './interfaces';
-import type { PairGleanReason } from '../../lib/glean/pair-reasons';
-import type {
-  PasswordCreationReason,
-  SetPasswordLocationState,
-} from '../PostVerify/SetPassword/interfaces';
 import { AuthUiError, AuthUiErrors } from '../../lib/auth-errors/auth-errors';
 import {
   isOAuthIntegration,
@@ -30,6 +25,7 @@ import { OAuthData } from '../../lib/oauth/hooks';
 import AuthenticationMethods from '../../constants/authentication-methods';
 import {
   getPromoOverrides,
+  getSyncNavigate,
   routeSignin,
   shouldResendVerifyCode,
   SigninDecision,
@@ -51,160 +47,6 @@ interface NavigationTargetError {
   shouldHardNavigate?: undefined;
   oauthData?: undefined;
   error: AuthError;
-}
-
-export type PairOrigin = NonNullable<SigninLocationState['origin']>;
-
-interface SyncNavigateOptions {
-  showInlineRecoveryKeySetup?: boolean;
-  isSignInWithThirdPartyAuth?: boolean;
-  showSignupConfirmedSync?: boolean;
-  syncHidePromoAfterLogin?: boolean;
-  signupSuccess?: boolean;
-  origin?: PairOrigin;
-  isPasswordlessOtpSignin?: boolean;
-  isPasskeySession?: boolean;
-  passwordCreationReason?: PasswordCreationReason;
-}
-
-/**
- * Resolves the flow that landed the user on the /pair choice screen so
- * `cad_firefox.choice_view` can be split by originating flow.
- *
- * `passwordCreationReason` is the authoritative signal for anything arriving
- * via /post_verify/set_password. Sync always requires encryption keys, so a
- * passwordless OTP or passkey sign-in is routed through that page to create a
- * password before it can ever reach /pair — meaning the raw session flags below
- * are only observable on the flows that skip it.
- *
- * Registration wins over the method flags: a Sync sign-up always ends with a
- * password, and there the method flags describe a step *inside* registration.
- *
- * Returns undefined for flows with no sanctioned bucket (third-party auth), so
- * they record an empty reason rather than inflating `password_login`.
- */
-function getPairGleanReason({
-  signupSuccess,
-  origin,
-  isPasskeySession,
-  isPasswordlessOtpSignin,
-  isSignInWithThirdPartyAuth,
-  passwordCreationReason,
-}: Pick<
-  SyncNavigateOptions,
-  | 'signupSuccess'
-  | 'origin'
-  | 'isPasskeySession'
-  | 'isPasswordlessOtpSignin'
-  | 'isSignInWithThirdPartyAuth'
-  | 'passwordCreationReason'
->): PairGleanReason | undefined {
-  if (signupSuccess || origin === 'signup') {
-    return 'password_reg';
-  }
-  if (passwordCreationReason === 'passkey' || isPasskeySession) {
-    return 'passkey_login';
-  }
-  if (passwordCreationReason === 'otp' || isPasswordlessOtpSignin) {
-    return 'otp_login';
-  }
-  if (
-    passwordCreationReason === 'third_party_auth' ||
-    isSignInWithThirdPartyAuth
-  ) {
-    return undefined;
-  }
-  return 'password_login';
-}
-
-export function getSyncNavigate(
-  queryParams: string,
-  {
-    showInlineRecoveryKeySetup,
-    isSignInWithThirdPartyAuth,
-    showSignupConfirmedSync,
-    syncHidePromoAfterLogin,
-    signupSuccess,
-    origin,
-    isPasswordlessOtpSignin,
-    isPasskeySession,
-    passwordCreationReason,
-  }: SyncNavigateOptions = {}
-): {
-  to: string;
-  shouldHardNavigate: boolean;
-  locationState?: Pick<SigninLocationState, 'origin' | 'pairReason'> &
-    Pick<SetPasswordLocationState, 'passwordCreationReason'>;
-} {
-  const searchParams = new URLSearchParams(queryParams);
-
-  // This is used for pages that reach /pair via `navigateWithQuery('/pair')`,
-  // which forwards the current query string — without this the reason would be lost.
-  const pairReason = getPairGleanReason({
-    signupSuccess,
-    origin,
-    isPasskeySession,
-    isPasswordlessOtpSignin,
-    isSignInWithThirdPartyAuth,
-    passwordCreationReason,
-  });
-
-  // Only applied to interstitials, which pass their query string to /pair but
-  // not router state. The direct /pair soft-nav deliberately keeps the reason
-  // out of the URL.
-  const withPairReason = () => {
-    if (!pairReason) {
-      return searchParams;
-    }
-    const params = new URLSearchParams(searchParams);
-    params.set('pairReason', pairReason);
-    return params;
-  };
-
-  if (isSignInWithThirdPartyAuth) {
-    return {
-      to: `/post_verify/set_password?${searchParams}`,
-      shouldHardNavigate: false,
-      // Explicit so the destination page doesn't have to infer the flow from
-      // a missing field. Mirrors the explicit reason set by the OTP and
-      // passkey callers in SigninPasswordlessCode and signin-flow.
-      locationState: { passwordCreationReason: 'third_party_auth' },
-    };
-  }
-
-  if (showInlineRecoveryKeySetup) {
-    return {
-      to: `/inline_recovery_key_setup?${withPairReason()}`,
-      shouldHardNavigate: false,
-    };
-  }
-
-  if (showSignupConfirmedSync) {
-    return {
-      to: `/signup_confirmed_sync?${withPairReason()}`,
-      shouldHardNavigate: false,
-    };
-  }
-
-  if (syncHidePromoAfterLogin) {
-    return {
-      to: `/settings?${searchParams}`,
-      shouldHardNavigate: false,
-    };
-  }
-
-  // Backbone-era callers may pass `signupSuccess: true` instead of
-  // `origin: 'signup'` — honor both. Otherwise fall back to 'signin'.
-  const pairOrigin: PairOrigin = signupSuccess
-    ? 'signup'
-    : (origin ?? 'signin');
-
-  const to = searchParams.toString() ? `/pair?${searchParams}` : '/pair';
-  return {
-    to,
-    shouldHardNavigate: false,
-    locationState: { origin: pairOrigin, pairReason },
-  };
 }
 
 export const cachedSignIn = async (
@@ -277,8 +119,12 @@ export const cachedSignIn = async (
   }
 };
 
-// utils.test.ts imports it from here.
-export { shouldShowPasswordlessSyncSetup } from './routeSignin';
+// Keeps the old import path for callers and tests.
+export {
+  getSyncNavigate,
+  shouldShowPasswordlessSyncSetup,
+} from './routeSignin';
+export type { PairOrigin } from './routeSignin';
 
 // In Backbone and React, 'confirm_signup_code' and 'signin_token_code' send key
 // and token data up to Sync with fxa_login and then the CAD/pair page (currently
@@ -321,14 +167,20 @@ async function executeSigninDecision(
         );
       }
       if (nav.ignoresPerformNavigation || facts.performNavigation) {
-        // routeSignin produces only 'none' and 'signin' until stages N and O move there.
+        // 'service-welcome' comes only from the legacy OAuth path.
         if (nav.state === 'none') {
           navigate(nav.to);
         } else {
           performNavigation({
             navigate,
             to: nav.to,
-            locationState: createSigninLocationState(options),
+            locationState:
+              nav.state === 'no-state'
+                ? undefined
+                : {
+                    ...createSigninLocationState(options),
+                    ...nav.syncState,
+                  },
             shouldHardNavigate: nav.hard,
             replace: nav.replace,
           });
@@ -362,21 +214,6 @@ async function navigateVerifiedLegacy(
   navigationOptions: NavigationOptions
 ): Promise<{ error?: AuthError }> {
   const { navigate, integration } = navigationOptions;
-
-  if (!isOAuthIntegration(integration)) {
-    if (navigationOptions.performNavigation !== false) {
-      const { to, locationState, shouldHardNavigate } =
-        await getNonOAuthNavigationTarget(navigationOptions);
-      performNavigation({
-        navigate,
-        to,
-        locationState,
-        shouldHardNavigate,
-        replace: navigationOptions.origin === 'post-verify-set-password',
-      });
-    }
-    return { error: undefined };
-  }
 
   // Note that OAuth redirect can only be obtained when the session is verified,
   // otherwise oauth/authorization endpoint throws an "unconfirmed session" error.
@@ -499,45 +336,6 @@ function performNavigation({
     navigate(to, { replace });
   }
 }
-
-const getNonOAuthNavigationTarget = async (
-  navigationOptions: NavigationOptions
-): Promise<NavigationTarget> => {
-  const {
-    integration,
-    queryParams,
-    showInlineRecoveryKeySetup,
-    redirectTo,
-    isSignInWithThirdPartyAuth,
-    showSignupConfirmedSync,
-    origin,
-    isPasswordlessOtpSignin,
-    isPasskeySession,
-    passwordCreationReason,
-  } = navigationOptions;
-  if (integration.isSync()) {
-    const syncNav = getSyncNavigate(queryParams, {
-      showInlineRecoveryKeySetup,
-      isSignInWithThirdPartyAuth,
-      showSignupConfirmedSync,
-      origin,
-      isPasswordlessOtpSignin,
-      isPasskeySession,
-      passwordCreationReason,
-    });
-    const locationState = createSigninLocationState(navigationOptions);
-    return {
-      ...syncNav,
-      locationState: { ...locationState, ...(syncNav.locationState ?? {}) },
-    };
-  }
-  // We don't want a hard navigate to `/settings` as it
-  // clears out the initially created integration.
-  if (redirectTo && redirectTo !== '/settings') {
-    return { to: redirectTo, shouldHardNavigate: true };
-  }
-  return { to: '/settings' };
-};
 
 const getOAuthNavigationTarget = async (
   navigationOptions: NavigationOptions

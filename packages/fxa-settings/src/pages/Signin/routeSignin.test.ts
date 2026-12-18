@@ -14,7 +14,9 @@ import {
 } from './mocks';
 import {
   getPromoOverrides,
+  NavPlan,
   routeSignin,
+  SigninCategory,
   SigninDecision,
   SigninFacts,
   toSigninFacts,
@@ -42,6 +44,11 @@ const verified = (overrides: Partial<SigninFacts> = {}): SigninFacts => ({
   isPromptNoneRequest: false,
   handleFxaLogin: false,
   performNavigation: true,
+  showInlineRecoveryKeySetup: false,
+  showSignupConfirmedSync: false,
+  isSignInWithThirdPartyAuth: false,
+  isPasswordlessOtpSignin: false,
+  isPasskeySession: false,
   ...overrides,
 });
 
@@ -51,6 +58,33 @@ const unverified = (overrides: Partial<SigninFacts> = {}) =>
     verificationMethod: VerificationMethods.EMAIL_OTP,
     ...overrides,
   });
+
+const toNonOAuth = (
+  nav: Pick<NavPlan, 'category' | 'to'> & Partial<NavPlan>,
+  sendFxaLogin = false
+): SigninDecision => ({
+  kind: 'navigate',
+  sendFxaLogin,
+  resendVerifyCode: false,
+  nav: {
+    hard: false,
+    replace: false,
+    state: 'no-state',
+    ignoresPerformNavigation: false,
+    ...nav,
+  },
+});
+
+const toSync = (
+  category: SigninCategory,
+  to: string,
+  syncState?: NavPlan['syncState'],
+  replace = false
+) =>
+  toNonOAuth({ category, to, state: 'signin+sync', syncState, replace }, true);
+
+const syncFacts = (overrides: Partial<SigninFacts> = {}) =>
+  verified({ isSync: true, handleFxaLogin: true, ...overrides });
 
 const toCodePage = (
   category: 'verify-totp' | 'verify-signup-code' | 'verify-token-code',
@@ -264,14 +298,166 @@ describe('routeSignin', () => {
       },
     ],
     [
-      'V2 other verified rows stay on the legacy helpers, with fxaLogin',
-      verified({ isSync: true, handleFxaLogin: true }),
+      'V4 verified OAuth rows stay on the legacy helpers, with fxaLogin',
+      verified({
+        integrationKind: 'oauthNative',
+        isSync: true,
+        handleFxaLogin: true,
+      }),
       { kind: 'legacy', sendFxaLogin: true },
     ],
     [
-      'V2 no fxaLogin outside the web channel',
-      verified({ handleFxaLogin: true }),
+      'V4 verified OAuth web stays on the legacy helpers, with no fxaLogin',
+      verified({ integrationKind: 'oauthWeb', handleFxaLogin: true }),
       { kind: 'legacy', sendFxaLogin: false },
+    ],
+    [
+      'V2, N3 no fxaLogin outside the web channel, soft /settings',
+      verified({ handleFxaLogin: true }),
+      toNonOAuth({ category: 'settings', to: '/settings' }),
+    ],
+    [
+      'V2, N3 a Firefox non-Sync client sends fxaLogin and goes to /settings',
+      verified({ isFirefoxNonSync: true, handleFxaLogin: true }),
+      toNonOAuth({ category: 'settings', to: '/settings' }, true),
+    ],
+    [
+      'V2 no fxaLogin when handleFxaLogin is false',
+      syncFacts({ handleFxaLogin: false }),
+      {
+        ...toSync('pair', `/pair${QP}`, {
+          origin: 'signin',
+          pairReason: 'password_login',
+        }),
+        sendFxaLogin: false,
+      },
+    ],
+    [
+      'N2 redirectTo hard navigates there',
+      verified({ redirectTo: 'https://example.com/next' }),
+      toNonOAuth({
+        category: 'web-redirect',
+        to: 'https://example.com/next',
+        hard: true,
+      }),
+    ],
+    [
+      'N3 redirectTo /settings is a soft /settings',
+      verified({ redirectTo: '/settings' }),
+      toNonOAuth({ category: 'settings', to: '/settings' }),
+    ],
+    [
+      'N2 performNavigation false leaves the decision as it is; the executor skips it',
+      verified({
+        redirectTo: 'https://example.com/next',
+        performNavigation: false,
+      }),
+      toNonOAuth({
+        category: 'web-redirect',
+        to: 'https://example.com/next',
+        hard: true,
+      }),
+    ],
+    [
+      'N3 replaces history after set-password',
+      verified({ origin: 'post-verify-set-password' }),
+      toNonOAuth({ category: 'settings', to: '/settings', replace: true }),
+    ],
+    [
+      'V2, N1 Sync sends fxaLogin and goes to /pair with the pair state',
+      syncFacts(),
+      toSync('pair', `/pair${QP}`, {
+        origin: 'signin',
+        pairReason: 'password_login',
+      }),
+    ],
+    [
+      'N1 Sync with no query string goes to /pair',
+      syncFacts({ queryParams: '' }),
+      toSync('pair', '/pair', {
+        origin: 'signin',
+        pairReason: 'password_login',
+      }),
+    ],
+    [
+      'N1 third-party auth goes to set_password',
+      syncFacts({ isSignInWithThirdPartyAuth: true }),
+      toSync('set-password', `/post_verify/set_password${QP}`, {
+        passwordCreationReason: 'third_party_auth',
+      }),
+    ],
+    [
+      'N1 recovery key promo goes to inline_recovery_key_setup',
+      syncFacts({ showInlineRecoveryKeySetup: true }),
+      toSync(
+        'inline-recovery-key-setup',
+        `/inline_recovery_key_setup${QP}&pairReason=password_login`
+      ),
+    ],
+    [
+      'N1 signup confirmed goes to signup_confirmed_sync',
+      syncFacts({ showSignupConfirmedSync: true, origin: 'signup' }),
+      toSync(
+        'signup-confirmed-sync',
+        `/signup_confirmed_sync${QP}&pairReason=password_reg`
+      ),
+    ],
+    [
+      'N1 passes the OTP and passkey flags to the pair reason',
+      syncFacts({ isPasswordlessOtpSignin: true }),
+      toSync('pair', `/pair${QP}`, {
+        origin: 'signin',
+        pairReason: 'otp_login',
+      }),
+    ],
+    [
+      'N1 passes passwordCreationReason to the pair reason',
+      syncFacts({ passwordCreationReason: 'passkey' }),
+      toSync('pair', `/pair${QP}`, {
+        origin: 'signin',
+        pairReason: 'passkey_login',
+      }),
+    ],
+    [
+      'N1 Sync replaces history after set-password',
+      syncFacts({ origin: 'post-verify-set-password' }),
+      toSync(
+        'pair',
+        `/pair${QP}`,
+        { origin: 'post-verify-set-password', pairReason: 'password_login' },
+        true
+      ),
+    ],
+    [
+      'N1 Sync ignores redirectTo',
+      syncFacts({ redirectTo: 'https://example.com/next' }),
+      toSync('pair', `/pair${QP}`, {
+        origin: 'signin',
+        pairReason: 'password_login',
+      }),
+    ],
+    [
+      'N1 a Send Tab entrypoint clears the promos before getSyncNavigate',
+      syncFacts({
+        isSendTabEntrypoint: true,
+        showInlineRecoveryKeySetup: true,
+        showSignupConfirmedSync: true,
+      }),
+      toSync('pair', `/pair${QP}`, {
+        origin: 'signin',
+        pairReason: 'password_login',
+      }),
+    ],
+    [
+      'N1 quirk: the CMS flag clears the promos but does not pass syncHidePromoAfterLogin',
+      syncFacts({
+        cmsHidePromoAfterLogin: true,
+        showInlineRecoveryKeySetup: true,
+      }),
+      toSync('pair', `/pair${QP}`, {
+        origin: 'signin',
+        pairReason: 'password_login',
+      }),
     ],
   ])('%s', (_name, facts, expected) => {
     expect(routeSignin(facts)).toEqual(expected);
