@@ -1,8 +1,8 @@
 {
-  "commit": "42d7aa9c557e60ab0a153862405a988950805b3a",
-  "summary": "test(settings): add a parity matrix for handleNavigation (#22033)",
-  "description": "Because:\n\n* The phase-1 refactor of handleNavigation needs a parity test\n* Unit tests do not cover gaps G1 to G27 of handleNavigation\n\nThis commit:\n\n* Adds a row-driven matrix that pins every side effect and call order\n* Marks the rows that pin current quirks as characterization\n\nCloses FXA-15351\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797616096000,
+  "commit": "75cf71400bed5eea2a101125051088dec6e1bf16",
+  "summary": "feat(settings): add authStateMachineFlows flag and reader (#22034)",
+  "description": "Because:\n* The auth navigation state machine needs a per-flow switch.\n* fxa-settings cannot read such a switch yet.\n\nThis commit:\n* Adds the authStateMachineFlows and authStateMachineUrlOverride config keys.\n* Serves both keys in the fxa-config meta tag.\n* Adds both keys to Config and getDefault in fxa-settings.\n* Adds isAuthMachineFlowEnabled and useAuthMachineFlow in auth-machine/flag.ts.\n* Enables the URL override in local.json-dist only.\n\nCloses FXA-15350\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797616400000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
