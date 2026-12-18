@@ -1,7 +1,7 @@
 # Multi stage docker build for fxa-mono repo. Note that stages should be cached due to docker layer caching being
 # turned on in CI.
 
-FROM node:26.13.1-bookworm-slim AS fxa-base
+FROM node:26.15.1-bookworm-slim AS fxa-base
 # Node 26 images ship no yarn; yarn 1 hands off to the repo's yarnPath, as the Node 24 image did.
 RUN npm install -g yarn@1.22.22 \
     && set -x \
