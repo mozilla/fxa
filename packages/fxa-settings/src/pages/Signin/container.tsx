@@ -69,6 +69,11 @@ import {
   StoredAccountData,
 } from '../../lib/storage-utils';
 import { cachedSignIn, ensureCanLinkAcountOrRedirect } from './utils';
+import {
+  needsAccountStatusFetch,
+  routeAccountStatus,
+  signinGuard,
+} from './entry-routing';
 import { useSigninAvatar } from './useSigninAvatar';
 import OAuthDataError from '../../components/OAuthDataError';
 import { AppLayout } from '../../components/AppLayout';
@@ -255,16 +260,10 @@ const SigninContainer = ({
         // if you directly hit /signin with email param, or we read from localstorage
         // (on this page or email-first) this means the account status hasn't been checked
         if (
-          accountStatus.hasLinkedAccount === undefined ||
-          accountStatus.hasPassword === undefined ||
-          // When hasPassword is false (from locationState) but passwordlessSupported
-          // is still unknown, we need to fetch account status to determine whether
-          // to redirect to the passwordless flow. Without this, passwordless accounts
-          // arriving via email-first with locationState would skip the API call and
-          // fall through to the password-based signin path.
-          (accountStatus.hasPassword === false &&
-            accountStatus.passwordlessSupported === undefined &&
-            !skipPasswordlessRedirect)
+          needsAccountStatusFetch({
+            ...accountStatus,
+            skipPasswordlessRedirect,
+          })
         ) {
           try {
             const {
@@ -278,44 +277,19 @@ const SigninContainer = ({
               clientId: integration.getClientId(),
               service: integration.getService(),
             });
-            if (!exists) {
-              if (!isEmail(email)) {
-                navigateWithQuery('/', {
-                  state: { prefillEmail: email, emailRequired: true },
-                });
-                return;
-              }
-              // For new accounts, passwordless requires the feature flag + server support
-              // The forcePasswordless query param will be respected if it's provided
-              const passwordlessEnabled =
-                (config.featureFlags?.passwordlessEnabled === true &&
-                  queryParamModel.forcePasswordless !== false) ||
-                queryParamModel.forcePasswordless === true;
-
-              if (
-                passwordlessEnabled &&
-                passwordlessSupported &&
-                integration.isFirefoxNonSync()
-              ) {
-                navigateWithQuery('/signin_passwordless_code', {
-                  state: {
-                    email,
-                    isSignup: true,
-                    clientId: integration.getClientId(),
-                  },
-                });
-              } else {
-                const signUpPath = location.pathname.startsWith('/oauth')
-                  ? '/oauth/signup'
-                  : '/signup';
-
-                navigateWithQuery(signUpPath, {
-                  state: {
-                    email,
-                    emailStatusChecked: true,
-                  },
-                });
-              }
+            const route = routeAccountStatus({
+              email,
+              status: { exists, passwordlessSupported },
+              isValidEmail: isEmail(email),
+              passwordlessFlagEnabled:
+                config.featureFlags?.passwordlessEnabled === true,
+              forcePasswordless: queryParamModel.forcePasswordless,
+              isFirefoxNonSync: integration.isFirefoxNonSync(),
+              pathname: location.pathname,
+              clientId: integration.getClientId(),
+            });
+            if (route) {
+              navigateWithQuery(route.to, { state: route.state });
             } else {
               // TODO: in FXA-9177, consider persisting hasLinkedAccount and hasPassword to localStorage
               // Passwordless-redirect for existing accounts is handled in
@@ -328,11 +302,8 @@ const SigninContainer = ({
               });
             }
           } catch (error) {
-            navigateWithQuery('/', {
-              state: {
-                prefillEmail: email,
-              },
-            });
+            const route = routeAccountStatus({ email, status: 'error' });
+            navigateWithQuery(route.to, { state: route.state });
           }
         }
       } else {
@@ -625,28 +596,29 @@ const SigninContainer = ({
     [authClient, flowQueryParams, ftlMsgResolver]
   );
 
+  const guard = signinGuard({
+    hasEmail: !!email,
+    hasValidationError: !!validationError,
+    hasLinkedAccount,
+    hasPassword,
+    sessionValidationComplete,
+    isUnsupportedContext: isUnsupportedContext(integration.data.context),
+  });
+
   // Guard redirects run from an effect; a render-phase navigation races the
-  // commit.
+  // commit. Both effects keep the raw inputs in their deps: validationError can
+  // be a new object on each render, and each one re-runs the redirect.
   useEffect(() => {
-    if (!oAuthDataError && (!email || validationError)) {
+    if (!oAuthDataError && guard === 'index') {
       navigateWithQuery('/');
     }
-  }, [oAuthDataError, email, validationError, navigateWithQuery]);
+  }, [oAuthDataError, email, validationError, navigateWithQuery, guard]);
 
   // Same reason, for the hard navigation below. A render discarded by a
   // concurrent root would otherwise still have sent the browser to
-  // /update_firefox. Guards mirror the early returns in the render body so
-  // this only fires at the point that branch was reachable.
+  // /update_firefox.
   useEffect(() => {
-    if (
-      !oAuthDataError &&
-      email &&
-      !validationError &&
-      hasLinkedAccount !== undefined &&
-      hasPassword !== undefined &&
-      sessionValidationComplete &&
-      isUnsupportedContext(integration.data.context)
-    ) {
+    if (!oAuthDataError && guard === 'update-firefox') {
       hardNavigate('/update_firefox', {}, true);
     }
   }, [
@@ -657,6 +629,7 @@ const SigninContainer = ({
     hasPassword,
     sessionValidationComplete,
     integration,
+    guard,
   ]);
 
   if (oAuthDataError) {
@@ -670,33 +643,26 @@ const SigninContainer = ({
       cmsInfo?.SigninPage?.splitLayout)
     : cmsInfo?.SigninPage?.splitLayout;
 
-  // TODO: if validationError is 'email', in content-server we show "Bad request email param"
-  // For now, just redirect to index-first, until FXA-8289 is done
-  if (!email || validationError) {
+  if (guard === 'update-firefox') {
+    // Hard navigation runs from the effect above.
     return (
-      <AppLayout
-        {...{ cmsInfo, loading: true, splitLayout, setCurrentSplitLayout }}
-      />
+      <AppLayout {...{ loading: true, splitLayout, setCurrentSplitLayout }} />
     );
   }
 
-  // Wait for async calls (if needed) to complete
+  // TODO: if validationError is 'email', in content-server we show "Bad request email param"
+  // For now, just redirect to index-first, until FXA-8289 is done
+  // The checks after `guard` only narrow the types; signinGuard already made them.
   if (
+    guard !== 'render' ||
+    !email ||
     hasLinkedAccount === undefined ||
-    hasPassword === undefined ||
-    !sessionValidationComplete
+    hasPassword === undefined
   ) {
     return (
       <AppLayout
         {...{ cmsInfo, loading: true, splitLayout, setCurrentSplitLayout }}
       />
-    );
-  }
-
-  if (isUnsupportedContext(integration.data.context)) {
-    // Hard navigation runs from the effect above.
-    return (
-      <AppLayout {...{ loading: true, splitLayout, setCurrentSplitLayout }} />
     );
   }
 
