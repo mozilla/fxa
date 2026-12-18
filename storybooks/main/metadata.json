@@ -1,8 +1,8 @@
 {
-  "commit": "282e78292625d7719a5786c0fb613f0acbdcbd47",
-  "summary": "test(settings): add characterization tests for ConfirmSignupCode routing (#22032)",
-  "description": "Because:\n\n- The ConfirmSignupCode routing after a successful code check has no tests for several integration types.\n- FXA‑15357 moves this routing into a router, so the current behavior must be pinned first.\n\nThis commit:\n\n- Adds six characterization tests to ConfirmSignupCode/index.test.tsx for Sync desktop v3, OAuth web AAL2, OAuth native Sync desktop, send-tab, Relay and SyncBasic.\n\nCloses FXA-15356\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797615966000,
+  "commit": "42d7aa9c557e60ab0a153862405a988950805b3a",
+  "summary": "test(settings): add a parity matrix for handleNavigation (#22033)",
+  "description": "Because:\n\n* The phase-1 refactor of handleNavigation needs a parity test\n* Unit tests do not cover gaps G1 to G27 of handleNavigation\n\nThis commit:\n\n* Adds a row-driven matrix that pins every side effect and call order\n* Marks the rows that pin current quirks as characterization\n\nCloses FXA-15351\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797616096000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
