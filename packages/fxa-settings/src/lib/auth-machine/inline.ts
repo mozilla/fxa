@@ -32,3 +32,35 @@ export function routeInlineTotpSetupGuard(
   }
   return null;
 }
+
+export type InlineRecoverySetupRedirect =
+  | '/inline_totp_setup'
+  | '/signup'
+  | '/signin_totp_code'
+  | null;
+
+export interface InlineRecoverySetupGuardFacts {
+  /** 0 = the user went back from step 1 */
+  currentStep: number;
+  isSignedIn: boolean;
+  hasEmail: boolean;
+  hasTotp: boolean;
+  /** undefined = TOTP status request still in flight; treated as false */
+  totpVerified: boolean | undefined;
+}
+
+/** Picks where /inline_recovery_setup sends the user, or null to stay. */
+export function routeInlineRecoverySetupGuard(
+  facts: InlineRecoverySetupGuardFacts
+): InlineRecoverySetupRedirect {
+  if (facts.currentStep === 0) {
+    return '/inline_totp_setup';
+  }
+  if (!facts.isSignedIn || !facts.hasEmail || !facts.hasTotp) {
+    return '/signup';
+  }
+  if (facts.totpVerified) {
+    return '/signin_totp_code';
+  }
+  return null;
+}

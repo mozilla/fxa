@@ -2,7 +2,10 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { routeInlineTotpSetupGuard } from './inline';
+import {
+  routeInlineRecoverySetupGuard,
+  routeInlineTotpSetupGuard,
+} from './inline';
 
 describe('routeInlineTotpSetupGuard', () => {
   it.each`
@@ -35,6 +38,40 @@ describe('routeInlineTotpSetupGuard', () => {
           hasSigninState,
           totpVerified,
           sessionVerified,
+        })
+      ).toBe(expected);
+    }
+  );
+});
+
+describe('routeInlineRecoverySetupGuard', () => {
+  it.each`
+    currentStep | isSignedIn | hasEmail | hasTotp  | totpVerified | expected
+    ${0}        | ${false}   | ${false} | ${false} | ${true}      | ${'/inline_totp_setup'}
+    ${0}        | ${true}    | ${true}  | ${true}  | ${undefined} | ${'/inline_totp_setup'}
+    ${1}        | ${false}   | ${true}  | ${true}  | ${true}      | ${'/signup'}
+    ${1}        | ${true}    | ${false} | ${true}  | ${true}      | ${'/signup'}
+    ${2}        | ${true}    | ${true}  | ${false} | ${true}      | ${'/signup'}
+    ${1}        | ${true}    | ${true}  | ${true}  | ${true}      | ${'/signin_totp_code'}
+    ${1}        | ${true}    | ${true}  | ${true}  | ${false}     | ${null}
+    ${1}        | ${true}    | ${true}  | ${true}  | ${undefined} | ${null}
+  `(
+    'currentStep=$currentStep, isSignedIn=$isSignedIn, hasEmail=$hasEmail, hasTotp=$hasTotp, totpVerified=$totpVerified -> $expected',
+    ({
+      currentStep,
+      isSignedIn,
+      hasEmail,
+      hasTotp,
+      totpVerified,
+      expected,
+    }) => {
+      expect(
+        routeInlineRecoverySetupGuard({
+          currentStep,
+          isSignedIn,
+          hasEmail,
+          hasTotp,
+          totpVerified,
         })
       ).toBe(expected);
     }

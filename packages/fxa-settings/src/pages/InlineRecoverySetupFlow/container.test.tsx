@@ -22,7 +22,7 @@ import {
 } from '../InlineTotpSetup/mocks';
 import InlineRecoverySetupContainer from './container';
 import AuthClient from 'fxa-auth-client/browser';
-import { waitFor } from '@testing-library/react';
+import { act, waitFor } from '@testing-library/react';
 import {
   MOCK_CLIENT_ID,
   MOCK_OAUTH_FLOW_HANDLER_RESPONSE,
@@ -235,6 +235,24 @@ describe('InlineRecoverySetupContainer', () => {
       render();
       await waitFor(() => {
         expect(mockNavigateHook).toHaveBeenCalledWith(`/signup${search}`);
+      });
+    });
+
+    it('redirects to inline totp setup without totp when going back from step 1', async () => {
+      mockLocationState = MOCK_SIGNIN_RECOVERY_LOCATION_STATE;
+      render();
+      await waitFor(() => {
+        expect(InlineRecoverySetupModule.default).toHaveBeenCalled();
+      });
+      const { navigateBackward } = (
+        InlineRecoverySetupModule.default as jest.Mock
+      ).mock.calls[0][0];
+      act(() => navigateBackward());
+      await waitFor(() => {
+        expect(mockNavigateHook).toHaveBeenCalledWith(
+          `/inline_totp_setup${search}`,
+          { state: MOCK_SIGNIN_LOCATION_STATE }
+        );
       });
     });
 
