@@ -1,0 +1,10 @@
+{
+  "commit": "467f6b7b0e1f4e9cf8845a52e8c7d3513b575a09",
+  "summary": "refactor(settings): extract routeSignin for unverified sign-in sessions",
+  "description": "Because:\n\n* handleNavigation mixed routing rules with side effects and mutated\n  its argument, so the rules could not be tested alone.\n\nThis commit:\n\n* Adds a pure routeSignin for the preamble, unverified and V1 rows.\n* Runs handleNavigation as facts, route, then execute.\n* Stops handleNavigation from mutating its argument.\n\nCloses FXA-15362",
+  "timestamp": 1797619112000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
