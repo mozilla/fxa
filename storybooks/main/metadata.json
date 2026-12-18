@@ -1,8 +1,8 @@
 {
-  "commit": "6e9b12f012b8c5840db354f0758021913211b0d2",
-  "summary": "feat(settings): add AuthMachineProvider and shared machine types (#22043)",
-  "description": "* feat(settings): add AuthMachineProvider and shared machine types\n\nBecause:\n\n* The sign-in, entry, reset and signup flows need one shared place to run navigation and OAuth effects.\n* These shared parts must land first, with no change in behavior.\n\nThis commit:\n\n* Adds the auth-machine types, EffectEnv and runEffects.\n* Adds AuthMachineProvider, useAuthMachine and an empty AUTH_MACHINE_SLICES.\n* Wraps the inner Routes of AuthAndAccountSetupRoutes in the provider; /settings is not wrapped.\n* Adds unit tests for the provider and each effect.\n\nCloses FXA-15375\n\n* test(settings): include AuthMachineEvent in the token-field guard\n\nBecause:\n\n* FXA-15375 requires that AuthMachineState, AuthMachineEvent and\n  Transition have no token-named field, but the compile-time guard\n  checked only AuthMachineState and Transition.\n\nThis commit:\n\n* Adds AuthMachineEvent to the noTokenFields guard in\n  AuthMachineProvider.test.tsx.\n\nRefs FXA-15375\n\n---------\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>\nCo-authored-by: Vijay Budhram <vbudhram@gmail.com>",
-  "timestamp": 1797622130000,
+  "commit": "172d77f80d907ece0a0b37efcc96fe15139ce74c",
+  "summary": "fix(ci): pull buildkit and Docker Hub base images from mirror.gcr.io (#22028)",
+  "description": "Image builds failed in setup-buildx-action: Docker Hub answered 429 Too\nMany Requests to the anonymous buildkit pull from the shared runner. The\nDocker Hub login runs after this step, so it does not cover that pull.\n\nsetup-buildx-action now runs buildkit from Google's Docker Hub mirror, and\nbuildkitd uses the mirror for docker.io pulls, so the node base image\ncomes from it too. Buildkit falls back to docker.io when the mirror lacks\nan image.",
+  "timestamp": 1797628075000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
