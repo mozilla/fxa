@@ -1,0 +1,10 @@
+{
+  "commit": "e8169cefb12b89d888b2f30e6ad54990bd748467",
+  "summary": "refactor(settings): route OAuth sign-in through routeSignin",
+  "description": "Because:\n\n* Verified OAuth sign-in still used legacy helpers in utils.ts\n\nThis commit:\n\n* Decides OAuth rows O1-O3 in routeSignin\n* Adds a pure routeOAuthResult for rows O4-O8 and U7\n* Runs the OAuth result through the executor in the same effect order\n* Deletes getOAuthNavigationTarget and the legacy decision\n\nCloses FXA-15364",
+  "timestamp": 1797630690000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
