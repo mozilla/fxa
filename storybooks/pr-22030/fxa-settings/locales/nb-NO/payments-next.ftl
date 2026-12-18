@@ -340,18 +340,12 @@ next-coupon-submit = Bruk
 
 free-trial-content-trial-expires = Prøveperioden din utløper { $date }.
 free-trial-content-trial-cancelled = Prøveperioden din er avsluttet.
-
-# Charge info strings - with tax, per interval
-
 free-trial-content-charge-info-with-tax-day = Du vil bli belastet { $amount } + { $tax } moms per dag etter at prøveperioden avsluttes { $date }.
 free-trial-content-charge-info-with-tax-week = Du vil bli belastet { $amount } + { $tax } moms per uke etter at prøveperioden avsluttes { $date }.
 free-trial-content-charge-info-with-tax-month = Du vil bli belastet { $amount } + { $tax } moms per måned etter at prøveperioden avsluttes { $date }.
 free-trial-content-charge-info-with-tax-halfyear = Du vil bli belastet { $amount } + { $tax } moms hver sjette måned etter at prøveperioden avsluttes { $date }.
 free-trial-content-charge-info-with-tax-year = Du vil bli belastet { $amount } + { $tax } moms per år etter at prøveperioden avsluttes { $date }.
 free-trial-content-charge-info-with-tax-default = Du vil bli belastet { $amount } + { $tax } moms etter at prøveperioden avsluttes { $date }.
-
-# Charge info strings - no tax, per interval
-
 free-trial-content-charge-info-no-tax-day = Du vil bli belastet { $amount } per dag etter at prøveperioden avsluttes { $date }.
 free-trial-content-charge-info-no-tax-week = Du vil bli belastet { $amount } per uke etter at prøveperioden avsluttes { $date }.
 free-trial-content-charge-info-no-tax-month = Du vil bli belastet { $amount } per måned etter at prøveperioden avsluttes { $date }.
@@ -385,17 +379,14 @@ free-trial-content-link-view-invoice-aria = Vis faktura for { $productName }
 free-trial-content-trial-ended = Din gratis prøveperiode ble avsluttet <bold>{ $date }</bold>.
 free-trial-content-could-not-process-payment = Vi kunne ikke behandle betalingen din. Oppdater betalingsmåten din for å gjenopprette tilgangen. Behandlingen kan ta opptil 24 timer og kan variere etter bank eller betalingsmåte.
 free-trial-content-button-update-payment = Oppdater betalingsmåte
-
-# Component - Header
-
 payments-header-help =
-    .title = Hjelp
-    .aria-label = Hjelp
     .alt = Hjelp
+    .aria-label = Hjelp
+    .title = Hjelp
 payments-header-bento =
-    .title = { -brand-mozilla }-produkter
-    .aria-label = { -brand-mozilla }-produkter
     .alt = { -brand-mozilla }-logo
+    .aria-label = { -brand-mozilla }-produkter
+    .title = { -brand-mozilla }-produkter
 payments-header-bento-close =
     .alt = Lukk
 payments-header-bento-tagline = Flere produkter fra { -brand-mozilla } som beskytter personvernet ditt
@@ -435,8 +426,8 @@ interstitial-offer-button-keep-subscription = Behold abonnementet
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Laster …
     .alt = Laster …
+    .aria-label = Laster …
 
 ## Payment method management page - Stripe
 

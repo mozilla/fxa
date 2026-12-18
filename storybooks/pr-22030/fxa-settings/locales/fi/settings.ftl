@@ -822,7 +822,6 @@ page-passkey-add-cancel = Peruuta
 ## Success / Error messages (shown in alert bar after returning to settings)
 
 page-passkey-add-success = Todentamisavain luotu
-page-passkey-add-error-system-v2 = Todentamisavaimen luomisessa oli ongelma. Yritä myöhemmin uudelleen.
 
 ## Recent account activity
 ## All strings except title indicate an event that occurred from the user's account
@@ -1207,26 +1206,10 @@ oauth-error-1000 = Jokin meni pieleen. Sulje tämä välilehti ja yritä uudelle
 ## Passkey error messages
 ## Surfaced when a WebAuthn ceremony (registration or sign-in) fails.
 
-# The ceremony timed out before the user responded
-passkey-registration-error-timeout = Todentamisavaimen määritys peruttiin. Yritä uudelleen.
-# Link label appended after passkey-registration-canceled-v2, opens a SUMO support article.
-passkey-registration-canceled-link = Lue lisää
-# Browser or platform does not support passkeys or the requested options (e.g., user verification, discoverable credential).
-passkey-registration-error-not-supported-v2 = Selaimesi tai laitteesi ei tue todentamisavaimia.
-# Link label appended after passkey-registration-error-not-supported-v2, opens a SUMO support article.
+# Link label appended after passkey-registration-error-not-supported-v3, opens a SUMO support article.
 passkey-registration-error-not-supported-link = Lue lisää
-# Link label appended after passkey-registration-error-could-not-complete, opens a SUMO support article.
+# Link label appended after a passkey setup error message, opens a SUMO support article.
 passkey-registration-error-could-not-complete-link = Lue lisää
-# The ceremony timed out before the user responded
-passkey-authentication-error-timeout = Todentamisavainpyyntö aikakatkaistiin. Yritä uudelleen.
-# Browser or platform does not support passkeys
-passkey-authentication-error-not-supported-v2 = Selaimesi tai laitteesi ei tue todentamisavaimia.
-# Catch-all for unexpected errors during authentication (TypeError, DataError, EncodingError, ConstraintError, OperationError, UnknownError)
-passkey-authentication-error-unexpected = Jotain meni pieleen. Yritä uudelleen tai valitse toinen kirjautumismenetelmä.
-# Server returned 404 PASSKEY_NOT_FOUND — the assertion was for a credential
-# that no longer exists on the account (e.g., the user deleted the passkey
-# from their account but the authenticator still has the credential).
-passkey-authentication-error-not-found = Todentamisavainta ei tunnistettu. Käytä toista kirjautumistapaa.
 
 ## Connect Another Device page
 

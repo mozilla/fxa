@@ -1,9 +1,10 @@
 {
-  "commit": "8b7ac38d7b3a18aa2403140f759f4763d3045ef3",
+  "commit": "701f9c60bc412de7a41ca66c297352c297ee728b",
   "summary": "chore(settings): add a Storybook toolbar toggle for the Nova footer",
   "description": "Because:\n- Reviewers need to compare the legacy and Nova footers in stories.\n\nThis commit:\n- Adds a Footer toolbar option (Legacy, Nova) to Storybook.\n- Nova turns on the footer, locale toggle and dark mode, matching stage.\n- Lets mockAppContext() pick up the toolbar, so page stories follow it.\n- Drops story variants that only forced the Nova footer.",
-  "timestamp": 1797492677000,
+  "timestamp": 1797629680000,
   "storybooks": [
+    "fxa-admin-panel",
     "fxa-settings"
   ],
   "deployDir": "deploy/"

@@ -156,6 +156,7 @@ subscription-management-jump-to-heading = Symud i
 subscription-management-nav-free-trials = Profi am ddim
 subscription-management-nav-payment-details = Manylion talu
 subscription-management-nav-active-subscriptions = Tanysgrifiadau gweithredol
+subscription-management-nav-explore-products = Edrychwch ar gynnyrch { -brand-mozilla }
 subscription-management-payment-details-heading = Manylion talu
 subscription-management-email-label = E-bost
 subscription-management-credit-balance-label = Balans credyd
@@ -186,6 +187,20 @@ subscription-management-iap-sub-expires-on-expiry-date = Yn dod i ben ar: { $dat
 # $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscription-management-button-manage-subscription-aria = Rheoli tanysgrifiad { $productName }
 subscription-management-button-manage-subscription-1 = Rheoli'r tanysgrifio
+# Heading for a section that lists other Mozilla products the customer can explore
+subscription-management-explore-products-heading = Edrychwch ar gynnyrch { -brand-mozilla }
+# Accessible label for the list of Mozilla products the customer can explore
+subscription-management-explore-products-aria = Cynnyrch { -brand-mozilla } i'w hystyried
+subscription-management-explore-vpn-name = { -product-mozilla-vpn }
+subscription-management-explore-vpn-description = Syrffio, ffrydio a gweithio ar weinyddion mewn dros 30 o wledydd ar gysylltiad rhyngrwyd diogel gyda phersbectif newydd.
+subscription-management-explore-vpn-button = Edrychwch ar { -product-mozilla-vpn }
+subscription-management-explore-relay-name = { -product-firefox-relay }
+subscription-management-explore-relay-description = Diogelwch eich cyfeiriad e-bost go iawn er mwyn helpu rheoli eich blwch derbyn.
+subscription-management-explore-relay-button = Edrychwch ar { -product-firefox-relay }
+subscription-management-explore-mdn-plus-name = { -product-mdn-plus }
+subscription-management-explore-mdn-plus-description = Adnoddau i ddatblygwyr, gan ddatblygwyr. Cefnogwch { -product-mdn } a'i ddefnyddio, gyda chasgliadau, hysbysiadau a meysydd chwarae.
+# Button that links to the MDN Plus page, where people can support MDN
+subscription-management-explore-mdn-plus-button = Cefnogaeth { -product-mdn }
 error-payment-method-banner-title-expired-card = Cerdyn wedi dod i ben
 error-payment-method-banner-message-add-new-card = Ychwanegwch gerdyn neu ddull talu newydd er mwyn osgoi tarfu ar eich tanysgrifiadau.
 error-payment-method-banner-label-update-payment-method = Diweddaru'r dull talu
@@ -340,18 +355,12 @@ next-coupon-submit = Gosod
 
 free-trial-content-trial-expires = Daw eich profi am ddim i ben ar { $date }.
 free-trial-content-trial-cancelled = Mae eich profi am ddim wedi'i ddiddymu.
-
-# Charge info strings - with tax, per interval
-
 free-trial-content-charge-info-with-tax-day = Bydd { $amount } + { $tax } o dreth yn cael ei godi arnoch y diwrnod ar ôl i'r profi am ddim ddod i ben ar { $date }.
 free-trial-content-charge-info-with-tax-week = Bydd { $amount } + { $tax } o dreth yn cael ei godi arnoch yr wythnos ar ôl i'r profi am ddim ddod i ben ar { $date }.
 free-trial-content-charge-info-with-tax-month = Bydd { $amount } + { $tax } o dreth yn cael ei godi arnoch y mis ar ôl i'r profi am ddim ddod i ben ar { $date }.
 free-trial-content-charge-info-with-tax-halfyear = Bydd { $amount } + { $tax } o dreth yn cael ei godi arnoch bob chwe mis ar ôl i'r profi am ddim ddod i ben ar { $date }.
 free-trial-content-charge-info-with-tax-year = Bydd { $amount } + { $tax } o dreth y flwyddyn yn cael ei godi arnoch ar ôl i'r profi am ddim ddod i ben ar { $date }.
 free-trial-content-charge-info-with-tax-default = Bydd { $amount } + { $tax } o dreth yn cael ei godi arnoch ar ôl i'r profi am ddim ddod i ben ar { $date }.
-
-# Charge info strings - no tax, per interval
-
 free-trial-content-charge-info-no-tax-day = Bydd { $amount } yn cael ei godi arnoch y diwrnod ar ôl i'r profi am ddim ddod i ben ar { $date }.
 free-trial-content-charge-info-no-tax-week = Bydd { $amount } yn cael ei godi arnoch yr wythnos ar ôl i'r profi am ddim ddod i ben ar { $date }.
 free-trial-content-charge-info-no-tax-month = Bydd { $amount } yn cael ei godi arnoch y mis ar ôl i'r profi am ddim ddod i ben ar { $date }.
@@ -385,17 +394,14 @@ free-trial-content-link-view-invoice-aria = Gweld anfoneb { $productName }
 free-trial-content-trial-ended = Daeth eich profi am ddim i ben ar <bold>{ $date }</bold>.
 free-trial-content-could-not-process-payment = Doedd dim modd brosesu eich taliad. Diweddarwch eich dull talu i adfer mynediad. Gall prosesu gymryd hyd at 24 awr a gall amrywio yn ôl banc neu ddull talu.
 free-trial-content-button-update-payment = Diweddaru'r dull talu
-
-# Component - Header
-
 payments-header-help =
-    .title = Cymorth
-    .aria-label = Cymorth
     .alt = Cymorth
+    .aria-label = Cymorth
+    .title = Cymorth
 payments-header-bento =
-    .title = Cynnyrch { -brand-mozilla }
-    .aria-label = Cynnyrch { -brand-mozilla }
     .alt = Logo { -brand-mozilla }
+    .aria-label = Cynnyrch { -brand-mozilla }
+    .title = Cynnyrch { -brand-mozilla }
 payments-header-bento-close =
     .alt = Cau
 payments-header-bento-tagline = Rhagor o gynnyrch { -brand-mozilla } sy'n diogelu'ch preifatrwydd
@@ -435,8 +441,8 @@ interstitial-offer-button-keep-subscription = Cadw'r tanysgrifiad
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Yn Llwytho…
     .alt = Yn Llwytho…
+    .aria-label = Yn Llwytho…
 
 ## Payment method management page - Stripe
 

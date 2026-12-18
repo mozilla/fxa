@@ -73,6 +73,10 @@ app-logo-alt-3 =
   .alt = { -brand-mozilla } m logo
 
 
+badge-beta = Beta
+badge-new = New
+
+
 resend-code-success-banner-heading = A new code was sent to your email.
 resend-link-success-banner-heading = A new link was sent to your email.
 
@@ -535,6 +539,9 @@ cs-sign-out-button = Sign out
 
 
 cs-scope-firefox-vpn = { -brand-firefox }’s built-in VPN
+
+
+dark-mode-notice-description = { -product-mozilla-account } pages now follow your device’s theme preference.
 
 
 dc-heading = Data Collection and Use
@@ -1199,6 +1206,7 @@ se-remove-email =
 se-refresh-email =
   .title = Refresh email
 se-unverified-2 = unconfirmed
+se-unverified-3 = Unconfirmed
 se-resend-code-2 = Confirmation needed. <button>Resend confirmation code</button>
   if it’s not in your inbox or spam folder.
 se-make-primary = Make primary

@@ -156,6 +156,7 @@ subscription-management-jump-to-heading = Jump to
 subscription-management-nav-free-trials = Free trials
 subscription-management-nav-payment-details = Payment details
 subscription-management-nav-active-subscriptions = Active subscriptions
+subscription-management-nav-explore-products = Explore { -brand-mozilla } products
 subscription-management-payment-details-heading = Payment details
 subscription-management-email-label = Email
 subscription-management-credit-balance-label = Credit balance
@@ -186,6 +187,20 @@ subscription-management-iap-sub-expires-on-expiry-date = Expires on { $date }
 # $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscription-management-button-manage-subscription-aria = Manage subscription for { $productName }
 subscription-management-button-manage-subscription-1 = Manage subscription
+# Heading for a section that lists other Mozilla products the customer can explore
+subscription-management-explore-products-heading = Explore { -brand-mozilla } products
+# Accessible label for the list of Mozilla products the customer can explore
+subscription-management-explore-products-aria = { -brand-mozilla } products to explore
+subscription-management-explore-vpn-name = { -product-mozilla-vpn }
+subscription-management-explore-vpn-description = Surf, stream and get work done on servers in over 30 countries for a secure internet connection with a new perspective.
+subscription-management-explore-vpn-button = Explore { -product-mozilla-vpn }
+subscription-management-explore-relay-name = { -product-firefox-relay }
+subscription-management-explore-relay-description = Protect your real email address to help control your inbox.
+subscription-management-explore-relay-button = Explore { -product-firefox-relay }
+subscription-management-explore-mdn-plus-name = { -product-mdn-plus }
+subscription-management-explore-mdn-plus-description = Resources for developers, by developers. Support { -product-mdn } and make it your own with collections, notifications and playgrounds.
+# Button that links to the MDN Plus page, where people can support MDN
+subscription-management-explore-mdn-plus-button = Support { -product-mdn }
 error-payment-method-banner-title-expired-card = Expired card
 error-payment-method-banner-message-add-new-card = Add a new card or payment method to avoid interruption to your subscriptions.
 error-payment-method-banner-label-update-payment-method = Update payment method
@@ -340,18 +355,12 @@ next-coupon-submit = Apply
 
 free-trial-content-trial-expires = Your free trial expires on { $date }.
 free-trial-content-trial-cancelled = Your free trial has been cancelled.
-
-# Charge info strings - with tax, per interval
-
 free-trial-content-charge-info-with-tax-day = You will be charged { $amount } + { $tax } tax per day after the free trial ends on { $date }.
 free-trial-content-charge-info-with-tax-week = You will be charged { $amount } + { $tax } tax per week after the free trial ends on { $date }.
 free-trial-content-charge-info-with-tax-month = You will be charged { $amount } + { $tax } tax per month after the free trial ends on { $date }.
 free-trial-content-charge-info-with-tax-halfyear = You will be charged { $amount } + { $tax } tax every six months after the free trial ends on { $date }.
 free-trial-content-charge-info-with-tax-year = You will be charged { $amount } + { $tax } tax per year after the free trial ends on { $date }.
 free-trial-content-charge-info-with-tax-default = You will be charged { $amount } + { $tax } tax after the free trial ends on { $date }.
-
-# Charge info strings - no tax, per interval
-
 free-trial-content-charge-info-no-tax-day = You will be charged { $amount } per day after the free trial ends on { $date }.
 free-trial-content-charge-info-no-tax-week = You will be charged { $amount } per week after the free trial ends on { $date }.
 free-trial-content-charge-info-no-tax-month = You will be charged { $amount } per month after the free trial ends on { $date }.
@@ -385,17 +394,14 @@ free-trial-content-link-view-invoice-aria = View invoice for { $productName }
 free-trial-content-trial-ended = Your free trial ended on <bold>{ $date }</bold>.
 free-trial-content-could-not-process-payment = We couldn’t process your payment. Update your payment method to restore access. Processing can take up to 24 hours and may vary by bank or payment method.
 free-trial-content-button-update-payment = Update payment method
-
-# Component - Header
-
 payments-header-help =
-    .title = Help
-    .aria-label = Help
     .alt = Help
+    .aria-label = Help
+    .title = Help
 payments-header-bento =
-    .title = { -brand-mozilla } products
-    .aria-label = { -brand-mozilla } products
     .alt = { -brand-mozilla } Logo
+    .aria-label = { -brand-mozilla } products
+    .title = { -brand-mozilla } products
 payments-header-bento-close =
     .alt = Close
 payments-header-bento-tagline = More products from { -brand-mozilla } that protect your privacy
@@ -435,8 +441,8 @@ interstitial-offer-button-keep-subscription = Keep subscription
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Loading…
     .alt = Loading…
+    .aria-label = Loading…
 
 ## Payment method management page - Stripe
 

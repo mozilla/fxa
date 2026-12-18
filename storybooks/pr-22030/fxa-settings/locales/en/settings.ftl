@@ -2,6 +2,14 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
+## Badge component
+## A small inline label for a short status or descriptor.
+
+# Label of a badge that marks a feature as in beta
+badge-beta = Beta
+# Label of a badge that marks a feature as new
+badge-new = New
+
 ## Banner component
 
 resend-code-success-banner-heading = A new code was sent to your email.
@@ -688,6 +696,10 @@ cs-sign-out-button = Sign out
 # In this context, "VPN" is a VPN service built into the Firefox browser, and
 # generally isn’t localized differently than "VPN".
 cs-scope-firefox-vpn = { -brand-firefox }’s built-in VPN
+
+## DarkModeNotice component, shown in account settings the first time the device's dark theme applies
+
+dark-mode-notice-description = { -product-mozilla-account } pages now follow your device’s theme preference.
 
 ## Data collection section
 
@@ -1604,6 +1616,8 @@ se-remove-email =
 se-refresh-email =
   .title = Refresh email
 se-unverified-2 = unconfirmed
+# Badge shown next to a secondary email that is not confirmed yet
+se-unverified-3 = Unconfirmed
 se-resend-code-2 = Confirmation needed. <button>Resend confirmation code</button>
   if it’s not in your inbox or spam folder.
 # Button to make secondary email the primary

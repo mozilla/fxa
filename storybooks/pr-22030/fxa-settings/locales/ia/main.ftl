@@ -788,7 +788,6 @@ page-passkey-add-cancel = Cancellar
 
 
 page-passkey-add-success = Clave-contrasigno create
-page-passkey-add-error-system-v2 = Il habeva un problema a crear tu clave-contrasigno. Retenta plus tarde.
 
 
 recent-activity-title = Activitate de conto recente
@@ -1117,7 +1116,6 @@ auth-error-218 = Impossibile remover telephono de recuperation, codices de authe
 auth-error-219 = Iste numero de telephono ha essite registrate con troppe contos. Tenta un numero differente.
 auth-error-224 = Clave-contrasigno non trovate
 auth-error-225 = Clave-contrasigno jam registrate
-auth-error-226 = Limite de claves-contrasigno attingite
 auth-error-227 = Authentication de clave-contrasigno fallite
 auth-error-228 = Registration de clave-contrasigno fallite
 auth-error-233 = Pro crear un clave-contrasigno, configura un blocada de schermo, PIN, dactylogramma, o recognition de facie sur tu apparato o clave de securitate. Pois retenta.
@@ -1145,33 +1143,12 @@ recovery-phone-number-ending-digits = Numero finiente in { $lastFourPhoneNumber 
 oauth-error-1000 = Un error ha occurrite. Per favor claude iste scheda e retenta.
 
 
-passkey-registration-error-not-allowed = Installation de clave-contrasigno fallite o il es indisponibile. Retenta o elige un altere methodo.
-passkey-registration-error-not-allowed-existing = Le configuration del clave-contrasigno non es disponibile in iste apparato. Le apparato ha jam essite registrate o le processo de configuration cancellate.
-passkey-registration-error-timeout = Le installation de clave-contrasigno era cancellate. Retenta.
-passkey-registration-canceled-v2 = Configuration de contrasigno expirate o era cancellate.
-passkey-registration-canceled-link = Pro saper plus
-passkey-registration-error-not-supported-v2 = Tu navigator o apparato non supporta clave-contrasigno
 passkey-registration-error-not-supported-link = Pro saper plus
-passkey-registration-error-could-not-complete = Impossibile completar configuration de clave-contrasigno. Tenta un methodo o apparato differente.
 passkey-registration-error-could-not-complete-link = Pro saper plus
-passkey-registration-error-security = Le claves-contrasigno non pote esser configurate sur iste pagina. Usa le sito secur e retenta.
-passkey-registration-error-invalid-state = Iste clave-contrasigno es jam registrate. Usa lo pro acceder o adde un clave-contrasigno differente.
-passkey-registration-error-not-readable = Nos non poteva acceder al authenticator. Retenta o elige un altere methodo.
-passkey-registration-error-constraint = Le configuration del claves-contrasigno non es disponibile con iste apparato. Tenta un altere methodo o apparato.
-passkey-registration-error-unexpected = Le configuration del clave-contrasigno falleva. Retenta o elige un altere methodo.
 passkey-authentication-trouble-heading = Impossibile acceder con un clave-contrasigno
 passkey-authentication-trouble-description = Retenta o usa un altere option de authentication.
 passkey-authentication-trouble-link = Como usar claves-contrasigno
-passkey-authentication-error-not-allowed = Le authentication con clave-contrasigno falleva o es indisponibile. Retenta o elige un altere methodo.
-passkey-authentication-error-not-allowed-existing = Le configuration del clave-contrasigno non es disponibile in iste apparato. Retenta o elige un altere methodo.
-passkey-authentication-error-timeout = Le petition de clave-contrasigno exiva del tempore limite. Retenta.
 passkey-authentication-error-timeout-v2 = Authentication de clave-contrasigno foras tempore limite. Retenta.
-passkey-authentication-error-not-supported-v2 = Tu navigator o apparato non supporta clave-contrasigno
-passkey-authentication-error-security = Le claves-contrasigno non pote esser usate sur iste pagina. Verifica que tu es sur le sito secur correcte e retenta.
-passkey-authentication-error-invalid-state = Alco errate eveniva con tu clave-contrasigno. Retenta o usa un altere methodo de authentication.
-passkey-authentication-error-not-readable = Nos non poteva acceder al authenticator. Retenta o usa un altere methodo de authentication.
-passkey-authentication-error-unexpected = Alco errate eveniva. Retenta o elige un altere methodo de authentication.
-passkey-authentication-error-not-found = Clave-contrasigno non recognoscite. Usa un altere metodo de accesso
 
 
 connect-another-device-signed-in-header = Es tu connexe a { -brand-firefox }

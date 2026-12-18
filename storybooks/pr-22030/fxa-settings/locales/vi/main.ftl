@@ -723,7 +723,6 @@ page-passkey-add-cancel = Huỷ bỏ
 
 
 page-passkey-add-success = Đã tạo passkey
-page-passkey-add-error-system-v2 = Đã xảy ra lỗi khi tạo passkey cho bạn. Vui lòng thử lại sau.
 
 
 recent-activity-title = Hoạt động tài khoản gần đây
@@ -1039,7 +1038,6 @@ auth-error-218 = Không thể xóa số điện thoại khôi phục, chưa có 
 auth-error-219 = Số điện thoại này đã được đăng ký cho quá nhiều tài khoản. Vui lòng thử số khác.
 auth-error-224 = Không tìm thấy passkey
 auth-error-225 = Passkey đã được đăng ký trước đó
-auth-error-226 = Đã đạt giới hạn passkey
 auth-error-227 = Xác thực bằng passkey không thành công
 auth-error-228 = Đăng ký passkey không thành công
 auth-error-233 = Để tạo passkey, hãy thiết lập khóa màn hình, mã PIN, vân tay hoặc nhận diện khuôn mặt trên thiết bị hoặc khóa bảo mật của bạn. Sau đó thử lại.
@@ -1067,33 +1065,12 @@ recovery-phone-number-ending-digits = Số kết thúc bằng { $lastFourPhoneNu
 oauth-error-1000 = Đã xảy ra lỗi. Vui lòng đóng thẻ này và thử lại.
 
 
-passkey-registration-error-not-allowed = Thiết lập mật khẩu không thành công hoặc không khả dụng. Hãy thử lại hoặc chọn phương pháp khác.
-passkey-registration-error-not-allowed-existing = Thiết lập passkey không khả dụng với thiết bị này. Có thể thiết bị đã được đăng ký hoặc quá trình thiết lập đã bị huỷ bỏ.
-passkey-registration-error-timeout = Đã huỷ quá trình thiết lập passkey. Thử lại.
-passkey-registration-canceled-v2 = Quá trình thiết lập passkey đã hết hạn hoặc bị hủy.
-passkey-registration-canceled-link = Tìm hiểu thêm
-passkey-registration-error-not-supported-v2 = Trình duyệt hoặc thiết bị của bạn không hỗ trợ passkey.
 passkey-registration-error-not-supported-link = Tìm hiểu thêm
-passkey-registration-error-could-not-complete = Không thể hoàn tất thiết lập passkey. Hãy thử phương pháp hoặc thiết bị khác.
 passkey-registration-error-could-not-complete-link = Tìm hiểu thêm
-passkey-registration-error-security = Không thể thiết lập passkey trên trang này. Vui lòng sử dụng trang web an toàn và thử lại.
-passkey-registration-error-invalid-state = Passkey này đã được đăng ký trước đó. Hãy sử dụng mã này để đăng nhập hoặc thêm passkey khác.
-passkey-registration-error-not-readable = Chúng tôi không thể truy cập vào hệ thống xác thực. Vui lòng thử lại hoặc chọn phương thức khác.
-passkey-registration-error-constraint = Thiết lập passkey không khả dụng với thiết bị này. Hãy thử phương pháp hoặc thiết bị khác.
-passkey-registration-error-unexpected = Thiết lập passkey không thành công. Vui lòng thử lại hoặc chọn phương pháp khác.
 passkey-authentication-trouble-heading = Không thể đăng nhập bằng passkey
 passkey-authentication-trouble-description = Hãy thử lại hoặc sử dụng tùy chọn đăng nhập khác.
 passkey-authentication-trouble-link = Cách sử dụng passkey
-passkey-authentication-error-not-allowed = Đăng nhập bằng passkey không thành công hoặc không khả dụng. Vui lòng thử lại hoặc chọn phương thức khác.
-passkey-authentication-error-not-allowed-existing = Thiết lập passkey không khả dụng với thiết bị này. Vui lòng thử lại hoặc chọn phương pháp khác.
-passkey-authentication-error-timeout = Yêu cầu passkey đã hết hạn. Vui lòng thử lại.
 passkey-authentication-error-timeout-v2 = Đăng nhập bằng passkey đã hết hạn. Vui lòng thử lại.
-passkey-authentication-error-not-supported-v2 = Trình duyệt hoặc thiết bị của bạn không hỗ trợ passkey.
-passkey-authentication-error-security = Không thể sử dụng passkey trên trang này. Hãy kiểm tra xem bạn đã truy cập đúng trang web an toàn chưa và thử lại.
-passkey-authentication-error-invalid-state = Đã xảy ra lỗi với passkey của bạn. Vui lòng thử lại hoặc sử dụng phương thức đăng nhập khác.
-passkey-authentication-error-not-readable = Chúng tôi không thể truy cập vào hệ thống xác thực. Vui lòng thử lại hoặc sử dụng phương thức đăng nhập khác.
-passkey-authentication-error-unexpected = Đã xảy ra lỗi. Vui lòng thử lại hoặc chọn phương thức đăng nhập khác.
-passkey-authentication-error-not-found = Không nhận dạng được passkey. Vui lòng sử dụng phương thức đăng nhập khác.
 
 
 connect-another-device-signed-in-header = Bạn đã đăng nhập vào { -brand-firefox }

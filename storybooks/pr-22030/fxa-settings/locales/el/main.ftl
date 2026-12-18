@@ -130,6 +130,9 @@ app-logo-alt-3 =
 
 
 
+badge-new = Νέο
+
+
 resend-code-success-banner-heading = Ένας νέος κωδικός στάλθηκε στο email σας.
 resend-link-success-banner-heading = Ένας νέος σύνδεσμος στάλθηκε στο email σας.
 resend-success-banner-description = Προσθέστε το { $accountsEmail } στις επαφές σας για να εξασφαλίσετε την ομαλή παράδοση.
@@ -845,7 +848,6 @@ page-passkey-add-cancel = Ακύρωση
 
 
 page-passkey-add-success = Δημιουργήθηκε κλειδί πρόσβασης
-page-passkey-add-error-system-v2 = Προέκυψε πρόβλημα κατά τη δημιουργία του κλειδιού πρόσβασής σας. Δοκιμάστε ξανά αργότερα.
 
 
 recent-activity-title = Πρόσφατη δραστηριότητα λογαριασμού
@@ -1170,7 +1172,6 @@ auth-error-218 = Δεν είναι δυνατή η αφαίρεση του τη�
 auth-error-219 = Αυτός ο αριθμός τηλεφώνου έχει καταχωριστεί σε πάρα πολλούς λογαριασμούς. Δοκιμάστε έναν άλλο αριθμό.
 auth-error-224 = Δεν βρέθηκε το κλειδί πρόσβασης
 auth-error-225 = Το κλειδί πρόσβασης έχει ήδη καταχωριστεί
-auth-error-226 = Έχετε φτάσει το όριο κλειδιών πρόσβασης
 auth-error-227 = Αποτυχία ταυτοποίησης με κλειδί πρόσβασης
 auth-error-228 = Αποτυχία καταχώρισης κλειδιού πρόσβασης
 auth-error-233 = Για να δημιουργήσετε ένα κλειδί πρόσβασης, ορίστε ένα κλείδωμα οθόνης, PIN, δακτυλικό αποτύπωμα ή αναγνώριση προσώπου στη συσκευή ή το κλειδί ασφαλείας σας. Έπειτα, δοκιμάστε ξανά.
@@ -1198,33 +1199,12 @@ recovery-phone-number-ending-digits = Αριθμός που λήγει σε { $l
 oauth-error-1000 = Κάτι πήγε στραβά. Κλείστε αυτήν την καρτέλα και δοκιμάστε ξανά.
 
 
-passkey-registration-error-not-allowed = Η ρύθμιση του κλειδιού πρόσβασης απέτυχε ή δεν είναι διαθέσιμη. Δοκιμάστε ξανά ή επιλέξτε άλλη μέθοδο.
-passkey-registration-error-not-allowed-existing = Η ρύθμιση του κλειδιού πρόσβασης δεν είναι διαθέσιμη με αυτήν τη συσκευή. Είτε η συσκευή έχει ήδη καταχωριστεί είτε η διαδικασία ρύθμισης ακυρώθηκε.
-passkey-registration-error-timeout = Η ρύθμιση του κλειδιού πρόσβασης ακυρώθηκε. Δοκιμάστε ξανά.
-passkey-registration-canceled-v2 = Έγινε υπέρβαση του χρονικού ορίου ή ακύρωση της ρύθμισης κλειδιού πρόσβασης.
-passkey-registration-canceled-link = Μάθετε περισσότερα
-passkey-registration-error-not-supported-v2 = Το πρόγραμμα περιήγησης ή η συσκευή σας δεν υποστηρίζει κλειδιά πρόσβασης.
 passkey-registration-error-not-supported-link = Μάθετε περισσότερα
-passkey-registration-error-could-not-complete = Δεν ήταν δυνατή η ολοκλήρωση της ρύθμισης του κλειδιού πρόσβασης. Δοκιμάστε μια άλλη μέθοδο ή συσκευή.
 passkey-registration-error-could-not-complete-link = Μάθετε περισσότερα
-passkey-registration-error-security = Δεν είναι δυνατή η ρύθμιση κλειδιών πρόσβασης σε αυτήν τη σελίδα. Χρησιμοποιήστε τον ασφαλή ιστότοπο και δοκιμάστε ξανά.
-passkey-registration-error-invalid-state = Αυτό το κλειδί πρόσβασης έχει ήδη καταχωριστεί. Χρησιμοποιήστε το για σύνδεση ή προσθέστε ένα άλλο κλειδί πρόσβασης.
-passkey-registration-error-not-readable = Δεν ήταν δυνατή η πρόσβαση στην εφαρμογή ελέγχου ταυτότητας. Δοκιμάστε ξανά ή επιλέξτε άλλη μέθοδο.
-passkey-registration-error-constraint = Η ρύθμιση του κλειδιού πρόσβασης δεν είναι διαθέσιμη με αυτήν τη συσκευή. Δοκιμάστε μια άλλη μέθοδο ή συσκευή.
-passkey-registration-error-unexpected = Η ρύθμιση του κλειδιού πρόσβασης απέτυχε. Δοκιμάστε ξανά ή επιλέξτε άλλη μέθοδο.
 passkey-authentication-trouble-heading = Αδυναμία σύνδεσης με κλειδί πρόσβασης
 passkey-authentication-trouble-description = Δοκιμάστε ξανά ή χρησιμοποιήστε κάποια άλλη επιλογή σύνδεσης.
 passkey-authentication-trouble-link = Οδηγίες χρήσης των κλειδιών πρόσβασης
-passkey-authentication-error-not-allowed = Η σύνδεση με κλειδί πρόσβασης απέτυχε ή δεν είναι διαθέσιμη. Δοκιμάστε ξανά ή επιλέξτε άλλη μέθοδο.
-passkey-authentication-error-not-allowed-existing = Η ρύθμιση του κλειδιού πρόσβασης δεν είναι διαθέσιμη με αυτήν τη συσκευή. Δοκιμάστε ξανά ή επιλέξτε μια άλλη μέθοδο.
-passkey-authentication-error-timeout = Το χρονικό όριο του αιτήματος κλειδιού πρόσβασης έληξε. Δοκιμάστε ξανά.
 passkey-authentication-error-timeout-v2 = Το χρονικό όριο σύνδεσης με κλειδί πρόσβασης έληξε. Δοκιμάστε ξανά.
-passkey-authentication-error-not-supported-v2 = Το πρόγραμμα περιήγησης ή η συσκευή σας δεν υποστηρίζει κλειδιά πρόσβασης.
-passkey-authentication-error-security = Δεν είναι δυνατή η χρήση κλειδιών πρόσβασης σε αυτήν τη σελίδα. Βεβαιωθείτε ότι βρίσκεστε στον σωστό ασφαλή ιστότοπο και δοκιμάστε ξανά.
-passkey-authentication-error-invalid-state = Κάτι πήγε στραβά με το κλειδί πρόσβασής σας. Δοκιμάστε ξανά ή χρησιμοποιήστε άλλη μέθοδο σύνδεσης.
-passkey-authentication-error-not-readable = Δεν ήταν δυνατή η πρόσβαση στην εφαρμογή ελέγχου ταυτότητάς σας. Δοκιμάστε ξανά ή χρησιμοποιήστε άλλη μέθοδο σύνδεσης.
-passkey-authentication-error-unexpected = Κάτι πήγε στραβά. Δοκιμάστε ξανά ή επιλέξτε άλλη μέθοδο σύνδεσης.
-passkey-authentication-error-not-found = Δεν αναγνωρίστηκε το κλειδί πρόσβασης. Χρησιμοποιήστε άλλη μέθοδο σύνδεσης.
 
 
 connect-another-device-signed-in-header = Συνδεθήκατε στο { -brand-firefox }

@@ -214,6 +214,10 @@ app-logo-alt-3 =
 
 
 
+badge-beta = Beta
+badge-new = Nowe
+
+
 resend-code-success-banner-heading = Nowy kod został wysłany na Twój adres e-mail.
 resend-link-success-banner-heading = Nowy odnośnik został wysłany na Twój adres e-mail.
 resend-success-banner-description = Dodaj { $accountsEmail } do kontaktów, aby zapewnić odbiór wiadomości.
@@ -281,6 +285,7 @@ device-info-ip-address = Adres IP: { $ipAddress }
 firefox-promo-banner-mobile-heading = Korzystaj z { -brand-firefox(case: "gen") } w dowolnym miejscu
 firefox-promo-banner-mobile-description = Synchronizuj karty, zakładki i hasła między urządzeniami. Wszystkie dane pozostają przy tym bezpiecznie zaszyfrowane.
 firefox-promo-banner-mobile-cta = Połącz urządzenie
+firefox-promo-banner-switch-heading = Szybka zmiana. Bezbolesne przejście.
 firefox-promo-banner-switch-description = Po przejściu na { -brand-firefox(case: "acc") } możesz przenieść zakładki, hasła, historię i inne dane, by od razu zacząć przeglądać internet.
 firefox-promo-banner-switch-cta = Przejdź na { -brand-firefox(case: "acc") }
 

@@ -52,6 +52,7 @@ app-footer-terms-of-service = Bruksvilkår
 
 
 app-default-title-2 = { -product-mozilla-accounts }
+app-page-title-3 = { $title } – { -product-mozilla-accounts }
 
 
 link-sr-new-window = Blir åpnet i et nytt vindu
@@ -133,6 +134,14 @@ firefox-promo-banner-mobile-cta = Koble til en enhet
 firefox-promo-banner-switch-heading = Rask å bytte til. Enkel å ta i bruk.
 firefox-promo-banner-switch-description = Når du bytter til { -brand-firefox }, kan du ta med bokmerker, passord, historikk og mer, slik at du kan fortsette å surfe uten avbrudd.
 firefox-promo-banner-switch-cta = Bytt til { -brand-firefox }
+
+
+footer-nav-label = Bunntekst
+footer-help-link = Hjelp
+footer-preferences-button = Språk og tema
+footer-preferences-button-language = Språk
+footer-preferences-button-theme = Tema
+footer-theme-legend = Tema
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -287,6 +296,7 @@ input-phone-number-country-canada = Canada
 reset-pwd-link-damaged-header = Lenke for tilbakestilling av passordet er skadet
 signin-link-damaged-header = Bekreftelseslenken er skadet
 report-signin-link-damaged-header = Ødelagt lenke
+report-signin-link-damaged-page-title = Rapporter ødelagt lenke
 reset-pwd-link-damaged-message = Lenken du klikket på mangler noen tegn, og kan ha blitt forandret av e-postklienten. Sjekk at du kopierte riktig, og prøv igjen.
 
 
@@ -301,6 +311,7 @@ remember-password-signin-link = Logg inn
 locale-toggle-select-label = Velg språk
 locale-toggle-browser-default = Nettleser-standard
 error-bad-request = Ugyldig forespørsel
+error-bad-request-page-title = Ugyldig forespørsel
 
 
 pair-unsupported-hint-heading = Fullfør sammenkoblingen i appen
@@ -353,6 +364,9 @@ ready-continue = Fortsett
 sign-in-complete-header = Innlogging bekreftet
 sign-up-complete-header = Konto bekreftet
 primary-email-verified-header = Primær e-postadresse bekreftet
+sign-in-complete-page-title = Innlogging bekreftet
+sign-up-complete-page-title = Konto bekreftet
+primary-email-verified-page-title = Primær e-postadresse bekreftet
 
 
 flow-recovery-key-download-storage-ideas-heading-v2 = Steder å oppbevare nøkkelen din:
@@ -459,6 +473,9 @@ dc-opt-in-out-error-2 = Dessverre oppstod det et problem under endring av innsti
 dc-learn-more = Les mer
 
 
+dc-subheader-synced-data = Synkroniserte data
+dc-synced-data-content = Slett synkroniserte data som er lagret på { -brand-mozilla } sine servere. Dette vil ikke automatisk slette data på enhetene dine eller slå av synkronisering. For å behandle hva som synkroniseres på denne enheten, <accountSettingsLink>gå til «Konto og synkroniser»</accountSettingsLink> i { -brand-firefox } Innstillinger.
+dc-synced-data-delete-button = Slett synkroniserte data
 drop-down-menu-title-2 = { -product-mozilla-account }-meny
 drop-down-menu-signed-in-as-v2 = Logget inn som
 drop-down-menu-sign-out = Logg ut
@@ -466,6 +483,24 @@ drop-down-menu-sign-out-error-2 = Beklager, det oppstod et problem med å logge 
 
 
 flow-container-back = Tilbake
+
+
+delete-sync-data-step-1 = Trinn 1 av 2
+delete-sync-data-confirm-pwd-heading = Skriv inn passordet ditt på nytt av sikkerhetshensyn
+delete-sync-data-confirm-pwd-input-label = Skriv inn passordet
+delete-sync-data-confirm-pwd-submit-button = Fortsett
+
+
+delete-sync-data-step-2 = Trinn 2 av 2
+delete-sync-data-heading = Slette synkroniserte data?
+delete-sync-data-content = Dette sletter de synkroniserte dataene dine fra serverne til { -brand-mozilla }, ikke fra enhetene dine. Hvis synkronisering er aktivert, synkroniseres dataene dine tilbake til serverne til { -brand-mozilla }. Synkronisering fortsetter uansett hvor du er logget på.
+delete-sync-data-this-device = { $deviceName } (denne enheten)
+delete-sync-data-unknown-device = Ukjent enhet
+delete-sync-data-sign-out-heading = Logg ut for å stoppe synkronisering av data
+delete-sync-data-sign-out-badge = Logg ut
+delete-sync-data-cancel = Avbryt
+delete-sync-data-delete = Slett
+delete-sync-data-delete-and-sign-out = Slett og logg ut
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Skriv inn passordet ditt på nytt for å øke sikkerheten
@@ -602,6 +637,7 @@ modal-mfa-protected-cancel-button = Avbryt
 modal-mfa-protected-confirm-button = Bekreft
 modal-mfa-protected-code-expired = Har koden utløpt?
 modal-mfa-protected-resend-code-link = Send ny kode på e-post.
+modal-mfa-protected-clock-skew-error = Klokken på enheten din er feil. Korriger dato og klokkeslett på enheten, og prøv deretter på nytt.
 
 
 mvs-verify-your-email-2 = Bekreft e-postadressen din
@@ -728,6 +764,14 @@ delete-account-cancel-button = Avbryt
 delete-account-delete-button-2 = Slett
 
 
+delete-sync-data-page-title = Slett synkroniserte data
+delete-sync-data-back-button-title = Tilbake til innstillinger
+delete-sync-data-success = Dine synkroniserte data er slettet fra serverne til { -brand-mozilla }.
+delete-sync-data-success-still-signed-in = Dine synkroniserte data er slettet fra serverne til { -brand-mozilla }. Dataene vil bli synkronisert tilbake der du fortsatt er logget på.
+delete-sync-data-error = Vi kunne ikke slette de synkroniserte dataene dine fra serverne til { -brand-mozilla }. Prøv på nytt senere.
+delete-sync-data-sign-out-error = Dine synkroniserte data er slettet fra serverne til { -brand-mozilla }. Vi kunne ikke logge av enkelte enheter. Prøv på nytt senere.
+
+
 display-name-page-title =
     .title = Visningsnavn
 display-name-input =
@@ -744,7 +788,6 @@ page-passkey-add-cancel = Avbryt
 
 
 page-passkey-add-success = Passnøkkel opprettet
-page-passkey-add-error-system-v2 = Det oppstod et problem med å opprette passnøkkelen din. Prøv igjen senere.
 
 
 recent-activity-title = Nylig kontoaktivitet
@@ -890,6 +933,7 @@ security-set-password = Angi et passord for å synkronisere og bruke visse sikke
 security-recent-activity-link = Vis nylig kontoaktivitet
 signout-sync-header = Økten har utløpt
 signout-sync-session-expired = Beklager, noe gikk galt. Logg ut fra nettlesermenyen og prøv på nytt.
+signout-sync-page-title = Økten har utløpt
 
 
 tfa-row-backup-codes-title = Reserve-autentiseringskoder
@@ -914,6 +958,8 @@ tfa-row-backup-phone-sim-swap-risk-link = Les mer om SIM-swapping-risiko
 passkey-sub-row-created-date = Opprettet: { $createdDate }
 passkey-sub-row-last-used-date = Sist brukt: { $lastUsedDate }
 passkey-sub-row-delete-title = Slett passnøkkel
+passkey-sub-row-delete-label = Fjern { $nickname }
+passkey-sub-row-remove-button = Fjern
 passkey-delete-modal-heading = Slette passnøkkelen din?
 passkey-delete-modal-content-v3 = Denne passnøkkelen vil bli fjernet fra kontoen din. Du må logge på med et passord, en annen passnøkkel eller en tilknyttet konto.
 passkey-delete-modal-cancel-button = Avbryt
@@ -921,6 +967,7 @@ passkey-delete-modal-confirm-button = Slett passnøkkel
 passkey-delete-success = Passnøkkel slettet
 passkey-delete-error = Det oppstod et problem med å slette passnøkkelen din. Prøv igjen om noen minutter.
 passkey-sub-row-rename-title = Endre navn på passnøkkel
+passkey-sub-row-rename-label = Gi nytt navn til { $nickname }
 passkey-rename-modal-heading = Endre navn på passnøkkel
 passkey-rename-modal-description = Skriv inn et nytt navn for denne passnøkkelen.
 passkey-rename-input-label = Passnøkkelnavn
@@ -951,6 +998,7 @@ passkey-row-header = Passnøkkler
 passkey-row-enabled = Påslått
 passkey-row-not-set = Ikke angitt
 passkey-row-action-create = Opprett
+passkey-row-action-create-label = Opprett passnøkkel
 passkey-row-description = Gjør innlogging enklere og sikrere ved å bruke telefonen din eller en annen støttet enhet for å få tilgang til kontoen din.
 passkey-row-info-link-2 = Les mer
 passkey-row-max-limit-banner =
@@ -1056,7 +1104,6 @@ auth-error-218 = Kan ikke fjerne gjenopprettingstelefonen, mangler reserve-auten
 auth-error-219 = Dette telefonnummeret er registrert med for mange kontoer. Prøv et annet nummer.
 auth-error-224 = Fant ikke passnøkkel
 auth-error-225 = Passnøkkelen er allerede registrert
-auth-error-226 = Passnøkkelgrensen er nådd
 auth-error-227 = Passnøkkelautentisering mislyktes
 auth-error-228 = Registrering av passnøkkel mislyktes
 auth-error-233 = For å opprette en passnøkkel må du konfigurere skjermlås, PIN-kode, fingeravtrykk eller ansiktsgjenkjenning på enheten eller sikkerhetsnøkkelen. Prøv deretter på nytt.
@@ -1084,33 +1131,12 @@ recovery-phone-number-ending-digits = Nummer som slutter på { $lastFourPhoneNum
 oauth-error-1000 = Noe gikk galt. Lukk denne fanen og prøv på nytt.
 
 
-passkey-registration-error-not-allowed = Oppsett av passnøkkel mislyktes eller er ikke tilgjengelig. Prøv igjen eller velg en annen metode.
-passkey-registration-error-not-allowed-existing = Oppsett av passnøkkel er ikke tilgjengelig på denne enheten. Enten er enheten allerede registrert, eller så ble oppsettet avbrutt.
-passkey-registration-error-timeout = Oppsett av passnøkkel ble avbrutt. Prøv igjen.
-passkey-registration-canceled-v2 = Oppsett av passnøkkel fikk tidsavbrudd eller ble avbrutt.
-passkey-registration-canceled-link = Les mer
-passkey-registration-error-not-supported-v2 = Nettleseren eller enheten din støtter ikke passnøkler.
 passkey-registration-error-not-supported-link = Les mer
-passkey-registration-error-could-not-complete = Oppsett av passnøkkel kunne ikke fullføres. Prøv en annen metode eller en annen enhet.
 passkey-registration-error-could-not-complete-link = Les mer
-passkey-registration-error-security = Passnøkler kan ikke settes opp på denne siden. Bruk det sikre nettstedet og prøv igjen.
-passkey-registration-error-invalid-state = Denne passnøkkelen er allerede registrert. Bruk den til å logge inn eller legg til en annen passnøkkel.
-passkey-registration-error-not-readable = Vi fikk ikke tilgang til autentiseringsenheten. Prøv igjen eller velg en annen metode.
-passkey-registration-error-constraint = Oppsett av passnøkkel er ikke tilgjengelig på denne enheten. Prøv en annen metode eller enhet.
-passkey-registration-error-unexpected = Oppsett av passnøkkel mislyktes. Prøv igjen eller velg en annen metode.
 passkey-authentication-trouble-heading = Kunne ikke logge inn med en passnøkkel
 passkey-authentication-trouble-description = Prøv på nytt eller bruk en annen påloggingsmetode.
 passkey-authentication-trouble-link = Slik bruker du passnøkler
-passkey-authentication-error-not-allowed = Innlogging med passnøkkel mislyktes eller er ikke tilgjengelig. Prøv igjen eller velg en annen metode.
-passkey-authentication-error-not-allowed-existing = Oppsett av passnøkkel er ikke tilgjengelig på denne enheten. Prøv igjen eller velg en annen metode.
-passkey-authentication-error-timeout = Forespørselen om passnøkkel ble tidsavbrutt. Prøv igjen.
 passkey-authentication-error-timeout-v2 = Tidsavbrudd ved pålogging med passnøkkel. Prøv på nytt.
-passkey-authentication-error-not-supported-v2 = Nettleseren eller enheten din støtter ikke passnøkler.
-passkey-authentication-error-security = Passnøkler kan ikke brukes på denne siden. Kontroller at du er på riktig sikkert nettsted og prøv igjen.
-passkey-authentication-error-invalid-state = Noe gikk galt med passnøkkelen din. Prøv igjen eller bruk en annen innloggingsmetode.
-passkey-authentication-error-not-readable = Vi fikk ikke tilgang til autentiseringsenheten. Prøv igjen eller bruk en annen innloggingsmetode.
-passkey-authentication-error-unexpected = Noe gikk galt. Prøv igjen eller velg en annen innloggingsmetode.
-passkey-authentication-error-not-found = Passnøkkelen ble ikke gjenkjent. Bruk en annen innloggingsmetode.
 
 
 connect-another-device-signed-in-header = Du er logget inn på { -brand-firefox }
@@ -1125,14 +1151,17 @@ connect-another-device-cad-link = Koble til en annen enhet
 connect-another-device-not-now-link = Ikke nå
 connect-another-device-android-complete-setup-message = Logg inn på { -brand-firefox } for Android for å fullføre oppsettet.
 connect-another-device-ios-complete-setup-message = Logg inn på { -brand-firefox } for iOS for å fullføre oppsettet.
+connect-another-device-page-title = Koble til en annen enhet
 
 
 cookies-disabled-header = Lokal lagring og infokapsler er påkrevd
 cookies-disabled-enable-prompt-2 = Slå på infokapsler og lokal lagring i nettleseren din for å få tilgang til din { -product-mozilla-account }. Dette vil aktivere funksjonalitet som for eksempel å huske deg mellom økter.
 cookies-disabled-button-try-again = Prøv igjen
 cookies-disabled-learn-more = Les mer
+cookies-disabled-page-title = Infokapsler og lokal lagring kreves
 
 
+index-page-title = Logg inn eller opprett en konto
 index-header = Skriv inn e-postadressen din
 index-sync-header = Fortsett til din { -product-mozilla-account }
 index-sync-subheader = Synkroniser passordene, fanene og bokmerkene dine overalt hvor du bruker { -brand-firefox }.
@@ -1145,6 +1174,8 @@ index-account-info = En { -product-mozilla-account } gir også tilgang til flere
 index-email-input =
     .label = Skriv inn e-postadressen din
 index-account-delete-success = Kontoen er nå slettet
+index-delete-sync-data-success = Dine synkroniserte data er slettet fra serverne til { -brand-mozilla }.
+index-delete-sync-data-success-still-signed-in = Dine synkroniserte data er slettet fra serverne til { -brand-mozilla }. Dataene vil bli synkronisert tilbake der du fortsatt er logget på.
 index-email-bounced = Bekreftelsesmeldingen kom i retur. Feilstavet e-postadresse?
 
 
@@ -1167,6 +1198,10 @@ inline-recovery-key-setup-download-header = Sikre kontoen din
 inline-recovery-key-setup-download-subheader = Last ned og oppbevar den nå
 inline-recovery-key-setup-download-info = Oppbevar denne nøkkelen et sted du husker — du vil ikke kunne komme tilbake til denne siden senere.
 inline-recovery-key-setup-hint-header = Sikkerhetsanbefaling
+inline-recovery-key-setup-create-page-title = Opprett en kontogjenopprettingsnøkkel
+inline-recovery-key-setup-download-page-title = Last ned kontogjenopprettingsnøkkelen
+inline-recovery-setup-download-codes-page-title = Lagre reservekodene dine
+inline-recovery-setup-confirm-code-page-title = Bekreft en reservekode
 
 
 inline-totp-setup-cancel-setup-button = Avbryt oppsett
@@ -1224,6 +1259,7 @@ pair-wait-for-supp-heading-text = Godkjenning kreves nå <span>fra den andre enh
 pair-failure-header-v2 = Enhetsparing mislyktes
 pair-failure-message-v2 = Konfigurasjonen kunne ikke fullføres. Logg inn med e-postadressen din.
 pair-failure-try-again-link = Prøv igjen
+pair-failure-page-title = Enhetsparing mislyktes
 
 
 pair-sync-header = Synkroniser { -brand-firefox } på telefonen eller nettbrettet ditt
@@ -1257,19 +1293,25 @@ pair-download-description = For å synkronisere { -brand-firefox } på telefonen
 pair-download-step-scan-qr = <b>Trinn { $stepNumber }</b>: Last ned { -brand-firefox } ved å skanne denne QR-koden med kameraet på mobilenheten din:
 pair-download-step-continue-sync = <b>Trinn { $stepNumber }</b>: Velg «Fortsett til synkroniseringe» for å synkronisere { -brand-firefox }-opplevelsen på mobilenheten din.
 pair-continue-to-sync-button = Fortsett til synkronisering
+pair-choice-page-title = Koble til en annen enhet
+pair-choice-send-tab-page-title = Send faner til en annen enhet
+pair-download-page-title = Last ned { -brand-firefox } for mobil
 
 
 pair-success-header-2 = Enhet tilkoblet
 pair-success-message-2 = Paring vellykket.
 pair-success-tab-close-message = Denne fanen vil bli lukket automatisk av { -brand-firefox }.
+pair-success-page-title = Enhet tilkoblet
 
 
 pair-supp-allow-heading-text = Bekreft paring <span>for { $email }</span>
 pair-supp-allow-confirm-button = Bekreft paring
 pair-supp-allow-cancel-link = Avbryt
+pair-supp-allow-page-title = Bekreft paring
 
 
 pair-wait-for-auth-heading-text = Godkjenning kreves nå <span>fra den andre enheten din</span>
+pair-wait-for-auth-page-title = Godkjenn på den andre enheten din
 
 
 pair-unsupported-header = Paring via en app
@@ -1282,21 +1324,28 @@ pair-unsupported-connecting-mobile-instructions-v2 = Åpne { -brand-firefox } p�
 pair-unsupported-learn-more-link-v2 = Les mer
 pair-unsupported-desktop-firefox-fallback-header-v2 = Ups! Noe gikk galt.
 pair-unsupported-desktop-firefox-fallback-message-v2 = Lukk denne fanen og prøv igjen.
+pair-unsupported-desktop-non-firefox-page-title = { -brand-firefox } kreves
+pair-unsupported-system-camera-page-title = Paring via en app
+pair-unsupported-mobile-page-title = Koble til din mobile enhet
+pair-unsupported-desktop-firefox-fallback-page-title = Noe gikk galt
 
 
 pair2-authority-approve-sign-in-heading = Godkjenn pålogging?
 pair2-authority-approve-sign-in-confirm-button = Ja, godkjenn pålogging
 pair2-authority-approve-sign-in-change-password = Ikke deg? <changePassword>Endre passordet ditt</changePassword>
+pair2-authority-approve-sign-in-page-title = Godkjenn pålogging
 
 
 pair2-authority-continue-on-mobile-heading = Fortsett på mobilenheten din
 pair2-authority-continue-on-mobile-description = Følg stegene på telefonen eller nettbrettet ditt.
 pair2-authority-continue-on-mobile-cancel-button = Avbryt
+pair2-authority-continue-on-mobile-page-title = Fortsett på mobilenheten din
 
 
 pair2-authority-download-firefox-heading = Åpne { -brand-firefox } for å synkronisere
 pair2-authority-download-firefox-instruction-v2 = For å konfigurere synkronisering på tvers av enheter, åpne { -brand-firefox } på denne enheten og gå til <b>firefox.com/pair</b>.
 pair2-authority-download-firefox-cta = Last ned { -brand-firefox }
+pair2-authority-download-firefox-page-title = Åpne { -brand-firefox } for å synkronisere
 
 
 pair2-authority-scan-qr-heading = Skann for å koble til mobilenheten din
@@ -1304,11 +1353,13 @@ pair2-authority-scan-qr-instruction = Skann QR-koden med telefonen eller nettbre
 pair2-authority-scan-qr-code-aria-label = QR-kode for å koble til mobilenheten din
 pair2-authority-scan-qr-other-ways-link = Andre måter å logge inn på
 pair2-authority-scan-qr-skip-button = Hopp over foreløpig
+pair2-authority-scan-qr-page-title = Skann for å koble til mobilenheten din
 
 
 pair2-authority-sync-success-heading-v2 = Enheten din er tilkoblet
 pair2-authority-sync-success-description-v2 = Synkronisering pågår. Det kan ta litt tid før dine synkroniserte data vises. Du kan gjerne fortsette å surfe.
 pair2-authority-sync-success-sync-settings-button-v2 = Behandle synkroniseringsinnstillinger
+pair2-authority-sync-success-page-title = Enhet tilkoblet
 
 
 pair2-authority-timeout-and-cancel-timeout-heading = Vil du fortsatt koble til en enhet?
@@ -1317,16 +1368,20 @@ pair2-authority-timeout-and-cancel-cancelled-heading = Avbrutt
 pair2-authority-timeout-and-cancel-canceled-description = Hvis du ombestemmer deg eller vil koble til en annen enhet, kan du prøve på nytt.
 pair2-authority-timeout-and-cancel-try-again-button = Prøv på nytt
 pair2-authority-timeout-and-cancel-sync-settings-button = Synkroniseringsinnstillinger
+pair2-authority-timeout-and-cancel-timeout-page-title = Tilkoblingen fikk tidsavbrudd
+pair2-authority-timeout-and-cancel-cancelled-page-title = Paring avbrutt
 
 
 pair2-supplicant-approve-sign-in-heading = Et siste trinn for å synkronisere
 pair2-supplicant-approve-sign-in-instruction = Godkjenn innloggingen på datamaskinen din.
 pair2-supplicant-approve-sign-in-cancel-button = Avbryt
+pair2-supplicant-approve-sign-in-page-title = Et siste trinn for å synkronisere
 
 
 pair2-supplicant-connect-this-device-heading = Koble denne enheten til kontoen din?
 pair2-supplicant-connect-this-device-connect-button = Koble til
 pair2-supplicant-connect-this-device-cancel-button = Avbryt
+pair2-supplicant-connect-this-device-page-title = Koble til denne enheten
 
 
 pair2-supplicant-download-firefox-heading-v2 = Åpne { -brand-firefox } på denne enheten
@@ -1336,15 +1391,21 @@ pair2-supplicant-download-firefox-opening-button = Åpner { -brand-firefox }…
 pair2-supplicant-download-firefox-download-button = Last ned { -brand-firefox }
 pair2-supplicant-download-firefox-have-firefox-button = Jeg har allerede { -brand-firefox }
 pair2-supplicant-download-firefox-learn-more-link = Les mer
+pair2-supplicant-download-firefox-page-title = Åpne { -brand-firefox } på denne enheten
+
+
+pair2-supplicant-connect-hint-page-title = Fullfør sammenkoblingen i appen
 
 
 pair2-supplicant-ready-to-scan-heading = For å koble til en enhet
 pair2-supplicant-ready-to-scan-instruction = Åpne { -brand-firefox } på datamaskinen din, gå til <b>firefox.com/pair</b> og følg instruksjonene på skjermen for å koble til denne mobile enheten.
 pair2-supplicant-ready-to-scan-learn-more-link = Les mer
+pair2-supplicant-ready-to-scan-page-title = Klar til å skanne
 
 
 pair2-supplicant-sync-success-heading = Enheten din er tilkoblet
 pair2-supplicant-sync-success-description-v2 = Synkronisering pågår. Det kan ta litt tid før dine synkroniserte data vises. Du kan gjerne fortsette å surfe.
+pair2-supplicant-sync-success-page-title = Enhet tilkoblet
 
 
 pair2-supplicant-timeout-and-cancel-timeout-heading = Det ser ut til at det oppstod et tidsavbrudd
@@ -1353,6 +1414,9 @@ pair2-supplicant-timeout-and-cancel-cancelled-heading = Avbrutt
 pair2-supplicant-timeout-and-cancel-canceled-description = For å koble til en enhet når som helst, gå til <b>firefox.com/pair</b> på datamaskinen din.
 pair2-supplicant-timeout-and-cancel-signed-in-heading = Denne enheten er allerede logget inn
 pair2-supplicant-timeout-and-cancel-signed-in-description = For å koble til kontoen din på datamaskinen må du logge ut av { -brand-firefox } på denne enheten og deretter gå til <b>firefox.com/pair</b> på datamaskinen for å fullføre påloggingen.
+pair2-supplicant-timeout-and-cancel-timeout-page-title = Tilkoblingen fikk tidsavbrudd
+pair2-supplicant-timeout-and-cancel-cancelled-page-title = Paring avbrutt
+pair2-supplicant-timeout-and-cancel-signed-in-page-title = Enheten er allerede logget på
 
 
 permissions-heading = { $serviceName } ønsker tilgang til:
@@ -1361,17 +1425,20 @@ permissions-label-display-name = Visningsnavn
 permissions-label-avatar = Kontobilde
 permissions-continue-button = Fortsett
 permissions-cancel-button = Avbryt
+permissions-page-title = Gjennomgå tillatelser
 
 
 force-password-change-heading = Endre passordet ditt
 force-password-change-info = Vi oppdaget mistenkelig oppførsel på { -product-mozilla-account } din. Opprett et nytt passord for å beskytte kontoen din. Du bruker dette passordet for å logge deg på alle { -product-mozilla-account }tjenestene dine.
 force-password-change-data-info = Synkronisert historikk, bokmerker, innlogginger og andre personlige data vil ikke gå tapt.
+force-password-change-page-title = Endre passordet ditt
 
 
 service-welcome-signup-success-banner = { -product-mozilla-account } bekreftet
 service-welcome-signin-success-banner = Du er logget inn!
 service-welcome-vpn-heading = Neste: Slå på VPN
 service-welcome-vpn-description = Ett steg til for å forbedre nettleserens personvern. Gå til det åpne panelet og slå det på.
+service-welcome-vpn-page-title = Slå på VPN
 
 
 set-password-heading-v2 = Opprett passord for å synkronisere
@@ -1379,6 +1446,7 @@ set-password-info-v2 = Dette krypterer dataene dine. Det må være forskjellig f
 
 
 set-password-passwordless-info = Dette passordet krypterer de synkroniserte dataene dine og holder dem sikre.
+set-password-page-title = Opprett et passord for å synkronisere
 
 
 third-party-auth-callback-message = Vent litt, du blir omdirigert til det autoriserte programmet.
@@ -1391,6 +1459,7 @@ account-recovery-confirm-key-input-label =
 account-recovery-confirm-key-hint = Oppbevaringshintet ditt er:
 account-recovery-confirm-key-button-2 = Fortsett
 account-recovery-lost-recovery-key-link-2 = Finner du ikke kontogjenopprettingsnøkkelen din?
+account-recovery-confirm-key-page-title = Nullstill passord med gjenopprettingsnøkkel
 
 
 complete-reset-pw-header-v2 = Opprett et nytt passord
@@ -1400,11 +1469,13 @@ complete-reset-pw-recovery-key-link = Bruk kontogjenopprettingsnøkkel
 reset-password-complete-banner-heading = Passordet ditt har blitt tilbakestilt.
 reset-password-complete-banner-message = Ikke glem å generere en ny kontogjenopprettingsnøkkel fra innstillingene dine for { -product-mozilla-account } for å forhindre fremtidige innloggingsproblemer.
 complete-reset-password-desktop-relay = { -brand-firefox } vil prøve å sende deg tilbake til å bruke et e-postalias etter at du har logget inn.
+complete-reset-password-page-title = Opprett et nytt passord
 confirm-backup-code-reset-password-input-label = Skriv inn kode på 10 tegn
 confirm-backup-code-reset-password-confirm-button = Bekreft
 confirm-backup-code-reset-password-subheader = Skriv inn reserve-autentiseringskode
 confirm-backup-code-reset-password-instruction = Skriv inn en av engangskodene du lagret da du konfigurerte totrinns-autentisering.
 confirm-backup-code-reset-password-locked-out-link = Er du utestengt?
+confirm-backup-code-reset-password-page-title = Nullstill passordet med en reservekode
 
 
 confirm-reset-password-with-code-heading = Sjekk e-posten din
@@ -1431,6 +1502,7 @@ password-reset-email-input =
     .label = Skriv inn e-postadressen din
 password-reset-submit-button-2 = Fortsett
 password-reset-data-recovery-warning = Tilbakestilling av passordet ditt kan påvirke om du kan gjenopprette synkroniserte nettleserdata. <learnMoreLink>Les mer</learnMoreLink>
+password-reset-flow-page-title = Tilbakestill passord
 
 
 reset-password-complete-header = Passordet ditt er tilbakestilt
@@ -1476,6 +1548,7 @@ reset-password-complete-recovery-key-download-info =
 server-error-heading = Feil 500
 server-error-description = Oi da, noe gikk galt. Vi har fått beskjed om problemet og skal jobbe med å løse det.
 server-error-home-button = Hjem
+server-error-page-title = Serverfeil
 
 
 error-label = Feil:
@@ -1579,6 +1652,7 @@ signin-recovery-code-support-link = Er du utestengt?
 signin-recovery-code-required-error = Reserve-autentiseringskode påkrevd
 signin-recovery-code-use-phone-failure = Det oppstod et problem da en kode skulle sendes til gjenopprettingstelefonen din
 signin-recovery-code-use-phone-failure-description = Prøv igjen senere.
+signin-recovery-code-page-title = Logg inn med en reservekode
 
 
 signin-recovery-phone-flow-heading = Logg inn

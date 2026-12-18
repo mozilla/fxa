@@ -1056,7 +1056,6 @@ page-passkey-add-cancel = გაუქმება
 ## Success / Error messages (shown in alert bar after returning to settings)
 
 page-passkey-add-success = საშვი შექმნილია
-page-passkey-add-error-system-v2 = ხარვეზს წააწყდა საშვის შექმნისას. კვლავ სცადეთ მოგვიანებით.
 
 ## Recent account activity
 ## All strings except title indicate an event that occurred from the user's account
@@ -1525,7 +1524,6 @@ auth-error-218 = აღდგენის ტელეფონის მოც�
 auth-error-219 = ტელეფონის ამ ნომრით ზედმეტად ბევრი ანგარიშია შექმნილი. გთხოვთ სცადოთ სხვა ნომერი.
 auth-error-224 = საშვი არაა
 auth-error-225 = საშვი უკვე აღნუსხულია
-auth-error-226 = საშვის ზღვარი მიღწეულია
 auth-error-227 = საშვის დამოწმება ვერ მოხერხდა
 auth-error-228 = საშვის აღნუსხვა ვერ მოხერხდა
 auth-error-233 = საშვის შესაქმნელად დააყენეთ ეკრანის ჩამკეტი, PIN-კოდი, თითის ანაბეჭდი ან სახის ამომცნობი თქვენს მოწყობილობასა თუ უსაფრთხოების გასაღებზე. შემდეგ სცადეთ ხელახლა.
@@ -1560,69 +1558,20 @@ oauth-error-1000 = რაღაც ხარვეზია. გთხოვთ 
 ## Passkey error messages
 ## Surfaced when a WebAuthn ceremony (registration or sign-in) fails.
 
-# User cancelled or dismissed the browser prompt, or the authenticator could not satisfy the options
-passkey-registration-error-not-allowed = საშვის გამართვა ვერ მოხერხდა ან მიუწვდომელია. სცადეთ ხელახლა ან აირჩიეთ სხვა საშუალება.
-# Shown on NotAllowedError when the account already has passkeys (excludeCredentials was sent).
-# Firefox collapses user-cancel and duplicate-authenticator into the same error, but duplicate is
-# the far more likely cause when the user has existing passkeys, so we state it plainly.
-passkey-registration-error-not-allowed-existing = საშვის გამართვა მიუწვდომელია ამ მოწყობილობაზე. ან მოწყობილობა უკვე აღრიცხულია ან გამართვა შეწყვეტილია.
-# The ceremony timed out before the user responded
-passkey-registration-error-timeout = საშვის გამართვა გაუქმებულია. სცადეთ ხელახლა.
-passkey-registration-canceled-v2 = საშვის გამართვა გაუქმდა ან დრო ამოიწურა.
-# Link label appended after passkey-registration-canceled-v2, opens a SUMO support article.
-passkey-registration-canceled-link = ვრცლად
-# Browser or platform does not support passkeys or the requested options (e.g., user verification, discoverable credential).
-passkey-registration-error-not-supported-v2 = თქვენს ბრაუზერსა თუ მოწყობილობაზე მხარდაუჭერელია საშვები.
-# Link label appended after passkey-registration-error-not-supported-v2, opens a SUMO support article.
+# Link label appended after passkey-registration-error-not-supported-v3, opens a SUMO support article.
 passkey-registration-error-not-supported-link = ვრცლად
-# Generic fallback shown when passkey setup fails for an indeterminate reason.
-# Keep the tone neutral; do not imply the device is unsupported or that the user cancelled.
-# "method" here means an alternative way to create the passkey (e.g. another password manager or security key), not a different account or sign-in option.
-passkey-registration-error-could-not-complete = საშვის დაყენება ვერ დასრულდა. სცადეთ სხვა გზა ან მოწყობილობა.
-# Link label appended after passkey-registration-error-could-not-complete, opens a SUMO support article.
+# Link label appended after a passkey setup error message, opens a SUMO support article.
 passkey-registration-error-could-not-complete-link = ვრცლად
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe, wrong domain)
-passkey-registration-error-security = საშვების გამართვა ვერ ხერხდება ამ გვერდზე. გამოიყენეთ დაცული საიტი და ხელახლა სცადეთ.
-# A credential for this RP already exists on the authenticator (excludeCredentials match)
-passkey-registration-error-invalid-state = ეს საშვი უკვე აღნუსხულია. გამოიყენეთ ანგარიშში შესასვლელად ან დაამატეთ სხვა საშვი.
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-registration-error-not-readable = წვდომა ვერ მოხერხდა დამმოწმებელთან. სცადეთ ხელახლა ან აირჩიეთ სხვა საშუალება.
-# Attestation constraints or device-specific restrictions can't be met
-passkey-registration-error-constraint = საშვები არაა მხარდაჭერილი ამ მოწყობილობაზე. სცადეთ სხვა გზა ან მოწყობილობა.
-# Catch-all for unexpected errors during registration (TypeError, DataError, EncodingError, OperationError, UnknownError)
-passkey-registration-error-unexpected = საშვის გამართვა ვერ მოხერხდა. სცადეთ ხელახლა ან აირჩიეთ სხვა საშუალება.
-# Shown as a warning (not error) banner when a passkey sign-in is cancelled, no passkey is
-# available on this device, or the authenticator can't satisfy the request. Copy stays neutral and
-# points the user to another way to sign in.
+# Heading of the banner shown when passkey sign-in fails or is cancelled.
 passkey-authentication-trouble-heading = საშვით შესვლა ვერ ხერხდება
 # Shown when a passkey sign-in doesn't complete. "Try again" means retry signing in with the
 # passkey; "another sign-in option" means one of the other sign-in methods offered alongside it.
 passkey-authentication-trouble-description = ხელახლა სცადეთ ან გამოიყენეთ შესვლის სხვა ხერხი.
-# Label for the support link in the passkey sign-in trouble message; opens a SUMO article about
-# using passkeys.
+# Label for the support link in passkey sign-in warning and error messages; opens a SUMO article
+# about using passkeys.
 passkey-authentication-trouble-link = როგორ გამოიყენება საშვები
-# User cancelled or dismissed the browser prompt, or no passkey is available / verification failed
-passkey-authentication-error-not-allowed = საშვით შესვლის გამართვა ვერ მოხერხდა ან მიუწვდომელია. სცადეთ ხელახლა ან აირჩიეთ სხვა საშუალება.
-# User already registered a device
-passkey-authentication-error-not-allowed-existing = საშვის გამართვა მიუწვდომელია. სცადეთ ხელახლა ან აირჩიეთ სხვა საშუალება.
-# The ceremony timed out before the user responded
-passkey-authentication-error-timeout = საშვის მოთხოვნის ვადა ამოიწურა. გთხოვთ, კვლავ სცადოთ.
 # Shown in a warning (not error) banner when the passkey sign-in ceremony times out.
 passkey-authentication-error-timeout-v2 = საშვით შესვლის დრო ამოიწურა. სცადეთ ხელახლა.
-# Browser or platform does not support passkeys
-passkey-authentication-error-not-supported-v2 = თქვენს ბრაუზერსა თუ მოწყობილობაზე მხარდაუჭერელია საშვები.
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe)
-passkey-authentication-error-security = საშვების გამოყენება ვერ ხერხდება ამ გვერდზე. დარწმუნდით საიტის დაცულობაში და კვლავ სცადეთ.
-# Unexpected credential state during authentication
-passkey-authentication-error-invalid-state = რაღაც ხარვეზი წარმოიშვა თქვენს საშვთან დაკავშირებით. სცადეთ ხელახლა ან გამოიყენეთ შესვლის სხვა გზა.
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-authentication-error-not-readable = წვდომა ვერ მოხერხდა დამმოწმებელთან. სცადეთ ხელახლა ან გამოიყენეთ შესვლის სხვა გზა.
-# Catch-all for unexpected errors during authentication (TypeError, DataError, EncodingError, ConstraintError, OperationError, UnknownError)
-passkey-authentication-error-unexpected = რაღაც ხარვეზია. სცადეთ ხელახლა ან აირჩიეთ შესვლის სხვა გზა.
-# Server returned 404 PASSKEY_NOT_FOUND — the assertion was for a credential
-# that no longer exists on the account (e.g., the user deleted the passkey
-# from their account but the authenticator still has the credential).
-passkey-authentication-error-not-found = საშვის ამოცნობა ვერ მოხერხდა. შესვლისთვის სხვა გზა გამოიყენეთ.
 
 ## Connect Another Device page
 

@@ -895,7 +895,6 @@ page-passkey-add-cancel = Откажи
 ## Success / Error messages (shown in alert bar after returning to settings)
 
 page-passkey-add-success = Приступни кључ је направљен
-page-passkey-add-error-system-v2 = Дошло је до проблема при стварању вашег приступног кључа. Покушајте поново касније.
 
 ## Recent account activity
 ## All strings except title indicate an event that occurred from the user's account
@@ -1305,7 +1304,6 @@ auth-error-218 = Не могу да уклоним телефон за опор�
 auth-error-219 = Овај број телефона је регистрован на превише налога. Покушајте са другим бројем.
 auth-error-224 = Приступни кључ није пронађен
 auth-error-225 = Приступни кључ је већ регистрован
-auth-error-226 = Достигнуто је ограничење за приступни кључ
 auth-error-227 = Потврђивање идентитета приступним кључем није успело
 auth-error-228 = Регистрација приступног кључа није успела
 auth-error-238 = Провера приступног кључа није успела
@@ -1338,44 +1336,8 @@ oauth-error-1000 = Нешто није у реду. Затворите овај 
 ## Passkey error messages
 ## Surfaced when a WebAuthn ceremony (registration or sign-in) fails.
 
-# User cancelled or dismissed the browser prompt, or the authenticator could not satisfy the options
-passkey-registration-error-not-allowed = Подешавање приступног кључа није успело или је недоступно. Покушајте поново или изаберите други начин.
-# Shown on NotAllowedError when the account already has passkeys (excludeCredentials was sent).
-# Firefox collapses user-cancel and duplicate-authenticator into the same error, but duplicate is
-# the far more likely cause when the user has existing passkeys, so we state it plainly.
-passkey-registration-error-not-allowed-existing = Подешавање приступног кључа није доступно на овом уређају. Или је уређај већ регистрован или је процес подешавања отказан.
-# The ceremony timed out before the user responded
-passkey-registration-error-timeout = Подешавање приступног кључа је отказано. Покушајте поново.
-# Browser or platform does not support passkeys or the requested options (e.g., user verification, discoverable credential).
-passkey-registration-error-not-supported-v2 = Ваш прегледач или уређај не подржава приступне кључеве.
-# Link label appended after passkey-registration-error-not-supported-v2, opens a SUMO support article.
+# Link label appended after passkey-registration-error-not-supported-v3, opens a SUMO support article.
 passkey-registration-error-not-supported-link = Сазнајте више
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe, wrong domain)
-passkey-registration-error-security = Приступни кључеви се не могу подесити на овој страници. Користите безбедну веб страницу и покушајте поново.
-# A credential for this RP already exists on the authenticator (excludeCredentials match)
-passkey-registration-error-invalid-state = Овај приступни кључ је већ регистрован. Користите га за пријаву или додајте други приступни кључ.
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-registration-error-not-readable = Нисмо могли да приступимо потврђивачу. Покушајте поново или изаберите други начин.
-# Attestation constraints or device-specific restrictions can't be met
-passkey-registration-error-constraint = Подешавање приступног кључа није доступно на овом уређају. Покушајте други начин или уређај.
-# Catch-all for unexpected errors during registration (TypeError, DataError, EncodingError, OperationError, UnknownError)
-passkey-registration-error-unexpected = Подешавање приступног кључа није успело. Покушајте поново или изаберите други начин.
-# User cancelled or dismissed the browser prompt, or no passkey is available / verification failed
-passkey-authentication-error-not-allowed = Пријава приступним кључем није успела или је недоступна. Покушајте поново или изаберите други начин.
-# User already registered a device
-passkey-authentication-error-not-allowed-existing = Подешавање приступног кључа није доступно на овом уређају. Покушајте поново или изаберите други начин.
-# The ceremony timed out before the user responded
-passkey-authentication-error-timeout = Захтев за приступни кључ је истекао. Покушајте поново.
-# Browser or platform does not support passkeys
-passkey-authentication-error-not-supported-v2 = Ваш прегледач или уређај не подржава приступне кључеве.
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe)
-passkey-authentication-error-security = Приступни кључеви се не могу користити на овој страници. Проверите да ли сте на исправној безбедној страници и покушајте поново.
-# Unexpected credential state during authentication
-passkey-authentication-error-invalid-state = Нешто није у реду са вашим приступним кључем. Покушајте поново или користите други начин пријаве.
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-authentication-error-not-readable = Нисмо могли да приступимо потврђивачу. Покушајте поново или користите други начин пријаве.
-# Catch-all for unexpected errors during authentication (TypeError, DataError, EncodingError, ConstraintError, OperationError, UnknownError)
-passkey-authentication-error-unexpected = Нешто је пошло наопако. Покушајте поново или изаберите други начин пријаве.
 
 ## Connect Another Device page
 

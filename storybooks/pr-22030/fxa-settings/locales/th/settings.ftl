@@ -868,7 +868,6 @@ page-passkey-add-cancel = ยกเลิก
 ## Success / Error messages (shown in alert bar after returning to settings)
 
 page-passkey-add-success = พาสคีย์ถูกสร้างแล้ว
-page-passkey-add-error-system-v2 = เกิดปัญหาในการสร้างพาสคีย์ของคุณ โปรดลองใหม่อีกครั้งในภายหลัง
 
 ## Recent account activity
 ## All strings except title indicate an event that occurred from the user's account
@@ -1264,7 +1263,6 @@ auth-error-218 = ไม่สามารถเอาเบอร์โทรศ
 auth-error-219 = หมายเลขโทรศัพท์นี้ถูกใช้ลงทะเบียนกับบัญชีต่างๆ มากเกินไป โปรดลองใช้หมายเลขอื่นแทน
 auth-error-224 = ไม่พบพาสคีย์
 auth-error-225 = พาสคีย์ถูกลงทะเบียนไว้แล้ว
-auth-error-226 = ถึงขีดจำกัดจำนวนพาสคีย์แล้ว
 auth-error-227 = การยืนยันตัวตนด้วยพาสคีย์ล้มเหลว
 auth-error-228 = การลงทะเบียนพาสคีย์ล้มเหลว
 auth-error-238 = ตรวจสอบพาสคีย์ล้มเหลว
@@ -1297,44 +1295,8 @@ oauth-error-1000 = มีความผิดพลาดบางประก�
 ## Passkey error messages
 ## Surfaced when a WebAuthn ceremony (registration or sign-in) fails.
 
-# User cancelled or dismissed the browser prompt, or the authenticator could not satisfy the options
-passkey-registration-error-not-allowed = การตั้งค่าพาสคีย์ล้มเหลวหรือไม่พร้อมใช้งาน โปรดลองอีกครั้งหรือเลือกวิธีอื่นแทน
-# Shown on NotAllowedError when the account already has passkeys (excludeCredentials was sent).
-# Firefox collapses user-cancel and duplicate-authenticator into the same error, but duplicate is
-# the far more likely cause when the user has existing passkeys, so we state it plainly.
-passkey-registration-error-not-allowed-existing = การตั้งค่าพาสคีย์ไม่พร้อมใช้งานกับอุปกรณ์นี้ เนื่องจากอุปกรณ์ถูกลงทะเบียนไว้อยู่แล้ว หรือกระบวนการตั้งค่าถูกยกเลิก
-# The ceremony timed out before the user responded
-passkey-registration-error-timeout = การตั้งค่าพาสคีย์ถูกยกเลิก โปรดลองอีกครั้ง
-# Browser or platform does not support passkeys or the requested options (e.g., user verification, discoverable credential).
-passkey-registration-error-not-supported-v2 = เบราว์เซอร์หรืออุปกรณ์ของคุณไม่รองรับพาสคีย์
-# Link label appended after passkey-registration-error-not-supported-v2, opens a SUMO support article.
+# Link label appended after passkey-registration-error-not-supported-v3, opens a SUMO support article.
 passkey-registration-error-not-supported-link = เรียนรู้เพิ่มเติม
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe, wrong domain)
-passkey-registration-error-security = ไม่สามารถตั้งค่าพาสคีย์ในหน้านี้ได้ โปรดใช้เว็บไซต์ที่ปลอดภัยแล้วลองอีกครั้ง
-# A credential for this RP already exists on the authenticator (excludeCredentials match)
-passkey-registration-error-invalid-state = พาสคีย์นี้ถูกลงทะเบียนไว้แล้ว ใช้พาสคีย์นี้เพื่อลงชื่อเข้าหรือเพิ่มพาสคีย์อื่นแทน
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-registration-error-not-readable = เราไม่สามารถเข้าถึงเครื่องมือยืนยันตัวตนได้ โปรดลองอีกครั้งหรือเลือกวิธีอื่นแทน
-# Attestation constraints or device-specific restrictions can't be met
-passkey-registration-error-constraint = ไม่สามารถตั้งค่าพาสคีย์บนอุปกรณ์นี้ได้ โปรดลองใช้วิธีอื่นหรืออุปกรณ์อื่นแทน
-# Catch-all for unexpected errors during registration (TypeError, DataError, EncodingError, OperationError, UnknownError)
-passkey-registration-error-unexpected = การตั้งค่าพาสคีย์ล้มเหลว โปรดลองอีกครั้งหรือเลือกวิธีอื่นแทน
-# User cancelled or dismissed the browser prompt, or no passkey is available / verification failed
-passkey-authentication-error-not-allowed = การลงชื่อเข้าด้วยพาสคีย์ล้มเหลวหรือไม่พร้อมใช้งาน โปรดลองอีกครั้งหรือเลือกวิธีอื่นแทน
-# User already registered a device
-passkey-authentication-error-not-allowed-existing = การตั้งค่าพาสคีย์ไม่พร้อมใช้งานกับอุปกรณ์นี้ โปรดลองอีกครั้งหรือเลือกใช้วิธีอื่น
-# The ceremony timed out before the user responded
-passkey-authentication-error-timeout = คำขอพาสคีย์หมดเวลา โปรดลองใหม่อีกครั้ง
-# Browser or platform does not support passkeys
-passkey-authentication-error-not-supported-v2 = เบราว์เซอร์หรืออุปกรณ์ของคุณไม่รองรับพาสคีย์
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe)
-passkey-authentication-error-security = ไม่สามารถใช้พาสคีย์ในหน้านี้ ตรวจสอบว่าคุณอยู่ในเว็บไซต์ที่ถูกต้องปลอดภัยแล้วลองอีกครั้ง
-# Unexpected credential state during authentication
-passkey-authentication-error-invalid-state = มีปัญหาบางอย่างกับพาสคีย์ของคุณ โปรดลองอีกครั้งหรือใช้วิธีลงชื่อเข้าอื่น
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-authentication-error-not-readable = เราไม่สามารถเข้าถึงเครื่องมือยืนยันตัวตนได้ โปรดลองอีกครั้งหรือใช้วิธีลงชื่อเข้าอื่น
-# Catch-all for unexpected errors during authentication (TypeError, DataError, EncodingError, ConstraintError, OperationError, UnknownError)
-passkey-authentication-error-unexpected = มีปัญหาบางอย่าง โปรดลองอีกครั้งหรือใช้วิธีลงชื่อเข้าอื่น
 
 ## Connect Another Device page
 

@@ -262,15 +262,22 @@ postAddLinkedAccount-subject-2 = Neues Konto mit Ihrem { -product-mozilla-accoun
 #  $providerName (String) - The name of the provider, e.g. Apple, Google
 postAddLinkedAccount-title-2 = Ihr { $providerName }-Konto wurde mit Ihrem { -product-mozilla-account } verknüpft
 postAddLinkedAccount-action = Benutzerkonto verwalten
-postAddPasskey-subject = Zugangsschlüssel erstellt
+postAddPasskey-subject = Passkey erstellt
 postAddPasskey-preview = Sie können sich jetzt mit Ihrem Gerät anmelden
-postAddPasskey-title = Sie haben einen Zugangsschlüssel erstellt
+postAddPasskey-title = Sie haben einen Passkey erstellt
 postAddPasskey-description = Sie können sich jetzt bei allen Ihren { -product-mozilla-account }-Diensten anmelden.
 postAddPasskey-sync-note = Bitte beachten Sie, dass Ihr Passwort weiterhin für den Zugriff auf Ihre { -brand-firefox }-Sync-Daten benötigt wird.
 # Links out to a support article about passkeys and { -brand-firefox } sync
 postAddPasskey-learn-more = Weitere Informationen
 postAddPasskey-requested-from = Sie haben dies angefordert von:
 postAddPasskey-action = Benutzerkonto verwalten
+postAddPassword-subject = Passwort erstellt
+postAddPassword-preview = Ab sofort können Sie sich mit Ihrem Passwort anmelden
+postAddPassword-title = Sie haben ein Passwort erstellt
+postAddPassword-description = Ab sofort können Sie sich mit Ihrem Passwort bei Ihrem { -product-mozilla-account } anmelden.
+# Colon is followed by user device info on a separate line (e.g., "Firefox Nightly on Mac OSX 10.11")
+postAddPassword-requested-from = Sie haben dies angefordert von:
+postAddPassword-action = Benutzerkonto verwalten
 postAddRecoveryPhone-subject = Telefonnummer zur Kontowiederherstellung hinzugefügt
 postAddRecoveryPhone-preview = Konto durch Zwei-Schritt-Authentifizierung geschützt
 postAddRecoveryPhone-title-v2 = Sie haben eine Telefonnummer zur Kontowiederherstellung hinzugefügt
@@ -339,9 +346,9 @@ postRemoveAccountRecovery-title-3 = Sie haben Ihren Kontowiederherstellungsschl�
 postRemoveAccountRecovery-body-part1 = Ihr Kontowiederherstellungsschlüssel wird benötigt, um Ihre verschlüsselten Browser-Daten wiederherzustellen, wenn Sie Ihr Passwort vergessen.
 postRemoveAccountRecovery-body-part2 = Falls noch nicht geschehen, erstellen Sie in Ihren Kontoeinstellungen einen neuen Kontowiederherstellungsschlüssel, um zu verhindern, dass Ihre gespeicherten Passwörter, Lesezeichen, Chronik und mehr verloren gehen.
 postRemoveAccountRecovery-action = Benutzerkonto verwalten
-postRemovePasskey-subject = Zugangsschlüssel gelöscht
-postRemovePasskey-preview = Ein Zugangsschlüssel wurde von Ihrem Konto entfernt
-postRemovePasskey-title = Sie haben Ihren Zugangsschlüssel gelöscht
+postRemovePasskey-subject = Passkey gelöscht
+postRemovePasskey-preview = Von Ihrem Konto wurde ein Passkey entfernt
+postRemovePasskey-title = Sie haben Ihren Passkey gelöscht
 postRemovePasskey-description = Sie müssen eine andere Methode verwenden, um sich anzumelden.
 postRemovePasskey-requested-from = Sie haben dies angefordert von:
 postRemovePasskey-action = Benutzerkonto verwalten

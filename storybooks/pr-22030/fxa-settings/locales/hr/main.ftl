@@ -62,6 +62,10 @@ app-logo-alt-3 =
 
 
 
+badge-beta = Beta
+badge-new = Nova
+
+
 resend-code-success-banner-heading = Na tvoju e-mail adresu je poslan novi kod.
 resend-link-success-banner-heading = Na tvoju e-mail adresu je poslana nova poveznica.
 resend-success-banner-description = Dodaj { $accountsEmail } svojim kontaktima kako bi se osigurala ispravna isporuka.
@@ -622,6 +626,9 @@ cancel-display-name = Odustani
 display-name-success-alert-2 = Prikazano ime je aktualizirano
 
 
+page-passkey-add-error-system-v3 = Postavljanje pristupnog ključa se nije moglo dovršiti. Pokušaj kasnije ponovo.
+
+
 recent-activity-title = Nedavna aktivnost računa
 recent-activity-account-create-v2 = Račun je stvoren
 recent-activity-account-disable-v2 = Račun je deaktiviran
@@ -769,6 +776,7 @@ se-remove-email =
 se-refresh-email =
     .title = Osvježi e-poštu
 se-unverified-2 = nepotvrđeno
+se-unverified-3 = Nepotvrđeno
 se-resend-code-2 =
     Potrebna je potvrda. <button>Ponovo pošalji kod za potvrdu</button>
     ako nije u tvom ulaznom sandučiću niti u sandučiću neželjenih e-mailova.

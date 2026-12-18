@@ -158,6 +158,7 @@ subscription-management-jump-to-heading = Ugrás ide:
 subscription-management-nav-free-trials = Ingyenes próbaidőszakok
 subscription-management-nav-payment-details = Fizetési részletek
 subscription-management-nav-active-subscriptions = Aktív előfizetések
+subscription-management-nav-explore-products = Fedezze fel a { -brand-mozilla } termékeit
 subscription-management-payment-details-heading = Fizetési részletek
 subscription-management-email-label = E-mail
 subscription-management-credit-balance-label = Egyenleg
@@ -188,6 +189,20 @@ subscription-management-iap-sub-expires-on-expiry-date = Lejár: { $date }
 # $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscription-management-button-manage-subscription-aria = { $productName } előfizetés kezelése
 subscription-management-button-manage-subscription-1 = Előfizetés kezelése
+# Heading for a section that lists other Mozilla products the customer can explore
+subscription-management-explore-products-heading = Fedezze fel a { -brand-mozilla } termékeit
+# Accessible label for the list of Mozilla products the customer can explore
+subscription-management-explore-products-aria = A { -brand-mozilla } felfedezendő termékei
+subscription-management-explore-vpn-name = { -product-mozilla-vpn }
+subscription-management-explore-vpn-description = Szörföljön, nézzen közvetítést és dolgozzon biztonságos internetkapcsolaton a több mint 30 országban található kiszolgálók segítségével.
+subscription-management-explore-vpn-button = { -product-mozilla-vpn } felfedezése
+subscription-management-explore-relay-name = { -product-firefox-relay }
+subscription-management-explore-relay-description = Védje valódi e-mail-címét, hogy könnyebben kezelje postaládáját.
+subscription-management-explore-relay-button = { -product-firefox-relay } felfedezése
+subscription-management-explore-mdn-plus-name = { -product-mdn-plus }
+subscription-management-explore-mdn-plus-description = Erőforrások fejlesztőknek, fejlesztőktől. Támogassa az { -product-mdn }-t, és tegye a sajátjává a gyűjteményekkel, értesítésekkel és játszóterekkel.
+# Button that links to the MDN Plus page, where people can support MDN
+subscription-management-explore-mdn-plus-button = Az { -product-mdn } támogatása
 error-payment-method-banner-title-expired-card = Lejárt kártya
 error-payment-method-banner-message-add-new-card = Adjon hozzá új kártyát vagy fizetési módot, hogy elkerülje az előfizetések megszakadását.
 error-payment-method-banner-label-update-payment-method = Fizetési mód frissítése
@@ -342,18 +357,12 @@ next-coupon-submit = Alkalmaz
 
 free-trial-content-trial-expires = Az ingyenes próbaidőszak lejár: { $date }.
 free-trial-content-trial-cancelled = Az ingyenes próbaidőszak le lett mondva.
-
-# Charge info strings - with tax, per interval
-
 free-trial-content-charge-info-with-tax-day = Napi { $amount } + { $tax } adó összeg lesz kiszámlázva az ingyenes próbaidőszak vége után: { $date }.
 free-trial-content-charge-info-with-tax-week = Heti { $amount } + { $tax } adó összeg lesz kiszámlázva az ingyenes próbaidőszak vége után: { $date }.
 free-trial-content-charge-info-with-tax-month = Havi { $amount } + { $tax } adó összeg lesz kiszámlázva az ingyenes próbaidőszak vége után: { $date }.
 free-trial-content-charge-info-with-tax-halfyear = Hat havonta { $amount } + { $tax } adó összeg lesz kiszámlázva az ingyenes próbaidőszak vége után: { $date }.
 free-trial-content-charge-info-with-tax-year = Évi { $amount } + { $tax } adó összeg lesz kiszámlázva az ingyenes próbaidőszak vége után: { $date }.
 free-trial-content-charge-info-with-tax-default = { $amount } + { $tax } adó összeg lesz kiszámlázva az ingyenes próbaidőszak vége után: { $date }.
-
-# Charge info strings - no tax, per interval
-
 free-trial-content-charge-info-no-tax-day = Napi { $amount } lesz kiszámlázva az ingyenes próbaidőszak vége után: { $date }.
 free-trial-content-charge-info-no-tax-week = Heti { $amount } lesz kiszámlázva az ingyenes próbaidőszak vége után: { $date }.
 free-trial-content-charge-info-no-tax-month = Havi { $amount } lesz kiszámlázva az ingyenes próbaidőszak vége után: { $date }.
@@ -387,17 +396,14 @@ free-trial-content-link-view-invoice-aria = { $productName } számla megtekinté
 free-trial-content-trial-ended = Az ingyenes próbaidőszak ekkor ért véget: <bold>{ $date }</bold>.
 free-trial-content-could-not-process-payment = Nem tudtuk feldolgozni a fizetését. Frissítse a fizetési módot a hozzáférés helyreállításához. A feldolgozás akár 24 órát is igénybe vehet, amely bankonként és fizetési módonként változhat.
 free-trial-content-button-update-payment = Fizetési mód frissítése
-
-# Component - Header
-
 payments-header-help =
-    .title = Súgó
-    .aria-label = Súgó
     .alt = Súgó
+    .aria-label = Súgó
+    .title = Súgó
 payments-header-bento =
-    .title = { -brand-mozilla } termékek
-    .aria-label = { -brand-mozilla } termékek
     .alt = { -brand-mozilla } logó
+    .aria-label = { -brand-mozilla } termékek
+    .title = { -brand-mozilla } termékek
 payments-header-bento-close =
     .alt = Bezárás
 payments-header-bento-tagline = A { -brand-mozilla } további termékei, amelyek védik a magánszféráját
@@ -437,8 +443,8 @@ interstitial-offer-button-keep-subscription = Előfizetés megtartása
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Betöltés…
     .alt = Betöltés…
+    .aria-label = Betöltés…
 
 ## Payment method management page - Stripe
 

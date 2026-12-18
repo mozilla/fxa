@@ -293,12 +293,6 @@ next-coupon-submit = Käytä
 
 free-trial-content-trial-expires = Ilmainen kokeilujaksosi päättyy { $date }.
 free-trial-content-trial-cancelled = Ilmainen kokeilujaksosi on peruttu.
-
-# Charge info strings - with tax, per interval
-
-
-# Charge info strings - no tax, per interval
-
 free-trial-content-trial-active = Ilmainen kokeilujaksosi on aktiivinen.
 free-trial-content-action-error = Tapahtui odottamaton virhe. Yritä uudelleen.
 free-trial-content-button-resume-trial = Jatka kokeilua
@@ -321,17 +315,14 @@ free-trial-content-link-view-invoice-aria = Näytä tuotteen { $productName } la
 # $date (Date) - The date the free trial ended (e.g., January 16, 2026)
 free-trial-content-trial-ended = Ilmainen kokeilujaksosi päättyi <bold>{ $date }</bold>.
 free-trial-content-button-update-payment = Päivitä maksutapa
-
-# Component - Header
-
 payments-header-help =
-    .title = Tuki
-    .aria-label = Tuki
     .alt = Tuki
+    .aria-label = Tuki
+    .title = Tuki
 payments-header-bento =
-    .title = { -brand-mozilla }-tuotteet
-    .aria-label = { -brand-mozilla }-tuotteet
     .alt = { -brand-mozilla }n logo
+    .aria-label = { -brand-mozilla }-tuotteet
+    .title = { -brand-mozilla }-tuotteet
 payments-header-bento-close =
     .alt = Sulje
 payments-header-bento-tagline = Lisää yksityisyyttäsi suojaavia tuotteita { -brand-mozilla }lta
@@ -367,8 +358,8 @@ interstitial-offer-button-keep-subscription = Säilytä tilaus
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Ladataan…
     .alt = Ladataan…
+    .aria-label = Ladataan…
 
 ## Payment method management page - Stripe
 

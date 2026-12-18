@@ -750,7 +750,6 @@ page-passkey-add-cancel = 취소
 
 
 page-passkey-add-success = 패스키 생성됨
-page-passkey-add-error-system-v2 = 패스키를 생성하는 데 문제가 발생했습니다. 나중에 다시 시도하세요.
 
 
 recent-activity-title = 최근 계정 활동
@@ -1068,7 +1067,6 @@ auth-error-218 = 백업 인증 코드가 없어 복구 전화번호를 제거할
 auth-error-219 = 이 전화 번호는 너무 많은 계정에 등록되었습니다. 다른 번호로 시도해 주세요.
 auth-error-224 = 패스키를 찾을 수 없음
 auth-error-225 = 패스키가 이미 등록됨
-auth-error-226 = 패스키 제한에 도달
 auth-error-227 = 패스키 인증 실패
 auth-error-228 = 패스키 등록 실패
 auth-error-233 = 패스 키를 만드려면 기기에서 화면 잠금이나 PIN, 지문, 얼굴 인식, 보안 키를 설정하고 다시 시도하세요.
@@ -1096,33 +1094,12 @@ recovery-phone-number-ending-digits = { $lastFourPhoneNumber }로 끝나는 번�
 oauth-error-1000 = 오류가 발생했습니다. 현재 탭을 닫고 다시 실행해주세요.
 
 
-passkey-registration-error-not-allowed = 패스키 설정이 실패했거나 사용할 수 없습니다. 다시 시도하거나 다른 방법을 선택하십시오.
-passkey-registration-error-not-allowed-existing = 이 기기에서 패스키 설정을 사용할 수 없습니다. 기기가 이미 등록되었거나 설정 과정이 취소되었습니다.
-passkey-registration-error-timeout = 패스키 설정이 취소되었습니다. 다시 시도하세요.
-passkey-registration-canceled-v2 = 패스키 설정의 제한 시간이 초과되었거나 취소되었습니다.
-passkey-registration-canceled-link = 더 알아보기
-passkey-registration-error-not-supported-v2 = 브라우저나 기기가 패스키를 지원하지 않습니다.
 passkey-registration-error-not-supported-link = 더 알아보기
-passkey-registration-error-could-not-complete = 패스키 설정을 완료할 수 없습니다. 다른 방법이나 기기를 이용하세요.
 passkey-registration-error-could-not-complete-link = 더 알아보기
-passkey-registration-error-security = 이 페이지에서 패스키를 설정할 수 없습니다. 보안 사이트를 사용하고 다시 시도하세요.
-passkey-registration-error-invalid-state = 이 패스키는 이미 등록되었습니다. 로그인하거나 다른 패스키를 추가하는 데 사용하세요.
-passkey-registration-error-not-readable = 인증기에 접근할 수 없습니다. 다시 시도하거나 다른 방법을 선택하십시오.
-passkey-registration-error-constraint = 이 기기에서 패스키 설정을 사용할 수 없습니다. 다른 방법이나 장치를 사용해 보세요.
-passkey-registration-error-unexpected = 패스키 설정에 실패했습니다. 다시 시도하거나 다른 방법을 선택하십시오.
 passkey-authentication-trouble-heading = 패스키로 로그인할 수 없음
 passkey-authentication-trouble-description = 다시 시도하거나 다른 로그인 옵션을 이용하세요.
 passkey-authentication-trouble-link = 패스키 사용 방법
-passkey-authentication-error-not-allowed = 패스키로 로그인에 실패했거나 사용할 수 없습니다. 다시 시도하거나 다른 방법을 선택하십시오.
-passkey-authentication-error-not-allowed-existing = 이 기기에서 패스키 설정을 사용할 수 없습니다. 다시 시도하거나 다른 방법을 선택하십시오.
-passkey-authentication-error-timeout = 패스키 요청이 시간을 초과했습니다. 다시 시도하세요.
 passkey-authentication-error-timeout-v2 = 패스키 로그인 제한 시간이 초과되었습니다. 다시 시도하세요.
-passkey-authentication-error-not-supported-v2 = 브라우저나 기기가 패스키를 지원하지 않습니다.
-passkey-authentication-error-security = 이 페이지에서는 패스키를 사용할 수 없습니다. 올바른 보안 사이트에 있는지 확인하고 다시 시도하세요.
-passkey-authentication-error-invalid-state = 패스키에 문제가 발생했습니다. 다시 시도하거나 다른 로그인 방법을 사용하세요.
-passkey-authentication-error-not-readable = 인증기에 접근할 수 없습니다. 다시 시도하거나 다른 로그인 방법을 사용하세요.
-passkey-authentication-error-unexpected = 무언가 잘못되었습니다. 다시 시도하거나 다른 로그인 방법을 선택하세요.
-passkey-authentication-error-not-found = 패스키를 인식할 수 없습니다. 다른 로그인 방법을 이용하세요.
 
 
 connect-another-device-signed-in-header = { -brand-firefox }에 로그인했습니다.

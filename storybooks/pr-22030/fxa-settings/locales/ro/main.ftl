@@ -829,7 +829,6 @@ page-passkey-add-cancel = Anulează
 
 
 page-passkey-add-success = Cheia de acces a fost creată
-page-passkey-add-error-system-v2 = A apărut o problemă la crearea cheii de acces. Încercă din nou mai târziu.
 
 
 recent-activity-title = Activitate recentă în cont
@@ -1159,7 +1158,6 @@ auth-error-218 = Nu se poate elimina numărul de telefon de recuperare, lipsesc 
 auth-error-219 = Acest număr de telefon a fost înregistrat cu prea multe conturi. Te rugăm să încerci alt număr.
 auth-error-224 = Nu s-a găsit cheia de acces
 auth-error-225 = Cheia de acces este deja înregistrată
-auth-error-226 = S-a atins limita de chei de acces
 auth-error-227 = Autentificarea cu cheie de acces a eșuat
 auth-error-228 = Înregistrarea cheii de acces a eșuat
 auth-error-233 = Pentru crearea unei chei de acces, setează o blocare a ecranului, PIN, amprentă digitală sau recunoaștere facială pe dispozitiv sau o cheie de securitate. Apoi încearcă din nou.
@@ -1187,33 +1185,12 @@ recovery-phone-number-ending-digits = Număr care se termină în { $lastFourPho
 oauth-error-1000 = Ceva nu a mers. Închide fila și încearcă din nou.
 
 
-passkey-registration-error-not-allowed = Setarea cheii de acces a eșuat sau nu este disponibilă. Încearcă iar sau alege altă metodă.
-passkey-registration-error-not-allowed-existing = Configurarea de chei de acces nu este disponibilă pe acest dispozitiv. Ori dispozitivul a fost deja înregistrat, ori a fost anulată procedura de configurare.
-passkey-registration-error-timeout = Setarea cheii de acces a fost anulată. Încearcă din nou.
-passkey-registration-canceled-v2 = Configurarea cheii de acces a expirat sau a fost anulată.
-passkey-registration-canceled-link = Află mai multe
-passkey-registration-error-not-supported-v2 = Browserul sau dispozitivul nu acceptă chei de acces.
 passkey-registration-error-not-supported-link = Află mai multe
-passkey-registration-error-could-not-complete = Configurarea cheii de acces nu a putut fi finalizată. Încercă altă metodă sau un alt dispozitiv.
 passkey-registration-error-could-not-complete-link = Află mai multe
-passkey-registration-error-security = Nu poți seta chei de acces pe această pagină. Folosește site-ul securizat și încearcă din nou.
-passkey-registration-error-invalid-state = Cheia de acces este deja înregistrată. Folosește-o ca să intri în cont sau adaugă altă cheie de acces.
-passkey-registration-error-not-readable = Nu am putut accesa aplicația de autentificare. Încearcă din nou sau alege altă metodă.
-passkey-registration-error-constraint = Nu poți seta chei de acces cu acest dispozitiv. Încearcă altă metodă sau alt dispozitiv.
-passkey-registration-error-unexpected = Setarea cheii de acces a eșuat. Încearcă din nou sau alege altă metodă.
 passkey-authentication-trouble-heading = Nu am reușit autentificarea cu o cheie de acces
 passkey-authentication-trouble-description = Încearcă din nou sau folosește o altă opțiune de autentificare.
 passkey-authentication-trouble-link = Cum să utilizezi cheile de acces
-passkey-authentication-error-not-allowed = Autentificarea cu cheie de acces a eșuat sau nu este disponibilă. Încearcă din nou sau alege altă metodă.
-passkey-authentication-error-not-allowed-existing = Configurarea de chei de acces nu este disponibilă pe acest dispozitiv. Te rugăm să încerci din nou sau să alegi altă metodă.
-passkey-authentication-error-timeout = Timpul de așteptare pentru cheia de acces a expirat. Te rugăm să încerci din nou.
 passkey-authentication-error-timeout-v2 = A expirat timpul alocat pentru autentificarea cu cheie de acces. Încercă din nou.
-passkey-authentication-error-not-supported-v2 = Browserul sau dispozitivul nu acceptă chei de acces.
-passkey-authentication-error-security = Nu poți folosi chei de acces pe această pagină. Verifică dacă ești pe site-ul securizat corect și încearcă din nou.
-passkey-authentication-error-invalid-state = Ceva nu a mers cu cheia ta de acces. Încearcă din nou sau folosește altă metodă de autentificare.
-passkey-authentication-error-not-readable = Nu am putut accesa aplicația de autentificare. Încearcă din nou sau folosește altă metodă de autentificare.
-passkey-authentication-error-unexpected = Ceva nu a mers. Încearcă din nou sau folosește altă metodă de autentificare.
-passkey-authentication-error-not-found = Cheia de acces nu a fost recunoscută. Folosește altă metodă de autentificare.
 
 
 connect-another-device-signed-in-header = Ești autentificat(ă) în { -brand-firefox }
