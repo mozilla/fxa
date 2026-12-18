@@ -1,8 +1,8 @@
 {
-  "commit": "eec66253f7a2ea778401a14fb3398380602f3aae",
-  "summary": "refactor(settings): extract sign-in view decision from SigninDecider (#22036)",
-  "description": "Because:\n\n* SigninDecider mixed the sign-in view choice with rendering, so the rules could not be tested alone.\n* Phase 1 of the auth-machine epic needs the decision as a pure function.\n\nThis commit:\n\n* Adds decideSigninView(facts) and passwordlessSigninPath(pathname) in a new decide.ts with no imports.\n* Adds a table test for every SigninDecider case plus three new rows.\n* Makes SigninDecider call decideSigninView; navigation, state and hook order are unchanged.\n\nCloses FXA-15369\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797616605000,
+  "commit": "2ea0ae74343277e68017e54379b454001780d0b4",
+  "summary": "feat(settings): switch the integration in-app instead of hard-reloading (#21684)",
+  "description": "Because:\n\n* Routes called hardNavigate only to rebuild the integration, which\n  dropped location state and restarted the app.\n* After an in-app switch, a superseded session check could write stale\n  signed-in state.\n\nThis commit:\n\n* Lets a route switch the integration in-app and then navigate.\n* Uses the switch in place of hardNavigate on eight call sites.\n* Stops waiting for a Glean flush before the pair and scan QR switches.\n* Keeps the emit-time integration on queued Glean events.\n* Stops a superseded App session check from writing state.\n\nCloses FXA-14791\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797617582000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
