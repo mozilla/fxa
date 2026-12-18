@@ -1,0 +1,10 @@
+{
+  "commit": "ac58055454bcef790188aca54c934f5ddd1e6328",
+  "summary": "refactor(settings): extract InlineTotpSetup entry guard into a pure router",
+  "description": "Because:\n\n* The InlineTotpSetup redirect decision cannot be tested alone.\n\nThis commit:\n\n* Adds the pure router routeInlineTotpSetupGuard in lib/auth-machine\n* Makes the InlineTotpSetup redirect effect switch on the router result\n* Adds characterization tests for the redirect effect\n\nCloses FXA-15354",
+  "timestamp": 1797619023000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
