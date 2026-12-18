@@ -1,0 +1,10 @@
+{
+  "commit": "73b919abe6a65a17ffa3ca98f960eb7b189b1d32",
+  "summary": "refactor(settings): route verified non-OAuth sign-in through routeSignin",
+  "description": "Because:\n\n* Verified non-OAuth sign-in still used getNonOAuthNavigationTarget outside the pure router.\n\nThis commit:\n\n* Makes routeSignin decide rows V2 and N1-N3, with N1 through getSyncNavigate.\n* Adds a 'no-state' NavPlan state and builds the signin+sync state in the executor.\n* Deletes getNonOAuthNavigationTarget.\n* Adds routeSignin.test.ts rows for V2 and N1-N3.\n\nCloses FXA-15363",
+  "timestamp": 1797625639000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
