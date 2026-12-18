@@ -16,6 +16,7 @@ import { SigninLocationState } from '../Signin/interfaces';
 import { QueryParams } from '../..';
 import { queryParamsToMetricsContext } from '../../lib/metrics';
 import { NavTo } from './interfaces';
+import { routeInlineTotpSetupGuard } from '../../lib/auth-machine/inline';
 
 export const InlineTotpSetupContainer = ({
   isSignedIn,
@@ -95,22 +96,27 @@ export const InlineTotpSetupContainer = ({
 
   // Once state has settled, determine if user should be directed to another page
   useEffect(() => {
-    if (!isSignedIn || !signinState) {
-      navTo('/');
-      return;
-    }
-    if (totpStatus?.verified) {
-      navTo('/signin_totp_code', signinState ? signinState : undefined);
-      return;
-    }
-    if (sessionVerified === false) {
-      (async () => {
-        // The `/signin_token_code` does not automatically send a verification code, so we need to do it manually
-        // before redirecting to the page
-        await session.sendVerificationCode();
-        navTo('/signin_token_code', signinState ? signinState : undefined);
-      })();
-      return;
+    const redirect = routeInlineTotpSetupGuard({
+      isSignedIn,
+      hasSigninState: !!signinState,
+      totpVerified: totpStatus?.verified,
+      sessionVerified,
+    });
+    switch (redirect) {
+      case '/':
+        navTo('/');
+        return;
+      case '/signin_totp_code':
+        navTo('/signin_totp_code', signinState ? signinState : undefined);
+        return;
+      case '/signin_token_code':
+        (async () => {
+          // The `/signin_token_code` does not automatically send a verification code, so we need to do it manually
+          // before redirecting to the page
+          await session.sendVerificationCode();
+          navTo('/signin_token_code', signinState ? signinState : undefined);
+        })();
+        return;
     }
   }, [
     sessionVerified,
