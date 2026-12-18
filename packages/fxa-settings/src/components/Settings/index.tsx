@@ -19,6 +19,10 @@ import PageSettings from './PageSettings';
 import { currentAccount, isSigningOut, sessionToken } from '../../lib/cache';
 import GleanMetrics from '../../lib/glean';
 import Head from 'fxa-react/components/Head';
+import {
+  routeSettingsAccess,
+  SettingsAccessError,
+} from '../../lib/auth-machine/session';
 import { SettingsIntegration } from './interfaces';
 
 // The App's /settings/* Suspense boundary shows the spinner while these load.
@@ -173,56 +177,55 @@ export const Settings = ({
     to: string;
     options?: Parameters<typeof navigateWithQuery>[1];
   } | null>(() => {
-    if (loading || sessionVerified === undefined) {
-      return null; // still loading, no redirect
+    let errorKind: SettingsAccessError = 'none';
+    if (error) {
+      errorKind =
+        error instanceof InvalidTokenError ? 'invalid-token' : 'other';
     }
 
-    if (error) {
-      if (error instanceof InvalidTokenError) {
-        if (!isSigningOut()) {
-          return { to: '/signin' };
-        }
-        return null; // signing out, just show spinner
-      }
-      // Non-token errors are not redirects; handled in render below
+    const decision = routeSettingsAccess({
+      loading,
+      error: errorKind,
+      signingOut: isSigningOut(),
+      sessionVerified,
+      sessionVerificationMeetsAAL,
+      readEmailVerified: () => account.primaryEmail.verified,
+    });
+
+    if (decision.kind !== 'redirect') {
       return null;
     }
 
-    try {
-      if (
-        account.primaryEmail.verified === false ||
-        sessionVerified === false
-      ) {
+    switch (decision.reason) {
+      case 'invalid-token':
+        return { to: decision.to };
+      case 'account-unavailable':
+        console.warn('Account data unavailable, redirecting to sign-in');
+        return { to: decision.to };
+      case 'unverified':
         console.warn(
           'Account or email verification is required to access /settings!'
         );
-        return { to: '/' };
-      }
-    } catch {
-      console.warn('Account data unavailable, redirecting to sign-in');
-      return { to: '/' };
-    }
-
-    // Multi-device 2FA: user set up TOTP on device A and must upgrade AAL
-    // on device B's session token before accessing Settings.
-    if (sessionVerificationMeetsAAL === false) {
-      console.warn('2FA must be entered to access /settings!');
-      const storedAccount = currentAccount();
-      return {
-        to: '/signin_totp_code',
-        options: {
-          state: {
-            email: storedAccount?.email,
-            sessionToken: storedAccount?.sessionToken,
-            uid: storedAccount?.uid,
-            verified: storedAccount?.verified,
-            isSessionAALUpgrade: true,
+        return { to: decision.to };
+      case 'aal-upgrade': {
+        // Multi-device 2FA: user set up TOTP on device A and must upgrade AAL
+        // on device B's session token before accessing Settings.
+        console.warn('2FA must be entered to access /settings!');
+        const storedAccount = currentAccount();
+        return {
+          to: decision.to,
+          options: {
+            state: {
+              email: storedAccount?.email,
+              sessionToken: storedAccount?.sessionToken,
+              uid: storedAccount?.uid,
+              verified: storedAccount?.verified,
+              isSessionAALUpgrade: true,
+            },
           },
-        },
-      };
+        };
+      }
     }
-
-    return null;
   }, [loading, sessionVerified, error, account, sessionVerificationMeetsAAL]);
 
   useEffect(() => {
