@@ -3,6 +3,14 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 
+## Badge component
+## A small inline label for a short status or descriptor.
+
+# Label of a badge that marks a feature as in beta
+badge-beta = Beta
+# Label of a badge that marks a feature as new
+badge-new = Új
+
 ## Banner component
 
 resend-code-success-banner-heading = Új kód lett küldve az e-mail-címére.
@@ -1060,7 +1068,7 @@ page-passkey-add-cancel = Mégse
 ## Success / Error messages (shown in alert bar after returning to settings)
 
 page-passkey-add-success = Jelkulcs létrehozva
-page-passkey-add-error-system-v2 = Hiba történt a jelkulcs létrehozásakor. Próbálja újra később.
+page-passkey-add-error-system-v3 = A jelkulcs beállítása nem fejezhető be. Próbálja újra később.
 
 ## Recent account activity
 ## All strings except title indicate an event that occurred from the user's account
@@ -1429,6 +1437,8 @@ se-remove-email =
 se-refresh-email =
     .title = E-mail-cím frissítése
 se-unverified-2 = nem megerősített
+# Badge shown next to a secondary email that is not confirmed yet
+se-unverified-3 = Nincs megerősítve
 se-resend-code-2 =
     Megerősítés szükséges. <button>Küldje újra a megerősítő kódot</button>,
     ha nincs a beérkezett levelek vagy a levélszemét mappában.
@@ -1531,7 +1541,8 @@ auth-error-218 = Nem távolítható el a helyreállítási telefonszám, hiányo
 auth-error-219 = Ez a telefonszám túl sok fiókkal lett regisztrálva. Próbálkozzon egy másik számmal.
 auth-error-224 = A jelkulcs nem található
 auth-error-225 = A jelkulcs már regisztrálva van
-auth-error-226 = A jelkulcsok korlátja elérve
+# "one" means one of the user's existing passkeys, which they can delete in account settings.
+auth-error-226-2 = A jelkulcsok korlátja elérve. Töröljön egyet, hogy egy másikat hozzon létre.
 auth-error-227 = A jelkulcsos hitelesítés sikertelen
 auth-error-228 = A jelkulcs regisztrációja sikertelen
 auth-error-233 = Jelkulcs létrehozásához állítson be képernyőzárat, PIN-kódot, ujjlenyomat- vagy arcfelismerést az eszközén, vagy egy biztonsági kulcsot. Ezután próbálja újra.
@@ -1566,69 +1577,52 @@ oauth-error-1000 = Hiba történt. Zárja be ezt a lapot, és próbálja újra.
 ## Passkey error messages
 ## Surfaced when a WebAuthn ceremony (registration or sign-in) fails.
 
-# User cancelled or dismissed the browser prompt, or the authenticator could not satisfy the options
-passkey-registration-error-not-allowed = A jelkulcs beállítása sikertelen vagy nem érhető el. Próbálja újra, vagy válasszon másik módszert.
-# Shown on NotAllowedError when the account already has passkeys (excludeCredentials was sent).
-# Firefox collapses user-cancel and duplicate-authenticator into the same error, but duplicate is
-# the far more likely cause when the user has existing passkeys, so we state it plainly.
-passkey-registration-error-not-allowed-existing = A jelkulcsbeállítás nem érhető el ennél az eszköznél. Vagy az eszköz már regisztrálva lett, vagy a telepítési folyamat megszakításra került.
-# The ceremony timed out before the user responded
-passkey-registration-error-timeout = A jelkulcsbeállítás meg lett szakítva. Próbálja újra.
-passkey-registration-canceled-v2 = A jelkulcsbeállítás túllépte az időkorlátot vagy meg lett szakítva.
-# Link label appended after passkey-registration-canceled-v2, opens a SUMO support article.
-passkey-registration-canceled-link = További tudnivalók
-# Browser or platform does not support passkeys or the requested options (e.g., user verification, discoverable credential).
-passkey-registration-error-not-supported-v2 = A böngészője vagy az eszköze nem támogatja a jelkulcsokat.
-# Link label appended after passkey-registration-error-not-supported-v2, opens a SUMO support article.
+# Shown as a warning when the user cancels passkey setup, from the page or the browser prompt.
+passkey-registration-canceled-v3 = A jelkulcsbeállítás megszakítva. Próbálja újra.
+# Shown as a warning when the browser prompt was dismissed, verification failed, or no authenticator was available.
+# Also shown as an error when the authenticator stopped responding partway through setup.
+passkey-registration-error-try-again = A jelkulcs beállítása nem fejezhető be. Próbálja újra.
+# Shown as a warning when the account already has passkeys and the browser prompt fails. Some browsers
+# report a duplicate passkey and a cancelled prompt the same way, so either may be the cause.
+# "Registered" means already saved to this Mozilla account. "This passkey" is the passkey that the
+# device or password manager already holds for the account.
+passkey-registration-error-not-allowed-existing-v2 = A jelkulcs beállítása nem fejezhető be. Lehet, hogy ez a jelkulcs már regisztrálva van.
+# Shown as a warning when the browser prompt was left open until it expired.
+passkey-registration-error-timeout-v2 = A jelkulcsbeállítás túllépte az időkorlátot. Próbálja újra.
+# Shown before setup starts, when the browser reports no passkey support.
+# "may" expresses uncertainty, not permission.
+passkey-registration-error-not-supported-v3 = Előfordulhat, hogy a böngészője vagy az eszköze nem támogatja a jelkulcsokat.
+# Link label appended after passkey-registration-error-not-supported-v3, opens a SUMO support article.
 passkey-registration-error-not-supported-link = További tudnivalók
-# Generic fallback shown when passkey setup fails for an indeterminate reason.
-# Keep the tone neutral; do not imply the device is unsupported or that the user cancelled.
-# "method" here means an alternative way to create the passkey (e.g. another password manager or security key), not a different account or sign-in option.
-passkey-registration-error-could-not-complete = A jelkulcs beállítása nem fejezhető be. Próbálkozzon másik módszerrel vagy eszközzel.
-# Link label appended after passkey-registration-error-could-not-complete, opens a SUMO support article.
+# Shown when passkey setup fails and retrying is unlikely to help.
+passkey-registration-error-could-not-complete-v2 = A jelkulcs beállítása nem fejezhető be.
+# Link label appended after a passkey setup error message, opens a SUMO support article.
 passkey-registration-error-could-not-complete-link = További tudnivalók
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe, wrong domain)
-passkey-registration-error-security = Ezen az oldalon nem állíthatók be jelkulcsok. Használja a biztonságos webhelyet, és próbálja újra.
-# A credential for this RP already exists on the authenticator (excludeCredentials match)
-passkey-registration-error-invalid-state = Ez a jelkulcs már regisztrálva van. Használja a bejelentkezéshez, vagy adjon hozzá másik jelkulcsot.
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-registration-error-not-readable = Nem tudtuk elérni a hitelesítőt. Próbálja újra, vagy válasszon másik módszert.
-# Attestation constraints or device-specific restrictions can't be met
-passkey-registration-error-constraint = A jelkulcsbeállítás nem érhető el ennél az eszköznél. Próbálkozzon másik módszerrel vagy eszközzel.
-# Catch-all for unexpected errors during registration (TypeError, DataError, EncodingError, OperationError, UnknownError)
-passkey-registration-error-unexpected = A jelkulcs beállítása sikertelen. Próbálja újra, vagy válasszon másik módszert.
-# Shown as a warning (not error) banner when a passkey sign-in is cancelled, no passkey is
-# available on this device, or the authenticator can't satisfy the request. Copy stays neutral and
-# points the user to another way to sign in.
+# Shown when this device already holds a passkey for this account.
+# "Registered" means already saved to this Mozilla account. "This passkey" is the passkey that the
+# device or password manager already holds for the account.
+passkey-registration-error-invalid-state-v2 = A jelkulcs beállítása nem fejezhető be. Ez a jelkulcs már regisztrálva van.
+# Shown when the chosen authenticator (for example, a security key or password manager) can’t meet the passkey requirements.
+# "Authenticator" means whatever stores the passkey (a device, security key, or password manager),
+# not an authenticator app that generates two-step authentication codes.
+passkey-registration-error-constraint-v2 = A jelkulcs beállítása nem fejezhető be. Próbálja újra egy másik hitelesítővel.
+# Heading of the banner shown when passkey sign-in fails or is cancelled.
 passkey-authentication-trouble-heading = Nem sikerült jelkulccsal bejelentkezni
 # Shown when a passkey sign-in doesn't complete. "Try again" means retry signing in with the
 # passkey; "another sign-in option" means one of the other sign-in methods offered alongside it.
 passkey-authentication-trouble-description = Próbálja újra, vagy használjon másik bejelentkezési lehetőséget.
-# Label for the support link in the passkey sign-in trouble message; opens a SUMO article about
-# using passkeys.
+# Label for the support link in passkey sign-in warning and error messages; opens a SUMO article
+# about using passkeys.
 passkey-authentication-trouble-link = Jelkulcsok használata
-# User cancelled or dismissed the browser prompt, or no passkey is available / verification failed
-passkey-authentication-error-not-allowed = A jelkulccsal történő bejelentkezés sikertelen vagy nem érhető el. Próbálja újra, vagy válasszon másik módszert.
-# User already registered a device
-passkey-authentication-error-not-allowed-existing = A jelkulcsbeállítás nem érhető el ennél az eszköznél. Próbálja újra, vagy válasszon másik módszert.
-# The ceremony timed out before the user responded
-passkey-authentication-error-timeout = A jelkulcskérés túllépte az időkorlátot. Próbálja újra.
 # Shown in a warning (not error) banner when the passkey sign-in ceremony times out.
 passkey-authentication-error-timeout-v2 = A jelkulcsos bejelentkezés túllépte az időkorlátot. Próbálja újra.
-# Browser or platform does not support passkeys
-passkey-authentication-error-not-supported-v2 = A böngészője vagy az eszköze nem támogatja a jelkulcsokat.
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe)
-passkey-authentication-error-security = Ezen az oldalon nem használhatók jelkulcsok. Ellenőrizze, hogy a megfelelő biztonságos webhelyen jár-e, és próbálja újra.
-# Unexpected credential state during authentication
-passkey-authentication-error-invalid-state = Hiba történt a jelkulcsával. Próbálja újra, vagy használjon másik bejelentkezési módszert.
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-authentication-error-not-readable = Nem tudtuk elérni a hitelesítőt. Próbálja újra, vagy használjon másik bejelentkezési módszert.
-# Catch-all for unexpected errors during authentication (TypeError, DataError, EncodingError, ConstraintError, OperationError, UnknownError)
-passkey-authentication-error-unexpected = Hiba történt. Próbálja újra, vagy válasszon másik bejelentkezési módszert.
-# Server returned 404 PASSKEY_NOT_FOUND — the assertion was for a credential
-# that no longer exists on the account (e.g., the user deleted the passkey
-# from their account but the authenticator still has the credential).
-passkey-authentication-error-not-found = A jelkulcs nem ismerhető fel. Használjon másik bejelentkezési módot.
+# Shown when the user tries to sign in with a passkey and the browser reports no passkey support.
+# "may" expresses uncertainty, not permission.
+passkey-authentication-error-not-supported-v3 = Előfordulhat, hogy a böngészője vagy az eszköze nem támogatja a jelkulcsokat.
+# Shown when the passkey the user picked no longer exists on their account
+# (for example, they deleted it in account settings but it is still on their device).
+# "method" means another sign-in option on the page, such as a password.
+passkey-authentication-error-not-found-v2 = A jelkulcs nem ismerhető fel. Próbáljon meg más módszerrel bejelentkezni.
 
 ## Connect Another Device page
 

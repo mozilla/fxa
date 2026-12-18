@@ -1040,7 +1040,6 @@ page-passkey-add-cancel = Ακύρωση
 ## Success / Error messages (shown in alert bar after returning to settings)
 
 page-passkey-add-success = Δημιουργήθηκε κλειδί πρόσβασης
-page-passkey-add-error-system-v2 = Προέκυψε πρόβλημα κατά τη δημιουργία του κλειδιού πρόσβασής σας. Δοκιμάστε ξανά αργότερα.
 
 ## Recent account activity
 ## All strings except title indicate an event that occurred from the user's account
@@ -1502,7 +1501,6 @@ auth-error-218 = Δεν είναι δυνατή η αφαίρεση του τη�
 auth-error-219 = Αυτός ο αριθμός τηλεφώνου έχει καταχωριστεί σε πάρα πολλούς λογαριασμούς. Δοκιμάστε έναν άλλο αριθμό.
 auth-error-224 = Δεν βρέθηκε το κλειδί πρόσβασης
 auth-error-225 = Το κλειδί πρόσβασης έχει ήδη καταχωριστεί
-auth-error-226 = Έχετε φτάσει το όριο κλειδιών πρόσβασης
 auth-error-227 = Αποτυχία ταυτοποίησης με κλειδί πρόσβασης
 auth-error-228 = Αποτυχία καταχώρισης κλειδιού πρόσβασης
 auth-error-233 = Για να δημιουργήσετε ένα κλειδί πρόσβασης, ορίστε ένα κλείδωμα οθόνης, PIN, δακτυλικό αποτύπωμα ή αναγνώριση προσώπου στη συσκευή ή το κλειδί ασφαλείας σας. Έπειτα, δοκιμάστε ξανά.
@@ -1537,69 +1535,20 @@ oauth-error-1000 = Κάτι πήγε στραβά. Κλείστε αυτήν τ�
 ## Passkey error messages
 ## Surfaced when a WebAuthn ceremony (registration or sign-in) fails.
 
-# User cancelled or dismissed the browser prompt, or the authenticator could not satisfy the options
-passkey-registration-error-not-allowed = Η ρύθμιση του κλειδιού πρόσβασης απέτυχε ή δεν είναι διαθέσιμη. Δοκιμάστε ξανά ή επιλέξτε άλλη μέθοδο.
-# Shown on NotAllowedError when the account already has passkeys (excludeCredentials was sent).
-# Firefox collapses user-cancel and duplicate-authenticator into the same error, but duplicate is
-# the far more likely cause when the user has existing passkeys, so we state it plainly.
-passkey-registration-error-not-allowed-existing = Η ρύθμιση του κλειδιού πρόσβασης δεν είναι διαθέσιμη με αυτήν τη συσκευή. Είτε η συσκευή έχει ήδη καταχωριστεί είτε η διαδικασία ρύθμισης ακυρώθηκε.
-# The ceremony timed out before the user responded
-passkey-registration-error-timeout = Η ρύθμιση του κλειδιού πρόσβασης ακυρώθηκε. Δοκιμάστε ξανά.
-passkey-registration-canceled-v2 = Έγινε υπέρβαση του χρονικού ορίου ή ακύρωση της ρύθμισης κλειδιού πρόσβασης.
-# Link label appended after passkey-registration-canceled-v2, opens a SUMO support article.
-passkey-registration-canceled-link = Μάθετε περισσότερα
-# Browser or platform does not support passkeys or the requested options (e.g., user verification, discoverable credential).
-passkey-registration-error-not-supported-v2 = Το πρόγραμμα περιήγησης ή η συσκευή σας δεν υποστηρίζει κλειδιά πρόσβασης.
-# Link label appended after passkey-registration-error-not-supported-v2, opens a SUMO support article.
+# Link label appended after passkey-registration-error-not-supported-v3, opens a SUMO support article.
 passkey-registration-error-not-supported-link = Μάθετε περισσότερα
-# Generic fallback shown when passkey setup fails for an indeterminate reason.
-# Keep the tone neutral; do not imply the device is unsupported or that the user cancelled.
-# "method" here means an alternative way to create the passkey (e.g. another password manager or security key), not a different account or sign-in option.
-passkey-registration-error-could-not-complete = Δεν ήταν δυνατή η ολοκλήρωση της ρύθμισης του κλειδιού πρόσβασης. Δοκιμάστε μια άλλη μέθοδο ή συσκευή.
-# Link label appended after passkey-registration-error-could-not-complete, opens a SUMO support article.
+# Link label appended after a passkey setup error message, opens a SUMO support article.
 passkey-registration-error-could-not-complete-link = Μάθετε περισσότερα
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe, wrong domain)
-passkey-registration-error-security = Δεν είναι δυνατή η ρύθμιση κλειδιών πρόσβασης σε αυτήν τη σελίδα. Χρησιμοποιήστε τον ασφαλή ιστότοπο και δοκιμάστε ξανά.
-# A credential for this RP already exists on the authenticator (excludeCredentials match)
-passkey-registration-error-invalid-state = Αυτό το κλειδί πρόσβασης έχει ήδη καταχωριστεί. Χρησιμοποιήστε το για σύνδεση ή προσθέστε ένα άλλο κλειδί πρόσβασης.
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-registration-error-not-readable = Δεν ήταν δυνατή η πρόσβαση στην εφαρμογή ελέγχου ταυτότητας. Δοκιμάστε ξανά ή επιλέξτε άλλη μέθοδο.
-# Attestation constraints or device-specific restrictions can't be met
-passkey-registration-error-constraint = Η ρύθμιση του κλειδιού πρόσβασης δεν είναι διαθέσιμη με αυτήν τη συσκευή. Δοκιμάστε μια άλλη μέθοδο ή συσκευή.
-# Catch-all for unexpected errors during registration (TypeError, DataError, EncodingError, OperationError, UnknownError)
-passkey-registration-error-unexpected = Η ρύθμιση του κλειδιού πρόσβασης απέτυχε. Δοκιμάστε ξανά ή επιλέξτε άλλη μέθοδο.
-# Shown as a warning (not error) banner when a passkey sign-in is cancelled, no passkey is
-# available on this device, or the authenticator can't satisfy the request. Copy stays neutral and
-# points the user to another way to sign in.
+# Heading of the banner shown when passkey sign-in fails or is cancelled.
 passkey-authentication-trouble-heading = Αδυναμία σύνδεσης με κλειδί πρόσβασης
 # Shown when a passkey sign-in doesn't complete. "Try again" means retry signing in with the
 # passkey; "another sign-in option" means one of the other sign-in methods offered alongside it.
 passkey-authentication-trouble-description = Δοκιμάστε ξανά ή χρησιμοποιήστε κάποια άλλη επιλογή σύνδεσης.
-# Label for the support link in the passkey sign-in trouble message; opens a SUMO article about
-# using passkeys.
+# Label for the support link in passkey sign-in warning and error messages; opens a SUMO article
+# about using passkeys.
 passkey-authentication-trouble-link = Οδηγίες χρήσης των κλειδιών πρόσβασης
-# User cancelled or dismissed the browser prompt, or no passkey is available / verification failed
-passkey-authentication-error-not-allowed = Η σύνδεση με κλειδί πρόσβασης απέτυχε ή δεν είναι διαθέσιμη. Δοκιμάστε ξανά ή επιλέξτε άλλη μέθοδο.
-# User already registered a device
-passkey-authentication-error-not-allowed-existing = Η ρύθμιση του κλειδιού πρόσβασης δεν είναι διαθέσιμη με αυτήν τη συσκευή. Δοκιμάστε ξανά ή επιλέξτε μια άλλη μέθοδο.
-# The ceremony timed out before the user responded
-passkey-authentication-error-timeout = Το χρονικό όριο του αιτήματος κλειδιού πρόσβασης έληξε. Δοκιμάστε ξανά.
 # Shown in a warning (not error) banner when the passkey sign-in ceremony times out.
 passkey-authentication-error-timeout-v2 = Το χρονικό όριο σύνδεσης με κλειδί πρόσβασης έληξε. Δοκιμάστε ξανά.
-# Browser or platform does not support passkeys
-passkey-authentication-error-not-supported-v2 = Το πρόγραμμα περιήγησης ή η συσκευή σας δεν υποστηρίζει κλειδιά πρόσβασης.
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe)
-passkey-authentication-error-security = Δεν είναι δυνατή η χρήση κλειδιών πρόσβασης σε αυτήν τη σελίδα. Βεβαιωθείτε ότι βρίσκεστε στον σωστό ασφαλή ιστότοπο και δοκιμάστε ξανά.
-# Unexpected credential state during authentication
-passkey-authentication-error-invalid-state = Κάτι πήγε στραβά με το κλειδί πρόσβασής σας. Δοκιμάστε ξανά ή χρησιμοποιήστε άλλη μέθοδο σύνδεσης.
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-authentication-error-not-readable = Δεν ήταν δυνατή η πρόσβαση στην εφαρμογή ελέγχου ταυτότητάς σας. Δοκιμάστε ξανά ή χρησιμοποιήστε άλλη μέθοδο σύνδεσης.
-# Catch-all for unexpected errors during authentication (TypeError, DataError, EncodingError, ConstraintError, OperationError, UnknownError)
-passkey-authentication-error-unexpected = Κάτι πήγε στραβά. Δοκιμάστε ξανά ή επιλέξτε άλλη μέθοδο σύνδεσης.
-# Server returned 404 PASSKEY_NOT_FOUND — the assertion was for a credential
-# that no longer exists on the account (e.g., the user deleted the passkey
-# from their account but the authenticator still has the credential).
-passkey-authentication-error-not-found = Δεν αναγνωρίστηκε το κλειδί πρόσβασης. Χρησιμοποιήστε άλλη μέθοδο σύνδεσης.
 
 ## Connect Another Device page
 

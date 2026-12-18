@@ -91,9 +91,6 @@ next-coupon-submit = Прымяніць
 
 ##
 
-
-# Component - Header
-
 payments-header-bento-close =
     .alt = Закрыць
 payments-header-avatar-expanded-signed-in-as = Увайшоўшы як

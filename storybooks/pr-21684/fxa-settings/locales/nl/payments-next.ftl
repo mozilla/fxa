@@ -340,18 +340,12 @@ next-coupon-submit = Toepassen
 
 free-trial-content-trial-expires = Uw gratis proefperiode verloopt op { $date }.
 free-trial-content-trial-cancelled = Uw gratis proefperiode is opgezegd.
-
-# Charge info strings - with tax, per interval
-
 free-trial-content-charge-info-with-tax-day = Na het einde van de gratis proefperiode op { $date } wordt per dag { $amount } + { $tax } btw in rekening gebracht.
 free-trial-content-charge-info-with-tax-week = Na het einde van de gratis proefperiode op { $date } wordt per week { $amount } + { $tax } btw in rekening gebracht.
 free-trial-content-charge-info-with-tax-month = Na het einde van de gratis proefperiode op { $date } wordt per maand { $amount } + { $tax } btw in rekening gebracht.
 free-trial-content-charge-info-with-tax-halfyear = Na het einde van de gratis proefperiode op { $date } wordt elke zes maanden { $amount } + { $tax } btw in rekening gebracht.
 free-trial-content-charge-info-with-tax-year = Na het einde van de gratis proefperiode op { $date } wordt per jaar { $amount } + { $tax } btw in rekening gebracht.
 free-trial-content-charge-info-with-tax-default = Na het einde van de gratis proefperiode op { $date } wordt { $amount } + { $tax } btw in rekening gebracht.
-
-# Charge info strings - no tax, per interval
-
 free-trial-content-charge-info-no-tax-day = Na het einde van de gratis proefperiode op { $date } wordt per dag { $amount } in rekening gebracht.
 free-trial-content-charge-info-no-tax-week = Na het einde van de gratis proefperiode op { $date } wordt per week { $amount } in rekening gebracht.
 free-trial-content-charge-info-no-tax-month = Na het einde van de gratis proefperiode op { $date } wordt per maand { $amount } in rekening gebracht.
@@ -385,17 +379,14 @@ free-trial-content-link-view-invoice-aria = Factuur voor { $productName } bekijk
 free-trial-content-trial-ended = Uw gratis proefperiode is afgelopen op <bold>{ $date }</bold>.
 free-trial-content-could-not-process-payment = We konden uw betaling niet verwerken. Werk uw betalingsmethode bij om toegang te herstellen. De verwerking kan tot 24 uur duren en kan verschillen per bank of betalingsmethode.
 free-trial-content-button-update-payment = Betalingsmethode bijwerken
-
-# Component - Header
-
 payments-header-help =
-    .title = Help
-    .aria-label = Help
     .alt = Help
+    .aria-label = Help
+    .title = Help
 payments-header-bento =
-    .title = { -brand-mozilla }-producten
-    .aria-label = { -brand-mozilla }-producten
     .alt = { -brand-mozilla }-logo
+    .aria-label = { -brand-mozilla }-producten
+    .title = { -brand-mozilla }-producten
 payments-header-bento-close =
     .alt = Sluiten
 payments-header-bento-tagline = Meer producten van { -brand-mozilla } die uw privacy beschermen
@@ -435,8 +426,8 @@ interstitial-offer-button-keep-subscription = Abonnement behouden
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Laden…
     .alt = Laden…
+    .aria-label = Laden…
 
 ## Payment method management page - Stripe
 

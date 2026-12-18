@@ -340,18 +340,12 @@ next-coupon-submit = Anvend
 
 free-trial-content-trial-expires = Din gratis prøveperiode udløber den { $date }.
 free-trial-content-trial-cancelled = Din gratis prøveperiode er blevet annulleret.
-
-# Charge info strings - with tax, per interval
-
 free-trial-content-charge-info-with-tax-day = Du vil blive opkrævet { $amount } + { $tax } afgift per dag, når den gratis prøveperiode slutter den { $date }.
 free-trial-content-charge-info-with-tax-week = Du vil blive opkrævet { $amount } + { $tax } afgift per uge, når den gratis prøveperiode slutter den { $date }.
 free-trial-content-charge-info-with-tax-month = Du vil blive opkrævet { $amount } + { $tax } afgift per måned, når den gratis prøveperiode slutter den { $date }.
 free-trial-content-charge-info-with-tax-halfyear = Du vil blive opkrævet { $amount } + { $tax } afgift hver sjette måned, når den gratis prøveperiode slutter den { $date }.
 free-trial-content-charge-info-with-tax-year = Du vil blive opkrævet { $amount } + { $tax } afgift per år, når den gratis prøveperiode slutter den { $date }.
 free-trial-content-charge-info-with-tax-default = Du vil blive opkrævet { $amount } + { $tax } afgift, når den gratis prøveperiode slutter den { $date }.
-
-# Charge info strings - no tax, per interval
-
 free-trial-content-charge-info-no-tax-day = Du vil blive opkrævet { $amount } per dag efter den gratis prøveperiode slutter den { $date }.
 free-trial-content-charge-info-no-tax-week = Du vil blive opkrævet { $amount } per uge efter den gratis prøveperiode slutter den { $date }.
 free-trial-content-charge-info-no-tax-month = Du vil blive opkrævet { $amount } per måned efter den gratis prøveperiode slutter den { $date }.
@@ -385,17 +379,14 @@ free-trial-content-link-view-invoice-aria = Se faktura for { $productName }
 free-trial-content-trial-ended = Din gratis prøveperiode sluttede den <bold>{ $date }</bold>.
 free-trial-content-could-not-process-payment = Vi kunne ikke behandle din betaling. Opdater din betalingsmetode for at genoprette adgangen. Behandlingen kan tage op til 24 timer og kan variere afhængigt af bank eller betalingsmetode.
 free-trial-content-button-update-payment = Opdater betalingsmetode
-
-# Component - Header
-
 payments-header-help =
-    .title = Hjælp
-    .aria-label = Hjælp
     .alt = Hjælp
+    .aria-label = Hjælp
+    .title = Hjælp
 payments-header-bento =
-    .title = Produkter fra { -brand-mozilla }
-    .aria-label = Produkter fra { -brand-mozilla }
     .alt = { -brand-mozilla }-logo
+    .aria-label = Produkter fra { -brand-mozilla }
+    .title = Produkter fra { -brand-mozilla }
 payments-header-bento-close =
     .alt = Luk
 payments-header-bento-tagline = Flere produkter fra { -brand-mozilla }, der beskytter dit privatliv
@@ -435,8 +426,8 @@ interstitial-offer-button-keep-subscription = Behold abonnement
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Indlæser…
     .alt = Indlæser…
+    .aria-label = Indlæser…
 
 ## Payment method management page - Stripe
 

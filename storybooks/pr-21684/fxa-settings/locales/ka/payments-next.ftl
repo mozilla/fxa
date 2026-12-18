@@ -343,18 +343,12 @@ next-coupon-submit = ასახვა
 
 free-trial-content-trial-expires = უფასო საცდელი ვადის ამოწურვის თარიღია { $date }.
 free-trial-content-trial-cancelled = უფასო საცდელი ვადა გაუქმებულია.
-
-# Charge info strings - with tax, per interval
-
 free-trial-content-charge-info-with-tax-day = თქვენ ჩამოგეჭრებათ { $amount } + { $tax } გადასახადი ყოველდღიურად, როცა ამოიწურება უფასო საცდელი ვადა თარიღიდან { $date }.
 free-trial-content-charge-info-with-tax-week = თქვენ ჩამოგეჭრებათ { $amount } + { $tax } გადასახადი ყოველკვირეულად, როცა ამოიწურება უფასო საცდელი ვადა თარიღიდან { $date }.
 free-trial-content-charge-info-with-tax-month = თქვენ ჩამოგეჭრებათ { $amount } + { $tax } გადასახადი ყოველთვიურად, როცა ამოიწურება უფასო საცდელი ვადა თარიღიდან { $date }.
 free-trial-content-charge-info-with-tax-halfyear = თქვენ ჩამოგეჭრებათ { $amount } + { $tax } გადასახადი ყოველ ექვს თვეში, როცა ამოიწურება უფასო საცდელი ვადა თარიღიდან { $date }.
 free-trial-content-charge-info-with-tax-year = თქვენ ჩამოგეჭრებათ { $amount } + { $tax } გადასახადი ყოველწლიურად, როცა ამოიწურება უფასო საცდელი ვადა თარიღიდან { $date }.
 free-trial-content-charge-info-with-tax-default = თქვენ ჩამოგეჭრებათ { $amount } + { $tax } გადასახადი, როცა ამოიწურება უფასო საცდელი ვადა თარიღიდან { $date }.
-
-# Charge info strings - no tax, per interval
-
 free-trial-content-charge-info-no-tax-day = თქვენ ჩამოგეჭრებათ { $amount } ყოველდღიურად, როცა ამოიწურება უფასო საცდელი ვადა თარიღიდან { $date }.
 free-trial-content-charge-info-no-tax-week = თქვენ ჩამოგეჭრებათ { $amount } ყოველკვირეულად, როცა ამოიწურება უფასო საცდელი ვადა თარიღიდან { $date }.
 free-trial-content-charge-info-no-tax-month = თქვენ ჩამოგეჭრებათ { $amount } ყოველთვიურად, როცა ამოიწურება უფასო საცდელი ვადა თარიღიდან { $date }.
@@ -388,17 +382,14 @@ free-trial-content-link-view-invoice-aria = იხილეთ ზედნა�
 free-trial-content-trial-ended = უფასო საცდელი ვადის ამოწურვის თარიღია <bold>{ $date }</bold>.
 free-trial-content-could-not-process-payment = თქვენი გადახდა ვერ დამუშავდა. წვდომის აღსადგენად განაახლეთ თქვენი გადახდის საშუალება. დამუშავებამ შეიძლება გასტანოს 24 საათამდე და დამოკიდებულია ხოლმე ბანკსა თუ გადახდის საშუალებაზე.
 free-trial-content-button-update-payment = გადახდის საშუალების განახლება
-
-# Component - Header
-
 payments-header-help =
-    .title = დახმარება
-    .aria-label = დახმარება
     .alt = დახმარება
+    .aria-label = დახმარება
+    .title = დახმარება
 payments-header-bento =
-    .title = { -brand-mozilla }-პროდუქტები
-    .aria-label = { -brand-mozilla }-პროდუქტები
     .alt = { -brand-mozilla }-ლოგო
+    .aria-label = { -brand-mozilla }-პროდუქტები
+    .title = { -brand-mozilla }-პროდუქტები
 payments-header-bento-close =
     .alt = დახურვა
 payments-header-bento-tagline = სხვა არაერთი ნაწარმი, რომელსაც { -brand-mozilla } გთავაზობთ პირადულობის დასაცავად
@@ -438,8 +429,8 @@ interstitial-offer-button-keep-subscription = გამოწერის შე
 ##
 
 payments-client-loading-spinner =
-    .aria-label = იტვირთება…
     .alt = იტვირთება…
+    .aria-label = იტვირთება…
 
 ## Payment method management page - Stripe
 

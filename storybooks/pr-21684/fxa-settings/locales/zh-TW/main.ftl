@@ -762,7 +762,6 @@ page-passkey-add-cancel = 取消
 
 
 page-passkey-add-success = 已建立 Passkey
-page-passkey-add-error-system-v2 = 建立您的 Passkey 時發生問題，請稍後再試。
 
 
 recent-activity-title = 近期帳號活動
@@ -1072,7 +1071,6 @@ auth-error-218 = 未建立備用驗證碼，無法移除救援電話驗證號碼
 auth-error-219 = 此電話號碼已用於註冊太多帳號，請改用其他號碼。
 auth-error-224 = 找不到 Passkey
 auth-error-225 = Passkey 已經註冊
-auth-error-226 = 已達 Passkey 限制
 auth-error-227 = Passkey 驗證失敗
 auth-error-228 = Passkey 註冊失敗
 auth-error-233 = 要建立 Passkey，請先在您的裝置或安全金鑰設定 PIN 碼、指紋或臉孔辨識等螢幕鎖定方式，然後再試一次。
@@ -1100,33 +1098,12 @@ recovery-phone-number-ending-digits = 號碼尾碼為 { $lastFourPhoneNumber }
 oauth-error-1000 = 有些東西不對勁，請關閉此分頁再試一次。
 
 
-passkey-registration-error-not-allowed = Passkey 設定失敗或無法使用，請再試一次或改用其他方式。
-passkey-registration-error-not-allowed-existing = 無法於此裝置設定 Passkey。可能是此裝置已經註冊過，或已取消設定過程。
-passkey-registration-error-timeout = Passkey 設定已取消，請再試一次。
-passkey-registration-canceled-v2 = Passkey 設定逾時或取消
-passkey-registration-canceled-link = 更多資訊
-passkey-registration-error-not-supported-v2 = 您的瀏覽器或裝置不支援 Passkey。
 passkey-registration-error-not-supported-link = 更多資訊
-passkey-registration-error-could-not-complete = 無法完成 Passkey 設定，請改用另一種方式或裝置。
 passkey-registration-error-could-not-complete-link = 更多資訊
-passkey-registration-error-security = 無法於此頁面設定 Passkey，請改用安全網站後再試一次。
-passkey-registration-error-invalid-state = 此 Passkey 已經註冊，請使用它登入，或新增另一組 Passkey。
-passkey-registration-error-not-readable = 無法存取驗證器，請再試一次或改用其他方式。
-passkey-registration-error-constraint = 無法於此裝置設定 Passkey，請改用其他方式或另一台裝置。
-passkey-registration-error-unexpected = Passkey 設定失敗，請再試一次或改用其他方式。
 passkey-authentication-trouble-heading = 無法使用 Passkey 登入
 passkey-authentication-trouble-description = 請再試一次，或改用其他方式登入。
 passkey-authentication-trouble-link = 如何使用 Passkey
-passkey-authentication-error-not-allowed = Passkey 登入失敗或無法使用，請再試一次或改用其他方式。
-passkey-authentication-error-not-allowed-existing = 無法於此裝置設定 Passkey，請重試或改用其他方式。
-passkey-authentication-error-timeout = Passkey 請求逾時，請再試一次。
 passkey-authentication-error-timeout-v2 = Passkey 登入逾時，請重試。
-passkey-authentication-error-not-supported-v2 = 您的瀏覽器或裝置不支援 Passkey。
-passkey-authentication-error-security = 無法於此頁面使用 Passkey，請確認目前是否位於正確的安全網站後再試一次。
-passkey-authentication-error-invalid-state = 您的 Passkey 怪怪的，請再試一次或改用其他方式登入。
-passkey-authentication-error-not-readable = 無法存取驗證器，請再試一次或改用其他方式登入。
-passkey-authentication-error-unexpected = 有些東西怪怪的，請再試一次或改用其他方式登入。
-passkey-authentication-error-not-found = 無法識別的 Passkey。請改用其他登入方式。
 
 
 connect-another-device-signed-in-header = 您已登入 { -brand-firefox }

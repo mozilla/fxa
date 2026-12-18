@@ -78,6 +78,10 @@ app-logo-alt-3 =
 
 
 
+badge-beta = Bêta
+badge-new = Nouveau
+
+
 resend-code-success-banner-heading = Un nouveau code a été envoyé à votre adresse e-mail.
 resend-link-success-banner-heading = Un nouveau lien a été envoyé à votre adresse e-mail.
 resend-success-banner-description = Ajoutez { $accountsEmail } à vos contacts pour assurer la bonne réception des messages.
@@ -798,7 +802,7 @@ page-passkey-add-cancel = Annuler
 
 
 page-passkey-add-success = Clé d’accès créée
-page-passkey-add-error-system-v2 = Un problème est survenu lors de la création de votre clé d’accès. Réessayez plus tard.
+page-passkey-add-error-system-v3 = Impossible de terminer la configuration de la clé d’accès. Réessayez plus tard.
 
 
 recent-activity-title = Activité récente du compte
@@ -1052,6 +1056,7 @@ se-remove-email =
 se-refresh-email =
     .title = Actualiser l’adresse
 se-unverified-2 = non confirmée
+se-unverified-3 = Non confirmée
 se-resend-code-2 =
     Confirmation nécessaire. <button>Renvoyer le code de confirmation</button>
     si celui-ci n’est pas dans votre boîte de réception ou votre dossier de spam.
@@ -1122,7 +1127,7 @@ auth-error-218 = Impossible de supprimer le numéro de téléphone de secours, c
 auth-error-219 = Ce numéro de téléphone a été enregistré avec trop de comptes. Veuillez essayer avec un autre numéro.
 auth-error-224 = Clé d’accès introuvable
 auth-error-225 = La clé d’accès est déjà enregistrée
-auth-error-226 = Limite de clés d’accès atteinte
+auth-error-226-2 = Limite de clés d’accès atteinte. Supprimez-en un pour en créer un autre.
 auth-error-227 = Échec de l’authentification par clé d’accès
 auth-error-228 = Échec de l’enregistrement de la clé d’accès
 auth-error-233 = Pour créer une clé d’accès, configurez le verrouillage de l’écran, un code PIN, une empreinte digitale, la reconnaissance faciale sur votre appareil ou une clé de sécurité. Réessayez ensuite.
@@ -1150,33 +1155,22 @@ recovery-phone-number-ending-digits = Numéro se terminant par { $lastFourPhoneN
 oauth-error-1000 = Une erreur s’est produite. Veuillez fermer cet onglet et réessayer.
 
 
-passkey-registration-error-not-allowed = La configuration de la clé d’accès a échoué ou n’est pas disponible. Réessayez ou choisissez une autre méthode.
-passkey-registration-error-not-allowed-existing = La configuration d’une clé d’accès n’est pas possible avec cet appareil. Soit l’appareil est déjà enregistré, soit le processus de configuration a été annulé.
-passkey-registration-error-timeout = La configuration de la clé d’accès a été annulée. Veuillez réessayer.
-passkey-registration-canceled-v2 = La configuration de la clé d’accès a expiré ou a été annulée.
-passkey-registration-canceled-link = En savoir plus
-passkey-registration-error-not-supported-v2 = Votre navigateur ou votre appareil ne prend pas en charge les clés d’accès.
+passkey-registration-canceled-v3 = Configuration de la clé d’accès annulée. Veuillez réessayer.
+passkey-registration-error-try-again = La configuration de la clé d’accès n’a pas pu être terminée. Veuillez réessayer.
+passkey-registration-error-not-allowed-existing-v2 = La configuration de la clé d’accès n’a pas pu être terminée. Cette clé d’accès a peut-être déjà été enregistrée.
+passkey-registration-error-timeout-v2 = Délai de configuration de la clé d’accès dépassé. Veuillez réessayer.
+passkey-registration-error-not-supported-v3 = Votre navigateur ou votre appareil ne prend peut-être pas en charge les clés d’accès.
 passkey-registration-error-not-supported-link = En savoir plus
-passkey-registration-error-could-not-complete = La configuration de la clé d’accès n’a pas pu aboutir. Veuillez essayer une autre méthode ou un autre appareil.
+passkey-registration-error-could-not-complete-v2 = La configuration de la clé d’accès n’a pas pu être terminée.
 passkey-registration-error-could-not-complete-link = En savoir plus
-passkey-registration-error-security = Les clés d’accès ne peuvent pas être configurées sur cette page. Utilisez le site sécurisé puis réessayez.
-passkey-registration-error-invalid-state = Cette clé d’accès est déjà enregistrée. Utilisez-la pour vous connecter ou ajoutez une autre clé d’accès.
-passkey-registration-error-not-readable = Nous n’avons pas pu accéder à l’authentificateur. Réessayez ou choisissez une autre méthode.
-passkey-registration-error-constraint = La configuration de la clé d’accès n’est pas disponible avec cet appareil. Essayez une autre méthode ou un autre appareil.
-passkey-registration-error-unexpected = La configuration de la clé d’accès a échoué. Réessayez ou choisissez une autre méthode.
+passkey-registration-error-invalid-state-v2 = La configuration de la clé d’accès n’a pas pu être terminée. Cette clé d’accès est déjà enregistrée.
+passkey-registration-error-constraint-v2 = La configuration de la clé d’accès n’a pas pu être terminée. Réessayez avec un autre authentificateur.
 passkey-authentication-trouble-heading = Impossible de se connecter avec une clé d’accès
 passkey-authentication-trouble-description = Réessayez ou utilisez une autre méthode de connexion.
 passkey-authentication-trouble-link = Comment utiliser les clés d’accès
-passkey-authentication-error-not-allowed = La connexion par clé d’accès a échoué ou n’est pas disponible. Réessayez ou choisissez une autre méthode.
-passkey-authentication-error-not-allowed-existing = La configuration d’une clé d’accès n’est pas possible avec cet appareil. Veuillez réessayer ou choisir une autre méthode.
-passkey-authentication-error-timeout = Délai de requête de la clé d’accès dépassé. Veuillez réessayer.
 passkey-authentication-error-timeout-v2 = La connexion avec la clé d’accès a expiré. Veuillez réessayer.
-passkey-authentication-error-not-supported-v2 = Votre navigateur ou votre appareil ne prend pas en charge les clés d’accès.
-passkey-authentication-error-security = Les clés d’accès ne peuvent pas être utilisées sur cette page. Vérifiez que vous vous trouvez sur le bon site sécurisé et réessayez.
-passkey-authentication-error-invalid-state = Une erreur s’est produite avec votre clé d’accès. Réessayez ou utilisez une autre méthode de connexion.
-passkey-authentication-error-not-readable = Nous n’avons pas pu accéder à l’authentificateur. Réessayez ou utilisez une autre méthode de connexion.
-passkey-authentication-error-unexpected = Une erreur s’est produite. Réessayez ou choisissez une autre méthode de connexion.
-passkey-authentication-error-not-found = Clé d’accès non reconnue. Utilisez une autre méthode de connexion.
+passkey-authentication-error-not-supported-v3 = Votre navigateur ou votre appareil ne prend peut-être pas en charge les clés d’accès.
+passkey-authentication-error-not-found-v2 = Clé d’accès non reconnue. Essayez de vous connecter avec une méthode différente.
 
 
 connect-another-device-signed-in-header = Connexion à { -brand-firefox } établie

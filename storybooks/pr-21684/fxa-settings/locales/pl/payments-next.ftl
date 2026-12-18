@@ -161,6 +161,10 @@ subscription-management-iap-sub-expires-on-expiry-date = Wygasa: { $date }
 # $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscription-management-button-manage-subscription-aria = Zarządzaj subskrypcją { $productName }
 subscription-management-button-manage-subscription-1 = Zarządzaj subskrypcją
+subscription-management-explore-vpn-name = { -product-mozilla-vpn }
+subscription-management-explore-vpn-description = Korzystaj z bezpiecznego połączenia z Internetem z nową perspektywą, aby surfować, streamować i pracować na serwerach w ponad 30 krajach.
+subscription-management-explore-relay-name = { -product-firefox-relay }
+subscription-management-explore-mdn-plus-name = { -product-mdn-plus }
 error-payment-method-banner-title-expired-card = Wygasła karta
 error-payment-method-banner-message-add-new-card = Dodaj nową kartę lub metodę płatności, aby uniknąć przerw w subskrypcji.
 error-payment-method-banner-label-update-payment-method = Zaktualizuj metodę płatności

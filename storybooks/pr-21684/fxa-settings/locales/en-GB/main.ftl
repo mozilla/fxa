@@ -62,6 +62,10 @@ app-logo-alt-3 =
 
 
 
+badge-beta = Beta
+badge-new = New
+
+
 resend-code-success-banner-heading = A new code was sent to your email.
 resend-link-success-banner-heading = A new link was sent to your email.
 resend-success-banner-description = Add { $accountsEmail } to your contacts to ensure a smooth delivery.
@@ -786,7 +790,7 @@ page-passkey-add-cancel = Cancel
 
 
 page-passkey-add-success = Passkey created
-page-passkey-add-error-system-v2 = There was a problem creating your passkey. Try again later.
+page-passkey-add-error-system-v3 = Passkey setup couldn’t be completed. Try again later.
 
 
 recent-activity-title = Recent account activity
@@ -1041,6 +1045,7 @@ se-remove-email =
 se-refresh-email =
     .title = Refresh email
 se-unverified-2 = unconfirmed
+se-unverified-3 = Unconfirmed
 se-resend-code-2 =
     Confirmation needed. <button>Resend confirmation code</button>
     if it’s not in your inbox or spam folder.
@@ -1113,7 +1118,7 @@ auth-error-218 = Unable to remove recovery phone, missing backup authentication 
 auth-error-219 = This phone number has been registered with too many accounts. Please try a different number.
 auth-error-224 = Passkey not found
 auth-error-225 = Passkey already registered
-auth-error-226 = Passkey limit reached
+auth-error-226-2 = Passkey limit reached. Delete one to create another.
 auth-error-227 = Passkey authentication failed
 auth-error-228 = Passkey registration failed
 auth-error-233 = To create a passkey, set up a screen lock, PIN, fingerprint or face recognition on your device or security key. Then try again.
@@ -1141,33 +1146,22 @@ recovery-phone-number-ending-digits = Number ending in { $lastFourPhoneNumber }
 oauth-error-1000 = Something went wrong. Please close this tab and try again.
 
 
-passkey-registration-error-not-allowed = Passkey setup failed or is unavailable. Try again or choose another method.
-passkey-registration-error-not-allowed-existing = Passkey setup isn’t available with this device. Either the device has already been registered or the setup process was cancelled.
-passkey-registration-error-timeout = Passkey setup was cancelled. Try again.
-passkey-registration-canceled-v2 = Passkey setup timed out or was cancelled.
-passkey-registration-canceled-link = Learn more
-passkey-registration-error-not-supported-v2 = Your browser or device doesn’t support passkeys.
+passkey-registration-canceled-v3 = Passkey setup cancelled. Try again.
+passkey-registration-error-try-again = Passkey setup couldn’t be completed. Try again.
+passkey-registration-error-not-allowed-existing-v2 = Passkey setup couldn’t be completed. This passkey may already be registered.
+passkey-registration-error-timeout-v2 = Passkey setup timed out. Try again.
+passkey-registration-error-not-supported-v3 = Your browser or device may not support passkeys.
 passkey-registration-error-not-supported-link = Learn more
-passkey-registration-error-could-not-complete = Passkey setup couldn’t be completed. Try a different method or device.
+passkey-registration-error-could-not-complete-v2 = Passkey setup couldn’t be completed.
 passkey-registration-error-could-not-complete-link = Learn more
-passkey-registration-error-security = Passkeys can’t be set up on this page. Use the secure site and try again.
-passkey-registration-error-invalid-state = This passkey is already registered. Use it to sign in or add a different passkey.
-passkey-registration-error-not-readable = We couldn’t access the authenticator. Try again or choose another method.
-passkey-registration-error-constraint = Passkey setup isn’t available with this device. Try another method or device.
-passkey-registration-error-unexpected = Passkey setup failed. Try again or choose another method.
+passkey-registration-error-invalid-state-v2 = Passkey setup couldn’t be completed. This passkey is already registered.
+passkey-registration-error-constraint-v2 = Passkey setup couldn’t be completed. Try again with a different authenticator.
 passkey-authentication-trouble-heading = Couldn’t sign in with a passkey
 passkey-authentication-trouble-description = Try again or use another sign-in option.
 passkey-authentication-trouble-link = How to use passkeys
-passkey-authentication-error-not-allowed = Sign-in with passkey failed or is unavailable. Try again or choose another method.
-passkey-authentication-error-not-allowed-existing = Passkey setup isn’t available with this device. Please try again or choose another method.
-passkey-authentication-error-timeout = Passkey request timed out. Please try again.
 passkey-authentication-error-timeout-v2 = Passkey sign-in timed out. Try again.
-passkey-authentication-error-not-supported-v2 = Your browser or device doesn’t support passkeys.
-passkey-authentication-error-security = Passkeys can’t be used on this page. Check you’re on the correct secure site and try again.
-passkey-authentication-error-invalid-state = Something went wrong with your passkey. Try again or use another sign-in method.
-passkey-authentication-error-not-readable = We couldn’t access the authenticator. Try again or use another sign-in method.
-passkey-authentication-error-unexpected = Something went wrong. Try again or choose another sign-in method.
-passkey-authentication-error-not-found = Passkey not recognised. Use another sign-in method.
+passkey-authentication-error-not-supported-v3 = Your browser or device may not support passkeys.
+passkey-authentication-error-not-found-v2 = Passkey not recognised. Try signing in with a different method.
 
 
 connect-another-device-signed-in-header = You’re signed into { -brand-firefox }

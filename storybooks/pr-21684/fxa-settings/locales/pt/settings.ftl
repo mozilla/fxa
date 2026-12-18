@@ -3,6 +3,14 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 
+## Badge component
+## A small inline label for a short status or descriptor.
+
+# Label of a badge that marks a feature as in beta
+badge-beta = Beta
+# Label of a badge that marks a feature as new
+badge-new = Novo
+
 ## Banner component
 
 resend-code-success-banner-heading = Foi enviado um novo código para o seu e-mail.
@@ -1054,7 +1062,7 @@ page-passkey-add-cancel = Cancelar
 ## Success / Error messages (shown in alert bar after returning to settings)
 
 page-passkey-add-success = Chave-passe criada
-page-passkey-add-error-system-v2 = Ocorreu um problema ao criar a sua chave-passe. Tente novamente mais tarde.
+page-passkey-add-error-system-v3 = Não foi possível concluir a configuração da chave de acesso. Tente novamente mais tarde.
 
 ## Recent account activity
 ## All strings except title indicate an event that occurred from the user's account
@@ -1423,6 +1431,8 @@ se-remove-email =
 se-refresh-email =
     .title = Atualizar e-mail
 se-unverified-2 = não confirmado
+# Badge shown next to a secondary email that is not confirmed yet
+se-unverified-3 = Não confirmado
 se-resend-code-2 =
     Confirmação necessária. <button>Reenvie o código de confirmação</button> 
     se não estiver na sua caixa de entrada ou na pasta de correio não-solicitado.
@@ -1523,7 +1533,8 @@ auth-error-218 = Não foi possível remover o telefone de recuperação. Código
 auth-error-219 = Este número de telefone foi registado com demasiadas contas. Por favor, tente um número diferente.
 auth-error-224 = Chave-passe não encontrada
 auth-error-225 = Chave-passe já registada
-auth-error-226 = Limite de chaves-passe atingido
+# "one" means one of the user's existing passkeys, which they can delete in account settings.
+auth-error-226-2 = Limite de chaves atingido. Apague um para criar outro.
 auth-error-227 = Falha na autenticação da chave-passe
 auth-error-228 = O registo da chave-passe falhou
 auth-error-233 = Para criar uma chave-passe, configure um bloqueio de ecrã, PIN, impressão digital, ou reconhecimento facial no seu dispositivo ou chave de segurança. Depois tente novamente.
@@ -1558,69 +1569,52 @@ oauth-error-1000 = Ocorreu um erro. Feche este separador e tente novamente.
 ## Passkey error messages
 ## Surfaced when a WebAuthn ceremony (registration or sign-in) fails.
 
-# User cancelled or dismissed the browser prompt, or the authenticator could not satisfy the options
-passkey-registration-error-not-allowed = A configuração da chave-passe falhou ou está indisponível. Tente novamente ou escolha outro método.
-# Shown on NotAllowedError when the account already has passkeys (excludeCredentials was sent).
-# Firefox collapses user-cancel and duplicate-authenticator into the same error, but duplicate is
-# the far more likely cause when the user has existing passkeys, so we state it plainly.
-passkey-registration-error-not-allowed-existing = A configuração da chave-passe não está disponível com este dispositivo. Ou o dispositivo já está registado ou o processo de configuração foi cancelado.
-# The ceremony timed out before the user responded
-passkey-registration-error-timeout = A configuração da chave-passe foi cancelada. Tente novamente.
-passkey-registration-canceled-v2 = A configuração da chave-passe expirou ou foi cancelada.
-# Link label appended after passkey-registration-canceled-v2, opens a SUMO support article.
-passkey-registration-canceled-link = Saber mais
-# Browser or platform does not support passkeys or the requested options (e.g., user verification, discoverable credential).
-passkey-registration-error-not-supported-v2 = O seu navegador ou dispositivo não suporta chaves-passe.
-# Link label appended after passkey-registration-error-not-supported-v2, opens a SUMO support article.
+# Shown as a warning when the user cancels passkey setup, from the page or the browser prompt.
+passkey-registration-canceled-v3 = Configuração da chave de acesso cancelada. Tente novamente.
+# Shown as a warning when the browser prompt was dismissed, verification failed, or no authenticator was available.
+# Also shown as an error when the authenticator stopped responding partway through setup.
+passkey-registration-error-try-again = Não foi possível concluir a configuração da chave de acesso. Tente novamente.
+# Shown as a warning when the account already has passkeys and the browser prompt fails. Some browsers
+# report a duplicate passkey and a cancelled prompt the same way, so either may be the cause.
+# "Registered" means already saved to this Mozilla account. "This passkey" is the passkey that the
+# device or password manager already holds for the account.
+passkey-registration-error-not-allowed-existing-v2 = Não foi possível concluir a configuração da chave de acesso. Esta chave de acesso poderá já estar registada.
+# Shown as a warning when the browser prompt was left open until it expired.
+passkey-registration-error-timeout-v2 = A configuração da chave expirou. Tente novamente.
+# Shown before setup starts, when the browser reports no passkey support.
+# "may" expresses uncertainty, not permission.
+passkey-registration-error-not-supported-v3 = O seu navegador ou dispositivo podem não suportar chaves de acesso.
+# Link label appended after passkey-registration-error-not-supported-v3, opens a SUMO support article.
 passkey-registration-error-not-supported-link = Saber mais
-# Generic fallback shown when passkey setup fails for an indeterminate reason.
-# Keep the tone neutral; do not imply the device is unsupported or that the user cancelled.
-# "method" here means an alternative way to create the passkey (e.g. another password manager or security key), not a different account or sign-in option.
-passkey-registration-error-could-not-complete = Não foi possível concluir a configuração da chave-passe. Experimente um método ou dispositivo diferente.
-# Link label appended after passkey-registration-error-could-not-complete, opens a SUMO support article.
+# Shown when passkey setup fails and retrying is unlikely to help.
+passkey-registration-error-could-not-complete-v2 = Não foi possível concluir a configuração da chave de acesso.
+# Link label appended after a passkey setup error message, opens a SUMO support article.
 passkey-registration-error-could-not-complete-link = Saber mais
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe, wrong domain)
-passkey-registration-error-security = Não podem ser configuradas chaves-passe nesta página. Use o site seguro e tente novamente.
-# A credential for this RP already exists on the authenticator (excludeCredentials match)
-passkey-registration-error-invalid-state = Esta chave-passe já está registada. Use-a para iniciar sessão ou adicionar uma chave-passe diferente.
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-registration-error-not-readable = Não conseguimos aceder ao autenticador. Tente novamente ou escolha outro método.
-# Attestation constraints or device-specific restrictions can't be met
-passkey-registration-error-constraint = A configuração por chave-passe não está disponível com este dispositivo. Tente outro método ou dispositivo.
-# Catch-all for unexpected errors during registration (TypeError, DataError, EncodingError, OperationError, UnknownError)
-passkey-registration-error-unexpected = A configuração da chave-passe falhou. Tente novamente ou escolha outro método.
-# Shown as a warning (not error) banner when a passkey sign-in is cancelled, no passkey is
-# available on this device, or the authenticator can't satisfy the request. Copy stays neutral and
-# points the user to another way to sign in.
+# Shown when this device already holds a passkey for this account.
+# "Registered" means already saved to this Mozilla account. "This passkey" is the passkey that the
+# device or password manager already holds for the account.
+passkey-registration-error-invalid-state-v2 = Não foi possível concluir a configuração da chave de acesso. Esta chave já está registada.
+# Shown when the chosen authenticator (for example, a security key or password manager) can’t meet the passkey requirements.
+# "Authenticator" means whatever stores the passkey (a device, security key, or password manager),
+# not an authenticator app that generates two-step authentication codes.
+passkey-registration-error-constraint-v2 = Não foi possível concluir a configuração da chave de acesso. Tente novamente com um autenticador diferente.
+# Heading of the banner shown when passkey sign-in fails or is cancelled.
 passkey-authentication-trouble-heading = Não foi possível iniciar sessão com uma chave-passe
 # Shown when a passkey sign-in doesn't complete. "Try again" means retry signing in with the
 # passkey; "another sign-in option" means one of the other sign-in methods offered alongside it.
 passkey-authentication-trouble-description = Tente novamente ou utilize outra opção de início de sessão.
-# Label for the support link in the passkey sign-in trouble message; opens a SUMO article about
-# using passkeys.
+# Label for the support link in passkey sign-in warning and error messages; opens a SUMO article
+# about using passkeys.
 passkey-authentication-trouble-link = Como utilizar chaves-passe
-# User cancelled or dismissed the browser prompt, or no passkey is available / verification failed
-passkey-authentication-error-not-allowed = A autenticação com a chave-passe falhou ou está indisponível. Tente novamente ou escolha outro método.
-# User already registered a device
-passkey-authentication-error-not-allowed-existing = A configuração por chave-passe não está disponível com este dispositivo. Por favor tente novamente ou escolha outro método.
-# The ceremony timed out before the user responded
-passkey-authentication-error-timeout = O pedido de chave-passe expirou. Por favor tente novamente.
 # Shown in a warning (not error) banner when the passkey sign-in ceremony times out.
 passkey-authentication-error-timeout-v2 = O início de sessão com chave-passe expirou. Tente novamente.
-# Browser or platform does not support passkeys
-passkey-authentication-error-not-supported-v2 = O seu navegador ou dispositivo não suporta chaves-passe.
-# RP ID / origin mismatch, or insecure context (e.g., embedded iframe)
-passkey-authentication-error-security = Não podem ser utilizadas chaves-passe nesta página. Verifique se está no site seguro correto e tente novamente.
-# Unexpected credential state during authentication
-passkey-authentication-error-invalid-state = Algo não correu bem com a sua chave-passe. Tente novamente ou utilize outro método de início de sessão.
-# Authenticator I/O failure (e.g., security key disconnected mid-ceremony)
-passkey-authentication-error-not-readable = Não conseguimos aceder ao autenticador. Tente novamente ou utilize outro método de início de sessão.
-# Catch-all for unexpected errors during authentication (TypeError, DataError, EncodingError, ConstraintError, OperationError, UnknownError)
-passkey-authentication-error-unexpected = Algo correu mal. Tente novamente ou escolha outro método de início de sessão.
-# Server returned 404 PASSKEY_NOT_FOUND — the assertion was for a credential
-# that no longer exists on the account (e.g., the user deleted the passkey
-# from their account but the authenticator still has the credential).
-passkey-authentication-error-not-found = Chave-passe não reconhecida. Use outro método de início de sessão.
+# Shown when the user tries to sign in with a passkey and the browser reports no passkey support.
+# "may" expresses uncertainty, not permission.
+passkey-authentication-error-not-supported-v3 = O seu navegador ou dispositivo podem não suportar chaves de acesso.
+# Shown when the passkey the user picked no longer exists on their account
+# (for example, they deleted it in account settings but it is still on their device).
+# "method" means another sign-in option on the page, such as a password.
+passkey-authentication-error-not-found-v2 = Chave não reconhecida. Tente iniciar sessão com um método diferente.
 
 ## Connect Another Device page
 

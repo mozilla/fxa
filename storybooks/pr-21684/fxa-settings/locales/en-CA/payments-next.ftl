@@ -340,18 +340,12 @@ next-coupon-submit = Apply
 
 free-trial-content-trial-expires = Your free trial expires on { $date }.
 free-trial-content-trial-cancelled = Your free trial has been cancelled.
-
-# Charge info strings - with tax, per interval
-
 free-trial-content-charge-info-with-tax-day = You will be charged { $amount } + { $tax } tax per day after the free trial ends on { $date }.
 free-trial-content-charge-info-with-tax-week = You will be charged { $amount } + { $tax } tax per week after the free trial ends on { $date }.
 free-trial-content-charge-info-with-tax-month = You will be charged { $amount } + { $tax } tax per month after the free trial ends on { $date }.
 free-trial-content-charge-info-with-tax-halfyear = You will be charged { $amount } + { $tax } tax every six months after the free trial ends on { $date }.
 free-trial-content-charge-info-with-tax-year = You will be charged { $amount } + { $tax } tax per year after the free trial ends on { $date }.
 free-trial-content-charge-info-with-tax-default = You will be charged { $amount } + { $tax } tax after the free trial ends on { $date }.
-
-# Charge info strings - no tax, per interval
-
 free-trial-content-charge-info-no-tax-day = You will be charged { $amount } per day after the free trial ends on { $date }.
 free-trial-content-charge-info-no-tax-week = You will be charged { $amount } per week after the free trial ends on { $date }.
 free-trial-content-charge-info-no-tax-month = You will be charged { $amount } per month after the free trial ends on { $date }.
@@ -385,17 +379,14 @@ free-trial-content-link-view-invoice-aria = View invoice for { $productName }
 free-trial-content-trial-ended = Your free trial ended on <bold>{ $date }</bold>.
 free-trial-content-could-not-process-payment = We couldn’t process your payment. Update your payment method to restore access. Processing can take up to 24 hours and may vary by bank or payment method.
 free-trial-content-button-update-payment = Update payment method
-
-# Component - Header
-
 payments-header-help =
-    .title = Help
-    .aria-label = Help
     .alt = Help
+    .aria-label = Help
+    .title = Help
 payments-header-bento =
-    .title = { -brand-mozilla } products
-    .aria-label = { -brand-mozilla } products
     .alt = { -brand-mozilla } Logo
+    .aria-label = { -brand-mozilla } products
+    .title = { -brand-mozilla } products
 payments-header-bento-close =
     .alt = Close
 payments-header-bento-tagline = More products from { -brand-mozilla } that protect your privacy
@@ -435,8 +426,8 @@ interstitial-offer-button-keep-subscription = Keep subscription
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Loading…
     .alt = Loading…
+    .aria-label = Loading…
 
 ## Payment method management page - Stripe
 

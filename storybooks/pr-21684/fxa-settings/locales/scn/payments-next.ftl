@@ -106,17 +106,14 @@ next-coupon-submit = Riggistra
 
 ##
 
-
-# Component - Header
-
 payments-header-help =
-    .title = Ajutu
-    .aria-label = Ajutu
     .alt = Ajutu
+    .aria-label = Ajutu
+    .title = Ajutu
 payments-header-bento =
-    .title = Prudutti { -brand-mozilla }
-    .aria-label = Prudutti { -brand-mozilla }
     .alt = Mercu { -brand-mozilla }
+    .aria-label = Prudutti { -brand-mozilla }
+    .title = Prudutti { -brand-mozilla }
 payments-header-bento-close =
     .alt = Chiuji
 payments-header-bento-tagline = Autri prudutti { -brand-mozilla } chi prutègginu a to privatizza
@@ -136,8 +133,8 @@ payments-header-avatar-expanded-sign-out = Nesci
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Staju carricannu…
     .alt = Staju carricannu…
+    .aria-label = Staju carricannu…
 
 ## Component - PurchaseDetails
 

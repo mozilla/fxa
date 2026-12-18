@@ -98,6 +98,10 @@ app-logo-alt-3 =
 
 
 
+badge-beta = Бета
+badge-new = Новое
+
+
 resend-code-success-banner-heading = Новый код был отправлен на вашу электронную почту.
 resend-link-success-banner-heading = Новая ссылка была отправлена на вашу электронную почту.
 resend-success-banner-description = Добавьте { $accountsEmail } в свои контакты, чтобы обеспечить корректную доставку писем.
@@ -825,7 +829,7 @@ page-passkey-add-cancel = Отменить
 
 
 page-passkey-add-success = Ключ доступа создан
-page-passkey-add-error-system-v2 = При создании вашего ключа доступа произошла ошибка. Подождите некоторое время и попробуйте снова.
+page-passkey-add-error-system-v3 = Установка ключа доступа не может быть завершена. Подождите некоторое время и попробуйте снова.
 
 
 recent-activity-title = Недавняя активность аккаунта
@@ -1083,6 +1087,7 @@ se-remove-email =
 se-refresh-email =
     .title = Обновить электронную почту
 se-unverified-2 = не подтверждено
+se-unverified-3 = Не подтверждён
 se-resend-code-2 =
     Требуется подтверждение. <button>Повторно отправьте код подтверждения</button>
     если его нет в вашей папке «Входящие» или «Спам».
@@ -1153,7 +1158,7 @@ auth-error-218 = Не удалось удалить телефон для вос
 auth-error-219 = Этот телефонный номер был зарегистрирован в слишком большом количестве аккаунтов. Пожалуйста, попробуйте другой номер.
 auth-error-224 = Ключ доступа не найден
 auth-error-225 = Ключ доступа уже зарегистрирован
-auth-error-226 = Достигнут предел ключей доступа
+auth-error-226-2 = Достигнут лимит ключей доступа. Удалите один из них, чтобы создать новый.
 auth-error-227 = Аутентификация по ключу доступа не удалась
 auth-error-228 = Регистрация ключа доступа не удалась
 auth-error-233 = Чтобы создать ключ доступа, настройте блокировку экрана, ПИН-код, отпечаток пальца или распознавание лица на вашем устройстве или ключе безопасности. Затем попробуйте снова.
@@ -1181,33 +1186,22 @@ recovery-phone-number-ending-digits = Номер, заканчивающийся
 oauth-error-1000 = Что-то пошло не так. Пожалуйста, закройте эту вкладку и попробуйте ещё раз.
 
 
-passkey-registration-error-not-allowed = Ошибка установки ключа доступа или он недоступен. Попробуйте ещё раз или выберите другой метод.
-passkey-registration-error-not-allowed-existing = Установка ключа доступа недоступна с этим устройством. Либо устройство уже зарегистрировано, либо процесс настройки был отменен.
-passkey-registration-error-timeout = Установка ключа доступа была отменена. Попробуйте снова.
-passkey-registration-canceled-v2 = Для установки ключа доступа истекло время ожидания или она была отменена.
-passkey-registration-canceled-link = Узнать больше
-passkey-registration-error-not-supported-v2 = Браузер или устройство не поддерживают ключ доступа.
+passkey-registration-canceled-v3 = Настройка ключа доступа отменена. Повторите попытку.
+passkey-registration-error-try-again = Не удалось настроить ключ доступа. Повторите попытку.
+passkey-registration-error-not-allowed-existing-v2 = Не удалось завершить настройку ключа доступа. Возможно, этот ключ доступа уже зарегистрирован.
+passkey-registration-error-timeout-v2 = Время ожидания установки ключа доступа истекло. Попробуйте снова.
+passkey-registration-error-not-supported-v3 = Ваш браузер или устройство могут не поддерживать ключи доступа.
 passkey-registration-error-not-supported-link = Подробнее
-passkey-registration-error-could-not-complete = Установка ключа доступа не может быть завершена. Попробуйте другой метод или устройство.
+passkey-registration-error-could-not-complete-v2 = Установка ключа доступа не может быть завершена.
 passkey-registration-error-could-not-complete-link = Узнать больше
-passkey-registration-error-security = На этой странице нельзя устанавливать ключи доступа. Используйте безопасный сайт и попробуйте снова.
-passkey-registration-error-invalid-state = Этот ключ доступа уже зарегистрирован. Используйте его, чтобы войти или добавить другой ключ доступа.
-passkey-registration-error-not-readable = Мы не смогли получить доступ к аутентификатору. Попробуйте ещё раз или выберите другой метод.
-passkey-registration-error-constraint = Установка ключа доступа недоступна с этим устройством. Попробуйте другой метод или устройство.
-passkey-registration-error-unexpected = Не удалось установить ключ доступа. Попробуйте ещё раз или выберите другой метод.
+passkey-registration-error-invalid-state-v2 = Установка ключа доступа не может быть завершена. Этот ключ доступа уже зарегистрирован.
+passkey-registration-error-constraint-v2 = Не удалось настроить ключ доступа. Попробуйте использовать другое средство аутентификации.
 passkey-authentication-trouble-heading = Не удалось войти с помощью ключа доступа
 passkey-authentication-trouble-description = Попробуйте ещё раз или используйте другой способ входа.
 passkey-authentication-trouble-link = Как использовать ключи доступа
-passkey-authentication-error-not-allowed = Вход с ключом доступа не удался или недоступен. Попробуйте ещё раз или выберите другой метод.
-passkey-authentication-error-not-allowed-existing = Установка ключа доступа недоступна с этим устройством. Пожалуйста, попробуйте ещё раз или выберите другой метод.
-passkey-authentication-error-timeout = Время ожидания запроса ключа истекло. Повторите попытку.
 passkey-authentication-error-timeout-v2 = Время ожидания входа по ключу доступа истекло. Попробуйте снова.
-passkey-authentication-error-not-supported-v2 = Браузер или устройство не поддерживают ключ доступа.
-passkey-authentication-error-security = На этой странице нельзя использовать ключи доступа. Убедитесь, что вы находитесь на правильном защищённом сайте, и попробуйте снова.
-passkey-authentication-error-invalid-state = Что-то пошло не так с вашим ключом доступа. Попробуйте ещё раз или используйте другой способ входа.
-passkey-authentication-error-not-readable = Мы не смогли получить доступ к аутентификатору. Попробуйте ещё раз или используйте другой способ входа.
-passkey-authentication-error-unexpected = Что-то пошло не так. Попробуйте ещё раз или выберите другой способ входа.
-passkey-authentication-error-not-found = Ключ доступа не распознан. Используйте другой способ входа.
+passkey-authentication-error-not-supported-v3 = Ваш браузер или устройство могут не поддерживать ключи доступа.
+passkey-authentication-error-not-found-v2 = Ключ доступа не найден. Попробуйте войти другим способом.
 
 
 connect-another-device-signed-in-header = Вы вошли в { -brand-firefox }

@@ -772,7 +772,6 @@ page-passkey-add-cancel = Cancelar
 
 
 page-passkey-add-success = Llave de acceso creada
-page-passkey-add-error-system-v2 = Se produjo un error al crear tu llave de acceso. Vuelve a intentarlo más tarde.
 
 
 recent-activity-title = Actividad reciente de la cuenta
@@ -1098,7 +1097,6 @@ auth-error-218 = No se puede eliminar el teléfono de recuperación, faltan los 
 auth-error-219 = Este número de teléfono se ha registrado en demasiadas cuentas. Por favor, intenta con otro número.
 auth-error-224 = Llave de acceso no encontrada
 auth-error-225 = Llave de acceso ya registrada
-auth-error-226 = Se alcanzó el límite de llaves de acceso
 auth-error-227 = Falló la autenticación de la llave de acceso
 auth-error-228 = Falló el registro de la llave de acceso
 auth-error-233 = Para crear una llave de acceso, configura un bloqueo de pantalla, un PIN, la huella digital o el reconocimiento facial en tu dispositivo o llave de seguridad. Luego, vuelve a intentarlo.
@@ -1126,33 +1124,12 @@ recovery-phone-number-ending-digits = Número que termina en { $lastFourPhoneNum
 oauth-error-1000 = Algo se fue a las pailas. Por favor, cierra esta pestaña y vuelve a intentarlo.
 
 
-passkey-registration-error-not-allowed = La configuración de la llave de acceso falló o no está disponible. Vuelve a intentarlo o elige otro método.
-passkey-registration-error-not-allowed-existing = La creación de la llave de acceso no está disponible para este dispositivo. Es posible que el dispositivo ya esté registrado o que el proceso de configuración se haya cancelado.
-passkey-registration-error-timeout = Se canceló la configuración de la llave de acceso. Vuelve a intentarlo.
-passkey-registration-canceled-v2 = La configuración de la llave de acceso ha caducado o se ha cancelado.
-passkey-registration-canceled-link = Aprender más
-passkey-registration-error-not-supported-v2 = Tu navegador o dispositivo no admite llaves de acceso.
 passkey-registration-error-not-supported-link = Aprender más
-passkey-registration-error-could-not-complete = No se pudo completar la configuración de la llave de acceso. Intenta con otro método o dispositivo.
 passkey-registration-error-could-not-complete-link = Más información
-passkey-registration-error-security = No se pueden configurar llaves de acceso en esta página. Usa el sitio seguro y vuelve a intentarlo.
-passkey-registration-error-invalid-state = Esta llave de acceso ya está registrada. Úsala para conectarte o añade una clave diferente.
-passkey-registration-error-not-readable = No pudimos acceder al autenticador. Vuelve a intentarlo o elige otro método.
-passkey-registration-error-constraint = La configuración de la llave de acceso no está disponible en este dispositivo. Prueba con otro método o dispositivo.
-passkey-registration-error-unexpected = La configuración de la llave de acceso falló. Vuelve a intentarlo o elige otro método.
 passkey-authentication-trouble-heading = No se pudo conectar con una llave de acceso
 passkey-authentication-trouble-description = Vuelve a intentarlo o utiliza otra opción para conectarte.
 passkey-authentication-trouble-link = Cómo usar las llaves de acceso
-passkey-authentication-error-not-allowed = La conexión mediante llave de acceso falló o no está disponible. Vuelve a intentarlo o elige otro método.
-passkey-authentication-error-not-allowed-existing = La configuración de la llave de acceso no está disponible en este dispositivo. Por favor, vuelve a intentarlo o elige otro método.
-passkey-authentication-error-timeout = Se agotó el tiempo de espera para la solicitud de la llave de acceso. Por favor, vuelve a intentarlo.
 passkey-authentication-error-timeout-v2 = Tiempo agotado para conectarte con la llave de acceso. Vuelve a intentarlo.
-passkey-authentication-error-not-supported-v2 = Tu navegador o dispositivo no admite llaves de acceso.
-passkey-authentication-error-security = No se pueden usar llaves de acceso en esta página. Comprueba que estás en el sitio seguro correcto y vuelve a intentarlo.
-passkey-authentication-error-invalid-state = Algo falló con tu llave de acceso. Vuelve a intentarlo o usa otro método de conexión.
-passkey-authentication-error-not-readable = No pudimos acceder al autenticador. Vuelve a intentarlo o usa otro método de conexión.
-passkey-authentication-error-unexpected = Algo falló. Vuelve a intentarlo o elige otro método de conexión.
-passkey-authentication-error-not-found = Llave de acceso no reconocida. Utiliza otro método para conectarte.
 
 
 connect-another-device-signed-in-header = Estás conectado a { -brand-firefox }

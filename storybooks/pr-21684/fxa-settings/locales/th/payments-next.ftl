@@ -336,18 +336,12 @@ next-coupon-submit = นำไปใช้
 
 free-trial-content-trial-expires = การทดลองใช้ฟรีของคุณจะหมดอายุในวันที่ { $date }
 free-trial-content-trial-cancelled = การทดลองใช้ฟรีของคุณถูกยกเลิกแล้ว
-
-# Charge info strings - with tax, per interval
-
 free-trial-content-charge-info-with-tax-day = คุณจะถูกเรียกเก็บเงินจำนวน { $amount } + ภาษี { $tax } ต่อวัน หลังจากการทดลองใช้ฟรีสิ้นสุดลงในวันที่ { $date }
 free-trial-content-charge-info-with-tax-week = คุณจะถูกเรียกเก็บเงินจำนวน { $amount } + ภาษี { $tax } ต่อสัปดาห์ หลังจากการทดลองใช้ฟรีสิ้นสุดลงในวันที่ { $date }
 free-trial-content-charge-info-with-tax-month = คุณจะถูกเรียกเก็บเงินจำนวน { $amount } + ภาษี { $tax } ต่อเดือน หลังจากการทดลองใช้ฟรีสิ้นสุดลงในวันที่ { $date }
 free-trial-content-charge-info-with-tax-halfyear = คุณจะถูกเรียกเก็บเงินจำนวน { $amount } + ภาษี { $tax } ทุกหกเดือน หลังจากการทดลองใช้ฟรีสิ้นสุดลงในวันที่ { $date }
 free-trial-content-charge-info-with-tax-year = คุณจะถูกเรียกเก็บเงินจำนวน { $amount } + ภาษี { $tax } ต่อปี หลังจากการทดลองใช้ฟรีสิ้นสุดลงในวันที่ { $date }
 free-trial-content-charge-info-with-tax-default = คุณจะถูกเรียกเก็บเงินจำนวน { $amount } + ภาษี { $tax } หลังจากการทดลองใช้ฟรีสิ้นสุดลงในวันที่ { $date }
-
-# Charge info strings - no tax, per interval
-
 free-trial-content-charge-info-no-tax-day = คุณจะถูกเรียกเก็บเงินจำนวน { $amount } ต่อวัน หลังจากการทดลองใช้ฟรีสิ้นสุดลงในวันที่ { $date }
 free-trial-content-charge-info-no-tax-week = คุณจะถูกเรียกเก็บเงินจำนวน { $amount } ต่อสัปดาห์ หลังจากการทดลองใช้ฟรีสิ้นสุดลงในวันที่ { $date }
 free-trial-content-charge-info-no-tax-month = คุณจะถูกเรียกเก็บเงินจำนวน { $amount } ต่อสัปดาห์ หลังจากการทดลองใช้ฟรีสิ้นสุดลงในวันที่ { $date }
@@ -381,17 +375,14 @@ free-trial-content-link-view-invoice-aria = ดูใบแจ้งหนี้
 free-trial-content-trial-ended = การทดลองใช้ฟรีจะสิ้นสุดลงในวันที่ <bold>{ $date }</bold>
 free-trial-content-could-not-process-payment = ไม่สามารถดำเนินการชำระเงินของคุณได้ โปรดอัปเดตวิธีชำระเงินของคุณเพื่อเรียกคืนสิทธิ์การเข้าถึง การดำเนินการอาจใช้เวลาถึง 24 ชั่วโมง โดยขึ้นอยู่กับธนาคารหรือวิธีชำระเงิน
 free-trial-content-button-update-payment = อัปเดตวิธีชำระเงิน
-
-# Component - Header
-
 payments-header-help =
-    .title = ช่วยเหลือ
-    .aria-label = ช่วยเหลือ
     .alt = ช่วยเหลือ
+    .aria-label = ช่วยเหลือ
+    .title = ช่วยเหลือ
 payments-header-bento =
-    .title = ผลิตภัณฑ์ของ { -brand-mozilla }
-    .aria-label = ผลิตภัณฑ์ของ { -brand-mozilla }
     .alt = โลโก้ { -brand-mozilla }
+    .aria-label = ผลิตภัณฑ์ของ { -brand-mozilla }
+    .title = ผลิตภัณฑ์ของ { -brand-mozilla }
 payments-header-bento-close =
     .alt = ปิด
 payments-header-bento-tagline = ผลิตภัณฑ์เพิ่มเติมจาก { -brand-mozilla } ที่ปกป้องความเป็นส่วนตัวของคุณ
@@ -431,8 +422,8 @@ interstitial-offer-button-keep-subscription = รักษาการสมั�
 ##
 
 payments-client-loading-spinner =
-    .aria-label = กำลังโหลด…
     .alt = กำลังโหลด…
+    .aria-label = กำลังโหลด…
 
 ## Payment method management page - Stripe
 

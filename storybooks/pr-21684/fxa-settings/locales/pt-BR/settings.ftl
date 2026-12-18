@@ -820,7 +820,6 @@ page-passkey-add-creating-heading = Criando chave de acesso…
 ## Success / Error messages (shown in alert bar after returning to settings)
 
 page-passkey-add-success = Chave de acesso criada
-page-passkey-add-error-system-v2 = Houve um problema ao criar sua chave de acesso. Tente novamente mais tarde.
 
 ## Recent account activity
 ## All strings except title indicate an event that occurred from the user's account
@@ -1205,7 +1204,6 @@ auth-error-218 = Não foi possível remover o celular de recuperação de conta,
 auth-error-219 = Este número de celular foi registrado em contas demais. Tente outro número.
 auth-error-224 = Chave de acesso não encontrada
 auth-error-225 = Chave de acesso já registrada
-auth-error-226 = Atingido o limite de chaves de acesso
 auth-error-227 = Falha na autenticação com chave de acesso
 auth-error-228 = Falha ao registrar chave de acesso
 auth-error-238 = Falha na verificação de chave de acesso
@@ -1237,8 +1235,8 @@ oauth-error-1000 = Algo deu errado. Feche esta aba e tente novamente.
 ## Passkey error messages
 ## Surfaced when a WebAuthn ceremony (registration or sign-in) fails.
 
-# Label for the support link in the passkey sign-in trouble message; opens a SUMO article about
-# using passkeys.
+# Label for the support link in passkey sign-in warning and error messages; opens a SUMO article
+# about using passkeys.
 passkey-authentication-trouble-link = Como usar chaves de acesso
 
 ## Connect Another Device page

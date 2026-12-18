@@ -778,7 +778,6 @@ page-passkey-add-cancel = Eheja
 
 
 page-passkey-add-success = Ñe’ẽ ñemi mboheñoipyre
-page-passkey-add-error-system-v2 = Oiko apañuái emoheñoinguévo ne ñe’ẽ ñemi. Eha’ã jey ag̃ave.
 
 
 recent-activity-title = Mba’ete rembiapo ramoguavéva
@@ -1104,7 +1103,6 @@ auth-error-218 = Ndaikatúi embogue pumbyry guerujeyha, ndorekói ayvukuéra ñe
 auth-error-219 = Ko pumbyry papapy ojeporu hetaiterei mba’etépe. Eha’ã ambue papapýpe.
 auth-error-224 = Ñe’ẽ ñemi ojejuhu’ỹva
 auth-error-225 = Ñe’ẽ ñemi mbokuatiapyre
-auth-error-226 = Ojehupyty ñe’ẽ ñemi ru’ã
 auth-error-227 = Ndoikói pe ñe’ẽ ñemi ñemoneĩ
 auth-error-228 = Ndoikói pe ñe’ẽ ñemi ñembokuatia
 auth-error-233 = Ejapo hag̃ua ñe’ẽ ñemi jeikaha, emboheko mba’erechaha jokoha, PIN, kuãhũ térã tova jeikuaaha ne mba’e’okápe térã ñe’ẽ ñemi rekorosãrã. Ejapo rire, ehaʼã jey.
@@ -1132,33 +1130,12 @@ recovery-phone-number-ending-digits = Papapy opáva { $lastFourPhoneNumber }-pe
 oauth-error-1000 = Oĩ ndoikóiva. Emboty ko tendayke ha eha’ã jey.
 
 
-passkey-registration-error-not-allowed = Pe ñe’ẽ ñemi ñemboheko ndoikói térã ndojeporukuaái. Eha’ãjey ag̃ave térã eiporavo ambue.
-passkey-registration-error-not-allowed-existing = Ñe’ẽ ñemi ñemoheñói ndereiporukuaamo’ãi ko mba’e’okápe. Ikatu pe mba’e’oka oñemboheraguapýma térã ikatu ojehejareíma pe iñemboheko.
-passkey-registration-error-timeout = Ojehejarei ñe’ẽ ñemi ñemboheko. Eha’ãjey ag̃ave.
-passkey-registration-canceled-v2 = Ñe’ẽ ñemi jeikeha ñemboheko ijaravopa térã ojepe’a.
-passkey-registration-canceled-link = Eikuaave
-passkey-registration-error-not-supported-v2 = Ne kundahára térã mba’e’oka ndaipu’akái ñe’ẽ ñemíme.
 passkey-registration-error-not-supported-link = Eikuaave
-passkey-registration-error-could-not-complete = Ñe’ẽñemi jeikerã ñemboheko nahu’ãporãi. Eiporu ayvu térã ambue mba’e’oka.
 passkey-registration-error-could-not-complete-link = Eikuaave
-passkey-registration-error-security = Ndaikatúi emboheko ñe’ẽ ñemi ko kuatiaroguepegua. Eiporu tenda hekorosãva ha eha’ãjey.
-passkey-registration-error-invalid-state = Ko ñemigua oñemboheraguapýma. Eiporu eike hag̃ua térã embojuaju ñemigua ambuéva.
-passkey-registration-error-not-readable = Ndoroikekuaái moañetehápe. Eha’ã pyahu jey térã eiporavo ambueháicha.
-passkey-registration-error-constraint = Ñe’ẽ ñemi jeikeha ñemboheko noĩri ko mba’e’okápe. Eiporu ambue mba’e térã mba’e’oka.
-passkey-registration-error-unexpected = Ñe’ẽ ñemi jeikeha ñemboheko ndoikói. Eha’ãjey térã eiporavo ambue.
 passkey-authentication-trouble-heading = Ndaikatúi eike ñe’ẽ ñemi jeikaha ndive
 passkey-authentication-trouble-description = Eha’ẽ jey térã eiporu ambue mba’e eike hag̃ua.
 passkey-authentication-trouble-link = Mba’éicha eiporúta ñe’ẽ ñemi jeikaha
-passkey-authentication-error-not-allowed = Pe ñe’ẽ ñemi jeikeha ñemboheko ndoikói. Eha’ãjey ag̃ave térã eiporavo ambue mba’e.
-passkey-authentication-error-not-allowed-existing = Ñe’ẽ ñemi jeikeha ñemboheko noĩri ko mba’e’okápe. Ikatu eha’ã jey térã eiporavo ambue mba’e.
-passkey-authentication-error-timeout = Opáma ejerure hag̃ua ñemigua. Eha’ãjey ag̃ave.
 passkey-authentication-error-timeout-v2 = Opáma aravo eike hag̃ua ñe’ẽ ñemi jeikaha ndive. Eha’ã jey.
-passkey-authentication-error-not-supported-v2 = Ne kundahára térã mba’e’oka ndaipu’akái ñe’ẽ ñemíme.
-passkey-authentication-error-security = Ndaikatúi eiporu ñe’ẽ ñemieta ko kuatiaroguepegua. Ehecha eĩha tenda hekorosãvape ha eha’ãjey.
-passkey-authentication-error-invalid-state = Oĩ osẽvaíva ne ñe’ẽ ñemi jeikehápe. Eha’ãjey térã eiporavo ambuéva eike hag̃ua.
-passkey-authentication-error-not-readable = Ndoroikekuaái moañetehápe. Eha’ã pyahu jey térã eiporavo ambueháicha eike hag̃ua.
-passkey-authentication-error-unexpected = Oĩ osẽvaíva. Eha’ãjey térã eiporavo ambue mba’e eikekuaa hag̃ua.
-passkey-authentication-error-not-found = Ñe’ẽ ñemi ojekuaa’ỹva. Eiporu ambue mba’e eike hag̃ua.
 
 
 connect-another-device-signed-in-header = Emoñepyrũ tembiapo { -brand-firefox }-pe

@@ -107,17 +107,14 @@ next-coupon-submit = Татбиқ кардан
 
 ##
 
-
-# Component - Header
-
 payments-header-help =
-    .title = Кумак
-    .aria-label = Кумак
     .alt = Кумак
+    .aria-label = Кумак
+    .title = Кумак
 payments-header-bento =
-    .title = Маҳсулоти «{ -brand-mozilla }»
-    .aria-label = Маҳсулоти «{ -brand-mozilla }»
     .alt = Тамғаи «{ -brand-mozilla }»
+    .aria-label = Маҳсулоти «{ -brand-mozilla }»
+    .title = Маҳсулоти «{ -brand-mozilla }»
 payments-header-bento-close =
     .alt = Пӯшидан
 payments-header-bento-tagline = Маҳсулоти бештар аз «{ -brand-mozilla }», ки махфияти шуморо муҳофизат мекунанд
@@ -136,8 +133,8 @@ payments-header-avatar-expanded-sign-out = Баромад
 ##
 
 payments-client-loading-spinner =
-    .aria-label = Бор шуда истодааст…
     .alt = Бор шуда истодааст…
+    .aria-label = Бор шуда истодааст…
 
 ## Payment method management page - Stripe
 
