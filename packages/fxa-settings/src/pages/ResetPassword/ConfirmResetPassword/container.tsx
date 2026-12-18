@@ -16,6 +16,7 @@ import { useNavigateWithQuery } from '../../../lib/hooks';
 import { getLocalizedErrorMessage } from '../../../lib/error-utils';
 import GleanMetrics from '../../../lib/glean';
 import { shouldShowPasskeyResetOption } from '../../../lib/passkeys';
+import { routeAfterResetOtp } from '../../../lib/auth-machine/reset';
 
 const ConfirmResetPasswordContainer = ({
   integration,
@@ -76,51 +77,55 @@ const ConfirmResetPasswordContainer = ({
     // navigate target — an omission arrives undefined and fails closed silently.
     const passkeySignals: PasskeyResetSignals = { hasPasskey, hasPasskeyWraps };
 
-    if (totpExists && recoveryKeyExists === false) {
-      navigateWithQuery('/confirm_totp_reset_password', {
-        state: {
-          code,
-          email,
-          emailToHashWith,
-          estimatedSyncDeviceCount,
-          recoveryKeyExists,
-          recoveryKeyHint,
-          token,
-          uid,
-          ...passkeySignals,
-        },
-        replace: true,
-      });
-    } else if (recoveryKeyExists === true) {
-      navigateWithQuery('/account_recovery_confirm_key', {
-        state: {
-          code,
-          email,
-          emailToHashWith,
-          estimatedSyncDeviceCount,
-          recoveryKeyExists,
-          recoveryKeyHint,
-          token,
-          uid,
-          totpExists,
-          ...passkeySignals,
-        },
-        replace: true,
-      });
-    } else {
-      navigateWithQuery('/complete_reset_password', {
-        state: {
-          code,
-          email,
-          emailToHashWith,
-          estimatedSyncDeviceCount,
-          recoveryKeyExists,
-          token,
-          uid,
-          ...passkeySignals,
-        },
-        replace: true,
-      });
+    switch (routeAfterResetOtp({ totpExists, recoveryKeyExists })) {
+      case '/confirm_totp_reset_password':
+        navigateWithQuery('/confirm_totp_reset_password', {
+          state: {
+            code,
+            email,
+            emailToHashWith,
+            estimatedSyncDeviceCount,
+            recoveryKeyExists,
+            recoveryKeyHint,
+            token,
+            uid,
+            ...passkeySignals,
+          },
+          replace: true,
+        });
+        break;
+      case '/account_recovery_confirm_key':
+        navigateWithQuery('/account_recovery_confirm_key', {
+          state: {
+            code,
+            email,
+            emailToHashWith,
+            estimatedSyncDeviceCount,
+            recoveryKeyExists,
+            recoveryKeyHint,
+            token,
+            uid,
+            totpExists,
+            ...passkeySignals,
+          },
+          replace: true,
+        });
+        break;
+      case '/complete_reset_password':
+        navigateWithQuery('/complete_reset_password', {
+          state: {
+            code,
+            email,
+            emailToHashWith,
+            estimatedSyncDeviceCount,
+            recoveryKeyExists,
+            token,
+            uid,
+            ...passkeySignals,
+          },
+          replace: true,
+        });
+        break;
     }
   };
 
