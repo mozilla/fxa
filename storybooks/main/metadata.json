@@ -1,8 +1,8 @@
 {
-  "commit": "28e3a3cdf74464bc9a90ac736140aa0f1aa85a1b",
-  "summary": "refactor(settings): extract InlineRecoverySetup guard into a pure router (#22048)",
-  "description": "Because:\n\n* The InlineRecoverySetup redirect guard was three chained booleans that only a container render could test.\n\nThis commit:\n\n* Adds routeInlineRecoverySetupGuard to lib/auth-machine/inline.ts, with a table test for every truth-table row.\n* Calls the router from the InlineRecoverySetupFlow container in place of the booleans, with no behavior change.\n* Adds a characterization test for going back from step 1 to /inline_totp_setup.\n\nCloses FXA-15355\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797628124000,
+  "commit": "82ecd852571591b7e7c8b214cb7eaa2acd2bee02",
+  "summary": "refactor(settings): extract reset recovery-choice router (#22049)",
+  "description": "Because:\n\n- The recovery-choice navigation rules lived inline in one effect and could only be tested through a rendered container.\n\nThis commit:\n\n- Adds decideRecoveryChoice to lib/auth-machine/reset.ts with table and priority tests.\n- Switches the container navigation effect on it and deletes handleDataFetchError.\n- Adds characterization tests to container.test.tsx, written before the refactor.\n\nCloses FXA-15360\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797628297000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
