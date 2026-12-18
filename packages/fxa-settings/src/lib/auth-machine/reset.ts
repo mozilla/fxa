@@ -20,3 +20,36 @@ export function routeAfterResetOtp(facts: {
   }
   return '/complete_reset_password';
 }
+
+export type ResetCompleteRoute =
+  | '/signin'
+  | '/settings'
+  | '/reset_password_verified'
+  | '/reset_password_with_recovery_key_verified';
+
+/** Picks the page after a password reset. null means do not navigate. */
+export function routeAfterResetComplete(facts: {
+  usedRecoveryKey: boolean;
+  sessionVerified: boolean;
+  isOAuth: boolean;
+  isSync: boolean;
+  isFirefoxNonSync: boolean;
+  isFirefoxMobileClient: boolean;
+}): ResetCompleteRoute | null {
+  if (facts.usedRecoveryKey) {
+    // Mobile closes the web view after the login message.
+    if (facts.isFirefoxMobileClient) {
+      return null;
+    }
+    return facts.sessionVerified
+      ? '/reset_password_with_recovery_key_verified'
+      : '/signin';
+  }
+  if (!facts.sessionVerified) {
+    return '/signin';
+  }
+  if (facts.isOAuth && !(facts.isSync || facts.isFirefoxNonSync)) {
+    return '/reset_password_verified';
+  }
+  return '/settings';
+}
