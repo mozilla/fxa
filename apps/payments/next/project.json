@@ -102,7 +102,7 @@
         "{workspaceRoot}/libs/shared/metrics/glean/src/registry/subplat-backend-metrics.yaml"
       ],
       "outputs": [
-        "{workspaceRoot}/libs/payments/metrics/src/lib/glean/__generated__"
+        "{workspaceRoot}/libs/payments/metrics/src/lib/glean/__generated__/server_events.ts"
       ]
     },
     "glean-lint": {
