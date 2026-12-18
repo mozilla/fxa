@@ -1,0 +1,7 @@
+-- SET NAMES utf8mb4 COLLATE utf8mb4_bin;
+--
+-- ALTER TABLE emails DROP INDEX emails_domain;
+--
+-- ALTER TABLE emails DROP COLUMN emailDomain, ALGORITHM = INSTANT;
+--
+-- UPDATE dbMetadata SET value = '206' WHERE name = 'schema-patch-level';
