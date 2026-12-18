@@ -1,8 +1,8 @@
 {
-  "commit": "d574f2a36051f518e4260b32b21f907f43a27a36",
-  "summary": "refactor(settings): route verified non-OAuth sign-in through routeSignin (#22051)",
-  "description": "Because:\n\n* Verified non-OAuth sign-in still used getNonOAuthNavigationTarget outside the pure router.\n\nThis commit:\n\n* Makes routeSignin decide rows V2 and N1-N3, with N1 through getSyncNavigate.\n* Adds a 'no-state' NavPlan state and builds the signin+sync state in the executor.\n* Deletes getNonOAuthNavigationTarget.\n* Adds routeSignin.test.ts rows for V2 and N1-N3.\n\nCloses FXA-15363\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797628579000,
+  "commit": "868c29c9422586327d0a9d851e12e9f00a57a531",
+  "summary": "refactor(settings): extract passwordless code post-confirm routing (#22053)",
+  "description": "Because:\n\n* The passwordless code post-confirm routing sat in an inline if / else-if chain.\n* The signup branch repeated the rules of routeSignupCategory.\n\nThis commit:\n\n* Adds a pure routePasswordlessConfirmed(facts) in routing.ts.\n* Reuses routeSignupCategory for the signup rows, after a parity table showed no difference.\n* Changes index.tsx to a switch on the result, with each case in the original order.\n* Adds routing.test.ts with one row for each route and the parity table.\n\nCloses FXA-15374\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797629108000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
