@@ -1,0 +1,10 @@
+{
+  "commit": "f7ad1aff6bf0a43159a161f145e54524ab5a2c8d",
+  "summary": "refactor(settings): extract email-first routing into a pure function",
+  "description": "Because:\n\n* The email-first destination decision in Index cannot be tested alone.\n\nThis commit:\n\n* Adds the pure router decideEmailFirstDestination in pages/Index\n* Makes handleSuccessNavigation navigate from the router result\n* Adds characterization tests for each destination branch\n\nCloses FXA-15366",
+  "timestamp": 1797625651000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
