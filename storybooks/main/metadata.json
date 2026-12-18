@@ -1,8 +1,8 @@
 {
-  "commit": "b1adb9c25e2f642b04fb9ed94063bea0b19c80d9",
-  "summary": "refactor(settings): extract post-OTP reset router (#22035)",
-  "description": "Because:\n\n* The post-OTP reset route choice was inline in the container\n* Phase 1 of the auth state machine needs pure routers to build on\n\nThis commit:\n\n* Adds routeAfterResetOtp in lib/auth-machine/reset.ts\n* Makes handleNavigation switch on it, with the same calls and state\n* Pins the current post-OTP navigation with container tests\n\nCloses FXA-15358\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797616542000,
+  "commit": "eec66253f7a2ea778401a14fb3398380602f3aae",
+  "summary": "refactor(settings): extract sign-in view decision from SigninDecider (#22036)",
+  "description": "Because:\n\n* SigninDecider mixed the sign-in view choice with rendering, so the rules could not be tested alone.\n* Phase 1 of the auth-machine epic needs the decision as a pure function.\n\nThis commit:\n\n* Adds decideSigninView(facts) and passwordlessSigninPath(pathname) in a new decide.ts with no imports.\n* Adds a table test for every SigninDecider case plus three new rows.\n* Makes SigninDecider call decideSigninView; navigation, state and hook order are unchanged.\n\nCloses FXA-15369\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797616605000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

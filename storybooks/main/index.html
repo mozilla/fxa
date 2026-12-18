@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit b1adb9c25e2f642b04fb9ed94063bea0b19c80d9</title>
+  <title>Storybooks for commit eec66253f7a2ea778401a14fb3398380602f3aae</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit b1adb9c25e2f642b04fb9ed94063bea0b19c80d9</h1>
+  <h1>Storybooks for commit eec66253f7a2ea778401a14fb3398380602f3aae</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,22 +32,22 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/18/2026, 5:55:42 PM UTC</dd>
+    <dd>12/18/2026, 5:56:45 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>refactor(settings): extract post-OTP reset router (#22035)</pre></dd>
+    <dd><pre>refactor(settings): extract sign-in view decision from SigninDecider (#22036)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* The post-OTP reset route choice was inline in the container
-* Phase 1 of the auth state machine needs pure routers to build on
+* SigninDecider mixed the sign-in view choice with rendering, so the rules could not be tested alone.
+* Phase 1 of the auth-machine epic needs the decision as a pure function.
 
 This commit:
 
-* Adds routeAfterResetOtp in lib/auth-machine/reset.ts
-* Makes handleNavigation switch on it, with the same calls and state
-* Pins the current post-OTP navigation with container tests
+* Adds decideSigninView(facts) and passwordlessSigninPath(pathname) in a new decide.ts with no imports.
+* Adds a table test for every SigninDecider case plus three new rows.
+* Makes SigninDecider call decideSigninView; navigation, state and hook order are unchanged.
 
-Closes FXA-15358
+Closes FXA-15369
 
 Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
