@@ -1,8 +1,8 @@
 {
-  "commit": "d24300aa80fd0d6aad2cf315b0a43b5c3139bc49",
-  "summary": "feat(settings): add AuthMachineProvider and shared machine types",
-  "description": "Because:\n\n* The sign-in, entry, reset and signup flows need one shared place to run navigation and OAuth effects.\n* These shared parts must land first, with no change in behavior.\n\nThis commit:\n\n* Adds the auth-machine types, EffectEnv and runEffects.\n* Adds AuthMachineProvider, useAuthMachine and an empty AUTH_MACHINE_SLICES.\n* Wraps the inner Routes of AuthAndAccountSetupRoutes in the provider; /settings is not wrapped.\n* Adds unit tests for the provider and each effect.\n\nCloses FXA-15375",
-  "timestamp": 1797618677000,
+  "commit": "6fcb14785056fd50e9551162faa93cc19c8f7c75",
+  "summary": "test(settings): include AuthMachineEvent in the token-field guard",
+  "description": "Because:\n\n* FXA-15375 requires that AuthMachineState, AuthMachineEvent and\n  Transition have no token-named field, but the compile-time guard\n  checked only AuthMachineState and Transition.\n\nThis commit:\n\n* Adds AuthMachineEvent to the noTokenFields guard in\n  AuthMachineProvider.test.tsx.\n\nRefs FXA-15375",
+  "timestamp": 1797620596000,
   "storybooks": [
     "fxa-settings"
   ],
