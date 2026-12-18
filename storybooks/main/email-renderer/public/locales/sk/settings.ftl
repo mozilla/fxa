@@ -3,6 +3,14 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 
+## Badge component
+## A small inline label for a short status or descriptor.
+
+# Label of a badge that marks a feature as in beta
+badge-beta = Beta
+# Label of a badge that marks a feature as new
+badge-new = Novinka
+
 ## Banner component
 
 resend-code-success-banner-heading = Na váš e‑mail bol odoslaný nový kód.
@@ -1059,6 +1067,7 @@ page-passkey-add-cancel = Zrušiť
 ## Success / Error messages (shown in alert bar after returning to settings)
 
 page-passkey-add-success = Prístupový kľúč bol vytvorený
+page-passkey-add-error-system-v3 = Nastavenie prístupového kľúča sa nepodarilo dokončiť. Skúste to znova neskôr.
 
 ## Recent account activity
 ## All strings except title indicate an event that occurred from the user's account
@@ -1430,6 +1439,8 @@ se-remove-email =
 se-refresh-email =
     .title = Obnoviť e‑mailovú adresu
 se-unverified-2 = nepotvrdený
+# Badge shown next to a secondary email that is not confirmed yet
+se-unverified-3 = Neoverená
 se-resend-code-2 =
     Vyžaduje sa potvrdenie. <button>Opäť si pošlite potvrdzovací kód</button>,
     ak sa tento nenachádza vo vašej doručenej pošte alebo priečinku so spamom.
@@ -1528,6 +1539,8 @@ auth-error-218 = Telefón na obnovenie prístupu sa nepodarilo odstrániť, chý
 auth-error-219 = Toto telefónne číslo bolo zaregistrované s príliš veľkým počtom účtov. Skúste iné číslo.
 auth-error-224 = Prístupový kľúč sa nenašiel
 auth-error-225 = Prístupový kľúč je už zaregistrovaný
+# "one" means one of the user's existing passkeys, which they can delete in account settings.
+auth-error-226-2 = Dosiahli ste limit prístupových kľúčov. Ak chcete vytvoriť nový, jeden z existujúcich odstráňte.
 auth-error-227 = Overenie pomocou prístupového kľúča zlyhalo
 auth-error-228 = Registrácia prístupového kľúča zlyhala
 auth-error-233 = Ak chcete vytvoriť prístupový kľúč, nastavte si na zariadení alebo bezpečnostnom kľúči zámok obrazovky, PIN kód, odtlačok prsta alebo rozpoznávanie tváre. Potom to skúste znova.
@@ -1562,10 +1575,35 @@ oauth-error-1000 = Niečo sa pokazilo. Prosím, zatvorte túto kartu a skúste t
 ## Passkey error messages
 ## Surfaced when a WebAuthn ceremony (registration or sign-in) fails.
 
+# Shown as a warning when the user cancels passkey setup, from the page or the browser prompt.
+passkey-registration-canceled-v3 = Nastavenie prístupového kľúča bolo zrušené. Skúste to znova.
+# Shown as a warning when the browser prompt was dismissed, verification failed, or no authenticator was available.
+# Also shown as an error when the authenticator stopped responding partway through setup.
+passkey-registration-error-try-again = Nastavenie prístupového kľúča sa nepodarilo dokončiť. Skúste to znova.
+# Shown as a warning when the account already has passkeys and the browser prompt fails. Some browsers
+# report a duplicate passkey and a cancelled prompt the same way, so either may be the cause.
+# "Registered" means already saved to this Mozilla account. "This passkey" is the passkey that the
+# device or password manager already holds for the account.
+passkey-registration-error-not-allowed-existing-v2 = Nastavenie prístupového kľúča sa nepodarilo dokončiť. Tento prístupový kľúč už môže byť zaregistrovaný.
+# Shown as a warning when the browser prompt was left open until it expired.
+passkey-registration-error-timeout-v2 = Časový limit nastavenia prístupového kľúča vypršal. Skúste to znova.
+# Shown before setup starts, when the browser reports no passkey support.
+# "may" expresses uncertainty, not permission.
+passkey-registration-error-not-supported-v3 = Váš prehliadač alebo zariadenie zrejme nepodporuje prístupové kľúče.
 # Link label appended after passkey-registration-error-not-supported-v3, opens a SUMO support article.
 passkey-registration-error-not-supported-link = Ďalšie informácie
+# Shown when passkey setup fails and retrying is unlikely to help.
+passkey-registration-error-could-not-complete-v2 = Nastavenie prístupového kľúča sa nepodarilo dokončiť.
 # Link label appended after a passkey setup error message, opens a SUMO support article.
 passkey-registration-error-could-not-complete-link = Ďalšie informácie
+# Shown when this device already holds a passkey for this account.
+# "Registered" means already saved to this Mozilla account. "This passkey" is the passkey that the
+# device or password manager already holds for the account.
+passkey-registration-error-invalid-state-v2 = Nastavenie prístupového kľúča sa nepodarilo dokončiť. Tento prístupový kľúč už je uložený v účte.
+# Shown when the chosen authenticator (for example, a security key or password manager) can’t meet the passkey requirements.
+# "Authenticator" means whatever stores the passkey (a device, security key, or password manager),
+# not an authenticator app that generates two-step authentication codes.
+passkey-registration-error-constraint-v2 = Nastavenie prístupového kľúča sa nepodarilo dokončiť. Skúste použiť iné zariadenie alebo správcu prístupových kľúčov.
 # Heading of the banner shown when passkey sign-in fails or is cancelled.
 passkey-authentication-trouble-heading = Nepodarilo sa prihlásiť pomocou prístupového kľúča
 # Shown when a passkey sign-in doesn't complete. "Try again" means retry signing in with the
@@ -1576,6 +1614,13 @@ passkey-authentication-trouble-description = Skúste to znova alebo použite in�
 passkey-authentication-trouble-link = Ako používať prístupové kľúče
 # Shown in a warning (not error) banner when the passkey sign-in ceremony times out.
 passkey-authentication-error-timeout-v2 = Časový limit prihlásenia pomocou prístupového kľúča vypršal. Skúste to znova.
+# Shown when the user tries to sign in with a passkey and the browser reports no passkey support.
+# "may" expresses uncertainty, not permission.
+passkey-authentication-error-not-supported-v3 = Váš prehliadač alebo zariadenie zrejme nepodporuje prístupové kľúče.
+# Shown when the passkey the user picked no longer exists on their account
+# (for example, they deleted it in account settings but it is still on their device).
+# "method" means another sign-in option on the page, such as a password.
+passkey-authentication-error-not-found-v2 = Prístupový kľúč sa nepodarilo rozpoznať. Skúste sa prihlásiť iným spôsobom.
 
 ## Connect Another Device page
 

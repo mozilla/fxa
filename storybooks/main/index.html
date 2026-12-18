@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit b0e6fa8e704d25c84e35c57234f4d1b845714ec0</title>
+  <title>Storybooks for commit 17ca48a6c4812b1e474c09e68276bef2466e97b8</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit b0e6fa8e704d25c84e35c57234f4d1b845714ec0</h1>
+  <h1>Storybooks for commit 17ca48a6c4812b1e474c09e68276bef2466e97b8</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,24 +32,24 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/17/2026, 11:58:24 PM UTC</dd>
+    <dd>12/18/2026, 5:45:02 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>feat(auth): allow CORS credentials on POST /account/status (#22039)</pre></dd>
+    <dd><pre>refactor(settings): move Settings access guard to routeSettingsAccess (#22031)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* The browser only sends the WAF challenge cookie on calls where the
-  server allows credentials, and the WAF cannot verify a challenge on
-  POST /account/status without it
+* The Settings access guard mixes routing rules with React and navigation code.
+* Later navigation work needs the rules as a pure, testable function.
 
 This commit:
 
-* Allows CORS credentials on POST /account/status, behind the same
-  enableCredentials guard used by the other challenge routes
-* Leaves GET /account/status unchanged, since it takes a uid or a
-  session token and must not carry the cookie
+* Adds five characterization tests for the Settings access guard.
+* Adds the pure routeSettingsAccess with an 11-row truth-table test.
+* Makes the Settings memo call routeSettingsAccess, with no behavior change.
 
-Closes #FXA-15309</pre></dd>
+Closes FXA-15352
+
+Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
 </body>
 </html>

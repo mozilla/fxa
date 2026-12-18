@@ -79,7 +79,7 @@ recovery-key-download-button-v4 = Herunterladen und fortfahren
 recovery-key-pdf-download-error = Beim Herunterladen Ihres Kontowiederherstellungsschlüssels ist ein Fehler aufgetreten.
 
 
-button-passkey-signin = Mit Zugangsschlüssel anmelden
+button-passkey-signin = Mit Passkey anmelden
 button-passkey-signin-loading = Sichere Anmeldung…
 
 
@@ -230,7 +230,7 @@ usa-flag-icon-aria-label =
 icon-loading-arrow-aria-label =
     .aria-label = Wird geladen
 icon-passkey-aria-label =
-    .aria-label = Zugangsschlüssel
+    .aria-label = Passkey
 hearts-broken-image-aria-label =
     .aria-label = Ein Computer und ein Mobiltelefon mit jeweils einem Bild eines gebrochenen Herzens
 hearts-verified-image-aria-label =
@@ -304,7 +304,7 @@ link-expired-new-link-button = Neuen Link erhalten
 
 
 remember-password-text = Kennen Sie Ihr Passwort noch?
-remember-password-passkey-text = Haben Sie einen Zugangsschlüssel oder kennen Sie Ihr Passwort?
+remember-password-passkey-text = Haben Sie einen Passkey oder kennen Sie Ihr Passwort?
 remember-password-signin-link = Anmelden
 
 
@@ -577,8 +577,8 @@ flow-setup-2fa-inline-complete-learn-more-link = Wie dies Ihr Konto schützt
 flow-setup-2fa-inline-complete-continue-button = Weiter zu { $serviceName }
 flow-setup-2fa-prompt-heading = Zwei-Schritt-Authentifizierung einrichten
 flow-setup-2fa-prompt-description = { $serviceName } erfordert, dass Sie die Zwei-Schritt-Authentifizierung einrichten, um Ihr Konto zu schützen.
-flow-setup-2fa-prompt-passkey-success-banner = Erfolgreich mit Zugangsschlüssel angemeldet
-flow-setup-2fa-prompt-passkey-description = { $serviceName } benötigt auch eine Zwei-Schritt-Authentifizierung für Ihren { -product-mozilla-account }. Nach der Einrichtung benötigen Sie diese nicht mehr, wenn Sie sich mit einem Zugangsschlüssel anmelden.
+flow-setup-2fa-prompt-passkey-success-banner = Erfolgreich mit Passkey angemeldet
+flow-setup-2fa-prompt-passkey-description = { $serviceName } benötigt auch eine Zwei-Schritt-Authentifizierung für Ihren { -product-mozilla-account }. Nach der Einrichtung benötigen Sie diese nicht mehr, wenn Sie sich mit einem Passkey anmelden.
 flow-setup-2fa-prompt-use-authenticator-apps = Sie können eine von <authenticationAppsLink>diesen Authentifizierungs-Apps</authenticationAppsLink> verwenden, um fortzufahren.
 flow-setup-2fa-prompt-continue-button = Weiter
 
@@ -782,12 +782,12 @@ display-name-update-error-2 = Beim Aktualisieren Ihres Anzeigennamens ist ein Fe
 display-name-success-alert-2 = Anzeigename aktualisiert
 
 
-page-passkey-add-creating-heading = Zugangsschlüssel wird erstellt…
+page-passkey-add-creating-heading = Passkey wird erstellt…
 page-passkey-add-follow-prompts = Befolgen Sie die Aufforderungen auf Ihrem Gerät.
 page-passkey-add-cancel = Abbrechen
 
 
-page-passkey-add-success = Zugangsschlüssel erstellt
+page-passkey-add-success = Passkey erstellt
 page-passkey-add-error-system-v3 = Die Einrichtung des Passkeys konnte nicht abgeschlossen werden. Versuchen Sie es später erneut.
 
 
@@ -838,21 +838,21 @@ recent-activity-account-recovery-phone-reset-password-failed = Das Zurücksetzen
 recent-activity-account-mfa-otp-sent = Autorisierung zur Kontoänderung angefordert
 recent-activity-account-mfa-otp-verified = Kontoänderung autorisiert
 recent-activity-account-mfa-otp-failed = Autorisierung zur Kontoänderung fehlgeschlagen
-recent-activity-account-passkey-registration-success = Zugangsschlüssel hinzugefügt
-recent-activity-account-passkey-registration-failure = Registrierung des Zugangsschlüssels fehlgeschlagen
-recent-activity-account-passkey-removed = Zugangsschlüssel entfernt
-recent-activity-account-passkey-authentication-success = Anmeldung mit Zugangsschlüssel abgeschlossen
-recent-activity-account-passkey-authentication-failure = Anmeldung mit Zugangsschlüssel fehlgeschlagen
+recent-activity-account-passkey-registration-success = Passkey hinzugefügt
+recent-activity-account-passkey-registration-failure = Registrierung des Passkeys fehlgeschlagen
+recent-activity-account-passkey-removed = Passkey entfernt
+recent-activity-account-passkey-authentication-success = Anmeldung mit Passkey abgeschlossen
+recent-activity-account-passkey-authentication-failure = Anmeldung mit Passkey fehlgeschlagen
 recent-activity-account-passwordless-login-otp-sent = Passwortloser Anmeldecode gesendet
 recent-activity-account-passwordless-login-otp-failed = Passwortloser Anmeldecode fehlgeschlagen
 recent-activity-account-passwordless-login-otp-verified = Passwortloser Anmeldecode verifiziert
 recent-activity-account-passwordless-registration-complete = Registrierung des passwortlosen Kontos abgeschlossen
 recent-activity-account-recovery-codes-set = Wiederherstellungscodes erstellt
-recent-activity-account-passkey-wrap-created = Zugangsschlüssel für Synchronisation aktiviert
-recent-activity-account-passkey-wrap-creation-failure = Einrichtung der Synchronisation mit Zugangsschlüssel fehlgeschlagen
-recent-activity-account-passkey-wrap-deleted = Synchronisierungszugriff für Zugangsschlüssel entfernt
-recent-activity-account-passkey-wrap-deletion-failure = Synchronisierungszugriff für Zugangsschlüssel konnte nicht entfernt werden
-recent-activity-account-passkey-wrap-invalidated = Zugangsschlüssel-Synchronisation nach Zurücksetzen des Passworts entfernt
+recent-activity-account-passkey-wrap-created = Passkey für Synchronisation aktiviert
+recent-activity-account-passkey-wrap-creation-failure = Einrichtung der Synchronisation mit Passkey fehlgeschlagen
+recent-activity-account-passkey-wrap-deleted = Synchronisierungszugriff für Passkey entfernt
+recent-activity-account-passkey-wrap-deletion-failure = Synchronisierungszugriff für Passkey konnte nicht entfernt werden
+recent-activity-account-passkey-wrap-invalidated = Passkey-Synchronisation nach Zurücksetzen des Passworts entfernt
 recent-activity-unknown = Andere Kontoaktivitäten
 
 
@@ -958,28 +958,28 @@ tfa-row-backup-phone-description-v2 = Dies ist die einfachste Wiederherstellungs
 tfa-row-backup-phone-sim-swap-risk-link = Weitere Informationen über die Risiken von SIM-Swap
 passkey-sub-row-created-date = Erstellt: { $createdDate }
 passkey-sub-row-last-used-date = Zuletzt verwendet: { $lastUsedDate }
-passkey-sub-row-delete-title = Zugangsschlüssel löschen
+passkey-sub-row-delete-title = Passkey löschen
 passkey-sub-row-delete-label = { $nickname } löschen
 passkey-sub-row-remove-button = Entfernen
-passkey-delete-modal-heading = Ihren Zugangsschlüssel löschen?
-passkey-delete-modal-content-v3 = Dieser Zugangsschlüssel wird von Ihrem Konto entfernt. Sie müssen sich mit einem Passwort, einem anderen Zugangsschlüssel oder einem verknüpften Konto anmelden.
+passkey-delete-modal-heading = Ihren Passkey löschen?
+passkey-delete-modal-content-v3 = Dieser Passkey wird von Ihrem Konto entfernt. Sie müssen sich mit einem Passwort, einem anderen Passkey oder einem verknüpften Konto anmelden.
 passkey-delete-modal-cancel-button = Abbrechen
-passkey-delete-modal-confirm-button = Zugangsschlüssel löschen
-passkey-delete-success = Zugangsschlüssel gelöscht
-passkey-delete-error = Beim Löschen Ihres Zugangsschlüssels ist ein Problem aufgetreten. Versuchen Sie es in ein paar Minuten erneut.
-passkey-sub-row-rename-title = Zugangsschlüssel umbenennen
+passkey-delete-modal-confirm-button = Passkey löschen
+passkey-delete-success = Passkey gelöscht
+passkey-delete-error = Beim Löschen Ihres Passkeys ist ein Problem aufgetreten. Versuchen Sie es in ein paar Minuten erneut.
+passkey-sub-row-rename-title = Passkey umbenennen
 passkey-sub-row-rename-label = { $nickname } umbenennen
-passkey-rename-modal-heading = Zugangsschlüssel umbenennen
-passkey-rename-modal-description = Geben Sie einen neuen Namen für diesen Zugangsschlüssel ein.
-passkey-rename-input-label = Name des Zugangsschlüssels
+passkey-rename-modal-heading = Passkey umbenennen
+passkey-rename-modal-description = Geben Sie einen neuen Namen für diesen Passkey ein.
+passkey-rename-input-label = Name des Passkeys
 passkey-rename-save-button = Speichern
 passkey-rename-cancel-button = Abbrechen
-passkey-rename-error-empty = Geben Sie einen Namen für diesen Zugangsschlüssel ein
+passkey-rename-error-empty = Geben Sie einen Namen für diesen Passkey ein
 passkey-rename-error-too-long = Der Name muss weniger als 256 Zeichen enthalten.
 passkey-rename-error-invalid = Nur Buchstaben, Zahlen, Satzzeichen und Symbole sind erlaubt.
-passkey-rename-error-duplicate = Ein Zugangsschlüssel mit diesem Namen existiert bereits
-passkey-rename-success = Zugangsschlüssel umbenannt
-passkey-rename-error = Beim Umbenennen Ihres Zugangsschlüssels ist ein Fehler aufgetreten. Versuchen Sie es in ein paar Minuten erneut.
+passkey-rename-error-duplicate = Ein Passkey mit diesem Namen existiert bereits
+passkey-rename-success = Passkey umbenannt
+passkey-rename-error = Beim Umbenennen Ihres Passkeys ist ein Fehler aufgetreten. Versuchen Sie es in ein paar Minuten erneut.
 
 
 switch-turn-off = Deaktivieren
@@ -995,19 +995,19 @@ row-defaults-action-disable = Deaktivieren
 row-defaults-status = Keine
 
 
-passkey-row-header = Zugangsschlüssel
+passkey-row-header = Passkeys
 passkey-row-enabled = Aktiviert
 passkey-row-not-set = Nicht festgelegt
 passkey-row-action-create = Erstellen
-passkey-row-action-create-label = Zugangsschlüssel erstellen
+passkey-row-action-create-label = Passkey erstellen
 passkey-row-description = Machen Sie die Anmeldung einfacher und sicherer, indem Sie Ihr Mobiltelefon oder ein anderes unterstütztes Gerät zur Anmeldung bei Ihrem Konto verwenden.
 passkey-row-info-link-2 = Weitere Informationen
 passkey-row-max-limit-banner =
     { $count ->
-        [one] Sie haben alle { $count } Zugangsschlüssel verwendet. Löschen Sie einen Zugangsschlüssel, um einen neuen zu erstellen.
-       *[other] Sie haben alle { $count } Zugangsschlüssel verwendet. Löschen Sie einen Zugangsschlüssel, um einen neuen zu erstellen.
+        [one] Sie haben alle { $count } Passkeys verwendet. Löschen Sie einen Passkey, um einen neuen zu erstellen.
+       *[other] Sie haben alle { $count } Passkeys verwendet. Löschen Sie einen Passkeys, um einen neuen zu erstellen.
     }
-passkey-row-max-limit-disabled-reason = Sie haben die maximale Anzahl an Zugangsschlüsseln erreicht.
+passkey-row-max-limit-disabled-reason = Sie haben die maximale Anzahl an Passkeys erreicht.
 
 
 rk-header-1 = Kontowiederherstellungsschlüssel
@@ -1115,13 +1115,13 @@ auth-error-215 = Die Telefonnummer zur Wiederherstellung existiert nicht
 auth-error-216 = Obergrenze für Textnachrichten erreicht
 auth-error-218 = Die Telefonnummer für die Wiederherstellung konnte nicht entfernt werden, da Sicherungs-Authentifizierungscodes fehlen.
 auth-error-219 = Diese Telefonnummer wurde mit zu vielen Konten registriert. Bitte versuchen Sie es mit einer anderen Nummer.
-auth-error-224 = Zugangsschlüssel nicht gefunden
-auth-error-225 = Zugangsschlüssel bereits registriert
+auth-error-224 = Passkey nicht gefunden
+auth-error-225 = Passkey bereits registriert
 auth-error-226-2 = Passkey-Limit erreicht. Löschen Sie einen vorhandenen Passkey, um einen neuen zu erstellen.
-auth-error-227 = Authentifizierung mit Zugangsschlüssel fehlgeschlagen
-auth-error-228 = Registrierung des Zugangsschlüssels fehlgeschlagen
-auth-error-233 = Um einen Zugangsschlüssel zu erstellen, richten Sie eine Display-Sperre, eine PIN, einen Fingerabdruck oder eine Gesichtserkennung auf Ihrem Gerät oder Sicherheitsschlüssel ein. Versuchen Sie es dann erneut.
-auth-error-238 = Verifizierung des Zugangsschlüssels fehlgeschlagen
+auth-error-227 = Authentifizierung mit Passkey fehlgeschlagen
+auth-error-228 = Registrierung des Passkeys fehlgeschlagen
+auth-error-233 = Um einen Passkey zu erstellen, richten Sie eine Display-Sperre, eine PIN, einen Fingerabdruck oder eine Gesichtserkennung auf Ihrem Gerät oder Sicherheitsschlüssel ein. Versuchen Sie es dann erneut.
+auth-error-238 = Verifizierung des Passkeys fehlgeschlagen
 auth-error-239 = Leider konnten wir Ihr Konto nicht löschen. Bitte versuchen Sie es erneut oder wenden Sie sich an den Support, wenn das Problem weiterhin besteht.
 auth-error-240 = Dieses Konto wurde deaktiviert
 auth-error-999 = Unerwarteter Fehler
@@ -1155,11 +1155,11 @@ passkey-registration-error-could-not-complete-v2 = Die Passkey-Einrichtung konnt
 passkey-registration-error-could-not-complete-link = Weitere Informationen
 passkey-registration-error-invalid-state-v2 = Die Einrichtung des Passkeys konnte nicht abgeschlossen werden. Dieser Passkey ist bereits registriert.
 passkey-registration-error-constraint-v2 = Die Einrichtung des Passkeys konnte nicht abgeschlossen werden. Versuchen Sie es mit einem anderen Authentifikator erneut.
-passkey-authentication-trouble-heading = Anmeldung mit Zugangsschlüssel fehlgeschlagen
+passkey-authentication-trouble-heading = Anmeldung mit Passkeys fehlgeschlagen
 passkey-authentication-trouble-description = Versuchen Sie es erneut, oder verwenden Sie eine andere Anmeldeoption.
-passkey-authentication-trouble-link = Wie man Zugangsschlüssel verwendet
-passkey-authentication-error-timeout-v2 = Zeitüberschreitung bei der Anmeldung mit Zugangsschlüssel. Versuchen Sie es erneut.
-passkey-authentication-error-not-supported-v3 = Ihr Browser oder Gerät unterstützt möglicherweise keine Zugangsschlüssel.
+passkey-authentication-trouble-link = Wie man Passkeys verwendet
+passkey-authentication-error-timeout-v2 = Zeitüberschreitung bei der Anmeldung mit Passkey. Versuchen Sie es erneut.
+passkey-authentication-error-not-supported-v3 = Ihr Browser oder Gerät unterstützt möglicherweise keine Passkeys.
 passkey-authentication-error-not-found-v2 = Passkey nicht erkannt. Versuchen Sie, sich auf andere Weise anzumelden.
 
 
@@ -1206,14 +1206,14 @@ index-email-bounced = Ihre Bestätigungs-E-Mail kam gerade zurück. Stimmt Ihre 
 inline-passwordless-sync-setup-page-title = Passwort beim nächsten Mal überspringen?
 inline-passwordless-sync-setup-success-banner-v2 = Sie sind angemeldet und die Synchronisierung ist aktiviert
 inline-passwordless-sync-setup-heading = Passwort beim nächsten Mal überspringen?
-inline-passwordless-sync-setup-description = Verwenden Sie diesen Zugangsschlüssel, um sich schneller anzumelden.
-inline-passwordless-sync-setup-enable-button = Zugangsschlüssel aktivieren
+inline-passwordless-sync-setup-description = Verwenden Sie diesen Passkey, um sich schneller anzumelden.
+inline-passwordless-sync-setup-enable-button = Passkey aktivieren
 inline-passwordless-sync-setup-enabling = Wird aktiviert…
 inline-passwordless-sync-setup-not-now-button = Nicht jetzt
-inline-passwordless-sync-setup-success-alert-v2 = Dieser Zugangsschlüssel ist für die Sync-Anmeldung aktiviert
-inline-passwordless-sync-setup-error-cancelled = Bestätigung des Zugangsschlüssels nicht abgeschlossen
-inline-passwordless-sync-setup-error-cancelled-description = Bestätigen Sie Ihre Identität mit Ihrem Zugangsschlüssel, damit Sie beim nächsten Mal kein Passwort eingeben müssen.
-inline-passwordless-sync-setup-error-generic-v2 = Wir konnten diesen Zugangsschlüssel nicht für die Sync-Anmeldung aktivieren. Sie benötigen Ihr Passwort beim nächsten Mal.
+inline-passwordless-sync-setup-success-alert-v2 = Dieser Passkey ist für die Sync-Anmeldung aktiviert
+inline-passwordless-sync-setup-error-cancelled = Bestätigung des Passkeys nicht abgeschlossen
+inline-passwordless-sync-setup-error-cancelled-description = Bestätigen Sie Ihre Identität mit Ihrem Passkey, damit Sie beim nächsten Mal kein Passwort eingeben müssen.
+inline-passwordless-sync-setup-error-generic-v2 = Wir konnten diesen Passkey nicht für die Sync-Anmeldung aktivieren. Sie benötigen Ihr Passwort beim nächsten Mal.
 
 
 inline-recovery-key-setup-create-error = Hoppla! Wir konnten Ihren Kontowiederherstellungsschlüssel nicht erstellen. Bitte versuchen Sie es später erneut.
@@ -1536,7 +1536,7 @@ confirm-totp-reset-password-page-title = Passwort per Zwei-Schritt-Authentifizie
 
 password-reset-flow-heading = Setzen Sie Ihr Passwort zurück
 password-reset-forgot-heading = Passwort vergessen?
-password-reset-alternatives-body = <signInLink>Versuchen Sie, sich mit { -brand-google }, { -brand-apple } oder einem Zugangsschlüssel anzumelden.</signInLink> Oder geben Sie Ihre E-Mail-Adresse ein und wir schicken Ihnen einen Code, um Ihr Passwort zurückzusetzen.
+password-reset-alternatives-body = <signInLink>Versuchen Sie, sich mit { -brand-google }, { -brand-apple } oder einem Passkey anzumelden.</signInLink> Oder geben Sie Ihre E-Mail-Adresse ein und wir schicken Ihnen einen Code, um Ihr Passwort zurückzusetzen.
 password-reset-email-input =
     .label = E-Mail-Adresse eingeben
 password-reset-submit-button-2 = Weiter
@@ -1637,13 +1637,13 @@ signin-bounced-page-title = Konto gesperrt
 
 signin-passkey-fallback-header = Anmeldung abschließen
 signin-passkey-fallback-heading = Geben Sie zum Synchronisieren Ihr Passwort ein
-signin-passkey-fallback-body = Um Ihre Daten zu schützen, müssen Sie Ihr Passwort eingeben, wenn Sie diesen Zugangsschlüssel verwenden.
+signin-passkey-fallback-body = Um Ihre Daten zu schützen, müssen Sie Ihr Passwort eingeben, wenn Sie diesen Passkey verwenden.
 signin-passkey-fallback-password-label = Passwort
 signin-passkey-fallback-continue = Weiter
 signin-passkey-fallback-forgot-password-link = Passwort vergessen?
 signin-passkey-fallback-no-prf-heading = Auf diesem Gerät ist ein Passwort erforderlich
-signin-passkey-fallback-no-prf-description = Dieser Browser oder dieses Gerät kann Sie nicht allein mit Ihrem Zugangsschlüssel bei der Synchronisierung anmelden.
-signin-passkey-fallback-unwrap-failed-heading = Der Zugangsschlüssel konnte die Synchronisierung nicht entsperren
+signin-passkey-fallback-no-prf-description = Dieser Browser oder dieses Gerät kann Sie nicht allein mit Ihrem Passkey bei der Synchronisierung anmelden.
+signin-passkey-fallback-unwrap-failed-heading = Der Passkey konnte die Synchronisierung nicht entsperren
 signin-passkey-fallback-unwrap-failed-description = Da etwas schiefgegangen ist, müssen Sie dieses Mal Ihr Passwort eingeben.
 signin-passkey-fallback-wrap-unusable-link = Weitere Informationen
 signin-passkey-fallback-page-title = Geben Sie zum Synchronisieren Ihr Passwort ein

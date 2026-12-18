@@ -63,7 +63,7 @@ app-logo-alt-3 =
 
 
 badge-beta = Beta
-badge-new = Nuevo
+badge-new = Nueva
 
 
 resend-code-success-banner-heading = Se envió un nuevo código a tu correo electrónico.
@@ -1117,7 +1117,7 @@ auth-error-218 = No se puede eliminar el teléfono de recuperación, faltan los 
 auth-error-219 = Este número de teléfono se ha registrado con demasiadas cuentas. Probá con un número diferente.
 auth-error-224 = Clave de acceso no encontrada
 auth-error-225 = Clave de acceso ya registrada
-auth-error-226-2 = Se alcanzó el límite de claves de acceso. Eliminá uno para crear otro.
+auth-error-226-2 = Se alcanzó el límite de claves de acceso. Borrá una para crear otra.
 auth-error-227 = Falló la autenticación de clave de acceso
 auth-error-228 = Falló el registro de la clave de acceso
 auth-error-233 = Para crear una clave de acceso, configurá un bloqueo de pantalla, PIN, huella digital o reconocimiento facial en tu dispositivo o clave de seguridad. Después de hacerlo, probá de nuevo.
@@ -1149,18 +1149,18 @@ passkey-registration-canceled-v3 = Se canceló la configuración de la clave de 
 passkey-registration-error-try-again = La configuración de la clave de acceso no pudo completarse. Probá de nuevo.
 passkey-registration-error-not-allowed-existing-v2 = La configuración de la clave de acceso no pudo completarse. Es posible que esta clave de acceso ya esté registrada.
 passkey-registration-error-timeout-v2 = Se agotó el tiempo de espera para la configuración de la clave de acceso. Probá de nuevo.
-passkey-registration-error-not-supported-v3 = Es posible que su navegador o dispositivo no admita claves de acceso.
+passkey-registration-error-not-supported-v3 = Es posible que tu navegador o dispositivo no soporte claves de acceso.
 passkey-registration-error-not-supported-link = Conocer más
 passkey-registration-error-could-not-complete-v2 = La configuración de la clave de acceso no pudo completarse.
 passkey-registration-error-could-not-complete-link = Conocer más
 passkey-registration-error-invalid-state-v2 = La configuración de la clave de acceso no pudo completarse. Esta clave de acceso ya está registrada.
-passkey-registration-error-constraint-v2 = La configuración de la clave de acceso no pudo completarse. Intente nuevamente con un autenticador diferente.
+passkey-registration-error-constraint-v2 = La configuración de la clave de acceso no pudo completarse. Probá de nuevo con un autenticador diferente.
 passkey-authentication-trouble-heading = No se pudo iniciar sesión con una clave de acceso
 passkey-authentication-trouble-description = Probá de nuevo o usá otra opción de inicio de sesión.
 passkey-authentication-trouble-link = Cómo usar claves de acceso
 passkey-authentication-error-timeout-v2 = Se agotó el tiempo de inicio de sesión con clave de acceso. Probá de nuevo.
-passkey-authentication-error-not-supported-v3 = Es posible que su navegador o dispositivo no admita claves de acceso.
-passkey-authentication-error-not-found-v2 = Clave de acceso no reconocida. Intente iniciar sesión con un método diferente.
+passkey-authentication-error-not-supported-v3 = Es posible que tu navegador o dispositivo no soporte claves de acceso.
+passkey-authentication-error-not-found-v2 = Clave de acceso no reconocida. Probá iniciar sesión con un método diferente.
 
 
 connect-another-device-signed-in-header = Iniciaste sesión en { -brand-firefox }

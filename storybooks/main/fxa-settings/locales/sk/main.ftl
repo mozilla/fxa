@@ -208,6 +208,10 @@ app-logo-alt-3 =
 
 
 
+badge-beta = Beta
+badge-new = Novinka
+
+
 resend-code-success-banner-heading = Na váš e‑mail bol odoslaný nový kód.
 resend-link-success-banner-heading = Na váš e‑mail bol odoslaný nový odkaz.
 resend-success-banner-description = Pridajte si do svojich kontaktov adresu { $accountsEmail }. Zabezpečíte tým bezproblémové doručenie.
@@ -935,6 +939,7 @@ page-passkey-add-cancel = Zrušiť
 
 
 page-passkey-add-success = Prístupový kľúč bol vytvorený
+page-passkey-add-error-system-v3 = Nastavenie prístupového kľúča sa nepodarilo dokončiť. Skúste to znova neskôr.
 
 
 recent-activity-title = Nedávna aktivita účtu
@@ -1193,6 +1198,7 @@ se-remove-email =
 se-refresh-email =
     .title = Obnoviť e‑mailovú adresu
 se-unverified-2 = nepotvrdený
+se-unverified-3 = Neoverená
 se-resend-code-2 =
     Vyžaduje sa potvrdenie. <button>Opäť si pošlite potvrdzovací kód</button>,
     ak sa tento nenachádza vo vašej doručenej pošte alebo priečinku so spamom.
@@ -1261,6 +1267,7 @@ auth-error-218 = Telefón na obnovenie prístupu sa nepodarilo odstrániť, chý
 auth-error-219 = Toto telefónne číslo bolo zaregistrované s príliš veľkým počtom účtov. Skúste iné číslo.
 auth-error-224 = Prístupový kľúč sa nenašiel
 auth-error-225 = Prístupový kľúč je už zaregistrovaný
+auth-error-226-2 = Dosiahli ste limit prístupových kľúčov. Ak chcete vytvoriť nový, jeden z existujúcich odstráňte.
 auth-error-227 = Overenie pomocou prístupového kľúča zlyhalo
 auth-error-228 = Registrácia prístupového kľúča zlyhala
 auth-error-233 = Ak chcete vytvoriť prístupový kľúč, nastavte si na zariadení alebo bezpečnostnom kľúči zámok obrazovky, PIN kód, odtlačok prsta alebo rozpoznávanie tváre. Potom to skúste znova.
@@ -1288,12 +1295,22 @@ recovery-phone-number-ending-digits = Číslo končiace na { $lastFourPhoneNumbe
 oauth-error-1000 = Niečo sa pokazilo. Prosím, zatvorte túto kartu a skúste to znova.
 
 
+passkey-registration-canceled-v3 = Nastavenie prístupového kľúča bolo zrušené. Skúste to znova.
+passkey-registration-error-try-again = Nastavenie prístupového kľúča sa nepodarilo dokončiť. Skúste to znova.
+passkey-registration-error-not-allowed-existing-v2 = Nastavenie prístupového kľúča sa nepodarilo dokončiť. Tento prístupový kľúč už môže byť zaregistrovaný.
+passkey-registration-error-timeout-v2 = Časový limit nastavenia prístupového kľúča vypršal. Skúste to znova.
+passkey-registration-error-not-supported-v3 = Váš prehliadač alebo zariadenie zrejme nepodporuje prístupové kľúče.
 passkey-registration-error-not-supported-link = Ďalšie informácie
+passkey-registration-error-could-not-complete-v2 = Nastavenie prístupového kľúča sa nepodarilo dokončiť.
 passkey-registration-error-could-not-complete-link = Ďalšie informácie
+passkey-registration-error-invalid-state-v2 = Nastavenie prístupového kľúča sa nepodarilo dokončiť. Tento prístupový kľúč už je uložený v účte.
+passkey-registration-error-constraint-v2 = Nastavenie prístupového kľúča sa nepodarilo dokončiť. Skúste použiť iné zariadenie alebo správcu prístupových kľúčov.
 passkey-authentication-trouble-heading = Nepodarilo sa prihlásiť pomocou prístupového kľúča
 passkey-authentication-trouble-description = Skúste to znova alebo použite inú možnosť prihlásenia.
 passkey-authentication-trouble-link = Ako používať prístupové kľúče
 passkey-authentication-error-timeout-v2 = Časový limit prihlásenia pomocou prístupového kľúča vypršal. Skúste to znova.
+passkey-authentication-error-not-supported-v3 = Váš prehliadač alebo zariadenie zrejme nepodporuje prístupové kľúče.
+passkey-authentication-error-not-found-v2 = Prístupový kľúč sa nepodarilo rozpoznať. Skúste sa prihlásiť iným spôsobom.
 
 
 connect-another-device-signed-in-header = Ste prihlásený/-á do { -brand-firefox(case: "gen") }

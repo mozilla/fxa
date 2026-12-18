@@ -1,8 +1,8 @@
 {
-  "commit": "b0e6fa8e704d25c84e35c57234f4d1b845714ec0",
-  "summary": "feat(auth): allow CORS credentials on POST /account/status (#22039)",
-  "description": "Because:\n\n* The browser only sends the WAF challenge cookie on calls where the\n  server allows credentials, and the WAF cannot verify a challenge on\n  POST /account/status without it\n\nThis commit:\n\n* Allows CORS credentials on POST /account/status, behind the same\n  enableCredentials guard used by the other challenge routes\n* Leaves GET /account/status unchanged, since it takes a uid or a\n  session token and must not carry the cookie\n\nCloses #FXA-15309",
-  "timestamp": 1797551904000,
+  "commit": "17ca48a6c4812b1e474c09e68276bef2466e97b8",
+  "summary": "refactor(settings): move Settings access guard to routeSettingsAccess (#22031)",
+  "description": "Because:\n\n* The Settings access guard mixes routing rules with React and navigation code.\n* Later navigation work needs the rules as a pure, testable function.\n\nThis commit:\n\n* Adds five characterization tests for the Settings access guard.\n* Adds the pure routeSettingsAccess with an 11-row truth-table test.\n* Makes the Settings memo call routeSettingsAccess, with no behavior change.\n\nCloses FXA-15352\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797615902000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

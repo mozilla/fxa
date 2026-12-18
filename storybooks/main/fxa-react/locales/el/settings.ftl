@@ -3,6 +3,12 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 
+## Badge component
+## A small inline label for a short status or descriptor.
+
+# Label of a badge that marks a feature as new
+badge-new = Νέο
+
 ## Banner component
 
 resend-code-success-banner-heading = Ένας νέος κωδικός στάλθηκε στο email σας.

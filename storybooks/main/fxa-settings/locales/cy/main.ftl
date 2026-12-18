@@ -808,7 +808,7 @@ page-passkey-add-cancel = Diddymu
 
 
 page-passkey-add-success = Cyfrinallwedd wedi'i greu
-page-passkey-add-error-system-v3 = Ni fu modd cwblhau gosod y tocyn. Ceisiwch eto yn nes ymlaen.
+page-passkey-add-error-system-v3 = Doedd dim modd cwblhau gosod y cyfrinallwedd. Ceisiwch eto'n nes ymlaen.
 
 
 recent-activity-title = Gweithgaredd Cyfrif Diweddar
@@ -1141,7 +1141,7 @@ auth-error-218 = Methu tynnu ffôn adfer, codau dilysu wrth gefn ar goll.
 auth-error-219 = Mae'r rhif ffôn hwn wedi'i gofrestru gyda gormod o gyfrifon. Rhowch gynnig ar rif gwahanol.
 auth-error-224 = Heb ddod o hyd i'r cyfrinallwedd
 auth-error-225 = Cyfrinallwedd eisoes wedi'i gofrestru
-auth-error-226-2 = Cyrhaeddwyd terfyn y tocyn. Dileu un i greu un arall.
+auth-error-226-2 = Cyrhaeddwyd terfyn y cyfrinallwedd. Dilëwch un i greu un arall.
 auth-error-227 = Wedi methu dilysu'r cyfrinallwedd
 auth-error-228 = Wedi methu cofrestri'r cyfrinallwedd
 auth-error-233 = I greu cyfrinallwedd, gosodwch glo sgrin, PIN, ôl bys, neu adnabod wyneb ar eich dyfais neu allwedd ddiogelwch. Yna ceisiwch eto.
@@ -1169,22 +1169,22 @@ recovery-phone-number-ending-digits = Rhif sy'n gorffen gyda { $lastFourPhoneNum
 oauth-error-1000 = Aeth rhywbeth o'i le. Caewch y tab hwn a cheisio eto.
 
 
-passkey-registration-canceled-v3 = Canslo gosodiad paskey. Ceisiwch eto.
-passkey-registration-error-try-again = Ni fu modd cwblhau gosod y tocyn. Ceisiwch eto.
-passkey-registration-error-not-allowed-existing-v2 = Ni fu modd cwblhau gosod y tocyn. Mae'n bosibl bod y cyfrinair hwn eisoes wedi'i gofrestru.
-passkey-registration-error-timeout-v2 = Daeth y terfyn amser ar gyfer gosod paskey. Ceisiwch eto.
-passkey-registration-error-not-supported-v3 = Mae'n bosibl na fydd eich porwr neu ddyfais yn cynnal allweddi cyfrin.
+passkey-registration-canceled-v3 = Mae'r gosodiad cyfrinallwedd wedi'i ddileu. Ceisiwch eto.
+passkey-registration-error-try-again = Doedd dim modd cwblhau gosod y cyfrinallwedd. Ceisiwch eto.
+passkey-registration-error-not-allowed-existing-v2 = Doedd dim modd cwblhau gosod y cyfrinallwedd. Mae'n bosibl bod y cyfrinallwedd hwn eisoes wedi'i gofrestru.
+passkey-registration-error-timeout-v2 = Daeth y terfyn ar yr amser ar gyfer gosod cyfrinallwedd. Ceisiwch eto.
+passkey-registration-error-not-supported-v3 = Mae'n bosibl na fydd eich porwr neu ddyfais yn cynnal cyfrinallweddi.
 passkey-registration-error-not-supported-link = Dysgu rhagor
-passkey-registration-error-could-not-complete-v2 = Ni fu modd cwblhau gosod y tocyn.
+passkey-registration-error-could-not-complete-v2 = Doedd dim modd cwblhau gosod y cyfrinallwedd.
 passkey-registration-error-could-not-complete-link = Dysgu rhagor
-passkey-registration-error-invalid-state-v2 = Ni fu modd cwblhau gosod y tocyn. Mae'r cyfrinair hwn eisoes wedi'i gofrestru.
-passkey-registration-error-constraint-v2 = Ni fu modd cwblhau gosod y tocyn. Ceisiwch eto gyda dilysydd gwahanol.
+passkey-registration-error-invalid-state-v2 = Doedd dim modd cwblhau gosod y cyfrinallwedd. Mae'r cyfrinallwedd hwn eisoes wedi'i gofrestru.
+passkey-registration-error-constraint-v2 = Doedd dim modd cwblhau gosod y cyfrinallwedd. Ceisiwch eto gyda dilysydd gwahanol.
 passkey-authentication-trouble-heading = Methu mewngofnodi gyda chyfrinallwedd
 passkey-authentication-trouble-description = Ceisiwch eto neu ddefnyddio dewis mewngofnodi arall.
 passkey-authentication-trouble-link = Sut i ddefnyddio cyfrinallweddi
 passkey-authentication-error-timeout-v2 = Daeth terfyn amser ar gyfer mewngofnodi gyda'r cyfrinallwedd. Ceisiwch eto.
-passkey-authentication-error-not-supported-v3 = Mae'n bosibl na fydd eich porwr neu ddyfais yn cynnal allweddi cyfrin.
-passkey-authentication-error-not-found-v2 = Paskey heb ei adnabod. Ceisiwch fewngofnodi gyda dull gwahanol.
+passkey-authentication-error-not-supported-v3 = Mae'n bosibl na fydd eich porwr neu ddyfais yn cynnal cyfrinallweddi.
+passkey-authentication-error-not-found-v2 = Cyfrinallwedd heb ei adnabod. Ceisiwch fewngofnodi gyda dull gwahanol.
 
 
 connect-another-device-signed-in-header = Rydych wedi mewngofnodi i { -brand-firefox }

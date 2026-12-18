@@ -262,9 +262,9 @@ postAddLinkedAccount-subject-2 = Neues Konto mit Ihrem { -product-mozilla-accoun
 #  $providerName (String) - The name of the provider, e.g. Apple, Google
 postAddLinkedAccount-title-2 = Ihr { $providerName }-Konto wurde mit Ihrem { -product-mozilla-account } verknüpft
 postAddLinkedAccount-action = Benutzerkonto verwalten
-postAddPasskey-subject = Zugangsschlüssel erstellt
+postAddPasskey-subject = Passkey erstellt
 postAddPasskey-preview = Sie können sich jetzt mit Ihrem Gerät anmelden
-postAddPasskey-title = Sie haben einen Zugangsschlüssel erstellt
+postAddPasskey-title = Sie haben einen Passkey erstellt
 postAddPasskey-description = Sie können sich jetzt bei allen Ihren { -product-mozilla-account }-Diensten anmelden.
 postAddPasskey-sync-note = Bitte beachten Sie, dass Ihr Passwort weiterhin für den Zugriff auf Ihre { -brand-firefox }-Sync-Daten benötigt wird.
 # Links out to a support article about passkeys and { -brand-firefox } sync
@@ -346,9 +346,9 @@ postRemoveAccountRecovery-title-3 = Sie haben Ihren Kontowiederherstellungsschl�
 postRemoveAccountRecovery-body-part1 = Ihr Kontowiederherstellungsschlüssel wird benötigt, um Ihre verschlüsselten Browser-Daten wiederherzustellen, wenn Sie Ihr Passwort vergessen.
 postRemoveAccountRecovery-body-part2 = Falls noch nicht geschehen, erstellen Sie in Ihren Kontoeinstellungen einen neuen Kontowiederherstellungsschlüssel, um zu verhindern, dass Ihre gespeicherten Passwörter, Lesezeichen, Chronik und mehr verloren gehen.
 postRemoveAccountRecovery-action = Benutzerkonto verwalten
-postRemovePasskey-subject = Zugangsschlüssel gelöscht
-postRemovePasskey-preview = Ein Zugangsschlüssel wurde von Ihrem Konto entfernt
-postRemovePasskey-title = Sie haben Ihren Zugangsschlüssel gelöscht
+postRemovePasskey-subject = Passkey gelöscht
+postRemovePasskey-preview = Von Ihrem Konto wurde ein Passkey entfernt
+postRemovePasskey-title = Sie haben Ihren Passkey gelöscht
 postRemovePasskey-description = Sie müssen eine andere Methode verwenden, um sich anzumelden.
 postRemovePasskey-requested-from = Sie haben dies angefordert von:
 postRemovePasskey-action = Benutzerkonto verwalten

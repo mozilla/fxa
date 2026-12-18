@@ -66,6 +66,10 @@ app-logo-alt-3 =
 
 
 
+badge-beta = Beta
+badge-new = Ny
+
+
 resend-code-success-banner-heading = Ein ny kode er sendt til e-posten din.
 resend-link-success-banner-heading = Ei ny lenke er sendt til e-posten din.
 resend-success-banner-description = Legg til { $accountsEmail } i kontaktane dine for å sikre problemfri levering.

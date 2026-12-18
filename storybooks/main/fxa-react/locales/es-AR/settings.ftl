@@ -9,7 +9,7 @@
 # Label of a badge that marks a feature as in beta
 badge-beta = Beta
 # Label of a badge that marks a feature as new
-badge-new = Nuevo
+badge-new = Nueva
 
 ## Banner component
 
@@ -1536,7 +1536,7 @@ auth-error-219 = Este número de teléfono se ha registrado con demasiadas cuent
 auth-error-224 = Clave de acceso no encontrada
 auth-error-225 = Clave de acceso ya registrada
 # "one" means one of the user's existing passkeys, which they can delete in account settings.
-auth-error-226-2 = Se alcanzó el límite de claves de acceso. Eliminá uno para crear otro.
+auth-error-226-2 = Se alcanzó el límite de claves de acceso. Borrá una para crear otra.
 auth-error-227 = Falló la autenticación de clave de acceso
 auth-error-228 = Falló el registro de la clave de acceso
 auth-error-233 = Para crear una clave de acceso, configurá un bloqueo de pantalla, PIN, huella digital o reconocimiento facial en tu dispositivo o clave de seguridad. Después de hacerlo, probá de nuevo.
@@ -1585,7 +1585,7 @@ passkey-registration-error-not-allowed-existing-v2 = La configuración de la cla
 passkey-registration-error-timeout-v2 = Se agotó el tiempo de espera para la configuración de la clave de acceso. Probá de nuevo.
 # Shown before setup starts, when the browser reports no passkey support.
 # "may" expresses uncertainty, not permission.
-passkey-registration-error-not-supported-v3 = Es posible que su navegador o dispositivo no admita claves de acceso.
+passkey-registration-error-not-supported-v3 = Es posible que tu navegador o dispositivo no soporte claves de acceso.
 # Link label appended after passkey-registration-error-not-supported-v3, opens a SUMO support article.
 passkey-registration-error-not-supported-link = Conocer más
 # Shown when passkey setup fails and retrying is unlikely to help.
@@ -1599,7 +1599,7 @@ passkey-registration-error-invalid-state-v2 = La configuración de la clave de a
 # Shown when the chosen authenticator (for example, a security key or password manager) can’t meet the passkey requirements.
 # "Authenticator" means whatever stores the passkey (a device, security key, or password manager),
 # not an authenticator app that generates two-step authentication codes.
-passkey-registration-error-constraint-v2 = La configuración de la clave de acceso no pudo completarse. Intente nuevamente con un autenticador diferente.
+passkey-registration-error-constraint-v2 = La configuración de la clave de acceso no pudo completarse. Probá de nuevo con un autenticador diferente.
 # Heading of the banner shown when passkey sign-in fails or is cancelled.
 passkey-authentication-trouble-heading = No se pudo iniciar sesión con una clave de acceso
 # Shown when a passkey sign-in doesn't complete. "Try again" means retry signing in with the
@@ -1612,11 +1612,11 @@ passkey-authentication-trouble-link = Cómo usar claves de acceso
 passkey-authentication-error-timeout-v2 = Se agotó el tiempo de inicio de sesión con clave de acceso. Probá de nuevo.
 # Shown when the user tries to sign in with a passkey and the browser reports no passkey support.
 # "may" expresses uncertainty, not permission.
-passkey-authentication-error-not-supported-v3 = Es posible que su navegador o dispositivo no admita claves de acceso.
+passkey-authentication-error-not-supported-v3 = Es posible que tu navegador o dispositivo no soporte claves de acceso.
 # Shown when the passkey the user picked no longer exists on their account
 # (for example, they deleted it in account settings but it is still on their device).
 # "method" means another sign-in option on the page, such as a password.
-passkey-authentication-error-not-found-v2 = Clave de acceso no reconocida. Intente iniciar sesión con un método diferente.
+passkey-authentication-error-not-found-v2 = Clave de acceso no reconocida. Probá iniciar sesión con un método diferente.
 
 ## Connect Another Device page
 

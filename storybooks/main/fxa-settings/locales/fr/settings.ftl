@@ -1060,7 +1060,7 @@ page-passkey-add-cancel = Annuler
 ## Success / Error messages (shown in alert bar after returning to settings)
 
 page-passkey-add-success = Clé d’accès créée
-page-passkey-add-error-system-v3 = La configuration de la clé d’accès n’a pas pu être terminée. Réessayer plus tard.
+page-passkey-add-error-system-v3 = Impossible de terminer la configuration de la clé d’accès. Réessayez plus tard.
 
 ## Recent account activity
 ## All strings except title indicate an event that occurred from the user's account
