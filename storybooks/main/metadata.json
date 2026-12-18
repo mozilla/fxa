@@ -1,8 +1,8 @@
 {
-  "commit": "d7c2d21a1c113473d3fa63dc3ad50cec61eb4eed",
-  "summary": "refactor(settings): extract ConfirmSignupCode post-confirm routing (#22041)",
-  "description": "Because:\n\n- The ConfirmSignupCode post-confirm routing is one long if chain that is hard to test.\n\nThis commit:\n\n- Adds routeSignupCategory and routeSignupOAuthResolved in lib/auth-machine/signup.ts.\n- Switches verifySession on those decisions with the same statements and payloads.\n- Adds table-driven tests with one case for each routing table row.\n\nCloses FXA-15357\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797621512000,
+  "commit": "3ffa6a19367cfbd18cdefe9e4e58c3772346e4b7",
+  "summary": "refactor(settings): extract account status routing from Signin (#22042)",
+  "description": "Because:\n\n- The Signin container mixes routing rules with effects and render code.\n- Later phases need the rules as pure functions.\n\nThis commit:\n\n- Adds entry-routing.ts with needsAccountStatusFetch, routeAccountStatus and signinGuard.\n- Updates container.tsx to call them. Navigation and effect order stay the same.\n- Adds entry-routing.test.ts with one row for each contract row.\n\nCloses FXA-15370\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797621641000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
