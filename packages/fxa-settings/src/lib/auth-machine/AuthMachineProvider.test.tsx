@@ -12,6 +12,7 @@ import { getDefault } from '../config';
 import { AuthMachineProvider } from './AuthMachineProvider';
 import type { EffectEnv } from './effects';
 import type {
+  AuthMachineEvent,
   AuthMachineSlice,
   AuthMachineState,
   EffectResult,
@@ -19,12 +20,13 @@ import type {
 } from './types';
 import { useAuthMachine } from './useAuthMachine';
 
-// Compile-time guard: state and transitions carry no token-named field.
+// Compile-time guard: state, events and transitions carry no token-named field.
 type TokenKey<T> = Extract<keyof T, `${string}${'token' | 'Token'}${string}`>;
 const noTokenFields: [
   TokenKey<AuthMachineState>,
+  TokenKey<AuthMachineEvent>,
   TokenKey<Transition>,
-] extends [never, never]
+] extends [never, never, never]
   ? true
   : false = true;
 
@@ -262,7 +264,7 @@ describe('AuthMachineProvider', () => {
     );
   });
 
-  it('keeps token-named fields out of state and transitions', () => {
+  it('keeps token-named fields out of state, events and transitions', () => {
     expect(noTokenFields).toBe(true);
   });
 
