@@ -1,0 +1,11 @@
+{
+  "commit": "9e6f87f8f8ad1f306fd33b147fd46ebb11e2c189",
+  "summary": "feat(auth-client): send WAF challenge cookie on POST /account/status",
+  "description": "Because:\n\n* The WAF cannot verify a challenge on POST /account/status without the\n  cookie, and the browser sends it only where the server allows credentials\n* /account/status serves GET and POST, and only the POST allows credentials\n\nThis commit:\n\n* Matches the credentials allowlist on method and path, not path alone\n* Adds POST /account/status to that list\n\nCloses #FXA-15310",
+  "timestamp": 1797552205000,
+  "storybooks": [
+    "fxa-admin-panel",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
