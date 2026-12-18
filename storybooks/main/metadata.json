@@ -1,8 +1,8 @@
 {
-  "commit": "3ffa6a19367cfbd18cdefe9e4e58c3772346e4b7",
-  "summary": "refactor(settings): extract account status routing from Signin (#22042)",
-  "description": "Because:\n\n- The Signin container mixes routing rules with effects and render code.\n- Later phases need the rules as pure functions.\n\nThis commit:\n\n- Adds entry-routing.ts with needsAccountStatusFetch, routeAccountStatus and signinGuard.\n- Updates container.tsx to call them. Navigation and effect order stay the same.\n- Adds entry-routing.test.ts with one row for each contract row.\n\nCloses FXA-15370\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797621641000,
+  "commit": "6e9b12f012b8c5840db354f0758021913211b0d2",
+  "summary": "feat(settings): add AuthMachineProvider and shared machine types (#22043)",
+  "description": "* feat(settings): add AuthMachineProvider and shared machine types\n\nBecause:\n\n* The sign-in, entry, reset and signup flows need one shared place to run navigation and OAuth effects.\n* These shared parts must land first, with no change in behavior.\n\nThis commit:\n\n* Adds the auth-machine types, EffectEnv and runEffects.\n* Adds AuthMachineProvider, useAuthMachine and an empty AUTH_MACHINE_SLICES.\n* Wraps the inner Routes of AuthAndAccountSetupRoutes in the provider; /settings is not wrapped.\n* Adds unit tests for the provider and each effect.\n\nCloses FXA-15375\n\n* test(settings): include AuthMachineEvent in the token-field guard\n\nBecause:\n\n* FXA-15375 requires that AuthMachineState, AuthMachineEvent and\n  Transition have no token-named field, but the compile-time guard\n  checked only AuthMachineState and Transition.\n\nThis commit:\n\n* Adds AuthMachineEvent to the noTokenFields guard in\n  AuthMachineProvider.test.tsx.\n\nRefs FXA-15375\n\n---------\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>\nCo-authored-by: Vijay Budhram <vbudhram@gmail.com>",
+  "timestamp": 1797622130000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
