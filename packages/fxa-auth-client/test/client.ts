@@ -99,6 +99,24 @@ describe('lib/client', () => {
       assert.equal(lastInit?.credentials, 'include');
     });
 
+    it('sets credentials=include on POST /account/status', async () => {
+      await httpsClient.accountStatusByEmail('user@example.com');
+      assert.equal(lastInit?.credentials, 'include');
+    });
+
+    it('does not set credentials on GET /account/status?uid=', async () => {
+      await httpsClient.accountStatus('0123456789abcdef0123456789abcdef');
+      assert.notEqual(lastInit?.credentials, 'include');
+    });
+
+    it('does not set credentials on GET /account/status with a session token', async () => {
+      await httpsClient.accountStatus(
+        undefined,
+        '0123456789abcdef0123456789abcdef'
+      );
+      assert.notEqual(lastInit?.credentials, 'include');
+    });
+
     it('does not set credentials on /account/login/send_unblock_code', async () => {
       await httpsClient.sendUnblockCode('user@example.com');
       assert.notEqual(lastInit?.credentials, 'include');
