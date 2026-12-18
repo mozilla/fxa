@@ -1,8 +1,8 @@
 {
-  "commit": "cb15fe5054d2accc8bea700439da363360faa27b",
-  "summary": "fix(admin-panel): show risk signals inside the Fraud Risk section (#22038)",
-  "description": "* fix(admin-panel): show risk signals inside the Fraud Risk section\n\nBecause:\n\n* The signal list rendered as a separate bordered table with no heading, so it looked like its own section\n\nThis commit:\n\n* Moves the signal table into a \"Signals\" row of the Fraud Risk table\n* Puts the override row last as \"Fraud Risk Override\": only the button when unset, hidden from groups that can't override\n* Tints the band cell for high and medium bands and the override cell when set, and changes the clean text to \"No risk signals.\"\n* Adds RiskBand stories, mocks shared with the tests, and Storybook stubs for the override calls\n\nCloses #FXA-15441\n\n* chore(admin-panel): drop RiskBand stories and shared mocks\n\nBecause:\n\n* The stories and shared mocks were only needed for screenshots, and the PR should stay small\n\nThis commit:\n\n* Removes the RiskBand stories, mocks and Storybook override stubs\n* Restores the inline test fixtures and drops the signals-nesting test\n\nCloses #FXA-15441\n\n* chore(admin-panel): label the risk override row \"Override\"\n\nBecause:\n\n* The row sits under the Fraud Risk heading, so the longer label repeated it\n\nThis commit:\n\n* Renames the \"Fraud Risk Override\" row to \"Override\"\n\nCloses #FXA-15441",
-  "timestamp": 1797547517000,
+  "commit": "b0e6fa8e704d25c84e35c57234f4d1b845714ec0",
+  "summary": "feat(auth): allow CORS credentials on POST /account/status (#22039)",
+  "description": "Because:\n\n* The browser only sends the WAF challenge cookie on calls where the\n  server allows credentials, and the WAF cannot verify a challenge on\n  POST /account/status without it\n\nThis commit:\n\n* Allows CORS credentials on POST /account/status, behind the same\n  enableCredentials guard used by the other challenge routes\n* Leaves GET /account/status unchanged, since it takes a uid or a\n  session token and must not carry the cookie\n\nCloses #FXA-15309",
+  "timestamp": 1797551904000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
