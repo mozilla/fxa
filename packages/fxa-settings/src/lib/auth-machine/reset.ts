@@ -2,6 +2,8 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+import { AuthUiErrors } from '../auth-errors/auth-errors';
+
 export type ResetOtpRoute =
   | '/confirm_totp_reset_password'
   | '/account_recovery_confirm_key'
@@ -52,4 +54,41 @@ export function routeAfterResetComplete(facts: {
     return '/reset_password_verified';
   }
   return '/settings';
+}
+
+export type RecoveryChoiceAction =
+  | 'redirect-reset'
+  | 'backup-codes'
+  | 'auto-send-phone'
+  | 'none';
+
+/** Picks the reset recovery-choice navigation. First match wins. */
+export function decideRecoveryChoice(facts: {
+  hasToken: boolean;
+  /** undefined means no fetch error. */
+  dataFetchErrno?: number;
+  loading: boolean;
+  hasPhone: boolean;
+  autoSendAttempted: boolean;
+  numBackupCodes: number;
+}): RecoveryChoiceAction {
+  if (!facts.hasToken) {
+    return 'redirect-reset';
+  }
+  if (facts.dataFetchErrno === AuthUiErrors.INVALID_TOKEN.errno) {
+    return 'redirect-reset';
+  }
+  if (facts.dataFetchErrno !== undefined) {
+    return 'backup-codes';
+  }
+  if (facts.loading) {
+    return 'none';
+  }
+  if (!facts.hasPhone) {
+    return 'backup-codes';
+  }
+  if (!facts.autoSendAttempted && facts.numBackupCodes === 0) {
+    return 'auto-send-phone';
+  }
+  return 'none';
 }

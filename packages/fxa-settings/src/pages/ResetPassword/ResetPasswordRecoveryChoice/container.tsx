@@ -15,6 +15,7 @@ import { getHandledError, HandledError } from '../../../lib/error-utils';
 import { useAuthClient, useFtlMsgResolver } from '../../../models';
 import { formatPhoneNumber } from '../../../lib/recovery-phone-utils';
 import AppLayout from '../../../components/AppLayout';
+import { decideRecoveryChoice } from '../../../lib/auth-machine/reset';
 
 export const ResetPasswordRecoveryChoiceContainer = () => {
   const authClient = useAuthClient();
@@ -145,15 +146,6 @@ export const ResetPasswordRecoveryChoiceContainer = () => {
     });
   }, [navigateWithQuery, locationState]);
 
-  const handleDataFetchError = useCallback(() => {
-    if (dataFetchError?.errno === AuthUiErrors.INVALID_TOKEN.errno) {
-      redirectToResetPassword();
-    } else {
-      // If there was another error fetching available recovery methods, go to backup authentication codes page
-      redirectToBackupCodes();
-    }
-  }, [dataFetchError, redirectToResetPassword, redirectToBackupCodes]);
-
   const autoSendPhoneCode = useCallback(async () => {
     setAutoSendAttempted(true);
     autoSendInProgress.current = true;
@@ -177,35 +169,26 @@ export const ResetPasswordRecoveryChoiceContainer = () => {
     numBackupCodes,
   ]);
 
-  // Handle all navigation logic in a single effect with clear priority order
   useEffect(() => {
-    // Priority 1: Missing locationState or token
-    if (!locationState || !locationState.state.token) {
-      redirectToResetPassword();
-      return;
-    }
-
-    // Priority 2: Data fetch error
-    if (dataFetchError) {
-      handleDataFetchError();
-      return;
-    }
-
-    // Priority 3: Still loading - don't make any navigation decisions yet
-    if (loading) {
-      return;
-    }
-
-    // Priority 4: No phone available
-    if (!phoneData.phoneNumber) {
-      redirectToBackupCodes();
-      return;
-    }
-
-    // Priority 5: Auto-send SMS if only phone is available (no backup codes)
-    if (!autoSendAttempted && numBackupCodes === 0) {
-      autoSendPhoneCode();
-      return;
+    switch (
+      decideRecoveryChoice({
+        hasToken: !(!locationState || !locationState.state.token),
+        dataFetchErrno: dataFetchError?.errno,
+        loading,
+        hasPhone: !!phoneData.phoneNumber,
+        autoSendAttempted,
+        numBackupCodes,
+      })
+    ) {
+      case 'redirect-reset':
+        redirectToResetPassword();
+        break;
+      case 'backup-codes':
+        redirectToBackupCodes();
+        break;
+      case 'auto-send-phone':
+        autoSendPhoneCode();
+        break;
     }
   }, [
     locationState,
@@ -215,7 +198,6 @@ export const ResetPasswordRecoveryChoiceContainer = () => {
     autoSendAttempted,
     numBackupCodes,
     redirectToResetPassword,
-    handleDataFetchError,
     redirectToBackupCodes,
     autoSendPhoneCode,
   ]);
