@@ -10,6 +10,7 @@ import {
   useOAuthKeysCheck,
 } from '../../lib/oauth/hooks';
 import AppLayout from '../../components/AppLayout';
+import { routeInlineRecoverySetupGuard } from '../../lib/auth-machine/inline';
 import { MfaReason, MozServices } from '../../lib/types';
 import {
   Integration,
@@ -307,43 +308,27 @@ export const InlineRecoverySetupContainer = ({
     unwrapBKey,
   ]);
 
-  // The three ways to leave this page, in priority order. They run from the
-  // effect below rather than during render, where the navigation would race
-  // the commit.
-  const shouldRedirectToTotpSetup = currentStep === 0;
-  // Some basic sanity checks
-  const shouldRedirectToSignup =
-    !shouldRedirectToTotpSetup &&
-    (!isSignedIn || !signinRecoveryLocationState?.email || !totp);
-  // we only care about "verified" here, not "exists"
-  // because "exists" only tells us that totp setup was started.
-  // Prior to using Redis during setup, tokens were directly stored in the database,
-  // but may never be marked as enabled/verified if setup is aborted or unsuccessful.
-  const shouldRedirectToTotpCode =
-    !shouldRedirectToTotpSetup &&
-    !shouldRedirectToSignup &&
-    !!totpStatus?.verified;
+  // Runs from the effect below rather than during render, where the
+  // navigation would race the commit.
+  const redirect = routeInlineRecoverySetupGuard({
+    currentStep,
+    isSignedIn,
+    hasEmail: !!signinRecoveryLocationState?.email,
+    hasTotp: !!totp,
+    // "exists" only means setup started; aborted setups can leave unverified tokens.
+    totpVerified: totpStatus?.verified,
+  });
   useEffect(() => {
-    if (shouldRedirectToTotpSetup) {
+    if (redirect === '/inline_totp_setup') {
       navigateWithQuery('/inline_totp_setup', { state: signinLocationState });
-    } else if (shouldRedirectToSignup) {
+    } else if (redirect === '/signup') {
       navigateWithQuery('/signup');
-    } else if (shouldRedirectToTotpCode) {
+    } else if (redirect === '/signin_totp_code') {
       navigateWithQuery('/signin_totp_code', { state: signinLocationState });
     }
-  }, [
-    shouldRedirectToTotpSetup,
-    shouldRedirectToSignup,
-    shouldRedirectToTotpCode,
-    signinLocationState,
-    navigateWithQuery,
-  ]);
+  }, [redirect, signinLocationState, navigateWithQuery]);
 
-  if (shouldRedirectToTotpSetup || shouldRedirectToSignup) {
-    return <AppLayout cmsInfo={integration.getCmsInfo()} loading />;
-  }
-
-  if (shouldRedirectToTotpCode) {
+  if (redirect) {
     return <AppLayout cmsInfo={integration.getCmsInfo()} loading />;
   }
 
