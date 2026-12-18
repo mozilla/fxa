@@ -351,6 +351,44 @@ describe('SigninRecoveryPhoneContainer', () => {
         expect.objectContaining({ isPasswordlessOtpSignin: undefined })
       );
     });
+
+    it('redirects with reason third_party_auth when both passwordless markers are set', async () => {
+      mockReachRouter('/signin_recovery_phone', {
+        signinState: {
+          ...mockSigninLocationState,
+          isPasswordlessOtpSignin: true,
+          isSignInWithThirdPartyAuth: true,
+        },
+        lastFourPhoneDigits: '1234',
+      });
+      renderSigninRecoveryPhoneContainer(keysRequiredIntegration());
+
+      await currentPageProps?.verifyCode('123456');
+
+      expect(mockNavigate).toHaveBeenCalledWith(
+        expect.stringContaining('/post_verify/set_password'),
+        {
+          replace: true,
+          state: { passwordCreationReason: 'third_party_auth' },
+        }
+      );
+    });
+
+    it('continues through handleNavigation for a password sign-in when keys are required', async () => {
+      mockReachRouter('/signin_recovery_phone', {
+        signinState: mockSigninLocationState,
+        lastFourPhoneDigits: '1234',
+      });
+      renderSigninRecoveryPhoneContainer(keysRequiredIntegration());
+
+      await currentPageProps?.verifyCode('123456');
+
+      expect(handleNavigation).toHaveBeenCalled();
+      expect(mockNavigate).not.toHaveBeenCalledWith(
+        expect.stringContaining('/post_verify/set_password'),
+        expect.anything()
+      );
+    });
   });
 
   describe('with mobile integration', () => {

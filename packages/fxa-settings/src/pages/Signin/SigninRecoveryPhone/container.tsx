@@ -6,6 +6,7 @@ import { useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router';
 import SigninRecoveryPhone from '.';
 import { getSigninState, handleNavigation } from '../utils';
+import { needsPasswordAfterSecondFactor } from '../needsPasswordAfterSecondFactor';
 import {
   isWebIntegration,
   useAlertBar,
@@ -85,10 +86,6 @@ const SigninRecoveryPhoneContainer = ({
       return;
     }
 
-    const isPasswordlessSignin =
-      signinState.isPasswordlessOtpSignin ||
-      signinState.isSignInWithThirdPartyAuth;
-
     try {
       storeAccountData({
         sessionToken: signinState.sessionToken,
@@ -111,17 +108,17 @@ const SigninRecoveryPhoneContainer = ({
 
       // Passwordless sign-in needing keys must set a password first;
       // defer the success alert and browser login messages.
-      if (
-        isPasswordlessSignin &&
-        integration.requiresPasswordForLogin(supportsKeysOptionalLogin)
-      ) {
+      const passwordCreationReason = needsPasswordAfterSecondFactor({
+        isPasswordlessOtpSignin: !!signinState.isPasswordlessOtpSignin,
+        isSignInWithThirdPartyAuth: !!signinState.isSignInWithThirdPartyAuth,
+        requiresPasswordForLogin: integration.requiresPasswordForLogin(
+          supportsKeysOptionalLogin
+        ),
+      });
+      if (passwordCreationReason) {
         navigateWithQuery('/post_verify/set_password', {
           replace: true,
-          state: {
-            passwordCreationReason: signinState.isSignInWithThirdPartyAuth
-              ? 'third_party_auth'
-              : 'otp',
-          },
+          state: { passwordCreationReason },
         });
         return;
       }

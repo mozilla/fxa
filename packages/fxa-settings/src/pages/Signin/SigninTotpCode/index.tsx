@@ -21,6 +21,7 @@ import { SigninIntegration, SigninLocationState } from '../interfaces';
 import type { UseFxAStatusResult } from '../../../lib/hooks';
 import { useNavigateWithQuery } from '../../../lib/hooks';
 import { handleNavigation } from '../utils';
+import { needsPasswordAfterSecondFactor } from '../needsPasswordAfterSecondFactor';
 import { FinishOAuthFlowHandler } from '../../../lib/oauth/hooks';
 import { storeAccountData } from '../../../lib/storage-utils';
 import {
@@ -139,10 +140,6 @@ export const SigninTotpCode = ({
         showInlineRecoveryKeySetup,
       } = signinState;
 
-      const isPasswordlessSignin =
-        signinState.isPasswordlessOtpSignin ||
-        signinState.isSignInWithThirdPartyAuth;
-
       storeAccountData({
         sessionToken,
         email,
@@ -158,19 +155,17 @@ export const SigninTotpCode = ({
       // Passwordless sign-in needing keys: redirect to set_password.
       // Other flows continue through handleNavigation.
       // passwordCreationReason tags the Glean reason on the destination page.
-      if (
-        isPasswordlessSignin &&
-        integration.requiresPasswordForLogin(
+      const passwordCreationReason = needsPasswordAfterSecondFactor({
+        isPasswordlessOtpSignin: !!signinState.isPasswordlessOtpSignin,
+        isSignInWithThirdPartyAuth: !!signinState.isSignInWithThirdPartyAuth,
+        requiresPasswordForLogin: integration.requiresPasswordForLogin(
           useFxAStatusResult.supportsKeysOptionalLogin
-        )
-      ) {
+        ),
+      });
+      if (passwordCreationReason) {
         navigateWithQuery('/post_verify/set_password', {
           replace: true,
-          state: {
-            passwordCreationReason: signinState.isSignInWithThirdPartyAuth
-              ? 'third_party_auth'
-              : 'otp',
-          },
+          state: { passwordCreationReason },
         });
         return;
       }

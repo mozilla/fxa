@@ -23,6 +23,7 @@ import { SigninRecoveryCodeProps } from './interfaces';
 import { AuthUiErrors } from '../../../lib/auth-errors/auth-errors';
 import { storeAccountData } from '../../../lib/storage-utils';
 import { handleNavigation } from '../utils';
+import { needsPasswordAfterSecondFactor } from '../needsPasswordAfterSecondFactor';
 import { getLocalizedErrorMessage } from '../../../lib/error-utils';
 import { useWebRedirect, useNavigateWithQuery } from '../../../lib/hooks';
 import { isBase32Crockford } from '../../../lib/utilities';
@@ -99,18 +100,17 @@ const SigninRecoveryCode = ({
   const onSuccessNavigate = useCallback(async () => {
     // Passwordless sign-in needing keys must set a password;
     // defer the browser login messages.
-    if (
-      (signinState.isPasswordlessOtpSignin ||
-        signinState.isSignInWithThirdPartyAuth) &&
-      integration.requiresPasswordForLogin(supportsKeysOptionalLogin)
-    ) {
+    const passwordCreationReason = needsPasswordAfterSecondFactor({
+      isPasswordlessOtpSignin: !!signinState.isPasswordlessOtpSignin,
+      isSignInWithThirdPartyAuth: !!signinState.isSignInWithThirdPartyAuth,
+      requiresPasswordForLogin: integration.requiresPasswordForLogin(
+        supportsKeysOptionalLogin
+      ),
+    });
+    if (passwordCreationReason) {
       navigateWithQuery('/post_verify/set_password', {
         replace: true,
-        state: {
-          passwordCreationReason: signinState.isSignInWithThirdPartyAuth
-            ? 'third_party_auth'
-            : 'otp',
-        },
+        state: { passwordCreationReason },
       });
       return;
     }
