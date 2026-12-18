@@ -11,10 +11,167 @@ import {
   isOAuthNativeIntegration,
 } from '../../models/integrations/oauth-native-integration';
 import { isOAuthWebIntegration } from '../../models/integrations/oauth-web-integration';
-import type { PasswordCreationReason } from '../PostVerify/SetPassword/interfaces';
+import type {
+  PasswordCreationReason,
+  SetPasswordLocationState,
+} from '../PostVerify/SetPassword/interfaces';
 import type { NavigationOptions, SigninLocationState } from './interfaces';
 
-// Holds only what stages P, U and V1 read; stages N and O add their facts when they move here.
+export type PairOrigin = NonNullable<SigninLocationState['origin']>;
+
+interface SyncNavigateOptions {
+  showInlineRecoveryKeySetup?: boolean;
+  isSignInWithThirdPartyAuth?: boolean;
+  showSignupConfirmedSync?: boolean;
+  syncHidePromoAfterLogin?: boolean;
+  signupSuccess?: boolean;
+  origin?: PairOrigin;
+  isPasswordlessOtpSignin?: boolean;
+  isPasskeySession?: boolean;
+  passwordCreationReason?: PasswordCreationReason;
+}
+
+/**
+ * Resolves the flow that landed the user on the /pair choice screen so
+ * `cad_firefox.choice_view` can be split by originating flow.
+ *
+ * `passwordCreationReason` is the authoritative signal for anything arriving
+ * via /post_verify/set_password. Sync always requires encryption keys, so a
+ * passwordless OTP or passkey sign-in is routed through that page to create a
+ * password before it can ever reach /pair — meaning the raw session flags below
+ * are only observable on the flows that skip it.
+ *
+ * Registration wins over the method flags: a Sync sign-up always ends with a
+ * password, and there the method flags describe a step *inside* registration.
+ *
+ * Returns undefined for flows with no sanctioned bucket (third-party auth), so
+ * they record an empty reason rather than inflating `password_login`.
+ */
+function getPairGleanReason({
+  signupSuccess,
+  origin,
+  isPasskeySession,
+  isPasswordlessOtpSignin,
+  isSignInWithThirdPartyAuth,
+  passwordCreationReason,
+}: Pick<
+  SyncNavigateOptions,
+  | 'signupSuccess'
+  | 'origin'
+  | 'isPasskeySession'
+  | 'isPasswordlessOtpSignin'
+  | 'isSignInWithThirdPartyAuth'
+  | 'passwordCreationReason'
+>): PairGleanReason | undefined {
+  if (signupSuccess || origin === 'signup') {
+    return 'password_reg';
+  }
+  if (passwordCreationReason === 'passkey' || isPasskeySession) {
+    return 'passkey_login';
+  }
+  if (passwordCreationReason === 'otp' || isPasswordlessOtpSignin) {
+    return 'otp_login';
+  }
+  if (
+    passwordCreationReason === 'third_party_auth' ||
+    isSignInWithThirdPartyAuth
+  ) {
+    return undefined;
+  }
+  return 'password_login';
+}
+
+export function getSyncNavigate(
+  queryParams: string,
+  {
+    showInlineRecoveryKeySetup,
+    isSignInWithThirdPartyAuth,
+    showSignupConfirmedSync,
+    syncHidePromoAfterLogin,
+    signupSuccess,
+    origin,
+    isPasswordlessOtpSignin,
+    isPasskeySession,
+    passwordCreationReason,
+  }: SyncNavigateOptions = {}
+): {
+  to: string;
+  shouldHardNavigate: boolean;
+  locationState?: Pick<SigninLocationState, 'origin' | 'pairReason'> &
+    Pick<SetPasswordLocationState, 'passwordCreationReason'>;
+} {
+  const searchParams = new URLSearchParams(queryParams);
+
+  // This is used for pages that reach /pair via `navigateWithQuery('/pair')`,
+  // which forwards the current query string — without this the reason would be lost.
+  const pairReason = getPairGleanReason({
+    signupSuccess,
+    origin,
+    isPasskeySession,
+    isPasswordlessOtpSignin,
+    isSignInWithThirdPartyAuth,
+    passwordCreationReason,
+  });
+
+  // Only applied to interstitials, which pass their query string to /pair but
+  // not router state. The direct /pair soft-nav deliberately keeps the reason
+  // out of the URL.
+  const withPairReason = () => {
+    if (!pairReason) {
+      return searchParams;
+    }
+    const params = new URLSearchParams(searchParams);
+    params.set('pairReason', pairReason);
+    return params;
+  };
+
+  if (isSignInWithThirdPartyAuth) {
+    return {
+      to: `/post_verify/set_password?${searchParams}`,
+      shouldHardNavigate: false,
+      // Explicit so the destination page doesn't have to infer the flow from
+      // a missing field. Mirrors the explicit reason set by the OTP and
+      // passkey callers in SigninPasswordlessCode and signin-flow.
+      locationState: { passwordCreationReason: 'third_party_auth' },
+    };
+  }
+
+  if (showInlineRecoveryKeySetup) {
+    return {
+      to: `/inline_recovery_key_setup?${withPairReason()}`,
+      shouldHardNavigate: false,
+    };
+  }
+
+  if (showSignupConfirmedSync) {
+    return {
+      to: `/signup_confirmed_sync?${withPairReason()}`,
+      shouldHardNavigate: false,
+    };
+  }
+
+  if (syncHidePromoAfterLogin) {
+    return {
+      to: `/settings?${searchParams}`,
+      shouldHardNavigate: false,
+    };
+  }
+
+  // Backbone-era callers may pass `signupSuccess: true` instead of
+  // `origin: 'signup'` — honor both. Otherwise fall back to 'signin'.
+  const pairOrigin: PairOrigin = signupSuccess
+    ? 'signup'
+    : (origin ?? 'signin');
+
+  const to = searchParams.toString() ? `/pair?${searchParams}` : '/pair';
+  return {
+    to,
+    shouldHardNavigate: false,
+    locationState: { origin: pairOrigin, pairReason },
+  };
+}
+
+// Holds what stages P, U, V and N read.
 export interface SigninFacts {
   integrationKind: 'web' | 'oauthWeb' | 'oauthNative' | 'pairing';
   isSync: boolean;
@@ -35,6 +192,15 @@ export interface SigninFacts {
   isPromptNoneRequest: boolean;
   handleFxaLogin: boolean;
   performNavigation: boolean;
+  // The caller's values, before getPromoOverrides.
+  showInlineRecoveryKeySetup: boolean;
+  showSignupConfirmedSync: boolean;
+  isSignInWithThirdPartyAuth: boolean;
+  isPasswordlessOtpSignin: boolean;
+  isPasskeySession: boolean;
+  passwordCreationReason?: PasswordCreationReason;
+  origin?: NavigationOptions['origin'];
+  redirectTo?: string;
 }
 
 export type SigninCategory =
@@ -60,7 +226,8 @@ export interface NavPlan {
   hard: boolean;
   replace: boolean;
   // The executor builds the state object, so tokens never enter the decision.
-  state: 'none' | 'signin' | 'signin+sync' | 'service-welcome';
+  // 'none' calls navigate(to) with no options; 'no-state' calls performNavigation with no state.
+  state: 'none' | 'no-state' | 'signin' | 'signin+sync' | 'service-welcome';
   syncState?: {
     origin?: NonNullable<SigninLocationState['origin']>;
     pairReason?: PairGleanReason;
@@ -171,6 +338,14 @@ export function toSigninFacts(options: NavigationOptions): SigninFacts {
     isPromptNoneRequest: !!options.isPromptNoneRequest,
     handleFxaLogin: options.handleFxaLogin === true,
     performNavigation: options.performNavigation !== false,
+    showInlineRecoveryKeySetup: !!options.showInlineRecoveryKeySetup,
+    showSignupConfirmedSync: !!options.showSignupConfirmedSync,
+    isSignInWithThirdPartyAuth: !!options.isSignInWithThirdPartyAuth,
+    isPasswordlessOtpSignin: !!options.isPasswordlessOtpSignin,
+    isPasskeySession: !!options.isPasskeySession,
+    passwordCreationReason: options.passwordCreationReason,
+    origin: options.origin,
+    redirectTo: options.redirectTo,
   };
 }
 
@@ -294,6 +469,62 @@ function routeUnverified(
   };
 }
 
+const SYNC_CATEGORIES: Record<string, SigninCategory> = {
+  '/post_verify/set_password': 'set-password',
+  '/inline_recovery_key_setup': 'inline-recovery-key-setup',
+  '/signup_confirmed_sync': 'signup-confirmed-sync',
+  '/settings': 'settings',
+  '/pair': 'pair',
+};
+
+// Rows N1-N3.
+function getNonOAuthNav(facts: SigninFacts): NavPlan {
+  const base = {
+    replace: facts.origin === 'post-verify-set-password',
+    ignoresPerformNavigation: false,
+  };
+  if (facts.isSync) {
+    const promos = getPromoOverrides(facts);
+    // Quirk: unlike OAuth Sync, this omits syncHidePromoAfterLogin.
+    const syncNav = getSyncNavigate(facts.queryParams, {
+      showInlineRecoveryKeySetup:
+        promos.showInlineRecoveryKeySetup ?? facts.showInlineRecoveryKeySetup,
+      isSignInWithThirdPartyAuth: facts.isSignInWithThirdPartyAuth,
+      showSignupConfirmedSync:
+        promos.showSignupConfirmedSync ?? facts.showSignupConfirmedSync,
+      origin: facts.origin,
+      isPasswordlessOtpSignin: facts.isPasswordlessOtpSignin,
+      isPasskeySession: facts.isPasskeySession,
+      passwordCreationReason: facts.passwordCreationReason,
+    });
+    return {
+      ...base,
+      category: SYNC_CATEGORIES[syncNav.to.split('?')[0]],
+      to: syncNav.to,
+      hard: syncNav.shouldHardNavigate,
+      state: 'signin+sync',
+      syncState: syncNav.locationState,
+    };
+  }
+  // A hard navigate to /settings would clear the integration.
+  if (facts.redirectTo && facts.redirectTo !== '/settings') {
+    return {
+      ...base,
+      category: 'web-redirect',
+      to: facts.redirectTo,
+      hard: true,
+      state: 'no-state',
+    };
+  }
+  return {
+    ...base,
+    category: 'settings',
+    to: '/settings',
+    hard: false,
+    state: 'no-state',
+  };
+}
+
 export function routeSignin(facts: SigninFacts): SigninDecision {
   // Settings-originated AAL upgrades return to /settings with no web channel
   // message. RP step-ups (acr_values, max_age) are not flagged and complete
@@ -336,5 +567,14 @@ export function routeSignin(facts: SigninFacts): SigninDecision {
   }
 
   // fxaLogin must go before fxaOAuthLogin for the Desktop OAuth flow.
-  return { kind: 'legacy', sendFxaLogin: isWebChannel && facts.handleFxaLogin };
+  const sendFxaLogin = isWebChannel && facts.handleFxaLogin;
+  if (facts.integrationKind === 'web') {
+    return {
+      kind: 'navigate',
+      sendFxaLogin,
+      resendVerifyCode: false,
+      nav: getNonOAuthNav(facts),
+    };
+  }
+  return { kind: 'legacy', sendFxaLogin };
 }
