@@ -9,7 +9,17 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 
-const PROVIDER_ENV = ['GOOGLE_AUTH_ENABLED', 'APPLE_AUTH_ENABLED'];
+const PROVIDER_ENV = [
+  'GOOGLE_AUTH_ENABLED',
+  'APPLE_AUTH_ENABLED',
+  'OIDC_AUTH_ENABLED',
+  'OIDC_AUTH_NAME',
+  'OIDC_AUTH_LOGO_URL',
+  'OIDC_AUTH_CLIENT_ID',
+  'OIDC_AUTH_REDIRECT_URI',
+  'OIDC_AUTH_AUTHORIZATION_ENDPOINT',
+  'OIDC_AUTH_SCOPE',
+];
 const GOOGLE_AUTH = 'https://accounts.google.com';
 const APPLE_AUTH = 'https://appleid.apple.com';
 
@@ -129,6 +139,101 @@ describe('configuration', () => {
       assert.strictEqual(config.get('appleAuthConfig.enabled'), true);
       assert.ok(!formAction(config).includes(GOOGLE_AUTH));
       assert.ok(formAction(config).includes(APPLE_AUTH));
+    });
+
+    it('leaves the OpenID Connect provider off by default', () => {
+      const config = loadWithEnv({});
+      assert.strictEqual(config.get('oidcAuthConfig.enabled'), false);
+      assert.strictEqual(config.get('oidcAuthConfig.scope'), 'openid email');
+    });
+
+    it('reads the OpenID Connect provider from the environment', () => {
+      const config = loadWithEnv({
+        OIDC_AUTH_ENABLED: 'true',
+        OIDC_AUTH_NAME: 'Example SSO',
+        OIDC_AUTH_LOGO_URL: '/images/sso.svg',
+        OIDC_AUTH_CLIENT_ID: 'fxa',
+        OIDC_AUTH_AUTHORIZATION_ENDPOINT: 'https://sso.example.org/auth',
+        OIDC_AUTH_SCOPE: 'openid email profile',
+      });
+      assert.deepStrictEqual(
+        { ...config.get('oidcAuthConfig'), redirectUri: undefined },
+        {
+          enabled: true,
+          name: 'Example SSO',
+          logoUrl: '/images/sso.svg',
+          clientId: 'fxa',
+          redirectUri: undefined,
+          authorizationEndpoint: 'https://sso.example.org/auth',
+          scope: 'openid email profile',
+        }
+      );
+    });
+
+    for (const value of ['', '0', 'no', 'off']) {
+      it(`leaves the OpenID Connect provider off with ${JSON.stringify(
+        value
+      )}`, () => {
+        const config = loadWithEnv({ OIDC_AUTH_ENABLED: value });
+        assert.strictEqual(config.get('oidcAuthConfig.enabled'), false);
+      });
+    }
+
+    for (const endpoint of [
+      'https://sso.example.org/auth',
+      'http://localhost:8080/auth',
+      'http://127.0.0.1:8080/auth',
+      // the browser resolves this one, and keeps *.localhost on loopback
+      'http://sso.localhost:8080/auth',
+    ]) {
+      it(`accepts the authorization endpoint ${endpoint}`, () => {
+        const config = loadWithEnv({
+          OIDC_AUTH_ENABLED: 'true',
+          OIDC_AUTH_AUTHORIZATION_ENDPOINT: endpoint,
+        });
+        assert.strictEqual(
+          config.get('oidcAuthConfig.authorizationEndpoint'),
+          endpoint
+        );
+      });
+    }
+
+    for (const endpoint of [
+      'http://sso.example.org/auth',
+      'not a url',
+      'https://user:secret@sso.example.org/auth',
+      'https://user@sso.example.org/auth',
+    ]) {
+      it(`refuses the authorization endpoint ${endpoint}`, () => {
+        assert.throws(
+          () =>
+            loadWithEnv({
+              OIDC_AUTH_ENABLED: 'true',
+              OIDC_AUTH_AUTHORIZATION_ENDPOINT: endpoint,
+            }),
+          /authorizationEndpoint' must be an https URL/
+        );
+      });
+    }
+
+    it('accepts an http authorization endpoint in development', () => {
+      const config = loadWithEnv({
+        NODE_ENV: 'development',
+        OIDC_AUTH_ENABLED: 'true',
+        OIDC_AUTH_AUTHORIZATION_ENDPOINT: 'http://sso.example.org/auth',
+      });
+      assert.strictEqual(config.get('oidcAuthConfig.enabled'), true);
+    });
+
+    it('refuses a provider name with markup', () => {
+      assert.throws(
+        () =>
+          loadWithEnv({
+            OIDC_AUTH_ENABLED: 'true',
+            OIDC_AUTH_NAME: '<b>SSO</b>',
+          }),
+        /oidcAuthConfig.name' must be plain text/
+      );
     });
   });
 });

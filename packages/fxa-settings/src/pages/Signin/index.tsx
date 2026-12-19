@@ -527,6 +527,7 @@ const Signin = ({
         }
         onContinueWithGoogle={clearErrors}
         onContinueWithApple={clearErrors}
+        onContinueWithOidc={clearErrors}
         disabled={alternativesLocked}
         {...{ viewName, flowQueryParams }}
       />

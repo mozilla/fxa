@@ -34,6 +34,23 @@ describe('models/integrations/third-party-auth-callback-integration', function (
     });
   });
 
+  it('should return the oidc provider', () => {
+    data.set('provider', 'oidc');
+    expect(model.thirdPartyAuthParams().provider).toBe(AUTH_PROVIDER.OIDC);
+  });
+
+  it('should return the iss of the authorization response', () => {
+    data.set('iss', 'https://sso.example.org/realms/fxa');
+    expect(model.thirdPartyAuthParams().iss).toBe(
+      'https://sso.example.org/realms/fxa'
+    );
+  });
+
+  it('should default to google without a provider', () => {
+    data.set('provider', undefined);
+    expect(model.thirdPartyAuthParams().provider).toBe(AUTH_PROVIDER.GOOGLE);
+  });
+
   it('should return FxA params from state', () => {
     const fxaParams = model.getFxAParams();
     expect(fxaParams).toBe('?param=value');

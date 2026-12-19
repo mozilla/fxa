@@ -9,7 +9,7 @@ import { convertedNumber, HEX_STRING } from './primitives';
 const DEVICE_COMMAND_NAME =
   /^(?!(?:__proto__|constructor|prototype)$)[a-zA-Z0-9._/\-:]{1,100}$/;
 // DISPLAY_SAFE_UNICODE in primitives, plus non-BMP characters.
-const DISPLAY_SAFE_UNICODE_WITH_NON_BMP =
+export const DISPLAY_SAFE_UNICODE_WITH_NON_BMP =
   /^(?:[^\u0000-\u001F\u007F\u0080-\u009F\u2028-\u2029\uE000-\uF8FF\uFFF9-\uFFFC\uFFFE-\uFFFF])*$/;
 // RFC 3986 characters, so a URL that Joi uri() rejects fails here too.
 const URI_CHAR = "[\\w\\-.~:/?@!$&'()*+,;=%]";

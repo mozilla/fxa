@@ -71,7 +71,10 @@ export const LinkedAccount = ({
       return;
     }
     try {
-      await adminApi.unlinkAccount(uid);
+      if (!(await adminApi.unlinkAccount(uid, providerId))) {
+        window.alert('No linked account was removed.');
+        return;
+      }
       window.alert('The linked account has been removed.');
       onCleared();
     } catch {
@@ -713,7 +716,8 @@ export const Account = ({
           <TableXHeaders rowHeaders={['Event', 'Timestamp', 'Action']}>
             {linkedAccounts.map((linkedAccount: LinkedAccountType) => (
               <LinkedAccount
-                key={linkedAccount.uid}
+                // every row has the account's uid; one per provider and link
+                key={`${linkedAccount.providerId}-${linkedAccount.authAt}`}
                 {...{
                   uid,
                   providerId: linkedAccount.providerId!,

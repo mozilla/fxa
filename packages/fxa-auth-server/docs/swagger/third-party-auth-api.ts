@@ -12,6 +12,11 @@ const TAGS_THIRD_PARTY_AUTH = {
 const LINKED_ACCOUNT_LOGIN_POST = {
   ...TAGS_THIRD_PARTY_AUTH,
   description: '/linked_account/login',
+  notes: [
+    swaggerText`
+      Signs in with, or creates an account from, a third-party provider: \`google\`, \`apple\` or \`oidc\` (a deployment's own OpenID Connect provider, see \`oidcAuthConfig\`). For \`oidc\`, \`codeVerifier\` is the PKCE code_verifier of the flow and is required, and \`iss\` is the authorization response's iss parameter (RFC 9207) when the provider sends one.
+    `,
+  ],
 };
 
 const LINKED_ACCOUNT_UNLINK_POST = {
@@ -19,6 +24,7 @@ const LINKED_ACCOUNT_UNLINK_POST = {
   description: '/linked_account/unlink',
   notes: [
     '🔒 Authenticated with verified session token (requires a verified account and a verified session)',
+    'Unlinks the provider `google`, `apple` or `oidc` from the account.',
   ],
   plugins: {
     'hapi-swagger': {

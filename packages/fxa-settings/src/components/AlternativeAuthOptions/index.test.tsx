@@ -5,6 +5,7 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
+import * as ReactUtils from 'fxa-react/lib/utils';
 import { Subject } from './mocks';
 import { getDefault } from '../../lib/config';
 
@@ -94,6 +95,58 @@ describe('AlternativeAuthOptions', () => {
       );
       expect(screen.queryByText('or')).not.toBeInTheDocument();
       expect(container).toBeEmptyDOMElement();
+    });
+
+    it('renders the separator and the button of an enabled OpenID Connect provider alone', async () => {
+      const { oidcAuthConfig } = getDefault();
+      renderWithLocalizationProvider(
+        <Subject
+          config={{
+            ...noProviders,
+            oidcAuthConfig: {
+              ...oidcAuthConfig,
+              enabled: true,
+              name: 'Example SSO',
+              clientId: 'fxa',
+              authorizationEndpoint: 'https://sso.example.org/auth',
+            },
+          }}
+        />
+      );
+      expect(screen.getByText('or')).toBeInTheDocument();
+      await screen.findByRole('button', { name: 'Continue with Example SSO' });
+    });
+
+    it('passes onContinueWithOidc to the OpenID Connect button', async () => {
+      const user = userEvent.setup();
+      const hardNavigateSpy = jest
+        .spyOn(ReactUtils, 'hardNavigate')
+        .mockImplementation(() => {});
+      const onContinueWithOidc = jest.fn();
+      const { oidcAuthConfig } = getDefault();
+      renderWithLocalizationProvider(
+        <Subject
+          onContinueWithOidc={onContinueWithOidc}
+          config={{
+            ...noProviders,
+            oidcAuthConfig: {
+              ...oidcAuthConfig,
+              enabled: true,
+              name: 'Example SSO',
+              clientId: 'fxa',
+              authorizationEndpoint: 'https://sso.example.org/auth',
+            },
+          }}
+        />
+      );
+
+      await user.click(
+        await screen.findByRole('button', { name: 'Continue with Example SSO' })
+      );
+
+      expect(onContinueWithOidc).toHaveBeenCalledTimes(1);
+      hardNavigateSpy.mockRestore();
+      sessionStorage.clear();
     });
 
     it('still renders the passkey button when no provider is enabled', () => {

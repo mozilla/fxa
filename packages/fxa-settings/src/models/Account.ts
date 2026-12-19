@@ -829,7 +829,8 @@ export class Account implements AccountData {
     code: string,
     provider: AUTH_PROVIDER = AUTH_PROVIDER.GOOGLE,
     service?: string,
-    metricsContext: MetricsContext = {}
+    metricsContext: MetricsContext = {},
+    oidcOptions?: { codeVerifier?: string; iss?: string }
   ): Promise<{
     uid: hexstring;
     sessionToken: hexstring;
@@ -842,7 +843,9 @@ export class Account implements AccountData {
         code,
         provider,
         service,
-        metricsContext
+        metricsContext,
+        undefined,
+        oidcOptions
       )
     );
   }

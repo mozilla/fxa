@@ -28,6 +28,16 @@ export const ThirdPartyAuthDefault = storyWithProps({
   passwordCreationReason: 'third_party_auth',
 });
 
+export const ThirdPartyAuthOidc = storyWithProps({
+  passwordCreationReason: 'third_party_auth',
+  oidcProvider: { name: 'Example SSO' },
+});
+
+export const ThirdPartyAuthOidcWithoutName = storyWithProps({
+  passwordCreationReason: 'third_party_auth',
+  oidcProvider: { name: '' },
+});
+
 export const OtpDefault = storyWithProps({
   passwordCreationReason: 'otp',
 });

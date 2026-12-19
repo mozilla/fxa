@@ -833,7 +833,7 @@ const FUZZY_EVENTS = new Map([
     },
   ],
   [
-    /^flow\.?(apple|google)?\.(deeplink|oauth-start|oauth-complete|signin-complete)$/,
+    /^flow\.?(apple|google|oidc)?\.(deeplink|oauth-start|oauth-complete|signin-complete)$/,
     {
       group: GROUPS.thirdPartyAuth,
       event: (eventCategory, eventTarget) => {

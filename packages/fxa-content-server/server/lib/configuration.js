@@ -427,6 +427,51 @@ const conf = (module.exports = convict({
       doc: 'Google auth token endpoint',
     },
   },
+  oidcAuthConfig: {
+    enabled: {
+      default: false,
+      env: 'OIDC_AUTH_ENABLED',
+      format: 'switch',
+      doc: 'Show the "Continue with <name>" button of a self-hosted OpenID Connect provider (provider "oidc"). It needs a client id and an authorization endpoint, and the auth server needs its own oidcAuthConfig, from the same OIDC_AUTH_* variables. Off when empty, 0, false, no or off (any case), any other value is on; the auth server reads OIDC_AUTH_ENABLED the same way. See the auth server\'s OIDC_AUTH_ENABLED for the email-linking warning',
+    },
+    name: {
+      default: '',
+      env: 'OIDC_AUTH_NAME',
+      format: String,
+      doc: 'Provider name, shown in the localized "Continue with <name>", in the linked accounts settings and on the "Create password to sync" page ("single sign-on" when empty). Plain text, without < > & " or control characters. Set the same name as the auth server',
+    },
+    logoUrl: {
+      default: '',
+      env: 'OIDC_AUTH_LOGO_URL',
+      format: String,
+      doc: 'Image for the button and the linked accounts settings, best a same-origin path. Another origin has to be in CSP_ALLOWED_IMG_SOURCES, which replaces the default list (repeat its entries), and that host sees the IP address of every visitor of the sign-in page',
+    },
+    clientId: {
+      default: '',
+      env: 'OIDC_AUTH_CLIENT_ID',
+      format: String,
+      doc: 'Client id at the provider',
+    },
+    redirectUri: {
+      default:
+        'http://localhost:3030/post_verify/third_party_auth/callback?provider=oidc',
+      env: 'OIDC_AUTH_REDIRECT_URI',
+      format: String,
+      doc: "Redirect uri registered at the provider; its provider=oidc tells the callback page the provider. It must be the same as the auth server's OIDC_AUTH_REDIRECT_URI, or the code exchange fails",
+    },
+    authorizationEndpoint: {
+      default: '',
+      env: 'OIDC_AUTH_AUTHORIZATION_ENDPOINT',
+      format: String,
+      doc: "The provider's authorization endpoint (authorization_endpoint of its discovery document). Needs HTTPS, except on a loopback host (localhost, *.localhost, 127.0.0.0/8 or [::1]) or with NODE_ENV=development, and may not include a user name or password",
+    },
+    scope: {
+      default: 'openid email',
+      env: 'OIDC_AUTH_SCOPE',
+      format: String,
+      doc: "Scopes requested, space-separated; openid and email are needed. A name claim in the id_token (from profile, which some providers such as Keycloak include by default) replaces the account's display name when an existing account is linked, as with Google",
+    },
+  },
   appleAuthConfig: {
     enabled: {
       default: true,
@@ -1095,6 +1140,50 @@ if (conf.has('http_proxy.host')) {
 if (conf.has('http_proxy.port')) {
   process.env.HTTP_PROXY_PORT = conf.get('http_proxy.port');
   process.env.HTTPS_PROXY_PORT = conf.get('http_proxy.port');
+}
+
+// The sign-in page sends the browser to the oidc provider's authorization
+// endpoint, so it needs HTTPS outside development (a provider on a loopback
+// host is fine). Unlike the auth server's check, this one counts *.localhost
+// as loopback: the browser resolves this URL, and browsers keep those names
+// on loopback. The URL is in every visitor's page, so it can't hold a user
+// name or password. The provider's name ends up in the page.
+if (conf.get('oidcAuthConfig.enabled')) {
+  const { name, authorizationEndpoint } = conf.get('oidcAuthConfig');
+  if (authorizationEndpoint) {
+    let endpoint;
+    try {
+      endpoint = new URL(authorizationEndpoint);
+    } catch (e) {
+      endpoint = undefined;
+    }
+    const loopback =
+      !!endpoint &&
+      (endpoint.hostname === 'localhost' ||
+        endpoint.hostname.endsWith('.localhost') ||
+        endpoint.hostname === '[::1]' ||
+        /^127(\.\d{1,3}){3}$/.test(endpoint.hostname));
+    if (
+      !endpoint ||
+      endpoint.username ||
+      endpoint.password ||
+      !(
+        endpoint.protocol === 'https:' ||
+        (endpoint.protocol === 'http:' &&
+          (loopback || conf.get('env') === 'development'))
+      )
+    ) {
+      throw new Error(
+        "Config 'oidcAuthConfig.authorizationEndpoint' must be an https URL without a user name or password (http only on a loopback host or with NODE_ENV=development)"
+      );
+    }
+  }
+  // eslint-disable-next-line no-control-regex
+  if (/[<>&"\u0000-\u001f\u007f]/.test(name)) {
+    throw new Error(
+      "Config 'oidcAuthConfig.name' must be plain text, without < > & \" or control characters"
+    );
+  }
 }
 
 // TODO: convict 6+ doesn't like the schema definition we've got

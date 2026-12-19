@@ -41,8 +41,11 @@ import { QueryParams } from '../../..';
 import { queryParamsToMetricsContext } from '../../../lib/metrics';
 import {
   isThirdPartyAuthCallbackIntegration,
+  THIRD_PARTY_AUTH_CODE_VERIFIER_KEY,
   THIRD_PARTY_AUTH_NONCE_KEY,
+  thirdPartyAuthSessionMarker,
 } from '../../../models/integrations/third-party-auth-callback-integration';
+import { AUTH_PROVIDER } from 'fxa-auth-client/browser';
 import VerificationMethods from '../../../constants/verification-methods';
 import VerificationReasons from '../../../constants/verification-reasons';
 import { currentAccount } from '../../../lib/cache';
@@ -90,7 +93,11 @@ const ThirdPartyAuthCallback = ({
   const mounted = useMounted();
 
   const storeLinkedAccountData = useCallback(
-    async (linkedAccount: LinkedAccountData, needsVerification = false) => {
+    async (
+      linkedAccount: LinkedAccountData,
+      provider: AUTH_PROVIDER,
+      needsVerification = false
+    ) => {
       const accountData: StoredAccountData = {
         email: linkedAccount.email,
         uid: linkedAccount.uid,
@@ -99,6 +106,11 @@ const ThirdPartyAuthCallback = ({
         verified: !needsVerification,
         sessionVerified: !needsVerification,
         metricsEnabled: true,
+        // Lets the set-password page name the provider for this session
+        thirdPartyAuth: {
+          provider,
+          session: thirdPartyAuthSessionMarker(linkedAccount.sessionToken),
+        },
       };
       return storeAccountData(accountData);
     },
@@ -199,12 +211,20 @@ const ThirdPartyAuthCallback = ({
       return;
     }
 
-    const { code: thirdPartyOAuthCode, provider } =
-      integration.thirdPartyAuthParams();
+    const {
+      code: thirdPartyOAuthCode,
+      provider,
+      iss,
+    } = integration.thirdPartyAuthParams();
 
     // Redeem only a code from a flow this tab started (login CSRF).
     const nonce = sessionStorage.getItem(THIRD_PARTY_AUTH_NONCE_KEY);
     sessionStorage.removeItem(THIRD_PARTY_AUTH_NONCE_KEY);
+    // The oidc flow also left its PKCE code_verifier in this tab. An oidc
+    // code is redeemed only with it, and it only with an oidc code.
+    const codeVerifier =
+      sessionStorage.getItem(THIRD_PARTY_AUTH_CODE_VERIFIER_KEY) ?? undefined;
+    sessionStorage.removeItem(THIRD_PARTY_AUTH_CODE_VERIFIER_KEY);
 
     const phase = thirdPartyCallbackPhase({
       isCallbackIntegration: true,
@@ -219,6 +239,11 @@ const ThirdPartyAuthCallback = ({
     }
 
     if (phase !== 'redeem' || !thirdPartyOAuthCode) {
+      return;
+    }
+
+    if ((provider === AUTH_PROVIDER.OIDC) !== !!codeVerifier) {
+      navigateWithQuery('/');
       return;
     }
 
@@ -246,13 +271,14 @@ const ThirdPartyAuthCallback = ({
             // If we don't do this, we will lose metrics.
             flowId,
             flowBeginTime,
-          })
+          }),
+          provider === AUTH_PROVIDER.OIDC ? { codeVerifier, iss } : undefined
         );
 
       const totpRequired =
         linkedAccount.verificationMethod === VerificationMethods.TOTP_2FA;
 
-      await storeLinkedAccountData(linkedAccount, totpRequired);
+      await storeLinkedAccountData(linkedAccount, provider, totpRequired);
 
       setCurrentAccount(linkedAccount.uid);
 
@@ -312,6 +338,7 @@ const ThirdPartyAuthCallback = ({
       // Synchronous, so a malformed state throws to the error boundary.
       if (integration.getError()) {
         sessionStorage.removeItem(THIRD_PARTY_AUTH_NONCE_KEY);
+        sessionStorage.removeItem(THIRD_PARTY_AUTH_CODE_VERIFIER_KEY);
         const fxaParams = integration.getFxAParams();
         return switchIntegration(`/${fxaParams.toString()}`);
       }

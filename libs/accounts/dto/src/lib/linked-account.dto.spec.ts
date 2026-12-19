@@ -48,6 +48,13 @@ describe('linkedAccountLoginRequestSchema', () => {
   it.each([
     { provider: 'google', code: '123' },
     { provider: 'apple', idToken: 'a-b.c_d.e' },
+    {
+      provider: 'oidc',
+      code: '123',
+      codeVerifier: 'a'.repeat(43),
+      iss: 'https://sso.example.org/realms/fxa',
+    },
+    { provider: 'oidc', code: '123', codeVerifier: '-._~Az09'.repeat(16) },
   ])('accepts %j', (value) => {
     expect(linkedAccountLoginRequestSchema.parse(value)).toEqual(value);
   });
@@ -62,7 +69,14 @@ describe('linkedAccountLoginRequestSchema', () => {
     ).toEqual({ provider: 'google', code: '123' });
   });
 
-  it.each([{}, { provider: 'google', idToken: 'nope' }])('rejects %j', (v) => {
+  it.each([
+    {},
+    { provider: 'google', idToken: 'nope' },
+    { provider: 'oidc', code: '123', codeVerifier: 'a'.repeat(42) },
+    { provider: 'oidc', code: '123', codeVerifier: 'a'.repeat(129) },
+    { provider: 'oidc', code: '123', codeVerifier: `${'a'.repeat(42)}+` },
+    { provider: 'oidc', code: '123', iss: '' },
+  ])('rejects %j', (v) => {
     expect(linkedAccountLoginRequestSchema.safeParse(v).success).toBe(false);
   });
 });

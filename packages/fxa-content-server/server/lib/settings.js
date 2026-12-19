@@ -95,6 +95,7 @@ const settingsConfig = {
   },
   googleAuthConfig: config.get('googleAuthConfig'),
   appleAuthConfig: config.get('appleAuthConfig'),
+  oidcAuthConfig: config.get('oidcAuthConfig'),
   glean: { ...config.get('glean'), appDisplayVersion: config.get('version') },
   redirectAllowlist: config.get('redirect_check.allow_list'),
   pairing: {

@@ -26,6 +26,7 @@ export const SetPassword = ({
   integration,
   passwordCreationReason = 'third_party_auth',
   gleanReason = passwordCreationReason,
+  oidcProvider,
 }: SetPasswordProps) => {
   const ftlMsgResolver = useFtlMsgResolver();
   const [createPasswordLoading, setCreatePasswordLoading] =
@@ -130,6 +131,25 @@ export const SetPassword = ({
           hardcoded copy (which differs per path) is the no-CMS fallback. */}
       {cmsDescription ? (
         <p className="text-sm mt-6 mb-5">{cmsDescription}</p>
+      ) : passwordCreationReason === 'third_party_auth' && oidcProvider ? (
+        oidcProvider.name ? (
+          <FtlMsg
+            id="set-password-info-oidc"
+            vars={{ providerName: oidcProvider.name }}
+          >
+            <p className="text-sm mt-6 mb-5">
+              This encrypts your data. It needs to be different from your{' '}
+              {oidcProvider.name} account password.
+            </p>
+          </FtlMsg>
+        ) : (
+          <FtlMsg id="set-password-info-oidc-default">
+            <p className="text-sm mt-6 mb-5">
+              This encrypts your data. It needs to be different from your single
+              sign-on password.
+            </p>
+          </FtlMsg>
+        )
       ) : passwordCreationReason === 'third_party_auth' ? (
         <FtlMsg id="set-password-info-v2">
           <p className="text-sm mt-6 mb-5">

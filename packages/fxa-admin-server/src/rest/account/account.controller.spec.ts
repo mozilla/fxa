@@ -751,6 +751,50 @@ describe('AccountController', () => {
     });
   });
 
+  describe('unlinkAccount', () => {
+    let linkedAccountQuery: { delete: jest.Mock; where: jest.Mock };
+
+    beforeEach(() => {
+      linkedAccountQuery = {
+        delete: jest.fn().mockReturnThis(),
+        where: jest.fn().mockResolvedValue(1),
+      };
+      (db as any).linkedAccounts = {
+        query: jest.fn().mockReturnValue(linkedAccountQuery),
+      };
+    });
+
+    it.each([1, 2, 3])(
+      'deletes the link of provider %i',
+      async (providerId) => {
+        expect(
+          await controller.unlinkAccount(MOCK_UID, providerId, MOCK_USER)
+        ).toBe(true);
+        expect(linkedAccountQuery.where).toHaveBeenCalledWith({
+          uid: expect.any(Buffer),
+          providerId,
+        });
+      }
+    );
+
+    it('returns false when there was no such link', async () => {
+      linkedAccountQuery.where.mockResolvedValue(0);
+      expect(await controller.unlinkAccount(MOCK_UID, 3, MOCK_USER)).toBe(
+        false
+      );
+    });
+
+    it.each([undefined, 0, 4, '1'])(
+      'refuses the provider %p',
+      async (providerId) => {
+        await expect(
+          controller.unlinkAccount(MOCK_UID, providerId as any, MOCK_USER)
+        ).rejects.toThrow('Unknown linked account provider');
+        expect(linkedAccountQuery.delete).not.toHaveBeenCalled();
+      }
+    );
+  });
+
   describe('unsubscribeFromMailingLists', () => {
     const PRIMARY_EMAIL = 'primary@example.com';
 

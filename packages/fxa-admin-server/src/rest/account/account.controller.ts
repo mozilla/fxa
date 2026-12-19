@@ -66,6 +66,7 @@ import {
 } from '../../event-logging/event-logging.service';
 import { AccountEvent as AccountEventType } from '../model/account-events.model';
 import { BounceType, BounceSubType } from '../model/email-bounces.model';
+import { ProviderId } from '../model/linked-account.model';
 import { BasketService } from '../../newsletters/basket.service';
 import { FidoMdsService } from '../../backend/fido-mds.service';
 import { SubscriptionsService } from '../../subscriptions/subscriptions.service';
@@ -701,14 +702,22 @@ export class AccountController {
   @Post('unlink')
   public async unlinkAccount(
     @Body('uid') uid: string,
+    @Body('providerId') providerId: number,
     @CurrentUser() user: string
   ) {
+    if (
+      ![ProviderId.GOOGLE, ProviderId.APPLE, ProviderId.OIDC].includes(
+        providerId
+      )
+    ) {
+      throw new BadRequestException('Unknown linked account provider');
+    }
     const result = await this.db.linkedAccounts
       .query()
       .delete()
       .where({
         uid: uuidTransformer.to(uid),
-        providerId: 1,
+        providerId,
       });
     return !!result;
   }

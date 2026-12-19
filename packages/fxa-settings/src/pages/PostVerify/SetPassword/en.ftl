@@ -5,6 +5,11 @@
 set-password-heading-v2 = Create password to sync
 # "This" refers to the heading, "Create password to sync"
 set-password-info-v2 = This encrypts your data. It needs to be different from your { -brand-google } or { -brand-apple } account password.
+# "This" refers to the heading, "Create password to sync". Shown after signing in with a sign-in provider set up by the people running this site (OpenID Connect single sign-on)
+# $providerName (String) - the provider's name, as they configured it, e.g. "Example SSO"
+set-password-info-oidc = This encrypts your data. It needs to be different from your { $providerName } account password.
+# "This" refers to the heading, "Create password to sync". Shown after signing in with a sign-in provider set up by the people running this site, when they gave it no name
+set-password-info-oidc-default = This encrypts your data. It needs to be different from your single sign-on password.
 
 ## SetPassword page for passwordless flow
 ## Users who signed in via passwordless OTP and need to create a password for Sync

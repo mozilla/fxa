@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import AuthClient from 'fxa-auth-client/browser';
+import AuthClient, { AUTH_PROVIDER } from 'fxa-auth-client/browser';
 import Storage from './storage';
 import { dispatchStorageEvent } from './account-storage';
 import firefox from './channels/firefox';
@@ -64,6 +64,14 @@ export interface StoredAccountData {
   alertText?: string;
   displayName?: string;
   hasPassword?: boolean;
+  /**
+   * The provider of the third-party sign-in that made a session, for the
+   * set-password page's copy. `session` is the first 8 characters of that
+   * session's token, not the token: enough to tell it from a later
+   * session's, and harmless if it outlives the session. A new session leaves
+   * it stale, so it needs no clearing.
+   */
+  thirdPartyAuth?: { provider: AUTH_PROVIDER; session: string };
   /** Profile scopes shown, by client id then scope. Shared with Backbone. */
   permissions?: Record<string, Record<string, boolean>>;
   /** Legacy form of `permissions`, still read for accounts that hold it. */

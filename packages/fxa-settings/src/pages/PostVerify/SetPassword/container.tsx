@@ -28,6 +28,8 @@ import GleanMetrics from '../../../lib/glean';
 import { QueryParams } from '../../..';
 import { queryParamsToMetricsContext } from '../../../lib/metrics';
 import AppLayout from '../../../components/AppLayout';
+import { AUTH_PROVIDER } from 'fxa-auth-client/browser';
+import { thirdPartyAuthSessionMarker } from '../../../models/integrations/third-party-auth-callback-integration';
 
 // Accounts that already have a password sign in instead; `origin` lets
 // /signin say the sign-in is for Sync setup.
@@ -119,6 +121,16 @@ const SetPasswordContainer = ({
   const machineOn =
     machine?.state?.name === 'authenticating' &&
     isSigninMachineEnabled(integration, location.search, config);
+
+  // The copy names the oidc provider when the current account's session
+  // came from signing in with it.
+  const thirdPartyAuth = storedLocalAccount?.thirdPartyAuth;
+  const oidcProvider =
+    thirdPartyAuth?.provider === AUTH_PROVIDER.OIDC &&
+    !!sessionToken &&
+    thirdPartyAuth.session === thirdPartyAuthSessionMarker(sessionToken)
+      ? { name: config.oidcAuthConfig?.name?.trim() || '' }
+      : undefined;
 
   const getKeyFetchToken = useCallback(
     async (authPW: string, email: string, sessionToken: string) => {
@@ -379,6 +391,7 @@ const SetPasswordContainer = ({
         integration,
         passwordCreationReason,
         gleanReason,
+        oidcProvider,
       }}
     />
   );

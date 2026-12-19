@@ -11,6 +11,7 @@ import { MOCK_LINKED_ACCOUNTS } from '../LinkedAccounts/mocks';
 import { LinkedAccountProviderIds } from '../../../lib/types';
 import { withLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
 import GleanMetrics from '../../../lib/glean';
+import { getDefault } from '../../../lib/config';
 
 jest.mock('../../../lib/glean', () => ({
   __esModule: true,
@@ -90,6 +91,75 @@ describe('#integration - Linked Accounts', () => {
 
     expect(await screen.findByText('Linked Accounts')).toBeTruthy();
     expect(await screen.findByText('Google')).toBeTruthy();
+  });
+
+  it('shows the configured name and logo of an OpenID Connect provider', async () => {
+    const account = {
+      hasPassword: true,
+      linkedAccounts: [
+        { providerId: LinkedAccountProviderIds.Oidc, authAt: 1, enabled: true },
+      ],
+    } as unknown as Account;
+    const config = getDefault();
+    config.oidcAuthConfig = {
+      ...config.oidcAuthConfig,
+      enabled: true,
+      name: 'Example SSO',
+      logoUrl: '/images/sso.svg',
+    };
+    renderWithRouter(
+      <AppContext.Provider value={mockAppContext({ account, config })}>
+        <LinkedAccounts />
+      </AppContext.Provider>
+    );
+
+    expect(await screen.findByTestId('provider-name')).toHaveTextContent(
+      'Example SSO'
+    );
+    expect(
+      screen.getByTestId('settings-linked-account').querySelector('img')
+    ).toHaveAttribute('src', '/images/sso.svg');
+  });
+
+  it('falls back to a generic name for an OpenID Connect provider without one', async () => {
+    const account = {
+      hasPassword: true,
+      linkedAccounts: [
+        { providerId: LinkedAccountProviderIds.Oidc, authAt: 1, enabled: true },
+      ],
+    } as unknown as Account;
+    renderWithRouter(
+      <AppContext.Provider value={mockAppContext({ account })}>
+        <LinkedAccounts />
+      </AppContext.Provider>
+    );
+
+    expect(await screen.findByTestId('provider-name')).toHaveTextContent(
+      'Single sign-on'
+    );
+  });
+
+  it('shows one entry for several links to the same provider', async () => {
+    // e.g. links to an OpenID Connect provider before and after an issuer change
+    const consoleError = jest.spyOn(console, 'error');
+    const account = {
+      hasPassword: true,
+      linkedAccounts: [
+        { providerId: LinkedAccountProviderIds.Oidc, authAt: 1, enabled: true },
+        { providerId: LinkedAccountProviderIds.Oidc, authAt: 2, enabled: true },
+      ],
+    } as unknown as Account;
+    renderWithRouter(
+      <AppContext.Provider value={mockAppContext({ account })}>
+        <LinkedAccounts />
+      </AppContext.Provider>
+    );
+
+    expect(
+      await screen.findAllByTestId('settings-linked-account')
+    ).toHaveLength(1);
+    expect(consoleError.mock.calls.flat().join(' ')).not.toContain('same key');
+    consoleError.mockRestore();
   });
 
   it('does not render linked accounts section if no linked accounts', async () => {

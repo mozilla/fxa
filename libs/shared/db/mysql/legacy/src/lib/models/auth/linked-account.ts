@@ -9,12 +9,15 @@ export const PROVIDER = {
   __fxa__unmapped: 0,
   google: 1,
   apple: 2,
+  oidc: 3,
 } as const;
 export type Provider = keyof typeof PROVIDER;
 export const PROVIDER_NAME = {
   __fxa__unmapped: 'Unknown',
   google: 'Google',
   apple: 'Apple',
+  // A deployment's own provider: its configured name replaces this one
+  oidc: 'OpenID Connect',
 } as const;
 
 export class LinkedAccount extends BaseAuthModel {

@@ -571,7 +571,7 @@ module.exports.newsletters = isA
 module.exports.thirdPartyProvider = isA
   .string()
   .max(256)
-  .allow('google', 'apple')
+  .allow('google', 'apple', 'oidc')
   .required();
 
 module.exports.thirdPartyIdToken = module.exports.jwt.optional();

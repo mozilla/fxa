@@ -7,7 +7,8 @@ import * as CacheModule from '../../../lib/cache';
 import * as SetPasswordModule from '.';
 import { StoredAccountData } from '../../../lib/storage-utils';
 
-import AuthClient from 'fxa-auth-client/browser';
+import AuthClient, { AUTH_PROVIDER } from 'fxa-auth-client/browser';
+import { thirdPartyAuthSessionMarker } from '../../../models/integrations/third-party-auth-callback-integration';
 import {
   MOCK_AUTH_PW,
   MOCK_EMAIL,
@@ -35,10 +36,12 @@ import firefox from '../../../lib/channels/firefox';
 import GleanMetrics from '../../../lib/glean';
 import { mockUseFxAStatus } from '../../../lib/hooks/useFxAStatus/mocks';
 import * as SigninUtils from '../../Signin/utils';
+import { getDefault } from '../../../lib/config';
 
 jest.mock('../../../models', () => ({
   ...jest.requireActual('../../../models'),
   useAuthClient: jest.fn(),
+  useConfig: jest.fn(),
   useSensitiveDataClient: jest.fn(),
 }));
 
@@ -120,6 +123,7 @@ function mockModelsModule() {
   (ModelsModule.useSensitiveDataClient as jest.Mock).mockImplementation(
     () => mockSensitiveDataClient
   );
+  (ModelsModule.useConfig as jest.Mock).mockImplementation(() => getDefault());
   (useOAuthKeysCheck as jest.Mock).mockImplementation(() => ({
     oAuthKeysCheckError: null,
   }));
@@ -292,6 +296,72 @@ describe('SetPassword-container', () => {
       expect(mockNavigate).toHaveBeenCalledWith('/signin', SIGNIN_REDIRECT);
     });
     expect(SetPasswordModule.default).not.toHaveBeenCalled();
+  });
+
+  describe('oidc provider copy', () => {
+    const OIDC_AUTH_CONFIG = {
+      ...getDefault().oidcAuthConfig,
+      enabled: true,
+      name: ' Example SSO ',
+      clientId: 'fxa',
+      authorizationEndpoint: 'https://sso.example.org/auth',
+    };
+    function mockConfig({ oidcAuthConfig = OIDC_AUTH_CONFIG } = {}) {
+      (ModelsModule.useConfig as jest.Mock).mockReturnValue({
+        ...getDefault(),
+        oidcAuthConfig,
+      });
+    }
+    // The record of a third-party sign-in, the session it was issued for
+    // given by its token
+    function signedInWith(provider: AUTH_PROVIDER, sessionToken: string) {
+      mockCurrentAccount({
+        ...MOCK_STORED_ACCOUNT,
+        thirdPartyAuth: {
+          provider,
+          session: thirdPartyAuthSessionMarker(sessionToken),
+        },
+      });
+    }
+    async function renderedOidcProvider() {
+      render();
+      await waitFor(() => {
+        expect(SetPasswordModule.default).toHaveBeenCalled();
+      });
+      return currentSetPasswordProps?.oidcProvider;
+    }
+
+    beforeEach(() => {
+      mockConfig();
+    });
+
+    it('does not name the oidc provider without a record', async () => {
+      expect(await renderedOidcProvider()).toBeUndefined();
+    });
+
+    it('names the oidc provider that made the current session', async () => {
+      signedInWith(AUTH_PROVIDER.OIDC, MOCK_SESSION_TOKEN);
+      expect(await renderedOidcProvider()).toEqual({ name: 'Example SSO' });
+    });
+
+    it('passes an empty name when the oidc provider has none', async () => {
+      mockConfig({ oidcAuthConfig: { ...OIDC_AUTH_CONFIG, name: ' ' } });
+      signedInWith(AUTH_PROVIDER.OIDC, MOCK_SESSION_TOKEN);
+      expect(await renderedOidcProvider()).toEqual({ name: '' });
+    });
+
+    it('does not name the oidc provider for a later session', async () => {
+      signedInWith(AUTH_PROVIDER.OIDC, 'f'.repeat(64));
+      expect(await renderedOidcProvider()).toBeUndefined();
+    });
+
+    it.each([[AUTH_PROVIDER.GOOGLE], [AUTH_PROVIDER.APPLE]])(
+      'does not name the oidc provider when %s made the session',
+      async (provider) => {
+        signedInWith(provider, MOCK_SESSION_TOKEN);
+        expect(await renderedOidcProvider()).toBeUndefined();
+      }
+    );
   });
 
   // Firefox deep-links here, so unlike the cached sign-in path nothing has
