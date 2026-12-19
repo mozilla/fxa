@@ -40,9 +40,25 @@ interface ResetFacts {
 }
 
 // Pages pass these as secrets; the executor writes them into history state.
-const RESET_TOKEN_KEYS = ['code', 'token', 'accountResetToken'];
+// The key hint is user text, so it stays out of state too.
+const RESET_TOKEN_KEYS = [
+  'code',
+  'token',
+  'accountResetToken',
+  'recoveryKeyHint',
+];
 // kB stays in sensitiveDataClient, so it is never copied into state either.
 const SECRET_KEYS = [...RESET_TOKEN_KEYS, 'kB'];
+
+// The fields each page hands on. A stale totpExists would ask for 2FA twice.
+const KEY_RESET_FIELDS = [
+  'email',
+  'emailToHashWith',
+  'estimatedSyncDeviceCount',
+  'hasPasskey',
+  'hasPasskeyWraps',
+];
+const RESET_FIELDS = [...KEY_RESET_FIELDS, 'recoveryKeyExists', 'uid'];
 
 const TOKEN_FREE_ROUTES = ['/reset_password', '/confirm_reset_password'];
 
@@ -94,6 +110,12 @@ const PATHS = Object.fromEntries(
 function withoutSecrets(fields: Fields): Fields {
   return Object.fromEntries(
     Object.entries(fields).filter(([key]) => !SECRET_KEYS.includes(key))
+  );
+}
+
+function pick(fields: Fields, keys: string[]): Fields {
+  return Object.fromEntries(
+    Object.entries(fields).filter(([key]) => keys.includes(key))
   );
 }
 
@@ -159,7 +181,7 @@ function afterResetComplete(
       return leave({
         type: 'NAVIGATE',
         to: route,
-        state: { email },
+        state: { email: context.emailToHashWith || email },
         withQuery: true,
       });
     case '/reset_password_verified':
@@ -231,11 +253,14 @@ export function reduceReset(
       });
 
     case 'resetPassword.confirmOtp RESET_OTP_VERIFIED': {
-      const next = { email: context.email, ...withoutSecrets(payload) };
       const route = routeAfterResetOtp({
         totpExists: payload.totpExists as boolean | undefined,
         recoveryKeyExists: payload.recoveryKeyExists as boolean | undefined,
       });
+      const next = pick({ ...payload, email: context.email }, RESET_FIELDS);
+      if (route === '/account_recovery_confirm_key') {
+        next.totpExists = payload.totpExists;
+      }
       return go(ROUTES[route].name, next, true);
     }
     case 'resetPassword.confirmOtp USE_DIFFERENT_ACCOUNT':
@@ -247,26 +272,29 @@ export function reduceReset(
       });
 
     case 'resetPassword.confirmTotp RESET_2FA_OK':
-    case 'resetPassword.recoveryPhone RESET_2FA_OK':
     case 'resetPassword.confirmBackupCode RESET_2FA_OK':
+      return go('resetPassword.newPassword', pick(context, RESET_FIELDS), true);
+    case 'resetPassword.recoveryPhone RESET_2FA_OK':
       return go('resetPassword.newPassword', context, true);
     case 'resetPassword.confirmTotp TROUBLE_WITH_CODE':
-      return go('resetPassword.recoveryChoice', context);
+      return go('resetPassword.recoveryChoice', pick(context, RESET_FIELDS));
     case 'resetPassword.confirmTotp USE_DIFFERENT_ACCOUNT':
       return leave({ type: 'NAVIGATE', to: '/', withQuery: true });
 
     case 'resetPassword.recoveryChoice RECOVERY_METHODS_LOADED':
     case 'resetPassword.recoveryChoice RECOVERY_METHODS_FAILED':
       return reduceRecoveryMethods(context, event);
-    case 'resetPassword.recoveryChoice PHONE_CODE_SENT':
+    case 'resetPassword.recoveryChoice PHONE_CODE_SENT': {
+      const { autoSendAttempted, ...rest } = context;
       // The auto-send replaces the choice page so Back does not send again.
       return go(
         'resetPassword.recoveryPhone',
-        { ...context, sendError: payload.sendError },
-        !!context.autoSendAttempted
+        { ...rest, sendError: payload.sendError },
+        !!autoSendAttempted
       );
+    }
     case 'resetPassword.recoveryChoice CHOOSE_BACKUP_CODE':
-      return go('resetPassword.confirmBackupCode', context);
+      return go('resetPassword.confirmBackupCode', pick(context, RESET_FIELDS));
 
     case 'resetPassword.recoveryPhone USE_BACKUP_CODE':
       return go('resetPassword.confirmBackupCode', context);
@@ -274,7 +302,10 @@ export function reduceReset(
     case 'resetPassword.confirmRecoveryKey RECOVERY_KEY_OK':
       return go(
         'resetPassword.newPasswordWithKey',
-        { ...context, recoveryKeyId: payload.recoveryKeyId },
+        {
+          ...pick(context, KEY_RESET_FIELDS),
+          recoveryKeyId: payload.recoveryKeyId,
+        },
         true
       );
     case 'resetPassword.confirmRecoveryKey RECOVERY_KEY_LOST':
@@ -282,7 +313,7 @@ export function reduceReset(
         context.totpExists
           ? 'resetPassword.confirmTotp'
           : 'resetPassword.newPassword',
-        context
+        pick(context, RESET_FIELDS)
       );
 
     case 'resetPassword.newPassword USE_RECOVERY_KEY':

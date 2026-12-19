@@ -6,7 +6,7 @@ import { AuthUiErrors } from '../auth-errors/auth-errors';
 import type { EffectEnv } from './effects';
 import { RESET_DONE, ResetStateName, resetSlice } from './reset-slice';
 import { AUTH_MACHINE_SLICES } from './slices';
-import type { AuthMachineEvent, Transition } from './types';
+import type { AuthMachineEvent, AuthMachineState, Transition } from './types';
 
 const email = 'user@example.com';
 const tokens = {
@@ -64,6 +64,20 @@ describe('resetSlice', () => {
       }
     );
 
+    it.each<[string, Record<string, unknown>]>([
+      ['/confirm_reset_password', { metricsContext: {} }],
+      ['/complete_reset_password', { email, code: '1' }],
+      ['/complete_reset_password', { email, token: 't' }],
+      [
+        '/account_recovery_reset_password',
+        { accountResetToken: 'a', recoveryKeyId: 'k' },
+      ],
+      ['/account_recovery_reset_password', { email, accountResetToken: 'a' }],
+      ['/account_recovery_reset_password', { email, recoveryKeyId: 'k' }],
+    ])('%s -> null when only %j is present', (path, partial) => {
+      expect(resetSlice.stateFromRoute(path, partial)).toBeNull();
+    });
+
     it('/reset_password needs no state', () => {
       expect(resetSlice.stateFromRoute('/reset_password', null)).toEqual({
         name: 'resetPassword.enterEmail',
@@ -80,10 +94,11 @@ describe('resetSlice', () => {
       ).toBe('resetPassword.confirmRecoveryKey');
     });
 
-    it('keeps tokens and kB out of the context', () => {
+    it('keeps tokens, the key hint and kB out of the context', () => {
       const state = resetSlice.stateFromRoute('/complete_reset_password', {
         ...context,
         ...tokens,
+        recoveryKeyHint: 'hint',
         kB: 'kB',
       });
       expect(state?.context).toEqual(context);
@@ -117,6 +132,7 @@ describe('resetSlice', () => {
         totpExists | recoveryKeyExists | expected
         ${true}    | ${false}          | ${['resetPassword.confirmTotp', '/confirm_totp_reset_password']}
         ${false}   | ${true}           | ${['resetPassword.confirmRecoveryKey', '/account_recovery_confirm_key']}
+        ${true}    | ${true}           | ${['resetPassword.confirmRecoveryKey', '/account_recovery_confirm_key']}
         ${false}   | ${false}          | ${['resetPassword.newPassword', '/complete_reset_password']}
       `(
         'totpExists=$totpExists, recoveryKeyExists=$recoveryKeyExists -> $expected.0',
@@ -124,14 +140,18 @@ describe('resetSlice', () => {
           const facts = {
             uid: 'abc123',
             emailToHashWith: email,
-            totpExists,
             recoveryKeyExists,
           };
-          const next = { email, ...facts };
+          // Only the recovery key page reads totpExists.
+          const next = {
+            email,
+            ...facts,
+            ...(to === '/account_recovery_confirm_key' && { totpExists }),
+          };
           expect(
             reduce(
               'resetPassword.confirmOtp',
-              { type: 'RESET_OTP_VERIFIED', ...facts },
+              { type: 'RESET_OTP_VERIFIED', ...facts, totpExists },
               { email, metricsContext: {} }
             )
           ).toEqual({
@@ -144,7 +164,7 @@ describe('resetSlice', () => {
       it('drops tokens a page puts in the event', () => {
         const transition = reduce(
           'resetPassword.confirmOtp',
-          { type: 'RESET_OTP_VERIFIED', ...tokens },
+          { type: 'RESET_OTP_VERIFIED', ...tokens, recoveryKeyHint: 'hint' },
           { email }
         );
         expect(transition?.state.context).toEqual({ email });
@@ -176,6 +196,27 @@ describe('resetSlice', () => {
         state: { name: 'resetPassword.newPassword', context },
         effects: navigate('/complete_reset_password', context, true),
       });
+    });
+
+    it('confirmBackupCode: RESET_2FA_OK drops the phone fields', () => {
+      expect(
+        reduce(
+          'resetPassword.confirmBackupCode',
+          { type: 'RESET_2FA_OK' },
+          { ...context, lastFourPhoneDigits: '1234', numBackupCodes: 3 }
+        )?.state.context
+      ).toEqual(context);
+    });
+
+    it('recoveryPhone: RESET_2FA_OK keeps the phone fields', () => {
+      const phoneContext = { ...context, lastFourPhoneDigits: '1234' };
+      expect(
+        reduce(
+          'resetPassword.recoveryPhone',
+          { type: 'RESET_2FA_OK' },
+          phoneContext
+        )?.state.context
+      ).toEqual(phoneContext);
     });
 
     it('confirmTotp: TROUBLE_WITH_CODE -> recoveryChoice (push)', () => {
@@ -281,11 +322,11 @@ describe('resetSlice', () => {
         ).toEqual({
           state: {
             name: 'resetPassword.recoveryPhone',
-            context: { ...phoneContext, autoSendAttempted: true, sendError },
+            context: { ...phoneContext, sendError },
           },
           effects: navigate(
             '/reset_password_recovery_phone',
-            { ...phoneContext, autoSendAttempted: true, sendError },
+            { ...phoneContext, sendError },
             true
           ),
         });
@@ -304,7 +345,11 @@ describe('resetSlice', () => {
 
       it('CHOOSE_BACKUP_CODE -> confirmBackupCode (push)', () => {
         expect(
-          reduce('resetPassword.recoveryChoice', { type: 'CHOOSE_BACKUP_CODE' })
+          reduce(
+            'resetPassword.recoveryChoice',
+            { type: 'CHOOSE_BACKUP_CODE' },
+            phoneContext
+          )
         ).toEqual({
           state: { name: 'resetPassword.confirmBackupCode', context },
           effects: navigate('/confirm_backup_code_reset_password', context),
@@ -322,13 +367,18 @@ describe('resetSlice', () => {
     });
 
     it('confirmRecoveryKey: RECOVERY_KEY_OK -> newPasswordWithKey', () => {
-      const next = { ...context, recoveryKeyId: 'keyId' };
+      const { uid, ...rest } = context;
+      const next = { ...rest, recoveryKeyId: 'keyId' };
       expect(
-        reduce('resetPassword.confirmRecoveryKey', {
-          type: 'RECOVERY_KEY_OK',
-          recoveryKeyId: 'keyId',
-          accountResetToken: 'accountResetToken',
-        })
+        reduce(
+          'resetPassword.confirmRecoveryKey',
+          {
+            type: 'RECOVERY_KEY_OK',
+            recoveryKeyId: 'keyId',
+            accountResetToken: 'accountResetToken',
+          },
+          { ...context, recoveryKeyExists: true, totpExists: true }
+        )
       ).toEqual({
         state: { name: 'resetPassword.newPasswordWithKey', context: next },
         effects: navigate('/account_recovery_reset_password', next, true),
@@ -350,11 +400,28 @@ describe('resetSlice', () => {
             keyContext
           )
         ).toEqual({
-          state: { name, context: keyContext },
-          effects: navigate(to, keyContext),
+          state: { name, context },
+          effects: navigate(to, context),
         });
       }
     );
+
+    it('a second RECOVERY_KEY_LOST after 2FA does not ask for 2FA again', () => {
+      const events: AuthMachineEvent[] = [
+        { type: 'RECOVERY_KEY_LOST' },
+        { type: 'RESET_2FA_OK' },
+        { type: 'USE_RECOVERY_KEY' },
+        { type: 'RECOVERY_KEY_LOST' },
+      ];
+      const end = events.reduce<AuthMachineState>(
+        (state, event) => resetSlice.reduce(state, event, {})!.state,
+        {
+          name: 'resetPassword.confirmRecoveryKey',
+          context: { ...context, totpExists: true },
+        }
+      );
+      expect(end.name).toBe('resetPassword.newPassword');
+    });
 
     it('newPassword: USE_RECOVERY_KEY -> confirmRecoveryKey', () => {
       expect(
@@ -423,6 +490,21 @@ describe('resetSlice', () => {
             withQuery: true,
           },
         ]);
+      });
+
+      it('newPasswordWithKey, verified, sends the original email', () => {
+        expect(
+          reduce('resetPassword.newPasswordWithKey', ok(true), {
+            email,
+            emailToHashWith: 'original@example.com',
+          })?.effects[0]
+        ).toMatchObject({ state: { email: 'original@example.com' } });
+      });
+
+      it('newPasswordWithKey, unverified session -> /signin', () => {
+        expect(
+          reduce('resetPassword.newPasswordWithKey', ok(false))?.effects[0]
+        ).toMatchObject({ to: '/signin', state: { email }, replace: true });
       });
 
       it('newPasswordWithKey on mobile -> no navigation', () => {
