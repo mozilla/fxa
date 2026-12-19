@@ -41,9 +41,10 @@ function createSlice(
   return {
     name: 'fake',
     flows: ['signin'],
-    stateFromRoute: jest.fn<AuthMachineState | null, [string, unknown]>(
-      (pathname) => ROUTE_STATES[pathname] ?? null
-    ),
+    stateFromRoute: jest.fn<
+      AuthMachineState | null,
+      Parameters<AuthMachineSlice['stateFromRoute']>
+    >((pathname) => ROUTE_STATES[pathname] ?? null),
     reduce: jest.fn<Transition | null, Parameters<AuthMachineSlice['reduce']>>(
       (_state, event) => {
         switch (event.type) {
@@ -140,6 +141,9 @@ describe('AuthMachineProvider', () => {
 
     expect(screen.getByText('state: enterPassword')).toBeInTheDocument();
     expect(dataset.authMachine).toBe('signin');
+    expect(slice.stateFromRoute).toHaveBeenCalledWith('/signin', null, [
+      'signin',
+    ]);
   });
 
   it('derives the state again on a deep-link mount', () => {
