@@ -15,8 +15,14 @@ import {
   useAccount,
   useAlertBar,
   useAuthClient,
+  useConfig,
   useFtlMsgResolver,
 } from '../../../models';
+import { shouldOfferSyncOnPasskeyCreate } from '../../../lib/passkeys/should-offer-sync-on-passkey-create';
+import {
+  PASSKEY_SYNC_OFFER_PATH,
+  type PasskeySyncOfferLocationState,
+} from '../PagePasskeySyncOffer/constants';
 import {
   isWebAuthnSupported,
   type PublicKeyCredentialJSON,
@@ -107,6 +113,7 @@ export const PagePasskeyAdd = () => {
   const account = useAccount();
   const authClient = useAuthClient();
   const alertBar = useAlertBar();
+  const config = useConfig();
   const ftlMsgResolver = useFtlMsgResolver();
   const navigateWithQuery = useNavigateWithQuery();
   const handleMfaError = useMfaErrorHandler();
@@ -135,18 +142,22 @@ export const PagePasskeyAdd = () => {
     account,
     authClient,
     alertBar,
+    config,
     ftlMsgResolver,
     handleMfaError,
     navigateToSettings,
+    navigateWithQuery,
   });
   useEffect(() => {
     latest.current = {
       account,
       authClient,
       alertBar,
+      config,
       ftlMsgResolver,
       handleMfaError,
       navigateToSettings,
+      navigateWithQuery,
     };
   });
 
@@ -230,6 +241,32 @@ export const PagePasskeyAdd = () => {
 
         // Success
         GleanMetrics.accountPref.passkeyCreateSuccessView();
+        const prfEval = creationOptions.extensions?.prf?.eval;
+        if (
+          prfEval &&
+          shouldOfferSyncOnPasskeyCreate({
+            config: latest.current.config,
+            hasPassword: latest.current.account.hasPassword,
+            prfEnabled:
+              (
+                credential.clientExtensionResults as {
+                  prf?: { enabled?: boolean };
+                }
+              ).prf?.enabled === true,
+            prfEval,
+          })
+        ) {
+          // The offer page shows the "Passkey created" confirmation itself.
+          const state: PasskeySyncOfferLocationState = {
+            credentialId: credential.id,
+            prfEval,
+          };
+          latest.current.navigateWithQuery(PASSKEY_SYNC_OFFER_PATH, {
+            replace: true,
+            state,
+          });
+          return;
+        }
         latest.current.alertBar.success(
           latest.current.ftlMsgResolver.getMsg(
             'page-passkey-add-success',

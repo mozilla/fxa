@@ -202,6 +202,12 @@ const conf = (module.exports = convict({
       format: Boolean,
       env: 'FEATURE_FLAGS_PASSKEY_PASSWORDLESS_SYNC_ENABLED',
     },
+    passkeyCreateSyncOfferEnabled: {
+      default: false,
+      doc: 'Offers passwordless sync right after a passkey is created in Settings',
+      format: Boolean,
+      env: 'FEATURE_FLAGS_PASSKEY_CREATE_SYNC_OFFER_ENABLED',
+    },
     passwordlessEnabled: {
       default: false,
       doc: 'Enables auto-redirect to passwordless OTP signup for new accounts on allowed RPs',

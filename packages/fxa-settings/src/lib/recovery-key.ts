@@ -73,12 +73,16 @@ export async function createRecoveryKeyWithReauth(
   return recoveryKey;
 }
 
-async function reauthForKeys(
-  authClient: RecoveryKeyAuthClient,
+export async function reauthForKeys(
+  authClient: Pick<
+    RecoveryKeyAuthClient,
+    'accountEmails' | 'sessionReauth' | 'sessionReauthWithAuthPW'
+  >,
   sessionToken: string,
-  credentials: ReauthCredentials
+  credentials: ReauthCredentials,
+  reason = 'recovery_key'
 ) {
-  const options = { keys: true, reason: 'recovery_key' };
+  const options = { keys: true, reason };
   const { keyFetchToken, unwrapBKey } =
     'password' in credentials
       ? await authClient.sessionReauth(
