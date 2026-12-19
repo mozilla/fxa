@@ -1,8 +1,8 @@
 {
-  "commit": "e76fee4e3fbb5986866581c893ebe1104d009dbd",
-  "summary": "feat(settings): add reset slice to auth-machine",
-  "description": "Because:\n\n* The auth-machine has no reducer for the password reset flow.\n\nThis commit:\n\n* Adds resetSlice with a route adapter and a pure reducer.\n* Keeps tokens out of reducer state and writes them to history state.\n* Registers resetSlice in AUTH_MACHINE_SLICES.\n\nCloses FXA-15376",
-  "timestamp": 1797630576000,
+  "commit": "e16d547fbea5856bc3426bb95676979a3b61d558",
+  "summary": "fix(settings): match legacy reset payloads in the reset slice",
+  "description": "Because:\n\n* The slice sent its whole context to each route, so a stale totpExists\n  asked for 2FA a second time after a lost recovery key.\n* The slice kept recoveryKeyHint in reducer state.\n* The recovery key confirmation route got the current email, not the\n  original email that the legacy page sends.\n\nThis commit:\n\n* Sends only the fields that the legacy page sends to each route.\n* Treats recoveryKeyHint as a secret that the executor writes to history.\n* Sends emailToHashWith, when set, to the recovery key confirmation route.\n* Adds tests for these cases and for each missing adapter field.\n\nCloses #FXA-15376",
+  "timestamp": 1797645728000,
   "storybooks": [
     "fxa-settings"
   ],
