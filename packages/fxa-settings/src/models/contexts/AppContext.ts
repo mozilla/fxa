@@ -16,6 +16,7 @@ import { currentAccount, getUniqueUserId } from '../../lib/cache';
 import { AuthUiErrors, isAuthUiError } from '../../lib/auth-errors/auth-errors';
 import { navigateWithQuery } from '../../lib/utilities';
 import { updateExtendedAccountState } from '../../lib/account-storage';
+import { buildAalUpgradeNavigation } from '../../lib/auth-machine/session';
 
 // TODO, move some values from AppContext to SettingsContext after
 // using container components, FXA-8107
@@ -52,16 +53,8 @@ export function initializeAppContext() {
         ) {
           updateExtendedAccountState({ totp: null });
 
-          const storedAccount = currentAccount();
-          await navigateWithQuery('/signin_totp_code', {
-            state: {
-              email: storedAccount?.email,
-              sessionToken: storedAccount?.sessionToken,
-              uid: storedAccount?.uid,
-              verified: storedAccount?.verified,
-              isSessionAALUpgrade: true,
-            },
-          });
+          const { to, options } = buildAalUpgradeNavigation(currentAccount());
+          await navigateWithQuery(to, options);
         } else if (
           error.errno === AuthUiErrors.INVALID_TOKEN.errno &&
           window?.location.pathname.includes('settings')

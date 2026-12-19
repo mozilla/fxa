@@ -3,6 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import {
+  buildAalUpgradeNavigation,
   routeSettingsAccess,
   SettingsAccessDecision,
   SettingsAccessFacts,
@@ -105,5 +106,30 @@ describe('routeSettingsAccess', () => {
       expected
     );
     expect(readEmailVerified).toHaveBeenCalledTimes(readCount);
+  });
+});
+
+describe('buildAalUpgradeNavigation', () => {
+  it('sends the stored account to the TOTP step-up as an AAL upgrade', () => {
+    const stored = {
+      email: 'user@example.com',
+      sessionToken: 'session-token',
+      uid: 'abc123',
+      verified: true,
+      lastLogin: 1_700_000_000_000,
+    };
+
+    expect(buildAalUpgradeNavigation(stored)).toEqual({
+      to: '/signin_totp_code',
+      options: {
+        state: {
+          email: 'user@example.com',
+          sessionToken: 'session-token',
+          uid: 'abc123',
+          verified: true,
+          isSessionAALUpgrade: true,
+        },
+      },
+    });
   });
 });
