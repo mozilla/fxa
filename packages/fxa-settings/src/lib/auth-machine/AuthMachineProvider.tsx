@@ -73,11 +73,15 @@ export const AuthMachineProvider = ({
 
   const routeState = useMemo(() => {
     for (const slice of activeSlices) {
-      const state = slice.stateFromRoute(location.pathname, location.state);
+      const state = slice.stateFromRoute(
+        location.pathname,
+        location.state,
+        enabledFlows
+      );
       if (state) return state;
     }
     return null;
-  }, [activeSlices, location.pathname, location.state]);
+  }, [activeSlices, location.pathname, location.state, enabledFlows]);
 
   // The route is the source of truth; a sent state only holds until the next location.
   const [sent, setSent] = useState<{

@@ -30,6 +30,10 @@ function reduce(
   return resetSlice.reduce({ name, context: stateContext }, event, facts);
 }
 
+function fromRoute(path: string, locationState: unknown) {
+  return resetSlice.stateFromRoute(path, locationState, ['reset']);
+}
+
 function navigate(to: string, state: unknown, replace = false) {
   return [{ type: 'NAVIGATE', to, state, replace, withQuery: true }];
 }
@@ -55,12 +59,10 @@ describe('resetSlice', () => {
     `(
       '$path -> $expected with state, null without',
       ({ path, valid, expected }) => {
-        expect(resetSlice.stateFromRoute(path, valid)?.name).toBe(expected);
-        expect(resetSlice.stateFromRoute(`${path}/`, valid)?.name).toBe(
-          expected
-        );
-        expect(resetSlice.stateFromRoute(path, null)).toBeNull();
-        expect(resetSlice.stateFromRoute(path, { email })).toBeNull();
+        expect(fromRoute(path, valid)?.name).toBe(expected);
+        expect(fromRoute(`${path}/`, valid)?.name).toBe(expected);
+        expect(fromRoute(path, null)).toBeNull();
+        expect(fromRoute(path, { email })).toBeNull();
       }
     );
 
@@ -75,11 +77,11 @@ describe('resetSlice', () => {
       ['/account_recovery_reset_password', { email, accountResetToken: 'a' }],
       ['/account_recovery_reset_password', { email, recoveryKeyId: 'k' }],
     ])('%s -> null when only %j is present', (path, partial) => {
-      expect(resetSlice.stateFromRoute(path, partial)).toBeNull();
+      expect(fromRoute(path, partial)).toBeNull();
     });
 
     it('/reset_password needs no state', () => {
-      expect(resetSlice.stateFromRoute('/reset_password', null)).toEqual({
+      expect(fromRoute('/reset_password', null)).toEqual({
         name: 'resetPassword.enterEmail',
         context: {},
       });
@@ -87,7 +89,7 @@ describe('resetSlice', () => {
 
     it('accepts an accountResetToken on the recovery key page', () => {
       expect(
-        resetSlice.stateFromRoute('/account_recovery_confirm_key', {
+        fromRoute('/account_recovery_confirm_key', {
           email,
           accountResetToken: 'a',
         })?.name
@@ -95,7 +97,7 @@ describe('resetSlice', () => {
     });
 
     it('keeps tokens, the key hint and kB out of the context', () => {
-      const state = resetSlice.stateFromRoute('/complete_reset_password', {
+      const state = fromRoute('/complete_reset_password', {
         ...context,
         ...tokens,
         recoveryKeyHint: 'hint',
@@ -105,7 +107,7 @@ describe('resetSlice', () => {
     });
 
     it('returns null for a route outside the slice', () => {
-      expect(resetSlice.stateFromRoute('/signin', codeState)).toBeNull();
+      expect(fromRoute('/signin', codeState)).toBeNull();
     });
   });
 
