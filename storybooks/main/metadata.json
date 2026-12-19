@@ -1,8 +1,8 @@
 {
-  "commit": "f01a2281c4a26266f875ad85a1845e105b9db0b8",
-  "summary": "refactor(settings): share the AAL upgrade redirect state (#22056)",
-  "description": "Because:\n\n* The Settings guard and the AuthClient errorHandler built the same\n  AAL upgrade redirect state in two places.\n\nThis commit:\n\n* Adds buildAalUpgradeNavigation to lib/auth-machine/session.ts.\n* Calls it from the Settings guard and the AppContext errorHandler.\n* Adds characterization tests for the AuthClient errorHandler.\n\nCloses FXA-15353\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797646414000,
+  "commit": "acc652b84f3c47ef2c3dd0f187881d2af7b20251",
+  "summary": "refactor(settings): route OAuth sign-in through routeSignin (#22057)",
+  "description": "Because:\n\n* Verified OAuth sign-in still used legacy helpers in utils.ts\n\nThis commit:\n\n* Decides OAuth rows O1-O3 in routeSignin\n* Adds a pure routeOAuthResult for rows O4-O8 and U7\n* Runs the OAuth result through the executor in the same effect order\n* Deletes getOAuthNavigationTarget and the legacy decision\n\nCloses FXA-15364\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797646543000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

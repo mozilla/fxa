@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit f01a2281c4a26266f875ad85a1845e105b9db0b8</title>
+  <title>Storybooks for commit acc652b84f3c47ef2c3dd0f187881d2af7b20251</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit f01a2281c4a26266f875ad85a1845e105b9db0b8</h1>
+  <h1>Storybooks for commit acc652b84f3c47ef2c3dd0f187881d2af7b20251</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,22 +32,22 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/19/2026, 2:13:34 AM UTC</dd>
+    <dd>12/19/2026, 2:15:43 AM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>refactor(settings): share the AAL upgrade redirect state (#22056)</pre></dd>
+    <dd><pre>refactor(settings): route OAuth sign-in through routeSignin (#22057)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* The Settings guard and the AuthClient errorHandler built the same
-  AAL upgrade redirect state in two places.
+* Verified OAuth sign-in still used legacy helpers in utils.ts
 
 This commit:
 
-* Adds buildAalUpgradeNavigation to lib/auth-machine/session.ts.
-* Calls it from the Settings guard and the AppContext errorHandler.
-* Adds characterization tests for the AuthClient errorHandler.
+* Decides OAuth rows O1-O3 in routeSignin
+* Adds a pure routeOAuthResult for rows O4-O8 and U7
+* Runs the OAuth result through the executor in the same effect order
+* Deletes getOAuthNavigationTarget and the legacy decision
 
-Closes FXA-15353
+Closes FXA-15364
 
 Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
