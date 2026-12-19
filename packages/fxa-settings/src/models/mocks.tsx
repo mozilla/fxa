@@ -12,14 +12,10 @@ import {
   SettingsContextValue,
 } from './contexts/AppContext';
 
-import {
-  createMemoryRouter,
-  MemoryRouter,
-  RouterProvider,
-} from 'react-router';
+import { createMemoryRouter, MemoryRouter, RouterProvider } from 'react-router';
 import type { MemoryRouterProps } from 'react-router';
 import { act } from '@testing-library/react';
-import { getDefault } from '../lib/config';
+import { Config, getDefault } from '../lib/config';
 import { AlertBarInfo } from './AlertBarInfo';
 import { RouterWindow } from '../lib/window';
 import { UrlQueryData } from '../lib/model-data';
@@ -62,10 +58,9 @@ export function createAppContext() {
 }
 
 function createTestRouter(ui: any, route: RouteEntry = '/') {
-  return createMemoryRouter(
-    [{ path: '*', element: ui }],
-    { initialEntries: [normalizeEntry(route)] }
-  );
+  return createMemoryRouter([{ path: '*', element: ui }], {
+    initialEntries: [normalizeEntry(route)],
+  });
 }
 
 export function produceComponent(
@@ -74,17 +69,11 @@ export function produceComponent(
   appCtx?: AppContextValue
 ) {
   const content = (
-    <MemoryRouter initialEntries={[normalizeEntry(route)]}>
-      {ui}
-    </MemoryRouter>
+    <MemoryRouter initialEntries={[normalizeEntry(route)]}>{ui}</MemoryRouter>
   );
 
   if (appCtx) {
-    return (
-      <AppContext.Provider value={appCtx}>
-        {content}
-      </AppContext.Provider>
-    );
+    return <AppContext.Provider value={appCtx}>{content}</AppContext.Provider>;
   }
 
   return content;
@@ -100,9 +89,7 @@ export function renderWithRouter(
   const content = <RouterProvider router={router} />;
 
   const wrapped = appCtx ? (
-    <AppContext.Provider value={appCtx}>
-      {content}
-    </AppContext.Provider>
+    <AppContext.Provider value={appCtx}>{content}</AppContext.Provider>
   ) : (
     content
   );
@@ -250,6 +237,23 @@ function mockExperiment() {
   });
 }
 
+// Storybook's Footer toolbar sets this; tests leave it off.
+export const storybookNovaFooter = { on: false };
+
+export function withStorybookNovaFooter(config: Config): Config {
+  if (!storybookNovaFooter.on) return config;
+  return {
+    ...config,
+    featureFlags: {
+      ...config.featureFlags,
+      novaFooter: true,
+      novaFooterAuth: true,
+      showLocaleToggle: true,
+    },
+    darkMode: { enabled: true },
+  };
+}
+
 export function mockAppContext(context?: AppContextValue) {
   const base = Object.assign(
     {
@@ -269,6 +273,7 @@ export function mockAppContext(context?: AppContextValue) {
       base.config.mfa.otp.expiresInMinutes = 1;
     }
   } catch {}
+  if (base.config) base.config = withStorybookNovaFooter(base.config);
   return base;
 }
 

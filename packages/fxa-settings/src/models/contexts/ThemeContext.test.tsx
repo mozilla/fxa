@@ -128,6 +128,24 @@ describe('ThemeProvider', () => {
       expect(document.documentElement.classList.contains('dark')).toBe(false);
     });
 
+    it('stays light when the OS switches to dark under a system preference', () => {
+      (themeStorage.getStoredTheme as jest.Mock).mockReturnValue('system');
+      (themeStorage.getSystemTheme as jest.Mock).mockReturnValue('dark');
+      const mediaQuery = makeMatchMedia();
+      (window.matchMedia as jest.Mock).mockReturnValue(mediaQuery);
+      const { result } = renderHook(() => useTheme(), {
+        wrapper: wrapper(false),
+      });
+
+      act(() => {
+        mediaQuery.addEventListener.mock.calls.forEach(([, handler]) =>
+          handler()
+        );
+      });
+
+      expect(result.current.effectiveTheme).toBe('light');
+    });
+
     it('removes dark class if it was already present', () => {
       document.documentElement.classList.add('dark');
       renderHook(() => useTheme(), { wrapper: wrapper(false) });

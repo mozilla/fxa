@@ -126,7 +126,8 @@ export interface Config {
     keyStretchV2?: boolean;
     recoveryCodeSetupOnSyncSignIn?: boolean;
     showLocaleToggle?: boolean;
-    unifiedFooter?: boolean;
+    novaFooter?: boolean;
+    novaFooterAuth?: boolean;
     paymentsNextSubscriptionManagement?: boolean;
     passkeysEnabled?: boolean;
     passkeyRegistrationEnabled?: boolean;
@@ -252,7 +253,8 @@ export function getDefault() {
     featureFlags: {
       recoveryCodeSetupOnSyncSignIn: false,
       showLocaleToggle: false,
-      unifiedFooter: false,
+      novaFooter: false,
+      novaFooterAuth: false,
       paymentsNextSubscriptionManagement: false,
       passwordlessEnabled: false,
       novaDesignSystem: false,

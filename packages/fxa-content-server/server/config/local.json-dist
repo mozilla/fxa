@@ -64,7 +64,8 @@
   "featureFlags": {
     "recoveryCodeSetupOnSyncSignIn": true,
     "showLocaleToggle": true,
-    "unifiedFooter": true,
+    "novaFooter": true,
+    "novaFooterAuth": true,
     "paymentsNextSubscriptionManagement": true,
     "passkeysEnabled": true,
     "passkeyRegistrationEnabled": true,

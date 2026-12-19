@@ -72,9 +72,9 @@ export function ThemeProvider({
     }
   }, [enabled, effectiveTheme]);
 
-  // Listen for system theme changes when preference is 'system'
+  // Listen for system theme changes when enabled and the preference is 'system'
   useEffect(() => {
-    if (themePreference !== 'system') {
+    if (!enabled || themePreference !== 'system') {
       return;
     }
 
@@ -85,7 +85,7 @@ export function ThemeProvider({
 
     mediaQuery.addEventListener('change', handleChange);
     return () => mediaQuery.removeEventListener('change', handleChange);
-  }, [themePreference]);
+  }, [enabled, themePreference]);
 
   return (
     <ThemeContext.Provider

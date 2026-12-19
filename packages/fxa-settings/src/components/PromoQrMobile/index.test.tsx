@@ -255,7 +255,7 @@ describe('PromoQrMobile', () => {
   });
 
   describe('bottom offset', () => {
-    it('sits on top of the anchor above the unified footer', () => {
+    it('sits on top of the anchor above the Nova footer', () => {
       const anchor = document.createElement('div');
       document.body.appendChild(anchor);
       try {

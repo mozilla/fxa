@@ -4,7 +4,7 @@
 
 import { screen, within } from '@testing-library/react';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
-import AppLayout, { PromoQrAnchorContext } from '.';
+import AppLayout, { FooterHiddenContext, PromoQrAnchorContext } from '.';
 import {
   MOCK_CMS_INFO_VALID_LINEAR_BG,
   MOCK_CMS_INFO_VALID_RADIAL_BG,
@@ -490,17 +490,22 @@ describe('<AppLayout />', () => {
     });
   });
 
-  describe('unified footer', () => {
+  describe('nova footer', () => {
     beforeEach(() => {
       const { useConfig } = require('../../models/hooks');
-      useConfig.mockReturnValue({ featureFlags: { unifiedFooter: true } });
+      useConfig.mockReturnValue({
+        featureFlags: { novaFooter: true, novaFooterAuth: true },
+      });
       window.history.replaceState({}, '', '/signin');
+      document.documentElement.dataset.theme = 'nova';
     });
 
     afterEach(() => {
       const { useConfig } = require('../../models/hooks');
       useConfig.mockReturnValue({ featureFlags: { showLocaleToggle: false } });
       window.history.replaceState({}, '', '/');
+      delete document.documentElement.dataset.theme;
+      jest.restoreAllMocks();
     });
 
     it('renders the footer links in the default layout with both toggle flags off', () => {
@@ -512,29 +517,115 @@ describe('<AppLayout />', () => {
 
       const footer = screen.getByRole('contentinfo');
       expect(footer).toHaveAttribute('data-testid', 'footer');
-      const nav = within(footer).getByRole('navigation', { name: 'Footer' });
+      const nav = within(footer).getByRole('navigation', {
+        name: 'Help and feedback',
+      });
       expect(
         within(nav)
           .getAllByRole('link')
           .map((link) => link.getAttribute('href'))
       ).toEqual([
-        'https://www.mozilla.org/privacy/websites/',
-        'https://www.mozilla.org/about/legal/terms/services/',
         'https://support.mozilla.org/products/mozilla-account',
+        'https://connect.mozilla.org/',
       ]);
     });
 
-    it('renders the footer in the split layout', () => {
+    it('renders Help and Feedback in the split layout too', () => {
       renderWithLocalizationProvider(
         <AppLayout title="Page title" splitLayout>
           <p>Hello, world!</p>
         </AppLayout>
       );
 
-      expect(screen.getByRole('contentinfo')).toHaveAttribute(
-        'data-testid',
-        'footer'
+      expect(
+        within(screen.getByRole('contentinfo')).getByRole('navigation', {
+          name: 'Help and feedback',
+        })
+      ).toBeInTheDocument();
+    });
+
+    it('keeps the header and its Mozilla logo with the flag on', () => {
+      renderWithLocalizationProvider(
+        <AppLayout title="Page title">
+          <p>Hello, world!</p>
+        </AppLayout>
       );
+
+      expect(
+        within(screen.getByRole('banner')).getByAltText('Mozilla logo')
+      ).toBeInTheDocument();
+    });
+
+    it.each([
+      { layout: 'default', splitLayout: false },
+      { layout: 'split', splitLayout: true },
+    ])(
+      'keeps the legacy footer on auth pages with novaFooterAuth off ($layout layout)',
+      ({ splitLayout }) => {
+        const { useConfig } = require('../../models/hooks');
+        useConfig.mockReturnValue({
+          featureFlags: { novaFooter: true, showLocaleToggle: true },
+        });
+
+        renderWithLocalizationProvider(
+          <AppLayout title="Page title" splitLayout={splitLayout}>
+            <p>Hello, world!</p>
+          </AppLayout>
+        );
+
+        expect(
+          within(screen.getByRole('contentinfo')).getByTestId('locale-select')
+        ).toBeInTheDocument();
+      }
+    );
+
+    it('keeps the legacy footer on auth pages when the Nova theme is off', () => {
+      delete document.documentElement.dataset.theme;
+      const { useConfig } = require('../../models/hooks');
+      useConfig.mockReturnValue({
+        featureFlags: {
+          novaFooter: true,
+          novaFooterAuth: true,
+          showLocaleToggle: true,
+        },
+      });
+
+      renderWithLocalizationProvider(
+        <AppLayout title="Page title">
+          <p>Hello, world!</p>
+        </AppLayout>
+      );
+
+      expect(
+        within(screen.getByRole('contentinfo')).getByTestId('locale-select')
+      ).toBeInTheDocument();
+    });
+
+    it('hides the footer when App marks it hidden', () => {
+      renderWithLocalizationProvider(
+        <FooterHiddenContext.Provider value={true}>
+          <AppLayout title="Page title">
+            <p>Hello, world!</p>
+          </AppLayout>
+        </FooterHiddenContext.Provider>
+      );
+
+      expect(screen.queryByRole('contentinfo')).not.toBeInTheDocument();
+    });
+
+    it("shows the footer for a mobile user agent when the client isn't Firefox mobile", () => {
+      jest
+        .spyOn(navigator, 'userAgent', 'get')
+        .mockReturnValue(
+          'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
+        );
+      renderWithLocalizationProvider(
+        <AppLayout title="Page title">
+          <p>Hello, world!</p>
+        </AppLayout>
+      );
+
+      expect(screen.getByRole('contentinfo')).toBeInTheDocument();
     });
 
     it('renders the footer while loading', () => {
@@ -561,8 +652,10 @@ describe('<AppLayout />', () => {
       );
 
       expect(
-        within(screen.getByRole('contentinfo')).getByAltText('Mozilla logo')
-      ).toBeInTheDocument();
+        within(screen.getByRole('contentinfo')).getByRole('link', {
+          name: /^Mozilla/,
+        })
+      ).toHaveAttribute('data-testid', 'link-mozilla');
     });
 
     it.each(['/pair', '/pair/unsupported', '/pair/supplicant/ready_to_scan'])(
@@ -609,7 +702,7 @@ describe('<AppLayout />', () => {
     );
   });
 
-  it('gives the promo no anchor when the unified footer is off', () => {
+  it('gives the promo no anchor when the Nova footer is off', () => {
     const setAnchor = jest.fn();
     renderWithLocalizationProvider(
       <PromoQrAnchorContext.Provider value={setAnchor}>

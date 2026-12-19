@@ -124,7 +124,8 @@ const settingsConfig = {
       'featureFlags.recoveryCodeSetupOnSyncSignIn'
     ),
     showLocaleToggle: config.get('featureFlags.showLocaleToggle'),
-    unifiedFooter: config.get('featureFlags.unifiedFooter'),
+    novaFooter: config.get('featureFlags.novaFooter'),
+    novaFooterAuth: config.get('featureFlags.novaFooterAuth'),
     paymentsNextSubscriptionManagement: config.get(
       'featureFlags.paymentsNextSubscriptionManagement'
     ),

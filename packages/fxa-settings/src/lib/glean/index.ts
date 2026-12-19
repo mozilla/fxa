@@ -29,6 +29,7 @@ import * as passkeyEnterPassword from './web/passkeyEnterPassword';
 import * as passkey from './web/passkey';
 import * as alertBar from './web/alertBar';
 import * as banner from './web/banner';
+import * as footer from './web/footer';
 import * as oauthPermissions from './web/oauthPermissions';
 import { userIdSha256, userId } from './web/account';
 import { oauthClientId, service } from './web/relyingParty';
@@ -594,6 +595,18 @@ const recordEventMetric = async (
     case 'banner_view':
       banner.view.record({
         reason: gleanPingMetrics?.event?.['reason'] || '',
+      });
+      break;
+    case 'footer_language_change':
+      footer.languageChange.record({
+        page: gleanPingMetrics?.event?.['page'] || '',
+        locale: gleanPingMetrics?.event?.['locale'] || '',
+      });
+      break;
+    case 'footer_theme_change':
+      footer.themeChange.record({
+        page: gleanPingMetrics?.event?.['page'] || '',
+        theme: gleanPingMetrics?.event?.['theme'] || '',
       });
       break;
     case 'passkey_signin_prf_support':

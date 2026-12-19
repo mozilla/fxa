@@ -11,8 +11,9 @@ import classNames from 'classnames';
 import { RelierCmsInfo } from '../../models/integrations';
 import { LocaleToggle } from '../LocaleToggle';
 import { DarkModeToggle } from '../DarkModeToggle';
-import UnifiedFooter from '../Footer';
+import Footer from '../Footer';
 import { useConfig } from '../../models/hooks';
+import { isNovaTheme } from '../../lib/nova';
 import { CardLoadingSpinner } from '../CardLoadingSpinner';
 
 type AppLayoutBaseProps = {
@@ -60,7 +61,10 @@ type AppLayoutProps = AppLayoutBaseProps &
 /** True inside `AppLayout`, which owns the page title. */
 export const AppLayoutContext = createContext(false);
 
-/** Receives the element that `PromoQrMobile` portals into, just above the unified footer. */
+/** True when the Nova footer must stay hidden: in Firefox mobile web views, and until App knows the client. */
+export const FooterHiddenContext = createContext(false);
+
+/** Receives the element that `PromoQrMobile` portals into, just above the Nova footer. */
 export const PromoQrAnchorContext = createContext<
   (anchor: HTMLDivElement | null) => void
 >(() => {});
@@ -101,7 +105,8 @@ export const AppLayout = ({
 
   const showLocaleToggle = config.featureFlags?.showLocaleToggle;
   const showDarkModeToggle = config.darkMode?.enabled;
-  const unifiedFooter = config.featureFlags?.unifiedFooter;
+  const novaFooter = config.featureFlags?.novaFooter && isNovaTheme();
+  const novaFooterAuth = config.featureFlags?.novaFooterAuth;
 
   // The mobile pairing screens carry their own Firefox lockup instead of the
   // Mozilla logo header, and their loading states match.
@@ -111,6 +116,9 @@ export const AppLayout = ({
   // Pairing pages are for mobile, so they offer no locale or theme choice.
   const pathname = window.location.pathname;
   const showFooter = pathname !== '/pair' && !pathname?.startsWith('/pair/');
+  const footerHidden = useContext(FooterHiddenContext);
+  const novaFooterOnAuth = novaFooter && novaFooterAuth;
+  const showNovaFooter = novaFooterOnAuth && showFooter && !footerHidden;
 
   // Sticky, so the promo rides on the footer's top edge at any footer height.
   const promoQrAnchor = (
@@ -213,13 +221,13 @@ export const AppLayout = ({
                 )}
               </section>
             </main>
-            {unifiedFooter && showFooter && (
+            {showNovaFooter && (
               <>
                 {promoQrAnchor}
-                <UnifiedFooter />
+                <Footer page="auth" />
               </>
             )}
-            {!unifiedFooter &&
+            {!novaFooterOnAuth &&
               showFooter &&
               (showLocaleToggle || showDarkModeToggle) && (
                 <footer className="w-full py-2 px-4 mobileLandscape:mx-8 mobileLandscape:pb-4 flex text-grey-400 dark:text-grey-300 nova:text-deemphasized">
@@ -271,13 +279,13 @@ export const AppLayout = ({
                   </section>
                 )}
               </main>
-              {unifiedFooter && showFooter && (
+              {showNovaFooter && (
                 <>
                   {promoQrAnchor}
-                  <UnifiedFooter className="desktop:bg-transparent" />
+                  <Footer page="auth" className="desktop:bg-transparent" />
                 </>
               )}
-              {!unifiedFooter && showFooter && (
+              {!novaFooterOnAuth && showFooter && (
                 <footer className="w-full py-2 px-6 tablet:px-10 flex text-grey-400 dark:text-grey-300 nova:text-deemphasized">
                   {showLocaleToggle && (
                     <div className="w-full mobileLandscape:w-auto flex items-center">

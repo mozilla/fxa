@@ -2,223 +2,252 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, {
+  RefObject,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 import classNames from 'classnames';
-import mozLogo from '@fxa/shared/assets/images/moz-logo-bw-rgb.svg';
+import { ReactComponent as MozillaWordmark } from '@fxa/shared/assets/images/moz-logo-bw-rgb.svg';
+import { ReactComponent as MozillaMark } from '@fxa/shared/assets/images/moz-m-logo.svg';
 import LinkExternal from 'fxa-react/components/LinkExternal';
-import { useClickOutsideEffect } from 'fxa-react/lib/hooks';
 import { FtlMsg } from 'fxa-react/lib/utils';
 import { useConfig, useFtlMsgResolver, useTheme } from '../../models';
-import { useEscKeydownEffect, useLocaleManager } from '../../lib/hooks';
+import { useLocaleManager } from '../../lib/hooks';
 import { getBrowserDefaultLocaleInfo } from '../../lib/locales';
-import { ThemePreference } from '../../lib/theme-storage';
+import { getSystemTheme, ThemePreference } from '../../lib/theme-storage';
+import GleanMetrics from '../../lib/glean';
 import { ReactComponent as GlobeIcon } from '../Icons/nova/globe.min.svg';
 import { ReactComponent as SunIcon } from '../Icons/nova/sun.min.svg';
 import { ReactComponent as NightModeIcon } from '../Icons/nova/night-mode.min.svg';
-import { ReactComponent as DeviceDesktopIcon } from '../Icons/nova/device-desktop.min.svg';
+
+type FooterPage = 'auth' | 'settings';
 
 const MOZILLA_URL =
   'https://www.mozilla.org/about/?utm_source=firefox-accounts&utm_medium=Referral';
 const BROWSER_DEFAULT_VALUE = 'browser-default';
-const PANEL_ID = 'footer-preferences-panel';
+const LOCALE_SELECT_ID = 'footer-locale-select';
+const THEME_SELECT_ID = 'footer-theme-select';
 
 // A locale switch remounts the app, so the focus intent must outlive the component.
 let refocusAfterLocaleSwitch = false;
 
+const NAV: Record<
+  FooterPage,
+  {
+    label: { id: string; fallback: string };
+    links: {
+      id: string;
+      href: string;
+      testid: string;
+      gleanId: string;
+      text: string;
+    }[];
+  }
+> = {
+  auth: {
+    label: { id: 'footer-nav-label-auth', fallback: 'Help and feedback' },
+    links: [
+      {
+        id: 'footer-help-link',
+        href: 'https://support.mozilla.org/products/mozilla-account',
+        testid: 'link-help',
+        gleanId: 'footer_help',
+        text: 'Help',
+      },
+      {
+        id: 'footer-feedback-link',
+        href: 'https://connect.mozilla.org/',
+        testid: 'link-feedback',
+        gleanId: 'footer_feedback',
+        text: 'Feedback',
+      },
+    ],
+  },
+  settings: {
+    label: { id: 'footer-nav-label', fallback: 'Footer' },
+    links: [
+      {
+        id: 'app-footer-terms-of-service',
+        href: 'https://www.mozilla.org/about/legal/terms/services/',
+        testid: 'link-terms',
+        gleanId: 'footer_terms',
+        text: 'Terms of Service',
+      },
+      {
+        id: 'footer-privacy-notice',
+        href: 'https://www.mozilla.org/privacy/websites/',
+        testid: 'link-privacy',
+        gleanId: 'footer_privacy',
+        text: 'Privacy Notice',
+      },
+    ],
+  },
+};
+
 const ICON_CLASSES = 'w-4 h-4 shrink-0';
-const LINK_CLASSES =
-  'transition-standard hover:text-grey-500 hover:underline focus-visible-default rounded-sm nova:text-accent-primary nova:underline nova:hover:text-link-hover';
+// The sun and moon glyphs sit inside a padded 20px viewBox, so they draw at 20px to match the globe.
+const THEME_ICON_CLASSES = 'w-5 h-5 shrink-0';
+const MENU_FACE_CLASSES =
+  'flex items-center justify-center gap-2 h-10 min-w-10 tablet:h-8 tablet:min-w-0 tablet:px-3 rounded-full text-default text-[13px] font-semibold peer-hover:bg-hover-tint peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-blue-500 nova:peer-focus-visible:outline-focus';
+const SELECT_CLASSES =
+  'peer absolute inset-0 w-full h-full opacity-0 text-base cursor-pointer disabled:cursor-not-allowed';
 
-const LINKS = [
-  {
-    id: 'app-footer-privacy-notice',
-    href: 'https://www.mozilla.org/privacy/websites/',
-    testid: 'link-privacy',
-    text: 'Website Privacy Notice',
-  },
-  {
-    id: 'app-footer-terms-of-service',
-    href: 'https://www.mozilla.org/about/legal/terms/services/',
-    testid: 'link-terms',
-    text: 'Terms of Service',
-  },
-  {
-    id: 'footer-help-link',
-    href: 'https://support.mozilla.org/products/mozilla-account',
-    testid: 'link-help',
-    text: 'Help',
-  },
-];
-
-const THEME_OPTIONS: {
-  value: ThemePreference;
-  ftlId: string;
-  fallback: string;
-  Icon: React.FC<React.SVGProps<SVGSVGElement>>;
-}[] = [
-  {
-    value: 'system',
-    ftlId: 'dark-mode-toggle-system',
-    fallback: 'System',
-    Icon: DeviceDesktopIcon,
-  },
-  {
-    value: 'light',
-    ftlId: 'dark-mode-toggle-light',
-    fallback: 'Light',
-    Icon: SunIcon,
-  },
-  {
-    value: 'dark',
-    ftlId: 'dark-mode-toggle-dark',
-    fallback: 'Dark',
-    Icon: NightModeIcon,
-  },
-];
-
-export const Footer = ({ className }: { className?: string }) => {
+export const Footer = ({
+  page,
+  className,
+}: {
+  page: FooterPage;
+  className?: string;
+}) => {
   const config = useConfig();
   const ftlMsgResolver = useFtlMsgResolver();
   const showLocale = !!config.featureFlags?.showLocaleToggle;
   const showTheme = !!config.darkMode?.enabled;
+  const { label, links } = NAV[page];
+  const rowRef = useRef<HTMLDivElement>(null);
+  const startRef = useRef<HTMLDivElement>(null);
+  const endRef = useRef<HTMLDivElement>(null);
+  const stacked = useStacked(rowRef, startRef, endRef);
 
   return (
     <footer
       data-testid="footer"
-      className={classNames(
-        'w-full flex flex-wrap items-center gap-x-10 gap-y-4 px-6 tablet:px-8 py-4 border-t border-default bg-canvas text-deemphasized text-xs',
-        className
-      )}
+      className={classNames('w-full px-4 tablet:px-8 bg-canvas', className)}
     >
-      <div className="flex flex-wrap items-baseline gap-x-10 gap-y-4">
-        <LinkExternal
-          href={MOZILLA_URL}
-          data-testid="link-mozilla"
-          className="focus-visible-default rounded-sm outline-offset-2"
+      <div
+        ref={rowRef}
+        data-testid="footer-row"
+        data-stacked={stacked || undefined}
+        className={classNames(
+          'flex items-center gap-x-6 border-t border-default nova:border-divider text-deemphasized text-[13px]',
+          stacked
+            ? 'flex-col gap-y-3 py-3'
+            : 'justify-between min-h-16 tablet:min-h-[72px] py-3 tablet:py-0'
+        )}
+      >
+        <div
+          ref={startRef}
+          data-testid="footer-start"
+          className={classNames(
+            'flex flex-wrap items-center gap-x-6 gap-y-2 w-max max-w-full',
+            stacked ? 'justify-center' : 'shrink-0'
+          )}
         >
-          <img
-            src={mozLogo}
-            alt={ftlMsgResolver.getMsg(
-              'app-footer-mozilla-logo-label',
-              'Mozilla logo'
-            )}
-            className="w-18 h-auto dark:invert"
-          />
-        </LinkExternal>
-        <nav aria-label={ftlMsgResolver.getMsg('footer-nav-label', 'Footer')}>
-          <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            {LINKS.map(({ id, href, testid, text }) => (
-              <li key={id}>
-                <FtlMsg id={id}>
-                  <LinkExternal
-                    href={href}
-                    data-testid={testid}
-                    className={LINK_CLASSES}
-                  >
-                    {text}
-                  </LinkExternal>
-                </FtlMsg>
-              </li>
-            ))}
-          </ul>
-        </nav>
+          <LinkExternal
+            href={MOZILLA_URL}
+            data-testid="link-mozilla"
+            gleanDataAttrs={{ id: 'footer_logo', type: page }}
+            className="flex text-default focus-visible-default rounded-sm outline-offset-2"
+          >
+            <FtlMsg id="footer-mozilla-link">
+              <span className="sr-only">Mozilla</span>
+            </FtlMsg>
+            {/* The shared SVGs carry no viewBox, so without one they crop instead of scaling. */}
+            <MozillaWordmark
+              aria-hidden="true"
+              viewBox="0 0 140 34"
+              className="hidden tablet:block h-[18px] w-auto [&_path]:fill-current"
+            />
+            <MozillaMark
+              aria-hidden="true"
+              viewBox="0 0 30 36"
+              className="tablet:hidden h-[18px] w-auto [&_path]:fill-current"
+            />
+          </LinkExternal>
+          <nav aria-label={ftlMsgResolver.getMsg(label.id, label.fallback)}>
+            <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              {links.map(({ id, href, testid, gleanId, text }) => (
+                <li key={id}>
+                  <FtlMsg id={id}>
+                    <LinkExternal
+                      href={href}
+                      data-testid={testid}
+                      gleanDataAttrs={{ id: gleanId, type: page }}
+                      className="underline hover:text-default focus-visible-default rounded-sm"
+                    >
+                      {text}
+                    </LinkExternal>
+                  </FtlMsg>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+        {(showLocale || showTheme) && (
+          <div
+            ref={endRef}
+            data-testid="footer-end"
+            className="flex items-center gap-1 w-max shrink-0"
+          >
+            {showLocale && <LanguageMenu {...{ page }} />}
+            {showTheme && <ThemeMenu {...{ page }} />}
+          </div>
+        )}
       </div>
-      {(showLocale || showTheme) && (
-        <FooterPreferences {...{ showLocale, showTheme }} />
-      )}
     </footer>
   );
 };
 
-const FooterPreferences = ({
-  showLocale,
-  showTheme,
+function useStacked(
+  row: RefObject<HTMLElement | null>,
+  start: RefObject<HTMLElement | null>,
+  end: RefObject<HTMLElement | null>
+): boolean {
+  const [stacked, setStacked] = useState(false);
+
+  useLayoutEffect(() => {
+    const measure = () => {
+      if (!row.current || !start.current || !end.current) {
+        setStacked(false);
+        return;
+      }
+      const columnGap =
+        parseFloat(getComputedStyle(row.current).columnGap) || 0;
+      setStacked(
+        start.current.offsetWidth + columnGap + end.current.offsetWidth >
+          row.current.clientWidth
+      );
+    };
+    measure();
+    if (!window.ResizeObserver) return;
+    const observer = new ResizeObserver(measure);
+    [row, start, end].forEach(
+      ({ current }) => current && observer.observe(current)
+    );
+    return () => observer.disconnect();
+  }, [row, start, end]);
+
+  return stacked;
+}
+
+const Menu = ({
+  id,
+  label,
+  face,
+  children,
 }: {
-  showLocale: boolean;
-  showTheme: boolean;
-}) => {
-  const [isOpen, setOpen] = useState(false);
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const insideRef = useClickOutsideEffect<HTMLDivElement>(() => setOpen(false));
-  const closeAndRefocus = () => {
-    if (!isOpen) return;
-    setOpen(false);
-    buttonRef.current?.focus();
-  };
-  useEscKeydownEffect(closeAndRefocus);
-  useEffect(() => {
-    if (refocusAfterLocaleSwitch) {
-      refocusAfterLocaleSwitch = false;
-      buttonRef.current?.focus();
-    }
-  }, []);
-  const buttonName = !showTheme
-    ? { id: 'footer-preferences-button-language', fallback: 'Language' }
-    : !showLocale
-      ? { id: 'footer-preferences-button-theme', fallback: 'Theme' }
-      : { id: 'footer-preferences-button', fallback: 'Language and theme' };
-
-  return (
-    <div ref={insideRef} className="relative tablet:ms-auto">
-      <button
-        ref={buttonRef}
-        type="button"
-        aria-expanded={isOpen}
-        aria-controls={PANEL_ID}
-        data-testid="footer-preferences-button"
-        onClick={() => setOpen(!isOpen)}
-        className="inline-flex items-center gap-2 min-h-[2.25rem] px-3 rounded-full border border-interactive bg-box text-default text-xs focus-visible-default"
-      >
-        {showLocale && (
-          <GlobeIcon aria-hidden="true" className={ICON_CLASSES} />
-        )}
-        <FtlMsg id={buttonName.id}>
-          <span className="sr-only">{buttonName.fallback}</span>
-        </FtlMsg>
-        {showLocale && <CurrentLocaleName />}
-        {showLocale && showTheme && <span aria-hidden="true">·</span>}
-        {showTheme && <CurrentTheme showLabel={!showLocale} />}
-      </button>
-      {isOpen && (
-        <div
-          id={PANEL_ID}
-          data-testid={PANEL_ID}
-          className="absolute bottom-full mb-3 start-0 tablet:start-auto tablet:end-0 z-10 w-72 max-w-[calc(100vw-3rem)] p-4 flex flex-col gap-3 rounded-3xl border border-default bg-box text-default shadow-md"
-        >
-          {showLocale && <LanguageSelect />}
-          {showTheme && <ThemeRadioGroup />}
-        </div>
-      )}
+  id: string;
+  label: string;
+  face: React.ReactNode;
+  children: React.ReactNode;
+}) => (
+  <div className="relative">
+    <label htmlFor={id} className="sr-only">
+      {label}
+    </label>
+    {children}
+    <div aria-hidden="true" className={MENU_FACE_CLASSES}>
+      {face}
     </div>
-  );
-};
+  </div>
+);
 
-const CurrentLocaleName = () => {
-  const { currentLocale, availableLocales } = useLocaleManager();
-  const locale = availableLocales.find(({ code }) => code === currentLocale);
-  return (
-    <span lang={currentLocale}>{locale?.nativeName || currentLocale}</span>
-  );
-};
-
-const CurrentTheme = ({ showLabel }: { showLabel: boolean }) => {
+const LanguageMenu = ({ page }: { page: FooterPage }) => {
   const ftlMsgResolver = useFtlMsgResolver();
-  const { themePreference } = useTheme();
-  const option =
-    THEME_OPTIONS.find(({ value }) => value === themePreference) ||
-    THEME_OPTIONS[0];
-  return (
-    <>
-      <option.Icon aria-hidden="true" className={ICON_CLASSES} />
-      <span className={classNames(!showLabel && 'sr-only')}>
-        {ftlMsgResolver.getMsg(option.ftlId, option.fallback)}
-      </span>
-    </>
-  );
-};
-
-const LanguageSelect = () => {
-  const ftlMsgResolver = useFtlMsgResolver();
+  const selectRef = useRef<HTMLSelectElement>(null);
   const {
     currentLocale,
     availableLocales,
@@ -228,12 +257,25 @@ const LanguageSelect = () => {
     isLoading,
   } = useLocaleManager();
 
+  useEffect(() => {
+    if (refocusAfterLocaleSwitch) {
+      refocusAfterLocaleSwitch = false;
+      selectRef.current?.focus();
+    }
+  }, []);
+
   const handleChange = async (event: React.ChangeEvent<HTMLSelectElement>) => {
     const newLocale = event.target.value;
     if (newLocale === BROWSER_DEFAULT_VALUE) {
+      GleanMetrics.footer.languageChange({
+        event: { page, locale: 'browser_default' },
+      });
       refocusAfterLocaleSwitch = true;
       await clearLocalePreference();
     } else if (newLocale && newLocale !== currentLocale) {
+      GleanMetrics.footer.languageChange({
+        event: { page, locale: newLocale },
+      });
       refocusAfterLocaleSwitch = true;
       await switchLocale(newLocale);
     }
@@ -243,19 +285,34 @@ const LanguageSelect = () => {
   const currentValue = isUsingBrowserDefault
     ? getBrowserDefaultLocaleInfo()?.code || currentLocale
     : currentLocale;
+  const current = availableLocales.find(({ code }) => code === currentLocale);
 
   return (
-    <div className="flex flex-col gap-2">
-      <label htmlFor="footer-locale-select" className="text-xs font-semibold">
-        {ftlMsgResolver.getMsg('locale-toggle-select-label', 'Select language')}
-      </label>
+    <Menu
+      id={LOCALE_SELECT_ID}
+      label={ftlMsgResolver.getMsg(
+        'footer-preferences-button-language',
+        'Language'
+      )}
+      face={
+        <>
+          <GlobeIcon className={ICON_CLASSES} />
+          <span lang={currentLocale} className="hidden tablet:inline">
+            {current?.nativeName || currentLocale}
+          </span>
+        </>
+      }
+    >
       <select
-        id="footer-locale-select"
-        data-testid="footer-locale-select"
+        ref={selectRef}
+        id={LOCALE_SELECT_ID}
+        data-testid={LOCALE_SELECT_ID}
+        data-glean-id="footer_language_menu"
+        data-glean-type={page}
         value={currentValue}
         onChange={handleChange}
         disabled={isLoading}
-        className="w-full h-10 px-3 rounded-xl border border-interactive bg-box text-default text-sm focus-visible-default disabled:opacity-50 disabled:cursor-not-allowed"
+        className={SELECT_CLASSES}
       >
         <option value={BROWSER_DEFAULT_VALUE}>
           {ftlMsgResolver.getMsg(
@@ -263,51 +320,60 @@ const LanguageSelect = () => {
             'Browser default'
           )}
         </option>
-        {availableLocales.map((locale) => (
-          <option key={locale.code} value={locale.code} lang={locale.code}>
-            {locale.nativeName}
-            {locale.nativeName !== locale.name && ` (${locale.name})`}
+        {availableLocales.map(({ code, nativeName }) => (
+          <option key={code} value={code} lang={code}>
+            {nativeName}
           </option>
         ))}
       </select>
-    </div>
+    </Menu>
   );
 };
 
-const ThemeRadioGroup = () => {
+const ThemeMenu = ({ page }: { page: FooterPage }) => {
   const ftlMsgResolver = useFtlMsgResolver();
-  const { themePreference, setThemePreference } = useTheme();
+  const { themePreference, effectiveTheme, setThemePreference } = useTheme();
+  const isDark = effectiveTheme === 'dark';
+  const light = ftlMsgResolver.getMsg('dark-mode-toggle-light', 'Light');
+  const dark = ftlMsgResolver.getMsg('dark-mode-toggle-dark', 'Dark');
+  const FaceIcon = isDark ? NightModeIcon : SunIcon;
+  const systemTheme = getSystemTheme();
 
   return (
-    <fieldset data-testid="footer-theme" className="flex flex-col gap-2">
-      <legend className="text-xs font-semibold">
-        {ftlMsgResolver.getMsg('footer-theme-legend', 'Theme')}
-      </legend>
-      <div className="inline-flex self-start p-0.5 gap-0.5 rounded-full border border-interactive">
-        {THEME_OPTIONS.map(({ value, ftlId, fallback, Icon }) => (
-          <label
-            key={value}
-            className={classNames(
-              'inline-flex items-center gap-1.5 min-h-[2rem] px-3 rounded-full cursor-pointer text-xs focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus',
-              themePreference === value &&
-                'bg-blue-500 text-white font-semibold nova:bg-accent-primary nova:text-nav-selected'
-            )}
-          >
-            <input
-              type="radio"
-              name="footer-theme"
-              value={value}
-              className="sr-only"
-              checked={themePreference === value}
-              onChange={() => setThemePreference(value)}
-              data-testid={`footer-theme-${value}`}
-            />
-            <Icon aria-hidden="true" className={ICON_CLASSES} />
-            {ftlMsgResolver.getMsg(ftlId, fallback)}
-          </label>
-        ))}
-      </div>
-    </fieldset>
+    <Menu
+      id={THEME_SELECT_ID}
+      label={ftlMsgResolver.getMsg('footer-preferences-button-theme', 'Theme')}
+      face={
+        <>
+          <FaceIcon className={THEME_ICON_CLASSES} />
+          <span className="hidden tablet:inline">{isDark ? dark : light}</span>
+        </>
+      }
+    >
+      <select
+        id={THEME_SELECT_ID}
+        data-testid={THEME_SELECT_ID}
+        data-glean-id="footer_theme_menu"
+        data-glean-type={page}
+        value={themePreference}
+        onChange={(event) => {
+          const theme = event.target.value as ThemePreference;
+          GleanMetrics.footer.themeChange({ event: { page, theme } });
+          setThemePreference(theme);
+        }}
+        className={SELECT_CLASSES}
+      >
+        <option value="system">
+          {ftlMsgResolver.getMsg(
+            'footer-theme-system-default',
+            `System default (${systemTheme === 'dark' ? 'Dark' : 'Light'})`,
+            { currentTheme: systemTheme }
+          )}
+        </option>
+        <option value="light">{light}</option>
+        <option value="dark">{dark}</option>
+      </select>
+    </Menu>
   );
 };
 
