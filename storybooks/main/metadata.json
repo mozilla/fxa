@@ -1,8 +1,8 @@
 {
-  "commit": "6cc035eaa0dff99e318b88902e0cb14d04a1a0f8",
-  "summary": "refactor(settings): extract authorization entry routing (#22054)",
-  "description": "Because:\n\n* The /authorization entry and prompt=none error decisions sat inline with navigate calls, so they were hard to test.\n\nThis commit:\n\n* Adds pure decideAuthorizationEntry and routePromptNoneError in routing.ts.\n* Changes container.tsx to call them, with each navigate call in the original order.\n* Adds routing.test.ts with one row for each contract row.\n\nCloses FXA-15371\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797646325000,
+  "commit": "f01a2281c4a26266f875ad85a1845e105b9db0b8",
+  "summary": "refactor(settings): share the AAL upgrade redirect state (#22056)",
+  "description": "Because:\n\n* The Settings guard and the AuthClient errorHandler built the same\n  AAL upgrade redirect state in two places.\n\nThis commit:\n\n* Adds buildAalUpgradeNavigation to lib/auth-machine/session.ts.\n* Calls it from the Settings guard and the AppContext errorHandler.\n* Adds characterization tests for the AuthClient errorHandler.\n\nCloses FXA-15353\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797646414000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
