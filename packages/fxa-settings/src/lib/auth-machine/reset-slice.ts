@@ -1,0 +1,360 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+import { runEffects } from './effects';
+import {
+  decideRecoveryChoice,
+  routeAfterResetComplete,
+  routeAfterResetOtp,
+} from './reset';
+import type {
+  AuthEffect,
+  AuthMachineSlice,
+  AuthMachineState,
+  Transition,
+} from './types';
+
+type Fields = Record<string, unknown>;
+
+export type ResetStateName =
+  | 'resetPassword.enterEmail'
+  | 'resetPassword.confirmOtp'
+  | 'resetPassword.confirmTotp'
+  | 'resetPassword.recoveryChoice'
+  | 'resetPassword.recoveryPhone'
+  | 'resetPassword.confirmBackupCode'
+  | 'resetPassword.confirmRecoveryKey'
+  | 'resetPassword.newPassword'
+  | 'resetPassword.newPasswordWithKey';
+
+/** The state after a transition that leaves the reset routes. */
+export const RESET_DONE = 'resetPassword.done';
+
+/** Integration facts the provider passes to reduce. */
+interface ResetFacts {
+  isOAuth?: boolean;
+  isSync?: boolean;
+  isFirefoxNonSync?: boolean;
+  isFirefoxMobileClient?: boolean;
+}
+
+// Pages pass these as secrets; the executor writes them into history state.
+// The key hint is user text, so it stays out of state too.
+const RESET_TOKEN_KEYS = [
+  'code',
+  'token',
+  'accountResetToken',
+  'recoveryKeyHint',
+];
+// kB stays in sensitiveDataClient, so it is never copied into state either.
+const SECRET_KEYS = [...RESET_TOKEN_KEYS, 'kB'];
+
+// The fields each page hands on. A stale totpExists would ask for 2FA twice.
+const KEY_RESET_FIELDS = [
+  'email',
+  'emailToHashWith',
+  'estimatedSyncDeviceCount',
+  'hasPasskey',
+  'hasPasskeyWraps',
+];
+const RESET_FIELDS = [...KEY_RESET_FIELDS, 'recoveryKeyExists', 'uid'];
+
+const TOKEN_FREE_ROUTES = ['/reset_password', '/confirm_reset_password'];
+
+const hasCodeAndToken = (s: Fields) => !!(s.code && s.token);
+
+const ROUTES: Record<
+  string,
+  { name: ResetStateName; isValid: (s: Fields) => boolean }
+> = {
+  '/reset_password': { name: 'resetPassword.enterEmail', isValid: () => true },
+  '/confirm_reset_password': {
+    name: 'resetPassword.confirmOtp',
+    isValid: (s) => !!(s.email && s.metricsContext),
+  },
+  '/confirm_totp_reset_password': {
+    name: 'resetPassword.confirmTotp',
+    isValid: hasCodeAndToken,
+  },
+  '/reset_password_totp_recovery_choice': {
+    name: 'resetPassword.recoveryChoice',
+    isValid: hasCodeAndToken,
+  },
+  '/reset_password_recovery_phone': {
+    name: 'resetPassword.recoveryPhone',
+    isValid: hasCodeAndToken,
+  },
+  '/confirm_backup_code_reset_password': {
+    name: 'resetPassword.confirmBackupCode',
+    isValid: hasCodeAndToken,
+  },
+  '/account_recovery_confirm_key': {
+    name: 'resetPassword.confirmRecoveryKey',
+    isValid: (s) => hasCodeAndToken(s) || !!s.accountResetToken,
+  },
+  '/complete_reset_password': {
+    name: 'resetPassword.newPassword',
+    isValid: hasCodeAndToken,
+  },
+  '/account_recovery_reset_password': {
+    name: 'resetPassword.newPasswordWithKey',
+    isValid: (s) => !!(s.accountResetToken && s.email && s.recoveryKeyId),
+  },
+};
+
+const PATHS = Object.fromEntries(
+  Object.entries(ROUTES).map(([path, { name }]) => [name, path])
+) as Record<ResetStateName, string>;
+
+function withoutSecrets(fields: Fields): Fields {
+  return Object.fromEntries(
+    Object.entries(fields).filter(([key]) => !SECRET_KEYS.includes(key))
+  );
+}
+
+function pick(fields: Fields, keys: string[]): Fields {
+  return Object.fromEntries(
+    Object.entries(fields).filter(([key]) => keys.includes(key))
+  );
+}
+
+function go(
+  name: ResetStateName,
+  context: Fields,
+  replace = false
+): Transition {
+  return {
+    state: { name, context },
+    effects: [
+      {
+        type: 'NAVIGATE',
+        to: PATHS[name],
+        state: context,
+        replace,
+        withQuery: true,
+      },
+    ],
+  };
+}
+
+function stay(name: ResetStateName, context: Fields): Transition {
+  return { state: { name, context }, effects: [] };
+}
+
+function leave(...effects: AuthEffect[]): Transition {
+  return { state: { name: RESET_DONE }, effects };
+}
+
+const toEnterEmail: Transition = {
+  state: { name: 'resetPassword.enterEmail', context: {} },
+  effects: [{ type: 'NAVIGATE', to: '/reset_password', withQuery: true }],
+};
+
+function afterResetComplete(
+  context: Fields,
+  event: Fields,
+  facts: ResetFacts,
+  usedRecoveryKey: boolean
+): Transition {
+  const route = routeAfterResetComplete({
+    usedRecoveryKey,
+    sessionVerified: !!event.sessionVerified,
+    isOAuth: !!facts.isOAuth,
+    isSync: !!facts.isSync,
+    isFirefoxNonSync: !!facts.isFirefoxNonSync,
+    isFirefoxMobileClient: !!facts.isFirefoxMobileClient,
+  });
+  const email = context.email;
+  switch (route) {
+    case null:
+      return leave();
+    case '/signin':
+      return leave({
+        type: 'NAVIGATE',
+        to: route,
+        state: { email },
+        replace: true,
+        withQuery: true,
+      });
+    case '/reset_password_with_recovery_key_verified':
+      return leave({
+        type: 'NAVIGATE',
+        to: route,
+        state: { email: context.emailToHashWith || email },
+        withQuery: true,
+      });
+    case '/reset_password_verified':
+      return leave({
+        type: 'NAVIGATE',
+        to: route,
+        replace: true,
+        withQuery: true,
+      });
+    case '/settings':
+      return leave(
+        {
+          type: 'ALERT_SUCCESS',
+          ftlId: 'reset-password-complete-header',
+          fallback: 'Your password has been reset',
+        },
+        { type: 'NAVIGATE', to: route, replace: true, withQuery: true }
+      );
+  }
+}
+
+function reduceRecoveryMethods(context: Fields, event: Fields): Transition {
+  const loaded = event.type === 'RECOVERY_METHODS_LOADED';
+  const numBackupCodes = loaded ? Number(event.numBackupCodes ?? 0) : 0;
+  const next = loaded
+    ? {
+        ...context,
+        lastFourPhoneDigits: event.lastFourPhoneDigits,
+        numBackupCodes,
+      }
+    : context;
+  switch (
+    decideRecoveryChoice({
+      // The adapter returns this state only when location.state has the token.
+      hasToken: true,
+      dataFetchErrno: loaded ? undefined : (event.errno as number),
+      loading: false,
+      hasPhone: loaded && !!event.hasPhone,
+      autoSendAttempted: !!context.autoSendAttempted,
+      numBackupCodes,
+    })
+  ) {
+    case 'redirect-reset':
+      return toEnterEmail;
+    case 'backup-codes':
+      return go('resetPassword.confirmBackupCode', context, true);
+    case 'auto-send-phone':
+      return stay('resetPassword.recoveryChoice', {
+        ...next,
+        autoSendAttempted: true,
+      });
+    case 'none':
+      return stay('resetPassword.recoveryChoice', next);
+  }
+}
+
+export function reduceReset(
+  state: AuthMachineState,
+  event: Fields & { type: string },
+  facts: ResetFacts = {}
+): Transition | null {
+  const context = state.context ?? {};
+  const { type, ...payload } = event;
+  switch (`${state.name} ${type}`) {
+    case 'resetPassword.enterEmail RESET_OTP_SENT':
+      return go('resetPassword.confirmOtp', {
+        email: payload.email,
+        metricsContext: payload.metricsContext,
+      });
+
+    case 'resetPassword.confirmOtp RESET_OTP_VERIFIED': {
+      const route = routeAfterResetOtp({
+        totpExists: payload.totpExists as boolean | undefined,
+        recoveryKeyExists: payload.recoveryKeyExists as boolean | undefined,
+      });
+      const next = pick({ ...payload, email: context.email }, RESET_FIELDS);
+      if (route === '/account_recovery_confirm_key') {
+        next.totpExists = payload.totpExists;
+      }
+      return go(ROUTES[route].name, next, true);
+    }
+    case 'resetPassword.confirmOtp USE_DIFFERENT_ACCOUNT':
+      return leave({
+        type: 'NAVIGATE',
+        to: '/',
+        state: { prefillEmail: context.email },
+        withQuery: true,
+      });
+
+    case 'resetPassword.confirmTotp RESET_2FA_OK':
+    case 'resetPassword.confirmBackupCode RESET_2FA_OK':
+      return go('resetPassword.newPassword', pick(context, RESET_FIELDS), true);
+    case 'resetPassword.recoveryPhone RESET_2FA_OK':
+      return go('resetPassword.newPassword', context, true);
+    case 'resetPassword.confirmTotp TROUBLE_WITH_CODE':
+      return go('resetPassword.recoveryChoice', pick(context, RESET_FIELDS));
+    case 'resetPassword.confirmTotp USE_DIFFERENT_ACCOUNT':
+      return leave({ type: 'NAVIGATE', to: '/', withQuery: true });
+
+    case 'resetPassword.recoveryChoice RECOVERY_METHODS_LOADED':
+    case 'resetPassword.recoveryChoice RECOVERY_METHODS_FAILED':
+      return reduceRecoveryMethods(context, event);
+    case 'resetPassword.recoveryChoice PHONE_CODE_SENT': {
+      const { autoSendAttempted, ...rest } = context;
+      // The auto-send replaces the choice page so Back does not send again.
+      return go(
+        'resetPassword.recoveryPhone',
+        { ...rest, sendError: payload.sendError },
+        !!autoSendAttempted
+      );
+    }
+    case 'resetPassword.recoveryChoice CHOOSE_BACKUP_CODE':
+      return go('resetPassword.confirmBackupCode', pick(context, RESET_FIELDS));
+
+    case 'resetPassword.recoveryPhone USE_BACKUP_CODE':
+      return go('resetPassword.confirmBackupCode', context);
+
+    case 'resetPassword.confirmRecoveryKey RECOVERY_KEY_OK':
+      return go(
+        'resetPassword.newPasswordWithKey',
+        {
+          ...pick(context, KEY_RESET_FIELDS),
+          recoveryKeyId: payload.recoveryKeyId,
+        },
+        true
+      );
+    case 'resetPassword.confirmRecoveryKey RECOVERY_KEY_LOST':
+      return go(
+        context.totpExists
+          ? 'resetPassword.confirmTotp'
+          : 'resetPassword.newPassword',
+        pick(context, RESET_FIELDS)
+      );
+
+    case 'resetPassword.newPassword USE_RECOVERY_KEY':
+      return go('resetPassword.confirmRecoveryKey', context);
+    case 'resetPassword.newPassword PASSWORD_RESET_OK':
+      return afterResetComplete(context, event, facts, false);
+    case 'resetPassword.newPasswordWithKey PASSWORD_RESET_OK':
+      return afterResetComplete(context, event, facts, true);
+  }
+  return null;
+}
+
+export const resetSlice: AuthMachineSlice = {
+  name: 'reset',
+  flows: ['reset'],
+  stateFromRoute(pathname, locationState) {
+    const route = ROUTES[pathname.replace(/\/$/, '')];
+    if (!route) return null;
+    const fields = (locationState ?? {}) as Fields;
+    if (!route.isValid(fields)) return null;
+    return { name: route.name, context: withoutSecrets(fields) };
+  },
+  reduce(state, event, facts) {
+    return reduceReset(state, event, (facts ?? {}) as ResetFacts);
+  },
+  execute(transition, _event, secrets, env) {
+    const tokens = Object.fromEntries(
+      RESET_TOKEN_KEYS.filter((key) => secrets[key] !== undefined).map(
+        (key) => [key, secrets[key]]
+      )
+    );
+    // Tokens ride in history state, as today, so a reload keeps working.
+    // A page must pass them on each event that moves on, or the next route has no state.
+    const effects = transition.effects.map((effect) =>
+      effect.type === 'NAVIGATE' &&
+      effect.state &&
+      ROUTES[effect.to] &&
+      !TOKEN_FREE_ROUTES.includes(effect.to)
+        ? { ...effect, state: { ...(effect.state as Fields), ...tokens } }
+        : effect
+    );
+    return runEffects(effects, secrets, env);
+  },
+};
