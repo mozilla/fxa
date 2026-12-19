@@ -421,19 +421,22 @@ export default class AuthClient {
       body: cleanStringify(payload),
     };
 
-    // For specific endpoints + HTTPS, upgrade credentials to include cookies for WAF challenges
+    // Send the WAF challenge cookie only where auth-server allows CORS credentials. Matching
+    // includes the method because /account/status serves GET and POST, and only the POST
+    // allows them; a browser discards a credentialed response from the GET.
     const pathname = path.split('?')[0];
     const includeCredentials = [
-      '/account/login',
-      '/account/create',
-      '/password/forgot/send_otp',
-      '/account/passwordless/send_code',
-      '/account/passwordless/confirm_code',
-      '/account/passwordless/resend_code',
-      '/account/credentials/status',
-      '/passkey/authentication/start',
-      '/passkey/authentication/finish',
-    ].includes(pathname);
+      'POST /account/login',
+      'POST /account/create',
+      'POST /password/forgot/send_otp',
+      'POST /account/passwordless/send_code',
+      'POST /account/passwordless/confirm_code',
+      'POST /account/passwordless/resend_code',
+      'POST /account/credentials/status',
+      'POST /account/status',
+      'POST /passkey/authentication/start',
+      'POST /passkey/authentication/finish',
+    ].includes(`${method.toUpperCase()} ${pathname}`);
 
     if (includeCredentials && new URL(this.uri).protocol === 'https:') {
       requestOptions.credentials = 'include';
