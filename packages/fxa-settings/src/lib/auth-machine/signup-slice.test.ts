@@ -3,6 +3,8 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import { AuthUiErrors } from '../auth-errors/auth-errors';
+import { currentAccount } from '../cache';
+import { OAuthError } from '../oauth/oauth-errors';
 import type { EffectEnv } from './effects';
 import type { AuthMachineFlow } from './flag';
 import {
@@ -13,6 +15,11 @@ import {
 } from './signup-slice';
 import { AUTH_MACHINE_SLICES } from './slices';
 import type { AuthEffect, AuthMachineEvent, Transition } from './types';
+
+jest.mock('../cache', () => ({
+  ...jest.requireActual('../cache'),
+  currentAccount: jest.fn(),
+}));
 
 const email = 'user@example.com';
 const uid = 'abc123';
@@ -132,6 +139,19 @@ describe('signupSlice', () => {
         ['inlineSetup']
       );
       expect(state?.context).toEqual(signinState);
+    });
+
+    it('falls back to the stored account on /inline_totp_setup', () => {
+      jest.mocked(currentAccount).mockReturnValueOnce({
+        email,
+        uid,
+        sessionToken: tokens.sessionToken,
+        verified: true,
+      } as ReturnType<typeof currentAccount>);
+      expect(
+        signupSlice.stateFromRoute('/inline_totp_setup', null, ['inlineSetup'])
+          ?.context
+      ).toEqual({ email, uid, emailVerified: true, sessionVerified: true });
     });
 
     it('returns null for a route outside the slice', () => {
@@ -512,14 +532,24 @@ describe('signupSlice', () => {
           },
         ],
         [
-          'unverified session -> resend code and /signin_token_code',
+          'no signin state -> /',
+          { hasSigninState: false },
+          { state: { name: SIGNUP_DONE }, effects: [navigate('/')] },
+        ],
+        [
+          'unverified session -> /signin_token_code; the page sent the code',
           { totpVerified: false, sessionVerified: false },
           {
             state: { name: SIGNUP_DONE },
-            effects: [
-              { type: 'RESEND_VERIFY_CODE' },
-              navigate('/signin_token_code', signinState),
-            ],
+            effects: [navigate('/signin_token_code', signinState)],
+          },
+        ],
+        [
+          'session check not settled -> stay',
+          { totpVerified: false },
+          {
+            state: { name: 'provisioning.inlineTotp', context: signinState },
+            effects: [],
           },
         ],
         [
@@ -559,7 +589,7 @@ describe('signupSlice', () => {
         ).toEqual({ state: { name: SIGNUP_DONE }, effects: [navigate('/')] });
       });
 
-      it('MFA_SESSION_INVALID -> stay', () => {
+      it('MFA_SESSION_INVALID -> exit to /signin', () => {
         expect(
           reduce(
             'provisioning.inlineTotp',
@@ -567,8 +597,8 @@ describe('signupSlice', () => {
             signinState
           )
         ).toEqual({
-          state: { name: 'provisioning.inlineTotp', context: signinState },
-          effects: [],
+          state: { name: SIGNUP_DONE },
+          effects: [navigate('/signin')],
         });
       });
     });
@@ -650,6 +680,7 @@ describe('signupSlice', () => {
         state: { name: 'provisioning.inlineRecovery', context: signinState },
         effects: [
           navigate('/inline_recovery_setup', signinState),
+          navigate('/inline_totp_setup', signinState),
           navigate('/signin_token_code', signinState),
           navigate('/', { prefillEmail: email }),
           navigate('/signin_totp_code'),
@@ -669,13 +700,33 @@ describe('signupSlice', () => {
           { state: { ...signinState, ...tokens, totp }, replace: false },
         ],
         [
+          '/inline_totp_setup',
+          { state: { ...signinState, ...tokens }, replace: false },
+        ],
+        [
           '/signin_token_code',
-          { state: { ...signinState, ...tokens, totp }, replace: false },
+          { state: { ...signinState, ...tokens }, replace: false },
         ],
         ['/', { state: { prefillEmail: email }, replace: false }],
         ['/signin_totp_code', { state: undefined, replace: false }],
       ]);
       expect(transition.state.context).toEqual(signinState);
+    });
+
+    it('returns the original OAuth error, not a lookup by errno', async () => {
+      const error = new OAuthError('TRY_AGAIN');
+      const event = { type: 'OAUTH_FAILED', errno: error.errno };
+      const transition = reduce('finalizing.resolvingOAuth', event, {
+        returnTo: 'verifying.signupCode',
+      })!;
+      expect(
+        await signupSlice.execute!(
+          transition,
+          event,
+          { oauth: { error } },
+          {} as EffectEnv
+        )
+      ).toEqual({ error });
     });
   });
 });

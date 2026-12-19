@@ -2,8 +2,14 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+import type { SigninLocationState } from '../../pages/Signin/interfaces';
 import { getSyncNavigate } from '../../pages/Signin/routeSignin';
-import { AuthUiErrorNos, AuthUiErrors } from '../auth-errors/auth-errors';
+import { getSigninState } from '../../pages/Signin/utils';
+import {
+  AuthUiError,
+  AuthUiErrorNos,
+  AuthUiErrors,
+} from '../auth-errors/auth-errors';
 import { runEffects } from './effects';
 import type { AuthMachineFlow } from './flag';
 import { routeInlineTotpSetupGuard } from './inline';
@@ -232,8 +238,9 @@ function afterInlineTotpCheck(context: Fields, payload: Fields): Transition {
       return leave(navigate(route));
     case '/signin_totp_code':
       return leave(navigate(route, context));
+    // The page sends the code before it sends the event.
     case '/signin_token_code':
-      return leave({ type: 'RESEND_VERIFY_CODE' }, navigate(route, context));
+      return leave(navigate(route, context));
   }
 }
 
@@ -349,9 +356,8 @@ export function reduceSignup(
       );
     case 'provisioning.inlineTotp TOTP_CREATE_FAILED':
       return leave(navigate('/'));
-    // The page clears the MFA JWT, so its guard asks again.
     case 'provisioning.inlineTotp MFA_SESSION_INVALID':
-      return go('provisioning.inlineTotp', [], context);
+      return leave(navigate('/signin'));
 
     case 'provisioning.inlineRecovery BACK_TO_TOTP':
       return go(
@@ -376,7 +382,10 @@ export const signupSlice: AuthMachineSlice = {
     const path = pathname.replace(/\/$/, '');
     const route = ROUTES[path];
     if (!route || !flows.includes(route.flow)) return null;
-    const fields = (locationState ?? {}) as Fields;
+    // A reload or direct hit has no route state, so use the stored account, as the page does.
+    const fields = ((path === '/inline_totp_setup'
+      ? getSigninState(locationState as SigninLocationState)
+      : locationState) ?? {}) as Fields;
     const context = Object.fromEntries(
       Object.entries(fields).filter(([key]) => !TOKEN_KEYS.includes(key))
     );
@@ -386,13 +395,26 @@ export const signupSlice: AuthMachineSlice = {
   reduce(state, event, facts) {
     return reduceSignup(state, event, (facts ?? {}) as SignupFacts);
   },
-  execute(transition, _event, secrets, env) {
-    const tokens = pick(secrets, TOKEN_KEYS);
+  async execute(transition, event, secrets, env) {
+    // An errno lookup loses OAuth errors, so return the original.
+    if (event.type === 'OAUTH_FAILED') {
+      const oauth = secrets.oauth as { error?: AuthUiError } | undefined;
+      return { error: oauth?.error };
+    }
+    const { totp, ...tokens } = pick(secrets, TOKEN_KEYS);
     const effects = transition.effects.map((effect) =>
       effect.type === 'NAVIGATE' &&
       effect.state &&
       TOKEN_ROUTES.includes(effect.to)
-        ? { ...effect, state: { ...(effect.state as Fields), ...tokens } }
+        ? {
+            ...effect,
+            state: {
+              ...(effect.state as Fields),
+              ...tokens,
+              // Only recovery setup needs the TOTP secret.
+              ...(effect.to === '/inline_recovery_setup' && { totp }),
+            },
+          }
         : effect
     );
     return runEffects(effects, secrets, env);
