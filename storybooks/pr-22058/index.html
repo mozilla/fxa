@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Storybooks for commit ffcfa80ba76588059f2cd3df4b8cd4c8c3b695b0</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.6;
+    }
+    h1 { font-size: 1.5rem; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 0.75rem 0; }
+    a { color: #0969da; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    dl { margin-top: 2rem; }
+    dt { font-weight: 600; margin-top: 1rem; color: #333; }
+    dd { margin: 0.25rem 0 0 0; color: #666; }
+    pre { margin: 0; white-space: pre-wrap; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <h1>Storybooks for commit ffcfa80ba76588059f2cd3df4b8cd4c8c3b695b0</h1>
+  <ul>
+    <li><a href="./fxa-settings/">fxa-settings</a></li>
+  </ul>
+  <dl>
+    <dt>Date</dt>
+    <dd>12/19/2026, 7:00:28 AM UTC</dd>
+    <dt>Summary</dt>
+    <dd><pre>feat(settings): add signup slice to the auth-machine reducer</pre></dd>
+    <dt>Description</dt>
+    <dd><pre>Because:
+
+* The auth-machine has no slice for the signup and inline setup flows.
+* stateFromRoute gets no facts, so a slice cannot gate routes by flow.
+
+This commit:
+
+* Adds signupSlice (flows signup, inlineSetup) and registers it.
+* Calls the signup and inline TOTP routers from reduce.
+* Passes the enabled flows to stateFromRoute from the provider.
+* Keeps tokens out of reducer state and writes them into history state.
+
+Closes FXA-15390</pre></dd>
+  </dl>
+</body>
+</html>

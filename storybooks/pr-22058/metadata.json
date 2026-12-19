@@ -1,0 +1,10 @@
+{
+  "commit": "ffcfa80ba76588059f2cd3df4b8cd4c8c3b695b0",
+  "summary": "feat(settings): add signup slice to the auth-machine reducer",
+  "description": "Because:\n\n* The auth-machine has no slice for the signup and inline setup flows.\n* stateFromRoute gets no facts, so a slice cannot gate routes by flow.\n\nThis commit:\n\n* Adds signupSlice (flows signup, inlineSetup) and registers it.\n* Calls the signup and inline TOTP routers from reduce.\n* Passes the enabled flows to stateFromRoute from the provider.\n* Keeps tokens out of reducer state and writes them into history state.\n\nCloses FXA-15390",
+  "timestamp": 1797663628000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
