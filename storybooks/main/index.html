@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 868c29c9422586327d0a9d851e12e9f00a57a531</title>
+  <title>Storybooks for commit 6cc035eaa0dff99e318b88902e0cb14d04a1a0f8</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 868c29c9422586327d0a9d851e12e9f00a57a531</h1>
+  <h1>Storybooks for commit 6cc035eaa0dff99e318b88902e0cb14d04a1a0f8</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,23 +32,21 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/18/2026, 9:25:08 PM UTC</dd>
+    <dd>12/19/2026, 2:12:05 AM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>refactor(settings): extract passwordless code post-confirm routing (#22053)</pre></dd>
+    <dd><pre>refactor(settings): extract authorization entry routing (#22054)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* The passwordless code post-confirm routing sat in an inline if / else-if chain.
-* The signup branch repeated the rules of routeSignupCategory.
+* The /authorization entry and prompt=none error decisions sat inline with navigate calls, so they were hard to test.
 
 This commit:
 
-* Adds a pure routePasswordlessConfirmed(facts) in routing.ts.
-* Reuses routeSignupCategory for the signup rows, after a parity table showed no difference.
-* Changes index.tsx to a switch on the result, with each case in the original order.
-* Adds routing.test.ts with one row for each route and the parity table.
+* Adds pure decideAuthorizationEntry and routePromptNoneError in routing.ts.
+* Changes container.tsx to call them, with each navigate call in the original order.
+* Adds routing.test.ts with one row for each contract row.
 
-Closes FXA-15374
+Closes FXA-15371
 
 Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
