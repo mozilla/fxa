@@ -48,6 +48,8 @@ jest.mock('../../models', () => ({
   useConfig: () => ({
     redirectAllowlist: ['localhost'],
     servicesWithEmailVerification: [],
+    googleAuthConfig: { enabled: true },
+    appleAuthConfig: { enabled: true },
     featureFlags: {
       authStateMachineFlows: mockFlows,
       passwordlessEnabled: true,

@@ -7,6 +7,7 @@ import { FtlMsg } from 'fxa-react/lib/utils';
 import { QueryParams } from '../..';
 import ButtonPasskeySignin from '../ButtonPasskeySignin';
 import ThirdPartyAuth from '../ThirdPartyAuth';
+import { useConfig } from '../../models';
 
 export interface PasskeySignInBinding {
   isLoading?: boolean;
@@ -40,8 +41,12 @@ const AlternativeAuthOptions = ({
   onContinueWithGoogle,
   onContinueWithApple,
 }: AlternativeAuthOptionsProps) => {
+  const { googleAuthConfig, appleAuthConfig } = useConfig();
   const renderPasskey = showPasskeySignin && !!passkeySignIn;
-  const hasContent = renderPasskey || showThirdPartyAuth;
+  const renderThirdPartyAuth =
+    showThirdPartyAuth &&
+    (!!googleAuthConfig.enabled || !!appleAuthConfig.enabled);
+  const hasContent = renderPasskey || renderThirdPartyAuth;
 
   if (!hasContent) {
     return null;
@@ -75,7 +80,7 @@ const AlternativeAuthOptions = ({
             onClick={passkeySignIn.onClick}
           />
         )}
-        {showThirdPartyAuth && (
+        {renderThirdPartyAuth && (
           <ThirdPartyAuth
             {...{
               viewName,
