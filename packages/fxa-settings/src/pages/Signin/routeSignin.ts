@@ -4,7 +4,9 @@
 
 import VerificationMethods from '../../constants/verification-methods';
 import VerificationReasons from '../../constants/verification-reasons';
+import { AuthUiErrors } from '../../lib/auth-errors/auth-errors';
 import type { PairGleanReason } from '../../lib/glean/pair-reasons';
+import { integrationNeedsPermissions } from '../../lib/oauth/permissions';
 import { isSendTabEntrypoint } from '../../lib/utilities';
 import {
   isOAuthIntegration,
@@ -171,7 +173,7 @@ export function getSyncNavigate(
   };
 }
 
-// Holds what stages P, U, V and N read.
+// Holds what stages P, U, V, N and O read.
 export interface SigninFacts {
   integrationKind: 'web' | 'oauthWeb' | 'oauthNative' | 'pairing';
   isSync: boolean;
@@ -201,6 +203,13 @@ export interface SigninFacts {
   passwordCreationReason?: PasswordCreationReason;
   origin?: NavigationOptions['origin'];
   redirectTo?: string;
+  syncHidePromoAfterLogin: boolean;
+  handleFxaOAuthLogin: boolean;
+  thirdPartyAuthNeedsPassword: boolean;
+  accountHasTotp?: boolean;
+  canRelayPromptNoneError: boolean;
+  promptNoneNeedsConsent: boolean;
+  isVpnService: boolean;
 }
 
 export type SigninCategory =
@@ -252,10 +261,10 @@ export type SigninDecision =
   | {
       kind: 'oauth-resolve';
       sendFxaLogin: boolean;
-      mode: 'verified' | 'unverified-passthrough';
-    }
-  // Verified rows that still run on the legacy helpers in utils.ts.
-  | { kind: 'legacy'; sendFxaLogin: boolean };
+      mode: OAuthMode;
+    };
+
+export type OAuthMode = 'verified' | 'unverified-passthrough';
 
 export type OAuthFinishResult =
   | { ok: true; redirect: string }
@@ -346,6 +355,18 @@ export function toSigninFacts(options: NavigationOptions): SigninFacts {
     passwordCreationReason: options.passwordCreationReason,
     origin: options.origin,
     redirectTo: options.redirectTo,
+    syncHidePromoAfterLogin: !!options.syncHidePromoAfterLogin,
+    handleFxaOAuthLogin: options.handleFxaOAuthLogin === true,
+    thirdPartyAuthNeedsPassword:
+      !!options.isSignInWithThirdPartyAuth &&
+      integration.requiresPasswordForLogin(options.supportsKeysOptionalLogin),
+    accountHasTotp: options.accountHasTotp,
+    canRelayPromptNoneError: !!options.canRelayPromptNoneError,
+    promptNoneNeedsConsent:
+      !!options.canRelayPromptNoneError &&
+      integrationNeedsPermissions(integration, signinData.uid),
+    isVpnService:
+      integration.isFirefoxNonSync() && integration.isFirefoxClientServiceVpn(),
   };
 }
 
@@ -448,11 +469,7 @@ function routeUnverified(
   // The server refuses it for a mustVerify session (errno 138), and the
   // destination becomes the code page instead.
   if (!requiresVerificationPage && facts.integrationKind === 'oauthWeb') {
-    return {
-      kind: 'oauth-resolve',
-      sendFxaLogin,
-      mode: 'unverified-passthrough',
-    };
+    return routeOAuth(facts, 'unverified-passthrough', sendFxaLogin);
   }
 
   return {
@@ -576,5 +593,239 @@ export function routeSignin(facts: SigninFacts): SigninDecision {
       nav: getNonOAuthNav(facts),
     };
   }
-  return { kind: 'legacy', sendFxaLogin };
+  return routeOAuth(facts, 'verified', sendFxaLogin);
+}
+
+// Rows O1-O3: decided before finishOAuthFlowHandler runs.
+function routeOAuth(
+  facts: SigninFacts,
+  mode: OAuthMode,
+  sendFxaLogin: boolean
+): SigninDecision {
+  // Passwordless sign-ins that need keys set a password first, so no keyless
+  // oauthData is made and no early fxaOAuthLogin goes out.
+  if (facts.thirdPartyAuthNeedsPassword) {
+    const syncNav = getSyncNavigate(facts.queryParams, {
+      isSignInWithThirdPartyAuth: true,
+    });
+    return {
+      kind: 'navigate',
+      sendFxaLogin,
+      ...toOAuthNav(facts, mode, {
+        category: 'set-password',
+        to: syncNav.to,
+        hard: syncNav.shouldHardNavigate,
+        state: 'signin+sync',
+        syncState: syncNav.locationState,
+      }),
+    };
+  }
+
+  // A passkey session is session-AAL2 with no account 2FA, so an AAL2 RP
+  // (AMO) loops unless TOTP enrollment comes first.
+  if (
+    facts.integrationKind === 'oauthWeb' &&
+    facts.wantsTwoStepAuthentication &&
+    facts.accountHasTotp === false
+  ) {
+    return {
+      kind: 'navigate',
+      sendFxaLogin,
+      ...toOAuthNav(facts, mode, {
+        category: 'inline-totp-setup',
+        to: `/inline_totp_setup${facts.queryParams}`,
+        hard: false,
+        state: 'signin',
+      }),
+    };
+  }
+
+  // The permissions screen is interactive, which prompt=none forbids.
+  if (facts.promptNoneNeedsConsent) {
+    return {
+      kind: 'error',
+      sendFxaLogin,
+      error: 'PROMPT_NONE_CONSENT_REQUIRED',
+    };
+  }
+
+  return { kind: 'oauth-resolve', sendFxaLogin, mode };
+}
+
+// U7 ignores performNavigation and can resend the code; V6 does neither.
+function toOAuthNav(
+  facts: SigninFacts,
+  mode: OAuthMode,
+  nav: Omit<NavPlan, 'replace' | 'ignoresPerformNavigation'>
+): { resendVerifyCode: boolean; nav: NavPlan } {
+  const passthrough = mode === 'unverified-passthrough';
+  return {
+    resendVerifyCode: passthrough && shouldResendVerifyCode(facts, nav.to),
+    nav: { ...nav, replace: true, ignoresPerformNavigation: passthrough },
+  };
+}
+
+const LOGIN_ERRNOS: number[] = [
+  AuthUiErrors.UNVERIFIED_SESSION.errno!,
+  AuthUiErrors.TOTP_REQUIRED.errno!,
+  AuthUiErrors.INSUFFICIENT_ACR_VALUES.errno!,
+];
+
+/**
+ * Rows O4-O8, U7 and V5: where the finishOAuthFlowHandler result leads. The
+ * executor makes the call and passes the result in.
+ */
+export function routeOAuthResult(
+  facts: SigninFacts,
+  mode: OAuthMode,
+  result: OAuthFinishResult
+): OAuthDecision {
+  if (!result.ok) {
+    const { errno } = result;
+    if (errno === undefined || !LOGIN_ERRNOS.includes(errno)) {
+      return { kind: 'error', logLoginError: false, error: 'passthrough' };
+    }
+    // Every page below is interactive, which prompt=none forbids. The unmet
+    // level is errno 170 only, and only when the RP takes error redirects.
+    if (
+      facts.canRelayPromptNoneError &&
+      errno === AuthUiErrors.INSUFFICIENT_ACR_VALUES.errno
+    ) {
+      return {
+        kind: 'error',
+        logLoginError: true,
+        error: 'UNMET_AUTHENTICATION_REQUIREMENTS',
+      };
+    }
+    if (
+      facts.isPromptNoneRequest &&
+      errno === AuthUiErrors.UNVERIFIED_SESSION.errno
+    ) {
+      return {
+        kind: 'error',
+        logLoginError: true,
+        error: 'PROMPT_NONE_UNVERIFIED',
+      };
+    }
+    return {
+      kind: 'navigate',
+      sendFxaOAuthLogin: false,
+      logLoginError: true,
+      ...toOAuthNav(facts, mode, {
+        ...getOAuthChallenge(facts, errno),
+        hard: false,
+        state: 'signin',
+      }),
+    };
+  }
+
+  const { nav, hasOAuthData } = getOAuthSuccessNav(facts, result.redirect);
+  return {
+    kind: 'navigate',
+    sendFxaOAuthLogin:
+      hasOAuthData &&
+      mode === 'verified' &&
+      facts.integrationKind === 'oauthNative' &&
+      facts.handleFxaOAuthLogin,
+    logLoginError: false,
+    ...toOAuthNav(facts, mode, nav),
+  };
+}
+
+// Rows O4-e4 to O4-e6.
+function getOAuthChallenge(
+  facts: SigninFacts,
+  errno: number
+): Pick<NavPlan, 'category' | 'to'> {
+  if (facts.verificationMethod === VerificationMethods.TOTP_2FA) {
+    return {
+      category: 'verify-totp',
+      to: `/signin_totp_code${facts.queryParams}`,
+    };
+  }
+  if (errno === AuthUiErrors.UNVERIFIED_SESSION.errno) {
+    return {
+      category: 'verify-token-code',
+      to: `/signin_token_code${facts.queryParams}`,
+    };
+  }
+  return {
+    category: 'inline-totp-setup',
+    to: `/inline_totp_setup${facts.queryParams}`,
+  };
+}
+
+// Rows O5-O8. Only O5-O7 hand oauthData to Firefox.
+function getOAuthSuccessNav(
+  facts: SigninFacts,
+  redirect: string
+): {
+  nav: Omit<NavPlan, 'replace' | 'ignoresPerformNavigation'>;
+  hasOAuthData: boolean;
+} {
+  const promos = getPromoOverrides(facts);
+  if (promos.showInlinePasswordlessSyncSetup) {
+    return {
+      hasOAuthData: true,
+      nav: {
+        category: 'inline-passwordless-sync-setup',
+        to: `/inline_passwordless_sync_setup${facts.queryParams}`,
+        hard: false,
+        state: 'no-state',
+      },
+    };
+  }
+  if (facts.isSync) {
+    const syncNav = getSyncNavigate(facts.queryParams, {
+      showInlineRecoveryKeySetup:
+        promos.showInlineRecoveryKeySetup ?? facts.showInlineRecoveryKeySetup,
+      isSignInWithThirdPartyAuth: facts.isSignInWithThirdPartyAuth,
+      showSignupConfirmedSync:
+        promos.showSignupConfirmedSync ?? facts.showSignupConfirmedSync,
+      syncHidePromoAfterLogin:
+        promos.syncHidePromoAfterLogin ?? facts.syncHidePromoAfterLogin,
+      origin: facts.origin,
+      isPasswordlessOtpSignin: facts.isPasswordlessOtpSignin,
+      isPasskeySession: facts.isPasskeySession,
+      passwordCreationReason: facts.passwordCreationReason,
+    });
+    return {
+      hasOAuthData: true,
+      nav: {
+        category: SYNC_CATEGORIES[syncNav.to.split('?')[0]],
+        to: syncNav.to,
+        hard: syncNav.shouldHardNavigate,
+        state: 'signin+sync',
+        syncState: syncNav.locationState,
+      },
+    };
+  }
+  if (facts.isFirefoxNonSync) {
+    return {
+      hasOAuthData: true,
+      nav: facts.isVpnService
+        ? {
+            category: 'service-welcome',
+            to: '/post_verify/service_welcome',
+            hard: false,
+            state: 'service-welcome',
+          }
+        : {
+            category: 'settings',
+            to: '/settings',
+            hard: false,
+            state: 'no-state',
+          },
+    };
+  }
+  // Includes the /signin_permissions pseudo-redirect for an untrusted RP.
+  return {
+    hasOAuthData: false,
+    nav: {
+      category: 'rp-redirect',
+      to: redirect,
+      hard: true,
+      state: 'no-state',
+    },
+  };
 }
