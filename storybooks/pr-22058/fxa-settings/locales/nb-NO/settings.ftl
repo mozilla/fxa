@@ -3,6 +3,14 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 
+## Badge component
+## A small inline label for a short status or descriptor.
+
+# Label of a badge that marks a feature as in beta
+badge-beta = Beta
+# Label of a badge that marks a feature as new
+badge-new = Ny
+
 ## Banner component
 
 resend-code-success-banner-heading = En ny kode ble sendt til e-posten din.
@@ -1054,6 +1062,7 @@ page-passkey-add-cancel = Avbryt
 ## Success / Error messages (shown in alert bar after returning to settings)
 
 page-passkey-add-success = Passnøkkel opprettet
+page-passkey-add-error-system-v3 = Kunne ikke fullføre oppsettet av passnøkkelen. Prøv på nytt senere.
 
 ## Recent account activity
 ## All strings except title indicate an event that occurred from the user's account
@@ -1419,6 +1428,8 @@ se-remove-email =
 se-refresh-email =
     .title = Oppdater e-postadresse
 se-unverified-2 = ubekreftet
+# Badge shown next to a secondary email that is not confirmed yet
+se-unverified-3 = Ubekreftet
 se-resend-code-2 = Bekreftelse kreves. <button>Send bekreftelseskoden på nytt</button> hvis den ikke er i innboksen eller spam-mappen din.
 # Button to make secondary email the primary
 se-make-primary = Gjør til primær

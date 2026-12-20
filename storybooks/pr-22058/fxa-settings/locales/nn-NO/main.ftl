@@ -479,6 +479,8 @@ dc-opt-in-out-error-2 = Dessverre oppstod det eit problem med å endre innstilli
 dc-learn-more = Les meir
 
 
+dc-subheader-synced-data = Synkroniserte data
+dc-synced-data-delete-button = Slett synkroniserte data
 drop-down-menu-title-2 = { -product-mozilla-account }-meny
 drop-down-menu-signed-in-as-v2 = Innlogga som
 drop-down-menu-sign-out = Logg ut
@@ -486,6 +488,23 @@ drop-down-menu-sign-out-error-2 = Beklagar, det oppstod eit problem med å logge
 
 
 flow-container-back = Tilbake
+
+
+delete-sync-data-step-1 = Steg 1 av 2
+delete-sync-data-confirm-pwd-heading = Skriv inn passordet ditt på nytt for å vere på den sikre sida
+delete-sync-data-confirm-pwd-input-label = Skriv inn passordet ditt
+delete-sync-data-confirm-pwd-submit-button = Hald fram
+
+
+delete-sync-data-step-2 = Steg 2 av 2
+delete-sync-data-heading = Slette synkroniserte data?
+delete-sync-data-this-device = { $deviceName } (denne eininga)
+delete-sync-data-unknown-device = Ukjend eining
+delete-sync-data-sign-out-heading = Logg ut for å stoppe synkronisering av data
+delete-sync-data-sign-out-badge = Logg ut
+delete-sync-data-cancel = Avbryt
+delete-sync-data-delete = Slett
+delete-sync-data-delete-and-sign-out = Slett og logg ut
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Skriv inn passordet ditt på nytt for å vere på den sikre sida
@@ -748,6 +767,10 @@ delete-account-cancel-button = Avbryt
 delete-account-delete-button-2 = Slett
 
 
+delete-sync-data-page-title = Slett synkroniserte data
+delete-sync-data-back-button-title = Tilbake til innstillingar
+
+
 display-name-page-title =
     .title = Visingsnamn
 display-name-input =
@@ -934,6 +957,8 @@ tfa-row-backup-phone-sim-swap-risk-link = Finn ut meir om SIM-byterisiko
 passkey-sub-row-created-date = Oppretta: { $createdDate }
 passkey-sub-row-last-used-date = Sist brukt: { $lastUsedDate }
 passkey-sub-row-delete-title = Slett passnøkkel
+passkey-sub-row-delete-label = Slett { $nickname }
+passkey-sub-row-remove-button = Fjern
 passkey-delete-modal-heading = Slette passnøkkelen?
 passkey-delete-modal-content-v3 = Denne passnøkkelen vil bli fjerna frå kontoen din. Du må logge på med eit passord, ein annan passnøkkel eller ein tilknytt konto.
 passkey-delete-modal-cancel-button = Avbryt
@@ -941,6 +966,7 @@ passkey-delete-modal-confirm-button = Slett passnøkkel
 passkey-delete-success = Passnøkkel sletta
 passkey-delete-error = Det oppstod eit problem med å slette passnøkkelen din. Prøv igjen om nokre minutt.
 passkey-sub-row-rename-title = Byt namn på passnøkkel
+passkey-sub-row-rename-label = Gje nytt namn til { $nickname }
 passkey-rename-modal-heading = Byt namn på passnøkkel
 passkey-rename-modal-description = Skriv inn eit nytt namn for denne passnøkkelen
 passkey-rename-input-label = Passnøkkelnamn
@@ -971,6 +997,7 @@ passkey-row-header = Passnøklar
 passkey-row-enabled = Aktivert
 passkey-row-not-set = Ikkje innstilt
 passkey-row-action-create = Opprett
+passkey-row-action-create-label = Opprett passnøkkel
 passkey-row-description = Gjer innlogging enklare og sikrare ved å bruke telefonen din eller ei anna støtta eining for å få tilgang til kontoen din.
 passkey-row-info-link-2 = Les meir
 passkey-row-max-limit-banner =
@@ -1014,6 +1041,7 @@ se-remove-email =
 se-refresh-email =
     .title = Oppdater e-postadresse
 se-unverified-2 = ikkje stadfesta
+se-unverified-3 = Ikkje stadfesta
 se-resend-code-2 =
     Stadfesting nødvendig. <button>Send stadfestingskoden på nytt</button>
     viss han ikkje er i innboksen eller søppelpostmappa.
@@ -1353,6 +1381,7 @@ pair2-authority-timeout-and-cancel-canceled-description = Viss du ombestemmer de
 pair2-authority-timeout-and-cancel-try-again-button = Prøv igjen
 pair2-authority-timeout-and-cancel-sync-settings-button = Synkroniseringsinnstillingar
 pair2-authority-timeout-and-cancel-timeout-page-title = Tilkoplinga fekk tidsavbrot
+pair2-authority-timeout-and-cancel-cancelled-page-title = Paring avbroten
 
 
 pair2-supplicant-approve-sign-in-heading = Eit siste steg for å synkronisere
@@ -1398,6 +1427,7 @@ pair2-supplicant-timeout-and-cancel-canceled-description = For å kople til ei e
 pair2-supplicant-timeout-and-cancel-signed-in-heading = Denne eininga er allereie logga inn
 pair2-supplicant-timeout-and-cancel-signed-in-description = For å kople til kontoen din på datamaskina må du logge ut av { -brand-firefox } på denne eininga og deretter gå til <b>firefox.com/pair</b> på datamaskina for å fullføre innlogginga.
 pair2-supplicant-timeout-and-cancel-timeout-page-title = Tilkoplinga fekk tidsavbrot
+pair2-supplicant-timeout-and-cancel-cancelled-page-title = Paring avbroten
 pair2-supplicant-timeout-and-cancel-signed-in-page-title = Eininga er allereie innlogga
 
 

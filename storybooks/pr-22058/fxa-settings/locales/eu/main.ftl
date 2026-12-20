@@ -66,6 +66,10 @@ app-logo-alt-3 =
 
 
 
+badge-beta = Beta
+badge-new = Berria
+
+
 resend-code-success-banner-heading = Kode berri bat bidali da zure helbide elektronikora.
 resend-link-success-banner-heading = Lotura berri bat bidali da zure helbide elektronikora.
 resend-success-banner-description = Gehitu { $accountsEmail } zure kontaktuetara arazorik gabeko bidalketarako.
@@ -796,6 +800,7 @@ page-passkey-add-cancel = Utzi
 
 
 page-passkey-add-success = Sarbide-gakoa sortuta
+page-passkey-add-error-system-v3 = Ezin izan da sarbide-gakoaren konfigurazioa burutu. Saiatu berriro geroago.
 
 
 recent-activity-title = Kontuaren azken jarduerak
@@ -1051,6 +1056,7 @@ se-remove-email =
 se-refresh-email =
     .title = Berritu helbide elektronikoa
 se-unverified-2 = Berretsigabea
+se-unverified-3 = Berretsi gabea
 se-resend-code-2 =
     Berrespena behar da. <button>Birbidali berrespen-kodea</button>
     ez baduzu zure sarrera-ontzian edo spam karpetan aurkitzen.
@@ -1121,6 +1127,7 @@ auth-error-218 = Ezin izan da berreskuratzeko telefonoa kendu, segurtasuneko aut
 auth-error-219 = Telefono-zenbaki hau kontu gehiegirekin erregistratu da. Mesedez, saiatu beste zenbaki batekin.
 auth-error-224 = Ez da sarbide-gakoa aurkitu
 auth-error-225 = Sarbide-gakoa erregistratuta dago jada
+auth-error-226-2 = Sarbide-gakoen mugara helduta. Ezabatu hauetako bat beste bat sortu ahal izateko.
 auth-error-227 = Sarbide-gakoa autentifikatzeak huts egin du
 auth-error-228 = Sarbide-gakoa erregistratzeak huts egin du
 auth-error-233 = Sarbide-gako bat sortzeko, konfiguratu pantailaren blokeoa, PINa, hatz-marka, edo aurpegiaren ezagutza zure gailuan edo segurtasun-giltzan. Gero saiatu berriro.
@@ -1148,12 +1155,22 @@ recovery-phone-number-ending-digits = { $lastFourPhoneNumber }z amaitzen den zen
 oauth-error-1000 = Zerbait gaizki joan da. Itxi fitxa hau eta saiatu berriro.
 
 
+passkey-registration-canceled-v3 = Sarbide-gakoaren konfigurazioa bertan behera utzita. Saiatu berriro.
+passkey-registration-error-try-again = Ezin izan da sarbide-gakoaren konfigurazioa burutu. Saiatu berriro.
+passkey-registration-error-not-allowed-existing-v2 = Ezin izan da sarbide-gakoaren konfigurazioa burutu. Baliteke sarbide-gako hau lehendik ere erregistratuta egotea.
+passkey-registration-error-timeout-v2 = Sarbide-gakoaren konfigurazioaren denbora-muga gaindituta. Saiatu berriro.
+passkey-registration-error-not-supported-v3 = Baliteke zure nabigatzaile edo gailuak sarbide-gakoak ez onartzea.
 passkey-registration-error-not-supported-link = Argibide gehiago
+passkey-registration-error-could-not-complete-v2 = Ezin izan da sarbide-gakoaren konfigurazioa burutu.
 passkey-registration-error-could-not-complete-link = Argibide gehiago
+passkey-registration-error-invalid-state-v2 = Ezin izan da sarbide-gakoaren konfigurazioa burutu. Sarbide-gako hau lehendik ere erregistratuta dago.
+passkey-registration-error-constraint-v2 = Ezin izan da sarbide-gakoaren konfigurazioa burutu. Saiatu berriro beste autentifikazio-aplikazio batekin.
 passkey-authentication-trouble-heading = Ezin izan da sarbide-gako bidez saioa hasi
 passkey-authentication-trouble-description = Saiatu berriro edo erabili saioa hasteko beste aukera bat.
 passkey-authentication-trouble-link = Nola erabili sarbide-gakoak
 passkey-authentication-error-timeout-v2 = Sarbide-gako bidezko saio-hasieraren denbora-muga gaindituta. Saiatu berriro.
+passkey-authentication-error-not-supported-v3 = Baliteke zure nabigatzaile edo gailuak sarbide-gakoak ez onartzea.
+passkey-authentication-error-not-found-v2 = Sarbide-gakoa ez da ezagutzen. Saiatu beste metodo batekin saioa hasten.
 
 
 connect-another-device-signed-in-header = { -brand-firefox } saioa hasi duzu

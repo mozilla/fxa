@@ -66,6 +66,10 @@ app-logo-alt-3 =
 
 
 
+badge-beta = Beta
+badge-new = Ny
+
+
 resend-code-success-banner-heading = En ny kode ble sendt til e-posten din.
 resend-link-success-banner-heading = En ny lenke ble sendt til e-posten din.
 resend-success-banner-description = Legg til { $accountsEmail } i kontaktene dine for å sikre en problemfri levering.
@@ -788,6 +792,7 @@ page-passkey-add-cancel = Avbryt
 
 
 page-passkey-add-success = Passnøkkel opprettet
+page-passkey-add-error-system-v3 = Kunne ikke fullføre oppsettet av passnøkkelen. Prøv på nytt senere.
 
 
 recent-activity-title = Nylig kontoaktivitet
@@ -1040,6 +1045,7 @@ se-remove-email =
 se-refresh-email =
     .title = Oppdater e-postadresse
 se-unverified-2 = ubekreftet
+se-unverified-3 = Ubekreftet
 se-resend-code-2 = Bekreftelse kreves. <button>Send bekreftelseskoden på nytt</button> hvis den ikke er i innboksen eller spam-mappen din.
 se-make-primary = Gjør til primær
 se-default-content = Få tilgang til kontoen din hvis du ikke kan logge inn med den primære e-postadressen din.

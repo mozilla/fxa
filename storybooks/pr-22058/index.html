@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit ffcfa80ba76588059f2cd3df4b8cd4c8c3b695b0</title>
+  <title>Storybooks for commit 18909bc6495df72eb4773d614a6532459d85541b</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,29 +23,33 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit ffcfa80ba76588059f2cd3df4b8cd4c8c3b695b0</h1>
+  <h1>Storybooks for commit 18909bc6495df72eb4773d614a6532459d85541b</h1>
   <ul>
     <li><a href="./fxa-settings/">fxa-settings</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/19/2026, 7:00:28 AM UTC</dd>
+    <dd>12/19/2026, 12:48:43 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>feat(settings): add signup slice to the auth-machine reducer</pre></dd>
+    <dd><pre>fix(settings): match the legacy pages in the signup slice</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* The auth-machine has no slice for the signup and inline setup flows.
-* stateFromRoute gets no facts, so a slice cannot gate routes by flow.
+- The slice differed from the legacy pages in five places. No page sends
+  these events yet, so no user saw a difference.
 
 This commit:
 
-* Adds signupSlice (flows signup, inlineSetup) and registers it.
-* Calls the signup and inline TOTP routers from reduce.
-* Passes the enabled flows to stateFromRoute from the provider.
-* Keeps tokens out of reducer state and writes them into history state.
+- Sends the TOTP secret only to /inline_recovery_setup.
+- Goes to /signin on MFA_SESSION_INVALID.
+- Stops the second verification code. The page sends the code before it
+  sends INLINE_TOTP_CHECKED.
+- Returns the original OAuth error. The errno lookup lost errors such as
+  TRY_AGAIN.
+- Uses the stored account on /inline_totp_setup when there is no route
+  state.
 
-Closes FXA-15390</pre></dd>
+Issue: FXA-15390</pre></dd>
   </dl>
 </body>
 </html>
