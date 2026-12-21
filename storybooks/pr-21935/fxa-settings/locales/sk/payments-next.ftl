@@ -156,6 +156,7 @@ subscription-management-jump-to-heading = Prejsť na
 subscription-management-nav-free-trials = Bezplatné skúšobné verzie
 subscription-management-nav-payment-details = Podrobnosti o platbe
 subscription-management-nav-active-subscriptions = Aktívne predplatné
+subscription-management-nav-explore-products = Objavte produkty { -brand-mozilla(case: "gen") }
 subscription-management-payment-details-heading = Podrobnosti o platbe
 subscription-management-email-label = E‑mail
 subscription-management-credit-balance-label = Kreditný zostatok
@@ -186,6 +187,20 @@ subscription-management-iap-sub-expires-on-expiry-date = Vyprší dňa { $date }
 # $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscription-management-button-manage-subscription-aria = Spravovať predplatné pre { $productName }
 subscription-management-button-manage-subscription-1 = Spravovať predplatné
+# Heading for a section that lists other Mozilla products the customer can explore
+subscription-management-explore-products-heading = Objavte produkty { -brand-mozilla(case: "gen") }
+# Accessible label for the list of Mozilla products the customer can explore
+subscription-management-explore-products-aria = Produkty od { -brand-mozilla(case: "gen") } na preskúmanie
+subscription-management-explore-vpn-name = { -product-mozilla-vpn }
+subscription-management-explore-vpn-description = Prehliadajte web, streamujte a pracujte cez servery vo viac ako 30 krajinách, aby ste získali bezpečné pripojenie k internetu a nový pohľad na online svet.
+subscription-management-explore-vpn-button = Zistite viac o službe { -product-mozilla-vpn }
+subscription-management-explore-relay-name = { -product-firefox-relay }
+subscription-management-explore-relay-description = Chráňte svoju skutočnú e‑mailovú adresu, aby ste mali svoju e‑mailovú schránku pod kontrolou.
+subscription-management-explore-relay-button = Objavte { -product-firefox-relay }
+subscription-management-explore-mdn-plus-name = { -product-mdn-plus }
+subscription-management-explore-mdn-plus-description = Zdroje pre vývojárov od vývojárov. Podporte { -product-mdn } a prispôsobte si ho pomocou kolekcií, upozornení a interaktívnych prostredí.
+# Button that links to the MDN Plus page, where people can support MDN
+subscription-management-explore-mdn-plus-button = Podporte { -product-mdn }
 error-payment-method-banner-title-expired-card = Platnosť karty vypršala
 error-payment-method-banner-message-add-new-card = Pridajte novú kartu alebo spôsob platby, aby ste predišli prerušeniu svojich predplatných.
 error-payment-method-banner-label-update-payment-method = Aktualizovať spôsob platby

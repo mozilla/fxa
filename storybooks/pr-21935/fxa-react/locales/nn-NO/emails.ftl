@@ -275,6 +275,10 @@ postAddPasskey-learn-more = Les meir
 postAddPasskey-requested-from = Du ba om dette frå:
 postAddPasskey-action = Handsam kontoen
 postAddPassword-subject = Passord oppretta
+postAddPassword-preview = Du kan no logge inn med passordet ditt
+postAddPassword-title = Du oppretta eit passord
+# Colon is followed by user device info on a separate line (e.g., "Firefox Nightly on Mac OSX 10.11")
+postAddPassword-requested-from = Du ba om dette frå:
 postAddPassword-action = Handsam kontoen
 postAddRecoveryPhone-subject = Gjenopprettingstelefon lagt til
 postAddRecoveryPhone-preview = Kontoen er verna av tostegs-autentisering

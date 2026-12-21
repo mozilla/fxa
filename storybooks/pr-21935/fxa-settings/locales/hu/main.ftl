@@ -831,7 +831,7 @@ page-passkey-add-cancel = Mégse
 
 
 page-passkey-add-success = Jelkulcs létrehozva
-page-passkey-add-error-system-v3 = A jelszó beállítása nem fejezhető be. Próbálja újra később.
+page-passkey-add-error-system-v3 = A jelkulcs beállítása nem fejezhető be. Próbálja újra később.
 
 
 recent-activity-title = Legutóbbi fióktevékenység
@@ -1160,7 +1160,7 @@ auth-error-218 = Nem távolítható el a helyreállítási telefonszám, hiányo
 auth-error-219 = Ez a telefonszám túl sok fiókkal lett regisztrálva. Próbálkozzon egy másik számmal.
 auth-error-224 = A jelkulcs nem található
 auth-error-225 = A jelkulcs már regisztrálva van
-auth-error-226-2 = A jelkulcsok korlátja elérve. Az egyik törlése, hogy egy másik jöjjön létre.
+auth-error-226-2 = A jelkulcsok korlátja elérve. Töröljön egyet, hogy egy másikat hozzon létre.
 auth-error-227 = A jelkulcsos hitelesítés sikertelen
 auth-error-228 = A jelkulcs regisztrációja sikertelen
 auth-error-233 = Jelkulcs létrehozásához állítson be képernyőzárat, PIN-kódot, ujjlenyomat- vagy arcfelismerést az eszközén, vagy egy biztonsági kulcsot. Ezután próbálja újra.
@@ -1188,22 +1188,22 @@ recovery-phone-number-ending-digits = { $lastFourPhoneNumber } végű szám
 oauth-error-1000 = Hiba történt. Zárja be ezt a lapot, és próbálja újra.
 
 
-passkey-registration-canceled-v3 = A jelszóbeállítás megszakítva. Próbálja újra.
-passkey-registration-error-try-again = A jelszó beállítása nem fejezhető be. Próbálja újra.
-passkey-registration-error-not-allowed-existing-v2 = A jelszó beállítása nem fejezhető be. Ez a jelkulcs lehet, hogy már regisztrálva van.
-passkey-registration-error-timeout-v2 = A jelszóbeállítás túllépte az időkorlátot. Próbálja újra.
+passkey-registration-canceled-v3 = A jelkulcsbeállítás megszakítva. Próbálja újra.
+passkey-registration-error-try-again = A jelkulcs beállítása nem fejezhető be. Próbálja újra.
+passkey-registration-error-not-allowed-existing-v2 = A jelkulcs beállítása nem fejezhető be. Lehet, hogy ez a jelkulcs már regisztrálva van.
+passkey-registration-error-timeout-v2 = A jelkulcsbeállítás túllépte az időkorlátot. Próbálja újra.
 passkey-registration-error-not-supported-v3 = Előfordulhat, hogy a böngészője vagy az eszköze nem támogatja a jelkulcsokat.
 passkey-registration-error-not-supported-link = További tudnivalók
-passkey-registration-error-could-not-complete-v2 = A jelszó beállítása nem fejezhető be.
+passkey-registration-error-could-not-complete-v2 = A jelkulcs beállítása nem fejezhető be.
 passkey-registration-error-could-not-complete-link = További tudnivalók
-passkey-registration-error-invalid-state-v2 = A jelszó beállítása nem fejezhető be. Ez a jelkulcs már regisztrálva van.
-passkey-registration-error-constraint-v2 = A jelszó beállítása nem fejezhető be. Próbálja újra egy másik hitelesítővel.
+passkey-registration-error-invalid-state-v2 = A jelkulcs beállítása nem fejezhető be. Ez a jelkulcs már regisztrálva van.
+passkey-registration-error-constraint-v2 = A jelkulcs beállítása nem fejezhető be. Próbálja újra egy másik hitelesítővel.
 passkey-authentication-trouble-heading = Nem sikerült jelkulccsal bejelentkezni
 passkey-authentication-trouble-description = Próbálja újra, vagy használjon másik bejelentkezési lehetőséget.
 passkey-authentication-trouble-link = Jelkulcsok használata
 passkey-authentication-error-timeout-v2 = A jelkulcsos bejelentkezés túllépte az időkorlátot. Próbálja újra.
 passkey-authentication-error-not-supported-v3 = Előfordulhat, hogy a böngészője vagy az eszköze nem támogatja a jelkulcsokat.
-passkey-authentication-error-not-found-v2 = A jelkulcs nem felismerhető. Próbáljon meg bejelentkezni más módszerrel.
+passkey-authentication-error-not-found-v2 = A jelkulcs nem ismerhető fel. Próbáljon meg más módszerrel bejelentkezni.
 
 
 connect-another-device-signed-in-header = Bejelentkezett a { -brand-firefox(case: "illative") }

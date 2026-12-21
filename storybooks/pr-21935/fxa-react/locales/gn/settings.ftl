@@ -3,6 +3,14 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 
+## Badge component
+## A small inline label for a short status or descriptor.
+
+# Label of a badge that marks a feature as in beta
+badge-beta = Beta
+# Label of a badge that marks a feature as new
+badge-new = Pyahu
+
 ## Banner component
 
 resend-code-success-banner-heading = Oñemondo mba’eñemi ne ñanduti vevépe.
@@ -1406,6 +1414,8 @@ se-remove-email =
 se-refresh-email =
     .title = Embohekopyahu ñanduti veve
 se-unverified-2 = ñemoneĩ’ỹva
+# Badge shown next to a secondary email that is not confirmed yet
+se-unverified-3 = Oñemoneĩ’ỹva
 se-resend-code-2 =
     Tekotevẽ ñemoneĩ. <button>Emondojey ayvu ñemoneĩrã</button>
     ndaipórirõ ñe’ẽmondo g̃uahẽha térã spam ñongatuhápe.

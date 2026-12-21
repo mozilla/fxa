@@ -156,6 +156,7 @@ subscription-management-jump-to-heading = Hopp til
 subscription-management-nav-free-trials = Gratis prøveperiodar
 subscription-management-nav-payment-details = Betalningsinformasjon
 subscription-management-nav-active-subscriptions = Aktive abonnement
+subscription-management-nav-explore-products = Utforsk { -brand-mozilla }-produkt
 subscription-management-payment-details-heading = Betalningsinformasjon
 subscription-management-email-label = E-post
 subscription-management-credit-balance-label = Kredittsaldo
@@ -186,6 +187,19 @@ subscription-management-iap-sub-expires-on-expiry-date = Går ut { $date }
 # $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscription-management-button-manage-subscription-aria = Administrer abonnement for { $productName }
 subscription-management-button-manage-subscription-1 = Handsame abonnement
+# Heading for a section that lists other Mozilla products the customer can explore
+subscription-management-explore-products-heading = Utforsk { -brand-mozilla }-produkt
+# Accessible label for the list of Mozilla products the customer can explore
+subscription-management-explore-products-aria = { -brand-mozilla }-produkt å utforske
+subscription-management-explore-vpn-name = { -product-mozilla-vpn }
+subscription-management-explore-vpn-description = Surf, strøym og få jobben gjort på serverar i over 30 land med ei sikker internettilkopling, og eit nytt perspektiv.
+subscription-management-explore-vpn-button = Utforsk { -product-mozilla-vpn }
+subscription-management-explore-relay-name = { -product-firefox-relay }
+subscription-management-explore-relay-description = Vern den verkelege e-postadressa din for å få kontroll over innboksen din.
+subscription-management-explore-relay-button = Utforsk { -product-firefox-relay }
+subscription-management-explore-mdn-plus-name = { -product-mdn-plus }
+# Button that links to the MDN Plus page, where people can support MDN
+subscription-management-explore-mdn-plus-button = Støtt { -product-mdn }
 error-payment-method-banner-title-expired-card = Utgått kort
 error-payment-method-banner-message-add-new-card = Legg til eit nytt kort eller ein ny betalingsmåte for å unngå avbrot i abonnementa dine.
 error-payment-method-banner-label-update-payment-method = Oppdater betalingsmåte

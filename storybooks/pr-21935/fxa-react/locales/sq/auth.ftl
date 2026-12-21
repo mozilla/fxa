@@ -30,6 +30,9 @@ recovery-phone-reset-password-sms-body = { $code } është kodi juaj i rikthimit
 # Messages should be limited to one segment
 # $code  - 6 digit code used to sign in with a recovery phone as backup for account password reset
 recovery-phone-reset-password-short-body = Kod { -brand-mozilla }: { $code }
+# Default name given to a newly added passkey, shown in the user's list of passkeys in account settings. Users can rename it.
+# If the user already has a passkey with this name, a number is appended (e.g. “Passkey 2”).
+passkey-default-name = Kyçkalim
 subplat-header-mozilla-logo-2 = <img data-l10n-name="subplat-mozilla-logo" alt="Stemë e { -brand-mozilla }-s">
 subplat-footer-mozilla-logo-2 = <img data-l10n-name="mozilla-logo-footer" alt="Stemë e { -brand-mozilla }-s">
 subplat-automated-email = Ky është një email i automatizuar; nëse e morët gabimisht, s’ka nevojë të bëni gjë.
@@ -193,6 +196,7 @@ fraudulentAccountDeletion-contact = Nëse keni ndonjë pyetje, ju lutemi, lidhun
 # Variables:
 #  $mozillaSupportUrl (String) - Link to https://support.mozilla.org
 fraudulentAccountDeletion-contact-plaintext = Nëse keni ndonjë pyetje, ju lutemi, lidhuni me ekipin tonë të asistencës: { $mozillaSupportUrl }
+freeTrialEndingReminder-content-charge-discount-2 = Zbritje
 #  Variables:
 #  $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscriptionAccountDeletion-subject = Pajtimi juaj për { $productName } është anuluar

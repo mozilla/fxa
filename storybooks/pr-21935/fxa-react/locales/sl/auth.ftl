@@ -215,8 +215,8 @@ freeTrialEndingReminder-subject = Vaše brezplačno preizkusno obdobje za { $pro
 freeTrialEndingReminder-content-greeting = Spoštovani uporabnik { $productName },
 # Variables:
 #   $serviceLastActiveDateOnly (String) - The date the free trial ends, e.g. January 20, 2016
-freeTrialEndingReminder-content-trial-ending = brezplačno preskusno obdobje se bo končalo <strong>{ $serviceLastActiveDateOnly }</strong>.
-freeTrialEndingReminder-content-trial-ending-plaintext = brezplačno preskusno obdobje se bo končalo { $serviceLastActiveDateOnly }.
+freeTrialEndingReminder-content-trial-ending = Vaše brezplačno preskusno obdobje se bo končalo <strong>{ $serviceLastActiveDateOnly }</strong>.
+freeTrialEndingReminder-content-trial-ending-plaintext = Vaše brezplačno preskusno obdobje se bo končalo { $serviceLastActiveDateOnly }.
 # Variables:
 #   $invoiceTotal (String) - The total amount that will be charged, e.g. $9.99
 #   $serviceLastActiveDateOnly (String) - The date the charge will occur, e.g. January 20, 2016

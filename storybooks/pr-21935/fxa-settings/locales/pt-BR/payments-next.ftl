@@ -20,6 +20,7 @@ next-payment-method-first-approve = Primeiro você precisa aprovar sua assinatur
 
 ## Error page
 
+error-page-account-not-found-message = A conta associada à sua sessão não existe. Use outra conta ou crie uma nova para assinar.
 error-page-account-not-found-continue-button = Continuar
 # $productName (String) - The name of the product to create subscription, e.g. Mozilla VPN
 location-header = Selecione seu país e digite o código postal <p>para continuar o pagamento do { $productName }</p>

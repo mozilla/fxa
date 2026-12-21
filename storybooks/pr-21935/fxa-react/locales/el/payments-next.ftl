@@ -186,6 +186,9 @@ subscription-management-iap-sub-expires-on-expiry-date = Λήγει στις { $
 # $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscription-management-button-manage-subscription-aria = Διαχείριση συνδρομής για το { $productName }
 subscription-management-button-manage-subscription-1 = Διαχείριση συνδρομής
+subscription-management-explore-vpn-name = { -product-mozilla-vpn }
+subscription-management-explore-relay-name = { -product-firefox-relay }
+subscription-management-explore-mdn-plus-name = { -product-mdn-plus }
 error-payment-method-banner-title-expired-card = Ληγμένη κάρτα
 error-payment-method-banner-message-add-new-card = Προσθέστε μια νέα κάρτα ή μέθοδο πληρωμής για να αποφύγετε τη διακοπή των συνδρομών σας.
 error-payment-method-banner-label-update-payment-method = Ενημέρωση μεθόδου πληρωμής

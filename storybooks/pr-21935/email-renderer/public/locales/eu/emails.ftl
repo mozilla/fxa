@@ -273,6 +273,13 @@ postAddPasskey-sync-note = Kontuan izan pasahitza beharko duzula oraindik zure {
 postAddPasskey-learn-more = Argibide gehiago
 postAddPasskey-requested-from = Hemendik eskatu duzu hau:
 postAddPasskey-action = Kudeatu kontua
+postAddPassword-subject = Pasahitza sortuta
+postAddPassword-preview = Zure pasahitzarekin has dezakezu saioa orain
+postAddPassword-title = Pasahitza sortu duzu
+postAddPassword-description = Zure pasahitza erabil dezakezu orain zure { -product-mozilla-account } kontuan saioa hasteko.
+# Colon is followed by user device info on a separate line (e.g., "Firefox Nightly on Mac OSX 10.11")
+postAddPassword-requested-from = Hemendik eskatu duzu hau:
+postAddPassword-action = Kudeatu kontua
 postAddRecoveryPhone-subject = Berreskuratze telefonoa gehitu da
 postAddRecoveryPhone-preview = Bi urratseko autentifikazioaren bidez babestuta dagoen kontua
 postAddRecoveryPhone-title-v2 = Berreskuratze-telefonoa gehitu duzu

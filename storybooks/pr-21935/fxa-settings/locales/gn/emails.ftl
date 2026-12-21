@@ -273,6 +273,12 @@ postAddPasskey-sync-note = Eikuaáke upe ne ñe’ẽñemi tekotevẽtaha eike h
 postAddPasskey-learn-more = Eikuaave
 postAddPasskey-requested-from = Nde ejerure kóva guive:
 postAddPasskey-action = Eñangareko mba’etére
+postAddPassword-subject = Ñe’ẽñemi moheñoimbyre
+postAddPassword-preview = Ko’ág̃a ikatúma eike ne ñe’ẽñemi ndive
+postAddPassword-title = Emoheñóima ñe’ẽñemi
+# Colon is followed by user device info on a separate line (e.g., "Firefox Nightly on Mac OSX 10.11")
+postAddPassword-requested-from = Nde ejerure kóva chupe:
+postAddPassword-action = Eñangareko mba’etére
 postAddRecoveryPhone-subject = Pumbyry guerujeyrã mbojuajupyre
 postAddRecoveryPhone-preview = Mba’ete oñemo’ãva ñemoneĩ mokõi jeku’egua rupive
 postAddRecoveryPhone-title-v2 = Embojuaju pumbyry papapy guerujeyrã

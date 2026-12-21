@@ -274,7 +274,7 @@ postAddPasskey-action = Fiók kezelése
 postAddPassword-subject = Jelszó létrehozva
 postAddPassword-preview = Most már bejelentkezhet a jelszavával
 postAddPassword-title = Létrehozott egy jelszót
-postAddPassword-description = Most már használhatja a jelszavát, hogy bejelentkezzen a következőhöz: { -product-mozilla-account }.
+postAddPassword-description = Most már használhatja a jelszavát, hogy bejelentkezzen a { -product-mozilla-account }jába.
 # Colon is followed by user device info on a separate line (e.g., "Firefox Nightly on Mac OSX 10.11")
 postAddPassword-requested-from = Ezt kérte a következőtől:
 postAddPassword-action = Fiók kezelése

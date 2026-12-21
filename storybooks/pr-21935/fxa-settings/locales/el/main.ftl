@@ -130,6 +130,9 @@ app-logo-alt-3 =
 
 
 
+badge-new = Νέο
+
+
 resend-code-success-banner-heading = Ένας νέος κωδικός στάλθηκε στο email σας.
 resend-link-success-banner-heading = Ένας νέος σύνδεσμος στάλθηκε στο email σας.
 resend-success-banner-description = Προσθέστε το { $accountsEmail } στις επαφές σας για να εξασφαλίσετε την ομαλή παράδοση.
