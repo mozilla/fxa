@@ -21,6 +21,11 @@ import ResetPasswordWarning from '../../../components/ResetPasswordWarning';
 import { Link, useLocation } from 'react-router';
 import Banner from '../../../components/Banner';
 import { HeadingPrimary } from '../../../components/HeadingPrimary';
+import {
+  isPlainClick,
+  useAuthMachine,
+} from '../../../lib/auth-machine/useAuthMachine';
+import { useAuthMachineFlow } from '../../../lib/auth-machine/flag';
 
 const CompleteResetPassword = ({
   email,
@@ -35,6 +40,16 @@ const CompleteResetPassword = ({
 }: CompleteResetPasswordProps) => {
   const location = useLocation();
   const searchParams = location.search;
+  const machine = useAuthMachine();
+  const machineOn = useAuthMachineFlow('reset');
+
+  const onUseRecoveryKeyClick = (e: React.MouseEvent) => {
+    if (machineOn && machine?.state && isPlainClick(e)) {
+      e.preventDefault();
+      // The executor copies only the token keys into history state.
+      machine.send({ type: 'USE_RECOVERY_KEY' }, locationState);
+    }
+  };
   const additionalAccessibilityInfo =
     integration.getCmsInfo()?.shared.additionalAccessibilityInfo;
   useGleanView(() => {
@@ -143,6 +158,7 @@ const CompleteResetPassword = ({
               state={locationState}
               className="link-blue text-sm"
               data-glean-id="complete_reset_password_recovery_key_link"
+              onClick={onUseRecoveryKeyClick}
             >
               Use account recovery key
             </Link>

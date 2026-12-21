@@ -516,6 +516,23 @@ describe('resetSlice', () => {
           })
         ).toEqual({ state: { name: RESET_DONE }, effects: [] });
       });
+
+      it('reads the integration facts from the event', () => {
+        expect(
+          reduce('resetPassword.newPasswordWithKey', {
+            ...ok(true),
+            isFirefoxMobileClient: true,
+          })
+        ).toEqual({ state: { name: RESET_DONE }, effects: [] });
+      });
+
+      it('passes the success banner to /signin', () => {
+        const successBanner = { localizedSuccessBannerHeading: 'Done' };
+        expect(
+          reduce('resetPassword.newPassword', { ...ok(false), successBanner })
+            ?.effects[0]
+        ).toMatchObject({ state: { email, successBanner } });
+      });
     });
 
     it('returns null for an event the state does not handle', () => {
