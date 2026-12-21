@@ -202,6 +202,7 @@ describe('/token POST (integration)', () => {
   describe('VPN-in-Desktop DAU bandaid', () => {
     function fxaCredentialsRequest(overrides: any = {}) {
       return {
+        app: {},
         headers: {},
         emitMetricsEvent: jest.fn(),
         payload: {
