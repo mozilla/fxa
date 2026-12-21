@@ -42,6 +42,7 @@ import { AuthServerError } from 'fxa-auth-client/browser';
 import { MemoryRouter } from 'react-router';
 import { MOCK_FLOW_ID, mockGetWebChannelServices } from '../mocks';
 import { mockUseFxAStatus } from '../../lib/hooks/useFxAStatus/mocks';
+import type { FxAStatusState } from '../../lib/hooks/useFxAStatus';
 
 // TIP - Sometimes, we want to mock inputs. In this case they can be mocked directly and
 // often times a mocking util isn't even necessary. Note that using the Dependency Inversion
@@ -55,9 +56,7 @@ function mockIntegration() {
     getService: () => MozServices.Default,
     getClientId: () => undefined,
     isSync: () => true,
-    requiresKeys: () => true,
     wantsKeys: () => true,
-    requiresPasswordForLogin: () => true,
     isFirefoxClientServiceRelay: () => false,
     isFirefoxClientServiceSmartWindow: () => false,
     isFirefoxClientServiceVpn: () => false,
@@ -177,7 +176,10 @@ function applyMocks() {
 
 // TIP - Since render looks more or less the same each time, we can tease this out
 // as a helper function.
-async function render(text?: string) {
+async function render(
+  text?: string,
+  fxaStatusState: FxAStatusState = 'answered'
+) {
   // Even though we aren't testing presentation, there still might be presentation
   // state/context driven by react or l10n that's required. Therefore we will invoke the
   // container component as follows.
@@ -191,6 +193,7 @@ async function render(text?: string) {
         useFxAStatusResult={mockUseFxAStatus({
           offeredSyncEnginesOverride: [],
           supportsCanLinkAccountUid: false,
+          fxaStatusState,
         })}
         flowQueryParams={{ flowId: MOCK_FLOW_ID }}
       />
@@ -267,6 +270,18 @@ describe('sign-up-container', () => {
       await waitFor(() => {
         expect(mockNavigate).toHaveBeenCalledWith('/');
       });
+    });
+  });
+
+  describe('account status check', () => {
+    it('waits for the browser to answer fxa_status', async () => {
+      await render(undefined, 'pending');
+      expect(mockAuthClient.accountStatusByEmail).not.toHaveBeenCalled();
+    });
+
+    it('runs once fxa_status has answered', async () => {
+      await render(undefined, 'answered');
+      expect(mockAuthClient.accountStatusByEmail).toHaveBeenCalledTimes(1);
     });
   });
 

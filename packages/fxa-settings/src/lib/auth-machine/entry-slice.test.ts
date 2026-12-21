@@ -22,9 +22,8 @@ const view = (overrides: Partial<SigninViewFacts> = {}): SigninViewFacts => ({
   supportsKeysOptionalLogin: false,
   isSignedIntoFirefox: false,
   isFirefoxMobileClient: false,
-  wantsKeysIfPasswordEntered: false,
-  requiresKeys: false,
-  redirectRpRequiresKeys: false,
+  isFirefoxNonSync: false,
+  wantsKeys: false,
   oauthWantsLogin: false,
   ...overrides,
 });
@@ -375,7 +374,13 @@ describe('entrySlice', () => {
       pathname = '/signin'
     ) => reduce(name, { type, email: EMAIL, facts }, { pathname });
 
-    const nativeService = { wantsKeysIfPasswordEntered: true };
+    const nativeService = { wantsKeys: true, isFirefoxNonSync: true };
+    // Until Desktop uses refresh tokens, Desktop with keys_optional drops oldsync
+    // unless service=sync, so the service wants no keys.
+    const keysOptionalService = {
+      isFirefoxNonSync: true,
+      supportsKeysOptionalLogin: true,
+    };
     const cached = { hasCachedSession: true };
     const passwordless = {
       hasPassword: false,
@@ -389,14 +394,14 @@ describe('entrySlice', () => {
     it.each<[string, Partial<SigninViewFacts>, string, string, object[]]>([
       [
         'relay, keys optional',
-        { ...nativeService, ...cached, supportsKeysOptionalLogin: true },
+        { ...keysOptionalService, ...cached },
         '/signin',
         'authenticating.cached',
         [],
       ],
       [
         'smartwindow, keys optional',
-        { ...nativeService, ...cached, supportsKeysOptionalLogin: true },
+        { ...keysOptionalService, ...cached },
         '/oauth/signin',
         'authenticating.cached',
         [],
@@ -455,7 +460,7 @@ describe('entrySlice', () => {
       ],
       [
         'wants keys, has a password',
-        { ...cached, requiresKeys: true },
+        { ...cached, wantsKeys: true },
         '/signin',
         'authenticating.password',
         [],
@@ -464,7 +469,7 @@ describe('entrySlice', () => {
         'wants keys, no password',
         {
           ...cached,
-          requiresKeys: true,
+          wantsKeys: true,
           hasPassword: false,
           hasLinkedAccount: true,
         },
@@ -569,11 +574,7 @@ describe('entrySlice', () => {
         fromSigninRoute(
           'FXA_STATUS_CHANGED',
           {
-            ...view({
-              ...nativeService,
-              ...cached,
-              supportsKeysOptionalLogin: true,
-            }),
+            ...view({ ...keysOptionalService, ...cached }),
           },
           'authenticating.password'
         )?.state

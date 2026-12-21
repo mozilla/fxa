@@ -61,7 +61,6 @@ export interface UsePasskeySignInArgs {
   flowQueryParams?: QueryParams;
   surface: PasskeySignInSurface;
   isButtonVisible?: boolean;
-  supportsKeysOptionalLogin?: boolean;
 }
 
 type PasskeySignInStatus = 'idle' | 'loading' | 'navigating';
@@ -87,7 +86,6 @@ export function usePasskeySignIn({
   flowQueryParams,
   surface,
   isButtonVisible = false,
-  supportsKeysOptionalLogin,
 }: UsePasskeySignInArgs): UsePasskeySignInResult {
   const [status, setStatus] = useState<PasskeySignInStatus>('idle');
   const [banner, setBanner] = useState<PasskeySignInBanner>();
@@ -156,9 +154,7 @@ export function usePasskeySignIn({
 
     // True when this login still needs encryption keys that a follow-up
     // password step will provide.
-    const keysRequired = integration.requiresPasswordForLogin(
-      supportsKeysOptionalLogin
-    );
+    const keysRequired = integration.wantsKeys();
 
     const wrapMaterialRequested = shouldRequestWrapMaterial(
       integration,

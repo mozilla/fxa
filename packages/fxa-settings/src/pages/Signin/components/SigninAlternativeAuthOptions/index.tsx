@@ -44,7 +44,6 @@ const SigninAlternativeAuthOptions = ({
   localizedSuccessBannerDescription,
   hasBrowserAccount = false,
   setCurrentSplitLayout,
-  supportsKeysOptionalLogin,
 }: SigninAlternativeAuthOptionsProps) => {
   const config = useConfig();
   const authClient = useAuthClient();
@@ -67,7 +66,6 @@ const SigninAlternativeAuthOptions = ({
     flowQueryParams,
     surface: 'alternative_auth',
     isButtonVisible: showPasskeySignin,
-    supportsKeysOptionalLogin,
   });
 
   const {

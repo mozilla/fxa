@@ -5,6 +5,7 @@
 import { FirefoxCommand } from '../../lib/channels';
 import { expect, test } from '../../lib/fixtures/standard';
 import { relayDesktopOAuthQueryParams } from '../../lib/query-params';
+import { OLDSYNC_SCOPE } from '../../lib/scopes';
 import { getTotpCode } from '../../lib/totp';
 
 test.describe('relay integration', () => {
@@ -66,7 +67,19 @@ test.describe('relay integration', () => {
 
     await signin.fillOutEmailFirstForm(email);
 
+    const authorization = page.waitForRequest(
+      (request) =>
+        request.url().endsWith('/oauth/authorization') &&
+        request.method() === 'POST'
+    );
     await signin.fillOutPasswordForm(password);
+
+    // Until Desktop uses refresh tokens, it asks for oldsync on every service.
+    // Relay doesn't use Sync keys, so entering a password mustn't derive them or
+    // grant oldsync.
+    const payload = (await authorization).postDataJSON();
+    expect(payload.keys_jwe).toBeUndefined();
+    expect(payload.scope).not.toContain(OLDSYNC_SCOPE);
 
     await page.waitForURL(/settings/);
 

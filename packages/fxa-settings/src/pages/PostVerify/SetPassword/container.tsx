@@ -44,7 +44,6 @@ const SetPasswordContainer = ({
     offeredSyncEngineConfigs,
     declinedSyncEngines,
     selectedEnginesForGlean,
-    supportsKeysOptionalLogin,
   },
 }: {
   integration: Integration;
@@ -262,10 +261,7 @@ const SetPasswordContainer = ({
   // Anyone else is sent to sign-in, from the effect below rather than
   // during render, where the navigation would race the commit.
   const missingAuthState =
-    !email ||
-    !sessionToken ||
-    !uid ||
-    !integration.requiresPasswordForLogin(supportsKeysOptionalLogin);
+    !email || !sessionToken || !uid || !integration.wantsKeys();
   // Missing auth state redirected ahead of the OAuth error return; the
   // already-has-a-password case sat after it, so an OAuth error outranks it.
   const shouldRedirectToSignin =
@@ -318,7 +314,6 @@ const SetPasswordContainer = ({
           handleFxaLogin: false,
           handleFxaOAuthLogin: false,
           isSignInWithThirdPartyAuth: true,
-          supportsKeysOptionalLogin,
           authClient,
         };
         // After the user leaves the page, the machine can ignore or misread the event, so the legacy call runs.
@@ -346,7 +341,6 @@ const SetPasswordContainer = ({
     integration,
     finishOAuthFlowHandler,
     location.search,
-    supportsKeysOptionalLogin,
     machine,
     machineOn,
     mounted,

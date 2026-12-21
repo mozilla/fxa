@@ -48,7 +48,7 @@ export type ConfirmSignupCodeBaseIntegration = Pick<
   | 'isFirefoxClientServiceVpn'
   | 'isFirefoxNonSync'
   | 'isSync'
-  | 'requiresKeys'
+  | 'wantsKeys'
   | 'getCmsInfo'
 >;
 
@@ -61,7 +61,7 @@ export type ConfirmSignupCodeOAuthIntegration = Pick<
   | 'getRedirectUri'
   | 'wantsTwoStepAuthentication'
   | 'isSync'
-  | 'requiresKeys'
+  | 'wantsKeys'
   | 'getPermissions'
   | 'isFirefoxClientServiceRelay'
   | 'isFirefoxClientServiceSmartWindow'

@@ -95,10 +95,7 @@ export const Subject = ({
   hasPasskey = undefined,
   hasBrowserAccount = false,
   sendError = null,
-  supportsKeysOptionalLogin = false,
-}: Partial<SigninPasswordlessCodeProps> & {
-  supportsKeysOptionalLogin?: boolean;
-}) => {
+}: Partial<SigninPasswordlessCodeProps>) => {
   return (
     <MemoryRouter>
       <SigninPasswordlessCode
@@ -112,7 +109,7 @@ export const Subject = ({
           hasPasskey,
           hasBrowserAccount,
           sendError,
-          useFxAStatusResult: mockUseFxAStatus({ supportsKeysOptionalLogin }),
+          useFxAStatusResult: mockUseFxAStatus(),
         }}
       />
     </MemoryRouter>

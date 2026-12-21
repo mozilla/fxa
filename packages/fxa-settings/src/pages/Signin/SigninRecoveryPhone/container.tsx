@@ -39,7 +39,6 @@ import { SigninLocationState } from '../interfaces';
 const SigninRecoveryPhoneContainer = ({
   integration,
   setCurrentSplitLayout,
-  supportsKeysOptionalLogin,
 }: SigninRecoveryPhoneContainerProps) => {
   const alertBar = useAlertBar();
   const authClient = useAuthClient();
@@ -123,13 +122,10 @@ const SigninRecoveryPhoneContainer = ({
 
       // Passwordless sign-in needing keys must set a password first;
       // defer the success alert and browser login messages.
-      const requiresPasswordForLogin = integration.requiresPasswordForLogin(
-        supportsKeysOptionalLogin
-      );
       const passwordCreationReason = needsPasswordAfterSecondFactor({
         isPasswordlessOtpSignin: !!signinState.isPasswordlessOtpSignin,
         isSignInWithThirdPartyAuth: !!signinState.isSignInWithThirdPartyAuth,
-        requiresPasswordForLogin,
+        wantsKeys: integration.wantsKeys(),
       });
       // The slice picks this exit too. After the user leaves, the machine ignores the event.
       const sendToMachine = mounted.current ? machineSend.current : undefined;
@@ -183,7 +179,6 @@ const SigninRecoveryPhoneContainer = ({
               ...toSigninFacts(navigationOptions),
               isSignInWithThirdPartyAuth:
                 !!signinState.isSignInWithThirdPartyAuth,
-              requiresPasswordForLogin,
             },
           },
           navigationOptions

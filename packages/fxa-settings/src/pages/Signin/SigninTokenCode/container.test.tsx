@@ -235,7 +235,7 @@ describe('SigninTokenCode container', () => {
 
       it('does not restart the OAuth flow for a passwordless session without keys', async () => {
         const nativeIntegration = createOAuthNativeIntegration();
-        nativeIntegration.requiresKeys = () => true;
+        nativeIntegration.wantsKeys = () => true;
         integration = nativeIntegration as Integration;
         mockSensitiveDataClient.AuthData = {};
         mockLocationState = {

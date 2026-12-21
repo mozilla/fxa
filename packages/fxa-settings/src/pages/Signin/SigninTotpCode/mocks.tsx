@@ -28,15 +28,7 @@ export const mockWebSigninIntegration = {
   type: IntegrationType.Web,
   getService: () => MozServices.Default,
   isSync: () => false,
-  requiresKeys: () => false,
-  wantsKeysIfPasswordEntered: () => false,
   wantsKeys: () => false,
-  requiresPasswordForLogin(supportsKeysOptionalLogin = false) {
-    return (
-      this.requiresKeys() ||
-      (!supportsKeysOptionalLogin && this.wantsKeysIfPasswordEntered())
-    );
-  },
   isFirefoxClientServiceRelay: () => false,
   isFirefoxClientServiceSmartWindow: () => false,
   isFirefoxClientServiceVpn: () => false,
@@ -58,15 +50,7 @@ export const mockOAuthNativeSigninIntegration = (
     type: IntegrationType.OAuthNative,
     getService: () => (isSync ? MozServices.FirefoxSync : MozServices.Relay),
     isSync: () => isSync,
-    requiresKeys: () => false,
-    wantsKeysIfPasswordEntered: () => false,
     wantsKeys: () => false,
-    requiresPasswordForLogin(supportsKeysOptionalLogin = false) {
-      return (
-        this.requiresKeys() ||
-        (!supportsKeysOptionalLogin && this.wantsKeysIfPasswordEntered())
-      );
-    },
     isFirefoxClientServiceRelay: () => isRelay,
     isFirefoxClientServiceSmartWindow: () => false,
     isFirefoxClientServiceVpn: () => false,
@@ -112,10 +96,7 @@ export const Subject = ({
   serviceName = MozServices.Default,
   signinState = MOCK_TOTP_LOCATION_STATE,
   submitTotpCode = mockSubmitTotpCode,
-  supportsKeysOptionalLogin = false,
-}: Partial<SigninTotpCodeProps> & {
-  supportsKeysOptionalLogin?: boolean;
-}) => {
+}: Partial<SigninTotpCodeProps>) => {
   return (
     <AppContext.Provider value={mockAppContext()}>
       <SigninTotpCode
@@ -125,7 +106,7 @@ export const Subject = ({
           serviceName,
           signinState,
           submitTotpCode,
-          useFxAStatusResult: mockUseFxAStatus({ supportsKeysOptionalLogin }),
+          useFxAStatusResult: mockUseFxAStatus(),
         }}
       />
     </AppContext.Provider>

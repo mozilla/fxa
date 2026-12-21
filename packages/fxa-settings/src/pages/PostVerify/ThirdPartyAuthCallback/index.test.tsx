@@ -6,7 +6,7 @@ import * as ModelsModule from '../../../models';
 import { OAuthNativeClients, OAuthNativeServices } from '@fxa/accounts/oauth';
 import * as CacheModule from '../../../lib/cache';
 
-import { screen, waitFor } from '@testing-library/react';
+import { act, screen, waitFor } from '@testing-library/react';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
 import ThirdPartyAuthCallback from '.';
 import { AppContext } from '../../../models';
@@ -19,6 +19,7 @@ import {
 } from '../../Signin/utils';
 import { QueryParams } from '../../../index';
 import { mockUseFxAStatus } from '../../../lib/hooks/useFxAStatus/mocks';
+import type { FxAStatusState } from '../../../lib/hooks/useFxAStatus';
 import { MOCK_EMAIL, MOCK_SESSION_TOKEN } from '../../mocks';
 import { MemoryRouter } from 'react-router';
 import { GenericData } from '../../../lib/model-data';
@@ -112,6 +113,8 @@ function mockWebIntegration({ redirectTo }: { redirectTo?: string } = {}) {
   );
 }
 
+const SYNC_SCOPE = 'https://identity.mozilla.com/apps/oldsync';
+
 function mockOAuthNativeIntegration({
   service,
   keysJwk,
@@ -123,7 +126,9 @@ function mockOAuthNativeIntegration({
     new GenericData({}),
     {
       scopedKeysEnabled: true,
-      scopedKeysValidation: {},
+      scopedKeysValidation: {
+        [SYNC_SCOPE]: { redirectUris: ['https://mock.com'] },
+      },
       isPromptNoneEnabled: true,
       isPromptNoneEnabledClientIds: [],
     }
@@ -135,10 +140,10 @@ function mockOAuthNativeIntegration({
     trusted: true,
     imageUri: '',
   };
-  // Presence of a keysJwk (with scopedKeysEnabled) makes the scope request keys,
-  // so a non-Sync service like VPN reports wantsKeysIfPasswordEntered().
+  // A keysJwk with the Sync scope makes the request require keys.
   if (keysJwk !== undefined) {
     integration.data.keysJwk = keysJwk;
+    integration.data.scope = `${SYNC_SCOPE} profile`;
   }
   return integration;
 }
@@ -146,7 +151,7 @@ function mockOAuthNativeIntegration({
 function renderWith(props?: {
   flowQueryParams?: QueryParams;
   integration: ModelsModule.Integration;
-  supportsKeysOptionalLogin?: boolean;
+  fxaStatusState?: FxAStatusState;
 }) {
   const {
     flowQueryParams = {
@@ -154,9 +159,9 @@ function renderWith(props?: {
       flowBeginTime: 1734112296874,
     },
     integration = mockThirdPartyAuthCallbackIntegration(),
-    supportsKeysOptionalLogin = false,
+    fxaStatusState = 'answered',
   } = props ?? {};
-  const useFxAStatusResult = mockUseFxAStatus({ supportsKeysOptionalLogin });
+  const useFxAStatusResult = mockUseFxAStatus({ fxaStatusState });
   return renderWithLocalizationProvider(
     <MemoryRouter>
       <AppContext.Provider
@@ -408,7 +413,6 @@ describe('ThirdPartyAuthCallback component', () => {
         handleFxaOAuthLogin: false,
         integration: integration,
         isSignInWithThirdPartyAuth: true,
-        supportsKeysOptionalLogin: false,
         queryParams: '?',
         redirectTo: redirectTo,
         authClient: useAuthClient(),
@@ -471,68 +475,65 @@ describe('ThirdPartyAuthCallback component', () => {
     });
   });
 
-  // "keys not optional" = Firefox where Sync isn't decoupled: desktop before
-  // 147, and Mobile as of Firefox 153.
-  it('defers handleFxaLogin and handleFxaOAuthLogin for service=vpn wanting keys when keys are not optional', async () => {
+  it('defers handleFxaLogin and handleFxaOAuthLogin for service=vpn when the request includes the Sync scope', async () => {
     const integration = mockOAuthNativeIntegration({
       service: OAuthNativeServices.Vpn,
       keysJwk: 'mock-keys-jwk',
     });
-    renderWith({
-      integration,
-      supportsKeysOptionalLogin: false,
-    });
+    renderWith({ integration });
     await waitFor(() => {
       expect(handleNavigation).toHaveBeenCalledWith(
         expect.objectContaining({
           handleFxaLogin: false,
           handleFxaOAuthLogin: false,
           isSignInWithThirdPartyAuth: true,
-          supportsKeysOptionalLogin: false,
         })
       );
     });
   });
 
-  it('signs in immediately for service=vpn when the browser supports keys-optional login', async () => {
+  it("signs in immediately for service=vpn when Desktop's Sync scope is ignored", async () => {
     const integration = mockOAuthNativeIntegration({
       service: OAuthNativeServices.Vpn,
       keysJwk: 'mock-keys-jwk',
     });
-    renderWith({
-      integration,
-      supportsKeysOptionalLogin: true,
-    });
+    integration.ignoreDesktopSyncScope = true;
+    renderWith({ integration });
     await waitFor(() => {
       expect(handleNavigation).toHaveBeenCalledWith(
         expect.objectContaining({
           handleFxaLogin: true,
           handleFxaOAuthLogin: true,
           isSignInWithThirdPartyAuth: true,
-          supportsKeysOptionalLogin: true,
         })
       );
     });
   });
 
-  it('defers handleFxaLogin and handleFxaOAuthLogin for service=relay wanting keys when keys are not optional', async () => {
+  it('waits for fxa_status before navigating', async () => {
+    const integration = mockOAuthNativeIntegration({
+      service: OAuthNativeServices.Vpn,
+      keysJwk: 'mock-keys-jwk',
+    });
+    renderWith({ integration, fxaStatusState: 'pending' });
+    await act(async () => {});
+    expect(handleNavigation).not.toHaveBeenCalled();
+  });
+
+  it('defers handleFxaLogin and handleFxaOAuthLogin for service=relay when the request includes the Sync scope', async () => {
     // A passwordless third-party account (created via another RP) signing into
-    // Relay on a non-decoupled browser must also set a password
+    // Relay with the Sync scope must also set a password
     const integration = mockOAuthNativeIntegration({
       service: OAuthNativeServices.Relay,
       keysJwk: 'mock-keys-jwk',
     });
-    renderWith({
-      integration,
-      supportsKeysOptionalLogin: false,
-    });
+    renderWith({ integration });
     await waitFor(() => {
       expect(handleNavigation).toHaveBeenCalledWith(
         expect.objectContaining({
           handleFxaLogin: false,
           handleFxaOAuthLogin: false,
           isSignInWithThirdPartyAuth: true,
-          supportsKeysOptionalLogin: false,
         })
       );
     });

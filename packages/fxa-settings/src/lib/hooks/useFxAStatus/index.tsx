@@ -115,10 +115,12 @@ export function useFxAStatus(
     useState<FxAStatusState>('pending');
 
   // Reset during render, not in the effect: pages' effects run before this
-  // hook's and would otherwise read an answer from before sign-in.
-  const [askedForPairing, setAskedForPairing] = useState(isPairing);
-  if (askedForPairing !== isPairing) {
-    setAskedForPairing(isPairing);
+  // hook's and would otherwise read an answer from before sign-in, or from the
+  // integration before switchIntegration.
+  const askKey = `${isPairing}:${isSync || isOAuthNative}`;
+  const [askedKey, setAskedKey] = useState(askKey);
+  if (askedKey !== askKey) {
+    setAskedKey(askKey);
     setFxaStatusState('pending');
   }
 
@@ -187,6 +189,12 @@ export function useFxAStatus(
           setSupportsKeysOptionalLogin(true);
         } else {
           setSupportsKeysOptionalLogin(false);
+        }
+        if (isOAuthNativeIntegration(integration)) {
+          integration.ignoreDesktopSyncScope =
+            !!capabilities.keys_optional &&
+            integration.isFirefoxNonSync() &&
+            integration.isFirefoxDesktopClient();
         }
         if (capabilities.can_link_account_uid) {
           setSupportsCanLinkAccountUid(true);

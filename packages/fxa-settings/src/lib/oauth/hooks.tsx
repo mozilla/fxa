@@ -388,7 +388,7 @@ export function useFinishOAuthFlowHandler(
  * to /signin instead of showing an error component? FXA-10889
  */
 export function useOAuthKeysCheck(
-  integration: Pick<OAuthIntegration, 'type' | 'requiresKeys'>,
+  integration: Pick<OAuthIntegration, 'type' | 'wantsKeys'>,
   keyFetchToken?: hexstring,
   unwrapBKey?: hexstring,
   isSignInWithThirdPartyAuth?: boolean
@@ -396,7 +396,7 @@ export function useOAuthKeysCheck(
   if (
     (isOAuthIntegration(integration) ||
       isSyncDesktopV3Integration(integration)) &&
-    integration.requiresKeys() &&
+    integration.wantsKeys() &&
     // Third-party auth and passwordless OTP sign-ins reach the 2FA and recovery
     // pages without a password, so there is no unwrapBKey to derive. Those pages
     // pass either flag here; keys come once the user sets a password afterwards.

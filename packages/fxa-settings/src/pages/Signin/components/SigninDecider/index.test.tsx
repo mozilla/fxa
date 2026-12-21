@@ -69,8 +69,22 @@ describe('SigninDecider routing', () => {
     jest.clearAllMocks();
   });
 
-  describe('cached vs password based on keys-optional', () => {
-    it('routes to cached signin for service=relay when supportsKeysOptionalLogin is true', () => {
+  describe('cached vs password based on whether keys are required', () => {
+    it.each([OAuthNativeServices.Relay, OAuthNativeServices.SmartWindow])(
+      'routes to cached signin for service=%s when keys are not required',
+      (service) => {
+        const integration = createMockSigninOAuthNativeIntegration({
+          service,
+          isSync: false,
+        });
+        integration.wantsKeys = () => false;
+        render({ integration, sessionToken: MOCK_SESSION_TOKEN });
+
+        passwordInputNotRendered();
+      }
+    );
+
+    it('routes to password signin for service=relay when keys are required', () => {
       const integration = createMockSigninOAuthNativeIntegration({
         service: OAuthNativeServices.Relay,
         isSync: false,
@@ -78,35 +92,6 @@ describe('SigninDecider routing', () => {
       render({
         integration,
         sessionToken: MOCK_SESSION_TOKEN,
-        supportsKeysOptionalLogin: true,
-      });
-
-      passwordInputNotRendered();
-    });
-
-    it('routes to cached signin for service=smartwindow when supportsKeysOptionalLogin is true', () => {
-      const integration = createMockSigninOAuthNativeIntegration({
-        service: OAuthNativeServices.SmartWindow,
-        isSync: false,
-      });
-      render({
-        integration,
-        sessionToken: MOCK_SESSION_TOKEN,
-        supportsKeysOptionalLogin: true,
-      });
-
-      passwordInputNotRendered();
-    });
-
-    it('routes to password signin for service=relay when supportsKeysOptionalLogin is false', () => {
-      const integration = createMockSigninOAuthNativeIntegration({
-        service: OAuthNativeServices.Relay,
-        isSync: false,
-      });
-      render({
-        integration,
-        sessionToken: MOCK_SESSION_TOKEN,
-        supportsKeysOptionalLogin: false,
         isSignedIntoFirefox: false,
       });
 

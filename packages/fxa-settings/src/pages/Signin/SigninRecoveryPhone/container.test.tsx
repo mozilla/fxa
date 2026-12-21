@@ -236,7 +236,7 @@ describe('SigninRecoveryPhoneContainer', () => {
     const keysRequiredIntegration = () => {
       const integration =
         createMockSigninOAuthNativeSyncIntegration() as Integration;
-      integration.requiresPasswordForLogin = () => true;
+      integration.wantsKeys = () => true;
       return integration;
     };
 
@@ -294,7 +294,7 @@ describe('SigninRecoveryPhoneContainer', () => {
     it('continues through handleNavigation when keys are not required', async () => {
       const integration =
         createMockSigninOAuthNativeSyncIntegration() as Integration;
-      integration.requiresPasswordForLogin = () => false;
+      integration.wantsKeys = () => false;
       mockReachRouter('/signin_recovery_phone', {
         signinState: {
           ...mockSigninLocationState,
@@ -318,7 +318,7 @@ describe('SigninRecoveryPhoneContainer', () => {
     it('forwards isPasswordlessOtpSignin to handleNavigation for an OTP sign-in', async () => {
       const integration =
         createMockSigninOAuthNativeSyncIntegration() as Integration;
-      integration.requiresPasswordForLogin = () => false;
+      integration.wantsKeys = () => false;
       mockReachRouter('/signin_recovery_phone', {
         signinState: {
           ...mockSigninLocationState,
@@ -338,7 +338,7 @@ describe('SigninRecoveryPhoneContainer', () => {
     it('leaves isPasswordlessOtpSignin unset for a password sign-in', async () => {
       const integration =
         createMockSigninOAuthNativeSyncIntegration() as Integration;
-      integration.requiresPasswordForLogin = () => false;
+      integration.wantsKeys = () => false;
       mockReachRouter('/signin_recovery_phone', {
         signinState: mockSigninLocationState,
         lastFourPhoneDigits: '1234',

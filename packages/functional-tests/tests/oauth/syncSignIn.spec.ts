@@ -5,7 +5,7 @@
 import { FirefoxCommand } from '../../lib/channels';
 import { expect, test } from '../../lib/fixtures/standard';
 import { smartWindowDesktopOAuthQueryParams } from '../../lib/query-params';
-import { OLDSYNC_SCOPE } from '../../lib/scopes';
+import { PROFILE_SCOPE } from '../../lib/scopes';
 import { gotoSyncSession } from '../../lib/sync-helpers';
 
 test.describe('severity-1 #smoke', () => {
@@ -139,9 +139,11 @@ test.describe('severity-1 #smoke', () => {
 
       // The browser is only truly signed in if fxa_oauth_login is delivered
       // with the requested scope.
+      // Until Desktop uses refresh tokens, it asks for oldsync and profile on every
+      // service. FxA drops oldsync for SmartWindow, leaving profile.
       await signin.checkWebChannelMessageScope(
         FirefoxCommand.OAuthLogin,
-        OLDSYNC_SCOPE
+        PROFILE_SCOPE
       );
     });
   });

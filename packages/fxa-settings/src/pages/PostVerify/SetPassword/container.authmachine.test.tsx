@@ -215,7 +215,6 @@ describe('SetPassword session check with the auth machine', () => {
     ...createMockSigninWebIntegration(),
     type: IntegrationType.SyncDesktopV3,
     isSync: () => true,
-    requiresKeys: () => true,
     wantsKeys: () => true,
   });
   let spies: ReturnType<typeof spyOnSigninCalls>;

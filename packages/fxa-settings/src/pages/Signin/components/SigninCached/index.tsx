@@ -55,7 +55,6 @@ const SigninCached = ({
   setCurrentSplitLayout,
   onSessionExpired,
   signinViewFacts,
-  supportsKeysOptionalLogin,
 }: SigninCachedProps) => {
   const authClient = useAuthClient();
   const config = useConfig();
@@ -74,12 +73,10 @@ const SigninCached = ({
 
   const [signinLoading, setSigninLoading] = useState<boolean>(false);
 
-  // Passwordless accounts that need keys (Sync, or a non-Sync Firefox service
-  // when Sync is not decoupled) need to defer the browser login/OAuth messages
+  // Passwordless accounts that need keys (the request includes the Sync
+  // scope) need to defer the browser login/OAuth messages
   // and let handleNavigation route to set_password.
-  const deferKeysUntilPasswordSet =
-    !hasPassword &&
-    integration.requiresPasswordForLogin(supportsKeysOptionalLogin);
+  const deferKeysUntilPasswordSet = !hasPassword && integration.wantsKeys();
 
   const {
     clientId,
@@ -169,8 +166,8 @@ const SigninCached = ({
             : '',
         finishOAuthFlowHandler,
         queryParams: location.search,
-        // Passwordless accounts that need keys (Sync, or a non-Sync Firefox service
-        // when Sync is not decoupled) need to navigate to set_password within the
+        // Passwordless accounts that need keys (the request includes the Sync
+        // scope) need to navigate to set_password within the
         // webview, even on mobile clients. No webchannel messages are sent (deferred
         // until after password creation), so the webview must handle navigation
         // internally.
@@ -182,7 +179,6 @@ const SigninCached = ({
         // auth or OTP) defer web channel messages until after password creation.
         handleFxaLogin: !deferKeysUntilPasswordSet,
         handleFxaOAuthLogin: !deferKeysUntilPasswordSet,
-        supportsKeysOptionalLogin,
         // Redirect these passwordless users to set_password after session
         // verification.
         isSignInWithThirdPartyAuth: deferKeysUntilPasswordSet,
@@ -235,7 +231,6 @@ const SigninCached = ({
     integration,
     finishOAuthFlowHandler,
     deferKeysUntilPasswordSet,
-    supportsKeysOptionalLogin,
     location.search,
     webRedirectCheck,
     isServiceWithEmailVerification,

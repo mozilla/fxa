@@ -1103,8 +1103,6 @@ const AuthAndAccountSetupRoutes = ({
                 {...{
                   integration,
                   setCurrentSplitLayout,
-                  supportsKeysOptionalLogin:
-                    useFxAStatusResult.supportsKeysOptionalLogin,
                 }}
               />
             }
@@ -1116,8 +1114,6 @@ const AuthAndAccountSetupRoutes = ({
                 {...{
                   integration,
                   setCurrentSplitLayout,
-                  supportsKeysOptionalLogin:
-                    useFxAStatusResult.supportsKeysOptionalLogin,
                 }}
               />
             }

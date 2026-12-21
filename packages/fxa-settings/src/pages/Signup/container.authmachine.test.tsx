@@ -43,9 +43,7 @@ function createIntegration(
     getService: () => MozServices.Default,
     getClientId: () => undefined,
     isSync: () => false,
-    requiresKeys: () => false,
     wantsKeys: () => false,
-    requiresPasswordForLogin: () => true,
     isFirefoxClientServiceRelay: () => false,
     isFirefoxClientServiceSmartWindow: () => false,
     isFirefoxClientServiceVpn: () => false,
@@ -73,7 +71,6 @@ const INTEGRATIONS: [string, string, SignupIntegration][] = [
     createIntegration({
       type: IntegrationType.SyncDesktopV3,
       isSync: () => true,
-      requiresKeys: () => true,
       wantsKeys: () => true,
       getWebChannelServices: mockGetWebChannelServices({ isSync: true }),
     }),
@@ -157,7 +154,7 @@ describe('SignupContainer with the signup auth-machine flow', () => {
 
       // Sync requires keys, so it stays on the page.
       expect(off.calls).toEqual(
-        integration.requiresKeys()
+        integration.wantsKeys()
           ? []
           : [
               [
@@ -175,7 +172,7 @@ describe('SignupContainer with the signup auth-machine flow', () => {
       );
       expect(on.calls).toEqual(off.calls);
       expect(on.machineState).toBe(
-        integration.requiresKeys() ? undefined : 'signup.done'
+        integration.wantsKeys() ? undefined : 'signup.done'
       );
     });
 

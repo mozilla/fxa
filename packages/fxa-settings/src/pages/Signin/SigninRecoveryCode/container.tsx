@@ -35,13 +35,11 @@ type SigninRecoveryCodeLocationState = {
 export type SigninRecoveryCodeContainerProps = {
   integration: Integration;
   setCurrentSplitLayout?: (value: boolean) => void;
-  supportsKeysOptionalLogin?: boolean;
 };
 
 export const SigninRecoveryCodeContainer = ({
   integration,
   setCurrentSplitLayout,
-  supportsKeysOptionalLogin,
 }: SigninRecoveryCodeContainerProps) => {
   const authClient = useAuthClient();
   const { finishOAuthFlowHandler, oAuthDataError } = useFinishOAuthFlowHandler(
@@ -182,7 +180,6 @@ export const SigninRecoveryCodeContainer = ({
         unwrapBKey,
         loading: sendingPhoneCode,
         setCurrentSplitLayout,
-        supportsKeysOptionalLogin,
       }}
     />
   );

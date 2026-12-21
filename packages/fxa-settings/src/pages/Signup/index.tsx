@@ -365,12 +365,8 @@ export const Signup = ({
           onSubmit,
           offeredSyncEngineConfigs,
           // Require password confirmation whenever the password is used for key
-          // derivation — Sync (keys mandatory) and non-Sync Firefox services
-          // that derive keys when the browser can't complete a keyless login
-          // (`supportsKeysOptionalLogin` false).
-          requirePasswordConfirmation:
-            integration.isSync() ||
-            integration.requiresPasswordForLogin(supportsKeysOptionalLogin),
+          // derivation.
+          requirePasswordConfirmation: integration.wantsKeys(),
           setSelectedNewsletterSlugs,
           cmsButton: {
             text: cmsInfo?.SignupSetPasswordPage.primaryButtonText,

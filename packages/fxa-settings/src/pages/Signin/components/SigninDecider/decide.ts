@@ -19,11 +19,11 @@ export interface SigninViewFacts {
   supportsKeysOptionalLogin: boolean;
   isSignedIntoFirefox: boolean;
   isFirefoxMobileClient: boolean;
-  wantsKeysIfPasswordEntered: boolean;
-  requiresKeys: boolean;
-  /** Redirect-based RPs (OAuthWeb) that request scoped keys always need a password for key
-   * derivation. In practice today, we don't have RPs that need this, but we do support it. */
-  redirectRpRequiresKeys: boolean;
+  isFirefoxNonSync: boolean;
+  /** Scoped keys (Sync today) need a password for derivation for Firefox (OAuthNative).
+   * Redirect-based RPs (OAuthWeb) are supported here too, but today we don't have
+   * redirect RPs that need this. */
+  wantsKeys: boolean;
   /** An OAuth RP that sent prompt=login. */
   oauthWantsLogin: boolean;
 }
@@ -38,9 +38,8 @@ export function decideSigninView(facts: SigninViewFacts): SigninView {
     supportsKeysOptionalLogin,
     isSignedIntoFirefox,
     isFirefoxMobileClient,
-    wantsKeysIfPasswordEntered,
-    requiresKeys,
-    redirectRpRequiresKeys,
+    isFirefoxNonSync,
+    wantsKeys,
     oauthWantsLogin,
   } = facts;
 
@@ -57,44 +56,34 @@ export function decideSigninView(facts: SigninViewFacts): SigninView {
     return 'redirect-passwordless';
   }
 
-  // Relay browser service login launched in Firefox desktop 135, and the "keys optional"
-  // capability (Sync decoupling) launched in Fx desktop 147, meaning all Relay service users
-  // in those Fx versions require a password.
-  // This also covers Mobile until Sync is decoupled except for the authorization state below.
-  const syncNotDecoupledRequiresPassword =
-    !supportsKeysOptionalLogin && wantsKeysIfPasswordEntered;
-
   // In Firefox Android 153, Sync is not decoupled, but we need to show cached sign-in
   // for signed-in users (e.g., signed into Sync) that are authorizing VPN.
   const isMobileAuthorizationFlow =
-    syncNotDecoupledRequiresPassword &&
+    wantsKeys &&
+    isFirefoxNonSync &&
+    !supportsKeysOptionalLogin &&
     isSignedIntoFirefox &&
     isFirefoxMobileClient;
 
-  const passwordNeeded =
-    !hasCachedSession ||
-    requiresKeys ||
-    syncNotDecoupledRequiresPassword ||
-    redirectRpRequiresKeys ||
-    oauthWantsLogin;
-
-  // Do we have a session token, and can we defer the key fetch because sync is decoupled?
-  const keysOptional = hasCachedSession && supportsKeysOptionalLogin;
+  // Relay browser service login launched in Firefox desktop 135, and the "keys optional"
+  // capability (Sync decoupling) launched in Fx desktop 147, meaning all Relay service users
+  // in those Fx versions require a password. Those versions keep the Sync scope, so
+  // wantsKeys is true.
+  // This also covers Mobile until Sync is decoupled except for the authorization state below.
+  const passwordNeeded = !hasCachedSession || wantsKeys || oauthWantsLogin;
 
   // Determine whether to show the cached view (no password input). Keys always
   // require a password for derivation, but we can skip it when:
   // - The user is already signed into Firefox (authorization flow) AND the
   //   service doesn't require keys (Sync always requires them), OR
-  // - The browser supports "keys optional" (Sync decoupled from other services)
+  // - The browser supports "keys optional" (Sync decoupled from other services),
+  //   which drops the Sync scope, so wantsKeys is false.
   //
   // Passwordless users always see cached sign-in and are redirected to set a
   // password after signing in, if a password is required (e.g. for Sync).
   if (
     hasCachedSession &&
-    (isMobileAuthorizationFlow ||
-      !hasPassword ||
-      !passwordNeeded ||
-      keysOptional)
+    (isMobileAuthorizationFlow || !hasPassword || !passwordNeeded)
   ) {
     return 'cached';
   }

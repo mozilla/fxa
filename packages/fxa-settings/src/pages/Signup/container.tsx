@@ -88,17 +88,18 @@ const SignupContainer = ({
     queryParamModel.emailStatusChecked || location.state?.emailStatusChecked;
   const email = queryParamModel.email || location.state?.email;
 
-  const requiresKeys = integration.requiresKeys();
   const wantsKeys = integration.wantsKeys();
 
   const attemptedEmailStatusCheck = useRef(false);
 
   useEffect(() => {
     (async () => {
+      // wantsKeys() can change when the browser answers fxa_status.
       if (
         !validationError &&
         !emailStatusChecked &&
-        !attemptedEmailStatusCheck.current
+        !attemptedEmailStatusCheck.current &&
+        useFxAStatusResult.fxaStatusState !== 'pending'
       ) {
         attemptedEmailStatusCheck.current = true;
         const { exists, hasLinkedAccount, hasPassword, passwordlessSupported } =
@@ -128,7 +129,7 @@ const SignupContainer = ({
               },
             });
           }
-        } else if (passwordlessSupported && !requiresKeys) {
+        } else if (passwordlessSupported && !wantsKeys) {
           // New account can use passwordless signup (non-Sync RPs only)
           if (machineActive && machine) {
             await machine.send({
@@ -150,7 +151,7 @@ const SignupContainer = ({
       }
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [useFxAStatusResult.fxaStatusState]);
 
   const beginSignupHandler: BeginSignupHandler = useCallback(
     async (email, password) => {

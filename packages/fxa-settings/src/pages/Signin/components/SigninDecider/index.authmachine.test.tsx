@@ -66,11 +66,22 @@ const Page = ({ initialProps }: { initialProps: Props }) => {
   const [props, setProps] = useState(initialProps);
   updateProps = (next) => setProps((current) => ({ ...current, ...next }));
   machineState = useAuthMachine()?.state?.name;
-  const { supportsKeysOptionalLogin = false, ...rest } = props;
+  const {
+    supportsKeysOptionalLogin = false,
+    integration = createMockSigninWebIntegration(),
+    ...rest
+  } = props;
+  // useFxAStatus drops Desktop's oldsync in the same render that the browser
+  // answers keys_optional, so the integration then wants no keys.
+  const keysOptional =
+    rest.useFxAStatusResult?.supportsKeysOptionalLogin ??
+    supportsKeysOptionalLogin;
   return (
     <SigninDecider
       {...{
-        integration: createMockSigninWebIntegration(),
+        integration: keysOptional
+          ? { ...integration, wantsKeys: () => false }
+          : integration,
         email: MOCK_EMAIL,
         serviceName: MozServices.Default,
         hasLinkedAccount: false,

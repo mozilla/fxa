@@ -85,7 +85,7 @@ test.describe('server-side scope resolution', () => {
     );
   });
 
-  test('VPN flow without scope= and password entry grants vpn + profile + oldsync', async ({
+  test('VPN flow without scope= and password entry grants vpn + profile, not oldsync', async ({
     syncOAuthBrowserPages: { signin },
     testAccountTracker,
   }) => {
@@ -97,9 +97,8 @@ test.describe('server-side scope resolution', () => {
     await signin.fillOutPasswordForm(password);
 
     const scope = await getOAuthLoginScope(signin);
-    expect(scope).toEqual(
-      expect.arrayContaining([VPN_SCOPE, PROFILE_SCOPE, OLDSYNC_SCOPE])
-    );
+    expect(scope).toEqual(expect.arrayContaining([VPN_SCOPE, PROFILE_SCOPE]));
+    expect(scope).not.toContain(OLDSYNC_SCOPE);
   });
 
   // Disabled while we investigate the flaky cached-signin -> WebChannel race.

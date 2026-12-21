@@ -172,10 +172,6 @@ export const SigninTotpCode = ({
         // account may have a password, so leave it unset and let SetPassword verify.
         ...(signinState.isPasswordlessOtpSignin && { hasPassword: false }),
       });
-
-      const requiresPasswordForLogin = integration.requiresPasswordForLogin(
-        useFxAStatusResult.supportsKeysOptionalLogin
-      );
       // Passwordless sign-in needing keys: redirect to set_password.
       // Other flows continue through handleNavigation.
       // passwordCreationReason tags the Glean reason on the destination page.
@@ -187,7 +183,7 @@ export const SigninTotpCode = ({
         needsPasswordAfterSecondFactor({
           isPasswordlessOtpSignin: !!signinState.isPasswordlessOtpSignin,
           isSignInWithThirdPartyAuth: !!signinState.isSignInWithThirdPartyAuth,
-          requiresPasswordForLogin,
+          wantsKeys: integration.wantsKeys(),
         });
       if (passwordCreationReason) {
         navigateWithQuery('/post_verify/set_password', {
@@ -231,7 +227,6 @@ export const SigninTotpCode = ({
                 ...toSigninFacts(navigationOptions),
                 isSignInWithThirdPartyAuth:
                   !!signinState.isSignInWithThirdPartyAuth,
-                requiresPasswordForLogin,
               },
             },
             navigationOptions
