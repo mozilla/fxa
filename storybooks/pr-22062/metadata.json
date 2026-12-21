@@ -1,8 +1,8 @@
 {
-  "commit": "734ce489aa4cd4554be80cb9de697ff4216ba8e4",
+  "commit": "e030ad7e3753d60c77fb45017b7c63f9feec4d6d",
   "summary": "feat(settings): send ConfirmSignupCode guard events to the auth machine",
   "description": "Because:\n\n* The signup slice has reducer rows for four ConfirmSignupCode guard exits, but the container did not send them.\n\nThis commit:\n\n* Sends OAUTH_RECOVERY_FAILED, EMAIL_BOUNCED, ACCOUNT_MISSING and KEYS_LOST from the container when the signup machine flow is on.\n* Keeps the legacy navigation when the flow is off or no provider is mounted.\n* Adds container.authmachine.test.tsx, which compares flow-off and flow-on navigation.\n\nCloses FXA-15394",
-  "timestamp": 1797867563000,
+  "timestamp": 1797869658000,
   "storybooks": [
     "fxa-settings"
   ],
