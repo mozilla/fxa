@@ -46,6 +46,7 @@ let log: any,
   mailer: any,
   fxaMailer: any,
   profile: any,
+  push: any,
   accountEventsManager: any,
   authServerCacheRedis: any,
   redisStore: Map<string, string>;
@@ -93,6 +94,11 @@ function setup(results: any, errors: any, routePath: string, reqOpts: any) {
   };
 
   profile = mocks.mockProfile();
+  push = mocks.mockPush(
+    errors.push && {
+      notifyProfileUpdated: jest.fn(() => Promise.reject(errors.push)),
+    }
+  );
   db.consumeRecoveryCode = jest.fn(() => {
     if (errors.consumeRecoveryCode) {
       return Promise.reject(authErrors.recoveryCodeNotFound());
@@ -139,6 +145,7 @@ function setup(results: any, errors: any, routePath: string, reqOpts: any) {
     profile,
     authServerCacheRedis,
     statsd,
+    push,
   });
   route = getRoute(routes, routePath);
   request = mocks.mockRequest(reqOpts);
@@ -165,6 +172,7 @@ function makeRoutes(options: any = {}) {
     profile,
     authServerCacheRedis,
     statsd,
+    push,
   } = options;
   return require('./totp')(
     log,
@@ -176,7 +184,8 @@ function makeRoutes(options: any = {}) {
     profile,
     undefined,
     authServerCacheRedis,
-    statsd
+    statsd,
+    push
   );
 }
 
@@ -751,6 +760,51 @@ describe('totp', () => {
       expect(
         fxaMailer.sendPostAddTwoStepAuthenticationEmail
       ).toHaveBeenCalledTimes(1);
+    });
+
+    function completeSetup(errors = {}) {
+      requestOptions.credentials.tokenVerified = true;
+      requestOptions.devices = [{ id: 'browser-a' }, { id: 'browser-b' }];
+      const verifiedDigest = crypto
+        .createHash('sha256')
+        .update(secret)
+        .digest('hex');
+      return setup(
+        {
+          db: { email: TEST_EMAIL, emailVerified: true },
+          redis: { secret, verifiedDigest },
+        },
+        errors,
+        '/mfa/totp/setup/complete',
+        requestOptions
+      );
+    }
+
+    it('pushes a profile update to the devices of the account', async () => {
+      await completeSetup();
+
+      expect(push.notifyProfileUpdated).toHaveBeenCalledTimes(1);
+      expect(push.notifyProfileUpdated).toHaveBeenCalledWith(
+        requestOptions.credentials.uid,
+        [{ id: 'browser-a' }, { id: 'browser-b' }]
+      );
+      // Firefox fetches the profile on this push, so the cache must be clear.
+      expect(profile.deleteCache.mock.invocationCallOrder[0]).toBeLessThan(
+        push.notifyProfileUpdated.mock.invocationCallOrder[0]
+      );
+    });
+
+    it('completes setup and logs the error when the push fails', async () => {
+      const err = new Error('push failed');
+
+      await expect(completeSetup({ push: err })).resolves.toEqual({
+        success: true,
+      });
+
+      expect(log.error).toHaveBeenCalledWith(
+        'totp.setup.complete.notifyProfileUpdated',
+        { uid: requestOptions.credentials.uid, err }
+      );
     });
 
     it('should fail for a missing secret', async () => {

@@ -187,7 +187,8 @@ module.exports = function (
     profile,
     config.sentry.env,
     authServerCacheRedis,
-    statsd
+    statsd,
+    push
   );
   const recoveryCodes = require('./recovery-codes')(
     log,

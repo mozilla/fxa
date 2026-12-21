@@ -65,7 +65,8 @@ module.exports = (
   profileClient,
   environment,
   authServerCacheRedis,
-  statsd
+  statsd,
+  push
 ) => {
   const otpUtils = require('../../lib/routes/utils/otp').default(db, statsd);
 
@@ -635,6 +636,13 @@ module.exports = (
 
         await profileClient.deleteCache(uid);
         await log.notifyAttachedServices('profileDataChange', request, { uid });
+
+        // Other sessions can now be below the required AAL, so prompt clients to refresh.
+        request.app.devices
+          .then((devices) => push.notifyProfileUpdated(uid, devices))
+          .catch((err) =>
+            log.error('totp.setup.complete.notifyProfileUpdated', { uid, err })
+          );
 
         await sendEmailNotification();
 
