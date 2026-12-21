@@ -30,12 +30,15 @@ import {
   passkeyErrorBanner,
   passkeyUnexpectedBanner,
   shouldRequestWrapMaterial,
-  type PasskeyFallbackCause,
   type PasskeySignInAuthClient,
   type PasskeySignInBanner,
   type PasskeySignInIntegration,
   type PasskeySignInSurface,
 } from '../../passkeys/signin-flow';
+import {
+  passkeyPasswordRoute,
+  routePasskeyAssertion,
+} from '../../passkeys/signin-routing';
 
 export interface UsePasskeySignInArgs {
   integration: PasskeySignInIntegration;
@@ -235,19 +238,22 @@ export function usePasskeySignIn({
           });
         };
 
-        if (!keysRequired) {
+        const facts = {
+          keysRequired,
+          wrapMaterialRequested,
+          verified: completion.verified,
+          hasPassword: completion.hasPassword,
+          surface: toPasskeyMetricsSurface(surface),
+        };
+        let route = routePasskeyAssertion(facts);
+        if (route.kind === 'sign-in') {
           await signIn();
           return;
         }
 
-        let fallbackCause: PasskeyFallbackCause | undefined;
         // Runs without PRF output too, so a wrap that exists but can't be
         // used here is told apart from no wrap at all.
-        if (
-          wrapMaterialRequested &&
-          completion.verified &&
-          completion.hasPassword
-        ) {
+        if (route.kind === 'try-wrap') {
           const recovered = await recoverPasswordlessKb({
             authClient,
             uid: completion.uid,
@@ -270,7 +276,7 @@ export function usePasskeySignIn({
             await signIn(recovered.kB);
             return;
           }
-          fallbackCause = recovered.cause;
+          route = passkeyPasswordRoute(facts, recovered.cause);
         }
 
         // A password is needed to derive scoped keys before the browser
@@ -279,19 +285,7 @@ export function usePasskeySignIn({
         setStatus('navigating');
         // The passkey context lets the destination page tag its Glean
         // events with the originating surface.
-        navigateWithQuery(
-          completion.hasPassword
-            ? '/signin_passkey_fallback'
-            : '/post_verify/set_password',
-          {
-            state: {
-              passkeySurface: toPasskeyMetricsSurface(surface),
-              ...(completion.hasPassword
-                ? { passkeyFallbackCause: fallbackCause }
-                : { passwordCreationReason: 'passkey' as const }),
-            },
-          }
-        );
+        navigateWithQuery(route.to, { state: route.state });
       } finally {
         prfOut?.fill(0);
       }
