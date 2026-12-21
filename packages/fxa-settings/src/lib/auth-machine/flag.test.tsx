@@ -5,10 +5,14 @@
 import React from 'react';
 import { renderHook } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import { AppContext } from '../../models';
+import { AppContext, IntegrationType } from '../../models';
 import { mockAppContext } from '../../models/mocks';
 import { getDefault } from '../config';
-import { isAuthMachineFlowEnabled, useAuthMachineFlow } from './flag';
+import {
+  isAuthMachineFlowEnabled,
+  isSigninMachineEnabled,
+  useAuthMachineFlow,
+} from './flag';
 
 const flags = (
   authStateMachineFlows: string[],
@@ -43,6 +47,35 @@ describe('isAuthMachineFlowEnabled', () => {
   it('is false when the config has no featureFlags', () => {
     expect(isAuthMachineFlowEnabled('signin', '', {})).toBe(false);
   });
+});
+
+describe('isSigninMachineEnabled', () => {
+  const web = { type: IntegrationType.Web, isSync: () => false };
+  const syncDesktop = {
+    type: IntegrationType.SyncDesktopV3,
+    isSync: () => true,
+  };
+  const oauthSync = { type: IntegrationType.OAuthNative, isSync: () => true };
+  const oauthWeb = { type: IntegrationType.OAuthWeb, isSync: () => false };
+
+  it.each`
+    name            | integration    | list               | expected
+    ${'Web'}        | ${web}         | ${['signin']}      | ${true}
+    ${'Web'}        | ${web}         | ${['signinSync']}  | ${false}
+    ${'Sync'}       | ${syncDesktop} | ${['signin']}      | ${false}
+    ${'Sync'}       | ${syncDesktop} | ${['signinSync']}  | ${true}
+    ${'OAuth Sync'} | ${oauthSync}   | ${['signinOAuth']} | ${false}
+    ${'OAuth Sync'} | ${oauthSync}   | ${['signinSync']}  | ${true}
+    ${'OAuth'}      | ${oauthWeb}    | ${['signin']}      | ${false}
+    ${'OAuth'}      | ${oauthWeb}    | ${['signinOAuth']} | ${true}
+  `(
+    'is $expected for $name with list $list',
+    ({ integration, list, expected }) => {
+      expect(isSigninMachineEnabled(integration, '', flags(list, false))).toBe(
+        expected
+      );
+    }
+  );
 });
 
 describe('useAuthMachineFlow', () => {

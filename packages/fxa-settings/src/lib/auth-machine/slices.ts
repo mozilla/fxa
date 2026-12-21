@@ -3,10 +3,12 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import { resetSlice } from './reset-slice';
+import { signinSlice } from './signin-slice';
 import { signupSlice } from './signup-slice';
 import type { AuthMachineSlice } from './types';
 
 export const AUTH_MACHINE_SLICES: AuthMachineSlice[] = [
   resetSlice,
   signupSlice,
+  signinSlice,
 ];

@@ -3,7 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import { useLocation } from 'react-router';
-import { useConfig } from '../../models';
+import { IntegrationType, isOAuthIntegration, useConfig } from '../../models';
 import type { Config } from '../config';
 
 export const AUTH_MACHINE_FLOWS = [
@@ -35,6 +35,20 @@ export function isAuthMachineFlowEnabled(
       ? override.split(',').map((entry) => entry.trim())
       : authStateMachineFlows;
   return list.includes(flow);
+}
+
+/** Each integration kind rolls out on its own flow key. */
+export function isSigninMachineEnabled(
+  integration: { type: IntegrationType; isSync: () => boolean },
+  search: string | undefined,
+  config: Pick<Config, 'featureFlags'>
+): boolean {
+  const flow = integration.isSync()
+    ? 'signinSync'
+    : isOAuthIntegration(integration)
+      ? 'signinOAuth'
+      : 'signin';
+  return isAuthMachineFlowEnabled(flow, search, config);
 }
 
 export function useAuthMachineFlow(flow: AuthMachineFlow): boolean {

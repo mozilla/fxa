@@ -2,8 +2,10 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+import type { NavigationOptions } from '../../pages/Signin/interfaces';
 import { needsPasswordAfterSecondFactor } from '../../pages/Signin/needsPasswordAfterSecondFactor';
 import {
+  getPromoOverrides,
   NavPlan,
   OAuthDecision,
   OAuthFinishResult,
@@ -12,7 +14,9 @@ import {
   routeSignin,
   SigninDecision,
   SigninFacts,
+  toSigninFacts,
 } from '../../pages/Signin/routeSignin';
+import { executeSigninDecision } from '../../pages/Signin/utils';
 import { AuthUiErrorNos, AuthUiErrors } from '../auth-errors/auth-errors';
 import { OAUTH_ERRORS } from '../oauth/oauth-errors';
 import type { AuthMachineSlice, AuthMachineState, Transition } from './types';
@@ -263,6 +267,44 @@ export const signinSlice: AuthMachineSlice = {
     return { name, context: isAALUpgrade ? { aalUpgrade: true } : {} };
   },
   reduce(state, event, facts) {
-    return reduceSignin(state, event, facts as SigninSliceFacts);
+    // App passes only queryParams, so pages send the sign-in facts with the event.
+    return reduceSignin(state, event, {
+      ...(facts as SigninSliceFacts),
+      ...(event.facts as SigninFacts),
+    });
+  },
+  async execute(transition, event, secrets) {
+    // The OAuth follow-up only moves the state; SIGNIN_OK already ran its effects.
+    if (event.type !== 'SIGNIN_OK') {
+      return { error: event.error as Transition['error'] };
+    }
+    const options = secrets as unknown as NavigationOptions;
+    const facts = toSigninFacts(options);
+    const decision = transition.state.context?.decision as SigninDecision;
+    let finish: OAuthFinishResult = { ok: false };
+    const { error } = await executeSigninDecision(
+      {
+        ...options,
+        ...getPromoOverrides(facts),
+        finishOAuthFlowHandler: async (...args) => {
+          const result = await options.finishOAuthFlowHandler(...args);
+          finish = result.error
+            ? { ok: false, errno: result.error.errno }
+            : { ok: true, redirect: result.redirect };
+          return result;
+        },
+      },
+      facts,
+      decision
+    );
+    if (decision.kind !== 'oauth-resolve') {
+      return { error: error as Transition['error'] };
+    }
+    // Leave resolving, so a retry after an error starts from authenticating.
+    return {
+      followUp: error
+        ? { type: 'OAUTH_FAILED', errno: error.errno, error }
+        : { type: 'OAUTH_RESOLVED', result: finish, facts },
+    };
   },
 };

@@ -14,6 +14,18 @@ import {
 } from './signin-slice';
 import { AUTH_MACHINE_SLICES } from './slices';
 import type { AuthMachineEvent, Transition } from './types';
+import type { EffectEnv } from './effects';
+import { createMockSigninWebIntegration } from '../../pages/Signin/mocks';
+import { toSigninFacts } from '../../pages/Signin/routeSignin';
+import { executeSigninDecision } from '../../pages/Signin/utils';
+import { NavigationOptions } from '../../pages/Signin/interfaces';
+import { MOCK_SESSION_TOKEN, MOCK_UID } from '../../pages/mocks';
+
+jest.mock('../../pages/Signin/utils', () => ({
+  ...jest.requireActual('../../pages/Signin/utils'),
+  executeSigninDecision: jest.fn(),
+}));
+const mockExecuteDecision = executeSigninDecision as jest.Mock;
 
 const QP = '?client_id=abc';
 
@@ -92,11 +104,10 @@ function summary(t: Transition | null): Record<string, unknown> | null {
 }
 
 describe('signinSlice', () => {
-  it('is a sign-in slice that is not registered yet', () => {
+  it('is a registered sign-in slice', () => {
     expect(signinSlice.name).toBe('signin');
     expect(signinSlice.flows).toEqual(['signin', 'signinSync', 'signinOAuth']);
-    expect(signinSlice.execute).toBeUndefined();
-    expect(AUTH_MACHINE_SLICES).not.toContain(signinSlice);
+    expect(AUTH_MACHINE_SLICES).toContain(signinSlice);
   });
 
   describe('stateFromRoute', () => {
@@ -165,6 +176,15 @@ describe('signinSlice', () => {
   });
 
   describe('reduce', () => {
+    it('reads the facts the event carries over the provider facts', () => {
+      const t = signinSlice.reduce(
+        { name: 'authenticating' },
+        { type: 'SIGNIN_OK', facts: totpRequired },
+        { queryParams: QP }
+      );
+      expect(t?.state.name).toBe('verify.totp');
+    });
+
     it.each<
       [
         string,
@@ -687,6 +707,89 @@ describe('signinSlice', () => {
           OAUTH_ERRORS.UNMET_AUTHENTICATION_REQUIREMENTS.errno
         );
       });
+    });
+  });
+
+  describe('execute', () => {
+    const finishOAuthFlowHandler = jest.fn();
+    const secrets = {
+      integration: createMockSigninWebIntegration(),
+      signinData: {
+        uid: MOCK_UID,
+        sessionToken: MOCK_SESSION_TOKEN,
+        emailVerified: true,
+        sessionVerified: true,
+      },
+      finishOAuthFlowHandler,
+      queryParams: QP,
+    } as unknown as NavigationOptions;
+
+    function execute(event: AuthMachineEvent, decision?: unknown) {
+      return signinSlice.execute!(
+        { state: { name: 'any', context: { decision } }, effects: [] },
+        event,
+        secrets as unknown as Record<string, unknown>,
+        {} as EffectEnv
+      );
+    }
+
+    beforeEach(() => {
+      mockExecuteDecision.mockReset();
+      finishOAuthFlowHandler.mockReset();
+    });
+
+    it('runs the decision with the secrets and their facts, and returns its error', async () => {
+      const decision = { kind: 'error', error: 'TRY_AGAIN' };
+      const error = OAUTH_ERRORS.TRY_AGAIN;
+      mockExecuteDecision.mockResolvedValueOnce({ error });
+
+      expect(await execute({ type: 'SIGNIN_OK' }, decision)).toEqual({ error });
+      expect(mockExecuteDecision).toHaveBeenCalledWith(
+        expect.objectContaining({ signinData: secrets.signinData }),
+        toSigninFacts(secrets),
+        decision
+      );
+    });
+
+    it('follows oauth-resolve with OAUTH_RESOLVED and the finish result', async () => {
+      finishOAuthFlowHandler.mockResolvedValueOnce({ redirect: 'https://rp' });
+      mockExecuteDecision.mockImplementationOnce(async (options) => {
+        await options.finishOAuthFlowHandler(MOCK_UID, MOCK_SESSION_TOKEN);
+        return { error: undefined };
+      });
+
+      expect(
+        await execute({ type: 'SIGNIN_OK' }, { kind: 'oauth-resolve' })
+      ).toEqual({
+        followUp: {
+          type: 'OAUTH_RESOLVED',
+          result: { ok: true, redirect: 'https://rp' },
+          facts: toSigninFacts(secrets),
+        },
+      });
+      expect(finishOAuthFlowHandler).toHaveBeenCalledWith(
+        MOCK_UID,
+        MOCK_SESSION_TOKEN
+      );
+    });
+
+    it('follows a failed oauth-resolve with OAUTH_FAILED and its error', async () => {
+      const error = AuthUiErrors.UNVERIFIED_SESSION;
+      mockExecuteDecision.mockResolvedValueOnce({ error });
+
+      expect(
+        await execute({ type: 'SIGNIN_OK' }, { kind: 'oauth-resolve' })
+      ).toEqual({
+        followUp: { type: 'OAUTH_FAILED', errno: error.errno, error },
+      });
+    });
+
+    it('returns the carried error on a follow-up without running effects again', async () => {
+      const error = AuthUiErrors.UNVERIFIED_SESSION;
+      expect(await execute({ type: 'OAUTH_FAILED', error })).toEqual({
+        error,
+      });
+      expect(mockExecuteDecision).not.toHaveBeenCalled();
     });
   });
 });
