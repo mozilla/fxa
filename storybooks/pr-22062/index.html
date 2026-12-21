@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit e030ad7e3753d60c77fb45017b7c63f9feec4d6d</title>
+  <title>Storybooks for commit 69a7f89362a5a52f5ff7be0cc2ee89c31d07e7db</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,27 +23,31 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit e030ad7e3753d60c77fb45017b7c63f9feec4d6d</h1>
+  <h1>Storybooks for commit 69a7f89362a5a52f5ff7be0cc2ee89c31d07e7db</h1>
   <ul>
     <li><a href="./fxa-settings/">fxa-settings</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/21/2026, 4:14:18 PM UTC</dd>
+    <dd>12/21/2026, 4:17:34 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>feat(settings): send ConfirmSignupCode guard events to the auth machine</pre></dd>
+    <dd><pre>fix(settings): drop the sent auth-machine state after browser Back</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* The signup slice has reducer rows for four ConfirmSignupCode guard exits, but the container did not send them.
+* The provider kept a sent state while location.key matched. Browser
+  Back restores the earlier entry&#039;s key, so the earlier page read the
+  state of the page it had left. The next send found no transition and
+  did nothing: no navigate and no error.
+* With the signup flow on, a ConfirmSignupCode guard redirect followed
+  by Back left the page without keys or on an endless spinner.
 
 This commit:
 
-* Sends OAUTH_RECOVERY_FAILED, EMAIL_BOUNCED, ACCOUNT_MISSING and KEYS_LOST from the container when the signup machine flow is on.
-* Keeps the legacy navigation when the flow is off or no provider is mounted.
-* Adds container.authmachine.test.tsx, which compares flow-off and flow-on navigation.
-
-Closes FXA-15394</pre></dd>
+* Keeps the sent state only for the same location object. Back gives a
+  new location object, so the state comes from the route again.
+* Adds a provider test that sends, goes Back, and expects the route
+  state.</pre></dd>
   </dl>
 </body>
 </html>
