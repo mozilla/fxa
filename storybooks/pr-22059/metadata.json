@@ -1,8 +1,8 @@
 {
-  "commit": "c40c804cfcbbf43fd2e82f3ae4a710b3778171c7",
-  "summary": "test(settings): add container tests for reset password tail pages",
-  "description": "Because:\n\n* The reset password tail pages need tests that pin current routing before the state machine refactor.\n\nThis commit:\n\n* Adds container tests for ResetPassword and ResetPasswordConfirmed.\n* Extends the ResetPasswordWithRecoveryKeyVerified and AccountRecoveryConfirmKey container tests.\n* Marks two routing quirks as pinned current behavior.\n\nCloses FXA-15361",
-  "timestamp": 1797867412000,
+  "commit": "6909cb7e75f296e907443cc829002628c5175ce6",
+  "summary": "test(settings): tighten two reset password container tests",
+  "description": "Because:\n\n* The OAuth \"pushes /settings\" test for ResetPasswordConfirmed did not\n  check that the OAuth finish ran, so it could not tell the OAuth\n  branch from the non-OAuth one.\n* The AccountRecoveryConfirmKey test pins kB in the navigate state,\n  which the ticket lists as a quirk, but nothing marks it as pinned.\n\nThis commit:\n\n* Expects finishOAuthFlowHandler to run once in the OAuth test.\n* Marks the kB navigate-state assertion as pinned current behavior.",
+  "timestamp": 1797869612000,
   "storybooks": [
     "fxa-settings"
   ],
