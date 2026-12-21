@@ -16,6 +16,8 @@ import { useAuthClient, useFtlMsgResolver } from '../../../models';
 import { formatPhoneNumber } from '../../../lib/recovery-phone-utils';
 import AppLayout from '../../../components/AppLayout';
 import { decideRecoveryChoice } from '../../../lib/auth-machine/reset';
+import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
+import { useAuthMachineFlow } from '../../../lib/auth-machine/flag';
 
 export const ResetPasswordRecoveryChoiceContainer = () => {
   const authClient = useAuthClient();
@@ -24,6 +26,8 @@ export const ResetPasswordRecoveryChoiceContainer = () => {
   };
   const navigateWithQuery = useNavigateWithQuery();
   const ftlMsgResolver = useFtlMsgResolver();
+  const machine = useAuthMachine();
+  const machineOn = useAuthMachineFlow('reset');
 
   const [numBackupCodes, setNumBackupCodes] = useState<number>(0);
   const [phoneData, setPhoneData] = useState({
@@ -36,6 +40,8 @@ export const ResetPasswordRecoveryChoiceContainer = () => {
   const [dataFetchError, setDataFetchError] = useState<HandledError>();
   const [autoSendAttempted, setAutoSendAttempted] = useState(false);
   const autoSendInProgress = useRef(false);
+  const fetchResultSent = useRef(false);
+  const machineAutoSendStarted = useRef(false);
 
   useEffect(() => {
     if (!locationState || !locationState.state.token) {
@@ -170,6 +176,24 @@ export const ResetPasswordRecoveryChoiceContainer = () => {
   ]);
 
   useEffect(() => {
+    // Without a token the slice has no state, so the legacy redirect runs.
+    if (machineOn && machine?.state && locationState.state?.token) {
+      if (loading || fetchResultSent.current) return;
+      fetchResultSent.current = true;
+      const { code, token } = locationState.state;
+      machine.send(
+        dataFetchError
+          ? { type: 'RECOVERY_METHODS_FAILED', errno: dataFetchError.errno }
+          : {
+              type: 'RECOVERY_METHODS_LOADED',
+              hasPhone: !!phoneData.phoneNumber,
+              numBackupCodes,
+              lastFourPhoneDigits: phoneData.lastFourPhoneDigits,
+            },
+        { code, token }
+      );
+      return;
+    }
     switch (
       decideRecoveryChoice({
         hasToken: !(!locationState || !locationState.state.token),
@@ -191,16 +215,35 @@ export const ResetPasswordRecoveryChoiceContainer = () => {
         break;
     }
   }, [
+    machineOn,
+    machine,
     locationState,
     dataFetchError,
     loading,
     phoneData.phoneNumber,
+    phoneData.lastFourPhoneDigits,
     autoSendAttempted,
     numBackupCodes,
     redirectToResetPassword,
     redirectToBackupCodes,
     autoSendPhoneCode,
   ]);
+
+  // The slice only marks the auto-send; the page sends the code, then reports it.
+  const machineAutoSend =
+    machineOn && !!machine?.state?.context?.autoSendAttempted;
+  useEffect(() => {
+    if (!machineAutoSend || !machine || machineAutoSendStarted.current) return;
+    machineAutoSendStarted.current = true;
+    (async () => {
+      const sendError = await handlePhoneChoice();
+      const { code, token } = locationState.state;
+      await machine.send(
+        { type: 'PHONE_CODE_SENT', sendError },
+        { code, token }
+      );
+    })();
+  }, [machineAutoSend, machine, handlePhoneChoice, locationState]);
 
   if (!locationState || !locationState.state.token) {
     return <AppLayout loading />;

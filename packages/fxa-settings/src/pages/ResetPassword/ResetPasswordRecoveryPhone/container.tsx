@@ -9,6 +9,7 @@ import { ResetPasswordRecoveryPhoneLocationState } from './interfaces';
 import { useAuthClient } from '../../../models';
 import { ResetPasswordIntegration } from '../interfaces';
 import { useNavigateWithQuery } from '../../../lib/hooks';
+import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
 
 const ResetPasswordRecoveryPhoneContainer = ({
   integration,
@@ -17,6 +18,9 @@ const ResetPasswordRecoveryPhoneContainer = ({
 }) => {
   const authClient = useAuthClient();
   const navigateWithQuery = useNavigateWithQuery();
+  const machine = useAuthMachine();
+  // The provider holds this state only when the reset flow is on.
+  const machineOn = machine?.state?.name === 'resetPassword.recoveryPhone';
 
   const locationState = useLocation() as ReturnType<typeof useLocation> & {
     state: ResetPasswordRecoveryPhoneLocationState;
@@ -30,10 +34,15 @@ const ResetPasswordRecoveryPhoneContainer = ({
 
   const handleSuccess = async () => {
     try {
-      navigateWithQuery('/complete_reset_password', {
-        state: locationState.state,
-        replace: true,
-      });
+      if (machineOn && machine) {
+        const { code, token } = locationState.state;
+        await machine.send({ type: 'RESET_2FA_OK' }, { code, token });
+      } else {
+        navigateWithQuery('/complete_reset_password', {
+          state: locationState.state,
+          replace: true,
+        });
+      }
     } catch (error) {
       throw error;
     }

@@ -12,6 +12,8 @@ import { PasskeyResetSignals, ResetPasswordIntegration } from '../interfaces';
 import { getLocalizedErrorMessage } from '../../../lib/error-utils';
 import { AuthUiErrors } from '../../../lib/auth-errors/auth-errors';
 import { shouldShowPasskeyResetOption } from '../../../lib/passkeys';
+import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
+import { useAuthMachineFlow } from '../../../lib/auth-machine/flag';
 
 const ConfirmTotpResetPasswordContainer = ({
   integration,
@@ -39,6 +41,8 @@ const ConfirmTotpResetPasswordContainer = ({
 
   const ftlMsgResolver = useFtlMsgResolver();
   const navigateWithQuery = useNavigateWithQuery();
+  const machine = useAuthMachine();
+  const machineOn = useAuthMachineFlow('reset');
 
   const showPasskeyOption = shouldShowPasskeyResetOption(config, {
     ...passkeySignals,
@@ -48,20 +52,24 @@ const ConfirmTotpResetPasswordContainer = ({
 
   const [codeErrorMessage, setCodeErrorMessage] = useState<string>('');
 
-  const onSuccess = () => {
-    navigateWithQuery('/complete_reset_password', {
-      state: {
-        code,
-        email,
-        emailToHashWith,
-        estimatedSyncDeviceCount,
-        recoveryKeyExists,
-        token,
-        uid,
-        ...passkeySignals,
-      },
-      replace: true,
-    });
+  const onSuccess = async () => {
+    if (machineOn && machine?.state) {
+      await machine.send({ type: 'RESET_2FA_OK' }, { code, token });
+    } else {
+      navigateWithQuery('/complete_reset_password', {
+        state: {
+          code,
+          email,
+          emailToHashWith,
+          estimatedSyncDeviceCount,
+          recoveryKeyExists,
+          token,
+          uid,
+          ...passkeySignals,
+        },
+        replace: true,
+      });
+    }
   };
 
   const verifyCode = async (totpCode: string) => {
@@ -72,7 +80,7 @@ const ConfirmTotpResetPasswordContainer = ({
         totpCode
       );
       if (result.success) {
-        onSuccess();
+        await onSuccess();
       } else {
         setCodeErrorMessage(
           getLocalizedErrorMessage(
@@ -87,21 +95,25 @@ const ConfirmTotpResetPasswordContainer = ({
   };
 
   const onTroubleWithCode = async () => {
-    const nextRoute = '/reset_password_totp_recovery_choice';
+    if (machineOn && machine?.state) {
+      await machine.send({ type: 'TROUBLE_WITH_CODE' }, { code, token });
+    } else {
+      const nextRoute = '/reset_password_totp_recovery_choice';
 
-    navigateWithQuery(nextRoute, {
-      state: {
-        code,
-        email,
-        emailToHashWith,
-        estimatedSyncDeviceCount,
-        recoveryKeyExists,
-        token,
-        uid,
-        ...passkeySignals,
-      },
-      replace: false,
-    });
+      navigateWithQuery(nextRoute, {
+        state: {
+          code,
+          email,
+          emailToHashWith,
+          estimatedSyncDeviceCount,
+          recoveryKeyExists,
+          token,
+          uid,
+          ...passkeySignals,
+        },
+        replace: false,
+      });
+    }
   };
 
   return (
