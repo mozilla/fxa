@@ -47,7 +47,7 @@ export const HeaderLockup = () => {
   const left = (
     <>
       <button
-        className="desktop:hidden me-6 p-2 self-center -m-2 z-[1] rounded hover:bg-grey-100 dark:hover:bg-grey-700 nova:hover:bg-hover-tint nova:transition-colors focus-visible-default"
+        className="desktop:hidden me-6 p-2 nova:p-2.5 self-center -m-2 z-[1] rounded nova:rounded-full hover:bg-grey-100 dark:hover:bg-grey-700 nova:hover:bg-button-hover nova:active:bg-button-active nova:transition-colors focus-visible-default nova:focus-visible:focus-ring"
         data-testid="header-menu"
         aria-label={localizedMenuText}
         title={localizedMenuText}
@@ -56,9 +56,9 @@ export const HeaderLockup = () => {
         onClick={() => setNavState(!sidebarRevealedState)}
       >
         {sidebarRevealedState ? (
-          <Close className="text-violet-900 dark:text-grey-100 nova:text-default w-8 nova:h-8" />
+          <Close className="text-violet-900 dark:text-grey-100 nova:text-default w-8 nova:w-5 nova:h-5" />
         ) : (
-          <Menu className="text-violet-900 dark:text-grey-100 nova:text-default w-8 nova:h-8" />
+          <Menu className="text-violet-900 dark:text-grey-100 nova:text-default w-8 nova:w-5 nova:h-5" />
         )}
         {sidebarRevealedState && <Sidebar />}
       </button>
@@ -89,7 +89,7 @@ export const HeaderLockup = () => {
       <LinkExternal
         href="https://support.mozilla.org/products/mozilla-account"
         title={localizedHelpText}
-        className="inline-block relative p-2 -m-2 z-[1] rounded hover:bg-grey-100 dark:hover:bg-grey-700 nova:hover:bg-hover-tint nova:transition-colors focus-visible-default"
+        className="inline-block relative p-2 nova:p-2.5 -m-2 z-[1] rounded nova:rounded-full hover:bg-grey-100 dark:hover:bg-grey-700 nova:hover:bg-button-hover nova:active:bg-button-active nova:transition-colors focus-visible-default nova:focus-visible:focus-ring"
         onClick={handleHelpLinkClick}
       >
         <Help
