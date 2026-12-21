@@ -1,0 +1,10 @@
+{
+  "commit": "6bdc92f4e0f63b60b3ad2f4eeca34f7650fad207",
+  "summary": "feat(settings): send SIGNIN_OK from passkey and post-verify callers",
+  "description": "Because:\n\n* Passkey and post-verify sign-in callers skipped the auth machine.\n\nThis commit:\n\n* Sends SIGNIN_OK from the passkey fallback, the passkey hook,\n  ForcePasswordChange and SetPassword when the flag is on\n* Maps their routes to the signin slice authenticating state\n* Keeps the legacy handleNavigation call when the flag is off\n\nCloses FXA-15386",
+  "timestamp": 1797885799000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
