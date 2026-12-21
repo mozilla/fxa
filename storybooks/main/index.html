@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit c9119214445a15d8507c2b607e1d4e74972f352c</title>
+  <title>Storybooks for commit 83c7a3f0d7b41a7b34cbce4fefe1ae2ee9a2c0ad</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit c9119214445a15d8507c2b607e1d4e74972f352c</h1>
+  <h1>Storybooks for commit 83c7a3f0d7b41a7b34cbce4fefe1ae2ee9a2c0ad</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,42 +32,45 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/19/2026, 2:28:53 AM UTC</dd>
+    <dd>12/21/2026, 3:19:57 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>feat(settings): add reset slice to auth-machine (#22055)</pre></dd>
+    <dd><pre>feat(settings): add signup slice to the auth-machine reducer (#22058)</pre></dd>
     <dt>Description</dt>
-    <dd><pre>* feat(settings): add reset slice to auth-machine
+    <dd><pre>* feat(settings): add signup slice to the auth-machine reducer
 
 Because:
 
-* The auth-machine has no reducer for the password reset flow.
+* The auth-machine has no slice for the signup and inline setup flows.
+* stateFromRoute gets no facts, so a slice cannot gate routes by flow.
 
 This commit:
 
-* Adds resetSlice with a route adapter and a pure reducer.
-* Keeps tokens out of reducer state and writes them to history state.
-* Registers resetSlice in AUTH_MACHINE_SLICES.
+* Adds signupSlice (flows signup, inlineSetup) and registers it.
+* Calls the signup and inline TOTP routers from reduce.
+* Passes the enabled flows to stateFromRoute from the provider.
+* Keeps tokens out of reducer state and writes them into history state.
 
-Closes FXA-15376
+Closes FXA-15390
 
-* fix(settings): match legacy reset payloads in the reset slice
+* fix(settings): match the legacy pages in the signup slice
 
 Because:
 
-* The slice sent its whole context to each route, so a stale totpExists
-  asked for 2FA a second time after a lost recovery key.
-* The slice kept recoveryKeyHint in reducer state.
-* The recovery key confirmation route got the current email, not the
-  original email that the legacy page sends.
+- The slice differed from the legacy pages in five places. No page sends
+  these events yet, so no user saw a difference.
 
 This commit:
 
-* Sends only the fields that the legacy page sends to each route.
-* Treats recoveryKeyHint as a secret that the executor writes to history.
-* Sends emailToHashWith, when set, to the recovery key confirmation route.
-* Adds tests for these cases and for each missing adapter field.
+- Sends the TOTP secret only to /inline_recovery_setup.
+- Goes to /signin on MFA_SESSION_INVALID.
+- Stops the second verification code. The page sends the code before it
+  sends INLINE_TOTP_CHECKED.
+- Returns the original OAuth error. The errno lookup lost errors such as
+  TRY_AGAIN.
+- Uses the stored account on /inline_totp_setup when there is no route
+  state.
 
-Closes #FXA-15376
+Issue: FXA-15390
 
 ---------
 

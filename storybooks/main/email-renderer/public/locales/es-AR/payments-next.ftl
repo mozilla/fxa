@@ -192,7 +192,7 @@ subscription-management-explore-products-heading = Explorá productos de { -bran
 # Accessible label for the list of Mozilla products the customer can explore
 subscription-management-explore-products-aria = Productos de { -brand-mozilla } para explorar
 subscription-management-explore-vpn-name = { -product-mozilla-vpn }
-subscription-management-explore-vpn-description = Navegá, transmití y trabajá en servidores en más de 30 países con una conexión a Internet segura y con una nueva perspectiva.
+subscription-management-explore-vpn-description = Navegá, streameá y trabajá en servidores en más de 30 países con una conexión a Internet segura con una nueva perspectiva.
 subscription-management-explore-vpn-button = Explorar { -product-mozilla-vpn }
 subscription-management-explore-relay-name = { -product-firefox-relay }
 subscription-management-explore-relay-description = Protegé tu dirección de correo electrónico real para ayudar a controlar tu bandeja de entrada.

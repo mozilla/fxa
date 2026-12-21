@@ -62,6 +62,10 @@ app-logo-alt-3 =
 
 
 
+badge-beta = Beta
+badge-new = Pyahu
+
+
 resend-code-success-banner-heading = Oñemondo mba’eñemi ne ñanduti vevépe.
 resend-link-success-banner-heading = Oñemondo juajuha ne ñanduti vevépe.
 resend-success-banner-description = Embojuaju { $accountsEmail } ne ñomongetahápe og̃uahẽ hag̃ua apañuai’ỹre.
@@ -1031,6 +1035,7 @@ se-remove-email =
 se-refresh-email =
     .title = Embohekopyahu ñanduti veve
 se-unverified-2 = ñemoneĩ’ỹva
+se-unverified-3 = Oñemoneĩ’ỹva
 se-resend-code-2 =
     Tekotevẽ ñemoneĩ. <button>Emondojey ayvu ñemoneĩrã</button>
     ndaipórirõ ñe’ẽmondo g̃uahẽha térã spam ñongatuhápe.

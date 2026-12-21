@@ -631,6 +631,8 @@ dc-learn-more = Les meir
 
 ## Synced data row
 
+dc-subheader-synced-data = Synkroniserte data
+dc-synced-data-delete-button = Slett synkroniserte data
 drop-down-menu-title-2 = { -product-mozilla-account }-meny
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -641,6 +643,29 @@ drop-down-menu-sign-out-error-2 = Beklagar, det oppstod eit problem med å logge
 ## Flow Container
 
 flow-container-back = Tilbake
+
+## Delete synced data flow, step 1: confirm password
+
+delete-sync-data-step-1 = Steg 1 av 2
+delete-sync-data-confirm-pwd-heading = Skriv inn passordet ditt på nytt for å vere på den sikre sida
+delete-sync-data-confirm-pwd-input-label = Skriv inn passordet ditt
+delete-sync-data-confirm-pwd-submit-button = Hald fram
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = Steg 2 av 2
+delete-sync-data-heading = Slette synkroniserte data?
+# $deviceName (String) - the name of the device the user is currently using
+delete-sync-data-this-device = { $deviceName } (denne eininga)
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = Ukjend eining
+# Heading above the list of devices the user can choose to sign out of
+delete-sync-data-sign-out-heading = Logg ut for å stoppe synkronisering av data
+# Shown beside a device the user checked to sign out of
+delete-sync-data-sign-out-badge = Logg ut
+delete-sync-data-cancel = Avbryt
+delete-sync-data-delete = Slett
+delete-sync-data-delete-and-sign-out = Slett og logg ut
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -1002,6 +1027,12 @@ delete-account-password-input =
 delete-account-cancel-button = Avbryt
 delete-account-delete-button-2 = Slett
 
+## Delete synced data flow
+## Reached from the "Synced data" row in Settings > Data Collection and Use.
+
+delete-sync-data-page-title = Slett synkroniserte data
+delete-sync-data-back-button-title = Tilbake til innstillingar
+
 ## Display name page
 
 display-name-page-title =
@@ -1274,6 +1305,12 @@ passkey-sub-row-created-date = Oppretta: { $createdDate }
 #   $lastUsedDate (String) - a localized date string
 passkey-sub-row-last-used-date = Sist brukt: { $lastUsedDate }
 passkey-sub-row-delete-title = Slett passnøkkel
+# Screen reader label for the icon button that deletes a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-delete-label = Slett { $nickname }
+# Button to remove a passkey from the user's account, shown on narrow screens
+passkey-sub-row-remove-button = Fjern
 passkey-delete-modal-heading = Slette passnøkkelen?
 passkey-delete-modal-content-v3 = Denne passnøkkelen vil bli fjerna frå kontoen din. Du må logge på med eit passord, ein annan passnøkkel eller ein tilknytt konto.
 passkey-delete-modal-cancel-button = Avbryt
@@ -1281,6 +1318,10 @@ passkey-delete-modal-confirm-button = Slett passnøkkel
 passkey-delete-success = Passnøkkel sletta
 passkey-delete-error = Det oppstod eit problem med å slette passnøkkelen din. Prøv igjen om nokre minutt.
 passkey-sub-row-rename-title = Byt namn på passnøkkel
+# Screen reader label for the icon button that renames a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-rename-label = Gje nytt namn til { $nickname }
 passkey-rename-modal-heading = Byt namn på passnøkkel
 passkey-rename-modal-description = Skriv inn eit nytt namn for denne passnøkkelen
 passkey-rename-input-label = Passnøkkelnamn
@@ -1317,6 +1358,8 @@ passkey-row-header = Passnøklar
 passkey-row-enabled = Aktivert
 passkey-row-not-set = Ikkje innstilt
 passkey-row-action-create = Opprett
+# Screen reader label for the button that creates a passkey. Must start with the passkey-row-action-create text.
+passkey-row-action-create-label = Opprett passnøkkel
 passkey-row-description = Gjer innlogging enklare og sikrare ved å bruke telefonen din eller ei anna støtta eining for å få tilgang til kontoen din.
 # External link to a support article about passkeys.
 passkey-row-info-link-2 = Les meir
@@ -1377,6 +1420,8 @@ se-remove-email =
 se-refresh-email =
     .title = Oppdater e-postadresse
 se-unverified-2 = ikkje stadfesta
+# Badge shown next to a secondary email that is not confirmed yet
+se-unverified-3 = Ikkje stadfesta
 se-resend-code-2 =
     Stadfesting nødvendig. <button>Send stadfestingskoden på nytt</button>
     viss han ikkje er i innboksen eller søppelpostmappa.
@@ -1985,6 +2030,9 @@ pair2-authority-timeout-and-cancel-sync-settings-button = Synkroniseringsinnstil
 # Browser tab title for the page shown on the computer when the device pairing attempt timed out.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
 pair2-authority-timeout-and-cancel-timeout-page-title = Tilkoplinga fekk tidsavbrot
+# Browser tab title for the page shown on the computer when the device pairing attempt was cancelled.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-timeout-and-cancel-cancelled-page-title = Paring avbroten
 
 ## ApproveSignIn page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device after scanning the pairing QR code
@@ -2094,6 +2142,9 @@ pair2-supplicant-timeout-and-cancel-signed-in-description = For å kople til kon
 # Browser tab title for the page shown on the mobile device when the device pairing attempt timed out.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
 pair2-supplicant-timeout-and-cancel-timeout-page-title = Tilkoplinga fekk tidsavbrot
+# Browser tab title for the page shown on the mobile device when the device pairing attempt was cancelled.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-timeout-and-cancel-cancelled-page-title = Paring avbroten
 # Browser tab title for the page shown on the mobile device when it is already signed in to an account and cannot be paired.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
 pair2-supplicant-timeout-and-cancel-signed-in-page-title = Eininga er allereie innlogga

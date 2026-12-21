@@ -274,6 +274,13 @@ postAddPasskey-sync-note = Merk at passordet ditt fortsatt vil være nødvendig 
 postAddPasskey-learn-more = Les mer
 postAddPasskey-requested-from = Du ba om dette fra:
 postAddPasskey-action = Behandle konto
+postAddPassword-subject = Passord opprettet
+postAddPassword-preview = Du kan nå logge inn med passordet ditt
+postAddPassword-title = Du opprettet et passord
+postAddPassword-description = Du kan nå bruke passordet ditt til å logge inn på { -product-mozilla-account }-en din.
+# Colon is followed by user device info on a separate line (e.g., "Firefox Nightly on Mac OSX 10.11")
+postAddPassword-requested-from = Du ba om dette fra:
+postAddPassword-action = Behandle konto
 postAddRecoveryPhone-subject = Gjenopprettingstelefon lagt til
 postAddRecoveryPhone-preview = Konto beskyttet av totrinns-autentisering
 postAddRecoveryPhone-title-v2 = Du la til et telefonnummer for gjenoppretting

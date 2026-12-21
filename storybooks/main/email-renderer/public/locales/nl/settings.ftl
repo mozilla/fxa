@@ -3,6 +3,14 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 
+## Badge component
+## A small inline label for a short status or descriptor.
+
+# Label of a badge that marks a feature as in beta
+badge-beta = Beta
+# Label of a badge that marks a feature as new
+badge-new = Nieuw
+
 ## Banner component
 
 resend-code-success-banner-heading = Er is een nieuwe code naar uw e-mailadres verzonden.
@@ -1424,6 +1432,8 @@ se-remove-email =
 se-refresh-email =
     .title = E-mailadres vernieuwen
 se-unverified-2 = onbevestigd
+# Badge shown next to a secondary email that is not confirmed yet
+se-unverified-3 = Onbevestigd
 se-resend-code-2 =
     Bevestiging vereist. <button>Verzend de bevestigingscode opnieuw</button>
     als deze niet in uw Postvak IN of uw spammap staat.

@@ -156,6 +156,7 @@ subscription-management-jump-to-heading = Epo amo
 subscription-management-nav-free-trials = Jeporu rei
 subscription-management-nav-payment-details = Mba’éicha ehepyme’ẽta
 subscription-management-nav-active-subscriptions = Hendýva ñemboheraguapy
+subscription-management-nav-explore-products = Eheka { -brand-mozilla } apopyreita
 subscription-management-payment-details-heading = Jehepyme’ẽ rehegua
 subscription-management-email-label = Ñanduti veve
 subscription-management-credit-balance-label = Viruporuka mohenda
@@ -186,6 +187,17 @@ subscription-management-iap-sub-expires-on-expiry-date = Opáta { $date }
 # $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscription-management-button-manage-subscription-aria = Eñangareko teraguapy { $productName }-pe g̃uarã
 subscription-management-button-manage-subscription-1 = Mboheraguapýre ñangareko
+# Heading for a section that lists other Mozilla products the customer can explore
+subscription-management-explore-products-heading = Eheka { -brand-mozilla } apopyreita
+# Accessible label for the list of Mozilla products the customer can explore
+subscription-management-explore-products-aria = { -brand-mozilla } apopyreita ehekakuaáva
+subscription-management-explore-vpn-name = { -product-mozilla-vpn }
+subscription-management-explore-vpn-button = Eheka { -product-mozilla-vpn }
+subscription-management-explore-relay-name = { -product-firefox-relay }
+subscription-management-explore-relay-button = Eheka { -product-firefox-relay }
+subscription-management-explore-mdn-plus-name = { -product-mdn-plus }
+# Button that links to the MDN Plus page, where people can support MDN
+subscription-management-explore-mdn-plus-button = { -product-mdn } pytyvõha
 error-payment-method-banner-title-expired-card = Kuatia’atã ndoikovéima
 error-payment-method-banner-message-add-new-card = Embojuaju kuatia’atã pyahu térã jehepyme’ẽrã ani hag̃ua oso’oso ne ñemboheraguapy.
 error-payment-method-banner-label-update-payment-method = Embohekopyahu nde jehepyme’ẽrã

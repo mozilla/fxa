@@ -98,6 +98,7 @@ automated-email-reset-pwd-two-factor =
 automated-email-reset-pwd-plaintext-v3 = Nëse këtë veprim s’e ndërmorët ju, atëherë ricaktoni fjalëkalimin tuaj mu tani, te:
 # Followed by link to https://accounts.firefox.com/settings#two-step-authentication
 automated-email-reset-two-factor-plaintext = Riujdisni gjithashtu mirëfilltësimin dyhapësh, te:
+automated-email-sign-in-plaintext = Nëse s’e autorizuat këtë veprim, ju lutemi, shqyrtoni rregullime sigurie të llogarisë tuaj te:
 brand-banner-message = E dini se ndryshuam emrin tonë nga { -product-firefox-accounts } në { -product-mozilla-accounts }? <a data-l10n-name="learnMore">Mësoni më tepër</a>
 change-password-plaintext = Nëse dyshoni se dikush po rreket të arrijë të hyjë në llogarinë tuaj, ju lutemi, ndërroni fjalëkalimin tuaj.
 manage-account = Administroni llogarinë
@@ -260,6 +261,10 @@ postAddLinkedAccount-subject-2 = Me { -product-mozilla-account } tuajën u lidh 
 #  $providerName (String) - The name of the provider, e.g. Apple, Google
 postAddLinkedAccount-title-2 = Llogaria juaj { $providerName } është lidhur me { -product-mozilla-account } tuajën
 postAddLinkedAccount-action = Administroni llogarinë
+postAddPasskey-subject = Kyçkalimi u krijua
+postAddPasskey-preview = Tani mund të përdorni pajisjen tuaj që të bëni hyrjen
+postAddPasskey-title = Krijuat një kyçkalim
+postAddPasskey-description = Tani mund ta përdorni që të bëni hyrjen në krejt shërbimet tuaja { -product-mozilla-account }.
 postAddRecoveryPhone-subject = U shtua telefon rimarrje
 postAddRecoveryPhone-preview = Llogari e mbrojtur nga mirëfilltësim dyfaktorësh
 postAddRecoveryPhone-title-v2 = Shtuat një numër telefoni rimarrjeje
