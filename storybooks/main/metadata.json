@@ -1,8 +1,8 @@
 {
-  "commit": "e81c9c68a442e5cee7658764cc99c57a7c88e871",
-  "summary": "feat(settings): send ConfirmSignupCode guard events to the auth machine (#22062)",
-  "description": "* feat(settings): send ConfirmSignupCode guard events to the auth machine\n\nBecause:\n\n* The signup slice has reducer rows for four ConfirmSignupCode guard exits, but the container did not send them.\n\nThis commit:\n\n* Sends OAUTH_RECOVERY_FAILED, EMAIL_BOUNCED, ACCOUNT_MISSING and KEYS_LOST from the container when the signup machine flow is on.\n* Keeps the legacy navigation when the flow is off or no provider is mounted.\n* Adds container.authmachine.test.tsx, which compares flow-off and flow-on navigation.\n\nCloses FXA-15394\n\n* fix(settings): drop the sent auth-machine state after browser Back\n\nBecause:\n\n* The provider kept a sent state while location.key matched. Browser\n  Back restores the earlier entry's key, so the earlier page read the\n  state of the page it had left. The next send found no transition and\n  did nothing: no navigate and no error.\n* With the signup flow on, a ConfirmSignupCode guard redirect followed\n  by Back left the page without keys or on an endless spinner.\n\nThis commit:\n\n* Keeps the sent state only for the same location object. Back gives a\n  new location object, so the state comes from the route again.\n* Adds a provider test that sends, goes Back, and expects the route\n  state.\n\n---------\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>\nCo-authored-by: Vijay Budhram <vbudhram@gmail.com>",
-  "timestamp": 1797877298000,
+  "commit": "a46d3e5396fcc77ea52caff0dbde7543a9b6b7da",
+  "summary": "refactor(settings): extract third-party callback phase decision (#22060)",
+  "description": "Because:\n\n* The third-party callback phase decision was inline and hard to test.\n\nThis commit:\n\n* Adds thirdPartyCallbackPhase, a pure function for the callback phases\n* Reads the state nonce through a getter, only for the nonce check\n* Moves the provider-error branch into verifyThirdPartyAuthResponse\n* Adds a table test for every phase\n\nCloses FXA-15372\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797877375000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
