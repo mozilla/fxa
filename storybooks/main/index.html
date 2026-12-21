@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 5d4899f1a5d332d072a3f7f342939095caa4e6e2</title>
+  <title>Storybooks for commit b72947b346b1135795900d0e98a5d4ee644644ed</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 5d4899f1a5d332d072a3f7f342939095caa4e6e2</h1>
+  <h1>Storybooks for commit b72947b346b1135795900d0e98a5d4ee644644ed</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,40 +32,56 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/21/2026, 6:28:22 PM UTC</dd>
+    <dd>12/21/2026, 6:31:36 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>feat(settings): add the sign-in slice to the auth machine (#22061)</pre></dd>
+    <dd><pre>feat(settings): send reset events from entry, OTP and 2FA pages (#22064)</pre></dd>
     <dt>Description</dt>
-    <dd><pre>* feat(settings): add the sign-in slice to the auth machine
+    <dd><pre>* feat(settings): send reset events from entry, OTP and 2FA pages
 
 Because:
 
-* The auth machine needs a sign-in slice before the sign-in pages can use it.
+- The reset auth-machine slice exists, but no reset page sends it events.
 
 This commit:
 
-* Adds signinSlice with a route adapter for the 10 sign-in paths.
-* Adds a pure reducer that calls routeSignin, routeOAuthResult and needsPasswordAfterSecondFactor.
-* Keeps the AAL upgrade flag from location state and no tokens.
-* Does not register the slice in AUTH_MACHINE_SLICES.
+- Sends reset slice events from six reset containers when the reset flow is on.
+- Keeps the auth-client calls and the flag-off navigation unchanged.
+- Adds flag off and on container tests beside each container.
 
-Closes FXA-15381
+Closes FXA-15377
 
-* test(settings): cover the AAL flag on sign-in recovery transitions
+* test(settings): prove the reset flag-on tests navigate through the machine
 
 Because:
 
-* No test held aalUpgrade on CHOOSE_RECOVERY_PHONE, USE_RECOVERY_CODE
-  or USE_RECOVERY_PHONE, or the AAL return after CODE_VERIFIED in the
-  recovery code and recovery phone states. Dropping the flag on the
-  recovery path failed no test.
+* In the six reset container.authmachine tests, the page and the machine
+  executor wrote to the same navigate mock, and navigateCalls hides the
+  replace difference. With the container changes reverted, every
+  flag-on case still passed.
 
 This commit:
 
-* Runs the three recovery switch rows with aalUpgrade set and expects
-  it to carry.
-* Checks that CODE_VERIFIED in verify.recoveryCode and
-  verify.recoveryPhone with aalUpgrade gives settings-aal-return.
+* Tags navigates from the machine executor in renderInResetMachine and
+  adds legacyNavigates to list the others.
+* Expects no legacy navigate after each flag-on case. The two
+  missing-state guards stay legacy and say so.
+* With the six page sources reverted, 15 flag-on cases now fail.
+
+* fix(settings): use the legacy reset navigate when the machine has no state
+
+Because:
+
+* App accepts /reset_password/* and the other reset routes with a
+  wildcard, but the reset slice maps only the exact paths and only
+  valid location state. With the reset flow on and no machine state,
+  send did nothing, so the page did not navigate and the recovery
+  choice button stayed disabled.
+
+This commit:
+
+* Sends to the machine only when it has a state, the same guard that
+  ConfirmSignupCode uses. Otherwise the legacy navigate runs.
+* Adds a test for an OTP request on /reset_password/extra.
 
 ---------
 
