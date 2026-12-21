@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit fab006c213101b35fd1cec99c4ff69a133e7ff33</title>
+  <title>Storybooks for commit ad9f42758440f12804fa77b899c9cc626d82d84b</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit fab006c213101b35fd1cec99c4ff69a133e7ff33</h1>
+  <h1>Storybooks for commit ad9f42758440f12804fa77b899c9cc626d82d84b</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,39 +32,24 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/21/2026, 9:41:43 PM UTC</dd>
+    <dd>12/21/2026, 9:43:13 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>feat(settings): add the entry slice to the auth machine (#22070)</pre></dd>
+    <dd><pre>feat(settings): send SIGNIN_OK from passkey and post-verify callers (#22071)</pre></dd>
     <dt>Description</dt>
-    <dd><pre>* feat(settings): add the entry slice to the auth machine
+    <dd><pre>Because:
 
-Because:
-
-* The auth machine has no slice for the email-first page and the sign-in view choice.
+* Passkey and post-verify sign-in callers skipped the auth machine.
 
 This commit:
 
-* Adds entrySlice with the identify and authenticate states and 11 events
-* Routes every decision through the existing pure routers
-* Registers entrySlice after signinSlice in AUTH_MACHINE_SLICES
-* Documents the entry slice in the auth-machine README
+* Sends SIGNIN_OK from the passkey fallback, the passkey hook,
+  ForcePasswordChange and SetPassword when the flag is on
+* Maps their routes to the signin slice authenticating state
+* Keeps the legacy handleNavigation call when the flag is off
 
-Closes FXA-15397
+Closes FXA-15386
 
-* fix(settings): keep the query on the update_firefox redirect
-
-Because:
-
-* The entry slice drops the query and replaces the history entry when the context is unsupported. The email-first page keeps both.
-
-This commit:
-
-* Adds the query to the update_firefox target and removes replace
-
----------
-
-Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;
-Co-authored-by: Vijay Budhram &lt;vbudhram@gmail.com&gt;</pre></dd>
+Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
 </body>
 </html>

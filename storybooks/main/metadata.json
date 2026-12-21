@@ -1,8 +1,8 @@
 {
-  "commit": "fab006c213101b35fd1cec99c4ff69a133e7ff33",
-  "summary": "feat(settings): add the entry slice to the auth machine (#22070)",
-  "description": "* feat(settings): add the entry slice to the auth machine\n\nBecause:\n\n* The auth machine has no slice for the email-first page and the sign-in view choice.\n\nThis commit:\n\n* Adds entrySlice with the identify and authenticate states and 11 events\n* Routes every decision through the existing pure routers\n* Registers entrySlice after signinSlice in AUTH_MACHINE_SLICES\n* Documents the entry slice in the auth-machine README\n\nCloses FXA-15397\n\n* fix(settings): keep the query on the update_firefox redirect\n\nBecause:\n\n* The entry slice drops the query and replaces the history entry when the context is unsupported. The email-first page keeps both.\n\nThis commit:\n\n* Adds the query to the update_firefox target and removes replace\n\n---------\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>\nCo-authored-by: Vijay Budhram <vbudhram@gmail.com>",
-  "timestamp": 1797889303000,
+  "commit": "ad9f42758440f12804fa77b899c9cc626d82d84b",
+  "summary": "feat(settings): send SIGNIN_OK from passkey and post-verify callers (#22071)",
+  "description": "Because:\n\n* Passkey and post-verify sign-in callers skipped the auth machine.\n\nThis commit:\n\n* Sends SIGNIN_OK from the passkey fallback, the passkey hook,\n  ForcePasswordChange and SetPassword when the flag is on\n* Maps their routes to the signin slice authenticating state\n* Keeps the legacy handleNavigation call when the flag is off\n\nCloses FXA-15386\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797889393000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
