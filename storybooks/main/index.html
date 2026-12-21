@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit a46d3e5396fcc77ea52caff0dbde7543a9b6b7da</title>
+  <title>Storybooks for commit 68a75d2a7c0fa259a6034dfd2a3b766eba1979ae</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit a46d3e5396fcc77ea52caff0dbde7543a9b6b7da</h1>
+  <h1>Storybooks for commit 68a75d2a7c0fa259a6034dfd2a3b766eba1979ae</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,22 +32,23 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/21/2026, 6:22:55 PM UTC</dd>
+    <dd>12/21/2026, 6:26:40 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>refactor(settings): extract third-party callback phase decision (#22060)</pre></dd>
+    <dd><pre>feat(settings): send signup auth-machine events from the Signup page (#22063)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* The third-party callback phase decision was inline and hard to test.
+* The Signup page sends no events to the signup auth-machine slice.
 
 This commit:
 
-* Adds thirdPartyCallbackPhase, a pure function for the callback phases
-* Reads the state nonce through a getter, only for the nonce check
-* Moves the provider-error branch into verifyThirdPartyAuthResponse
-* Adds a table test for every phase
+* Sends the signup entry events from the Signup container when the
+  signup flow flag is on
+* Sends SIGNUP_OK and CHANGE_EMAIL from the Signup page
+* Passes the query string to the auth machine as a fact from App
+* Keeps the legacy navigation unchanged when the flag is off
 
-Closes FXA-15372
+Closes FXA-15391
 
 Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>

@@ -1,8 +1,8 @@
 {
-  "commit": "a46d3e5396fcc77ea52caff0dbde7543a9b6b7da",
-  "summary": "refactor(settings): extract third-party callback phase decision (#22060)",
-  "description": "Because:\n\n* The third-party callback phase decision was inline and hard to test.\n\nThis commit:\n\n* Adds thirdPartyCallbackPhase, a pure function for the callback phases\n* Reads the state nonce through a getter, only for the nonce check\n* Moves the provider-error branch into verifyThirdPartyAuthResponse\n* Adds a table test for every phase\n\nCloses FXA-15372\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797877375000,
+  "commit": "68a75d2a7c0fa259a6034dfd2a3b766eba1979ae",
+  "summary": "feat(settings): send signup auth-machine events from the Signup page (#22063)",
+  "description": "Because:\n\n* The Signup page sends no events to the signup auth-machine slice.\n\nThis commit:\n\n* Sends the signup entry events from the Signup container when the\n  signup flow flag is on\n* Sends SIGNUP_OK and CHANGE_EMAIL from the Signup page\n* Passes the query string to the auth machine as a fact from App\n* Keeps the legacy navigation unchanged when the flag is off\n\nCloses FXA-15391\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797877600000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
