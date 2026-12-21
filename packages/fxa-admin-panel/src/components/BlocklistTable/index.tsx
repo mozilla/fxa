@@ -110,50 +110,59 @@ const BlocklistTable = <T extends { createdAt: number }>({
       )}
 
       {shown.length > 0 && (
-        <table className="w-full border-collapse text-sm">
-          <thead>
-            <tr className="bg-grey-50">
-              <th className="text-left p-2 border border-grey-100">{label}</th>
-              <th className="text-left p-2 border border-grey-100">Added</th>
-              <th className="p-2 border border-grey-100"></th>
-            </tr>
-          </thead>
-          <tbody>
-            {shown.map((entry) => {
-              const value = getValue(entry);
-              return (
-                <tr key={value} className="hover:bg-grey-10">
-                  <td className="p-2 border border-grey-100 font-mono">
-                    {value}
-                  </td>
-                  <td className="p-2 border border-grey-100 whitespace-nowrap">
-                    {new Date(entry.createdAt).toISOString()}
-                  </td>
-                  <td className="p-2 border border-grey-100 text-center whitespace-nowrap">
-                    <button
-                      type="button"
-                      data-testid={`delete-${value}`}
-                      className={btnClass}
-                      onClick={() => onDelete(value)}
-                    >
-                      🗑️ Remove
-                    </button>
-                    &nbsp;
-                    <button
-                      type="button"
-                      data-testid={`disable-matching-${value}`}
-                      className={btnClass}
-                      disabled={scanning || pending.size > 0}
-                      onClick={() => disableMatching(value)}
-                    >
-                      🚫 Disable matching accounts
-                    </button>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+        <div
+          className="overflow-x-auto"
+          tabIndex={0}
+          role="region"
+          aria-label={`${label} blocklist`}
+        >
+          <table className="w-full border-collapse text-sm">
+            <thead>
+              <tr className="bg-grey-50">
+                <th className="text-left p-2 border border-grey-100">
+                  {label}
+                </th>
+                <th className="text-left p-2 border border-grey-100">Added</th>
+                <th className="p-2 border border-grey-100"></th>
+              </tr>
+            </thead>
+            <tbody>
+              {shown.map((entry) => {
+                const value = getValue(entry);
+                return (
+                  <tr key={value} className="hover:bg-grey-10">
+                    <td className="p-2 border border-grey-100 font-mono">
+                      {value}
+                    </td>
+                    <td className="p-2 border border-grey-100 whitespace-nowrap">
+                      {new Date(entry.createdAt).toISOString()}
+                    </td>
+                    <td className="p-2 border border-grey-100 text-center whitespace-nowrap">
+                      <button
+                        type="button"
+                        data-testid={`delete-${value}`}
+                        className={btnClass}
+                        onClick={() => onDelete(value)}
+                      >
+                        🗑️ Remove
+                      </button>
+                      &nbsp;
+                      <button
+                        type="button"
+                        data-testid={`disable-matching-${value}`}
+                        className={btnClass}
+                        disabled={scanning || pending.size > 0}
+                        onClick={() => disableMatching(value)}
+                      >
+                        🚫 Disable matching accounts
+                      </button>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       )}
     </>
   );

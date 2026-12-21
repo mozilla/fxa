@@ -680,74 +680,84 @@ const RelyingPartyRow = ({
           🖊️ Edit
         </button>
 
-        <TableYHeaders key={id} className="table-y-headers w-full">
-          <TableRowYHeader header="ID" children={id} />
-          <TableRowYHeader
-            header="Created At"
-            children={getFormattedDate(createdAt)}
-          />
-          <TableRowYHeader
-            header="Redirect URI"
-            children={
-              redirectUri ? (
-                redirectUri
-              ) : (
-                <span className="result-grey">(empty string)</span>
-              )
-            }
-          />
-          <TableRowYHeader
-            header="Allowed Scopes"
-            children={<AllowedScopes {...{ allowedScopes }} />}
-          />
-          <TableRowYHeader header="Trusted" children={trusted.toString()} />
-          <TableRowYHeader header="Can Grant" children={canGrant.toString()} />
-          <TableRowYHeader
-            header="Public Client"
-            children={publicClient.toString()}
-          />
-          <TableRowYHeader
-            header="Image URI"
-            children={
-              imageUri ? (
-                imageUri
-              ) : (
-                <span className="result-grey">(empty string)</span>
-              )
-            }
-          />
-          <TableRowYHeader
-            header="Client Secret Active"
-            children={<span>{(!!hasSecret).toString()}</span>}
-          />
-          <TableRowYHeader
-            header="Previous Client Secret Active"
-            children={<span>{(!!hasPreviousSecret).toString()}</span>}
-          />
-          <TableRowYHeader header="Notes" children={<span>{notes}</span>} />
-          <TableRowYHeader
-            header="WAF Bypass Token"
-            children={
-              wafToken ? (
-                <span className="font-mono">{wafToken.token}</span>
-              ) : canManageWafTokens ? (
-                <span className="result-grey">
-                  None —{' '}
-                  <NavLink
-                    to={`/waf-tokens?createForClientId=${encodeURIComponent(
-                      id
-                    )}&name=${encodeURIComponent(name)}`}
-                    className="underline text-blue-700"
-                  >
-                    Add one via WAF Bypass Tokens panel
-                  </NavLink>
-                </span>
-              ) : (
-                <span className="result-grey">None</span>
-              )
-            }
-          />
-        </TableYHeaders>
+        <div
+          className="clear-both overflow-x-auto"
+          tabIndex={0}
+          role="region"
+          aria-label={`${name} details`}
+        >
+          <TableYHeaders key={id} className="table-y-headers w-full">
+            <TableRowYHeader header="ID" children={id} />
+            <TableRowYHeader
+              header="Created At"
+              children={getFormattedDate(createdAt)}
+            />
+            <TableRowYHeader
+              header="Redirect URI"
+              children={
+                redirectUri ? (
+                  redirectUri
+                ) : (
+                  <span className="result-grey">(empty string)</span>
+                )
+              }
+            />
+            <TableRowYHeader
+              header="Allowed Scopes"
+              children={<AllowedScopes {...{ allowedScopes }} />}
+            />
+            <TableRowYHeader header="Trusted" children={trusted.toString()} />
+            <TableRowYHeader
+              header="Can Grant"
+              children={canGrant.toString()}
+            />
+            <TableRowYHeader
+              header="Public Client"
+              children={publicClient.toString()}
+            />
+            <TableRowYHeader
+              header="Image URI"
+              children={
+                imageUri ? (
+                  imageUri
+                ) : (
+                  <span className="result-grey">(empty string)</span>
+                )
+              }
+            />
+            <TableRowYHeader
+              header="Client Secret Active"
+              children={<span>{(!!hasSecret).toString()}</span>}
+            />
+            <TableRowYHeader
+              header="Previous Client Secret Active"
+              children={<span>{(!!hasPreviousSecret).toString()}</span>}
+            />
+            <TableRowYHeader header="Notes" children={<span>{notes}</span>} />
+            <TableRowYHeader
+              header="WAF Bypass Token"
+              children={
+                wafToken ? (
+                  <span className="font-mono">{wafToken.token}</span>
+                ) : canManageWafTokens ? (
+                  <span className="result-grey">
+                    None —{' '}
+                    <NavLink
+                      to={`/waf-tokens?createForClientId=${encodeURIComponent(
+                        id
+                      )}&name=${encodeURIComponent(name)}`}
+                      className="underline text-blue-700"
+                    >
+                      Add one via WAF Bypass Tokens panel
+                    </NavLink>
+                  </span>
+                ) : (
+                  <span className="result-grey">None</span>
+                )
+              }
+            />
+          </TableYHeaders>
+        </div>
       </div>
     );
   } else if (mode === 'update') {

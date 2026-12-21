@@ -72,79 +72,86 @@ const ConnectedService = ({
   const testId = (id: string) => `connected-service-${id}`;
   const kind = serviceKind({ deviceId, clientId });
   return (
-    <TableYHeaders>
-      <TableRowYHeader
-        header="Client"
-        children={
-          <>
-            {format.client(name, clientId)}{' '}
-            <span
-              className={`inline-block px-2 py-0.5 rounded text-xs ${kind.color}`}
-            >
-              {kind.label}
-            </span>
-            {isSyncCapable && (
-              <span className="inline-block ml-1 px-2 py-0.5 rounded text-xs bg-violet-50 text-violet-900">
-                Sync-capable
+    <div
+      className="overflow-x-auto"
+      tabIndex={0}
+      role="region"
+      aria-label={`Connected service: ${name || kind.label}`}
+    >
+      <TableYHeaders>
+        <TableRowYHeader
+          header="Client"
+          children={
+            <>
+              {format.client(name, clientId)}{' '}
+              <span
+                className={`inline-block px-2 py-0.5 rounded text-xs ${kind.color}`}
+              >
+                {kind.label}
               </span>
-            )}
-          </>
-        }
-        testId={testId('client')}
-      />
-      <TableRowYHeader
-        header="Device Type"
-        children={deviceType || HIDE_ROW}
-        testId={testId('device-type')}
-      />
-      <TableRowYHeader
-        header="User Agent"
-        children={userAgent || HIDE_ROW}
-        testId={testId('user-agent')}
-      />
-      <TableRowYHeader
-        header="Operating System"
-        children={os || HIDE_ROW}
-        testId={testId('os')}
-      />
-      <TableRowYHeader
-        header="Created At"
-        children={format.time(createdTime, createdTimeFormatted) || HIDE_ROW}
-        testId={testId('created-at')}
-      />
-      <TableRowYHeader
-        header="Last Used"
-        children={
-          format.time(lastAccessTime, lastAccessTimeFormatted) || HIDE_ROW
-        }
-        testId={testId('last-accessed-at')}
-      />
-      <TableRowYHeader
-        header="Location"
-        children={format.location(location) || HIDE_ROW}
-        testId={testId('location')}
-      />
-      <TableRowYHeader
-        header="Client ID"
-        children={clientId || HIDE_ROW}
-        testId={testId('client-id')}
-      />
-      <TableRowYHeader
-        header="Device ID"
-        children={deviceId || HIDE_ROW}
-        testId={testId('device-id')}
-      />
-      <TableRowYHeader
-        header="Session Token ID"
-        children={sessionTokenId || HIDE_ROW}
-        testId={testId('session-token-id')}
-      />
-      <TableRowYHeader
-        header="Refresh Token ID"
-        children={refreshTokenId || HIDE_ROW}
-        testId={testId('refresh-token-id')}
-      />
-    </TableYHeaders>
+              {isSyncCapable && (
+                <span className="inline-block ml-1 px-2 py-0.5 rounded text-xs bg-violet-50 text-violet-900">
+                  Sync-capable
+                </span>
+              )}
+            </>
+          }
+          testId={testId('client')}
+        />
+        <TableRowYHeader
+          header="Device Type"
+          children={deviceType || HIDE_ROW}
+          testId={testId('device-type')}
+        />
+        <TableRowYHeader
+          header="User Agent"
+          children={userAgent || HIDE_ROW}
+          testId={testId('user-agent')}
+        />
+        <TableRowYHeader
+          header="Operating System"
+          children={os || HIDE_ROW}
+          testId={testId('os')}
+        />
+        <TableRowYHeader
+          header="Created At"
+          children={format.time(createdTime, createdTimeFormatted) || HIDE_ROW}
+          testId={testId('created-at')}
+        />
+        <TableRowYHeader
+          header="Last Used"
+          children={
+            format.time(lastAccessTime, lastAccessTimeFormatted) || HIDE_ROW
+          }
+          testId={testId('last-accessed-at')}
+        />
+        <TableRowYHeader
+          header="Location"
+          children={format.location(location) || HIDE_ROW}
+          testId={testId('location')}
+        />
+        <TableRowYHeader
+          header="Client ID"
+          children={clientId || HIDE_ROW}
+          testId={testId('client-id')}
+        />
+        <TableRowYHeader
+          header="Device ID"
+          children={deviceId || HIDE_ROW}
+          testId={testId('device-id')}
+        />
+        <TableRowYHeader
+          header="Session Token ID"
+          children={sessionTokenId || HIDE_ROW}
+          testId={testId('session-token-id')}
+        />
+        <TableRowYHeader
+          header="Refresh Token ID"
+          children={refreshTokenId || HIDE_ROW}
+          testId={testId('refresh-token-id')}
+        />
+      </TableYHeaders>
+    </div>
   );
 };
 

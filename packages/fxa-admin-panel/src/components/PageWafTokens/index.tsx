@@ -80,7 +80,7 @@ const WafTokenRow = ({
     <tr
       className={`border-t border-grey-100 transition-colors duration-1000 ${flash ? 'bg-yellow-50' : ''}`}
     >
-      <td className="p-2">{token.name}</td>
+      <td className="p-2 break-all">{token.name}</td>
       <td className="p-2 font-mono text-sm">{token.token}</td>
       <td className="p-2">
         {rpName ?? <span className="text-grey-400">—</span>}

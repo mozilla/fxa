@@ -91,6 +91,9 @@ it('renders as expected with a relying party containing all fields', async () =>
   screen.getByText(MOCK_RP_ALL_FIELDS.allowedScopes!);
   screen.getByText('1970', { exact: false });
   expect(screen.getAllByText('true')).toHaveLength(4);
+  expect(
+    screen.getByRole('region', { name: `${MOCK_RP_ALL_FIELDS.name} details` })
+  ).toHaveAttribute('tabindex', '0');
 });
 
 it('creates a new relying party via UI', async () => {

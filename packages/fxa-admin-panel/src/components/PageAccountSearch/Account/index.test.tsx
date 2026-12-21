@@ -275,8 +275,12 @@ it('displays passkeys with authenticator name', () => {
       },
     ],
   };
-  const { getAllByTestId } = render(<Account {...withPasskeys} />);
+  const { getAllByTestId, getByRole } = render(<Account {...withPasskeys} />);
 
+  expect(getByRole('region', { name: 'Passkeys' })).toHaveAttribute(
+    'tabindex',
+    '0'
+  );
   const authenticators = getAllByTestId('passkey-authenticator-name');
   expect(authenticators[0]).toHaveTextContent('Unknown');
   expect(authenticators[1]).toHaveTextContent('YubiKey 5 Series with NFC');
@@ -667,6 +671,17 @@ describe('account history', () => {
 
     expect(getByTestId('account-security-events')).toHaveTextContent(
       "This account doesn't have any account history."
+    );
+  });
+
+  it('gives the scroll region a keyboard focus target', () => {
+    const { getByRole } = render(
+      <Account {...accountResponse} securityEvents={buildSecurityEvents(1)} />
+    );
+
+    expect(getByRole('region', { name: 'Account History' })).toHaveAttribute(
+      'tabindex',
+      '0'
     );
   });
 

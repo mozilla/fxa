@@ -70,7 +70,7 @@ const EmailBounce = ({
     <TableYHeaders testId="bounce-group">
       <TableRowYHeader
         header="email"
-        children={email}
+        children={<span className="break-all">{email}</span>}
         testId={'bounce-email'}
       />
       <TableRowYHeader
@@ -100,7 +100,13 @@ const EmailBounce = ({
       />
       <TableRowYHeader
         header="diagnostic code"
-        children={diagnosticCode?.length ? diagnosticCode : HIDE_ROW}
+        children={
+          diagnosticCode?.length ? (
+            <span className="break-all">{diagnosticCode}</span>
+          ) : (
+            HIDE_ROW
+          )
+        }
         testId={'bounce-diagnostic-code'}
       />
     </TableYHeaders>
