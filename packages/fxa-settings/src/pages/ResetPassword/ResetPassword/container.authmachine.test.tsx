@@ -6,6 +6,7 @@ import { act } from '@testing-library/react';
 import {
   navigateCalls,
   renderInResetMachine,
+  legacyNavigates,
 } from '../../../lib/auth-machine/mocks';
 import { MOCK_EMAIL } from '../../mocks';
 import ResetPasswordContainer from './container';
@@ -49,6 +50,10 @@ describe.each([
   ['off', []],
   ['on', ['reset']],
 ])('ResetPasswordContainer with the reset flow %s', (_label, flows) => {
+  afterEach(() => {
+    if (flows.length) expect(legacyNavigates(mockNavigate)).toEqual([]);
+  });
+
   beforeEach(() => {
     mockFlows = flows;
     capturedProps = undefined;

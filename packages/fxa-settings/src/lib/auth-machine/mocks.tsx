@@ -22,12 +22,22 @@ export function renderInResetMachine(
     <MemoryRouter initialEntries={[{ pathname, state }]}>
       <AuthMachineProvider
         slices={[resetSlice]}
-        env={{ navigateWithQuery: navigate } as unknown as EffectEnv}
+        env={
+          {
+            navigateWithQuery: (to: string, options?: object) =>
+              navigate(to, { ...options, viaMachine: true }),
+          } as unknown as EffectEnv
+        }
       >
         {ui}
       </AuthMachineProvider>
     </MemoryRouter>
   );
+}
+
+/** Navigate calls the page made itself, not through the machine executor. */
+export function legacyNavigates(navigate: jest.Mock) {
+  return navigate.mock.calls.filter(([, options]) => !options?.viaMachine);
 }
 
 // The executor always passes replace; react-router reads a missing replace as false.

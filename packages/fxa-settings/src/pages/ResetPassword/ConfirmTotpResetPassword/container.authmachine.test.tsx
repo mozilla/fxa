@@ -6,6 +6,7 @@ import { act } from '@testing-library/react';
 import {
   navigateCalls,
   renderInResetMachine,
+  legacyNavigates,
 } from '../../../lib/auth-machine/mocks';
 import { MOCK_EMAIL, MOCK_PASSWORD_CHANGE_TOKEN, MOCK_UID } from '../../mocks';
 import { ResetPasswordIntegration } from '../interfaces';
@@ -59,6 +60,10 @@ describe.each([
 ])(
   'ConfirmTotpResetPasswordContainer with the reset flow %s',
   (_label, flows) => {
+    afterEach(() => {
+      if (flows.length) expect(legacyNavigates(mockNavigate)).toEqual([]);
+    });
+
     beforeEach(() => {
       mockFlows = flows;
       mockCheckTotp.mockReset();

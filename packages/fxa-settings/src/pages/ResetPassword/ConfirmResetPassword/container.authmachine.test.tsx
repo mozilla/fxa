@@ -6,6 +6,7 @@ import { act } from '@testing-library/react';
 import {
   navigateCalls,
   renderInResetMachine,
+  legacyNavigates,
 } from '../../../lib/auth-machine/mocks';
 import { MOCK_EMAIL, MOCK_PASSWORD_CHANGE_TOKEN, MOCK_UID } from '../../mocks';
 import { ResetPasswordIntegration } from '../interfaces';
@@ -89,6 +90,10 @@ describe.each([
   ['off', []],
   ['on', ['reset']],
 ])('ConfirmResetPasswordContainer with the reset flow %s', (_label, flows) => {
+  afterEach(() => {
+    if (flows.length) expect(legacyNavigates(mockNavigate)).toEqual([]);
+  });
+
   beforeEach(() => {
     mockFlows = flows;
     capturedProps = undefined;
@@ -196,5 +201,7 @@ describe.each([
     render({});
 
     expect(mockNavigate).toHaveBeenCalledWith('/reset_password');
+    // The missing-state guard stays legacy with the flag on.
+    mockNavigate.mockClear();
   });
 });

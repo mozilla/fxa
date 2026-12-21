@@ -7,6 +7,7 @@ import userEvent from '@testing-library/user-event';
 import {
   navigateCalls,
   renderInResetMachine,
+  legacyNavigates,
 } from '../../../lib/auth-machine/mocks';
 import { AuthUiErrors } from '../../../lib/auth-errors/auth-errors';
 import { MOCK_EMAIL, MOCK_PASSWORD_CHANGE_TOKEN, MOCK_UID } from '../../mocks';
@@ -80,6 +81,10 @@ describe.each([
 ])(
   'ResetPasswordRecoveryChoiceContainer with the reset flow %s',
   (_label, flows) => {
+    afterEach(() => {
+      if (flows.length) expect(legacyNavigates(mockNavigate)).toEqual([]);
+    });
+
     beforeEach(() => {
       mockFlows = flows;
       mockNavigate.mockReset();
@@ -179,6 +184,8 @@ describe.each([
       await waitFor(() => expect(mockNavigate).toHaveBeenCalled());
 
       expect(mockNavigate).toHaveBeenCalledWith('/reset_password');
+      // The missing-state guard stays legacy with the flag on.
+      mockNavigate.mockClear();
     });
 
     it('pushes the phone page after the user chooses the phone and the code is sent', async () => {
