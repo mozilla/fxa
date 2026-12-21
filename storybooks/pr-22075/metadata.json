@@ -1,0 +1,10 @@
+{
+  "commit": "1abbf25eac35c7c7c8030559abfdf801b099d95f",
+  "summary": "feat(admin-panel): show when a WAF bypass token was last updated",
+  "description": "Because:\n\n* A rotate changes a WAF bypass token but not its shown date, so\n  admins cannot see when a token was last rotated.\n\nThis commit:\n\n* Adds updatedAt to fxa_oauth wafBypassTokens, set from createdAt\n* Sets updatedAt on create and rotate in the admin server\n* Shows \"Last updated\" in place of \"Created\" in the admin panel\n\nCloses FXA-15426",
+  "timestamp": 1797886879000,
+  "storybooks": [
+    "fxa-admin-panel"
+  ],
+  "deployDir": "deploy/"
+}
