@@ -1,0 +1,11 @@
+{
+  "commit": "57fb2ed1cac0db3a5547dee6f0bc49ff5df04bae",
+  "summary": "fix(email-renderer): apply link-blue class to recovery key email links",
+  "description": "Because:\n\n* The recovery key email links did not use the Nova link color.\n* MJML converts css-class only on mj-* tags, so the raw <a> tags\n  in the partial had no class attribute.\n\nThis commit:\n\n* Uses class=\"link-blue\" on the recovery key email links.\n* Updates the email renderer snapshot.\n\nCloses FXA-15433",
+  "timestamp": 1797886845000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel"
+  ],
+  "deployDir": "deploy/"
+}
