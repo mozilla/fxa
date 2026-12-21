@@ -174,6 +174,7 @@ describe('AccountRecoveryConfirmKeyContainer', () => {
           email: MOCK_EMAIL,
           emailToHashWith: 'original@example.com',
           estimatedSyncDeviceCount: 2,
+          // Pins current behavior: kB also goes into history state, but the next page reads only the in-memory copy.
           kB: MOCK_KB,
           recoveryKeyId: 'recoveryKeyId',
           hasPasskey: true,

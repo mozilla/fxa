@@ -192,6 +192,7 @@ describe('ResetPasswordConfirmedContainer', () => {
 
     await act(() => capturedProps!.continueHandler());
 
+    expect(mockFinishOAuthFlowHandler).toHaveBeenCalledTimes(1);
     expect(mockNavigate).toHaveBeenCalledWith('/settings');
   });
 
