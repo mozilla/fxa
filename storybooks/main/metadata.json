@@ -1,8 +1,8 @@
 {
-  "commit": "9f5b9592854da74370827f943830a6db04aedc38",
-  "summary": "feat(settings): send SIGNIN_OK from password sign-in through the auth machine (#22068)",
-  "description": "Because:\n\n* The sign-in slice exists, but no page sends it an event yet.\n\nThis commit:\n\n* Adds isSigninMachineEnabled for the signin, signinSync and signinOAuth keys\n* Adds execute to signinSlice and registers the slice\n* Sends SIGNIN_OK with its facts from password sign-in when the flag is on\n* Leaves resolving after OAuth, so a retry starts from authenticating\n\nCloses FXA-15382\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797883981000,
+  "commit": "d560a48bc33b763005338b9ea5f8fd1da6b86bef",
+  "summary": "fix(email-renderer): apply link-blue class to recovery key email links (#22074)",
+  "description": "Because:\n\n* The recovery key email links did not use the Nova link color.\n* MJML converts css-class only on mj-* tags, so the raw <a> tags\n  in the partial had no class attribute.\n\nThis commit:\n\n* Uses class=\"link-blue\" on the recovery key email links.\n* Updates the email renderer snapshot.\n\nCloses FXA-15433\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797888557000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
