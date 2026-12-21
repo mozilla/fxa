@@ -1,8 +1,8 @@
 {
-  "commit": "d560a48bc33b763005338b9ea5f8fd1da6b86bef",
-  "summary": "fix(email-renderer): apply link-blue class to recovery key email links (#22074)",
-  "description": "Because:\n\n* The recovery key email links did not use the Nova link color.\n* MJML converts css-class only on mj-* tags, so the raw <a> tags\n  in the partial had no class attribute.\n\nThis commit:\n\n* Uses class=\"link-blue\" on the recovery key email links.\n* Updates the email renderer snapshot.\n\nCloses FXA-15433\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797888557000,
+  "commit": "fab006c213101b35fd1cec99c4ff69a133e7ff33",
+  "summary": "feat(settings): add the entry slice to the auth machine (#22070)",
+  "description": "* feat(settings): add the entry slice to the auth machine\n\nBecause:\n\n* The auth machine has no slice for the email-first page and the sign-in view choice.\n\nThis commit:\n\n* Adds entrySlice with the identify and authenticate states and 11 events\n* Routes every decision through the existing pure routers\n* Registers entrySlice after signinSlice in AUTH_MACHINE_SLICES\n* Documents the entry slice in the auth-machine README\n\nCloses FXA-15397\n\n* fix(settings): keep the query on the update_firefox redirect\n\nBecause:\n\n* The entry slice drops the query and replaces the history entry when the context is unsupported. The email-first page keeps both.\n\nThis commit:\n\n* Adds the query to the update_firefox target and removes replace\n\n---------\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>\nCo-authored-by: Vijay Budhram <vbudhram@gmail.com>",
+  "timestamp": 1797889303000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
