@@ -7,7 +7,7 @@ import { useLocation } from 'react-router';
 import Signin from '../..';
 import SigninCached from '../SigninCached';
 import SigninAlternativeAuthOptions from '../SigninAlternativeAuthOptions';
-import { isOAuthIntegration, isOAuthWebIntegration } from '../../../../models';
+import { isOAuthIntegration } from '../../../../models';
 import {
   UseFxAStatusResult,
   useNavigateWithQuery,
@@ -54,7 +54,6 @@ export interface SigninDeciderProps {
   localizedSuccessBannerDescription?: string;
   flowQueryParams?: QueryParams;
   useFxAStatusResult: UseFxAStatusResult;
-  isSignedIntoFirefox?: boolean;
   hasBrowserAccount?: boolean;
   setCurrentSplitLayout?: (value: boolean) => void;
   /** Server-reported whether this account supports passwordless (OTP) signin.
@@ -91,7 +90,6 @@ export const SigninDecider = ({
   localizedSuccessBannerDescription,
   flowQueryParams,
   useFxAStatusResult,
-  isSignedIntoFirefox,
   hasBrowserAccount,
   setCurrentSplitLayout,
   passwordlessSupported,
@@ -123,13 +121,7 @@ export const SigninDecider = ({
     hasLinkedAccount,
     passwordlessSupported: !!passwordlessSupported,
     skipPasswordlessRedirect: !!skipPasswordlessRedirect,
-    supportsKeysOptionalLogin: useFxAStatusResult.supportsKeysOptionalLogin,
-    isSignedIntoFirefox: !!isSignedIntoFirefox,
-    isFirefoxMobileClient: integration.isFirefoxMobileClient(),
-    wantsKeysIfPasswordEntered: integration.wantsKeysIfPasswordEntered(),
-    requiresKeys: integration.requiresKeys(),
-    redirectRpRequiresKeys:
-      isOAuthWebIntegration(integration) && integration.wantsKeys(),
+    wantsKeys: integration.wantsKeys(),
     oauthWantsLogin:
       isOAuthIntegration(integration) && integration.wantsLogin(),
   };
@@ -203,8 +195,6 @@ export const SigninDecider = ({
           setCurrentSplitLayout,
           onSessionExpired,
           signinViewFacts: viewFacts,
-          supportsKeysOptionalLogin:
-            useFxAStatusResult.supportsKeysOptionalLogin,
         }}
       />
     );
@@ -236,8 +226,6 @@ export const SigninDecider = ({
           flowQueryParams,
           hasBrowserAccount,
           setCurrentSplitLayout,
-          supportsKeysOptionalLogin:
-            useFxAStatusResult.supportsKeysOptionalLogin,
         }}
       />
     );

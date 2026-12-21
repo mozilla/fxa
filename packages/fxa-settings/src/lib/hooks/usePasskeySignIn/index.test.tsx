@@ -185,7 +185,7 @@ const buildArgs = (
   const integration = {
     isSync: () => false,
     isFirefoxNonSync: () => false,
-    requiresPasswordForLogin: () => false,
+    wantsKeys: () => false,
     getService: () => undefined,
     getClientId: () => 'service-id',
     isFirefoxMobileClient: () => false,
@@ -335,7 +335,7 @@ describe('usePasskeySignIn', () => {
       integration: {
         isSync: () => false,
         isFirefoxNonSync: () => false,
-        requiresPasswordForLogin: () => false,
+        wantsKeys: () => false,
         getService: () => undefined,
         getClientId: () => 'service-id',
         isFirefoxMobileClient: () => false,
@@ -385,7 +385,7 @@ describe('usePasskeySignIn', () => {
       integration: {
         isSync: () => true,
         isFirefoxNonSync: () => false,
-        requiresPasswordForLogin: () => false,
+        wantsKeys: () => false,
         getService: () => 'sync',
         type: IntegrationType.OAuthNative,
         data: {},
@@ -406,12 +406,12 @@ describe('usePasskeySignIn', () => {
     expect(storeAccountData).not.toHaveBeenCalled();
   });
 
-  it('routes a non-Sync sign-in to set_password when requiresPasswordForLogin is true', async () => {
+  it('routes a non-Sync sign-in to set_password when keys are required', async () => {
     const { args, spies } = buildArgs({
       integration: {
         isSync: () => false,
         isFirefoxNonSync: () => true,
-        requiresPasswordForLogin: () => true,
+        wantsKeys: () => true,
         getService: () => 'vpn',
         getClientId: () => 'service-id',
         isFirefoxMobileClient: () => false,
@@ -447,37 +447,13 @@ describe('usePasskeySignIn', () => {
     expect(handleNavigation).not.toHaveBeenCalled();
   });
 
-  it('forwards supportsKeysOptionalLogin to integration.requiresPasswordForLogin', async () => {
-    const requiresPasswordForLogin = jest.fn().mockReturnValue(false);
-    const { args } = buildArgs({
-      integration: {
-        isSync: () => false,
-        isFirefoxNonSync: () => true,
-        requiresPasswordForLogin,
-        getService: () => 'vpn',
-        getClientId: () => 'service-id',
-        isFirefoxMobileClient: () => false,
-        type: IntegrationType.OAuthNative,
-        data: {},
-      } as unknown as PasskeySignInIntegration,
-      supportsKeysOptionalLogin: true,
-    });
-
-    const { result } = renderHook(() => usePasskeySignIn(args), { wrapper });
-    await act(async () => {
-      await result.current.onClick();
-    });
-
-    expect(requiresPasswordForLogin).toHaveBeenCalledWith(true);
-  });
-
   it('skips navigation on Firefox mobile so Firefox finishes sign-in via WebChannel', async () => {
     const { args } = buildArgs({
       integration: {
         isSync: () => false,
         isFirefoxNonSync: () => true,
         // VPN without keys: exercises the mobile navigation-skip path, not the password detour.
-        requiresPasswordForLogin: () => false,
+        wantsKeys: () => false,
         getService: () => 'vpn',
         getClientId: () => 'service-id',
         isFirefoxMobileClient: () => true,
@@ -541,7 +517,7 @@ describe('usePasskeySignIn', () => {
         integration: {
           isSync: () => true,
           isFirefoxNonSync: () => false,
-          requiresPasswordForLogin: () => true,
+          wantsKeys: () => true,
           getService: () => 'sync',
           type: IntegrationType.OAuthNative,
           data: {},
@@ -690,7 +666,7 @@ describe('usePasskeySignIn', () => {
         integration: {
           isSync: () => true,
           isFirefoxNonSync: () => false,
-          requiresPasswordForLogin: () => true,
+          wantsKeys: () => true,
           getService: () => 'sync',
           type: IntegrationType.OAuthNative,
           data: {},
@@ -712,7 +688,7 @@ describe('usePasskeySignIn', () => {
         integration: {
           isSync: () => false,
           isFirefoxNonSync: () => true,
-          requiresPasswordForLogin: () => false,
+          wantsKeys: () => false,
           getService: () => 'vpn',
           getClientId: () => 'service-id',
           isFirefoxMobileClient: () => true,
@@ -988,7 +964,7 @@ describe('usePasskeySignIn', () => {
         integration: {
           isSync: () => true,
           isFirefoxNonSync: () => false,
-          requiresPasswordForLogin: () => true,
+          wantsKeys: () => true,
           getService: () => 'sync',
           type: IntegrationType.OAuthNative,
           data: {},
@@ -1080,7 +1056,7 @@ const syncIntegration = () =>
   ({
     isSync: () => true,
     isFirefoxNonSync: () => false,
-    requiresPasswordForLogin: () => true,
+    wantsKeys: () => true,
     getService: () => 'sync',
     getClientId: () => undefined,
     isFirefoxMobileClient: () => false,
@@ -1419,7 +1395,7 @@ describe('usePasskeySignIn totpVerifiedAt', () => {
       integration: {
         isSync: () => true,
         isFirefoxNonSync: () => false,
-        requiresPasswordForLogin: () => false,
+        wantsKeys: () => false,
         getService: () => 'sync',
         type: IntegrationType.OAuthNative,
         data: {},

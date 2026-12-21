@@ -27,6 +27,7 @@ import {
   useOAuthKeysCheck,
 } from '../../../lib/oauth/hooks';
 import OAuthDataError from '../../../components/OAuthDataError';
+import AppLayout from '../../../components/AppLayout';
 import { storeAccountData } from '../../../lib/storage-utils';
 import {
   SigninRecoveryPhoneContainerProps,
@@ -39,7 +40,7 @@ import { SigninLocationState } from '../interfaces';
 const SigninRecoveryPhoneContainer = ({
   integration,
   setCurrentSplitLayout,
-  supportsKeysOptionalLogin,
+  fxaStatusState,
 }: SigninRecoveryPhoneContainerProps) => {
   const alertBar = useAlertBar();
   const authClient = useAuthClient();
@@ -123,13 +124,10 @@ const SigninRecoveryPhoneContainer = ({
 
       // Passwordless sign-in needing keys must set a password first;
       // defer the success alert and browser login messages.
-      const requiresPasswordForLogin = integration.requiresPasswordForLogin(
-        supportsKeysOptionalLogin
-      );
       const passwordCreationReason = needsPasswordAfterSecondFactor({
         isPasswordlessOtpSignin: !!signinState.isPasswordlessOtpSignin,
         isSignInWithThirdPartyAuth: !!signinState.isSignInWithThirdPartyAuth,
-        requiresPasswordForLogin,
+        wantsKeys: integration.wantsKeys(),
       });
       // The slice picks this exit too. After the user leaves, the machine ignores the event.
       const sendToMachine = mounted.current ? machineSend.current : undefined;
@@ -183,7 +181,6 @@ const SigninRecoveryPhoneContainer = ({
               ...toSigninFacts(navigationOptions),
               isSignInWithThirdPartyAuth:
                 !!signinState.isSignInWithThirdPartyAuth,
-              requiresPasswordForLogin,
             },
           },
           navigationOptions
@@ -250,6 +247,16 @@ const SigninRecoveryPhoneContainer = ({
     return <OAuthDataError error={oAuthDataError} />;
   }
 
+  // After a reload, wantsKeys() can change when the browser answers fxa_status.
+  if (oAuthKeysCheckError && fxaStatusState === 'pending') {
+    return (
+      <AppLayout
+        cmsInfo={integration.getCmsInfo()}
+        loading
+        setCurrentSplitLayout={setCurrentSplitLayout}
+      />
+    );
+  }
   if (oAuthKeysCheckError) {
     return <OAuthDataError error={oAuthKeysCheckError} />;
   }

@@ -14,7 +14,6 @@ import SigninPasswordlessCodeContainer from './container';
 import { act, screen, waitFor } from '@testing-library/react';
 import { MOCK_EMAIL, MOCK_CLIENT_ID } from '../../mocks';
 import { createMockWebIntegration } from '../../../lib/integrations/mocks';
-import { mockUseFxAStatus } from '../../../lib/hooks/useFxAStatus/mocks';
 import { createMockPasswordlessLocationState } from './mocks';
 
 let integration: Integration;
@@ -93,7 +92,6 @@ async function render() {
             integration,
             serviceName: 'sync',
             flowQueryParams: {},
-            useFxAStatusResult: mockUseFxAStatus(),
           }}
         />
       </MemoryRouter>

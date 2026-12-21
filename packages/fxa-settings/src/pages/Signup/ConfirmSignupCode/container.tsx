@@ -29,6 +29,7 @@ import GleanMetrics from '../../../lib/glean';
 import AppLayout from '../../../components/AppLayout';
 import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
 import { useAuthMachineFlow } from '../../../lib/auth-machine/flag';
+import type { FxAStatusState } from '../../../lib/hooks/useFxAStatus';
 
 function getAccountInfo(
   emailFromLocationState?: string,
@@ -52,10 +53,12 @@ const SignupConfirmCodeContainer = ({
   integration,
   flowQueryParams,
   setCurrentSplitLayout,
+  fxaStatusState,
 }: {
   integration: Integration;
   flowQueryParams: QueryParams;
   setCurrentSplitLayout?: (value: boolean) => void;
+  fxaStatusState?: FxAStatusState;
 }) => {
   const authClient = useAuthClient();
   const sensitiveDataClient = useSensitiveDataClient();
@@ -113,7 +116,11 @@ const SignupConfirmCodeContainer = ({
     const shouldAttemptRecovery =
       !recoveryAttempted &&
       isOAuthNativeIntegration(integration) &&
-      (!uid || !sessionToken || !email || oAuthKeysCheckError);
+      (!uid ||
+        !sessionToken ||
+        !email ||
+        // After a reload, wantsKeys() can change when the browser answers fxa_status.
+        (oAuthKeysCheckError && fxaStatusState !== 'pending'));
 
     if (shouldAttemptRecovery) {
       setRecoveryAttempted(true);
@@ -126,6 +133,7 @@ const SignupConfirmCodeContainer = ({
     sessionToken,
     email,
     oAuthKeysCheckError,
+    fxaStatusState,
     attemptOAuthFlowRecovery,
   ]);
 

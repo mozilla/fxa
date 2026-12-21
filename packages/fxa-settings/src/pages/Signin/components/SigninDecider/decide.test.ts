@@ -15,17 +15,11 @@ const base: SigninViewFacts = {
   hasLinkedAccount: false,
   passwordlessSupported: false,
   skipPasswordlessRedirect: false,
-  supportsKeysOptionalLogin: false,
-  isSignedIntoFirefox: false,
-  isFirefoxMobileClient: false,
-  wantsKeysIfPasswordEntered: false,
-  requiresKeys: false,
-  redirectRpRequiresKeys: false,
+  wantsKeys: false,
   oauthWantsLogin: false,
 };
 
-const nativeService = { wantsKeysIfPasswordEntered: true };
-const nativeSync = { requiresKeys: true };
+const wantsKeys = { wantsKeys: true };
 const cached = { hasCachedSession: true };
 const passwordless = {
   hasPassword: false,
@@ -37,43 +31,18 @@ describe('decideSigninView', () => {
   // Mirrors index.test.tsx.
   const componentCases: [string, Partial<SigninViewFacts>, SigninView][] = [
     [
-      'native service, keys optional',
-      { ...nativeService, ...cached, supportsKeysOptionalLogin: true },
+      'native service that does not want keys, e.g. keys optional or Android signed into Firefox',
+      cached,
       'cached',
     ],
     [
-      'native service, keys not optional, not signed into Firefox',
-      { ...nativeService, ...cached },
+      'wants keys (Sync, or a service asking for oldsync), account has a password',
+      { ...wantsKeys, ...cached },
       'password',
     ],
     [
-      'mobile service signed into Firefox, keys not optional',
-      {
-        ...nativeService,
-        ...cached,
-        isFirefoxMobileClient: true,
-        isSignedIntoFirefox: true,
-      },
-      'cached',
-    ],
-    [
-      'mobile service not signed into Firefox',
-      { ...nativeService, ...cached, isFirefoxMobileClient: true },
-      'password',
-    ],
-    [
-      'desktop service signed into Firefox, keys not optional',
-      { ...nativeService, ...cached, isSignedIntoFirefox: true },
-      'password',
-    ],
-    [
-      'Sync wants keys, account has a password',
-      { ...nativeSync, ...cached },
-      'password',
-    ],
-    [
-      'Sync wants keys, linked account has no password',
-      { ...nativeSync, ...cached, hasPassword: false, hasLinkedAccount: true },
+      'wants keys, linked account has no password',
+      { ...wantsKeys, ...cached, hasPassword: false, hasLinkedAccount: true },
       'cached',
     ],
     [
@@ -113,28 +82,8 @@ describe('decideSigninView', () => {
       'password',
     ],
     [
-      'requiresKeys forces the password',
-      { ...cached, requiresKeys: true },
-      'password',
-    ],
-    [
       'no password with a cached session gives cached even when keys are required',
-      { ...cached, requiresKeys: true, hasPassword: false },
-      'cached',
-    ],
-    [
-      'a redirect RP that requires keys forces the password',
-      { ...cached, redirectRpRequiresKeys: true },
-      'password',
-    ],
-    [
-      'keys optional gives cached even with OAuth prompt=login',
-      { ...cached, supportsKeysOptionalLogin: true, oauthWantsLogin: true },
-      'cached',
-    ],
-    [
-      'keys optional gives cached even when keys are required',
-      { ...cached, supportsKeysOptionalLogin: true, requiresKeys: true },
+      { ...cached, wantsKeys: true, hasPassword: false },
       'cached',
     ],
   ];

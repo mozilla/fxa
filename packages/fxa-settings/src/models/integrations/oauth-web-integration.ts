@@ -346,7 +346,7 @@ export class OAuthWebIntegration extends GenericIntegration<
   /**
    * Checks whether any requested scope has scoped keys configured,
    * validating the redirect URI matches. Used by OAuthNativeIntegration's
-   * requiresKeys() and wantsKeysIfPasswordEntered(), and by
+   * wantsKeys(), and by
    * validatePromptNoneRequest() to reject prompt=none with keys.
    */
   protected _scopeRequestsKeys(): boolean {

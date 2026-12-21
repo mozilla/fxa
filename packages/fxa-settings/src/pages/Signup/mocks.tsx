@@ -46,9 +46,7 @@ export function createMockSignupWebIntegration(): SignupBaseIntegration {
     isFirefoxClientServiceVpn: () => false,
     isFirefoxNonSync: () => false,
     getWebChannelServices: mockGetWebChannelServices(),
-    requiresKeys: () => false,
     wantsKeys: () => false,
-    requiresPasswordForLogin: () => false,
     getCmsInfo: () => undefined,
     getLegalTerms: () => undefined,
   };
@@ -65,9 +63,7 @@ export function createMockSignupSyncDesktopV3Integration(): SignupBaseIntegratio
     isFirefoxClientServiceVpn: () => false,
     isFirefoxNonSync: () => false,
     getWebChannelServices: mockGetWebChannelServices({ isSync: true }),
-    requiresKeys: () => true,
     wantsKeys: () => true,
-    requiresPasswordForLogin: () => true,
     getCmsInfo: () => undefined,
     getLegalTerms: () => undefined,
   };
@@ -90,9 +86,7 @@ export function createMockSignupOAuthWebIntegration(
     isFirefoxClientServiceVpn: () => false,
     isFirefoxNonSync: () => false,
     getWebChannelServices: mockGetWebChannelServices(),
-    requiresKeys: () => false,
     wantsKeys: () => false,
-    requiresPasswordForLogin: () => false,
     getCmsInfo: () => cmsInfo,
     getLegalTerms: () => undefined,
   };
@@ -102,7 +96,7 @@ export function createMockSignupOAuthNativeIntegration(
   service?: string,
   isSync = true,
   cmsInfo?: RelierCmsInfo,
-  requiresPasswordForLogin = true
+  wantsKeys = true
 ): SignupOAuthIntegration {
   const isRelay = service === OAuthNativeServices.Relay;
   const isSmartWindow = service === OAuthNativeServices.SmartWindow;
@@ -124,9 +118,7 @@ export function createMockSignupOAuthNativeIntegration(
       isSmartWindow,
       isVpn,
     }),
-    requiresKeys: () => true,
-    wantsKeys: () => true,
-    requiresPasswordForLogin: () => requiresPasswordForLogin,
+    wantsKeys: () => wantsKeys,
     getCmsInfo: () => cmsInfo,
     getLegalTerms: () => undefined,
   };

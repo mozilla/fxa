@@ -629,7 +629,6 @@ export const App = ({ flowQueryParams }: { flowQueryParams: QueryParams }) => {
                     isSignedIn,
                     integration,
                     flowQueryParams: updatedFlowQueryParams,
-                    isSignedIntoFirefox,
                     hasBrowserAccount,
                     setCurrentSplitLayout,
                   }}
@@ -712,14 +711,12 @@ const AuthAndAccountSetupRoutes = ({
   isSignedIn,
   integration,
   flowQueryParams,
-  isSignedIntoFirefox,
   hasBrowserAccount,
   setCurrentSplitLayout,
 }: {
   isSignedIn: boolean;
   integration: Integration;
   flowQueryParams: QueryParams;
-  isSignedIntoFirefox: boolean;
   hasBrowserAccount: boolean;
   setCurrentSplitLayout: (value: boolean) => void;
 }) => {
@@ -981,7 +978,6 @@ const AuthAndAccountSetupRoutes = ({
                   serviceName,
                   flowQueryParams,
                   useFxAStatusResult,
-                  isSignedIntoFirefox,
                   hasBrowserAccount,
                   setCurrentSplitLayout,
                 }}
@@ -997,7 +993,6 @@ const AuthAndAccountSetupRoutes = ({
                   serviceName,
                   flowQueryParams,
                   useFxAStatusResult,
-                  isSignedIntoFirefox,
                   hasBrowserAccount,
                   setCurrentSplitLayout,
                 }}
@@ -1014,7 +1009,6 @@ const AuthAndAccountSetupRoutes = ({
                   flowQueryParams,
                   hasBrowserAccount,
                   setCurrentSplitLayout,
-                  useFxAStatusResult,
                 }}
               />
             }
@@ -1029,7 +1023,6 @@ const AuthAndAccountSetupRoutes = ({
                   flowQueryParams,
                   hasBrowserAccount,
                   setCurrentSplitLayout,
-                  useFxAStatusResult,
                 }}
               />
             }
@@ -1043,7 +1036,6 @@ const AuthAndAccountSetupRoutes = ({
                   serviceName,
                   flowQueryParams,
                   useFxAStatusResult,
-                  isSignedIntoFirefox,
                   hasBrowserAccount,
                   setCurrentSplitLayout,
                 }}
@@ -1059,7 +1051,6 @@ const AuthAndAccountSetupRoutes = ({
                   serviceName,
                   flowQueryParams,
                   useFxAStatusResult,
-                  isSignedIntoFirefox,
                   hasBrowserAccount,
                   setCurrentSplitLayout,
                 }}
@@ -1103,8 +1094,7 @@ const AuthAndAccountSetupRoutes = ({
                 {...{
                   integration,
                   setCurrentSplitLayout,
-                  supportsKeysOptionalLogin:
-                    useFxAStatusResult.supportsKeysOptionalLogin,
+                  fxaStatusState: useFxAStatusResult.fxaStatusState,
                 }}
               />
             }
@@ -1116,8 +1106,7 @@ const AuthAndAccountSetupRoutes = ({
                 {...{
                   integration,
                   setCurrentSplitLayout,
-                  supportsKeysOptionalLogin:
-                    useFxAStatusResult.supportsKeysOptionalLogin,
+                  fxaStatusState: useFxAStatusResult.fxaStatusState,
                 }}
               />
             }
@@ -1127,7 +1116,11 @@ const AuthAndAccountSetupRoutes = ({
             path="/signin_token_code/*"
             element={
               <SigninTokenCodeContainer
-                {...{ integration, setCurrentSplitLayout }}
+                {...{
+                  integration,
+                  setCurrentSplitLayout,
+                  fxaStatusState: useFxAStatusResult.fxaStatusState,
+                }}
               />
             }
           />
@@ -1139,7 +1132,7 @@ const AuthAndAccountSetupRoutes = ({
                   integration,
                   serviceName,
                   setCurrentSplitLayout,
-                  useFxAStatusResult,
+                  fxaStatusState: useFxAStatusResult.fxaStatusState,
                 }}
               />
             }
@@ -1181,7 +1174,12 @@ const AuthAndAccountSetupRoutes = ({
             path="/confirm_signup_code/*"
             element={
               <ConfirmSignupCodeContainer
-                {...{ integration, flowQueryParams, setCurrentSplitLayout }}
+                {...{
+                  integration,
+                  flowQueryParams,
+                  setCurrentSplitLayout,
+                  fxaStatusState: useFxAStatusResult.fxaStatusState,
+                }}
               />
             }
           />

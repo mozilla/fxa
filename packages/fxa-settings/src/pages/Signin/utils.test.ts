@@ -325,7 +325,7 @@ describe('Signin utils', () => {
 
       it('navigates to OAuth redirect for successful OAuth flow', async () => {
         const mockOAuthIntegration = createMockSigninOAuthIntegration();
-        (mockOAuthIntegration as any).requiresKeys = jest
+        (mockOAuthIntegration as any).wantsKeys = jest
           .fn()
           .mockReturnValue(false);
 
@@ -622,9 +622,9 @@ describe('Signin utils', () => {
           isSync: false,
           service: OAuthNativeServices.Relay,
         });
-        // A non-Sync service that doesn't request keys (no keysJwk) signs in
-        // directly — no password needed, so no set_password detour.
-        integration.wantsKeysIfPasswordEntered = () => false;
+        // A non-Sync service that doesn't request keys signs in directly — no
+        // password needed, so no set_password detour.
+        integration.wantsKeys = () => false;
         const navigationOptions = createBaseNavigationOptions({
           integration,
           isSignInWithThirdPartyAuth: true,
@@ -672,9 +672,7 @@ describe('Signin utils', () => {
         );
       });
 
-      // "keys not optional" = Firefox where Sync isn't decoupled: desktop
-      // before 147, and Mobile as of Firefox 153.
-      it('routes service=vpn third-party auth to set_password when keys are not optional', async () => {
+      it('routes service=vpn third-party auth to set_password when the request includes the Sync scope', async () => {
         const fxaOAuthLoginSpy = jest.spyOn(firefox, 'fxaOAuthLogin');
         const navigationOptions = createBaseNavigationOptions({
           integration: createMockSigninOAuthNativeIntegration({
@@ -682,7 +680,6 @@ describe('Signin utils', () => {
             service: OAuthNativeServices.Vpn,
           }),
           isSignInWithThirdPartyAuth: true,
-          supportsKeysOptionalLogin: false,
           performNavigation: true,
           handleFxaOAuthLogin: false,
         });
@@ -704,16 +701,16 @@ describe('Signin utils', () => {
         );
       });
 
-      // keys-optional login = Sync decoupled (Firefox desktop 147+).
-      it('routes service=vpn third-party auth to service_welcome when the browser supports keys-optional login', async () => {
+      it('routes service=vpn third-party auth to service_welcome when keys are not required', async () => {
         const fxaOAuthLoginSpy = jest.spyOn(firefox, 'fxaOAuthLogin');
+        const integration = createMockSigninOAuthNativeIntegration({
+          isSync: false,
+          service: OAuthNativeServices.Vpn,
+        });
+        integration.wantsKeys = () => false;
         const navigationOptions = createBaseNavigationOptions({
-          integration: createMockSigninOAuthNativeIntegration({
-            isSync: false,
-            service: OAuthNativeServices.Vpn,
-          }),
+          integration,
           isSignInWithThirdPartyAuth: true,
-          supportsKeysOptionalLogin: true,
           performNavigation: true,
           handleFxaOAuthLogin: true,
         });

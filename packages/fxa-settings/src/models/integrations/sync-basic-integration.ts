@@ -50,7 +50,7 @@ export class SyncBasicIntegration extends GenericIntegration<
     }
   }
 
-  requiresKeys() {
+  wantsKeys() {
     return true;
   }
 

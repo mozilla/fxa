@@ -48,7 +48,6 @@ function createMockSyncIntegration() {
     getService: () => MozServices.FirefoxSync,
     isSync: () => true,
     isFirefoxMobileClient: () => false,
-    requiresKeys: () => true,
     wantsKeys: () => true,
     getCmsInfo: () => undefined,
     data: {},

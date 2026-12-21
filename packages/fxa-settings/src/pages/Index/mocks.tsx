@@ -85,10 +85,7 @@ export function createMockIndexOAuthNativeIntegration({
     getCmsInfo: () => cmsInfo,
     getLegalTerms: () => undefined,
     getWebChannelServices: () => undefined,
-    requiresKeys: () => false,
     wantsKeys: () => false,
-    wantsKeysIfPasswordEntered: () => false,
-    requiresPasswordForLogin: () => false,
     wantsLogin: () => false,
     wantsTwoStepAuthentication: () => false,
     data: new OAuthIntegrationData(
@@ -116,10 +113,7 @@ export function createMockIndexWebIntegration(): IndexIntegration {
     getCmsInfo: () => undefined,
     getLegalTerms: () => undefined,
     getWebChannelServices: () => undefined,
-    requiresKeys: () => false,
     wantsKeys: () => false,
-    wantsKeysIfPasswordEntered: () => false,
-    requiresPasswordForLogin: () => false,
     wantsLogin: () => false,
     wantsTwoStepAuthentication: () => false,
     data: new IntegrationData(

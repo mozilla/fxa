@@ -24,8 +24,10 @@ import {
 } from '../../mocks';
 import { SigninRecoveryCodeProps } from './interfaces';
 import { mockSigninLocationState } from '../mocks';
-import { waitFor } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
+import type { FxAStatusState } from '../../../lib/hooks/useFxAStatus';
 import { AuthUiErrors } from '../../../lib/auth-errors/auth-errors';
+import { OAUTH_ERRORS } from '../../../lib/oauth/oauth-errors';
 import {
   useFinishOAuthFlowHandler,
   useOAuthKeysCheck,
@@ -148,12 +150,13 @@ function applyDefaultMocks() {
   }));
 }
 
-function render() {
+function render(fxaStatusState?: FxAStatusState) {
   renderWithLocalizationProvider(
     <MemoryRouter>
       <SigninRecoveryCodeContainer
         {...{
           integration,
+          fxaStatusState,
         }}
       />
     </MemoryRouter>
@@ -164,6 +167,25 @@ describe('SigninRecoveryCode container', () => {
   beforeEach(() => {
     applyDefaultMocks();
   });
+  describe('without keys after a reload', () => {
+    beforeEach(() => {
+      (useOAuthKeysCheck as jest.Mock).mockImplementation(() => ({
+        oAuthKeysCheckError: OAUTH_ERRORS.TRY_AGAIN,
+      }));
+    });
+
+    it('shows loading while fxa_status is pending', () => {
+      render('pending');
+      expect(screen.getByRole('img', { name: /Loading/ })).toBeInTheDocument();
+      expect(screen.queryByText('Bad Request')).not.toBeInTheDocument();
+    });
+
+    it('shows the missing-keys error once fxa_status has answered', () => {
+      render('answered');
+      expect(screen.getByText('Bad Request')).toBeInTheDocument();
+    });
+  });
+
   describe('initial state', () => {
     it('redirects if page is reached without location state', async () => {
       mockReachRouter('signin_recovery_code');

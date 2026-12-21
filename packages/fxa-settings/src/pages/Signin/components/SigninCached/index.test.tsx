@@ -145,9 +145,7 @@ describe('SigninCached', () => {
   });
 
   describe('on submit', () => {
-    // "keys not optional" = Firefox where Sync isn't decoupled: desktop
-    // before 147, and Mobile as of Firefox 153.
-    it('defers web channel messages and routes a passwordless VPN sign-in to set_password when keys are not optional', async () => {
+    it('defers web channel messages and routes a passwordless VPN sign-in to set_password when the request includes the Sync scope', async () => {
       const user = userEvent.setup();
       renderSigninCached({
         integration: createMockSigninOAuthNativeIntegration({
@@ -156,7 +154,6 @@ describe('SigninCached', () => {
         }),
         hasPassword: false,
         hasLinkedAccount: true,
-        supportsKeysOptionalLogin: false,
         cachedSigninHandler: mockCachedSigninSuccess(),
       });
 
@@ -168,22 +165,22 @@ describe('SigninCached', () => {
             isSignInWithThirdPartyAuth: true,
             handleFxaLogin: false,
             handleFxaOAuthLogin: false,
-            supportsKeysOptionalLogin: false,
           })
         );
       });
     });
 
-    it('signs in immediately for a passwordless VPN sign-in when the browser supports keys-optional login', async () => {
+    it('signs in immediately for a passwordless VPN sign-in that does not require keys', async () => {
       const user = userEvent.setup();
+      const integration = createMockSigninOAuthNativeIntegration({
+        service: OAuthNativeServices.Vpn,
+        isSync: false,
+      });
+      integration.wantsKeys = () => false;
       renderSigninCached({
-        integration: createMockSigninOAuthNativeIntegration({
-          service: OAuthNativeServices.Vpn,
-          isSync: false,
-        }),
+        integration,
         hasPassword: false,
         hasLinkedAccount: true,
-        supportsKeysOptionalLogin: true,
         cachedSigninHandler: mockCachedSigninSuccess(),
       });
 
@@ -195,7 +192,37 @@ describe('SigninCached', () => {
             isSignInWithThirdPartyAuth: false,
             handleFxaLogin: true,
             handleFxaOAuthLogin: true,
-            supportsKeysOptionalLogin: true,
+          })
+        );
+      });
+    });
+
+    it('sends the browser messages when fxa_status drops the Sync scope during submit', async () => {
+      const user = userEvent.setup();
+      const integration = createMockSigninOAuthNativeIntegration({
+        service: OAuthNativeServices.Relay,
+        isSync: false,
+      });
+      const cachedSigninHandler = mockCachedSigninSuccess();
+      cachedSigninHandler.mockImplementationOnce(async () => {
+        integration.wantsKeys = () => false;
+        return mockCachedSigninSuccess()();
+      });
+      renderSigninCached({
+        integration,
+        hasPassword: false,
+        hasLinkedAccount: true,
+        cachedSigninHandler,
+      });
+
+      await user.click(screen.getByRole('button', { name: 'Sign in' }));
+
+      await waitFor(() => {
+        expect(handleNavigation).toHaveBeenCalledWith(
+          expect.objectContaining({
+            isSignInWithThirdPartyAuth: false,
+            handleFxaLogin: true,
+            handleFxaOAuthLogin: true,
           })
         );
       });
@@ -210,7 +237,6 @@ describe('SigninCached', () => {
         }),
         hasPassword: true,
         hasBrowserAccount: true,
-        supportsKeysOptionalLogin: false,
         cachedSigninHandler: mockCachedSigninSuccess(),
       });
 

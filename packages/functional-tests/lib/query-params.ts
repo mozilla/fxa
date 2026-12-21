@@ -62,7 +62,8 @@ export const smartWindowDesktopOAuthQueryParams = new URLSearchParams({
   code_challenge: '2oc_C4v1qHeefWAGu5LI5oDG1oX4FV_Itc148D8_oQI',
   keys_jwk:
     'eyJrdHkiOiJFQyIsImNydiI6IlAtMjU2IiwieCI6ImdUejVIWFJfa2pxSFRtMG43ZjhxcDMybVZFaHZ1cGo1dXNUV1h5TWZsb1kiLCJ5IjoiVER5TlhkalhibHZld1pWLVc5MXNDZU9fRWd0NU9WYXhpblBzOEFTQ3owZyJ9',
-  scope: OLDSYNC_SCOPE,
+  // Desktop requests oldsync and profile for every service.
+  scope: `${OLDSYNC_SCOPE} ${PROFILE_SCOPE}`,
   state: 'fakestate',
   automatedBrowser: 'true',
   service: 'smartwindow',

@@ -100,7 +100,6 @@ const createNonOAuthSyncIntegration = (
   ...createMockSigninWebIntegration({ cmsInfo }),
   type: IntegrationType.SyncDesktopV3,
   isSync: () => true,
-  requiresKeys: () => true,
   wantsKeys: () => true,
   getWebChannelServices: mockGetWebChannelServices({ isSync: true }),
 });
@@ -717,11 +716,10 @@ const rows: Row[] = [
     },
   },
   {
-    name: 'G26b third-party auth on Sync with supportsKeysOptionalLogin: still set_password',
+    name: 'G26b third-party auth on Sync: still set_password',
     integration: () => createMockSigninOAuthNativeSyncIntegration(),
     options: {
       isSignInWithThirdPartyAuth: true,
-      supportsKeysOptionalLogin: true,
       handleFxaOAuthLogin: true,
       queryParams: '?service=sync',
     },

@@ -135,7 +135,6 @@ const signinPage = (integration: SigninIntegration) => (
       sendUnblockEmailHandler,
       finishOAuthFlowHandler,
       useFxAStatusResult: mockUseFxAStatus(),
-      isSignedIntoFirefox: false,
       hasBrowserAccount: false,
     }}
   />

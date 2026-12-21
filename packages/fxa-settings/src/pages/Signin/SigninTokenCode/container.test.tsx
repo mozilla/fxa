@@ -6,6 +6,7 @@ import * as SigninTokenCodeModule from '.';
 import * as ReactUtils from 'fxa-react/lib/utils';
 import * as CacheModule from '../../../lib/cache';
 import * as OAuthFlowRecoveryModule from '../../../lib/hooks/useOAuthFlowRecovery';
+import * as OAuthHooksModule from '../../../lib/oauth/hooks';
 
 import { SigninTokenCodeProps } from './interfaces';
 import { Integration, useSensitiveDataClient } from '../../../models';
@@ -26,6 +27,7 @@ import {
 } from './mocks';
 import { mockSensitiveDataClient as createMockSensitiveDataClient } from '../../../models/mocks';
 import { AuthUiErrors } from '../../../lib/auth-errors/auth-errors';
+import type { FxAStatusState } from '../../../lib/hooks/useFxAStatus';
 
 let integration: Integration;
 const mockSensitiveDataClient = createMockSensitiveDataClient();
@@ -107,12 +109,13 @@ function resetMockSensitiveDataClient() {
   mockSensitiveDataClient.KeyStretchUpgradeData = undefined;
 }
 
-async function render() {
+async function render(fxaStatusState?: FxAStatusState) {
   renderWithLocalizationProvider(
     <MemoryRouter>
       <SigninTokenCodeContainer
         {...{
           integration,
+          fxaStatusState,
         }}
       />
     </MemoryRouter>
@@ -235,7 +238,7 @@ describe('SigninTokenCode container', () => {
 
       it('does not restart the OAuth flow for a passwordless session without keys', async () => {
         const nativeIntegration = createOAuthNativeIntegration();
-        nativeIntegration.requiresKeys = () => true;
+        nativeIntegration.wantsKeys = () => true;
         integration = nativeIntegration as Integration;
         mockSensitiveDataClient.AuthData = {};
         mockLocationState = {
@@ -257,6 +260,60 @@ describe('SigninTokenCode container', () => {
           expect(mockCheckTotpTokenExists).toHaveBeenCalled()
         );
         expect(attemptOAuthFlowRecovery).not.toHaveBeenCalled();
+      });
+
+      it.each<[FxAStatusState, number]>([
+        ['pending', 0],
+        ['answered', 1],
+      ])(
+        'with fxa_status %s, restarts the OAuth flow for missing keys %d times',
+        async (fxaStatusState, restarts) => {
+          const nativeIntegration = createOAuthNativeIntegration();
+          nativeIntegration.wantsKeys = () => true;
+          integration = nativeIntegration as Integration;
+          mockSensitiveDataClient.AuthData = {};
+          mockLocationState = createMockSigninLocationState();
+          const attemptOAuthFlowRecovery = jest.fn();
+          jest
+            .spyOn(OAuthFlowRecoveryModule, 'useOAuthFlowRecovery')
+            .mockReturnValue({
+              isRecovering: false,
+              recoveryFailed: false,
+              attemptOAuthFlowRecovery,
+            });
+          render(fxaStatusState);
+
+          // The recovery effect runs before the TOTP check.
+          await waitFor(() =>
+            expect(mockCheckTotpTokenExists).toHaveBeenCalled()
+          );
+          expect(attemptOAuthFlowRecovery).toHaveBeenCalledTimes(restarts);
+        }
+      );
+
+      it('shows loading instead of the form for missing keys while fxa_status is pending', async () => {
+        const nativeIntegration = createOAuthNativeIntegration();
+        nativeIntegration.wantsKeys = () => true;
+        integration = nativeIntegration as Integration;
+        mockSensitiveDataClient.AuthData = {};
+        mockLocationState = createMockSigninLocationState();
+        jest
+          .spyOn(OAuthHooksModule, 'useFinishOAuthFlowHandler')
+          .mockReturnValue({
+            finishOAuthFlowHandler: jest.fn(),
+            oAuthDataError: null,
+          });
+        render('pending');
+
+        await waitFor(() =>
+          expect(mockCheckTotpTokenExists).toHaveBeenCalled()
+        );
+        expect(
+          screen.getByRole('img', { name: /Loading/ })
+        ).toBeInTheDocument();
+        expect(
+          screen.queryByText('signin token code mock')
+        ).not.toBeInTheDocument();
       });
 
       it('does not redirect on any other error', async () => {

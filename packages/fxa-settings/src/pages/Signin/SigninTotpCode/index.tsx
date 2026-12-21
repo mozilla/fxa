@@ -19,7 +19,6 @@ import AppLayout from '../../../components/AppLayout';
 import GleanMetrics from '../../../lib/glean';
 import { useGleanView } from '../../../lib/glean/useGleanView';
 import { SigninIntegration, SigninLocationState } from '../interfaces';
-import type { UseFxAStatusResult } from '../../../lib/hooks';
 import { useNavigateWithQuery } from '../../../lib/hooks';
 import { useMounted } from '../../../lib/hooks/useMounted';
 import { handleNavigation } from '../utils';
@@ -56,7 +55,6 @@ export type SigninTotpCodeProps = {
   submitTotpCode: (totpCode: string) => Promise<{ error?: HandledError }>;
   serviceName?: MozServices;
   setCurrentSplitLayout?: (value: boolean) => void;
-  useFxAStatusResult: UseFxAStatusResult;
 } & SensitiveData.AuthData;
 
 export const viewName = 'signin-totp-code';
@@ -70,7 +68,6 @@ export const SigninTotpCode = ({
   keyFetchToken,
   unwrapBKey,
   setCurrentSplitLayout,
-  useFxAStatusResult,
 }: SigninTotpCodeProps) => {
   const protectionShieldIcon = isNovaTheme()
     ? codeImage
@@ -172,10 +169,6 @@ export const SigninTotpCode = ({
         // account may have a password, so leave it unset and let SetPassword verify.
         ...(signinState.isPasswordlessOtpSignin && { hasPassword: false }),
       });
-
-      const requiresPasswordForLogin = integration.requiresPasswordForLogin(
-        useFxAStatusResult.supportsKeysOptionalLogin
-      );
       // Passwordless sign-in needing keys: redirect to set_password.
       // Other flows continue through handleNavigation.
       // passwordCreationReason tags the Glean reason on the destination page.
@@ -187,7 +180,7 @@ export const SigninTotpCode = ({
         needsPasswordAfterSecondFactor({
           isPasswordlessOtpSignin: !!signinState.isPasswordlessOtpSignin,
           isSignInWithThirdPartyAuth: !!signinState.isSignInWithThirdPartyAuth,
-          requiresPasswordForLogin,
+          wantsKeys: integration.wantsKeys(),
         });
       if (passwordCreationReason) {
         navigateWithQuery('/post_verify/set_password', {
@@ -231,7 +224,6 @@ export const SigninTotpCode = ({
                 ...toSigninFacts(navigationOptions),
                 isSignInWithThirdPartyAuth:
                   !!signinState.isSignInWithThirdPartyAuth,
-                requiresPasswordForLogin,
               },
             },
             navigationOptions

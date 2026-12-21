@@ -131,7 +131,7 @@ describe('OAuthNativeIntegration', function () {
     });
   });
 
-  describe('requiresKeys', () => {
+  describe('wantsKeys', () => {
     it('returns true for Sync when scope has scoped keys', () => {
       model.clientInfo = mockClientInfo(OAuthNativeClients.FirefoxDesktop);
       model.data.service = OAuthNativeServices.Sync;
@@ -151,13 +151,13 @@ describe('OAuthNativeIntegration', function () {
       model.data.service = OAuthNativeServices.Sync;
       model.data.keysJwk = 'mock-keys-jwk';
       model.data.scope = 'https://identity.mozilla.com/apps/oldsync';
-      expect(model.requiresKeys()).toBe(true);
+      expect(model.wantsKeys()).toBe(true);
     });
 
-    it('returns false for non-Sync services', () => {
+    it('returns false for non-Sync services that do not request the Sync scope', () => {
       model.clientInfo = mockClientInfo(OAuthNativeClients.FirefoxDesktop);
       model.data.service = OAuthNativeServices.Relay;
-      expect(model.requiresKeys()).toBe(false);
+      expect(model.wantsKeys()).toBe(false);
     });
 
     it('returns false when scopedKeysEnabled is false', () => {
@@ -169,74 +169,7 @@ describe('OAuthNativeIntegration', function () {
       });
       model.clientInfo = mockClientInfo(OAuthNativeClients.FirefoxDesktop);
       model.data.service = OAuthNativeServices.Sync;
-      expect(model.requiresKeys()).toBe(false);
-    });
-  });
-
-  describe('wantsKeysIfPasswordEntered', () => {
-    it('returns true for non-Sync browser services with scoped keys', () => {
-      model = new OAuthNativeIntegration(data, oauthData, {
-        scopedKeysEnabled: true,
-        scopedKeysValidation: {
-          'https://identity.mozilla.com/apps/oldsync': {
-            redirectUris: ['https://mock.com'],
-          },
-        },
-        isPromptNoneEnabled: true,
-        isPromptNoneEnabledClientIds: [],
-      });
-      model.clientInfo = mockClientInfo(OAuthNativeClients.FirefoxDesktop);
-      model.data.service = OAuthNativeServices.Relay;
-      model.data.keysJwk = 'mock-keys-jwk';
-      model.data.scope = 'https://identity.mozilla.com/apps/oldsync';
-      expect(model.wantsKeysIfPasswordEntered()).toBe(true);
-    });
-
-    it('returns false for Sync', () => {
-      model.clientInfo = mockClientInfo(OAuthNativeClients.FirefoxDesktop);
-      model.data.service = OAuthNativeServices.Sync;
-      expect(model.wantsKeysIfPasswordEntered()).toBe(false);
-    });
-  });
-
-  describe('wantsKeys (combined)', () => {
-    it('returns true when requiresKeys is true', () => {
-      model = new OAuthNativeIntegration(data, oauthData, {
-        scopedKeysEnabled: true,
-        scopedKeysValidation: {
-          'https://identity.mozilla.com/apps/oldsync': {
-            redirectUris: ['https://mock.com'],
-          },
-        },
-        isPromptNoneEnabled: true,
-        isPromptNoneEnabledClientIds: [],
-      });
-      model.clientInfo = mockClientInfo(OAuthNativeClients.FirefoxDesktop);
-      model.data.service = OAuthNativeServices.Sync;
-      model.data.keysJwk = 'mock-keys-jwk';
-      model.data.scope = 'https://identity.mozilla.com/apps/oldsync';
-      expect(model.wantsKeys()).toBe(true);
-      expect(model.requiresKeys()).toBe(true);
-    });
-
-    it('returns true when wantsKeysIfPasswordEntered is true', () => {
-      model = new OAuthNativeIntegration(data, oauthData, {
-        scopedKeysEnabled: true,
-        scopedKeysValidation: {
-          'https://identity.mozilla.com/apps/oldsync': {
-            redirectUris: ['https://mock.com'],
-          },
-        },
-        isPromptNoneEnabled: true,
-        isPromptNoneEnabledClientIds: [],
-      });
-      model.clientInfo = mockClientInfo(OAuthNativeClients.FirefoxDesktop);
-      model.data.service = OAuthNativeServices.Relay;
-      model.data.keysJwk = 'mock-keys-jwk';
-      model.data.scope = 'https://identity.mozilla.com/apps/oldsync';
-      expect(model.wantsKeys()).toBe(true);
-      expect(model.requiresKeys()).toBe(false);
-      expect(model.wantsKeysIfPasswordEntered()).toBe(true);
+      expect(model.wantsKeys()).toBe(false);
     });
 
     it('returns false when no scoped keys are requested', () => {
@@ -458,41 +391,42 @@ describe('OAuthNativeIntegration', function () {
     });
   });
 
-  describe('scope tolerance (no URL scope)', () => {
-    const SYNC_SCOPE = 'https://identity.mozilla.com/apps/oldsync';
+  const SYNC_SCOPE = 'https://identity.mozilla.com/apps/oldsync';
 
-    function buildModel(opts: {
-      scope?: string;
-      service?: OAuthNativeServices;
-      clientId?: OAuthNativeClients;
-      scopedKeysEnabled?: boolean;
-      scopedKeysValidation?: Record<string, { redirectUris: string[] }>;
-      keysJwk?: string;
-    }) {
-      const clientId = opts.clientId ?? OAuthNativeClients.FirefoxDesktop;
-      const freshData = new GenericData({ clientId });
-      const freshOauthData = new GenericData({});
-      const m = new OAuthNativeIntegration(freshData, freshOauthData, {
-        scopedKeysEnabled: opts.scopedKeysEnabled ?? true,
-        scopedKeysValidation: opts.scopedKeysValidation ?? {},
-        isPromptNoneEnabled: true,
-        isPromptNoneEnabledClientIds: [],
-      });
-      m.clientInfo = mockClientInfo(clientId);
-      if (opts.service !== undefined) {
-        m.data.service = opts.service;
-      }
-      // Bind-decorated `scope` validates non-empty; omit when the test
-      // wants to mirror the runtime "URL has no scope" state.
-      if (opts.scope !== undefined) {
-        m.data.scope = opts.scope;
-      }
-      if (opts.keysJwk !== undefined) {
-        m.data.keysJwk = opts.keysJwk;
-      }
-      return m;
+  function buildModel(opts: {
+    scope?: string;
+    service?: OAuthNativeServices;
+    clientId?: OAuthNativeClients;
+    scopedKeysEnabled?: boolean;
+    scopedKeysValidation?: Record<string, { redirectUris: string[] }>;
+    keysJwk?: string;
+  }) {
+    const clientId = opts.clientId ?? OAuthNativeClients.FirefoxDesktop;
+    const freshData = new GenericData({ clientId });
+    const freshOauthData = new GenericData({});
+    const m = new OAuthNativeIntegration(freshData, freshOauthData, {
+      scopedKeysEnabled: opts.scopedKeysEnabled ?? true,
+      scopedKeysValidation: opts.scopedKeysValidation ?? {},
+      isPromptNoneEnabled: true,
+      isPromptNoneEnabledClientIds: [],
+    });
+    m.clientInfo = mockClientInfo(clientId);
+    m.data.clientId = clientId;
+    if (opts.service !== undefined) {
+      m.data.service = opts.service;
     }
+    // Bind-decorated `scope` validates non-empty; omit when the test
+    // wants to mirror the runtime "URL has no scope" state.
+    if (opts.scope !== undefined) {
+      m.data.scope = opts.scope;
+    }
+    if (opts.keysJwk !== undefined) {
+      m.data.keysJwk = opts.keysJwk;
+    }
+    return m;
+  }
 
+  describe('scope tolerance (no URL scope)', () => {
     describe('getNormalizedScope', () => {
       it('returns "" when URL scope is missing (server resolves from service=)', () => {
         const m = buildModel({ service: OAuthNativeServices.Sync });
@@ -533,51 +467,19 @@ describe('OAuthNativeIntegration', function () {
       });
     });
 
-    describe('_scopeRequestsKeys (via requiresKeys / wantsKeysIfPasswordEntered)', () => {
+    describe('_scopeRequestsKeys (via wantsKeys)', () => {
       it('Sync without URL scope requires keys when keysJwk is present', () => {
         const m = buildModel({
           service: OAuthNativeServices.Sync,
           keysJwk: 'mock',
         });
-        expect(m.requiresKeys()).toBe(true);
         expect(m.wantsKeys()).toBe(true);
-      });
-
-      it('VPN without URL scope wants keys opportunistically (with keysJwk)', () => {
-        const m = buildModel({
-          service: OAuthNativeServices.Vpn,
-          keysJwk: 'mock',
-        });
-        expect(m.wantsKeysIfPasswordEntered()).toBe(true);
-        expect(m.requiresKeys()).toBe(false);
-      });
-
-      it('Relay and SmartWindow without URL scope want keys on password too', () => {
-        const relay = buildModel({
-          service: OAuthNativeServices.Relay,
-          keysJwk: 'mock',
-        });
-        const sw = buildModel({
-          service: OAuthNativeServices.SmartWindow,
-          keysJwk: 'mock',
-        });
-        expect(relay.wantsKeysIfPasswordEntered()).toBe(true);
-        expect(sw.wantsKeysIfPasswordEntered()).toBe(true);
-      });
-
-      it('Monitor without URL scope wants keys opportunistically but does not require them', () => {
-        const m = buildModel({
-          service: OAuthNativeServices.Monitor,
-          keysJwk: 'mock',
-        });
-        expect(m.wantsKeysIfPasswordEntered()).toBe(true);
-        expect(m.requiresKeys()).toBe(false);
+        expect(m.wantsKeys()).toBe(true);
       });
 
       it('returns false without keysJwk (no wrapped keys → no Sync grant possible)', () => {
         const m = buildModel({ service: OAuthNativeServices.Sync });
-        expect(m.requiresKeys()).toBe(false);
-        expect(m.wantsKeysIfPasswordEntered()).toBe(false);
+        expect(m.wantsKeys()).toBe(false);
       });
 
       it('returns false when scopedKeysEnabled is false', () => {
@@ -586,13 +488,13 @@ describe('OAuthNativeIntegration', function () {
           keysJwk: 'mock',
           scopedKeysEnabled: false,
         });
-        expect(m.requiresKeys()).toBe(false);
+        expect(m.wantsKeys()).toBe(false);
       });
 
       it('explicit URL scope that DOES carry keys still works via super', () => {
         // Today's flow: Firefox includes apps/oldsync in the URL scope,
         // super._scopeRequestsKeys matches the scopedKeysValidation entry,
-        // requiresKeys=true. This path is preserved byte-for-byte.
+        // wantsKeys=true. This path is preserved byte-for-byte.
         const m = buildModel({
           scope: SYNC_SCOPE,
           service: OAuthNativeServices.Sync,
@@ -601,7 +503,7 @@ describe('OAuthNativeIntegration', function () {
             [SYNC_SCOPE]: { redirectUris: ['https://mock.com'] },
           },
         });
-        expect(m.requiresKeys()).toBe(true);
+        expect(m.wantsKeys()).toBe(true);
       });
 
       it('explicit URL scope that does NOT carry keys returns false via super', () => {
@@ -609,7 +511,6 @@ describe('OAuthNativeIntegration', function () {
         // keysJwk present, scopedKeysValidation only configured for
         // apps/oldsync. The override delegates to super, which iterates
         // the URL scopes against validation and finds no match → false.
-        // Confirms wantsKeysIfPasswordEntered=false in this case.
         const VPN_SCOPE = 'https://identity.mozilla.com/apps/vpn';
         const m = buildModel({
           scope: `${VPN_SCOPE} profile`,
@@ -619,9 +520,134 @@ describe('OAuthNativeIntegration', function () {
             [SYNC_SCOPE]: { redirectUris: ['https://mock.com'] },
           },
         });
-        expect(m.wantsKeysIfPasswordEntered()).toBe(false);
-        expect(m.requiresKeys()).toBe(false);
+        expect(m.wantsKeys()).toBe(false);
       });
+    });
+  });
+  describe('Sync scope rules', () => {
+    const VPN_SCOPE = 'https://identity.mozilla.com/apps/vpn';
+    const keysValidation = {
+      [SYNC_SCOPE]: { redirectUris: ['https://mock.com'] },
+    };
+
+    describe('isSync without a service', () => {
+      it('is Sync when the scope includes oldsync (plain reauth)', () => {
+        const m = buildModel({ scope: `${SYNC_SCOPE} profile` });
+        expect(m.isSync()).toBe(true);
+      });
+
+      it.each([OAuthNativeClients.FirefoxIOS, OAuthNativeClients.Fenix])(
+        'is Sync for %s when the scope includes oldsync',
+        (clientId) => {
+          const m = buildModel({ scope: `${SYNC_SCOPE} profile`, clientId });
+          expect(m.isSync()).toBe(true);
+        }
+      );
+
+      it('signs in over the web channel as non-Sync when the scope omits oldsync', () => {
+        const m = buildModel({ scope: `${VPN_SCOPE} profile` });
+        expect(m.isFirefoxNonSync()).toBe(true);
+      });
+
+      it('is not Sync when the scope omits oldsync', () => {
+        const m = buildModel({ scope: `${VPN_SCOPE} profile` });
+        expect(m.isSync()).toBe(false);
+      });
+
+      it('is not Sync when there is no scope either', () => {
+        const m = buildModel({});
+        expect(m.isSync()).toBe(false);
+      });
+
+      it('is Sync for the Thunderbird client', () => {
+        const m = buildModel({
+          scope: 'https://identity.thunderbird.net/apps/sync profile',
+          clientId: OAuthNativeClients.Thunderbird,
+        });
+        expect(m.isSync()).toBe(true);
+      });
+    });
+
+    it('treats an explicit non-Sync service as non-Sync even with an oldsync scope', () => {
+      const m = buildModel({
+        scope: `${SYNC_SCOPE} profile`,
+        service: OAuthNativeServices.Vpn,
+      });
+      expect(m.isSync()).toBe(false);
+    });
+
+    it.each([
+      OAuthNativeServices.Relay,
+      OAuthNativeServices.SmartWindow,
+      OAuthNativeServices.Vpn,
+      OAuthNativeServices.Monitor,
+    ])('%s requires keys when the scope includes oldsync', (service) => {
+      const m = buildModel({
+        scope: `${SYNC_SCOPE} profile`,
+        service,
+        keysJwk: 'mock',
+        scopedKeysValidation: keysValidation,
+      });
+      expect(m.wantsKeys()).toBe(true);
+    });
+
+    it.each([
+      OAuthNativeServices.Relay,
+      OAuthNativeServices.SmartWindow,
+      OAuthNativeServices.Vpn,
+      OAuthNativeServices.Monitor,
+    ])(
+      '%s does not require keys when ignoreDesktopSyncScope is set',
+      (service) => {
+        const m = buildModel({
+          scope: `${SYNC_SCOPE} profile`,
+          service,
+          keysJwk: 'mock',
+          scopedKeysValidation: keysValidation,
+        });
+        m.ignoreDesktopSyncScope = true;
+        expect(m.wantsKeys()).toBe(false);
+      }
+    );
+
+    it.each([
+      OAuthNativeServices.Relay,
+      OAuthNativeServices.SmartWindow,
+      OAuthNativeServices.Vpn,
+      OAuthNativeServices.Monitor,
+    ])(
+      '%s drops oldsync from the requested scope when ignoreDesktopSyncScope is set',
+      (service) => {
+        const m = buildModel({ scope: `${SYNC_SCOPE} profile`, service });
+        m.ignoreDesktopSyncScope = true;
+        expect(m.getNormalizedScope()).toBe('profile');
+      }
+    );
+
+    it('does not name the flow Firefox Sync once oldsync is dropped', () => {
+      const m = buildModel({
+        scope: `${SYNC_SCOPE} profile`,
+        service: OAuthNativeServices.Vpn,
+      });
+      m.ignoreDesktopSyncScope = true;
+      expect(m.getServiceName()).toBe('Mozilla VPN');
+    });
+
+    it('keeps oldsync in the requested scope by default', () => {
+      const m = buildModel({
+        scope: `${SYNC_SCOPE} profile`,
+        service: OAuthNativeServices.Vpn,
+      });
+      expect(m.getNormalizedScope()).toBe(`${SYNC_SCOPE} profile`);
+    });
+
+    it('requires keys for a Desktop reauth with no service that asks for oldsync', () => {
+      const m = buildModel({
+        scope: `${SYNC_SCOPE} profile`,
+        keysJwk: 'mock',
+        scopedKeysValidation: keysValidation,
+      });
+      expect(m.wantsKeys()).toBe(true);
     });
   });
 });

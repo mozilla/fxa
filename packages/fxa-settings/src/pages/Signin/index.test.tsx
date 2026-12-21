@@ -1134,18 +1134,15 @@ describe('Signin component', () => {
       passwordInputNotRendered();
     });
 
-    it('sends webchannel message if cached signin for service=relay when supportsKeysOptionalLogin is true', async () => {
+    it('sends webchannel message if cached signin for service=relay when keys are not required', async () => {
       const fxaLoginSpy = jest.spyOn(firefox, 'fxaLogin');
 
       const integration = createMockSigninOAuthNativeIntegration({
         service: OAuthNativeServices.Relay,
         isSync: false,
       });
-      render({
-        integration,
-        sessionToken: MOCK_SESSION_TOKEN,
-        supportsKeysOptionalLogin: true,
-      });
+      integration.wantsKeys = () => false;
+      render({ integration, sessionToken: MOCK_SESSION_TOKEN });
       await submit();
       await waitFor(() => {
         expect(fxaLoginSpy).toHaveBeenCalledWith({
@@ -1775,18 +1772,18 @@ describe('Signin component', () => {
         ).not.toBeInTheDocument();
       });
 
-      it('hides "use a different account" link when signed into Firefox mobile with a service (cached view via keys_optional)', () => {
+      it('hides "use a different account" link when signed into Firefox mobile with a service (cached view, keys not required)', () => {
         const integration = createMockSigninOAuthNativeIntegration({
           service: OAuthNativeServices.Vpn,
           isSync: false,
           isMobile: true,
         });
+        integration.wantsKeys = () => false;
         renderWithLocalizationProvider(
           <Subject
             integration={integration}
             sessionToken={MOCK_SESSION_TOKEN}
             hasBrowserAccount={true}
-            supportsKeysOptionalLogin={true}
           />
         );
 
@@ -2033,15 +2030,15 @@ describe('Signin component', () => {
       });
 
       it('signed-into-Firefox cached signin uses SigninCachedPage CMS content', () => {
+        const integration = createMockSigninOAuthNativeIntegration({
+          service: OAuthNativeServices.Vpn,
+          isSync: false,
+          cmsInfo: cachedCmsInfo,
+        });
+        integration.wantsKeys = () => false;
         render({
-          integration: createMockSigninOAuthNativeIntegration({
-            service: OAuthNativeServices.Vpn,
-            isSync: false,
-            cmsInfo: cachedCmsInfo,
-          }),
-          isSignedIntoFirefox: true,
+          integration,
           hasBrowserAccount: true,
-          supportsKeysOptionalLogin: true,
           sessionToken: MOCK_SESSION_TOKEN,
           hasPassword: true,
         });

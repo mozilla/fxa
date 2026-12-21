@@ -278,7 +278,7 @@ describe('Signup page', () => {
             undefined,
             // keys-optional login supported → the service doesn't require a
             // password, so the confirmation field is dropped.
-            /* requiresPasswordForLogin */ false
+            /* wantsKeys */ false
           )}
           supportsKeysOptionalLogin={true}
         />

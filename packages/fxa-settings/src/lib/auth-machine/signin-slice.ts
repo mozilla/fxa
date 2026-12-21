@@ -47,11 +47,6 @@ export type SigninStateName =
 /** The state after a transition that leaves the sign-in routes. */
 export const SIGNIN_DONE = 'signin.done';
 
-/** The post-2FA set-password rule needs requiresPasswordForLogin, which SigninFacts lacks. */
-export type SigninSliceFacts = SigninFacts & {
-  requiresPasswordForLogin: boolean;
-};
-
 const ROUTES: Record<string, SigninStateName> = {
   '/signin': 'authenticating',
   '/oauth/signin': 'authenticating',
@@ -181,12 +176,12 @@ function afterSignin(state: AuthMachineState, facts: SigninFacts): Transition {
 // Same order as the second-factor pages: set-password first, then routeSignin.
 function afterSecondFactor(
   state: AuthMachineState,
-  facts: SigninSliceFacts
+  facts: SigninFacts
 ): Transition {
   const passwordCreationReason = needsPasswordAfterSecondFactor({
     isPasswordlessOtpSignin: facts.isPasswordlessOtpSignin,
     isSignInWithThirdPartyAuth: facts.isSignInWithThirdPartyAuth,
-    requiresPasswordForLogin: facts.requiresPasswordForLogin,
+    wantsKeys: facts.wantsKeys,
   });
   if (passwordCreationReason) {
     return leaveTo(
@@ -243,7 +238,7 @@ function afterOAuthResolved(
 export function reduceSignin(
   state: AuthMachineState,
   event: Fields & { type: string },
-  facts: SigninSliceFacts
+  facts: SigninFacts
 ): Transition | null {
   const context = state.context ?? {};
   const aalUpgrade = context.aalUpgrade ? { aalUpgrade: true } : {};
@@ -358,7 +353,7 @@ export const signinSlice: AuthMachineSlice = {
   reduce(state, event, facts) {
     // App passes only queryParams, so pages send the sign-in facts with the event.
     return reduceSignin(state, event, {
-      ...(facts as SigninSliceFacts),
+      ...(facts as SigninFacts),
       ...(event.facts as SigninFacts),
     });
   },

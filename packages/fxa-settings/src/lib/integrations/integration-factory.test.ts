@@ -320,7 +320,7 @@ describe('lib/integrations/integration-factory', () => {
         expect(integration.type).toEqual(IntegrationType.OAuthWeb);
         expect(integration.isSync()).toBeFalsy();
         expect(integration.wantsKeys()).toBeFalsy();
-        expect(integration.requiresKeys()).toBeFalsy();
+        expect(integration.wantsKeys()).toBeFalsy();
         expect(integration.isTrusted()).toBeTruthy();
       });
     });
@@ -353,7 +353,7 @@ describe('lib/integrations/integration-factory', () => {
       it('wantsKeys is false when keysJwk is not provided', () => {
         // Without keysJwk in the data, _scopeRequestsKeys returns false
         expect(integration.wantsKeys()).toBeFalsy();
-        expect(integration.requiresKeys()).toBeFalsy();
+        expect(integration.wantsKeys()).toBeFalsy();
       });
 
       it('wantsKeys is true when keysJwk and scoped key validation are configured', () => {
@@ -367,7 +367,7 @@ describe('lib/integrations/integration-factory', () => {
             },
           },
         });
-        expect(integration.requiresKeys()).toBeTruthy();
+        expect(integration.wantsKeys()).toBeTruthy();
         expect(integration.wantsKeys()).toBeTruthy();
       });
     });

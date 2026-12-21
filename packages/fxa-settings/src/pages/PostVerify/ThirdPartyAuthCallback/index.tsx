@@ -109,12 +109,10 @@ const ThirdPartyAuthCallback = ({
   const performNavigation = useCallback(
     async (linkedAccount: LinkedAccountData, needsVerification = false) => {
       const isFirefoxNonSync = integration.isFirefoxNonSync();
-      // Passwordless accounts that need keys (Sync, or a non-Sync Firefox service
-      // when Sync is not decoupled) need to defer the browser login/OAuth messages
+      // Passwordless accounts that need keys (the request includes the Sync
+      // scope) need to defer the browser login/OAuth messages
       // and let handleNavigation route to set_password.
-      const deferKeysUntilPasswordSet = integration.requiresPasswordForLogin(
-        useFxAStatusResult.supportsKeysOptionalLogin
-      );
+      const deferKeysUntilPasswordSet = integration.wantsKeys();
 
       if (integration.isFirefoxNonSync() || integration.isSync()) {
         const ok = await ensureCanLinkAcountOrRedirect({
@@ -151,10 +149,8 @@ const ThirdPartyAuthCallback = ({
         finishOAuthFlowHandler,
         queryParams: location.search,
         isSignInWithThirdPartyAuth: true,
-        supportsKeysOptionalLogin: useFxAStatusResult.supportsKeysOptionalLogin,
-        // For non‑Sync browser services where Sync has been decoupled, we can
-        // sign in to the browser immediately because those integrations do not require keys
-        // (e.g. a password entered). For passwordless accounts, we must
+        // Non-Sync browser services that don't request the Sync scope sign in to
+        // the browser immediately because they don't need keys. For passwordless accounts, we must
         // defer browser login/OAuth messages until after the user sets a
         // password and keys are available.
         handleFxaLogin: isFirefoxNonSync && !deferKeysUntilPasswordSet,
@@ -184,7 +180,6 @@ const ThirdPartyAuthCallback = ({
       navigateWithQuery,
       webRedirectCheck,
       ftlMsgResolver,
-      useFxAStatusResult.supportsKeysOptionalLogin,
       authClient,
       machine,
       machineOn,
@@ -313,7 +308,11 @@ const ThirdPartyAuthCallback = ({
   // Once we have verified the third party auth, navigate to the next page
   const isVerifyFxAAuth = useRef(false);
   useEffect(() => {
-    if (isVerifyFxAAuth.current) {
+    // wantsKeys() can change when the browser answers fxa_status.
+    if (
+      isVerifyFxAAuth.current ||
+      useFxAStatusResult.fxaStatusState === 'pending'
+    ) {
       return;
     }
 
@@ -329,7 +328,7 @@ const ThirdPartyAuthCallback = ({
       isVerifyFxAAuth.current = true;
       navigateNext(currentData);
     }
-  }, [integration, navigateNext]);
+  }, [integration, navigateNext, useFxAStatusResult.fxaStatusState]);
 
   return <AppLayout cmsInfo={integration.getCmsInfo()} loading />;
 };

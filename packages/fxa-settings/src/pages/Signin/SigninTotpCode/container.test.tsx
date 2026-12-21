@@ -8,6 +8,7 @@ import * as UseValidateModule from '../../../lib/hooks/useValidate';
 import * as CacheModule from '../../../lib/cache';
 import * as ReactUtils from 'fxa-react/lib/utils';
 import * as ModelsModule from '../../../models';
+import * as OAuthHooksModule from '../../../lib/oauth/hooks';
 
 // Regular imports
 import { screen, waitFor } from '@testing-library/react';
@@ -17,8 +18,11 @@ import { AuthUiErrors } from '../../../lib/auth-errors/auth-errors';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
 import SigninTotpCodeContainer from './container';
 import { MozServices } from '../../../lib/types';
-import { mockUseFxAStatus } from '../../../lib/hooks/useFxAStatus/mocks';
-import { createMockWebIntegration } from '../SigninTokenCode/mocks';
+import {
+  createMockWebIntegration,
+  createOAuthNativeIntegration,
+} from '../SigninTokenCode/mocks';
+import type { FxAStatusState } from '../../../lib/hooks/useFxAStatus';
 import {
   Integration,
   useSensitiveDataClient,
@@ -181,14 +185,17 @@ describe('signin totp code container', () => {
   });
 
   /** Renders the container with a fake page component */
-  async function render(waitForPageToRender = true) {
+  async function render(
+    waitForPageToRender = true,
+    fxaStatusState?: FxAStatusState
+  ) {
     renderWithLocalizationProvider(
       <MemoryRouter>
         <SigninTotpCodeContainer
           {...{
             integration,
             serviceName: MozServices.Default,
-            useFxAStatusResult: mockUseFxAStatus(),
+            fxaStatusState,
           }}
         />
       </MemoryRouter>
@@ -198,6 +205,31 @@ describe('signin totp code container', () => {
       await screen.findByText('signin totp code mock');
     }
   }
+
+  describe('without keys after a reload', () => {
+    beforeEach(() => {
+      const nativeIntegration = createOAuthNativeIntegration(false);
+      nativeIntegration.wantsKeys = () => true;
+      integration = nativeIntegration as Integration;
+      jest
+        .spyOn(OAuthHooksModule, 'useFinishOAuthFlowHandler')
+        .mockReturnValue({
+          finishOAuthFlowHandler: jest.fn(),
+          oAuthDataError: null,
+        });
+    });
+
+    it('shows loading while fxa_status is pending', async () => {
+      await render(false, 'pending');
+      expect(screen.getByRole('img', { name: /Loading/ })).toBeInTheDocument();
+      expect(screen.queryByText('Bad Request')).not.toBeInTheDocument();
+    });
+
+    it('shows the missing-keys error once fxa_status has answered', async () => {
+      await render(false, 'answered');
+      expect(screen.getByText('Bad Request')).toBeInTheDocument();
+    });
+  });
 
   it('returns true when code valid', async () => {
     await render();

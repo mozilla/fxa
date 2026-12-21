@@ -5,7 +5,6 @@
 import type { QueryParams } from '../../..';
 import type { HandledError } from '../../../lib/error-utils';
 import { FinishOAuthFlowHandler } from '../../../lib/oauth/hooks';
-import type { UseFxAStatusResult } from '../../../lib/hooks';
 import { SigninIntegration } from '../interfaces';
 
 export interface PasswordlessLocationState {
@@ -25,7 +24,6 @@ export interface SigninPasswordlessCodeContainerProps {
   flowQueryParams: QueryParams;
   hasBrowserAccount?: boolean;
   setCurrentSplitLayout?: (value: boolean) => void;
-  useFxAStatusResult: UseFxAStatusResult;
 }
 
 export interface SigninPasswordlessCodeProps {
@@ -41,7 +39,6 @@ export interface SigninPasswordlessCodeProps {
   hasPasskey?: boolean;
   hasBrowserAccount?: boolean;
   resendCountdownSeconds?: number;
-  useFxAStatusResult: UseFxAStatusResult;
 }
 
 export interface PasswordlessConfirmCodeResponse {

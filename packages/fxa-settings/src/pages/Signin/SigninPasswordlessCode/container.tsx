@@ -24,7 +24,6 @@ const SigninPasswordlessCodeContainer = ({
   flowQueryParams,
   hasBrowserAccount,
   setCurrentSplitLayout,
-  useFxAStatusResult,
 }: SigninPasswordlessCodeContainerProps) => {
   const navigateWithQuery = useNavigateWithQuery();
   const location = useLocation() as ReturnType<typeof useLocation> & {
@@ -136,7 +135,6 @@ const SigninPasswordlessCodeContainer = ({
         hasPasskey,
         hasBrowserAccount,
         resendCountdownSeconds: 5,
-        useFxAStatusResult,
       }}
     />
   );

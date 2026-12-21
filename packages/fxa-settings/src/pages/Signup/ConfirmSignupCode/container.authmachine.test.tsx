@@ -58,7 +58,6 @@ let locationState: Record<string, unknown>;
 function mockIntegration(type: ModelsModule.IntegrationType, keys: boolean) {
   integration = {
     type,
-    requiresKeys: () => keys,
     wantsKeys: () => keys,
     getCmsInfo: () => undefined,
   } as Integration;

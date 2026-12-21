@@ -27,10 +27,7 @@ export type IndexIntegration = Pick<
   | 'getCmsInfo'
   | 'getLegalTerms'
   | 'getWebChannelServices'
-  | 'requiresKeys'
   | 'wantsKeys'
-  | 'wantsKeysIfPasswordEntered'
-  | 'requiresPasswordForLogin'
   | 'wantsLogin'
   | 'wantsTwoStepAuthentication'
 >;

@@ -172,66 +172,20 @@ export class GenericIntegration<
   }
 
   /**
-   * Whether this integration strictly requires keys, forcing password entry.
-   * Currently only Sync requires keys.
+   * Whether this integration requests scoped keys, which forces password entry.
+   * `keys: true` is then sent to the auth server, which may trigger email
+   * verification. Browser integrations want keys when they request a
+   * key-bearing scope (oldsync), whatever the service.
    *
-   * Note, the Relay browser service login launched in Firefox desktop 135, and
-   * the "keys optional" capability launched in Fx desktop 147, meaning all Relay
-   * service users in those Fx versions require a password.
+   * A passwordless account that wants keys is routed to
+   * `/post_verify/set_password` after authenticating, and the
+   * fxaLogin/fxaOAuthLogin web channel messages wait until keys are available.
    *
    * Desktop OAuth launched with Fx 134. SyncDesktopV3 users don't have non-Sync
    * browser support.
    */
-  requiresKeys(): boolean {
-    return false;
-  }
-
-  /**
-   * Whether this integration wants keys opportunistically — if the user
-   * enters a password for another reason, we should also fetch keys.
-   * This applies to non-Sync browser services (Relay, VPN, SmartWindow) that
-   * request the Sync scope so users can turn Sync on in the browser without
-   * being bounced back to FxA.
-   */
-  wantsKeysIfPasswordEntered(): boolean {
-    return false;
-  }
-
-  /**
-   * Whether this integration requests scoped keys. When true, `keys: true`
-   * is sent to the auth server, which may trigger email verification.
-   * Use `requiresKeys()` when you need to know if keys are mandatory
-   * (e.g., forcing password entry), and `wantsKeys()` when you need to
-   * know if scoped keys are being requested, either because they're
-   * required or because the user entered a password and keys can be
-   * derived opportunistically.
-   */
   wantsKeys(): boolean {
-    return this.requiresKeys() || this.wantsKeysIfPasswordEntered();
-  }
-
-  /**
-   * Whether a passwordless account must set a password because scoped keys
-   * must be derived and sent to the browser.
-   *
-   * - Sync always requires keys (`requiresKeys`), so a passwordless Sync sign-in
-   *   must set a password first.
-   * - A non-Sync Firefox service that wants keys (`wantsKeysIfPasswordEntered`)
-   *   only requires a password when the browser has NOT decoupled Sync. When the
-   *   browser has the "keys optional" capability set (Fx desktop 147+, TBD in mobile),
-   *   it can complete login without keys, so no password is required.
-   *
-   * When this is true (and the caller has also confirmed the account has no
-   * password), when the user has authenticated, route them to
-   * `/post_verify/set_password` and defer the fxaLogin/fxaOAuthLogin web channel
-   * messages until keys are available — otherwise the browser receives a keyless
-   * OAuth login.
-   */
-  requiresPasswordForLogin(supportsKeysOptionalLogin = false): boolean {
-    return (
-      this.requiresKeys() ||
-      (!supportsKeysOptionalLogin && this.wantsKeysIfPasswordEntered())
-    );
+    return false;
   }
 
   wantsLogin(): boolean {

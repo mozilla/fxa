@@ -13,7 +13,6 @@ import { AuthMachineProvider } from '../../../lib/auth-machine/AuthMachineProvid
 import type { EffectEnv } from '../../../lib/auth-machine/effects';
 import { entrySlice } from '../../../lib/auth-machine/entry-slice';
 import firefox from '../../../lib/channels/firefox';
-import { mockUseFxAStatus } from '../../../lib/hooks/useFxAStatus/mocks';
 import { SensitiveDataClient } from '../../../lib/sensitive-data-client';
 import { MOCK_EMAIL, MOCK_SESSION_TOKEN, MOCK_UID } from '../../mocks';
 import { createMockSigninOAuthNativeSyncIntegration } from '../mocks';
@@ -107,7 +106,6 @@ function renderPage({
             <SigninPasswordlessCodeContainer
               integration={createMockSigninOAuthNativeSyncIntegration()}
               flowQueryParams={{}}
-              useFxAStatusResult={mockUseFxAStatus()}
             />
           }
         />

@@ -51,7 +51,6 @@ const SigninRecoveryCode = ({
   unwrapBKey,
   loading = false,
   setCurrentSplitLayout,
-  supportsKeysOptionalLogin,
 }: SigninRecoveryCodeProps) => {
   useGleanView(() => GleanMetrics.loginBackupCode.view());
 
@@ -109,9 +108,6 @@ const SigninRecoveryCode = ({
   };
 
   const onSuccessNavigate = useCallback(async () => {
-    const requiresPasswordForLogin = integration.requiresPasswordForLogin(
-      supportsKeysOptionalLogin
-    );
     // Passwordless sign-in needing keys must set a password;
     // defer the browser login messages.
     // The slice applies this rule. After the user leaves, the machine ignores the event.
@@ -121,7 +117,7 @@ const SigninRecoveryCode = ({
       needsPasswordAfterSecondFactor({
         isPasswordlessOtpSignin: !!signinState.isPasswordlessOtpSignin,
         isSignInWithThirdPartyAuth: !!signinState.isSignInWithThirdPartyAuth,
-        requiresPasswordForLogin,
+        wantsKeys: integration.wantsKeys(),
       });
     if (passwordCreationReason) {
       navigateWithQuery('/post_verify/set_password', {
@@ -164,7 +160,6 @@ const SigninRecoveryCode = ({
               ...toSigninFacts(navigationOptions),
               isSignInWithThirdPartyAuth:
                 !!signinState.isSignInWithThirdPartyAuth,
-              requiresPasswordForLogin,
             },
           },
           navigationOptions
@@ -190,7 +185,6 @@ const SigninRecoveryCode = ({
     ftlMsgResolver,
     authClient,
     signinState,
-    supportsKeysOptionalLogin,
     navigateWithQuery,
     machine,
     machineOn,

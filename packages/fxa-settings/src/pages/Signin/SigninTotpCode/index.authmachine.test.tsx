@@ -275,7 +275,7 @@ describe('SigninTotpCode with the sign-in machine', () => {
       const integration = () => {
         const vpn = mockOAuthNativeSigninIntegration(false);
         vpn.isFirefoxClientServiceVpn = () => true;
-        vpn.wantsKeysIfPasswordEntered = () => true;
+        vpn.wantsKeys = () => true;
         return vpn;
       };
       const { off, on, machineState } = await runBoth(
