@@ -778,7 +778,11 @@ const AuthAndAccountSetupRoutes = ({
 
   return (
     <PromoQrAnchorContext.Provider value={setPromoQrAnchor}>
-      <AuthMachineProvider slices={AUTH_MACHINE_SLICES} env={authMachineEnv}>
+      <AuthMachineProvider
+        slices={AUTH_MACHINE_SLICES}
+        env={authMachineEnv}
+        facts={{ queryParams: location.search }}
+      >
         <Routes>
           {/* Index */}
           <Route

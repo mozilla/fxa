@@ -2,7 +2,8 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { MemoryRouter } from 'react-router';
+import React from 'react';
+import { MemoryRouter, useLocation } from 'react-router';
 import Signup from '.';
 import { MozServices } from '../../lib/types';
 import { OAuthNativeServices } from '@fxa/accounts/oauth';
@@ -25,6 +26,13 @@ import {
   SignupOAuthIntegration,
 } from './interfaces';
 import { mockUseFxAStatus } from '../../lib/hooks/useFxAStatus/mocks';
+import { useNavigateWithQuery } from '../../lib/hooks';
+import { getDefault } from '../../lib/config';
+import { AppContext } from '../../models';
+import { mockAppContext } from '../../models/mocks';
+import { AuthMachineProvider } from '../../lib/auth-machine/AuthMachineProvider';
+import { signupSlice } from '../../lib/auth-machine/signup-slice';
+import type { EffectEnv } from '../../lib/auth-machine/effects';
 
 export function createMockSignupWebIntegration(): SignupBaseIntegration {
   return {
@@ -195,5 +203,43 @@ export const Subject = ({
         }}
       />
     </MemoryRouter>
+  );
+};
+
+const SignupMachine = ({ children }: { children: React.ReactNode }) => {
+  const navigateWithQuery = useNavigateWithQuery();
+  const { search } = useLocation();
+  const env = { navigateWithQuery } as unknown as EffectEnv;
+  return (
+    <AuthMachineProvider
+      slices={[signupSlice]}
+      env={env}
+      facts={{ queryParams: search }}
+    >
+      {children}
+    </AuthMachineProvider>
+  );
+};
+
+/** Mounts the signup auth machine at `path`, with the signup flow on or off. */
+export const AuthMachineTestRoot = ({
+  path,
+  machineOn,
+  children,
+}: {
+  path: string;
+  machineOn: boolean;
+  children: React.ReactNode;
+}) => {
+  const config = {
+    ...getDefault(),
+    featureFlags: { authStateMachineFlows: machineOn ? ['signup'] : [] },
+  };
+  return (
+    <AppContext.Provider value={mockAppContext({ config })}>
+      <MemoryRouter initialEntries={[path]}>
+        <SignupMachine>{children}</SignupMachine>
+      </MemoryRouter>
+    </AppContext.Provider>
   );
 };
