@@ -1,0 +1,10 @@
+{
+  "commit": "8308ea901e87781d45c4f861c96e0c40982e263e",
+  "summary": "fix(admin-panel): keep the nav width when tables hold long values",
+  "description": "Because:\n\n* Long event names in Account History squeezed the admin panel nav\n* The main column could not get narrower than its widest table\n\nThis commit:\n\n* Lets the main column shrink, so the nav keeps its width\n* Scrolls the wide Account page tables and the blocklist table in the box\n* Adds Account stories in AppLayout with short and long event names\n\nCloses FXA-15456",
+  "timestamp": 1797888289000,
+  "storybooks": [
+    "fxa-admin-panel"
+  ],
+  "deployDir": "deploy/"
+}
