@@ -615,10 +615,11 @@ module.exports = ({
     const uid = hex(grant.userId);
     const oauthClientId = hex(grant.clientId);
 
-    req.emitMetricsEvent('token.created', {
-      service: oauthClientId,
-      uid,
-    });
+    // `request.app.isMetricsEnabled` memoizes on first read, and grants without a
+    // session token carry no credentials to resolve a uid from. Stash it before
+    // the first Glean call or an opted-out account caches as opted in.
+    req.app.metricsEventUid = uid;
+
     const reason = params.reason
       ? `${params.grant_type}:${params.reason}`
       : params.grant_type;
@@ -926,12 +927,6 @@ module.exports = ({
 
           // We emit the `account.signed`
           // event to signal to the flow it has been completed (see flowCompleteSignal).
-          // A "fxa_activity - cert_signed" event will be emitted since
-          // "account.signed" is mapped to it.  And cert_signed is used in a
-          // rollup to generate the "fxa_activity - active" event in Amplitude
-          // (ref: https://bugzilla.mozilla.org/show_bug.cgi?id=1632635), where
-          // we need the 'service' event property to distinguish between sync
-          // and browser.
           if (
             scopeSet.contains(OAUTH_SCOPE_OLD_SYNC) &&
             // Desktop requests a profile scope token before adding the device
@@ -941,22 +936,10 @@ module.exports = ({
             // made by both desktop and fenix.
             !scopeSet.contains('profile')
           ) {
-            // For desktop, the 'service' parameter for this event gets
-            // special-cased to 'sync' so that it matches its pre-oauth
-            // `/certificate/sign` event. (Note: `/certificate/sign` is now removed.)
-            // ref: https://github.com/mozilla/fxa/pull/6581#issuecomment-702248031
-            // Otherwise, for mobile browsers, just use the existing client ID
-            // to service name mapping used in the metrics code (see the
-            // OAUTH_CLIENT_IDS config value). #5143
-            const service = config
-              .get('oauth.oldSyncClientIds')
-              .includes(req.payload.client_id)
-              ? 'sync'
-              : req.payload.client_id;
             await req.emitMetricsEvent('account.signed', {
               uid: uid,
               device_id: sessionToken.deviceId,
-              service,
+              service: req.payload.client_id,
             });
           }
         } catch (ex) {}

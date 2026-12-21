@@ -499,15 +499,6 @@ const conf = (module.exports = convict({
     env: 'FXA_OAUTH_CLIENT_ID',
     format: String,
   },
-  oauth_client_id_map: {
-    default: {
-      dcdb5ae7add825d2: '123done',
-      '325b4083e32fe8e7': '321done',
-    },
-    doc: 'Mappings from client id to service name: { "id1": "name-1", "id2": "name-2" }',
-    env: 'OAUTH_CLIENT_IDS',
-    format: Object,
-  },
   oauth_url: {
     default: 'http://localhost:9000',
     doc: 'The url of the Firefox Account OAuth server',
