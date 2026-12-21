@@ -1,0 +1,10 @@
+{
+  "commit": "300332cbdc7f6efc77b2d6626ccb11a15f410d59",
+  "summary": "feat(settings): send reset events from entry, OTP and 2FA pages",
+  "description": "Because:\n\n- The reset auth-machine slice exists, but no reset page sends it events.\n\nThis commit:\n\n- Sends reset slice events from six reset containers when the reset flow is on.\n- Keeps the auth-client calls and the flag-off navigation unchanged.\n- Adds flag off and on container tests beside each container.\n\nCloses FXA-15377",
+  "timestamp": 1797868057000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
