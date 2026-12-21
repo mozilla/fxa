@@ -13,7 +13,7 @@ import {
   signinSlice,
 } from './signin-slice';
 import { AUTH_MACHINE_SLICES } from './slices';
-import type { AuthMachineEvent, Transition } from './types';
+import type { AuthEffect, AuthMachineEvent, Transition } from './types';
 import type { EffectEnv } from './effects';
 import { createMockSigninWebIntegration } from '../../pages/Signin/mocks';
 import { toSigninFacts } from '../../pages/Signin/routeSignin';
@@ -86,6 +86,10 @@ function reduce(
   context: Record<string, unknown> = {}
 ): Transition | null {
   return signinSlice.reduce({ name, context }, event, f);
+}
+
+function nav(to: string, state?: unknown, replace?: boolean): AuthEffect {
+  return { type: 'NAVIGATE', to, state, replace, withQuery: true };
 }
 
 function summary(t: Transition | null): Record<string, unknown> | null {
@@ -300,7 +304,10 @@ describe('signinSlice', () => {
         { type: 'TOTP_DETECTED' },
         facts(),
         {},
-        { name: 'verify.totp', effects: [] },
+        {
+          name: 'verify.totp',
+          effects: [nav('/signin_totp_code')],
+        },
       ],
       [
         'TOTP CODE_VERIFIED routes as verified',
@@ -329,7 +336,11 @@ describe('signinSlice', () => {
         { type: 'TROUBLE' },
         facts(),
         { aalUpgrade: true },
-        { name: 'verify.recoveryChoice', aalUpgrade: true, effects: [] },
+        {
+          name: 'verify.recoveryChoice',
+          aalUpgrade: true,
+          effects: [nav('/signin_recovery_choice')],
+        },
       ],
       [
         'USE_DIFFERENT_ACCOUNT leaves for the index with prefillEmail',
@@ -341,7 +352,7 @@ describe('signinSlice', () => {
           name: SIGNIN_DONE,
           to: '/',
           state: { prefillEmail: 'user@example.com' },
-          effects: [],
+          effects: [nav('/', { prefillEmail: 'user@example.com' })],
         },
       ],
       [
@@ -350,7 +361,7 @@ describe('signinSlice', () => {
         { type: 'SIGNED_OUT' },
         facts(),
         {},
-        { name: SIGNIN_DONE, to: '/', effects: [] },
+        { name: SIGNIN_DONE, to: '/', effects: [nav('/')] },
       ],
       [
         'CHOOSE_RECOVERY_CODE to the recovery code page',
@@ -501,11 +512,14 @@ describe('signinSlice', () => {
     ])('STATE_LOST in %s leaves for the given page', (name) => {
       expect(reduce(name, { type: 'STATE_LOST', to: '/' })).toEqual({
         state: { name: SIGNIN_DONE, context: { to: '/' } },
-        effects: [],
+        effects: [nav('/')],
       });
-      expect(reduce(name, { type: 'STATE_LOST', to: '/signin' })).toEqual({
-        state: { name: SIGNIN_DONE, context: { to: '/signin' } },
-        effects: [],
+      const state = { localizedErrorMessage: 'Sign in again' };
+      expect(
+        reduce(name, { type: 'STATE_LOST', to: '/signin', state })
+      ).toEqual({
+        state: { name: SIGNIN_DONE, context: { to: '/signin', state } },
+        effects: [nav('/signin', state)],
       });
     });
 
@@ -562,19 +576,13 @@ describe('signinSlice', () => {
             requiresPasswordForLogin: true,
           })
         );
+        const state = { passwordCreationReason: 'otp' };
         expect(t).toEqual({
           state: {
             name: SIGNIN_DONE,
-            context: {
-              nav: expect.objectContaining({
-                category: 'set-password',
-                to: `/post_verify/set_password${QP}`,
-                replace: true,
-                syncState: { passwordCreationReason: 'otp' },
-              }),
-            },
+            context: { to: '/post_verify/set_password', state },
           },
-          effects: [],
+          effects: [nav('/post_verify/set_password', state, true)],
         });
       });
 
@@ -588,7 +596,16 @@ describe('signinSlice', () => {
           }),
           { aalUpgrade: true }
         );
-        expect(summary(t)?.category).toBe('set-password');
+        expect(t?.state.context?.to).toBe('/post_verify/set_password');
+      });
+
+      it('routes without the third-party flag when no password is needed', () => {
+        const t = reduce(
+          'verify.totp',
+          { type: 'CODE_VERIFIED' },
+          unverified({ isSync: true, isSignInWithThirdPartyAuth: true })
+        );
+        expect(summary(t)?.category).toBe('pair');
       });
 
       it('is skipped in the token code state', () => {
@@ -782,6 +799,45 @@ describe('signinSlice', () => {
       ).toEqual({
         followUp: { type: 'OAUTH_FAILED', errno: error.errno, error },
       });
+    });
+
+    it('runs CODE_VERIFIED decisions as SIGNIN_OK', async () => {
+      const decision = { kind: 'navigate' };
+      mockExecuteDecision.mockResolvedValueOnce({ error: undefined });
+
+      expect(await execute({ type: 'CODE_VERIFIED' }, decision)).toEqual({
+        error: undefined,
+      });
+      expect(mockExecuteDecision).toHaveBeenCalledWith(
+        expect.anything(),
+        toSigninFacts(secrets),
+        decision
+      );
+    });
+
+    it('runs the transition effects, giving verify routes the signinState secret', async () => {
+      const navigateWithQuery = jest.fn();
+      const signinState = { sessionToken: MOCK_SESSION_TOKEN };
+      await signinSlice.execute!(
+        {
+          state: { name: 'verify.totp', context: {} },
+          effects: [
+            nav('/signin_totp_code'),
+            nav('/', { prefillEmail: 'user@example.com' }),
+          ],
+        },
+        { type: 'TOTP_DETECTED' },
+        { signinState },
+        { navigateWithQuery } as unknown as EffectEnv
+      );
+      expect(navigateWithQuery.mock.calls).toEqual([
+        ['/signin_totp_code', { state: signinState, replace: undefined }],
+        [
+          '/',
+          { state: { prefillEmail: 'user@example.com' }, replace: undefined },
+        ],
+      ]);
+      expect(mockExecuteDecision).not.toHaveBeenCalled();
     });
 
     it('returns the carried error on a follow-up without running effects again', async () => {

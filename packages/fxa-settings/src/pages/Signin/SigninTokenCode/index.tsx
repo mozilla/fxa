@@ -8,6 +8,7 @@ import { FtlMsg } from 'fxa-react/lib/utils';
 import {
   isWebIntegration,
   useAuthClient,
+  useConfig,
   useFtlMsgResolver,
   useSession,
 } from '../../../models';
@@ -24,8 +25,12 @@ import AppLayout from '../../../components/AppLayout';
 import { SigninTokenCodeProps } from './interfaces';
 import { AuthUiErrors } from '../../../lib/auth-errors/auth-errors';
 import { handleNavigation } from '../utils';
+import { toSigninFacts } from '../routeSignin';
+import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
+import { isSigninMachineEnabled } from '../../../lib/auth-machine/flag';
 import { getLocalizedErrorMessage } from '../../../lib/error-utils';
 import { useWebRedirect, useThrottle } from '../../../lib/hooks';
+import { useMounted } from '../../../lib/hooks/useMounted';
 import Banner, { ResendCodeSuccessBanner } from '../../../components/Banner';
 
 export const viewName = 'signin-token-code';
@@ -46,6 +51,7 @@ const SigninTokenCode = ({
   const session = useSession();
   const location = useLocation();
   const navigate = useNavigate();
+  const mounted = useMounted();
 
   const {
     email,
@@ -67,6 +73,11 @@ const SigninTokenCode = ({
   const { isThrottled, startThrottle } = useThrottle();
 
   const authClient = useAuthClient();
+  const config = useConfig();
+  const machine = useAuthMachine();
+  const machineOn =
+    isSigninMachineEnabled(integration, location.search, config) &&
+    machine?.state?.name === 'verify.tokenCode';
   const webRedirectCheck = useWebRedirect(integration.data.redirectTo);
   const redirectTo =
     isWebIntegration(integration) && webRedirectCheck?.isValid
@@ -197,7 +208,20 @@ const SigninTokenCode = ({
 
         await GleanMetrics.isDone();
 
-        const { error: navError } = await handleNavigation(navigationOptions);
+        // After a TOTP redirect, the machine would read this event as the second factor.
+        if (machineOn && !mounted.current) {
+          return;
+        }
+
+        const { error: navError } = machineOn
+          ? await machine.send(
+              {
+                type: 'CODE_VERIFIED',
+                facts: toSigninFacts(navigationOptions),
+              },
+              navigationOptions
+            )
+          : await handleNavigation(navigationOptions);
         if (navError) {
           setLocalizedErrorBannerMessage(
             getLocalizedErrorMessage(ftlMsgResolver, navError)
@@ -238,6 +262,9 @@ const SigninTokenCode = ({
       isSignInWithThirdPartyAuth,
       onSessionVerified,
       startThrottle,
+      machine,
+      machineOn,
+      mounted,
       authClient,
     ]
   );
