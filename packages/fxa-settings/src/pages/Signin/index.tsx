@@ -28,6 +28,9 @@ import { shouldShowPasskeySignin } from '../../lib/passkeys';
 import { isWebAuthnSupported } from '../../lib/passkeys/webauthn';
 import { SigninFormData, SigninLocationState, SigninProps } from './interfaces';
 import { handleNavigation } from './utils';
+import { toSigninFacts } from './routeSignin';
+import { useAuthMachine } from '../../lib/auth-machine/useAuthMachine';
+import { isSigninMachineEnabled } from '../../lib/auth-machine/flag';
 import { isWafBlockedError } from 'fxa-auth-client/browser';
 import {
   getLocalizedErrorMessage,
@@ -72,6 +75,12 @@ const Signin = ({
   const webRedirectCheck = useWebRedirect(integration.data.redirectTo);
   const sensitiveDataClient = useSensitiveDataClient();
   const authClient = useAuthClient();
+  const machine = useAuthMachine();
+  const machineOn = isSigninMachineEnabled(
+    integration,
+    location.search,
+    config
+  );
 
   // Hide the CTA when we know WebAuthn is unsupported in this browser, rather
   // than showing a button that can only fail on click.
@@ -200,7 +209,18 @@ const Signin = ({
             authClient,
           };
 
-          const { error: navError } = await handleNavigation(navigationOptions);
+          const { error: navError } =
+            // Only authenticating accepts SIGNIN_OK. After a thrown navigation the
+            // state has moved on, so a retry takes the legacy path.
+            machineOn && machine?.state?.name === 'authenticating'
+              ? await machine.send(
+                  {
+                    type: 'SIGNIN_OK',
+                    facts: toSigninFacts(navigationOptions),
+                  },
+                  navigationOptions
+                )
+              : await handleNavigation(navigationOptions);
           if (navError) {
             setLocalizedBannerError(
               getLocalizedErrorMessage(ftlMsgResolver, navError)
@@ -321,6 +341,8 @@ const Signin = ({
       sensitiveDataClient,
       isServiceWithEmailVerification,
       authClient,
+      machine,
+      machineOn,
     ]
   );
 

@@ -129,7 +129,7 @@ export async function handleNavigation(navigationOptions: NavigationOptions) {
 
 // Effect order: fxaLogin, finishOAuthFlowHandler (with its Glean error),
 // sessionResendVerifyCode, fxaOAuthLogin, then navigation.
-async function executeSigninDecision(
+export async function executeSigninDecision(
   options: NavigationOptions,
   facts: SigninFacts,
   decision: SigninDecision
