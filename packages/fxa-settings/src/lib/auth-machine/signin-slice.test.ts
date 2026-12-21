@@ -345,8 +345,8 @@ describe('signinSlice', () => {
         'verify.recoveryChoice',
         { type: 'CHOOSE_RECOVERY_PHONE' },
         facts(),
-        {},
-        { name: 'verify.recoveryPhone', effects: [] },
+        { aalUpgrade: true },
+        { name: 'verify.recoveryPhone', aalUpgrade: true, effects: [] },
       ],
       [
         'BACK to the TOTP page, keeping aalUpgrade',
@@ -369,8 +369,8 @@ describe('signinSlice', () => {
         'verify.recoveryCode',
         { type: 'USE_RECOVERY_PHONE' },
         facts(),
-        {},
-        { name: 'verify.recoveryPhone', effects: [] },
+        { aalUpgrade: true },
+        { name: 'verify.recoveryPhone', aalUpgrade: true, effects: [] },
       ],
       [
         'recovery phone CODE_VERIFIED routes as TOTP',
@@ -385,8 +385,8 @@ describe('signinSlice', () => {
         'verify.recoveryPhone',
         { type: 'USE_RECOVERY_CODE' },
         facts(),
-        {},
-        { name: 'verify.recoveryCode', effects: [] },
+        { aalUpgrade: true },
+        { name: 'verify.recoveryCode', aalUpgrade: true, effects: [] },
       ],
       [
         'OAUTH_RESOLVED with errno 138 to the token code page',
@@ -601,6 +601,18 @@ describe('signinSlice', () => {
             to: '/settings',
           });
           expect(t?.effects).toEqual([]);
+        }
+      );
+
+      it.each<SigninStateName>(['verify.recoveryCode', 'verify.recoveryPhone'])(
+        'CODE_VERIFIED in %s returns to settings',
+        (name) => {
+          const t = reduce(name, { type: 'CODE_VERIFIED' }, facts(), {
+            aalUpgrade: true,
+          });
+          expect(t?.state.context?.nav).toMatchObject({
+            category: 'settings-aal-return',
+          });
         }
       );
     });
