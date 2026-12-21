@@ -1,0 +1,268 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+import { needsPasswordAfterSecondFactor } from '../../pages/Signin/needsPasswordAfterSecondFactor';
+import {
+  NavPlan,
+  OAuthDecision,
+  OAuthFinishResult,
+  OAuthMode,
+  routeOAuthResult,
+  routeSignin,
+  SigninDecision,
+  SigninFacts,
+} from '../../pages/Signin/routeSignin';
+import { AuthUiErrorNos, AuthUiErrors } from '../auth-errors/auth-errors';
+import { OAUTH_ERRORS } from '../oauth/oauth-errors';
+import type { AuthMachineSlice, AuthMachineState, Transition } from './types';
+
+type Fields = Record<string, unknown>;
+
+export type SigninStateName =
+  | 'authenticating'
+  | 'unblock'
+  | 'verify.tokenCode'
+  | 'verify.totp'
+  | 'verify.recoveryChoice'
+  | 'verify.recoveryCode'
+  | 'verify.recoveryPhone'
+  | 'resolving';
+
+/** The state after a transition that leaves the sign-in routes. */
+export const SIGNIN_DONE = 'signin.done';
+
+/** The post-2FA set-password rule needs requiresPasswordForLogin, which SigninFacts lacks. */
+export type SigninSliceFacts = SigninFacts & {
+  requiresPasswordForLogin: boolean;
+};
+
+const ROUTES: Record<string, SigninStateName> = {
+  '/signin': 'authenticating',
+  '/oauth/signin': 'authenticating',
+  '/force_auth': 'authenticating',
+  '/oauth/force_auth': 'authenticating',
+  '/signin_unblock': 'unblock',
+  '/signin_token_code': 'verify.tokenCode',
+  '/signin_totp_code': 'verify.totp',
+  '/signin_recovery_choice': 'verify.recoveryChoice',
+  '/signin_recovery_code': 'verify.recoveryCode',
+  '/signin_recovery_phone': 'verify.recoveryPhone',
+};
+
+const SECOND_FACTOR_STATES: SigninStateName[] = [
+  'verify.totp',
+  'verify.recoveryChoice',
+  'verify.recoveryCode',
+  'verify.recoveryPhone',
+];
+
+function go(name: SigninStateName, context: Fields = {}): Transition {
+  return { state: { name, context }, effects: [] };
+}
+
+function leave(context: Fields): Transition {
+  return { state: { name: SIGNIN_DONE, context }, effects: [] };
+}
+
+function stayWithError(
+  state: AuthMachineState,
+  decision: SigninDecision | OAuthDecision,
+  error: Transition['error']
+): Transition {
+  return {
+    state: { ...state, context: { ...state.context, decision } },
+    effects: [],
+    error,
+  };
+}
+
+function errorForErrno(errno: unknown): Transition['error'] {
+  return (AuthUiErrorNos[errno as number] ??
+    Object.values(OAUTH_ERRORS).find((e) => e.errno === errno) ??
+    AuthUiErrors.UNEXPECTED_ERROR) as Transition['error'];
+}
+
+function toNavTarget(
+  decision: SigninDecision | OAuthDecision,
+  nav: NavPlan
+): Transition {
+  switch (nav.category) {
+    case 'verify-token-code':
+      return go('verify.tokenCode', { decision });
+    case 'verify-totp':
+      return go('verify.totp', { decision });
+    default:
+      return leave({ decision, nav });
+  }
+}
+
+function afterSignin(state: AuthMachineState, facts: SigninFacts): Transition {
+  const decision = routeSignin(facts);
+  switch (decision.kind) {
+    case 'error':
+      return stayWithError(
+        state,
+        decision,
+        OAUTH_ERRORS[decision.error] as Transition['error']
+      );
+    case 'oauth-resolve':
+      return go('resolving', {
+        decision,
+        returnTo: state.name,
+        mode: decision.mode,
+      });
+    case 'navigate':
+      return toNavTarget(decision, decision.nav);
+  }
+}
+
+// Same order as the second-factor pages: set-password first, then routeSignin.
+function afterSecondFactor(
+  state: AuthMachineState,
+  facts: SigninSliceFacts
+): Transition {
+  const passwordCreationReason = needsPasswordAfterSecondFactor({
+    isPasswordlessOtpSignin: facts.isPasswordlessOtpSignin,
+    isSignInWithThirdPartyAuth: facts.isSignInWithThirdPartyAuth,
+    requiresPasswordForLogin: facts.requiresPasswordForLogin,
+  });
+  if (passwordCreationReason) {
+    return leave({
+      nav: {
+        category: 'set-password',
+        to: `/post_verify/set_password${facts.queryParams}`,
+        hard: false,
+        replace: true,
+        state: 'signin+sync',
+        syncState: { passwordCreationReason },
+        ignoresPerformNavigation: true,
+      } satisfies NavPlan,
+    });
+  }
+  return afterCodeVerified(state, facts);
+}
+
+function afterCodeVerified(
+  state: AuthMachineState,
+  facts: SigninFacts
+): Transition {
+  return afterSignin(state, {
+    ...facts,
+    emailVerified: true,
+    sessionVerified: true,
+    isSessionAALUpgrade:
+      facts.isSessionAALUpgrade || !!state.context?.aalUpgrade,
+  });
+}
+
+function afterOAuthResolved(
+  state: AuthMachineState,
+  result: OAuthFinishResult,
+  facts: SigninFacts
+): Transition {
+  const decision = routeOAuthResult(
+    facts,
+    state.context?.mode as OAuthMode,
+    result
+  );
+  if (decision.kind === 'navigate') {
+    return toNavTarget(decision, decision.nav);
+  }
+  return {
+    ...go(state.context?.returnTo as SigninStateName, { decision }),
+    error:
+      decision.error === 'passthrough'
+        ? errorForErrno(result.ok ? undefined : result.errno)
+        : (OAUTH_ERRORS[decision.error] as Transition['error']),
+  };
+}
+
+export function reduceSignin(
+  state: AuthMachineState,
+  event: Fields & { type: string },
+  facts: SigninSliceFacts
+): Transition | null {
+  const context = state.context ?? {};
+  const aalUpgrade = context.aalUpgrade ? { aalUpgrade: true } : {};
+  const { type } = event;
+
+  if (
+    type === 'STATE_LOST' &&
+    state.name.startsWith('verify.') &&
+    (event.to === '/' || event.to === '/signin')
+  ) {
+    return leave({ to: event.to });
+  }
+
+  switch (`${state.name} ${type}`) {
+    case 'authenticating SIGNIN_OK':
+    case 'authenticating CACHED_SIGNIN_OK':
+    case 'unblock UNBLOCK_OK':
+      return afterSignin(state, facts);
+    case 'authenticating SIGNIN_BLOCKED':
+      return go('unblock');
+    case 'unblock UNBLOCK_REJECTED':
+      return go('authenticating');
+
+    case 'verify.tokenCode CODE_VERIFIED':
+      return afterCodeVerified(state, facts);
+    case 'verify.tokenCode TOTP_DETECTED':
+      return go('verify.totp');
+
+    case 'verify.totp CODE_VERIFIED':
+    case 'verify.recoveryCode CODE_VERIFIED':
+    case 'verify.recoveryPhone CODE_VERIFIED':
+      return afterSecondFactor(state, facts);
+    case 'verify.totp TROUBLE':
+      return go('verify.recoveryChoice', aalUpgrade);
+    case 'verify.totp USE_DIFFERENT_ACCOUNT':
+      return leave({ to: '/', state: { prefillEmail: event.email } });
+    case 'verify.totp SIGNED_OUT':
+      return leave({ to: '/' });
+
+    case 'verify.recoveryChoice CHOOSE_RECOVERY_CODE':
+    case 'verify.recoveryPhone USE_RECOVERY_CODE':
+      return go('verify.recoveryCode', aalUpgrade);
+    case 'verify.recoveryChoice CHOOSE_RECOVERY_PHONE':
+    case 'verify.recoveryCode USE_RECOVERY_PHONE':
+      return go('verify.recoveryPhone', aalUpgrade);
+    case 'verify.recoveryChoice BACK':
+      return go('verify.totp', aalUpgrade);
+
+    case 'resolving OAUTH_RESOLVED':
+      return afterOAuthResolved(
+        state,
+        event.result as OAuthFinishResult,
+        facts
+      );
+    case 'resolving OAUTH_FAILED':
+      return {
+        ...go(context.returnTo as SigninStateName),
+        error: errorForErrno(event.errno),
+      };
+  }
+  return null;
+}
+
+export const signinSlice: AuthMachineSlice = {
+  name: 'signin',
+  flows: ['signin', 'signinSync', 'signinOAuth'],
+  stateFromRoute(pathname, locationState) {
+    const name = ROUTES[pathname.replace(/\/$/, '')];
+    if (!name) return null;
+    const ls = locationState as
+      | (Fields & { signinState?: Fields })
+      | null
+      | undefined;
+    const isAALUpgrade =
+      SECOND_FACTOR_STATES.includes(name) &&
+      (ls?.isSessionAALUpgrade === true ||
+        ls?.signinState?.isSessionAALUpgrade === true);
+    // Location state holds tokens, so only the AAL flag is copied.
+    return { name, context: isAALUpgrade ? { aalUpgrade: true } : {} };
+  },
+  reduce(state, event, facts) {
+    return reduceSignin(state, event, facts as SigninSliceFacts);
+  },
+};
