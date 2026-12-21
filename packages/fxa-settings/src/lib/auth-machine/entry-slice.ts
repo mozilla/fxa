@@ -196,7 +196,10 @@ export function reduceEntry(
         ? {
             ...go('identifying.unsupportedContext'),
             effects: [
-              { type: 'HARD_NAVIGATE', to: '/update_firefox', replace: true },
+              {
+                type: 'HARD_NAVIGATE',
+                to: `/update_firefox${facts.queryParams ?? ''}`,
+              },
             ],
           }
         : null;

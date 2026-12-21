@@ -290,13 +290,19 @@ describe('entrySlice', () => {
         summary(
           reduce('identifying.emailFirst', {
             type: 'FXA_STATUS_CHANGED',
-            facts: { isUnsupportedContext: true },
+            facts: {
+              isUnsupportedContext: true,
+              queryParams: '?context=fx_desktop_v1&service=sync',
+            },
           })
         )
       ).toEqual({
         name: 'identifying.unsupportedContext',
         effects: [
-          { type: 'HARD_NAVIGATE', to: '/update_firefox', replace: true },
+          {
+            type: 'HARD_NAVIGATE',
+            to: '/update_firefox?context=fx_desktop_v1&service=sync',
+          },
         ],
         errno: undefined,
       });
