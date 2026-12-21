@@ -1,8 +1,8 @@
 {
-  "commit": "68a75d2a7c0fa259a6034dfd2a3b766eba1979ae",
-  "summary": "feat(settings): send signup auth-machine events from the Signup page (#22063)",
-  "description": "Because:\n\n* The Signup page sends no events to the signup auth-machine slice.\n\nThis commit:\n\n* Sends the signup entry events from the Signup container when the\n  signup flow flag is on\n* Sends SIGNUP_OK and CHANGE_EMAIL from the Signup page\n* Passes the query string to the auth machine as a fact from App\n* Keeps the legacy navigation unchanged when the flag is off\n\nCloses FXA-15391\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797877600000,
+  "commit": "5d4899f1a5d332d072a3f7f342939095caa4e6e2",
+  "summary": "feat(settings): add the sign-in slice to the auth machine (#22061)",
+  "description": "* feat(settings): add the sign-in slice to the auth machine\n\nBecause:\n\n* The auth machine needs a sign-in slice before the sign-in pages can use it.\n\nThis commit:\n\n* Adds signinSlice with a route adapter for the 10 sign-in paths.\n* Adds a pure reducer that calls routeSignin, routeOAuthResult and needsPasswordAfterSecondFactor.\n* Keeps the AAL upgrade flag from location state and no tokens.\n* Does not register the slice in AUTH_MACHINE_SLICES.\n\nCloses FXA-15381\n\n* test(settings): cover the AAL flag on sign-in recovery transitions\n\nBecause:\n\n* No test held aalUpgrade on CHOOSE_RECOVERY_PHONE, USE_RECOVERY_CODE\n  or USE_RECOVERY_PHONE, or the AAL return after CODE_VERIFIED in the\n  recovery code and recovery phone states. Dropping the flag on the\n  recovery path failed no test.\n\nThis commit:\n\n* Runs the three recovery switch rows with aalUpgrade set and expects\n  it to carry.\n* Checks that CODE_VERIFIED in verify.recoveryCode and\n  verify.recoveryPhone with aalUpgrade gives settings-aal-return.\n\n---------\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>\nCo-authored-by: Vijay Budhram <vbudhram@gmail.com>",
+  "timestamp": 1797877702000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
