@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Storybooks for commit 7963e84a2d63f08d051b32b665744dc7eb54a8fe</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.6;
+    }
+    h1 { font-size: 1.5rem; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 0.75rem 0; }
+    a { color: #0969da; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    dl { margin-top: 2rem; }
+    dt { font-weight: 600; margin-top: 1rem; color: #333; }
+    dd { margin: 0.25rem 0 0 0; color: #666; }
+    pre { margin: 0; white-space: pre-wrap; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <h1>Storybooks for commit 7963e84a2d63f08d051b32b665744dc7eb54a8fe</h1>
+  <ul>
+    <li><a href="./fxa-settings/">fxa-settings</a></li>
+  </ul>
+  <dl>
+    <dt>Date</dt>
+    <dd>12/21/2026, 3:41:32 PM UTC</dd>
+    <dt>Summary</dt>
+    <dd><pre>feat(settings): send signup auth-machine events from the Signup page</pre></dd>
+    <dt>Description</dt>
+    <dd><pre>Because:
+
+* The Signup page sends no events to the signup auth-machine slice.
+
+This commit:
+
+* Sends the signup entry events from the Signup container when the
+  signup flow flag is on
+* Sends SIGNUP_OK and CHANGE_EMAIL from the Signup page
+* Passes the query string to the auth machine as a fact from App
+* Keeps the legacy navigation unchanged when the flag is off
+
+Closes FXA-15391</pre></dd>
+  </dl>
+</body>
+</html>
