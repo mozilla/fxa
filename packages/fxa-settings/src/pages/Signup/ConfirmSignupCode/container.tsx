@@ -27,6 +27,8 @@ import OAuthDataError from '../../../components/OAuthDataError';
 import { QueryParams } from '../../..';
 import GleanMetrics from '../../../lib/glean';
 import AppLayout from '../../../components/AppLayout';
+import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
+import { useAuthMachineFlow } from '../../../lib/auth-machine/flag';
 
 function getAccountInfo(
   emailFromLocationState?: string,
@@ -83,6 +85,8 @@ const SignupConfirmCodeContainer = ({
     uid: uidFromLocationState,
   } = location.state || {};
   const navigateWithQuery = useNavigateWithQuery();
+  const machine = useAuthMachine();
+  const machineOn = useAuthMachineFlow('signup');
 
   // If a user tries to signin and they haven't verified their account yet, we pass
   // this state through router state and redirect here. Otherwise, we read from localStorage.
@@ -132,30 +136,38 @@ const SignupConfirmCodeContainer = ({
         'signin-recovery-error',
         'Something went wrong. Please sign in again.'
       );
-      navigateWithQuery('/signin', {
-        state: { localizedErrorMessage },
-      });
+      if (machineOn && machine?.state) {
+        machine.send({ type: 'OAUTH_RECOVERY_FAILED', localizedErrorMessage });
+      } else {
+        navigateWithQuery('/signin', {
+          state: { localizedErrorMessage },
+        });
+      }
     }
-  }, [recoveryFailed, ftlMsg, navigateWithQuery]);
+  }, [recoveryFailed, ftlMsg, navigateWithQuery, machineOn, machine]);
 
   // Handle email bounces
   useEffect(() => {
     if (hasHardBounce) {
-      const hasBounced = true;
-      // if arriving from signup, return to '/' and allow user to signup with another email
-      if (origin === 'signup') {
-        navigateWithQuery('/', {
-          state: {
-            hasBounced,
-            prefillEmail: email,
-          },
-        });
+      if (machineOn && machine?.state) {
+        machine.send({ type: 'EMAIL_BOUNCED', email });
       } else {
-        // if not arriving from signup, redirect to signin_bounced for support info
-        navigateWithQuery('/signin_bounced');
+        const hasBounced = true;
+        // if arriving from signup, return to '/' and allow user to signup with another email
+        if (origin === 'signup') {
+          navigateWithQuery('/', {
+            state: {
+              hasBounced,
+              prefillEmail: email,
+            },
+          });
+        } else {
+          // if not arriving from signup, redirect to signin_bounced for support info
+          navigateWithQuery('/signin_bounced');
+        }
       }
     }
-  }, [hasHardBounce, origin, navigateWithQuery, email]);
+  }, [hasHardBounce, origin, navigateWithQuery, email, machineOn, machine]);
 
   // Redirect from an effect rather than during render. A concurrent root
   // commits asynchronously, so a render-phase navigation races the commit.
@@ -169,9 +181,22 @@ const SignupConfirmCodeContainer = ({
       !isOAuthNativeIntegration(integration)
     ) {
       // For OAuth Native flows, recovery is attempted instead.
-      navigateWithQuery('/');
+      if (machineOn && machine?.state) {
+        machine.send({ type: 'ACCOUNT_MISSING' });
+      } else {
+        navigateWithQuery('/');
+      }
     }
-  }, [integration, isRecovering, uid, sessionToken, email, navigateWithQuery]);
+  }, [
+    integration,
+    isRecovering,
+    uid,
+    sessionToken,
+    email,
+    navigateWithQuery,
+    machineOn,
+    machine,
+  ]);
 
   useEffect(() => {
     if (
@@ -185,14 +210,15 @@ const SignupConfirmCodeContainer = ({
       !isOAuthNativeIntegration(integration) &&
       (!keyFetchToken || !unwrapBKey)
     ) {
-      navigateWithQuery('/signin', {
-        state: {
-          localizedErrorMessage: ftlMsg.getMsg(
-            'signin-code-expired-error',
-            'Code expired. Please sign in again.'
-          ),
-        },
-      });
+      const localizedErrorMessage = ftlMsg.getMsg(
+        'signin-code-expired-error',
+        'Code expired. Please sign in again.'
+      );
+      if (machineOn && machine?.state) {
+        machine.send({ type: 'KEYS_LOST', localizedErrorMessage });
+      } else {
+        navigateWithQuery('/signin', { state: { localizedErrorMessage } });
+      }
     }
   }, [
     integration,
@@ -206,6 +232,8 @@ const SignupConfirmCodeContainer = ({
     unwrapBKey,
     ftlMsg,
     navigateWithQuery,
+    machineOn,
+    machine,
   ]);
 
   const cmsInfo = integration?.getCmsInfo();

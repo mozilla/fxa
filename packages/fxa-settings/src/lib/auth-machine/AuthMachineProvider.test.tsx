@@ -4,7 +4,7 @@
 
 import React from 'react';
 import { act, render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router';
+import { MemoryRouter, NavigateFunction, useNavigate } from 'react-router';
 import { AppContext } from '../../models';
 import { mockAppContext } from '../../models/mocks';
 import { AuthUiErrors } from '../auth-errors/auth-errors';
@@ -168,6 +168,41 @@ describe('AuthMachineProvider', () => {
     });
     expect(screen.getByText('state: tokenCode')).toBeInTheDocument();
     expect(dataset.authMachineState).toBe('tokenCode');
+  });
+
+  it('takes the route state again after a browser Back', async () => {
+    let routerNavigate: NavigateFunction;
+    const NavigateProbe = () => {
+      routerNavigate = useNavigate();
+      return null;
+    };
+    const env = {
+      ...createEnv(),
+      navigate: jest.fn((to, options) => routerNavigate(to, options)),
+    } as unknown as EffectEnv;
+    const config = {
+      ...getDefault(),
+      featureFlags: { authStateMachineFlows: ['signin'] },
+    };
+    render(
+      <AppContext.Provider value={mockAppContext({ config })}>
+        <MemoryRouter initialEntries={['/signin']}>
+          <AuthMachineProvider slices={[createSlice()]} env={env}>
+            <NavigateProbe />
+            <Probe />
+          </AuthMachineProvider>
+        </MemoryRouter>
+      </AppContext.Provider>
+    );
+
+    await act(async () => {
+      await machine!.send({ type: 'SUBMIT' });
+    });
+    expect(screen.getByText('state: tokenCode')).toBeInTheDocument();
+
+    act(() => routerNavigate(-1));
+
+    expect(screen.getByText('state: enterPassword')).toBeInTheDocument();
   });
 
   it('resolves {} and calls nothing when the slice flow is disabled', async () => {
