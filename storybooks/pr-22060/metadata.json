@@ -1,8 +1,8 @@
 {
-  "commit": "8e3e967eb812f3ae1cf3f73674c184a529c24c3a",
+  "commit": "731dd9e5f916e5a04da0741f8b5e38eea2b736cd",
   "summary": "refactor(settings): extract third-party callback phase decision",
   "description": "Because:\n\n* The third-party callback phase decision was inline and hard to test.\n\nThis commit:\n\n* Adds thirdPartyCallbackPhase, a pure function for the callback phases\n* Reads the state nonce through a getter, only for the nonce check\n* Moves the provider-error branch into verifyThirdPartyAuthResponse\n* Adds a table test for every phase\n\nCloses FXA-15372",
-  "timestamp": 1797867482000,
+  "timestamp": 1797870416000,
   "storybooks": [
     "fxa-settings"
   ],
