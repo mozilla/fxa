@@ -44,9 +44,7 @@ describe('dropUnconsentedSyncScope', () => {
       ).toEqual({ scopes: [], droppedSyncScope: true });
     });
 
-    it('drops the Sync scope the server added for a keys_jwe flow, since a password is not Sync consent', () => {
-      // service=vpn + keys_jwe resolves to [apps/vpn, profile, apps/oldsync]
-      // via keysConditionalScope. The user never saw anything about Sync.
+    it('drops the Sync scope on a keys_jwe flow, since a password is not Sync consent', () => {
       expect(
         dropUnconsentedSyncScope({
           scopes: [VPN_SCOPE, 'profile', OAUTH_SCOPE_OLD_SYNC],

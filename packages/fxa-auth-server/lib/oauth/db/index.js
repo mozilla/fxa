@@ -12,7 +12,6 @@ const AccessToken = require('./accessToken');
 const { SHORT_ACCESS_TOKEN_TTL_IN_MS } = require('@fxa/accounts/oauth');
 const RefreshTokenMetadata = require('./refreshTokenMetadata');
 const { ConnectedServicesDb } = require('@fxa/accounts/connected-services');
-const resolveScopesForService = require('./resolve-scopes-for-service');
 
 const JWT_ACCESS_TOKENS_ENABLED = config.get(
   'oauthServer.jwtAccessTokens.enabled'
@@ -63,15 +62,6 @@ const EXCHANGE_SERVICE_FOR_CLIENT = new Map(
   Object.entries(config.get('oauthServer.exchange.serviceForClient') || {}).map(
     ([clientId, service]) => [clientId.toLowerCase(), service]
   )
-);
-
-// `/oauth/authorization` scope resolution: per-service base scope set,
-// plus a single conditional scope added when keysJwe is present.
-const AUTHORIZATION_SERVICE_SCOPES = config.get(
-  'oauthServer.authorization.serviceScopes'
-);
-const AUTHORIZATION_KEYS_CONDITIONAL_SCOPE = config.get(
-  'oauthServer.authorization.keysConditionalScope'
 );
 
 // Token-exchange consent-check outcomes. Callers in lib/routes/oauth/token.js
@@ -510,17 +500,6 @@ class OauthDB extends ConnectedServicesDb {
     return service && EXCHANGE_KNOWN_SERVICES.has(service)
       ? service
       : undefined;
-  }
-
-  // Server-side scope resolution when scope is missing, service is present,
-  // and the client is Firefox
-  resolveScopesForService(serviceName, withKeys) {
-    return resolveScopesForService(
-      AUTHORIZATION_SERVICE_SCOPES,
-      AUTHORIZATION_KEYS_CONDITIONAL_SCOPE,
-      serviceName,
-      withKeys
-    );
   }
 }
 

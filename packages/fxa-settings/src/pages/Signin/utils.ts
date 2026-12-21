@@ -185,14 +185,12 @@ export async function executeSigninDecision(
         );
       }
       if (oauth.sendFxaOAuthLogin && !finish.error) {
-        // Sync scoped keys come bundled with the code. `scope` is the
-        // server-resolved scope (ADR 0049).
+        // Sync scoped keys come bundled with the code.
         firefox.fxaOAuthLogin({
           action: 'signin',
           code: finish.code,
           redirect: finish.redirect,
           state: finish.state,
-          scope: finish.scope,
           services: integration.getWebChannelServices(),
         });
       }

@@ -188,11 +188,6 @@ export type FxAOAuthLogin = {
    * across platforms, and nest them under `services.sync`.
    */
   services?: WebChannelServices;
-  /**
-   * Space-separated list of granted scopes, sent so the browser knows
-   * which scopes were authorized in this flow; this implements ADR 0049.
-   */
-  scope?: string;
 };
 
 // ref: https://searchfox.org/mozilla-central/rev/82828dba9e290914eddd294a0871533875b3a0b5/services/fxaccounts/FxAccountsWebChannel.sys.mjs#230

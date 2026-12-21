@@ -9,7 +9,6 @@ import { Page, expect, test } from '../../lib/fixtures/standard';
 import { FirefoxCommand } from '../../lib/channels';
 import { enableTotpOnAccount } from '../../lib/pairing-helpers';
 import { gotoSyncSession } from '../../lib/sync-helpers';
-import { OLDSYNC_SCOPE } from '../../lib/scopes';
 import { EmailType } from '../../lib/email';
 import { signUpAndSwapPrimaryEmail } from '../../lib/primaryEmailSwap';
 import { BaseTarget, Credentials } from '../../lib/targets/base';
@@ -120,10 +119,7 @@ test.describe('severity-1 #smoke', () => {
         password,
       });
 
-      await signin.checkWebChannelMessageScope(
-        FirefoxCommand.OAuthLogin,
-        OLDSYNC_SCOPE
-      );
+      await signin.checkWebChannelMessage(FirefoxCommand.OAuthLogin);
 
       const newDeviceLogin = await target.emailClient.waitForEmail(
         email,
@@ -204,10 +200,7 @@ test.describe('severity-1 #smoke', () => {
 
       await passwordInput.fill(account.password);
       await page.getByTestId('continue-button').click();
-      await signin.checkWebChannelMessageScope(
-        FirefoxCommand.OAuthLogin,
-        OLDSYNC_SCOPE
-      );
+      await signin.checkWebChannelMessage(FirefoxCommand.OAuthLogin);
     });
 
     test('skips /signin_totp_code through the passkey fallback for a TOTP-enrolled Sync account', async ({
@@ -242,10 +235,7 @@ test.describe('severity-1 #smoke', () => {
         password,
       });
 
-      await signin.checkWebChannelMessageScope(
-        FirefoxCommand.OAuthLogin,
-        OLDSYNC_SCOPE
-      );
+      await signin.checkWebChannelMessage(FirefoxCommand.OAuthLogin);
       expect(page.url()).not.toContain('/signin_totp_code');
       expect(page.url()).not.toContain('/inline_totp_setup');
     });

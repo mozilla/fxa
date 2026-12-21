@@ -81,6 +81,7 @@ describe.each(testVersions)(
       try {
         await client.createAuthorizationCode({
           client_id: PUBLIC_CLIENT_ID,
+          scope: 'abc',
           state: 'xyz',
           assertion: 'a~b',
         });
@@ -95,6 +96,7 @@ describe.each(testVersions)(
       try {
         await client.createAuthorizationCode({
           client_id: PUBLIC_CLIENT_ID,
+          scope: 'abc',
           state: 'xyz',
           code_challenge: MOCK_CODE_CHALLENGE,
           code_challenge_method: 'S256',

@@ -22,7 +22,6 @@ import {
   gotoSyncSession,
   requestBrowserSignedInUser,
 } from '../../lib/sync-helpers';
-import { OLDSYNC_SCOPE } from '../../lib/scopes';
 import { BaseTarget, Credentials } from '../../lib/targets/base';
 import { TestAccountTracker } from '../../lib/testAccountTracker';
 import { SettingsPage } from '../../pages/settings';
@@ -124,10 +123,7 @@ test.describe('severity-1 #smoke', () => {
       await page.getByTestId('continue-button').click();
 
       await page.waitForURL(/inline_passwordless_sync_setup/);
-      await signin.checkWebChannelMessageScope(
-        FirefoxCommand.OAuthLogin,
-        OLDSYNC_SCOPE
-      );
+      await signin.checkWebChannelMessage(FirefoxCommand.OAuthLogin);
       await page.getByRole('button', { name: 'Enable passkey' }).click();
       await page.waitForURL(/settings/);
       await expect(
@@ -164,10 +160,7 @@ test.describe('severity-1 #smoke', () => {
         );
 
         expect((await authorization).postDataJSON()).toHaveProperty('keys_jwe');
-        await second.signin.checkWebChannelMessageScope(
-          FirefoxCommand.OAuthLogin,
-          OLDSYNC_SCOPE
-        );
+        await second.signin.checkWebChannelMessage(FirefoxCommand.OAuthLogin);
         await expect
           .poll(() => requestBrowserSignedInUser(second.page))
           .toMatchObject({ uid: credentials.uid, verified: true });

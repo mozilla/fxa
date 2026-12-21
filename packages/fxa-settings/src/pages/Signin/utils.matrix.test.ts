@@ -169,7 +169,6 @@ const FXA_OAUTH_LOGIN_SYNC = {
   code: MOCK_OAUTH_FLOW_HANDLER_RESPONSE.code,
   redirect: MOCK_OAUTH_FLOW_HANDLER_RESPONSE.redirect,
   state: MOCK_OAUTH_FLOW_HANDLER_RESPONSE.state,
-  scope: MOCK_OAUTH_FLOW_HANDLER_RESPONSE.scope,
   services: { sync: {} },
 };
 
@@ -796,7 +795,6 @@ describe.each([
             redirect: undefined,
             code: undefined,
             state: undefined,
-            scope: undefined,
             error: row.finish.error,
           }
         : { ...MOCK_OAUTH_FLOW_HANDLER_RESPONSE, ...row.finish }

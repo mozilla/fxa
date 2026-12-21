@@ -22,7 +22,7 @@ const OAUTH_AUTHORIZATION_POST = {
 
       ### \`service\` for Firefox clients
 
-      Firefox clients can send \`service=<name>\` (for example \`vpn\`) instead of \`scope\`, and FxA resolves the service's scopes. Without \`scope\`, an unknown service fails with \`errno: 109\`. The response's \`scope\` holds the granted scopes. See [ADR 0049](https://github.com/mozilla/fxa/blob/main/docs/adr/0049-service-driven-scope-resolution.md).
+      \`scope\` is required for every client. Firefox clients also send \`service=<name>\` (for example \`vpn\`) to name the flow for consent records and metrics; it does not add scopes. The response's \`scope\` holds the granted scopes. See [ADR 0049](https://github.com/mozilla/fxa/blob/main/docs/adr/0049-service-driven-scope-resolution.md).
 
       ### Step-up authentication (RFC 9470)
 

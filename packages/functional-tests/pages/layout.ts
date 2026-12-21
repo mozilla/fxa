@@ -130,36 +130,6 @@ export abstract class BaseLayout {
     }
   }
 
-  /**
-   * Asserts that a web channel message with the given command was sent
-   * and that its `scope` field (space-separated tokens per OAuth
-   * RFC 6749 §3.3) contains each token in `expectedScope`. Token-
-   * membership rather than substring matching so ordering and
-   * surrounding scopes don't affect the assertion. `expectedScope` may
-   * be a single token or a space-separated set.
-   */
-  async checkWebChannelMessageScope(
-    command: FirefoxCommand,
-    expectedScope: string
-  ) {
-    await this.checkWebChannelMessage(command);
-    const events = await this.getWebChannelEvents();
-    const event = events.find((e) => e.command === command);
-    if (!event) {
-      throw new Error(`No web channel event found for command: ${command}`);
-    }
-    const scope = (event.data as { scope?: string })?.scope ?? '';
-    const grantedTokens = new Set(scope.split(/\s+/).filter(Boolean));
-    const expectedTokens = expectedScope.split(/\s+/).filter(Boolean);
-    for (const token of expectedTokens) {
-      if (!grantedTokens.has(token)) {
-        throw new Error(
-          `Expected scope to contain "${token}" but got "${scope}"`
-        );
-      }
-    }
-  }
-
   async listenToWebChannelMessages() {
     await this.page.evaluate(() => {
       function listener(msg: { detail: string }) {

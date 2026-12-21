@@ -86,13 +86,12 @@ async function runEffect(
     case 'FXA_OAUTH_LOGIN': {
       const oauth = secrets.oauth!;
       if (oauth.error) throw oauth.error;
-      const { code, redirect, state, scope } = oauth;
+      const { code, redirect, state } = oauth;
       env.firefox.fxaOAuthLogin({
         action: effect.action,
         code,
         redirect,
         state,
-        scope,
         services: env.integration.getWebChannelServices(),
         ...(effect.withSyncEngines && {
           declinedSyncEngines: secrets.syncEngines?.declinedEngines,

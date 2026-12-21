@@ -426,104 +426,6 @@ describe('OAuthNativeIntegration', function () {
     return m;
   }
 
-  describe('scope tolerance (no URL scope)', () => {
-    describe('getNormalizedScope', () => {
-      it('returns "" when URL scope is missing (server resolves from service=)', () => {
-        const m = buildModel({ service: OAuthNativeServices.Sync });
-        expect(m.getNormalizedScope()).toBe('');
-      });
-
-      it('returns the URL scope when present (explicit scope wins)', () => {
-        const m = buildModel({
-          scope: SYNC_SCOPE,
-          service: OAuthNativeServices.Sync,
-          scopedKeysValidation: {
-            [SYNC_SCOPE]: { redirectUris: ['https://mock.com'] },
-          },
-        });
-        expect(m.getNormalizedScope()).toBe(SYNC_SCOPE);
-      });
-    });
-
-    describe('getPermissions', () => {
-      it('returns [] when URL scope is missing (no client-side permissions to enumerate)', () => {
-        // Without this override, super.getPermissions() throws
-        // INVALID_PARAMETER(scope) on an empty scope, which breaks any
-        // call site that enumerates the permission set (e.g. verifySession
-        // in ConfirmSignupCode).
-        const m = buildModel({ service: OAuthNativeServices.Sync });
-        expect(m.getPermissions()).toEqual([]);
-      });
-
-      it('defers to super.getPermissions() when URL scope is present', () => {
-        const m = buildModel({
-          scope: SYNC_SCOPE,
-          service: OAuthNativeServices.Sync,
-          scopedKeysValidation: {
-            [SYNC_SCOPE]: { redirectUris: ['https://mock.com'] },
-          },
-        });
-        expect(m.getPermissions()).toEqual([SYNC_SCOPE]);
-      });
-    });
-
-    describe('_scopeRequestsKeys (via wantsKeys)', () => {
-      it('Sync without URL scope requires keys when keysJwk is present', () => {
-        const m = buildModel({
-          service: OAuthNativeServices.Sync,
-          keysJwk: 'mock',
-        });
-        expect(m.wantsKeys()).toBe(true);
-        expect(m.wantsKeys()).toBe(true);
-      });
-
-      it('returns false without keysJwk (no wrapped keys → no Sync grant possible)', () => {
-        const m = buildModel({ service: OAuthNativeServices.Sync });
-        expect(m.wantsKeys()).toBe(false);
-      });
-
-      it('returns false when scopedKeysEnabled is false', () => {
-        const m = buildModel({
-          service: OAuthNativeServices.Sync,
-          keysJwk: 'mock',
-          scopedKeysEnabled: false,
-        });
-        expect(m.wantsKeys()).toBe(false);
-      });
-
-      it('explicit URL scope that DOES carry keys still works via super', () => {
-        // Today's flow: Firefox includes apps/oldsync in the URL scope,
-        // super._scopeRequestsKeys matches the scopedKeysValidation entry,
-        // wantsKeys=true. This path is preserved byte-for-byte.
-        const m = buildModel({
-          scope: SYNC_SCOPE,
-          service: OAuthNativeServices.Sync,
-          keysJwk: 'mock',
-          scopedKeysValidation: {
-            [SYNC_SCOPE]: { redirectUris: ['https://mock.com'] },
-          },
-        });
-        expect(m.wantsKeys()).toBe(true);
-      });
-
-      it('explicit URL scope that does NOT carry keys returns false via super', () => {
-        // Realistic non-keys VPN URL: scope=apps/vpn profile (no oldsync),
-        // keysJwk present, scopedKeysValidation only configured for
-        // apps/oldsync. The override delegates to super, which iterates
-        // the URL scopes against validation and finds no match → false.
-        const VPN_SCOPE = 'https://identity.mozilla.com/apps/vpn';
-        const m = buildModel({
-          scope: `${VPN_SCOPE} profile`,
-          service: OAuthNativeServices.Vpn,
-          keysJwk: 'mock',
-          scopedKeysValidation: {
-            [SYNC_SCOPE]: { redirectUris: ['https://mock.com'] },
-          },
-        });
-        expect(m.wantsKeys()).toBe(false);
-      });
-    });
-  });
   describe('Sync scope rules', () => {
     const VPN_SCOPE = 'https://identity.mozilla.com/apps/vpn';
     const keysValidation = {
@@ -551,11 +453,6 @@ describe('OAuthNativeIntegration', function () {
 
       it('is not Sync when the scope omits oldsync', () => {
         const m = buildModel({ scope: `${VPN_SCOPE} profile` });
-        expect(m.isSync()).toBe(false);
-      });
-
-      it('is not Sync when there is no scope either', () => {
-        const m = buildModel({});
         expect(m.isSync()).toBe(false);
       });
 

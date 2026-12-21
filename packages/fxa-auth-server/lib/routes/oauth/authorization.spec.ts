@@ -1588,23 +1588,16 @@ describe('/authorization POST consent write', () => {
   });
 });
 
-// Server-side scope resolution from `service=` for OAuthNative (Firefox)
-// clients. These tests assert the gating logic at the route entrypoint;
-// downstream assertion verification is expected to fail and is not
-// asserted here.
-describe('/oauth/authorization service-driven scope resolution', () => {
+// The DTO rejects a missing scope first; this is the handler's own guard.
+describe('/oauth/authorization scope guard', () => {
   const FIREFOX_DESKTOP = '5882386c6d801776';
-  const FIREFOX_IOS = '1b1a3e44c54fbb58';
-  const NON_NATIVE_CLIENT = '0123456789abcdef';
-  const VPN_SCOPE = 'https://identity.mozilla.com/apps/vpn';
-  const OLDSYNC_SCOPE = 'https://identity.mozilla.com/apps/oldsync';
   const OAUTH_INVALID_PARAMETER_ERRNO = 109;
 
-  function makeRoute(oauthDB: Record<string, any>) {
+  function makeRoute() {
     return require('./authorization')({
       glean: mockGlean,
       log: mockLog,
-      oauthDB,
+      oauthDB: {},
       config: baseConfig,
     })[2];
   }
@@ -1632,186 +1625,18 @@ describe('/oauth/authorization service-driven scope resolution', () => {
     };
   }
 
-  it('rejects with invalid_request_parameter(scope) for a non-OAuthNative client when service is provided without scope', async () => {
-    // Gate rejects before any oauthDB call, so empty mock is fine.
-    const route = makeRoute({});
-    await expect(
-      route.handler(
-        makeRequest({ client_id: NON_NATIVE_CLIENT, service: 'vpn' })
-      )
-    ).rejects.toMatchObject({
-      errno: OAUTH_INVALID_PARAMETER_ERRNO,
-      output: expect.objectContaining({
-        payload: expect.objectContaining({
-          validation: expect.objectContaining({ keys: ['scope'] }),
-        }),
-      }),
-    });
-  });
-
-  it('rejects with invalid_request_parameter(service) for an OAuthNative client when service is unknown', async () => {
-    const route = makeRoute({
-      isClientAllowedForService: () => true,
-      resolveScopesForService: () => undefined,
-    });
-    await expect(
-      route.handler(
-        makeRequest({ client_id: FIREFOX_IOS, service: 'totally-unknown' })
-      )
-    ).rejects.toMatchObject({
-      errno: OAUTH_INVALID_PARAMETER_ERRNO,
-      output: expect.objectContaining({
-        payload: expect.objectContaining({
-          validation: expect.objectContaining({ keys: ['service'] }),
-        }),
-      }),
-    });
-  });
-
-  it('rejects with invalid_request_parameter(service) when an OAuthNative client is not registered for the service', async () => {
-    const route = makeRoute({
-      // Mobile (iOS) is not in smartwindow.clientIds.
-      isClientAllowedForService: () => false,
-      resolveScopesForService: () => [
-        'https://identity.mozilla.com/apps/smartwindow',
-        'profile:uid',
-      ],
-    });
-    await expect(
-      route.handler(
-        makeRequest({ client_id: FIREFOX_IOS, service: 'smartwindow' })
-      )
-    ).rejects.toMatchObject({
-      errno: OAUTH_INVALID_PARAMETER_ERRNO,
-      output: expect.objectContaining({
-        payload: expect.objectContaining({
-          validation: expect.objectContaining({ keys: ['service'] }),
-        }),
-      }),
-    });
-  });
-
-  it('passes the gate for an OAuthNative + recognised service (no scope), failing later in the pipeline', async () => {
-    // The gate resolves scope and proceeds; the handler will then fail
-    // downstream (assertion verification, no oauthDB.getClient stub,
-    // etc.). We just confirm we did not throw an INVALID_PARAMETER
-    // error citing scope or service.
-    const resolveScopesForService = jest.fn((s: string) =>
-      s === 'vpn' ? [VPN_SCOPE, 'profile'] : undefined
-    );
-    const route = makeRoute({
-      isClientAllowedForService: () => true,
-      resolveScopesForService,
-    });
-    try {
-      await route.handler(
-        makeRequest({ client_id: FIREFOX_DESKTOP, service: 'vpn' })
-      );
-    } catch (err: any) {
-      if (err.errno === OAUTH_INVALID_PARAMETER_ERRNO) {
-        const keys = err.output?.payload?.validation?.keys;
-        expect(keys).not.toEqual(['scope']);
-        expect(keys).not.toEqual(['service']);
-      }
-    }
-    // Resolver invoked with withKeys=false when keys_jwe is absent.
-    expect(resolveScopesForService).toHaveBeenCalledWith('vpn', false);
-  });
-
-  it('passes withKeys=true to the resolver when keys_jwe is in the payload', async () => {
-    // Conditional Sync grant: user entered a password (client computed
-    // keys_jwe), so the resolver should return the multi-scope set plus
-    // the keys-conditional scope.
-    const resolveScopesForService = jest.fn((s: string, withKeys: boolean) => {
-      if (s !== 'vpn') return undefined;
-      return withKeys
-        ? [VPN_SCOPE, 'profile', OLDSYNC_SCOPE]
-        : [VPN_SCOPE, 'profile'];
-    });
-    const route = makeRoute({
-      isClientAllowedForService: () => true,
-      resolveScopesForService,
-    });
-    try {
-      await route.handler(
-        makeRequest({
-          client_id: FIREFOX_DESKTOP,
-          service: 'vpn',
-          keys_jwe: 'mock.jwe.payload',
-        })
-      );
-    } catch (err: any) {
-      if (err.errno === OAUTH_INVALID_PARAMETER_ERRNO) {
-        const keys = err.output?.payload?.validation?.keys;
-        expect(keys).not.toEqual(['scope']);
-        expect(keys).not.toEqual(['service']);
-      }
-    }
-    expect(resolveScopesForService).toHaveBeenCalledWith('vpn', true);
-  });
-
-  it('skips the gate when scope is explicitly provided, even with service for an OAuthNative client', async () => {
-    // Explicit scope wins: the gate must not call any oauthDB service
-    // method, and must not throw INVALID_PARAMETER for scope/service.
-    const oauthDB = {
-      isClientAllowedForService: jest.fn(),
-      resolveScopesForService: jest.fn(),
-    };
-    const route = makeRoute(oauthDB);
-    try {
-      await route.handler(
-        makeRequest({
-          client_id: FIREFOX_DESKTOP,
-          service: 'vpn',
-          scope: ScopeSet.fromString('profile'),
-        })
-      );
-    } catch (err: any) {
-      if (err.errno === OAUTH_INVALID_PARAMETER_ERRNO) {
-        const keys = err.output?.payload?.validation?.keys;
-        expect(keys).not.toEqual(['scope']);
-        expect(keys).not.toEqual(['service']);
-      }
-    }
-    expect(oauthDB.isClientAllowedForService).not.toHaveBeenCalled();
-    expect(oauthDB.resolveScopesForService).not.toHaveBeenCalled();
-  });
-
-  // Regression: "is this service known?" must come from
-  // resolveScopesForService (oauthServer.authorization.serviceScopes),
-  // not isKnownService (oauthServer.exchange.serviceScopes). The two
-  // configs are separate and can drift.
-  it('passes the gate when resolveScopesForService returns a scope, even if isKnownService says otherwise', async () => {
-    const resolveScopesForService = jest.fn(() => [
-      'https://identity.mozilla.com/apps/imaginary',
-      'profile',
-    ]);
-    const isKnownService = jest.fn(() => false);
-    const route = makeRoute({
-      isKnownService,
-      isClientAllowedForService: () => true,
-      resolveScopesForService,
-    });
-    try {
-      await route.handler(
-        makeRequest({ client_id: FIREFOX_DESKTOP, service: 'imaginary' })
-      );
-    } catch (err: any) {
-      if (err.errno === OAUTH_INVALID_PARAMETER_ERRNO) {
-        const keys = err.output?.payload?.validation?.keys;
-        expect(keys).not.toEqual(['scope']);
-        expect(keys).not.toEqual(['service']);
-      }
-    }
-    expect(resolveScopesForService).toHaveBeenCalledWith('imaginary', false);
-    expect(isKnownService).not.toHaveBeenCalled();
-  });
-
-  it('rejects with invalid_request_parameter(scope) when both scope and service are absent', async () => {
-    const route = makeRoute({});
-    await expect(
-      route.handler(makeRequest({ client_id: FIREFOX_DESKTOP }))
-    ).rejects.toMatchObject({
+  it.each([
+    [
+      'a missing scope, even with service',
+      { client_id: FIREFOX_DESKTOP, service: 'vpn' },
+    ],
+    [
+      'an empty scope',
+      { client_id: FIREFOX_DESKTOP, scope: ScopeSet.fromString('') },
+    ],
+  ])('rejects %s with invalid_request_parameter(scope)', async (_, payload) => {
+    const route = makeRoute();
+    await expect(route.handler(makeRequest(payload))).rejects.toMatchObject({
       errno: OAUTH_INVALID_PARAMETER_ERRNO,
       output: expect.objectContaining({
         payload: expect.objectContaining({

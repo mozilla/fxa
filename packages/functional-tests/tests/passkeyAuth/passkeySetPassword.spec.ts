@@ -8,7 +8,6 @@ import { expect, test } from '../../lib/fixtures/standard';
 import { FirefoxCommand } from '../../lib/channels';
 import { gotoSyncSession } from '../../lib/sync-helpers';
 import { enableTotpOnAccount } from '../../lib/pairing-helpers';
-import { OLDSYNC_SCOPE } from '../../lib/scopes';
 import { getTotpCode } from '../../lib/totp';
 import { TestAccountTracker } from '../../lib/testAccountTracker';
 
@@ -66,10 +65,7 @@ test.describe('severity-1 #smoke', () => {
       await page.getByLabel('Repeat password').fill(password);
       await page.getByRole('button', { name: 'Start syncing' }).click();
 
-      await signin.checkWebChannelMessageScope(
-        FirefoxCommand.OAuthLogin,
-        OLDSYNC_SCOPE
-      );
+      await signin.checkWebChannelMessage(FirefoxCommand.OAuthLogin);
     });
 
     test('passwordless+passkey+TOTP into Sync routes through set_password without re-prompting TOTP', async ({
@@ -128,10 +124,7 @@ test.describe('severity-1 #smoke', () => {
       await page.getByLabel('Repeat password').fill(password);
       await page.getByRole('button', { name: 'Start syncing' }).click();
 
-      await signin.checkWebChannelMessageScope(
-        FirefoxCommand.OAuthLogin,
-        OLDSYNC_SCOPE
-      );
+      await signin.checkWebChannelMessage(FirefoxCommand.OAuthLogin);
       expect(page.url()).not.toContain('/signin_totp_code');
       expect(page.url()).not.toContain('/inline_totp_setup');
     });

@@ -114,4 +114,10 @@ describe('OAuthNativeSyncQueryParameters checks', function () {
     const result = validate(queryParams);
     expect(result.isValid).toBeTruthy();
   });
+  it('rejects a Firefox request without scope, even with service', () => {
+    const result = validate(
+      'client_id=5882386c6d801776&service=vpn&state=jsklfl8jsf8sl'
+    );
+    expect(result.isValid).toBe(false);
+  });
 });

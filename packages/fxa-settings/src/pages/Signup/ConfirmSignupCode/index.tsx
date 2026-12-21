@@ -315,15 +315,12 @@ const ConfirmSignupCode = ({
           if (!isOAuthIntegration(integration)) {
             return;
           }
-          // `scope` is the server-resolved scope per ADR 0049, only
-          // forwarded to Firefox via fxaOAuthLogin; ignored otherwise.
-          const { redirect, code, state, scope, error } =
-            await finishOAuthFlowHandler(
-              uid,
-              sessionToken,
-              keyFetchToken,
-              unwrapBKey
-            );
+          const { redirect, code, state, error } = await finishOAuthFlowHandler(
+            uid,
+            sessionToken,
+            keyFetchToken,
+            unwrapBKey
+          );
           if (error) {
             unlockForm();
             setLocalizedErrorBannerHeading(
@@ -354,7 +351,6 @@ const ConfirmSignupCode = ({
                 code,
                 redirect,
                 state,
-                scope,
                 services: integration.getWebChannelServices(),
               });
               // Mobile sync will close the web view, OAuth Desktop mimics DesktopV3 behavior
@@ -385,7 +381,6 @@ const ConfirmSignupCode = ({
                 code,
                 redirect,
                 state,
-                scope,
                 services: integration.getWebChannelServices(),
               });
               // Don't navigate mobile VPN users. The client controls the web view

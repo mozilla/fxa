@@ -13,7 +13,6 @@ import {
   vpnMobileOAuthQueryParams,
   vpnSyncMobileOAuthFenixQueryParams,
 } from '../../lib/query-params';
-import { PROFILE_SCOPE, VPN_SCOPE } from '../../lib/scopes';
 
 test.describe('vpn integration', () => {
   // Disabled while we investigate the flaky cached-signin -> WebChannel race.
@@ -47,10 +46,7 @@ test.describe('vpn integration', () => {
 
       await signin.signInButton.click();
 
-      await signin.checkWebChannelMessageScope(
-        FirefoxCommand.OAuthLogin,
-        `${VPN_SCOPE} ${PROFILE_SCOPE}`
-      );
+      await signin.checkWebChannelMessage(FirefoxCommand.OAuthLogin);
 
       // Verify services data includes vpn
       await signin.checkWebChannelMessageServices(FirefoxCommand.Login, {

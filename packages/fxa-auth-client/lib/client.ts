@@ -2981,7 +2981,7 @@ export default class AuthClient {
     sessionToken: hexstring,
     clientId: string,
     state: string,
-    options: Omit<OAuthAuthorizationRequest, 'client_id' | 'state'> = {},
+    options: Omit<OAuthAuthorizationRequest, 'client_id' | 'state'>,
     headers?: Headers
   ): Promise<Required<OAuthAuthorizationResponse>> {
     return this.sessionPost(

@@ -17,7 +17,6 @@ const oauthSuccess = {
   redirect: 'https://rp.example.com/?code=c',
   code: 'c',
   state: 's',
-  scope: 'profile',
   error: undefined,
 };
 
@@ -193,7 +192,6 @@ describe('runEffects', () => {
       redirect: undefined,
       code: undefined,
       state: undefined,
-      scope: undefined,
     });
 
     const result = await runEffects(
@@ -226,7 +224,6 @@ describe('runEffects', () => {
       code: 'c',
       redirect: oauthSuccess.redirect,
       state: 's',
-      scope: 'profile',
       services,
     };
     expect(env.firefox.fxaOAuthLogin).toHaveBeenNthCalledWith(1, {

@@ -640,7 +640,6 @@ describe('Signin utils', () => {
           code: MOCK_OAUTH_FLOW_HANDLER_RESPONSE.code,
           redirect: MOCK_OAUTH_FLOW_HANDLER_RESPONSE.redirect,
           state: MOCK_OAUTH_FLOW_HANDLER_RESPONSE.state,
-          scope: MOCK_OAUTH_FLOW_HANDLER_RESPONSE.scope,
           services: { relay: {} },
         });
         expect(mockNavigate).toHaveBeenCalledWith('/settings', {
@@ -1350,7 +1349,6 @@ describe('Signin utils', () => {
           code: MOCK_OAUTH_FLOW_HANDLER_RESPONSE.code,
           redirect: MOCK_OAUTH_FLOW_HANDLER_RESPONSE.redirect,
           state: MOCK_OAUTH_FLOW_HANDLER_RESPONSE.state,
-          scope: MOCK_OAUTH_FLOW_HANDLER_RESPONSE.scope,
           services: { sync: {} },
         });
         expect(fxaOAuthLoginSpy.mock.invocationCallOrder[0]).toBeLessThan(

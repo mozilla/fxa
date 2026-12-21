@@ -22,7 +22,7 @@ export const oauthAuthorizationRequestSchema = z
     response_type: z.literal('code').default('code'),
     client_id: oauthClientId,
     redirect_uri: uri(['http', 'https']).max(256).optional(),
-    scope: scopeSet.optional(),
+    scope: scopeSet,
     state: z.string().min(1).max(512),
     access_type: z.enum(['offline', 'online']).default('online'),
     code_challenge_method: z.literal('S256').optional(),
@@ -60,7 +60,7 @@ export const oauthAuthorizationResponseSchema = z.strictObject({
   redirect: z.string().min(1).optional(),
   code: z.string().min(1).optional(),
   state: z.string().min(1).max(512).optional(),
-  // The granted scope, sent even when the request names one. Firefox reads it.
+  // The granted scope, sent even when it matches the request (RFC 6749 §5.1).
   scope: z.string().min(1).optional(),
 });
 export type OAuthAuthorizationResponse = z.infer<

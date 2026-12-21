@@ -908,7 +908,6 @@ describe('Signin component', () => {
                   code: MOCK_OAUTH_FLOW_HANDLER_RESPONSE.code,
                   redirect: MOCK_OAUTH_FLOW_HANDLER_RESPONSE.redirect,
                   state: MOCK_OAUTH_FLOW_HANDLER_RESPONSE.state,
-                  scope: MOCK_OAUTH_FLOW_HANDLER_RESPONSE.scope,
                   services: { sync: {} },
                 });
 
@@ -960,7 +959,6 @@ describe('Signin component', () => {
                   code: MOCK_OAUTH_FLOW_HANDLER_RESPONSE.code,
                   redirect: MOCK_OAUTH_FLOW_HANDLER_RESPONSE.redirect,
                   state: MOCK_OAUTH_FLOW_HANDLER_RESPONSE.state,
-                  scope: MOCK_OAUTH_FLOW_HANDLER_RESPONSE.scope,
                   services: { relay: {} },
                 });
 

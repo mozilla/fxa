@@ -135,7 +135,7 @@ const joiAuthorizationRequest = Joi.object({
     .max(256)
     .uri({ scheme: ['http', 'https'] })
     .optional(),
-  scope: validators.scope.optional(),
+  scope: validators.scope.required(),
   state: Joi.string().max(512).required(),
   access_type: Joi.string().valid('offline', 'online').default('online'),
   code_challenge_method: validators.pkceCodeChallengeMethod.optional(),
@@ -576,7 +576,7 @@ describe('POST /oauth/token DTO parity with Joi', () => {
 });
 
 describe('POST /oauth/authorization DTO parity with Joi', () => {
-  const base = { client_id: CLIENT_ID, state: 'state' };
+  const base = { client_id: CLIENT_ID, state: 'state', scope: SCOPE };
   const pkce = { code_challenge: CHALLENGE, code_challenge_method: 'S256' };
 
   it.each([
@@ -606,6 +606,7 @@ describe('POST /oauth/authorization DTO parity with Joi', () => {
     ],
     ['a null keys_jwe', { ...base, keys_jwe: null }],
     ['a bad keys_jwe', { ...base, keys_jwe: 'a.b' }],
+    ['no scope', { client_id: CLIENT_ID, state: 'state' }],
     ['a null scope', { ...base, scope: null }],
     ['an empty scope', { ...base, scope: '' }],
     ['an empty state', { ...base, state: '' }],

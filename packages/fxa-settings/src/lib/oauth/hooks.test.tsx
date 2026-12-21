@@ -33,6 +33,8 @@ const authClient = {
   createOAuthCode: jest.fn(),
 } as unknown as AuthClient;
 
+const SYNC_SCOPE = `${Constants.OAUTH_OLDSYNC_SCOPE} profile`;
+
 const syncIntegration = () =>
   ({
     type: IntegrationType.OAuthNative,
@@ -44,7 +46,7 @@ const syncIntegration = () =>
     },
     clientInfo: { redirectUri: 'https://rp.example/redirect' },
     wantsKeys: () => true,
-    getNormalizedScope: () => 'profile',
+    getNormalizedScope: () => SYNC_SCOPE,
     isSync: () => true,
   }) as unknown as Integration;
 
@@ -121,13 +123,13 @@ describe('useFinishOAuthFlowHandler', () => {
       expect(authClient.getOAuthScopedKeyData).toHaveBeenCalledWith(
         'session-token',
         'client-id',
-        'https://identity.mozilla.com/apps/oldsync'
+        SYNC_SCOPE
       );
       expect(authClient.createOAuthCode).toHaveBeenCalledWith(
         'session-token',
         'client-id',
         'state',
-        expect.objectContaining({ keys_jwe: 'keys-jwe' })
+        expect.objectContaining({ keys_jwe: 'keys-jwe', scope: SYNC_SCOPE })
       );
       // The bundle mock answers the same for any input, so the supplied `kB`
       // reaching it unaltered is the only thing separating this from a wrong
@@ -261,23 +263,13 @@ describe('useFinishOAuthFlowHandler OAuth data check', () => {
 });
 
 describe('useFinishOAuthFlowHandler keys', () => {
-  it('fetches key data for the normalized scope when the URL has one', async () => {
+  it('fetches key data for the normalized scope', async () => {
     await finishWith(withData(syncIntegration(), { scope: 'raw-scope' }));
 
     expect(authClient.getOAuthScopedKeyData).toHaveBeenCalledWith(
       'session-token',
       'client-id',
-      'profile'
-    );
-  });
-
-  it('falls back to the oldsync scope for native flows without one', async () => {
-    await finishWith(syncIntegration());
-
-    expect(authClient.getOAuthScopedKeyData).toHaveBeenCalledWith(
-      'session-token',
-      'client-id',
-      Constants.OAUTH_OLDSYNC_SCOPE
+      SYNC_SCOPE
     );
   });
 

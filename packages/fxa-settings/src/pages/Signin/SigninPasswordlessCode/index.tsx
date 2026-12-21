@@ -405,15 +405,12 @@ const SigninPasswordlessCode = ({
           });
           return;
         case 'signup-oauth-resolve': {
-          // `scope` is the server-resolved scope per ADR 0049, only
-          // forwarded to Firefox via fxaOAuthLogin; ignored otherwise.
-          const { redirect, code, state, scope, error } =
-            await finishOAuthFlowHandler(
-              result.uid,
-              result.sessionToken,
-              undefined,
-              undefined
-            );
+          const { redirect, code, state, error } = await finishOAuthFlowHandler(
+            result.uid,
+            result.sessionToken,
+            undefined,
+            undefined
+          );
           if (error) {
             setLocalizedErrorBannerMessage(
               getLocalizedErrorMessage(ftlMsgResolver, error)
@@ -427,7 +424,6 @@ const SigninPasswordlessCode = ({
               code,
               redirect,
               state,
-              scope,
               services: integration.getWebChannelServices(),
             });
             const { error: navError } =

@@ -17,7 +17,6 @@ const {
   OAUTH_NATIVE_CLIENT_IDS,
   OAuthNativeClients,
 } = require('@fxa/accounts/oauth');
-const ScopeSet = require('@fxa/accounts/oauth').scopeSetHelpers;
 const { validateRequestedGrant, generateTokens } = require('../../oauth/grant');
 const { recordStepUpMetrics } = require('../../metrics/step-up');
 const { makeAssertionJWT } = require('../../oauth/util');
@@ -234,10 +233,8 @@ module.exports = ({
       redirect: redirect.href,
       // RFC 6749 §5.1: response should include `scope` when the granted
       // scope differs from requested. We always include it so the caller
-      // has a single source of truth — especially important when scope
-      // was resolved server-side from `service=`. Today only Firefox (via
-      // fxaOAuthLogin) consumes this field downstream; other RPs may
-      // ignore it. Always non-empty after grant validation.
+      // has a single source of truth. Always non-empty after grant
+      // validation.
       scope: grant.scope.toString(),
     };
   }
@@ -455,11 +452,9 @@ module.exports = ({
     });
   }
 
-  async function authorizationHandler(req, payloadOverride) {
-    // payloadOverride lets the /oauth/authorization route inject a
-    // server-resolved `scope` without mutating req.payload.
-    const payload = payloadOverride ?? req.payload;
-    const claims = await verifyAssertion(req.payload.assertion);
+  async function authorizationHandler(req) {
+    const payload = req.payload;
+    const claims = await verifyAssertion(payload.assertion);
 
     const client = await oauthDB.getClient(
       Buffer.from(payload.client_id, 'hex')
@@ -603,47 +598,7 @@ module.exports = ({
           throw AuthError.unverifiedSession();
         }
 
-        // Server-side scope resolution from `service=` for OAuthNative
-        // (Firefox) clients. Only applies when service= is present and
-        // the client did not specify scope=. If scope is given, it takes
-        // precedence. `validators.scope` transforms the wire string into
-        // a ScopeSet, so a present `req.payload.scope` is a ScopeSet here.
-        // Compute lazily so requests without a service= param skip the
-        // work entirely.
-        let payloadOverride;
-        if (req.payload.service) {
-          const wireScope = req.payload.scope;
-          const wireScopeIsEmpty = !wireScope || wireScope.isEmpty();
-          if (wireScopeIsEmpty) {
-            if (!OAUTH_NATIVE_CLIENT_IDS.has(clientId.toLowerCase())) {
-              throw OauthError.invalidRequestParameter({ keys: ['scope'] });
-            }
-            const serviceParam = req.payload.service.toLowerCase();
-            const clientIdHex = clientId.toLowerCase();
-            // keys_jwe in the payload means the user entered a password
-            // and the client wrapped scoped keys, so the resolver
-            // appends apps/oldsync. `resolveScopesForService` returning
-            // undefined IS the "unknown service" signal — single source
-            // of truth via oauthServer.authorization.serviceScopes.
-            const withKeys = req.payload.keys_jwe != null;
-            const resolvedScopes = oauthDB.resolveScopesForService(
-              serviceParam,
-              withKeys
-            );
-            if (
-              !resolvedScopes ||
-              !oauthDB.isClientAllowedForService(serviceParam, clientIdHex)
-            ) {
-              throw OauthError.invalidRequestParameter({ keys: ['service'] });
-            }
-            payloadOverride = {
-              ...req.payload,
-              scope: ScopeSet.fromArray(resolvedScopes),
-            };
-          }
-        } else if (!req.payload.scope || req.payload.scope.isEmpty()) {
-          // Defense-in-depth against missing both query parameters.
-          // Unreachable from fxa-settings today.
+        if (!req.payload.scope || req.payload.scope.isEmpty()) {
           throw OauthError.invalidRequestParameter({ keys: ['scope'] });
         }
 
@@ -653,7 +608,7 @@ module.exports = ({
         }
 
         req.payload.assertion = await makeAssertionJWT(config, sessionToken);
-        const result = await authorizationHandler(req, payloadOverride);
+        const result = await authorizationHandler(req);
 
         // In pair2 the browser only reaches this endpoint after both devices
         // have confirmed, so a successful code here is a completed pairing.
