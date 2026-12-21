@@ -1,8 +1,8 @@
 {
-  "commit": "43c23c7247a7003747c098dae36e4b40fae547cb",
-  "summary": "docs(settings): document the auth state machine (#22065)",
-  "description": "Because:\n\n* No document describes the fxa-settings auth state machine\n\nThis commit:\n\n* Adds lib/auth-machine/README.md: the flag, concepts, send loop, rules\n* Documents each slice's states, events and exits, with diagrams\n* Lists the pure routers and how to change the machine\n\nCloses FXA-15460\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797883753000,
+  "commit": "d6c92d776e023b13f8bc5080f934ef19bc5c7917",
+  "summary": "refactor(settings): extract passkey post-assertion routing (#22066)",
+  "description": "Because:\n\n* The passkey post-assertion decision was inline in usePasskeySignIn,\n  so tests could reach it only through the hook.\n\nThis commit:\n\n* Adds the pure routePasskeyAssertion and passkeyPasswordRoute routers\n* Makes usePasskeySignIn call them, with no behavior change\n\nCloses FXA-15373\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797883824000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
