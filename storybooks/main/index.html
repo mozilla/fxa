@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit b72947b346b1135795900d0e98a5d4ee644644ed</title>
+  <title>Storybooks for commit 43c23c7247a7003747c098dae36e4b40fae547cb</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit b72947b346b1135795900d0e98a5d4ee644644ed</h1>
+  <h1>Storybooks for commit 43c23c7247a7003747c098dae36e4b40fae547cb</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,61 +32,23 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/21/2026, 6:31:36 PM UTC</dd>
+    <dd>12/21/2026, 8:09:13 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>feat(settings): send reset events from entry, OTP and 2FA pages (#22064)</pre></dd>
+    <dd><pre>docs(settings): document the auth state machine (#22065)</pre></dd>
     <dt>Description</dt>
-    <dd><pre>* feat(settings): send reset events from entry, OTP and 2FA pages
+    <dd><pre>Because:
 
-Because:
-
-- The reset auth-machine slice exists, but no reset page sends it events.
+* No document describes the fxa-settings auth state machine
 
 This commit:
 
-- Sends reset slice events from six reset containers when the reset flow is on.
-- Keeps the auth-client calls and the flag-off navigation unchanged.
-- Adds flag off and on container tests beside each container.
+* Adds lib/auth-machine/README.md: the flag, concepts, send loop, rules
+* Documents each slice&#039;s states, events and exits, with diagrams
+* Lists the pure routers and how to change the machine
 
-Closes FXA-15377
+Closes FXA-15460
 
-* test(settings): prove the reset flag-on tests navigate through the machine
-
-Because:
-
-* In the six reset container.authmachine tests, the page and the machine
-  executor wrote to the same navigate mock, and navigateCalls hides the
-  replace difference. With the container changes reverted, every
-  flag-on case still passed.
-
-This commit:
-
-* Tags navigates from the machine executor in renderInResetMachine and
-  adds legacyNavigates to list the others.
-* Expects no legacy navigate after each flag-on case. The two
-  missing-state guards stay legacy and say so.
-* With the six page sources reverted, 15 flag-on cases now fail.
-
-* fix(settings): use the legacy reset navigate when the machine has no state
-
-Because:
-
-* App accepts /reset_password/* and the other reset routes with a
-  wildcard, but the reset slice maps only the exact paths and only
-  valid location state. With the reset flow on and no machine state,
-  send did nothing, so the page did not navigate and the recovery
-  choice button stayed disabled.
-
-This commit:
-
-* Sends to the machine only when it has a state, the same guard that
-  ConfirmSignupCode uses. Otherwise the legacy navigate runs.
-* Adds a test for an OTP request on /reset_password/extra.
-
----------
-
-Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;
-Co-authored-by: Vijay Budhram &lt;vbudhram@gmail.com&gt;</pre></dd>
+Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
 </body>
 </html>
