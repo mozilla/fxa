@@ -500,14 +500,8 @@ module.exports = ({
     switch (payload.response_type) {
       case RESPONSE_TYPE_CODE:
         return await generateAuthorizationCode(client, payload, grant);
-      case RESPONSE_TYPE_TOKEN: {
-        const tokens = await generateImplicitGrant(client, payload, grant);
-        req.emitMetricsEvent('token.created', {
-          service: hex(grant.clientId),
-          uid: hex(grant.userId),
-        });
-        return tokens;
-      }
+      case RESPONSE_TYPE_TOKEN:
+        return await generateImplicitGrant(client, payload, grant);
       default:
         // Validation means this should never happen.
         log.fatal('joi.response_type', {

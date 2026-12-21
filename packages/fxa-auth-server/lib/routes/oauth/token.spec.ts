@@ -425,6 +425,24 @@ describe('/token POST', () => {
       });
     });
 
+    it('stashes the grant uid for the metrics opt-out check before logging', async () => {
+      let uidAtLogTime: string | undefined;
+      mockGlean.oauth.tokenCreated.mockImplementationOnce((req) => {
+        uidAtLogTime = req.app.metricsEventUid;
+      });
+      const request = {
+        app: {} as { metricsEventUid?: string },
+        payload: {
+          client_id: CLIENT_ID,
+          grant_type: 'authorization_code',
+          code: CODE_WITH_KEYS,
+        },
+        emitMetricsEvent: () => {},
+      };
+      await route.config.handler(request);
+      expect(uidAtLogTime).toBe(UID);
+    });
+
     it('logs space-separated scopes from ScopeSet for the token created event', async () => {
       const SMARTWINDOW_SCOPES =
         'https://identity.mozilla.com/apps/smartwindow profile:uid';
