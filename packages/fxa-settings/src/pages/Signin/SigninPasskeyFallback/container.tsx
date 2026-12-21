@@ -7,6 +7,7 @@ import { useCallback, useEffect, useMemo } from 'react';
 import {
   Integration,
   useAuthClient,
+  useConfig,
   useFtlMsgResolver,
   useSensitiveDataClient,
 } from '../../../models';
@@ -22,6 +23,9 @@ import OAuthDataError from '../../../components/OAuthDataError';
 import AppLayout from '../../../components/AppLayout';
 import VerificationMethods from '../../../constants/verification-methods';
 import { getSigninState, handleNavigation } from '../utils';
+import { toSigninFacts } from '../routeSignin';
+import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
+import { isSigninMachineEnabled } from '../../../lib/auth-machine/flag';
 import { SigninLocationState } from '../interfaces';
 import { buildPasskeyAuthSuccessReason } from '../../../lib/passkeys/signin-flow';
 import { queryParamsToMetricsContext } from '../../../lib/metrics';
@@ -49,6 +53,8 @@ const SigninPasskeyFallbackContainer = ({
     authClient,
     integration
   );
+  const machine = useAuthMachine();
+  const config = useConfig();
 
   // Falls back to cached localStorage account so the page survives refresh.
   const signinState = getSigninState(location.state);
@@ -101,7 +107,7 @@ const SigninPasskeyFallbackContainer = ({
         };
       }
 
-      const { error: navError } = await handleNavigation({
+      const navigationOptions = {
         navigate,
         email,
         signinData: {
@@ -128,7 +134,18 @@ const SigninPasskeyFallbackContainer = ({
         isPasskeySession: true,
         sensitiveDataClient,
         authClient,
-      });
+      };
+      const { error: navError } =
+        machine?.state?.name === 'authenticating' &&
+        isSigninMachineEnabled(integration, location.search, config)
+          ? await machine.send(
+              {
+                type: 'SIGNIN_OK',
+                facts: toSigninFacts(navigationOptions),
+              },
+              navigationOptions
+            )
+          : await handleNavigation(navigationOptions);
       if (navError) {
         GleanMetrics.passkeyEnterPassword.submitFrontendError({
           event: { reason: 'navigation_error' },
@@ -167,6 +184,8 @@ const SigninPasskeyFallbackContainer = ({
       passkeySurface,
       metricsContext,
       sensitiveDataClient,
+      machine,
+      config,
     ]
   );
 

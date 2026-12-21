@@ -302,6 +302,11 @@ no `execute`, and its transitions have no effects. The state context holds the
 routing `decision`. `stateFromRoute` copies only an `aalUpgrade` flag, for the
 second-factor states, because the history state holds tokens.
 
+The pages that finish a sign-in that started on another page also map to
+`authenticating` and send `SIGNIN_OK`: `/signin_passkey_fallback`,
+`/post_verify/set_password`, `/post_verify/third_party_auth/set_password` and
+`/post_verify/password/force_password_change`.
+
 | State                   | Route                                                          | Event                                   | Next state or exit                                                                                 |
 | ----------------------- | -------------------------------------------------------------- | --------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | `authenticating`        | `/signin`, `/oauth/signin`, `/force_auth`, `/oauth/force_auth` | `SIGNIN_OK`, `CACHED_SIGNIN_OK`         | `routeSignin`: stay with an error, `resolving`, `verify.tokenCode`, `verify.totp` or `signin.done` |

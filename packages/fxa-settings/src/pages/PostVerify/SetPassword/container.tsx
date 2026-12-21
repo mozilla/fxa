@@ -8,7 +8,7 @@ import { currentAccount } from '../../../lib/cache';
 import { persistAccount } from '../../../lib/storage-utils';
 import type { UseFxAStatusResult } from '../../../lib/hooks';
 import { useNavigateWithQuery } from '../../../lib/hooks';
-import { Integration, useAuthClient } from '../../../models';
+import { Integration, useAuthClient, useConfig } from '../../../models';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CreatePasswordHandler, SetPasswordLocationState } from './interfaces';
 import { HandledError } from '../../../lib/error-utils';
@@ -20,6 +20,9 @@ import { useFinishOAuthFlowHandler } from '../../../lib/oauth/hooks';
 import OAuthDataError from '../../../components/OAuthDataError';
 import { NavigationOptions } from '../../Signin/interfaces';
 import { cachedSignIn, handleNavigation } from '../../Signin/utils';
+import { toSigninFacts } from '../../Signin/routeSignin';
+import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
+import { isSigninMachineEnabled } from '../../../lib/auth-machine/flag';
 import { buildPasskeyAuthSuccessReason } from '../../../lib/passkeys/signin-flow';
 import GleanMetrics from '../../../lib/glean';
 import { QueryParams } from '../../..';
@@ -112,6 +115,8 @@ const SetPasswordContainer = ({
     authClient,
     integration
   );
+  const machine = useAuthMachine();
+  const config = useConfig();
 
   const getKeyFetchToken = useCallback(
     async (authPW: string, email: string, sessionToken: string) => {
@@ -210,7 +215,18 @@ const SetPasswordContainer = ({
             authClient,
           };
 
-          const { error } = await handleNavigation(navigationOptions);
+          const { error } =
+            machine?.state?.name === 'authenticating' &&
+            isSigninMachineEnabled(integration, location.search, config)
+              ? await machine.send(
+                  {
+                    type: 'SIGNIN_OK',
+                    facts: toSigninFacts(navigationOptions),
+                  },
+                  // The copy has the index signature that AuthSecrets needs.
+                  { ...navigationOptions }
+                )
+              : await handleNavigation(navigationOptions);
           return { error };
         } catch (error) {
           const { errno } = error as HandledError;
@@ -232,6 +248,8 @@ const SetPasswordContainer = ({
       gleanReason,
       offeredSyncEngines,
       location.search,
+      machine,
+      config,
     ]
   );
 

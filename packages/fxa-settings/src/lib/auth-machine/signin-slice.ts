@@ -46,6 +46,11 @@ const ROUTES: Record<string, SigninStateName> = {
   '/oauth/signin': 'authenticating',
   '/force_auth': 'authenticating',
   '/oauth/force_auth': 'authenticating',
+  // Pages that finish a sign-in started elsewhere also send SIGNIN_OK.
+  '/signin_passkey_fallback': 'authenticating',
+  '/post_verify/set_password': 'authenticating',
+  '/post_verify/third_party_auth/set_password': 'authenticating',
+  '/post_verify/password/force_password_change': 'authenticating',
   '/signin_unblock': 'unblock',
   '/signin_token_code': 'verify.tokenCode',
   '/signin_totp_code': 'verify.totp',
