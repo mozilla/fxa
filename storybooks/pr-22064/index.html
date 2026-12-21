@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit afc65d37d192bc7b840b781586339051592d1ff4</title>
+  <title>Storybooks for commit e85b3e4e037431bd7ac7433c83403e19a94ab20f</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,27 +23,29 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit afc65d37d192bc7b840b781586339051592d1ff4</h1>
+  <h1>Storybooks for commit e85b3e4e037431bd7ac7433c83403e19a94ab20f</h1>
   <ul>
     <li><a href="./fxa-settings/">fxa-settings</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/21/2026, 4:26:58 PM UTC</dd>
+    <dd>12/21/2026, 5:42:09 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>feat(settings): send reset events from entry, OTP and 2FA pages</pre></dd>
+    <dd><pre>fix(settings): use the legacy reset navigate when the machine has no state</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-- The reset auth-machine slice exists, but no reset page sends it events.
+* App accepts /reset_password/* and the other reset routes with a
+  wildcard, but the reset slice maps only the exact paths and only
+  valid location state. With the reset flow on and no machine state,
+  send did nothing, so the page did not navigate and the recovery
+  choice button stayed disabled.
 
 This commit:
 
-- Sends reset slice events from six reset containers when the reset flow is on.
-- Keeps the auth-client calls and the flag-off navigation unchanged.
-- Adds flag off and on container tests beside each container.
-
-Closes FXA-15377</pre></dd>
+* Sends to the machine only when it has a state, the same guard that
+  ConfirmSignupCode uses. Otherwise the legacy navigate runs.
+* Adds a test for an OTP request on /reset_password/extra.</pre></dd>
   </dl>
 </body>
 </html>

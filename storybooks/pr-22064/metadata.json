@@ -1,8 +1,8 @@
 {
-  "commit": "afc65d37d192bc7b840b781586339051592d1ff4",
-  "summary": "feat(settings): send reset events from entry, OTP and 2FA pages",
-  "description": "Because:\n\n- The reset auth-machine slice exists, but no reset page sends it events.\n\nThis commit:\n\n- Sends reset slice events from six reset containers when the reset flow is on.\n- Keeps the auth-client calls and the flag-off navigation unchanged.\n- Adds flag off and on container tests beside each container.\n\nCloses FXA-15377",
-  "timestamp": 1797870418000,
+  "commit": "e85b3e4e037431bd7ac7433c83403e19a94ab20f",
+  "summary": "fix(settings): use the legacy reset navigate when the machine has no state",
+  "description": "Because:\n\n* App accepts /reset_password/* and the other reset routes with a\n  wildcard, but the reset slice maps only the exact paths and only\n  valid location state. With the reset flow on and no machine state,\n  send did nothing, so the page did not navigate and the recovery\n  choice button stayed disabled.\n\nThis commit:\n\n* Sends to the machine only when it has a state, the same guard that\n  ConfirmSignupCode uses. Otherwise the legacy navigate runs.\n* Adds a test for an OTP request on /reset_password/extra.",
+  "timestamp": 1797874929000,
   "storybooks": [
     "fxa-settings"
   ],
