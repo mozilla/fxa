@@ -153,4 +153,69 @@ describe('AccountRecoveryConfirmKeyContainer', () => {
     );
     expect(mockNavigate).not.toHaveBeenCalled();
   });
+
+  it('replaces to /account_recovery_reset_password with every field of the navigate state', async () => {
+    mockLocationState = {
+      ...mockLocationState,
+      emailToHashWith: 'original@example.com',
+      estimatedSyncDeviceCount: 2,
+      hasPasskey: true,
+      hasPasskeyWraps: false,
+    };
+    renderComponent();
+    await act(() => capturedProps.verifyRecoveryKey(MOCK_RECOVERY_KEY));
+
+    expect(mockNavigate).toHaveBeenCalledTimes(1);
+    expect(mockNavigate.mock.calls[0]).toStrictEqual([
+      '/account_recovery_reset_password',
+      {
+        state: {
+          accountResetToken: MOCK_RESET_TOKEN,
+          email: MOCK_EMAIL,
+          emailToHashWith: 'original@example.com',
+          estimatedSyncDeviceCount: 2,
+          // Pins current behavior: kB also goes into history state, but the next page reads only the in-memory copy.
+          kB: MOCK_KB,
+          recoveryKeyId: 'recoveryKeyId',
+          hasPasskey: true,
+          hasPasskeyWraps: false,
+        },
+        replace: true,
+      },
+    ]);
+  });
+
+  describe('direct hit with no location state', () => {
+    beforeEach(() => {
+      mockLocationState = undefined as unknown as Record<string, unknown>;
+    });
+
+    it('renders the view with undefined fields and does not redirect', () => {
+      renderComponent();
+
+      expect(capturedProps.email).toBeUndefined();
+      expect(capturedProps.code).toBeUndefined();
+      expect(capturedProps.token).toBeUndefined();
+      expect(capturedProps.uid).toBeUndefined();
+      expect(capturedProps.accountResetToken).toBe('');
+      expect(mockNavigate).not.toHaveBeenCalled();
+    });
+
+    it('shows an error and does not navigate on submit', async () => {
+      mockPasswordForgotVerifyCode.mockRejectedValue({
+        errno: AuthUiErrors.INVALID_TOKEN.errno,
+      });
+      renderComponent();
+      await act(() => capturedProps.verifyRecoveryKey(MOCK_RECOVERY_KEY));
+
+      expect(mockPasswordForgotVerifyCode).toHaveBeenCalledWith(
+        undefined,
+        undefined
+      );
+      expect(capturedProps.errorMessage).toBe(
+        AuthUiErrors.INVALID_TOKEN.message
+      );
+      expect(mockNavigate).not.toHaveBeenCalled();
+    });
+  });
 });
