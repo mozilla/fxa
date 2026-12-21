@@ -1,8 +1,8 @@
 {
-  "commit": "31f1d67a00983b95bb74e7a22e5d4f38d53eb917",
-  "summary": "feat(settings): send reset events from recovery-key and new-password pages (#22067)",
-  "description": "Because:\n\n* The recovery-key and new-password reset pages still navigate on\n  their own when the reset auth-machine flow is on.\n\nThis commit:\n\n* Sends RECOVERY_KEY_OK, RECOVERY_KEY_LOST and USE_RECOVERY_KEY.\n* Sends PASSWORD_RESET_OK for a Web integration only.\n* Reads integration facts and the sign-in banner from the event.\n* Sends from links only on a plain click.\n\nCloses FXA-15378\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797883853000,
+  "commit": "9f5b9592854da74370827f943830a6db04aedc38",
+  "summary": "feat(settings): send SIGNIN_OK from password sign-in through the auth machine (#22068)",
+  "description": "Because:\n\n* The sign-in slice exists, but no page sends it an event yet.\n\nThis commit:\n\n* Adds isSigninMachineEnabled for the signin, signinSync and signinOAuth keys\n* Adds execute to signinSlice and registers the slice\n* Sends SIGNIN_OK with its facts from password sign-in when the flag is on\n* Leaves resolving after OAuth, so a retry starts from authenticating\n\nCloses FXA-15382\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797883981000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

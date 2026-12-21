@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 31f1d67a00983b95bb74e7a22e5d4f38d53eb917</title>
+  <title>Storybooks for commit 9f5b9592854da74370827f943830a6db04aedc38</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 31f1d67a00983b95bb74e7a22e5d4f38d53eb917</h1>
+  <h1>Storybooks for commit 9f5b9592854da74370827f943830a6db04aedc38</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,23 +32,22 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/21/2026, 8:10:53 PM UTC</dd>
+    <dd>12/21/2026, 8:13:01 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>feat(settings): send reset events from recovery-key and new-password pages (#22067)</pre></dd>
+    <dd><pre>feat(settings): send SIGNIN_OK from password sign-in through the auth machine (#22068)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* The recovery-key and new-password reset pages still navigate on
-  their own when the reset auth-machine flow is on.
+* The sign-in slice exists, but no page sends it an event yet.
 
 This commit:
 
-* Sends RECOVERY_KEY_OK, RECOVERY_KEY_LOST and USE_RECOVERY_KEY.
-* Sends PASSWORD_RESET_OK for a Web integration only.
-* Reads integration facts and the sign-in banner from the event.
-* Sends from links only on a plain click.
+* Adds isSigninMachineEnabled for the signin, signinSync and signinOAuth keys
+* Adds execute to signinSlice and registers the slice
+* Sends SIGNIN_OK with its facts from password sign-in when the flag is on
+* Leaves resolving after OAuth, so a retry starts from authenticating
 
-Closes FXA-15378
+Closes FXA-15382
 
 Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
