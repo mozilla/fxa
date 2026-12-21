@@ -1,8 +1,8 @@
 {
-  "commit": "ed8ed4de00b0f44fae294dba8d215fc47ec0e436",
+  "commit": "3abe8285096a4779a3544dc653993c5db67a66d2",
   "summary": "feat(settings): add the entry slice to the auth machine",
   "description": "Because:\n\n* The auth machine has no slice for the email-first page and the sign-in view choice.\n\nThis commit:\n\n* Adds entrySlice with the identify and authenticate states and 11 events\n* Routes every decision through the existing pure routers\n* Registers entrySlice after signinSlice in AUTH_MACHINE_SLICES\n* Documents the entry slice in the auth-machine README\n\nCloses FXA-15397",
-  "timestamp": 1797885073000,
+  "timestamp": 1797886186000,
   "storybooks": [
     "fxa-settings"
   ],
