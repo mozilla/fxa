@@ -1,8 +1,8 @@
 {
-  "commit": "0aebb94810253e7b9a1387be9bbf032685143cf0",
+  "commit": "061c261e7d78aeb775dd0012a12a81d633f12419",
   "summary": "refactor(settings): extract the email-first mount decision",
   "description": "Because:\n\n* The email-first mount rules were inline in a useEffect\n* No unit test checked their priority order directly\n\nThis commit:\n\n* Adds the pure function decideIndexMount to pages/Index/routing.ts\n* Makes the Index container run one side effect per decision\n* Adds a table test for every decision and its priority\n\nCloses FXA-15367",
-  "timestamp": 1797892892000,
+  "timestamp": 1797894839000,
   "storybooks": [
     "fxa-settings"
   ],
