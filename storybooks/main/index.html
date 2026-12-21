@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 359d9067f8e7ec7e90066923401ebbb0d06cfa79</title>
+  <title>Storybooks for commit e81c9c68a442e5cee7658764cc99c57a7c88e871</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 359d9067f8e7ec7e90066923401ebbb0d06cfa79</h1>
+  <h1>Storybooks for commit e81c9c68a442e5cee7658764cc99c57a7c88e871</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,38 +32,41 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/21/2026, 6:17:33 PM UTC</dd>
+    <dd>12/21/2026, 6:21:38 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>test(settings): add container tests for reset password tail pages (#22059)</pre></dd>
+    <dd><pre>feat(settings): send ConfirmSignupCode guard events to the auth machine (#22062)</pre></dd>
     <dt>Description</dt>
-    <dd><pre>* test(settings): add container tests for reset password tail pages
+    <dd><pre>* feat(settings): send ConfirmSignupCode guard events to the auth machine
 
 Because:
 
-* The reset password tail pages need tests that pin current routing before the state machine refactor.
+* The signup slice has reducer rows for four ConfirmSignupCode guard exits, but the container did not send them.
 
 This commit:
 
-* Adds container tests for ResetPassword and ResetPasswordConfirmed.
-* Extends the ResetPasswordWithRecoveryKeyVerified and AccountRecoveryConfirmKey container tests.
-* Marks two routing quirks as pinned current behavior.
+* Sends OAUTH_RECOVERY_FAILED, EMAIL_BOUNCED, ACCOUNT_MISSING and KEYS_LOST from the container when the signup machine flow is on.
+* Keeps the legacy navigation when the flow is off or no provider is mounted.
+* Adds container.authmachine.test.tsx, which compares flow-off and flow-on navigation.
 
-Closes FXA-15361
+Closes FXA-15394
 
-* test(settings): tighten two reset password container tests
+* fix(settings): drop the sent auth-machine state after browser Back
 
 Because:
 
-* The OAuth &quot;pushes /settings&quot; test for ResetPasswordConfirmed did not
-  check that the OAuth finish ran, so it could not tell the OAuth
-  branch from the non-OAuth one.
-* The AccountRecoveryConfirmKey test pins kB in the navigate state,
-  which the ticket lists as a quirk, but nothing marks it as pinned.
+* The provider kept a sent state while location.key matched. Browser
+  Back restores the earlier entry&#039;s key, so the earlier page read the
+  state of the page it had left. The next send found no transition and
+  did nothing: no navigate and no error.
+* With the signup flow on, a ConfirmSignupCode guard redirect followed
+  by Back left the page without keys or on an endless spinner.
 
 This commit:
 
-* Expects finishOAuthFlowHandler to run once in the OAuth test.
-* Marks the kB navigate-state assertion as pinned current behavior.
+* Keeps the sent state only for the same location object. Back gives a
+  new location object, so the state comes from the route again.
+* Adds a provider test that sends, goes Back, and expects the route
+  state.
 
 ---------
 
