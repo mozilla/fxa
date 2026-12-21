@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Storybooks for commit 039ef3895fe23e4700cf880fe668f738263baf94</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.6;
+    }
+    h1 { font-size: 1.5rem; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 0.75rem 0; }
+    a { color: #0969da; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    dl { margin-top: 2rem; }
+    dt { font-weight: 600; margin-top: 1rem; color: #333; }
+    dd { margin: 0.25rem 0 0 0; color: #666; }
+    pre { margin: 0; white-space: pre-wrap; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <h1>Storybooks for commit 039ef3895fe23e4700cf880fe668f738263baf94</h1>
+  <ul>
+    <li><a href="./fxa-settings/">fxa-settings</a></li>
+  </ul>
+  <dl>
+    <dt>Date</dt>
+    <dd>12/21/2026, 3:38:24 PM UTC</dd>
+    <dt>Summary</dt>
+    <dd><pre>feat(settings): add the sign-in slice to the auth machine</pre></dd>
+    <dt>Description</dt>
+    <dd><pre>Because:
+
+* The auth machine needs a sign-in slice before the sign-in pages can use it.
+
+This commit:
+
+* Adds signinSlice with a route adapter for the 10 sign-in paths.
+* Adds a pure reducer that calls routeSignin, routeOAuthResult and needsPasswordAfterSecondFactor.
+* Keeps the AAL upgrade flag from location state and no tokens.
+* Does not register the slice in AUTH_MACHINE_SLICES.
+
+Closes FXA-15381</pre></dd>
+  </dl>
+</body>
+</html>
