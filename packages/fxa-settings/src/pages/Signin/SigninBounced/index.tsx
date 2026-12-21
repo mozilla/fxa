@@ -85,7 +85,7 @@ const SigninBounced = ({
       />
       <section>
         <div className="flex justify-center mx-auto">
-          <EmailBounced className="w-3/5" role="img" />
+          <EmailBounced className="w-3/5" aria-hidden />
         </div>
         <FtlMsg id="signin-bounced-message" vars={{ email }}>
           <p className="text-sm mb-6">

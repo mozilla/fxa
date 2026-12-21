@@ -91,7 +91,7 @@ describe('ConnectAnotherDevice', () => {
 
     expect(
       screen.getByRole('img', {
-        name: 'A computer and a mobile phone and a tablet with a pulsing heart on each',
+        name: 'Devices connected across platforms',
       })
     ).toBeInTheDocument();
     expect(
@@ -486,7 +486,7 @@ describe('ConnectAnotherDevice', () => {
 
       expect(
         await screen.findByRole('img', {
-          name: 'A computer and a mobile phone and a tablet with a pulsing heart on each',
+          name: 'Devices connected across platforms',
         })
       ).toBeInTheDocument();
       expect(goToScanQr).not.toHaveBeenCalled();

@@ -155,7 +155,7 @@ const PromotionBanner = ({
         >
           <IconClose
             className="text-black dark:text-grey-100 nova:text-default w-4 h-4"
-            role="img"
+            aria-hidden
           />
         </button>
       </FtlMsg>

@@ -84,36 +84,28 @@ export const Banner = ({
     >
       {ready && (
         <>
-          {/* Icon fills use 'currentColor' (from text color) for better accessibility in HCM mode */}
-          {type === 'error' && (
-            <ErrorIcon className={iconClassName} aria-hidden />
-          )}
+          {/* Icon fills use 'currentColor' (from text color) for better accessibility in HCM mode.
+              Icons keep their localized label so screen readers hear the banner type, which sighted users get from the icon and color. */}
+          {type === 'error' && <ErrorIcon className={iconClassName} />}
           {type === 'info' && (
             <InfoIcon
               className={`${iconClassName} ${isFancy ? 'hidden nova:block' : ''}`}
-              aria-hidden
             />
           )}
           {/* Its blue is baked into the SVG, so Nova swaps in the currentColor icon above. */}
           {type === 'info' && isFancy && (
             <InformationOutlineBlueIcon
               className={`${iconClassName} nova:hidden`}
-              aria-hidden
             />
           )}
           {type === 'success' && (
             <CheckmarkCircleOutlineCurrentIcon
               className={iconClassName}
               mode="success"
-              ariaHidden
             />
           )}
           {type === 'warning' && (
-            <WarningIcon
-              className={iconClassName}
-              mode="attention"
-              ariaHidden
-            />
+            <WarningIcon className={iconClassName} mode="warning" />
           )}
 
           <div

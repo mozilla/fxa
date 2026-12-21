@@ -66,14 +66,26 @@ describe('FormPasswordWithInlineCriteria component', () => {
     await waitFor(() => screen.getByText('Not a commonly used password'));
   });
 
+  it('describes the password field by the requirement list', async () => {
+    renderWithLocalizationProvider(<Subject passwordFormType="signup" />);
+    const passwordField = screen.getByLabelText('Password');
+    expect(passwordField).toHaveAccessibleDescription(
+      /^Password requirements At least 8 characters Not your email address Not a commonly used password\s*$/
+    );
+    await user.type(passwordField, 'short');
+    expect(passwordField).toHaveAccessibleDescription(
+      /^Password requirements At least 8 characters, not met Not your email address, met/
+    );
+  });
+
   // TODO in FXA-7482, review our password requirements and best way to display them
   it('disallows space-only passwords', async () => {
     renderWithLocalizationProvider(<Subject passwordFormType="signup" />);
     const passwordField = screen.getByLabelText('Password');
     await user.type(passwordField, '        ');
 
-    expect(screen.getAllByLabelText('passed')).toHaveLength(2);
-    expect(screen.getAllByLabelText('failed')).toHaveLength(1);
+    expect(screen.getAllByText(/, met$/)).toHaveLength(2);
+    expect(screen.getAllByText(/, not met$/)).toHaveLength(1);
     const passwordMinCharRequirement = screen.getByTestId(
       'password-min-char-req'
     );
@@ -162,8 +174,8 @@ describe('FormPasswordWithInlineCriteria component', () => {
     renderWithLocalizationProvider(<Subject passwordFormType="signup" />);
     const passwordField = screen.getByLabelText('Password');
     await user.type(passwordField, 'mozilla accounts');
-    expect(screen.getAllByLabelText('passed')).toHaveLength(2);
-    expect(screen.getAllByLabelText('failed')).toHaveLength(1);
+    expect(screen.getAllByText(/, met$/)).toHaveLength(2);
+    expect(screen.getAllByText(/, not met$/)).toHaveLength(1);
     expect(
       screen.getByTestId('password-not-common-req').querySelector('svg')
     ).toHaveTextContent('icon-x.svg');

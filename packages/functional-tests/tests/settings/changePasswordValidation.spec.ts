@@ -48,7 +48,7 @@ test.describe('severity-1 #smoke', () => {
         await changePassword.newPasswordTextbox.fill(password);
         await changePassword.confirmPasswordTextbox.fill(confirmPassword);
 
-        await expect(changePassword.passwordError).toHaveText(error);
+        await expect(changePassword.passwordError).toContainText(error);
       });
     }
 
@@ -58,13 +58,7 @@ test.describe('severity-1 #smoke', () => {
       testAccountTracker,
     }) => {
       const credentials = await testAccountTracker.signUp();
-      await signInAccount(
-        target,
-        page,
-        settings,
-        signin,
-        credentials
-      );
+      await signInAccount(target, page, settings, signin, credentials);
 
       await settings.goto();
       await settings.password.changeButton.click();
@@ -75,7 +69,7 @@ test.describe('severity-1 #smoke', () => {
 
       await changePassword.newPasswordTextbox.fill(credentials.email);
 
-      await expect(changePassword.passwordError).toHaveText(
+      await expect(changePassword.passwordError).toContainText(
         'Not your email address'
       );
     });

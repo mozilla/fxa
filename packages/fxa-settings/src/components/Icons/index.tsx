@@ -381,7 +381,7 @@ export const LoadingArrowIcon = ({ className, ariaHidden }: ImageProps) => (
   <PreparedIcon
     Image={LoadingArrow}
     ariaLabel="Loading"
-    ariaLabelFtlId="loading-arrow-icon-aria-label"
+    ariaLabelFtlId="icon-loading-arrow-aria-label"
     {...{ className, ariaHidden }}
   />
 );
@@ -390,7 +390,7 @@ export const PasskeyIcon = ({ className, ariaHidden }: ImageProps) => (
   <PreparedIcon
     Image={Passkey}
     ariaLabel="Passkey"
-    ariaLabelFtlId="passkey-icon-aria-label"
+    ariaLabelFtlId="icon-passkey-aria-label"
     {...{ className, ariaHidden }}
   />
 );

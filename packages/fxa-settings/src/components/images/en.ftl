@@ -9,10 +9,6 @@ signin-recovery-code-image-description =
   .aria-label = Document that contains hidden text.
 signin-totp-code-image-label =
   .aria-label = A device with a hidden 6-digit code.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-  .aria-label = Illustration to represent an account recovery key.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
   .aria-label = Illustration to represent an account recovery key.
@@ -26,12 +22,11 @@ recovery-phone-image-description =
   .aria-label = Mobile device that receives a code by text message.
 recovery-phone-code-image-description =
   .aria-label = Code received on a mobile device.
-backup-recovery-phone-image-aria-label =
-  .aria-label = Mobile device with SMS text message capabilities
-backup-authentication-codes-image-aria-label =
-  .aria-label = Device screen with codes
-sync-clouds-image-aria-label =
-  .aria-label = Clouds with a sync icon
+sync-clouds-image-aria-label-v2 =
+  .aria-label = Sync icon
+# Used for an illustration of a laptop, tablet and phone, each showing a different operating system logo.
+add-devices-platforms-image-aria-label =
+  .aria-label = Devices connected across platforms
 confetti-falling-image-aria-label =
   .aria-label = Animated falling confetti
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”

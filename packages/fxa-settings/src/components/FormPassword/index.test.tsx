@@ -36,6 +36,35 @@ describe('with current password field', () => {
     );
   });
 
+  it('announces each rule state as text, not via the icon', async () => {
+    const user = userEvent.setup();
+    renderWithLocalizationProvider(<Subject />);
+    expect(screen.queryByText(/, (not )?met$/)).not.toBeInTheDocument();
+    await user.type(screen.getByLabelText('Enter new password'), 'password');
+    expect(
+      await screen.findByText('Not a commonly used password, not met')
+    ).toBeInTheDocument();
+    expect(screen.getByText('At least 8 characters, met')).toBeInTheDocument();
+    expect(screen.getByTestId('icon-invalid')).toHaveAttribute(
+      'aria-hidden',
+      'true'
+    );
+  });
+
+  it('describes the new password field by the requirement list', async () => {
+    const user = userEvent.setup();
+    renderWithLocalizationProvider(<Subject />);
+    const newPasswordField = screen.getByLabelText('Enter new password');
+    expect(newPasswordField).toHaveAccessibleDescription(
+      'Password requirements At least 8 characters Not your email address Not a commonly used password New password matches confirmation'
+    );
+    await user.type(newPasswordField, 'password');
+    await screen.findByText('Not a commonly used password, not met');
+    expect(newPasswordField).toHaveAccessibleDescription(
+      /^Password requirements At least 8 characters, met Not your email address, met Not a commonly used password, not met/
+    );
+  });
+
   it('disables save until the form is valid', async () => {
     renderWithLocalizationProvider(<Subject />);
     expect(screen.getByTestId('save-password-button')).toBeDisabled();

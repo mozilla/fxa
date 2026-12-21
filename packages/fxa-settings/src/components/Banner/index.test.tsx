@@ -48,6 +48,16 @@ describe('Banner Component', () => {
       expect(screen.getByText('Heading')).toBeInTheDocument();
       expect(screen.getByText('This is a description')).toBeInTheDocument();
     });
+
+    it.each([
+      ['info', 'Information'],
+      ['error', 'Error'],
+      ['success', 'Success'],
+      ['warning', 'Warning'],
+    ] as const)('announces the %s type via its icon label', (type, label) => {
+      renderWithLocalizationProvider(<Banner {...getDefaultProps(type)} />);
+      expect(screen.getByRole('img', { name: label })).toBeInTheDocument();
+    });
   });
 
   describe('live region', () => {
