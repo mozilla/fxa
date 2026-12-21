@@ -15,6 +15,9 @@ import { useMounted } from '../useMounted';
 import { useNavigateWithQuery } from '../useNavigateWithQuery';
 import { FinishOAuthFlowHandler } from '../../oauth/hooks';
 import { handleNavigation } from '../../../pages/Signin/utils';
+import { toSigninFacts } from '../../../pages/Signin/routeSignin';
+import { useAuthMachine } from '../../auth-machine/useAuthMachine';
+import { isSigninMachineEnabled } from '../../auth-machine/flag';
 import { queryParamsToMetricsContext } from '../../metrics';
 import type { QueryParams } from '../../..';
 import { isWebAuthnSupported } from '../../passkeys';
@@ -90,6 +93,8 @@ export function usePasskeySignIn({
   const navigate = useNavigate();
   const config = useConfig();
   const sensitiveDataClient = useSensitiveDataClient();
+  // Null on a surface with no machine provider; the legacy call runs then.
+  const machine = useAuthMachine();
 
   // One impression per surface when the button is shown, so click-through is measurable.
   useGleanView(
@@ -191,7 +196,7 @@ export function usePasskeySignIn({
         // Same path as password sign-in. `kB` is set when a passkey wrap
         // supplied it, so no password step is needed.
         const signIn = async (kB?: hexstring) => {
-          const { error: navError } = await handleNavigation({
+          const navigationOptions = {
             navigate,
             email: account.email,
             signinData: {
@@ -215,7 +220,18 @@ export function usePasskeySignIn({
             isPasskeySession: true,
             accountHasTotp: account.accountHasTotp,
             authClient,
-          });
+          };
+          const { error: navError } =
+            machine?.state?.name === 'authenticating' &&
+            isSigninMachineEnabled(integration, queryParams, config)
+              ? await machine.send(
+                  {
+                    type: 'SIGNIN_OK',
+                    facts: toSigninFacts(navigationOptions),
+                  },
+                  navigationOptions
+                )
+              : await handleNavigation(navigationOptions);
           if (navError) {
             // Synthetic Error: backend error bodies may carry identifiers.
             Sentry.captureException(new Error('passkey-signin nav error'), {
