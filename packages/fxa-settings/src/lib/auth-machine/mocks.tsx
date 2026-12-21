@@ -16,7 +16,13 @@ export function renderInResetMachine(
     navigate,
     pathname,
     state,
-  }: { navigate: jest.Mock; pathname: string; state?: unknown }
+    env,
+  }: {
+    navigate: jest.Mock;
+    pathname: string;
+    state?: unknown;
+    env?: Partial<EffectEnv>;
+  }
 ) {
   return renderWithLocalizationProvider(
     <MemoryRouter initialEntries={[{ pathname, state }]}>
@@ -24,6 +30,7 @@ export function renderInResetMachine(
         slices={[resetSlice]}
         env={
           {
+            ...env,
             navigateWithQuery: (to: string, options?: object) =>
               navigate(to, { ...options, viaMachine: true }),
           } as unknown as EffectEnv

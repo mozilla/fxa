@@ -42,6 +42,9 @@ import { useFinishOAuthFlowHandler } from '../../../lib/oauth/hooks';
 import OAuthDataError from '../../../components/OAuthDataError';
 import { shouldShowPasskeyResetOption } from '../../../lib/passkeys';
 import { routeAfterResetComplete } from '../../../lib/auth-machine/reset';
+import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
+import { useAuthMachineFlow } from '../../../lib/auth-machine/flag';
+import { isWebIntegration } from '../../../models/integrations/web-integration';
 
 // This component is used for both /complete_reset_password and /account_recovery_reset_password routes
 // for easier maintenance
@@ -65,6 +68,8 @@ const CompleteResetPasswordContainer = ({
     integration
   );
   const isOAuth = isOAuthIntegration(integration);
+  const machine = useAuthMachine();
+  const machineOn = useAuthMachineFlow('reset');
 
   const [errorMessage, setErrorMessage] = useState('');
 
@@ -132,18 +137,53 @@ const CompleteResetPasswordContainer = ({
     requireHasPasskey: true,
   });
 
-  const navigateAfterReset = (
+  const signinSuccessBanner = (
+    usedRecoveryKey: boolean
+  ): LocationState['successBanner'] => ({
+    localizedSuccessBannerHeading: ftlMsgResolver.getMsg(
+      'reset-password-complete-banner-heading',
+      'Your password has been reset.'
+    ),
+    ...(usedRecoveryKey && {
+      localizedSuccessBannerDescription: ftlMsgResolver.getMsg(
+        'reset-password-complete-banner-message',
+        'Don’t forget to generate a new account recovery key from your Mozilla account settings to prevent future sign-in issues.'
+      ),
+    }),
+  });
+
+  const integrationFacts = {
+    isOAuth,
+    isSync: integration.isSync(),
+    isFirefoxNonSync: integration.isFirefoxNonSync(),
+    isFirefoxMobileClient: integration.isFirefoxMobileClient(),
+  };
+
+  const navigateAfterReset = async (
     accountResetData: AccountResetData,
     usedRecoveryKey: boolean,
     emailToUse: string
   ) => {
+    // Sync and OAuth finish effects do not run through the machine yet.
+    if (
+      machineOn &&
+      machine?.state &&
+      isWebIntegration(integration) &&
+      !integrationFacts.isSync
+    ) {
+      await machine.send({
+        type: 'PASSWORD_RESET_OK',
+        sessionVerified: accountResetData.sessionVerified,
+        ...integrationFacts,
+        successBanner: signinSuccessBanner(usedRecoveryKey),
+      });
+      return;
+    }
+
     const route = routeAfterResetComplete({
       usedRecoveryKey,
       sessionVerified: accountResetData.sessionVerified,
-      isOAuth,
-      isSync: integration.isSync(),
-      isFirefoxNonSync: integration.isFirefoxNonSync(),
-      isFirefoxMobileClient: integration.isFirefoxMobileClient(),
+      ...integrationFacts,
     });
 
     switch (route) {
@@ -153,18 +193,7 @@ const CompleteResetPasswordContainer = ({
           replace: true,
           state: {
             email,
-            successBanner: {
-              localizedSuccessBannerHeading: ftlMsgResolver.getMsg(
-                'reset-password-complete-banner-heading',
-                'Your password has been reset.'
-              ),
-              ...(usedRecoveryKey && {
-                localizedSuccessBannerDescription: ftlMsgResolver.getMsg(
-                  'reset-password-complete-banner-message',
-                  'Don’t forget to generate a new account recovery key from your Mozilla account settings to prevent future sign-in issues.'
-                ),
-              }),
-            },
+            successBanner: signinSuccessBanner(usedRecoveryKey),
           } as LocationState,
         });
       case '/reset_password_with_recovery_key_verified':
@@ -372,7 +401,7 @@ const CompleteResetPasswordContainer = ({
             );
           }
         }
-        navigateAfterReset(accountResetData, true, emailToUse);
+        await navigateAfterReset(accountResetData, true, emailToUse);
       } else if (isResetWithoutRecoveryKey) {
         const reason = recoveryKeyExists ? 'with key' : 'without key';
         GleanMetrics.passwordReset.createNewSubmit({ event: { reason } });

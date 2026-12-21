@@ -157,13 +157,15 @@ function afterResetComplete(
   facts: ResetFacts,
   usedRecoveryKey: boolean
 ): Transition {
+  // App passes no integration facts, so the page sends them with the event.
+  const f = { ...facts, ...event } as ResetFacts;
   const route = routeAfterResetComplete({
     usedRecoveryKey,
     sessionVerified: !!event.sessionVerified,
-    isOAuth: !!facts.isOAuth,
-    isSync: !!facts.isSync,
-    isFirefoxNonSync: !!facts.isFirefoxNonSync,
-    isFirefoxMobileClient: !!facts.isFirefoxMobileClient,
+    isOAuth: !!f.isOAuth,
+    isSync: !!f.isSync,
+    isFirefoxNonSync: !!f.isFirefoxNonSync,
+    isFirefoxMobileClient: !!f.isFirefoxMobileClient,
   });
   const email = context.email;
   switch (route) {
@@ -173,7 +175,7 @@ function afterResetComplete(
       return leave({
         type: 'NAVIGATE',
         to: route,
-        state: { email },
+        state: { email, successBanner: event.successBanner },
         replace: true,
         withQuery: true,
       });
