@@ -1,0 +1,10 @@
+{
+  "commit": "c40c804cfcbbf43fd2e82f3ae4a710b3778171c7",
+  "summary": "test(settings): add container tests for reset password tail pages",
+  "description": "Because:\n\n* The reset password tail pages need tests that pin current routing before the state machine refactor.\n\nThis commit:\n\n* Adds container tests for ResetPassword and ResetPasswordConfirmed.\n* Extends the ResetPasswordWithRecoveryKeyVerified and AccountRecoveryConfirmKey container tests.\n* Marks two routing quirks as pinned current behavior.\n\nCloses FXA-15361",
+  "timestamp": 1797867412000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
