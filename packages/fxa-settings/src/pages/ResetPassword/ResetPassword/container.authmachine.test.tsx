@@ -1,0 +1,95 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+import { act } from '@testing-library/react';
+import {
+  navigateCalls,
+  renderInResetMachine,
+} from '../../../lib/auth-machine/mocks';
+import { MOCK_EMAIL } from '../../mocks';
+import ResetPasswordContainer from './container';
+import { ResetPasswordProps } from './interfaces';
+import { ResetPasswordIntegration } from '../interfaces';
+import { MozServices } from '../../../lib/types';
+
+let mockFlows: string[] = [];
+const mockSendOtp = jest.fn();
+jest.mock('../../../models', () => ({
+  __esModule: true,
+  useAuthClient: () => ({ passwordForgotSendOtp: mockSendOtp }),
+  useConfig: () => ({ featureFlags: { authStateMachineFlows: mockFlows } }),
+  useFtlMsgResolver: () => ({
+    getMsg: (_id: string, fallback: string) => fallback,
+  }),
+}));
+
+const mockNavigate = jest.fn();
+jest.mock('../../../lib/hooks/useNavigateWithQuery', () => ({
+  useNavigateWithQuery: () => mockNavigate,
+}));
+
+let capturedProps: ResetPasswordProps | undefined;
+jest.mock('.', () => (props: ResetPasswordProps) => {
+  capturedProps = props;
+  return null;
+});
+
+const mockIntegration: ResetPasswordIntegration = {
+  isSync: () => false,
+  getCmsInfo: () => undefined,
+};
+
+const FLOW_PARAMS = {
+  flowId: 'a'.repeat(64),
+  flowBeginTime: 1700000000000,
+};
+
+describe.each([
+  ['off', []],
+  ['on', ['reset']],
+])('ResetPasswordContainer with the reset flow %s', (_label, flows) => {
+  beforeEach(() => {
+    mockFlows = flows;
+    capturedProps = undefined;
+    mockSendOtp.mockReset();
+    mockNavigate.mockReset();
+    renderInResetMachine(
+      <ResetPasswordContainer
+        flowQueryParams={FLOW_PARAMS}
+        integration={mockIntegration}
+        serviceName={MozServices.Default}
+        setCurrentSplitLayout={jest.fn()}
+      />,
+      { navigate: mockNavigate, pathname: '/reset_password' }
+    );
+  });
+
+  it('navigates to /confirm_reset_password with the email and metrics context after the OTP is sent', async () => {
+    mockSendOtp.mockResolvedValueOnce({});
+
+    await act(async () => {
+      await capturedProps!.requestResetPasswordCode(MOCK_EMAIL);
+    });
+
+    const metricsContext = mockSendOtp.mock.calls[0][1].metricsContext;
+    expect(metricsContext).toMatchObject({ flowId: FLOW_PARAMS.flowId });
+    expect(navigateCalls(mockNavigate)).toEqual([
+      [
+        '/confirm_reset_password',
+        { state: { email: MOCK_EMAIL, metricsContext }, replace: false },
+      ],
+    ]);
+  });
+
+  it('stays and shows an error when the OTP send rejects', async () => {
+    mockSendOtp.mockRejectedValueOnce(new Error('nope'));
+
+    await act(async () => {
+      await capturedProps!.requestResetPasswordCode(MOCK_EMAIL);
+    });
+
+    expect(mockNavigate).not.toHaveBeenCalled();
+    expect(capturedProps!.errorMessage).toBe('Unexpected error');
+  });
+});

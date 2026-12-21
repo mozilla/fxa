@@ -17,6 +17,8 @@ import { getLocalizedErrorMessage } from '../../../lib/error-utils';
 import GleanMetrics from '../../../lib/glean';
 import { shouldShowPasskeyResetOption } from '../../../lib/passkeys';
 import { routeAfterResetOtp } from '../../../lib/auth-machine/reset';
+import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
+import { useAuthMachineFlow } from '../../../lib/auth-machine/flag';
 
 const ConfirmResetPasswordContainer = ({
   integration,
@@ -41,6 +43,8 @@ const ConfirmResetPasswordContainer = ({
   });
 
   const navigateWithQuery = useNavigateWithQuery();
+  const machine = useAuthMachine();
+  const machineOn = useAuthMachineFlow('reset');
   let location = useLocation();
 
   const { email, metricsContext } =
@@ -168,18 +172,34 @@ const ConfirmResetPasswordContainer = ({
       const totpStatus = await checkForTotp(token);
       const totpExists = totpStatus.exists && totpStatus.verified;
 
-      handleNavigation({
-        code,
-        emailToHashWith,
-        token,
-        uid,
-        estimatedSyncDeviceCount,
-        recoveryKeyExists,
-        recoveryKeyHint: recoveryKeyHint ?? undefined,
-        totpExists,
-        hasPasskey,
-        hasPasskeyWraps,
-      });
+      if (machineOn && machine) {
+        await machine.send(
+          {
+            type: 'RESET_OTP_VERIFIED',
+            uid,
+            emailToHashWith,
+            estimatedSyncDeviceCount,
+            recoveryKeyExists,
+            totpExists,
+            hasPasskey,
+            hasPasskeyWraps,
+          },
+          { code, token, recoveryKeyHint: recoveryKeyHint ?? undefined }
+        );
+      } else {
+        handleNavigation({
+          code,
+          emailToHashWith,
+          token,
+          uid,
+          estimatedSyncDeviceCount,
+          recoveryKeyExists,
+          recoveryKeyHint: recoveryKeyHint ?? undefined,
+          totpExists,
+          hasPasskey,
+          hasPasskeyWraps,
+        });
+      }
     } catch (error) {
       // return custom error for expired or incorrect code
       const localizerErrorMessage = getLocalizedErrorMessage(

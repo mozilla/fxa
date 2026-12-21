@@ -10,6 +10,8 @@ import { queryParamsToMetricsContext } from '../../../lib/metrics';
 import ResetPassword from '.';
 import { useNavigateWithQuery } from '../../../lib/hooks';
 import { getLocalizedErrorMessage } from '../../../lib/error-utils';
+import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
+import { useAuthMachineFlow } from '../../../lib/auth-machine/flag';
 
 const ResetPasswordContainer = ({
   flowQueryParams = {},
@@ -19,6 +21,8 @@ const ResetPasswordContainer = ({
   const authClient = useAuthClient();
   const ftlMsgResolver = useFtlMsgResolver();
   const navigateWithQuery = useNavigateWithQuery();
+  const machine = useAuthMachine();
+  const machineOn = useAuthMachineFlow('reset');
 
   const [errorMessage, setErrorMessage] = useState<string>('');
 
@@ -31,9 +35,13 @@ const ResetPasswordContainer = ({
     };
     try {
       await authClient.passwordForgotSendOtp(email, options);
-      navigateWithQuery('/confirm_reset_password', {
-        state: { email, metricsContext },
-      });
+      if (machineOn && machine) {
+        await machine.send({ type: 'RESET_OTP_SENT', email, metricsContext });
+      } else {
+        navigateWithQuery('/confirm_reset_password', {
+          state: { email, metricsContext },
+        });
+      }
     } catch (err) {
       localizedErrorMessage = getLocalizedErrorMessage(ftlMsgResolver, err);
       setErrorMessage(localizedErrorMessage);

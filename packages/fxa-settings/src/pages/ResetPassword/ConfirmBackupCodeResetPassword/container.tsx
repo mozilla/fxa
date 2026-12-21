@@ -11,6 +11,8 @@ import { useNavigateWithQuery } from '../../../lib/hooks';
 import { CompleteResetPasswordLocationState } from '../CompleteResetPassword/interfaces';
 import { getLocalizedErrorMessage } from '../../../lib/error-utils';
 import { shouldShowPasskeyResetOption } from '../../../lib/passkeys';
+import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
+import { useAuthMachineFlow } from '../../../lib/auth-machine/flag';
 
 const ConfirmBackupCodeResetPasswordContainer = ({
   integration,
@@ -39,6 +41,8 @@ const ConfirmBackupCodeResetPasswordContainer = ({
 
   const ftlMsgResolver = useFtlMsgResolver();
   const navigateWithQuery = useNavigateWithQuery();
+  const machine = useAuthMachine();
+  const machineOn = useAuthMachineFlow('reset');
 
   const showPasskeyOption = shouldShowPasskeyResetOption(config, {
     ...passkeySignals,
@@ -48,20 +52,24 @@ const ConfirmBackupCodeResetPasswordContainer = ({
 
   const [codeErrorMessage, setCodeErrorMessage] = useState<string>('');
 
-  const onSuccess = () => {
-    navigateWithQuery('/complete_reset_password', {
-      state: {
-        code,
-        email,
-        emailToHashWith,
-        estimatedSyncDeviceCount,
-        recoveryKeyExists,
-        token,
-        uid,
-        ...passkeySignals,
-      },
-      replace: true,
-    });
+  const onSuccess = async () => {
+    if (machineOn && machine) {
+      await machine.send({ type: 'RESET_2FA_OK' }, { code, token });
+    } else {
+      navigateWithQuery('/complete_reset_password', {
+        state: {
+          code,
+          email,
+          emailToHashWith,
+          estimatedSyncDeviceCount,
+          recoveryKeyExists,
+          token,
+          uid,
+          ...passkeySignals,
+        },
+        replace: true,
+      });
+    }
   };
 
   const verifyBackupCode = async (backupCode: string) => {
@@ -71,7 +79,7 @@ const ConfirmBackupCodeResetPasswordContainer = ({
         token,
         backupCode
       );
-      onSuccess();
+      await onSuccess();
     } catch (error) {
       setCodeErrorMessage(getLocalizedErrorMessage(ftlMsgResolver, error));
     }

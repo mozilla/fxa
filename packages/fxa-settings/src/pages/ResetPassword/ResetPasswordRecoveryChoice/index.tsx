@@ -27,6 +27,8 @@ import { CompleteResetPasswordLocationState } from '../CompleteResetPassword/int
 import { getLocalizedErrorMessage } from '../../../lib/error-utils';
 import GleanMetrics from '../../../lib/glean';
 import { useGleanView } from '../../../lib/glean/useGleanView';
+import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
+import { useAuthMachineFlow } from '../../../lib/auth-machine/flag';
 
 export type ResetPasswordRecoveryChoiceProps = {
   handlePhoneChoice: () => Promise<AuthUiError | void>;
@@ -50,6 +52,9 @@ const ResetPasswordRecoveryChoice = ({
 
   const ftlMsgResolver = useFtlMsgResolver();
   const navigateWithQuery = useNavigateWithQuery();
+  const machine = useAuthMachine();
+  const machineOn = useAuthMachineFlow('reset');
+  const { code, token } = completeResetPasswordLocationState;
   const localizedPageTitle = ftlMsgResolver.getMsg(
     'password-reset-recovery-method-page-title',
     'Reset password with a recovery method'
@@ -99,18 +104,26 @@ const ResetPasswordRecoveryChoice = ({
           return;
         }
 
-        navigateWithQuery('/reset_password_recovery_phone', {
-          state: {
-            ...completeResetPasswordLocationState,
-            lastFourPhoneDigits,
-            numBackupCodes,
-          },
-        });
+        if (machineOn && machine) {
+          await machine.send({ type: 'PHONE_CODE_SENT' }, { code, token });
+        } else {
+          navigateWithQuery('/reset_password_recovery_phone', {
+            state: {
+              ...completeResetPasswordLocationState,
+              lastFourPhoneDigits,
+              numBackupCodes,
+            },
+          });
+        }
         break;
       case CHOICES.code:
-        navigateWithQuery('/confirm_backup_code_reset_password', {
-          state: completeResetPasswordLocationState,
-        });
+        if (machineOn && machine) {
+          await machine.send({ type: 'CHOOSE_BACKUP_CODE' }, { code, token });
+        } else {
+          navigateWithQuery('/confirm_backup_code_reset_password', {
+            state: completeResetPasswordLocationState,
+          });
+        }
         break;
     }
   };
