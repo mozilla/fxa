@@ -58,7 +58,9 @@ export interface AuthMachineSlice {
   flows: AuthMachineFlow[];
   stateFromRoute(
     pathname: string,
-    locationState: unknown
+    locationState: unknown,
+    /** The enabled flows, for a slice that maps routes of several flows. */
+    flows: AuthMachineFlow[]
   ): AuthMachineState | null;
   /** Returns null when the event is not for this slice. */
   reduce(
