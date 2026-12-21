@@ -1,8 +1,8 @@
 {
-  "commit": "399ae334dd9e17b2f9fdb9d58602fab388f9ac9c",
-  "summary": "feat(settings): add the sign-in slice to the auth machine",
-  "description": "Because:\n\n* The auth machine needs a sign-in slice before the sign-in pages can use it.\n\nThis commit:\n\n* Adds signinSlice with a route adapter for the 10 sign-in paths.\n* Adds a pure reducer that calls routeSignin, routeOAuthResult and needsPasswordAfterSecondFactor.\n* Keeps the AAL upgrade flag from location state and no tokens.\n* Does not register the slice in AUTH_MACHINE_SLICES.\n\nCloses FXA-15381",
-  "timestamp": 1797870518000,
+  "commit": "9e9a06519ed72fe4eb57c0a3faeff62c2f91606a",
+  "summary": "test(settings): cover the AAL flag on sign-in recovery transitions",
+  "description": "Because:\n\n* No test held aalUpgrade on CHOOSE_RECOVERY_PHONE, USE_RECOVERY_CODE\n  or USE_RECOVERY_PHONE, or the AAL return after CODE_VERIFIED in the\n  recovery code and recovery phone states. Dropping the flag on the\n  recovery path failed no test.\n\nThis commit:\n\n* Runs the three recovery switch rows with aalUpgrade set and expects\n  it to carry.\n* Checks that CODE_VERIFIED in verify.recoveryCode and\n  verify.recoveryPhone with aalUpgrade gives settings-aal-return.",
+  "timestamp": 1797874927000,
   "storybooks": [
     "fxa-settings"
   ],

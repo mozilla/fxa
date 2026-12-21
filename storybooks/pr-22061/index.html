@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 399ae334dd9e17b2f9fdb9d58602fab388f9ac9c</title>
+  <title>Storybooks for commit 9e9a06519ed72fe4eb57c0a3faeff62c2f91606a</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,28 +23,29 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 399ae334dd9e17b2f9fdb9d58602fab388f9ac9c</h1>
+  <h1>Storybooks for commit 9e9a06519ed72fe4eb57c0a3faeff62c2f91606a</h1>
   <ul>
     <li><a href="./fxa-settings/">fxa-settings</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/21/2026, 4:28:38 PM UTC</dd>
+    <dd>12/21/2026, 5:42:07 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>feat(settings): add the sign-in slice to the auth machine</pre></dd>
+    <dd><pre>test(settings): cover the AAL flag on sign-in recovery transitions</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* The auth machine needs a sign-in slice before the sign-in pages can use it.
+* No test held aalUpgrade on CHOOSE_RECOVERY_PHONE, USE_RECOVERY_CODE
+  or USE_RECOVERY_PHONE, or the AAL return after CODE_VERIFIED in the
+  recovery code and recovery phone states. Dropping the flag on the
+  recovery path failed no test.
 
 This commit:
 
-* Adds signinSlice with a route adapter for the 10 sign-in paths.
-* Adds a pure reducer that calls routeSignin, routeOAuthResult and needsPasswordAfterSecondFactor.
-* Keeps the AAL upgrade flag from location state and no tokens.
-* Does not register the slice in AUTH_MACHINE_SLICES.
-
-Closes FXA-15381</pre></dd>
+* Runs the three recovery switch rows with aalUpgrade set and expects
+  it to carry.
+* Checks that CODE_VERIFIED in verify.recoveryCode and
+  verify.recoveryPhone with aalUpgrade gives settings-aal-return.</pre></dd>
   </dl>
 </body>
 </html>
