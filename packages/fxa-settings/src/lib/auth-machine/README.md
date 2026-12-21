@@ -140,9 +140,9 @@ the provider, and the state is `null` when the route has no machine state.
 
 ## States
 
-`AUTH_MACHINE_SLICES` (`slices.ts`) registers `resetSlice` and `signupSlice`.
-`signinSlice` exists but is not registered yet. No slice uses the `entry` flow
-key yet. Not built yet: the entry slice and the sign-in page events (FXA-15349).
+`AUTH_MACHINE_SLICES` (`slices.ts`) registers `resetSlice`, `signupSlice`,
+`signinSlice` and `entrySlice`, in that order. Not built yet: the entry page
+events (FXA-15349).
 
 ### Reset (`reset-slice.ts`)
 
@@ -295,7 +295,7 @@ stateDiagram-v2
   done --> [*]
 ```
 
-### Sign-in (`signin-slice.ts`, not registered yet)
+### Sign-in (`signin-slice.ts`)
 
 Flow keys: `signin`, `signinSync` and `signinOAuth`. No page reaches it yet. It has
 no `execute`, and its transitions have no effects. The state context holds the
@@ -383,6 +383,94 @@ stateDiagram-v2
   done --> [*]
 ```
 
+### Entry (`entry-slice.ts`)
+
+Flow key: `entry`. No page sends its events yet. It covers the email-first
+page and the choice of the sign-in view. The routing after sign-in belongs to
+the sign-in slice. It has no `execute`. Each event that sends the user to a
+new route emits one `NAVIGATE` (with `withQuery`), and its next state is the
+state that `stateFromRoute` gives for that route. A route outside this slice
+gives the exit `entry.done` (`ENTRY_DONE`).
+
+The sign-in slice also maps the sign-in routes, and it comes first in
+`AUTH_MACHINE_SLICES`. So the entry slice owns these routes only when a
+sign-in flow key is off. On a sign-in route, `stateFromRoute` reads only
+`signinViewFacts` from the history state. When it is present, the state is the
+one that `decideSigninView` picks. Else the state is
+`identifying.checkingAccount`. The state is also `identifying.checkingAccount`
+when the view is `redirect-passwordless`, because route init runs no effects.
+`ACCOUNT_STATUS` then sends the `NAVIGATE`. The context holds the route
+`pathname`.
+
+Pages send the facts in `event.facts`, because `App` passes only
+`queryParams`. The pure routers make every choice; the slice has no copy of
+their conditions.
+
+| State                                                  | Route                                                          | Event                                               | Next state or exit                                                                                                                       |
+| ------------------------------------------------------ | -------------------------------------------------------------- | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `identifying.emailFirst`                               | `/`, `/oauth`                                                  | `EMAIL_SUBMITTED`                                   | `identifying.checkingAccount`                                                                                                            |
+|                                                        |                                                                | `ACCOUNT_STATUS`                                    | as `identifying.checkingAccount`                                                                                                         |
+|                                                        |                                                                | `FXA_STATUS_CHANGED` with `isUnsupportedContext`    | `identifying.unsupportedContext`, with a `HARD_NAVIGATE` to `/update_firefox` that keeps the query                                       |
+| `identifying.checkingAccount`                          | `/signin`, `/oauth/signin`, `/force_auth`, `/oauth/force_auth` | `ACCOUNT_STATUS`, from email-first                  | `decideEmailFirstDestination`: a `NAVIGATE` to the sign-in, passwordless code or signup route                                            |
+|                                                        |                                                                | `ACCOUNT_STATUS`, on a sign-in route                | `routeAccountStatus`: a `NAVIGATE` to `/` or signup; else `decideSigninView`: an `authenticating.*` view state                           |
+|                                                        |                                                                | `ACCOUNT_STATUS_FAILED`                             | `identifying.emailFirst`: with the event's error from email-first, with a `NAVIGATE` to `/` from a sign-in route                         |
+| `identifying.unsupportedContext`                       | none                                                           | `FXA_STATUS_CHANGED` without `isUnsupportedContext` | `identifying.emailFirst`                                                                                                                 |
+| `authenticating.cached`                                | a sign-in route                                                | `CACHED_SESSION_EXPIRED`                            | `decideSigninView` with `hasCachedSession: false`: `password`, `alternativeAuth` or `passwordlessCode`                                   |
+|                                                        |                                                                | `MERGE_CANCELLED`                                   | `identifying.emailFirst`, with a `NAVIGATE` to `/` that replaces                                                                         |
+| `authenticating.cached`, `password`, `alternativeAuth` | a sign-in route                                                | `FXA_STATUS_CHANGED`                                | `decideSigninView` again                                                                                                                 |
+| `authenticating.password`, `alternativeAuth`           | a sign-in route                                                | `PASSKEY_ASSERTED`                                  | `routePasskeyAssertion`: `authenticating.passkeyFallback`, or `entry.done`                                                               |
+| `authenticating.passwordlessCode`                      | `/signin_passwordless_code`, `/oauth/signin_passwordless_code` | `PASSWORDLESS_CODE_SENT`                            | `authenticating.passwordlessCode` with `codeSent`                                                                                        |
+| `authenticating.passkeyFallback`                       | `/signin_passkey_fallback`                                     |                                                     |                                                                                                                                          |
+| `authenticating.thirdPartyCallback`                    | `/post_verify/third_party_auth/callback`                       | `THIRD_PARTY_VERIFIED`                              | `entry.done`                                                                                                                             |
+| `authenticating.promptNone`                            | `/authorization`                                               | `PROMPT_NONE_FAILED`                                | `routePromptNoneError`: `entry.done` with a `HARD_NAVIGATE` to the event's `redirectTo`, `identifying.emailFirst`, or stay with an error |
+| any `authenticating.*` state                           |                                                                | `USE_DIFFERENT_ACCOUNT`                             | `identifying.emailFirst`, with a `NAVIGATE` to `/` without the `email` query parameter                                                   |
+
+```mermaid
+stateDiagram-v2
+  state "identifying.emailFirst" as emailFirst
+  state "identifying.checkingAccount" as checkingAccount
+  state "identifying.unsupportedContext" as unsupported
+  state "authenticating.cached" as cached
+  state "authenticating.password" as password
+  state "authenticating.alternativeAuth" as alternativeAuth
+  state "authenticating.passwordlessCode" as passwordlessCode
+  state "authenticating.passkeyFallback" as passkeyFallback
+  state "authenticating.thirdPartyCallback" as thirdPartyCallback
+  state "authenticating.promptNone" as promptNone
+  state "entry.done" as done
+  state signinView <<choice>>
+  [*] --> emailFirst
+  [*] --> checkingAccount
+  emailFirst --> checkingAccount: EMAIL_SUBMITTED
+  emailFirst --> unsupported: FXA_STATUS_CHANGED
+  unsupported --> emailFirst: FXA_STATUS_CHANGED
+  checkingAccount --> checkingAccount: ACCOUNT_STATUS to a sign-in route
+  checkingAccount --> passwordlessCode: ACCOUNT_STATUS
+  checkingAccount --> done: ACCOUNT_STATUS to signup
+  checkingAccount --> signinView: ACCOUNT_STATUS on a sign-in route
+  checkingAccount --> emailFirst: ACCOUNT_STATUS_FAILED
+  signinView --> cached
+  signinView --> password
+  signinView --> alternativeAuth
+  signinView --> passwordlessCode
+  cached --> signinView: CACHED_SESSION_EXPIRED, FXA_STATUS_CHANGED
+  password --> signinView: FXA_STATUS_CHANGED
+  alternativeAuth --> signinView: FXA_STATUS_CHANGED
+  cached --> emailFirst: MERGE_CANCELLED
+  password --> passkeyFallback: PASSKEY_ASSERTED
+  alternativeAuth --> passkeyFallback: PASSKEY_ASSERTED
+  password --> done: PASSKEY_ASSERTED
+  alternativeAuth --> done: PASSKEY_ASSERTED
+  thirdPartyCallback --> done: THIRD_PARTY_VERIFIED
+  promptNone --> done: PROMPT_NONE_FAILED
+  promptNone --> emailFirst: PROMPT_NONE_FAILED
+  note right of emailFirst
+    USE_DIFFERENT_ACCOUNT from any
+    authenticating state comes back here
+  end note
+  done --> [*]
+```
+
 ## Pure routers
 
 These functions make routing decisions. They have no side effects.
@@ -394,11 +482,11 @@ These functions make routing decisions. They have no side effects.
 | `lib/auth-machine/inline.ts`                         | `routeInlineTotpSetupGuard`, `routeInlineRecoverySetupGuard`            | whether inline TOTP or recovery setup can show                                     | signup slice (TOTP only), `InlineTotpSetup`, `InlineRecoverySetupFlow`                      |
 | `lib/auth-machine/session.ts`                        | `routeSettingsAccess`, `buildAalUpgradeNavigation`                      | access to Settings, and the AAL upgrade navigation                                 | `components/Settings`, `AppContext` (AAL upgrade only)                                      |
 | `pages/Signin/routeSignin.ts`                        | `routeSignin`, `routeOAuthResult`                                       | the step after sign-in, and after the OAuth result                                 | signin slice, `pages/Signin/utils.ts`                                                       |
-| `pages/Signin/entry-routing.ts`                      | `needsAccountStatusFetch`, `routeAccountStatus`, `signinGuard`          | the sign-in entry checks                                                           | `pages/Signin/container.tsx`                                                                |
+| `pages/Signin/entry-routing.ts`                      | `needsAccountStatusFetch`, `routeAccountStatus`, `signinGuard`          | the sign-in entry checks                                                           | entry slice (`routeAccountStatus`), `pages/Signin/container.tsx`                            |
 | `pages/Signin/needsPasswordAfterSecondFactor.ts`     | `needsPasswordAfterSecondFactor`                                        | whether to set a password after 2FA                                                | signin slice, the TOTP, recovery code and recovery phone pages                              |
 | `pages/Signin/SigninPasswordlessCode/routing.ts`     | `routePasswordlessConfirmed`                                            | the step after a passwordless code                                                 | `SigninPasswordlessCode`                                                                    |
-| `pages/Index/routing.ts`                             | `decideEmailFirstDestination`                                           | the page after the email-first form                                                | `pages/Index/container.tsx`                                                                 |
-| `pages/Authorization/routing.ts`                     | `decideAuthorizationEntry`, `routePromptNoneError`                      | the `/authorization` entry, and the `prompt=none` error page                       | `pages/Authorization/container.tsx`                                                         |
+| `pages/Index/routing.ts`                             | `decideEmailFirstDestination`                                           | the page after the email-first form                                                | entry slice, `pages/Index/container.tsx`                                                    |
+| `pages/Authorization/routing.ts`                     | `decideAuthorizationEntry`, `routePromptNoneError`                      | the `/authorization` entry, and the `prompt=none` error page                       | entry slice (`routePromptNoneError`), `pages/Authorization/container.tsx`                   |
 | `pages/PostVerify/ThirdPartyAuthCallback/routing.ts` | `thirdPartyCallbackPhase`                                               | the phase of the third-party auth callback                                         | `ThirdPartyAuthCallback`                                                                    |
 
 ## How to change it
