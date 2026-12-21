@@ -1,8 +1,8 @@
 {
-  "commit": "7963e84a2d63f08d051b32b665744dc7eb54a8fe",
+  "commit": "3794ae5732eb5e563f027b65b50bd393b93c21fd",
   "summary": "feat(settings): send signup auth-machine events from the Signup page",
   "description": "Because:\n\n* The Signup page sends no events to the signup auth-machine slice.\n\nThis commit:\n\n* Sends the signup entry events from the Signup container when the\n  signup flow flag is on\n* Sends SIGNUP_OK and CHANGE_EMAIL from the Signup page\n* Passes the query string to the auth machine as a fact from App\n* Keeps the legacy navigation unchanged when the flag is off\n\nCloses FXA-15391",
-  "timestamp": 1797867692000,
+  "timestamp": 1797870335000,
   "storybooks": [
     "fxa-settings"
   ],
