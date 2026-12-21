@@ -37,13 +37,15 @@ export class WafTokensController {
   public async listWafTokens(): Promise<WafBypassTokenDto[]> {
     const rows = await this.db.wafBypassTokens
       .query()
-      .select('id', 'name', 'token', 'clientId', 'createdAt');
+      .select('id', 'name', 'token', 'clientId', 'createdAt', 'updatedAt');
     return rows.map<WafBypassTokenDto>((r) => ({
       id: r.id,
       name: r.name,
       token: r.token,
       clientId: r.clientId ? uuidTransformer.from(r.clientId) : null,
       createdAt: Number(r.createdAt),
+      // 0 marks a row that a release without updatedAt inserted
+      updatedAt: Number(r.updatedAt) || Number(r.createdAt),
     }));
   }
 
@@ -67,12 +69,14 @@ export class WafTokensController {
         'clientId must be a 16-character hex string'
       );
 
+    const now = Date.now();
     const row = {
       id: crypto.randomUUID(),
       name,
       token: crypto.randomUUID(),
       clientId: clientId ? uuidTransformer.to(clientId) : null,
-      createdAt: Date.now(),
+      createdAt: now,
+      updatedAt: now,
     };
 
     try {
@@ -105,9 +109,10 @@ export class WafTokensController {
     if (!existing) throw new NotFoundException('WAF token not found');
 
     const newToken = crypto.randomUUID();
+    const updatedAt = Date.now();
     const patched = await this.db.wafBypassTokens
       .query()
-      .patch({ token: newToken })
+      .patch({ token: newToken, updatedAt })
       .where({ id });
     if (patched === 0) throw new NotFoundException('WAF token not found');
 
@@ -119,6 +124,7 @@ export class WafTokensController {
         ? uuidTransformer.from(existing.clientId)
         : null,
       createdAt: Number(existing.createdAt),
+      updatedAt,
     };
   }
 

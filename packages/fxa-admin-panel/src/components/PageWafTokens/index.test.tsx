@@ -11,6 +11,7 @@ import { GuardEnv, AdminPanelGroup, AdminPanelGuard } from '@fxa/shared/guards';
 import { mockConfigBuilder } from '../../lib/config';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
 import { adminApi } from '../../lib/api';
+import { getFormattedDate } from '../../lib/utils';
 import type {
   RelyingPartyDto,
   WafBypassTokenDto,
@@ -30,6 +31,7 @@ const MOCK_TOKEN_FOR_B: Partial<WafBypassTokenDto> = {
   token: 'TOKEN_VALUE_B',
   clientId: MOCK_RP_B.id,
   createdAt: 1700000000,
+  updatedAt: 1700000000,
 };
 
 // Captures the current URL so we can assert on query-string clearing.
@@ -176,5 +178,43 @@ describe('PageWafTokens', () => {
     // RP B is already linked to a token, so it's filtered out of availableRps
     // and the select stays on "None" rather than silently dropping the request.
     expect(rpSelect.value).toBe('');
+  });
+
+  it('shows when each token was last updated, not when it was created', async () => {
+    const token = {
+      ...MOCK_TOKEN_FOR_B,
+      createdAt: 1700000000000,
+      updatedAt: 1702000000000,
+    };
+    (adminApi.getWafTokens as jest.Mock).mockResolvedValue([token]);
+
+    renderPage('/waf-tokens');
+
+    expect(
+      await screen.findByRole('columnheader', { name: 'Last updated' })
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('columnheader', { name: 'Created' })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByText(getFormattedDate(token.updatedAt))
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByText(getFormattedDate(token.createdAt))
+    ).not.toBeInTheDocument();
+  });
+
+  it('shows the creation date when the server omits updatedAt', async () => {
+    const { updatedAt, ...token } = {
+      ...MOCK_TOKEN_FOR_B,
+      createdAt: 1700000000000,
+    };
+    (adminApi.getWafTokens as jest.Mock).mockResolvedValue([token]);
+
+    renderPage('/waf-tokens');
+
+    expect(
+      await screen.findByText(getFormattedDate(token.createdAt))
+    ).toBeInTheDocument();
   });
 });

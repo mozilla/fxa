@@ -12,4 +12,5 @@ export class WafBypassToken extends BaseAuthModel {
   token!: string;
   clientId!: Buffer | null;
   createdAt!: number;
+  updatedAt!: number;
 }

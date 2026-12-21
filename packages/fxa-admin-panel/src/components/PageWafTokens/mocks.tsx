@@ -12,6 +12,7 @@ export const mockWafTokens: WafBypassTokenDto[] = [
     token: 'fake-token-value-1',
     clientId: MOCK_RP_ALL_FIELDS.id,
     createdAt: 1700000000000,
+    updatedAt: 1702000000000,
   },
   {
     id: 'token-2',
@@ -19,5 +20,6 @@ export const mockWafTokens: WafBypassTokenDto[] = [
     token: 'fake-token-value-2',
     clientId: null,
     createdAt: 1700100000000,
+    updatedAt: 1700100000000,
   },
 ];
