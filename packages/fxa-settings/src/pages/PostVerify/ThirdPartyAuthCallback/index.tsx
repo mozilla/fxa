@@ -34,6 +34,7 @@ import {
 import VerificationMethods from '../../../constants/verification-methods';
 import VerificationReasons from '../../../constants/verification-reasons';
 import { currentAccount } from '../../../lib/cache';
+import { thirdPartyCallbackPhase } from './routing';
 
 type LinkedAccountData = {
   uid: hexstring;
@@ -178,12 +179,19 @@ const ThirdPartyAuthCallback = ({
     const nonce = sessionStorage.getItem(THIRD_PARTY_AUTH_NONCE_KEY);
     sessionStorage.removeItem(THIRD_PARTY_AUTH_NONCE_KEY);
 
-    if (!thirdPartyOAuthCode) {
+    const phase = thirdPartyCallbackPhase({
+      isCallbackIntegration: true,
+      hasCode: !!thirdPartyOAuthCode,
+      storedNonce: nonce,
+      getStateNonce: () => integration.getStateNonce(),
+    });
+
+    if (phase === 'bad-nonce') {
+      navigateWithQuery('/');
       return;
     }
 
-    if (!nonce || nonce !== integration.getStateNonce()) {
-      navigateWithQuery('/');
+    if (phase !== 'redeem' || !thirdPartyOAuthCode) {
       return;
     }
 
@@ -266,6 +274,7 @@ const ThirdPartyAuthCallback = ({
     if (isThirdPartyAuthCallbackIntegration(integration)) {
       isVerifyThirdPartyAuth.current = true;
 
+      // Synchronous, so a malformed state throws to the error boundary.
       if (integration.getError()) {
         sessionStorage.removeItem(THIRD_PARTY_AUTH_NONCE_KEY);
         const fxaParams = integration.getFxAParams();
@@ -287,8 +296,10 @@ const ThirdPartyAuthCallback = ({
     if (
       integration &&
       !isThirdPartyAuthCallbackIntegration(integration) &&
-      currentData &&
-      currentData.sessionToken
+      thirdPartyCallbackPhase({
+        isCallbackIntegration: false,
+        hasSessionToken: !!currentData?.sessionToken,
+      }) === 'navigate-next'
     ) {
       isVerifyFxAAuth.current = true;
       navigateNext(currentData);

@@ -338,6 +338,18 @@ describe('ThirdPartyAuthCallback component', () => {
       expect(sessionStorage.getItem(THIRD_PARTY_AUTH_NONCE_KEY)).toBeNull();
     });
 
+    it('throws to the error boundary on a provider error with a malformed state', () => {
+      const consoleError = jest
+        .spyOn(console, 'error')
+        .mockImplementation(() => {});
+      const integration = new ModelsModule.ThirdPartyAuthCallbackIntegration(
+        new GenericData({ error: 'access_denied', state: 'notaurl' })
+      );
+
+      expect(() => renderWith({ integration })).toThrow('Invalid URL');
+      consoleError.mockRestore();
+    });
+
     it('spends the nonce when the callback has no code', async () => {
       const integration = new ModelsModule.ThirdPartyAuthCallbackIntegration(
         new GenericData({
