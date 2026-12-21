@@ -1,0 +1,13 @@
+{
+  "commit": "ee41f043dd0df81d9b9fa01d8375a1d02b5d3f03",
+  "summary": "Merge remote-tracking branch 'origin/main' into fxa-13382-remove-amplitude",
+  "description": "",
+  "timestamp": 1797525521000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel",
+    "fxa-react",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
