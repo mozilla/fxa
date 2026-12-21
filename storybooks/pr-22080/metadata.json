@@ -1,0 +1,13 @@
+{
+  "commit": "296bf6f03c5a85e49986962aae0fb33001be28a6",
+  "summary": "chore(deps): bump cron-parser to >=5.10.1",
+  "description": "Resolves Dependabot alert #1179. The bump installs the highest\nversion satisfying the dependency range; the title uses >=<min> when the\nadvisory provides a minimum patched version — see the lockfile diff for the exact resolved version.\nCreated by BLEnder (https://github.com/mozilla/blender)",
+  "timestamp": 1797895163000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel",
+    "fxa-react",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
