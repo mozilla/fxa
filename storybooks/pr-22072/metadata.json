@@ -1,0 +1,10 @@
+{
+  "commit": "7c6af3d148c043f18a25396a29b5a3a43aba458d",
+  "summary": "feat(settings): send auth machine events from sign-in token and TOTP pages",
+  "description": "Because:\n\n* The token code and TOTP pages navigate directly, so the auth machine\n  does not see these sign-in steps.\n\nThis commit:\n\n* Sends machine events from the token code and TOTP pages when the\n  sign-in flow flag is on; the legacy code runs when it is off.\n* Adds one NAVIGATE effect to each new signin-slice event.\n* Runs CODE_VERIFIED decisions in the signin-slice executor.\n* Matches the set-password exit and second-factor routing to the\n  legacy TOTP page.\n\nCloses FXA-15383",
+  "timestamp": 1797886150000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
