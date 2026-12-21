@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 3abe8285096a4779a3544dc653993c5db67a66d2</title>
+  <title>Storybooks for commit 75eeaa08ea63e6021de4c542c3011fe669882da5</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,28 +23,23 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 3abe8285096a4779a3544dc653993c5db67a66d2</h1>
+  <h1>Storybooks for commit 75eeaa08ea63e6021de4c542c3011fe669882da5</h1>
   <ul>
     <li><a href="./fxa-settings/">fxa-settings</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/21/2026, 8:49:46 PM UTC</dd>
+    <dd>12/21/2026, 9:04:15 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>feat(settings): add the entry slice to the auth machine</pre></dd>
+    <dd><pre>fix(settings): keep the query on the update_firefox redirect</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* The auth machine has no slice for the email-first page and the sign-in view choice.
+* The entry slice drops the query and replaces the history entry when the context is unsupported. The email-first page keeps both.
 
 This commit:
 
-* Adds entrySlice with the identify and authenticate states and 11 events
-* Routes every decision through the existing pure routers
-* Registers entrySlice after signinSlice in AUTH_MACHINE_SLICES
-* Documents the entry slice in the auth-machine README
-
-Closes FXA-15397</pre></dd>
+* Adds the query to the update_firefox target and removes replace</pre></dd>
   </dl>
 </body>
 </html>
