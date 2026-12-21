@@ -104,7 +104,7 @@ const ResetPasswordRecoveryChoice = ({
           return;
         }
 
-        if (machineOn && machine) {
+        if (machineOn && machine?.state) {
           await machine.send({ type: 'PHONE_CODE_SENT' }, { code, token });
         } else {
           navigateWithQuery('/reset_password_recovery_phone', {
@@ -117,7 +117,7 @@ const ResetPasswordRecoveryChoice = ({
         }
         break;
       case CHOICES.code:
-        if (machineOn && machine) {
+        if (machineOn && machine?.state) {
           await machine.send({ type: 'CHOOSE_BACKUP_CODE' }, { code, token });
         } else {
           navigateWithQuery('/confirm_backup_code_reset_password', {

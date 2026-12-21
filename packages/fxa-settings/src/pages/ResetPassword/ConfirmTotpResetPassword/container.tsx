@@ -53,7 +53,7 @@ const ConfirmTotpResetPasswordContainer = ({
   const [codeErrorMessage, setCodeErrorMessage] = useState<string>('');
 
   const onSuccess = async () => {
-    if (machineOn && machine) {
+    if (machineOn && machine?.state) {
       await machine.send({ type: 'RESET_2FA_OK' }, { code, token });
     } else {
       navigateWithQuery('/complete_reset_password', {
@@ -95,7 +95,7 @@ const ConfirmTotpResetPasswordContainer = ({
   };
 
   const onTroubleWithCode = async () => {
-    if (machineOn && machine) {
+    if (machineOn && machine?.state) {
       await machine.send({ type: 'TROUBLE_WITH_CODE' }, { code, token });
     } else {
       const nextRoute = '/reset_password_totp_recovery_choice';

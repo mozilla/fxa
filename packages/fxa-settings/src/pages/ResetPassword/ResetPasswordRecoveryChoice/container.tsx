@@ -177,7 +177,7 @@ export const ResetPasswordRecoveryChoiceContainer = () => {
 
   useEffect(() => {
     // Without a token the slice has no state, so the legacy redirect runs.
-    if (machineOn && machine && locationState.state?.token) {
+    if (machineOn && machine?.state && locationState.state?.token) {
       if (loading || fetchResultSent.current) return;
       fetchResultSent.current = true;
       const { code, token } = locationState.state;

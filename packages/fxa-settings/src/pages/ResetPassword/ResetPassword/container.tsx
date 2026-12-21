@@ -35,7 +35,7 @@ const ResetPasswordContainer = ({
     };
     try {
       await authClient.passwordForgotSendOtp(email, options);
-      if (machineOn && machine) {
+      if (machineOn && machine?.state) {
         await machine.send({ type: 'RESET_OTP_SENT', email, metricsContext });
       } else {
         navigateWithQuery('/confirm_reset_password', {

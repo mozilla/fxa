@@ -172,7 +172,7 @@ const ConfirmResetPasswordContainer = ({
       const totpStatus = await checkForTotp(token);
       const totpExists = totpStatus.exists && totpStatus.verified;
 
-      if (machineOn && machine) {
+      if (machineOn && machine?.state) {
         await machine.send(
           {
             type: 'RESET_OTP_VERIFIED',

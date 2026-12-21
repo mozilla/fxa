@@ -98,3 +98,26 @@ describe.each([
     expect(capturedProps!.errorMessage).toBe('Unexpected error');
   });
 });
+
+it('uses the legacy navigate when the route gives no machine state', async () => {
+  mockFlows = ['reset'];
+  mockSendOtp.mockResolvedValueOnce({});
+  mockNavigate.mockReset();
+  // The route accepts /reset_password/*, but stateFromRoute knows only the exact path.
+  renderInResetMachine(
+    <ResetPasswordContainer
+      flowQueryParams={FLOW_PARAMS}
+      integration={mockIntegration}
+      serviceName={MozServices.Default}
+      setCurrentSplitLayout={jest.fn()}
+    />,
+    { navigate: mockNavigate, pathname: '/reset_password/extra' }
+  );
+
+  await act(async () => {
+    await capturedProps!.requestResetPasswordCode(MOCK_EMAIL);
+  });
+
+  expect(legacyNavigates(mockNavigate)).toHaveLength(1);
+  expect(mockNavigate.mock.calls[0][0]).toBe('/confirm_reset_password');
+});

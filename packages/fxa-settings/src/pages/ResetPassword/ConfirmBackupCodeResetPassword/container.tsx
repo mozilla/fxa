@@ -53,7 +53,7 @@ const ConfirmBackupCodeResetPasswordContainer = ({
   const [codeErrorMessage, setCodeErrorMessage] = useState<string>('');
 
   const onSuccess = async () => {
-    if (machineOn && machine) {
+    if (machineOn && machine?.state) {
       await machine.send({ type: 'RESET_2FA_OK' }, { code, token });
     } else {
       navigateWithQuery('/complete_reset_password', {
