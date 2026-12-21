@@ -1,0 +1,10 @@
+{
+  "commit": "e4471d2ef9b7e342d7e53e1fec09941c2f5dc5df",
+  "summary": "feat(settings): send SIGNIN_OK from password sign-in through the auth machine",
+  "description": "Because:\n\n* The sign-in slice exists, but no page sends it an event yet.\n\nThis commit:\n\n* Adds isSigninMachineEnabled for the signin, signinSync and signinOAuth keys\n* Adds execute to signinSlice and registers the slice\n* Sends SIGNIN_OK with its facts from password sign-in when the flag is on\n* Leaves resolving after OAuth, so a retry starts from authenticating\n\nCloses FXA-15382",
+  "timestamp": 1797880019000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
