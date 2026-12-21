@@ -21,6 +21,7 @@ import { useGleanView } from '../../../lib/glean/useGleanView';
 import { SigninIntegration, SigninLocationState } from '../interfaces';
 import type { UseFxAStatusResult } from '../../../lib/hooks';
 import { useNavigateWithQuery } from '../../../lib/hooks';
+import { useMounted } from '../../../lib/hooks/useMounted';
 import { handleNavigation } from '../utils';
 import { toSigninFacts } from '../routeSignin';
 import {
@@ -87,6 +88,7 @@ export const SigninTotpCode = ({
   const machineOn =
     isSigninMachineEnabled(integration, location.search, config) &&
     machine?.state?.name === 'verify.totp';
+  const mounted = useMounted();
 
   const [bannerError, setBannerError] = useState<string>('');
 
@@ -174,9 +176,11 @@ export const SigninTotpCode = ({
       // Passwordless sign-in needing keys: redirect to set_password.
       // Other flows continue through handleNavigation.
       // passwordCreationReason tags the Glean reason on the destination page.
-      // With the machine on, the slice applies this rule.
+      // With the machine on, the slice applies this rule. After the user leaves
+      // the page, the machine ignores the event, so the legacy call runs.
+      const sendToMachine = machineOn && mounted.current;
       const passwordCreationReason =
-        !machineOn &&
+        !sendToMachine &&
         needsPasswordAfterSecondFactor({
           isPasswordlessOtpSignin: !!signinState.isPasswordlessOtpSignin,
           isSignInWithThirdPartyAuth: !!signinState.isSignInWithThirdPartyAuth,
@@ -216,7 +220,7 @@ export const SigninTotpCode = ({
         authClient,
       };
 
-      const { error: navError } = machineOn
+      const { error: navError } = sendToMachine
         ? await machine.send(
             {
               type: 'CODE_VERIFIED',

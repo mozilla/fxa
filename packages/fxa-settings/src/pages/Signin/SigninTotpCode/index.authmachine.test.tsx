@@ -90,6 +90,7 @@ type Input = {
   signinState?: SigninLocationState;
   supportsKeysOptionalLogin?: boolean;
   finishOAuthFlowHandler?: jest.Mock;
+  submitTotpCode?: () => Promise<{}>;
 };
 
 function render(input: Input) {
@@ -100,9 +101,9 @@ function render(input: Input) {
     >
       <MachineRoot>
         <Subject
+          submitTotpCode={async () => ({})}
           {...input}
           signinState={signinState}
-          submitTotpCode={async () => ({})}
         />
       </MachineRoot>
     </MemoryRouter>
@@ -195,6 +196,31 @@ describe('SigninTotpCode with the sign-in machine', () => {
     expect(off.navigate[0][0]).toBe('/pair');
     expect(on).toEqual(off);
     expect(machineState).toBe('signin.done');
+  });
+
+  it('finishes as the legacy call when the code result arrives after TROUBLE', async () => {
+    let resolveSubmit: (result: {}) => void;
+    const { off, on } = await runBoth(
+      () => ({
+        integration: createMockSigninOAuthNativeSyncIntegration(),
+        submitTotpCode: () =>
+          new Promise((resolve) => {
+            resolveSubmit = resolve;
+          }),
+      }),
+      async () => {
+        await submitCode();
+        await userEvent.click(screen.getByText('Trouble entering code?'));
+        // The mocked navigate does not leave the page, so unmount it here.
+        cleanup();
+        mockNavigate.mockClear();
+        resolveSubmit({});
+      },
+      navigated
+    );
+    expect(off.fxaLogin).toBe(1);
+    expect(off.navigate[0][0]).toBe('/pair');
+    expect(on).toEqual(off);
   });
 
   it('CODE_VERIFIED hard navigates to the RP as the legacy call for OAuth', async () => {
