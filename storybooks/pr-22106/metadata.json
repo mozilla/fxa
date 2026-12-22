@@ -1,8 +1,8 @@
 {
-  "commit": "7d08d6879dbc2634a002953e099affac252bc043",
-  "summary": "fix(settings): send the reset login messages before the new key is made",
-  "description": "Because:\n - With the reset flow on, Firefox got the login message only after the page made the new recovery key. With the flow off, the message goes first.\n\nThis commit:\n - Adds the RESET_SESSION_VERIFIED event, which runs the login effects. PASSWORD_RESET_OK now only picks the next page.\n - Compares the full order of the calls with the flow on and off.\n - Checks that the mobile tests run through the machine.\n\nIssue FXA-15403",
-  "timestamp": 1797977457000,
+  "commit": "3f68618a049a6f943733160d73461a6f7db95f82",
+  "summary": "feat(settings): run reset completion effects through the auth machine",
+  "description": "Because:\n\n* With the reset flow on, Sync and OAuth resets used the legacy path\n\nThis commit:\n\n* Runs the login messages and the OAuth finish through the machine\n* Sends the login messages before the new recovery key is made\n* Uses the legacy code when the user leaves the state of the submit\n* Updates the auth machine README\n\nCloses FXA-15403",
+  "timestamp": 1797980951000,
   "storybooks": [
     "fxa-settings"
   ],
