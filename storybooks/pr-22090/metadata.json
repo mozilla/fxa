@@ -1,8 +1,8 @@
 {
-  "commit": "b28a376372ad8756fb138b2ef4a0a23a75e65c65",
+  "commit": "a422e823fb0abaf13b9f5cf46a72a5fd4906c8b7",
   "summary": "feat(settings): send auth machine events from inline 2FA setup",
   "description": "Because:\n\n* The signup slice had the inlineSetup rows, but no page sent the events.\n\nThis commit:\n\n* Sends inlineSetup events from the inline TOTP and recovery setup pages.\n* Keeps the legacy statements when the flag is off, which is the default.\n* Hard navigates on OAUTH_FAILED after inline recovery, as the legacy page does.\n* Adds flag off and flag on tests for the three components.\n* Updates the auth-machine README.\n\nCloses FXA-15395",
-  "timestamp": 1797952356000,
+  "timestamp": 1797954517000,
   "storybooks": [
     "fxa-settings"
   ],
