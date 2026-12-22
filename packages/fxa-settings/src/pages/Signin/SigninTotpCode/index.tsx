@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router';
 import { FtlMsg } from 'fxa-react/lib/utils';
 import {
@@ -88,6 +88,9 @@ export const SigninTotpCode = ({
   const machineOn =
     isSigninMachineEnabled(integration, location.search, config) &&
     machine?.state?.name === 'verify.totp';
+  // A ref, because the machine can leave this state while a request is pending.
+  const machineSend = useRef(machine?.send);
+  machineSend.current = machineOn ? machine.send : undefined;
   const mounted = useMounted();
 
   const [bannerError, setBannerError] = useState<string>('');
@@ -176,9 +179,9 @@ export const SigninTotpCode = ({
       // Passwordless sign-in needing keys: redirect to set_password.
       // Other flows continue through handleNavigation.
       // passwordCreationReason tags the Glean reason on the destination page.
-      // With the machine on, the slice applies this rule. After the user leaves
-      // the page, the machine ignores the event, so the legacy call runs.
-      const sendToMachine = machineOn && mounted.current;
+      // With the machine on, the slice applies this rule. The legacy call runs when
+      // the page is unmounted or the machine is not in verify.totp at this point.
+      const sendToMachine = mounted.current ? machineSend.current : undefined;
       const passwordCreationReason =
         !sendToMachine &&
         needsPasswordAfterSecondFactor({
@@ -221,7 +224,7 @@ export const SigninTotpCode = ({
       };
 
       const { error: navError } = sendToMachine
-        ? await machine.send(
+        ? await sendToMachine(
             {
               type: 'CODE_VERIFIED',
               facts: {
