@@ -453,6 +453,8 @@ password-strength-inline-passwords-match = Passwords match
 # Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
 # $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
 password-requirement-met = { $requirement }, met
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
 password-requirement-not-met = { $requirement }, not met
 
 ##
