@@ -1,8 +1,8 @@
 {
-  "commit": "47a10e0b15223161fd14a59a9aea659d48070bfe",
+  "commit": "ecb0f9e7b3c3c7cca1b2717cb20beb9e349b6627",
   "summary": "feat(settings): send auth machine events from sign-in recovery pages",
   "description": "Because:\n\n* The auth machine does not see the sign-in recovery steps.\n\nThis commit:\n\n* Sends machine events from the recovery choice, code and phone pages.\n* Adds NAVIGATE effects for the recovery events to the sign-in slice.\n* Sends BACK to /signin and lets STATE_LOST replace, as legacy does.\n* Passes the nested recovery history state as a secret.\n* Lets internal Banner links take an onClick.\n\nCloses FXA-15384",
-  "timestamp": 1797951315000,
+  "timestamp": 1797955186000,
   "storybooks": [
     "fxa-settings"
   ],
