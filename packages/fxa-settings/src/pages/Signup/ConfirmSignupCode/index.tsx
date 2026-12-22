@@ -52,6 +52,7 @@ import {
   routeSignupCategory,
   routeSignupOAuthResolved,
 } from '../../../lib/auth-machine/signup';
+import { useMounted } from '../../../lib/hooks/useMounted';
 import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
 import { useAuthMachineFlow } from '../../../lib/auth-machine/flag';
 
@@ -97,6 +98,7 @@ const ConfirmSignupCode = ({
   const webRedirectCheck = useWebRedirect(integration.data.redirectTo);
   const machine = useAuthMachine();
   const machineOn = useAuthMachineFlow('signup');
+  const mounted = useMounted();
   const isSync = integration.isSync();
   const submitFormOnPaste = !isSync;
 
@@ -244,6 +246,8 @@ const ConfirmSignupCode = ({
 
       if (
         machineOn &&
+        // After the user leaves the page, the machine ignores the event, so the legacy code runs.
+        mounted.current &&
         // A finish that throws leaves the machine in finalizing.resolvingOAuth.
         machine?.state?.name === 'verifying.signupCode'
       ) {

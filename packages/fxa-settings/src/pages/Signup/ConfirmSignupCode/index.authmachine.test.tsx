@@ -5,7 +5,7 @@
 import React from 'react';
 import { act, cleanup, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter, useLocation } from 'react-router';
+import { Link, MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import * as ReactUtils from 'fxa-react/lib/utils';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
 import { OAuthNativeServices } from '@fxa/accounts/oauth';
@@ -24,7 +24,11 @@ import { AuthUiErrors } from '../../../lib/auth-errors/auth-errors';
 import { AuthMachineProvider } from '../../../lib/auth-machine/AuthMachineProvider';
 import type { EffectEnv } from '../../../lib/auth-machine/effects';
 import { buildAuthMachineFacts } from '../../../lib/auth-machine/facts';
-import { definedArgs, navigateCalls } from '../../../lib/auth-machine/mocks';
+import {
+  definedArgs,
+  leavePage,
+  navigateCalls,
+} from '../../../lib/auth-machine/mocks';
 import { signupSlice } from '../../../lib/auth-machine/signup-slice';
 import { ENTRYPOINTS } from '../../../constants';
 import firefox from '../../../lib/channels/firefox';
@@ -134,14 +138,23 @@ const Machine = ({
 
 async function confirm(
   integration: ConfirmSignupCodeIntegration,
-  { machineOn, origin }: { machineOn: boolean; origin?: string }
+  {
+    machineOn,
+    origin,
+    leaveDuringVerify,
+  }: { machineOn: boolean; origin?: string; leaveDuringVerify?: boolean }
 ) {
+  let finishVerify: (value: boolean) => void = () => {};
+  const verified = new Promise<boolean>((resolve) => {
+    finishVerify = resolve;
+  });
+  if (!leaveDuringVerify) finishVerify(true);
   const config = {
     ...getDefault(),
     featureFlags: { authStateMachineFlows: machineOn ? ['signup'] : [] },
   };
   const session = {
-    verifySession: jest.fn().mockResolvedValue(true),
+    verifySession: jest.fn().mockReturnValue(verified),
   } as Partial<Session> as Session;
   renderWithLocalizationProvider(
     <AppContext.Provider value={mockAppContext({ config, session })}>
@@ -155,16 +168,25 @@ async function confirm(
         ]}
       >
         <Machine integration={integration as Integration}>
-          <ConfirmSignupCode
-            {...{ integration, finishOAuthFlowHandler, origin }}
-            flowQueryParams={{ flowId: MOCK_FLOW_ID }}
-            email={MOCK_EMAIL}
-            uid={MOCK_UID}
-            sessionToken={MOCK_SESSION_TOKEN}
-            keyFetchToken={MOCK_KEY_FETCH_TOKEN}
-            unwrapBKey={MOCK_UNWRAP_BKEY}
-            {...SYNC_ENGINES}
-          />
+          <Link to="/signin">Leave page</Link>
+          <Routes>
+            <Route
+              path="/confirm_signup_code"
+              element={
+                <ConfirmSignupCode
+                  {...{ integration, finishOAuthFlowHandler, origin }}
+                  flowQueryParams={{ flowId: MOCK_FLOW_ID }}
+                  email={MOCK_EMAIL}
+                  uid={MOCK_UID}
+                  sessionToken={MOCK_SESSION_TOKEN}
+                  keyFetchToken={MOCK_KEY_FETCH_TOKEN}
+                  unwrapBKey={MOCK_UNWRAP_BKEY}
+                  {...SYNC_ENGINES}
+                />
+              }
+            />
+            <Route path="*" element={null} />
+          </Routes>
         </Machine>
       </MemoryRouter>
     </AppContext.Provider>
@@ -176,6 +198,10 @@ async function confirm(
   await userEvent.click(submitButton());
   // The routing runs after `await GleanMetrics.isDone()`.
   await waitFor(() => expect(session.verifySession).toHaveBeenCalledTimes(1));
+  if (leaveDuringVerify) {
+    await leavePage();
+    finishVerify(true);
+  }
   await act(async () => {});
 }
 
@@ -464,6 +490,24 @@ describe('ConfirmSignupCode with the signup auth-machine flow', () => {
       });
     }
   );
+
+  it('OAuth Sync: finishes as with the flag off when the user leaves during the code check', async () => {
+    const options = { origin: 'signup', leaveDuringVerify: true };
+    await confirm(createMockOAuthNativeIntegration(), {
+      ...options,
+      machineOn: false,
+    });
+    const off = calls();
+    cleanup();
+    jest.clearAllMocks();
+    await confirm(createMockOAuthNativeIntegration(), {
+      ...options,
+      machineOn: true,
+    });
+
+    expect(off.order).toEqual(['finish', 'webChannel', 'navigate']);
+    expect(calls()).toEqual(off);
+  });
 
   it('OAuth Sync finish error: shows the banner and sends no web channel message', async () => {
     finishOAuthFlowHandler.mockResolvedValue(tryAgainError());
