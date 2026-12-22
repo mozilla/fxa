@@ -142,7 +142,8 @@ the provider, and the state is `null` when the route has no machine state.
 
 `AUTH_MACHINE_SLICES` (`slices.ts`) registers `resetSlice`, `signupSlice`,
 `signinSlice` and `entrySlice`, in that order. Not built yet: the entry page
-events (FXA-15349).
+events and the events of the recovery, cached sign-in and unblock pages
+(FXA-15349).
 
 ### Reset (`reset-slice.ts`)
 
@@ -297,10 +298,18 @@ stateDiagram-v2
 
 ### Sign-in (`signin-slice.ts`)
 
-Flow keys: `signin`, `signinSync` and `signinOAuth`. No page reaches it yet. It has
-no `execute`, and its transitions have no effects. The state context holds the
-routing `decision`. `stateFromRoute` copies only an `aalUpgrade` flag, for the
-second-factor states, because the history state holds tokens.
+Flow keys: `signin`, `signinSync` and `signinOAuth`. The pages read them with
+`isSigninMachineEnabled`. These pages send events: `/signin` (`SIGNIN_OK`),
+`/signin_token_code` (`CODE_VERIFIED`, `TOTP_DETECTED`, `STATE_LOST`) and
+`/signin_totp_code` (`CODE_VERIFIED`, `TROUBLE`, `USE_DIFFERENT_ACCOUNT`,
+`SIGNED_OUT`). The state context holds the routing `decision`. `stateFromRoute`
+copies only an `aalUpgrade` flag, for the second-factor states, because the
+history state holds tokens.
+
+`execute` runs a `SIGNIN_OK` or `CODE_VERIFIED` decision with
+`executeSigninDecision`, with the page's navigation options as secrets. A
+transition with effects has one `NAVIGATE` effect. `execute` runs it, and gives
+a `verify.*` route the `signinState` secret as its history state.
 
 The pages that finish a sign-in that started on another page also map to
 `authenticating` and send `SIGNIN_OK`: `/signin_passkey_fallback`,
@@ -327,15 +336,18 @@ The pages that finish a sign-in that started on another page also map to
 |                         |                                                                | `USE_RECOVERY_CODE`                     | `verify.recoveryCode`                                                                              |
 | `resolving`             | none                                                           | `OAUTH_RESOLVED`                        | `routeOAuthResult`: `verify.tokenCode`, `verify.totp`, `signin.done`, or back with an error        |
 |                         |                                                                | `OAUTH_FAILED`                          | the state it came from, with an error                                                              |
-| any `verify.*` state    |                                                                | `STATE_LOST` with `to` `/` or `/signin` | `signin.done`                                                                                      |
+| any `verify.*` state    |                                                                | `STATE_LOST` with `to` `/` or `/signin` | `signin.done` to `to`, with the event's `state`                                                    |
 
 Exit: `signin.done` (`SIGNIN_DONE`). Its context holds the `nav` plan from
-`routeSignin` or `routeOAuthResult`, a set-password plan from
-`needsPasswordAfterSecondFactor`, or a `to` path. `UNBLOCK_OK` and
+`routeSignin` or `routeOAuthResult`, or a `to` path and its history `state`.
+The set-password exit goes to `/post_verify/set_password` with `replace` and
+the `passwordCreationReason`. `UNBLOCK_OK` and
 `verify.tokenCode CODE_VERIFIED` route as `SIGNIN_OK`. A second-factor
 `CODE_VERIFIED` first applies the set-password rule
 (`needsPasswordAfterSecondFactor`). If the user must set a password, it goes to
-`signin.done`. Else it routes as `SIGNIN_OK`. In the diagram, the diamond with
+`signin.done`. Else it routes as `SIGNIN_OK`, without
+`isSignInWithThirdPartyAuth`, as the legacy second-factor pages do. A
+Settings AAL upgrade ends at `/settings` with no web channel or OAuth call. In the diagram, the diamond with
 the `must set a password` and `else` edges is the set-password rule. The other
 diamond is `routeSignin`. A `routeSignin` error keeps the state that sent the
 event.

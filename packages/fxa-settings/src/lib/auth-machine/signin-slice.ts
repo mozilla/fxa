@@ -19,7 +19,13 @@ import {
 import { executeSigninDecision } from '../../pages/Signin/utils';
 import { AuthUiErrorNos, AuthUiErrors } from '../auth-errors/auth-errors';
 import { OAUTH_ERRORS } from '../oauth/oauth-errors';
-import type { AuthMachineSlice, AuthMachineState, Transition } from './types';
+import { runEffects } from './effects';
+import type {
+  AuthEffect,
+  AuthMachineSlice,
+  AuthMachineState,
+  Transition,
+} from './types';
 
 type Fields = Record<string, unknown>;
 
@@ -72,6 +78,21 @@ function go(name: SigninStateName, context: Fields = {}): Transition {
 
 function leave(context: Fields): Transition {
   return { state: { name: SIGNIN_DONE, context }, effects: [] };
+}
+
+function navigateTo(
+  to: string,
+  state?: unknown,
+  replace?: boolean
+): AuthEffect {
+  return { type: 'NAVIGATE', to, state, replace, withQuery: true };
+}
+
+function leaveTo(to: string, state?: unknown, replace?: boolean): Transition {
+  return {
+    state: { name: SIGNIN_DONE, context: { to, state } },
+    effects: [navigateTo(to, state, replace)],
+  };
 }
 
 function stayWithError(
@@ -137,19 +158,17 @@ function afterSecondFactor(
     requiresPasswordForLogin: facts.requiresPasswordForLogin,
   });
   if (passwordCreationReason) {
-    return leave({
-      nav: {
-        category: 'set-password',
-        to: `/post_verify/set_password${facts.queryParams}`,
-        hard: false,
-        replace: true,
-        state: 'signin+sync',
-        syncState: { passwordCreationReason },
-        ignoresPerformNavigation: true,
-      } satisfies NavPlan,
-    });
+    return leaveTo(
+      '/post_verify/set_password',
+      { passwordCreationReason },
+      true
+    );
   }
-  return afterCodeVerified(state, facts);
+  // The second-factor pages leave this flag out of their legacy routing call.
+  return afterCodeVerified(state, {
+    ...facts,
+    isSignInWithThirdPartyAuth: false,
+  });
 }
 
 function afterCodeVerified(
@@ -201,7 +220,7 @@ export function reduceSignin(
     state.name.startsWith('verify.') &&
     (event.to === '/' || event.to === '/signin')
   ) {
-    return leave({ to: event.to });
+    return leaveTo(event.to, event.state);
   }
 
   switch (`${state.name} ${type}`) {
@@ -217,18 +236,24 @@ export function reduceSignin(
     case 'verify.tokenCode CODE_VERIFIED':
       return afterCodeVerified(state, facts);
     case 'verify.tokenCode TOTP_DETECTED':
-      return go('verify.totp');
+      return {
+        ...go('verify.totp'),
+        effects: [navigateTo('/signin_totp_code')],
+      };
 
     case 'verify.totp CODE_VERIFIED':
     case 'verify.recoveryCode CODE_VERIFIED':
     case 'verify.recoveryPhone CODE_VERIFIED':
       return afterSecondFactor(state, facts);
     case 'verify.totp TROUBLE':
-      return go('verify.recoveryChoice', aalUpgrade);
+      return {
+        ...go('verify.recoveryChoice', aalUpgrade),
+        effects: [navigateTo('/signin_recovery_choice')],
+      };
     case 'verify.totp USE_DIFFERENT_ACCOUNT':
-      return leave({ to: '/', state: { prefillEmail: event.email } });
+      return leaveTo('/', { prefillEmail: event.email });
     case 'verify.totp SIGNED_OUT':
-      return leave({ to: '/' });
+      return leaveTo('/');
 
     case 'verify.recoveryChoice CHOOSE_RECOVERY_CODE':
     case 'verify.recoveryPhone USE_RECOVERY_CODE':
@@ -278,9 +303,18 @@ export const signinSlice: AuthMachineSlice = {
       ...(event.facts as SigninFacts),
     });
   },
-  async execute(transition, event, secrets) {
-    // The OAuth follow-up only moves the state; SIGNIN_OK already ran its effects.
-    if (event.type !== 'SIGNIN_OK') {
+  async execute(transition, event, secrets, env) {
+    if (transition.effects.length) {
+      // History state holds tokens, so a verify route gets the page's signinState here.
+      const effects = transition.effects.map((effect) =>
+        effect.type === 'NAVIGATE' && ROUTES[effect.to]?.startsWith('verify.')
+          ? { ...effect, state: secrets.signinState }
+          : effect
+      );
+      return runEffects(effects, secrets, env);
+    }
+    // The OAuth follow-up only moves the state; the first event already ran its effects.
+    if (event.type !== 'SIGNIN_OK' && event.type !== 'CODE_VERIFIED') {
       return { error: event.error as Transition['error'] };
     }
     const options = secrets as unknown as NavigationOptions;
