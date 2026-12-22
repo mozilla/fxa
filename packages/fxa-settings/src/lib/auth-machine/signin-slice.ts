@@ -83,9 +83,10 @@ function leave(context: Fields): Transition {
 function navigateTo(
   to: string,
   state?: unknown,
-  replace?: boolean
+  replace?: boolean,
+  withQuery = true
 ): AuthEffect {
-  return { type: 'NAVIGATE', to, state, replace, withQuery: true };
+  return { type: 'NAVIGATE', to, state, replace, withQuery };
 }
 
 function leaveTo(to: string, state?: unknown, replace?: boolean): Transition {
@@ -220,7 +221,7 @@ export function reduceSignin(
     state.name.startsWith('verify.') &&
     (event.to === '/' || event.to === '/signin')
   ) {
-    return leaveTo(event.to, event.state);
+    return leaveTo(event.to, event.state, event.replace as boolean | undefined);
   }
 
   switch (`${state.name} ${type}`) {
@@ -256,13 +257,26 @@ export function reduceSignin(
       return leaveTo('/');
 
     case 'verify.recoveryChoice CHOOSE_RECOVERY_CODE':
+      return {
+        ...go('verify.recoveryCode', aalUpgrade),
+        effects: [navigateTo('/signin_recovery_code')],
+      };
     case 'verify.recoveryPhone USE_RECOVERY_CODE':
-      return go('verify.recoveryCode', aalUpgrade);
+      return {
+        ...go('verify.recoveryCode', aalUpgrade),
+        // The legacy banner link has no query.
+        effects: [
+          navigateTo('/signin_recovery_code', undefined, undefined, false),
+        ],
+      };
     case 'verify.recoveryChoice CHOOSE_RECOVERY_PHONE':
     case 'verify.recoveryCode USE_RECOVERY_PHONE':
-      return go('verify.recoveryPhone', aalUpgrade);
+      return {
+        ...go('verify.recoveryPhone', aalUpgrade),
+        effects: [navigateTo('/signin_recovery_phone')],
+      };
     case 'verify.recoveryChoice BACK':
-      return go('verify.totp', aalUpgrade);
+      return { ...go('authenticating'), effects: [navigateTo('/signin')] };
 
     case 'resolving OAUTH_RESOLVED':
       return afterOAuthResolved(
@@ -305,10 +319,11 @@ export const signinSlice: AuthMachineSlice = {
   },
   async execute(transition, event, secrets, env) {
     if (transition.effects.length) {
-      // History state holds tokens, so a verify route gets the page's signinState here.
+      // History state holds tokens, so a verify route gets it from the secrets.
+      // The recovery code and phone pages read a nested shape: locationState.
       const effects = transition.effects.map((effect) =>
         effect.type === 'NAVIGATE' && ROUTES[effect.to]?.startsWith('verify.')
-          ? { ...effect, state: secrets.signinState }
+          ? { ...effect, state: secrets.locationState ?? secrets.signinState }
           : effect
       );
       return runEffects(effects, secrets, env);

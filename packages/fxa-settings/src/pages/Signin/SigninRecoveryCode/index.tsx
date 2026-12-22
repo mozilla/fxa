@@ -8,6 +8,7 @@ import { FtlMsg } from 'fxa-react/lib/utils';
 import {
   isWebIntegration,
   useAuthClient,
+  useConfig,
   useFtlMsgResolver,
 } from '../../../models';
 import { BackupCodesImage } from '../../../components/images';
@@ -23,9 +24,13 @@ import { SigninRecoveryCodeProps } from './interfaces';
 import { AuthUiErrors } from '../../../lib/auth-errors/auth-errors';
 import { storeAccountData } from '../../../lib/storage-utils';
 import { handleNavigation } from '../utils';
+import { toSigninFacts } from '../routeSignin';
 import { needsPasswordAfterSecondFactor } from '../needsPasswordAfterSecondFactor';
 import { getLocalizedErrorMessage } from '../../../lib/error-utils';
 import { useWebRedirect, useNavigateWithQuery } from '../../../lib/hooks';
+import { useMounted } from '../../../lib/hooks/useMounted';
+import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
+import { isSigninMachineEnabled } from '../../../lib/auth-machine/flag';
 import { isBase32Crockford } from '../../../lib/utilities';
 import Banner from '../../../components/Banner';
 import { HeadingPrimary } from '../../../components/HeadingPrimary';
@@ -64,6 +69,12 @@ const SigninRecoveryCode = ({
   const location = useLocation();
   const authClient = useAuthClient();
   const navigate = useNavigate();
+  const config = useConfig();
+  const machine = useAuthMachine();
+  const machineOn =
+    isSigninMachineEnabled(integration, location.search, config) &&
+    machine?.state?.name === 'verify.recoveryCode';
+  const mounted = useMounted();
 
   const webRedirectCheck = useWebRedirect(integration.data.redirectTo);
 
@@ -98,15 +109,20 @@ const SigninRecoveryCode = ({
   };
 
   const onSuccessNavigate = useCallback(async () => {
+    const requiresPasswordForLogin = integration.requiresPasswordForLogin(
+      supportsKeysOptionalLogin
+    );
     // Passwordless sign-in needing keys must set a password;
     // defer the browser login messages.
-    const passwordCreationReason = needsPasswordAfterSecondFactor({
-      isPasswordlessOtpSignin: !!signinState.isPasswordlessOtpSignin,
-      isSignInWithThirdPartyAuth: !!signinState.isSignInWithThirdPartyAuth,
-      requiresPasswordForLogin: integration.requiresPasswordForLogin(
-        supportsKeysOptionalLogin
-      ),
-    });
+    // The slice applies this rule. After the user leaves, the machine ignores the event.
+    const sendToMachine = machineOn && mounted.current;
+    const passwordCreationReason =
+      !sendToMachine &&
+      needsPasswordAfterSecondFactor({
+        isPasswordlessOtpSignin: !!signinState.isPasswordlessOtpSignin,
+        isSignInWithThirdPartyAuth: !!signinState.isSignInWithThirdPartyAuth,
+        requiresPasswordForLogin,
+      });
     if (passwordCreationReason) {
       navigateWithQuery('/post_verify/set_password', {
         replace: true,
@@ -140,7 +156,20 @@ const SigninRecoveryCode = ({
       authClient,
     };
 
-    const { error } = await handleNavigation(navigationOptions);
+    const { error } = sendToMachine
+      ? await machine.send(
+          {
+            type: 'CODE_VERIFIED',
+            facts: {
+              ...toSigninFacts(navigationOptions),
+              isSignInWithThirdPartyAuth:
+                !!signinState.isSignInWithThirdPartyAuth,
+              requiresPasswordForLogin,
+            },
+          },
+          navigationOptions
+        )
+      : await handleNavigation(navigationOptions);
     if (error) {
       setBannerErrorMessage(getLocalizedErrorMessage(ftlMsgResolver, error));
     }
@@ -163,6 +192,9 @@ const SigninRecoveryCode = ({
     signinState,
     supportsKeysOptionalLogin,
     navigateWithQuery,
+    machine,
+    machineOn,
+    mounted,
   ]);
 
   const localizedInvalidCodeError = getLocalizedErrorMessage(
