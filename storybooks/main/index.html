@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 230ad57f1611fb0e76094e85f1b67a8950739e33</title>
+  <title>Storybooks for commit 6e77b7cada51541e9f39b6f0d51013b30cc0251c</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 230ad57f1611fb0e76094e85f1b67a8950739e33</h1>
+  <h1>Storybooks for commit 6e77b7cada51541e9f39b6f0d51013b30cc0251c</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,21 +32,22 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/22/2026, 8:41:41 PM UTC</dd>
+    <dd>12/22/2026, 8:49:44 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>test(functional): add auth machine specs for web sign-in (#22101)</pre></dd>
+    <dd><pre>feat(settings): enable the sign-in machine for Sync and OAuth (#22102)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* No Playwright spec ran web sign-in with the auth machine on.
+* Four callers of handleNavigation did not use the sign-in machine
+* The machine had no state for three of their routes
 
 This commit:
 
-* Adds six severity-3 tests for web sign-in on the auth machine.
-* Covers password, token code, TOTP, unblock and cached sign-in.
-* Covers sign-in with authMachineFlows=none, where the machine is off.
+* Sends SIGNIN_OK from the four callers when their flow is on
+* Maps the three routes to authenticating
+* Runs the handleNavigation matrix through the machine too
 
-Closes FXA-15388
+Closes FXA-15387
 
 Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>

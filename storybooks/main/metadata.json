@@ -1,8 +1,8 @@
 {
-  "commit": "230ad57f1611fb0e76094e85f1b67a8950739e33",
-  "summary": "test(functional): add auth machine specs for web sign-in (#22101)",
-  "description": "Because:\n\n* No Playwright spec ran web sign-in with the auth machine on.\n\nThis commit:\n\n* Adds six severity-3 tests for web sign-in on the auth machine.\n* Covers password, token code, TOTP, unblock and cached sign-in.\n* Covers sign-in with authMachineFlows=none, where the machine is off.\n\nCloses FXA-15388\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797972101000,
+  "commit": "6e77b7cada51541e9f39b6f0d51013b30cc0251c",
+  "summary": "feat(settings): enable the sign-in machine for Sync and OAuth (#22102)",
+  "description": "Because:\n\n* Four callers of handleNavigation did not use the sign-in machine\n* The machine had no state for three of their routes\n\nThis commit:\n\n* Sends SIGNIN_OK from the four callers when their flow is on\n* Maps the three routes to authenticating\n* Runs the handleNavigation matrix through the machine too\n\nCloses FXA-15387\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797972584000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
