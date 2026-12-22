@@ -223,6 +223,33 @@ describe('SigninTotpCode with the sign-in machine', () => {
     expect(on).toEqual(off);
   });
 
+  it('finishes as the legacy call when the code result arrives after TROUBLE and the page is still mounted', async () => {
+    let resolveSubmit: (result: {}) => void;
+    const { off, on, machineState } = await runBoth(
+      () => ({
+        integration: createMockSigninOAuthNativeSyncIntegration(),
+        submitTotpCode: () =>
+          new Promise((resolve) => {
+            resolveSubmit = resolve;
+          }),
+      }),
+      async () => {
+        await submitCode();
+        await userEvent.click(screen.getByText('Trouble entering code?'));
+        mockNavigate.mockClear();
+        resolveSubmit({});
+        await waitFor(() => expect(fxaLogin).toHaveBeenCalled());
+        expect(screen.getByLabelText('Enter 6-digit code')).toBeInTheDocument();
+      },
+      navigated
+    );
+    expect(off.fxaLogin).toBe(1);
+    expect(off.navigate[0][0]).toBe('/pair');
+    expect(on).toEqual(off);
+    // The machine left verify.totp, and the legacy call did not move it.
+    expect(machineState).toBe('verify.recoveryChoice');
+  });
+
   it('CODE_VERIFIED hard navigates to the RP as the legacy call for OAuth', async () => {
     const { off, on, machineState } = await runBoth(
       () => ({
