@@ -1,8 +1,8 @@
 {
-  "commit": "3afd5603382d9054cb1394f59fe087af07353beb",
-  "summary": "feat(settings): send auth machine events from sign-in token and TOTP pages (#22072)",
-  "description": "* feat(settings): send auth machine events from sign-in token and TOTP pages\n\nBecause:\n\n* The token code and TOTP pages navigate directly, so the auth machine\n  does not see these sign-in steps.\n\nThis commit:\n\n* Sends machine events from the token code and TOTP pages when the\n  sign-in flow flag is on; the legacy code runs when it is off.\n* Adds one NAVIGATE effect to each new signin-slice event.\n* Runs CODE_VERIFIED decisions in the signin-slice executor.\n* Matches the set-password exit and second-factor routing to the\n  legacy TOTP page.\n\nCloses FXA-15383\n\n* fix(settings): finish sign-in when the TOTP result arrives late\n\nBecause:\n\n* With the sign-in machine on, a TOTP result that arrives after the user leaves the page is dropped. The legacy page finishes the sign-in.\n\nThis commit:\n\n* Runs the legacy call when the page is no longer mounted\n\n---------\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>\nCo-authored-by: Vijay Budhram <vbudhram@gmail.com>",
-  "timestamp": 1797950024000,
+  "commit": "e18b4a1cef57e8434b51a77f4a0414f025c20bd1",
+  "summary": "feat(settings): round Nova header buttons and enlarge the avatar (#22073)",
+  "description": "Because:\n\n* Under Nova, the header buttons are square and the avatar shows a\n  purple border on hover.\n\nThis commit:\n\n* Makes the hamburger, help and products buttons round, 40px, with\n  Nova hover, active and focus states\n* Enlarges the avatar button per breakpoint and replaces its border\n  with a tinted ring, with no change to the header height\n\nCloses FXA-15429\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797950402000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
