@@ -3,6 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import React from 'react';
+import { useLocation } from 'react-router';
 import { FtlMsg } from 'fxa-react/lib/utils';
 import AppLayout from '../../../components/AppLayout';
 import { HeadingPrimary } from '../../../components/HeadingPrimary';
@@ -11,13 +12,16 @@ import FormChoice, {
   FormChoiceData,
   FormChoiceOption,
 } from '../../../components/FormChoice';
-import { useFtlMsgResolver } from '../../../models';
+import { useConfig, useFtlMsgResolver } from '../../../models';
 import {
   BackupAuthenticationCodesImage,
   BackupRecoveryPhoneSmsImage,
 } from '../../../components/images';
 import ButtonBack from '../../../components/ButtonBack';
 import { useNavigateWithQuery } from '../../../lib/hooks';
+import { useMounted } from '../../../lib/hooks/useMounted';
+import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
+import { isSigninMachineEnabled } from '../../../lib/auth-machine/flag';
 import Banner from '../../../components/Banner';
 import { SigninIntegration, SigninLocationState } from '../interfaces';
 import { getLocalizedErrorMessage } from '../../../lib/error-utils';
@@ -56,6 +60,14 @@ const SigninRecoveryChoice = ({
 
   const ftlMsgResolver = useFtlMsgResolver();
   const navigateWithQuery = useNavigateWithQuery();
+  const location = useLocation();
+  const config = useConfig();
+  const machine = useAuthMachine();
+  const machineOn =
+    !!integration &&
+    isSigninMachineEnabled(integration, location.search, config) &&
+    machine?.state?.name === 'verify.recoveryChoice';
+  const mounted = useMounted();
 
   const generalSendCodeErrorHeading = ftlMsgResolver.getMsg(
     'signin-recovery-method-send-code-error-heading',
@@ -97,14 +109,27 @@ const SigninRecoveryChoice = ({
           setIsSubmitting(false);
           return;
         }
-        navigateWithQuery('/signin_recovery_phone', {
-          state: { signinState, lastFourPhoneDigits, numBackupCodes },
-        });
+        const phoneState = { signinState, lastFourPhoneDigits, numBackupCodes };
+        // After the user leaves the page, the machine ignores the event, so the legacy call runs.
+        if (machineOn && mounted.current) {
+          await machine.send(
+            { type: 'CHOOSE_RECOVERY_PHONE' },
+            { locationState: phoneState }
+          );
+        } else {
+          navigateWithQuery('/signin_recovery_phone', { state: phoneState });
+        }
         break;
       case CHOICES.code:
-        navigateWithQuery('/signin_recovery_code', {
-          state: { signinState, lastFourPhoneDigits },
-        });
+        const codeState = { signinState, lastFourPhoneDigits };
+        if (machineOn) {
+          await machine.send(
+            { type: 'CHOOSE_RECOVERY_CODE' },
+            { locationState: codeState }
+          );
+        } else {
+          navigateWithQuery('/signin_recovery_code', { state: codeState });
+        }
         break;
     }
   };

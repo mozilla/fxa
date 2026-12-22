@@ -34,6 +34,7 @@
 
 import { execFileSync } from 'child_process';
 import { writeFileSync } from 'fs';
+import { PAIR_V2_ROUTES } from './pairing-constants';
 
 /**
  * Single-quote a value for the device-side shell that `adb shell` invokes.
@@ -383,6 +384,19 @@ export class AndroidSupplicant {
   }
 
   /**
+   * Wait for the supplicant to load the v2 sync_success page, then for Fenix to
+   * reach the Connected account state. `timeoutMs` limits both waits together.
+   */
+  async waitForSyncSuccess(timeoutMs = 60_000): Promise<void> {
+    const deadline = Date.now() + timeoutMs;
+    await this.waitForLog(
+      new RegExp(`url=[^,]*${PAIR_V2_ROUTES.SUPPLICANT_SYNC_SUCCESS}`),
+      timeoutMs
+    );
+    await this.waitForLog(/FxaState\$Connected/, deadline - Date.now());
+  }
+
+  /**
    * Tap the supplicant's own "Confirm pairing" button on the /pair/supp/allow
    * screen inside the custom tab. Pairing needs BOTH sides to confirm: the
    * authority approves the new device, then the supplicant confirms here.
@@ -600,25 +614,6 @@ export class AndroidSupplicant {
       nodes.push({ text, desc, resourceId, cx, cy });
     }
     return nodes;
-  }
-
-  /**
-   * Wait for text to appear in the supplicant's own UI.
-   *
-   * The authority reaching sync_success only proves the authority's half. This
-   * reads the phone's screen, so a supplicant that registered the device but
-   * then landed on an error card is still caught.
-   */
-  async waitForText(re: RegExp, timeoutMs = 45_000): Promise<boolean> {
-    const deadline = Date.now() + timeoutMs;
-    do {
-      const nodes = this.dumpUi();
-      if (nodes.some((n) => re.test(n.text) || re.test(n.desc))) {
-        return true;
-      }
-      await sleep(2_000);
-    } while (Date.now() < deadline);
-    return false;
   }
 
   private async waitForLog(re: RegExp, timeoutMs: number): Promise<string> {

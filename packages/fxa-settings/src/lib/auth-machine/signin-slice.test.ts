@@ -88,8 +88,13 @@ function reduce(
   return signinSlice.reduce({ name, context }, event, f);
 }
 
-function nav(to: string, state?: unknown, replace?: boolean): AuthEffect {
-  return { type: 'NAVIGATE', to, state, replace, withQuery: true };
+function nav(
+  to: string,
+  state?: unknown,
+  replace?: boolean,
+  withQuery = true
+): AuthEffect {
+  return { type: 'NAVIGATE', to, state, replace, withQuery };
 }
 
 function summary(t: Transition | null): Record<string, unknown> | null {
@@ -369,7 +374,11 @@ describe('signinSlice', () => {
         { type: 'CHOOSE_RECOVERY_CODE' },
         facts(),
         { aalUpgrade: true },
-        { name: 'verify.recoveryCode', aalUpgrade: true, effects: [] },
+        {
+          name: 'verify.recoveryCode',
+          aalUpgrade: true,
+          effects: [nav('/signin_recovery_code')],
+        },
       ],
       [
         'CHOOSE_RECOVERY_PHONE to the recovery phone page',
@@ -377,15 +386,19 @@ describe('signinSlice', () => {
         { type: 'CHOOSE_RECOVERY_PHONE' },
         facts(),
         { aalUpgrade: true },
-        { name: 'verify.recoveryPhone', aalUpgrade: true, effects: [] },
+        {
+          name: 'verify.recoveryPhone',
+          aalUpgrade: true,
+          effects: [nav('/signin_recovery_phone')],
+        },
       ],
       [
-        'BACK to the TOTP page, keeping aalUpgrade',
+        'BACK to the sign-in page',
         'verify.recoveryChoice',
         { type: 'BACK' },
         facts(),
         { aalUpgrade: true },
-        { name: 'verify.totp', aalUpgrade: true, effects: [] },
+        { name: 'authenticating', effects: [nav('/signin')] },
       ],
       [
         'recovery code CODE_VERIFIED routes as TOTP',
@@ -401,7 +414,11 @@ describe('signinSlice', () => {
         { type: 'USE_RECOVERY_PHONE' },
         facts(),
         { aalUpgrade: true },
-        { name: 'verify.recoveryPhone', aalUpgrade: true, effects: [] },
+        {
+          name: 'verify.recoveryPhone',
+          aalUpgrade: true,
+          effects: [nav('/signin_recovery_phone')],
+        },
       ],
       [
         'recovery phone CODE_VERIFIED routes as TOTP',
@@ -412,12 +429,16 @@ describe('signinSlice', () => {
         { name: SIGNIN_DONE, category: 'web-redirect', effects: [] },
       ],
       [
-        'USE_RECOVERY_CODE to the recovery code page',
+        'USE_RECOVERY_CODE to the recovery code page, without the query',
         'verify.recoveryPhone',
         { type: 'USE_RECOVERY_CODE' },
         facts(),
         { aalUpgrade: true },
-        { name: 'verify.recoveryCode', aalUpgrade: true, effects: [] },
+        {
+          name: 'verify.recoveryCode',
+          aalUpgrade: true,
+          effects: [nav('/signin_recovery_code', undefined, undefined, false)],
+        },
       ],
       [
         'OAUTH_RESOLVED with errno 138 to the token code page',
@@ -521,6 +542,16 @@ describe('signinSlice', () => {
         state: { name: SIGNIN_DONE, context: { to: '/signin', state } },
         effects: [nav('/signin', state)],
       });
+    });
+
+    it('STATE_LOST passes replace', () => {
+      expect(
+        reduce('verify.recoveryPhone', {
+          type: 'STATE_LOST',
+          to: '/signin',
+          replace: true,
+        })?.effects
+      ).toEqual([nav('/signin', undefined, true)]);
     });
 
     it.each<SigninStateName>(['authenticating', 'unblock', 'resolving'])(
@@ -838,6 +869,29 @@ describe('signinSlice', () => {
         ],
       ]);
       expect(mockExecuteDecision).not.toHaveBeenCalled();
+    });
+
+    it('gives a verify route the locationState secret when there is one', async () => {
+      const navigateWithQuery = jest.fn();
+      const locationState = {
+        signinState: { sessionToken: MOCK_SESSION_TOKEN },
+        lastFourPhoneDigits: '1234',
+      };
+      await signinSlice.execute!(
+        {
+          state: { name: 'verify.recoveryPhone', context: {} },
+          effects: [nav('/signin_recovery_phone')],
+        },
+        { type: 'CHOOSE_RECOVERY_PHONE' },
+        { locationState },
+        { navigateWithQuery } as unknown as EffectEnv
+      );
+      expect(navigateWithQuery.mock.calls).toEqual([
+        [
+          '/signin_recovery_phone',
+          { state: locationState, replace: undefined },
+        ],
+      ]);
     });
 
     it('returns the carried error on a follow-up without running effects again', async () => {

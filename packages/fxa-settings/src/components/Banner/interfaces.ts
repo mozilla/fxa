@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { ReactNode } from 'react';
+import { MouseEvent, ReactNode } from 'react';
 import { NotificationType } from '../../models';
 
 /**
@@ -74,6 +74,7 @@ export type InternalLinkProps = {
   path: string;
   localizedText: string;
   gleanId?: string;
+  onClick?: (e: MouseEvent) => void;
   url?: never;
   locationState?: Record<string, any>;
 };
