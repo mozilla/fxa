@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Storybooks for commit 132aeb937efd99a79d97f1fc060f1bcbd4021138</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.6;
+    }
+    h1 { font-size: 1.5rem; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 0.75rem 0; }
+    a { color: #0969da; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    dl { margin-top: 2rem; }
+    dt { font-weight: 600; margin-top: 1rem; color: #333; }
+    dd { margin: 0.25rem 0 0 0; color: #666; }
+    pre { margin: 0; white-space: pre-wrap; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <h1>Storybooks for commit 132aeb937efd99a79d97f1fc060f1bcbd4021138</h1>
+  <ul>
+    <li><a href="./fxa-settings/">fxa-settings</a></li>
+  </ul>
+  <dl>
+    <dt>Date</dt>
+    <dd>12/22/2026, 6:35:41 PM UTC</dd>
+    <dt>Summary</dt>
+    <dd><pre>fix(settings): fix stale and missing accessible names on Nova images and icons</pre></dd>
+    <dt>Description</dt>
+    <dd><pre>Because:
+
+* Several labels no longer described their Nova illustration
+* Password rule pass/fail state was icon-only (FormPassword) or hard-coded English (PasswordStrengthInline), and the inline list&#039;s live region read statuses without their rules
+* Some icons had unnamed role=&quot;img&quot;, or FTL ids that don&#039;t exist and so fell back to English
+* Success and warning banners hid their type from screen readers while error and info announced it
+
+This commit:
+
+* Relabels SyncCloudsImage (&quot;Sync icon&quot;) and AddDevicesPlatformsImage (&quot;Devices connected across platforms&quot;)
+* Points BackupRecoveryPhoneSmsImage and BackupAuthenticationCodesImage at the existing phone-code and backup-code strings
+* Hides the password rule icons; once a rule is checked, screen readers get one localized sentence per rule (e.g. &quot;At least 8 characters, met&quot;), shared by FormPassword and PasswordStrengthInline
+* Drops the live region on the inline password rules so typing no longer announces a string of bare statuses; the existing field message still announces changes
+* Hides the promo dismiss glyphs, the SigninBounced illustration and the SubRow lightbulb
+* Fixes the LoadingArrowIcon and PasskeyIcon FTL ids and removes unused image strings
+* Announces every banner type via its existing localized icon label
+
+Closes FXA-15012</pre></dd>
+  </dl>
+</body>
+</html>
