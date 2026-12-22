@@ -1,0 +1,10 @@
+{
+  "commit": "c0f8be163cd46376361da1e7c94c7cbe1c0cf5cd",
+  "summary": "feat(settings): send auth machine events from reset confirmation pages",
+  "description": "Because:\n\n* The two reset confirmation pages navigate on their own when the\n  reset auth-machine flow is on.\n\nThis commit:\n\n* Adds the two confirmation states and their rows to the reset slice.\n* Sends CONTINUE and NEW_KEY_MISSING from the pages when the flow is on.\n* Finishes OAuth through the RESOLVE_OAUTH effect.\n* Tests each row with the flow off and on.\n\nCloses FXA-15379",
+  "timestamp": 1797952078000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
