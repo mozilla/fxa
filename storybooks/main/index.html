@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit ec6e94e55be540c42792d0631af2eb8262eb6282</title>
+  <title>Storybooks for commit b60679f3bd89535c7bfb19b71419173b61b3b624</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit ec6e94e55be540c42792d0631af2eb8262eb6282</h1>
+  <h1>Storybooks for commit b60679f3bd89535c7bfb19b71419173b61b3b624</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,49 +32,24 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/22/2026, 2:15:53 PM UTC</dd>
+    <dd>12/22/2026, 2:17:26 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>chore(deps): bump the codeql-action group with 3 updates (#22085)</pre></dd>
+    <dd><pre>refactor(settings): extract the email-first mount decision (#22079)</pre></dd>
     <dt>Description</dt>
-    <dd><pre>Bumps the codeql-action group with 3 updates: [github/codeql-action/init](https://github.com/github/codeql-action), [github/codeql-action/autobuild](https://github.com/github/codeql-action) and [github/codeql-action/analyze](https://github.com/github/codeql-action).
+    <dd><pre>Because:
 
+* The email-first mount rules were inline in a useEffect
+* No unit test checked their priority order directly
 
-Updates `github/codeql-action/init` from 4.39.6 to 4.39.7
-- [Release notes](https://github.com/github/codeql-action/releases)
-- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/github/codeql-action/compare/819595899d1cfe1cc8699600736abce75d59edb3...536ab0cf61cdc964bbc218ac93b5274e7c297b2c)
+This commit:
 
-Updates `github/codeql-action/autobuild` from 4.39.6 to 4.39.7
-- [Release notes](https://github.com/github/codeql-action/releases)
-- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/github/codeql-action/compare/819595899d1cfe1cc8699600736abce75d59edb3...536ab0cf61cdc964bbc218ac93b5274e7c297b2c)
+* Adds the pure function decideIndexMount to pages/Index/routing.ts
+* Makes the Index container run one side effect per decision
+* Adds a table test for every decision and its priority
 
-Updates `github/codeql-action/analyze` from 4.39.6 to 4.39.7
-- [Release notes](https://github.com/github/codeql-action/releases)
-- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/github/codeql-action/compare/819595899d1cfe1cc8699600736abce75d59edb3...536ab0cf61cdc964bbc218ac93b5274e7c297b2c)
+Closes FXA-15367
 
----
-updated-dependencies:
-- dependency-name: github/codeql-action/init
-  dependency-version: 4.39.7
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-  dependency-group: codeql-action
-- dependency-name: github/codeql-action/autobuild
-  dependency-version: 4.39.7
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-  dependency-group: codeql-action
-- dependency-name: github/codeql-action/analyze
-  dependency-version: 4.39.7
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-  dependency-group: codeql-action
-...
-
-Signed-off-by: dependabot[bot] &lt;support@github.com&gt;
-Co-authored-by: dependabot[bot] &lt;49699333+dependabot[bot]@users.noreply.github.com&gt;</pre></dd>
+Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
 </body>
 </html>
