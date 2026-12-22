@@ -144,15 +144,21 @@ function render(
   renderInResetMachine(
     <>
       <Link to="/signin">Leave page</Link>
+      <Link to="/complete_reset_password" state={RESET_WITHOUT_KEY_STATE}>
+        Back
+      </Link>
       <Routes>
-        <Route
-          path={
-            withKey
-              ? '/account_recovery_reset_password'
-              : '/complete_reset_password'
-          }
-          element={<CompleteResetPasswordContainer integration={integration} />}
-        />
+        {['/complete_reset_password', '/account_recovery_reset_password'].map(
+          (path) => (
+            <Route
+              key={path}
+              path={path}
+              element={
+                <CompleteResetPasswordContainer integration={integration} />
+              }
+            />
+          )
+        )}
         <Route path="*" element={null} />
       </Routes>
     </>,
@@ -171,6 +177,17 @@ function render(
       },
     }
   );
+}
+
+const clickLink = (name: string) =>
+  userEvent.click(screen.getByRole('link', { name }));
+
+/** Both routes keep one container instance, as in the app. */
+async function goBackToResetWithoutKey() {
+  const input = screen.getByLabelText('New password');
+  await clickLink('Back');
+  expect(capturedProps.hasConfirmedRecoveryKey).toBe(false);
+  expect(screen.getByLabelText('New password')).toBe(input);
 }
 
 async function submit() {
@@ -456,12 +473,35 @@ describe('CompleteResetPasswordContainer, Sync and OAuth completion effects', ()
   );
 
   it.each([
-    ['the reset request', false, 'accountResetAuthPW'],
-    ['the reset request with key', true, 'resetPasswordWithRecoveryKey'],
-    ['the new key creation', true, 'createRecoveryKey'],
+    ['leaves during the reset request', false, 'accountResetAuthPW', leavePage],
+    [
+      'leaves during the reset request with key',
+      true,
+      'resetPasswordWithRecoveryKey',
+      leavePage,
+    ],
+    [
+      'leaves during the new key creation',
+      true,
+      'createRecoveryKey',
+      leavePage,
+    ],
+    [
+      'goes Back to the reset without key during the reset request with key',
+      true,
+      'resetPasswordWithRecoveryKey',
+      goBackToResetWithoutKey,
+    ],
+    // The mocked navigate keeps the page mounted, as a slow lazy route does.
+    [
+      'opens the recovery key link during the reset request',
+      false,
+      'accountResetAuthPW',
+      () => clickLink('Use account recovery key'),
+    ],
   ] as const)(
-    'sends the login messages when the user leaves during %s',
-    async (_label, withKey, pendingCall) => {
+    'finishes the reset as the legacy code does when the user %s',
+    async (_label, withKey, pendingCall, leave) => {
       mockFinishOAuthFlowHandler.mockResolvedValue(OAUTH_RESULT);
       const leaveDuringSubmit = async (flows: string[]) => {
         send.mockClear();
@@ -485,7 +525,9 @@ describe('CompleteResetPasswordContainer, Sync and OAuth completion effects', ()
         await act(async () => {
           submitted = capturedProps.submitNewPassword('new password');
         });
-        await leavePage();
+        await leave();
+        // The link itself navigates through the mock only with the flow on.
+        mockNavigate.mockClear();
         await act(async () => {
           finish();
           await submitted;

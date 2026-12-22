@@ -28,7 +28,7 @@ import GleanMetrics from '../../../lib/glean';
 import firefox, {
   FxALoginSignedInUserRequest,
 } from '../../../lib/channels/firefox';
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { getLocalizedErrorMessage } from '../../../lib/error-utils';
 import { storeAccountData } from '../../../lib/storage-utils';
 import { sessionToken } from '../../../lib/cache';
@@ -73,6 +73,15 @@ const CompleteResetPasswordContainer = ({
   const machine = useAuthMachine();
   const machineOn = useAuthMachineFlow('reset');
   const mounted = useMounted();
+
+  // A submit keeps the state name of the render that started it; the ref holds the current one.
+  const submitState = machineOn ? machine?.state?.name : undefined;
+  const currentState = useRef(submitState);
+  useLayoutEffect(() => {
+    currentState.current = submitState;
+  });
+  const isOnSubmitState = () =>
+    !!submitState && mounted.current && currentState.current === submitState;
 
   const [errorMessage, setErrorMessage] = useState('');
 
@@ -198,7 +207,7 @@ const CompleteResetPasswordContainer = ({
       };
     }
 
-    if (machineOn && machine?.state && mounted.current) {
+    if (machine && isOnSubmitState()) {
       await machine.send({
         type: 'PASSWORD_RESET_OK',
         sessionVerified: accountResetData.sessionVerified,
@@ -312,8 +321,8 @@ const CompleteResetPasswordContainer = ({
       sessionVerified: accountResetData.sessionVerified,
     });
 
-    // After the user leaves the page, the machine ignores the event, so the legacy code runs.
-    if (machineOn && machine?.state && mounted.current) {
+    // The machine finishes a reset only in the state that started it; otherwise the legacy code runs.
+    if (machine && isOnSubmitState()) {
       const { uid, sessionToken, keyFetchToken, unwrapBKey } = accountResetData;
       const { error } = await machine.send(
         { type: 'RESET_SESSION_VERIFIED', ...integrationFacts },
