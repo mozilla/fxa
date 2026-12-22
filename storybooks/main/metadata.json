@@ -1,8 +1,8 @@
 {
-  "commit": "147c555e50847dc91be66c612802ffcc8decdcba",
-  "summary": "feat(settings): send auth machine events from sign-in recovery pages (#22087)",
-  "description": "Because:\n\n* The auth machine does not see the sign-in recovery steps.\n\nThis commit:\n\n* Sends machine events from the recovery choice, code and phone pages.\n* Adds NAVIGATE effects for the recovery events to the sign-in slice.\n* Sends BACK to /signin and lets STATE_LOST replace, as legacy does.\n* Passes the nested recovery history state as a secret.\n* Lets internal Banner links take an onClick.\n\nCloses FXA-15384\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797956152000,
+  "commit": "ef579bface40fb97e819b0d70fd88d5d8d40be17",
+  "summary": "fix(settings): keep auth machine events while a lazy route loads (#22092)",
+  "description": "Because:\n\n* After Back, the old page stays on screen until the next route loads. The provider already used the state of the next route, so it dropped the late result and the sign-in did not finish.\n\nThis commit:\n\n* Updates the state that send reads on commit, not during render.",
+  "timestamp": 1797956340000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
