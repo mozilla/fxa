@@ -4,8 +4,10 @@
 
 import { act, cleanup, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { Link, Route, Routes } from 'react-router';
 import {
   definedArgs,
+  leavePage,
   legacyNavigates,
   navigateCalls,
   renderInResetMachine,
@@ -139,7 +141,20 @@ function render(
     ? { kB: MOCK_KB }
     : undefined;
   renderInResetMachine(
-    <CompleteResetPasswordContainer integration={integration} />,
+    <>
+      <Link to="/signin">Leave page</Link>
+      <Routes>
+        <Route
+          path={
+            withKey
+              ? '/account_recovery_reset_password'
+              : '/complete_reset_password'
+          }
+          element={<CompleteResetPasswordContainer integration={integration} />}
+        />
+        <Route path="*" element={null} />
+      </Routes>
+    </>,
     {
       navigate: mockNavigate,
       pathname: withKey
@@ -414,6 +429,58 @@ describe('CompleteResetPasswordContainer, Sync and OAuth completion effects', ()
       expect(on.messages.map(([command]) => command)).toEqual([LOGIN]);
       expect(on.navigates[0]?.[0]).toBe(path);
       expect({ ...on, calls: [] }).toEqual({ ...off, calls: [] });
+    }
+  );
+
+  it.each([
+    ['the reset request', false, 'accountResetAuthPW'],
+    ['the reset request with key', true, 'resetPasswordWithRecoveryKey'],
+    ['the new key creation', true, 'createRecoveryKey'],
+  ] as const)(
+    'sends the login messages when the user leaves during %s',
+    async (_label, withKey, pendingCall) => {
+      mockFinishOAuthFlowHandler.mockResolvedValue(OAUTH_RESULT);
+      const leaveDuringSubmit = async (flows: string[]) => {
+        send.mockClear();
+        mockNavigate.mockClear();
+        mockFlows = flows;
+        render(syncOAuth(), withKey, true);
+        let finish: () => void = () => {};
+        const pending = new Promise((resolve) => {
+          finish = () =>
+            resolve(
+              pendingCall === 'createRecoveryKey'
+                ? new Uint8Array([1])
+                : resetResponse(true)
+            );
+        });
+        (pendingCall === 'createRecoveryKey'
+          ? mockCreateRecoveryKey
+          : mockAuthClient[pendingCall]
+        ).mockReturnValue(pending);
+        let submitted: unknown;
+        await act(async () => {
+          submitted = capturedProps.submitNewPassword('new password');
+        });
+        await leavePage();
+        await act(async () => {
+          finish();
+          await submitted;
+        });
+        cleanup();
+        return {
+          messages: send.mock.calls.map((args) => [...args]),
+          navigates: navigateCalls(mockNavigate),
+        };
+      };
+      const off = await leaveDuringSubmit([]);
+      const on = await leaveDuringSubmit(['reset']);
+
+      expect(off.messages.map(([command]) => command)).toEqual([
+        LOGIN,
+        OAUTH_LOGIN,
+      ]);
+      expect(on).toEqual(off);
     }
   );
 
