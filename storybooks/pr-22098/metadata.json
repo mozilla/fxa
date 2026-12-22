@@ -1,8 +1,8 @@
 {
-  "commit": "132aeb937efd99a79d97f1fc060f1bcbd4021138",
+  "commit": "e5b851777b973612c97236e5e6c881caa4176f97",
   "summary": "fix(settings): fix stale and missing accessible names on Nova images and icons",
   "description": "Because:\n\n* Several labels no longer described their Nova illustration\n* Password rule pass/fail state was icon-only (FormPassword) or hard-coded English (PasswordStrengthInline), and the inline list's live region read statuses without their rules\n* Some icons had unnamed role=\"img\", or FTL ids that don't exist and so fell back to English\n* Success and warning banners hid their type from screen readers while error and info announced it\n\nThis commit:\n\n* Relabels SyncCloudsImage (\"Sync icon\") and AddDevicesPlatformsImage (\"Devices connected across platforms\")\n* Points BackupRecoveryPhoneSmsImage and BackupAuthenticationCodesImage at the existing phone-code and backup-code strings\n* Hides the password rule icons; once a rule is checked, screen readers get one localized sentence per rule (e.g. \"At least 8 characters, met\"), shared by FormPassword and PasswordStrengthInline\n* Drops the live region on the inline password rules so typing no longer announces a string of bare statuses; the existing field message still announces changes\n* Hides the promo dismiss glyphs, the SigninBounced illustration and the SubRow lightbulb\n* Fixes the LoadingArrowIcon and PasskeyIcon FTL ids and removes unused image strings\n* Announces every banner type via its existing localized icon label\n\nCloses FXA-15012",
-  "timestamp": 1797964541000,
+  "timestamp": 1797965481000,
   "storybooks": [
     "fxa-settings"
   ],
