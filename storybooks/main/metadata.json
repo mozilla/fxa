@@ -1,8 +1,8 @@
 {
-  "commit": "6e77b7cada51541e9f39b6f0d51013b30cc0251c",
-  "summary": "feat(settings): enable the sign-in machine for Sync and OAuth (#22102)",
-  "description": "Because:\n\n* Four callers of handleNavigation did not use the sign-in machine\n* The machine had no state for three of their routes\n\nThis commit:\n\n* Sends SIGNIN_OK from the four callers when their flow is on\n* Maps the three routes to authenticating\n* Runs the handleNavigation matrix through the machine too\n\nCloses FXA-15387\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797972584000,
+  "commit": "e27c74a23c99bdf49715af4295169f69b9476254",
+  "summary": "deps(functional-tests): bump @playwright/test to 1.66.1 (#22076)",
+  "description": "deps(functional-tests): bump @playwright/test to 1.66.1\n\nBecause:\n\n* Playwright 1.61.1 is five minor releases behind, and its Firefox build hangs on launch on macOS 27.3.\n* Firefox 159 dropped the --remote-allow-system-access flag, so Marionette could not switch to chrome context.\n* On Firefox 160+, /pair no longer chains an fx_desktop_v3 or fake-state sign-in into an OAuth re-auth.\n\nThis commit:\n\n* Bumps @playwright/test to 1.66.1 and updates yarn.lock.\n* Bumps the fxa-circleci CI image tag to -v15 so CI pulls the new browsers.\n* Enables Marionette system access with MOZ_REMOTE_ALLOW_SYSTEM_ACCESS.\n* Fakes a pre-147 desktop's WebChannel replies in the desktop v3 force-auth specs.\n* Moves the recovery key promo and send-tab signup specs to the real OAuth handshake.\n* Marks FxDesktopV3ForceAuthPage as legacy.\n\nCloses #FXA-15467",
+  "timestamp": 1797979437000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
