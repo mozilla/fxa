@@ -278,10 +278,11 @@ both events go to `finalizing.rpRedirect` with only `HARD_NAVIGATE`. After
 `OAUTH_FAILED` the redirect is undefined, as in the legacy page.
 The other native client paths add `FXA_OAUTH_LOGIN`.
 
-`ConfirmSignupCode` sends `SIGNUP_CODE_OK` only when the flow ends at a web
-redirect, at Settings for a web signup, or at the relying party. It sends
-`REDIRECT_INVALID` for a web redirect that is not allowed, and shows the banner.
-Sync, the Firefox services and inline TOTP setup still use the legacy code.
+`ConfirmSignupCode` sends `REDIRECT_INVALID` for a web redirect that is not
+allowed, and shows the banner. For every other ending it sends `SIGNUP_CODE_OK`
+with `email` and `uid`, which become the route state of `/inline_totp_setup`.
+Its secrets are the tokens and `syncEngines`, which `FXA_OAUTH_LOGIN` reads for
+Sync.
 
 Exit: `signup.done` (`SIGNUP_DONE`). The table shows where each exit goes.
 

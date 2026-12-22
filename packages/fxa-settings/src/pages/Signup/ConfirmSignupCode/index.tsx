@@ -51,7 +51,6 @@ import { getSyncNavigate } from '../../Signin/utils';
 import {
   routeSignupCategory,
   routeSignupOAuthResolved,
-  SignupCategory,
 } from '../../../lib/auth-machine/signup';
 import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
 import { useAuthMachineFlow } from '../../../lib/auth-machine/flag';
@@ -182,20 +181,6 @@ const ConfirmSignupCode = ({
     setCodeErrorMessage('');
   }
 
-  // The other endings run the legacy statements, also with the flag on.
-  function isMachineEnding(category: SignupCategory) {
-    switch (category) {
-      case 'web-redirect':
-      case 'web-redirect-invalid':
-      case 'web-settings':
-        return true;
-      case 'oauth-resolve':
-        return !integration.isSync() && !integration.isFirefoxNonSync();
-      default:
-        return false;
-    }
-  }
-
   async function verifySession(code: string) {
     if (verifyInFlight.current) {
       return;
@@ -260,8 +245,7 @@ const ConfirmSignupCode = ({
       if (
         machineOn &&
         // A finish that throws leaves the machine in finalizing.resolvingOAuth.
-        machine?.state?.name === 'verifying.signupCode' &&
-        isMachineEnding(category)
+        machine?.state?.name === 'verifying.signupCode'
       ) {
         const { error } = await machine.send(
           {
@@ -269,8 +253,19 @@ const ConfirmSignupCode = ({
               category === 'web-redirect-invalid'
                 ? 'REDIRECT_INVALID'
                 : 'SIGNUP_CODE_OK',
+            email,
+            uid,
           },
-          { uid, sessionToken, keyFetchToken, unwrapBKey }
+          {
+            uid,
+            sessionToken,
+            keyFetchToken,
+            unwrapBKey,
+            syncEngines: {
+              offeredEngines: offeredSyncEngines,
+              declinedEngines: declinedSyncEngines,
+            },
+          }
         );
         if (error) {
           unlockForm();
