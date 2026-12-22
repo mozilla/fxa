@@ -1,8 +1,8 @@
 {
-  "commit": "b1de7f7bbf1dcc79d625ae2b26c7421db95dc065",
-  "summary": "deps(functional-tests): bump @playwright/test to 1.66.1",
-  "description": "Because:\n\n* Playwright 1.61.1 is five minor releases behind, and its Firefox build hangs on launch on macOS 27.3.\n\nThis commit:\n\n* Bumps @playwright/test to 1.66.1 and updates yarn.lock.\n* Bumps the fxa-circleci CI image tag to -v15 so CI pulls the new browsers.",
-  "timestamp": 1797962684000,
+  "commit": "1e8866b00f1dd8d8dfff51e9fe88b0bffa488e3c",
+  "summary": "test(functional): fix specs broken by Firefox 162",
+  "description": "Because:\n\n* Firefox 159 dropped the --remote-allow-system-access flag, so Marionette could not switch to chrome context.\n* On Firefox 160+, /pair no longer chains an fx_desktop_v3 or fake-state sign-in into an OAuth re-auth.\n\nThis commit:\n\n* Enables Marionette system access with MOZ_REMOTE_ALLOW_SYSTEM_ACCESS.\n* Fakes a pre-147 desktop's WebChannel replies in the desktop v3 force-auth specs.\n* Moves the recovery key promo and send-tab signup specs to the real OAuth handshake.\n* Marks FxDesktopV3ForceAuthPage as legacy.\n\nCloses #FXA-15467",
+  "timestamp": 1797975850000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
