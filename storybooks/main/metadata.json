@@ -1,8 +1,8 @@
 {
-  "commit": "9f90d74ffbeedc392accbf90c240fba2f21449c8",
-  "summary": "feat(settings): send machine events from signup code web and RP finish (#22100)",
-  "description": "Because:\n\n* The auth machine got no integration facts from App\n* ConfirmSignupCode did not use the machine for web and RP endings\n\nThis commit:\n\n* Adds buildAuthMachineFacts and passes its result from App\n* Sends SIGNUP_CODE_OK and REDIRECT_INVALID behind the signup flag\n* Keeps the legacy code for Sync, Firefox services and 2FA\n* Updates the auth-machine README\n\nCloses FXA-15392\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797971874000,
+  "commit": "230ad57f1611fb0e76094e85f1b67a8950739e33",
+  "summary": "test(functional): add auth machine specs for web sign-in (#22101)",
+  "description": "Because:\n\n* No Playwright spec ran web sign-in with the auth machine on.\n\nThis commit:\n\n* Adds six severity-3 tests for web sign-in on the auth machine.\n* Covers password, token code, TOTP, unblock and cached sign-in.\n* Covers sign-in with authMachineFlows=none, where the machine is off.\n\nCloses FXA-15388\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797972101000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
