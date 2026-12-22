@@ -1,8 +1,8 @@
 {
-  "commit": "ee977e8428860629a0079f3e9dde798f23a8e3f7",
-  "summary": "feat(settings): send auth machine events from inline 2FA setup (#22090)",
-  "description": "* feat(settings): send auth machine events from inline 2FA setup\n\nBecause:\n\n* The signup slice had the inlineSetup rows, but no page sent the events.\n\nThis commit:\n\n* Sends inlineSetup events from the inline TOTP and recovery setup pages.\n* Keeps the legacy statements when the flag is off, which is the default.\n* Hard navigates on OAUTH_FAILED after inline recovery, as the legacy page does.\n* Adds flag off and flag on tests for the three components.\n* Updates the auth-machine README.\n\nCloses FXA-15395\n\n* fix(settings): open the TOTP page when a late check finds 2FA\n\nBecause:\n\n* With the inline setup flow on, a 2FA check that finished after the emailed code did not move the user to the TOTP page. The legacy page does.\n\nThis commit:\n\n* Runs the legacy navigation when TOTP verifies after the machine left the setup page.\n* Tests the late check against the legacy result.\n\n---------\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>\nCo-authored-by: Vijay Budhram <vbudhram@gmail.com>",
-  "timestamp": 1797963181000,
+  "commit": "3452f771c64a798d6073dbba8a15a447ebc1a10f",
+  "summary": "fix(settings): finish TOTP sign-in after the machine leaves verify.totp (#22096)",
+  "description": "Because:\n\n* A user can leave verify.totp while the TOTP code request is pending\n* The page then sent CODE_VERIFIED to a machine in another state, and the\n  sign-in did not finish\n\nThis commit:\n\n* Reads the current machine send from a ref after the code result arrives\n* Runs the legacy call if the page is unmounted or the machine is not in\n  verify.totp\n\nCloses FXA-15466\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797964219000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
