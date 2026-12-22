@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Storybooks for commit 8d85c7c1cda115448c1945241cedd77a73c02c78</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.6;
+    }
+    h1 { font-size: 1.5rem; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 0.75rem 0; }
+    a { color: #0969da; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    dl { margin-top: 2rem; }
+    dt { font-weight: 600; margin-top: 1rem; color: #333; }
+    dd { margin: 0.25rem 0 0 0; color: #666; }
+    pre { margin: 0; white-space: pre-wrap; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <h1>Storybooks for commit 8d85c7c1cda115448c1945241cedd77a73c02c78</h1>
+  <ul>
+    <li><a href="./fxa-settings/">fxa-settings</a></li>
+  </ul>
+  <dl>
+    <dt>Date</dt>
+    <dd>12/22/2026, 4:22:54 PM UTC</dd>
+    <dt>Summary</dt>
+    <dd><pre>feat(settings): build the Nova dropdown menus for all breakpoints</pre></dd>
+    <dt>Description</dt>
+    <dd><pre>Because:
+
+* The Nova menus did not clearly sit above the Settings panel
+* The account and products menus behaved differently on small screens
+
+This commit:
+
+* Gives both menus one Nova panel, row and separator style
+* Makes the account menu full screen below 480px with a title bar
+* Returns focus to the toggle on Escape, close and outside click
+* Places both menus 4px below their button
+* Removes the power icon from the Nova sign out row
+
+Closes FXA-15428</pre></dd>
+  </dl>
+</body>
+</html>
