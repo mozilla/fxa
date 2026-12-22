@@ -1,0 +1,10 @@
+{
+  "commit": "15d447829ac17eed25691e6f3f03af8a00d53f8c",
+  "summary": "refactor(settings): extract the email-first can-link decision",
+  "description": "Because:\n\n* The email-first can-link prompt rules were inline in the container\n* No unit test checked the prompt or new-account email rules directly\n\nThis commit:\n\n* Adds the pure functions emailFirstCanLinkPrompt and newAccountEmailError\n* Makes the Index container call them, with no behavior change\n* Adds a table test for every prompt and email error\n* Adds the two functions to the auth-machine README\n\nCloses FXA-15368",
+  "timestamp": 1797951637000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
