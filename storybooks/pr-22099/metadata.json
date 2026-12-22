@@ -1,0 +1,10 @@
+{
+  "commit": "297d7454c30835a8150e1e662da6d63ee4ea9243",
+  "summary": "feat(settings): use Nova icons for 2FA recovery and TOTP art",
+  "description": "Because:\n\n* The Nova 2FA art has fixed fills, so it does not change in dark mode\n\nThis commit:\n\n* Uses acorn icons for backup codes and recovery phone under Nova\n* Shows them at 16px in Settings rows and 24px in setup-complete cards\n* Shows a 24px shield icon on both two-step code pages under Nova\n* Updates the icon tables in the design-tokens README\n\nCloses FXA-15465",
+  "timestamp": 1797966095000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
