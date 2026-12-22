@@ -144,7 +144,7 @@ the provider, and the state is `null` when the route has no machine state.
 
 `AUTH_MACHINE_SLICES` (`slices.ts`) registers `resetSlice`, `signupSlice`,
 `signinSlice` and `entrySlice`, in that order. Not built yet: the entry page
-events and the events of the cached sign-in and unblock pages (FXA-15349).
+events (FXA-15349).
 
 ### Reset (`reset-slice.ts`)
 
@@ -319,23 +319,28 @@ stateDiagram-v2
 ### Sign-in (`signin-slice.ts`)
 
 Flow keys: `signin`, `signinSync` and `signinOAuth`. The pages read them with
-`isSigninMachineEnabled`. These pages send events: `/signin` (`SIGNIN_OK`),
-`/signin_token_code` (`CODE_VERIFIED`, `TOTP_DETECTED`, `STATE_LOST`),
-`/signin_totp_code` (`CODE_VERIFIED`, `TROUBLE`, `USE_DIFFERENT_ACCOUNT`,
-`SIGNED_OUT`), `/signin_recovery_choice` (`CHOOSE_RECOVERY_CODE`,
-`CHOOSE_RECOVERY_PHONE`, `BACK`), `/signin_recovery_code` (`CODE_VERIFIED`,
-`USE_RECOVERY_PHONE`) and `/signin_recovery_phone` (`CODE_VERIFIED`,
-`USE_RECOVERY_CODE`, `STATE_LOST`). The state context holds the routing
-`decision`. `stateFromRoute` copies only an `aalUpgrade` flag, for the
-second-factor states, because the history state holds tokens.
+`isSigninMachineEnabled`. These pages send events: `/signin` (`SIGNIN_OK`,
+`CACHED_SIGNIN_OK`, `SIGNIN_BLOCKED`), `/signin_unblock` (`UNBLOCK_OK`,
+`UNBLOCK_REJECTED`), `/signin_token_code` (`CODE_VERIFIED`, `TOTP_DETECTED`,
+`STATE_LOST`), `/signin_totp_code` (`CODE_VERIFIED`, `TROUBLE`,
+`USE_DIFFERENT_ACCOUNT`, `SIGNED_OUT`), `/signin_recovery_choice`
+(`CHOOSE_RECOVERY_CODE`, `CHOOSE_RECOVERY_PHONE`, `BACK`),
+`/signin_recovery_code` (`CODE_VERIFIED`, `USE_RECOVERY_PHONE`) and
+`/signin_recovery_phone` (`CODE_VERIFIED`, `USE_RECOVERY_CODE`, `STATE_LOST`).
+The state context holds the routing `decision`. `stateFromRoute` copies only an
+`aalUpgrade` flag, for the second-factor states, because the history state
+holds tokens.
 
-`execute` runs a `SIGNIN_OK` or `CODE_VERIFIED` decision with
-`executeSigninDecision`, with the page's navigation options as secrets. A
-transition with effects has one `NAVIGATE` effect. `execute` runs it, and gives
-a `verify.*` route the `locationState` secret as its history state, or the
-`signinState` secret when there is no `locationState`. The recovery code and
-phone pages need `locationState`, because they read `signinState` as a nested
-field. `USE_RECOVERY_CODE` navigates without the query, as the legacy link does.
+`execute` runs a `SIGNIN_OK`, `CACHED_SIGNIN_OK`, `UNBLOCK_OK` or
+`CODE_VERIFIED` decision with `executeSigninDecision`, with the page's
+navigation options as secrets. A transition with effects has one `NAVIGATE`
+effect. `execute` runs it, and gives a `verify.*` route the `locationState`
+secret as its history state, or the `signinState` secret when there is no
+`locationState`. The recovery code and phone pages need `locationState`,
+because they read `signinState` as a nested field. `SIGNIN_BLOCKED` and
+`UNBLOCK_REJECTED` carry the history state in the event's `state`, because it
+holds no tokens. `USE_RECOVERY_CODE` navigates without the query, as the legacy
+link does.
 
 The pages that finish a sign-in that started on another page also map to
 `authenticating` and send `SIGNIN_OK`: `/signin_passkey_fallback`,

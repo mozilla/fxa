@@ -10,6 +10,12 @@ import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localiz
 import * as utils from 'fxa-react/lib/utils';
 import { AuthMachineProvider } from '../../lib/auth-machine/AuthMachineProvider';
 import type { EffectEnv } from '../../lib/auth-machine/effects';
+import {
+  leavePage,
+  navigateCalls,
+  renderInSigninMachine,
+  runSigninFlowsOffAndOn,
+} from '../../lib/auth-machine/mocks';
 import { signinSlice } from '../../lib/auth-machine/signin-slice';
 import type { AuthMachineState } from '../../lib/auth-machine/types';
 import { useAuthMachine } from '../../lib/auth-machine/useAuthMachine';
@@ -24,11 +30,11 @@ import VerificationMethods from '../../constants/verification-methods';
 import SigninDecider from './components/SigninDecider';
 import {
   createBeginSigninResponse,
+  createBeginSigninResponseError,
   createMockSigninOAuthIntegration,
   createMockSigninOAuthNativeSyncIntegration,
   createMockSigninWebIntegration,
   mockCachedSigninHandler,
-  mockSendUnblockEmailHandler,
   MOCK_AVATAR_NON_DEFAULT,
   MOCK_EMAIL,
   MOCK_PASSWORD,
@@ -104,12 +110,34 @@ jest.mock('react-router', () => ({
 
 const beginSigninHandler = jest.fn();
 const finishOAuthFlowHandler = jest.fn();
+const sendUnblockEmailHandler = jest.fn();
 let machineState: AuthMachineState | null | undefined;
 
 const StateProbe = () => {
   machineState = useAuthMachine()?.state;
   return null;
 };
+
+const signinPage = (integration: SigninIntegration) => (
+  <SigninDecider
+    {...{
+      integration,
+      email: MOCK_EMAIL,
+      serviceName: MozServices.Default,
+      hasLinkedAccount: false,
+      hasPassword: true,
+      avatarData: { account: { avatar: MOCK_AVATAR_NON_DEFAULT } },
+      avatarLoading: false,
+      beginSigninHandler,
+      cachedSigninHandler: mockCachedSigninHandler,
+      sendUnblockEmailHandler,
+      finishOAuthFlowHandler,
+      useFxAStatusResult: mockUseFxAStatus(),
+      isSignedIntoFirefox: false,
+      hasBrowserAccount: false,
+    }}
+  />
+);
 
 function render(integration: SigninIntegration, appContext = mockAppContext()) {
   return renderWithLocalizationProvider(
@@ -121,24 +149,7 @@ function render(integration: SigninIntegration, appContext = mockAppContext()) {
           facts={{ queryParams: '' }}
         >
           <StateProbe />
-          <SigninDecider
-            {...{
-              integration,
-              email: MOCK_EMAIL,
-              serviceName: MozServices.Default,
-              hasLinkedAccount: false,
-              hasPassword: true,
-              avatarData: { account: { avatar: MOCK_AVATAR_NON_DEFAULT } },
-              avatarLoading: false,
-              beginSigninHandler,
-              cachedSigninHandler: mockCachedSigninHandler,
-              sendUnblockEmailHandler: mockSendUnblockEmailHandler,
-              finishOAuthFlowHandler,
-              useFxAStatusResult: mockUseFxAStatus(),
-              isSignedIntoFirefox: false,
-              hasBrowserAccount: false,
-            }}
-          />
+          {signinPage(integration)}
         </AuthMachineProvider>
       </AppContext.Provider>
     </MemoryRouter>
@@ -169,6 +180,7 @@ beforeEach(() => {
   jest.clearAllMocks();
   beginSigninHandler.mockReset();
   finishOAuthFlowHandler.mockReset();
+  sendUnblockEmailHandler.mockReset().mockResolvedValue({});
   machineState = undefined;
   reduceSpy = jest.spyOn(signinSlice, 'reduce');
   hardNavigateSpy = jest.spyOn(utils, 'hardNavigate').mockImplementation();
@@ -358,5 +370,85 @@ describe('Signin password sign-in with the auth machine', () => {
     );
     expect(handleNavigationSpy).toHaveBeenCalledTimes(1);
     expect(signinOkCount()).toBe(1);
+  });
+
+  describe('blocked sign-in', () => {
+    const renderBlocked = (pathname = '/signin') => {
+      const appContext = mockAppContext();
+      beginSigninHandler.mockResolvedValueOnce(
+        createBeginSigninResponseError({
+          errno: AuthUiErrors.REQUEST_BLOCKED.errno,
+        })
+      );
+      renderInSigninMachine(
+        <AppContext.Provider value={appContext}>
+          {signinPage(createMockSigninWebIntegration())}
+        </AppContext.Provider>,
+        { navigate: mockNavigate, entry: { pathname, state: null } }
+      );
+      return appContext.sensitiveDataClient!;
+    };
+
+    it('SIGNIN_BLOCKED navigates to /signin_unblock as the legacy call', async () => {
+      let sensitiveData: ReturnType<typeof renderBlocked>;
+      const { off, on, machineState } = await runSigninFlowsOffAndOn({
+        setFlows: (flows) => (mockFlows = flows),
+        render: () => {
+          sensitiveData = renderBlocked();
+        },
+        act: signIn,
+        done: () => expect(mockNavigate).toHaveBeenCalled(),
+        calls: () => ({
+          navigate: navigateCalls(mockNavigate),
+          password: sensitiveData.Password,
+        }),
+      });
+      const state = {
+        email: MOCK_EMAIL,
+        hasPassword: true,
+        hasLinkedAccount: false,
+      };
+      expect(off).toEqual({
+        navigate: [['/signin_unblock', { state, replace: false }]],
+        password: { plainTextPassword: MOCK_PASSWORD },
+      });
+      expect(on).toEqual(off);
+      expect(machineState).toBe('unblock');
+      expect(reduceSpy.mock.calls.map(([, event]) => event)).toEqual([
+        { type: 'SIGNIN_BLOCKED', state },
+      ]);
+      expect(sendUnblockEmailHandler.mock.invocationCallOrder[0]).toBeLessThan(
+        reduceSpy.mock.invocationCallOrder[0]
+      );
+    });
+
+    it('uses the legacy call when the user leaves before the unblock email is sent', async () => {
+      mockFlows = ['signin'];
+      const unblockEmail = Promise.withResolvers<{}>();
+      sendUnblockEmailHandler.mockReturnValueOnce(unblockEmail.promise);
+      // The leavePage link goes to /signin.
+      renderBlocked('/oauth/signin');
+      await signIn();
+      await leavePage();
+      mockNavigate.mockClear();
+      unblockEmail.resolve({});
+
+      await waitFor(() => expect(mockNavigate).toHaveBeenCalled());
+      expect(mockNavigate.mock.calls[0][0]).toBe('/signin_unblock');
+      expect(reduceSpy).not.toHaveBeenCalled();
+    });
+
+    it('sends nothing when the unblock email fails', async () => {
+      mockFlows = ['signin'];
+      sendUnblockEmailHandler.mockResolvedValueOnce({
+        localizedErrorMessage: 'Try again later',
+      });
+      renderBlocked();
+      await signIn();
+
+      await screen.findByText('Try again later');
+      expect(mockNavigate).not.toHaveBeenCalled();
+      expect(reduceSpy).not.toHaveBeenCalled();
+    });
   });
 });

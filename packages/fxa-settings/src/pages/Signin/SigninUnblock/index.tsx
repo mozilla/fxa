@@ -7,6 +7,7 @@ import { usePageViewEvent } from '../../../lib/metrics';
 import { FtlMsg } from 'fxa-react/lib/utils';
 import { useNavigate, useLocation } from 'react-router';
 import { useNavigateWithQuery, useWebRedirect } from '../../../lib/hooks';
+import { useMounted } from '../../../lib/hooks/useMounted';
 import { REACT_ENTRYPOINT } from '../../../constants';
 import CardHeader from '../../../components/CardHeader';
 import AppLayout from '../../../components/AppLayout';
@@ -18,6 +19,7 @@ import {
   isWebIntegration,
   useAlertBar,
   useAuthClient,
+  useConfig,
   useFtlMsgResolver,
 } from '../../../models';
 import LinkExternal from 'fxa-react/components/LinkExternal';
@@ -30,6 +32,9 @@ import {
   storeAccountData,
 } from '../../../lib/storage-utils';
 import { handleNavigation } from '../utils';
+import { toSigninFacts } from '../routeSignin';
+import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
+import { isSigninMachineEnabled } from '../../../lib/auth-machine/flag';
 import { ResendStatus } from '../../../lib/types';
 import { getLocalizedErrorMessage } from '../../../lib/error-utils';
 import Banner, { ResendCodeSuccessBanner } from '../../../components/Banner';
@@ -61,6 +66,12 @@ export const SigninUnblock = ({
   const navigate = useNavigate();
   const navigateWithQuery = useNavigateWithQuery();
   const authClient = useAuthClient();
+  const config = useConfig();
+  const machine = useAuthMachine();
+  const machineOn =
+    isSigninMachineEnabled(integration, location.search, config) &&
+    machine?.state?.name === 'unblock';
+  const mounted = useMounted();
 
   const webRedirectCheck = useWebRedirect(integration.data.redirectTo);
   const redirectTo =
@@ -123,6 +134,8 @@ export const SigninUnblock = ({
     setIsLoading(true);
     GleanMetrics.login.submit();
     const { data, error } = await signinWithUnblockCode(unblockCode);
+    // After the user leaves the page, the machine can ignore or misread the event, so the legacy call runs.
+    const sendToMachine = machineOn && mounted.current;
     if (data) {
       GleanMetrics.login.success();
 
@@ -168,7 +181,12 @@ export const SigninUnblock = ({
         alertBar.error(webRedirectCheck.localizedInvalidRedirectError);
       }
 
-      const { error: navError } = await handleNavigation(navigationOptions);
+      const { error: navError } = sendToMachine
+        ? await machine.send(
+            { type: 'UNBLOCK_OK', facts: toSigninFacts(navigationOptions) },
+            navigationOptions
+          )
+        : await handleNavigation(navigationOptions);
       if (navError) {
         setBannerErrorMessage(
           getLocalizedErrorMessage(ftlMsgResolver, navError)
@@ -183,15 +201,21 @@ export const SigninUnblock = ({
       switch (error.errno) {
         case AuthUiErrors.INCORRECT_PASSWORD.errno:
         case AuthUiErrors.INCORRECT_EMAIL_CASE.errno:
-          navigateWithQuery(`/signin`, {
-            state: {
-              email,
-              // TODO: in FXA-9177, consider retrieving hasLinkedAccount and hasPassword from localStorage
-              hasLinkedAccount,
-              hasPassword,
-              localizedErrorMessage,
-            },
-          });
+          const signinState = {
+            email,
+            // TODO: in FXA-9177, consider retrieving hasLinkedAccount and hasPassword from localStorage
+            hasLinkedAccount,
+            hasPassword,
+            localizedErrorMessage,
+          };
+          if (sendToMachine) {
+            await machine.send({
+              type: 'UNBLOCK_REJECTED',
+              state: signinState,
+            });
+          } else {
+            navigateWithQuery(`/signin`, { state: signinState });
+          }
           break;
         case AuthUiErrors.INCORRECT_UNBLOCK_CODE.errno:
         case AuthUiErrors.INVALID_UNBLOCK_CODE.errno:

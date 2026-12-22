@@ -4,6 +4,7 @@
 
 import { useNavigate, Link, useLocation } from 'react-router';
 import { useNavigateWithQuery, useWebRedirect } from '../../lib/hooks';
+import { useMounted } from '../../lib/hooks/useMounted';
 import { FtlMsg } from 'fxa-react/lib/utils';
 import React, { useCallback, useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -81,6 +82,7 @@ const Signin = ({
     location.search,
     config
   );
+  const mounted = useMounted();
 
   // Hide the CTA when we know WebAuthn is unsupported in this browser, rather
   // than showing a button that can only fail on click.
@@ -268,14 +270,25 @@ const Signin = ({
                 // Store password to be used in another component
                 sensitiveDataClient.Password = { plainTextPassword: password };
                 // navigate only if sending the unblock code email is successful
-                navigateWithQuery('/signin_unblock', {
-                  state: {
-                    email,
-                    // TODO: in FXA-9177, consider persisting hasLinkedAccount and hasPassword to localStorage
-                    hasPassword,
-                    hasLinkedAccount,
-                  },
-                });
+                const unblockState = {
+                  email,
+                  // TODO: in FXA-9177, consider persisting hasLinkedAccount and hasPassword to localStorage
+                  hasPassword,
+                  hasLinkedAccount,
+                };
+                // After the user leaves the page, the machine can ignore or misread the event, so the legacy call runs.
+                if (
+                  machineOn &&
+                  machine?.state?.name === 'authenticating' &&
+                  mounted.current
+                ) {
+                  await machine.send({
+                    type: 'SIGNIN_BLOCKED',
+                    state: unblockState,
+                  });
+                } else {
+                  navigateWithQuery('/signin_unblock', { state: unblockState });
+                }
                 break;
               case AuthUiErrors.EMAIL_HARD_BOUNCE.errno:
               case AuthUiErrors.EMAIL_SENT_COMPLAINT.errno:
@@ -343,6 +356,7 @@ const Signin = ({
       authClient,
       machine,
       machineOn,
+      mounted,
     ]
   );
 

@@ -256,10 +256,13 @@ describe('signinSlice', () => {
       [
         'SIGNIN_BLOCKED to unblock',
         'authenticating',
-        { type: 'SIGNIN_BLOCKED' },
+        { type: 'SIGNIN_BLOCKED', state: { hasPassword: true } },
         facts(),
         {},
-        { name: 'unblock', effects: [] },
+        {
+          name: 'unblock',
+          effects: [nav('/signin_unblock', { hasPassword: true })],
+        },
       ],
       [
         'UNBLOCK_OK routes as SIGNIN_OK',
@@ -277,10 +280,13 @@ describe('signinSlice', () => {
       [
         'UNBLOCK_REJECTED back to authenticating',
         'unblock',
-        { type: 'UNBLOCK_REJECTED' },
+        { type: 'UNBLOCK_REJECTED', state: { hasPassword: true } },
         facts(),
         {},
-        { name: 'authenticating', effects: [] },
+        {
+          name: 'authenticating',
+          effects: [nav('/signin', { hasPassword: true })],
+        },
       ],
       [
         'token code CODE_VERIFIED routes as verified',
@@ -832,19 +838,20 @@ describe('signinSlice', () => {
       });
     });
 
-    it('runs CODE_VERIFIED decisions as SIGNIN_OK', async () => {
-      const decision = { kind: 'navigate' };
-      mockExecuteDecision.mockResolvedValueOnce({ error: undefined });
+    it.each(['CODE_VERIFIED', 'CACHED_SIGNIN_OK', 'UNBLOCK_OK'])(
+      'runs %s decisions as SIGNIN_OK',
+      async (type) => {
+        const decision = { kind: 'navigate' };
+        mockExecuteDecision.mockResolvedValueOnce({ error: undefined });
 
-      expect(await execute({ type: 'CODE_VERIFIED' }, decision)).toEqual({
-        error: undefined,
-      });
-      expect(mockExecuteDecision).toHaveBeenCalledWith(
-        expect.anything(),
-        toSigninFacts(secrets),
-        decision
-      );
-    });
+        expect(await execute({ type }, decision)).toEqual({ error: undefined });
+        expect(mockExecuteDecision).toHaveBeenCalledWith(
+          expect.anything(),
+          toSigninFacts(secrets),
+          decision
+        );
+      }
+    );
 
     it('runs the transition effects, giving verify routes the signinState secret', async () => {
       const navigateWithQuery = jest.fn();

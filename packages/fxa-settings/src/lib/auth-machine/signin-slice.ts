@@ -230,9 +230,15 @@ export function reduceSignin(
     case 'unblock UNBLOCK_OK':
       return afterSignin(state, facts);
     case 'authenticating SIGNIN_BLOCKED':
-      return go('unblock');
+      return {
+        ...go('unblock'),
+        effects: [navigateTo('/signin_unblock', event.state)],
+      };
     case 'unblock UNBLOCK_REJECTED':
-      return go('authenticating');
+      return {
+        ...go('authenticating'),
+        effects: [navigateTo('/signin', event.state)],
+      };
 
     case 'verify.tokenCode CODE_VERIFIED':
       return afterCodeVerified(state, facts);
@@ -329,7 +335,7 @@ export const signinSlice: AuthMachineSlice = {
       return runEffects(effects, secrets, env);
     }
     // The OAuth follow-up only moves the state; the first event already ran its effects.
-    if (event.type !== 'SIGNIN_OK' && event.type !== 'CODE_VERIFIED') {
+    if (event.type === 'OAUTH_RESOLVED' || event.type === 'OAUTH_FAILED') {
       return { error: event.error as Transition['error'] };
     }
     const options = secrets as unknown as NavigationOptions;
