@@ -4,6 +4,7 @@
 
 import { useNavigate, Link, useLocation } from 'react-router';
 import { useNavigateWithQuery, useWebRedirect } from '../../lib/hooks';
+import { useMounted } from '../../lib/hooks/useMounted';
 import { FtlMsg } from 'fxa-react/lib/utils';
 import React, { useCallback, useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -28,6 +29,9 @@ import { shouldShowPasskeySignin } from '../../lib/passkeys';
 import { isWebAuthnSupported } from '../../lib/passkeys/webauthn';
 import { SigninFormData, SigninLocationState, SigninProps } from './interfaces';
 import { handleNavigation } from './utils';
+import { toSigninFacts } from './routeSignin';
+import { useAuthMachine } from '../../lib/auth-machine/useAuthMachine';
+import { isSigninMachineEnabled } from '../../lib/auth-machine/flag';
 import { isWafBlockedError } from 'fxa-auth-client/browser';
 import {
   getLocalizedErrorMessage,
@@ -72,6 +76,13 @@ const Signin = ({
   const webRedirectCheck = useWebRedirect(integration.data.redirectTo);
   const sensitiveDataClient = useSensitiveDataClient();
   const authClient = useAuthClient();
+  const machine = useAuthMachine();
+  const machineOn = isSigninMachineEnabled(
+    integration,
+    location.search,
+    config
+  );
+  const mounted = useMounted();
 
   // Hide the CTA when we know WebAuthn is unsupported in this browser, rather
   // than showing a button that can only fail on click.
@@ -200,7 +211,18 @@ const Signin = ({
             authClient,
           };
 
-          const { error: navError } = await handleNavigation(navigationOptions);
+          const { error: navError } =
+            // Only authenticating accepts SIGNIN_OK. After a thrown navigation the
+            // state has moved on, so a retry takes the legacy path.
+            machineOn && machine?.state?.name === 'authenticating'
+              ? await machine.send(
+                  {
+                    type: 'SIGNIN_OK',
+                    facts: toSigninFacts(navigationOptions),
+                  },
+                  navigationOptions
+                )
+              : await handleNavigation(navigationOptions);
           if (navError) {
             setLocalizedBannerError(
               getLocalizedErrorMessage(ftlMsgResolver, navError)
@@ -248,14 +270,25 @@ const Signin = ({
                 // Store password to be used in another component
                 sensitiveDataClient.Password = { plainTextPassword: password };
                 // navigate only if sending the unblock code email is successful
-                navigateWithQuery('/signin_unblock', {
-                  state: {
-                    email,
-                    // TODO: in FXA-9177, consider persisting hasLinkedAccount and hasPassword to localStorage
-                    hasPassword,
-                    hasLinkedAccount,
-                  },
-                });
+                const unblockState = {
+                  email,
+                  // TODO: in FXA-9177, consider persisting hasLinkedAccount and hasPassword to localStorage
+                  hasPassword,
+                  hasLinkedAccount,
+                };
+                // After the user leaves the page, the machine can ignore or misread the event, so the legacy call runs.
+                if (
+                  machineOn &&
+                  machine?.state?.name === 'authenticating' &&
+                  mounted.current
+                ) {
+                  await machine.send({
+                    type: 'SIGNIN_BLOCKED',
+                    state: unblockState,
+                  });
+                } else {
+                  navigateWithQuery('/signin_unblock', { state: unblockState });
+                }
                 break;
               case AuthUiErrors.EMAIL_HARD_BOUNCE.errno:
               case AuthUiErrors.EMAIL_SENT_COMPLAINT.errno:
@@ -321,6 +354,9 @@ const Signin = ({
       sensitiveDataClient,
       isServiceWithEmailVerification,
       authClient,
+      machine,
+      machineOn,
+      mounted,
     ]
   );
 

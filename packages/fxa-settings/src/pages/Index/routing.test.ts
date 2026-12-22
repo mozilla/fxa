@@ -2,7 +2,15 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { decideEmailFirstDestination, EmailFirstFacts } from './routing';
+import { AuthUiErrors } from '../../lib/auth-errors/auth-errors';
+import {
+  decideEmailFirstDestination,
+  decideIndexMount,
+  emailFirstCanLinkPrompt,
+  EmailFirstFacts,
+  IndexMountFacts,
+  newAccountEmailError,
+} from './routing';
 
 const base: EmailFirstFacts = {
   exists: true,
@@ -147,4 +155,131 @@ describe('decideEmailFirstDestination', () => {
       ).toBe('passwordless-code');
     });
   });
+});
+
+describe('decideIndexMount', () => {
+  // The base matches wait-fxa-status; rows override it so that later rules also match.
+  const mountBase: IndexMountFacts = {
+    isPairingAuthority: false,
+    pairingVersion: undefined,
+    browserUserChecked: true,
+    isUnsupportedContext: false,
+    suggestedEmail: 'user@example.com',
+    prefillEmail: undefined,
+    deleteSyncDataSuccess: undefined,
+    canAutoSubmit: true,
+    isSyncOrFirefoxNonSync: true,
+    supportsCanLinkAccountUid: undefined,
+  };
+
+  it.each`
+    pairingVersion | browserUserChecked | decision
+    ${2}           | ${true}            | ${'pair-authority-v2'}
+    ${2}           | ${false}           | ${'pair-authority-v2'}
+    ${1}           | ${true}            | ${'pair-authority-v1'}
+    ${1}           | ${false}           | ${'pair-authority-v1'}
+    ${undefined}   | ${true}            | ${'pair-authority-v1'}
+  `(
+    'pairing authority, pairingVersion=$pairingVersion, browserUserChecked=$browserUserChecked -> $decision',
+    ({ decision, ...overrides }) => {
+      expect(
+        decideIndexMount({
+          ...mountBase,
+          isPairingAuthority: true,
+          isUnsupportedContext: true,
+          ...overrides,
+        })
+      ).toBe(decision);
+    }
+  );
+
+  it.each`
+    browserUserChecked | isUnsupportedContext | suggestedEmail        | decision
+    ${false}           | ${true}              | ${'user@example.com'} | ${'wait-browser-user'}
+    ${false}           | ${false}             | ${undefined}          | ${'wait-browser-user'}
+    ${true}            | ${true}              | ${'user@example.com'} | ${'unsupported-context'}
+    ${true}            | ${true}              | ${undefined}          | ${'unsupported-context'}
+  `(
+    'browserUserChecked=$browserUserChecked, isUnsupportedContext=$isUnsupportedContext, suggestedEmail=$suggestedEmail -> $decision',
+    ({ decision, ...overrides }) => {
+      expect(decideIndexMount({ ...mountBase, ...overrides })).toBe(decision);
+    }
+  );
+
+  it.each`
+    isSyncOrFirefoxNonSync | supportsCanLinkAccountUid | decision
+    ${true}                | ${undefined}              | ${'wait-fxa-status'}
+    ${true}                | ${false}                  | ${'auto-submit'}
+    ${true}                | ${true}                   | ${'auto-submit'}
+    ${false}               | ${undefined}              | ${'auto-submit'}
+  `(
+    'isSyncOrFirefoxNonSync=$isSyncOrFirefoxNonSync, supportsCanLinkAccountUid=$supportsCanLinkAccountUid -> $decision',
+    ({ decision, ...overrides }) => {
+      expect(decideIndexMount({ ...mountBase, ...overrides })).toBe(decision);
+    }
+  );
+
+  it.each([
+    { suggestedEmail: undefined },
+    { suggestedEmail: '' },
+    { prefillEmail: 'other@example.com' },
+    { deleteSyncDataSuccess: true },
+    { canAutoSubmit: false },
+  ])('%j -> show-form', (overrides) => {
+    expect(decideIndexMount({ ...mountBase, ...overrides })).toBe('show-form');
+  });
+});
+
+describe('newAccountEmailError', () => {
+  it.each`
+    email                        | error
+    ${''}                        | ${'EMAIL_REQUIRED'}
+    ${'user'}                    | ${'EMAIL_REQUIRED'}
+    ${'first.last.@example.com'} | ${'EMAIL_REQUIRED'}
+    ${'user.@mozmail.com'}       | ${'EMAIL_REQUIRED'}
+    ${'user@firefox'}            | ${'EMAIL_REQUIRED'}
+    ${'user@mozmail.com'}        | ${'EMAIL_MASK_NEW_ACCOUNT'}
+    ${'user@sub.mozmail.com'}    | ${'EMAIL_MASK_NEW_ACCOUNT'}
+    ${'user@relay.firefox.com'}  | ${'EMAIL_MASK_NEW_ACCOUNT'}
+    ${'user@firefox.com'}        | ${'DIFFERENT_EMAIL_REQUIRED_FIREFOX_DOMAIN'}
+    ${'user@FIREFOX.com'}        | ${'DIFFERENT_EMAIL_REQUIRED_FIREFOX_DOMAIN'}
+  `(
+    '"$email" -> $error',
+    ({ email, error }: { email: string; error: keyof typeof AuthUiErrors }) => {
+      expect(newAccountEmailError(email)).toBe(AuthUiErrors[error].errno);
+    }
+  );
+
+  it.each(['user@example.com', 'user@firefox.com.example.com'])(
+    '"%s" -> null',
+    (email) => {
+      expect(newAccountEmailError(email)).toBeNull();
+    }
+  );
+});
+
+describe('emailFirstCanLinkPrompt', () => {
+  it.each`
+    exists   | hasLinkedAccount | isOAuthNative | isSyncOrFirefoxNonSync | supportsCanLinkAccountUid | prompt
+    ${false} | ${undefined}     | ${true}       | ${true}                | ${true}                   | ${'with-uid-slot'}
+    ${false} | ${undefined}     | ${true}       | ${false}               | ${true}                   | ${'with-uid-slot'}
+    ${false} | ${undefined}     | ${false}      | ${true}                | ${true}                   | ${'none'}
+    ${true}  | ${false}         | ${true}       | ${true}                | ${true}                   | ${'none'}
+    ${true}  | ${true}          | ${true}       | ${true}                | ${true}                   | ${'none'}
+    ${false} | ${undefined}     | ${true}       | ${true}                | ${false}                  | ${'email-only'}
+    ${false} | ${undefined}     | ${true}       | ${true}                | ${undefined}              | ${'email-only'}
+    ${false} | ${undefined}     | ${false}      | ${true}                | ${false}                  | ${'email-only'}
+    ${false} | ${true}          | ${true}       | ${true}                | ${false}                  | ${'email-only'}
+    ${true}  | ${false}         | ${true}       | ${true}                | ${false}                  | ${'email-only'}
+    ${true}  | ${undefined}     | ${true}       | ${true}                | ${undefined}              | ${'email-only'}
+    ${true}  | ${true}          | ${true}       | ${true}                | ${false}                  | ${'none'}
+    ${true}  | ${true}          | ${true}       | ${true}                | ${undefined}              | ${'none'}
+    ${false} | ${undefined}     | ${true}       | ${false}               | ${false}                  | ${'none'}
+    ${true}  | ${false}         | ${false}      | ${false}               | ${undefined}              | ${'none'}
+  `(
+    'exists=$exists, hasLinkedAccount=$hasLinkedAccount, isOAuthNative=$isOAuthNative, isSyncOrFirefoxNonSync=$isSyncOrFirefoxNonSync, supportsCanLinkAccountUid=$supportsCanLinkAccountUid -> $prompt',
+    ({ prompt, ...facts }) => {
+      expect(emailFirstCanLinkPrompt(facts)).toBe(prompt);
+    }
+  );
 });

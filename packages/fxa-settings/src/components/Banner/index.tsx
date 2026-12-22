@@ -151,6 +151,7 @@ export const Banner = ({
                   to={link.path}
                   {...(link.gleanId && { 'data-glean-id': link.gleanId })}
                   {...(link.locationState && { state: link.locationState })}
+                  onClick={link.onClick}
                 >
                   {link.localizedText}
                 </Link>

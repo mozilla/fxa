@@ -24,6 +24,8 @@ import AccountRecoveryConfirmKey from '.';
 import { useNavigateWithQuery } from '../../../lib/hooks';
 import { getLocalizedErrorMessage } from '../../../lib/error-utils';
 import { shouldShowPasskeyResetOption } from '../../../lib/passkeys';
+import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
+import { useAuthMachineFlow } from '../../../lib/auth-machine/flag';
 
 const AccountRecoveryConfirmKeyContainer = ({
   integration,
@@ -38,6 +40,8 @@ const AccountRecoveryConfirmKeyContainer = ({
   const location = useLocation();
   const navigateWithQuery = useNavigateWithQuery();
   const sensitiveDataClient = useSensitiveDataClient();
+  const machine = useAuthMachine();
+  const machineOn = useAuthMachineFlow('reset');
 
   const {
     accountResetToken: previousAccountResetToken,
@@ -92,18 +96,25 @@ const AccountRecoveryConfirmKeyContainer = ({
 
     sensitiveDataClient.DecryptedRecoveryKeyData = { kB };
 
-    navigateWithQuery('/account_recovery_reset_password', {
-      state: {
-        accountResetToken: fetchedAccountResetToken,
-        email,
-        emailToHashWith,
-        estimatedSyncDeviceCount,
-        kB,
-        recoveryKeyId,
-        ...passkeySignals,
-      },
-      replace: true,
-    });
+    if (machineOn && machine?.state) {
+      await machine.send(
+        { type: 'RECOVERY_KEY_OK', recoveryKeyId },
+        { accountResetToken: fetchedAccountResetToken }
+      );
+    } else {
+      navigateWithQuery('/account_recovery_reset_password', {
+        state: {
+          accountResetToken: fetchedAccountResetToken,
+          email,
+          emailToHashWith,
+          estimatedSyncDeviceCount,
+          kB,
+          recoveryKeyId,
+          ...passkeySignals,
+        },
+        replace: true,
+      });
+    }
   };
 
   const verifyRecoveryKey = async (recoveryKey: string) => {

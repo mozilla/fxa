@@ -4,6 +4,7 @@
 
 import { useNavigate, useLocation } from 'react-router';
 import { useNavigateWithQuery, useWebRedirect } from '../../../../lib/hooks';
+import { useMounted } from '../../../../lib/hooks/useMounted';
 import { FtlMsg } from 'fxa-react/lib/utils';
 import React, { useCallback, useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -20,6 +21,9 @@ import {
 } from '../../../../models';
 import { SigninCachedProps } from '../../interfaces';
 import { handleNavigation, ensureCanLinkAcountOrRedirect } from '../../utils';
+import { toSigninFacts } from '../../routeSignin';
+import { useAuthMachine } from '../../../../lib/auth-machine/useAuthMachine';
+import { isSigninMachineEnabled } from '../../../../lib/auth-machine/flag';
 import { getLocalizedErrorMessage } from '../../../../lib/error-utils';
 import Banner from '../../../../components/Banner';
 import CmsButtonWithFallback from '../../../../components/CmsButtonWithFallback';
@@ -55,6 +59,12 @@ const SigninCached = ({
   const navigateWithQuery = useNavigateWithQuery();
   const ftlMsgResolver = useFtlMsgResolver();
   const webRedirectCheck = useWebRedirect(integration.data.redirectTo);
+
+  const machine = useAuthMachine();
+  const machineOn =
+    isSigninMachineEnabled(integration, location.search, config) &&
+    machine?.state?.name === 'authenticating';
+  const mounted = useMounted();
 
   const [signinLoading, setSigninLoading] = useState<boolean>(false);
 
@@ -172,7 +182,17 @@ const SigninCached = ({
         isSignInWithThirdPartyAuth: deferKeysUntilPasswordSet,
         authClient,
       };
-      const { error: navError } = await handleNavigation(navigationOptions);
+      // After the user leaves the page, the machine can ignore or misread the event, so the legacy call runs.
+      const { error: navError } =
+        machineOn && mounted.current
+          ? await machine.send(
+              {
+                type: 'CACHED_SIGNIN_OK',
+                facts: toSigninFacts(navigationOptions),
+              },
+              navigationOptions
+            )
+          : await handleNavigation(navigationOptions);
       if (navError) {
         setLocalizedBannerError(
           getLocalizedErrorMessage(ftlMsgResolver, navError)
@@ -212,6 +232,9 @@ const SigninCached = ({
     hasPassword,
     onSessionExpired,
     authClient,
+    machine,
+    machineOn,
+    mounted,
   ]);
 
   const localizedPageTitle = ftlMsgResolver.getMsg(

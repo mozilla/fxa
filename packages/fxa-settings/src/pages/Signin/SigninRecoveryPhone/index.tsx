@@ -3,10 +3,11 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import React, { useEffect, useState } from 'react';
+import { useLocation } from 'react-router';
 import AppLayout from '../../../components/AppLayout';
 import FormVerifyTotp from '../../../components/FormVerifyTotp';
 
-import { useFtlMsgResolver } from '../../../models';
+import { useConfig, useFtlMsgResolver } from '../../../models';
 import { FtlMsg, FtlMsgResolver } from 'fxa-react/lib/utils';
 import { BackupRecoveryPhoneCodeImage } from '../../../components/images';
 import { HeadingPrimary } from '../../../components/HeadingPrimary';
@@ -21,6 +22,11 @@ import {
   AuthUiError,
   AuthUiErrors,
 } from '../../../lib/auth-errors/auth-errors';
+import {
+  isPlainClick,
+  useAuthMachine,
+} from '../../../lib/auth-machine/useAuthMachine';
+import { isSigninMachineEnabled } from '../../../lib/auth-machine/flag';
 import { SigninRecoveryPhoneProps } from './interfaces';
 import { BannerLinkProps } from '../../../components/Banner/interfaces';
 
@@ -69,6 +75,13 @@ const SigninRecoveryPhone = ({
   const [initialSendErrorDismissed, setInitialSendErrorDismissed] =
     useState(false);
   const ftlMsgResolver = useFtlMsgResolver();
+  const location = useLocation();
+  const config = useConfig();
+  const machine = useAuthMachine();
+  const machineOn =
+    !!integration &&
+    isSigninMachineEnabled(integration, location.search, config) &&
+    machine?.state?.name === 'verify.recoveryPhone';
 
   const localizedGeneralErrorDescription = ftlMsgResolver.getMsg(
     'signin-recovery-phone-general-error-description',
@@ -195,6 +208,15 @@ const SigninRecoveryPhone = ({
               localizedText: errorLink.localizedText,
               gleanId: errorLink.gleanId,
               locationState: errorLink.locationState,
+              onClick: (e: React.MouseEvent) => {
+                if (machineOn && isPlainClick(e)) {
+                  e.preventDefault();
+                  machine.send(
+                    { type: 'USE_RECOVERY_CODE' },
+                    { locationState: errorLink.locationState }
+                  );
+                }
+              },
             } as BannerLinkProps,
           })}
         />

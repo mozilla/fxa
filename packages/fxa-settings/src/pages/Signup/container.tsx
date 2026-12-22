@@ -23,6 +23,8 @@ import { QueryParams } from '../..';
 import { isFirefoxService } from '../../models/integrations/utils';
 import { isMobileDevice } from '../../lib/utilities';
 import AppLayout from '../../components/AppLayout';
+import { useAuthMachine } from '../../lib/auth-machine/useAuthMachine';
+import { useAuthMachineFlow } from '../../lib/auth-machine/flag';
 
 /*
  * In content-server, the `email` param is optional. If it's provided, we
@@ -66,6 +68,10 @@ const SignupContainer = ({
   const keyStretchExp = useValidatedQueryParams(KeyStretchExperiment);
   const navigateWithQuery = useNavigateWithQuery();
   const config = useConfig();
+  const machine = useAuthMachine();
+  const machineOn = useAuthMachineFlow('signup');
+  // A null state means the route is not in the signup slice, so send would not navigate.
+  const machineActive = machineOn && !!machine?.state;
   const location = useLocation() as ReturnType<typeof useLocation> & {
     state: LocationState;
   };
@@ -102,27 +108,44 @@ const SignupContainer = ({
             service: integration.getService(),
           });
         if (exists) {
-          const signInPath = location.pathname.startsWith('/oauth')
-            ? '/oauth/signin'
-            : '/signin';
-          navigateWithQuery(signInPath, {
-            replace: true,
-            state: {
+          if (machineActive && machine) {
+            await machine.send({
+              type: 'SIGNUP_ACCOUNT_EXISTS',
               email,
               hasLinkedAccount,
               hasPassword,
-            },
-          });
+            });
+          } else {
+            const signInPath = location.pathname.startsWith('/oauth')
+              ? '/oauth/signin'
+              : '/signin';
+            navigateWithQuery(signInPath, {
+              replace: true,
+              state: {
+                email,
+                hasLinkedAccount,
+                hasPassword,
+              },
+            });
+          }
         } else if (passwordlessSupported && !requiresKeys) {
           // New account can use passwordless signup (non-Sync RPs only)
-          navigateWithQuery('/signin_passwordless_code', {
-            replace: true,
-            state: {
+          if (machineActive && machine) {
+            await machine.send({
+              type: 'SIGNUP_PASSWORDLESS_ELIGIBLE',
               email,
               clientId: integration.getClientId(),
-              isSignup: true,
-            },
-          });
+            });
+          } else {
+            navigateWithQuery('/signin_passwordless_code', {
+              replace: true,
+              state: {
+                email,
+                clientId: integration.getClientId(),
+                isSignup: true,
+              },
+            });
+          }
         }
       }
     })();
@@ -183,12 +206,18 @@ const SignupContainer = ({
     ]
   );
 
+  // The machine value changes after each send; its send does not, so the effect runs once.
+  const machineSend = machine?.send;
   // Navigate from an effect; a render-phase navigation races the commit.
   useEffect(() => {
     if (validationError || !email) {
-      navigateWithQuery('/');
+      if (machineActive && machineSend) {
+        machineSend({ type: 'SIGNUP_ENTRY_INVALID' });
+      } else {
+        navigateWithQuery('/');
+      }
     }
-  }, [validationError, email, navigateWithQuery]);
+  }, [validationError, email, navigateWithQuery, machineActive, machineSend]);
 
   const cmsInfo = integration.getCmsInfo();
   const splitLayout = cmsInfo?.SignupSetPasswordPage?.splitLayout;

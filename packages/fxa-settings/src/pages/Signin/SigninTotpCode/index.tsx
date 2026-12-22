@@ -2,12 +2,13 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router';
 import { FtlMsg } from 'fxa-react/lib/utils';
 import {
   useAlertBar,
   useAuthClient,
+  useConfig,
   useFtlMsgResolver,
   useSession,
 } from '../../../models';
@@ -20,7 +21,14 @@ import { useGleanView } from '../../../lib/glean/useGleanView';
 import { SigninIntegration, SigninLocationState } from '../interfaces';
 import type { UseFxAStatusResult } from '../../../lib/hooks';
 import { useNavigateWithQuery } from '../../../lib/hooks';
+import { useMounted } from '../../../lib/hooks/useMounted';
 import { handleNavigation } from '../utils';
+import { toSigninFacts } from '../routeSignin';
+import {
+  isPlainClick,
+  useAuthMachine,
+} from '../../../lib/auth-machine/useAuthMachine';
+import { isSigninMachineEnabled } from '../../../lib/auth-machine/flag';
 import { needsPasswordAfterSecondFactor } from '../needsPasswordAfterSecondFactor';
 import { FinishOAuthFlowHandler } from '../../../lib/oauth/hooks';
 import { storeAccountData } from '../../../lib/storage-utils';
@@ -75,6 +83,15 @@ export const SigninTotpCode = ({
   const isSessionAALUpgrade = signinState.isSessionAALUpgrade;
   const alertBar = useAlertBar();
   const authClient = useAuthClient();
+  const config = useConfig();
+  const machine = useAuthMachine();
+  const machineOn =
+    isSigninMachineEnabled(integration, location.search, config) &&
+    machine?.state?.name === 'verify.totp';
+  // A ref, because the machine can leave this state while a request is pending.
+  const machineSend = useRef(machine?.send);
+  machineSend.current = machineOn ? machine.send : undefined;
+  const mounted = useMounted();
 
   const [bannerError, setBannerError] = useState<string>('');
 
@@ -87,7 +104,11 @@ export const SigninTotpCode = ({
       // destroyed session token. Mobile users will have the web view closed
       // and can start the signin process from the menu.
       firefox.fxaLogout({ uid: signinState.uid });
-      navigateWithQuery('/');
+      if (machineOn) {
+        await machine.send({ type: 'SIGNED_OUT' });
+      } else {
+        navigateWithQuery('/');
+      }
     } catch (error) {
       setBannerError(
         ftlMsgResolver.getMsg(
@@ -152,16 +173,22 @@ export const SigninTotpCode = ({
         ...(signinState.isPasswordlessOtpSignin && { hasPassword: false }),
       });
 
+      const requiresPasswordForLogin = integration.requiresPasswordForLogin(
+        useFxAStatusResult.supportsKeysOptionalLogin
+      );
       // Passwordless sign-in needing keys: redirect to set_password.
       // Other flows continue through handleNavigation.
       // passwordCreationReason tags the Glean reason on the destination page.
-      const passwordCreationReason = needsPasswordAfterSecondFactor({
-        isPasswordlessOtpSignin: !!signinState.isPasswordlessOtpSignin,
-        isSignInWithThirdPartyAuth: !!signinState.isSignInWithThirdPartyAuth,
-        requiresPasswordForLogin: integration.requiresPasswordForLogin(
-          useFxAStatusResult.supportsKeysOptionalLogin
-        ),
-      });
+      // With the machine on, the slice applies this rule. The legacy call runs when
+      // the page is unmounted or the machine is not in verify.totp at this point.
+      const sendToMachine = mounted.current ? machineSend.current : undefined;
+      const passwordCreationReason =
+        !sendToMachine &&
+        needsPasswordAfterSecondFactor({
+          isPasswordlessOtpSignin: !!signinState.isPasswordlessOtpSignin,
+          isSignInWithThirdPartyAuth: !!signinState.isSignInWithThirdPartyAuth,
+          requiresPasswordForLogin,
+        });
       if (passwordCreationReason) {
         navigateWithQuery('/post_verify/set_password', {
           replace: true,
@@ -196,7 +223,20 @@ export const SigninTotpCode = ({
         authClient,
       };
 
-      const { error: navError } = await handleNavigation(navigationOptions);
+      const { error: navError } = sendToMachine
+        ? await sendToMachine(
+            {
+              type: 'CODE_VERIFIED',
+              facts: {
+                ...toSigninFacts(navigationOptions),
+                isSignInWithThirdPartyAuth:
+                  !!signinState.isSignInWithThirdPartyAuth,
+                requiresPasswordForLogin,
+              },
+            },
+            navigationOptions
+          )
+        : await handleNavigation(navigationOptions);
       if (navError) {
         setBannerError(getLocalizedErrorMessage(ftlMsgResolver, navError));
       }
@@ -300,11 +340,18 @@ export const SigninTotpCode = ({
               data-glean-id="login_totp_code_different_account_link"
               onClick={(e) => {
                 e.preventDefault();
-                navigateWithQuery('/', {
-                  state: {
-                    prefillEmail: signinState.email,
-                  },
-                });
+                if (machineOn) {
+                  machine.send({
+                    type: 'USE_DIFFERENT_ACCOUNT',
+                    email: signinState.email,
+                  });
+                } else {
+                  navigateWithQuery('/', {
+                    state: {
+                      prefillEmail: signinState.email,
+                    },
+                  });
+                }
               }}
             >
               Use a different account
@@ -331,6 +378,12 @@ export const SigninTotpCode = ({
             state={signinState}
             className="text-end"
             data-glean-id="login_totp_code_trouble_link"
+            onClick={(e) => {
+              if (machineOn && isPlainClick(e)) {
+                e.preventDefault();
+                machine.send({ type: 'TROUBLE' }, { signinState });
+              }
+            }}
           >
             Trouble entering code?
           </Link>

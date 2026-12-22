@@ -7,27 +7,20 @@ import VerificationMethods from '../../constants/verification-methods';
 import VerificationReasons from '../../constants/verification-reasons';
 import { NavigationOptions, SigninLocationState } from './interfaces';
 import { AuthUiError, AuthUiErrors } from '../../lib/auth-errors/auth-errors';
-import {
-  isOAuthIntegration,
-  isOAuthNativeIntegration,
-  useAuthClient,
-  isOAuthWebIntegration,
-} from '../../models';
+import { isOAuthIntegration, useAuthClient } from '../../models';
 import { FtlMsgResolver } from 'fxa-react/lib/utils';
 import { useNavigateWithQuery } from '../../lib/hooks';
 import { hardNavigate } from 'fxa-react/lib/utils';
 import { currentAccount, discardSessionToken } from '../../lib/cache';
 import firefox from '../../lib/channels/firefox';
 import { AuthError, OAuthError } from '../../lib/oauth';
-import { integrationNeedsPermissions } from '../../lib/oauth/permissions';
 import GleanMetrics from '../../lib/glean';
-import { OAuthData } from '../../lib/oauth/hooks';
 import AuthenticationMethods from '../../constants/authentication-methods';
 import {
   getPromoOverrides,
-  getSyncNavigate,
+  NavPlan,
+  routeOAuthResult,
   routeSignin,
-  shouldResendVerifyCode,
   SigninDecision,
   SigninFacts,
   toSigninFacts,
@@ -37,16 +30,7 @@ interface NavigationTarget {
   to: string;
   locationState?: SigninLocationState;
   shouldHardNavigate?: boolean;
-  oauthData?: OAuthData;
-  error?: undefined;
   replace?: boolean;
-}
-interface NavigationTargetError {
-  to?: undefined;
-  locationState?: undefined;
-  shouldHardNavigate?: undefined;
-  oauthData?: undefined;
-  error: AuthError;
 }
 
 export const cachedSignIn = async (
@@ -138,19 +122,18 @@ export type { PairOrigin } from './routeSignin';
 // _before_ we hard navigate to CAD/pair in these flows.
 export async function handleNavigation(navigationOptions: NavigationOptions) {
   const facts = toSigninFacts(navigationOptions);
-  // A copy keeps the caller's object as it was; the legacy helpers read the overrides.
+  // A copy keeps the caller's object as it was; the location state reads the overrides.
   const options = { ...navigationOptions, ...getPromoOverrides(facts) };
   return executeSigninDecision(options, facts, routeSignin(facts));
 }
 
 // Effect order: fxaLogin, finishOAuthFlowHandler (with its Glean error),
 // sessionResendVerifyCode, fxaOAuthLogin, then navigation.
-async function executeSigninDecision(
+export async function executeSigninDecision(
   options: NavigationOptions,
   facts: SigninFacts,
   decision: SigninDecision
 ): Promise<{ error?: AuthError }> {
-  const { navigate } = options;
   if (decision.sendFxaLogin) {
     sendFxaLogin(options);
   }
@@ -159,103 +142,91 @@ async function executeSigninDecision(
     case 'error':
       return { error: new OAuthError(decision.error) };
 
-    case 'navigate': {
-      const { nav } = decision;
+    case 'navigate':
       if (decision.resendVerifyCode) {
         await options.authClient.sessionResendVerifyCode(
           options.signinData.sessionToken
         );
       }
-      if (nav.ignoresPerformNavigation || facts.performNavigation) {
-        // 'service-welcome' comes only from the legacy OAuth path.
-        if (nav.state === 'none') {
-          navigate(nav.to);
-        } else {
-          performNavigation({
-            navigate,
-            to: nav.to,
-            locationState:
-              nav.state === 'no-state'
-                ? undefined
-                : {
-                    ...createSigninLocationState(options),
-                    ...nav.syncState,
-                  },
-            shouldHardNavigate: nav.hard,
-            replace: nav.replace,
-          });
-        }
-      }
+      runNavPlan(options, facts, decision.nav);
       return { error: undefined };
-    }
 
     case 'oauth-resolve': {
-      const oauthTarget = await getOAuthNavigationTarget(options);
-      if (oauthTarget.error) {
-        return { error: oauthTarget.error };
+      // The grant needs a verified session; the passthrough mode lets the
+      // server refuse it and routes to the code page instead.
+      const { integration, signinData } = options;
+      const finish = await options.finishOAuthFlowHandler(
+        signinData.uid,
+        signinData.sessionToken,
+        signinData.keyFetchToken,
+        options.unwrapBKey,
+        options.kB
+      );
+      const oauth = routeOAuthResult(
+        facts,
+        decision.mode,
+        finish.error
+          ? { ok: false, errno: finish.error.errno }
+          : { ok: true, redirect: finish.redirect }
+      );
+      const { error } = finish;
+      if (error && oauth.logLoginError) {
+        GleanMetrics.login.error({ event: { reason: error.message } });
       }
-      if (shouldResendVerifyCode(facts, oauthTarget.to)) {
+      if (oauth.kind === 'error') {
+        return {
+          error:
+            oauth.error === 'passthrough' ? error : new OAuthError(oauth.error),
+        };
+      }
+      if (oauth.resendVerifyCode) {
         await options.authClient.sessionResendVerifyCode(
-          options.signinData.sessionToken
+          signinData.sessionToken
         );
       }
-      if (oauthTarget.to) {
-        performNavigation({ navigate, ...oauthTarget, replace: true });
+      if (oauth.sendFxaOAuthLogin && !finish.error) {
+        // Sync scoped keys come bundled with the code. `scope` is the
+        // server-resolved scope (ADR 0049).
+        firefox.fxaOAuthLogin({
+          action: 'signin',
+          code: finish.code,
+          redirect: finish.redirect,
+          state: finish.state,
+          scope: finish.scope,
+          services: integration.getWebChannelServices(),
+        });
       }
+      runNavPlan(options, facts, oauth.nav);
       return { error: undefined };
     }
-
-    case 'legacy':
-      return navigateVerifiedLegacy(options);
   }
 }
 
-async function navigateVerifiedLegacy(
-  navigationOptions: NavigationOptions
-): Promise<{ error?: AuthError }> {
-  const { navigate, integration } = navigationOptions;
-
-  // Note that OAuth redirect can only be obtained when the session is verified,
-  // otherwise oauth/authorization endpoint throws an "unconfirmed session" error.
-  // The only exception is the unverified-passthrough decision in routeSignin.
-  const { to, locationState, oauthData, shouldHardNavigate, error } =
-    await getOAuthNavigationTarget(navigationOptions);
-
-  if (error) {
-    return { error };
+function runNavPlan(
+  options: NavigationOptions,
+  facts: SigninFacts,
+  nav: NavPlan
+) {
+  const { navigate } = options;
+  if (!nav.ignoresPerformNavigation && !facts.performNavigation) {
+    return;
   }
-  if (
-    isOAuthNativeIntegration(integration) &&
-    navigationOptions.handleFxaOAuthLogin === true &&
-    oauthData
-  ) {
-    // If this is a Sync (with password) sign-in, the scoped keys will be bundled
-    // with the 'code'.
-    // If this is a third party auth sign-in prior to setting a password,
-    // the oauthLogin will be deferred until after the password is set.
-    firefox.fxaOAuthLogin({
-      action: 'signin',
-      code: oauthData.code,
-      redirect: oauthData.redirect,
-      state: oauthData.state,
-      scope: oauthData.scope,
-      services: integration.getWebChannelServices(),
+  if (nav.state === 'none') {
+    navigate(nav.to);
+  } else if (nav.state === 'service-welcome') {
+    navigate(nav.to, { state: { origin: 'signin' }, replace: nav.replace });
+  } else {
+    performNavigation({
+      navigate,
+      to: nav.to,
+      locationState:
+        nav.state === 'no-state'
+          ? undefined
+          : { ...createSigninLocationState(options), ...nav.syncState },
+      shouldHardNavigate: nav.hard,
+      replace: nav.replace,
     });
   }
-  if (navigationOptions.performNavigation !== false) {
-    if (to === '/post_verify/service_welcome') {
-      navigate(to, { state: { origin: 'signin' }, replace: true });
-    } else {
-      performNavigation({
-        navigate,
-        to,
-        locationState,
-        shouldHardNavigate,
-        replace: true,
-      });
-    }
-  }
-  return { error: undefined };
 }
 
 const createSigninLocationState = (
@@ -336,160 +307,6 @@ function performNavigation({
     navigate(to, { replace });
   }
 }
-
-const getOAuthNavigationTarget = async (
-  navigationOptions: NavigationOptions
-): Promise<NavigationTarget | NavigationTargetError> => {
-  const locationState = createSigninLocationState(navigationOptions);
-
-  // Passwordless (third-party-auth) sign-ins that need keys must set a password
-  // first. For Sync this is always the case; for non-Sync Firefox clients that
-  // want keys it only applies when the browser hasn't decoupled Sync.
-  // Returning here, before `finishOAuthFlowHandler` runs, ensures no keyless
-  // `oauthData` is produced and no premature fxaOAuthLogin fires.
-  if (
-    navigationOptions.isSignInWithThirdPartyAuth &&
-    navigationOptions.integration.requiresPasswordForLogin(
-      navigationOptions.supportsKeysOptionalLogin
-    )
-  ) {
-    const syncNav = getSyncNavigate(navigationOptions.queryParams, {
-      showInlineRecoveryKeySetup: locationState.showInlineRecoveryKeySetup,
-      isSignInWithThirdPartyAuth: navigationOptions.isSignInWithThirdPartyAuth,
-      showSignupConfirmedSync: navigationOptions.showSignupConfirmedSync,
-      syncHidePromoAfterLogin: navigationOptions.syncHidePromoAfterLogin,
-      origin: navigationOptions.origin,
-    });
-    return {
-      ...syncNav,
-      locationState: { ...locationState, ...(syncNav.locationState ?? {}) },
-    };
-  }
-
-  // A passkey/passwordless session is session-AAL2 but has no account 2FA, so
-  // an AAL2 RP (AMO) loops unless we force TOTP enrollment when none is set.
-  if (
-    isOAuthWebIntegration(navigationOptions.integration) &&
-    navigationOptions.integration.wantsTwoStepAuthentication() &&
-    navigationOptions.accountHasTotp === false
-  ) {
-    return {
-      to: `/inline_totp_setup${navigationOptions.queryParams || ''}`,
-      locationState,
-    };
-  }
-
-  // The permissions screen is interactive, which prompt=none forbids. The RP
-  // gets an error redirect instead, so a silent flow fails rather than hangs.
-  if (
-    navigationOptions.canRelayPromptNoneError &&
-    integrationNeedsPermissions(
-      navigationOptions.integration,
-      navigationOptions.signinData.uid
-    )
-  ) {
-    return { error: new OAuthError('PROMPT_NONE_CONSENT_REQUIRED') };
-  }
-
-  // `scope` is the server-resolved scope per ADR 0049, only forwarded
-  // to Firefox via fxaOAuthLogin; ignored otherwise.
-  const { error, redirect, code, state, scope } =
-    await navigationOptions.finishOAuthFlowHandler(
-      navigationOptions.signinData.uid,
-      navigationOptions.signinData.sessionToken,
-      navigationOptions.signinData.keyFetchToken,
-      navigationOptions.unwrapBKey,
-      navigationOptions.kB
-    );
-  if (error) {
-    if (
-      error.errno === AuthUiErrors.UNVERIFIED_SESSION.errno ||
-      error.errno === AuthUiErrors.TOTP_REQUIRED.errno ||
-      error.errno === AuthUiErrors.INSUFFICIENT_ACR_VALUES.errno
-    ) {
-      GleanMetrics.login.error({ event: { reason: error.message } });
-
-      // Every destination below is interactive, which prompt=none forbids. On
-      // the caller's flags, not the integration: prompt=none can outlive the
-      // authorization route in the query string. The unmet level is errno 170
-      // only, and only when the RP takes error redirects; TOTP_REQUIRED still
-      // routes to a challenge, because the server would grant once it is
-      // answered.
-      if (
-        navigationOptions.canRelayPromptNoneError &&
-        error.errno === AuthUiErrors.INSUFFICIENT_ACR_VALUES.errno
-      ) {
-        return { error: new OAuthError('UNMET_AUTHENTICATION_REQUIREMENTS') };
-      }
-      if (
-        navigationOptions.isPromptNoneRequest &&
-        error.errno === AuthUiErrors.UNVERIFIED_SESSION.errno
-      ) {
-        return { error: new OAuthError('PROMPT_NONE_UNVERIFIED') };
-      }
-
-      const to = (() => {
-        // If the user doesn't have totp, and encountered an unverified_session error, send them
-        // to signin_token_code, this is a 'mustVerify' case
-        if (
-          locationState.verificationMethod !== VerificationMethods.TOTP_2FA &&
-          error.errno === AuthUiErrors.UNVERIFIED_SESSION.errno
-        ) {
-          return `/signin_token_code${navigationOptions.queryParams || ''}`;
-        }
-
-        // If user already has TOTP enabled, send them to enter their code instead of setup
-        if (locationState.verificationMethod === VerificationMethods.TOTP_2FA) {
-          return `/signin_totp_code${navigationOptions.queryParams || ''}`;
-        }
-
-        // Otherwise, we are dealing with an RP that requires totp setup. Send them there.
-        return `/inline_totp_setup${navigationOptions.queryParams || ''}`;
-      })();
-
-      return {
-        to,
-        locationState,
-      };
-    }
-    return { error };
-  }
-
-  const oauthData = { code, redirect, state, scope };
-
-  if (navigationOptions.showInlinePasswordlessSyncSetup) {
-    return {
-      to: `/inline_passwordless_sync_setup${navigationOptions.queryParams || ''}`,
-      oauthData,
-    };
-  }
-
-  if (navigationOptions.integration.isSync()) {
-    const syncNav = getSyncNavigate(navigationOptions.queryParams, {
-      showInlineRecoveryKeySetup: locationState.showInlineRecoveryKeySetup,
-      isSignInWithThirdPartyAuth: navigationOptions.isSignInWithThirdPartyAuth,
-      showSignupConfirmedSync: navigationOptions.showSignupConfirmedSync,
-      syncHidePromoAfterLogin: navigationOptions.syncHidePromoAfterLogin,
-      origin: navigationOptions.origin,
-      isPasswordlessOtpSignin: navigationOptions.isPasswordlessOtpSignin,
-      isPasskeySession: navigationOptions.isPasskeySession,
-      passwordCreationReason: navigationOptions.passwordCreationReason,
-    });
-    return {
-      ...syncNav,
-      oauthData,
-      locationState: { ...locationState, ...(syncNav.locationState ?? {}) },
-    };
-  } else if (navigationOptions.integration.isFirefoxNonSync()) {
-    return {
-      to: navigationOptions.integration.isFirefoxClientServiceVpn()
-        ? '/post_verify/service_welcome'
-        : '/settings',
-      oauthData,
-    };
-  }
-  return { to: redirect, shouldHardNavigate: true };
-};
 
 export function getSigninState(
   locationState?: SigninLocationState

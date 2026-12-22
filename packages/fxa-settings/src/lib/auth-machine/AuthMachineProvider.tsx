@@ -6,11 +6,12 @@ import React, {
   createContext,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from 'react';
-import { useLocation } from 'react-router';
+import { Location, useLocation } from 'react-router';
 import { useConfig } from '../../models';
 import { EffectEnv, runEffects } from './effects';
 import { isAuthMachineFlowEnabled } from './flag';
@@ -73,21 +74,28 @@ export const AuthMachineProvider = ({
 
   const routeState = useMemo(() => {
     for (const slice of activeSlices) {
-      const state = slice.stateFromRoute(location.pathname, location.state);
+      const state = slice.stateFromRoute(
+        location.pathname,
+        location.state,
+        enabledFlows
+      );
       if (state) return state;
     }
     return null;
-  }, [activeSlices, location.pathname, location.state]);
+  }, [activeSlices, location.pathname, location.state, enabledFlows]);
 
-  // The route is the source of truth; a sent state only holds until the next location.
+  // The route is the source of truth; a sent state holds only for the same location object (Back reuses a key).
   const [sent, setSent] = useState<{
-    key: string;
+    location: Location;
     state: AuthMachineState;
   } | null>(null);
-  const state = sent?.key === location.key ? sent.state : routeState;
+  const state = sent?.location === location ? sent.state : routeState;
 
-  const latest = useRef({ state, activeSlices, facts, env, key: location.key });
-  latest.current = { state, activeSlices, facts, env, key: location.key };
+  const latest = useRef({ state, activeSlices, facts, env, location });
+  // Set on commit: while a lazy route loads, the old page can still send its events.
+  useLayoutEffect(() => {
+    latest.current = { state, activeSlices, facts, env, location };
+  });
 
   const hasActiveSlice = activeSlices.length > 0;
   const flowKeys = enabledFlows.join(',');
@@ -103,7 +111,7 @@ export const AuthMachineProvider = ({
 
   const send = useCallback<AuthMachineContextValue['send']>(
     async (event, secrets = {}) => {
-      const { activeSlices, facts, env, key } = latest.current;
+      const { activeSlices, facts, env, location } = latest.current;
       let current = latest.current.state;
       let nextEvent = event;
       for (let round = 0; round < MAX_ROUNDS; round++) {
@@ -120,7 +128,7 @@ export const AuthMachineProvider = ({
         if (!slice || !transition) return {};
 
         current = transition.state;
-        setSent({ key, state: current });
+        setSent({ location, state: current });
         document.documentElement.dataset.authMachineState = current.name;
 
         const result = slice.execute

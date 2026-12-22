@@ -218,6 +218,17 @@ it('badges a service with no device or client ID as a web session', async () => 
   screen.getByText('Web session');
 });
 
+it('names each focusable scroll region after its service', () => {
+  const unnamed = { ...CONNECTED_SERVICES[0], name: null };
+  render(<ConnectedServices services={[CONNECTED_SERVICES[1], unnamed]} />);
+
+  for (const name of ['Pocket', 'Device']) {
+    expect(
+      screen.getByRole('region', { name: `Connected service: ${name}` })
+    ).toHaveAttribute('tabindex', '0');
+  }
+});
+
 it('renders as expected with no connected services', async () => {
   render(<ConnectedServices services={[]} />);
 

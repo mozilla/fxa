@@ -2,19 +2,24 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router';
 import SigninRecoveryPhone from '.';
 import { getSigninState, handleNavigation } from '../utils';
+import { toSigninFacts } from '../routeSignin';
 import { needsPasswordAfterSecondFactor } from '../needsPasswordAfterSecondFactor';
 import {
   isWebIntegration,
   useAlertBar,
   useAuthClient,
+  useConfig,
   useFtlMsgResolver,
   useSensitiveDataClient,
 } from '../../../models';
 import { useNavigateWithQuery, useWebRedirect } from '../../../lib/hooks';
+import { useMounted } from '../../../lib/hooks/useMounted';
+import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
+import { isSigninMachineEnabled } from '../../../lib/auth-machine/flag';
 import { getHandledError } from '../../../lib/error-utils';
 import { AuthUiErrors } from '../../../lib/auth-errors/auth-errors';
 import {
@@ -50,6 +55,16 @@ const SigninRecoveryPhoneContainer = ({
   const navigateWithQuery = useNavigateWithQuery();
   const navigate = useNavigate();
   const sendError = location.state?.sendError;
+  const config = useConfig();
+  const machine = useAuthMachine();
+  // A ref, because the machine can leave this state while a request is pending.
+  const machineSend = useRef(machine?.send);
+  machineSend.current =
+    isSigninMachineEnabled(integration, location.search, config) &&
+    machine?.state?.name === 'verify.recoveryPhone'
+      ? machine.send
+      : undefined;
+  const mounted = useMounted();
 
   useEffect(() => {
     if (!signinState || !signinState.sessionToken || !lastFourPhoneDigits) {
@@ -108,14 +123,17 @@ const SigninRecoveryPhoneContainer = ({
 
       // Passwordless sign-in needing keys must set a password first;
       // defer the success alert and browser login messages.
+      const requiresPasswordForLogin = integration.requiresPasswordForLogin(
+        supportsKeysOptionalLogin
+      );
       const passwordCreationReason = needsPasswordAfterSecondFactor({
         isPasswordlessOtpSignin: !!signinState.isPasswordlessOtpSignin,
         isSignInWithThirdPartyAuth: !!signinState.isSignInWithThirdPartyAuth,
-        requiresPasswordForLogin: integration.requiresPasswordForLogin(
-          supportsKeysOptionalLogin
-        ),
+        requiresPasswordForLogin,
       });
-      if (passwordCreationReason) {
+      // The slice picks this exit too. After the user leaves, the machine ignores the event.
+      const sendToMachine = mounted.current ? machineSend.current : undefined;
+      if (passwordCreationReason && !sendToMachine) {
         navigateWithQuery('/post_verify/set_password', {
           replace: true,
           state: { passwordCreationReason },
@@ -123,12 +141,14 @@ const SigninRecoveryPhoneContainer = ({
         return;
       }
 
-      alertBar.success(
-        ftlMsgResolver.getMsg(
-          'signin-recovery-phone-success-message',
-          'Signed in successfully. Limits may apply if you use your recovery phone again.'
-        )
-      );
+      if (!passwordCreationReason) {
+        alertBar.success(
+          ftlMsgResolver.getMsg(
+            'signin-recovery-phone-success-message',
+            'Signed in successfully. Limits may apply if you use your recovery phone again.'
+          )
+        );
+      }
 
       const navigationOptions = {
         navigate,
@@ -155,9 +175,36 @@ const SigninRecoveryPhoneContainer = ({
         authClient,
       };
 
-      await handleNavigation(navigationOptions);
+      if (sendToMachine) {
+        await sendToMachine(
+          {
+            type: 'CODE_VERIFIED',
+            facts: {
+              ...toSigninFacts(navigationOptions),
+              isSignInWithThirdPartyAuth:
+                !!signinState.isSignInWithThirdPartyAuth,
+              requiresPasswordForLogin,
+            },
+          },
+          navigationOptions
+        );
+      } else {
+        await handleNavigation(navigationOptions);
+      }
     } catch (error) {
       throw error;
+    }
+  };
+
+  const handleInvalidToken = async () => {
+    if (machineSend.current && mounted.current) {
+      await machineSend.current({
+        type: 'STATE_LOST',
+        to: '/signin',
+        replace: true,
+      });
+    } else {
+      navigateWithQuery('/signin', { replace: true });
     }
   };
 
@@ -175,7 +222,7 @@ const SigninRecoveryPhoneContainer = ({
     } catch (err) {
       const { error: handledError } = getHandledError(err);
       if (handledError.errno === AuthUiErrors.INVALID_TOKEN.errno) {
-        navigateWithQuery('/signin', { replace: true });
+        await handleInvalidToken();
         return;
       }
       return handledError;
@@ -192,7 +239,7 @@ const SigninRecoveryPhoneContainer = ({
     } catch (err) {
       const { error: handledError } = getHandledError(err);
       if (handledError.errno === AuthUiErrors.INVALID_TOKEN.errno) {
-        navigateWithQuery('/signin', { replace: true });
+        await handleInvalidToken();
         return;
       }
       return handledError;

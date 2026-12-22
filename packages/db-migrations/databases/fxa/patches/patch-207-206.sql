@@ -1,0 +1,11 @@
+-- SET NAMES utf8mb4 COLLATE utf8mb4_bin;
+--
+-- SET SESSION lock_wait_timeout = 5;
+--
+-- ALTER TABLE emails DROP INDEX emails_domain;
+--
+-- ALTER TABLE emails DROP COLUMN emailDomain, ALGORITHM = INSTANT;
+--
+-- SET SESSION lock_wait_timeout = DEFAULT;
+--
+-- UPDATE dbMetadata SET value = '206' WHERE name = 'schema-patch-level';

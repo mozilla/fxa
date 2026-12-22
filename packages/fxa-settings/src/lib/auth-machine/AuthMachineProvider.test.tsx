@@ -2,9 +2,15 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { act, render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router';
+import {
+  MemoryRouter,
+  NavigateFunction,
+  Route,
+  Routes,
+  useNavigate,
+} from 'react-router';
 import { AppContext } from '../../models';
 import { mockAppContext } from '../../models/mocks';
 import { AuthUiErrors } from '../auth-errors/auth-errors';
@@ -41,9 +47,10 @@ function createSlice(
   return {
     name: 'fake',
     flows: ['signin'],
-    stateFromRoute: jest.fn<AuthMachineState | null, [string, unknown]>(
-      (pathname) => ROUTE_STATES[pathname] ?? null
-    ),
+    stateFromRoute: jest.fn<
+      AuthMachineState | null,
+      Parameters<AuthMachineSlice['stateFromRoute']>
+    >((pathname) => ROUTE_STATES[pathname] ?? null),
     reduce: jest.fn<Transition | null, Parameters<AuthMachineSlice['reduce']>>(
       (_state, event) => {
         switch (event.type) {
@@ -134,12 +141,55 @@ describe('AuthMachineProvider', () => {
     expect(dataset.authMachineState).toBeUndefined();
   });
 
+  it('takes events from the old page while a lazy route loads', async () => {
+    const slice = createSlice();
+    const NeverLoads = lazy(() => new Promise<never>(() => {}));
+    let navigate: NavigateFunction;
+    const OldPage = () => {
+      navigate = useNavigate();
+      return <Probe />;
+    };
+    const config = {
+      ...getDefault(),
+      featureFlags: { authStateMachineFlows: ['signin'] },
+    };
+    render(
+      <AppContext.Provider value={mockAppContext({ config })}>
+        <MemoryRouter initialEntries={['/signin']}>
+          <Suspense fallback={<p>loading</p>}>
+            <AuthMachineProvider slices={[slice]} env={createEnv()}>
+              <Routes>
+                <Route path="/signin" element={<OldPage />} />
+                <Route path="/signin_token_code" element={<NeverLoads />} />
+              </Routes>
+            </AuthMachineProvider>
+          </Suspense>
+        </MemoryRouter>
+      </AppContext.Provider>
+    );
+
+    await act(async () => navigate('/signin_token_code'));
+    expect(screen.getByText('state: enterPassword')).toBeInTheDocument();
+    await act(async () => {
+      await machine!.send({ type: 'START' });
+    });
+
+    expect(slice.reduce).toHaveBeenCalledWith(
+      { name: 'enterPassword' },
+      { type: 'START' },
+      undefined
+    );
+  });
+
   it('takes its state from the route and marks the active flows', () => {
     const slice = createSlice();
     renderProvider({ slices: [slice] });
 
     expect(screen.getByText('state: enterPassword')).toBeInTheDocument();
     expect(dataset.authMachine).toBe('signin');
+    expect(slice.stateFromRoute).toHaveBeenCalledWith('/signin', null, [
+      'signin',
+    ]);
   });
 
   it('derives the state again on a deep-link mount', () => {
@@ -164,6 +214,41 @@ describe('AuthMachineProvider', () => {
     });
     expect(screen.getByText('state: tokenCode')).toBeInTheDocument();
     expect(dataset.authMachineState).toBe('tokenCode');
+  });
+
+  it('takes the route state again after a browser Back', async () => {
+    let routerNavigate: NavigateFunction;
+    const NavigateProbe = () => {
+      routerNavigate = useNavigate();
+      return null;
+    };
+    const env = {
+      ...createEnv(),
+      navigate: jest.fn((to, options) => routerNavigate(to, options)),
+    } as unknown as EffectEnv;
+    const config = {
+      ...getDefault(),
+      featureFlags: { authStateMachineFlows: ['signin'] },
+    };
+    render(
+      <AppContext.Provider value={mockAppContext({ config })}>
+        <MemoryRouter initialEntries={['/signin']}>
+          <AuthMachineProvider slices={[createSlice()]} env={env}>
+            <NavigateProbe />
+            <Probe />
+          </AuthMachineProvider>
+        </MemoryRouter>
+      </AppContext.Provider>
+    );
+
+    await act(async () => {
+      await machine!.send({ type: 'SUBMIT' });
+    });
+    expect(screen.getByText('state: tokenCode')).toBeInTheDocument();
+
+    act(() => routerNavigate(-1));
+
+    expect(screen.getByText('state: enterPassword')).toBeInTheDocument();
   });
 
   it('resolves {} and calls nothing when the slice flow is disabled', async () => {

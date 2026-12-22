@@ -236,12 +236,8 @@ test.describe.serial('v2 Android pairing flow', () => {
         PAIR_V2_ROUTES.AUTHORITY_SYNC_SUCCESS,
         60_000
       );
-      // Read the phone's own screen too: a supplicant that registered the
-      // device and then landed on an error card would otherwise pass.
-      expect(
-        await fenix.waitForText(/Your device is connected/i, 60_000),
-        'supplicant should show the sync success card'
-      ).toBe(true);
+      // Fenix closes the success tab when sign-in completes: read logcat, not the screen.
+      await fenix.waitForSyncSuccess(60_000);
     });
 
     const device =

@@ -27,6 +27,7 @@ import {
 import { AuthUiErrors } from '../../lib/auth-errors/auth-errors';
 import { hardNavigate } from 'fxa-react/lib/utils';
 import { useNavigateWithQuery } from '../../lib/hooks';
+import { decideAuthorizationEntry, routePromptNoneError } from './routing';
 
 const convertToRelierAccount = (
   account: ReturnType<typeof currentAccount>,
@@ -136,23 +137,23 @@ const AuthorizationContainer = ({
         }
       }
     } catch (err) {
-      if ((integration as OAuthWebIntegration).returnOnError()) {
-        const url = (
-          integration as OAuthWebIntegration
-        ).getRedirectWithErrorUrl(err);
-        hardNavigate(url);
-        return;
-      }
-
-      if (
-        !(integration as OAuthWebIntegration).returnOnError() &&
-        err.errno === OAUTH_ERRORS['PROMPT_NONE_NOT_SIGNED_IN'].errno
+      const oauthIntegration = integration as OAuthWebIntegration;
+      switch (
+        routePromptNoneError({
+          returnOnError: oauthIntegration.returnOnError(),
+          isNotSignedInError:
+            err?.errno === OAUTH_ERRORS['PROMPT_NONE_NOT_SIGNED_IN'].errno,
+        })
       ) {
-        navigateWithQuery('/oauth');
-        return;
+        case 'redirect-to-rp':
+          hardNavigate(oauthIntegration.getRedirectWithErrorUrl(err));
+          return;
+        case 'oauth-index':
+          navigateWithQuery('/oauth');
+          return;
+        case 'show-error':
+          setOauthError(err);
       }
-
-      setOauthError(err);
     }
   }, [
     authClient,
@@ -173,26 +174,27 @@ const AuthorizationContainer = ({
       return;
     }
 
-    if (isOAuthWebIntegration(integration) && integration.wantsPromptNone()) {
+    const entry = decideAuthorizationEntry({
+      wantsPromptNone:
+        isOAuthWebIntegration(integration) && integration.wantsPromptNone(),
+      action: integration.data.action,
+      allowedActions: INTEGRATION_ACTIONS,
+    });
+
+    if (entry === 'prompt-none') {
       promptNoneHandler();
+      return;
+    }
+
+    if (entry === 'oauth-index') {
+      navigateWithQuery('/oauth');
       return;
     }
 
     const urlSearchParams = new URLSearchParams(location.search);
     urlSearchParams.delete('showReactApp');
-
-    const action = integration.data.action;
-    if (action && INTEGRATION_ACTIONS.includes(action)) {
-      if (action === 'email') {
-        navigateWithQuery('/oauth');
-      } else {
-        // we'll keep the hard navigate here to support backbone and react pages
-        hardNavigate(`/${action}?${urlSearchParams.toString()}`);
-      }
-      return;
-    }
-
-    navigateWithQuery('/oauth');
+    // we'll keep the hard navigate here to support backbone and react pages
+    hardNavigate(`/${entry.hardNavigate}?${urlSearchParams.toString()}`);
   }, [
     integration,
     location.search,

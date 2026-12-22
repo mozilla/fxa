@@ -20,6 +20,8 @@ import { getLocalizedErrorMessage } from '../../lib/error-utils';
 import GleanMetrics from '../../lib/glean';
 import { useGleanView } from '../../lib/glean/useGleanView';
 import { useNavigateWithQuery } from '../../lib/hooks';
+import { useAuthMachine } from '../../lib/auth-machine/useAuthMachine';
+import { useAuthMachineFlow } from '../../lib/auth-machine/flag';
 import {
   logViewEvent,
   settingsViewName,
@@ -84,6 +86,10 @@ export const Signup = ({
   const [bannerErrorText, setBannerErrorText] = useState<string>('');
   const [isFocused, setIsFocused] = useState<boolean>(false);
   const navigateWithQuery = useNavigateWithQuery();
+  const machine = useAuthMachine();
+  const machineOn = useAuthMachineFlow('signup');
+  // A null state means the route is not in the signup slice, so send would not navigate.
+  const machineActive = machineOn && !!machine?.state;
 
   // no newsletters are selected by default
   const [selectedNewsletterSlugs, setSelectedNewsletterSlugs] = useState<
@@ -186,19 +192,30 @@ export const Signup = ({
           });
         }
 
-        navigateWithQuery('/confirm_signup_code', {
-          state: {
-            origin: 'signup',
+        if (machineActive && machine) {
+          await machine.send({
+            type: 'SIGNUP_OK',
             selectedNewsletterSlugs,
-            // Sync desktop v3 sends a web channel message up on Signup
-            // while OAuth Sync does on confirm signup.
             ...(isSyncOAuth && {
               offeredSyncEngines,
               declinedSyncEngines,
             }),
-          },
-          replace: true,
-        });
+          });
+        } else {
+          navigateWithQuery('/confirm_signup_code', {
+            state: {
+              origin: 'signup',
+              selectedNewsletterSlugs,
+              // Sync desktop v3 sends a web channel message up on Signup
+              // while OAuth Sync does on confirm signup.
+              ...(isSyncOAuth && {
+                offeredSyncEngines,
+                declinedSyncEngines,
+              }),
+            },
+            replace: true,
+          });
+        }
       }
       if (error) {
         const localizedErrorMessage = getLocalizedErrorMessage(
@@ -223,6 +240,8 @@ export const Signup = ({
       integration,
       isOAuth,
       sensitiveDataClient,
+      machineActive,
+      machine,
     ]
   );
 
@@ -313,6 +332,10 @@ export const Signup = ({
               e.preventDefault();
               GleanMetrics.registration.changeEmail();
 
+              if (machineActive && machine) {
+                await machine.send({ type: 'CHANGE_EMAIL', email });
+                return;
+              }
               const searchParams = new URLSearchParams(window.location.search);
               searchParams.delete('email');
               navigateWithQuery(`/?${searchParams.toString()}`, {

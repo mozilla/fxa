@@ -18,8 +18,11 @@ import { useNavigateWithQuery } from '../../../lib/hooks';
 import type { UseFxAStatusResult } from '../../../lib/hooks';
 import { useFinishOAuthFlowHandler } from '../../../lib/oauth/hooks';
 import { storeAccountData } from '../../../lib/storage-utils';
-import { Integration, useAuthClient } from '../../../models';
+import { Integration, useAuthClient, useConfig } from '../../../models';
 import { handleNavigation } from '../../Signin/utils';
+import { toSigninFacts } from '../../Signin/routeSignin';
+import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
+import { isSigninMachineEnabled } from '../../../lib/auth-machine/flag';
 import { ChangePasswordHandler } from './interfaces';
 
 const ForcePasswordChangeContainer = ({
@@ -37,6 +40,8 @@ const ForcePasswordChangeContainer = ({
     authClient,
     integration
   );
+  const machine = useAuthMachine();
+  const config = useConfig();
 
   const storedLocalAccount = currentAccount();
   const email = storedLocalAccount?.email;
@@ -87,7 +92,7 @@ const ForcePasswordChangeContainer = ({
           response.unwrapBKey
         );
 
-        const { error } = await handleNavigation({
+        const navigationOptions = {
           navigate,
           email,
           signinData: {
@@ -110,8 +115,16 @@ const ForcePasswordChangeContainer = ({
           // Mobile clients close the web view; navigating first would flash.
           performNavigation: !integration.isFirefoxMobileClient(),
           authClient,
-        });
-        return { error: error ?? null };
+        };
+        const { error } =
+          machine?.state?.name === 'authenticating' &&
+          isSigninMachineEnabled(integration, location.search, config)
+            ? await machine.send(
+                { type: 'SIGNIN_OK', facts: toSigninFacts(navigationOptions) },
+                navigationOptions
+              )
+            : await handleNavigation(navigationOptions);
+        return { error: (error as HandledError | undefined) ?? null };
       } catch (error) {
         const { errno } = error as HandledError;
         if (errno && AuthUiErrorNos[errno]) {
@@ -130,6 +143,8 @@ const ForcePasswordChangeContainer = ({
       navigate,
       offeredSyncEngines,
       sessionToken,
+      machine,
+      config,
     ]
   );
 

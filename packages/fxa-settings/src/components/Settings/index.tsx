@@ -20,6 +20,7 @@ import { currentAccount, isSigningOut, sessionToken } from '../../lib/cache';
 import GleanMetrics from '../../lib/glean';
 import Head from 'fxa-react/components/Head';
 import {
+  buildAalUpgradeNavigation,
   routeSettingsAccess,
   SettingsAccessError,
 } from '../../lib/auth-machine/session';
@@ -211,19 +212,7 @@ export const Settings = ({
         // Multi-device 2FA: user set up TOTP on device A and must upgrade AAL
         // on device B's session token before accessing Settings.
         console.warn('2FA must be entered to access /settings!');
-        const storedAccount = currentAccount();
-        return {
-          to: decision.to,
-          options: {
-            state: {
-              email: storedAccount?.email,
-              sessionToken: storedAccount?.sessionToken,
-              uid: storedAccount?.uid,
-              verified: storedAccount?.verified,
-              isSessionAALUpgrade: true,
-            },
-          },
-        };
+        return buildAalUpgradeNavigation(currentAccount());
       }
     }
   }, [loading, sessionVerified, error, account, sessionVerificationMeetsAAL]);

@@ -4,6 +4,7 @@
 
 import React, { ReactNode } from 'react';
 import { act, screen, waitFor } from '@testing-library/react';
+import { userEvent } from '@testing-library/user-event';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
 import * as ReactUtils from 'fxa-react/lib/utils';
 import App from '.';
@@ -11,6 +12,7 @@ import { MemoryRouter } from 'react-router';
 import * as Metrics from '../../lib/metrics';
 import {
   AppContext,
+  AppContextValue,
   useInitialMetricsQueryState,
   useLocalSignedInQueryState,
   useIntegration,
@@ -99,6 +101,27 @@ jest.mock('../../pages/Signin/container', () => ({
   },
 }));
 
+// The real Signup page, so its Change email link sends through App's auth machine.
+jest.mock('../../pages/Signup/container', () => ({
+  __esModule: true,
+  default: () => {
+    const { default: Signup } = jest.requireActual('../../pages/Signup');
+    const mocks = jest.requireActual('../../pages/Signup/mocks');
+    const { mockUseFxAStatus } = jest.requireActual(
+      '../../lib/hooks/useFxAStatus/mocks'
+    );
+    return (
+      <Signup
+        integration={mocks.createMockSignupWebIntegration()}
+        email="user@example.com"
+        beginSignupHandler={jest.fn()}
+        useFxAStatusResult={mockUseFxAStatus()}
+        isMobile={false}
+      />
+    );
+  },
+}));
+
 const mockSessionToken = jest.fn();
 jest.mock('../../lib/cache', () => ({
   ...jest.requireActual('../../lib/cache'),
@@ -156,6 +179,7 @@ jest.mock('../../lib/glean', () => ({
     error: { view: jest.fn() },
     pageLoad: jest.fn(),
     setIntegration: jest.fn(),
+    registration: { view: jest.fn(), changeEmail: jest.fn() },
   },
 }));
 
@@ -891,6 +915,53 @@ describe('AuthAndAccountSetupRoutes', () => {
       expect(screen.getByTestId('signin-probe')).toHaveTextContent(
         'signedIn=false hasAccount=false'
       );
+    });
+  });
+
+  it('keeps service and client_id and drops email on Change email with the signup flow on', async () => {
+    (useIntegration as jest.Mock).mockReturnValue({
+      type: IntegrationType.OAuthWeb,
+      getServiceName: () => MozServices.Default,
+      getClientId: () => 'abc123',
+      isSync: () => false,
+      isDesktopSync: () => false,
+      isFirefoxClientServiceRelay: () => false,
+      getCmsInfo: () => undefined,
+      getLegalTerms: () => undefined,
+      data: { context: {} },
+    });
+    (useInitialMetricsQueryState as jest.Mock).mockReturnValue({
+      loading: false,
+    });
+    (useLocalSignedInQueryState as jest.Mock).mockReturnValue({
+      data: { isSignedIn: false },
+    });
+    const appConfig = {
+      ...config,
+      featureFlags: { authStateMachineFlows: ['signup'] },
+    };
+
+    const { router } = renderWithRouter(
+      <AppContext.Provider
+        value={{
+          ...mockAppContext({ config: appConfig } as AppContextValue),
+          ...createAppContext(),
+        }}
+      >
+        <App flowQueryParams={updatedFlowQueryParams} />
+      </AppContext.Provider>,
+      {
+        route: '/signup?email=user%40example.com&service=sync&client_id=abc123',
+      }
+    );
+    await userEvent.click(
+      await screen.findByRole('link', { name: 'Change email' })
+    );
+
+    await waitFor(() => expect(router.state.location.pathname).toBe('/'));
+    expect(router.state.location.search).toBe('?service=sync&client_id=abc123');
+    expect(router.state.location.state).toEqual({
+      prefillEmail: 'user@example.com',
     });
   });
 });

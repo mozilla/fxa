@@ -15,6 +15,9 @@ import { useMounted } from '../useMounted';
 import { useNavigateWithQuery } from '../useNavigateWithQuery';
 import { FinishOAuthFlowHandler } from '../../oauth/hooks';
 import { handleNavigation } from '../../../pages/Signin/utils';
+import { toSigninFacts } from '../../../pages/Signin/routeSignin';
+import { useAuthMachine } from '../../auth-machine/useAuthMachine';
+import { isSigninMachineEnabled } from '../../auth-machine/flag';
 import { queryParamsToMetricsContext } from '../../metrics';
 import type { QueryParams } from '../../..';
 import { isWebAuthnSupported } from '../../passkeys';
@@ -30,12 +33,15 @@ import {
   passkeyErrorBanner,
   passkeyUnexpectedBanner,
   shouldRequestWrapMaterial,
-  type PasskeyFallbackCause,
   type PasskeySignInAuthClient,
   type PasskeySignInBanner,
   type PasskeySignInIntegration,
   type PasskeySignInSurface,
 } from '../../passkeys/signin-flow';
+import {
+  passkeyPasswordRoute,
+  routePasskeyAssertion,
+} from '../../passkeys/signin-routing';
 
 export interface UsePasskeySignInArgs {
   integration: PasskeySignInIntegration;
@@ -87,6 +93,8 @@ export function usePasskeySignIn({
   const navigate = useNavigate();
   const config = useConfig();
   const sensitiveDataClient = useSensitiveDataClient();
+  // Null on a surface with no machine provider; the legacy call runs then.
+  const machine = useAuthMachine();
 
   // One impression per surface when the button is shown, so click-through is measurable.
   useGleanView(
@@ -188,7 +196,7 @@ export function usePasskeySignIn({
         // Same path as password sign-in. `kB` is set when a passkey wrap
         // supplied it, so no password step is needed.
         const signIn = async (kB?: hexstring) => {
-          const { error: navError } = await handleNavigation({
+          const navigationOptions = {
             navigate,
             email: account.email,
             signinData: {
@@ -212,7 +220,18 @@ export function usePasskeySignIn({
             isPasskeySession: true,
             accountHasTotp: account.accountHasTotp,
             authClient,
-          });
+          };
+          const { error: navError } =
+            machine?.state?.name === 'authenticating' &&
+            isSigninMachineEnabled(integration, queryParams, config)
+              ? await machine.send(
+                  {
+                    type: 'SIGNIN_OK',
+                    facts: toSigninFacts(navigationOptions),
+                  },
+                  navigationOptions
+                )
+              : await handleNavigation(navigationOptions);
           if (navError) {
             // Synthetic Error: backend error bodies may carry identifiers.
             Sentry.captureException(new Error('passkey-signin nav error'), {
@@ -235,19 +254,22 @@ export function usePasskeySignIn({
           });
         };
 
-        if (!keysRequired) {
+        const facts = {
+          keysRequired,
+          wrapMaterialRequested,
+          verified: completion.verified,
+          hasPassword: completion.hasPassword,
+          surface: toPasskeyMetricsSurface(surface),
+        };
+        let route = routePasskeyAssertion(facts);
+        if (route.kind === 'sign-in') {
           await signIn();
           return;
         }
 
-        let fallbackCause: PasskeyFallbackCause | undefined;
         // Runs without PRF output too, so a wrap that exists but can't be
         // used here is told apart from no wrap at all.
-        if (
-          wrapMaterialRequested &&
-          completion.verified &&
-          completion.hasPassword
-        ) {
+        if (route.kind === 'try-wrap') {
           const recovered = await recoverPasswordlessKb({
             authClient,
             uid: completion.uid,
@@ -270,7 +292,7 @@ export function usePasskeySignIn({
             await signIn(recovered.kB);
             return;
           }
-          fallbackCause = recovered.cause;
+          route = passkeyPasswordRoute(facts, recovered.cause);
         }
 
         // A password is needed to derive scoped keys before the browser
@@ -279,19 +301,7 @@ export function usePasskeySignIn({
         setStatus('navigating');
         // The passkey context lets the destination page tag its Glean
         // events with the originating surface.
-        navigateWithQuery(
-          completion.hasPassword
-            ? '/signin_passkey_fallback'
-            : '/post_verify/set_password',
-          {
-            state: {
-              passkeySurface: toPasskeyMetricsSurface(surface),
-              ...(completion.hasPassword
-                ? { passkeyFallbackCause: fallbackCause }
-                : { passwordCreationReason: 'passkey' as const }),
-            },
-          }
-        );
+        navigateWithQuery(route.to, { state: route.state });
       } finally {
         prfOut?.fill(0);
       }

@@ -24,6 +24,8 @@ import ResetPasswordWithRecoveryKeyVerified from './index';
 import { SETTINGS_PATH } from '../../../constants';
 import { currentAccount } from '../../../lib/cache';
 import { AuthUiErrors } from '../../../lib/auth-errors/auth-errors';
+import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
+import { useAuthMachineFlow } from '../../../lib/auth-machine/flag';
 
 const ResetPasswordWithRecoveryKeyVerifiedContainer = ({
   integration,
@@ -34,6 +36,11 @@ const ResetPasswordWithRecoveryKeyVerifiedContainer = ({
   const ftlMsgResolver = useFtlMsgResolver();
   const navigateWithQuery = useNavigateWithQuery();
   const sensitiveDataClient = useSensitiveDataClient();
+
+  const machine = useAuthMachine();
+  const machineOn = useAuthMachineFlow('reset');
+  // `send` is stable; `machine` changes on each event and would run the redirect effect again.
+  const send = machineOn && machine?.state ? machine.send : undefined;
 
   const authClient = useAuthClient();
   const { finishOAuthFlowHandler } = useFinishOAuthFlowHandler(
@@ -60,6 +67,10 @@ const ResetPasswordWithRecoveryKeyVerifiedContainer = ({
       navigateWithQuery('/signin', { replace: true });
     }
     if (!recoveryKey) {
+      if (send) {
+        send({ type: 'NEW_KEY_MISSING', isSync: integration.isSync() });
+        return;
+      }
       // If we get here, that means a password reset was completed (with a verified account).
       // Along the way, we have lost a copy of the recovery key in memory if the page was unloaded.
       // This is fine - we navigate to the confirmed or settings page and carry on.
@@ -85,6 +96,7 @@ const ResetPasswordWithRecoveryKeyVerifiedContainer = ({
     integration,
     alertBar,
     ftlMsgResolver,
+    send,
   ]);
 
   if (!recoveryKey || !email) {
@@ -95,6 +107,25 @@ const ResetPasswordWithRecoveryKeyVerifiedContainer = ({
 
   const navigateToHint = () => setShowHint(true);
   const navigateNext = async (continueToAccountEvent: () => void) => {
+    if (send) {
+      const isOAuth = isOAuthIntegration(integration);
+      const isSync = integration.isSync();
+      if (!isOAuth || isSync) continueToAccountEvent();
+      const { error } = await send(
+        {
+          type: 'CONTINUE',
+          isOAuth,
+          isSync,
+          hasSession: !!(sessionToken && uid),
+        },
+        { uid, sessionToken, keyFetchToken, unwrapBKey }
+      );
+      if (error) {
+        setOAuthError(error as FinishOAuthFlowHandlerResult['error']);
+      }
+      return;
+    }
+
     // The Sync cases are handled prior to reaching this page (on CompleteResetPassword)
     if (isOAuthIntegration(integration) && !integration.isSync()) {
       // If we have lost the required bits for OAuth handling, we have to start again.

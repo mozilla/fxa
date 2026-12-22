@@ -10,6 +10,7 @@ import {
   Integration,
   isOAuthNativeIntegration,
   useAuthClient,
+  useConfig,
   useFtlMsgResolver,
   useSensitiveDataClient,
 } from '../../../models';
@@ -20,9 +21,12 @@ import {
 import { SigninLocationState } from '../interfaces';
 import { getSigninState } from '../utils';
 import OAuthDataError from '../../../components/OAuthDataError';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { tryFinalizeUpgrade } from '../../../lib/auth-key-stretch-upgrade';
 import { AuthUiErrors } from '../../../lib/auth-errors/auth-errors';
+import type { AuthMachineContextValue } from '../../../lib/auth-machine/AuthMachineProvider';
+import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
+import { isSigninMachineEnabled } from '../../../lib/auth-machine/flag';
 
 // The email with token code (verifyLoginCodeEmail) is sent on `/signin`
 // submission if conditions are met.
@@ -41,6 +45,27 @@ const SigninTokenCodeContainer = ({
   };
 
   const signinState = getSigninState(location.state);
+  const config = useConfig();
+  const machine = useAuthMachine();
+  // A ref, because a send changes the machine state and must not rerun the effects below.
+  const machineSend = useRef(machine?.send);
+  machineSend.current =
+    isSigninMachineEnabled(integration, location.search, config) &&
+    machine?.state?.name === 'verify.tokenCode'
+      ? machine.send
+      : undefined;
+  const redirectSent = useRef(false);
+  /** Sends at most one redirect. False means the machine cannot take it, so the caller navigates. */
+  const sendRedirect = useCallback(
+    (...args: Parameters<AuthMachineContextValue['send']>) => {
+      if (machineSend.current && !redirectSent.current) {
+        redirectSent.current = true;
+        machineSend.current(...args);
+      }
+      return redirectSent.current;
+    },
+    []
+  );
   const sensitiveDataClient = useSensitiveDataClient();
   const { keyFetchToken, unwrapBKey } = sensitiveDataClient.AuthData || {};
 
@@ -96,11 +121,12 @@ const SigninTokenCodeContainer = ({
         'signin-recovery-error',
         'Something went wrong. Please sign in again.'
       );
-      navigateWithQuery('/signin', {
-        state: { localizedErrorMessage },
-      });
+      const state = { localizedErrorMessage };
+      if (!sendRedirect({ type: 'STATE_LOST', to: '/signin', state })) {
+        navigateWithQuery('/signin', { state });
+      }
     }
-  }, [recoveryFailed, ftlMsgResolver, navigateWithQuery]);
+  }, [recoveryFailed, ftlMsgResolver, navigateWithQuery, sendRedirect]);
 
   useEffect(() => {
     if (!signinState || !signinState.sessionToken) {
@@ -134,18 +160,28 @@ const SigninTokenCodeContainer = ({
       (!signinState || !signinState.sessionToken || sessionTokenInvalid) &&
       !isOAuthNativeIntegration(integration)
     ) {
-      navigateWithQuery('/');
+      if (!sendRedirect({ type: 'STATE_LOST', to: '/' })) {
+        navigateWithQuery('/');
+      }
     }
-  }, [signinState, sessionTokenInvalid, integration, navigateWithQuery]);
+  }, [
+    signinState,
+    sessionTokenInvalid,
+    integration,
+    navigateWithQuery,
+    sendRedirect,
+  ]);
 
   // Redirect if 2FA is set up for the account but session is not TOTP verified
   useEffect(() => {
     if (totpVerified && signinState) {
-      navigateWithQuery('/signin_totp_code', {
-        state: signinState,
-      });
+      if (!sendRedirect({ type: 'TOTP_DETECTED' }, { signinState })) {
+        navigateWithQuery('/signin_totp_code', {
+          state: signinState,
+        });
+      }
     }
-  }, [totpVerified, signinState, navigateWithQuery]);
+  }, [totpVerified, signinState, navigateWithQuery, sendRedirect]);
 
   const cmsInfo = integration.getCmsInfo();
   const splitLayout = cmsInfo?.SigninTokenCodePage?.splitLayout;

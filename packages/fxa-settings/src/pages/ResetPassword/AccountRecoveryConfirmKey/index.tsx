@@ -26,6 +26,11 @@ import { RecoveryKeyImage } from '../../../components/images';
 import { Constants } from '../../../lib/constants';
 import Banner from '../../../components/Banner';
 import { HeadingPrimary } from '../../../components/HeadingPrimary';
+import {
+  isPlainClick,
+  useAuthMachine,
+} from '../../../lib/auth-machine/useAuthMachine';
+import { useAuthMachineFlow } from '../../../lib/auth-machine/flag';
 
 // TODO in FXA-7894 use sensitive data client to pass sensitive data
 // Depends on FXA-7400
@@ -55,6 +60,19 @@ const AccountRecoveryConfirmKey = ({
   const passkeySignals: PasskeyResetSignals = { hasPasskey, hasPasskeyWraps };
   const ftlMsgResolver = useFtlMsgResolver();
   const location = useLocation();
+  const machine = useAuthMachine();
+  const machineOn = useAuthMachineFlow('reset');
+
+  const onLostKeyClick = (e: React.MouseEvent) => {
+    GleanMetrics.passwordReset.recoveryKeyCannotFind();
+    if (machineOn && machine?.state && isPlainClick(e)) {
+      e.preventDefault();
+      machine.send(
+        { type: 'RECOVERY_KEY_LOST' },
+        { accountResetToken, code, token, recoveryKeyHint }
+      );
+    }
+  };
 
   const { control, getValues, handleSubmit, register } =
     useForm<AccountRecoveryConfirmKeyFormData>({
@@ -233,7 +251,7 @@ const AccountRecoveryConfirmKey = ({
               uid,
               ...passkeySignals,
             }}
-            onClick={() => GleanMetrics.passwordReset.recoveryKeyCannotFind()}
+            onClick={onLostKeyClick}
           >
             Can’t find your account recovery key?
           </Link>
@@ -254,7 +272,7 @@ const AccountRecoveryConfirmKey = ({
               uid,
               ...passkeySignals,
             }}
-            onClick={() => GleanMetrics.passwordReset.recoveryKeyCannotFind()}
+            onClick={onLostKeyClick}
           >
             Can’t find your account recovery key?
           </Link>
