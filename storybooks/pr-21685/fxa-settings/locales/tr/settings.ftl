@@ -3,6 +3,14 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 
+## Badge component
+## A small inline label for a short status or descriptor.
+
+# Label of a badge that marks a feature as in beta
+badge-beta = Beta
+# Label of a badge that marks a feature as new
+badge-new = Yeni
+
 ## Banner component
 
 resend-code-success-banner-heading = E-postanıza yeni bir kod gönderildi.
@@ -374,6 +382,7 @@ error-bad-request-page-title = Hatalı istek
 ## Users see this on their mobile device when they open the pairing link
 ## outside the Firefox app. It tells them how to finish pairing in Firefox.
 
+pair-unsupported-hint-heading = Eşleştirmeyi uygulamada tamamlayın
 # Shown first when the page is open inside another app, which the user must close
 pair-unsupported-hint-step-close-page = Bu sayfayı kapatın
 # <b> emphasises the name of the button the user taps in Firefox
@@ -1510,6 +1519,8 @@ auth-error-218 = Yedek kimlik doğrulama kodları eksik olduğu için kurtarma t
 auth-error-219 = Bu telefon numarası çok fazla hesaba kayıtlı. Lütfen farklı bir numara deneyin.
 auth-error-224 = Geçiş anahtarı bulunamadı
 auth-error-225 = Geçiş anahtarı zaten kayıtlı
+# "one" means one of the user's existing passkeys, which they can delete in account settings.
+auth-error-226-2 = Geçiş anahtarı sınırına ulaşıldı. Yeni bir tane oluşturmak için geçiş anahtarlarınızdan birini silin.
 auth-error-227 = Geçiş anahtarı doğrulaması başarısız oldu
 auth-error-228 = Geçiş anahtarı kaydı başarısız
 auth-error-233 = Geçiş anahtarı oluşturmak için cihazınızda veya güvenlik anahtarınızda ekran kilidi, PIN, parmak izi ya da yüz tanıma özelliğini ayarlayın. Ardından tekrar deneyin.
@@ -1544,10 +1555,24 @@ oauth-error-1000 = Bir şeyler yanlış gitti. Lütfen bu sekmeyi kapatıp yenid
 ## Passkey error messages
 ## Surfaced when a WebAuthn ceremony (registration or sign-in) fails.
 
+# Shown as a warning when the account already has passkeys and the browser prompt fails. Some browsers
+# report a duplicate passkey and a cancelled prompt the same way, so either may be the cause.
+# "Registered" means already saved to this Mozilla account. "This passkey" is the passkey that the
+# device or password manager already holds for the account.
+passkey-registration-error-not-allowed-existing-v2 = Geçiş anahtarı kurulumu tamamlanamadı. Bu geçiş anahtarı zaten kayıtlı olabilir.
+# Shown before setup starts, when the browser reports no passkey support.
+# "may" expresses uncertainty, not permission.
+passkey-registration-error-not-supported-v3 = Tarayıcınız ya da cihazınız geçiş anahtarlarını desteklemiyor olabilir.
 # Link label appended after passkey-registration-error-not-supported-v3, opens a SUMO support article.
 passkey-registration-error-not-supported-link = Daha fazla bilgi al
+# Shown when passkey setup fails and retrying is unlikely to help.
+passkey-registration-error-could-not-complete-v2 = Geçiş anahtarı kurulumu tamamlanamadı.
 # Link label appended after a passkey setup error message, opens a SUMO support article.
 passkey-registration-error-could-not-complete-link = Daha fazla bilgi alın
+# Shown when this device already holds a passkey for this account.
+# "Registered" means already saved to this Mozilla account. "This passkey" is the passkey that the
+# device or password manager already holds for the account.
+passkey-registration-error-invalid-state-v2 = Geçiş anahtarı kurulumu tamamlanamadı. Bu geçiş anahtarı zaten kayıtlı.
 # Heading of the banner shown when passkey sign-in fails or is cancelled.
 passkey-authentication-trouble-heading = Geçiş anahtarıyla giriş yapılamadı
 # Shown when a passkey sign-in doesn't complete. "Try again" means retry signing in with the
@@ -1558,6 +1583,9 @@ passkey-authentication-trouble-description = Yeniden deneyin veya farklı bir gi
 passkey-authentication-trouble-link = Geçiş anahtarları nasıl kullanılır?
 # Shown in a warning (not error) banner when the passkey sign-in ceremony times out.
 passkey-authentication-error-timeout-v2 = Geçiş anahtarıyla giriş zaman aşımına uğradı. Yeniden deneyin.
+# Shown when the user tries to sign in with a passkey and the browser reports no passkey support.
+# "may" expresses uncertainty, not permission.
+passkey-authentication-error-not-supported-v3 = Tarayıcınız ya da cihazınız geçiş anahtarlarını desteklemiyor olabilir.
 
 ## Connect Another Device page
 
@@ -1621,6 +1649,8 @@ index-email-input =
     .label = E-posta adresinizi yazın
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
 index-account-delete-success = Hesap başarıyla silindi
+# When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
+index-delete-sync-data-success = Eşitlenmiş verileriniz { -brand-mozilla } sunucularından silindi.
 # Displayed when users try to sign up for an account and their confirmation code email bounces
 index-email-bounced = Onay e-postanız geri döndü. E-posta adresinizi yanlış yazmış olabilir misiniz?
 
@@ -1666,6 +1696,9 @@ inline-recovery-setup-phone-number-page-title = Kurtarma telefonu ekle
 # Browser tab title for the page where the user enters the code sent to their recovery phone to confirm it.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
 inline-recovery-setup-phone-code-page-title = Kurtarma telefonunu doğrula
+# Browser tab title for the page confirming that two-step authentication is now on for the account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-complete-page-title = İki aşamalı doğrulama açık
 
 ## InlineTotpSetup page
 ## TOTP (time-based one-time password) is a form of two-factor authentication (2FA).
@@ -1708,6 +1741,9 @@ inline-totp-setup-page-title = İki aşamalı doğrulama
 page-not-found-heading = Sayfa bulunamadı
 page-not-found-description = İstediğiniz sayfa bulunamadı. Kırık olabilecek bağlantıları düzeltmeleri için durumu site yöneticilerimize bildirdik.
 page-not-found-home-button = Ana sayfa
+# Browser tab title for the page shown when the requested page does not exist.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+page-not-found-page-title = Sayfa bulunamadı
 
 ## AuthAllow page - Part of the device pairing flow
 
@@ -1739,6 +1775,9 @@ pair-auth-complete-send-tab-heading = Sekme göndermeye hazırsınız
 # Variable { $deviceOS } is an operating system short name, for example "iOS", "Android"
 pair-auth-complete-send-tab-device-connected = { $deviceOS } - { $deviceFamily } bağlandı.
 pair-auth-complete-send-tab-benefits = Açık sekmeleri, parolaları ve yer imlerini cihazlarınız arasında anında gönderebilirsiniz.
+# Browser tab title for the page shown when a device has been connected after pairing.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-auth-complete-page-title = Cihaz bağlandı
 
 ## AuthTotp page
 ## TOTP (time-based one-time password) is a form of two-factor authentication (2FA).
@@ -1757,6 +1796,9 @@ auth-totp-input-label = 6 basamaklı kodu yazın
 auth-totp-confirm-button = Onayla
 # Error displayed in a tooltip when the form is submitted without a code
 auth-totp-code-required-error = Kimlik doğrulama kodu gerekli
+# Browser tab title for the page where the user enters a two-step authentication code to continue pairing a device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+auth-totp-page-title = İki aşamalı doğrulama ile eşleştir
 
 ## WaitForSupp page - Part of the devide pairing flow
 ## Users see this page when they have started to pair a second (or more) device to their account
@@ -1765,6 +1807,9 @@ auth-totp-code-required-error = Kimlik doğrulama kodu gerekli
 # The "other device" is non-specific and could be a desktop computer, laptop, tablet, mobile phone, etc.
 # Strings within the <span> elements appear as a subheading.
 pair-wait-for-supp-heading-text = Şimdi <span>diğer cihazınızdan</span> onay vermeniz gerekiyor
+# Browser tab title for the page that asks the user to approve device pairing on their other device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-wait-for-supp-page-title = Diğer cihazınızdan onaylayın
 
 ## PairFailure - a view which displays on failure of the device pairing process
 
@@ -1772,6 +1817,9 @@ pair-wait-for-supp-heading-text = Şimdi <span>diğer cihazınızdan</span> onay
 pair-failure-header-v2 = Cihaz eşleştirme başarısız oldu
 pair-failure-message-v2 = Kurulum tamamlanamadı. Lütfen e-postanızla giriş yapın.
 pair-failure-try-again-link = Yeniden dene
+# Browser tab title for the page shown when device pairing fails.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-failure-page-title = Cihaz eşleştirme başarısız oldu
 
 ## Pair index page
 
@@ -1831,12 +1879,21 @@ pair-download-step-scan-qr = <b>{ $stepNumber }. adım</b>: Bu QR kodunu mobil c
 pair-download-step-continue-sync = <b>{ $stepNumber }. adım</b>: { -brand-firefox }’u mobil cihazınızla eşitlemek için “Eşitlemeye devam et”i seçin.
 # Button on the download screen that opens about:preferences for pairing
 pair-continue-to-sync-button = Eşitlemeye devam et
+# Browser tab title for the page where the user chooses how to connect another device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-choice-page-title = Başka bir cihaz bağla
+# Browser tab title for the page that explains how to download { -brand-firefox } on a mobile device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-download-page-title = Mobil cihazlar için { -brand-firefox }’u indirin
 
 ## PairSuccess - a view which displays  on successful completion of the device pairing process
 
 pair-success-header-2 = Cihaz bağlandı
 pair-success-message-2 = Eşleştirme başarılı.
 pair-success-tab-close-message = Bu sekme { -brand-firefox } tarafından otomatik olarak kapatılacaktır.
+# Browser tab title for the page shown when a device has been paired successfully.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-success-page-title = Cihaz bağlandı
 
 ## SuppAllow page - Part of the device pairing flow
 ## Users see this page when they have started to pair a second (or more) device to their account
@@ -1847,6 +1904,9 @@ pair-success-tab-close-message = Bu sekme { -brand-firefox } tarafından otomati
 pair-supp-allow-heading-text = <span>{ $email }</span> için eşleştirmeyi onaylayın
 pair-supp-allow-confirm-button = Eşleştirmeyi onayla
 pair-supp-allow-cancel-link = Vazgeç
+# Browser tab title for the page where the user confirms pairing a device with their account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-supp-allow-page-title = Eşleştirmeyi onayla
 
 ## WaitForAuth page - Part of the devide pairing flow
 ## Users see this page when they have started to pair a second (or more) device to their account
@@ -1855,6 +1915,9 @@ pair-supp-allow-cancel-link = Vazgeç
 # The "other device" is non-specific and could be a desktop computer, laptop, tablet, mobile phone, etc.
 # Strings within the <span> elements appear as a subheading.
 pair-wait-for-auth-heading-text = Şimdi <span>diğer cihazınızdan</span> onay vermeniz gerekiyor
+# Browser tab title for the page that asks the user to approve device pairing on their other device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-wait-for-auth-page-title = Diğer cihazınızdan onaylayın
 
 ## PairUnsupported - a view which is shown when the user tries to scan the pairing QR code any way other than through a Firefox app
 
@@ -1878,6 +1941,18 @@ pair-unsupported-learn-more-link-v2 = Daha fazla bilgi al
 # Matches the legacy Backbone "Oops! Something went wrong." message.
 pair-unsupported-desktop-firefox-fallback-header-v2 = Ne yazık ki bir hata oluştu.
 pair-unsupported-desktop-firefox-fallback-message-v2 = Lütfen bu sekmeyi kapatıp yeniden deneyin.
+# Browser tab title for the page shown to a desktop user who is not using { -brand-firefox } and must switch browsers to pair a device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-unsupported-desktop-non-firefox-page-title = { -brand-firefox } gerekli
+# Browser tab title for the page shown when a mobile user scans the pairing code with the system camera and must pair from within a { -brand-firefox } app instead.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-unsupported-system-camera-page-title = Uygulama kullanarak eşleştir
+# Browser tab title for the page that explains how to connect a mobile device by starting from { -brand-firefox } on a computer.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-unsupported-mobile-page-title = Mobil cihazınızı bağlayın
+# Browser tab title for the page shown to a desktop { -brand-firefox } user when something went wrong and device pairing cannot continue.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair-unsupported-desktop-firefox-fallback-page-title = Bir şeyler ters gitti
 
 ## ApproveSignIn page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their computer, which is already signed in, after their
@@ -1902,6 +1977,9 @@ pair2-authority-continue-on-mobile-heading = Mobil cihazınızdan devam edin
 pair2-authority-continue-on-mobile-description = Telefonunuzda veya tabletinizde gösterilen adımları izleyin.
 # Dismisses the pairing attempt
 pair2-authority-continue-on-mobile-cancel-button = Vazgeç
+# Browser tab title for the page telling the user to continue connecting their device on their mobile device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-continue-on-mobile-page-title = Mobil cihazınızdan devam edin
 
 ## DownloadFirefox page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their computer when Firefox is needed to continue pairing.
@@ -1913,6 +1991,9 @@ pair2-authority-download-firefox-heading = Eşitlemek için { -brand-firefox } t
 pair2-authority-download-firefox-instruction-v2 = Cihazlar arasında eşitlemeyi kurmak için bu cihazda { -brand-firefox }’u açıp <b>firefox.com/pair</b> adresine gidin.
 # Links out to the Firefox download page
 pair2-authority-download-firefox-cta = { -brand-firefox }’u indir
+# Browser tab title for the page telling the user to open { -brand-firefox } on this device to start syncing.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-download-firefox-page-title = Eşitlemek için { -brand-firefox } tarayıcısını açın
 
 ## ScanQR page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their computer. It shows a QR code that they scan with
@@ -1927,6 +2008,9 @@ pair2-authority-scan-qr-code-aria-label = Mobil cihazınızı bağlamak için QR
 pair2-authority-scan-qr-other-ways-link = Giriş yapmanın diğer yolları
 # Button shown below the QR code card. Leaves the pairing flow and takes the user to their account settings.
 pair2-authority-scan-qr-skip-button = Şimdilik geç
+# Browser tab title for the page showing a QR code the user scans with their mobile device to connect it.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-scan-qr-page-title = Mobil cihazınızı bağlamak için okutun
 
 ## SyncSuccess page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their computer once the mobile device has been paired.
@@ -1937,6 +2021,9 @@ pair2-authority-sync-success-heading-v2 = Cihazınız bağlandı
 pair2-authority-sync-success-description-v2 = Eşitleme sürüyor. Eşitlenen verilerinizin görünmesi biraz zaman alabilir. Bu sırada gezinmeye devam edebilirsiniz.
 # Opens the browser settings that control what is synced
 pair2-authority-sync-success-sync-settings-button-v2 = Eşitleme ayarlarını yönet
+# Browser tab title for the page shown when a mobile device has been connected and syncing has started.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-sync-success-page-title = Cihaz bağlandı
 
 ## TimeoutAndCancel page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their computer when pairing stopped without succeeding,
@@ -1952,6 +2039,12 @@ pair2-authority-timeout-and-cancel-canceled-description = Fikrinizi değiştirir
 pair2-authority-timeout-and-cancel-try-again-button = Yeniden dene
 # Takes the user to their Sync settings. "Sync" names the Firefox feature here, not the action.
 pair2-authority-timeout-and-cancel-sync-settings-button = Eşitleme ayarları
+# Browser tab title for the page shown on the computer when the device pairing attempt timed out.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-timeout-and-cancel-timeout-page-title = Bağlantı zaman aşımına uğradı
+# Browser tab title for the page shown on the computer when the device pairing attempt was cancelled.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-authority-timeout-and-cancel-cancelled-page-title = Eşleştirme iptal edildi
 
 ## ApproveSignIn page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device after scanning the pairing QR code
@@ -1963,6 +2056,9 @@ pair2-supplicant-approve-sign-in-heading = Eşitlemek için son bir adım
 pair2-supplicant-approve-sign-in-instruction = Girişi bilgisayarınızdan onaylayın.
 # Dismisses the pairing attempt
 pair2-supplicant-approve-sign-in-cancel-button = Vazgeç
+# Browser tab title for the page shown on the mobile device while the user approves the sign-in on their computer. "sync" is a verb, referring to syncing data between the user’s devices.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-approve-sign-in-page-title = Eşitlemek için son bir adım
 
 ## ConnectThisDevice page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device after scanning the pairing QR code
@@ -1977,6 +2073,9 @@ pair2-supplicant-connect-this-device-heading = Bu cihaz hesabınıza bağlansın
 pair2-supplicant-connect-this-device-connect-button = Bağla
 # Dismisses the pairing attempt
 pair2-supplicant-connect-this-device-cancel-button = Vazgeç
+# Browser tab title for the page shown on the mobile device where the user confirms connecting it to their account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-connect-this-device-page-title = Bu cihazı bağla
 
 ## DownloadFirefox page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device when pairing reaches a browser that is
@@ -2015,6 +2114,9 @@ pair2-supplicant-ready-to-scan-learn-more-link = Daha fazla bilgi al
 pair2-supplicant-sync-success-heading = Cihazınız bağlandı
 # "Syncing" here means copying data between the user's devices
 pair2-supplicant-sync-success-description-v2 = Eşitleme sürüyor. Eşitlenen verilerinizin görünmesi biraz zaman alabilir. Bu sırada gezinmeye devam edebilirsiniz.
+# Browser tab title for the page shown on the mobile device when it has been connected and syncing has started.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-sync-success-page-title = Cihaz bağlandı
 
 ## TimeoutAndCancel page - Part of the desktop-to-mobile pairing flow
 ## Users see this on their mobile device when pairing ends without connecting,
@@ -2030,6 +2132,12 @@ pair2-supplicant-timeout-and-cancel-cancelled-heading = Vazgeçildi
 pair2-supplicant-timeout-and-cancel-canceled-description = Dilediğiniz zaman cihaz bağlamak için bilgisayarınızdan <b>firefox.com/pair</b> adresini ziyaret edebilirsiniz.
 # Shown when the mobile browser is already signed in to an account, so pairing cannot sign it in to another one
 pair2-supplicant-timeout-and-cancel-signed-in-heading = Bu cihazdan zaten giriş yapılmış
+# Browser tab title for the page shown on the mobile device when the device pairing attempt timed out.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-timeout-and-cancel-timeout-page-title = Bağlantı zaman aşımına uğradı
+# Browser tab title for the page shown on the mobile device when the device pairing attempt was cancelled.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-timeout-and-cancel-cancelled-page-title = Eşleştirme iptal edildi
 
 ## Permissions page
 ## Users see this page during sign-in or sign-up when a relying party is not a
@@ -2044,6 +2152,9 @@ permissions-label-display-name = Görünen ad
 permissions-label-avatar = Hesap resmi
 permissions-continue-button = Devam et
 permissions-cancel-button = Vazgeç
+# Browser tab title for the page where the user reviews the profile information an app or service is asking to access.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+permissions-page-title = İzinleri gözden geçir
 
 ## ForcePasswordChange page
 ## Users are sent here when suspicious activity on the account requires a new password before they can continue.
@@ -2051,6 +2162,9 @@ permissions-cancel-button = Vazgeç
 force-password-change-heading = Lütfen parolanızı değiştirin
 force-password-change-info = { -product-mozilla-account }nızda şüpheli bir davranış tespit ettik. Hesabınızı korumak için lütfen yeni bir parola oluşturun. Tüm { -product-mozilla-account } hizmetlerinize tekrar giriş yapmak için bu parolayı kullanacaksınız.
 force-password-change-data-info = Eşitlenmiş geçmiş, yer imleri, hesaplar ve diğer kişisel veriler kaybolmaz.
+# Browser tab title for the page where the user must change their password because of suspicious activity on their account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+force-password-change-page-title = Parolanızı değiştirin
 
 ## ServiceWelcome page
 ## Shown to users after signup/signin for services like VPN
@@ -2112,6 +2226,9 @@ reset-password-complete-banner-message = Gelecekte sorun yaşamamak için { -pro
 # tab. Firefox will attempt to send the user back to their original tab to use an email mask after
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
 complete-reset-password-desktop-relay = { -brand-firefox }, giriş yaptıktan sonra sizi e-posta maskesi kullanmaya yönlendirecektir.
+# Browser tab title for the page where the user creates a new password while resetting it.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+complete-reset-password-page-title = Yeni parola oluşturun
 confirm-backup-code-reset-password-input-label = 10 karakterli kodu yazın
 confirm-backup-code-reset-password-confirm-button = Onayla
 confirm-backup-code-reset-password-subheader = Yedek kimlik doğrulama kodunu yazın
@@ -2153,12 +2270,18 @@ password-reset-forgot-heading = Parolanızı mı unuttunuz?
 password-reset-email-input =
     .label = E-posta adresinizi yazın
 password-reset-submit-button-2 = Devam et
+# Browser tab title for the page where the user starts a password reset by entering their email.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+password-reset-flow-page-title = Parolanızı sıfırlayın
 
 ## ResetPasswordConfirmed
 
 reset-password-complete-header = Parolanız sıfırlandı
 # $serviceName is a product name such as Monitor, Relay
 reset-password-confirmed-cta = { $serviceName } hizmetine devam et
+# Browser tab title for the page confirming that the user’s password was reset.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+reset-password-confirmed-page-title = Parola sıfırlandı
 
 ## Reset password recovery method page
 ## This page is shown to users when they are having trouble resetting their
@@ -2178,6 +2301,9 @@ password-reset-recovery-method-code-info =
 # Shown when a backend service fails and a code cannot be sent to the user's recovery phone.
 password-reset-recovery-method-send-code-error-heading = Kurtarma telefonunuza kod gönderilirken bir sorun oluştu
 password-reset-recovery-method-send-code-error-description = Lütfen daha sonra yeniden deneyin veya yedek kimlik doğrulama kodlarınızı kullanın.
+# Browser tab title for the page where the user chooses a recovery method to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+password-reset-recovery-method-page-title = Kurtarma yöntemiyle parolayı sıfırla
 
 ## ResetPasswordRecoveryPhone page
 
@@ -2199,10 +2325,16 @@ reset-password-recovery-phone-code-verification-error-heading = Kodunuz doğrula
 reset-password-recovery-phone-general-error-description = Lütfen daha sonra yeniden deneyin.
 reset-password-recovery-phone-invalid-code-error-description = Kod geçersiz veya süresi dolmuş.
 reset-password-recovery-phone-invalid-code-error-link = Bunun yerine yedek kimlik doğrulama kodları kullanılsın mı?
+# Browser tab title for the page where the user enters a code sent to their recovery phone to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+reset-password-recovery-phone-page-title = Kurtarma telefonuyla parolayı sıfırla
 reset-password-with-recovery-key-verified-page-title = Parola başarıyla sıfırlandı
 reset-password-complete-new-password-saved = Yeni parola kaydedildi!
 reset-password-complete-recovery-key-created = Yeni hesap kurtarma anahtarı oluşturuldu. Hemen indirip saklayın.
 reset-password-complete-recovery-key-download-info = Parolanızı unutursanız verilerinizi kurtarmak için bu anahtara sahip olmalısınız. <b>Şimdi indirip güvenli bir şekilde saklayın. Daha sonra bu sayfaya erişemeyeceksiniz.</b>
+# Browser tab title for the page where the user adds a hint for their new account recovery key.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+reset-password-with-recovery-key-verified-hint-page-title = Kurtarma anahtarı ipucu ekle
 
 ## ServerError page
 ## Shown when the server fails to handle a request
@@ -2210,6 +2342,9 @@ reset-password-complete-recovery-key-download-info = Parolanızı unutursanız v
 server-error-heading = Hata 500
 server-error-description = Ters giden bir şeyler var. Kendi kendimize haber verdik ve sorunu düzelteceğiz.
 server-error-home-button = Ana sayfa
+# Browser tab title for the page shown when the server fails to handle a request.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+server-error-page-title = Sunucu hatası
 
 ## CompleteSignin component
 
@@ -2222,11 +2357,25 @@ complete-signin-error-header = Doğrulama hatası
 # The user followed a signin confirmation link, but that link is expired and no longer valid
 signin-link-expired-header = Onay bağlantısının süresi dolmuş
 signin-link-expired-message-2 = Tıkladığınız bağlantının süresi dolmuş veya bağlantı daha önce kullanılmış.
+# Browser tab title for the page shown when something went wrong while confirming a sign-in from an emailed link.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+complete-signin-error-page-title = Giriş onayı hatası
+# Browser tab title for the page shown while a sign-in is being confirmed from an emailed link.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+complete-signin-validating-page-title = Giriş onaylanıyor
 
 ## Signin page
 
+# Browser tab title for the page where the user enters their password to sign in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-password-page-title = Parolanızı girin
+# Browser tab title for the sign-in page shown when the user already has a saved session on this device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-cached-page-title = Giriş yap
 # Strings within the <span> elements appear as a subheading.
 signin-password-needed-header-2 = <span>{ -product-mozilla-account }</span> parolanızı yazın
+# Submit button label when the sign-in turns Sync on (user was sent here to set up Sync, e.g. from pairing)
+signin-button-start-syncing = Eşitlemeyi başlat
 # $serviceName - the name of the service which the user authenticating for
 # For languages structured like English, the phrase can read "to continue to { $serviceName }"
 signin-subheader-without-logo-with-servicename = { $serviceName } hizmetine devam et
@@ -2266,6 +2415,9 @@ signin-bounced-message = { $email } adresine gönderdiğimiz onay e-postası ger
 signin-bounced-help = Bu e-posta adresi geçerliyse <linkExternal>bize haber verirseniz</linkExternal> hesabınızı açmanıza yardımcı olabiliriz.
 signin-bounced-create-new-account = Bu e-posta adresine artık ulaşamıyor musunuz? Yeni bir hesap açın
 back = Geri dön
+# Browser tab title for the page telling the user their account is locked because a confirmation email sent to them was returned.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-bounced-page-title = Hesap kilitlendi
 
 ## SigninPasskeyFallback page
 ## Users who authenticate with a passkey to access Sync must also enter their password.
@@ -2444,10 +2596,16 @@ signin-unblock-support-link = Neden böyle bir şey oldu?
 # tab. Firefox will attempt to send the user back to their original tab to use an email mask after
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
 signin-unblock-desktop-relay = { -brand-firefox }, giriş yaptıktan sonra sizi e-posta maskesi kullanmaya yönlendirecektir.
+# Browser tab title for the page where the user enters the authorization code emailed to them to approve a blocked sign-in attempt.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-unblock-page-title = Bu girişe izin ver
 
 ## ConfirmSignupCode page
 ## Users see this page after they have initiated account sign up,
 
+# Browser tab title for the page where the user enters the confirmation code emailed to them to finish signing up.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+confirm-signup-code-page-title-2 = E-postanızı doğrulayın
 # String within the <span> element appears on a separate line
 # If more appropriate in a locale, the string within the <span>, "for your { -product-mozilla-account }"
 # can stand alone as "{ -product-mozilla-account }"
@@ -2497,3 +2655,6 @@ signup-confirmed-sync-set-password-success-banner = Sync parolası oluşturuldu
 
 update-firefox-heading = { -brand-firefox } güncellemesi gerekiyor
 update-firefox-download-button = Son sürümü indir
+# Browser tab title for the page shown when the browser is too old to use a Mozilla account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+update-firefox-page-title = { -brand-firefox } güncellemesi gerekiyor

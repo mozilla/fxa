@@ -272,9 +272,9 @@ postAddPasskey-learn-more = Več o tem
 postAddPasskey-requested-from = To ste zahtevali z naslednje naprave:
 postAddPasskey-action = Upravljanje računa
 postAddPassword-subject = Geslo ustvarjeno
-postAddPassword-preview = Sedaj se lahko prijavite s svojim geslom
+postAddPassword-preview = Sedaj se lahko prijavite z geslom
 postAddPassword-title = Ustvarili ste geslo
-postAddPassword-description = Lahko sedaj za prijavo v svoj { -product-mozilla-account } uporabljate geslo.
+postAddPassword-description = Zdaj se lahko v svoj { -product-mozilla-account(sklon: "tozilnik") } prijavite z geslom.
 # Colon is followed by user device info on a separate line (e.g., "Firefox Nightly on Mac OSX 10.11")
 postAddPassword-requested-from = To ste zahtevali z naslednje naprave:
 postAddPassword-action = Upravljanje računa

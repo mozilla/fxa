@@ -66,6 +66,10 @@ app-logo-alt-3 =
 
 
 
+badge-beta = Beta
+badge-new = Ny
+
+
 resend-code-success-banner-heading = En ny kode ble sendt til e-posten din.
 resend-link-success-banner-heading = En ny lenke ble sendt til e-posten din.
 resend-success-banner-description = Legg til { $accountsEmail } i kontaktene dine for å sikre en problemfri levering.
@@ -788,6 +792,7 @@ page-passkey-add-cancel = Avbryt
 
 
 page-passkey-add-success = Passnøkkel opprettet
+page-passkey-add-error-system-v3 = Kunne ikke fullføre oppsettet av passnøkkelen. Prøv på nytt senere.
 
 
 recent-activity-title = Nylig kontoaktivitet
@@ -1040,6 +1045,7 @@ se-remove-email =
 se-refresh-email =
     .title = Oppdater e-postadresse
 se-unverified-2 = ubekreftet
+se-unverified-3 = Ubekreftet
 se-resend-code-2 = Bekreftelse kreves. <button>Send bekreftelseskoden på nytt</button> hvis den ikke er i innboksen eller spam-mappen din.
 se-make-primary = Gjør til primær
 se-default-content = Få tilgang til kontoen din hvis du ikke kan logge inn med den primære e-postadressen din.
@@ -1104,6 +1110,7 @@ auth-error-218 = Kan ikke fjerne gjenopprettingstelefonen, mangler reserve-auten
 auth-error-219 = Dette telefonnummeret er registrert med for mange kontoer. Prøv et annet nummer.
 auth-error-224 = Fant ikke passnøkkel
 auth-error-225 = Passnøkkelen er allerede registrert
+auth-error-226-2 = Grensen for antall passnøkler er nådd. Slett en for å opprette en ny.
 auth-error-227 = Passnøkkelautentisering mislyktes
 auth-error-228 = Registrering av passnøkkel mislyktes
 auth-error-233 = For å opprette en passnøkkel må du konfigurere skjermlås, PIN-kode, fingeravtrykk eller ansiktsgjenkjenning på enheten eller sikkerhetsnøkkelen. Prøv deretter på nytt.
@@ -1131,12 +1138,22 @@ recovery-phone-number-ending-digits = Nummer som slutter på { $lastFourPhoneNum
 oauth-error-1000 = Noe gikk galt. Lukk denne fanen og prøv på nytt.
 
 
+passkey-registration-canceled-v3 = Oppsettet av passnøkkel ble avbrutt. Prøv på nytt.
+passkey-registration-error-try-again = Kunne ikke fullføre oppsettet av passnøkkelen. Prøv på nytt.
+passkey-registration-error-not-allowed-existing-v2 = Kunne ikke fullføre oppsettet av passnøkkelen. Denne passnøkkelen er kanskje allerede registrert.
+passkey-registration-error-timeout-v2 = Det oppstod et tidsavbrudd under oppsettet av passnøkkelen. Prøv på nytt.
+passkey-registration-error-not-supported-v3 = Nettleseren eller enheten din støtter kanskje ikke passnøkler.
 passkey-registration-error-not-supported-link = Les mer
+passkey-registration-error-could-not-complete-v2 = Kunne ikke fullføre oppsettet av passnøkkelen.
 passkey-registration-error-could-not-complete-link = Les mer
+passkey-registration-error-invalid-state-v2 = Kunne ikke fullføre oppsettet av passnøkkelen. Denne passnøkkelen er allerede registrert.
+passkey-registration-error-constraint-v2 = Kunne ikke fullføre oppsettet av passnøkkelen. Prøv på nytt med en annen autentiseringsløsning.
 passkey-authentication-trouble-heading = Kunne ikke logge inn med en passnøkkel
 passkey-authentication-trouble-description = Prøv på nytt eller bruk en annen påloggingsmetode.
 passkey-authentication-trouble-link = Slik bruker du passnøkler
 passkey-authentication-error-timeout-v2 = Tidsavbrudd ved pålogging med passnøkkel. Prøv på nytt.
+passkey-authentication-error-not-supported-v3 = Nettleseren eller enheten din støtter kanskje ikke passnøkler.
+passkey-authentication-error-not-found-v2 = Passnøkkelen ble ikke gjenkjent. Prøv å logge inn med en annen metode.
 
 
 connect-another-device-signed-in-header = Du er logget inn på { -brand-firefox }
@@ -1200,8 +1217,13 @@ inline-recovery-key-setup-download-info = Oppbevar denne nøkkelen et sted du hu
 inline-recovery-key-setup-hint-header = Sikkerhetsanbefaling
 inline-recovery-key-setup-create-page-title = Opprett en kontogjenopprettingsnøkkel
 inline-recovery-key-setup-download-page-title = Last ned kontogjenopprettingsnøkkelen
+inline-recovery-key-setup-hint-page-title = Legg til et hint for gjenopprettingsnøkkelen
+inline-recovery-setup-choice-page-title = Velg en gjenopprettingsmetode
 inline-recovery-setup-download-codes-page-title = Lagre reservekodene dine
 inline-recovery-setup-confirm-code-page-title = Bekreft en reservekode
+inline-recovery-setup-phone-number-page-title = Legg til en gjenopprettingstelefon
+inline-recovery-setup-phone-code-page-title = Bekreft gjenopprettingstelefonen din
+inline-recovery-setup-complete-page-title = Totrinns-autentisering på
 
 
 inline-totp-setup-cancel-setup-button = Avbryt oppsett
@@ -1221,16 +1243,20 @@ inline-totp-setup-security-code-placeholder = Autentiseringskode
 inline-totp-setup-code-required-error = Autentiseringskode kreves
 tfa-qr-code-alt = Bruk koden { $code } for å sette opp totrinns-autentisering i støttede apper.
 inline-totp-setup-page-title = Totrinns-autentisering
+inline-totp-setup-intro-page-title = Konfigurer totrinns-autentisering
+inline-totp-setup-enrol-page-title = Koble til autentiseringsappen din
 
 
 page-not-found-heading = Fant ikke siden
 page-not-found-description = Den forespurte siden ble ikke funnet. Vi har blitt varslet, og vil fikse de lenker som ikke virker.
 page-not-found-home-button = Hjem
+page-not-found-page-title = Fant ikke siden
 
 
 pair-auth-allow-heading-text = Logget du akkurat inn på { -brand-firefox }?
 pair-auth-allow-confirm-button = Ja, godkjenn enheten
 pair-auth-allow-refuse-device-link = Hvis det ikke var deg, <a>endre passordet ditt</a>
+pair-auth-allow-page-title = Godkjenn { -brand-firefox }-pålogging
 
 
 pair-auth-complete-heading = Enhet tilkoblet
@@ -1243,6 +1269,8 @@ pair-auth-complete-manage-devices-link = Behandle enheter
 pair-auth-complete-send-tab-heading = Du er klar til å sende noen faner
 pair-auth-complete-send-tab-device-connected = { $deviceFamily } for { $deviceOS } er tilkoblet.
 pair-auth-complete-send-tab-benefits = Du kan umiddelbart sende åpne faner, passord og bokmerker mellom enheter.
+pair-auth-complete-page-title = Enhet tilkoblet
+pair-auth-complete-send-tab-page-title = Klar til å sende faner
 
 
 auth-totp-heading-w-default-service = Skriv inn autentiseringskoden <span>for å fortsette til kontoinnstillingene</span>
@@ -1251,9 +1279,11 @@ auth-totp-instruction = Åpne autentiseringsappen din og skriv inn autentisering
 auth-totp-input-label = Skriv inn 6-sifret kode
 auth-totp-confirm-button = Bekreft
 auth-totp-code-required-error = Autentiseringskode kreves
+auth-totp-page-title = Koble til med totrinns-autentisering
 
 
 pair-wait-for-supp-heading-text = Godkjenning kreves nå <span>fra den andre enheten din</span>
+pair-wait-for-supp-page-title = Godkjenn på den andre enheten din
 
 
 pair-failure-header-v2 = Enhetsparing mislyktes
@@ -1484,6 +1514,7 @@ confirm-reset-password-code-input-group-label = Skriv inn 8-sifret kode innen 10
 confirm-reset-password-otp-submit-button = Fortsett
 confirm-reset-password-otp-resend-code-button = Send koden på nytt
 confirm-reset-password-otp-different-account-link = Bruk en annen konto
+confirm-reset-password-with-code-page-title = Sjekk e-posten din for å tilbakestille passordet ditt
 
 
 confirm-totp-reset-password-header = Tilbakestill passordet ditt
@@ -1493,6 +1524,7 @@ confirm-totp-reset-password-trouble-code = Har du problemer med å oppgi kode?
 confirm-totp-reset-password-confirm-button = Bekreft
 confirm-totp-reset-password-input-label-v2 = Skriv inn 6-sifret kode
 confirm-totp-reset-password-use-different-account = Bruk en annen konto
+confirm-totp-reset-password-page-title = Tilbakestill passord med totrinns-autentisering
 
 
 password-reset-flow-heading = Tilbakestill passordet ditt
@@ -1507,6 +1539,7 @@ password-reset-flow-page-title = Tilbakestill passord
 
 reset-password-complete-header = Passordet ditt er tilbakestilt
 reset-password-confirmed-cta = Fortsett til { $serviceName }
+reset-password-confirmed-page-title = Tilbakestilling av passord fullført
 
 
 password-reset-recovery-method-header = Tilbakestill passord
@@ -1521,6 +1554,7 @@ password-reset-recovery-method-code-info =
     }
 password-reset-recovery-method-send-code-error-heading = Det oppstod et problem da en kode skulle sendes til gjenopprettingstelefonen din
 password-reset-recovery-method-send-code-error-description = Prøv igjen senere, eller bruk reserve-autentiseringskodene dine.
+password-reset-recovery-method-page-title = Tilbakestill passord med en gjenopprettingsmetode
 
 
 reset-password-recovery-phone-flow-heading = Tilbakestill passord
@@ -1536,6 +1570,7 @@ reset-password-recovery-phone-code-verification-error-heading = Det oppstod et p
 reset-password-recovery-phone-general-error-description = Prøv igjen senere.
 reset-password-recovery-phone-invalid-code-error-description = Koden er ugyldig eller utløpt.
 reset-password-recovery-phone-invalid-code-error-link = Bruk reserve-autentiseringskoder i stedet?
+reset-password-recovery-phone-page-title = Tilbakestill passord med gjenopprettingstelefon
 reset-password-with-recovery-key-verified-page-title = Passordet er tilbakestilt
 reset-password-complete-new-password-saved = Nytt passord lagret!
 reset-password-complete-recovery-key-created = Ny kontogjenopprettingsnøkkel er opprettet. Last ned og oppbevar den nå.
@@ -1543,6 +1578,7 @@ reset-password-complete-recovery-key-download-info =
     Denne nøkkelen er viktig for
     datagjenoppretting hvis du glemmer passordet ditt. <b>Last ned og lagre den sikkert
     nå, da du ikke vil kunne få tilgang til denne siden igjen senere.</b>
+reset-password-with-recovery-key-verified-hint-page-title = Legg til et hint for gjenopprettingsnøkkelen
 
 
 server-error-heading = Feil 500
@@ -1556,8 +1592,13 @@ validating-signin = Validerer innlogging …
 complete-signin-error-header = Bekreftelsesfeil
 signin-link-expired-header = Bekreftelseslenken er utløpt
 signin-link-expired-message-2 = Lenken du klikket på er utløpt eller har allerede blitt brukt.
+complete-signin-error-page-title = Feil ved bekreftelse av innlogging
+complete-signin-validating-page-title = Bekrefter innlogging
 
 
+signin-password-page-title = Skriv inn passordet ditt
+signin-cached-page-title = Logg inn
+signin-alternative-auth-page-title = Velg en innloggingsmetode
 signin-password-needed-header-2 = Skriv inn passordet ditt <span>for { -product-mozilla-account } din</span>
 signin-button-start-syncing = Start synkronisering
 signin-subheader-without-logo-with-servicename = Fortsett til { $serviceName }
@@ -1581,11 +1622,13 @@ report-signin-body = Du har fått e-post om forsøk på å få tilgang til konto
 report-signin-submit-button = Rapporter aktivitet
 report-signin-support-link = Hvorfor skjer dette?
 report-signin-error = Beklager, det oppstod et problem under innsending av rapporten.
+report-signin-page-title = Rapporter uautorisert innlogging
 signin-bounced-header = Beklager. Vi har låst kontoen din.
 signin-bounced-message = Bekreftelsesmeldingen vi sendte til { $email } ble returnert, og vi har låst kontoen din for å beskytte dataene dine i { -brand-firefox }.
 signin-bounced-help = Om dette er en gyldig e-postadresse, <linkExternal>la oss få vite det</linkExternal> slik at vi kan hjelpe deg med å låse opp kontoen din.
 signin-bounced-create-new-account = Har du ikke lenger denne e-postadressen? Lag en ny konto
 back = Tilbake
+signin-bounced-page-title = Konto låst
 
 
 signin-passkey-fallback-header = Fullfør innloggingen
@@ -1599,6 +1642,7 @@ signin-passkey-fallback-no-prf-description = Denne nettleseren eller enheten kan
 signin-passkey-fallback-unwrap-failed-heading = Passnøkkelen din kunne ikke låse opp synkroniseringen
 signin-passkey-fallback-unwrap-failed-description = Noe gikk galt, så du trenger passordet ditt denne gangen.
 signin-passkey-fallback-wrap-unusable-link = Les mer
+signin-passkey-fallback-page-title = Skriv inn passordet ditt for å synkronisere
 
 
 signin-passwordless-code-heading = Skriv inn bekreftelseskode
@@ -1626,6 +1670,8 @@ signup-passwordless-code-subheading = Registrering tar bare ett trinn når du br
 
 
 signin-passwordless-totp-required = Totrinns-autentisering er aktivert på kontoen din. Logg inn med passordet ditt.
+signin-passwordless-code-page-title = Logg inn med e-postkode
+signup-passwordless-code-page-title = Registrer deg med e-postkode
 
 
 signin-recovery-method-header = Logg inn
@@ -1640,6 +1686,7 @@ signin-recovery-method-code-info-v2 =
     }
 signin-recovery-method-send-code-error-heading = Det oppstod et problem da en kode skulle sendes til gjenopprettingstelefonen din
 signin-recovery-method-send-code-error-description = Prøv igjen senere, eller bruk reserve-autentiseringskodene dine.
+signin-recovery-method-page-title = Logg på med en gjenopprettingsmetode
 
 
 signin-recovery-code-heading = Logg inn
@@ -1669,10 +1716,12 @@ signin-recovery-phone-general-error-description = Prøv igjen senere.
 signin-recovery-phone-invalid-code-error-description = Koden er ugyldig eller utløpt.
 signin-recovery-phone-invalid-code-error-link = Bruk reserve-autentiseringskoder i stedet?
 signin-recovery-phone-success-message = Logget inn. Begrensninger kan gjelde hvis du bruker gjenopprettingstelefonen din igjen.
+signin-recovery-phone-page-title = Logg på med gjenopprettingstelefon
 
 
 signin-reported-header = Takk for din årvåkenhet
 signin-reported-message = Teamet vårt er varslet. Rapporter som denne hjelper oss med å avverge inntrengere.
+signin-reported-page-title = Innlogging rapportert
 
 
 signin-token-code-heading-2 = Skriv inn bekreftelseskoden<span> for { -product-mozilla-account }en din</span>
@@ -1689,6 +1738,7 @@ signin-token-code-resend-code-countdown =
 signin-token-code-required-error = Bekreftelseskode kreves
 signin-token-code-resend-error = Noe gikk galt. En ny kode kunne ikke sendes.
 signin-token-code-instruction-desktop-relay = { -brand-firefox } vil prøve å sende deg tilbake til å bruke et e-postalias etter at du har logget inn.
+signin-token-code-page-title = Bekreft innlogging med e-postkode
 
 
 signin-totp-code-header = Logg inn
@@ -1704,6 +1754,7 @@ signin-totp-code-other-account-link = Bruk en annen konto
 signin-totp-code-recovery-code-link = Har du problemer med å oppgi kode?
 signin-totp-code-required-error = Autentiseringskode kreves
 signin-totp-code-desktop-relay = { -brand-firefox } vil prøve å sende deg tilbake til å bruke et e-postalias etter at du har logget inn.
+signin-totp-code-page-title = Logg inn med totrinns-autentisering
 
 
 signin-unblock-header = Godkjenn denne innloggingen
@@ -1716,8 +1767,10 @@ signin-unblock-code-incorrect-format-2 = Godkjenningskoden kan bare inneholde bo
 signin-unblock-resend-code-button = Ikke i innboks eller mappen for uønsket e-post (spam)? Send på nytt
 signin-unblock-support-link = Hvorfor skjer dette?
 signin-unblock-desktop-relay = { -brand-firefox } vil prøve å sende deg tilbake til å bruke et e-postalias etter at du har logget inn.
+signin-unblock-page-title = Godkjenn denne innloggingen
 
 
+confirm-signup-code-page-title-2 = Bekreft e-postadressen din
 confirm-signup-code-heading-2 = Skriv inn bekreftelseskoden <span>for { -product-mozilla-account }en din</span>
 confirm-signup-code-instruction-v2 = Skriv inn koden som ble sendt til <email>{ $email }</email> innen 5 minutter.
 confirm-signup-code-input-label = Skriv inn 6-sifret kode
@@ -1740,6 +1793,7 @@ signup-relay-info = Et passord er nødvendig for å administrere e-postalias på
 signup-sync-info = Synkroniser passordene, bokmerkene og mer overalt hvor du bruker { -brand-firefox }.
 signup-sync-info-with-payment = Synkroniser passordene, betalingsmåter, bokmerkene og mer overalt hvor du bruker { -brand-firefox }.
 signup-change-email-link = Endre e-postadresse
+signup-page-title = Opprett kontoen din
 
 
 signup-confirmed-sync-header = Synkronisering er slått på
@@ -1750,8 +1804,10 @@ signup-confirmed-sync-description-v2 = Passordene, adressene, bokmerkene, histor
 signup-confirmed-sync-add-device-link = Legg til en annen enhet
 signup-confirmed-sync-manage-sync-button = Behandle synkronisering
 signup-confirmed-sync-set-password-success-banner = Synkroniseringspassord opprettet
+signup-confirmed-sync-page-title = Synkronisering er slått på
 
 
 update-firefox-heading = { -brand-firefox } må oppdateres
 update-firefox-description = Din { -product-mozilla-account } bruker funksjoner som ikke støttes i din versjon av { -brand-firefox }. Last ned og installer den nyeste versjonen av { -brand-firefox } for å fortsette.
 update-firefox-download-button = Last ned siste
+update-firefox-page-title = { -brand-firefox }-oppdatering kreves

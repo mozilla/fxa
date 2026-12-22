@@ -273,6 +273,13 @@ postAddPasskey-sync-note = Nota, tu contrasigno continuara a esser requirite pro
 postAddPasskey-learn-more = Pro saper plus
 postAddPasskey-requested-from = Tu lo ha requirite ab:
 postAddPasskey-action = Gerer le conto
+postAddPassword-subject = Contrasigno create
+postAddPassword-preview = Ora tu pote acceder con tu contrasigno
+postAddPassword-title = Tu creava un contrasigno
+postAddPassword-description = Ora tu pote usar tu contrasigno pro acceder a tu { -product-mozilla-account }.
+# Colon is followed by user device info on a separate line (e.g., "Firefox Nightly on Mac OSX 10.11")
+postAddPassword-requested-from = Tu lo requireva de:
+postAddPassword-action = Gerer conto
 postAddRecoveryPhone-subject = Telephono de recuperation addite
 postAddRecoveryPhone-preview = Conto protegite per authentication a duo passos
 postAddRecoveryPhone-title-v2 = Tu addeva un numero de telephono de recuperation

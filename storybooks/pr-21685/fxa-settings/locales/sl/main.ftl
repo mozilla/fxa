@@ -920,7 +920,7 @@ page-passkey-add-cancel = Prekliči
 
 
 page-passkey-add-success = Ključ za dostop ustvarjen
-page-passkey-add-error-system-v3 = Nastavitev gesla ni bila končana. Poskusite znova pozneje.
+page-passkey-add-error-system-v3 = Nastavitev ključa za dostop se ni dokončala. Poskusite znova pozneje.
 
 
 recent-activity-title = Nedavna dejavnost v računu
@@ -1180,7 +1180,7 @@ se-remove-email =
 se-refresh-email =
     .title = Osveži e-poštni naslov
 se-unverified-2 = nepotrjeno
-se-unverified-3 = Nepotrjeno
+se-unverified-3 = Nepotrjen
 se-resend-code-2 =
     Potrebna je potrditev. <button>Ponovno pošlji potrditveno kodo</button>,
     če ni prispela med prejeto ali neželeno pošto.
@@ -1253,7 +1253,7 @@ auth-error-218 = Telefonske številke za obnovitev ni mogoče odstraniti, ker ma
 auth-error-219 = To telefonsko številko je registriralo preveč računov. Poskusite z drugo številko.
 auth-error-224 = Ključa za dostop ni bilo mogoče najti
 auth-error-225 = Ključ za dostop je že registriran
-auth-error-226-2 = Dosežena omejitev gesel. Izbrišite enega, da ustvarite drugega.
+auth-error-226-2 = Dosegli ste največje možno število ključev za dostop. Če želite ustvariti novega, enega izbrišite.
 auth-error-227 = Overjanje s ključem za dostop ni uspelo
 auth-error-228 = Registracija ključa za dostop ni uspela
 auth-error-233 = Če želite ustvariti geslo, nastavite zaklepanje zaslona, PIN, prstni odtis ali prepoznavanje obraza v napravi ali varnostni ključ. Nato poskusite znova.
@@ -1281,22 +1281,22 @@ recovery-phone-number-ending-digits = Številka, ki se končuje na { $lastFourPh
 oauth-error-1000 = Nekaj je šlo narobe. Zaprite ta zavihek in poskusite znova.
 
 
-passkey-registration-canceled-v3 = Nastavitev gesla preklicana. Poskusite znova.
-passkey-registration-error-try-again = Nastavitev gesla ni bila končana. Poskusite znova.
-passkey-registration-error-not-allowed-existing-v2 = Nastavitev gesla ni bila končana. To geslo je morda že registrirano.
-passkey-registration-error-timeout-v2 = Nastavitev gesla je potekla. Poskusite znova.
-passkey-registration-error-not-supported-v3 = Vaš brskalnik ali naprava morda ne podpirata gesel.
+passkey-registration-canceled-v3 = Nastavitev ključa za dostop preklicana. Poskusite znova.
+passkey-registration-error-try-again = Nastavitev ključa za dostop se ni dokončala. Poskusite znova.
+passkey-registration-error-not-allowed-existing-v2 = Nastavitve ključa za dostop ni bilo mogoče dokončati. Ta ključ je morda že registriran.
+passkey-registration-error-timeout-v2 = Čas za nastavitev ključa za dostop je potekel. Poskusite znova.
+passkey-registration-error-not-supported-v3 = Vaš brskalnik ali naprava morda ne podpira ključev za dostop.
 passkey-registration-error-not-supported-link = Več o tem
-passkey-registration-error-could-not-complete-v2 = Nastavitev gesla ni bila končana.
+passkey-registration-error-could-not-complete-v2 = Nastavitve ključev za dostop ni bilo mogoče dokončati.
 passkey-registration-error-could-not-complete-link = Več o tem
-passkey-registration-error-invalid-state-v2 = Nastavitev gesla ni bila končana. To geslo je že registrirano.
-passkey-registration-error-constraint-v2 = Nastavitev gesla ni bila končana. Poskusite znova z drugim overiteljem.
+passkey-registration-error-invalid-state-v2 = Nastavitve ključa za dostop ni bilo mogoče dokončati. Ta ključ je že registriran.
+passkey-registration-error-constraint-v2 = Nastavitve ključa za dostop ni bilo mogoče dokončati. Poskusite znova z drugačnim shranjevanjem ključa.
 passkey-authentication-trouble-heading = Prijava z geslom ni mogoča
 passkey-authentication-trouble-description = Poskusite znova ali uporabite drugo možnost prijave.
 passkey-authentication-trouble-link = Kako uporabljati gesla
 passkey-authentication-error-timeout-v2 = Čas za prijavo z geslom je potekel. Poskusite znova.
-passkey-authentication-error-not-supported-v3 = Vaš brskalnik ali naprava morda ne podpirata gesel.
-passkey-authentication-error-not-found-v2 = Geslo ni prepoznano. Poskusite se prijaviti na drug način.
+passkey-authentication-error-not-supported-v3 = Vaš brskalnik ali naprava morda ne podpira ključev za dostop.
+passkey-authentication-error-not-found-v2 = Ključ za dostop ni prepoznan. Poskusite se prijaviti na drug način.
 
 
 connect-another-device-signed-in-header = Prijavljeni ste v { -brand-firefox }
@@ -1372,9 +1372,9 @@ inline-recovery-setup-complete-page-title = Overitev v dveh korakih vklopljena
 inline-totp-setup-cancel-setup-button = Ne nastavi
 inline-totp-setup-continue-button = Nadaljuj
 inline-totp-setup-add-security-link = Okrepite varnost svojega računa z zahtevanjem overitvenih kod iz ene od <authenticationAppsLink>naslednjih aplikacij za overitev</authenticationAppsLink>.
-inline-totp-setup-enable-two-step-authentication-default-header-2 = Omogočite overjanje v dveh korakih <span>za nadaljevanje na nastavitve računa</span>
+inline-totp-setup-enable-two-step-authentication-default-header-2 = Omogočite overjanje v dveh korakih <span>za nadaljevanje v nastavitve računa</span>
 inline-totp-setup-enable-two-step-authentication-custom-header-2 = Omogočite overjanje v dveh korakih <span>za nadaljevanje na { $serviceName }</span>
-inline-totp-setup-ready-button = V stanju pripravljenosti.
+inline-totp-setup-ready-button = Pripravljeno
 inline-totp-setup-show-qr-custom-service-header-2 = Skenirajte overitveno kodo <span>za nadaljevanje na { $serviceName }</span>
 inline-totp-setup-no-qr-custom-service-header-2 = Ročno vnesite kodo <span>za nadaljevanje na { $serviceName }</span>
 inline-totp-setup-show-qr-default-service-header-2 = Skenirajte overitveno kodo <span>za nadaljevanje v nastavitve računa</span>

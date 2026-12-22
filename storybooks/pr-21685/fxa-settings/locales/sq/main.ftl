@@ -1071,6 +1071,26 @@ pair-wait-for-auth-heading-text = Miratim i domosdoshëm tani <span>që nga paji
 
 pair-unsupported-header = Çiftoji duke përdorur një aplikacion
 pair-unsupported-message = Përdorët kamerën e sistemit? Duhet të bëni çiftim që nga brenda aplikacionit { -brand-firefox }.
+pair-unsupported-desktop-firefox-fallback-page-title = Diç shkoi ters
+
+
+pair2-authority-continue-on-mobile-cancel-button = Anuloje
+
+
+pair2-authority-scan-qr-skip-button = Hëpërhë anashkaloje
+
+
+pair2-authority-timeout-and-cancel-try-again-button = Riprovoni
+
+
+pair2-supplicant-approve-sign-in-cancel-button = Anuloje
+
+
+permissions-label-email = Adresë email
+permissions-label-display-name = Emër në ekran
+permissions-label-avatar = Foto llogarie
+permissions-continue-button = Vazhdo
+permissions-cancel-button = Anuloje
 
 
 service-welcome-signup-success-banner = { -product-mozilla-account } u ripohua
@@ -1130,6 +1150,7 @@ confirm-totp-reset-password-use-different-account = Përdorni një llogari tjet�
 
 
 password-reset-flow-heading = Ricaktoni fjalëkalimin tuaj
+password-reset-forgot-heading = Harruat fjalëkalimin?
 password-reset-email-input =
     .label = Jepni email-in tuaj
 password-reset-submit-button-2 = Vazhdo
@@ -1182,6 +1203,8 @@ signin-link-expired-header = Lidhje ripohimi e skaduar
 signin-link-expired-message-2 = Lidhja që klikuat, ka skaduar, ose është përdorur tashmë.
 
 
+signin-password-page-title = Jepni fjalëkalimin tuaj
+signin-cached-page-title = Hyni
 signin-password-needed-header-2 = Jepni fjalëkalimin tuaj <span>për { -product-mozilla-account } tuaj</span>
 signin-subheader-without-logo-with-servicename = Vazhdoni te { $serviceName }
 signin-subheader-without-logo-default = Vazhdoni te rregullime llogarie
@@ -1216,6 +1239,8 @@ signin-passkey-fallback-heading = Që të bëhet njëkohësimi, jepni fjalëkali
 signin-passkey-fallback-body = Që të ruhen të parrezik të dhënat tuaja, ju duhet të jepni fjalëkalimin tuaj, kur përdorni këtë kyçkalim.
 signin-passkey-fallback-password-label = Fjalëkalim
 signin-passkey-fallback-continue = Vazhdo
+signin-passkey-fallback-wrap-unusable-link = Mësoni më tepër
+signin-passkey-fallback-page-title = Që të bëhet njëkohësimi, jepni fjalëkalimin tuaj
 
 
 signin-passwordless-code-heading = Jepni kodin e ripohimit
@@ -1225,6 +1250,7 @@ signin-passwordless-code-instruction =
         [one] Jepni brenda { $expirationMinutes } minute kodin që u dërgua te <email>{ $email }</email>
        *[other] Jepni brenda { $expirationMinutes } minutash kodin që u dërgua te <email>{ $email }</email>
     }
+signin-passwordless-code-input-label-v2 = Jepni kodin 6-shifror
 signin-passwordless-code-confirm-button = Ripohojeni
 signin-passwordless-code-required-error = Lypset kod ripohimi
 signin-passwordless-code-expired = Skadoi kodi?
@@ -1365,3 +1391,4 @@ signup-confirmed-sync-description-v2 = Fjalëkalimet tuaj, adresa, faqerojtës, 
 signup-confirmed-sync-add-device-link = Shtoni pajisje tjetër
 signup-confirmed-sync-manage-sync-button = Administroni njëkohësim
 signup-confirmed-sync-set-password-success-banner = U krijua fjalëkalim njëkohësimesh
+signup-confirmed-sync-page-title = Njëkohësimi është i aktivizuar
