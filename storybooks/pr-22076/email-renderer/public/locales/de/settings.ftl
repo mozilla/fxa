@@ -1379,7 +1379,7 @@ passkey-row-info-link-2 = Weitere Informationen
 passkey-row-max-limit-banner =
     { $count ->
         [one] Sie haben alle { $count } Passkeys verwendet. Löschen Sie einen Passkey, um einen neuen zu erstellen.
-       *[other] Sie haben alle { $count } Passkeys verwendet. Löschen Sie einen Passkeys, um einen neuen zu erstellen.
+       *[other] Sie haben alle { $count } Passkeys verwendet. Löschen Sie einen Passkey, um einen neuen zu erstellen.
     }
 # Tooltip shown on the disabled Create button when the passkey limit is reached
 passkey-row-max-limit-disabled-reason = Sie haben die maximale Anzahl an Passkeys erreicht.

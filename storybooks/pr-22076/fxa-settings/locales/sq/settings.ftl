@@ -3,6 +3,14 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 
+## Badge component
+## A small inline label for a short status or descriptor.
+
+# Label of a badge that marks a feature as in beta
+badge-beta = Beta
+# Label of a badge that marks a feature as new
+badge-new = E re
+
 ## Banner component
 
 resend-code-success-banner-heading = Te email-i juaj u dërgua një kod i ri.
@@ -20,6 +28,9 @@ button-back-title = Mbrapsht
 ## Clicking on this button downloads a plain text file that contains the user's account recovery key
 ## The account recovery key can be used to recover data when users forget their account password
 
+# Button to download the account recovery key as a plain text file and navigate to the next step
+# The next (and final) step is an optional prompt to save a storage hint
+recovery-key-download-button-v4 = Shkarkoje dhe vazhdo
 # Error message shown in a banner if the account recovery key download failed.
 # The id keeps "pdf" from when this was a PDF, to preserve existing translations.
 recovery-key-pdf-download-error = Na ndjeni, pati një problem me shkarkimin e kyçit tuaj të rimarrjes së llogarisë.
@@ -32,6 +43,13 @@ button-passkey-signin = Hyni me kyçkalim
 # device prompt/pop-up with authentication options (or message indicating that
 # no passkeys are available).
 button-passkey-signin-loading = Po hyhet në mënyrë të siguruar…
+
+## Dark mode toggle
+
+dark-mode-toggle-light = E çelët
+dark-mode-toggle-dark = E errët
+dark-mode-toggle-system = E sistemit
+dark-mode-toggle-label = Ndërro temë
 
 ## Tooltip notifications for actions performed on account recovery keys or one-time use codes
 
@@ -88,9 +106,35 @@ device-info-block-location-unknown = Vendndodhje e panjohur
 # Variable { $browserName } is the browser that created the request (e.g., Firefox)
 # Variable { $genericOSName } is the name of the operating system that created the request (e.g., MacOS, Windows, iOS)
 device-info-browser-os = { $browserName } në { $genericOSName }
+# Variable { $browserName } is the browser that created the request (e.g., Firefox)
+# Variable { $deviceName } is the user-chosen name of the device that created the request (e.g., Laurel's MacBook Pro)
+device-info-browser-device = { $browserName } te { $deviceName }
 # Variable { $ipAddress } represents the IP address where the request originated
 # The IP address is a string of numbers separated by periods (e.g., 192.158.1.38)
 device-info-ip-address = Adresë IP: { $ipAddress }
+
+## Firefox Promo Banner component
+## Shown at the top of settings to promote installing Firefox on mobile (when
+## the user is on Firefox) or switching to Firefox (on other browsers).
+
+firefox-promo-banner-mobile-heading = Merreni { -brand-firefox }-in kudo që gjendeni
+firefox-promo-banner-mobile-cta = Lidhni një pajisje
+firefox-promo-banner-switch-cta = Hidhuni në { -brand-firefox }
+
+## Footer
+
+# Accessible name of the navigation landmark that holds the footer links
+footer-nav-label = Fundfaqe
+# Link to the Mozilla accounts help site
+footer-help-link = Ndihmë
+# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
+footer-preferences-button = Gjuhë dhe temë
+# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
+footer-preferences-button-language = Gjuhë
+# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+footer-preferences-button-theme = Temë
+# Label for the group of theme choices: System, Light, Dark
+footer-theme-legend = Temë
 
 ## FormPasswordInlineCriteria
 
@@ -104,6 +148,9 @@ form-password-with-inline-criteria-reset-new-password =
 form-password-with-inline-criteria-confirm-password =
     .label = Ripohoni fjalëkalimin
 form-password-with-inline-criteria-reset-submit-button = Krijoni fjalëkalim të ri
+form-password-with-inline-criteria-old-password-label =
+    .label = Fjalëkalimi i vjetër
+form-password-with-inline-criteria-change-password-submit-button = Ndryshoni fjalëkalimin
 form-password-with-inline-criteria-set-password-new-password-label =
     .label = Fjalëkalim
 form-password-with-inline-criteria-set-password-confirm-password-label =
@@ -189,6 +236,9 @@ close-icon-aria-label =
 # Used to decorate a code you enter for verification purposes
 code-icon-aria-label =
     .aria-label = Kod
+# Used to decorate an edit or rename control
+edit-icon-aria-label =
+    .aria-label = Përpunoni
 error-icon-aria-label =
     .aria-label = Gabim
 # Used as information icon for informative messaging
@@ -239,6 +289,13 @@ confetti-falling-image-aria-label =
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
 vpn-welcome-image-aria-label =
     .aria-label = Dritare { -brand-firefox }-i me një stemë rrethore e cila shfaq një shenjë dhe të gjelbër dhe “VPN,” për të treguar që VPN-ja është aktive.
+# Aria label for the Firefox logo and wordmark shown together as a brand lockup
+firefox-wordmark-image-aria-label =
+    .aria-label = Stemë { -brand-firefox }-i
+# This id is referenced by `PasswordSuccessImage` but was never added here, so
+# the aria-label has been falling back to English in every locale.
+password-success-image-aria-label =
+    .aria-label = Ilustrim për të paraqitur një ndryshim të suksesshëm fjalëkalimi.
 
 ## InlineRecoveryKeySetupCreate component
 ## Users see this view when we prompt them to generate an account recovery key
@@ -307,6 +364,23 @@ locale-toggle-select-label = Përzgjidhni gjuhë
 locale-toggle-browser-default = Parazgjedhje shfletuesi
 # Users will see this heading when the URL or network request is malformed, e.g. a query parameter is required and is invalid
 error-bad-request = Kërkesë e Gabuar
+# Browser tab title for the page shown when the URL or network request is malformed, e.g. a required query parameter is invalid.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+error-bad-request-page-title = Kërkesë e gabuar
+
+## PairUnsupportedHint - Part of the desktop-to-mobile pairing flow
+## Users see this on their mobile device when they open the pairing link
+## outside the Firefox app. It tells them how to finish pairing in Firefox.
+
+pair-unsupported-hint-heading = Përfundoni çiftimin te aplikacioni
+# Shown first when the page is open inside another app, which the user must close
+pair-unsupported-hint-step-close-page = Mbylle këtë faqe
+# <b> emphasises the name of the button the user taps in Firefox
+pair-unsupported-hint-step-app-menu = Prekni <b>menunë e aplikacionit</b>
+# <b> emphasises the name of the menu item the user taps in Firefox
+pair-unsupported-hint-step-sign-in = <b>Bëni hyrjen</b>, mandej skanoni kodin
+# Opens a Mozilla support article about connecting a device without a QR code
+pair-unsupported-hint-learn-more-link = Mësoni më tepër
 
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
@@ -318,6 +392,20 @@ password-strength-inline-not-email = Jo adresën tuaj email
 password-strength-inline-not-common = Jo një fjalëkalim të përdorur rëndom
 password-strength-inline-confirmed-must-match = Ripohimi përkon me fjalëkalimin e ri
 password-strength-inline-passwords-match = Fjalëkalimi përputhet
+
+## PromoQrMobile component
+## Promotional aside encouraging users to download the Firefox mobile app via QR code.
+
+# Value proposition variant. Refers to resuming browsing on another device.
+promo-qr-mobile-heading-treatment-a = Vazhdoni atje ku e latë, kudo ku shkoni
+# Value proposition variant. "tabs" are the open pages in a browser.
+promo-qr-mobile-heading-treatment-b = Skedat tuaja, etj, gati në telefonin tuaj
+# Value proposition variant. Refers to using the same trusted browser on a phone.
+promo-qr-mobile-heading-treatment-c = Shfletuesi të cilit i zini besë, në telefonin tuaj
+# Value proposition variant. "Different screen" refers to the phone rather than the desktop.
+promo-qr-mobile-heading-treatment-d = I njëjti { -brand-firefox }. Ekran i ndryshëm.
+# Value proposition variant. "stop here" means privacy protection should continue onto the phone.
+promo-qr-mobile-heading-treatment-e = Privatësia juaj s’duhet të ndalë këtu
 
 ## Notification Promo Banner component
 
@@ -347,6 +435,15 @@ ready-continue = Vazhdo
 sign-in-complete-header = Hyrje e ripohuar
 sign-up-complete-header = Llogaria u ripohua
 primary-email-verified-header = Email-i parësor u ripohua
+# Browser tab title for the page confirming the user’s sign-in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+sign-in-complete-page-title = Hyrje e ripohuar
+# Browser tab title for the page confirming the user’s new account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+sign-up-complete-page-title = Llogaria u ripohua
+# Browser tab title for the page confirming the user’s primary email address.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+primary-email-verified-page-title = Email-i parësor u ripohua
 
 ## Users see this view when they are generating a new account recovery key
 ## This screen displays the generated key and allows users to download or copy the key
@@ -438,6 +535,9 @@ cs-cannot-disconnect = S’u gjet klient, s’arrihet të bëhet shkëputje
 cs-logged-out-2 = U dol nga { $service }
 cs-refresh-button =
     .title = Rifresko shërbime të lidhura
+# Button under the "Connected services" header that starts the flow to pair
+# another device to the user's account.
+cs-connect-device-button = Lidhni një pajisje
 # Link text to a support page on missing or duplicate devices
 cs-missing-device-help = Elementë që mungojnë apo të përsëdytur?
 cs-disconnect-sync-heading = Shkëputu prej Sync-u
@@ -472,6 +572,15 @@ cs-disconnect-suspicious-advice-heading = U shkëput pajisje e dyshimtë
 cs-disconnect-suspicious-advice-content-2 = Nëse pajisja e shkëputur është vërtet e dyshimtë, për t’i mbajtur të parrezik të dhënat tuaja, duhet të ndryshoni fjalëkalimin e { -product-mozilla-account } tuaj, te rregullimet e llogarisë tuaj. Duhet të ndryshoni edhe çfarëdo fjalëkalimi tjetër që keni ruajtur në { -brand-firefox } duke shtypur about:logins te shtylla e adresave.
 cs-sign-out-button = Dilni
 
+## Sub-rows shown beneath a connected browser entry to indicate which Mozilla
+## services that browser is currently authorized to access via its refresh token.
+
+# Shown as a read-only sub-row under a browser device entry to indicate that
+# the device's refresh token is authorized for Firefox’s built-in VPN.
+# In this context, "VPN" is a VPN service built into the Firefox browser, and
+# generally isn’t localized differently than "VPN".
+cs-scope-firefox-vpn = VPN e brendshme e { -brand-firefox }-it
+
 ## Data collection section
 
 dc-heading = Grumbullim dhe Përdorim të Dhënash
@@ -486,6 +595,7 @@ dc-learn-more = Mësoni më tepër
 
 ## Synced data row
 
+dc-subheader-synced-data = Të dhëna të njëkohësuara
 drop-down-menu-title-2 = Menu { -product-mozilla-account }
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
@@ -496,6 +606,28 @@ drop-down-menu-sign-out-error-2 = Na ndjeni, pati një problem me daljen tuaj ng
 ## Flow Container
 
 flow-container-back = Mbrapsht
+
+## Delete synced data flow, step 1: confirm password
+
+delete-sync-data-step-1 = Hapi 1 nga 2
+delete-sync-data-confirm-pwd-heading = Për siguri, rijepeni fjalëkalimin tuaj
+delete-sync-data-confirm-pwd-input-label = Jepni fjalëkalimin tuaj
+delete-sync-data-confirm-pwd-submit-button = Vazhdo
+
+## Delete synced data flow, step 2: confirm deletion and choose devices to sign out of
+
+delete-sync-data-step-2 = Hapi 2 nga 2
+delete-sync-data-heading = Të fshihen të dhëna të njëkohësuara?
+# $deviceName (String) - the name of the device the user is currently using
+delete-sync-data-this-device = { $deviceName } (kjo pajisje)
+# Shown in place of a device name when the device didn't report one
+delete-sync-data-unknown-device = Pajisje e panjohur
+# Heading above the list of devices the user can choose to sign out of
+delete-sync-data-sign-out-heading = Që të reshtë njëkohësimi i të dhënave, dilni nga llogaria
+# Shown beside a device the user checked to sign out of
+delete-sync-data-sign-out-badge = Dilni
+delete-sync-data-cancel = Anuloje
+delete-sync-data-delete = Fshije
 
 ## FlowRecoveryKeyConfirmPwd - Second view in the PageRecoveryKeyCreate flow
 ## Users see this view when they are generating a new account recovery key
@@ -701,6 +833,8 @@ modal-mfa-protected-confirm-button = Ripohojeni
 modal-mfa-protected-code-expired = Skadoi kodi?
 # Link to resend a new code to the user's email.
 modal-mfa-protected-resend-code-link = Dërgo me email kod të ri.
+# Error shown when the code is correct but the device clock is too far ahead of the server time.
+modal-mfa-protected-clock-skew-error = Sahati i pajisjes tuaj është gabim. Saktësoni datën dhe kohën e pajisjes tuaj, mandej riprovoni.
 
 ## Modal Verify Session
 
@@ -721,6 +855,7 @@ nav-security = Siguri
 nav-connected-services = Shërbime të Lidhura
 nav-data-collection = Grumbullim dhe Përdorim të Dhënash
 nav-paid-subs = Pajtime Me Pagesë
+nav-email-prefs = Parapëlqime Email-i
 
 ## Page2faChange
 
@@ -843,10 +978,17 @@ delete-account-chk-box-3 =
 delete-account-chk-box-4 =
     .label = Çfarëdo zgjerimi dhe teme që keni botuar te addons.mozilla.org do të fshihet
 delete-account-continue-button = Vazhdo
+delete-account-delete-button-passwordless = Fshije llogarinë
 delete-account-password-input =
     .label = Jepni fjalëkalimin
 delete-account-cancel-button = Anuloje
 delete-account-delete-button-2 = Fshije
+
+## Delete synced data flow
+## Reached from the "Synced data" row in Settings > Data Collection and Use.
+
+delete-sync-data-page-title = Fshi të dhëna të njëkohësuara
+delete-sync-data-back-button-title = Mbrapsht te rregullimet
 
 ## Display name page
 
@@ -859,11 +1001,23 @@ cancel-display-name = Anuloje
 display-name-update-error-2 = Pati një problem me përditësimin e emrit tuaj në ekran
 display-name-success-alert-2 = Emri për në ekran u përditësua
 
+## PagePasskeyAdd - Loading page shown during passkey creation
+
+page-passkey-add-creating-heading = Po krijohet kyçkalim…
+page-passkey-add-cancel = Anuloje
+
+## Success / Error messages (shown in alert bar after returning to settings)
+
+page-passkey-add-success = Kyçkalimi u krijua
+page-passkey-add-error-system-v3 = Ujdisja e kyçkalimit s’u plotësua dot. Riprovoni më vonë.
+
 ## Recent account activity
 ## All strings except title indicate an event that occurred from the user's account
 ## These are displayed as a list with the date when the event occured
 
 recent-activity-title = Veprimtari Llogarie Së Fundi
+# Clicking this button reveals the older account activity that is hidden at first.
+recent-activity-show-more-button = Shfaq më tepër
 recent-activity-account-create-v2 = Llogaria u krijua
 recent-activity-account-disable-v2 = Llogaria u çaktivizua
 recent-activity-account-enable-v2 = Llogaria u aktivizua
@@ -901,6 +1055,13 @@ recent-activity-account-recovery-codes-signin-complete = U plotësua hyrje me ko
 recent-activity-password-reset-otp-sent = Kodi i ripohimit për ricaktim fjalëkalimi u dërgua
 recent-activity-password-reset-otp-verified = Kodi i ripohimit për ricaktim fjalëkalimi u verifikua
 recent-activity-must-reset-password = Ricaktim i domosdoshëm fjalëkalimi
+recent-activity-account-two-factor-replace-success = U zëvendësua mirëfilltësimi dyhapësh
+recent-activity-account-two-factor-replace-failure = Zëvendësimi i mirëfilltësimit dyhapësh dështoi
+recent-activity-account-passkey-registration-success = U shtua kyçkalim
+recent-activity-account-passkey-registration-failure = Regjistrimi i kyçkalimit dështoi
+recent-activity-account-passkey-removed = Kyçkalimi u hoq
+recent-activity-account-passkey-authentication-success = Hyrja me kyçkalim u plotësua
+recent-activity-account-passkey-authentication-failure = Hyrja me kyçkalim dështoi
 # Security event was recorded, but the activity details are unknown or not shown to user
 recent-activity-unknown = Tjetër veprimtari në llogari
 
@@ -982,6 +1143,8 @@ product-promo-monitor =
 product-promo-monitor-description-v2 = Gjeni se ku është ekspozuar informacion i juaji privat dhe rifitoni kontrollin
 # Links out to the Monitor site
 product-promo-monitor-cta = Përfitoni kontroll falas
+# Links out to the VPN site
+product-promo-vpn-cta = Merrni { -product-mozilla-vpn-short }
 
 ## Profile section
 
@@ -1017,6 +1180,9 @@ security-set-password = Caktoni një fjalëkalim për të njëkohësuar dhe për
 security-recent-activity-link = Shihni veprimtari së fundi në llogari
 signout-sync-header = Sesion i Skaduar
 signout-sync-session-expired = Na ndjeni, diç shkoi ters. Ju lutemi, dilni nga llogaria e shfletuesit që nga menuja e tij dhe riprovoni.
+# Browser tab title for the page telling the user their session expired and they need to sign out from the browser menu.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signout-sync-page-title = Sesioni skadoi
 
 ## SubRow component
 
@@ -1067,11 +1233,32 @@ passkey-sub-row-created-date = Krijuar më: { $createdDate }
 #   $lastUsedDate (String) - a localized date string
 passkey-sub-row-last-used-date = Përdorur së fundi më: { $lastUsedDate }
 passkey-sub-row-delete-title = Fshije kyçkalimin
+# Screen reader label for the icon button that deletes a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-delete-label = Fshije { $nickname }
+# Button to remove a passkey from the user's account, shown on narrow screens
+passkey-sub-row-remove-button = Hiqe
 passkey-delete-modal-heading = Të fshihet kyçkalimi juaj?
 passkey-delete-modal-cancel-button = Anuloje
 passkey-delete-modal-confirm-button = Fshije kyçkalimin
 passkey-delete-success = Kyçkalimi u fshi
 passkey-delete-error = Pati një problem gjatë fshirjes së kyçkalimit tuaj. Riprovoni pas pak minutash.
+passkey-sub-row-rename-title = Riemërtojeni kyçkalimin
+# Screen reader label for the icon button that renames a passkey.
+# Variables:
+#   $nickname (String) - the name the user gave the passkey
+passkey-sub-row-rename-label = Riemërtojeni { $nickname }
+passkey-rename-modal-heading = Riemërtojeni kyçkalimin
+passkey-rename-modal-description = Jepni një emër të ri për këtë kyçkalim.
+passkey-rename-input-label = Emër kyçkalimi
+passkey-rename-save-button = Ruaje
+passkey-rename-cancel-button = Anuloje
+passkey-rename-error-empty = Jepni një emër për këtë kyçkalim
+passkey-rename-error-too-long = Emri duhet të përmbajë më pak se 256 shenja.
+passkey-rename-error-invalid = Lejohen vetëm shkronja, numra, shenja pikësimi dhe simbole.
+passkey-rename-error-duplicate = Ka tashmë një kyçkalim me këtë emër
+passkey-rename-success = Kyçkalimi u riemërtua
 
 ## Switch component
 
@@ -1097,7 +1284,11 @@ passkey-row-header = Kyçkalime
 passkey-row-enabled = E aktivizuar
 passkey-row-not-set = S’është caktuar
 passkey-row-action-create = Krijoje
+# Screen reader label for the button that creates a passkey. Must start with the passkey-row-action-create text.
+passkey-row-action-create-label = Krijoje kyçkalimin
 passkey-row-description = Bëjeni më të lehtë hyrjen dhe më të siguruar, duke përdorur telefonin tuaj, ose tjetër pajisje të mbuluar, për të hyrë në llogarinë tuaj.
+# External link to a support article about passkeys.
+passkey-row-info-link-2 = Mësoni më tepër
 
 ## Account recovery key sub-section on main Settings page
 
@@ -1146,6 +1337,8 @@ se-remove-email =
 se-refresh-email =
     .title = Rifreskoni email-in
 se-unverified-2 = i paripohuar
+# Badge shown next to a secondary email that is not confirmed yet
+se-unverified-3 = I paripohuar
 se-resend-code-2 =
     Lypset ripohim. <button>Ridërgo kod ripohimi</button>,
     nëse s’gjendet te Të marrët, ose te dosja juaj e të padëshiruarve.
@@ -1250,6 +1443,7 @@ auth-error-224 = S’u gjet kyçkalim
 auth-error-225 = Kyçkalim tashmë i regjistruar
 auth-error-227 = Mirëfilltësimi me kyçkalim dështoi
 auth-error-228 = Regjistrimi i kyçkalimit dështoi
+auth-error-240 = Kjo llogari është çaktivizuar
 auth-error-999 = Gabim i papritur
 auth-error-1001 = Përpjekja për hyrje u anulua
 auth-error-1002 = Sesioni skadoi. Që të vazhdohet, bëni hyrjen.
@@ -1274,6 +1468,54 @@ auth-error-1067 = Email i shkruar gabim?
 #  $lastFourPhoneNumber (Number) - The last 4 digits of the user's recovery phone number
 recovery-phone-number-ending-digits = Numër që përfundon me { $lastFourPhoneNumber }
 oauth-error-1000 = Diç shkoi ters. Ju lutemi, mbylleni këtë skedë dhe riprovoni.
+
+## Passkey error messages
+## Surfaced when a WebAuthn ceremony (registration or sign-in) fails.
+
+# Shown as a warning when the user cancels passkey setup, from the page or the browser prompt.
+passkey-registration-canceled-v3 = Ujdisja e kyçkalimit u anulua. Riprovoni.
+# Shown as a warning when the browser prompt was dismissed, verification failed, or no authenticator was available.
+# Also shown as an error when the authenticator stopped responding partway through setup.
+passkey-registration-error-try-again = Ujdisja e kyçkalimit s’u plotësua dot. Riprovoni.
+# Shown as a warning when the account already has passkeys and the browser prompt fails. Some browsers
+# report a duplicate passkey and a cancelled prompt the same way, so either may be the cause.
+# "Registered" means already saved to this Mozilla account. "This passkey" is the passkey that the
+# device or password manager already holds for the account.
+passkey-registration-error-not-allowed-existing-v2 = Ujdisja e kyçkalimit s’u plotësua dot. Ky kyçkalim mund të jetë regjistruar tashmë.
+# Shown as a warning when the browser prompt was left open until it expired.
+passkey-registration-error-timeout-v2 = Ujdisjes së kyçkalimit i mbaroi koha, Riprovoni.
+# Shown before setup starts, when the browser reports no passkey support.
+# "may" expresses uncertainty, not permission.
+passkey-registration-error-not-supported-v3 = Shfletuesi, ose pajisja juaj mund të mos mbulojnë kyçkalime.
+# Link label appended after passkey-registration-error-not-supported-v3, opens a SUMO support article.
+passkey-registration-error-not-supported-link = Mësoni më tepër
+# Link label appended after a passkey setup error message, opens a SUMO support article.
+passkey-registration-error-could-not-complete-link = Mësoni më tepër
+# Shown when this device already holds a passkey for this account.
+# "Registered" means already saved to this Mozilla account. "This passkey" is the passkey that the
+# device or password manager already holds for the account.
+passkey-registration-error-invalid-state-v2 = Ujdisja e kyçkalimit s’u plotësua dot. Ky kyçkalim është i regjistruar tashmë.
+# Shown when the chosen authenticator (for example, a security key or password manager) can’t meet the passkey requirements.
+# "Authenticator" means whatever stores the passkey (a device, security key, or password manager),
+# not an authenticator app that generates two-step authentication codes.
+passkey-registration-error-constraint-v2 = Ujdisja e kyçkalimit s’u plotësua dot. Riprovoni me një tjetër metodë mirëfilltësimesh.
+# Heading of the banner shown when passkey sign-in fails or is cancelled.
+passkey-authentication-trouble-heading = S’u bë dot hyrje me një kyçkalim
+# Shown when a passkey sign-in doesn't complete. "Try again" means retry signing in with the
+# passkey; "another sign-in option" means one of the other sign-in methods offered alongside it.
+passkey-authentication-trouble-description = Riprovoni, ose përdorni një tjetër mundësi hyrjesh.
+# Label for the support link in passkey sign-in warning and error messages; opens a SUMO article
+# about using passkeys.
+passkey-authentication-trouble-link = Si të përdoren kyçkalimet
+# Shown in a warning (not error) banner when the passkey sign-in ceremony times out.
+passkey-authentication-error-timeout-v2 = Hyrjes me kyçkalim i mbaroi koha. Riprovoni.
+# Shown when the user tries to sign in with a passkey and the browser reports no passkey support.
+# "may" expresses uncertainty, not permission.
+passkey-authentication-error-not-supported-v3 = Shfletuesi, ose pajisja juaj mund të mos mbulojnë kyçkalime.
+# Shown when the passkey the user picked no longer exists on their account
+# (for example, they deleted it in account settings but it is still on their device).
+# "method" means another sign-in option on the page, such as a password.
+passkey-authentication-error-not-found-v2 = Kyçkalim jo i njohur. Provoni të hyni me një tjetër metodë.
 
 ## Connect Another Device page
 
@@ -1301,6 +1543,9 @@ connect-another-device-not-now-link = Jo tani
 connect-another-device-android-complete-setup-message = Hyni te { -brand-firefox }-i për Android që të plotësohet rregullimi
 # This is a message for Firefox iOS users, prompting them to complete the process of connecting another device by signing into Firefox for iOS
 connect-another-device-ios-complete-setup-message = Hyni te { -brand-firefox }-i për iOS që të plotësohet rregullimi
+# Browser tab title for the page that invites the user to connect another device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+connect-another-device-page-title = Lidhni pajisje tjetër
 
 ## Cookies disabled page
 ## Users will see this page if they have local storage or cookies disabled.

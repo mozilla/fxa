@@ -3,6 +3,14 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 
+## Badge component
+## A small inline label for a short status or descriptor.
+
+# Label of a badge that marks a feature as in beta
+badge-beta = Beta 測試版
+# Label of a badge that marks a feature as new
+badge-new = 新功能
+
 ## Banner component
 
 resend-code-success-banner-heading = 已將新代碼寄送到您的信箱。
@@ -1032,6 +1040,7 @@ page-passkey-add-cancel = 取消
 ## Success / Error messages (shown in alert bar after returning to settings)
 
 page-passkey-add-success = 已建立 Passkey
+page-passkey-add-error-system-v3 = 無法完成 Passkey 設定，請稍後再試。
 
 ## Recent account activity
 ## All strings except title indicate an event that occurred from the user's account
@@ -1390,6 +1399,8 @@ se-remove-email =
 se-refresh-email =
     .title = 重新整理電子郵件地址
 se-unverified-2 = 未確認
+# Badge shown next to a secondary email that is not confirmed yet
+se-unverified-3 = 未確認
 se-resend-code-2 = 需要驗證帳號。若未收到驗證信或跑到垃圾信件匣，可<button>點此重寄驗證碼</button>。
 # Button to make secondary email the primary
 se-make-primary = 設為主要信箱
@@ -1484,6 +1495,8 @@ auth-error-218 = 未建立備用驗證碼，無法移除救援電話驗證號碼
 auth-error-219 = 此電話號碼已用於註冊太多帳號，請改用其他號碼。
 auth-error-224 = 找不到 Passkey
 auth-error-225 = Passkey 已經註冊
+# "one" means one of the user's existing passkeys, which they can delete in account settings.
+auth-error-226-2 = 已達 Passkey 數量上限。請先刪除一把，再建立新的 Passkey。
 auth-error-227 = Passkey 驗證失敗
 auth-error-228 = Passkey 註冊失敗
 auth-error-233 = 要建立 Passkey，請先在您的裝置或安全金鑰設定 PIN 碼、指紋或臉孔辨識等螢幕鎖定方式，然後再試一次。
@@ -1518,10 +1531,35 @@ oauth-error-1000 = 有些東西不對勁，請關閉此分頁再試一次。
 ## Passkey error messages
 ## Surfaced when a WebAuthn ceremony (registration or sign-in) fails.
 
+# Shown as a warning when the user cancels passkey setup, from the page or the browser prompt.
+passkey-registration-canceled-v3 = Passkey 設定已取消，請再試一次。
+# Shown as a warning when the browser prompt was dismissed, verification failed, or no authenticator was available.
+# Also shown as an error when the authenticator stopped responding partway through setup.
+passkey-registration-error-try-again = 無法完成 Passkey 設定，請再試一次。
+# Shown as a warning when the account already has passkeys and the browser prompt fails. Some browsers
+# report a duplicate passkey and a cancelled prompt the same way, so either may be the cause.
+# "Registered" means already saved to this Mozilla account. "This passkey" is the passkey that the
+# device or password manager already holds for the account.
+passkey-registration-error-not-allowed-existing-v2 = 無法完成 Passkey 設定，此 Passkey 可能已經註冊過。
+# Shown as a warning when the browser prompt was left open until it expired.
+passkey-registration-error-timeout-v2 = Passkey 設定逾時，請重試。
+# Shown before setup starts, when the browser reports no passkey support.
+# "may" expresses uncertainty, not permission.
+passkey-registration-error-not-supported-v3 = 您的瀏覽器或裝置可能不支援 Passkey。
 # Link label appended after passkey-registration-error-not-supported-v3, opens a SUMO support article.
 passkey-registration-error-not-supported-link = 更多資訊
+# Shown when passkey setup fails and retrying is unlikely to help.
+passkey-registration-error-could-not-complete-v2 = 無法完成 Passkey 設定。
 # Link label appended after a passkey setup error message, opens a SUMO support article.
 passkey-registration-error-could-not-complete-link = 更多資訊
+# Shown when this device already holds a passkey for this account.
+# "Registered" means already saved to this Mozilla account. "This passkey" is the passkey that the
+# device or password manager already holds for the account.
+passkey-registration-error-invalid-state-v2 = 無法完成 Passkey 設定，此 Passkey 已經註冊過。
+# Shown when the chosen authenticator (for example, a security key or password manager) can’t meet the passkey requirements.
+# "Authenticator" means whatever stores the passkey (a device, security key, or password manager),
+# not an authenticator app that generates two-step authentication codes.
+passkey-registration-error-constraint-v2 = 無法完成 Passkey 設定，請改用其他驗證器。
 # Heading of the banner shown when passkey sign-in fails or is cancelled.
 passkey-authentication-trouble-heading = 無法使用 Passkey 登入
 # Shown when a passkey sign-in doesn't complete. "Try again" means retry signing in with the
@@ -1532,6 +1570,13 @@ passkey-authentication-trouble-description = 請再試一次，或改用其他�
 passkey-authentication-trouble-link = 如何使用 Passkey
 # Shown in a warning (not error) banner when the passkey sign-in ceremony times out.
 passkey-authentication-error-timeout-v2 = Passkey 登入逾時，請重試。
+# Shown when the user tries to sign in with a passkey and the browser reports no passkey support.
+# "may" expresses uncertainty, not permission.
+passkey-authentication-error-not-supported-v3 = 您的瀏覽器或裝置可能不支援 Passkey。
+# Shown when the passkey the user picked no longer exists on their account
+# (for example, they deleted it in account settings but it is still on their device).
+# "method" means another sign-in option on the page, such as a password.
+passkey-authentication-error-not-found-v2 = Passkey 無法識別，請改用其他方式登入。
 
 ## Connect Another Device page
 

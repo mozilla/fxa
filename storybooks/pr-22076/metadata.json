@@ -1,8 +1,8 @@
 {
-  "commit": "51197d28e762a59a147b82c5964e20d4fe240b28",
+  "commit": "b1de7f7bbf1dcc79d625ae2b26c7421db95dc065",
   "summary": "deps(functional-tests): bump @playwright/test to 1.66.1",
   "description": "Because:\n\n* Playwright 1.61.1 is five minor releases behind, and its Firefox build hangs on launch on macOS 27.3.\n\nThis commit:\n\n* Bumps @playwright/test to 1.66.1 and updates yarn.lock.\n* Bumps the fxa-circleci CI image tag to -v15 so CI pulls the new browsers.",
-  "timestamp": 1797888055000,
+  "timestamp": 1797962684000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

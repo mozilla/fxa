@@ -455,7 +455,7 @@ manage-stripe-payments-title = Upravljanje plačilnih sredstev
 ## Component - PurchaseDetails
 
 next-plan-details-header = Podrobnosti izdelka
-next-plan-details-list-price = Cenik
+next-plan-details-list-price = Redna cena
 # $productName (String) - The name of the product, e.g. Mozilla VPN
 plan-details-product-prorated-price = Sorazmerna cena za { $productName }
 next-plan-details-tax = Davki in pristojbine
