@@ -1,8 +1,8 @@
 {
-  "commit": "434f7b54f7d786ca88b4bc94cee57ebce87ae0dd",
-  "summary": "fix(settings): send the login messages when the user leaves during a reset",
-  "description": "Because:\n - With the reset flow on, the machine ignores the event after the user leaves the page.\n - Firefox then gets no login message.\n\nThis commit:\n - Sends the login messages from the legacy code when the user leaves, also during the creation of the new recovery key.\n - Adds tests that compare the result with the flow on and off.\n\nIssue FXA-15403",
-  "timestamp": 1797977252000,
+  "commit": "7d08d6879dbc2634a002953e099affac252bc043",
+  "summary": "fix(settings): send the reset login messages before the new key is made",
+  "description": "Because:\n - With the reset flow on, Firefox got the login message only after the page made the new recovery key. With the flow off, the message goes first.\n\nThis commit:\n - Adds the RESET_SESSION_VERIFIED event, which runs the login effects. PASSWORD_RESET_OK now only picks the next page.\n - Compares the full order of the calls with the flow on and off.\n - Checks that the mobile tests run through the machine.\n\nIssue FXA-15403",
+  "timestamp": 1797977457000,
   "storybooks": [
     "fxa-settings"
   ],
