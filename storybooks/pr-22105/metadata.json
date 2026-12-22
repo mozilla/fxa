@@ -1,8 +1,8 @@
 {
-  "commit": "3ab341e43f5421c814b9047bdb0e177bf817e388",
-  "summary": "feat(settings): send machine events for Sync and Firefox signup finish",
-  "description": "Because:\n\n* Sync, Firefox and 2FA signup endings skipped the auth machine\n\nThis commit:\n\n* Sends the machine event for every ConfirmSignupCode ending\n* Adds email and uid to the event for inline TOTP setup\n* Passes the Sync engines as secrets for fxaOAuthLogin\n* Updates the auth-machine README\n\nCloses FXA-15393",
-  "timestamp": 1797974534000,
+  "commit": "6e6cdfd672d8f8d53ff99840166408cef3e88736",
+  "summary": "fix(settings): finish signup when the user leaves during the code check",
+  "description": "Because:\n - With the signup flow on, the machine ignores the event after the user leaves the page.\n - Firefox then gets no login message.\n\nThis commit:\n - Runs the legacy code when the user leaves the page during the code check.\n - Adds a test that compares the result with the flow on and off.\n\nIssue FXA-15393",
+  "timestamp": 1797977251000,
   "storybooks": [
     "fxa-settings"
   ],
