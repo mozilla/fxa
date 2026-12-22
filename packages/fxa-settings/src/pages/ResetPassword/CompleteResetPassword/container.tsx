@@ -28,7 +28,7 @@ import GleanMetrics from '../../../lib/glean';
 import firefox, {
   FxALoginSignedInUserRequest,
 } from '../../../lib/channels/firefox';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { getLocalizedErrorMessage } from '../../../lib/error-utils';
 import { storeAccountData } from '../../../lib/storage-utils';
 import { sessionToken } from '../../../lib/cache';
@@ -73,7 +73,6 @@ const CompleteResetPasswordContainer = ({
   const machine = useAuthMachine();
   const machineOn = useAuthMachineFlow('reset');
   const mounted = useMounted();
-  const isLoginLeftToMachine = useRef(false);
 
   const [errorMessage, setErrorMessage] = useState('');
 
@@ -200,31 +199,13 @@ const CompleteResetPasswordContainer = ({
     }
 
     if (machineOn && machine?.state && mounted.current) {
-      const { uid, sessionToken, keyFetchToken, unwrapBKey } = accountResetData;
-      const { error } = await machine.send(
-        {
-          type: 'PASSWORD_RESET_OK',
-          sessionVerified: accountResetData.sessionVerified,
-          ...integrationFacts,
-          successBanner: signinSuccessBanner(usedRecoveryKey),
-        },
-        {
-          uid,
-          sessionToken,
-          keyFetchToken,
-          unwrapBKey,
-          fxaLogin: getFxaLoginRequest(accountResetData),
-        }
-      );
-      if (error) {
-        setErrorMessage(getLocalizedErrorMessage(ftlMsgResolver, error));
-      }
+      await machine.send({
+        type: 'PASSWORD_RESET_OK',
+        sessionVerified: accountResetData.sessionVerified,
+        ...integrationFacts,
+        successBanner: signinSuccessBanner(usedRecoveryKey),
+      });
       return;
-    }
-
-    // The user left the page after notifyClientOfSignin, and the machine ignores the event.
-    if (isLoginLeftToMachine.current) {
-      await sendLoginToClient(accountResetData);
     }
 
     switch (route) {
@@ -316,7 +297,6 @@ const CompleteResetPasswordContainer = ({
   };
 
   const notifyClientOfSignin = async (accountResetData: AccountResetData) => {
-    isLoginLeftToMachine.current = false;
     // Users will not be verified if they have 2FA. If this is the case, users are
     // taken back to `/signin`, where they can sign in with 2FA and login to Sync.
     if (!accountResetData.sessionVerified) {
@@ -332,15 +312,25 @@ const CompleteResetPasswordContainer = ({
       sessionVerified: accountResetData.sessionVerified,
     });
 
-    // The machine sends the web channel messages with PASSWORD_RESET_OK.
+    // After the user leaves the page, the machine ignores the event, so the legacy code runs.
     if (machineOn && machine?.state && mounted.current) {
-      isLoginLeftToMachine.current = true;
+      const { uid, sessionToken, keyFetchToken, unwrapBKey } = accountResetData;
+      const { error } = await machine.send(
+        { type: 'RESET_SESSION_VERIFIED', ...integrationFacts },
+        {
+          uid,
+          sessionToken,
+          keyFetchToken,
+          unwrapBKey,
+          fxaLogin: getFxaLoginRequest(accountResetData),
+        }
+      );
+      if (error) {
+        setErrorMessage(getLocalizedErrorMessage(ftlMsgResolver, error));
+      }
       return;
     }
-    await sendLoginToClient(accountResetData);
-  };
 
-  const sendLoginToClient = async (accountResetData: AccountResetData) => {
     // This handles the sync desktop v3 case and the sync oauth_webchannel_v1 case.
     // Other oauth flows are handled in the next step.
     if (integration.isSync() || integration.isFirefoxNonSync()) {

@@ -65,14 +65,6 @@ const KEY_RESET_FIELDS = [
 ];
 const RESET_FIELDS = [...KEY_RESET_FIELDS, 'recoveryKeyExists', 'uid'];
 
-const RESET_RESULT_KEYS = [
-  'sessionVerified',
-  'isOAuth',
-  'isSync',
-  'isFirefoxNonSync',
-  'isFirefoxMobileClient',
-];
-
 const TOKEN_FREE_ROUTES = [
   '/reset_password',
   '/confirm_reset_password',
@@ -248,27 +240,19 @@ function afterResetComplete(
   }
 }
 
-/** Adds the web channel and OAuth effects for a verified Firefox session. */
-function completeReset(
+/** Sends the login messages to Firefox. The page moves on later, with PASSWORD_RESET_OK. */
+function loginToFirefox(
   state: AuthMachineState,
   event: Fields,
   facts: ResetFacts
 ): Transition {
   const f = { ...facts, ...event } as ResetFacts;
-  const done = afterResetComplete(state, event, facts);
-  if (!event.sessionVerified || !(f.isSync || f.isFirefoxNonSync)) {
-    return done;
-  }
-  if (!f.isOAuth) {
-    return { ...done, effects: [{ type: 'FXA_LOGIN' }, ...done.effects] };
-  }
+  if (!(f.isSync || f.isFirefoxNonSync)) return { state, effects: [] };
   return {
-    // The OAuth follow-up event needs these fields to pick the route.
-    state: {
-      ...state,
-      context: { ...state.context, ...pick(event, RESET_RESULT_KEYS) },
-    },
-    effects: [{ type: 'FXA_LOGIN' }, { type: 'RESOLVE_OAUTH' }],
+    state,
+    effects: f.isOAuth
+      ? [{ type: 'FXA_LOGIN' }, { type: 'RESOLVE_OAUTH' }]
+      : [{ type: 'FXA_LOGIN' }],
   };
 }
 
@@ -387,24 +371,22 @@ export function reduceReset(
 
     case 'resetPassword.newPassword USE_RECOVERY_KEY':
       return go('resetPassword.confirmRecoveryKey', context);
-    case 'resetPassword.newPassword PASSWORD_RESET_OK':
-    case 'resetPassword.newPasswordWithKey PASSWORD_RESET_OK':
-      return completeReset(state, event, facts);
+    case 'resetPassword.newPassword RESET_SESSION_VERIFIED':
+    case 'resetPassword.newPasswordWithKey RESET_SESSION_VERIFIED':
+      return loginToFirefox(state, event, facts);
     case 'resetPassword.newPassword OAUTH_RESOLVED':
-    case 'resetPassword.newPasswordWithKey OAUTH_RESOLVED': {
-      const done = afterResetComplete(state, context, facts);
+    case 'resetPassword.newPasswordWithKey OAUTH_RESOLVED':
       return {
-        ...done,
-        effects: [
-          { type: 'FXA_OAUTH_LOGIN', action: 'signin' },
-          ...done.effects,
-        ],
+        state,
+        effects: [{ type: 'FXA_OAUTH_LOGIN', action: 'signin' }],
       };
-    }
-    // The password is already reset, so a failed OAuth finish still moves on.
+    // The password is already reset, so the page still sends PASSWORD_RESET_OK.
     case 'resetPassword.newPassword OAUTH_FAILED':
     case 'resetPassword.newPasswordWithKey OAUTH_FAILED':
-      return afterResetComplete(state, context, facts);
+      return { state, effects: [] };
+    case 'resetPassword.newPassword PASSWORD_RESET_OK':
+    case 'resetPassword.newPasswordWithKey PASSWORD_RESET_OK':
+      return afterResetComplete(state, event, facts);
 
     case 'resetPassword.confirmed CONTINUE':
       if (!payload.isOAuth) {

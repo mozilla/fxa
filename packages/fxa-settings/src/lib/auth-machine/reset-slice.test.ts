@@ -543,87 +543,67 @@ describe('resetSlice', () => {
             ?.effects[0]
         ).toMatchObject({ state: { email, successBanner } });
       });
+    });
 
+    describe('RESET_SESSION_VERIFIED', () => {
+      const type = 'RESET_SESSION_VERIFIED';
       const newPassword = 'resetPassword.newPassword';
       const newPasswordWithKey = 'resetPassword.newPasswordWithKey';
-      const sync = { isSync: true };
-      const syncOAuth = { isOAuth: true, isSync: true };
-      const nonSyncOAuth = { isOAuth: true, isFirefoxNonSync: true };
-      const mobileOAuth = { ...syncOAuth, isFirefoxMobileClient: true };
-      const toSettings = [
-        {
-          type: 'ALERT_SUCCESS',
-          ftlId: 'reset-password-complete-header',
-          fallback: 'Your password has been reset',
-        },
-        { type: 'NAVIGATE', to: '/settings', replace: true, withQuery: true },
-      ];
-      const toConfirmedWithKey = [
-        {
-          type: 'NAVIGATE',
-          to: '/reset_password_with_recovery_key_verified',
-          state: { email },
-          withQuery: true,
-        },
-      ];
-      const fxaOAuthLogin = { type: 'FXA_OAUTH_LOGIN', action: 'signin' };
+      const login = { type: 'FXA_LOGIN' };
+      const resolve = { type: 'RESOLVE_OAUTH' };
 
-      it('Sync without OAuth -> FXA_LOGIN before the navigation', () => {
-        expect(reduce(newPassword, ok(true), context, sync)).toEqual({
-          state: { name: RESET_DONE },
-          effects: [{ type: 'FXA_LOGIN' }, ...toSettings],
-        });
-      });
-
-      describe.each<
-        [string, ResetStateName, Record<string, boolean>, unknown[]]
-      >([
-        ['Sync OAuth', newPassword, syncOAuth, toSettings],
+      it.each<[string, ResetStateName, Record<string, boolean>, unknown[]]>([
+        ['web', newPassword, {}, []],
+        ['OAuth web relier', newPassword, { isOAuth: true }, []],
+        ['Sync without OAuth', newPassword, { isSync: true }, [login]],
+        [
+          'Sync OAuth',
+          newPassword,
+          { isOAuth: true, isSync: true },
+          [login, resolve],
+        ],
         [
           'Sync OAuth with key',
           newPasswordWithKey,
-          syncOAuth,
-          toConfirmedWithKey,
+          { isOAuth: true, isSync: true },
+          [login, resolve],
         ],
-        ['Firefox non-Sync OAuth', newPassword, nonSyncOAuth, toSettings],
-        ['Firefox mobile with key', newPasswordWithKey, mobileOAuth, []],
-      ])('%s', (_label, name, integrationFacts, navigation) => {
-        const event = { ...ok(true), ...integrationFacts };
-        const resolving = {
-          name,
-          context: { ...context, sessionVerified: true, ...integrationFacts },
-        };
-
-        it('PASSWORD_RESET_OK -> FXA_LOGIN and RESOLVE_OAUTH, and keeps the facts', () => {
-          expect(reduce(name, event)).toEqual({
-            state: resolving,
-            effects: [{ type: 'FXA_LOGIN' }, { type: 'RESOLVE_OAUTH' }],
+        [
+          'Firefox non-Sync OAuth',
+          newPassword,
+          { isOAuth: true, isFirefoxNonSync: true },
+          [login, resolve],
+        ],
+        [
+          'Firefox mobile with key',
+          newPasswordWithKey,
+          { isOAuth: true, isSync: true, isFirefoxMobileClient: true },
+          [login, resolve],
+        ],
+      ])(
+        '%s -> stay with the login effects',
+        (_label, name, integrationFacts, effects) => {
+          expect(reduce(name, { type, ...integrationFacts })).toEqual({
+            state: { name, context },
+            effects,
           });
-        });
+        }
+      );
 
-        it('OAUTH_RESOLVED -> FXA_OAUTH_LOGIN before the navigation', () => {
-          expect(
-            reduce(name, { type: 'OAUTH_RESOLVED' }, resolving.context)
-          ).toEqual({
-            state: { name: RESET_DONE },
-            effects: [fxaOAuthLogin, ...navigation],
+      it.each<[ResetStateName]>([[newPassword], [newPasswordWithKey]])(
+        '%s stays after OAUTH_RESOLVED and OAUTH_FAILED',
+        (name) => {
+          const state = { name, context };
+          expect(reduce(name, { type: 'OAUTH_RESOLVED' })).toEqual({
+            state,
+            effects: [{ type: 'FXA_OAUTH_LOGIN', action: 'signin' }],
           });
-        });
-
-        it('OAUTH_FAILED -> the navigation without FXA_OAUTH_LOGIN', () => {
-          expect(
-            reduce(name, { type: 'OAUTH_FAILED', errno: 1 }, resolving.context)
-          ).toEqual({ state: { name: RESET_DONE }, effects: navigation });
-        });
-
-        it('unverified session -> no completion effects', () => {
-          const types = reduce(name, {
-            ...event,
-            sessionVerified: false,
-          })?.effects.map(({ type }) => type);
-          expect(types).toEqual(navigation.length ? ['NAVIGATE'] : []);
-        });
-      });
+          expect(reduce(name, { type: 'OAUTH_FAILED', errno: 1 })).toEqual({
+            state,
+            effects: [],
+          });
+        }
+      );
     });
 
     describe('confirmed', () => {

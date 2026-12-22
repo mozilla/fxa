@@ -15,6 +15,7 @@ import {
 import { MOCK_EMAIL, MOCK_KB, MOCK_RESET_TOKEN, MOCK_UID } from '../../mocks';
 import { Integration } from '../../../models';
 import { mockSensitiveDataClient as createMockSensitiveDataClient } from '../../../models/mocks';
+import { RESET_DONE, resetSlice } from '../../../lib/auth-machine/reset-slice';
 import firefox from '../../../lib/channels/firefox';
 import { AuthUiErrors } from '../../../lib/auth-errors/auth-errors';
 import { storeAccountData } from '../../../lib/storage-utils';
@@ -311,8 +312,11 @@ describe('CompleteResetPasswordContainer, Sync and OAuth completion effects', ()
     Object.values(spies).forEach((spy) => spy.mockClear());
     mockSensitiveDataClient.AccountResetData = undefined;
     mockFlows = flows;
+    const reduce = jest.spyOn(resetSlice, 'reduce');
     render(integration, withKey, sessionVerified);
     await submit();
+    const events = reduce.mock.calls.map(([, { type }]) => type);
+    reduce.mockRestore();
 
     const calls = Object.entries(spies)
       .flatMap(([name, { mock }]) =>
@@ -331,7 +335,15 @@ describe('CompleteResetPasswordContainer, Sync and OAuth completion effects', ()
       accountResetData: mockSensitiveDataClient.AccountResetData,
       banner: capturedProps.errorMessage,
     };
-    if (flows.length) expect(legacyNavigates(mockNavigate)).toEqual([]);
+    if (flows.length) {
+      expect(legacyNavigates(mockNavigate)).toEqual([]);
+      // A mobile reset with key does not navigate, so only the machine shows which path ran.
+      expect(events.includes('RESET_SESSION_VERIFIED')).toBe(sessionVerified);
+      expect(events).toContain('PASSWORD_RESET_OK');
+      expect(document.documentElement.dataset.authMachineState).toBe(
+        RESET_DONE
+      );
+    }
     cleanup();
     return result;
   }
@@ -392,18 +404,29 @@ describe('CompleteResetPasswordContainer, Sync and OAuth completion effects', ()
       const off = await run([], ...args);
       const on = await run(['reset'], ...args);
 
-      const createsKey =
-        withKey && sessionVerified && !args[0].isFirefoxMobileClient();
-      // The machine makes the new recovery key before its effects.
-      expect(on.calls).toEqual([
+      expect(on.calls.filter((name) => name !== 'createRecoveryKey')).toEqual([
         ...(sessionVerified ? ['storeAccountData'] : []),
-        ...(createsKey ? ['createRecoveryKey'] : []),
         ...effects,
       ]);
-      const withoutKeyCall = (calls: string[]) =>
-        calls.filter((name) => name !== 'createRecoveryKey');
-      expect(withoutKeyCall(on.calls)).toEqual(withoutKeyCall(off.calls));
-      expect({ ...on, calls: [] }).toEqual({ ...off, calls: [] });
+      expect(on).toEqual(off);
+    }
+  );
+
+  it.each([
+    ['Sync v3', syncV3, [LOGIN]],
+    ['Sync OAuth', syncOAuth, OAUTH_EFFECTS],
+  ])(
+    '%s sends the login messages before it makes the new recovery key',
+    async (_label, integration, effects) => {
+      mockFinishOAuthFlowHandler.mockResolvedValue(OAUTH_RESULT);
+      const { calls } = await run(['reset'], integration(), true, true);
+
+      expect(calls).toEqual([
+        'storeAccountData',
+        ...effects,
+        'createRecoveryKey',
+        'navigate',
+      ]);
     }
   );
 
@@ -428,7 +451,7 @@ describe('CompleteResetPasswordContainer, Sync and OAuth completion effects', ()
       expect(on.banner).toBeTruthy();
       expect(on.messages.map(([command]) => command)).toEqual([LOGIN]);
       expect(on.navigates[0]?.[0]).toBe(path);
-      expect({ ...on, calls: [] }).toEqual({ ...off, calls: [] });
+      expect(on).toEqual(off);
     }
   );
 
