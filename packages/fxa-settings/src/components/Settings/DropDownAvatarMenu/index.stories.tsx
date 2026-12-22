@@ -2,6 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+import { useEffect } from 'react';
 import { Meta } from '@storybook/react';
 import { withLocalization } from 'fxa-react/lib/storybooks';
 import DropDownAvatarMenu from '.';
@@ -48,3 +49,15 @@ export const DefaultNoAvatarOrDisplayName =
   storyWithContext(accountWithoutAvatar);
 
 export const WithAvatarAndDisplayName = storyWithContext(MOCK_ACCOUNT);
+
+export const MenuOpen = () => {
+  useEffect(() => {
+    document
+      .querySelector<HTMLButtonElement>(
+        '[data-testid="drop-down-avatar-menu-toggle"]'
+      )
+      ?.click();
+  }, []);
+
+  return storyWithContext(accountWithoutAvatar)();
+};

@@ -52,6 +52,36 @@ test.describe('severity-2 #smoke', () => {
     await expect(settings.bentoDropDownMenu).toBeHidden();
   });
 
+  test('header drop-down menus return focus to their toggle on close', async ({
+    target,
+    page,
+    pages: { signin, settings },
+    testAccountTracker,
+  }) => {
+    const credentials = await testAccountTracker.signUp();
+    await signInAccount(target, page, settings, signin, credentials);
+
+    await settings.goto();
+
+    for (const [toggle, menu] of [
+      [settings.bentoDropDownMenuToggle, settings.bentoDropDownMenu],
+      [settings.avatarDropDownMenuToggle, settings.avatarDropDownMenu],
+    ]) {
+      await toggle.click();
+      await expect(menu).toBeVisible();
+      await settings.settingsHeading.click(); // Click anywhere outside menu
+      await expect(menu).toBeHidden();
+      await expect(toggle).toBeFocused();
+
+      await toggle.click();
+      await page.keyboard.press('Tab');
+      await expect(toggle).not.toBeFocused();
+      await page.keyboard.press('Escape');
+      await expect(menu).toBeHidden();
+      await expect(toggle).toBeFocused();
+    }
+  });
+
   test('unknown settings route shows the 404 page', async ({
     target,
     page,

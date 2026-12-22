@@ -2,23 +2,83 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-/* `@layer components` allows us to use classes like `mobileLandscape:drop-down-menu` */
 @layer components {
+  /* Fills the screen below mobileLandscape, and is an anchored panel above it. */
   .drop-down-menu {
-    @apply w-64 bg-box text-black dark:text-grey-100 nova:text-default absolute shadow-md rounded-lg;
+    @apply fixed top-0 start-0 z-10 w-full h-full overflow-y-auto bg-box text-black dark:text-grey-100;
 
-    &::before {
-      content: '';
-      @apply caret-top absolute -top-3;
-      border-bottom-color: var(--background-color-box);
+    @screen mobileLandscape {
+      @apply absolute w-64 h-auto overflow-visible shadow-md rounded-lg;
 
-      [dir='ltr'] & {
-        @apply left-55;
+      &::before {
+        content: '';
+        @apply caret-top absolute -top-3;
+        border-bottom-color: var(--background-color-box);
+
+        [dir='ltr'] & {
+          @apply left-55;
+        }
+
+        [dir='rtl'] & {
+          @apply right-55;
+        }
+      }
+    }
+
+    :root[data-theme='nova'] & {
+      padding: theme('spacing.2') var(--panel-menuitem-margin-inline);
+      color: var(--panel-text-color);
+      background-color: var(--panel-background-color);
+
+      @screen mobileLandscape {
+        border: var(--border-width) solid var(--panel-border-color);
+        border-radius: var(--panel-border-radius);
+
+        &::before {
+          content: none;
+        }
+      }
+    }
+  }
+
+  .drop-down-menu-item {
+    :root[data-theme='nova'] & {
+      @apply flex items-center w-full min-h-[3rem] m-0 text-sm leading-5 text-start no-underline;
+      gap: var(--panel-menuitem-margin-inline);
+      padding: var(--panel-menuitem-padding);
+      border-radius: var(--panel-menuitem-border-radius);
+      color: var(--button-text-color-menu);
+
+      @screen mobileLandscape {
+        @apply min-h-[2.25rem];
       }
 
-      [dir='rtl'] & {
-        @apply right-55;
+      @media (pointer: coarse) {
+        @apply min-h-[3rem];
       }
+
+      &:hover {
+        color: var(--button-text-color-menu-hover);
+        background-color: var(--button-background-color-menu-hover);
+      }
+
+      &:active {
+        color: var(--button-text-color-menu-active);
+        background-color: var(--button-background-color-menu-active);
+      }
+
+      &:focus-visible {
+        outline: var(--focus-outline);
+        outline-offset: var(--focus-outline-inset);
+      }
+    }
+  }
+
+  .drop-down-menu-separator {
+    :root[data-theme='nova'] & {
+      height: var(--border-width);
+      margin: var(--panel-separator-padding-block) 0;
+      background: var(--panel-separator-color);
     }
   }
 }

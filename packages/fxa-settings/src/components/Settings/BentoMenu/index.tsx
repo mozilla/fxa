@@ -3,10 +3,8 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import React, { useEffect } from 'react';
-import { useState } from 'react';
-import { useClickOutsideEffect } from 'fxa-react/lib/hooks';
 import LinkExternal from 'fxa-react/components/LinkExternal';
-import { useEscKeydownEffect } from '../../../lib/hooks';
+import { useDropDownMenu } from '../../../lib/hooks';
 
 import monitorIcon from './monitor.svg';
 import desktopIcon from './desktop.svg';
@@ -14,7 +12,7 @@ import mobileIcon from './mobile.svg';
 import relayIcon from './relay.svg';
 import vpnIcon from './vpn-logo.svg';
 import { ReactComponent as BentoIcon } from './bento.svg';
-import { ReactComponent as CloseIconLegacy } from '@fxa/shared/assets/images/close.svg';
+import mozillaIcon from '@fxa/shared/assets/images/moz-m-logo.svg';
 import { FtlMsg } from 'fxa-react/lib/utils';
 import {
   useConfig,
@@ -25,19 +23,17 @@ import { LINK } from '../../../constants';
 import { constructHrefWithUtm } from '../../../lib/utilities';
 import GleanMetrics from '../../../lib/glean';
 import classNames from 'classnames';
-import { ReactComponent as Close } from '../../Icons/nova/close.min.svg';
-import { withNova } from '../../../lib/nova';
-
-const CloseIcon = withNova(CloseIconLegacy, Close);
+import DropDownMenuTitleBar from '../DropDownMenuTitleBar';
+import { isNovaTheme } from '../../../lib/nova';
 
 export const BentoMenu = () => {
-  const [isRevealed, setRevealed] = useState(false);
-  const toggleRevealed = () => setRevealed(!isRevealed);
-  const closeFn = () => setRevealed(false);
-  const bentoMenuInsideRef = useClickOutsideEffect<HTMLDivElement>(setRevealed);
-  useEscKeydownEffect(setRevealed);
+  const { isRevealed, toggleRevealed, closeAndRefocus, insideRef, toggleRef } =
+    useDropDownMenu();
+  const isNova = isNovaTheme();
   const dropDownId = 'drop-down-bento-menu';
-  const iconClassNames = 'inline-block w-5 -mb-1 me-1';
+  const iconClassNames = 'inline-block w-5 -mb-1 me-1 nova:w-4 nova:m-0';
+  const linkClassNames =
+    'drop-down-menu-item block p-2 ps-6 hover:bg-grey-100 dark:hover:bg-grey-600 nova:transition-colors focus-visible:rounded-sm focus-visible-default';
   const iconInvertedClassNames = classNames(iconClassNames, 'dark:invert');
 
   const { env } = useConfig();
@@ -110,8 +106,9 @@ export const BentoMenu = () => {
   );
 
   return (
-    <div className="relative self-center flex mx-2" ref={bentoMenuInsideRef}>
+    <div className="relative self-center flex mx-2" ref={insideRef}>
       <button
+        ref={toggleRef}
         onClick={toggleRevealed}
         data-testid="drop-down-bento-menu-toggle"
         title={bentoMenuTitle}
@@ -127,34 +124,26 @@ export const BentoMenu = () => {
         <div
           id={dropDownId}
           data-testid={dropDownId}
-          className={`w-full h-full fixed top-0 start-0 bg-box text-black dark:text-grey-100 nova:text-default z-10
-                      mobileLandscape:h-auto mobileLandscape:drop-down-menu mobileLandscape:top-10 mobileLandscape:-start-52 desktop:-start-50`}
+          className="drop-down-menu mobileLandscape:top-10 mobileLandscape:-start-52 desktop:-start-50 nova:mobileLandscape:top-[calc(100%+.25rem)] nova:mobileLandscape:start-auto nova:mobileLandscape:end-2 nova:desktop:end-8 nova:mobileLandscape:w-[min(25rem,calc(100vw-7rem))]"
           role="menu"
         >
           <div className="flex flex-wrap">
-            <div className="flex w-full py-4 gap-2 items-center flex-col tablet:w-auto tablet:relative">
-              <button
-                onClick={closeFn}
-                title="Close"
-                /* Clicking the bento icon again closes the menu, so
-                   there is no need to display the close button for non-mobile
-                   devices, even for screen readers. */
-                className="absolute top-5 end-5 mobileLandscape:hidden rounded-sm focus-visible-default outline-offset-2"
-              >
-                <CloseIcon width="16" height="16" className="fill-current" />
-              </button>
-              <div className="mt-12 px-8 text-center mobileLandscape:mt-0">
-                <FtlMsg id="bento-menu-tagline">
-                  <h2>More products from Mozilla that protect your privacy</h2>
-                </FtlMsg>
-              </div>
+            <div className="flex w-full py-4 gap-2 items-center flex-col tablet:w-auto tablet:relative nova:p-0 nova:gap-0 nova:tablet:w-full nova:tablet:static">
+              <DropDownMenuTitleBar
+                title={ftlMsgResolver.getMsg(
+                  'bento-menu-tagline',
+                  'More products from Mozilla that protect your privacy'
+                )}
+                onClose={closeAndRefocus}
+              />
+              <div className="drop-down-menu-separator hidden nova:mobileLandscape:block w-full" />
               <div className="w-full text-xs">
                 <ul className="list-none">
                   <li>
                     <LinkExternal
                       data-testid="desktop-link"
                       href={desktopLink}
-                      className="block p-2 ps-6 hover:bg-grey-100 dark:hover:bg-grey-600 nova:hover:bg-hover-tint nova:transition-colors focus-visible:rounded-sm focus-visible-default"
+                      className={linkClassNames}
                       onClick={() =>
                         GleanMetrics.accountPref.bentoFirefoxDesktop()
                       }
@@ -171,7 +160,7 @@ export const BentoMenu = () => {
                     <LinkExternal
                       data-testid="mobile-link"
                       href={mobileLink}
-                      className="block p-2 ps-6 hover:bg-grey-100 dark:hover:bg-grey-600 nova:hover:bg-hover-tint nova:transition-colors focus-visible:rounded-sm focus-visible-default"
+                      className={linkClassNames}
                       onClick={() =>
                         GleanMetrics.accountPref.bentoFirefoxMobile()
                       }
@@ -188,7 +177,7 @@ export const BentoMenu = () => {
                     <LinkExternal
                       data-testid="monitor-link"
                       href={monitorLink}
-                      className="block p-2 ps-6 hover:bg-grey-100 dark:hover:bg-grey-600 nova:hover:bg-hover-tint nova:transition-colors focus-visible:rounded-sm focus-visible-default"
+                      className={linkClassNames}
                       onClick={() => GleanMetrics.accountPref.bentoMonitor()}
                     >
                       <div className={iconClassNames}>
@@ -201,7 +190,7 @@ export const BentoMenu = () => {
                     <LinkExternal
                       data-testid="relay-link"
                       href={relayLink}
-                      className="block p-2 ps-6 hover:bg-grey-100 dark:hover:bg-grey-600 nova:hover:bg-hover-tint nova:transition-colors focus-visible:rounded-sm focus-visible-default"
+                      className={linkClassNames}
                       onClick={() => GleanMetrics.accountPref.bentoRelay()}
                     >
                       <div className={iconClassNames}>
@@ -216,7 +205,7 @@ export const BentoMenu = () => {
                     <LinkExternal
                       data-testid="vpn-link"
                       href={vpnLink}
-                      className="block p-2 ps-6 hover:bg-grey-100 dark:hover:bg-grey-600 nova:hover:bg-hover-tint nova:transition-colors focus-visible:rounded-sm focus-visible-default"
+                      className={linkClassNames}
                       onClick={() => GleanMetrics.accountPref.bentoVpn()}
                     >
                       <div className={iconInvertedClassNames}>
@@ -227,11 +216,21 @@ export const BentoMenu = () => {
                   </li>
                 </ul>
               </div>
+              <div className="drop-down-menu-separator hidden nova:block w-full" />
               <LinkExternal
                 data-testid="mozilla-link"
-                className="link-blue text-xs underline-offset-4 w-full text-center p-2 block hover:bg-grey-100 dark:hover:bg-grey-600 nova:hover:bg-hover-tint nova:transition-colors"
+                className={
+                  isNova
+                    ? linkClassNames
+                    : 'link-blue text-xs underline-offset-4 w-full text-center p-2 block hover:bg-grey-100 dark:hover:bg-grey-600'
+                }
                 href="https://www.mozilla.org/"
               >
+                {isNova && (
+                  <div className={iconInvertedClassNames}>
+                    <img src={mozillaIcon} alt="" className="w-4 h-4" />
+                  </div>
+                )}
                 {madeByMozilla}
               </LinkExternal>
             </div>
