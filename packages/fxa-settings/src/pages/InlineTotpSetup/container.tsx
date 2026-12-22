@@ -54,6 +54,7 @@ export const InlineTotpSetupContainer = ({
   const isTotpStatusChecked = useRef(false);
   // Resolves to false when the send fails.
   const codeSend = useRef<Promise<boolean> | undefined>(undefined);
+  const totpVerifiedSeen = useRef(false);
 
   const [currentStep, setCurrentStep] = useState<number>(0);
   const navigateBackward = useCallback(() => {
@@ -120,7 +121,17 @@ export const InlineTotpSetupContainer = ({
     if (machineSend) {
       // Each send rerenders the page, and a stored signinState is a new object each time.
       // So a "stay" event would loop, and a rerun after the exit would email another code.
-      if (!redirect || machineDone) return;
+      if (!redirect) return;
+      const totpVerifiedNow =
+        redirect === '/signin_totp_code' && !totpVerifiedSeen.current;
+      if (totpVerifiedNow) totpVerifiedSeen.current = true;
+      if (machineDone) {
+        // TOTP verified after the emailed-code exit, so the legacy call runs.
+        if (totpVerifiedNow) {
+          navTo('/signin_totp_code', signinState ? signinState : undefined);
+        }
+        return;
+      }
       (async () => {
         // The emailed code wins, because the machine takes only one exit.
         if (codeSend.current && (await codeSend.current)) return;

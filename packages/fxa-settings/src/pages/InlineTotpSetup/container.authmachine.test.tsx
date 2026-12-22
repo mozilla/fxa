@@ -198,7 +198,8 @@ describe('InlineTotpSetupContainer with the inlineSetup auth-machine flow', () =
 
     async function visitWithPendingSend(
       machineOn: boolean,
-      settle: 'resolve' | 'reject'
+      settle: 'resolve' | 'reject',
+      totpLast = false
     ) {
       const totpCheck = Promise.withResolvers();
       const codeSend = Promise.withResolvers();
@@ -210,9 +211,14 @@ describe('InlineTotpSetupContainer with the inlineSetup auth-machine flow', () =
       return visit(machineOn, {
         state,
         interact: async () => {
-          totpCheck.resolve(TOTP_VERIFIED);
+          const steps = [
+            () => totpCheck.resolve(TOTP_VERIFIED),
+            () => codeSend[settle](SEND_ERROR),
+          ];
+          if (totpLast) steps.reverse();
+          steps[0]();
           await flush();
-          codeSend[settle](SEND_ERROR);
+          steps[1]();
         },
       });
     }
@@ -227,6 +233,17 @@ describe('InlineTotpSetupContainer with the inlineSetup auth-machine flow', () =
       expect(off.calls.at(-1)).toEqual(tokenCode);
       expect(on.calls).toEqual([tokenCode]);
       expect(mockSession.sendVerificationCode).toHaveBeenCalledTimes(1);
+    });
+
+    it('T2: ends on /signin_totp_code when TOTP is verified after the code is sent', async () => {
+      const off = await visitWithPendingSend(false, 'resolve', true);
+      const on = await visitWithPendingSend(true, 'resolve', true);
+      expect(off.calls.at(-1)).toEqual([
+        `/signin_totp_code${SEARCH}`,
+        { state, replace: false },
+      ]);
+      expect(on.calls).toEqual(off.calls);
+      expect(on.machineState).toBe('signup.done');
     });
 
     it('T2: reports the error and goes to /signin_totp_code when the send fails', async () => {
