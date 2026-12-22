@@ -13,6 +13,7 @@ import { BackendModule } from '../backend/backend.module';
 import { DatabaseModule } from '../database/database.module';
 import { EventLoggingModule } from '../event-logging/event-logging.module';
 import { NewslettersModule } from '../newsletters/newsletters.module';
+import { RelayModule } from '../relay/relay.module';
 import { SubscriptionModule } from '../subscriptions/subscriptions.module';
 import { AccountController } from './account/account.controller';
 import { AccountStateService } from './account/account-state.service';
@@ -41,6 +42,7 @@ import { CartModule } from './cart.module';
     EventLoggingModule,
     BackendModule,
     NewslettersModule,
+    RelayModule,
     CartModule,
   ],
   controllers: [

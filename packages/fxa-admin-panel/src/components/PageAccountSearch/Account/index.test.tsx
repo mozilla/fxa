@@ -110,6 +110,7 @@ let accountResponse: AccountProps = {
   accountEvents: [],
   passkeys: [],
   accountAuthorizations: [],
+  relay: { status: 'none' },
 };
 
 it('renders without imploding', () => {
@@ -1084,6 +1085,47 @@ it('hides Remove passkey for an admin without the RemovePasskeys feature', () =>
     expect(
       screen.queryByRole('button', { name: /remove passkey/i })
     ).not.toBeInTheDocument();
+  } finally {
+    allowSpy.mockRestore();
+  }
+});
+
+it('shows the Relay details of the account', () => {
+  render(
+    <Account
+      {...{
+        ...accountResponse,
+        relay: { status: 'found', tier: 'phone', totalMasks: 14 },
+      }}
+    />
+  );
+
+  expect(screen.getByRole('heading', { name: 'Relay' })).toBeInTheDocument();
+  expect(screen.getByText('Relay Premium with phone')).toBeInTheDocument();
+  expect(screen.getByText('14')).toBeInTheDocument();
+});
+
+it.each([null, undefined])('shows Relay as not enabled for %s', (relay) => {
+  render(<Account {...({ ...accountResponse, relay } as AccountProps)} />);
+
+  expect(screen.getByText('Relay lookup is not enabled.')).toBeInTheDocument();
+});
+
+it('hides the Relay section without the RelayAccountDetails feature', () => {
+  const allowSpy = jest
+    .spyOn(AdminPanelGuard.prototype, 'allow')
+    .mockImplementation(
+      (feature) => feature !== AdminPanelFeature.RelayAccountDetails
+    );
+  try {
+    render(<Account {...accountResponse} />);
+
+    expect(
+      screen.queryByRole('heading', { name: 'Relay' })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Connected Services' })
+    ).toBeInTheDocument();
   } finally {
     allowSpy.mockRestore();
   }
