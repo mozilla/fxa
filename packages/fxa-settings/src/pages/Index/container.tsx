@@ -38,7 +38,7 @@ import { persistAccount, setCurrentAccount } from '../../lib/storage-utils';
 import Index from '.';
 import { getLocalizedEmailValidationErrorMessage } from './errorMessageMapper';
 import { IndexContainerProps, LocationState } from './interfaces';
-import { decideEmailFirstDestination } from './routing';
+import { decideEmailFirstDestination, decideIndexMount } from './routing';
 import { hardNavigate } from 'fxa-react/lib/utils';
 import { isMobileDevice } from '../../lib/utilities';
 import AppLayout from '../../components/AppLayout';
@@ -391,57 +391,51 @@ const IndexContainer = ({
   const suggestedEmail =
     queryParamModel.email || queryParamModel.loginHint || cachedAccount?.email;
 
-  // If we just came from another Mozilla accounts page with a prefill email in location state,
-  // ignore suggested email. Prefill email is used for clicks on "Use different account" or "Change email".
-  // After signing out of the current device the success banner is the point
-  // of this page, so a remaining stored account must not be auto-submitted.
-  const shouldTrySuggestedEmail =
-    suggestedEmail && !prefillEmail && !deleteSyncDataSuccess;
-
   useEffect(() => {
-    // Pairing authority flow: each protocol version has its own first screen.
-    // Version 2 lives entirely under /pair/authority, so an authority that
-    // lands here mid-flow restarts at the QR rather than dropping into the
-    // legacy v1 screens. Version 1 mirrors Backbone's app-start.js
-    // isDevicePairingAsAuthority() → 'pair/auth/allow'.
-    if (integration.type === IntegrationType.PairingAuthority) {
-      if (
-        integration instanceof PairingAuthorityIntegration &&
-        integration.pairingVersion === 2
-      ) {
+    const decision = decideIndexMount({
+      isPairingAuthority: integration.type === IntegrationType.PairingAuthority,
+      pairingVersion:
+        integration instanceof PairingAuthorityIntegration
+          ? integration.pairingVersion
+          : undefined,
+      browserUserChecked,
+      isUnsupportedContext: isUnsupportedContext(integration.data.context),
+      suggestedEmail,
+      prefillEmail,
+      deleteSyncDataSuccess,
+      canAutoSubmit: shouldAttemptAutoSubmit.current,
+      // A getter, so the integration is asked only when an auto-submit is due.
+      get isSyncOrFirefoxNonSync() {
+        return integration.isSync() || integration.isFirefoxNonSync();
+      },
+      supportsCanLinkAccountUid: useFxAStatusResult.supportsCanLinkAccountUid,
+    });
+
+    switch (decision) {
+      // Pairing authority flow: each protocol version has its own first screen.
+      // Version 2 lives entirely under /pair/authority, so an authority that
+      // lands here mid-flow restarts at the QR rather than dropping into the
+      // legacy v1 screens. Version 1 mirrors Backbone's app-start.js
+      // isDevicePairingAsAuthority() → 'pair/auth/allow'.
+      case 'pair-authority-v2':
         navigateWithQuery('/pair/authority/scan_qr', { replace: true });
-      } else {
+        break;
+      case 'pair-authority-v1':
         navigateWithQuery('/pair/auth/allow');
-      }
-      return;
-    }
-
-    // Wait for the WebChannel check; otherwise the email-first form flashes briefly.
-    if (!browserUserChecked) {
-      return;
-    }
-
-    if (isUnsupportedContext(integration.data.context)) {
-      hardNavigate('/update_firefox', {}, true);
-    } else if (shouldTrySuggestedEmail && shouldAttemptAutoSubmit.current) {
-      // Must be in an async function or else `setIsLoading(false)` can be called prematurely with
-      // the next render, before async actions in `processEmailSubmission` have finished
-      (async () => {
-        if (integration.isSync() || integration.isFirefoxNonSync()) {
-          // Wait for this to resolve before calling 'processEmailSubmission'.
-          // Otherwise, a merge warning may show on email-first for newer Fx versions
-          // that support "can link account" by UID.
-          if (useFxAStatusResult.supportsCanLinkAccountUid === undefined) {
-            return;
-          }
-        }
+        break;
+      case 'unsupported-context':
+        hardNavigate('/update_firefox', {}, true);
+        break;
+      case 'auto-submit':
         // Without this, can_link_account can fire multiple times due to calling it in a `useEffect`,
         // causing multiple sync warnings to be displayed. This ensures it is called once.
         shouldAttemptAutoSubmit.current = false;
-        await processEmailSubmission(suggestedEmail, false);
-      })();
-    } else {
-      setIsLoading(false);
+        processEmailSubmission(suggestedEmail!, false);
+        break;
+      case 'show-form':
+        setIsLoading(false);
+        break;
+      // 'wait-browser-user' and 'wait-fxa-status' stay on the spinner.
     }
   }, [
     ftlMsgResolver,
@@ -450,7 +444,8 @@ const IndexContainer = ({
     navigateWithQuery,
     processEmailSubmission,
     suggestedEmail,
-    shouldTrySuggestedEmail,
+    prefillEmail,
+    deleteSyncDataSuccess,
     integration.data.context,
     integration,
     useFxAStatusResult.supportsCanLinkAccountUid,

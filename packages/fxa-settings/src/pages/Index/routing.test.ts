@@ -2,7 +2,12 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { decideEmailFirstDestination, EmailFirstFacts } from './routing';
+import {
+  decideEmailFirstDestination,
+  decideIndexMount,
+  EmailFirstFacts,
+  IndexMountFacts,
+} from './routing';
 
 const base: EmailFirstFacts = {
   exists: true,
@@ -146,5 +151,78 @@ describe('decideEmailFirstDestination', () => {
         }).kind
       ).toBe('passwordless-code');
     });
+  });
+});
+
+describe('decideIndexMount', () => {
+  // The base matches wait-fxa-status; rows override it so that later rules also match.
+  const mountBase: IndexMountFacts = {
+    isPairingAuthority: false,
+    pairingVersion: undefined,
+    browserUserChecked: true,
+    isUnsupportedContext: false,
+    suggestedEmail: 'user@example.com',
+    prefillEmail: undefined,
+    deleteSyncDataSuccess: undefined,
+    canAutoSubmit: true,
+    isSyncOrFirefoxNonSync: true,
+    supportsCanLinkAccountUid: undefined,
+  };
+
+  it.each`
+    pairingVersion | browserUserChecked | decision
+    ${2}           | ${true}            | ${'pair-authority-v2'}
+    ${2}           | ${false}           | ${'pair-authority-v2'}
+    ${1}           | ${true}            | ${'pair-authority-v1'}
+    ${1}           | ${false}           | ${'pair-authority-v1'}
+    ${undefined}   | ${true}            | ${'pair-authority-v1'}
+  `(
+    'pairing authority, pairingVersion=$pairingVersion, browserUserChecked=$browserUserChecked -> $decision',
+    ({ decision, ...overrides }) => {
+      expect(
+        decideIndexMount({
+          ...mountBase,
+          isPairingAuthority: true,
+          isUnsupportedContext: true,
+          ...overrides,
+        })
+      ).toBe(decision);
+    }
+  );
+
+  it.each`
+    browserUserChecked | isUnsupportedContext | suggestedEmail        | decision
+    ${false}           | ${true}              | ${'user@example.com'} | ${'wait-browser-user'}
+    ${false}           | ${false}             | ${undefined}          | ${'wait-browser-user'}
+    ${true}            | ${true}              | ${'user@example.com'} | ${'unsupported-context'}
+    ${true}            | ${true}              | ${undefined}          | ${'unsupported-context'}
+  `(
+    'browserUserChecked=$browserUserChecked, isUnsupportedContext=$isUnsupportedContext, suggestedEmail=$suggestedEmail -> $decision',
+    ({ decision, ...overrides }) => {
+      expect(decideIndexMount({ ...mountBase, ...overrides })).toBe(decision);
+    }
+  );
+
+  it.each`
+    isSyncOrFirefoxNonSync | supportsCanLinkAccountUid | decision
+    ${true}                | ${undefined}              | ${'wait-fxa-status'}
+    ${true}                | ${false}                  | ${'auto-submit'}
+    ${true}                | ${true}                   | ${'auto-submit'}
+    ${false}               | ${undefined}              | ${'auto-submit'}
+  `(
+    'isSyncOrFirefoxNonSync=$isSyncOrFirefoxNonSync, supportsCanLinkAccountUid=$supportsCanLinkAccountUid -> $decision',
+    ({ decision, ...overrides }) => {
+      expect(decideIndexMount({ ...mountBase, ...overrides })).toBe(decision);
+    }
+  );
+
+  it.each([
+    { suggestedEmail: undefined },
+    { suggestedEmail: '' },
+    { prefillEmail: 'other@example.com' },
+    { deleteSyncDataSuccess: true },
+    { canAutoSubmit: false },
+  ])('%j -> show-form', (overrides) => {
+    expect(decideIndexMount({ ...mountBase, ...overrides })).toBe('show-form');
   });
 });
