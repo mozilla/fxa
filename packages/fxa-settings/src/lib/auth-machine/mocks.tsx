@@ -55,6 +55,14 @@ export function navigateCalls(navigate: jest.Mock) {
   ]);
 }
 
+/** navigateCalls without repeats, because a legacy effect can repeat a call on a rerender. */
+export function distinctNavigateCalls(navigate: jest.Mock) {
+  const calls = navigateCalls(navigate).map(
+    (call) => [JSON.stringify(call), call] as const
+  );
+  return Array.from(new Map(calls).values());
+}
+
 /** Drops undefined arguments; the executor passes more optional arguments than the pages do. */
 export function definedArgs(args: unknown[]) {
   return args.filter((arg) => arg !== undefined);

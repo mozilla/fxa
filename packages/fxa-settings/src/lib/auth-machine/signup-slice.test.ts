@@ -496,16 +496,16 @@ describe('signupSlice', () => {
         }
       );
 
-      it('OAUTH_FAILED after inline recovery setup -> back to inlineRecovery', () => {
+      it('OAUTH_FAILED after inline recovery setup -> hard navigate without a redirect', () => {
         expect(
           reduce(
             'finalizing.resolvingOAuth',
             { type: 'OAUTH_FAILED' },
             { ...signinState, returnTo: 'provisioning.inlineRecovery' }
-          )?.state
+          )
         ).toEqual({
-          name: 'provisioning.inlineRecovery',
-          context: signinState,
+          state: { name: 'finalizing.rpRedirect', context: {} },
+          effects: [{ type: 'HARD_NAVIGATE', to: undefined }],
         });
       });
     });

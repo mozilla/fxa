@@ -2,7 +2,13 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { MOCK_SESSION_TOKEN, MOCK_UID, PLACEHOLDER_QR_CODE } from '../mocks';
+import {
+  MOCK_KEY_FETCH_TOKEN,
+  MOCK_SESSION_TOKEN,
+  MOCK_UID,
+  MOCK_UNWRAP_BKEY,
+  PLACEHOLDER_QR_CODE,
+} from '../mocks';
 
 export const MOCK_TOTP_TOKEN = {
   secret: 'I5KTS23HJBUDOUTMHBCDCTDZGJSFGTCB',
@@ -30,4 +36,35 @@ export const MOCK_SIGNIN_LOCATION_STATE_PASSKEY = {
 export const MOCK_SIGNIN_RECOVERY_LOCATION_STATE = {
   ...MOCK_SIGNIN_LOCATION_STATE,
   totp: MOCK_TOTP_TOKEN,
+};
+
+/** The state each flow puts in the history when it enters /inline_totp_setup. */
+export const MOCK_ENTRY_STATES = {
+  signup: {
+    email: MOCK_EMAIL,
+    uid: MOCK_UID,
+    sessionToken: MOCK_SESSION_TOKEN,
+    keyFetchToken: MOCK_KEY_FETCH_TOKEN,
+    unwrapBKey: MOCK_UNWRAP_BKEY,
+    verificationReason: 'signup',
+    verified: true,
+  },
+  signin: {
+    email: MOCK_EMAIL,
+    uid: MOCK_UID,
+    sessionToken: MOCK_SESSION_TOKEN,
+    emailVerified: true,
+    sessionVerified: true,
+    verificationMethod: 'email-otp',
+    verificationReason: 'login',
+    origin: 'signin',
+  },
+  reset: {
+    email: MOCK_EMAIL,
+    uid: MOCK_UID,
+    sessionToken: MOCK_SESSION_TOKEN,
+    verified: true,
+    keyFetchToken: MOCK_KEY_FETCH_TOKEN,
+    unwrapBKey: MOCK_UNWRAP_BKEY,
+  },
 };

@@ -96,6 +96,13 @@ function pick(fields: Fields, keys: string[]): Fields {
   );
 }
 
+/** The fields a page can put in an event or the context. */
+export function withoutTokens(fields: object): Fields {
+  return Object.fromEntries(
+    Object.entries(fields).filter(([key]) => !TOKEN_KEYS.includes(key))
+  );
+}
+
 function navigate(to: string, state?: unknown, replace = false): AuthEffect {
   return { type: 'NAVIGATE', to, state, replace, withQuery: true };
 }
@@ -281,8 +288,9 @@ export function reduceSignup(
   event: Fields & { type: string },
   facts: SignupFacts
 ): Transition | null {
-  const context = state.context ?? {};
-  const { type, ...payload } = event;
+  const { type, signinFields, ...payload } = event;
+  // The stored account can change after page entry, so the page's current fields win.
+  const context = (signinFields ?? state.context ?? {}) as Fields;
   switch (`${state.name} ${type}`) {
     case 'provisioning.signupPassword SIGNUP_ENTRY_INVALID':
       return leave(navigate('/'));
@@ -337,6 +345,10 @@ export function reduceSignup(
     case 'finalizing.resolvingOAuth OAUTH_RESOLVED':
       return afterOAuthResolved(context, payload, facts);
     case 'finalizing.resolvingOAuth OAUTH_FAILED': {
+      // The legacy recovery page ignores the error and navigates without a redirect.
+      if (context.returnTo === 'provisioning.inlineRecovery') {
+        return afterOAuthResolved(context, payload, facts);
+      }
       const { returnTo, ...rest } = context;
       return {
         ...go(returnTo as SignupStateName, [], rest),
@@ -386,9 +398,7 @@ export const signupSlice: AuthMachineSlice = {
     const fields = ((path === '/inline_totp_setup'
       ? getSigninState(locationState as SigninLocationState)
       : locationState) ?? {}) as Fields;
-    const context = Object.fromEntries(
-      Object.entries(fields).filter(([key]) => !TOKEN_KEYS.includes(key))
-    );
+    const context = withoutTokens(fields);
     if (path === '/oauth/signup') context.signinPath = '/oauth/signin';
     return { name: route.name, context };
   },
@@ -397,7 +407,7 @@ export const signupSlice: AuthMachineSlice = {
   },
   async execute(transition, event, secrets, env) {
     // An errno lookup loses OAuth errors, so return the original.
-    if (event.type === 'OAUTH_FAILED') {
+    if (event.type === 'OAUTH_FAILED' && transition.error) {
       const oauth = secrets.oauth as { error?: AuthUiError } | undefined;
       return { error: oauth?.error };
     }

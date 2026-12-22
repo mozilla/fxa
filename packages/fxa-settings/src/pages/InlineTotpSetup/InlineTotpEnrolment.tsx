@@ -14,6 +14,8 @@ import GleanMetrics from '../../lib/glean';
 import * as Sentry from '@sentry/browser';
 import { MetricsContext } from '@fxa/shared/metrics/glean';
 import { NavTo } from './interfaces';
+import { withoutTokens } from '../../lib/auth-machine/signup-slice';
+import type { AuthMachineContextValue } from '../../lib/auth-machine/AuthMachineProvider';
 
 // Includes the later recovery-method and backup-code steps.
 const numberOfSteps = 4;
@@ -24,6 +26,7 @@ export const InlineTotpEnrolment = ({
   signinState,
   metricsContext,
   navTo,
+  machineSend,
   currentStep,
   onBackButtonClick,
   cmsInfo,
@@ -32,6 +35,8 @@ export const InlineTotpEnrolment = ({
   signinState: SigninLocationState;
   metricsContext: MetricsContext;
   navTo: NavTo;
+  /** Set only when the auth machine drives this page. */
+  machineSend?: AuthMachineContextValue['send'];
   currentStep: number;
   onBackButtonClick: () => void;
   cmsInfo?: RelierCmsInfo;
@@ -68,10 +73,22 @@ export const InlineTotpEnrolment = ({
           return;
         }
         Sentry.captureException(error);
-        navTo('/');
+        if (machineSend) {
+          await machineSend({ type: 'TOTP_CREATE_FAILED' });
+        } else {
+          navTo('/');
+        }
       }
     })();
-  }, [authClient, metricsContext, navTo, totp, sessionToken, handleMfaError]);
+  }, [
+    authClient,
+    metricsContext,
+    navTo,
+    machineSend,
+    totp,
+    sessionToken,
+    handleMfaError,
+  ]);
 
   const verifyCode = useCallback(
     async (code: string): Promise<{ error?: boolean }> => {
@@ -86,10 +103,17 @@ export const InlineTotpEnrolment = ({
           ...(totp ? { totp } : {}),
         };
         GleanMetrics.accountPref.twoStepAuthQrCodeSuccess();
-        navTo(
-          '/inline_recovery_setup',
-          Object.keys(state).length > 0 ? state : undefined
-        );
+        if (machineSend) {
+          await machineSend(
+            { type: 'TOTP_ENROLLED', signinFields: withoutTokens(state) },
+            state
+          );
+        } else {
+          navTo(
+            '/inline_recovery_setup',
+            Object.keys(state).length > 0 ? state : undefined
+          );
+        }
         return {};
       } catch (error) {
         // A stale JWT re-prompts the guard, so don't surface a bad-code error.
@@ -102,6 +126,7 @@ export const InlineTotpEnrolment = ({
     [
       authClient,
       navTo,
+      machineSend,
       totp,
       signinState,
       sessionToken,

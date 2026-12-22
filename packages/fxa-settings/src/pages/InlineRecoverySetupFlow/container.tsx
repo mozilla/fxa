@@ -11,6 +11,8 @@ import {
 } from '../../lib/oauth/hooks';
 import AppLayout from '../../components/AppLayout';
 import { routeInlineRecoverySetupGuard } from '../../lib/auth-machine/inline';
+import { useAuthMachine } from '../../lib/auth-machine/useAuthMachine';
+import { useAuthMachineFlow } from '../../lib/auth-machine/flag';
 import { MfaReason, MozServices } from '../../lib/types';
 import {
   Integration,
@@ -32,6 +34,12 @@ import { totpUtils } from '../../lib/totp-utils';
 import { recordTotpVerified } from '../../lib/account-storage';
 import { getErrorFtlId, getHandledError } from '../../lib/error-utils';
 import { AuthUiErrors } from '../../lib/auth-errors/auth-errors';
+
+const REDIRECT_EVENTS = {
+  '/inline_totp_setup': 'BACK_TO_TOTP',
+  '/signup': 'RECOVERY_STATE_MISSING',
+  '/signin_totp_code': 'TOTP_ALREADY_VERIFIED',
+};
 
 export const InlineRecoverySetupContainer = ({
   isSignedIn,
@@ -67,6 +75,9 @@ export const InlineRecoverySetupContainer = ({
   }, []);
 
   const navigateWithQuery = useNavigateWithQuery();
+  const machine = useAuthMachine();
+  const machineOn = useAuthMachineFlow('inlineSetup');
+  const machineSend = machineOn && machine?.state ? machine.send : undefined;
 
   const authClient = useAuthClient();
   const { finishOAuthFlowHandler, oAuthDataError } = useFinishOAuthFlowHandler(
@@ -294,6 +305,14 @@ export const InlineRecoverySetupContainer = ({
 
   const successfulSetupHandler = useCallback(async () => {
     // When this is called, we know signinRecoveryLocationState exists.
+    if (machineSend) {
+      const { uid, sessionToken } = signinRecoveryLocationState!;
+      await machineSend(
+        { type: 'RECOVERY_SETUP_DONE' },
+        { uid, sessionToken, keyFetchToken, unwrapBKey }
+      );
+      return;
+    }
     const { redirect } = await finishOAuthFlowHandler(
       signinRecoveryLocationState!.uid,
       signinRecoveryLocationState!.sessionToken,
@@ -306,6 +325,7 @@ export const InlineRecoverySetupContainer = ({
     finishOAuthFlowHandler,
     keyFetchToken,
     unwrapBKey,
+    machineSend,
   ]);
 
   // Runs from the effect below rather than during render, where the
@@ -319,6 +339,15 @@ export const InlineRecoverySetupContainer = ({
     totpVerified: totpStatus?.verified,
   });
   useEffect(() => {
+    if (machineSend) {
+      if (redirect) {
+        machineSend(
+          { type: REDIRECT_EVENTS[redirect] },
+          { ...signinLocationState }
+        );
+      }
+      return;
+    }
     if (redirect === '/inline_totp_setup') {
       navigateWithQuery('/inline_totp_setup', { state: signinLocationState });
     } else if (redirect === '/signup') {
@@ -326,7 +355,7 @@ export const InlineRecoverySetupContainer = ({
     } else if (redirect === '/signin_totp_code') {
       navigateWithQuery('/signin_totp_code', { state: signinLocationState });
     }
-  }, [redirect, signinLocationState, navigateWithQuery]);
+  }, [redirect, signinLocationState, navigateWithQuery, machineSend]);
 
   if (redirect) {
     return <AppLayout cmsInfo={integration.getCmsInfo()} loading />;
