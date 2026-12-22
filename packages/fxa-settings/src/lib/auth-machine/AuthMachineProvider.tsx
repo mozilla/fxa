@@ -6,6 +6,7 @@ import React, {
   createContext,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -91,7 +92,10 @@ export const AuthMachineProvider = ({
   const state = sent?.location === location ? sent.state : routeState;
 
   const latest = useRef({ state, activeSlices, facts, env, location });
-  latest.current = { state, activeSlices, facts, env, location };
+  // Set on commit: while a lazy route loads, the old page can still send its events.
+  useLayoutEffect(() => {
+    latest.current = { state, activeSlices, facts, env, location };
+  });
 
   const hasActiveSlice = activeSlices.length > 0;
   const flowKeys = enabledFlows.join(',');

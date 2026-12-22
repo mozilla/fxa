@@ -2,9 +2,15 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { act, render, screen } from '@testing-library/react';
-import { MemoryRouter, NavigateFunction, useNavigate } from 'react-router';
+import {
+  MemoryRouter,
+  NavigateFunction,
+  Route,
+  Routes,
+  useNavigate,
+} from 'react-router';
 import { AppContext } from '../../models';
 import { mockAppContext } from '../../models/mocks';
 import { AuthUiErrors } from '../auth-errors/auth-errors';
@@ -133,6 +139,46 @@ describe('AuthMachineProvider', () => {
       expect(await machine!.send({ type: 'SUBMIT' })).toEqual({});
     });
     expect(dataset.authMachineState).toBeUndefined();
+  });
+
+  it('takes events from the old page while a lazy route loads', async () => {
+    const slice = createSlice();
+    const NeverLoads = lazy(() => new Promise<never>(() => {}));
+    let navigate: NavigateFunction;
+    const OldPage = () => {
+      navigate = useNavigate();
+      return <Probe />;
+    };
+    const config = {
+      ...getDefault(),
+      featureFlags: { authStateMachineFlows: ['signin'] },
+    };
+    render(
+      <AppContext.Provider value={mockAppContext({ config })}>
+        <MemoryRouter initialEntries={['/signin']}>
+          <Suspense fallback={<p>loading</p>}>
+            <AuthMachineProvider slices={[slice]} env={createEnv()}>
+              <Routes>
+                <Route path="/signin" element={<OldPage />} />
+                <Route path="/signin_token_code" element={<NeverLoads />} />
+              </Routes>
+            </AuthMachineProvider>
+          </Suspense>
+        </MemoryRouter>
+      </AppContext.Provider>
+    );
+
+    await act(async () => navigate('/signin_token_code'));
+    expect(screen.getByText('state: enterPassword')).toBeInTheDocument();
+    await act(async () => {
+      await machine!.send({ type: 'START' });
+    });
+
+    expect(slice.reduce).toHaveBeenCalledWith(
+      { name: 'enterPassword' },
+      { type: 'START' },
+      undefined
+    );
   });
 
   it('takes its state from the route and marks the active flows', () => {
