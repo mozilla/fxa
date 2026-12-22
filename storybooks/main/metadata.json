@@ -1,8 +1,8 @@
 {
-  "commit": "aa1a04bf932a7aa6ff78b7baa9b4affc4ab1ca62",
-  "summary": "fix(admin-panel): keep the nav width when tables hold long values (#22077)",
-  "description": "Because:\n\n* Long event names in Account History squeezed the admin panel nav\n* The main column could not get narrower than its widest table\n\nThis commit:\n\n* Lets the main column shrink, so the nav keeps its width\n* Scrolls the wide Account page tables and the blocklist table in the box\n* Adds Account stories in AppLayout with short and long event names\n\nCloses FXA-15456\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797949155000,
+  "commit": "3afd5603382d9054cb1394f59fe087af07353beb",
+  "summary": "feat(settings): send auth machine events from sign-in token and TOTP pages (#22072)",
+  "description": "* feat(settings): send auth machine events from sign-in token and TOTP pages\n\nBecause:\n\n* The token code and TOTP pages navigate directly, so the auth machine\n  does not see these sign-in steps.\n\nThis commit:\n\n* Sends machine events from the token code and TOTP pages when the\n  sign-in flow flag is on; the legacy code runs when it is off.\n* Adds one NAVIGATE effect to each new signin-slice event.\n* Runs CODE_VERIFIED decisions in the signin-slice executor.\n* Matches the set-password exit and second-factor routing to the\n  legacy TOTP page.\n\nCloses FXA-15383\n\n* fix(settings): finish sign-in when the TOTP result arrives late\n\nBecause:\n\n* With the sign-in machine on, a TOTP result that arrives after the user leaves the page is dropped. The legacy page finishes the sign-in.\n\nThis commit:\n\n* Runs the legacy call when the page is no longer mounted\n\n---------\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>\nCo-authored-by: Vijay Budhram <vbudhram@gmail.com>",
+  "timestamp": 1797950024000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
