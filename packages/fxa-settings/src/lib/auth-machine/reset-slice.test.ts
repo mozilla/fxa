@@ -87,6 +87,16 @@ describe('resetSlice', () => {
       });
     });
 
+    it.each([
+      ['/reset_password_verified', 'resetPassword.confirmed'],
+      [
+        '/reset_password_with_recovery_key_verified',
+        'resetPassword.confirmedWithKey',
+      ],
+    ])('%s needs no state', (path, name) => {
+      expect(fromRoute(path, null)).toEqual({ name, context: {} });
+    });
+
     it('accepts an accountResetToken on the recovery key page', () => {
       expect(
         fromRoute('/account_recovery_confirm_key', {
@@ -532,6 +542,153 @@ describe('resetSlice', () => {
           reduce('resetPassword.newPassword', { ...ok(false), successBanner })
             ?.effects[0]
         ).toMatchObject({ state: { email, successBanner } });
+      });
+    });
+
+    describe('confirmed', () => {
+      const name = 'resetPassword.confirmed';
+      const account = { email, uid: 'abc123', verified: true };
+      const toSettings = [
+        { type: 'NAVIGATE', to: '/settings', withQuery: true },
+      ];
+
+      it('CONTINUE without OAuth -> /settings', () => {
+        expect(
+          reduce(name, { type: 'CONTINUE', isOAuth: false, ...account }, {})
+        ).toEqual({ state: { name: RESET_DONE }, effects: toSettings });
+      });
+
+      it('CONTINUE with OAuth -> stay and resolve, without tokens in state', () => {
+        expect(
+          reduce(
+            name,
+            {
+              type: 'CONTINUE',
+              isOAuth: true,
+              ...account,
+              sessionToken: 'sessionToken',
+            },
+            {}
+          )
+        ).toEqual({
+          state: { name, context: account },
+          effects: [{ type: 'RESOLVE_OAUTH' }],
+        });
+      });
+
+      it('OAUTH_RESOLVED with a redirect -> stay and leave for the RP', () => {
+        const redirect = 'https://rp.example.com/';
+        expect(
+          reduce(name, { type: 'OAUTH_RESOLVED', redirect }, account)
+        ).toEqual({
+          state: { name, context: account },
+          effects: [{ type: 'HARD_NAVIGATE', to: redirect }],
+        });
+      });
+
+      it('OAUTH_RESOLVED without a redirect -> /settings', () => {
+        expect(reduce(name, { type: 'OAUTH_RESOLVED' }, account)).toEqual({
+          state: { name: RESET_DONE },
+          effects: toSettings,
+        });
+      });
+
+      it.each([
+        AuthUiErrors.TOTP_REQUIRED.errno,
+        AuthUiErrors.INSUFFICIENT_ACR_VALUES.errno,
+      ])('OAUTH_FAILED with errno %s -> /inline_totp_setup', (errno) => {
+        expect(reduce(name, { type: 'OAUTH_FAILED', errno }, account)).toEqual({
+          state: { name: RESET_DONE },
+          effects: [
+            {
+              type: 'NAVIGATE',
+              to: '/inline_totp_setup',
+              state: account,
+              withQuery: true,
+            },
+          ],
+        });
+      });
+
+      it('OAUTH_FAILED with another errno -> stay and log', () => {
+        expect(
+          reduce(name, { type: 'OAUTH_FAILED', errno: 999 }, account)
+        ).toEqual({
+          state: { name, context: account },
+          effects: [{ type: 'LOG_LOGIN_ERROR' }],
+        });
+      });
+    });
+
+    describe('confirmedWithKey', () => {
+      const name = 'resetPassword.confirmedWithKey';
+      const replaceTo = (to: string) => ({
+        type: 'NAVIGATE',
+        to,
+        replace: true,
+        withQuery: true,
+      });
+
+      it.each([
+        [true, RESET_DONE, '/settings'],
+        [false, 'resetPassword.confirmed', '/reset_password_verified'],
+      ])(
+        'NEW_KEY_MISSING, isSync=%s -> %s, then the alert',
+        (isSync, next, to) => {
+          expect(reduce(name, { type: 'NEW_KEY_MISSING', isSync })).toEqual({
+            state: { name: next },
+            effects: [
+              replaceTo(to),
+              {
+                type: 'ALERT_SUCCESS',
+                ftlId: 'reset-password-complete-header',
+                fallback: 'Your password has been reset',
+              },
+            ],
+          });
+        }
+      );
+
+      it.each`
+        isOAuth  | isSync   | hasSession | to
+        ${false} | ${false} | ${true}    | ${'/settings'}
+        ${true}  | ${true}  | ${true}    | ${'/settings'}
+        ${true}  | ${true}  | ${false}   | ${'/settings'}
+        ${true}  | ${false} | ${false}   | ${'/signin'}
+      `(
+        'CONTINUE, isOAuth=$isOAuth isSync=$isSync hasSession=$hasSession -> $to',
+        ({ to, ...facts }) => {
+          expect(reduce(name, { type: 'CONTINUE', ...facts })).toEqual({
+            state: { name: RESET_DONE },
+            effects: [replaceTo(to)],
+          });
+        }
+      );
+
+      it.each<[string, AuthMachineEvent, Transition['effects']]>([
+        [
+          'CONTINUE for OAuth non-Sync resolves OAuth',
+          { type: 'CONTINUE', isOAuth: true, isSync: false, hasSession: true },
+          [{ type: 'RESOLVE_OAUTH' }],
+        ],
+        [
+          'OAUTH_RESOLVED leaves for the RP',
+          { type: 'OAUTH_RESOLVED', redirect: 'https://rp.example.com/' },
+          [{ type: 'HARD_NAVIGATE', to: 'https://rp.example.com/' }],
+        ],
+        [
+          'OAUTH_FAILED has no effect, also for TOTP_REQUIRED',
+          {
+            type: 'OAUTH_FAILED',
+            errno: AuthUiErrors.TOTP_REQUIRED.errno,
+          },
+          [],
+        ],
+      ])('%s and stays', (_, event, effects) => {
+        expect(reduce(name, event)).toEqual({
+          state: { name, context },
+          effects,
+        });
       });
     });
 
