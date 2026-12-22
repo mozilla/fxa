@@ -1,0 +1,13 @@
+{
+  "commit": "abdd1ae6d229fccfe395740b1b83ac81e67acd2b",
+  "summary": "chore(deps): bump mysql2 from 3.23.1 to 3.25.0",
+  "description": "Bumps [mysql2](https://github.com/sidorares/node-mysql2) from 3.23.1 to 3.25.0.\n- [Release notes](https://github.com/sidorares/node-mysql2/releases)\n- [Changelog](https://github.com/sidorares/node-mysql2/blob/master/Changelog.md)\n- [Commits](https://github.com/sidorares/node-mysql2/compare/v3.23.1...v3.25.0)\n\n---\nupdated-dependencies:\n- dependency-name: mysql2\n  dependency-version: 3.25.0\n  dependency-type: direct:production\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>",
+  "timestamp": 1797916754000,
+  "storybooks": [
+    "email-renderer",
+    "fxa-admin-panel",
+    "fxa-react",
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
