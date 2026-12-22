@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 3452f771c64a798d6073dbba8a15a447ebc1a10f</title>
+  <title>Storybooks for commit 8a11dcbee62b5d763562bdc89a549f8a9f76c48b</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 3452f771c64a798d6073dbba8a15a447ebc1a10f</h1>
+  <h1>Storybooks for commit 8a11dcbee62b5d763562bdc89a549f8a9f76c48b</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,23 +32,23 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/22/2026, 6:30:19 PM UTC</dd>
+    <dd>12/22/2026, 6:31:16 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>fix(settings): finish TOTP sign-in after the machine leaves verify.totp (#22096)</pre></dd>
+    <dd><pre>feat(settings): send machine events from cached sign-in and unblock (#22095)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* A user can leave verify.totp while the TOTP code request is pending
-* The page then sent CODE_VERIFIED to a machine in another state, and the
-  sign-in did not finish
+* Cached sign-in, unblock and blocked password sign-in did not send
+  events to the auth machine.
 
 This commit:
 
-* Reads the current machine send from a ref after the code result arrives
-* Runs the legacy call if the page is unmounted or the machine is not in
-  verify.totp
+* Sends CACHED_SIGNIN_OK, SIGNIN_BLOCKED, UNBLOCK_OK, UNBLOCK_REJECTED.
+* Adds a NAVIGATE effect for the blocked and rejected events.
+* Runs the routing decision for the cached and unblock events.
+* Keeps the legacy calls when the flow is off or the user left.
 
-Closes FXA-15466
+Closes FXA-15385
 
 Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
