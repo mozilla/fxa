@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit e5b3558a2ee8c1e454c1b9415a2ae45387d43e42</title>
+  <title>Storybooks for commit cbf750cd10f7a6168877c7a2b33c6abc034c740e</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,29 +23,26 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit e5b3558a2ee8c1e454c1b9415a2ae45387d43e42</h1>
+  <h1>Storybooks for commit cbf750cd10f7a6168877c7a2b33c6abc034c740e</h1>
   <ul>
     <li><a href="./fxa-settings/">fxa-settings</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/22/2026, 9:14:51 PM UTC</dd>
+    <dd>12/22/2026, 10:07:30 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>feat(settings): send entry flow events from the email-first page</pre></dd>
+    <dd><pre>fix(settings): keep late email-first submits on the legacy path</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
-
-* The email-first page sent no auth machine events in the entry flow
-* The entry slice dropped codeSent, so a second code would be sent
+ - With the entry flow on, a second submit while the next route loads sends its event to the state of another route.
+ - A request that ends after the user leaves the page does the same.
+ - The page then uses the first email, shows an error, or moves the user back to email-first.
 
 This commit:
+ - Sends the entry events only while the page is open and the email check is not done. Later submits use the legacy path.
+ - Adds tests that compare late submits with the flow on and off.
 
-* Sends EMAIL_SUBMITTED, ACCOUNT_STATUS and ACCOUNT_STATUS_FAILED
-* Passes codeSent to the passwordless code page in the entry slice
-* Keeps the form hidden while an auto-submit is pending
-* Updates the auth machine README
-
-Closes FXA-15398</pre></dd>
+Issue FXA-15398</pre></dd>
   </dl>
 </body>
 </html>
