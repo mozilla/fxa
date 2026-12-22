@@ -1,8 +1,8 @@
 {
-  "commit": "e18b4a1cef57e8434b51a77f4a0414f025c20bd1",
-  "summary": "feat(settings): round Nova header buttons and enlarge the avatar (#22073)",
-  "description": "Because:\n\n* Under Nova, the header buttons are square and the avatar shows a\n  purple border on hover.\n\nThis commit:\n\n* Makes the hamburger, help and products buttons round, 40px, with\n  Nova hover, active and focus states\n* Enlarges the avatar button per breakpoint and replaces its border\n  with a tinted ring, with no change to the header height\n\nCloses FXA-15429\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797950402000,
+  "commit": "c7a5c939293e103753d46872cbb43fbfd898064c",
+  "summary": "refactor(settings): extract the email-first can-link decision (#22088)",
+  "description": "Because:\n\n* The email-first can-link prompt rules were inline in the container\n* No unit test checked the prompt or new-account email rules directly\n\nThis commit:\n\n* Adds the pure functions emailFirstCanLinkPrompt and newAccountEmailError\n* Makes the Index container call them, with no behavior change\n* Adds a table test for every prompt and email error\n* Adds the two functions to the auth-machine README\n\nCloses FXA-15368\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797952419000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
