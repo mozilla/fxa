@@ -1,0 +1,10 @@
+{
+  "commit": "3ab341e43f5421c814b9047bdb0e177bf817e388",
+  "summary": "feat(settings): send machine events for Sync and Firefox signup finish",
+  "description": "Because:\n\n* Sync, Firefox and 2FA signup endings skipped the auth machine\n\nThis commit:\n\n* Sends the machine event for every ConfirmSignupCode ending\n* Adds email and uid to the event for inline TOTP setup\n* Passes the Sync engines as secrets for fxaOAuthLogin\n* Updates the auth-machine README\n\nCloses FXA-15393",
+  "timestamp": 1797974534000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
