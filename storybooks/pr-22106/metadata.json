@@ -1,8 +1,8 @@
 {
-  "commit": "af18fdbf7edddcad0a7755ae6475c48c23e14686",
-  "summary": "feat(settings): run reset completion effects through the auth machine",
-  "description": "Because:\n\n* Sync and OAuth resets ran on the legacy path with the reset flow on\n\nThis commit:\n\n* Runs the login, OAuth finish and navigation effects in the reset slice\n* Handles OAUTH_RESOLVED and OAUTH_FAILED after a password reset\n* Removes the Web-only condition from the new password page\n* Makes the new recovery key before the web channel messages, flow on only\n\nCloses FXA-15403",
-  "timestamp": 1797974823000,
+  "commit": "434f7b54f7d786ca88b4bc94cee57ebce87ae0dd",
+  "summary": "fix(settings): send the login messages when the user leaves during a reset",
+  "description": "Because:\n - With the reset flow on, the machine ignores the event after the user leaves the page.\n - Firefox then gets no login message.\n\nThis commit:\n - Sends the login messages from the legacy code when the user leaves, also during the creation of the new recovery key.\n - Adds tests that compare the result with the flow on and off.\n\nIssue FXA-15403",
+  "timestamp": 1797977252000,
   "storybooks": [
     "fxa-settings"
   ],

@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit af18fdbf7edddcad0a7755ae6475c48c23e14686</title>
+  <title>Storybooks for commit 434f7b54f7d786ca88b4bc94cee57ebce87ae0dd</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,28 +23,25 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit af18fdbf7edddcad0a7755ae6475c48c23e14686</h1>
+  <h1>Storybooks for commit 434f7b54f7d786ca88b4bc94cee57ebce87ae0dd</h1>
   <ul>
     <li><a href="./fxa-settings/">fxa-settings</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/22/2026, 9:27:03 PM UTC</dd>
+    <dd>12/22/2026, 10:07:32 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>feat(settings): run reset completion effects through the auth machine</pre></dd>
+    <dd><pre>fix(settings): send the login messages when the user leaves during a reset</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
-
-* Sync and OAuth resets ran on the legacy path with the reset flow on
+ - With the reset flow on, the machine ignores the event after the user leaves the page.
+ - Firefox then gets no login message.
 
 This commit:
+ - Sends the login messages from the legacy code when the user leaves, also during the creation of the new recovery key.
+ - Adds tests that compare the result with the flow on and off.
 
-* Runs the login, OAuth finish and navigation effects in the reset slice
-* Handles OAUTH_RESOLVED and OAUTH_FAILED after a password reset
-* Removes the Web-only condition from the new password page
-* Makes the new recovery key before the web channel messages, flow on only
-
-Closes FXA-15403</pre></dd>
+Issue FXA-15403</pre></dd>
   </dl>
 </body>
 </html>
