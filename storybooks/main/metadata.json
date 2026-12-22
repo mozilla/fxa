@@ -1,8 +1,8 @@
 {
-  "commit": "4bd6e9f35a84300c738cbd9085d781b57fd99432",
-  "summary": "chore(release): remove unused train tag workflow and release skill (#22097)",
-  "description": "Because:\n- The train tag workflow and the dot release skill are retired.\n- Release details are in https://mozilla-hub.atlassian.net/browse/FXA-15331\n\nThis commit:\n- Removes the tag-release.yml workflow.\n- Removes the fxa-dot-release skill.\n\nCloses #FXA-15331",
-  "timestamp": 1797962660000,
+  "commit": "ee977e8428860629a0079f3e9dde798f23a8e3f7",
+  "summary": "feat(settings): send auth machine events from inline 2FA setup (#22090)",
+  "description": "* feat(settings): send auth machine events from inline 2FA setup\n\nBecause:\n\n* The signup slice had the inlineSetup rows, but no page sent the events.\n\nThis commit:\n\n* Sends inlineSetup events from the inline TOTP and recovery setup pages.\n* Keeps the legacy statements when the flag is off, which is the default.\n* Hard navigates on OAUTH_FAILED after inline recovery, as the legacy page does.\n* Adds flag off and flag on tests for the three components.\n* Updates the auth-machine README.\n\nCloses FXA-15395\n\n* fix(settings): open the TOTP page when a late check finds 2FA\n\nBecause:\n\n* With the inline setup flow on, a 2FA check that finished after the emailed code did not move the user to the TOTP page. The legacy page does.\n\nThis commit:\n\n* Runs the legacy navigation when TOTP verifies after the machine left the setup page.\n* Tests the late check against the legacy result.\n\n---------\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>\nCo-authored-by: Vijay Budhram <vbudhram@gmail.com>",
+  "timestamp": 1797963181000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

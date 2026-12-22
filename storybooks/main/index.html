@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 4bd6e9f35a84300c738cbd9085d781b57fd99432</title>
+  <title>Storybooks for commit ee977e8428860629a0079f3e9dde798f23a8e3f7</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 4bd6e9f35a84300c738cbd9085d781b57fd99432</h1>
+  <h1>Storybooks for commit ee977e8428860629a0079f3e9dde798f23a8e3f7</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,19 +32,41 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/22/2026, 6:04:20 PM UTC</dd>
+    <dd>12/22/2026, 6:13:01 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>chore(release): remove unused train tag workflow and release skill (#22097)</pre></dd>
+    <dd><pre>feat(settings): send auth machine events from inline 2FA setup (#22090)</pre></dd>
     <dt>Description</dt>
-    <dd><pre>Because:
-- The train tag workflow and the dot release skill are retired.
-- Release details are in https://mozilla-hub.atlassian.net/browse/FXA-15331
+    <dd><pre>* feat(settings): send auth machine events from inline 2FA setup
+
+Because:
+
+* The signup slice had the inlineSetup rows, but no page sent the events.
 
 This commit:
-- Removes the tag-release.yml workflow.
-- Removes the fxa-dot-release skill.
 
-Closes #FXA-15331</pre></dd>
+* Sends inlineSetup events from the inline TOTP and recovery setup pages.
+* Keeps the legacy statements when the flag is off, which is the default.
+* Hard navigates on OAUTH_FAILED after inline recovery, as the legacy page does.
+* Adds flag off and flag on tests for the three components.
+* Updates the auth-machine README.
+
+Closes FXA-15395
+
+* fix(settings): open the TOTP page when a late check finds 2FA
+
+Because:
+
+* With the inline setup flow on, a 2FA check that finished after the emailed code did not move the user to the TOTP page. The legacy page does.
+
+This commit:
+
+* Runs the legacy navigation when TOTP verifies after the machine left the setup page.
+* Tests the late check against the legacy result.
+
+---------
+
+Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;
+Co-authored-by: Vijay Budhram &lt;vbudhram@gmail.com&gt;</pre></dd>
   </dl>
 </body>
 </html>
