@@ -16,6 +16,7 @@ import {
   AuthUiErrors,
 } from '../../lib/auth-errors/auth-errors';
 import { useAuthMachineFlow } from '../../lib/auth-machine/flag';
+import { useMounted } from '../../lib/hooks/useMounted';
 import { useAuthMachine } from '../../lib/auth-machine/useAuthMachine';
 import { currentAccount, lastStoredAccount } from '../../lib/cache';
 import { checkEmailDomain } from '../../lib/email-domain-validator';
@@ -93,6 +94,12 @@ const IndexContainer = ({
   const machineSend = machineOn && machine?.state ? machine.send : undefined;
   // Stays 'idle' when the machine is off.
   const machineEmailCheck = useRef<'idle' | 'pending' | 'done'>('idle');
+  const mounted = useMounted();
+  // After ACCOUNT_STATUS or a page change the machine is in the state of another route, so use the legacy path.
+  const isMachineOnPage = useCallback(
+    () => machineEmailCheck.current !== 'done' && mounted.current,
+    [mounted]
+  );
 
   const { queryParamModel, validationError } = useValidatedQueryParams(
     IndexQueryParams,
@@ -238,7 +245,7 @@ const IndexContainer = ({
           ? await sendPasswordlessCode(email)
           : undefined;
 
-      if (machineSend) {
+      if (machineSend && isMachineOnPage()) {
         machineEmailCheck.current = 'done';
         const { error } = await machineSend({
           type: 'ACCOUNT_STATUS',
@@ -257,6 +264,7 @@ const IndexContainer = ({
     [
       integration,
       machineSend,
+      isMachineOnPage,
       navigateWithQuery,
       queryParamModel,
       sendPasswordlessCode,
@@ -298,7 +306,7 @@ const IndexContainer = ({
           throw AuthUiErrors.EMAIL_REQUIRED;
         }
 
-        if (machineSend) {
+        if (machineSend && isMachineOnPage()) {
           machineEmailCheck.current = 'pending';
           await machineSend({ type: 'EMAIL_SUBMITTED' });
         }
@@ -366,7 +374,9 @@ const IndexContainer = ({
       } catch (error) {
         if (machineSend && machineEmailCheck.current === 'pending') {
           machineEmailCheck.current = 'idle';
-          await machineSend({ type: 'ACCOUNT_STATUS_FAILED', error });
+          if (mounted.current) {
+            await machineSend({ type: 'ACCOUNT_STATUS_FAILED', error });
+          }
         }
         // If we reach the catch before accountStatusByEmail resolved (e.g. a
         // network error), accountExists is undefined and we can't attribute
@@ -396,6 +406,8 @@ const IndexContainer = ({
       handleSuccessNavigation,
       integration,
       machineSend,
+      isMachineOnPage,
+      mounted,
       useFxAStatusResult.supportsCanLinkAccountUid,
     ]
   );

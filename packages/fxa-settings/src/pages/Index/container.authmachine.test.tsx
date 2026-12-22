@@ -4,13 +4,13 @@
 
 import React from 'react';
 import { act, screen, waitFor } from '@testing-library/react';
-import { MemoryRouter } from 'react-router';
+import { Link, MemoryRouter, Route, Routes } from 'react-router';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
 import { AuthUiErrors } from '../../lib/auth-errors/auth-errors';
 import { AuthMachineProvider } from '../../lib/auth-machine/AuthMachineProvider';
 import type { EffectEnv } from '../../lib/auth-machine/effects';
 import { entrySlice } from '../../lib/auth-machine/entry-slice';
-import { navigateCalls } from '../../lib/auth-machine/mocks';
+import { leavePage, navigateCalls } from '../../lib/auth-machine/mocks';
 import { useAuthMachine } from '../../lib/auth-machine/useAuthMachine';
 import firefox from '../../lib/channels/firefox';
 import { checkEmailDomain } from '../../lib/email-domain-validator';
@@ -123,11 +123,22 @@ function renderIndex({
   return renderWithLocalizationProvider(
     <MemoryRouter initialEntries={['/']}>
       <MachineRoot>
-        <IndexContainer
-          integration={integration as Integration}
-          serviceName={MozServices.Default}
-          useFxAStatusResult={mockUseFxAStatus({ supportsCanLinkAccountUid })}
-        />
+        <Link to="/signin">Leave page</Link>
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <IndexContainer
+                integration={integration as Integration}
+                serviceName={MozServices.Default}
+                useFxAStatusResult={mockUseFxAStatus({
+                  supportsCanLinkAccountUid,
+                })}
+              />
+            }
+          />
+          <Route path="*" element={null} />
+        </Routes>
       </MachineRoot>
     </MemoryRouter>
   );
@@ -276,6 +287,78 @@ describe('Index container with the auth machine', () => {
       expect(machineState()).toBe('identifying.emailFirst');
       expect(mockNavigate).not.toHaveBeenCalled();
     });
+  });
+
+  describe('late submit', () => {
+    // The mocked navigate keeps the page open, as a lazy route does while it loads.
+    it.each([
+      ['/signin', EXISTING],
+      ['/signup', NEW],
+    ])(
+      'navigates to %s with the second email when the page is still open',
+      async (to, status) => {
+        mockAuthClient.accountStatusByEmail.mockResolvedValue(status);
+        const run = async (flows: string[]) => {
+          mockNavigate.mockClear();
+          const { unmount } = renderIndex({ flows });
+          await submit('first@example.com');
+          await submit('second@example.com');
+          const banner = pageProps!.errorBannerMessage;
+          unmount();
+          return { banner, navigates: navigateCalls(mockNavigate) };
+        };
+        const off = await run([]);
+        const on = await run(['entry']);
+
+        expect(on).toEqual(off);
+        expect(on.banner).toBe('');
+        expect(on.navigates[1]).toEqual([
+          to,
+          {
+            state: expect.objectContaining({ email: 'second@example.com' }),
+            replace: false,
+          },
+        ]);
+      }
+    );
+
+    it.each([
+      ['succeeds', EXISTING, 1],
+      ['fails', undefined, 0],
+    ])(
+      'does the same as the flag-off path when the user leaves and the request then %s',
+      async (_, status, navigations) => {
+        const run = async (flows: string[]) => {
+          mockNavigate.mockClear();
+          let settle: () => void = () => {};
+          mockAuthClient.accountStatusByEmail.mockReturnValue(
+            new Promise((resolve, reject) => {
+              settle = () =>
+                status
+                  ? resolve(status)
+                  : reject(AuthUiErrors.UNEXPECTED_ERROR);
+            })
+          );
+          const { unmount } = renderIndex({ flows });
+          let submitted: Promise<void> | undefined;
+          await act(async () => {
+            submitted = pageProps!.processEmailSubmission(MOCK_EMAIL);
+          });
+          await leavePage();
+          await act(async () => {
+            settle();
+            await submitted;
+          });
+          unmount();
+          return navigateCalls(mockNavigate);
+        };
+        const off = await run([]);
+        const on = await run(['entry']);
+
+        expect(off).toHaveLength(navigations);
+        expect(on).toEqual(off);
+      }
+    );
   });
 
   describe('failed submit', () => {
