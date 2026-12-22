@@ -51,7 +51,10 @@ import { getSyncNavigate } from '../../Signin/utils';
 import {
   routeSignupCategory,
   routeSignupOAuthResolved,
+  SignupCategory,
 } from '../../../lib/auth-machine/signup';
+import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
+import { useAuthMachineFlow } from '../../../lib/auth-machine/flag';
 
 export const viewName = 'confirm-signup-code';
 
@@ -93,6 +96,8 @@ const ConfirmSignupCode = ({
 
   const navigateWithQuery = useNavigateWithQuery();
   const webRedirectCheck = useWebRedirect(integration.data.redirectTo);
+  const machine = useAuthMachine();
+  const machineOn = useAuthMachineFlow('signup');
   const isSync = integration.isSync();
   const submitFormOnPaste = !isSync;
 
@@ -177,6 +182,20 @@ const ConfirmSignupCode = ({
     setCodeErrorMessage('');
   }
 
+  // The other endings run the legacy statements, also with the flag on.
+  function isMachineEnding(category: SignupCategory) {
+    switch (category) {
+      case 'web-redirect':
+      case 'web-redirect-invalid':
+      case 'web-settings':
+        return true;
+      case 'oauth-resolve':
+        return !integration.isSync() && !integration.isFirefoxNonSync();
+      default:
+        return false;
+    }
+  }
+
   async function verifySession(code: string) {
     if (verifyInFlight.current) {
       return;
@@ -226,19 +245,48 @@ const ConfirmSignupCode = ({
         logViewEvent(`flow`, 'newsletter.subscribed', REACT_ENTRYPOINT);
       }
 
-      switch (
-        routeSignupCategory({
-          isSyncDesktopV3: isSyncDesktopV3Integration(integration),
-          isOAuth: isOAuthIntegration(integration),
-          wantsTwoStepAuthentication:
-            isOAuthIntegration(integration) &&
-            integration.wantsTwoStepAuthentication(),
-          isWeb: isWebIntegration(integration),
-          hasRedirectTo:
-            isWebIntegration(integration) && !!integration.data.redirectTo,
-          isRedirectToValid: webRedirectCheck.isValid,
-        })
+      const category = routeSignupCategory({
+        isSyncDesktopV3: isSyncDesktopV3Integration(integration),
+        isOAuth: isOAuthIntegration(integration),
+        wantsTwoStepAuthentication:
+          isOAuthIntegration(integration) &&
+          integration.wantsTwoStepAuthentication(),
+        isWeb: isWebIntegration(integration),
+        hasRedirectTo:
+          isWebIntegration(integration) && !!integration.data.redirectTo,
+        isRedirectToValid: webRedirectCheck.isValid,
+      });
+
+      if (
+        machineOn &&
+        // A finish that throws leaves the machine in finalizing.resolvingOAuth.
+        machine?.state?.name === 'verifying.signupCode' &&
+        isMachineEnding(category)
       ) {
+        const { error } = await machine.send(
+          {
+            type:
+              category === 'web-redirect-invalid'
+                ? 'REDIRECT_INVALID'
+                : 'SIGNUP_CODE_OK',
+          },
+          { uid, sessionToken, keyFetchToken, unwrapBKey }
+        );
+        if (error) {
+          unlockForm();
+          setLocalizedErrorBannerHeading(
+            getLocalizedErrorMessage(ftlMsgResolver, error)
+          );
+        } else if (category === 'web-redirect-invalid') {
+          unlockForm();
+          setLocalizedErrorBannerHeading(
+            webRedirectCheck.localizedInvalidRedirectError
+          );
+        }
+        return;
+      }
+
+      switch (category) {
         case 'sync-desktop-v3': {
           const { to } = getSyncNavigate(location.search, {
             showSignupConfirmedSync: true,

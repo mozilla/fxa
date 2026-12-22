@@ -40,7 +40,8 @@ The types are in `types.ts`, unless the line names another file.
 - **State** (`AuthMachineState`): a `name` and an optional `context` of fields.
 - **Event** (`AuthMachineEvent`): a `type` and plain fields. A page sends it.
 - **Facts**: integration data that the provider passes to `reduce`. `App`
-  passes `{ queryParams: location.search }`.
+  passes the result of `buildAuthMachineFacts` (`facts.ts`): `queryParams` and
+  the integration fields of `SignupFacts`. They hold no token, code or key.
 - **Secrets** (`AuthSecrets`): tokens and keys that the page passes
   beside the event. Only the executor reads them.
 - **Effect** (`AuthEffect`): work for the executor. The types are
@@ -276,6 +277,11 @@ event `OAUTH_RESOLVED` or `OAUTH_FAILED`. After inline recovery setup,
 both events go to `finalizing.rpRedirect` with only `HARD_NAVIGATE`. After
 `OAUTH_FAILED` the redirect is undefined, as in the legacy page.
 The other native client paths add `FXA_OAUTH_LOGIN`.
+
+`ConfirmSignupCode` sends `SIGNUP_CODE_OK` only when the flow ends at a web
+redirect, at Settings for a web signup, or at the relying party. It sends
+`REDIRECT_INVALID` for a web redirect that is not allowed, and shows the banner.
+Sync, the Firefox services and inline TOTP setup still use the legacy code.
 
 Exit: `signup.done` (`SIGNUP_DONE`). The table shows where each exit goes.
 
