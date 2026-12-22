@@ -1,8 +1,8 @@
 {
-  "commit": "373db84daa3c5ebe074f44766d54d9b4262df591",
-  "summary": "chore(deps): bump http-cache-semantics from 4.2.0 to 4.3.0 (#22083)",
-  "description": "Bumps [http-cache-semantics](https://github.com/kornelski/http-cache-semantics) from 4.2.0 to 4.3.0.\n- [Commits](https://github.com/kornelski/http-cache-semantics/commits)\n\n---\nupdated-dependencies:\n- dependency-name: http-cache-semantics\n  dependency-version: 4.3.0\n  dependency-type: indirect\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>",
-  "timestamp": 1797920570000,
+  "commit": "711a602c730ad2eff3f58ebed04f9d3d22cb4fcd",
+  "summary": "chore(deps): bump cron-parser to >=5.10.1 (#22080)",
+  "description": "Resolves Dependabot alert #1179. The bump installs the highest\nversion satisfying the dependency range; the title uses >=<min> when the\nadvisory provides a minimum patched version — see the lockfile diff for the exact resolved version.\nCreated by BLEnder (https://github.com/mozilla/blender)\n\nCo-authored-by: mozilla-blender[bot] <278738169+mozilla-blender[bot]@users.noreply.github.com>",
+  "timestamp": 1797948813000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

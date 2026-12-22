@@ -790,6 +790,7 @@ page-passkey-add-cancel = Annuleren
 
 
 page-passkey-add-success = Wachtwoordsleutel aangemaakt
+page-passkey-add-error-system-v3 = Instellen wachtwoordsleutel kan niet worden voltooid. Probeer het later opnieuw.
 
 
 recent-activity-title = Recente accountactiviteit
@@ -1118,6 +1119,7 @@ auth-error-218 = Kan hersteltelefoonnummer niet verwijderen; reserve-authenticat
 auth-error-219 = Dit telefoonnummer is bij te veel accounts geregistreerd. Probeer een ander nummer.
 auth-error-224 = Wachtwoordsleutel niet gevonden
 auth-error-225 = Wachtwoordsleutel al geregistreerd
+auth-error-226-2 = Wachtwoordsleutellimiet bereikt. Verwijder er een om een andere aan te maken.
 auth-error-227 = Wachtwoordsleutelauthenticatie mislukt
 auth-error-228 = Registratie wachtwoordsleutel mislukt
 auth-error-233 = Stel een schermvergrendeling, pincode, vingerafdruk of gezichtsherkenning op uw apparaat of beveiligingssleutel in om een wachtwoordsleutel aan te maken. Probeer het daarna opnieuw.
@@ -1145,12 +1147,22 @@ recovery-phone-number-ending-digits = Nummer eindigend op { $lastFourPhoneNumber
 oauth-error-1000 = Er is iets misgegaan. Sluit dit tabblad en probeer het opnieuw.
 
 
+passkey-registration-canceled-v3 = Instellen wachtwoordsleutel geannuleerd. Probeer het opnieuw.
+passkey-registration-error-try-again = Instellen wachtwoordsleutel kan niet worden voltooid. Probeer het opnieuw.
+passkey-registration-error-not-allowed-existing-v2 = Instellen wachtwoordsleutel kan niet worden voltooid. Deze wachtwoordsleutel is mogelijk al geregistreerd.
+passkey-registration-error-timeout-v2 = Wachttijd voor instellen wachtwoordsleutel is verlopen. Probeer het opnieuw.
+passkey-registration-error-not-supported-v3 = Uw browser of apparaat ondersteunt mogelijk geen wachtwoordsleutels.
 passkey-registration-error-not-supported-link = Meer info
+passkey-registration-error-could-not-complete-v2 = Instellen wachtwoordsleutel kan niet worden voltooid.
 passkey-registration-error-could-not-complete-link = Meer info
+passkey-registration-error-invalid-state-v2 = Instellen wachtwoordsleutel kan niet worden voltooid. Deze wachtwoordsleutel is al geregistreerd.
+passkey-registration-error-constraint-v2 = Instellen wachtwoordsleutel kon niet worden voltooid. Probeer opnieuw met een andere authenticator.
 passkey-authentication-trouble-heading = Kan niet aanmelden met een wachtwoordsleutel
 passkey-authentication-trouble-description = Probeer het opnieuw of gebruik een andere aanmeldingsoptie.
 passkey-authentication-trouble-link = Wachtwoordsleutels gebruiken
 passkey-authentication-error-timeout-v2 = Wachttijd voor aanmelden met wachtwoordsleutel is verlopen. Probeer het opnieuw.
+passkey-authentication-error-not-supported-v3 = Uw browser of apparaat ondersteunt mogelijk geen wachtwoordsleutels.
+passkey-authentication-error-not-found-v2 = Wachtwoordsleutel niet herkend. Probeer aan te melden met een andere methode.
 
 
 connect-another-device-signed-in-header = U bent aangemeld bij { -brand-firefox }
