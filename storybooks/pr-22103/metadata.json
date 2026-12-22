@@ -1,0 +1,10 @@
+{
+  "commit": "77f8a14b2c18a3252a0162e95260f0447f06b745",
+  "summary": "feat(admin-panel): show Relay information in account search",
+  "description": "Because:\n\n* Customer Support gets more cases about Relay\n* Relay engineers must query this data by hand today\n\nThis commit:\n\n* Adds a Relay section to the admin panel account search\n* Adds a Relay service to the admin server that reads from BigQuery\n* Keeps the lookup off until FEATURE_RELAY is on\n* Parses the Relay capabilities env var as JSON\n\nOriginal work by Joe Hermann in #22022",
+  "timestamp": 1797972198000,
+  "storybooks": [
+    "fxa-admin-panel"
+  ],
+  "deployDir": "deploy/"
+}
