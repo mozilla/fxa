@@ -1,6 +1,6 @@
 ## FxA React - Strings shared between multiple FxA products for application error dialog
 
-app-something-went-wrong-heading = Бірнәрсе қате кетті
+app-something-went-wrong-heading = Бірдеңе дұрыс болмады
 app-something-went-wrong-message = Бізге мәселе туралы хабарланды. Қайталап көру үшін бетті жаңартыңыз.
 # $errorId (String) - Unique identifier for the error report, used to look it up in our monitoring system
 app-error-id = Қате идентификаторы: { $errorId }
@@ -12,8 +12,8 @@ app-query-parameter-err-heading = Қате сұраныс: Жарамсыз сұ
 ## FxA React - Strings shared between multiple FxA products for application footer
 
 app-footer-mozilla-logo-label = { -brand-mozilla } логотипі
-app-footer-privacy-notice = Веб-сайттың құпиялылығы туралы ескерту
-app-footer-terms-of-service = Қолдану шарттары
+app-footer-privacy-notice = Веб-сайттың жекелік ескертуі
+app-footer-terms-of-service = Қызмет көрсету шарттары
 
 ## FxA React - Strings shared between multiple FxA products for application page title
 

@@ -39,6 +39,10 @@
 -app-store = App Store
 -google-play = Google Play
 
+app-something-went-wrong-heading = Diç shkoi ters
+app-something-went-wrong-message = U njoftuam për problemin. Që të riprovoni, rifreskoni faqen.
+app-error-id = ID Gabimi: { $errorId }
+app-error-details-summary = Hollësi gabimi
 app-query-parameter-err-heading = Kërkesë e Gabuar: Parametra të Pavlefshëm Kërkese
 
 
@@ -48,6 +52,7 @@ app-footer-terms-of-service = Kushte Shërbimi
 
 
 app-default-title-2 = { -product-mozilla-accounts }
+app-page-title-3 = { $title } – { -product-mozilla-accounts }
 
 
 link-sr-new-window = Hapet në dritare të re

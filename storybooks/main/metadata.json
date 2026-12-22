@@ -1,8 +1,8 @@
 {
-  "commit": "ef579bface40fb97e819b0d70fd88d5d8d40be17",
-  "summary": "fix(settings): keep auth machine events while a lazy route loads (#22092)",
-  "description": "Because:\n\n* After Back, the old page stays on screen until the next route loads. The provider already used the state of the next route, so it dropped the late result and the sign-in did not finish.\n\nThis commit:\n\n* Updates the state that send reads on commit, not during render.",
-  "timestamp": 1797956340000,
+  "commit": "4bd6e9f35a84300c738cbd9085d781b57fd99432",
+  "summary": "chore(release): remove unused train tag workflow and release skill (#22097)",
+  "description": "Because:\n- The train tag workflow and the dot release skill are retired.\n- Release details are in https://mozilla-hub.atlassian.net/browse/FXA-15331\n\nThis commit:\n- Removes the tag-release.yml workflow.\n- Removes the fxa-dot-release skill.\n\nCloses #FXA-15331",
+  "timestamp": 1797962660000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
