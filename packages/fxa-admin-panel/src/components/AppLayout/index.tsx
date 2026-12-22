@@ -35,7 +35,7 @@ export const AppLayout = ({ children }: AppLayoutProps) => {
       <div className="flex flex-1 flex-col desktop:flex-row px-4 desktop:px-6 mx-auto max-w-screen-desktopXl pt-6 w-full">
         <Nav />
 
-        <main className="flex-4">
+        <main className="flex-4 min-w-0">
           <div className="px-6 pb-6 pt-5 rounded-md bg-white border border-grey-100 text-grey-900">
             {children}
           </div>

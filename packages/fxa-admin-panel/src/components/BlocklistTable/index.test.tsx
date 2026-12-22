@@ -50,6 +50,15 @@ describe('BlocklistTable', () => {
     expect(screen.getAllByRole('row')).toHaveLength(3);
   });
 
+  it('gives the scroll region a keyboard focus target', () => {
+    renderTable(makeEntries(1));
+
+    expect(screen.getByRole('region', { name: /blocklist$/ })).toHaveAttribute(
+      'tabindex',
+      '0'
+    );
+  });
+
   it('uses the singular for one entry', () => {
     renderTable(makeEntries(1));
 

@@ -67,6 +67,14 @@ it('renders one row per authorization', () => {
   expect(clientIds[1]).toHaveTextContent('9ebfe2c2f9ea3c58');
 });
 
+it('gives the scroll region a keyboard focus target', () => {
+  render(<AccountAuthorizations authorizations={AUTHORIZATIONS} />);
+
+  expect(
+    screen.getByRole('region', { name: 'Authorized Browser Services' })
+  ).toHaveAttribute('tabindex', '0');
+});
+
 it('distinguishes a deauthorized row from an active one', () => {
   render(<AccountAuthorizations authorizations={AUTHORIZATIONS} />);
   const deauthorized = screen.getAllByTestId(

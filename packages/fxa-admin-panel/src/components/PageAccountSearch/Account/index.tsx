@@ -194,8 +194,8 @@ export const Account = ({
     }
   };
 
-  function highlight(val: string) {
-    return query === val ? 'bg-yellow-100' : undefined;
+  function valueClass(val: string) {
+    return query === val ? 'break-all bg-yellow-100' : 'break-all';
   }
 
   return (
@@ -204,12 +204,12 @@ export const Account = ({
         <TableYHeaders header="Account Details">
           <TableRowYHeader
             header="Sign-up Email"
-            children={<span className={highlight(email)}>{email}</span>}
+            children={<span className={valueClass(email)}>{email}</span>}
             testId="sign-up-email"
           />
           <TableRowYHeader
             header="uid"
-            children={<span className={highlight(uid)}>{uid}</span>}
+            children={<span className={valueClass(uid)}>{uid}</span>}
             testId="account-uid"
           />
           <TableRowYHeader
@@ -280,7 +280,7 @@ export const Account = ({
           <TableRowXHeader>
             <span
               data-testid="primary-email"
-              className={highlight(primaryEmail.email)}
+              className={valueClass(primaryEmail.email)}
             >
               {primaryEmail.email}
             </span>
@@ -302,7 +302,7 @@ export const Account = ({
               <TableRowXHeader key={secondaryEmail.createdAt}>
                 <span
                   data-testid="secondary-email"
-                  className={highlight(secondaryEmail.email)}
+                  className={valueClass(secondaryEmail.email)}
                 >
                   {secondaryEmail.email}
                 </span>
@@ -419,91 +419,100 @@ export const Account = ({
                 </p>
               </div>
             </Guard>
-            <TableXHeaders
-              rowHeaders={[
-                'Name',
-                'Created',
-                'Last Used',
-                'Backup State',
-                'PRF Enabled',
-                'Passwordless sync',
-                'Authenticator',
-                'Actions',
-              ]}
+            <div
+              className="overflow-x-auto"
+              tabIndex={0}
+              role="region"
+              aria-label="Passkeys"
             >
-              {passkeys.map((passkey: PasskeyType) => (
-                <TableRowXHeader key={passkey.credentialId}>
-                  <td data-testid="passkey-name">{passkey.name}</td>
-                  <td data-testid="passkey-created-at">
-                    {getFormattedDate(passkey.createdAt)}
-                  </td>
-                  <td data-testid="passkey-last-used-at">
-                    {passkey.lastUsedAt == null
-                      ? 'Never'
-                      : getFormattedDate(passkey.lastUsedAt)}
-                  </td>
-                  <td data-testid="passkey-backup-state">
-                    <ResultBoolean isTruthy={passkey.backupState} />
-                  </td>
-                  <td data-testid="passkey-prf-enabled">
-                    <ResultBoolean isTruthy={passkey.prfEnabled} />
-                  </td>
-                  <td data-testid="passkey-passwordless-sync">
-                    {passkey.passwordlessSyncStale ? (
-                      <span
-                        className="font-semibold text-orange-600"
-                        title="This passkey's passwordless sync no longer works because the account's keys changed after it was set up, for example by a password reset. The user must set it up again."
-                      >
-                        Stale
-                      </span>
-                    ) : (
-                      <ResultBoolean isTruthy={passkey.hasPasswordlessSync} />
-                    )}
-                  </td>
-                  <td data-testid="passkey-authenticator-name">
-                    {passkey.authenticatorName || 'Unknown'}
-                  </td>
-                  <td>
-                    <div className="flex flex-col items-start gap-2 whitespace-nowrap">
-                      <Guard features={[AdminPanelFeature.RemovePasskeys]}>
-                        <button
-                          className="p-1 text-red-700 border-2 rounded border-grey-100 bg-grey-10 hover:border-grey-10 hover:bg-grey-50 hover:text-red-700"
-                          type="button"
-                          data-testid={`remove-passkey-${passkey.credentialId}`}
-                          aria-label={`Remove passkey ${passkey.name}`}
-                          onClick={() =>
-                            handleRemovePasskey(
-                              passkey.credentialId,
-                              passkey.name
-                            )
-                          }
+              <TableXHeaders
+                rowHeaders={[
+                  'Name',
+                  'Created',
+                  'Last Used',
+                  'Backup State',
+                  'PRF Enabled',
+                  'Passwordless sync',
+                  'Authenticator',
+                  'Actions',
+                ]}
+              >
+                {passkeys.map((passkey: PasskeyType) => (
+                  <TableRowXHeader key={passkey.credentialId}>
+                    <td data-testid="passkey-name">{passkey.name}</td>
+                    <td data-testid="passkey-created-at">
+                      {getFormattedDate(passkey.createdAt)}
+                    </td>
+                    <td data-testid="passkey-last-used-at">
+                      {passkey.lastUsedAt == null
+                        ? 'Never'
+                        : getFormattedDate(passkey.lastUsedAt)}
+                    </td>
+                    <td data-testid="passkey-backup-state">
+                      <ResultBoolean isTruthy={passkey.backupState} />
+                    </td>
+                    <td data-testid="passkey-prf-enabled">
+                      <ResultBoolean isTruthy={passkey.prfEnabled} />
+                    </td>
+                    <td data-testid="passkey-passwordless-sync">
+                      {passkey.passwordlessSyncStale ? (
+                        <span
+                          className="font-semibold text-orange-600"
+                          title="This passkey's passwordless sync no longer works because the account's keys changed after it was set up, for example by a password reset. The user must set it up again."
                         >
-                          Remove
-                        </button>
-                      </Guard>
-                      {passkey.hasPasswordlessSync && (
-                        <Guard features={[AdminPanelFeature.RemovePasskeyWrap]}>
+                          Stale
+                        </span>
+                      ) : (
+                        <ResultBoolean isTruthy={passkey.hasPasswordlessSync} />
+                      )}
+                    </td>
+                    <td data-testid="passkey-authenticator-name">
+                      {passkey.authenticatorName || 'Unknown'}
+                    </td>
+                    <td>
+                      <div className="flex flex-col items-start gap-2 whitespace-nowrap">
+                        <Guard features={[AdminPanelFeature.RemovePasskeys]}>
                           <button
                             className="p-1 text-red-700 border-2 rounded border-grey-100 bg-grey-10 hover:border-grey-10 hover:bg-grey-50 hover:text-red-700"
                             type="button"
-                            data-testid={`remove-passkey-wrap-${passkey.credentialId}`}
-                            aria-label={`Remove passwordless sync for passkey ${passkey.name}`}
+                            data-testid={`remove-passkey-${passkey.credentialId}`}
+                            aria-label={`Remove passkey ${passkey.name}`}
                             onClick={() =>
-                              handleRemovePasskeyWrap(
+                              handleRemovePasskey(
                                 passkey.credentialId,
                                 passkey.name
                               )
                             }
                           >
-                            Remove sync
+                            Remove
                           </button>
                         </Guard>
-                      )}
-                    </div>
-                  </td>
-                </TableRowXHeader>
-              ))}
-            </TableXHeaders>
+                        {passkey.hasPasswordlessSync && (
+                          <Guard
+                            features={[AdminPanelFeature.RemovePasskeyWrap]}
+                          >
+                            <button
+                              className="p-1 text-red-700 border-2 rounded border-grey-100 bg-grey-10 hover:border-grey-10 hover:bg-grey-50 hover:text-red-700"
+                              type="button"
+                              data-testid={`remove-passkey-wrap-${passkey.credentialId}`}
+                              aria-label={`Remove passwordless sync for passkey ${passkey.name}`}
+                              onClick={() =>
+                                handleRemovePasskeyWrap(
+                                  passkey.credentialId,
+                                  passkey.name
+                                )
+                              }
+                            >
+                              Remove sync
+                            </button>
+                          </Guard>
+                        )}
+                      </div>
+                    </td>
+                  </TableRowXHeader>
+                ))}
+              </TableXHeaders>
+            </div>
           </>
         ) : (
           <p className="result-none" data-testid="passkeys-none">
@@ -619,37 +628,44 @@ export const Account = ({
                 </li>
               </ul>
             </details>
-            <TableXHeaders
-              rowHeaders={[
-                'Event',
-                'Timestamp',
-                'IP',
-                'Verified',
-                'Additional Info',
-              ]}
+            <div
+              className="overflow-x-auto"
+              tabIndex={0}
+              role="region"
+              aria-label="Account History"
             >
-              {(showAllSecurityEvents
-                ? securityEvents
-                : securityEvents.slice(0, INITIAL_SECURITY_EVENT_COUNT)
-              ).map((securityEvent: SecurityEventsType, index: number) => {
-                return (
-                  // Every event carries the same uid, so pair it with the index.
-                  <TableRowXHeader key={`${securityEvent.uid}-${index}`}>
-                    <>{securityEvent.name}</>
-                    <>{getFormattedDate(securityEvent.createdAt)}</>
-                    <>{securityEvent.ipAddr}</>
-                    <>{formatVerified(securityEvent.verified)}</>
-                    <>
-                      {securityEvent.additionalInfo && (
-                        <pre className="whitespace-pre-wrap">
-                          {formatAdditionalInfo(securityEvent.additionalInfo)}
-                        </pre>
-                      )}
-                    </>
-                  </TableRowXHeader>
-                );
-              })}
-            </TableXHeaders>
+              <TableXHeaders
+                rowHeaders={[
+                  'Event',
+                  'Timestamp',
+                  'IP',
+                  'Verified',
+                  'Additional Info',
+                ]}
+              >
+                {(showAllSecurityEvents
+                  ? securityEvents
+                  : securityEvents.slice(0, INITIAL_SECURITY_EVENT_COUNT)
+                ).map((securityEvent: SecurityEventsType, index: number) => {
+                  return (
+                    // Every event carries the same uid, so pair it with the index.
+                    <TableRowXHeader key={`${securityEvent.uid}-${index}`}>
+                      <>{securityEvent.name}</>
+                      <>{getFormattedDate(securityEvent.createdAt)}</>
+                      <>{securityEvent.ipAddr}</>
+                      <>{formatVerified(securityEvent.verified)}</>
+                      <>
+                        {securityEvent.additionalInfo && (
+                          <pre className="whitespace-pre-wrap">
+                            {formatAdditionalInfo(securityEvent.additionalInfo)}
+                          </pre>
+                        )}
+                      </>
+                    </TableRowXHeader>
+                  );
+                })}
+              </TableXHeaders>
+            </div>
             {!showAllSecurityEvents &&
               securityEvents.length > INITIAL_SECURITY_EVENT_COUNT && (
                 <button
