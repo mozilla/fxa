@@ -9,6 +9,10 @@ machine picks the next state and its effects, and runs them.
 It is a hand-rolled reducer. It does not use XState. It is off by default.
 When a flow is off, the page runs its legacy navigation code, as before.
 
+To click through the flows, open [`diagram.html`](./diagram.html) from your
+checkout in a browser. It shows each state, event and outcome, and how the
+flows connect.
+
 ## Turn it on
 
 Two settings in `featureFlags` (`lib/config.ts`) control it:
@@ -653,4 +657,7 @@ These functions make routing decisions. They have no side effects.
 Tests go in `<name>-slice.test.ts` for the reducer, and in
 `*.authmachine.test.tsx` beside the page for the behavior with the flow on.
 
-Update this file in the same PR that adds or changes a state, an event or a slice.
+Update this file and the data in `diagram.html` in the same PR that adds or
+changes a state, an event or a slice, or that makes a page send an event.
+`diagram.test.ts` fails when the states, events or routes differ from the
+slices. It does not check the outcomes or the "not wired yet" labels.
