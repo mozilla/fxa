@@ -1,0 +1,10 @@
+{
+  "commit": "e5b3558a2ee8c1e454c1b9415a2ae45387d43e42",
+  "summary": "feat(settings): send entry flow events from the email-first page",
+  "description": "Because:\n\n* The email-first page sent no auth machine events in the entry flow\n* The entry slice dropped codeSent, so a second code would be sent\n\nThis commit:\n\n* Sends EMAIL_SUBMITTED, ACCOUNT_STATUS and ACCOUNT_STATUS_FAILED\n* Passes codeSent to the passwordless code page in the entry slice\n* Keeps the form hidden while an auto-submit is pending\n* Updates the auth machine README\n\nCloses FXA-15398",
+  "timestamp": 1797974091000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
