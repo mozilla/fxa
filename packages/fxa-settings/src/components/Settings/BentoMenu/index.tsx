@@ -118,9 +118,9 @@ export const BentoMenu = () => {
         aria-label={bentoMenuTitle}
         aria-expanded={!!isRevealed}
         aria-haspopup="menu"
-        className="rounded p-2 mx-2 border-transparent hover:bg-grey-100 dark:hover:bg-grey-700 nova:hover:bg-hover-tint transition-standard desktop:mx-8 focus-visible-default"
+        className="rounded nova:rounded-full p-2 nova:p-2.5 mx-2 border-transparent hover:bg-grey-100 dark:hover:bg-grey-700 nova:hover:bg-button-hover nova:active:bg-button-active transition-standard desktop:mx-8 focus-visible-default nova:focus-visible:focus-ring"
       >
-        <BentoIcon className="w-5 text-violet-900 dark:text-grey-100 nova:text-default" />
+        <BentoIcon className="w-5 nova:h-5 text-violet-900 dark:text-grey-100 nova:text-default" />
       </button>
 
       {isRevealed && (

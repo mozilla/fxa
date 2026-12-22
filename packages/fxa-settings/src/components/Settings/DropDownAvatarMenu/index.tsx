@@ -112,9 +112,12 @@ export const DropDownAvatarMenu = () => {
           aria-label={dropDownMenuTitle}
           aria-expanded={!!isRevealed}
           aria-haspopup="menu"
-          className="rounded-full border border-transparent hover:border-purple-500 active:border-purple-700 transition-standard focus-visible-default focus-visible:border-transparent"
+          className="rounded-full border border-transparent hover:border-purple-500 active:border-purple-700 nova:block nova:border-0 nova:p-1 nova:-my-0.5 nova:tablet:-my-1 nova:hover:bg-button-hover nova:active:bg-button-active transition-standard focus-visible-default focus-visible:border-transparent nova:focus-visible:focus-ring"
         >
-          <Avatar className="w-10 rounded-full" {...{ avatar }} />
+          <Avatar
+            className="w-10 nova:w-11 nova:tablet:w-12 rounded-full"
+            {...{ avatar }}
+          />
         </button>
         {isRevealed && (
           <div
