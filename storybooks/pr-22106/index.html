@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Storybooks for commit af18fdbf7edddcad0a7755ae6475c48c23e14686</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.6;
+    }
+    h1 { font-size: 1.5rem; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 0.75rem 0; }
+    a { color: #0969da; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    dl { margin-top: 2rem; }
+    dt { font-weight: 600; margin-top: 1rem; color: #333; }
+    dd { margin: 0.25rem 0 0 0; color: #666; }
+    pre { margin: 0; white-space: pre-wrap; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <h1>Storybooks for commit af18fdbf7edddcad0a7755ae6475c48c23e14686</h1>
+  <ul>
+    <li><a href="./fxa-settings/">fxa-settings</a></li>
+  </ul>
+  <dl>
+    <dt>Date</dt>
+    <dd>12/22/2026, 9:27:03 PM UTC</dd>
+    <dt>Summary</dt>
+    <dd><pre>feat(settings): run reset completion effects through the auth machine</pre></dd>
+    <dt>Description</dt>
+    <dd><pre>Because:
+
+* Sync and OAuth resets ran on the legacy path with the reset flow on
+
+This commit:
+
+* Runs the login, OAuth finish and navigation effects in the reset slice
+* Handles OAUTH_RESOLVED and OAUTH_FAILED after a password reset
+* Removes the Web-only condition from the new password page
+* Makes the new recovery key before the web channel messages, flow on only
+
+Closes FXA-15403</pre></dd>
+  </dl>
+</body>
+</html>

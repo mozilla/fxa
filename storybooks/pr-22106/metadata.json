@@ -1,0 +1,10 @@
+{
+  "commit": "af18fdbf7edddcad0a7755ae6475c48c23e14686",
+  "summary": "feat(settings): run reset completion effects through the auth machine",
+  "description": "Because:\n\n* Sync and OAuth resets ran on the legacy path with the reset flow on\n\nThis commit:\n\n* Runs the login, OAuth finish and navigation effects in the reset slice\n* Handles OAUTH_RESOLVED and OAUTH_FAILED after a password reset\n* Removes the Web-only condition from the new password page\n* Makes the new recovery key before the web channel messages, flow on only\n\nCloses FXA-15403",
+  "timestamp": 1797974823000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
