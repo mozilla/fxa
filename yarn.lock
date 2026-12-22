@@ -37875,8 +37875,8 @@ __metadata:
   linkType: hard
 
 "mysql2@npm:^3.25.0":
-  version: 3.25.0
-  resolution: "mysql2@npm:3.25.0"
+  version: 3.27.0
+  resolution: "mysql2@npm:3.27.0"
   dependencies:
     aws-ssl-profiles: "npm:^1.1.2"
     generate-function: "npm:^2.3.1"
@@ -37886,7 +37886,7 @@ __metadata:
     sql-escaper: "npm:^1.10.0"
   peerDependencies:
     "@types/node": ">= 8"
-  checksum: 10c0/b5c92189feb2fc426b0742557e9de2efe887ad3b34fbd9ce99d329f5d35f198681230a4e91f26509dbed03f83a12d7f5774731c82748316c981c81db01ca344e
+  checksum: 10c0/49aa4fcc5c87deac111a5cec84a753c195a56d427388a3311cc3afd94999e323952d4f2e4e735047f3d7dee14bc73faa5803ad36b1b30abbd59cb91d2d90b291
   languageName: node
   linkType: hard
 
