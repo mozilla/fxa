@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 8a11dcbee62b5d763562bdc89a549f8a9f76c48b</title>
+  <title>Storybooks for commit 7707fcd6fd8d2cb0afba3092cc0fbe284eaaf53f</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 8a11dcbee62b5d763562bdc89a549f8a9f76c48b</h1>
+  <h1>Storybooks for commit 7707fcd6fd8d2cb0afba3092cc0fbe284eaaf53f</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,23 +32,21 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/22/2026, 6:31:16 PM UTC</dd>
+    <dd>12/22/2026, 8:17:31 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>feat(settings): send machine events from cached sign-in and unblock (#22095)</pre></dd>
+    <dd><pre>feat(db-migrations): add an indexed emailDomain column to emails (#22025)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
-
-* Cached sign-in, unblock and blocked password sign-in did not send
-  events to the auth machine.
+- The domain match in &quot;disable matching accounts&quot; cannot use an index on emails, so each run reads every row.
 
 This commit:
+- Adds patch fxa 206 -&gt; 207 with a VIRTUAL emailDomain column on emails (ALGORITHM=INSTANT).
+- Adds the emails_domain (emailDomain, isPrimary) index in the same patch (ALGORITHM=INPLACE, LOCK=NONE).
+- Adds the commented-out reverse patch 207 -&gt; 206.
+- Sets the fxa target-patch.json to 207.
+- Adds the column and index to the account and legacy emails test schemas.
 
-* Sends CACHED_SIGNIN_OK, SIGNIN_BLOCKED, UNBLOCK_OK, UNBLOCK_REJECTED.
-* Adds a NAVIGATE effect for the blocked and rejected events.
-* Runs the routing decision for the cached and unblock events.
-* Keeps the legacy calls when the flow is off or the user left.
-
-Closes FXA-15385
+Refs FXA-15336
 
 Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>

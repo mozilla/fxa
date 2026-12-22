@@ -1,8 +1,8 @@
 {
-  "commit": "8a11dcbee62b5d763562bdc89a549f8a9f76c48b",
-  "summary": "feat(settings): send machine events from cached sign-in and unblock (#22095)",
-  "description": "Because:\n\n* Cached sign-in, unblock and blocked password sign-in did not send\n  events to the auth machine.\n\nThis commit:\n\n* Sends CACHED_SIGNIN_OK, SIGNIN_BLOCKED, UNBLOCK_OK, UNBLOCK_REJECTED.\n* Adds a NAVIGATE effect for the blocked and rejected events.\n* Runs the routing decision for the cached and unblock events.\n* Keeps the legacy calls when the flow is off or the user left.\n\nCloses FXA-15385\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797964276000,
+  "commit": "7707fcd6fd8d2cb0afba3092cc0fbe284eaaf53f",
+  "summary": "feat(db-migrations): add an indexed emailDomain column to emails (#22025)",
+  "description": "Because:\n- The domain match in \"disable matching accounts\" cannot use an index on emails, so each run reads every row.\n\nThis commit:\n- Adds patch fxa 206 -> 207 with a VIRTUAL emailDomain column on emails (ALGORITHM=INSTANT).\n- Adds the emails_domain (emailDomain, isPrimary) index in the same patch (ALGORITHM=INPLACE, LOCK=NONE).\n- Adds the commented-out reverse patch 207 -> 206.\n- Sets the fxa target-patch.json to 207.\n- Adds the column and index to the account and legacy emails test schemas.\n\nRefs FXA-15336\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797970651000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
