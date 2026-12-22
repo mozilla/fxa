@@ -7,9 +7,10 @@ import SigninRecoveryCode from '.';
 import {
   Integration,
   useAuthClient,
+  useConfig,
   useSensitiveDataClient,
 } from '../../../models';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { getSigninState } from '../utils';
 import { SigninLocationState } from '../interfaces';
 import {
@@ -21,6 +22,9 @@ import OAuthDataError from '../../../components/OAuthDataError';
 import { getHandledError } from '../../../lib/error-utils';
 import { AuthUiErrors } from '../../../lib/auth-errors/auth-errors';
 import { useNavigateWithQuery } from '../../../lib/hooks';
+import { useMounted } from '../../../lib/hooks/useMounted';
+import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
+import { isSigninMachineEnabled } from '../../../lib/auth-machine/flag';
 import AppLayout from '../../../components/AppLayout';
 
 type SigninRecoveryCodeLocationState = {
@@ -51,6 +55,16 @@ export const SigninRecoveryCodeContainer = ({
   const navigateWithQuery = useNavigateWithQuery();
   const signinState = getSigninState(location.state?.signinState);
   const lastFourPhoneDigits = location.state?.lastFourPhoneDigits;
+  const config = useConfig();
+  const machine = useAuthMachine();
+  // A ref, because the machine can leave this state while a request is pending.
+  const machineSend = useRef(machine?.send);
+  machineSend.current =
+    isSigninMachineEnabled(integration, location.search, config) &&
+    machine?.state?.name === 'verify.recoveryCode'
+      ? machine.send
+      : undefined;
+  const mounted = useMounted();
   const sensitiveDataClient = useSensitiveDataClient();
   const { keyFetchToken, unwrapBKey } = sensitiveDataClient.AuthData || {};
 
@@ -104,9 +118,16 @@ export const SigninRecoveryCodeContainer = ({
     try {
       setSendingPhoneCode(true);
       await authClient.recoveryPhoneSigninSendCode(signinState.sessionToken);
-      await navigateWithQuery('/signin_recovery_phone', {
-        state: { signinState, lastFourPhoneDigits },
-      });
+      const state = { signinState, lastFourPhoneDigits };
+      // After the user leaves the page, the machine ignores the event, so the legacy call runs.
+      if (machineSend.current && mounted.current) {
+        await machineSend.current(
+          { type: 'USE_RECOVERY_PHONE' },
+          { locationState: state }
+        );
+      } else {
+        await navigateWithQuery('/signin_recovery_phone', { state });
+      }
       return;
     } catch (error) {
       const { error: handledError } = getHandledError(error);

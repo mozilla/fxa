@@ -5,8 +5,15 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useLocation } from 'react-router';
 import SigninRecoveryChoice from '.';
-import { Integration, useAuthClient, useFtlMsgResolver } from '../../../models';
+import {
+  Integration,
+  useAuthClient,
+  useConfig,
+  useFtlMsgResolver,
+} from '../../../models';
 import { useNavigateWithQuery } from '../../../lib/hooks';
+import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
+import { isSigninMachineEnabled } from '../../../lib/auth-machine/flag';
 import { SigninLocationState } from '../interfaces';
 import { getSigninState } from '../utils';
 import { AuthUiErrors } from '../../../lib/auth-errors/auth-errors';
@@ -28,6 +35,16 @@ export const SigninRecoveryChoiceContainer = ({
   const navigateWithQuery = useNavigateWithQuery();
   const ftlMsgResolver = useFtlMsgResolver();
   const signinState = getSigninState(location.state);
+  const config = useConfig();
+  const machine = useAuthMachine();
+  // A ref, because a send changes the machine state and must not rerun the effect below.
+  const machineSend = useRef(machine?.send);
+  machineSend.current =
+    isSigninMachineEnabled(integration, location.search, config) &&
+    machine?.state?.name === 'verify.recoveryChoice'
+      ? machine.send
+      : undefined;
+  const backSent = useRef(false);
 
   const [numBackupCodes, setNumBackupCodes] = useState<number>(0);
   const [phoneData, setPhoneData] = useState({
@@ -147,7 +164,13 @@ export const SigninRecoveryChoiceContainer = ({
 
   const handleDataFetchError = useCallback(() => {
     if (dataFetchError?.errno === AuthUiErrors.INVALID_TOKEN.errno) {
-      redirectToSignin();
+      if (backSent.current) return;
+      if (machineSend.current) {
+        backSent.current = true;
+        machineSend.current({ type: 'BACK' });
+      } else {
+        redirectToSignin();
+      }
     } else {
       redirectToRecoveryCode();
     }
