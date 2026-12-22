@@ -22,6 +22,7 @@ import {
   MOCK_UNWRAP_BKEY,
 } from '../../mocks';
 import {
+  createMockSigninOAuthIntegration,
   createMockSigninOAuthNativeSyncIntegration,
   createMockSigninWebIntegration,
 } from '../../Signin/mocks';
@@ -162,6 +163,12 @@ describe('ForcePasswordChange container with the auth machine', () => {
       flow: 'signinSync',
       integration: () =>
         createMockSigninOAuthNativeSyncIntegration({ isMobile: true }),
+      sessionVerified: true,
+    },
+    {
+      name: 'an OAuth web relier',
+      flow: 'signinOAuth',
+      integration: createMockSigninOAuthIntegration,
       sessionVerified: true,
     },
   ])(

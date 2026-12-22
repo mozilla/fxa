@@ -8,11 +8,18 @@ import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localiz
 import * as utils from 'fxa-react/lib/utils';
 import { AuthMachineProvider } from '../../../lib/auth-machine/AuthMachineProvider';
 import type { EffectEnv } from '../../../lib/auth-machine/effects';
+import {
+  leavePage,
+  renderInSigninMachine,
+  runSigninFlowsOffAndOn,
+  spyOnSigninCalls,
+} from '../../../lib/auth-machine/mocks';
 import { signinSlice } from '../../../lib/auth-machine/signin-slice';
 import * as CacheModule from '../../../lib/cache';
 import firefox from '../../../lib/channels/firefox';
 import { mockUseFxAStatus } from '../../../lib/hooks/useFxAStatus/mocks';
-import { Integration } from '../../../models';
+import VerificationMethods from '../../../constants/verification-methods';
+import { Integration, IntegrationType } from '../../../models';
 import { mockSensitiveDataClient } from '../../../models/mocks';
 import {
   MOCK_AUTH_PW,
@@ -23,13 +30,18 @@ import {
   MOCK_UID,
   MOCK_UNWRAP_BKEY,
 } from '../../mocks';
-import { createMockSigninOAuthNativeSyncIntegration } from '../../Signin/mocks';
+import { SigninIntegration } from '../../Signin/interfaces';
+import {
+  createMockSigninOAuthNativeSyncIntegration,
+  createMockSigninWebIntegration,
+} from '../../Signin/mocks';
 import * as SigninUtils from '../../Signin/utils';
 import * as SetPasswordModule from '.';
 import SetPasswordContainer from './container';
 import { SetPasswordProps } from './interfaces';
 
 let mockFlows: string[] = [];
+const mockResend = jest.fn();
 jest.mock('../../../models', () => ({
   ...jest.requireActual('../../../models'),
   useAuthClient: () => ({
@@ -38,6 +50,7 @@ jest.mock('../../../models', () => ({
       Promise.resolve({ authPW: MOCK_AUTH_PW, unwrapBKey: MOCK_UNWRAP_BKEY }),
     sessionReauthWithAuthPW: () =>
       Promise.resolve({ keyFetchToken: MOCK_KEY_FETCH_TOKEN }),
+    sessionResendVerifyCode: mockResend,
   }),
   useSensitiveDataClient: () => mockSensitiveDataClient,
   useConfig: () => ({ featureFlags: { authStateMachineFlows: mockFlows } }),
@@ -48,6 +61,7 @@ jest.mock('../../../lib/glean', () => ({
   default: {
     postVerifySetPassword: { success: jest.fn() },
     passkey: { authSuccess: jest.fn() },
+    login: { error: jest.fn() },
   },
 }));
 
@@ -104,7 +118,8 @@ const signinOkCount = () =>
 async function createPasswordWith(
   flows: string[],
   isMobile: boolean,
-  passwordCreationReason: string
+  passwordCreationReason: string,
+  isSync: boolean
 ) {
   mockFlows = flows;
   pageProps = undefined;
@@ -131,6 +146,7 @@ async function createPasswordWith(
           integration={
             createMockSigninOAuthNativeSyncIntegration({
               isMobile,
+              isSync,
             }) as unknown as Integration
           }
           flowQueryParams={{}}
@@ -163,14 +179,25 @@ describe('SetPassword container with the auth machine', () => {
     { reason: 'otp', device: 'mobile', isMobile: true },
     { reason: 'passkey', device: 'desktop', isMobile: false },
     { reason: 'passkey', device: 'mobile', isMobile: true },
+    {
+      reason: 'otp',
+      device: 'desktop Relay',
+      isMobile: false,
+      isSync: false,
+    },
   ])(
     'sends SIGNIN_OK once and navigates as the legacy call after $reason sign-in on $device',
-    async ({ reason, isMobile }) => {
-      const off = await createPasswordWith([], isMobile, reason);
+    async ({ reason, isMobile, isSync = true }) => {
+      const off = await createPasswordWith([], isMobile, reason, isSync);
       expect(signinOkCount()).toBe(0);
       expect(handleNavigationSpy).toHaveBeenCalledTimes(1);
 
-      const on = await createPasswordWith(['signinSync'], isMobile, reason);
+      const on = await createPasswordWith(
+        [isSync ? 'signinSync' : 'signinOAuth'],
+        isMobile,
+        reason,
+        isSync
+      );
       expect(signinOkCount()).toBe(1);
       expect(handleNavigationSpy).toHaveBeenCalledTimes(1);
       expect(on).toEqual(off);
@@ -178,4 +205,128 @@ describe('SetPassword container with the auth machine', () => {
       expect(on.result).toEqual({ error: undefined });
     }
   );
+});
+
+describe('SetPassword session check with the auth machine', () => {
+  const sync = createMockSigninOAuthNativeSyncIntegration;
+  const relay = () =>
+    createMockSigninOAuthNativeSyncIntegration({ isSync: false });
+  const syncDesktopV3 = (): SigninIntegration => ({
+    ...createMockSigninWebIntegration(),
+    type: IntegrationType.SyncDesktopV3,
+    isSync: () => true,
+    requiresKeys: () => true,
+    wantsKeys: () => true,
+  });
+  let spies: ReturnType<typeof spyOnSigninCalls>;
+  let cachedSignInSpy: jest.SpyInstance;
+
+  const session = (verificationMethod: VerificationMethods) => ({
+    data: {
+      uid: MOCK_UID,
+      emailVerified: true,
+      sessionVerified: false,
+      verificationMethod,
+    },
+  });
+
+  beforeEach(() => {
+    spies = spyOnSigninCalls({
+      navigate: mockNavigate,
+      resend: mockResend,
+    });
+    mockResend.mockResolvedValue({});
+    cachedSignInSpy = jest
+      .spyOn(SigninUtils, 'cachedSignIn')
+      .mockResolvedValue(session(VerificationMethods.EMAIL_OTP) as any);
+  });
+
+  const render = (integration: SigninIntegration) =>
+    renderInSigninMachine(
+      <SetPasswordContainer
+        integration={integration as Integration}
+        flowQueryParams={{}}
+        useFxAStatusResult={mockUseFxAStatus()}
+      />,
+      {
+        navigate: mockNavigate,
+        entry: { pathname: '/post_verify/set_password', state: null },
+      }
+    );
+
+  async function expectParity(
+    integration: () => SigninIntegration,
+    calls: unknown[]
+  ) {
+    const { off, on } = await runSigninFlowsOffAndOn({
+      setFlows: (flows) => (mockFlows = flows),
+      render: () => render(integration()),
+      act: () => act(async () => {}),
+      done: () => expect(spies.outcome().calls).toHaveLength(calls.length),
+      calls: () => spies.outcome(),
+    });
+    expect(off).toEqual({ legacy: 1, sent: 0, calls });
+    expect(on.calls).toEqual(off.calls);
+    expect(on).toMatchObject({ legacy: 0, sent: 1 });
+    expect(spies.reducerData()).not.toContain(MOCK_SESSION_TOKEN);
+  }
+
+  const RESEND_CALL = ['resend', MOCK_SESSION_TOKEN];
+  const SIGNIN_CALL = [
+    'navigate',
+    '/signin',
+    { replace: true, state: { origin: 'post-verify-set-password' } },
+  ];
+
+  it.each([
+    ['Sync', sync],
+    ['Sync desktop v3', syncDesktopV3],
+    ['Relay', relay],
+  ])(
+    'sends a code, then goes to its page for %s',
+    async (_name, integration) => {
+      await expectParity(integration, [
+        RESEND_CALL,
+        ['navigate', '/signin_token_code', expect.anything()],
+      ]);
+    }
+  );
+
+  it('goes to the TOTP page when the account has TOTP', async () => {
+    cachedSignInSpy.mockResolvedValue(session(VerificationMethods.TOTP_2FA));
+    await expectParity(sync, [
+      ['navigate', '/signin_totp_code', expect.anything()],
+    ]);
+  });
+
+  it('goes to /signin when the code cannot be sent', async () => {
+    mockResend.mockRejectedValue(new Error('throttled'));
+    await expectParity(sync, [RESEND_CALL, SIGNIN_CALL]);
+  });
+
+  it.each([
+    ['Sync', sync],
+    ['Relay', relay],
+  ])(
+    'takes the legacy branch for %s when only the signin flow is on',
+    async (_name, integration) => {
+      mockFlows = ['signin'];
+      render(integration());
+      await waitFor(() => expect(mockNavigate).toHaveBeenCalled());
+      expect(spies.outcome()).toMatchObject({ legacy: 1, sent: 0 });
+    }
+  );
+
+  it('takes the legacy branch when the user leaves before the check ends', async () => {
+    const check = Promise.withResolvers<ReturnType<typeof session>>();
+    cachedSignInSpy.mockReturnValue(check.promise);
+    mockFlows = ['signinSync'];
+    render(sync());
+    await waitFor(() => expect(cachedSignInSpy).toHaveBeenCalled());
+    await leavePage();
+    mockNavigate.mockClear();
+    check.resolve(session(VerificationMethods.EMAIL_OTP));
+    await waitFor(() => expect(mockNavigate).toHaveBeenCalled());
+    expect(spies.outcome()).toMatchObject({ legacy: 1, sent: 0 });
+  });
 });

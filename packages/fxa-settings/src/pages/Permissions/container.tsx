@@ -11,6 +11,7 @@ import {
   Integration,
   isOAuthWebIntegration,
   useAuthClient,
+  useConfig,
   useFtlMsgResolver,
 } from '../../models';
 import { useFinishOAuthFlowHandler } from '../../lib/oauth/hooks';
@@ -25,6 +26,9 @@ import {
 import OAuthDataError from '../../components/OAuthDataError';
 import { getSigninState, handleNavigation } from '../Signin/utils';
 import { SigninLocationState } from '../Signin/interfaces';
+import { toSigninFacts } from '../Signin/routeSignin';
+import { useAuthMachine } from '../../lib/auth-machine/useAuthMachine';
+import { isSigninMachineEnabled } from '../../lib/auth-machine/flag';
 import Permissions, { PermissionRow } from '.';
 
 const PermissionsContainer = ({
@@ -43,6 +47,12 @@ const PermissionsContainer = ({
     integration,
     { skipPermissions: true }
   );
+
+  const config = useConfig();
+  const machine = useAuthMachine();
+  const machineOn =
+    machine?.state?.name === 'authenticating' &&
+    isSigninMachineEnabled(integration, location.search, config);
 
   const signinState = getSigninState(location.state as SigninLocationState);
 
@@ -74,7 +84,7 @@ const PermissionsContainer = ({
 
   const onContinue = async () => {
     setBannerErrorMessage('');
-    const { error: navError } = await handleNavigation({
+    const navigationOptions = {
       navigate,
       email: signinState.email,
       signinData: {
@@ -89,7 +99,13 @@ const PermissionsContainer = ({
       finishOAuthFlowHandler,
       queryParams: location.search,
       authClient,
-    });
+    };
+    const { error: navError } = machineOn
+      ? await machine.send(
+          { type: 'SIGNIN_OK', facts: toSigninFacts(navigationOptions) },
+          navigationOptions
+        )
+      : await handleNavigation(navigationOptions);
     if (navError) {
       setBannerErrorMessage(getLocalizedErrorMessage(ftlMsgResolver, navError));
       return;

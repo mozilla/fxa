@@ -19,6 +19,9 @@ import { currentAccount } from '../../lib/cache';
 import { useFinishOAuthFlowHandler } from '../../lib/oauth/hooks';
 import OAuthDataError from '../../components/OAuthDataError';
 import { cachedSignIn, handleNavigation } from '../Signin/utils';
+import { toSigninFacts } from '../Signin/routeSignin';
+import { useAuthMachine } from '../../lib/auth-machine/useAuthMachine';
+import { isSigninMachineEnabled } from '../../lib/auth-machine/flag';
 import {
   AuthError,
   OAUTH_ERRORS,
@@ -26,7 +29,7 @@ import {
 } from '../../lib/oauth/oauth-errors';
 import { AuthUiErrors } from '../../lib/auth-errors/auth-errors';
 import { hardNavigate } from 'fxa-react/lib/utils';
-import { useNavigateWithQuery } from '../../lib/hooks';
+import { useMounted, useNavigateWithQuery } from '../../lib/hooks';
 import { decideAuthorizationEntry, routePromptNoneError } from './routing';
 
 const convertToRelierAccount = (
@@ -64,6 +67,11 @@ const AuthorizationContainer = ({
     authClient,
     integration
   );
+  const machine = useAuthMachine();
+  const machineOn =
+    machine?.state?.name === 'authenticating' &&
+    isSigninMachineEnabled(integration, location.search, config);
+  const mounted = useMounted();
   const promptNoneCallCount = useRef(0);
 
   const promptNoneHandler = useCallback(async () => {
@@ -130,7 +138,14 @@ const AuthorizationContainer = ({
             isOAuthWebIntegration(integration) && integration.wantsPromptNone(),
         };
 
-        const { error: navError } = await handleNavigation(navigationOptions);
+        // After the user leaves the page, the machine can ignore or misread the event, so the legacy call runs.
+        const { error: navError } =
+          machineOn && mounted.current
+            ? await machine.send(
+                { type: 'SIGNIN_OK', facts: toSigninFacts(navigationOptions) },
+                navigationOptions
+              )
+            : await handleNavigation(navigationOptions);
 
         if (navError) {
           throw navError;
@@ -163,6 +178,9 @@ const AuthorizationContainer = ({
     location.search,
     navigate,
     navigateWithQuery,
+    machine,
+    machineOn,
+    mounted,
   ]);
 
   useEffect(() => {
