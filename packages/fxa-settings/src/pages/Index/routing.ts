@@ -2,6 +2,10 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+import { isEmail } from 'class-validator';
+import { isEmailMask } from '@fxa/shared/email';
+import { AuthUiErrors } from '../../lib/auth-errors/auth-errors';
+
 export type EmailFirstFacts = {
   exists: boolean;
   hasPassword?: boolean;
@@ -153,4 +157,58 @@ export function decideIndexMount(facts: IndexMountFacts): IndexMountDecision {
     return 'wait-fxa-status';
   }
   return 'auto-submit';
+}
+
+/** Returns the errno that blocks a new account for this email, or null. */
+export function newAccountEmailError(email: string): number | null {
+  if (!isEmail(email)) {
+    return AuthUiErrors.EMAIL_REQUIRED.errno!;
+  }
+  if (isEmailMask(email)) {
+    return AuthUiErrors.EMAIL_MASK_NEW_ACCOUNT.errno!;
+  }
+  // "@firefox" or "@firefox.com" email addresses are not valid
+  // at this time, therefore block the attempt.
+  // the added 'i' disallows uppercase letters
+  if (new RegExp('@firefox(\\.com)?$', 'i').test(email)) {
+    return AuthUiErrors.DIFFERENT_EMAIL_REQUIRED_FIREFOX_DOMAIN.errno!;
+  }
+  return null;
+}
+
+export type EmailFirstCanLinkFacts = {
+  exists: boolean;
+  hasLinkedAccount?: boolean;
+  isOAuthNative: boolean;
+  isSyncOrFirefoxNonSync: boolean;
+  supportsCanLinkAccountUid?: boolean;
+};
+
+export type EmailFirstCanLinkPrompt = 'with-uid-slot' | 'email-only' | 'none';
+
+/** Picks the can_link_account prompt that email-first shows before it navigates. */
+export function emailFirstCanLinkPrompt(
+  facts: EmailFirstCanLinkFacts
+): EmailFirstCanLinkPrompt {
+  if (facts.supportsCanLinkAccountUid) {
+    // For newer Firefox versions allowing secondary email sign-in.
+    // The merge warning will be unconditionally shown if anyone was previously
+    // logged in to the existing Profile since the account does not exist. The
+    // 'email' we pass will only be used to display the email in the alert.
+    return !facts.exists && facts.isOAuthNative ? 'with-uid-slot' : 'none';
+  }
+  // For older versions of Fx, send can_link_account with email regardless of
+  // if the account exists or not
+  if (
+    facts.isSyncOrFirefoxNonSync &&
+    // If the account exists and is already linked to a third‑party provider,
+    // defer can_link_account until after the user completes Google/Apple auth
+    // or submits a password. Prompting here can cause a duplicate prompt and is
+    // unsafe because the user may choose a different email during the provider
+    // flow. Signin/ThirdPartyAuthCallback will run the prompt at the correct time.
+    !(facts.exists && facts.hasLinkedAccount)
+  ) {
+    return 'email-only';
+  }
+  return 'none';
 }

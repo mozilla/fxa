@@ -2,11 +2,14 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+import { AuthUiErrors } from '../../lib/auth-errors/auth-errors';
 import {
   decideEmailFirstDestination,
   decideIndexMount,
+  emailFirstCanLinkPrompt,
   EmailFirstFacts,
   IndexMountFacts,
+  newAccountEmailError,
 } from './routing';
 
 const base: EmailFirstFacts = {
@@ -225,4 +228,58 @@ describe('decideIndexMount', () => {
   ])('%j -> show-form', (overrides) => {
     expect(decideIndexMount({ ...mountBase, ...overrides })).toBe('show-form');
   });
+});
+
+describe('newAccountEmailError', () => {
+  it.each`
+    email                        | error
+    ${''}                        | ${'EMAIL_REQUIRED'}
+    ${'user'}                    | ${'EMAIL_REQUIRED'}
+    ${'first.last.@example.com'} | ${'EMAIL_REQUIRED'}
+    ${'user.@mozmail.com'}       | ${'EMAIL_REQUIRED'}
+    ${'user@firefox'}            | ${'EMAIL_REQUIRED'}
+    ${'user@mozmail.com'}        | ${'EMAIL_MASK_NEW_ACCOUNT'}
+    ${'user@sub.mozmail.com'}    | ${'EMAIL_MASK_NEW_ACCOUNT'}
+    ${'user@relay.firefox.com'}  | ${'EMAIL_MASK_NEW_ACCOUNT'}
+    ${'user@firefox.com'}        | ${'DIFFERENT_EMAIL_REQUIRED_FIREFOX_DOMAIN'}
+    ${'user@FIREFOX.com'}        | ${'DIFFERENT_EMAIL_REQUIRED_FIREFOX_DOMAIN'}
+  `(
+    '"$email" -> $error',
+    ({ email, error }: { email: string; error: keyof typeof AuthUiErrors }) => {
+      expect(newAccountEmailError(email)).toBe(AuthUiErrors[error].errno);
+    }
+  );
+
+  it.each(['user@example.com', 'user@firefox.com.example.com'])(
+    '"%s" -> null',
+    (email) => {
+      expect(newAccountEmailError(email)).toBeNull();
+    }
+  );
+});
+
+describe('emailFirstCanLinkPrompt', () => {
+  it.each`
+    exists   | hasLinkedAccount | isOAuthNative | isSyncOrFirefoxNonSync | supportsCanLinkAccountUid | prompt
+    ${false} | ${undefined}     | ${true}       | ${true}                | ${true}                   | ${'with-uid-slot'}
+    ${false} | ${undefined}     | ${true}       | ${false}               | ${true}                   | ${'with-uid-slot'}
+    ${false} | ${undefined}     | ${false}      | ${true}                | ${true}                   | ${'none'}
+    ${true}  | ${false}         | ${true}       | ${true}                | ${true}                   | ${'none'}
+    ${true}  | ${true}          | ${true}       | ${true}                | ${true}                   | ${'none'}
+    ${false} | ${undefined}     | ${true}       | ${true}                | ${false}                  | ${'email-only'}
+    ${false} | ${undefined}     | ${true}       | ${true}                | ${undefined}              | ${'email-only'}
+    ${false} | ${undefined}     | ${false}      | ${true}                | ${false}                  | ${'email-only'}
+    ${false} | ${true}          | ${true}       | ${true}                | ${false}                  | ${'email-only'}
+    ${true}  | ${false}         | ${true}       | ${true}                | ${false}                  | ${'email-only'}
+    ${true}  | ${undefined}     | ${true}       | ${true}                | ${undefined}              | ${'email-only'}
+    ${true}  | ${true}          | ${true}       | ${true}                | ${false}                  | ${'none'}
+    ${true}  | ${true}          | ${true}       | ${true}                | ${undefined}              | ${'none'}
+    ${false} | ${undefined}     | ${true}       | ${false}               | ${false}                  | ${'none'}
+    ${true}  | ${false}         | ${false}      | ${false}               | ${undefined}              | ${'none'}
+  `(
+    'exists=$exists, hasLinkedAccount=$hasLinkedAccount, isOAuthNative=$isOAuthNative, isSyncOrFirefoxNonSync=$isSyncOrFirefoxNonSync, supportsCanLinkAccountUid=$supportsCanLinkAccountUid -> $prompt',
+    ({ prompt, ...facts }) => {
+      expect(emailFirstCanLinkPrompt(facts)).toBe(prompt);
+    }
+  );
 });

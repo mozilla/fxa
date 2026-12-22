@@ -6,13 +6,15 @@ import * as Sentry from '@sentry/browser';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
-import { isEmail } from 'class-validator';
 
-import { isEmailMask } from '@fxa/shared/email';
 import { isSigninEmail } from '../../lib/validation';
 
 import { firefox } from '../../lib/channels/firefox';
-import { AuthUiError, AuthUiErrors } from '../../lib/auth-errors/auth-errors';
+import {
+  AuthUiError,
+  AuthUiErrorNos,
+  AuthUiErrors,
+} from '../../lib/auth-errors/auth-errors';
 import { currentAccount, lastStoredAccount } from '../../lib/cache';
 import { checkEmailDomain } from '../../lib/email-domain-validator';
 import { getLocalizedErrorMessage } from '../../lib/error-utils';
@@ -38,7 +40,12 @@ import { persistAccount, setCurrentAccount } from '../../lib/storage-utils';
 import Index from '.';
 import { getLocalizedEmailValidationErrorMessage } from './errorMessageMapper';
 import { IndexContainerProps, LocationState } from './interfaces';
-import { decideEmailFirstDestination, decideIndexMount } from './routing';
+import {
+  decideEmailFirstDestination,
+  decideIndexMount,
+  emailFirstCanLinkPrompt,
+  newAccountEmailError,
+} from './routing';
 import { hardNavigate } from 'fxa-react/lib/utils';
 import { isMobileDevice } from '../../lib/utilities';
 import AppLayout from '../../components/AppLayout';
@@ -285,53 +292,27 @@ const IndexContainer = ({
         accountExists = exists;
 
         if (!exists) {
-          if (!isEmail(email)) {
-            throw AuthUiErrors.EMAIL_REQUIRED;
-          }
-          if (isEmailMask(email)) {
-            throw AuthUiErrors.EMAIL_MASK_NEW_ACCOUNT;
-            // "@firefox" or "@firefox.com" email addresses are not valid
-            // at this time, therefore block the attempt.
-            // the added 'i' disallows uppercase letters
-          } else if (new RegExp('@firefox(\\.com)?$', 'i').test(email)) {
-            throw AuthUiErrors.DIFFERENT_EMAIL_REQUIRED_FIREFOX_DOMAIN;
+          const errno = newAccountEmailError(email);
+          if (errno !== null) {
+            throw AuthUiErrorNos[errno];
           }
           // DNS lookup for MX record
           await checkEmailDomain(email);
-
-          if (
-            isOAuthNativeIntegration(integration) &&
-            useFxAStatusResult.supportsCanLinkAccountUid
-          ) {
-            // For newer Firefox versions allowing secondary email sign-in.
-            // The merge warning will be unconditionally shown if anyone was previously
-            // logged in to the existing Profile since the account does not exist. The
-            // 'email' we pass will only be used to display the email in the alert.
-            const { ok } = await firefox.fxaCanLinkAccount({
-              email,
-              uid: undefined,
-            });
-            if (!ok) {
-              canLinkAccountOk = false;
-              throw AuthUiErrors.USER_CANCELED_LOGIN;
-            }
-            canLinkAccountOk = true;
-          }
         }
 
-        // For older versions of Fx, send can_link_account with email regardless of
-        // if the account exists or not
-        if (
-          (integration.isSync() || integration.isFirefoxNonSync()) &&
-          !useFxAStatusResult.supportsCanLinkAccountUid &&
-          // If the account exists and is already linked to a third‑party provider,
-          // defer can_link_account until after the user completes Google/Apple auth
-          // or submits a password. Prompting here can cause a duplicate prompt and is
-          // unsafe because the user may choose a different email during the provider
-          // flow. Signin/ThirdPartyAuthCallback will run the prompt at the correct time.
-          !(exists && hasLinkedAccount)
-        ) {
-          const { ok } = await firefox.fxaCanLinkAccount({ email });
+        const prompt = emailFirstCanLinkPrompt({
+          exists,
+          hasLinkedAccount,
+          isOAuthNative: isOAuthNativeIntegration(integration),
+          isSyncOrFirefoxNonSync:
+            integration.isSync() || integration.isFirefoxNonSync(),
+          supportsCanLinkAccountUid:
+            useFxAStatusResult.supportsCanLinkAccountUid,
+        });
+        if (prompt !== 'none') {
+          const { ok } = await firefox.fxaCanLinkAccount(
+            prompt === 'with-uid-slot' ? { email, uid: undefined } : { email }
+          );
           if (!ok) {
             canLinkAccountOk = false;
             throw AuthUiErrors.USER_CANCELED_LOGIN;
