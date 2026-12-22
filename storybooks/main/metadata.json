@@ -1,8 +1,8 @@
 {
-  "commit": "ad9f42758440f12804fa77b899c9cc626d82d84b",
-  "summary": "feat(settings): send SIGNIN_OK from passkey and post-verify callers (#22071)",
-  "description": "Because:\n\n* Passkey and post-verify sign-in callers skipped the auth machine.\n\nThis commit:\n\n* Sends SIGNIN_OK from the passkey fallback, the passkey hook,\n  ForcePasswordChange and SetPassword when the flag is on\n* Maps their routes to the signin slice authenticating state\n* Keeps the legacy handleNavigation call when the flag is off\n\nCloses FXA-15386\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797889393000,
+  "commit": "9bf1bd569c2bf96efb8b5f9e61eb4017f1a37f28",
+  "summary": "chore(deps): bump mysql2 from 3.23.1 to 3.25.0 (#22082)",
+  "description": "Bumps [mysql2](https://github.com/sidorares/node-mysql2) from 3.23.1 to 3.25.0.\n- [Release notes](https://github.com/sidorares/node-mysql2/releases)\n- [Changelog](https://github.com/sidorares/node-mysql2/blob/master/Changelog.md)\n- [Commits](https://github.com/sidorares/node-mysql2/compare/v3.23.1...v3.25.0)\n\n---\nupdated-dependencies:\n- dependency-name: mysql2\n  dependency-version: 3.25.0\n  dependency-type: direct:production\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>",
+  "timestamp": 1797918086000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
