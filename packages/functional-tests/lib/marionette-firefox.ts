@@ -87,13 +87,7 @@ export class MarionetteFirefox {
     writeUserJs(profileDir, prefs);
 
     // Launch Firefox
-    const args = [
-      '--marionette',
-      '--remote-allow-system-access',
-      '--profile',
-      profileDir,
-      '--no-remote',
-    ];
+    const args = ['--marionette', '--profile', profileDir, '--no-remote'];
     if (headless) {
       args.push('--headless');
     }
@@ -102,6 +96,9 @@ export class MarionetteFirefox {
     // console.log, via devtools.console.stdout.content) to a file.
     const logPath = process.env.MARIONETTE_LOG;
     const proc = spawn(firefoxBinary, args, {
+      // Lets Marionette switch to chrome context. Firefox 159 removed the
+      // --remote-allow-system-access flag (bug 2054896); 138+ reads this.
+      env: { ...process.env, MOZ_REMOTE_ALLOW_SYSTEM_ACCESS: '1' },
       stdio: logPath ? ['ignore', 'pipe', 'pipe'] : 'ignore',
       detached: false,
     });
