@@ -147,8 +147,8 @@ the provider, and the state is `null` when the route has no machine state.
 ## States
 
 `AUTH_MACHINE_SLICES` (`slices.ts`) registers `resetSlice`, `signupSlice`,
-`signinSlice` and `entrySlice`, in that order. Not built yet: the entry page
-events (FXA-15349).
+`signinSlice` and `entrySlice`, in that order. Not built yet: the entry events
+of the pages after email-first (FXA-15349).
 
 ### Reset (`reset-slice.ts`)
 
@@ -454,12 +454,14 @@ stateDiagram-v2
 
 ### Entry (`entry-slice.ts`)
 
-Flow key: `entry`. No page sends its events yet. It covers the email-first
-page and the choice of the sign-in view. The routing after sign-in belongs to
-the sign-in slice. It has no `execute`. Each event that sends the user to a
-new route emits one `NAVIGATE` (with `withQuery`), and its next state is the
-state that `stateFromRoute` gives for that route. A route outside this slice
-gives the exit `entry.done` (`ENTRY_DONE`).
+Flow key: `entry`. `pages/Index/container.tsx` sends `EMAIL_SUBMITTED`,
+`ACCOUNT_STATUS` and `ACCOUNT_STATUS_FAILED`. No page sends the other events
+yet. The slice covers the email-first page and the choice of the sign-in view.
+The routing after sign-in belongs to the sign-in slice. It has no `execute`.
+Each event that sends the user to a new route emits one `NAVIGATE` (with
+`withQuery`), and its next state is the state that `stateFromRoute` gives for
+that route. A route outside this slice gives the exit `entry.done`
+(`ENTRY_DONE`).
 
 The sign-in slice also maps the sign-in routes, and it comes first in
 `AUTH_MACHINE_SLICES`. So the entry slice owns these routes only when a
@@ -474,6 +476,17 @@ when the view is `redirect-passwordless`, because route init runs no effects.
 Pages send the facts in `event.facts`, because `App` passes only
 `queryParams`. The pure routers make every choice; the slice has no copy of
 their conditions.
+
+The email-first page sends `EMAIL_SUBMITTED` before the account status request.
+Then it sends one of these events:
+
+- `ACCOUNT_STATUS`, with the facts for `decideEmailFirstDestination`. When the
+  destination is the passwordless code route, the page sends the code first and
+  puts the result in `codeSent` on the event, not in `facts`. The slice copies
+  `codeSent` into the navigation state, so the code page does not send a second
+  code.
+- `ACCOUNT_STATUS_FAILED`, with the `error`, when the submit stops before
+  `ACCOUNT_STATUS`. The page then shows the error.
 
 | State                                                  | Route                                                          | Event                                               | Next state or exit                                                                                                                       |
 | ------------------------------------------------------ | -------------------------------------------------------------- | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |

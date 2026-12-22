@@ -270,6 +270,45 @@ describe('entrySlice', () => {
       }
     );
 
+    it.each([
+      ['existing', true, passwordless],
+      ['existing', false, passwordless],
+      ['new', true, newPasswordless],
+      ['new', false, newPasswordless],
+    ])(
+      'ACCOUNT_STATUS for %s passwordless account passes codeSent %s to the code page',
+      (_, codeSent, overrides) => {
+        const t = reduce('identifying.checkingAccount', {
+          type: 'ACCOUNT_STATUS',
+          facts: emailFirst(overrides),
+          codeSent,
+        });
+        expect(t?.effects).toEqual([
+          expect.objectContaining({
+            to: '/signin_passwordless_code',
+            state: expect.objectContaining({ codeSent }),
+          }),
+        ]);
+      }
+    );
+
+    it.each([
+      ['/signin', {}],
+      ['/signup', { exists: false }],
+    ])('ACCOUNT_STATUS adds no codeSent to the %s state', (to, overrides) => {
+      const t = reduce('identifying.checkingAccount', {
+        type: 'ACCOUNT_STATUS',
+        facts: emailFirst(overrides),
+        codeSent: true,
+      });
+      expect(t?.effects).toEqual([
+        expect.objectContaining({
+          to,
+          state: expect.not.objectContaining({ codeSent: true }),
+        }),
+      ]);
+    });
+
     it('ACCOUNT_STATUS_FAILED stays on email-first with the error', () => {
       expect(
         summary(
