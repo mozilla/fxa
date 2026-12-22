@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 33e5aaa0f87fdba3bd232c5db955a8fb4ed37543</title>
+  <title>Storybooks for commit b0ed2446ed230b98a45acdaf3fea12a8f8404d1f</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 33e5aaa0f87fdba3bd232c5db955a8fb4ed37543</h1>
+  <h1>Storybooks for commit b0ed2446ed230b98a45acdaf3fea12a8f8404d1f</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,23 +32,22 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/22/2026, 3:19:43 PM UTC</dd>
+    <dd>12/22/2026, 4:00:20 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>feat(settings): send auth machine events from reset confirmation pages (#22089)</pre></dd>
+    <dd><pre>fix(tests): read Android pairing success from logcat (#22091)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* The two reset confirmation pages navigate on their own when the
-  reset auth-machine flow is on.
+* Fenix now closes the pairing success tab when sign-in completes
+* The v2 Android spec read the screen and missed the success card
 
 This commit:
 
-* Adds the two confirmation states and their rows to the reset slice.
-* Sends CONTINUE and NEW_KEY_MISSING from the pages when the flow is on.
-* Finishes OAuth through the RESOLVE_OAUTH effect.
-* Tests each row with the flow off and on.
+* Adds waitForSyncSuccess(), which reads the page and state from logcat
+* Uses it in the v2 Android pairing spec
+* Removes waitForText(), which has no other caller
 
-Closes FXA-15379
+Closes FXA-15463
 
 Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
