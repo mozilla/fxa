@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 52df0741c6ec4b9a218dd7b744bdfe7458604145</title>
+  <title>Storybooks for commit bb372029e91ed4ddf8345c184ce712e01c1b4383</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,31 +23,23 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 52df0741c6ec4b9a218dd7b744bdfe7458604145</h1>
+  <h1>Storybooks for commit bb372029e91ed4ddf8345c184ce712e01c1b4383</h1>
   <ul>
     <li><a href="./fxa-settings/">fxa-settings</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/21/2026, 9:52:36 PM UTC</dd>
+    <dd>12/21/2026, 10:09:53 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>feat(settings): send auth machine events from sign-in token and TOTP pages</pre></dd>
+    <dd><pre>fix(settings): finish sign-in when the TOTP result arrives late</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* The token code and TOTP pages navigate directly, so the auth machine
-  does not see these sign-in steps.
+* With the sign-in machine on, a TOTP result that arrives after the user leaves the page is dropped. The legacy page finishes the sign-in.
 
 This commit:
 
-* Sends machine events from the token code and TOTP pages when the
-  sign-in flow flag is on; the legacy code runs when it is off.
-* Adds one NAVIGATE effect to each new signin-slice event.
-* Runs CODE_VERIFIED decisions in the signin-slice executor.
-* Matches the set-password exit and second-factor routing to the
-  legacy TOTP page.
-
-Closes FXA-15383</pre></dd>
+* Runs the legacy call when the page is no longer mounted</pre></dd>
   </dl>
 </body>
 </html>
