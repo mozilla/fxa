@@ -441,6 +441,8 @@ pair-unsupported-hint-learn-more-link = Learn more
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Password requirements
 password-strength-long-instruction = Pick a strong password you haven’t used on other sites. Ensure it meets the security requirements:
 password-strength-short-instruction = Pick a strong password:
 password-strength-inline-min-length = At least 8 characters
