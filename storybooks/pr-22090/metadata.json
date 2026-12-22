@@ -1,8 +1,8 @@
 {
-  "commit": "3ee4ade3ee692c744395196146222f991f56007d",
-  "summary": "fix(settings): open the TOTP page when a late check finds 2FA",
-  "description": "Because:\n\n* With the inline setup flow on, a 2FA check that finished after the emailed code did not move the user to the TOTP page. The legacy page does.\n\nThis commit:\n\n* Runs the legacy navigation when TOTP verifies after the machine left the setup page.\n* Tests the late check against the legacy result.",
-  "timestamp": 1797955441000,
+  "commit": "103c76cb3f62f4382ba88b075e35949dffe24b77",
+  "summary": "Merge branch 'main' into fxa-15395",
+  "description": "",
+  "timestamp": 1797956886000,
   "storybooks": [
     "fxa-settings"
   ],
