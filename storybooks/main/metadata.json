@@ -1,8 +1,8 @@
 {
-  "commit": "b60679f3bd89535c7bfb19b71419173b61b3b624",
-  "summary": "refactor(settings): extract the email-first mount decision (#22079)",
-  "description": "Because:\n\n* The email-first mount rules were inline in a useEffect\n* No unit test checked their priority order directly\n\nThis commit:\n\n* Adds the pure function decideIndexMount to pages/Index/routing.ts\n* Makes the Index container run one side effect per decision\n* Adds a table test for every decision and its priority\n\nCloses FXA-15367\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797949046000,
+  "commit": "aa1a04bf932a7aa6ff78b7baa9b4affc4ab1ca62",
+  "summary": "fix(admin-panel): keep the nav width when tables hold long values (#22077)",
+  "description": "Because:\n\n* Long event names in Account History squeezed the admin panel nav\n* The main column could not get narrower than its widest table\n\nThis commit:\n\n* Lets the main column shrink, so the nav keeps its width\n* Scrolls the wide Account page tables and the blocklist table in the box\n* Adds Account stories in AppLayout with short and long event names\n\nCloses FXA-15456\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797949155000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

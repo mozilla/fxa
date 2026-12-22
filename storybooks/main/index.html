@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit b60679f3bd89535c7bfb19b71419173b61b3b624</title>
+  <title>Storybooks for commit aa1a04bf932a7aa6ff78b7baa9b4affc4ab1ca62</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit b60679f3bd89535c7bfb19b71419173b61b3b624</h1>
+  <h1>Storybooks for commit aa1a04bf932a7aa6ff78b7baa9b4affc4ab1ca62</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,22 +32,22 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/22/2026, 2:17:26 PM UTC</dd>
+    <dd>12/22/2026, 2:19:15 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>refactor(settings): extract the email-first mount decision (#22079)</pre></dd>
+    <dd><pre>fix(admin-panel): keep the nav width when tables hold long values (#22077)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* The email-first mount rules were inline in a useEffect
-* No unit test checked their priority order directly
+* Long event names in Account History squeezed the admin panel nav
+* The main column could not get narrower than its widest table
 
 This commit:
 
-* Adds the pure function decideIndexMount to pages/Index/routing.ts
-* Makes the Index container run one side effect per decision
-* Adds a table test for every decision and its priority
+* Lets the main column shrink, so the nav keeps its width
+* Scrolls the wide Account page tables and the blocklist table in the box
+* Adds Account stories in AppLayout with short and long event names
 
-Closes FXA-15367
+Closes FXA-15456
 
 Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
