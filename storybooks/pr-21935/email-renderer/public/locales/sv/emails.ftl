@@ -276,7 +276,7 @@ postAddPassword-preview = Du kan nu logga in med ditt lösenord
 postAddPassword-title = Du har skapat ett lösenord
 postAddPassword-description = Du kan nu använda ditt lösenord för att logga in på ditt { -product-mozilla-account }.
 # Colon is followed by user device info on a separate line (e.g., "Firefox Nightly on Mac OSX 10.11")
-postAddPassword-requested-from = Du begärde detta från:
+postAddPassword-requested-from = Du gjorde begäran från:
 postAddPassword-action = Hantera konto
 postAddRecoveryPhone-subject = Återställningstelefon tillagd
 postAddRecoveryPhone-preview = Kontot skyddas av tvåstegsautentisering

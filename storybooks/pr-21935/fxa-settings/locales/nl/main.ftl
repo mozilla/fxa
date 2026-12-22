@@ -62,6 +62,10 @@ app-logo-alt-3 =
 
 
 
+badge-beta = Beta
+badge-new = Nieuw
+
+
 resend-code-success-banner-heading = Er is een nieuwe code naar uw e-mailadres verzonden.
 resend-link-success-banner-heading = Er is een nieuwe koppeling naar uw e-mailadres verzonden.
 resend-success-banner-description = Voeg { $accountsEmail } toe aan uw contacten om een probleemloze levering te garanderen.
@@ -1041,6 +1045,7 @@ se-remove-email =
 se-refresh-email =
     .title = E-mailadres vernieuwen
 se-unverified-2 = onbevestigd
+se-unverified-3 = Onbevestigd
 se-resend-code-2 =
     Bevestiging vereist. <button>Verzend de bevestigingscode opnieuw</button>
     als deze niet in uw Postvak IN of uw spammap staat.

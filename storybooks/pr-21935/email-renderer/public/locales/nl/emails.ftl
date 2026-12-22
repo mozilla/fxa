@@ -273,6 +273,12 @@ postAddPasskey-sync-note = Merk op dat uw wachtwoord nog steeds vereist is om to
 postAddPasskey-learn-more = Meer info
 postAddPasskey-requested-from = U hebt dit opgevraagd van:
 postAddPasskey-action = Account beheren
+postAddPassword-subject = Wachtwoord aangemaakt
+postAddPassword-preview = U kunt zich nu met uw wachtwoord aanmelden
+postAddPassword-title = U hebt een wachtwoord aangemaakt
+# Colon is followed by user device info on a separate line (e.g., "Firefox Nightly on Mac OSX 10.11")
+postAddPassword-requested-from = U hebt dit opgevraagd van:
+postAddPassword-action = Account beheren
 postAddRecoveryPhone-subject = Hersteltelefoonnummer toegevoegd
 postAddRecoveryPhone-preview = Account beschermd door authenticatie in twee stappen
 postAddRecoveryPhone-title-v2 = U hebt een hersteltelefoonnummer toegevoegd
