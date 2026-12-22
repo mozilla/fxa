@@ -194,7 +194,7 @@ function afterResetComplete(
   facts: ResetFacts,
   usedRecoveryKey: boolean
 ): Transition {
-  // App passes no integration facts, so the page sends them with the event.
+  // The page sends its own integration facts with the event, and they win.
   const f = { ...facts, ...event } as ResetFacts;
   const route = routeAfterResetComplete({
     usedRecoveryKey,

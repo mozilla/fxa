@@ -264,7 +264,7 @@ export const entrySlice: AuthMachineSlice = {
   flows: ['entry'],
   stateFromRoute: entryStateFromRoute,
   reduce(state, event, facts) {
-    // App passes only queryParams, so pages send the entry facts with the event.
+    // App passes only the signup facts, so pages send the entry facts with the event.
     return reduceEntry(state, event, {
       ...(facts as Fields),
       ...(event.facts as Fields),

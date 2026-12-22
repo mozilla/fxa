@@ -57,6 +57,7 @@ import { useFxAStatus, useNavigateWithQuery } from '../../lib/hooks';
 import { useFinishOAuthFlowHandler } from '../../lib/oauth/hooks';
 import { AuthMachineProvider } from '../../lib/auth-machine/AuthMachineProvider';
 import type { EffectEnv } from '../../lib/auth-machine/effects';
+import { buildAuthMachineFacts } from '../../lib/auth-machine/facts';
 import { AUTH_MACHINE_SLICES } from '../../lib/auth-machine/slices';
 import AppLayout, { PromoQrAnchorContext } from '../AppLayout';
 import { PromoQrMobile } from '../PromoQrMobile';
@@ -759,6 +760,19 @@ const AuthAndAccountSetupRoutes = ({
       integration,
     ]
   );
+  const { redirectAllowlist } = useConfig();
+  const authMachineFacts = useMemo(() => {
+    try {
+      return buildAuthMachineFacts(
+        integration,
+        location.search,
+        redirectAllowlist
+      );
+    } catch {
+      // A throw here would replace the OAuthDataError page below.
+      return { queryParams: location.search };
+    }
+  }, [integration, location.search, redirectAllowlist]);
   try {
     // Handle getServiceName() errors that occur when OAuth scope validation fails.
     // This can happen when scopes are missing, invalid, or filtered out during
@@ -781,7 +795,7 @@ const AuthAndAccountSetupRoutes = ({
       <AuthMachineProvider
         slices={AUTH_MACHINE_SLICES}
         env={authMachineEnv}
-        facts={{ queryParams: location.search }}
+        facts={authMachineFacts}
       >
         <Routes>
           {/* Index */}
