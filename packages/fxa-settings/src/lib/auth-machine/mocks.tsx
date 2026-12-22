@@ -59,6 +59,14 @@ export function navigateCalls(navigate: jest.Mock) {
   ]);
 }
 
+/** navigateCalls without repeats, because a legacy effect can repeat a call on a rerender. */
+export function distinctNavigateCalls(navigate: jest.Mock) {
+  const calls = navigateCalls(navigate).map(
+    (call) => [JSON.stringify(call), call] as const
+  );
+  return Array.from(new Map(calls).values());
+}
+
 const SigninMachineRoot = ({
   navigate,
   children,

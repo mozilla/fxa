@@ -109,7 +109,10 @@ state from the route.
   - signup: `sessionToken`, `keyFetchToken`, `unwrapBKey` and `totp`.
     `execute` copies them into the history state for `/inline_totp_setup`,
     `/inline_recovery_setup`, `/signin_totp_code` and `/signin_token_code`.
-    Only `/inline_recovery_setup` gets `totp`.
+    Only `/inline_recovery_setup` gets `totp`. `INLINE_TOTP_CHECKED` and
+    `TOTP_ENROLLED` carry the page's current sign-in state without these keys
+    in `signinFields`. `signinFields` replaces the context, so the next page
+    gets the fields and the tokens of one account.
   - the effects: the keys in `EffectSecrets` (`effects.ts`). `RESOLVE_OAUTH`
     writes `oauth` for the next round.
 - `reduce` is pure. It does not call the network, the router or the browser.
@@ -261,7 +264,7 @@ Flow keys: `signup` and `inlineSetup`. Each route belongs to one of them, and
 |                                  |                                           | `TOTP_ALREADY_VERIFIED`              | `signup.done` to `/signin_totp_code`                                                                                   |
 |                                  |                                           | `RECOVERY_SETUP_DONE`                | `finalizing.resolvingOAuth`                                                                                            |
 | `finalizing.resolvingOAuth`      | none                                      | `OAUTH_RESOLVED`                     | `routeSignupOAuthResolved`: `signupConfirmedSync`, `pair`, `serviceWelcome`, `handoff`, `rpRedirect`, or `signup.done` |
-|                                  |                                           | `OAUTH_FAILED`                       | the state it came from, with an error                                                                                  |
+|                                  |                                           | `OAUTH_FAILED`                       | `verifying.signupCode` with an error, or `rpRedirect` after inline recovery                                            |
 | `finalizing.signupConfirmedSync` | `/signup_confirmed_sync` (`signup`)       | none                                 | end of the flow                                                                                                        |
 | `finalizing.serviceWelcome`      | `/post_verify/service_welcome` (`signup`) | none                                 | end of the flow                                                                                                        |
 | `finalizing.pair`                | `/pair` (`signup`)                        | none                                 | end of the flow                                                                                                        |
@@ -270,7 +273,8 @@ Flow keys: `signup` and `inlineSetup`. Each route belongs to one of them, and
 
 `finalizing.resolvingOAuth` runs `RESOLVE_OAUTH`, which returns the follow-up
 event `OAUTH_RESOLVED` or `OAUTH_FAILED`. After inline recovery setup,
-`OAUTH_RESOLVED` goes to `finalizing.rpRedirect` with only `HARD_NAVIGATE`.
+both events go to `finalizing.rpRedirect` with only `HARD_NAVIGATE`. After
+`OAUTH_FAILED` the redirect is undefined, as in the legacy page.
 The other native client paths add `FXA_OAUTH_LOGIN`.
 
 Exit: `signup.done` (`SIGNUP_DONE`). The table shows where each exit goes.
@@ -312,7 +316,7 @@ stateDiagram-v2
   resolvingOAuth --> rpRedirect: OAUTH_RESOLVED
   resolvingOAuth --> done: OAUTH_RESOLVED
   resolvingOAuth --> signupCode: OAUTH_FAILED
-  resolvingOAuth --> inlineRecovery: OAUTH_FAILED
+  resolvingOAuth --> rpRedirect: OAUTH_FAILED
   done --> [*]
 ```
 

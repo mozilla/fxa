@@ -3,7 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import React from 'react';
-import { MemoryRouter, useLocation } from 'react-router';
+import { MemoryRouter, parsePath, useLocation } from 'react-router';
 import Signup from '.';
 import { MozServices } from '../../lib/types';
 import { OAuthNativeServices } from '@fxa/accounts/oauth';
@@ -33,6 +33,7 @@ import { mockAppContext } from '../../models/mocks';
 import { AuthMachineProvider } from '../../lib/auth-machine/AuthMachineProvider';
 import { signupSlice } from '../../lib/auth-machine/signup-slice';
 import type { EffectEnv } from '../../lib/auth-machine/effects';
+import type { AuthMachineFlow } from '../../lib/auth-machine/flag';
 
 export function createMockSignupWebIntegration(): SignupBaseIntegration {
   return {
@@ -206,10 +207,16 @@ export const Subject = ({
   );
 };
 
-const SignupMachine = ({ children }: { children: React.ReactNode }) => {
+const SignupMachine = ({
+  env: envOverrides,
+  children,
+}: {
+  env?: Partial<EffectEnv>;
+  children: React.ReactNode;
+}) => {
   const navigateWithQuery = useNavigateWithQuery();
   const { search } = useLocation();
-  const env = { navigateWithQuery } as unknown as EffectEnv;
+  const env = { navigateWithQuery, ...envOverrides } as EffectEnv;
   return (
     <AuthMachineProvider
       slices={[signupSlice]}
@@ -221,24 +228,30 @@ const SignupMachine = ({ children }: { children: React.ReactNode }) => {
   );
 };
 
-/** Mounts the signup auth machine at `path`, with the signup flow on or off. */
+/** Mounts the signup auth machine at `path`, with `flow` on or off. */
 export const AuthMachineTestRoot = ({
   path,
   machineOn,
+  flow = 'signup',
+  state,
+  env,
   children,
 }: {
   path: string;
   machineOn: boolean;
+  flow?: AuthMachineFlow;
+  state?: unknown;
+  env?: Partial<EffectEnv>;
   children: React.ReactNode;
 }) => {
   const config = {
     ...getDefault(),
-    featureFlags: { authStateMachineFlows: machineOn ? ['signup'] : [] },
+    featureFlags: { authStateMachineFlows: machineOn ? [flow] : [] },
   };
   return (
     <AppContext.Provider value={mockAppContext({ config })}>
-      <MemoryRouter initialEntries={[path]}>
-        <SignupMachine>{children}</SignupMachine>
+      <MemoryRouter initialEntries={[{ ...parsePath(path), state }]}>
+        <SignupMachine env={env}>{children}</SignupMachine>
       </MemoryRouter>
     </AppContext.Provider>
   );

@@ -5,6 +5,7 @@
 import { useLocation } from 'react-router';
 import { useNavigateWithQuery } from '../../lib/hooks';
 import { useCallback, useEffect, useState, useRef } from 'react';
+import * as Sentry from '@sentry/browser';
 import InlineTotpSetup from '.';
 import InlineTotpEnrolment from './InlineTotpEnrolment';
 import { MfaReason, MozServices } from '../../lib/types';
@@ -17,6 +18,12 @@ import { QueryParams } from '../..';
 import { queryParamsToMetricsContext } from '../../lib/metrics';
 import { NavTo } from './interfaces';
 import { routeInlineTotpSetupGuard } from '../../lib/auth-machine/inline';
+import { useAuthMachine } from '../../lib/auth-machine/useAuthMachine';
+import { useAuthMachineFlow } from '../../lib/auth-machine/flag';
+import {
+  SIGNUP_DONE,
+  withoutTokens,
+} from '../../lib/auth-machine/signup-slice';
 
 export const InlineTotpSetupContainer = ({
   isSignedIn,
@@ -45,6 +52,9 @@ export const InlineTotpSetupContainer = ({
   const authClient = useAuthClient();
   const metricsContext = queryParamsToMetricsContext(flowQueryParams);
   const isTotpStatusChecked = useRef(false);
+  // Resolves to false when the send fails.
+  const codeSend = useRef<Promise<boolean> | undefined>(undefined);
+  const totpVerifiedSeen = useRef(false);
 
   const [currentStep, setCurrentStep] = useState<number>(0);
   const navigateBackward = useCallback(() => {
@@ -52,6 +62,11 @@ export const InlineTotpSetupContainer = ({
   }, []);
 
   const signinState = getSigninState(location.state);
+
+  const machine = useAuthMachine();
+  const machineOn = useAuthMachineFlow('inlineSetup');
+  const machineSend = machineOn && machine?.state ? machine.send : undefined;
+  const machineDone = machine?.state?.name === SIGNUP_DONE;
 
   const navTo: NavTo = useCallback(
     (uri, state) => {
@@ -96,12 +111,51 @@ export const InlineTotpSetupContainer = ({
 
   // Once state has settled, determine if user should be directed to another page
   useEffect(() => {
-    const redirect = routeInlineTotpSetupGuard({
+    const facts = {
       isSignedIn,
       hasSigninState: !!signinState,
       totpVerified: totpStatus?.verified,
       sessionVerified,
-    });
+    };
+    const redirect = routeInlineTotpSetupGuard(facts);
+    if (machineSend) {
+      // Each send rerenders the page, and a stored signinState is a new object each time.
+      // So a "stay" event would loop, and a rerun after the exit would email another code.
+      if (!redirect) return;
+      const totpVerifiedNow =
+        redirect === '/signin_totp_code' && !totpVerifiedSeen.current;
+      if (totpVerifiedNow) totpVerifiedSeen.current = true;
+      if (machineDone) {
+        // TOTP verified after the emailed-code exit, so the legacy call runs.
+        if (totpVerifiedNow) {
+          navTo('/signin_totp_code', signinState ? signinState : undefined);
+        }
+        return;
+      }
+      (async () => {
+        // The emailed code wins, because the machine takes only one exit.
+        if (codeSend.current && (await codeSend.current)) return;
+        if (redirect === '/signin_token_code') {
+          codeSend.current = session.sendVerificationCode().then(
+            () => true,
+            (error) => {
+              Sentry.captureException(error);
+              return false;
+            }
+          );
+          if (!(await codeSend.current)) return;
+        }
+        await machineSend(
+          {
+            type: 'INLINE_TOTP_CHECKED',
+            ...facts,
+            signinFields: withoutTokens({ ...signinState }),
+          },
+          { ...signinState }
+        );
+      })();
+      return;
+    }
     switch (redirect) {
       case '/':
         navTo('/');
@@ -127,7 +181,17 @@ export const InlineTotpSetupContainer = ({
     session,
     navTo,
     navigateWithQuery,
+    machineSend,
+    machineDone,
   ]);
+
+  const onMfaSessionInvalid = () => {
+    if (machineSend) {
+      machineSend({ type: 'MFA_SESSION_INVALID' });
+    } else {
+      navigateWithQuery('/signin');
+    }
+  };
 
   if (!isSignedIn || !signinState) {
     return <AppLayout loading />;
@@ -152,14 +216,15 @@ export const InlineTotpSetupContainer = ({
       email={signinState.email}
       sessionToken={signinState.sessionToken}
       onDismiss={() => setCurrentStep(0)}
-      onSessionInvalid={() => navigateWithQuery('/signin')}
-      onFatalError={() => navigateWithQuery('/signin')}
+      onSessionInvalid={onMfaSessionInvalid}
+      onFatalError={onMfaSessionInvalid}
     >
       <InlineTotpEnrolment
         sessionToken={signinState.sessionToken}
         signinState={signinState}
         metricsContext={metricsContext}
         navTo={navTo}
+        machineSend={machineSend}
         currentStep={currentStep}
         onBackButtonClick={navigateBackward}
         cmsInfo={integration?.getCmsInfo?.()}
