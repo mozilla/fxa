@@ -25,7 +25,9 @@ import {
   CompleteResetPasswordLocationState,
 } from './interfaces';
 import GleanMetrics from '../../../lib/glean';
-import firefox from '../../../lib/channels/firefox';
+import firefox, {
+  FxALoginSignedInUserRequest,
+} from '../../../lib/channels/firefox';
 import { useEffect, useState } from 'react';
 import { getLocalizedErrorMessage } from '../../../lib/error-utils';
 import { storeAccountData } from '../../../lib/storage-utils';
@@ -44,7 +46,6 @@ import { shouldShowPasskeyResetOption } from '../../../lib/passkeys';
 import { routeAfterResetComplete } from '../../../lib/auth-machine/reset';
 import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
 import { useAuthMachineFlow } from '../../../lib/auth-machine/flag';
-import { isWebIntegration } from '../../../models/integrations/web-integration';
 
 // This component is used for both /complete_reset_password and /account_recovery_reset_password routes
 // for easier maintenance
@@ -159,32 +160,64 @@ const CompleteResetPasswordContainer = ({
     isFirefoxMobileClient: integration.isFirefoxMobileClient(),
   };
 
-  const navigateAfterReset = async (
+  const getFxaLoginRequest = (
+    accountResetData: AccountResetData
+  ): FxALoginSignedInUserRequest => ({
+    authAt: accountResetData.authAt,
+    email,
+    sessionToken: accountResetData.sessionToken,
+    uid: accountResetData.uid,
+    verified: accountResetData.sessionVerified,
+    // Do not send these values if OAuth. Mobile doesn't care about this message, and
+    // sending these values can cause intermittent sync disconnect issues in oauth desktop.
+    ...(!isOAuth && {
+      // keyFetchToken and unwrapBKey should always exist if Sync integration
+      keyFetchToken: accountResetData.keyFetchToken,
+      unwrapBKey: accountResetData.unwrapBKey,
+    }),
+    services: integration.getWebChannelServices(),
+  });
+
+  const finishReset = async (
     accountResetData: AccountResetData,
     usedRecoveryKey: boolean,
     emailToUse: string
   ) => {
-    // Sync and OAuth finish effects do not run through the machine yet.
-    if (
-      machineOn &&
-      machine?.state &&
-      isWebIntegration(integration) &&
-      !integrationFacts.isSync
-    ) {
-      await machine.send({
-        type: 'PASSWORD_RESET_OK',
-        sessionVerified: accountResetData.sessionVerified,
-        ...integrationFacts,
-        successBanner: signinSuccessBanner(usedRecoveryKey),
-      });
-      return;
-    }
-
     const route = routeAfterResetComplete({
       usedRecoveryKey,
       sessionVerified: accountResetData.sessionVerified,
       ...integrationFacts,
     });
+
+    if (route === '/reset_password_verified') {
+      sensitiveDataClient.AccountResetData = {
+        keyFetchToken: accountResetData.keyFetchToken,
+        unwrapBKey: accountResetData.unwrapBKey,
+      };
+    }
+
+    if (machineOn && machine?.state) {
+      const { uid, sessionToken, keyFetchToken, unwrapBKey } = accountResetData;
+      const { error } = await machine.send(
+        {
+          type: 'PASSWORD_RESET_OK',
+          sessionVerified: accountResetData.sessionVerified,
+          ...integrationFacts,
+          successBanner: signinSuccessBanner(usedRecoveryKey),
+        },
+        {
+          uid,
+          sessionToken,
+          keyFetchToken,
+          unwrapBKey,
+          fxaLogin: getFxaLoginRequest(accountResetData),
+        }
+      );
+      if (error) {
+        setErrorMessage(getLocalizedErrorMessage(ftlMsgResolver, error));
+      }
+      return;
+    }
 
     switch (route) {
       case '/signin':
@@ -200,10 +233,6 @@ const CompleteResetPasswordContainer = ({
         return navigateWithQuery(route, { state: { email: emailToUse } });
       case '/reset_password_verified':
         // For verified users with OAuth integration, navigate to confirmation page then to the relying party
-        sensitiveDataClient.AccountResetData = {
-          keyFetchToken: accountResetData.keyFetchToken,
-          unwrapBKey: accountResetData.unwrapBKey,
-        };
         return navigateWithQuery(route, { replace: true });
       case '/settings':
         // For web integration and sync/relay/smart window navigate to settings
@@ -294,24 +323,15 @@ const CompleteResetPasswordContainer = ({
       sessionVerified: accountResetData.sessionVerified,
     });
 
+    // The machine sends the web channel messages with PASSWORD_RESET_OK.
+    if (machineOn && machine?.state) {
+      return;
+    }
+
     // This handles the sync desktop v3 case and the sync oauth_webchannel_v1 case.
     // Other oauth flows are handled in the next step.
     if (integration.isSync() || integration.isFirefoxNonSync()) {
-      firefox.fxaLoginSignedInUser({
-        authAt: accountResetData.authAt,
-        email,
-        sessionToken: accountResetData.sessionToken,
-        uid: accountResetData.uid,
-        verified: accountResetData.sessionVerified,
-        // Do not send these values if OAuth. Mobile doesn't care about this message, and
-        // sending these values can cause intermittent sync disconnect issues in oauth desktop.
-        ...(!isOAuth && {
-          // keyFetchToken and unwrapBKey should always exist if Sync integration
-          keyFetchToken: accountResetData.keyFetchToken,
-          unwrapBKey: accountResetData.unwrapBKey,
-        }),
-        services: integration.getWebChannelServices(),
-      });
+      firefox.fxaLoginSignedInUser(getFxaLoginRequest(accountResetData));
 
       if (isOAuth) {
         // `scope` is the server-resolved scope per ADR 0049, only
@@ -401,7 +421,7 @@ const CompleteResetPasswordContainer = ({
             );
           }
         }
-        await navigateAfterReset(accountResetData, true, emailToUse);
+        await finishReset(accountResetData, true, emailToUse);
       } else if (isResetWithoutRecoveryKey) {
         const reason = recoveryKeyExists ? 'with key' : 'without key';
         GleanMetrics.passwordReset.createNewSubmit({ event: { reason } });
@@ -421,7 +441,7 @@ const CompleteResetPasswordContainer = ({
         // the apollo client cache does not seem to update before the re-render
         // from the navigate call.
         await new Promise((resolve) => setTimeout(resolve, 0));
-        await navigateAfterReset(accountResetData, false, emailToUse);
+        await finishReset(accountResetData, false, emailToUse);
       }
     } catch (err) {
       const localizedBannerMessage = getLocalizedErrorMessage(
