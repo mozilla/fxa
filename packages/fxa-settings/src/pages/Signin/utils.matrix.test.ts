@@ -2,6 +2,8 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+import { createElement } from 'react';
+import { act } from '@testing-library/react';
 import VerificationMethods from '../../constants/verification-methods';
 import VerificationReasons from '../../constants/verification-reasons';
 import {
@@ -20,6 +22,7 @@ import {
   createMockSigninOAuthIntegration,
   createMockSigninWebIntegration,
 } from './mocks';
+import { toSigninFacts } from './routeSignin';
 import { handleNavigation } from './utils';
 import * as ReactUtils from 'fxa-react/lib/utils';
 import firefox from '../../lib/channels/firefox';
@@ -28,6 +31,17 @@ import { OAuthNativeServices } from '@fxa/accounts/oauth';
 import { AuthUiError, AuthUiErrors } from '../../lib/auth-errors/auth-errors';
 import { IntegrationType } from '../../models';
 import { SensitiveDataClient } from '../../lib/sensitive-data-client';
+import { renderInSigninMachine } from '../../lib/auth-machine/mocks';
+import { useAuthMachine } from '../../lib/auth-machine/useAuthMachine';
+
+jest.mock('../../models', () => ({
+  ...jest.requireActual('../../models'),
+  useConfig: () => ({
+    featureFlags: {
+      authStateMachineFlows: ['signin', 'signinSync', 'signinOAuth'],
+    },
+  }),
+}));
 
 jest.mock('react-router', () => ({
   ...jest.requireActual('react-router'),
@@ -747,7 +761,31 @@ const rows: Row[] = [
   },
 ];
 
-describe('handleNavigation parity matrix', () => {
+// Sends SIGNIN_OK through the real provider and slice, in place of handleNavigation.
+async function sendSigninOk(
+  options: NavigationOptions
+): Promise<{ error?: { errno?: number } }> {
+  let machine: ReturnType<typeof useAuthMachine> = null;
+  const Probe = () => {
+    machine = useAuthMachine();
+    return null;
+  };
+  renderInSigninMachine(createElement(Probe), {
+    navigate: mockNavigate,
+    entry: { pathname: '/signin', state: null },
+  });
+  return act(() =>
+    machine!.send(
+      { type: 'SIGNIN_OK', facts: toSigninFacts(options) },
+      { ...options }
+    )
+  );
+}
+
+describe.each([
+  { name: 'handleNavigation', signIn: handleNavigation },
+  { name: 'SIGNIN_OK', signIn: sendSigninOk },
+])('$name parity matrix', ({ signIn }) => {
   beforeEach(() => {
     jest.clearAllMocks();
   });
@@ -778,7 +816,7 @@ describe('handleNavigation parity matrix', () => {
       signinData: { ...base.signinData, ...row.signinData },
     } as Partial<NavigationOptions>);
 
-    const outcome = await handleNavigation(navigationOptions).then(
+    const outcome = await signIn(navigationOptions).then(
       (result) => ({ rejection: undefined, errno: result.error?.errno }),
       (rejection) => ({ rejection, errno: undefined })
     );

@@ -175,6 +175,18 @@ describe('SigninUnblock with the sign-in machine', () => {
     }
   });
 
+  it('UNBLOCK_OK redirects to the RP as the legacy call for OAuth', async () => {
+    const { off, on } = await runBoth(
+      () => ({ integration: createMockSigninOAuthIntegration() }),
+      () => expect(hardNavigate).toHaveBeenCalled()
+    );
+    expect(off.hardNavigate[0][0]).toBe(
+      MOCK_OAUTH_FLOW_HANDLER_RESPONSE.redirect
+    );
+    expect(on).toEqual(off);
+    expect(events()[0].type).toBe('UNBLOCK_OK');
+  });
+
   it('shows a navigation error in the same banner', async () => {
     const { off, on } = await runBoth(
       () => ({

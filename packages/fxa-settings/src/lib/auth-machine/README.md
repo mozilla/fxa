@@ -348,8 +348,19 @@ link does.
 
 The pages that finish a sign-in that started on another page also map to
 `authenticating` and send `SIGNIN_OK`: `/signin_passkey_fallback`,
-`/post_verify/set_password`, `/post_verify/third_party_auth/set_password` and
-`/post_verify/password/force_password_change`.
+`/post_verify/set_password`, `/post_verify/third_party_auth/set_password`,
+`/post_verify/password/force_password_change`,
+`/post_verify/third_party_auth/callback`, `/authorization` and
+`/signin_permissions`. `/post_verify/set_password` sends it from two places:
+the check that finds an unverified session, and the new password form.
+After an error, `/authorization` uses its `prompt=none` error page,
+`/signin_permissions` shows a banner, the `/post_verify/set_password` session
+check goes to `/signin`, and the third-party callback goes to `/`.
+
+The entry slice also maps `/authorization` and
+`/post_verify/third_party_auth/callback`. When a sign-in flow key is on, the
+sign-in slice comes first, so the state is `authenticating`. The entry slice
+then ignores `PROMPT_NONE_FAILED` and `THIRD_PARTY_VERIFIED` on these routes.
 
 | State                   | Route                                                          | Event                                   | Next state or exit                                                                                 |
 | ----------------------- | -------------------------------------------------------------- | --------------------------------------- | -------------------------------------------------------------------------------------------------- |

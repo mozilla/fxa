@@ -39,6 +39,7 @@ import {
   MOCK_EMAIL,
   MOCK_PASSWORD,
 } from './mocks';
+import { MOCK_OAUTH_FLOW_HANDLER_RESPONSE } from '../mocks';
 import { SigninIntegration } from './interfaces';
 import * as SigninUtils from './utils';
 
@@ -223,10 +224,11 @@ describe('Signin password sign-in with the auth machine', () => {
 
   async function offThenOn(
     integration: () => SigninIntegration,
-    response: ReturnType<typeof createBeginSigninResponse>
+    response: ReturnType<typeof createBeginSigninResponse>,
+    flow = 'signin'
   ) {
     const off = await signInWith([], integration, response);
-    const on = await signInWith(['signin'], integration, response);
+    const on = await signInWith([flow], integration, response);
     expect(signinOkCount()).toBe(1);
     expect(on).toEqual(off);
     return on;
@@ -270,6 +272,31 @@ describe('Signin password sign-in with the auth machine', () => {
     expect(hardNavigate[0][0]).toBe('http://localhost/next');
   });
 
+  it('finishes a Sync sign-in on the signinSync flow', async () => {
+    finishOAuthFlowHandler.mockResolvedValue(MOCK_OAUTH_FLOW_HANDLER_RESPONSE);
+    jest.spyOn(firefox, 'fxaOAuthLogin').mockImplementation();
+    const { navigate, fxaLogin } = await offThenOn(
+      createMockSigninOAuthNativeSyncIntegration,
+      createBeginSigninResponse(),
+      'signinSync'
+    );
+    expect(navigate[0][0]).toBe('/pair');
+    expect(fxaLogin).toHaveLength(1);
+    expect(jest.mocked(firefox.fxaOAuthLogin).mock.calls).toEqual(
+      Array(2).fill([expect.objectContaining({ code: 'someCode' })])
+    );
+  });
+
+  it('redirects an OAuth sign-in to the RP on the signinOAuth flow', async () => {
+    finishOAuthFlowHandler.mockResolvedValue(MOCK_OAUTH_FLOW_HANDLER_RESPONSE);
+    const { hardNavigate } = await offThenOn(
+      createMockSigninOAuthIntegration,
+      createBeginSigninResponse(),
+      'signinOAuth'
+    );
+    expect(hardNavigate[0][0]).toBe(MOCK_OAUTH_FLOW_HANDLER_RESPONSE.redirect);
+  });
+
   it('sends nothing with the flag off', async () => {
     mockFlows = [];
     beginSigninHandler.mockResolvedValueOnce(createBeginSigninResponse());
@@ -282,16 +309,22 @@ describe('Signin password sign-in with the auth machine', () => {
     expect(document.documentElement.dataset.authMachine).toBeUndefined();
   });
 
-  it('uses handleNavigation for Sync when only the signin flow is on', async () => {
-    mockFlows = ['signin'];
-    beginSigninHandler.mockResolvedValueOnce(createBeginSigninResponse());
-    render(createMockSigninOAuthNativeSyncIntegration());
-    expect(document.documentElement.dataset.authMachine).toBe('signin');
-    await signIn();
+  it.each([
+    ['Sync', createMockSigninOAuthNativeSyncIntegration],
+    ['OAuth', createMockSigninOAuthIntegration],
+  ])(
+    'uses handleNavigation for %s when only the signin flow is on',
+    async (_name, integration) => {
+      mockFlows = ['signin'];
+      beginSigninHandler.mockResolvedValueOnce(createBeginSigninResponse());
+      render(integration());
+      expect(document.documentElement.dataset.authMachine).toBe('signin');
+      await signIn();
 
-    await waitFor(() => expect(handleNavigationSpy).toHaveBeenCalledTimes(1));
-    expect(signinOkCount()).toBe(0);
-  });
+      await waitFor(() => expect(handleNavigationSpy).toHaveBeenCalledTimes(1));
+      expect(signinOkCount()).toBe(0);
+    }
+  );
 
   it('shows the same banner as the legacy branch for an error decision', async () => {
     const banners = [];

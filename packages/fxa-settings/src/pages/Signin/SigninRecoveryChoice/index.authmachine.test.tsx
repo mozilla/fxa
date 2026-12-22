@@ -13,8 +13,10 @@ import {
 import { AuthUiErrors } from '../../../lib/auth-errors/auth-errors';
 import { Integration } from '../../../models';
 import { MOCK_MASKED_NUMBER_ENDING_IN_1234 } from '../../mocks';
-import { SigninLocationState } from '../interfaces';
+import { SigninIntegration, SigninLocationState } from '../interfaces';
 import {
+  createMockSigninOAuthIntegration,
+  createMockSigninOAuthNativeSyncIntegration,
   createMockSigninWebIntegration,
   mockSigninLocationState,
 } from '../mocks';
@@ -50,14 +52,15 @@ const navigated = () => expect(mockNavigate).toHaveBeenCalled();
 
 const runBoth = (
   act: () => Promise<void>,
-  signinState: SigninLocationState = mockSigninLocationState
+  signinState: SigninLocationState = mockSigninLocationState,
+  integration: () => SigninIntegration = createMockSigninWebIntegration
 ) =>
   runSigninFlowsOffAndOn({
     setFlows: (flows) => (mockFlows = flows),
     render: () =>
       renderInSigninMachine(
         <SigninRecoveryChoiceContainer
-          integration={createMockSigninWebIntegration() as Integration}
+          integration={integration() as Integration}
         />,
         {
           navigate: mockNavigate,
@@ -136,6 +139,23 @@ describe('SigninRecoveryChoice with the sign-in machine', () => {
       ]);
       expect(on).toEqual(off);
       expect(machineState).toBe('verify.recoveryPhone');
+    }
+  );
+
+  it.each([
+    ['Sync', createMockSigninOAuthNativeSyncIntegration],
+    ['OAuth', createMockSigninOAuthIntegration],
+  ])(
+    'CHOOSE_RECOVERY_CODE navigates as the legacy call on %s',
+    async (_name, integration) => {
+      const { off, on, machineState } = await runBoth(
+        () => choose(/Backup authentication codes/),
+        mockSigninLocationState,
+        integration
+      );
+      expect(off[0][0]).toBe('/signin_recovery_code?service=x');
+      expect(on).toEqual(off);
+      expect(machineState).toBe('verify.recoveryCode');
     }
   );
 

@@ -23,6 +23,7 @@ import { SensitiveDataClient } from '../../sensitive-data-client';
 import { AppContext, AppContextValue } from '../../../models';
 import { mockAppContext } from '../../../models/mocks';
 import {
+  createMockSigninOAuthIntegration,
   createMockSigninOAuthNativeSyncIntegration,
   createMockSigninWebIntegration,
 } from '../../../pages/Signin/mocks';
@@ -244,6 +245,23 @@ describe('usePasskeySignIn with the auth machine', () => {
         expect(navigate[0][0]).toBe(to);
       }
     );
+  });
+
+  it('redirects an OAuth sign-in to the RP as the legacy call', async () => {
+    const signInToRp = (flows: string[]) =>
+      signInWith(
+        flows,
+        'login',
+        '/signin',
+        true,
+        createMockSigninOAuthIntegration()
+      );
+    const off = await signInToRp([]);
+    const on = await signInToRp(['signinOAuth']);
+    expect(signinOkCount()).toBe(1);
+    expect(handleNavigationSpy).toHaveBeenCalledTimes(1);
+    expect(on).toEqual(off);
+    expect(on.hardNavigate[0][0]).toBe('https://example.com/redirect');
   });
 
   it.each([

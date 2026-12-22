@@ -83,7 +83,11 @@ const signinOkCount = () =>
   reduceSpy.mock.calls.filter(([, event]) => event.type === 'SIGNIN_OK').length;
 
 // Returns the navigation and web-channel calls of one password submit.
-async function continueWith(flows: string[], isMobile: boolean) {
+async function continueWith(
+  flows: string[],
+  isMobile: boolean,
+  isSync: boolean
+) {
   mockFlows = flows;
   const before = {
     navigate: mockNavigate.mock.calls.length,
@@ -112,6 +116,7 @@ async function continueWith(flows: string[], isMobile: boolean) {
           integration={
             createMockSigninOAuthNativeSyncIntegration({
               isMobile,
+              isSync,
             }) as unknown as Integration
           }
           flowQueryParams={{}}
@@ -134,16 +139,21 @@ async function continueWith(flows: string[], isMobile: boolean) {
 
 describe('SigninPasskeyFallback container with the auth machine', () => {
   it.each([
-    ['desktop', false],
-    ['mobile', true],
+    ['Sync desktop', false, true],
+    ['Sync mobile', true, true],
+    ['Relay desktop', false, false],
   ])(
     'sends SIGNIN_OK once and navigates as the legacy call on %s',
-    async (_, isMobile) => {
-      const off = await continueWith([], isMobile);
+    async (_, isMobile, isSync) => {
+      const off = await continueWith([], isMobile, isSync);
       expect(signinOkCount()).toBe(0);
       expect(handleNavigationSpy).toHaveBeenCalledTimes(1);
 
-      const on = await continueWith(['signinSync'], isMobile);
+      const on = await continueWith(
+        [isSync ? 'signinSync' : 'signinOAuth'],
+        isMobile,
+        isSync
+      );
       expect(signinOkCount()).toBe(1);
       expect(handleNavigationSpy).toHaveBeenCalledTimes(1);
       expect(on).toEqual(off);

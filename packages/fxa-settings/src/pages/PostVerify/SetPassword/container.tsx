@@ -7,7 +7,7 @@ import SetPassword from '.';
 import { currentAccount } from '../../../lib/cache';
 import { persistAccount } from '../../../lib/storage-utils';
 import type { UseFxAStatusResult } from '../../../lib/hooks';
-import { useNavigateWithQuery } from '../../../lib/hooks';
+import { useMounted, useNavigateWithQuery } from '../../../lib/hooks';
 import { Integration, useAuthClient, useConfig } from '../../../models';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CreatePasswordHandler, SetPasswordLocationState } from './interfaces';
@@ -117,6 +117,9 @@ const SetPasswordContainer = ({
   );
   const machine = useAuthMachine();
   const config = useConfig();
+  const machineOn =
+    machine?.state?.name === 'authenticating' &&
+    isSigninMachineEnabled(integration, location.search, config);
 
   const getKeyFetchToken = useCallback(
     async (authPW: string, email: string, sessionToken: string) => {
@@ -215,18 +218,16 @@ const SetPasswordContainer = ({
             authClient,
           };
 
-          const { error } =
-            machine?.state?.name === 'authenticating' &&
-            isSigninMachineEnabled(integration, location.search, config)
-              ? await machine.send(
-                  {
-                    type: 'SIGNIN_OK',
-                    facts: toSigninFacts(navigationOptions),
-                  },
-                  // The copy has the index signature that AuthSecrets needs.
-                  { ...navigationOptions }
-                )
-              : await handleNavigation(navigationOptions);
+          const { error } = machineOn
+            ? await machine.send(
+                {
+                  type: 'SIGNIN_OK',
+                  facts: toSigninFacts(navigationOptions),
+                },
+                // The copy has the index signature that AuthSecrets needs.
+                { ...navigationOptions }
+              )
+            : await handleNavigation(navigationOptions);
           return { error };
         } catch (error) {
           const { errno } = error as HandledError;
@@ -249,7 +250,7 @@ const SetPasswordContainer = ({
       offeredSyncEngines,
       location.search,
       machine,
-      config,
+      machineOn,
     ]
   );
 
@@ -284,6 +285,7 @@ const SetPasswordContainer = ({
   // brings it back here afterwards.
   const [sessionVerified, setSessionVerified] = useState(false);
   const sessionCheckRef = useRef(false);
+  const mounted = useMounted();
   useEffect(() => {
     if (
       !email ||
@@ -306,7 +308,7 @@ const SetPasswordContainer = ({
         return;
       }
       try {
-        const { error: navError } = await handleNavigation({
+        const navigationOptions: NavigationOptions = {
           navigate,
           email,
           signinData: { ...data, sessionToken },
@@ -318,7 +320,15 @@ const SetPasswordContainer = ({
           isSignInWithThirdPartyAuth: true,
           supportsKeysOptionalLogin,
           authClient,
-        });
+        };
+        // After the user leaves the page, the machine can ignore or misread the event, so the legacy call runs.
+        const { error: navError } =
+          machineOn && mounted.current
+            ? await machine.send(
+                { type: 'SIGNIN_OK', facts: toSigninFacts(navigationOptions) },
+                { ...navigationOptions }
+              )
+            : await handleNavigation(navigationOptions);
         if (!navError) return;
       } catch {
         // Sending the code failed (e.g. throttled); sign-in can resend it.
@@ -337,6 +347,9 @@ const SetPasswordContainer = ({
     finishOAuthFlowHandler,
     location.search,
     supportsKeysOptionalLogin,
+    machine,
+    machineOn,
+    mounted,
   ]);
 
   if (missingAuthState) {

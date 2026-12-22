@@ -7,6 +7,10 @@ import { cleanup, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Link, MemoryRouter, Route, Routes } from 'react-router';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
+import * as ReactUtils from 'fxa-react/lib/utils';
+import * as SigninUtils from '../../pages/Signin/utils';
+import firefox from '../channels/firefox';
+import GleanMetrics from '../glean';
 import { AuthMachineProvider } from './AuthMachineProvider';
 import { useNavigateWithQuery } from '../hooks';
 import { resetSlice } from './reset-slice';
@@ -148,4 +152,42 @@ export async function runSigninFlowsOffAndOn<T>({
 /** Drops undefined arguments; the executor passes more optional arguments than the pages do. */
 export function definedArgs(args: unknown[]) {
   return args.filter((arg) => arg !== undefined);
+}
+
+/** Spies on the calls that a routing decision makes. `mocks` adds the mocks of the test file, such as `navigate`. */
+export function spyOnSigninCalls(mocks: Record<string, jest.Mock>) {
+  const spies: Record<string, jest.Mock | jest.SpyInstance> = {
+    ...mocks,
+    hardNavigate: jest.spyOn(ReactUtils, 'hardNavigate').mockImplementation(),
+    fxaLogin: jest.spyOn(firefox, 'fxaLogin').mockImplementation(),
+    fxaOAuthLogin: jest.spyOn(firefox, 'fxaOAuthLogin').mockImplementation(),
+    loginError: jest
+      .spyOn(GleanMetrics.login, 'error')
+      .mockImplementation(() => {}),
+  };
+  const handleNavigation = jest.spyOn(SigninUtils, 'handleNavigation');
+  const reduce = jest.spyOn(signinSlice, 'reduce');
+  return {
+    /** The decision calls in order, and how many times each branch ran. */
+    outcome: () => ({
+      legacy: handleNavigation.mock.calls.length,
+      sent: reduce.mock.calls.filter(([, { type }]) => type === 'SIGNIN_OK')
+        .length,
+      calls: Object.entries(spies)
+        .flatMap(([name, { mock }]) =>
+          mock.calls.map((args, i) => ({
+            call: [name, ...definedArgs(args)],
+            order: mock.invocationCallOrder[i],
+          }))
+        )
+        .sort((a, b) => a.order - b.order)
+        .map(({ call }) => call),
+    }),
+    /** Everything the reducer read and returned. */
+    reducerData: () =>
+      JSON.stringify([
+        reduce.mock.calls.map(([state, event]) => [state, event]),
+        reduce.mock.results.map(({ value }) => value),
+      ]),
+  };
 }

@@ -8,6 +8,7 @@ import { AppLayout } from '../../../components/AppLayout';
 import {
   useAccount,
   useAuthClient,
+  useConfig,
   Integration,
   isWebIntegration,
   useFtlMsgResolver,
@@ -17,8 +18,15 @@ import {
   handleNavigation,
   ensureCanLinkAcountOrRedirect,
 } from '../../Signin/utils';
+import { toSigninFacts } from '../../Signin/routeSignin';
+import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
+import { isSigninMachineEnabled } from '../../../lib/auth-machine/flag';
 import type { UseFxAStatusResult } from '../../../lib/hooks';
-import { useWebRedirect, useNavigateWithQuery } from '../../../lib/hooks';
+import {
+  useMounted,
+  useWebRedirect,
+  useNavigateWithQuery,
+} from '../../../lib/hooks';
 import { useFinishOAuthFlowHandler } from '../../../lib/oauth/hooks';
 import {
   StoredAccountData,
@@ -66,6 +74,13 @@ const ThirdPartyAuthCallback = ({
     authClient,
     integration
   );
+
+  const config = useConfig();
+  const machine = useAuthMachine();
+  const machineOn =
+    machine?.state?.name === 'authenticating' &&
+    isSigninMachineEnabled(integration, location.search, config);
+  const mounted = useMounted();
 
   const storeLinkedAccountData = useCallback(
     async (linkedAccount: LinkedAccountData, needsVerification = false) => {
@@ -147,7 +162,14 @@ const ThirdPartyAuthCallback = ({
         authClient,
       };
 
-      const { error: navError } = await handleNavigation(navigationOptions);
+      // After the user leaves the page, the machine can ignore or misread the event, so the legacy call runs.
+      const { error: navError } =
+        machineOn && mounted.current
+          ? await machine.send(
+              { type: 'SIGNIN_OK', facts: toSigninFacts(navigationOptions) },
+              navigationOptions
+            )
+          : await handleNavigation(navigationOptions);
 
       if (navError) {
         // TODO validate what should happen here
@@ -164,6 +186,9 @@ const ThirdPartyAuthCallback = ({
       ftlMsgResolver,
       useFxAStatusResult.supportsKeysOptionalLogin,
       authClient,
+      machine,
+      machineOn,
+      mounted,
     ]
   );
 
