@@ -1,0 +1,2715 @@
+<!doctype html>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FxA auth machine: flow explorer</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#f6f6f9, #15141a);
+        --dot: light-dark(#d9d9e3, #2b2a33);
+        --card: light-dark(#fff, #23222b);
+        --text: light-dark(#15141a, #fbfbfe);
+        --muted: light-dark(#5b5b66, #b4b4c0);
+        --line: light-dark(#a9a9b8, #62616f);
+        --border: light-dark(#d4d4de, #42414d);
+        --entry: light-dark(#0060df, #6cb4ff);
+        --signin: light-dark(#7a2fd0, #c79bff);
+        --signup: light-dark(#04724d, #54e0a8);
+        --reset: light-dark(#b13c00, #ffa266);
+        --ext: light-dark(#5b5b66, #b4b4c0);
+        --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        height: 100vh;
+        display: grid;
+        grid-template: auto auto 1fr / 1fr 400px;
+        font:
+          15px/1.45 Inter,
+          system-ui,
+          sans-serif;
+        color: var(--text);
+        background: var(--bg);
+      }
+      [data-flow='entry'] {
+        --c: var(--entry);
+      }
+      [data-flow='signin'] {
+        --c: var(--signin);
+      }
+      [data-flow='signup'] {
+        --c: var(--signup);
+      }
+      [data-flow='reset'] {
+        --c: var(--reset);
+      }
+      [data-flow='ext'] {
+        --c: var(--ext);
+      }
+      header {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+        align-items: center;
+        padding: 12px 20px;
+        background: var(--card);
+        border-bottom: 1px solid var(--border);
+      }
+      h1 {
+        font-size: 17px;
+        margin: 0;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      nav button {
+        border: 1px solid var(--border);
+        border-radius: 99px;
+        padding: 4px 14px;
+        background: none;
+      }
+      nav button[data-flow]::before {
+        content: '';
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--c);
+        margin-right: 7px;
+      }
+      nav button[aria-current='true'] {
+        border-color: var(--c, var(--text));
+        box-shadow: inset 0 0 0 1px var(--c, var(--text));
+        font-weight: 600;
+      }
+      :focus-visible {
+        outline: 3px solid light-dark(#0060df, #6cb4ff);
+        outline-offset: 2px;
+      }
+      #trail {
+        grid-column: 1 / -1;
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        padding: 8px 20px;
+        min-height: 48px;
+        overflow-x: auto;
+        white-space: nowrap;
+        border-bottom: 1px solid var(--border);
+      }
+      #trail ol {
+        display: flex;
+        gap: 6px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        align-items: center;
+      }
+      #trail li {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      #trail small {
+        font: 11px var(--mono);
+        color: var(--muted);
+      }
+      #trail button {
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--c, var(--border));
+        border-radius: 6px;
+        background: var(--card);
+        padding: 2px 10px;
+      }
+      #trail button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      main {
+        min-width: 0;
+        min-height: 0;
+        padding: 12px;
+        background: radial-gradient(var(--dot) 1.2px, transparent 1.3px) 0 0 /
+          22px 22px;
+      }
+      svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      svg text {
+        fill: var(--text);
+        font-family: inherit;
+      }
+      svg .mono {
+        font-family: var(--mono);
+        fill: var(--muted);
+        font-size: 12px;
+      }
+      .box {
+        fill: var(--card);
+        stroke: var(--c);
+        stroke-width: 1.5;
+      }
+      .node {
+        cursor: pointer;
+      }
+      .node:focus-visible {
+        outline: none;
+      }
+      .node:focus-visible .box {
+        stroke-width: 5;
+      }
+      .node:hover .box {
+        stroke-width: 3;
+      }
+      .node.out .box {
+        stroke-dasharray: 6 4;
+      }
+      .node.here .box {
+        fill: color-mix(in srgb, var(--c) 22%, var(--card));
+        stroke-width: 4;
+      }
+      .edge {
+        fill: none;
+        stroke: var(--line);
+        stroke-width: 1.4;
+        opacity: 0.55;
+      }
+      .picked .edge {
+        opacity: 0.16;
+      }
+      .picked .node:not(.here, .next) {
+        opacity: 0.6;
+      }
+      .picked .node:not(.here, .next):is(:hover, :focus-visible) {
+        opacity: 1;
+      }
+      .edge.on {
+        stroke: var(--c);
+        stroke-width: 2.6;
+        opacity: 1;
+        stroke-dasharray: 7 5;
+        animation: flow 1s linear infinite;
+      }
+      .edge.hot {
+        stroke-width: 5;
+      }
+      @keyframes flow {
+        to {
+          stroke-dashoffset: -12;
+        }
+      }
+      .tag rect {
+        fill: var(--c);
+      }
+      .tag text {
+        font: 600 11px var(--mono);
+        fill: var(--bg);
+      }
+      .link {
+        cursor: pointer;
+      }
+      .link path.edge {
+        stroke: var(--c);
+        stroke-width: 2.6;
+        opacity: 0.75;
+      }
+      .link .hit {
+        fill: none;
+        stroke: transparent;
+        stroke-width: 26;
+      }
+      .link circle {
+        fill: var(--card);
+        stroke: var(--c);
+        stroke-width: 2;
+      }
+      .link:is(:hover, :focus-visible, .on) path.edge {
+        stroke-width: 6;
+        opacity: 1;
+      }
+      .link:is(:hover, :focus-visible, .on) circle {
+        stroke-width: 5;
+      }
+      .link:focus-visible {
+        outline: none;
+      }
+      .mini {
+        fill: var(--c);
+        opacity: 0.35;
+      }
+      .mini.here {
+        opacity: 1;
+        stroke: var(--text);
+        stroke-width: 3;
+      }
+      .miniEdge {
+        fill: none;
+        stroke: var(--c);
+        opacity: 0.28;
+      }
+      .view {
+        animation: zoom 0.35s ease-out;
+        transform-origin: center;
+      }
+      @keyframes zoom {
+        from {
+          opacity: 0;
+          transform: scale(0.93);
+        }
+      }
+      aside {
+        background: var(--card);
+        border-left: 1px solid var(--border);
+        padding: 20px;
+        overflow-y: auto;
+      }
+      aside h2 {
+        margin: 0 0 4px;
+        font-size: 21px;
+      }
+      aside h2:focus {
+        outline: none;
+      }
+      aside p {
+        margin: 8px 0;
+      }
+      code {
+        font: 12.5px var(--mono);
+        overflow-wrap: anywhere;
+      }
+      .kicker {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--c);
+      }
+      .routes {
+        list-style: none;
+        margin: 8px 0;
+        padding: 0;
+      }
+      .event {
+        margin-top: 18px;
+      }
+      .event h3 {
+        font: 600 13px var(--mono);
+        margin: 0 0 6px;
+        overflow-wrap: anywhere;
+      }
+      .badge {
+        font:
+          11px system-ui,
+          sans-serif;
+        border: 1px solid var(--border);
+        border-radius: 99px;
+        padding: 1px 8px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .badge.none {
+        border-style: dashed;
+      }
+      .go {
+        display: block;
+        width: 100%;
+        text-align: left;
+        margin: 6px 0;
+        padding: 8px 12px;
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--c);
+        border-radius: 6px;
+        background: none;
+      }
+      .go:hover {
+        background: color-mix(in srgb, var(--c) 12%, transparent);
+      }
+      .go b {
+        display: block;
+      }
+      .go span {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      @media (max-width: 900px) {
+        body {
+          height: auto;
+          grid-template: auto auto 60vh auto / 1fr;
+        }
+        aside {
+          border-left: 0;
+          border-top: 1px solid var(--border);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .edge.on,
+        .view {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>FxA auth machine</h1>
+      <nav aria-label="Flows" id="tabs"></nav>
+    </header>
+    <div id="trail"></div>
+    <main><svg id="canvas" role="group" aria-label="Flowchart"></svg></main>
+    <aside id="panel" aria-label="Details"></aside>
+
+    <!--
+  The data. diagram.test.ts compares the states, events and routes with the slices.
+  at: [column, row]. by: who sends the event ("page", "machine", or "none" for not wired yet).
+  out: a list of outcomes, or the name of a list in "shared".
+  to: a state name, "@self", an "ext:" place, or a list of states.
+  via: the route that the machine opens.
+-->
+    <script type="application/json" id="machine">
+      {
+        "wiredAsOf": "2026-12-22, commit 33e5aaa0f8",
+        "ext": {
+          "ext:settings": {
+            "label": "Settings",
+            "about": "The user is signed in and sees /settings."
+          },
+          "ext:rp": {
+            "label": "Relying party",
+            "about": "A hard navigation leaves Mozilla accounts, for the relying party or for the redirect URL."
+          },
+          "ext:pair": {
+            "label": "Connect a device",
+            "about": "The /pair page, where the user can connect another device. The pairing pages are outside the machine."
+          },
+          "ext:recoveryKey": {
+            "label": "Recovery key offer",
+            "about": "/inline_recovery_key_setup offers an account recovery key to a Sync user."
+          },
+          "ext:passwordlessSync": {
+            "label": "Passwordless Sync offer",
+            "about": "/inline_passwordless_sync_setup offers a sign-in to Sync with a passkey and no password."
+          },
+          "ext:bounced": {
+            "label": "Email bounced",
+            "about": "/signin_bounced tells the user that the email did not arrive."
+          },
+          "ext:browser": {
+            "label": "Firefox takes over",
+            "about": "The machine does not navigate. Firefox gets the login message and closes the page."
+          },
+          "ext:page": {
+            "label": "The page continues",
+            "about": "The machine is done. The code of the page finishes the sign-in."
+          }
+        },
+        "shared": {
+          "routeSignin": [
+            {
+              "when": "The account has 2FA and the session is not verified",
+              "to": "verify.totp",
+              "via": "/signin_totp_code"
+            },
+            {
+              "when": "The email is not confirmed",
+              "to": "verifying.signupCode",
+              "via": "/confirm_signup_code"
+            },
+            {
+              "when": "The session needs an email code",
+              "to": "verify.tokenCode",
+              "via": "/signin_token_code"
+            },
+            {
+              "when": "The user must change the password",
+              "to": "authenticating",
+              "via": "/post_verify/password/force_password_change"
+            },
+            {
+              "when": "Third-party sign-in, and the service needs a password",
+              "to": "authenticating",
+              "via": "/post_verify/set_password"
+            },
+            {
+              "when": "The relying party wants 2FA and the account has none",
+              "to": "provisioning.inlineTotp",
+              "via": "/inline_totp_setup"
+            },
+            { "when": "OAuth: get the code first", "to": "resolving" },
+            {
+              "when": "Sync without OAuth: offer a recovery key",
+              "to": "ext:recoveryKey",
+              "via": "/inline_recovery_key_setup"
+            },
+            {
+              "when": "Sync without OAuth: show the Sync confirmation",
+              "to": "finalizing.signupConfirmedSync",
+              "via": "/signup_confirmed_sync"
+            },
+            {
+              "when": "Sync without OAuth: no promotion to show",
+              "to": "ext:pair",
+              "via": "/pair"
+            },
+            { "when": "Web sign-in with a redirect URL", "to": "ext:rp" },
+            {
+              "when": "Web sign-in, or a 2FA check that Settings asked for",
+              "to": "ext:settings",
+              "via": "/settings"
+            },
+            {
+              "when": "prompt=none, but the user must act: show the error",
+              "to": "@self"
+            }
+          ],
+          "afterCode": [
+            {
+              "when": "The user must change the password",
+              "to": "authenticating",
+              "via": "/post_verify/password/force_password_change"
+            },
+            {
+              "when": "The service needs a password and the user signed in without one",
+              "to": "authenticating",
+              "via": "/post_verify/set_password"
+            },
+            {
+              "when": "The relying party wants 2FA and the account has none",
+              "to": "provisioning.inlineTotp",
+              "via": "/inline_totp_setup"
+            },
+            { "when": "OAuth: get the code first", "to": "resolving" },
+            {
+              "when": "Sync without OAuth: offer a recovery key",
+              "to": "ext:recoveryKey",
+              "via": "/inline_recovery_key_setup"
+            },
+            {
+              "when": "Sync without OAuth: show the Sync confirmation",
+              "to": "finalizing.signupConfirmedSync",
+              "via": "/signup_confirmed_sync"
+            },
+            {
+              "when": "Sync without OAuth: no promotion to show",
+              "to": "ext:pair",
+              "via": "/pair"
+            },
+            { "when": "Web sign-in with a redirect URL", "to": "ext:rp" },
+            {
+              "when": "Web sign-in, or a 2FA check that Settings asked for",
+              "to": "ext:settings",
+              "via": "/settings"
+            },
+            {
+              "when": "prompt=none, but the user must give consent: show the error",
+              "to": "@self"
+            }
+          ],
+          "signinView": [
+            {
+              "when": "There is a cached session, and no password is necessary",
+              "to": "authenticating.cached"
+            },
+            {
+              "when": "Other accounts: the user must enter a password",
+              "to": "authenticating.password"
+            },
+            {
+              "when": "The account has only a Google or Apple sign-in",
+              "to": "authenticating.alternativeAuth"
+            },
+            {
+              "when": "No password, linked account or cached session, and passwordless sign-in applies",
+              "to": "authenticating.passwordlessCode",
+              "via": "/signin_passwordless_code"
+            }
+          ],
+          "sessionExpired": [
+            {
+              "when": "Other accounts: the user must enter a password",
+              "to": "authenticating.password"
+            },
+            {
+              "when": "The account has only a Google or Apple sign-in",
+              "to": "authenticating.alternativeAuth"
+            },
+            {
+              "when": "No password, linked account or cached session, and passwordless sign-in applies",
+              "to": "authenticating.passwordlessCode",
+              "via": "/signin_passwordless_code"
+            }
+          ],
+          "passkey": [
+            {
+              "when": "The passkey is enough: the page signs in",
+              "to": "authenticating"
+            },
+            {
+              "when": "The service needs keys: ask for the password",
+              "to": "authenticating.passkeyFallback",
+              "via": "/signin_passkey_fallback"
+            },
+            {
+              "when": "The service needs keys and there is no password: create one",
+              "to": "authenticating",
+              "via": "/post_verify/set_password"
+            }
+          ],
+          "differentAccount": [
+            {
+              "when": "Always, without the email in the URL",
+              "to": "identifying.emailFirst",
+              "via": "/"
+            }
+          ],
+          "stateLost": [
+            {
+              "when": "The page asks for sign-in",
+              "to": "authenticating",
+              "via": "/signin"
+            },
+            {
+              "when": "The page asks for the start page",
+              "to": "identifying.emailFirst",
+              "via": "/"
+            }
+          ]
+        },
+        "flows": {
+          "entry": {
+            "title": "Entry",
+            "keys": ["entry"],
+            "file": "entry-slice.ts",
+            "start": "identifying.emailFirst",
+            "about": "Who is this user, and which sign-in view do they get?",
+            "states": {
+              "identifying.unsupportedContext": {
+                "label": "Firefox is too old",
+                "at": [0, 0],
+                "routes": [],
+                "about": "A hard navigation to /update_firefox starts.",
+                "events": [
+                  {
+                    "type": "FXA_STATUS_CHANGED",
+                    "by": "none",
+                    "out": [
+                      {
+                        "when": "The context is supported after all",
+                        "to": "identifying.emailFirst"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "identifying.emailFirst": {
+                "label": "Enter your email",
+                "at": [0, 2],
+                "routes": ["/", "/oauth"],
+                "events": [
+                  {
+                    "type": "EMAIL_SUBMITTED",
+                    "by": "none",
+                    "out": [
+                      { "when": "Always", "to": "identifying.checkingAccount" }
+                    ]
+                  },
+                  {
+                    "type": "ACCOUNT_STATUS",
+                    "by": "none",
+                    "out": [
+                      {
+                        "when": "The account exists",
+                        "to": "identifying.checkingAccount",
+                        "via": "/signin"
+                      },
+                      {
+                        "when": "Passwordless sign-in applies",
+                        "to": "authenticating.passwordlessCode",
+                        "via": "/signin_passwordless_code"
+                      },
+                      {
+                        "when": "No account",
+                        "to": "provisioning.signupPassword",
+                        "via": "/signup"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ACCOUNT_STATUS_FAILED",
+                    "by": "none",
+                    "out": [{ "when": "Show the error", "to": "@self" }]
+                  },
+                  {
+                    "type": "FXA_STATUS_CHANGED",
+                    "by": "none",
+                    "out": [
+                      {
+                        "when": "Firefox does not support this context",
+                        "to": "identifying.unsupportedContext",
+                        "via": "/update_firefox"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "identifying.checkingAccount": {
+                "label": "Check the account",
+                "at": [1, 2],
+                "routes": [
+                  "/signin",
+                  "/oauth/signin",
+                  "/force_auth",
+                  "/oauth/force_auth"
+                ],
+                "handover": "authenticating",
+                "events": [
+                  {
+                    "type": "ACCOUNT_STATUS",
+                    "by": "none",
+                    "out": [
+                      {
+                        "when": "From email-first, the account exists: open the sign-in page",
+                        "to": "@self",
+                        "via": "/signin"
+                      },
+                      {
+                        "when": "On sign-in: there is a cached session, and no password is necessary",
+                        "to": "authenticating.cached"
+                      },
+                      {
+                        "when": "On sign-in, other accounts: the user must enter a password",
+                        "to": "authenticating.password"
+                      },
+                      {
+                        "when": "On sign-in: the account has only a Google or Apple sign-in",
+                        "to": "authenticating.alternativeAuth"
+                      },
+                      {
+                        "when": "Passwordless sign-in or signup applies",
+                        "to": "authenticating.passwordlessCode",
+                        "via": "/signin_passwordless_code"
+                      },
+                      {
+                        "when": "No account",
+                        "to": "provisioning.signupPassword",
+                        "via": "/signup"
+                      },
+                      {
+                        "when": "On sign-in: no account, and the email is not valid",
+                        "to": "identifying.emailFirst",
+                        "via": "/"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ACCOUNT_STATUS_FAILED",
+                    "by": "none",
+                    "out": [
+                      {
+                        "when": "From email-first: show the error",
+                        "to": "identifying.emailFirst"
+                      },
+                      {
+                        "when": "On sign-in: start again",
+                        "to": "identifying.emailFirst",
+                        "via": "/"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "authenticating.cached": {
+                "label": "Continue as this user",
+                "at": [2, 0],
+                "routes": [],
+                "handover": "authenticating",
+                "about": "A view of the sign-in page.",
+                "events": [
+                  {
+                    "type": "CACHED_SESSION_EXPIRED",
+                    "by": "none",
+                    "out": "sessionExpired"
+                  },
+                  {
+                    "type": "MERGE_CANCELLED",
+                    "by": "none",
+                    "out": [
+                      {
+                        "when": "The user does not merge the accounts",
+                        "to": "identifying.emailFirst",
+                        "via": "/"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "FXA_STATUS_CHANGED",
+                    "by": "none",
+                    "out": "signinView"
+                  },
+                  {
+                    "type": "USE_DIFFERENT_ACCOUNT",
+                    "by": "none",
+                    "out": "differentAccount"
+                  }
+                ]
+              },
+              "authenticating.password": {
+                "label": "Enter your password",
+                "at": [2, 1],
+                "routes": [],
+                "handover": "authenticating",
+                "about": "A view of the sign-in page.",
+                "events": [
+                  {
+                    "type": "PASSKEY_ASSERTED",
+                    "by": "none",
+                    "out": "passkey"
+                  },
+                  {
+                    "type": "FXA_STATUS_CHANGED",
+                    "by": "none",
+                    "out": "signinView"
+                  },
+                  {
+                    "type": "USE_DIFFERENT_ACCOUNT",
+                    "by": "none",
+                    "out": "differentAccount"
+                  }
+                ]
+              },
+              "authenticating.alternativeAuth": {
+                "label": "Google or Apple",
+                "at": [2, 2],
+                "routes": [],
+                "handover": "authenticating",
+                "about": "A view of the sign-in page.",
+                "events": [
+                  {
+                    "type": "PASSKEY_ASSERTED",
+                    "by": "none",
+                    "out": "passkey"
+                  },
+                  {
+                    "type": "FXA_STATUS_CHANGED",
+                    "by": "none",
+                    "out": "signinView"
+                  },
+                  {
+                    "type": "USE_DIFFERENT_ACCOUNT",
+                    "by": "none",
+                    "out": "differentAccount"
+                  }
+                ]
+              },
+              "authenticating.passwordlessCode": {
+                "label": "Enter the email code",
+                "at": [2, 3],
+                "routes": [
+                  "/signin_passwordless_code",
+                  "/oauth/signin_passwordless_code"
+                ],
+                "about": "No machine event leaves this page after a correct code yet. The page navigates itself.",
+                "events": [
+                  {
+                    "type": "PASSWORDLESS_CODE_SENT",
+                    "by": "none",
+                    "out": [{ "when": "Always", "to": "@self" }]
+                  },
+                  {
+                    "type": "USE_DIFFERENT_ACCOUNT",
+                    "by": "none",
+                    "out": "differentAccount"
+                  }
+                ]
+              },
+              "authenticating.passkeyFallback": {
+                "label": "Password after passkey",
+                "at": [3, 1],
+                "routes": ["/signin_passkey_fallback"],
+                "handover": "authenticating",
+                "events": [
+                  {
+                    "type": "USE_DIFFERENT_ACCOUNT",
+                    "by": "none",
+                    "out": "differentAccount"
+                  }
+                ]
+              },
+              "authenticating.promptNone": {
+                "label": "Silent sign-in",
+                "at": [0, 4],
+                "routes": ["/authorization"],
+                "about": "An OAuth request with prompt=none.",
+                "events": [
+                  {
+                    "type": "PROMPT_NONE_FAILED",
+                    "by": "none",
+                    "out": [
+                      {
+                        "when": "The relying party wants the error",
+                        "to": "ext:rp"
+                      },
+                      {
+                        "when": "The user is not signed in",
+                        "to": "identifying.emailFirst",
+                        "via": "/oauth"
+                      },
+                      { "when": "Other errors: show the error", "to": "@self" }
+                    ]
+                  },
+                  {
+                    "type": "USE_DIFFERENT_ACCOUNT",
+                    "by": "none",
+                    "out": "differentAccount"
+                  }
+                ]
+              },
+              "authenticating.thirdPartyCallback": {
+                "label": "Google or Apple return",
+                "at": [1, 4],
+                "routes": ["/post_verify/third_party_auth/callback"],
+                "events": [
+                  {
+                    "type": "THIRD_PARTY_VERIFIED",
+                    "by": "none",
+                    "out": [{ "when": "Always", "to": "ext:page" }]
+                  },
+                  {
+                    "type": "USE_DIFFERENT_ACCOUNT",
+                    "by": "none",
+                    "out": "differentAccount"
+                  }
+                ]
+              }
+            }
+          },
+          "signin": {
+            "title": "Sign-in",
+            "keys": ["signin", "signinSync", "signinOAuth"],
+            "file": "signin-slice.ts",
+            "start": "authenticating",
+            "about": "Check the password, the codes and 2FA, then send the user to the correct place.",
+            "states": {
+              "authenticating": {
+                "label": "Sign in",
+                "at": [0, 1],
+                "routes": [
+                  "/signin",
+                  "/oauth/signin",
+                  "/force_auth",
+                  "/oauth/force_auth",
+                  "/signin_passkey_fallback",
+                  "/post_verify/set_password",
+                  "/post_verify/third_party_auth/set_password",
+                  "/post_verify/password/force_password_change"
+                ],
+                "about": "The pages that finish a sign-in, such as set password, also use this state.",
+                "events": [
+                  { "type": "SIGNIN_OK", "by": "page", "out": "routeSignin" },
+                  {
+                    "type": "CACHED_SIGNIN_OK",
+                    "by": "none",
+                    "out": "routeSignin"
+                  },
+                  {
+                    "type": "SIGNIN_BLOCKED",
+                    "by": "none",
+                    "out": [
+                      {
+                        "when": "The server blocks the sign-in",
+                        "to": "unblock"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "unblock": {
+                "label": "Unblock code",
+                "at": [0, 3],
+                "routes": ["/signin_unblock"],
+                "events": [
+                  { "type": "UNBLOCK_OK", "by": "none", "out": "routeSignin" },
+                  {
+                    "type": "UNBLOCK_REJECTED",
+                    "by": "none",
+                    "out": [{ "when": "Always", "to": "authenticating" }]
+                  }
+                ]
+              },
+              "verify.tokenCode": {
+                "label": "Email code",
+                "at": [1, 0],
+                "routes": ["/signin_token_code"],
+                "events": [
+                  { "type": "CODE_VERIFIED", "by": "page", "out": "afterCode" },
+                  {
+                    "type": "TOTP_DETECTED",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "The account has 2FA",
+                        "to": "verify.totp",
+                        "via": "/signin_totp_code"
+                      }
+                    ]
+                  },
+                  { "type": "STATE_LOST", "by": "page", "out": "stateLost" }
+                ]
+              },
+              "verify.totp": {
+                "label": "2FA code",
+                "at": [1, 2],
+                "routes": ["/signin_totp_code"],
+                "events": [
+                  { "type": "CODE_VERIFIED", "by": "page", "out": "afterCode" },
+                  {
+                    "type": "TROUBLE",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "The user cannot get a code",
+                        "to": "verify.recoveryChoice",
+                        "via": "/signin_recovery_choice"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "USE_DIFFERENT_ACCOUNT",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "Always",
+                        "to": "identifying.emailFirst",
+                        "via": "/"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "SIGNED_OUT",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "Always",
+                        "to": "identifying.emailFirst",
+                        "via": "/"
+                      }
+                    ]
+                  },
+                  { "type": "STATE_LOST", "by": "none", "out": "stateLost" }
+                ]
+              },
+              "verify.recoveryChoice": {
+                "label": "Choose a backup",
+                "at": [2, 3],
+                "routes": ["/signin_recovery_choice"],
+                "events": [
+                  {
+                    "type": "CHOOSE_RECOVERY_CODE",
+                    "by": "none",
+                    "out": [{ "when": "Always", "to": "verify.recoveryCode" }]
+                  },
+                  {
+                    "type": "CHOOSE_RECOVERY_PHONE",
+                    "by": "none",
+                    "out": [{ "when": "Always", "to": "verify.recoveryPhone" }]
+                  },
+                  {
+                    "type": "BACK",
+                    "by": "none",
+                    "out": [{ "when": "Always", "to": "verify.totp" }]
+                  },
+                  { "type": "STATE_LOST", "by": "none", "out": "stateLost" }
+                ]
+              },
+              "verify.recoveryCode": {
+                "label": "Backup code",
+                "at": [3, 2],
+                "routes": ["/signin_recovery_code"],
+                "events": [
+                  { "type": "CODE_VERIFIED", "by": "none", "out": "afterCode" },
+                  {
+                    "type": "USE_RECOVERY_PHONE",
+                    "by": "none",
+                    "out": [{ "when": "Always", "to": "verify.recoveryPhone" }]
+                  },
+                  { "type": "STATE_LOST", "by": "none", "out": "stateLost" }
+                ]
+              },
+              "verify.recoveryPhone": {
+                "label": "Recovery phone",
+                "at": [3, 4],
+                "routes": ["/signin_recovery_phone"],
+                "events": [
+                  { "type": "CODE_VERIFIED", "by": "none", "out": "afterCode" },
+                  {
+                    "type": "USE_RECOVERY_CODE",
+                    "by": "none",
+                    "out": [{ "when": "Always", "to": "verify.recoveryCode" }]
+                  },
+                  { "type": "STATE_LOST", "by": "none", "out": "stateLost" }
+                ]
+              },
+              "resolving": {
+                "label": "Get the OAuth code",
+                "at": [3, 0],
+                "routes": [],
+                "about": "The machine gets the OAuth code. The page does not change.",
+                "events": [
+                  {
+                    "type": "OAUTH_RESOLVED",
+                    "by": "machine",
+                    "out": [
+                      { "when": "Relying party", "to": "ext:rp" },
+                      {
+                        "when": "Sync: no promotion to show",
+                        "to": "ext:pair",
+                        "via": "/pair"
+                      },
+                      {
+                        "when": "Sync: offer a recovery key",
+                        "to": "ext:recoveryKey",
+                        "via": "/inline_recovery_key_setup"
+                      },
+                      {
+                        "when": "Sync: offer passwordless Sync",
+                        "to": "ext:passwordlessSync",
+                        "via": "/inline_passwordless_sync_setup"
+                      },
+                      {
+                        "when": "Sync: show the Sync confirmation",
+                        "to": "finalizing.signupConfirmedSync",
+                        "via": "/signup_confirmed_sync"
+                      },
+                      {
+                        "when": "Firefox VPN",
+                        "to": "finalizing.serviceWelcome",
+                        "via": "/post_verify/service_welcome"
+                      },
+                      {
+                        "when": "Other Firefox services, or Sync with promotions hidden",
+                        "to": "ext:settings",
+                        "via": "/settings"
+                      },
+                      {
+                        "when": "The server wants a 2FA code",
+                        "to": "verify.totp",
+                        "via": "/signin_totp_code"
+                      },
+                      {
+                        "when": "The server wants an email code",
+                        "to": "verify.tokenCode",
+                        "via": "/signin_token_code"
+                      },
+                      {
+                        "when": "The server wants 2FA and the account has none",
+                        "to": "provisioning.inlineTotp",
+                        "via": "/inline_totp_setup"
+                      },
+                      {
+                        "when": "Other errors: go back to the state that sent the event",
+                        "to": [
+                          "authenticating",
+                          "unblock",
+                          "verify.tokenCode",
+                          "verify.totp",
+                          "verify.recoveryCode",
+                          "verify.recoveryPhone"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "OAUTH_FAILED",
+                    "by": "machine",
+                    "out": [
+                      {
+                        "when": "Go back to the state that sent the event, with the error",
+                        "to": [
+                          "authenticating",
+                          "unblock",
+                          "verify.tokenCode",
+                          "verify.totp",
+                          "verify.recoveryCode",
+                          "verify.recoveryPhone"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "signup": {
+            "title": "Signup",
+            "keys": ["signup", "inlineSetup"],
+            "file": "signup-slice.ts",
+            "start": "provisioning.signupPassword",
+            "about": "Create the account, confirm the email, and set up 2FA when a relying party needs it.",
+            "states": {
+              "provisioning.signupPassword": {
+                "label": "Create a password",
+                "at": [0, 1],
+                "routes": ["/signup", "/oauth/signup"],
+                "events": [
+                  {
+                    "type": "SIGNUP_OK",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "The account is new",
+                        "to": "verifying.signupCode",
+                        "via": "/confirm_signup_code"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "SIGNUP_ACCOUNT_EXISTS",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "Always",
+                        "to": "authenticating",
+                        "via": "/signin"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "SIGNUP_PASSWORDLESS_ELIGIBLE",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "Always",
+                        "to": "authenticating.passwordlessCode",
+                        "via": "/signin_passwordless_code"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "SIGNUP_ENTRY_INVALID",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "The email is missing or not valid",
+                        "to": "identifying.emailFirst",
+                        "via": "/"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "CHANGE_EMAIL",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "Always, without the email in the URL",
+                        "to": "identifying.emailFirst",
+                        "via": "/"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "verifying.signupCode": {
+                "label": "Confirm your email",
+                "at": [1, 1],
+                "routes": ["/confirm_signup_code"],
+                "events": [
+                  {
+                    "type": "SIGNUP_CODE_OK",
+                    "by": "none",
+                    "out": [
+                      {
+                        "when": "Old Sync desktop (v3)",
+                        "to": "finalizing.signupConfirmedSync",
+                        "via": "/signup_confirmed_sync"
+                      },
+                      {
+                        "when": "OAuth, and the relying party wants 2FA",
+                        "to": "provisioning.inlineTotp",
+                        "via": "/inline_totp_setup"
+                      },
+                      {
+                        "when": "Other OAuth: get the code first",
+                        "to": "finalizing.resolvingOAuth"
+                      },
+                      {
+                        "when": "Web, with a valid redirect URL",
+                        "to": "finalizing.rpRedirect"
+                      },
+                      {
+                        "when": "Web, with no redirect URL",
+                        "to": "finalizing.handoff",
+                        "via": "/settings"
+                      },
+                      {
+                        "when": "The redirect URL is not valid (show the error), or no next step applies",
+                        "to": "@self"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ACCOUNT_MISSING",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "Always",
+                        "to": "identifying.emailFirst",
+                        "via": "/"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "EMAIL_BOUNCED",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "The user came from signup",
+                        "to": "identifying.emailFirst",
+                        "via": "/"
+                      },
+                      {
+                        "when": "The user came from sign-in",
+                        "to": "ext:bounced",
+                        "via": "/signin_bounced"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "KEYS_LOST",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "Always",
+                        "to": "authenticating",
+                        "via": "/signin"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "OAUTH_RECOVERY_FAILED",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "Always",
+                        "to": "authenticating",
+                        "via": "/signin"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "REDIRECT_INVALID",
+                    "by": "none",
+                    "out": [{ "when": "Show the error", "to": "@self" }]
+                  }
+                ]
+              },
+              "provisioning.inlineTotp": {
+                "label": "Set up 2FA",
+                "at": [1, 3],
+                "routes": ["/inline_totp_setup"],
+                "about": "Uses the inlineSetup flow key.",
+                "events": [
+                  {
+                    "type": "INLINE_TOTP_CHECKED",
+                    "by": "none",
+                    "out": [
+                      { "when": "The user can set up 2FA", "to": "@self" },
+                      {
+                        "when": "The user is not signed in",
+                        "to": "identifying.emailFirst",
+                        "via": "/"
+                      },
+                      {
+                        "when": "The account has 2FA already",
+                        "to": "verify.totp",
+                        "via": "/signin_totp_code"
+                      },
+                      {
+                        "when": "The session is not verified",
+                        "to": "verify.tokenCode",
+                        "via": "/signin_token_code"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "TOTP_ENROLLED",
+                    "by": "none",
+                    "out": [
+                      {
+                        "when": "Always",
+                        "to": "provisioning.inlineRecovery",
+                        "via": "/inline_recovery_setup"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "TOTP_CREATE_FAILED",
+                    "by": "none",
+                    "out": [
+                      {
+                        "when": "Always",
+                        "to": "identifying.emailFirst",
+                        "via": "/"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "MFA_SESSION_INVALID",
+                    "by": "none",
+                    "out": [
+                      {
+                        "when": "Always",
+                        "to": "authenticating",
+                        "via": "/signin"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "provisioning.inlineRecovery": {
+                "label": "Set up 2FA recovery",
+                "at": [2, 3],
+                "routes": ["/inline_recovery_setup"],
+                "about": "Uses the inlineSetup flow key.",
+                "events": [
+                  {
+                    "type": "RECOVERY_SETUP_DONE",
+                    "by": "none",
+                    "out": [
+                      { "when": "Always", "to": "finalizing.resolvingOAuth" }
+                    ]
+                  },
+                  {
+                    "type": "BACK_TO_TOTP",
+                    "by": "none",
+                    "out": [
+                      {
+                        "when": "Always",
+                        "to": "provisioning.inlineTotp",
+                        "via": "/inline_totp_setup"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "RECOVERY_STATE_MISSING",
+                    "by": "none",
+                    "out": [
+                      {
+                        "when": "Always",
+                        "to": "provisioning.signupPassword",
+                        "via": "/signup"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "TOTP_ALREADY_VERIFIED",
+                    "by": "none",
+                    "out": [
+                      {
+                        "when": "Always",
+                        "to": "verify.totp",
+                        "via": "/signin_totp_code"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "finalizing.resolvingOAuth": {
+                "label": "Get the OAuth code",
+                "at": [2, 1],
+                "routes": [],
+                "about": "The machine gets the OAuth code. The page does not change. No page sends the events that lead here yet.",
+                "events": [
+                  {
+                    "type": "OAUTH_RESOLVED",
+                    "by": "machine",
+                    "out": [
+                      {
+                        "when": "Relying party, and always after 2FA setup",
+                        "to": "finalizing.rpRedirect"
+                      },
+                      {
+                        "when": "Sync on desktop",
+                        "to": "finalizing.signupConfirmedSync",
+                        "via": "/signup_confirmed_sync"
+                      },
+                      {
+                        "when": "Sync on desktop, from Send Tab",
+                        "to": "finalizing.pair",
+                        "via": "/pair"
+                      },
+                      {
+                        "when": "Firefox VPN on desktop",
+                        "to": "finalizing.serviceWelcome",
+                        "via": "/post_verify/service_welcome"
+                      },
+                      {
+                        "when": "Other Firefox services",
+                        "to": "finalizing.handoff",
+                        "via": "/settings"
+                      },
+                      { "when": "Sync or VPN on mobile", "to": "ext:browser" }
+                    ]
+                  },
+                  {
+                    "type": "OAUTH_FAILED",
+                    "by": "machine",
+                    "out": [
+                      {
+                        "when": "Go back to the state that sent the event, with the error",
+                        "to": [
+                          "verifying.signupCode",
+                          "provisioning.inlineRecovery"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "finalizing.signupConfirmedSync": {
+                "label": "Sync is on",
+                "at": [3, 0],
+                "routes": ["/signup_confirmed_sync"],
+                "events": []
+              },
+              "finalizing.serviceWelcome": {
+                "label": "Service welcome",
+                "at": [3, 1],
+                "routes": ["/post_verify/service_welcome"],
+                "events": []
+              },
+              "finalizing.pair": {
+                "label": "Connect a device",
+                "at": [3, 2],
+                "routes": ["/pair"],
+                "events": []
+              },
+              "finalizing.handoff": {
+                "label": "Settings",
+                "at": [3, 3],
+                "routes": ["/settings"],
+                "events": []
+              },
+              "finalizing.rpRedirect": {
+                "label": "Go to relying party",
+                "at": [3, 4],
+                "routes": [],
+                "about": "A hard navigation to the relying party.",
+                "events": []
+              }
+            }
+          },
+          "reset": {
+            "title": "Reset password",
+            "keys": ["reset"],
+            "file": "reset-slice.ts",
+            "start": "resetPassword.enterEmail",
+            "about": "Confirm the user with an email code, and with 2FA or a recovery key when they exist. Then set a new password.",
+            "states": {
+              "resetPassword.enterEmail": {
+                "label": "Enter your email",
+                "at": [0, 2],
+                "routes": ["/reset_password"],
+                "events": [
+                  {
+                    "type": "RESET_OTP_SENT",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "Always",
+                        "to": "resetPassword.confirmOtp",
+                        "via": "/confirm_reset_password"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "resetPassword.confirmOtp": {
+                "label": "Enter the email code",
+                "at": [0, 4],
+                "routes": ["/confirm_reset_password"],
+                "events": [
+                  {
+                    "type": "RESET_OTP_VERIFIED",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "The account has a recovery key",
+                        "to": "resetPassword.confirmRecoveryKey",
+                        "via": "/account_recovery_confirm_key"
+                      },
+                      {
+                        "when": "The account has 2FA and no recovery key",
+                        "to": "resetPassword.confirmTotp",
+                        "via": "/confirm_totp_reset_password"
+                      },
+                      {
+                        "when": "Other accounts",
+                        "to": "resetPassword.newPassword",
+                        "via": "/complete_reset_password"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "USE_DIFFERENT_ACCOUNT",
+                    "by": "none",
+                    "out": [
+                      {
+                        "when": "Always",
+                        "to": "identifying.emailFirst",
+                        "via": "/"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "resetPassword.confirmTotp": {
+                "label": "2FA code",
+                "at": [1, 3],
+                "routes": ["/confirm_totp_reset_password"],
+                "events": [
+                  {
+                    "type": "RESET_2FA_OK",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "Always",
+                        "to": "resetPassword.newPassword",
+                        "via": "/complete_reset_password"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "TROUBLE_WITH_CODE",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "The user cannot get a code",
+                        "to": "resetPassword.recoveryChoice",
+                        "via": "/reset_password_totp_recovery_choice"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "USE_DIFFERENT_ACCOUNT",
+                    "by": "none",
+                    "out": [
+                      {
+                        "when": "Always",
+                        "to": "identifying.emailFirst",
+                        "via": "/"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "resetPassword.recoveryChoice": {
+                "label": "Choose a backup",
+                "at": [2, 0],
+                "routes": ["/reset_password_totp_recovery_choice"],
+                "events": [
+                  {
+                    "type": "RECOVERY_METHODS_LOADED",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "There is a recovery phone: show the choice, or send the SMS if there are no backup codes",
+                        "to": "@self"
+                      },
+                      {
+                        "when": "There is no recovery phone",
+                        "to": "resetPassword.confirmBackupCode",
+                        "via": "/confirm_backup_code_reset_password"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "RECOVERY_METHODS_FAILED",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "The token is not valid: start again",
+                        "to": "resetPassword.enterEmail",
+                        "via": "/reset_password"
+                      },
+                      {
+                        "when": "Other errors",
+                        "to": "resetPassword.confirmBackupCode",
+                        "via": "/confirm_backup_code_reset_password"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "PHONE_CODE_SENT",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "Always",
+                        "to": "resetPassword.recoveryPhone",
+                        "via": "/reset_password_recovery_phone"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "CHOOSE_BACKUP_CODE",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "Always",
+                        "to": "resetPassword.confirmBackupCode",
+                        "via": "/confirm_backup_code_reset_password"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "resetPassword.recoveryPhone": {
+                "label": "Recovery phone",
+                "at": [2, 1],
+                "routes": ["/reset_password_recovery_phone"],
+                "events": [
+                  {
+                    "type": "RESET_2FA_OK",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "Always",
+                        "to": "resetPassword.newPassword",
+                        "via": "/complete_reset_password"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "USE_BACKUP_CODE",
+                    "by": "none",
+                    "out": [
+                      {
+                        "when": "Always",
+                        "to": "resetPassword.confirmBackupCode",
+                        "via": "/confirm_backup_code_reset_password"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "resetPassword.confirmBackupCode": {
+                "label": "Backup code",
+                "at": [2, 2],
+                "routes": ["/confirm_backup_code_reset_password"],
+                "events": [
+                  {
+                    "type": "RESET_2FA_OK",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "Always",
+                        "to": "resetPassword.newPassword",
+                        "via": "/complete_reset_password"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "resetPassword.confirmRecoveryKey": {
+                "label": "Enter recovery key",
+                "at": [1, 5],
+                "routes": ["/account_recovery_confirm_key"],
+                "events": [
+                  {
+                    "type": "RECOVERY_KEY_OK",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "Always",
+                        "to": "resetPassword.newPasswordWithKey",
+                        "via": "/account_recovery_reset_password"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "RECOVERY_KEY_LOST",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "The account has 2FA",
+                        "to": "resetPassword.confirmTotp",
+                        "via": "/confirm_totp_reset_password"
+                      },
+                      {
+                        "when": "The account has no 2FA",
+                        "to": "resetPassword.newPassword",
+                        "via": "/complete_reset_password"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "resetPassword.newPassword": {
+                "label": "New password",
+                "at": [3, 3],
+                "routes": ["/complete_reset_password"],
+                "about": "This reset can delete encrypted Sync data.",
+                "events": [
+                  {
+                    "type": "PASSWORD_RESET_OK",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "The session is not verified: sign in again",
+                        "to": "authenticating",
+                        "via": "/signin"
+                      },
+                      {
+                        "when": "The user came from a relying party",
+                        "to": "resetPassword.confirmed",
+                        "via": "/reset_password_verified"
+                      },
+                      {
+                        "when": "Other cases",
+                        "to": "ext:settings",
+                        "via": "/settings"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "USE_RECOVERY_KEY",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "Always",
+                        "to": "resetPassword.confirmRecoveryKey",
+                        "via": "/account_recovery_confirm_key"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "resetPassword.newPasswordWithKey": {
+                "label": "Password with key",
+                "at": [3, 5],
+                "routes": ["/account_recovery_reset_password"],
+                "events": [
+                  {
+                    "type": "PASSWORD_RESET_OK",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "The session is verified",
+                        "to": "resetPassword.confirmedWithKey",
+                        "via": "/reset_password_with_recovery_key_verified"
+                      },
+                      {
+                        "when": "The session is not verified: sign in again",
+                        "to": "authenticating",
+                        "via": "/signin"
+                      },
+                      { "when": "Firefox on mobile", "to": "ext:browser" }
+                    ]
+                  }
+                ]
+              },
+              "resetPassword.confirmed": {
+                "label": "Password is reset",
+                "at": [4, 3],
+                "routes": ["/reset_password_verified"],
+                "events": [
+                  {
+                    "type": "CONTINUE",
+                    "by": "page",
+                    "out": [
+                      { "when": "OAuth: get the code first", "to": "@self" },
+                      {
+                        "when": "Not OAuth",
+                        "to": "ext:settings",
+                        "via": "/settings"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "OAUTH_RESOLVED",
+                    "by": "machine",
+                    "out": [
+                      { "when": "There is a redirect", "to": "ext:rp" },
+                      {
+                        "when": "There is no redirect",
+                        "to": "ext:settings",
+                        "via": "/settings"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "OAUTH_FAILED",
+                    "by": "machine",
+                    "out": [
+                      {
+                        "when": "The relying party wants 2FA",
+                        "to": "provisioning.inlineTotp",
+                        "via": "/inline_totp_setup"
+                      },
+                      { "when": "Other errors: show the error", "to": "@self" }
+                    ]
+                  }
+                ]
+              },
+              "resetPassword.confirmedWithKey": {
+                "label": "Reset done, new key",
+                "at": [4, 5],
+                "routes": ["/reset_password_with_recovery_key_verified"],
+                "events": [
+                  {
+                    "type": "CONTINUE",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "OAuth, not Sync: get the code first",
+                        "to": "@self"
+                      },
+                      {
+                        "when": "OAuth, not Sync, but no session",
+                        "to": "authenticating",
+                        "via": "/signin"
+                      },
+                      {
+                        "when": "Other cases",
+                        "to": "ext:settings",
+                        "via": "/settings"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "NEW_KEY_MISSING",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "Sync",
+                        "to": "ext:settings",
+                        "via": "/settings"
+                      },
+                      {
+                        "when": "Not Sync",
+                        "to": "resetPassword.confirmed",
+                        "via": "/reset_password_verified"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "OAUTH_RESOLVED",
+                    "by": "machine",
+                    "out": [{ "when": "Always", "to": "ext:rp" }]
+                  },
+                  {
+                    "type": "OAUTH_FAILED",
+                    "by": "machine",
+                    "out": [{ "when": "Show the error", "to": "@self" }]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <script>
+      const M = JSON.parse(document.getElementById('machine').textContent);
+      const $ = (id) => document.getElementById(id);
+      const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+      const FLOW_OF = {};
+      const PLACES = { ...M.ext };
+      for (const id in M.ext) FLOW_OF[id] = 'ext';
+      for (const [flow, { states }] of Object.entries(M.flows))
+        for (const [name, state] of Object.entries(states)) {
+          FLOW_OF[name] = flow;
+          PLACES[name] = state;
+        }
+
+      // One row for each arrow: { from, to, event, when, via }.
+      const ARROWS = [];
+      for (const { states } of Object.values(M.flows))
+        for (const [from, { events }] of Object.entries(states))
+          for (const event of events) {
+            const out =
+              typeof event.out === 'string' ? M.shared[event.out] : event.out;
+            for (const { when, to, via } of out)
+              for (const target of [to].flat())
+                ARROWS.push({
+                  from,
+                  to: target === '@self' ? from : target,
+                  event: event.type,
+                  when,
+                  via,
+                });
+          }
+
+      // On a shared route, the sign-in slice can take over.
+
+      for (const [from, { handover }] of Object.entries(PLACES))
+        if (handover)
+          ARROWS.push({
+            from,
+            to: handover,
+            event: 'same page',
+            when: 'A sign-in flow key is on',
+          });
+
+      let view = 'map'; // 'map' or a flow
+      let trail = []; // [{ name, event }], the last one is the current place
+      let link = null; // the selected map link, [from, to]
+
+      const here = () => trail.at(-1)?.name;
+
+      /* ---------- drawing ---------- */
+
+      const W = 216,
+        H = 56,
+        PX = 268,
+        PY = 124,
+        PORTAL_H = 40,
+        PORTAL_PY = 76;
+
+      function svg(tag, attrs = {}, ...children) {
+        const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        for (const [key, value] of Object.entries(attrs))
+          el.setAttribute(key, value);
+        el.append(...children);
+        return el;
+      }
+
+      function html(tag, attrs = {}, ...children) {
+        const el = document.createElement(tag);
+        for (const [key, value] of Object.entries(attrs))
+          key === 'onclick'
+            ? (el.onclick = value)
+            : el.setAttribute(key, value);
+        el.append(...children);
+        return el;
+      }
+
+      function pressable(el, label, action) {
+        el.setAttribute('role', 'button');
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('aria-label', label);
+        el.addEventListener('click', action);
+        el.addEventListener('keydown', (e) => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          e.preventDefault();
+          action();
+        });
+        return el;
+      }
+
+      const arrowHead = () =>
+        svg(
+          'defs',
+          {},
+          svg(
+            'marker',
+            {
+              id: 'head',
+              viewBox: '0 0 10 10',
+              refX: 9,
+              refY: 5,
+              markerWidth: 11,
+              markerHeight: 11,
+              markerUnits: 'userSpaceOnUse',
+              orient: 'auto-start-reverse',
+            },
+            svg('path', { d: 'M0 0 10 5 0 10z', fill: 'context-stroke' })
+          )
+        );
+
+      function flowLayout(flow) {
+        const boxes = {};
+        const { states } = M.flows[flow];
+        let cols = 0,
+          rows = 0;
+        for (const [
+          name,
+          {
+            at: [col, row],
+          },
+        ] of Object.entries(states)) {
+          boxes[name] = { x: col * PX, y: row * PY, w: W, h: H };
+          cols = Math.max(cols, col + 1);
+          rows = Math.max(rows, row + 1);
+        }
+        const exits = [
+          ...new Set(
+            ARROWS.filter(
+              (a) => FLOW_OF[a.from] === flow && FLOW_OF[a.to] !== flow
+            ).map((a) => a.to)
+          ),
+        ];
+        const height = Math.max(
+          (rows - 1) * PY + H,
+          (exits.length - 1) * PORTAL_PY + PORTAL_H
+        );
+        const top = (height - (exits.length - 1) * PORTAL_PY - PORTAL_H) / 2;
+        exits.forEach((name, i) => {
+          boxes[name] = {
+            x: cols * PX + 20,
+            y: top + i * PORTAL_PY,
+            w: W,
+            h: PORTAL_H,
+          };
+        });
+        return { boxes, width: cols * PX + 20 + W, height };
+      }
+
+      function edgePath(a, b) {
+        const ay = a.y + a.h / 2,
+          by = b.y + b.h / 2;
+        if (a === b) return `M${a.x + a.w - 40} ${a.y}c0 -26 32 -26 32 0`;
+        if (a.x === b.x) {
+          const down = b.y > a.y ? 1 : -1;
+          if (Math.abs(b.y - a.y) <= PY)
+            return `M${a.x + a.w / 2 + 14 * down} ${down > 0 ? a.y + a.h : a.y}V${down > 0 ? b.y : b.y + b.h}`;
+          const side = a.x + a.w;
+          return `M${side} ${ay + 8 * down}C${side + 46} ${ay} ${side + 46} ${by} ${side} ${by - 8 * down}`;
+        }
+        const right = b.x > a.x;
+        const x1 = right ? a.x + a.w : a.x,
+          x2 = right ? b.x : b.x + b.w;
+        const off = right ? -7 : 7,
+          bend = (x2 - x1) / 2;
+        return `M${x1} ${ay + off}C${x1 + bend} ${ay + off} ${x2 - bend} ${by + off} ${x2} ${by + off}`;
+      }
+
+      function drawFlow(flow) {
+        const { boxes, width, height } = flowLayout(flow);
+        const current = here();
+        const canvas = $('canvas');
+        canvas.setAttribute('viewBox', `-16 -34 ${width + 32} ${height + 56}`);
+        const root = svg('g', {
+          class: `view ${boxes[current] ? 'picked' : ''}`,
+        });
+
+        const pairs = new Map();
+        for (const a of ARROWS)
+          if (FLOW_OF[a.from] === flow) {
+            const key = `${a.from}>${a.to}`;
+            pairs.set(key, [...(pairs.get(key) ?? []), a]);
+          }
+        const next = new Map(),
+          lit = [];
+        for (const [key, arrows] of pairs) {
+          const { from, to } = arrows[0];
+          const on = from === current;
+          const path = svg('path', {
+            class: `edge ${on ? 'on' : ''}`,
+            d: edgePath(boxes[from], boxes[to]),
+            'marker-end': 'url(#head)',
+            'data-edge': key,
+            'data-flow': FLOW_OF[to],
+          });
+          if (on) {
+            next.set(to, [...new Set(arrows.map((a) => a.event))]);
+            lit.push(path);
+          } else root.append(path);
+        }
+        root.append(...lit);
+
+        for (const [name, box] of Object.entries(boxes)) {
+          const place = PLACES[name],
+            out = FLOW_OF[name] !== flow,
+            isHere = name === current;
+          const g = svg('g', {
+            class: `node ${out ? 'out' : ''} ${isHere ? 'here' : ''} ${next.has(name) ? 'next' : ''}`,
+            'data-flow': FLOW_OF[name],
+            'data-name': name,
+          });
+          g.append(
+            svg('rect', {
+              class: 'box',
+              x: box.x,
+              y: box.y,
+              width: box.w,
+              height: box.h,
+              rx: out ? 20 : 10,
+            })
+          );
+          const flowTitle = M.flows[FLOW_OF[name]]?.title;
+          const label = out ? `${place.label} ↗` : place.label;
+          const small = out
+            ? (flowTitle ?? 'Outside the machine')
+            : name.split('.').at(-1);
+          g.append(
+            svg(
+              'text',
+              {
+                x: box.x + 14,
+                y: box.y + (out ? 18 : 24),
+                'font-size': out ? 13 : 14.5,
+                'font-weight': 600,
+              },
+              label
+            )
+          );
+          g.append(
+            svg(
+              'text',
+              { class: 'mono', x: box.x + 14, y: box.y + (out ? 32 : 43) },
+              small
+            )
+          );
+          if (isHere) g.setAttribute('aria-current', 'true');
+          pressable(
+            g,
+            `${place.label}, ${flowTitle ?? 'outside the machine'}${isHere ? ', you are here' : ''}`,
+            () => {
+              const arrow = ARROWS.find(
+                (a) => a.from === current && a.to === name
+              );
+              arrow ? follow(arrow) : jump(name);
+            }
+          );
+          root.append(g);
+        }
+        for (const [name, events] of next) {
+          const box = boxes[name];
+          const label =
+            events[0] + (events.length > 1 ? ` +${events.length - 1}` : '');
+          const w = label.length * 6.7 + 14;
+          root.append(
+            svg(
+              'g',
+              {
+                class: 'tag',
+                'data-flow': FLOW_OF[name],
+                'aria-hidden': 'true',
+              },
+              svg('rect', {
+                x: box.x + 6,
+                y: box.y - 21,
+                width: w,
+                height: 17,
+                rx: 8,
+              }),
+              svg('text', { x: box.x + 13, y: box.y - 8.5 }, label)
+            )
+          );
+        }
+        canvas.replaceChildren(arrowHead(), root);
+      }
+
+      const MAP = {
+        entry: { x: 0, y: 0, w: 460, h: 320 },
+        signin: { x: 640, y: 0, w: 460, h: 320 },
+        reset: { x: 0, y: 460, w: 460, h: 320 },
+        signup: { x: 640, y: 460, w: 460, h: 320 },
+        ext: { x: 1280, y: 0, w: 240, h: 780 },
+      };
+      // Hand-placed curves, so that the links do not cross a card.
+      const LINKS = {
+        'entry>signin': 'M460 90H640',
+        'entry>signup': 'M460 290C540 290 560 500 640 500',
+        'entry>ext': 'M230 0C330 -90 1200 -90 1340 0',
+        'signin>entry': 'M640 180H460',
+        'signin>signup': 'M830 320V460',
+        'signin>ext': 'M1100 160H1280',
+        'signup>signin': 'M930 460V320',
+        'signup>entry': 'M640 570C520 570 560 240 460 240',
+        'signup>ext': 'M1100 620H1280',
+        'reset>entry': 'M230 460V320',
+        'reset>signin': 'M460 520C580 520 540 270 640 270',
+        'reset>signup': 'M460 690H640',
+        'entry>reset': 'M290 320V460',
+        'signin>reset': 'M640 300C560 300 560 480 460 480',
+        'signup>reset': 'M640 740H460',
+        'reset>ext': 'M230 780C330 870 1200 870 1340 780',
+      };
+      const crossings = (key) => {
+        const [from, to] = key.split('>');
+        return ARROWS.filter(
+          (a) => FLOW_OF[a.from] === from && FLOW_OF[a.to] === to
+        );
+      };
+      const titleOf = (flow) => M.flows[flow]?.title ?? 'Outside the machine';
+
+      function drawMap() {
+        const canvas = $('canvas');
+        canvas.setAttribute('viewBox', '-20 -90 1560 960');
+        const root = svg('g', { class: 'view' });
+        const cards = [];
+        for (const [flow, r] of Object.entries(MAP)) {
+          const g = svg('g', {
+            class: 'node',
+            'data-flow': flow,
+            'data-name': flow,
+          });
+          g.append(
+            svg('rect', {
+              class: 'box',
+              x: r.x,
+              y: r.y,
+              width: r.w,
+              height: r.h,
+              rx: 18,
+              ...(flow === 'ext' && { 'stroke-dasharray': '8 6' }),
+            })
+          );
+          g.append(
+            svg(
+              'text',
+              {
+                x: r.x + 24,
+                y: r.y + 46,
+                'font-size': flow === 'ext' ? 17 : 32,
+                'font-weight': 700,
+              },
+              titleOf(flow)
+            )
+          );
+          if (flow === 'ext') {
+            Object.entries(M.ext).forEach(([name, { label }], i) => {
+              g.append(
+                svg('circle', {
+                  class: `mini ${name === here() ? 'here' : ''}`,
+                  cx: r.x + 32,
+                  cy: r.y + 110 + i * 80,
+                  r: 7,
+                })
+              );
+              g.append(
+                svg(
+                  'text',
+                  { x: r.x + 50, y: r.y + 115 + i * 80, 'font-size': 14.5 },
+                  label
+                )
+              );
+            });
+            root.append(g);
+            continue;
+          }
+          const { states } = M.flows[flow];
+          g.append(
+            svg(
+              'text',
+              {
+                class: 'mono',
+                x: r.x + 24,
+                y: r.y + 74,
+                style: 'font-size:16px',
+              },
+              `${Object.keys(states).length} states`
+            )
+          );
+          const { boxes } = flowLayout(flow);
+          const own = Object.keys(states).map((n) => boxes[n]);
+          const scale = Math.min(
+            (r.w - 48) / Math.max(...own.map((b) => b.x + b.w)),
+            (r.h - 120) / Math.max(...own.map((b) => b.y + b.h))
+          );
+          const mini = svg('g', {
+            transform: `translate(${r.x + 24} ${r.y + 96}) scale(${scale})`,
+          });
+          for (const a of ARROWS)
+            if (
+              FLOW_OF[a.from] === flow &&
+              FLOW_OF[a.to] === flow &&
+              a.from !== a.to
+            )
+              mini.append(
+                svg('path', {
+                  class: 'miniEdge',
+                  'stroke-width': 3,
+                  d: edgePath(boxes[a.from], boxes[a.to]),
+                })
+              );
+          for (const name in states) {
+            const b = boxes[name];
+            mini.append(
+              svg('rect', {
+                class: `mini ${name === here() ? 'here' : ''}`,
+                x: b.x,
+                y: b.y,
+                width: b.w,
+                height: b.h,
+                rx: 12,
+              })
+            );
+          }
+          g.append(mini);
+          cards.push(
+            pressable(g, `Open the ${titleOf(flow)} flow`, () => openFlow(flow))
+          );
+        }
+        root.append(...cards);
+        for (const [key, d] of Object.entries(LINKS)) {
+          const count = crossings(key).length;
+          if (!count) continue;
+          const [from, to] = key.split('>');
+          const g = svg('g', {
+            class: `link ${link === key ? 'on' : ''}`,
+            'data-flow': from,
+            'data-link': key,
+          });
+          const line = svg('path', {
+            class: 'edge',
+            d,
+            'marker-end': 'url(#head)',
+          });
+          g.append(svg('path', { class: 'hit', d }), line);
+          // Off centre, because the two diagonal links cross in the middle.
+          const p = line.getPointAtLength(line.getTotalLength() * 0.3);
+          g.append(svg('circle', { cx: p.x, cy: p.y, r: 17 }));
+          g.append(
+            svg(
+              'text',
+              {
+                x: p.x,
+                y: p.y + 6,
+                'text-anchor': 'middle',
+                'font-size': 16,
+                'font-weight': 600,
+              },
+              String(count)
+            )
+          );
+          root.append(
+            pressable(
+              g,
+              `${titleOf(from)} to ${titleOf(to)}, ${count} ways`,
+              () => {
+                link = key;
+                render();
+                $('panel').querySelector('h2').focus();
+              }
+            )
+          );
+        }
+        canvas.replaceChildren(arrowHead(), root);
+      }
+
+      /* ---------- panel, tabs and trail ---------- */
+
+      const BY = {
+        page: 'A page sends this',
+        machine: 'The machine sends this',
+        none: 'Not wired yet',
+      };
+      const heading = (text) => html('h2', { tabindex: '-1' }, text);
+      const kicker = (flow, text) =>
+        html('div', { class: 'kicker', 'data-flow': flow }, text);
+
+      function goButton(arrow, title, detail) {
+        const button = html(
+          'button',
+          {
+            class: 'go',
+            'data-flow': FLOW_OF[arrow.to],
+            'data-to': arrow.to,
+            onclick: () => follow(arrow),
+          },
+          html('b', {}, title),
+          html('span', {}, detail)
+        );
+        const hot = (on) => () =>
+          document
+            .querySelector(`[data-edge="${arrow.from}>${arrow.to}"]`)
+            ?.classList.toggle('hot', on);
+        button.onmouseenter = button.onfocus = hot(true);
+        button.onmouseleave = button.onblur = hot(false);
+        return button;
+      }
+
+      function statePanel(name) {
+        const flow = FLOW_OF[name],
+          state = PLACES[name];
+        if (flow === 'ext')
+          return [
+            kicker('ext', 'End of the path'),
+            heading(state.label),
+            html('p', {}, state.about),
+            html(
+              'p',
+              { class: 'muted' },
+              'Use Back to try a different outcome.'
+            ),
+          ];
+        const parts = [
+          kicker(flow, M.flows[flow].title),
+          heading(state.label),
+          html('code', {}, name),
+        ];
+        parts.push(
+          html(
+            'ul',
+            { class: 'routes', 'aria-label': 'Routes' },
+            ...state.routes.map((r) => html('li', {}, html('code', {}, r)))
+          )
+        );
+        if (state.about) parts.push(html('p', {}, state.about));
+        if (!state.events.length)
+          parts.push(
+            html(
+              'p',
+              {},
+              'This is the end of the flow. No event leaves this state.'
+            )
+          );
+        for (const event of state.events) {
+          const section = html(
+            'section',
+            { class: 'event' },
+            html(
+              'h3',
+              {},
+              event.type,
+              ' ',
+              html('span', { class: `badge ${event.by}` }, BY[event.by])
+            )
+          );
+          for (const arrow of ARROWS.filter(
+            (a) => a.from === name && a.event === event.type
+          )) {
+            const other =
+              FLOW_OF[arrow.to] !== flow
+                ? ` (${titleOf(FLOW_OF[arrow.to])})`
+                : '';
+            const target =
+              arrow.to === name
+                ? arrow.via
+                  ? 'Same state, new page'
+                  : 'Stay here'
+                : `→ ${PLACES[arrow.to].label}${other}`;
+            section.append(
+              goButton(
+                arrow,
+                arrow.when,
+                `${target}${arrow.via ? `, ${arrow.via}` : ''}`
+              )
+            );
+          }
+          parts.push(section);
+        }
+        if (state.handover) {
+          const arrow = ARROWS.find(
+            (a) => a.from === name && a.event === 'same page'
+          );
+          parts.push(
+            html(
+              'section',
+              { class: 'event' },
+              html('h3', {}, 'Same page, other slice'),
+              html(
+                'p',
+                { class: 'muted' },
+                'When a sign-in flow key is on too, the sign-in slice owns this page.'
+              ),
+              goButton(
+                arrow,
+                'Continue in Sign-in',
+                `→ ${PLACES[state.handover].label}`
+              )
+            )
+          );
+        }
+        return parts;
+      }
+
+      function linkPanel(key) {
+        const [from, to] = key.split('>');
+        return [
+          kicker(from, 'Connection'),
+          heading(`${titleOf(from)} → ${titleOf(to)}`),
+          ...crossings(key).map((a) =>
+            goButton(
+              a,
+              `${PLACES[a.from].label} → ${PLACES[a.to].label}`,
+              `${a.event}: ${a.when}`
+            )
+          ),
+        ];
+      }
+
+      function introPanel() {
+        const code = (text) => html('code', {}, text);
+        return [
+          heading('How the flows connect'),
+          html(
+            'p',
+            {},
+            'Each card is one flow. Select a card to walk through it, or select a number to see every way from one flow to another.'
+          ),
+          html(
+            'p',
+            {},
+            'In a flow, select an outcome to follow it. The trail at the top shows your path.'
+          ),
+          ...Object.entries(M.flows).map(([flow, f]) => {
+            const button = html(
+              'button',
+              { class: 'go', 'data-flow': flow, onclick: () => openFlow(flow) },
+              html('b', {}, f.title),
+              html('span', {}, f.about)
+            );
+            return button;
+          }),
+          html(
+            'p',
+            { class: 'muted' },
+            'The machine is off by default. To turn a flow on, add its key to ',
+            code('authStateMachineFlows'),
+            '. Or, when ',
+            code('authStateMachineUrlOverride'),
+            ' is true, open a page with ',
+            code('?authMachineFlows=reset'),
+            '.'
+          ),
+          html(
+            'p',
+            { class: 'muted' },
+            `“Not wired yet” means that the slice handles the event, but no page sends it. Checked on ${M.wiredAsOf}.`
+          ),
+        ];
+      }
+
+      function render() {
+        const tab = (id, title) => {
+          const b = html(
+            'button',
+            {
+              'aria-current': String(view === id),
+              onclick: () => (id === 'map' ? openMap() : openFlow(id)),
+            },
+            title
+          );
+          if (id !== 'map') b.dataset.flow = id;
+          return b;
+        };
+        const focusedTab = [...$('tabs').children].indexOf(
+          document.activeElement
+        );
+        $('tabs').replaceChildren(
+          tab('map', 'Map'),
+          ...Object.entries(M.flows).map(([id, f]) => tab(id, f.title))
+        );
+        $('tabs').children[focusedTab]?.focus();
+
+        const back = html(
+          'button',
+          { id: 'back', onclick: () => rewind(trail.length - 2) },
+          '← Back'
+        );
+        back.disabled = trail.length < 2;
+        const steps = trail.map(({ name, event }, i) => {
+          const b = html(
+            'button',
+            { 'data-flow': FLOW_OF[name], onclick: () => rewind(i) },
+            PLACES[name].label
+          );
+          if (i === trail.length - 1) b.setAttribute('aria-current', 'step');
+          return html(
+            'li',
+            {},
+            ...(event ? [html('small', {}, `${event} →`)] : []),
+            b
+          );
+        });
+        $('trail').replaceChildren(
+          back,
+          trail.length
+            ? html('ol', { 'aria-label': 'Your path' }, ...steps)
+            : html('small', {}, 'Your path shows here.')
+        );
+        $('trail').scrollLeft = $('trail').scrollWidth;
+
+        view === 'map' ? drawMap() : drawFlow(view);
+        $('panel').replaceChildren(
+          ...(view !== 'map'
+            ? statePanel(here())
+            : link
+              ? linkPanel(link)
+              : introPanel())
+        );
+        $('panel').scrollTop = 0;
+        history.replaceState(null, '', view === 'map' ? '#' : `#${here()}`);
+      }
+
+      /* ---------- moves ---------- */
+
+      let moving = false;
+
+      function show() {
+        const flow = FLOW_OF[here()];
+        // An outside place has no flow of its own, so show it in the flow that led there.
+        view = flow !== 'ext' ? flow : (FLOW_OF[trail.at(-2)?.name] ?? view);
+        link = null;
+        render();
+        $('panel').querySelector('h2').focus();
+      }
+      function jump(name) {
+        if (moving) return;
+        trail = [{ name }];
+        show();
+      }
+      function openFlow(flow) {
+        jump(M.flows[flow].start);
+      }
+      function openMap() {
+        if (moving) return;
+        view = 'map';
+        link = null;
+        render();
+      }
+      function rewind(index) {
+        if (moving) return;
+        trail = trail.slice(0, index + 1);
+        show();
+      }
+
+      async function follow(arrow) {
+        if (moving) return;
+        // A map link can start at a state that is not on the trail.
+        if (here() !== arrow.from) trail = [{ name: arrow.from }];
+        const path = document.querySelector(
+          `[data-edge="${arrow.from}>${arrow.to}"]`
+        );
+        if (path && !calm.matches) {
+          moving = true;
+          const dot = svg('circle', { r: 9, fill: 'var(--text)' });
+          path.after(dot);
+          const length = path.getTotalLength(),
+            start = performance.now();
+          await new Promise((done) => {
+            const step = (now) => {
+              const t = Math.min(1, Math.max(0, now - start) / 450);
+              const p = path.getPointAtLength(length * t);
+              dot.setAttribute('cx', p.x);
+              dot.setAttribute('cy', p.y);
+              t < 1 ? requestAnimationFrame(step) : done();
+            };
+            requestAnimationFrame(step);
+          });
+          moving = false;
+        }
+        trail.push({ name: arrow.to, event: arrow.event });
+        show();
+      }
+
+      const fromHash = decodeURIComponent(location.hash.slice(1));
+      Object.hasOwn(FLOW_OF, fromHash) && FLOW_OF[fromHash] !== 'ext'
+        ? jump(fromHash)
+        : render();
+    </script>
+  </body>
+</html>
