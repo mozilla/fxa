@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit c7a5c939293e103753d46872cbb43fbfd898064c</title>
+  <title>Storybooks for commit 33e5aaa0f87fdba3bd232c5db955a8fb4ed37543</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit c7a5c939293e103753d46872cbb43fbfd898064c</h1>
+  <h1>Storybooks for commit 33e5aaa0f87fdba3bd232c5db955a8fb4ed37543</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,23 +32,23 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/22/2026, 3:13:39 PM UTC</dd>
+    <dd>12/22/2026, 3:19:43 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>refactor(settings): extract the email-first can-link decision (#22088)</pre></dd>
+    <dd><pre>feat(settings): send auth machine events from reset confirmation pages (#22089)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* The email-first can-link prompt rules were inline in the container
-* No unit test checked the prompt or new-account email rules directly
+* The two reset confirmation pages navigate on their own when the
+  reset auth-machine flow is on.
 
 This commit:
 
-* Adds the pure functions emailFirstCanLinkPrompt and newAccountEmailError
-* Makes the Index container call them, with no behavior change
-* Adds a table test for every prompt and email error
-* Adds the two functions to the auth-machine README
+* Adds the two confirmation states and their rows to the reset slice.
+* Sends CONTINUE and NEW_KEY_MISSING from the pages when the flow is on.
+* Finishes OAuth through the RESOLVE_OAUTH effect.
+* Tests each row with the flow off and on.
 
-Closes FXA-15368
+Closes FXA-15379
 
 Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
