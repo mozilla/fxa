@@ -62,6 +62,10 @@ app-logo-alt-3 =
 
 
 
+badge-beta = Beta 測試版
+badge-new = 新功能
+
+
 resend-code-success-banner-heading = 已將新代碼寄送到您的信箱。
 resend-link-success-banner-heading = 已將新鏈結寄送到您的信箱。
 resend-success-banner-description = 請將 { $accountsEmail } 加到通訊錄以確保收信正常。
@@ -762,6 +766,7 @@ page-passkey-add-cancel = 取消
 
 
 page-passkey-add-success = 已建立 Passkey
+page-passkey-add-error-system-v3 = 無法完成 Passkey 設定，請稍後再試。
 
 
 recent-activity-title = 近期帳號活動
@@ -1007,6 +1012,7 @@ se-remove-email =
 se-refresh-email =
     .title = 重新整理電子郵件地址
 se-unverified-2 = 未確認
+se-unverified-3 = 未確認
 se-resend-code-2 = 需要驗證帳號。若未收到驗證信或跑到垃圾信件匣，可<button>點此重寄驗證碼</button>。
 se-make-primary = 設為主要信箱
 se-default-content = 讓您在無法使用主要電子郵件地址時，還能存取帳號。
@@ -1071,6 +1077,7 @@ auth-error-218 = 未建立備用驗證碼，無法移除救援電話驗證號碼
 auth-error-219 = 此電話號碼已用於註冊太多帳號，請改用其他號碼。
 auth-error-224 = 找不到 Passkey
 auth-error-225 = Passkey 已經註冊
+auth-error-226-2 = 已達 Passkey 數量上限。請先刪除一把，再建立新的 Passkey。
 auth-error-227 = Passkey 驗證失敗
 auth-error-228 = Passkey 註冊失敗
 auth-error-233 = 要建立 Passkey，請先在您的裝置或安全金鑰設定 PIN 碼、指紋或臉孔辨識等螢幕鎖定方式，然後再試一次。
@@ -1098,12 +1105,22 @@ recovery-phone-number-ending-digits = 號碼尾碼為 { $lastFourPhoneNumber }
 oauth-error-1000 = 有些東西不對勁，請關閉此分頁再試一次。
 
 
+passkey-registration-canceled-v3 = Passkey 設定已取消，請再試一次。
+passkey-registration-error-try-again = 無法完成 Passkey 設定，請再試一次。
+passkey-registration-error-not-allowed-existing-v2 = 無法完成 Passkey 設定，此 Passkey 可能已經註冊過。
+passkey-registration-error-timeout-v2 = Passkey 設定逾時，請重試。
+passkey-registration-error-not-supported-v3 = 您的瀏覽器或裝置可能不支援 Passkey。
 passkey-registration-error-not-supported-link = 更多資訊
+passkey-registration-error-could-not-complete-v2 = 無法完成 Passkey 設定。
 passkey-registration-error-could-not-complete-link = 更多資訊
+passkey-registration-error-invalid-state-v2 = 無法完成 Passkey 設定，此 Passkey 已經註冊過。
+passkey-registration-error-constraint-v2 = 無法完成 Passkey 設定，請改用其他驗證器。
 passkey-authentication-trouble-heading = 無法使用 Passkey 登入
 passkey-authentication-trouble-description = 請再試一次，或改用其他方式登入。
 passkey-authentication-trouble-link = 如何使用 Passkey
 passkey-authentication-error-timeout-v2 = Passkey 登入逾時，請重試。
+passkey-authentication-error-not-supported-v3 = 您的瀏覽器或裝置可能不支援 Passkey。
+passkey-authentication-error-not-found-v2 = Passkey 無法識別，請改用其他方式登入。
 
 
 connect-another-device-signed-in-header = 您已登入 { -brand-firefox }

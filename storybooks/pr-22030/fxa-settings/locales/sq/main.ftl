@@ -39,6 +39,10 @@
 -app-store = App Store
 -google-play = Google Play
 
+app-something-went-wrong-heading = Diç shkoi ters
+app-something-went-wrong-message = U njoftuam për problemin. Që të riprovoni, rifreskoni faqen.
+app-error-id = ID Gabimi: { $errorId }
+app-error-details-summary = Hollësi gabimi
 app-query-parameter-err-heading = Kërkesë e Gabuar: Parametra të Pavlefshëm Kërkese
 
 
@@ -48,6 +52,7 @@ app-footer-terms-of-service = Kushte Shërbimi
 
 
 app-default-title-2 = { -product-mozilla-accounts }
+app-page-title-3 = { $title } – { -product-mozilla-accounts }
 
 
 link-sr-new-window = Hapet në dritare të re
@@ -61,6 +66,10 @@ app-logo-alt-3 =
 
 
 
+badge-beta = Beta
+badge-new = E re
+
+
 resend-code-success-banner-heading = Te email-i juaj u dërgua një kod i ri.
 resend-link-success-banner-heading = Te email-i juaj u dërgua një lidhje e re.
 resend-success-banner-description = Shtoni te kontaktet tuaja { $accountsEmail }, që të sigurohet dërgim i rrjedhshëm.
@@ -70,11 +79,18 @@ button-back-aria-label = Mbrapsht
 button-back-title = Mbrapsht
 
 
+recovery-key-download-button-v4 = Shkarkoje dhe vazhdo
 recovery-key-pdf-download-error = Na ndjeni, pati një problem me shkarkimin e kyçit tuaj të rimarrjes së llogarisë.
 
 
 button-passkey-signin = Hyni me kyçkalim
 button-passkey-signin-loading = Po hyhet në mënyrë të siguruar…
+
+
+dark-mode-toggle-light = E çelët
+dark-mode-toggle-dark = E errët
+dark-mode-toggle-system = E sistemit
+dark-mode-toggle-label = Ndërro temë
 
 
 datablock-download =
@@ -112,7 +128,21 @@ device-info-block-location-city-country = { $city }, { $country } (hamendësim)
 device-info-block-location-country = { $country } (hamendësim)
 device-info-block-location-unknown = Vendndodhje e panjohur
 device-info-browser-os = { $browserName } në { $genericOSName }
+device-info-browser-device = { $browserName } te { $deviceName }
 device-info-ip-address = Adresë IP: { $ipAddress }
+
+
+firefox-promo-banner-mobile-heading = Merreni { -brand-firefox }-in kudo që gjendeni
+firefox-promo-banner-mobile-cta = Lidhni një pajisje
+firefox-promo-banner-switch-cta = Hidhuni në { -brand-firefox }
+
+
+footer-nav-label = Fundfaqe
+footer-help-link = Ndihmë
+footer-preferences-button = Gjuhë dhe temë
+footer-preferences-button-language = Gjuhë
+footer-preferences-button-theme = Temë
+footer-theme-legend = Temë
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -125,6 +155,9 @@ form-password-with-inline-criteria-reset-new-password =
 form-password-with-inline-criteria-confirm-password =
     .label = Ripohoni fjalëkalimin
 form-password-with-inline-criteria-reset-submit-button = Krijoni fjalëkalim të ri
+form-password-with-inline-criteria-old-password-label =
+    .label = Fjalëkalimi i vjetër
+form-password-with-inline-criteria-change-password-submit-button = Ndryshoni fjalëkalimin
 form-password-with-inline-criteria-set-password-new-password-label =
     .label = Fjalëkalim
 form-password-with-inline-criteria-set-password-confirm-password-label =
@@ -185,6 +218,8 @@ close-icon-aria-label =
     .aria-label = Mbylle mesazhin
 code-icon-aria-label =
     .aria-label = Kod
+edit-icon-aria-label =
+    .aria-label = Përpunoni
 error-icon-aria-label =
     .aria-label = Gabim
 info-icon-aria-label =
@@ -227,6 +262,10 @@ confetti-falling-image-aria-label =
     .aria-label = Karamele që bien nga qielli
 vpn-welcome-image-aria-label =
     .aria-label = Dritare { -brand-firefox }-i me një stemë rrethore e cila shfaq një shenjë dhe të gjelbër dhe “VPN,” për të treguar që VPN-ja është aktive.
+firefox-wordmark-image-aria-label =
+    .aria-label = Stemë { -brand-firefox }-i
+password-success-image-aria-label =
+    .aria-label = Ilustrim për të paraqitur një ndryshim të suksesshëm fjalëkalimi.
 
 
 inline-recovery-key-setup-signed-in-firefox-2 = Keni bërë hyrjen në llogarinë { -brand-firefox }.
@@ -267,6 +306,14 @@ remember-password-signin-link = Hyni
 locale-toggle-select-label = Përzgjidhni gjuhë
 locale-toggle-browser-default = Parazgjedhje shfletuesi
 error-bad-request = Kërkesë e Gabuar
+error-bad-request-page-title = Kërkesë e gabuar
+
+
+pair-unsupported-hint-heading = Përfundoni çiftimin te aplikacioni
+pair-unsupported-hint-step-close-page = Mbylle këtë faqe
+pair-unsupported-hint-step-app-menu = Prekni <b>menunë e aplikacionit</b>
+pair-unsupported-hint-step-sign-in = <b>Bëni hyrjen</b>, mandej skanoni kodin
+pair-unsupported-hint-learn-more-link = Mësoni më tepër
 
 
 password-strength-long-instruction = Zgjidhni një fjalëkalim të fuqishëm që s’e keni përdorur në sajte të tjerë. Sigurohuni se plotëson domosdoshmëritë për sigurinë.
@@ -276,6 +323,13 @@ password-strength-inline-not-email = Jo adresën tuaj email
 password-strength-inline-not-common = Jo një fjalëkalim të përdorur rëndom
 password-strength-inline-confirmed-must-match = Ripohimi përkon me fjalëkalimin e ri
 password-strength-inline-passwords-match = Fjalëkalimi përputhet
+
+
+promo-qr-mobile-heading-treatment-a = Vazhdoni atje ku e latë, kudo ku shkoni
+promo-qr-mobile-heading-treatment-b = Skedat tuaja, etj, gati në telefonin tuaj
+promo-qr-mobile-heading-treatment-c = Shfletuesi të cilit i zini besë, në telefonin tuaj
+promo-qr-mobile-heading-treatment-d = I njëjti { -brand-firefox }. Ekran i ndryshëm.
+promo-qr-mobile-heading-treatment-e = Privatësia juaj s’duhet të ndalë këtu
 
 
 account-recovery-notification-cta = Krijoje
@@ -298,6 +352,9 @@ ready-continue = Vazhdo
 sign-in-complete-header = Hyrje e ripohuar
 sign-up-complete-header = Llogaria u ripohua
 primary-email-verified-header = Email-i parësor u ripohua
+sign-in-complete-page-title = Hyrje e ripohuar
+sign-up-complete-page-title = Llogaria u ripohua
+primary-email-verified-page-title = Email-i parësor u ripohua
 
 
 flow-recovery-key-download-storage-ideas-heading-v2 = Vende ku të depozitoni kyçin tuaj:
@@ -356,6 +413,7 @@ cs-cannot-disconnect = S’u gjet klient, s’arrihet të bëhet shkëputje
 cs-logged-out-2 = U dol nga { $service }
 cs-refresh-button =
     .title = Rifresko shërbime të lidhura
+cs-connect-device-button = Lidhni një pajisje
 cs-missing-device-help = Elementë që mungojnë apo të përsëdytur?
 cs-disconnect-sync-heading = Shkëputu prej Sync-u
 
@@ -382,6 +440,9 @@ cs-disconnect-suspicious-advice-content-2 = Nëse pajisja e shkëputur është v
 cs-sign-out-button = Dilni
 
 
+cs-scope-firefox-vpn = VPN e brendshme e { -brand-firefox }-it
+
+
 dc-heading = Grumbullim dhe Përdorim të Dhënash
 dc-subheader-moz-accounts = { -product-mozilla-accounts }
 dc-subheader-ff-browser = Shfletuesi { -brand-firefox }
@@ -393,6 +454,7 @@ dc-opt-in-out-error-2 = Na ndjeni, pati një problem në ndryshimin e parapëlqi
 dc-learn-more = Mësoni më tepër
 
 
+dc-subheader-synced-data = Të dhëna të njëkohësuara
 drop-down-menu-title-2 = Menu { -product-mozilla-account }
 drop-down-menu-signed-in-as-v2 = Futur si
 drop-down-menu-sign-out = Dilni
@@ -400,6 +462,22 @@ drop-down-menu-sign-out-error-2 = Na ndjeni, pati një problem me daljen tuaj ng
 
 
 flow-container-back = Mbrapsht
+
+
+delete-sync-data-step-1 = Hapi 1 nga 2
+delete-sync-data-confirm-pwd-heading = Për siguri, rijepeni fjalëkalimin tuaj
+delete-sync-data-confirm-pwd-input-label = Jepni fjalëkalimin tuaj
+delete-sync-data-confirm-pwd-submit-button = Vazhdo
+
+
+delete-sync-data-step-2 = Hapi 2 nga 2
+delete-sync-data-heading = Të fshihen të dhëna të njëkohësuara?
+delete-sync-data-this-device = { $deviceName } (kjo pajisje)
+delete-sync-data-unknown-device = Pajisje e panjohur
+delete-sync-data-sign-out-heading = Që të reshtë njëkohësimi i të dhënave, dilni nga llogaria
+delete-sync-data-sign-out-badge = Dilni
+delete-sync-data-cancel = Anuloje
+delete-sync-data-delete = Fshije
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = Për siguri, rijepeni fjalëkalimin tuaj
@@ -534,6 +612,7 @@ modal-mfa-protected-cancel-button = Anuloje
 modal-mfa-protected-confirm-button = Ripohojeni
 modal-mfa-protected-code-expired = Skadoi kodi?
 modal-mfa-protected-resend-code-link = Dërgo me email kod të ri.
+modal-mfa-protected-clock-skew-error = Sahati i pajisjes tuaj është gabim. Saktësoni datën dhe kohën e pajisjes tuaj, mandej riprovoni.
 
 
 mvs-verify-your-email-2 = Ripohoni email-in tuaj
@@ -549,6 +628,7 @@ nav-security = Siguri
 nav-connected-services = Shërbime të Lidhura
 nav-data-collection = Grumbullim dhe Përdorim të Dhënash
 nav-paid-subs = Pajtime Me Pagesë
+nav-email-prefs = Parapëlqime Email-i
 
 
 page-2fa-change-title = Ndryshoni mirëfilltësim dyhapësh
@@ -652,10 +732,15 @@ delete-account-chk-box-3 =
 delete-account-chk-box-4 =
     .label = Çfarëdo zgjerimi dhe teme që keni botuar te addons.mozilla.org do të fshihet
 delete-account-continue-button = Vazhdo
+delete-account-delete-button-passwordless = Fshije llogarinë
 delete-account-password-input =
     .label = Jepni fjalëkalimin
 delete-account-cancel-button = Anuloje
 delete-account-delete-button-2 = Fshije
+
+
+delete-sync-data-page-title = Fshi të dhëna të njëkohësuara
+delete-sync-data-back-button-title = Mbrapsht te rregullimet
 
 
 display-name-page-title =
@@ -668,7 +753,16 @@ display-name-update-error-2 = Pati një problem me përditësimin e emrit tuaj n
 display-name-success-alert-2 = Emri për në ekran u përditësua
 
 
+page-passkey-add-creating-heading = Po krijohet kyçkalim…
+page-passkey-add-cancel = Anuloje
+
+
+page-passkey-add-success = Kyçkalimi u krijua
+page-passkey-add-error-system-v3 = Ujdisja e kyçkalimit s’u plotësua dot. Riprovoni më vonë.
+
+
 recent-activity-title = Veprimtari Llogarie Së Fundi
+recent-activity-show-more-button = Shfaq më tepër
 recent-activity-account-create-v2 = Llogaria u krijua
 recent-activity-account-disable-v2 = Llogaria u çaktivizua
 recent-activity-account-enable-v2 = Llogaria u aktivizua
@@ -704,6 +798,13 @@ recent-activity-account-recovery-codes-signin-complete = U plotësua hyrje me ko
 recent-activity-password-reset-otp-sent = Kodi i ripohimit për ricaktim fjalëkalimi u dërgua
 recent-activity-password-reset-otp-verified = Kodi i ripohimit për ricaktim fjalëkalimi u verifikua
 recent-activity-must-reset-password = Ricaktim i domosdoshëm fjalëkalimi
+recent-activity-account-two-factor-replace-success = U zëvendësua mirëfilltësimi dyhapësh
+recent-activity-account-two-factor-replace-failure = Zëvendësimi i mirëfilltësimit dyhapësh dështoi
+recent-activity-account-passkey-registration-success = U shtua kyçkalim
+recent-activity-account-passkey-registration-failure = Regjistrimi i kyçkalimit dështoi
+recent-activity-account-passkey-removed = Kyçkalimi u hoq
+recent-activity-account-passkey-authentication-success = Hyrja me kyçkalim u plotësua
+recent-activity-account-passkey-authentication-failure = Hyrja me kyçkalim dështoi
 recent-activity-unknown = Tjetër veprimtari në llogari
 
 
@@ -757,6 +858,7 @@ product-promo-monitor =
     .alt = { -product-mozilla-monitor }
 product-promo-monitor-description-v2 = Gjeni se ku është ekspozuar informacion i juaji privat dhe rifitoni kontrollin
 product-promo-monitor-cta = Përfitoni kontroll falas
+product-promo-vpn-cta = Merrni { -product-mozilla-vpn-short }
 
 
 profile-heading = Profil
@@ -781,6 +883,7 @@ security-set-password = Caktoni një fjalëkalim për të njëkohësuar dhe për
 security-recent-activity-link = Shihni veprimtari së fundi në llogari
 signout-sync-header = Sesion i Skaduar
 signout-sync-session-expired = Na ndjeni, diç shkoi ters. Ju lutemi, dilni nga llogaria e shfletuesit që nga menuja e tij dhe riprovoni.
+signout-sync-page-title = Sesioni skadoi
 
 
 tfa-row-backup-codes-title = Kode mirëfilltësimi kopjeruajtjeje
@@ -805,11 +908,25 @@ tfa-row-backup-phone-sim-swap-risk-link = Mësoni rreth rrezikut të ndërrimit 
 passkey-sub-row-created-date = Krijuar më: { $createdDate }
 passkey-sub-row-last-used-date = Përdorur së fundi më: { $lastUsedDate }
 passkey-sub-row-delete-title = Fshije kyçkalimin
+passkey-sub-row-delete-label = Fshije { $nickname }
+passkey-sub-row-remove-button = Hiqe
 passkey-delete-modal-heading = Të fshihet kyçkalimi juaj?
 passkey-delete-modal-cancel-button = Anuloje
 passkey-delete-modal-confirm-button = Fshije kyçkalimin
 passkey-delete-success = Kyçkalimi u fshi
 passkey-delete-error = Pati një problem gjatë fshirjes së kyçkalimit tuaj. Riprovoni pas pak minutash.
+passkey-sub-row-rename-title = Riemërtojeni kyçkalimin
+passkey-sub-row-rename-label = Riemërtojeni { $nickname }
+passkey-rename-modal-heading = Riemërtojeni kyçkalimin
+passkey-rename-modal-description = Jepni një emër të ri për këtë kyçkalim.
+passkey-rename-input-label = Emër kyçkalimi
+passkey-rename-save-button = Ruaje
+passkey-rename-cancel-button = Anuloje
+passkey-rename-error-empty = Jepni një emër për këtë kyçkalim
+passkey-rename-error-too-long = Emri duhet të përmbajë më pak se 256 shenja.
+passkey-rename-error-invalid = Lejohen vetëm shkronja, numra, shenja pikësimi dhe simbole.
+passkey-rename-error-duplicate = Ka tashmë një kyçkalim me këtë emër
+passkey-rename-success = Kyçkalimi u riemërtua
 
 
 switch-turn-off = Çaktivizojeni
@@ -829,7 +946,9 @@ passkey-row-header = Kyçkalime
 passkey-row-enabled = E aktivizuar
 passkey-row-not-set = S’është caktuar
 passkey-row-action-create = Krijoje
+passkey-row-action-create-label = Krijoje kyçkalimin
 passkey-row-description = Bëjeni më të lehtë hyrjen dhe më të siguruar, duke përdorur telefonin tuaj, ose tjetër pajisje të mbuluar, për të hyrë në llogarinë tuaj.
+passkey-row-info-link-2 = Mësoni më tepër
 
 
 rk-header-1 = Kyç rimarrjeje llogarie
@@ -866,6 +985,7 @@ se-remove-email =
 se-refresh-email =
     .title = Rifreskoni email-in
 se-unverified-2 = i paripohuar
+se-unverified-3 = I paripohuar
 se-resend-code-2 =
     Lypset ripohim. <button>Ridërgo kod ripohimi</button>,
     nëse s’gjendet te Të marrët, ose te dosja juaj e të padëshiruarve.
@@ -940,6 +1060,7 @@ auth-error-224 = S’u gjet kyçkalim
 auth-error-225 = Kyçkalim tashmë i regjistruar
 auth-error-227 = Mirëfilltësimi me kyçkalim dështoi
 auth-error-228 = Regjistrimi i kyçkalimit dështoi
+auth-error-240 = Kjo llogari është çaktivizuar
 auth-error-999 = Gabim i papritur
 auth-error-1001 = Përpjekja për hyrje u anulua
 auth-error-1002 = Sesioni skadoi. Që të vazhdohet, bëni hyrjen.
@@ -961,6 +1082,23 @@ recovery-phone-number-ending-digits = Numër që përfundon me { $lastFourPhoneN
 oauth-error-1000 = Diç shkoi ters. Ju lutemi, mbylleni këtë skedë dhe riprovoni.
 
 
+passkey-registration-canceled-v3 = Ujdisja e kyçkalimit u anulua. Riprovoni.
+passkey-registration-error-try-again = Ujdisja e kyçkalimit s’u plotësua dot. Riprovoni.
+passkey-registration-error-not-allowed-existing-v2 = Ujdisja e kyçkalimit s’u plotësua dot. Ky kyçkalim mund të jetë regjistruar tashmë.
+passkey-registration-error-timeout-v2 = Ujdisjes së kyçkalimit i mbaroi koha, Riprovoni.
+passkey-registration-error-not-supported-v3 = Shfletuesi, ose pajisja juaj mund të mos mbulojnë kyçkalime.
+passkey-registration-error-not-supported-link = Mësoni më tepër
+passkey-registration-error-could-not-complete-link = Mësoni më tepër
+passkey-registration-error-invalid-state-v2 = Ujdisja e kyçkalimit s’u plotësua dot. Ky kyçkalim është i regjistruar tashmë.
+passkey-registration-error-constraint-v2 = Ujdisja e kyçkalimit s’u plotësua dot. Riprovoni me një tjetër metodë mirëfilltësimesh.
+passkey-authentication-trouble-heading = S’u bë dot hyrje me një kyçkalim
+passkey-authentication-trouble-description = Riprovoni, ose përdorni një tjetër mundësi hyrjesh.
+passkey-authentication-trouble-link = Si të përdoren kyçkalimet
+passkey-authentication-error-timeout-v2 = Hyrjes me kyçkalim i mbaroi koha. Riprovoni.
+passkey-authentication-error-not-supported-v3 = Shfletuesi, ose pajisja juaj mund të mos mbulojnë kyçkalime.
+passkey-authentication-error-not-found-v2 = Kyçkalim jo i njohur. Provoni të hyni me një tjetër metodë.
+
+
 connect-another-device-signed-in-header = Jeni futur në { -brand-firefox }
 connect-another-device-email-confirmed-banner = Email-i u ripohua
 connect-another-device-signin-confirmed-banner = Hyrje e ripohuar
@@ -973,6 +1111,7 @@ connect-another-device-cad-link = Lidhni pajisje tjetër
 connect-another-device-not-now-link = Jo tani
 connect-another-device-android-complete-setup-message = Hyni te { -brand-firefox }-i për Android që të plotësohet rregullimi
 connect-another-device-ios-complete-setup-message = Hyni te { -brand-firefox }-i për iOS që të plotësohet rregullimi
+connect-another-device-page-title = Lidhni pajisje tjetër
 
 
 cookies-disabled-header = Depozitimi vendor dhe cookie-t janë të domosdoshme
@@ -1071,6 +1210,26 @@ pair-wait-for-auth-heading-text = Miratim i domosdoshëm tani <span>që nga paji
 
 pair-unsupported-header = Çiftoji duke përdorur një aplikacion
 pair-unsupported-message = Përdorët kamerën e sistemit? Duhet të bëni çiftim që nga brenda aplikacionit { -brand-firefox }.
+pair-unsupported-desktop-firefox-fallback-page-title = Diç shkoi ters
+
+
+pair2-authority-continue-on-mobile-cancel-button = Anuloje
+
+
+pair2-authority-scan-qr-skip-button = Hëpërhë anashkaloje
+
+
+pair2-authority-timeout-and-cancel-try-again-button = Riprovoni
+
+
+pair2-supplicant-approve-sign-in-cancel-button = Anuloje
+
+
+permissions-label-email = Adresë email
+permissions-label-display-name = Emër në ekran
+permissions-label-avatar = Foto llogarie
+permissions-continue-button = Vazhdo
+permissions-cancel-button = Anuloje
 
 
 service-welcome-signup-success-banner = { -product-mozilla-account } u ripohua
@@ -1130,6 +1289,7 @@ confirm-totp-reset-password-use-different-account = Përdorni një llogari tjet�
 
 
 password-reset-flow-heading = Ricaktoni fjalëkalimin tuaj
+password-reset-forgot-heading = Harruat fjalëkalimin?
 password-reset-email-input =
     .label = Jepni email-in tuaj
 password-reset-submit-button-2 = Vazhdo
@@ -1182,6 +1342,8 @@ signin-link-expired-header = Lidhje ripohimi e skaduar
 signin-link-expired-message-2 = Lidhja që klikuat, ka skaduar, ose është përdorur tashmë.
 
 
+signin-password-page-title = Jepni fjalëkalimin tuaj
+signin-cached-page-title = Hyni
 signin-password-needed-header-2 = Jepni fjalëkalimin tuaj <span>për { -product-mozilla-account } tuaj</span>
 signin-subheader-without-logo-with-servicename = Vazhdoni te { $serviceName }
 signin-subheader-without-logo-default = Vazhdoni te rregullime llogarie
@@ -1216,6 +1378,8 @@ signin-passkey-fallback-heading = Që të bëhet njëkohësimi, jepni fjalëkali
 signin-passkey-fallback-body = Që të ruhen të parrezik të dhënat tuaja, ju duhet të jepni fjalëkalimin tuaj, kur përdorni këtë kyçkalim.
 signin-passkey-fallback-password-label = Fjalëkalim
 signin-passkey-fallback-continue = Vazhdo
+signin-passkey-fallback-wrap-unusable-link = Mësoni më tepër
+signin-passkey-fallback-page-title = Që të bëhet njëkohësimi, jepni fjalëkalimin tuaj
 
 
 signin-passwordless-code-heading = Jepni kodin e ripohimit
@@ -1225,6 +1389,7 @@ signin-passwordless-code-instruction =
         [one] Jepni brenda { $expirationMinutes } minute kodin që u dërgua te <email>{ $email }</email>
        *[other] Jepni brenda { $expirationMinutes } minutash kodin që u dërgua te <email>{ $email }</email>
     }
+signin-passwordless-code-input-label-v2 = Jepni kodin 6-shifror
 signin-passwordless-code-confirm-button = Ripohojeni
 signin-passwordless-code-required-error = Lypset kod ripohimi
 signin-passwordless-code-expired = Skadoi kodi?
@@ -1365,3 +1530,4 @@ signup-confirmed-sync-description-v2 = Fjalëkalimet tuaj, adresa, faqerojtës, 
 signup-confirmed-sync-add-device-link = Shtoni pajisje tjetër
 signup-confirmed-sync-manage-sync-button = Administroni njëkohësim
 signup-confirmed-sync-set-password-success-banner = U krijua fjalëkalim njëkohësimesh
+signup-confirmed-sync-page-title = Njëkohësimi është i aktivizuar

@@ -1,8 +1,8 @@
 {
-  "commit": "b48ae61954d58401805ae81b03aa91fec7c0ca83",
-  "summary": "chore(settings): add a Storybook toolbar toggle for the Nova footer",
-  "description": "Because:\n- Reviewers need to compare the legacy and Nova footers in stories.\n\nThis commit:\n- Adds a Footer toolbar option (Legacy, Nova) to Storybook.\n- Nova turns on the footer, locale toggle and dark mode, matching stage.\n- Lets mockAppContext() pick up the toolbar, so page stories follow it.\n- Drops story variants that only forced the Nova footer.",
-  "timestamp": 1797638004000,
+  "commit": "144bca3a15f24762abadf20b60f58cb4f9136750",
+  "summary": "feat(settings): keep only the theme menu in the Nova footer",
+  "description": "Because:\n- The first launch puts the footer in Settings only, with a dark mode toggle.\n- The language switcher needs product decisions and moves to a later ticket.\n\nThis commit:\n- Removes the language menu, its string and its Glean event.\n- Hides the theme toggle on auth pages when the Nova footer is on.\n- Tells users in the dark mode notice where to change the theme.\n- Adds a DarkModeNotice story and a Settings-only footer option in Storybook.\n- Adds the missing mobile client mock to an App test from main.\n\nCloses #FXA-15408",
+  "timestamp": 1797970858000,
   "storybooks": [
     "fxa-admin-panel",
     "fxa-settings"

@@ -160,7 +160,6 @@ footer-mozilla-link = { -brand-mozilla }
 footer-help-link = Help
 footer-feedback-link = Feedback
 footer-privacy-notice = Privacy Notice
-footer-preferences-button-language = Language
 footer-preferences-button-theme = Theme
 footer-theme-system-default =
     { $currentTheme ->
@@ -541,7 +540,7 @@ cs-sign-out-button = Sign out
 cs-scope-firefox-vpn = { -brand-firefox }’s built-in VPN
 
 
-dark-mode-notice-description = { -product-mozilla-account } pages now follow your device’s theme preference.
+dark-mode-notice-description = { -product-mozilla-account } pages now follow your device’s theme preference. You can change the theme at the bottom of the page.
 
 
 dc-heading = Data Collection and Use

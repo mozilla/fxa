@@ -146,8 +146,6 @@ footer-help-link = Help
 footer-feedback-link = Feedback
 # Link to the Mozilla privacy notice for websites
 footer-privacy-notice = Privacy Notice
-# Hidden label of the footer menu that changes the page language. A screen reader says it before the name of the current language.
-footer-preferences-button-language = Language
 # Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = Theme
 # Theme menu choice that follows the operating system setting. The text in parentheses is the theme the system is using now.
@@ -699,7 +697,7 @@ cs-scope-firefox-vpn = { -brand-firefox }’s built-in VPN
 
 ## DarkModeNotice component, shown in account settings the first time the device's dark theme applies
 
-dark-mode-notice-description = { -product-mozilla-account } pages now follow your device’s theme preference.
+dark-mode-notice-description = { -product-mozilla-account } pages now follow your device’s theme preference. You can change the theme at the bottom of the page.
 
 ## Data collection section
 

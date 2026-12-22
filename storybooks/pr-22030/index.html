@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit b48ae61954d58401805ae81b03aa91fec7c0ca83</title>
+  <title>Storybooks for commit 144bca3a15f24762abadf20b60f58cb4f9136750</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,25 +23,29 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit b48ae61954d58401805ae81b03aa91fec7c0ca83</h1>
+  <h1>Storybooks for commit 144bca3a15f24762abadf20b60f58cb4f9136750</h1>
   <ul>
     <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
 <li><a href="./fxa-settings/">fxa-settings</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/18/2026, 11:53:24 PM UTC</dd>
+    <dd>12/22/2026, 8:20:58 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>chore(settings): add a Storybook toolbar toggle for the Nova footer</pre></dd>
+    <dd><pre>feat(settings): keep only the theme menu in the Nova footer</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
-- Reviewers need to compare the legacy and Nova footers in stories.
+- The first launch puts the footer in Settings only, with a dark mode toggle.
+- The language switcher needs product decisions and moves to a later ticket.
 
 This commit:
-- Adds a Footer toolbar option (Legacy, Nova) to Storybook.
-- Nova turns on the footer, locale toggle and dark mode, matching stage.
-- Lets mockAppContext() pick up the toolbar, so page stories follow it.
-- Drops story variants that only forced the Nova footer.</pre></dd>
+- Removes the language menu, its string and its Glean event.
+- Hides the theme toggle on auth pages when the Nova footer is on.
+- Tells users in the dark mode notice where to change the theme.
+- Adds a DarkModeNotice story and a Settings-only footer option in Storybook.
+- Adds the missing mobile client mock to an App test from main.
+
+Closes #FXA-15408</pre></dd>
   </dl>
 </body>
 </html>

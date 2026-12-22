@@ -62,6 +62,10 @@ app-logo-alt-3 =
 
 
 
+badge-beta = Beta
+badge-new = Nove
+
+
 resend-code-success-banner-heading = Un nove codice ha essite inviate a tu email.
 resend-link-success-banner-heading = Un nove ligamine ha essite inviate a tu email.
 resend-success-banner-description = Adde { $accountsEmail } a tu contactos pro assecurar le livration.
@@ -788,6 +792,7 @@ page-passkey-add-cancel = Cancellar
 
 
 page-passkey-add-success = Clave-contrasigno create
+page-passkey-add-error-system-v3 = Le installation de clave-contrasigno non poteva esser completate. Retenta plus tarde.
 
 
 recent-activity-title = Activitate de conto recente
@@ -1043,6 +1048,7 @@ se-remove-email =
 se-refresh-email =
     .title = Actualisar le email
 se-unverified-2 = Non confirmate
+se-unverified-3 = Non confirmate
 se-resend-code-2 =
     Confirmation necessari. <button>Reinviar le codice de confirmation</button> 
     si illo non es in tu cassa de entrata o dossier de spam.
@@ -1116,6 +1122,7 @@ auth-error-218 = Impossibile remover telephono de recuperation, codices de authe
 auth-error-219 = Iste numero de telephono ha essite registrate con troppe contos. Tenta un numero differente.
 auth-error-224 = Clave-contrasigno non trovate
 auth-error-225 = Clave-contrasigno jam registrate
+auth-error-226-2 = Limite de claves-contrasigno attingite. Dele un pro crear un altere.
 auth-error-227 = Authentication de clave-contrasigno fallite
 auth-error-228 = Registration de clave-contrasigno fallite
 auth-error-233 = Pro crear un clave-contrasigno, configura un blocada de schermo, PIN, dactylogramma, o recognition de facie sur tu apparato o clave de securitate. Pois retenta.
@@ -1143,12 +1150,22 @@ recovery-phone-number-ending-digits = Numero finiente in { $lastFourPhoneNumber 
 oauth-error-1000 = Un error ha occurrite. Per favor claude iste scheda e retenta.
 
 
+passkey-registration-canceled-v3 = Installation de clave-contrasigno cancellate. Retenta.
+passkey-registration-error-try-again = Le installation de clave-contrasigno non poteva esser completate. Retenta.
+passkey-registration-error-not-allowed-existing-v2 = Le installation de clave-contrasigno non poteva esser completate. Iste clave-contrasigno pote jam esser registrate.
+passkey-registration-error-timeout-v2 = Installation de clave-contrasigno foras tempore limite. Retenta.
+passkey-registration-error-not-supported-v3 = Tu navigator o apparato non pote supportar claves-contrasigno.
 passkey-registration-error-not-supported-link = Pro saper plus
+passkey-registration-error-could-not-complete-v2 = Le installation de clave-contrasigno non poteva esser completate.
 passkey-registration-error-could-not-complete-link = Pro saper plus
+passkey-registration-error-invalid-state-v2 = Le installation de clave-contrasigno non poteva esser completate. Iste clave-contrasigno es jam registrate.
+passkey-registration-error-constraint-v2 = Le installation de clave-contrasigno non poteva esser completate. Retenta con un authenticator differente.
 passkey-authentication-trouble-heading = Impossibile acceder con un clave-contrasigno
 passkey-authentication-trouble-description = Retenta o usa un altere option de authentication.
 passkey-authentication-trouble-link = Como usar claves-contrasigno
 passkey-authentication-error-timeout-v2 = Authentication de clave-contrasigno foras tempore limite. Retenta.
+passkey-authentication-error-not-supported-v3 = Tu navigator o apparato non pote supportar claves-contrasigno.
+passkey-authentication-error-not-found-v2 = Clave-contrasigno non recognoscite. Tenta acceder con un methodo differente.
 
 
 connect-another-device-signed-in-header = Es tu connexe a { -brand-firefox }
