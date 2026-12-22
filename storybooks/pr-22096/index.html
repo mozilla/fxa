@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Storybooks for commit e8cb18d37a692ce6afb1b59db5ef1e22fbd662fd</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.6;
+    }
+    h1 { font-size: 1.5rem; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 0.75rem 0; }
+    a { color: #0969da; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    dl { margin-top: 2rem; }
+    dt { font-weight: 600; margin-top: 1rem; color: #333; }
+    dd { margin: 0.25rem 0 0 0; color: #666; }
+    pre { margin: 0; white-space: pre-wrap; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <h1>Storybooks for commit e8cb18d37a692ce6afb1b59db5ef1e22fbd662fd</h1>
+  <ul>
+    <li><a href="./fxa-settings/">fxa-settings</a></li>
+  </ul>
+  <dl>
+    <dt>Date</dt>
+    <dd>12/22/2026, 4:42:28 PM UTC</dd>
+    <dt>Summary</dt>
+    <dd><pre>fix(settings): finish TOTP sign-in after the machine leaves verify.totp</pre></dd>
+    <dt>Description</dt>
+    <dd><pre>Because:
+
+* A user can leave verify.totp while the TOTP code request is pending
+* The page then sent CODE_VERIFIED to a machine in another state, and the
+  sign-in did not finish
+
+This commit:
+
+* Reads the current machine send from a ref after the code result arrives
+* Runs the legacy call if the page is unmounted or the machine is not in
+  verify.totp
+
+Closes FXA-15466</pre></dd>
+  </dl>
+</body>
+</html>
