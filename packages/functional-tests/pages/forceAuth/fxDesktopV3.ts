@@ -4,6 +4,10 @@
 
 import { ForceAuthPage } from '.';
 
+/**
+ * Legacy non-OAuth Sync sign-in (`fx_desktop_v3`), which Firefox removed in 147
+ * (bug 1997102). New tests should use the OAuth params (`oauth_webchannel_v1`).
+ */
 export class FxDesktopV3ForceAuthPage extends ForceAuthPage {
   context = 'fx_desktop_v3';
   service = 'sync';

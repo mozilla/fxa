@@ -28,9 +28,7 @@ test.describe('recovery key promo', () => {
     }) => {
       const credentials = testAccountTracker.generateSignupAccountDetails();
 
-      await page.goto(
-        `${target.contentServerUrl}?context=fx_desktop_v3&service=sync&action=email`
-      );
+      await gotoSyncSession(page, target);
       await page.waitForURL(/\//);
       await signup.fillOutEmailForm(credentials.email);
       await signup.fillOutSyncSignupForm(credentials.password);
@@ -78,9 +76,7 @@ test.describe('recovery key promo', () => {
       await settings.signOut();
 
       // Not shown recovery key promo
-      await page.goto(
-        `${target.contentServerUrl}?context=fx_desktop_v3&service=sync&action=email`
-      );
+      await gotoSyncSession(page, target);
       await signin.fillOutEmailFirstForm(credentials.email);
       await signin.fillOutPasswordForm(credentials.password);
 
@@ -99,9 +95,7 @@ test.describe('recovery key promo', () => {
     }) => {
       const credentials = await testAccountTracker.signUp();
 
-      await page.goto(
-        `${target.contentServerUrl}?context=fx_desktop_v3&service=sync&action=email`
-      );
+      await gotoSyncSession(page, target);
       await signin.fillOutEmailFirstForm(credentials.email);
       await signin.fillOutPasswordForm(credentials.password);
 
@@ -180,9 +174,7 @@ test.describe('recovery key promo', () => {
       await settings.signOut();
 
       // Now attempt to sign-in with Sync, you will get prompted for 2FA and then enabling recovery key
-      await page.goto(
-        `${target.contentServerUrl}?context=fx_desktop_v3&service=sync&action=email`
-      );
+      await gotoSyncSession(page, target);
       await signin.fillOutEmailFirstForm(credentials.email);
       await signin.fillOutPasswordForm(credentials.password);
 

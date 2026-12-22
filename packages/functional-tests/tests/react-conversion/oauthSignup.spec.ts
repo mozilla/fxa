@@ -4,7 +4,6 @@
 
 import { FirefoxCommand } from '../../lib/channels';
 import { expect, test } from '../../lib/fixtures/standard';
-import { syncDesktopOAuthQueryParams } from '../../lib/query-params';
 import { gotoSyncSession } from '../../lib/sync-helpers';
 
 test.describe('severity-1 #smoke', () => {
@@ -110,16 +109,15 @@ test.describe('severity-1 #smoke', () => {
 
     test('signup oauth webchannel with Sync desktop and send-tab entrypoint skips signup_confirmed_sync', async ({
       target,
-      syncOAuthBrowserPages: { confirmSignupCode, page, signup, signin },
+      syncOAuthBrowserPages: { confirmSignupCode, page, signup },
       testAccountTracker,
     }) => {
       const { email, password } =
         testAccountTracker.generateSignupAccountDetails();
 
-      const sendTabParams = new URLSearchParams(syncDesktopOAuthQueryParams);
-      sendTabParams.set('entrypoint', 'send-tab-toolbar-icon');
-
-      await signup.goto('/', sendTabParams);
+      // Real /pair handshake so Firefox derives real Sync keys.
+      await gotoSyncSession(page, target, 'entrypoint=send-tab-toolbar-icon');
+      await page.waitForURL(/action=email/, { timeout: 15000 });
 
       await signup.fillOutEmailForm(email);
 
@@ -132,11 +130,10 @@ test.describe('severity-1 #smoke', () => {
       const code = await target.emailClient.getVerifyShortCode(email);
       await confirmSignupCode.fillOutCodeForm(code);
 
-      // FF147+: the send-tab signup skips signup_confirmed_sync and chains into
-      // an OAuth re-auth to derive Sync keys, landing on /pair once complete.
-      await signin.fillOutPasswordForm(password);
       await page.waitForURL(/pair/);
-      await expect(page.getByText('Signed in successfully!')).toBeVisible();
+      await expect(
+        page.getByText('Account created. You’re now syncing.')
+      ).toBeVisible();
       await signup.checkWebChannelMessage(FirefoxCommand.OAuthLogin);
     });
   });

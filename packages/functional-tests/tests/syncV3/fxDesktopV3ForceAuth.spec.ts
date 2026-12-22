@@ -2,6 +2,14 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+/**
+ * Firefox removed the non-OAuth fx_desktop_v3 login in 147 (bug 1997102).
+ *
+ * These specs cover desktop v3 only, and fake a pre-147 desktop's WebChannel
+ * replies.
+ */
+
+import { FF_OAUTH_CLIENT_ID, FirefoxCommand } from '../../lib/channels';
 import { Page, expect, test } from '../../lib/fixtures/standard';
 import { BaseTarget } from '../../lib/targets/base';
 import { SettingsPage } from '../../pages/settings';
@@ -10,11 +18,58 @@ import { SigninPage } from '../../pages/signin';
 import { SigninTokenCodePage } from '../../pages/signinTokenCode';
 
 /**
- * Firefox 147+ chains the legacy fx_desktop_v3 sign-in into an OAuth re-auth to
- * derive Sync keys (keys decoupling): after the first password + token code, the
- * flow redirects to context=oauth_webchannel_v1 and re-prompts for the password
- * and a second token code before completing.
+ * Replies as a pre-147 desktop. fxa_status reports no user until
+ * fxaccounts:login, then that account as verified, which the desktop reported
+ * once its verification polling saw the session verified. Logout and delete
+ * forget the user, and can_link_account always allows the link.
  */
+async function actAsLegacyDesktop(page: Page) {
+  await page.addInitScript((clientId) => {
+    const LOGIN_KEY = 'legacyDesktopLogin';
+    const reply = (command: string, messageId: string, data: object) =>
+      window.dispatchEvent(
+        new CustomEvent('WebChannelMessageToContent', {
+          detail: {
+            id: 'account_updates',
+            message: { command, messageId, data },
+          },
+        })
+      );
+
+    window.addEventListener('WebChannelMessageToChrome', (e) => {
+      const { command, data, messageId } = JSON.parse(
+        (e as CustomEvent).detail
+      ).message;
+      switch (command) {
+        case 'fxaccounts:login':
+          sessionStorage.setItem(LOGIN_KEY, JSON.stringify(data));
+          return;
+        case 'fxaccounts:logout':
+        case 'fxaccounts:delete':
+          sessionStorage.removeItem(LOGIN_KEY);
+          return;
+        case 'fxaccounts:can_link_account':
+          reply(command, messageId, { ok: true });
+          return;
+        case 'fxaccounts:fxa_status': {
+          const login = JSON.parse(sessionStorage.getItem(LOGIN_KEY) || 'null');
+          reply(command, messageId, {
+            signedInUser: login && {
+              email: login.email,
+              sessionToken: login.sessionToken,
+              uid: login.uid,
+              verified: true,
+            },
+            clientId,
+            capabilities: { engines: [], pairing: true, multiService: false },
+          });
+          return;
+        }
+      }
+    });
+  }, FF_OAUTH_CLIENT_ID);
+}
+
 async function completeForceAuthSignIn(
   target: BaseTarget,
   page: Page,
@@ -24,13 +79,9 @@ async function completeForceAuthSignIn(
 ): Promise<void> {
   await signin.fillOutPasswordForm(creds.password);
   await expect(page).toHaveURL(/signin_token_code/);
-  let code = await target.emailClient.getVerifyLoginCode(creds.email);
+  const code = await target.emailClient.getVerifyLoginCode(creds.email);
   await signinTokenCode.fillOutCodeForm(code);
-
-  await signin.fillOutPasswordForm(creds.password);
-  await expect(page).toHaveURL(/signin_token_code/);
-  code = await target.emailClient.getVerifyLoginCode(creds.email);
-  await signinTokenCode.fillOutCodeForm(code);
+  await signin.checkWebChannelMessage(FirefoxCommand.Login);
 }
 
 const makeUid = () =>
@@ -52,6 +103,8 @@ test.describe('severity-1 #smoke', () => {
       testAccountTracker,
     }) => {
       const credentials = await testAccountTracker.signUpSync();
+
+      await actAsLegacyDesktop(page);
 
       await fxDesktopV3ForceAuth.openWithReplacementParams(credentials, {
         uid: undefined,
@@ -76,6 +129,8 @@ test.describe('severity-1 #smoke', () => {
     }) => {
       const credentials = await testAccountTracker.signUpSync();
 
+      await actAsLegacyDesktop(page);
+
       await fxDesktopV3ForceAuth.open(credentials);
       await completeForceAuthSignIn(target, page, signin, signinTokenCode, {
         email: credentials.email,
@@ -98,6 +153,7 @@ test.describe('severity-1 #smoke', () => {
     }) => {
       const credentials = await testAccountTracker.signUpSync();
       const uid = makeUid();
+      await actAsLegacyDesktop(page);
       await fxDesktopV3ForceAuth.openWithReplacementParams(credentials, {
         uid,
       });
@@ -126,6 +182,7 @@ test.describe('severity-1 #smoke', () => {
       const credentials = await testAccountTracker.signUpBlocked();
       const nonBlockedEmail = await testAccountTracker.generateEmail();
       const uid = makeUid();
+      await actAsLegacyDesktop(page);
       await fxDesktopV3ForceAuth.openWithReplacementParams(credentials, {
         uid,
       });
