@@ -102,8 +102,10 @@ state from the route.
   so a reload works. The secret keys are:
   - reset: `code`, `token`, `accountResetToken` and `recoveryKeyHint`.
     `execute` copies them into the history state of the next reset route. It
-    skips `/reset_password` and `/confirm_reset_password`. `stateFromRoute`
-    drops these keys and `kB` from the context.
+    skips `/reset_password`, `/confirm_reset_password` and the two
+    confirmation pages. `stateFromRoute` drops these keys and `kB` from the
+    context. For `/inline_totp_setup`, `execute` copies `sessionToken`,
+    `keyFetchToken` and `unwrapBKey` instead.
   - signup: `sessionToken`, `keyFetchToken`, `unwrapBKey` and `totp`.
     `execute` copies them into the history state for `/inline_totp_setup`,
     `/inline_recovery_setup`, `/signin_totp_code` and `/signin_token_code`.
@@ -148,33 +150,45 @@ events and the events of the recovery, cached sign-in and unblock pages
 ### Reset (`reset-slice.ts`)
 
 Flow keys: `reset`. `stateFromRoute` returns a state only when the history
-state has the fields that the route needs, for example `code` and `token`.
+state has the fields that the route needs, for example `code` and `token`. The
+two confirmation pages read the stored account, so their routes need no fields.
 
-| State                              | Route                                  | Event                                                | Next state or exit                                                                   |
-| ---------------------------------- | -------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| `resetPassword.enterEmail`         | `/reset_password`                      | `RESET_OTP_SENT`                                     | `resetPassword.confirmOtp`                                                           |
-| `resetPassword.confirmOtp`         | `/confirm_reset_password`              | `RESET_OTP_VERIFIED`                                 | `routeAfterResetOtp`: `confirmTotp`, `confirmRecoveryKey` or `newPassword`           |
-|                                    |                                        | `USE_DIFFERENT_ACCOUNT`                              | `resetPassword.done` to `/`                                                          |
-| `resetPassword.confirmTotp`        | `/confirm_totp_reset_password`         | `RESET_2FA_OK`                                       | `resetPassword.newPassword`                                                          |
-|                                    |                                        | `TROUBLE_WITH_CODE`                                  | `resetPassword.recoveryChoice`                                                       |
-|                                    |                                        | `USE_DIFFERENT_ACCOUNT`                              | `resetPassword.done` to `/`                                                          |
-| `resetPassword.recoveryChoice`     | `/reset_password_totp_recovery_choice` | `RECOVERY_METHODS_LOADED`, `RECOVERY_METHODS_FAILED` | `decideRecoveryChoice`: `enterEmail` (`INVALID_TOKEN`), `confirmBackupCode`, or stay |
-|                                    |                                        | `PHONE_CODE_SENT`                                    | `resetPassword.recoveryPhone`                                                        |
-|                                    |                                        | `CHOOSE_BACKUP_CODE`                                 | `resetPassword.confirmBackupCode`                                                    |
-| `resetPassword.recoveryPhone`      | `/reset_password_recovery_phone`       | `RESET_2FA_OK`                                       | `resetPassword.newPassword`                                                          |
-|                                    |                                        | `USE_BACKUP_CODE`                                    | `resetPassword.confirmBackupCode`                                                    |
-| `resetPassword.confirmBackupCode`  | `/confirm_backup_code_reset_password`  | `RESET_2FA_OK`                                       | `resetPassword.newPassword`                                                          |
-| `resetPassword.confirmRecoveryKey` | `/account_recovery_confirm_key`        | `RECOVERY_KEY_OK`                                    | `resetPassword.newPasswordWithKey`                                                   |
-|                                    |                                        | `RECOVERY_KEY_LOST`                                  | `confirmTotp` if `totpExists`, else `newPassword`                                    |
-| `resetPassword.newPassword`        | `/complete_reset_password`             | `USE_RECOVERY_KEY`                                   | `resetPassword.confirmRecoveryKey`                                                   |
-|                                    |                                        | `PASSWORD_RESET_OK`                                  | `resetPassword.done`                                                                 |
-| `resetPassword.newPasswordWithKey` | `/account_recovery_reset_password`     | `PASSWORD_RESET_OK`                                  | `resetPassword.done`                                                                 |
+| State                              | Route                                        | Event                                                | Next state or exit                                                                      |
+| ---------------------------------- | -------------------------------------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `resetPassword.enterEmail`         | `/reset_password`                            | `RESET_OTP_SENT`                                     | `resetPassword.confirmOtp`                                                              |
+| `resetPassword.confirmOtp`         | `/confirm_reset_password`                    | `RESET_OTP_VERIFIED`                                 | `routeAfterResetOtp`: `confirmTotp`, `confirmRecoveryKey` or `newPassword`              |
+|                                    |                                              | `USE_DIFFERENT_ACCOUNT`                              | `resetPassword.done` to `/`                                                             |
+| `resetPassword.confirmTotp`        | `/confirm_totp_reset_password`               | `RESET_2FA_OK`                                       | `resetPassword.newPassword`                                                             |
+|                                    |                                              | `TROUBLE_WITH_CODE`                                  | `resetPassword.recoveryChoice`                                                          |
+|                                    |                                              | `USE_DIFFERENT_ACCOUNT`                              | `resetPassword.done` to `/`                                                             |
+| `resetPassword.recoveryChoice`     | `/reset_password_totp_recovery_choice`       | `RECOVERY_METHODS_LOADED`, `RECOVERY_METHODS_FAILED` | `decideRecoveryChoice`: `enterEmail` (`INVALID_TOKEN`), `confirmBackupCode`, or stay    |
+|                                    |                                              | `PHONE_CODE_SENT`                                    | `resetPassword.recoveryPhone`                                                           |
+|                                    |                                              | `CHOOSE_BACKUP_CODE`                                 | `resetPassword.confirmBackupCode`                                                       |
+| `resetPassword.recoveryPhone`      | `/reset_password_recovery_phone`             | `RESET_2FA_OK`                                       | `resetPassword.newPassword`                                                             |
+|                                    |                                              | `USE_BACKUP_CODE`                                    | `resetPassword.confirmBackupCode`                                                       |
+| `resetPassword.confirmBackupCode`  | `/confirm_backup_code_reset_password`        | `RESET_2FA_OK`                                       | `resetPassword.newPassword`                                                             |
+| `resetPassword.confirmRecoveryKey` | `/account_recovery_confirm_key`              | `RECOVERY_KEY_OK`                                    | `resetPassword.newPasswordWithKey`                                                      |
+|                                    |                                              | `RECOVERY_KEY_LOST`                                  | `confirmTotp` if `totpExists`, else `newPassword`                                       |
+| `resetPassword.newPassword`        | `/complete_reset_password`                   | `USE_RECOVERY_KEY`                                   | `resetPassword.confirmRecoveryKey`                                                      |
+|                                    |                                              | `PASSWORD_RESET_OK`                                  | `resetPassword.done`                                                                    |
+| `resetPassword.newPasswordWithKey` | `/account_recovery_reset_password`           | `PASSWORD_RESET_OK`                                  | `resetPassword.done`                                                                    |
+| `resetPassword.confirmed`          | `/reset_password_verified`                   | `CONTINUE`                                           | stay and resolve OAuth, or `resetPassword.done` to `/settings` if not OAuth             |
+|                                    |                                              | `OAUTH_RESOLVED`                                     | stay and go to the RP, or `resetPassword.done` to `/settings` if no redirect            |
+|                                    |                                              | `OAUTH_FAILED`                                       | `resetPassword.done` to `/inline_totp_setup` (2FA is necessary), or stay with the error |
+| `resetPassword.confirmedWithKey`   | `/reset_password_with_recovery_key_verified` | `NEW_KEY_MISSING`                                    | `resetPassword.done` to `/settings` (Sync), or `resetPassword.confirmed`                |
+|                                    |                                              | `CONTINUE`                                           | stay and resolve OAuth (non-Sync), or `resetPassword.done` to `/settings` or `/signin`  |
+|                                    |                                              | `OAUTH_RESOLVED`                                     | stay and go to the RP                                                                   |
+|                                    |                                              | `OAUTH_FAILED`                                       | stay with the error                                                                     |
 
 Exit: `resetPassword.done` (`RESET_DONE`). `USE_DIFFERENT_ACCOUNT` goes to `/`.
 After `PASSWORD_RESET_OK`, `routeAfterResetComplete` picks `/signin`,
 `/reset_password_with_recovery_key_verified`, `/reset_password_verified`, or
 `/settings` with an `ALERT_SUCCESS`. It does not navigate on a Firefox mobile
 client after a recovery key reset.
+
+The confirmation pages stay in their state after a hard navigation, because the
+page can stay open. The redirects to `/signin` and `/` for missing account data
+do not go through the machine.
 
 ```mermaid
 stateDiagram-v2
@@ -187,6 +201,8 @@ stateDiagram-v2
   state "resetPassword.confirmRecoveryKey" as confirmRecoveryKey
   state "resetPassword.newPassword" as newPassword
   state "resetPassword.newPasswordWithKey" as newPasswordWithKey
+  state "resetPassword.confirmed" as confirmed
+  state "resetPassword.confirmedWithKey" as confirmedWithKey
   state "resetPassword.done" as done
   [*] --> enterEmail
   enterEmail --> confirmOtp: RESET_OTP_SENT
@@ -212,6 +228,11 @@ stateDiagram-v2
   newPassword --> confirmRecoveryKey: USE_RECOVERY_KEY
   newPassword --> done: PASSWORD_RESET_OK
   newPasswordWithKey --> done: PASSWORD_RESET_OK
+  confirmed --> confirmed: CONTINUE (OAuth), OAUTH_RESOLVED (redirect), OAUTH_FAILED (other error)
+  confirmed --> done: CONTINUE (not OAuth), OAUTH_RESOLVED (no redirect), OAUTH_FAILED (2FA)
+  confirmedWithKey --> confirmedWithKey: CONTINUE (OAuth non-Sync), OAUTH_RESOLVED, OAUTH_FAILED
+  confirmedWithKey --> confirmed: NEW_KEY_MISSING (non-Sync)
+  confirmedWithKey --> done: NEW_KEY_MISSING (Sync), CONTINUE (other cases)
   done --> [*]
 ```
 

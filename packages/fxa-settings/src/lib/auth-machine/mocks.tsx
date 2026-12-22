@@ -54,3 +54,8 @@ export function navigateCalls(navigate: jest.Mock) {
     { state: options?.state, replace: !!options?.replace },
   ]);
 }
+
+/** Drops undefined arguments; the executor passes more optional arguments than the pages do. */
+export function definedArgs(args: unknown[]) {
+  return args.filter((arg) => arg !== undefined);
+}

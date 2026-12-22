@@ -19,6 +19,8 @@ import { AuthError } from '../../../lib/oauth';
 import { useEffect, useState } from 'react';
 import GleanMetrics from '../../../lib/glean';
 import { currentAccount } from '../../../lib/cache';
+import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
+import { useAuthMachineFlow } from '../../../lib/auth-machine/flag';
 
 const ResetPasswordConfirmedContainer = ({
   integration,
@@ -34,6 +36,8 @@ const ResetPasswordConfirmedContainer = ({
   );
   const navigateWithQuery = useNavigateWithQuery();
   const sensitiveDataClient = useSensitiveDataClient();
+  const machine = useAuthMachine();
+  const machineOn = useAuthMachineFlow('reset');
   const [errorMessage, setErrorMessage] = useState('');
   const { uid, sessionToken, email, verified } = currentAccount() || {};
   const { keyFetchToken, unwrapBKey } =
@@ -95,6 +99,20 @@ const ResetPasswordConfirmedContainer = ({
   };
 
   const continueWithVerifiedSession = async () => {
+    if (machineOn && machine?.state) {
+      const { error } = await machine.send(
+        {
+          type: 'CONTINUE',
+          isOAuth: isOAuthIntegration(integration),
+          email,
+          uid,
+          verified,
+        },
+        { uid, sessionToken, keyFetchToken, unwrapBKey }
+      );
+      if (error) setErrorMessage(error.message);
+      return;
+    }
     if (isOAuthIntegration(integration)) {
       const { redirect, error } = await getOauthRedirect();
       if (error) {

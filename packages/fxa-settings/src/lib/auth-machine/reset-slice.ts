@@ -2,6 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+import { AuthUiErrors, type AuthUiError } from '../auth-errors/auth-errors';
 import { runEffects } from './effects';
 import {
   decideRecoveryChoice,
@@ -26,7 +27,9 @@ export type ResetStateName =
   | 'resetPassword.confirmBackupCode'
   | 'resetPassword.confirmRecoveryKey'
   | 'resetPassword.newPassword'
-  | 'resetPassword.newPasswordWithKey';
+  | 'resetPassword.newPasswordWithKey'
+  | 'resetPassword.confirmed'
+  | 'resetPassword.confirmedWithKey';
 
 /** The state after a transition that leaves the reset routes. */
 export const RESET_DONE = 'resetPassword.done';
@@ -49,6 +52,8 @@ const RESET_TOKEN_KEYS = [
 ];
 // kB stays in sensitiveDataClient, so it is never copied into state either.
 const SECRET_KEYS = [...RESET_TOKEN_KEYS, 'kB'];
+// /inline_totp_setup reads these from history state.
+const SESSION_TOKEN_KEYS = ['sessionToken', 'keyFetchToken', 'unwrapBKey'];
 
 // The fields each page hands on. A stale totpExists would ask for 2FA twice.
 const KEY_RESET_FIELDS = [
@@ -60,7 +65,12 @@ const KEY_RESET_FIELDS = [
 ];
 const RESET_FIELDS = [...KEY_RESET_FIELDS, 'recoveryKeyExists', 'uid'];
 
-const TOKEN_FREE_ROUTES = ['/reset_password', '/confirm_reset_password'];
+const TOKEN_FREE_ROUTES = [
+  '/reset_password',
+  '/confirm_reset_password',
+  '/reset_password_verified',
+  '/reset_password_with_recovery_key_verified',
+];
 
 const hasCodeAndToken = (s: Fields) => !!(s.code && s.token);
 
@@ -100,6 +110,15 @@ const ROUTES: Record<
   '/account_recovery_reset_password': {
     name: 'resetPassword.newPasswordWithKey',
     isValid: (s) => !!(s.accountResetToken && s.email && s.recoveryKeyId),
+  },
+  // These two pages read the stored account, not history state.
+  '/reset_password_verified': {
+    name: 'resetPassword.confirmed',
+    isValid: () => true,
+  },
+  '/reset_password_with_recovery_key_verified': {
+    name: 'resetPassword.confirmedWithKey',
+    isValid: () => true,
   },
 };
 
@@ -146,9 +165,27 @@ function leave(...effects: AuthEffect[]): Transition {
   return { state: { name: RESET_DONE }, effects };
 }
 
+// The page can stay open after a hard navigation, so its state must still accept CONTINUE.
+function redirectToRp(
+  name: ResetStateName,
+  context: Fields,
+  redirect: unknown
+): Transition {
+  return {
+    state: { name, context },
+    effects: [{ type: 'HARD_NAVIGATE', to: redirect as string }],
+  };
+}
+
 const toEnterEmail: Transition = {
   state: { name: 'resetPassword.enterEmail', context: {} },
   effects: [{ type: 'NAVIGATE', to: '/reset_password', withQuery: true }],
+};
+
+const RESET_COMPLETE_ALERT: AuthEffect = {
+  type: 'ALERT_SUCCESS',
+  ftlId: 'reset-password-complete-header',
+  fallback: 'Your password has been reset',
 };
 
 function afterResetComplete(
@@ -194,14 +231,12 @@ function afterResetComplete(
         withQuery: true,
       });
     case '/settings':
-      return leave(
-        {
-          type: 'ALERT_SUCCESS',
-          ftlId: 'reset-password-complete-header',
-          fallback: 'Your password has been reset',
-        },
-        { type: 'NAVIGATE', to: route, replace: true, withQuery: true }
-      );
+      return leave(RESET_COMPLETE_ALERT, {
+        type: 'NAVIGATE',
+        to: route,
+        replace: true,
+        withQuery: true,
+      });
   }
 }
 
@@ -324,6 +359,83 @@ export function reduceReset(
       return afterResetComplete(context, event, facts, false);
     case 'resetPassword.newPasswordWithKey PASSWORD_RESET_OK':
       return afterResetComplete(context, event, facts, true);
+
+    case 'resetPassword.confirmed CONTINUE':
+      if (!payload.isOAuth) {
+        return leave({ type: 'NAVIGATE', to: '/settings', withQuery: true });
+      }
+      return {
+        state: {
+          name: 'resetPassword.confirmed',
+          context: pick(payload, ['email', 'uid', 'verified']),
+        },
+        effects: [{ type: 'RESOLVE_OAUTH' }],
+      };
+    case 'resetPassword.confirmed OAUTH_RESOLVED':
+      return payload.redirect
+        ? redirectToRp('resetPassword.confirmed', context, payload.redirect)
+        : leave({ type: 'NAVIGATE', to: '/settings', withQuery: true });
+    case 'resetPassword.confirmed OAUTH_FAILED':
+      if (
+        payload.errno === AuthUiErrors.TOTP_REQUIRED.errno ||
+        payload.errno === AuthUiErrors.INSUFFICIENT_ACR_VALUES.errno
+      ) {
+        return leave({
+          type: 'NAVIGATE',
+          to: '/inline_totp_setup',
+          state: context,
+          withQuery: true,
+        });
+      }
+      return {
+        state: { name: 'resetPassword.confirmed', context },
+        effects: [{ type: 'LOG_LOGIN_ERROR' }],
+      };
+
+    case 'resetPassword.confirmedWithKey NEW_KEY_MISSING':
+      return {
+        state: {
+          name: payload.isSync ? RESET_DONE : 'resetPassword.confirmed',
+        },
+        effects: [
+          {
+            type: 'NAVIGATE',
+            to: payload.isSync ? '/settings' : '/reset_password_verified',
+            replace: true,
+            withQuery: true,
+          },
+          RESET_COMPLETE_ALERT,
+        ],
+      };
+    case 'resetPassword.confirmedWithKey CONTINUE':
+      if (!payload.isOAuth || payload.isSync) {
+        return leave({
+          type: 'NAVIGATE',
+          to: '/settings',
+          replace: true,
+          withQuery: true,
+        });
+      }
+      if (!payload.hasSession) {
+        return leave({
+          type: 'NAVIGATE',
+          to: '/signin',
+          replace: true,
+          withQuery: true,
+        });
+      }
+      return {
+        state: { name: 'resetPassword.confirmedWithKey', context },
+        effects: [{ type: 'RESOLVE_OAUTH' }],
+      };
+    case 'resetPassword.confirmedWithKey OAUTH_RESOLVED':
+      return redirectToRp(
+        'resetPassword.confirmedWithKey',
+        context,
+        payload.redirect
+      );
+    case 'resetPassword.confirmedWithKey OAUTH_FAILED':
+      return stay('resetPassword.confirmedWithKey', context);
   }
   return null;
 }
@@ -341,7 +453,7 @@ export const resetSlice: AuthMachineSlice = {
   reduce(state, event, facts) {
     return reduceReset(state, event, (facts ?? {}) as ResetFacts);
   },
-  execute(transition, _event, secrets, env) {
+  async execute(transition, event, secrets, env) {
     const tokens = Object.fromEntries(
       RESET_TOKEN_KEYS.filter((key) => secrets[key] !== undefined).map(
         (key) => [key, secrets[key]]
@@ -349,14 +461,24 @@ export const resetSlice: AuthMachineSlice = {
     );
     // Tokens ride in history state, as today, so a reload keeps working.
     // A page must pass them on each event that moves on, or the next route has no state.
-    const effects = transition.effects.map((effect) =>
-      effect.type === 'NAVIGATE' &&
-      effect.state &&
-      ROUTES[effect.to] &&
-      !TOKEN_FREE_ROUTES.includes(effect.to)
-        ? { ...effect, state: { ...(effect.state as Fields), ...tokens } }
-        : effect
-    );
-    return runEffects(effects, secrets, env);
+    const effects = transition.effects.map((effect) => {
+      if (effect.type !== 'NAVIGATE' || !effect.state) return effect;
+      const state = effect.state as Fields;
+      if (effect.to === '/inline_totp_setup') {
+        return {
+          ...effect,
+          state: { ...state, ...pick(secrets, SESSION_TOKEN_KEYS) },
+        };
+      }
+      return ROUTES[effect.to] && !TOKEN_FREE_ROUTES.includes(effect.to)
+        ? { ...effect, state: { ...state, ...tokens } }
+        : effect;
+    });
+    const result = await runEffects(effects, secrets, env);
+    // An errno lookup loses OAuth errors, so return the original for the page to show.
+    if (event.type === 'OAUTH_FAILED' && transition.state.name !== RESET_DONE) {
+      return { error: (secrets.oauth as { error: AuthUiError }).error };
+    }
+    return result;
   },
 };
