@@ -80,7 +80,8 @@ export const globalTypes = {
       title: 'Footer',
       items: [
         { value: 'legacy', title: 'Footer: Legacy' },
-        { value: 'nova', title: 'Footer: Nova' },
+        { value: 'nova', title: 'Footer: Nova (Settings only)' },
+        { value: 'nova-auth', title: 'Footer: Nova (Settings and auth)' },
       ],
       dynamicTitle: true,
     },
@@ -126,7 +127,9 @@ export const decorators: Decorator[] = [
   },
   (Story, context) => {
     // Set during render, before stories call mockAppContext().
-    storybookNovaFooter.on = context.globals['footer'] === 'nova';
+    const footer = context.globals['footer'];
+    storybookNovaFooter.auth = footer === 'nova-auth';
+    storybookNovaFooter.on = footer === 'nova' || storybookNovaFooter.auth;
     if (!storybookNovaFooter.on) return <Story />;
     return (
       <NovaFooterOn>

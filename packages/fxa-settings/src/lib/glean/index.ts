@@ -597,12 +597,6 @@ const recordEventMetric = async (
         reason: gleanPingMetrics?.event?.['reason'] || '',
       });
       break;
-    case 'footer_language_change':
-      footer.languageChange.record({
-        page: gleanPingMetrics?.event?.['page'] || '',
-        locale: gleanPingMetrics?.event?.['locale'] || '',
-      });
-      break;
     case 'footer_theme_change':
       footer.themeChange.record({
         page: gleanPingMetrics?.event?.['page'] || '',

@@ -10,25 +10,7 @@ import { Footer } from './index';
 
 jest.mock('../../lib/glean', () => ({
   __esModule: true,
-  default: { footer: { languageChange: jest.fn(), themeChange: jest.fn() } },
-}));
-
-const mockSwitchLocale = jest.fn();
-const mockClearLocalePreference = jest.fn();
-
-jest.mock('../../lib/hooks/useLocaleManager', () => ({
-  useLocaleManager: () => ({
-    currentLocale: 'es',
-    availableLocales: [
-      { code: 'en', name: 'English', nativeName: 'English', rtl: false },
-      { code: 'es', name: 'Spanish', nativeName: 'Español', rtl: false },
-      { code: 'he', name: 'Hebrew', nativeName: 'עברית', rtl: true },
-    ],
-    switchLocale: mockSwitchLocale,
-    clearLocalePreference: mockClearLocalePreference,
-    isUsingBrowserDefault: false,
-    isLoading: false,
-  }),
+  default: { footer: { themeChange: jest.fn() } },
 }));
 
 const mockSetThemePreference = jest.fn();
@@ -53,11 +35,8 @@ jest.mock('../../models', () => ({
   }),
 }));
 
-const setFlags = (showLocaleToggle: boolean, darkMode: boolean) =>
-  mockUseConfig.mockReturnValue({
-    featureFlags: { showLocaleToggle },
-    darkMode: { enabled: darkMode },
-  });
+const setDarkMode = (enabled: boolean) =>
+  mockUseConfig.mockReturnValue({ darkMode: { enabled } });
 
 const hrefs = (nav: HTMLElement) =>
   within(nav)
@@ -68,7 +47,7 @@ describe('Footer', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     mockTheme = { themePreference: 'system', effectiveTheme: 'light' };
-    setFlags(true, true);
+    setDarkMode(true);
   });
 
   afterEach(() => {
@@ -113,37 +92,19 @@ describe('Footer', () => {
     );
   });
 
-  it('names the menus Language and Theme', () => {
-    renderWithLocalizationProvider(<Footer page="auth" />);
+  it('offers the theme menu only', () => {
+    renderWithLocalizationProvider(<Footer page="settings" />);
 
-    expect(
-      screen.getByRole('combobox', { name: 'Language' })
-    ).toBeInTheDocument();
-    expect(screen.getByRole('combobox', { name: 'Theme' })).toBeInTheDocument();
+    expect(screen.getAllByRole('combobox')).toEqual([
+      screen.getByRole('combobox', { name: 'Theme' }),
+    ]);
   });
 
-  it.each([
-    ['Language', false, true],
-    ['Theme', true, false],
-  ])(
-    'hides the %s menu when its flag is off',
-    (name, showLocaleToggle, darkMode) => {
-      setFlags(showLocaleToggle, darkMode);
-      renderWithLocalizationProvider(<Footer page="auth" />);
+  it('hides the theme menu when dark mode is off', () => {
+    setDarkMode(false);
+    renderWithLocalizationProvider(<Footer page="settings" />);
 
-      expect(screen.queryByRole('combobox', { name })).not.toBeInTheDocument();
-    }
-  );
-
-  it('lists Browser default first, then native names only', () => {
-    renderWithLocalizationProvider(<Footer page="auth" />);
-
-    const select = screen.getByRole('combobox', { name: 'Language' });
-    expect(
-      within(select)
-        .getAllByRole('option')
-        .map((option) => option.textContent)
-    ).toEqual(['Browser default', 'English', 'Español', 'עברית']);
+    expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
   });
 
   it.each([
@@ -156,7 +117,7 @@ describe('Footer', () => {
       window.matchMedia = jest
         .fn()
         .mockReturnValue({ matches: effectiveTheme === 'dark' });
-      renderWithLocalizationProvider(<Footer page="auth" />);
+      renderWithLocalizationProvider(<Footer page="settings" />);
 
       const select = screen.getByRole('combobox', { name: 'Theme' });
       expect(select.nextElementSibling).toHaveTextContent(face, {
@@ -170,7 +131,7 @@ describe('Footer', () => {
 
   it('theme face shows Dark for a stored dark preference', () => {
     mockTheme = { themePreference: 'dark', effectiveTheme: 'dark' };
-    renderWithLocalizationProvider(<Footer page="auth" />);
+    renderWithLocalizationProvider(<Footer page="settings" />);
 
     const select = screen.getByRole('combobox', { name: 'Theme' });
     expect(select).toHaveValue('dark');
@@ -180,7 +141,7 @@ describe('Footer', () => {
   it('system option names the OS theme, not a picked one', () => {
     // jsdom has no matchMedia, so the OS theme resolves to light.
     mockTheme = { themePreference: 'dark', effectiveTheme: 'dark' };
-    renderWithLocalizationProvider(<Footer page="auth" />);
+    renderWithLocalizationProvider(<Footer page="settings" />);
 
     const select = screen.getByRole('combobox', { name: 'Theme' });
     expect(within(select).getAllByRole('option')[0]).toHaveTextContent(
@@ -189,7 +150,7 @@ describe('Footer', () => {
   });
 
   it('applies the picked theme', async () => {
-    renderWithLocalizationProvider(<Footer page="auth" />);
+    renderWithLocalizationProvider(<Footer page="settings" />);
 
     await userEvent.selectOptions(
       screen.getByRole('combobox', { name: 'Theme' }),
@@ -199,70 +160,7 @@ describe('Footer', () => {
     expect(mockSetThemePreference).toHaveBeenCalledWith('dark');
   });
 
-  it('switches to the picked locale', async () => {
-    renderWithLocalizationProvider(<Footer page="auth" />);
-
-    await userEvent.selectOptions(
-      screen.getByRole('combobox', { name: 'Language' }),
-      'en'
-    );
-
-    expect(mockSwitchLocale).toHaveBeenCalledWith('en');
-  });
-
-  it('clears the locale preference for Browser default', async () => {
-    renderWithLocalizationProvider(<Footer page="auth" />);
-
-    await userEvent.selectOptions(
-      screen.getByRole('combobox', { name: 'Language' }),
-      'browser-default'
-    );
-
-    expect(mockClearLocalePreference).toHaveBeenCalledTimes(1);
-  });
-
-  it('refocuses the language select after a locale switch', async () => {
-    const { unmount } = renderWithLocalizationProvider(<Footer page="auth" />);
-    await userEvent.selectOptions(
-      screen.getByRole('combobox', { name: 'Language' }),
-      'en'
-    );
-    // The real switch remounts the app through a key change.
-    unmount();
-    renderWithLocalizationProvider(<Footer page="auth" />);
-
-    expect(screen.getByRole('combobox', { name: 'Language' })).toHaveFocus();
-  });
   describe('metrics', () => {
-    it.each(['auth', 'settings'] as const)(
-      'records the picked locale on the %s footer',
-      async (page) => {
-        renderWithLocalizationProvider(<Footer {...{ page }} />);
-
-        await userEvent.selectOptions(
-          screen.getByRole('combobox', { name: 'Language' }),
-          'en'
-        );
-
-        expect(GleanMetrics.footer.languageChange).toHaveBeenCalledWith({
-          event: { page, locale: 'en' },
-        });
-      }
-    );
-
-    it('records browser_default when Browser default is picked', async () => {
-      renderWithLocalizationProvider(<Footer page="auth" />);
-
-      await userEvent.selectOptions(
-        screen.getByRole('combobox', { name: 'Language' }),
-        'browser-default'
-      );
-
-      expect(GleanMetrics.footer.languageChange).toHaveBeenCalledWith({
-        event: { page: 'auth', locale: 'browser_default' },
-      });
-    });
-
     it.each(['auth', 'settings'] as const)(
       'records the picked theme on the %s footer',
       async (page) => {
@@ -294,12 +192,7 @@ describe('Footer', () => {
           el.getAttribute('data-glean-type'),
         ]);
         expect(tagged).toEqual(
-          [
-            'footer_logo',
-            ...links,
-            'footer_language_menu',
-            'footer_theme_menu',
-          ].map((id) => [id, page])
+          ['footer_logo', ...links, 'footer_theme_menu'].map((id) => [id, page])
         );
       }
     );
@@ -355,7 +248,7 @@ describe('Footer', () => {
 
     it('stays on one row when both groups fit', () => {
       setWidths(375, 200, 88);
-      renderWithLocalizationProvider(<Footer page="auth" />);
+      renderWithLocalizationProvider(<Footer page="settings" />);
 
       expect(screen.getByTestId('footer-row')).not.toHaveAttribute(
         'data-stacked'
@@ -364,7 +257,7 @@ describe('Footer', () => {
 
     it('stacks when the row overflows', () => {
       setWidths(375, 300, 88);
-      renderWithLocalizationProvider(<Footer page="auth" />);
+      renderWithLocalizationProvider(<Footer page="settings" />);
 
       expect(screen.getByTestId('footer-row')).toHaveAttribute(
         'data-stacked',
@@ -372,10 +265,10 @@ describe('Footer', () => {
       );
     });
 
-    it('never stacks without menus', () => {
-      setFlags(false, false);
+    it('never stacks without the theme menu', () => {
+      setDarkMode(false);
       setWidths(100, 300, 0);
-      renderWithLocalizationProvider(<Footer page="auth" />);
+      renderWithLocalizationProvider(<Footer page="settings" />);
 
       expect(screen.getByTestId('footer-row')).not.toHaveAttribute(
         'data-stacked'

@@ -7,25 +7,6 @@
 import EventMetricType from '@mozilla/glean/private/metrics/event';
 
 /**
- * User picked a page language from the footer language menu.
- *
- * Generated from `footer.language_change`.
- */
-export const languageChange = new EventMetricType<{
-  locale?: string;
-  page?: string;
-}>(
-  {
-    category: 'footer',
-    name: 'language_change',
-    sendInPings: ['events'],
-    lifetime: 'ping',
-    disabled: false,
-  },
-  ['locale', 'page']
-);
-
-/**
  * User picked a theme from the footer theme menu.
  *
  * Generated from `footer.theme_change`.

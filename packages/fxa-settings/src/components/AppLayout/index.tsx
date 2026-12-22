@@ -104,8 +104,9 @@ export const AppLayout = ({
   const favicon = cmsInfo?.shared?.favicon;
 
   const showLocaleToggle = config.featureFlags?.showLocaleToggle;
-  const showDarkModeToggle = config.darkMode?.enabled;
   const novaFooter = config.featureFlags?.novaFooter && isNovaTheme();
+  // With the Nova footer on, the theme choice lives in the Settings footer.
+  const showDarkModeToggle = config.darkMode?.enabled && !novaFooter;
   const novaFooterAuth = config.featureFlags?.novaFooterAuth;
 
   // The mobile pairing screens carry their own Firefox lockup instead of the

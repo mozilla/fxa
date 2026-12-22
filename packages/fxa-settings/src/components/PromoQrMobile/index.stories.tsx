@@ -60,7 +60,7 @@ export const TreatmentB = story('treatment-b');
 // Three lines, the longest string in the experiment.
 export const TreatmentA = story('treatment-a');
 
-// Wires the promo anchor, so with the Footer toolbar on Nova the promo rides above the footer.
+// Wires the promo anchor, so with the Footer toolbar on "Nova (Settings and auth)" the promo rides above the footer.
 const AppLayoutStory = ({
   splitLayout,
   children,
@@ -89,7 +89,7 @@ export const WithCardAppLayout = () => (
   </AppLayoutStory>
 );
 
-// Taller than the screen: with the Nova footer, the promo stays 2rem above the screen bottom, then rests 2rem above the footer.
+// Taller than the screen: with the Nova auth footer, the promo stays 2rem above the screen bottom, then rests 2rem above the footer.
 export const WithCardAppLayoutLongContent = () => (
   <AppLayoutStory>
     <h1 className="card-header">Sign in</h1>

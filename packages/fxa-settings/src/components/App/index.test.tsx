@@ -926,6 +926,7 @@ describe('AuthAndAccountSetupRoutes', () => {
       isSync: () => false,
       isDesktopSync: () => false,
       isFirefoxClientServiceRelay: () => false,
+      isFirefoxMobileClient: () => false,
       getCmsInfo: () => undefined,
       getLegalTerms: () => undefined,
       data: { context: {} },

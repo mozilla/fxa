@@ -32,7 +32,7 @@ export const DarkModeNotice = () => {
       content={{
         localizedDescription: ftlMsgResolver.getMsg(
           'dark-mode-notice-description',
-          'Mozilla account pages now follow your device’s theme preference.'
+          'Mozilla account pages now follow your device’s theme preference. You can change the theme at the bottom of the page.'
         ),
       }}
       gleanId="dark_mode_notice"

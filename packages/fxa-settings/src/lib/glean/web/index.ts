@@ -31,7 +31,6 @@ export const stringEventExtraPropertyNames = [
   'cause',
   'flow',
   'page',
-  'locale',
   'theme',
 ] as const;
 
@@ -225,7 +224,6 @@ export const eventsMap = {
   },
 
   footer: {
-    languageChange: 'footer_language_change',
     themeChange: 'footer_theme_change',
   },
 

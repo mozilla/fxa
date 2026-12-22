@@ -238,7 +238,7 @@ function mockExperiment() {
 }
 
 // Storybook's Footer toolbar sets this; tests leave it off.
-export const storybookNovaFooter = { on: false };
+export const storybookNovaFooter = { on: false, auth: false };
 
 export function withStorybookNovaFooter(config: Config): Config {
   if (!storybookNovaFooter.on) return config;
@@ -247,8 +247,7 @@ export function withStorybookNovaFooter(config: Config): Config {
     featureFlags: {
       ...config.featureFlags,
       novaFooter: true,
-      novaFooterAuth: true,
-      showLocaleToggle: true,
+      novaFooterAuth: storybookNovaFooter.auth,
     },
     darkMode: { enabled: true },
   };

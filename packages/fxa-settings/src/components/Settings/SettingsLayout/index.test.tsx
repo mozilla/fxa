@@ -120,7 +120,7 @@ it('shows the dark mode notice inside the main content', async () => {
 
   expect(screen.getByTestId('main')).toContainElement(
     await screen.findByText(
-      'Mozilla account pages now follow your device’s theme preference.'
+      'Mozilla account pages now follow your device’s theme preference. You can change the theme at the bottom of the page.'
     )
   );
 });

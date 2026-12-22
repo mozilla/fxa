@@ -2,24 +2,15 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import React, {
-  RefObject,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from 'react';
+import React, { RefObject, useLayoutEffect, useRef, useState } from 'react';
 import classNames from 'classnames';
 import { ReactComponent as MozillaWordmark } from '@fxa/shared/assets/images/moz-logo-bw-rgb.svg';
 import { ReactComponent as MozillaMark } from '@fxa/shared/assets/images/moz-m-logo.svg';
 import LinkExternal from 'fxa-react/components/LinkExternal';
 import { FtlMsg } from 'fxa-react/lib/utils';
 import { useConfig, useFtlMsgResolver, useTheme } from '../../models';
-import { useLocaleManager } from '../../lib/hooks';
-import { getBrowserDefaultLocaleInfo } from '../../lib/locales';
 import { getSystemTheme, ThemePreference } from '../../lib/theme-storage';
 import GleanMetrics from '../../lib/glean';
-import { ReactComponent as GlobeIcon } from '../Icons/nova/globe.min.svg';
 import { ReactComponent as SunIcon } from '../Icons/nova/sun.min.svg';
 import { ReactComponent as NightModeIcon } from '../Icons/nova/night-mode.min.svg';
 
@@ -27,12 +18,7 @@ type FooterPage = 'auth' | 'settings';
 
 const MOZILLA_URL =
   'https://www.mozilla.org/about/?utm_source=firefox-accounts&utm_medium=Referral';
-const BROWSER_DEFAULT_VALUE = 'browser-default';
-const LOCALE_SELECT_ID = 'footer-locale-select';
 const THEME_SELECT_ID = 'footer-theme-select';
-
-// A locale switch remounts the app, so the focus intent must outlive the component.
-let refocusAfterLocaleSwitch = false;
 
 const NAV: Record<
   FooterPage,
@@ -87,13 +73,11 @@ const NAV: Record<
   },
 };
 
-const ICON_CLASSES = 'w-4 h-4 shrink-0';
-// The sun and moon glyphs sit inside a padded 20px viewBox, so they draw at 20px to match the globe.
 const THEME_ICON_CLASSES = 'w-5 h-5 shrink-0';
 const MENU_FACE_CLASSES =
   'flex items-center justify-center gap-2 h-10 min-w-10 tablet:h-8 tablet:min-w-0 tablet:px-3 rounded-full text-default text-[13px] font-semibold peer-hover:bg-hover-tint peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-blue-500 nova:peer-focus-visible:outline-focus';
 const SELECT_CLASSES =
-  'peer absolute inset-0 w-full h-full opacity-0 text-base cursor-pointer disabled:cursor-not-allowed';
+  'peer absolute inset-0 w-full h-full opacity-0 text-base cursor-pointer';
 
 export const Footer = ({
   page,
@@ -104,7 +88,6 @@ export const Footer = ({
 }) => {
   const config = useConfig();
   const ftlMsgResolver = useFtlMsgResolver();
-  const showLocale = !!config.featureFlags?.showLocaleToggle;
   const showTheme = !!config.darkMode?.enabled;
   const { label, links } = NAV[page];
   const rowRef = useRef<HTMLDivElement>(null);
@@ -176,14 +159,9 @@ export const Footer = ({
             </ul>
           </nav>
         </div>
-        {(showLocale || showTheme) && (
-          <div
-            ref={endRef}
-            data-testid="footer-end"
-            className="flex items-center gap-1 w-max shrink-0"
-          >
-            {showLocale && <LanguageMenu {...{ page }} />}
-            {showTheme && <ThemeMenu {...{ page }} />}
+        {showTheme && (
+          <div ref={endRef} data-testid="footer-end" className="w-max shrink-0">
+            <ThemeMenu {...{ page }} />
           </div>
         )}
       </div>
@@ -244,91 +222,6 @@ const Menu = ({
     </div>
   </div>
 );
-
-const LanguageMenu = ({ page }: { page: FooterPage }) => {
-  const ftlMsgResolver = useFtlMsgResolver();
-  const selectRef = useRef<HTMLSelectElement>(null);
-  const {
-    currentLocale,
-    availableLocales,
-    switchLocale,
-    clearLocalePreference,
-    isUsingBrowserDefault,
-    isLoading,
-  } = useLocaleManager();
-
-  useEffect(() => {
-    if (refocusAfterLocaleSwitch) {
-      refocusAfterLocaleSwitch = false;
-      selectRef.current?.focus();
-    }
-  }, []);
-
-  const handleChange = async (event: React.ChangeEvent<HTMLSelectElement>) => {
-    const newLocale = event.target.value;
-    if (newLocale === BROWSER_DEFAULT_VALUE) {
-      GleanMetrics.footer.languageChange({
-        event: { page, locale: 'browser_default' },
-      });
-      refocusAfterLocaleSwitch = true;
-      await clearLocalePreference();
-    } else if (newLocale && newLocale !== currentLocale) {
-      GleanMetrics.footer.languageChange({
-        event: { page, locale: newLocale },
-      });
-      refocusAfterLocaleSwitch = true;
-      await switchLocale(newLocale);
-    }
-  };
-
-  // Same as LocaleToggle: with no stored choice, show the browser locale.
-  const currentValue = isUsingBrowserDefault
-    ? getBrowserDefaultLocaleInfo()?.code || currentLocale
-    : currentLocale;
-  const current = availableLocales.find(({ code }) => code === currentLocale);
-
-  return (
-    <Menu
-      id={LOCALE_SELECT_ID}
-      label={ftlMsgResolver.getMsg(
-        'footer-preferences-button-language',
-        'Language'
-      )}
-      face={
-        <>
-          <GlobeIcon className={ICON_CLASSES} />
-          <span lang={currentLocale} className="hidden tablet:inline">
-            {current?.nativeName || currentLocale}
-          </span>
-        </>
-      }
-    >
-      <select
-        ref={selectRef}
-        id={LOCALE_SELECT_ID}
-        data-testid={LOCALE_SELECT_ID}
-        data-glean-id="footer_language_menu"
-        data-glean-type={page}
-        value={currentValue}
-        onChange={handleChange}
-        disabled={isLoading}
-        className={SELECT_CLASSES}
-      >
-        <option value={BROWSER_DEFAULT_VALUE}>
-          {ftlMsgResolver.getMsg(
-            'locale-toggle-browser-default',
-            'Browser default'
-          )}
-        </option>
-        {availableLocales.map(({ code, nativeName }) => (
-          <option key={code} value={code} lang={code}>
-            {nativeName}
-          </option>
-        ))}
-      </select>
-    </Menu>
-  );
-};
 
 const ThemeMenu = ({ page }: { page: FooterPage }) => {
   const ftlMsgResolver = useFtlMsgResolver();

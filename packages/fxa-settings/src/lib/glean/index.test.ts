@@ -973,19 +973,6 @@ describe('lib/glean', () => {
     });
 
     describe('footer', () => {
-      it('records footer_language_change with the page and locale', async () => {
-        const spy = sandbox.spy(footer.languageChange, 'record');
-        GleanMetrics.footer.languageChange({
-          event: { page: 'settings', locale: 'fr' },
-        });
-        await GleanMetrics.isDone();
-        sinon.assert.calledWith(setEventNameStub, 'footer_language_change');
-        sinon.assert.calledOnceWithExactly(spy, {
-          page: 'settings',
-          locale: 'fr',
-        });
-      });
-
       it('records footer_theme_change with the page and theme', async () => {
         const spy = sandbox.spy(footer.themeChange, 'record');
         GleanMetrics.footer.themeChange({

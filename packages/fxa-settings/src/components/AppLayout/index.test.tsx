@@ -579,6 +579,30 @@ describe('<AppLayout />', () => {
       }
     );
 
+    it.each([
+      { layout: 'default', splitLayout: false },
+      { layout: 'split', splitLayout: true },
+    ])(
+      'offers no theme choice on auth pages with novaFooterAuth off ($layout layout)',
+      ({ splitLayout }) => {
+        const { useConfig } = require('../../models/hooks');
+        useConfig.mockReturnValue({
+          featureFlags: { novaFooter: true, showLocaleToggle: true },
+          darkMode: { enabled: true },
+        });
+
+        renderWithLocalizationProvider(
+          <AppLayout title="Page title" splitLayout={splitLayout}>
+            <p>Hello, world!</p>
+          </AppLayout>
+        );
+
+        expect(screen.getAllByRole('combobox')).toEqual([
+          screen.getByTestId('locale-select'),
+        ]);
+      }
+    );
+
     it('keeps the legacy footer on auth pages when the Nova theme is off', () => {
       delete document.documentElement.dataset.theme;
       const { useConfig } = require('../../models/hooks');
