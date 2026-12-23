@@ -306,6 +306,46 @@ describe('BackupPhoneSubRow', () => {
   });
 });
 
+describe('recovery icons under the Nova theme', () => {
+  beforeEach(() => {
+    document.documentElement.dataset.theme = 'nova';
+  });
+  afterEach(() => {
+    delete document.documentElement.dataset.theme;
+  });
+
+  it.each([
+    {
+      name: 'Backup authentication codes enabled',
+      row: <BackupCodesSubRow numCodesAvailable={5} onCtaClick={jest.fn()} />,
+    },
+    {
+      name: 'Backup authentication codes disabled',
+      row: <BackupCodesSubRow numCodesAvailable={0} onCtaClick={jest.fn()} />,
+    },
+    {
+      name: 'Recovery SMS enabled',
+      row: (
+        <BackupPhoneSubRow
+          phoneNumber={MOCK_MASKED_NATIONAL_FORMAT_PHONE_NUMBER}
+          onCtaClick={jest.fn()}
+        />
+      ),
+    },
+    {
+      name: 'Recovery SMS Disabled',
+      row: <BackupPhoneSubRow onCtaClick={jest.fn()} />,
+    },
+  ])('renders "$name" at 16px with no margin', ({ name, row }) => {
+    renderWithLocalizationProvider(row);
+    expect(screen.getByRole('img', { name })).toHaveClass(
+      'nova:h-4',
+      'nova:w-4',
+      'nova:m-0'
+    );
+  });
+});
+
 describe('PasskeySubRow', () => {
   const mockPasskey: Passkey = {
     credentialId: 'passkey-1',

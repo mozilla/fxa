@@ -214,6 +214,9 @@ const SubRow = ({
   );
 };
 
+const RECOVERY_ICON_CLASSES =
+  'ms-1.5 me-2.5 my-0.5 h-5 w-5 nova:m-0 nova:h-4 nova:w-4';
+
 export const BackupCodesSubRow = ({
   numCodesAvailable,
   onCtaClick,
@@ -223,9 +226,9 @@ export const BackupCodesSubRow = ({
   const ftlMsgResolver = useFtlMsgResolver();
   const hasCodesRemaining = !!numCodesAvailable && numCodesAvailable > 0;
   const icon = hasCodesRemaining ? (
-    <BackupCodesIcon className="-ms-1 -my-2 scale-50 nova:scale-75 nova:-mx-1.5" />
+    <BackupCodesIcon className={RECOVERY_ICON_CLASSES} />
   ) : (
-    <BackupCodesDisabledIcon className="-ms-1 -my-2 scale-50" />
+    <BackupCodesDisabledIcon className={RECOVERY_ICON_CLASSES} />
   );
   const message = hasCodesRemaining ? (
     <FtlMsg id="tfa-row-backup-codes-available-v2" vars={{ numCodesAvailable }}>
@@ -286,9 +289,9 @@ export const BackupPhoneSubRow = ({
   const ftlMsgResolver = useFtlMsgResolver();
   const hasPhoneNumber = !!phoneNumber;
   const icon = hasPhoneNumber ? (
-    <BackupRecoverySmsIcon className="-ms-1 -my-2 scale-50 nova:scale-75 nova:-mx-1.5" />
+    <BackupRecoverySmsIcon className={RECOVERY_ICON_CLASSES} />
   ) : (
-    <BackupRecoverySmsDisabledIcon className="-ms-1 -my-2 scale-50" />
+    <BackupRecoverySmsDisabledIcon className={RECOVERY_ICON_CLASSES} />
   );
   const message = hasPhoneNumber ? (
     // Phone numbers should always be displayed left-to-right, *including* in rtl languages

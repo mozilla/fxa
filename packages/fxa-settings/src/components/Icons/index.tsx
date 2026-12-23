@@ -8,8 +8,8 @@ import { ReactComponent as AlertFullLegacy } from './icon_alert_triangle_full_ye
 import { ReactComponent as AlertOutlineCurrentLegacy } from './icon_alert_triangle_outline_current.min.svg';
 import { ReactComponent as AuthenticatorAppLegacy } from './icon_authenticator_app.min.svg';
 import { ReactComponent as BackupCodesLegacy } from './icon_backup_codes.min.svg';
-import { ReactComponent as BackupCodesDisabled } from './icon_backup_codes_disabled.min.svg';
-import { ReactComponent as BackupRecoverySmsDisabled } from './icon_backup_recovery_sms_disabled.min.svg';
+import { ReactComponent as BackupCodesDisabledLegacy } from './icon_backup_codes_disabled.min.svg';
+import { ReactComponent as BackupRecoverySmsDisabledLegacy } from './icon_backup_recovery_sms_disabled.min.svg';
 import { ReactComponent as BackupRecoverySmsLegacy } from './icon_backup_recovery_sms.min.svg';
 import { ReactComponent as CheckmarkGreenLegacy } from './icon_checkmark_green.min.svg';
 import { ReactComponent as CheckmarkCircleFullGreenLegacy } from './icon_checkmark_circle_full_green.min.svg';
@@ -32,13 +32,13 @@ import { ReactComponent as CheckmarkCircleFill } from './nova/checkmark-circle-f
 import { ReactComponent as ChevronRightNova } from './nova/chevron-right.min.svg';
 import { ReactComponent as CloseNova } from './nova/close.min.svg';
 import { ReactComponent as CriticalFill } from './nova/critical-fill.min.svg';
+import { ReactComponent as DeviceMobile } from './nova/device-mobile.min.svg';
 import { ReactComponent as Edit } from './nova/edit.min.svg';
 import { ReactComponent as InformationFill } from './nova/information-fill.min.svg';
 import { ReactComponent as LightbulbNova } from './nova/lightbulb.min.svg';
+import { ReactComponent as LockDocument } from './nova/lock-document.min.svg';
 import { ReactComponent as PasskeyNova } from './nova/passkey.min.svg';
 import { ReactComponent as WarningFill } from './nova/warning-fill.min.svg';
-import { ReactComponent as RecoveryCodes } from './nova/recovery-codes.min.svg';
-import { ReactComponent as RecoveryPhone } from './nova/recovery-phone.min.svg';
 import { ReactComponent as ShieldCheckmark } from './nova/shield-checkmark.min.svg';
 import { sized, withNova } from '../../lib/nova';
 
@@ -80,14 +80,19 @@ const Lightbulb = withNova(LightbulbLegacy, sized(LightbulbNova));
 const LoadingArrow = withNova(LoadingArrowLegacy, ArrowClockwise);
 const Passkey = withNova(PasskeyLegacy, PasskeyNova);
 const Pencil = withNova(PencilLegacy, Edit);
-// Recovery-method art from the FxA Design System Figma (no disabled variants).
-const BackupCodes = withNova(
-  BackupCodesLegacy,
-  sized(RecoveryCodes, 'nova:h-10 nova:w-12', null)
+// The disabled recovery icons look the same as the enabled ones under Nova.
+const BackupCodes = withNova(BackupCodesLegacy, sized(LockDocument));
+const BackupCodesDisabled = withNova(
+  BackupCodesDisabledLegacy,
+  sized(LockDocument)
 );
 const BackupRecoverySms = withNova(
   BackupRecoverySmsLegacy,
-  sized(RecoveryPhone, 'nova:h-10 nova:w-12', null)
+  sized(DeviceMobile)
+);
+const BackupRecoverySmsDisabled = withNova(
+  BackupRecoverySmsDisabledLegacy,
+  sized(DeviceMobile)
 );
 const AuthenticatorApp = withNova(
   AuthenticatorAppLegacy,

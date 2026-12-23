@@ -7,7 +7,13 @@
 import React from 'react';
 import { screen } from '@testing-library/react';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
-import { CheckmarkGreenIcon } from '.';
+import {
+  BackupCodesDisabledIcon,
+  BackupCodesIcon,
+  BackupRecoverySmsDisabledIcon,
+  BackupRecoverySmsIcon,
+  CheckmarkGreenIcon,
+} from '.';
 
 // The jest SVG stub renders the file name, which identifies the asset.
 describe('Icons under the Nova theme', () => {
@@ -33,5 +39,43 @@ describe('Icons under the Nova theme', () => {
     const icon = screen.getByRole('img');
     expect(icon).toHaveTextContent('checkmark.min.svg');
     expect(icon).toHaveClass('mt-1', 'nova:text-icon-success');
+  });
+
+  describe.each([
+    {
+      name: 'BackupCodesIcon',
+      Icon: BackupCodesIcon,
+      legacy: 'icon_backup_codes.min.svg',
+      nova: 'lock-document.min.svg',
+    },
+    {
+      name: 'BackupCodesDisabledIcon',
+      Icon: BackupCodesDisabledIcon,
+      legacy: 'icon_backup_codes_disabled.min.svg',
+      nova: 'lock-document.min.svg',
+    },
+    {
+      name: 'BackupRecoverySmsIcon',
+      Icon: BackupRecoverySmsIcon,
+      legacy: 'icon_backup_recovery_sms.min.svg',
+      nova: 'device-mobile.min.svg',
+    },
+    {
+      name: 'BackupRecoverySmsDisabledIcon',
+      Icon: BackupRecoverySmsDisabledIcon,
+      legacy: 'icon_backup_recovery_sms_disabled.min.svg',
+      nova: 'device-mobile.min.svg',
+    },
+  ])('$name', ({ Icon, legacy, nova }) => {
+    it('renders the legacy icon by default', () => {
+      renderWithLocalizationProvider(<Icon />);
+      expect(screen.getByRole('img')).toHaveTextContent(legacy);
+    });
+
+    it('renders the acorn icon under Nova', () => {
+      document.documentElement.dataset.theme = 'nova';
+      renderWithLocalizationProvider(<Icon />);
+      expect(screen.getByRole('img')).toHaveTextContent(nova);
+    });
   });
 });
