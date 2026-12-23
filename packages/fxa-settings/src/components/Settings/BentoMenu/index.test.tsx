@@ -115,6 +115,45 @@ describe('BentoMenu', () => {
     expect(screen.queryByTestId(dropDownId)).not.toBeInTheDocument();
   });
 
+  describe('focus on close', () => {
+    const openMenu = () => {
+      renderWithLocalizationProvider(<BentoMenu />);
+      const toggleButton = screen.getByTestId('drop-down-bento-menu-toggle');
+      fireEvent.click(toggleButton);
+      expect(screen.getByTestId(dropDownId)).toBeInTheDocument();
+      expect(toggleButton).not.toHaveFocus();
+      return toggleButton;
+    };
+
+    it('returns to the toggle on esc keypress', () => {
+      const toggleButton = openMenu();
+      fireEvent.keyDown(window, { key: 'Escape' });
+      expect(screen.queryByTestId(dropDownId)).not.toBeInTheDocument();
+      expect(toggleButton).toHaveFocus();
+    });
+
+    it('returns to the toggle on close button click', () => {
+      const toggleButton = openMenu();
+      fireEvent.click(screen.getByTitle('Close'));
+      expect(screen.queryByTestId(dropDownId)).not.toBeInTheDocument();
+      expect(toggleButton).toHaveFocus();
+    });
+
+    it('returns to the toggle on mousedown outside', async () => {
+      const toggleButton = openMenu();
+      fireEvent.mouseDown(document.body);
+      expect(screen.queryByTestId(dropDownId)).not.toBeInTheDocument();
+      await waitFor(() => expect(toggleButton).toHaveFocus());
+    });
+
+    it('does not move on esc keypress when the menu is closed', () => {
+      const toggleButton = openMenu();
+      fireEvent.click(toggleButton);
+      fireEvent.keyDown(window, { key: 'Escape' });
+      expect(toggleButton).not.toHaveFocus();
+    });
+  });
+
   describe('metrics', () => {
     it('logs metrics event for Bento view', async () => {
       renderWithLocalizationProvider(<BentoMenu />);

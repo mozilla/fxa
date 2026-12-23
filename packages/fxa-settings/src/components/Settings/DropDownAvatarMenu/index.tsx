@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import React, { useState } from 'react';
+import React from 'react';
 import Avatar from '../Avatar';
 import {
   isProbablyFirefox,
@@ -10,8 +10,7 @@ import {
   useAlertBar,
   useSession,
 } from '../../../models';
-import { useClickOutsideEffect } from 'fxa-react/lib/hooks';
-import { useEscKeydownEffect } from '../../../lib/hooks';
+import { useDropDownMenu } from '../../../lib/hooks';
 import { ReactComponent as SignOut } from './sign-out.svg';
 import { logViewEvent, settingsViewName } from '../../../lib/metrics';
 import GleanMetrics from '../../../lib/glean';
@@ -20,6 +19,7 @@ import { Localized, useLocalization } from '@fluent/react';
 import firefox from '../../../lib/channels/firefox';
 import { Constants } from '../../../lib/constants';
 import { FtlMsg } from 'fxa-react/lib/utils';
+import DropDownMenuTitleBar from '../DropDownMenuTitleBar';
 import {
   JwtTokenCache,
   MfaOtpRequestCache,
@@ -29,11 +29,8 @@ import {
 export const DropDownAvatarMenu = () => {
   const { displayName, primaryEmail, avatar, uid } = useAccount();
   const session = useSession();
-  const [isRevealed, setRevealed] = useState(false);
-  const toggleRevealed = () => setRevealed(!isRevealed);
-  const avatarMenuInsideRef =
-    useClickOutsideEffect<HTMLDivElement>(setRevealed);
-  useEscKeydownEffect(setRevealed);
+  const { isRevealed, toggleRevealed, closeAndRefocus, insideRef, toggleRef } =
+    useDropDownMenu();
   const alertBar = useAlertBar();
   const dropDownId = 'drop-down-avatar-menu';
   const { l10n } = useLocalization();
@@ -104,8 +101,9 @@ export const DropDownAvatarMenu = () => {
 
   return (
     <>
-      <div className="relative" ref={avatarMenuInsideRef}>
+      <div className="relative" ref={insideRef}>
         <button
+          ref={toggleRef}
           onClick={toggleRevealed}
           data-testid="drop-down-avatar-menu-toggle"
           title={dropDownMenuTitle}
@@ -123,12 +121,21 @@ export const DropDownAvatarMenu = () => {
           <div
             id={dropDownId}
             data-testid={dropDownId}
-            className="drop-down-menu ltr:-left-52 rtl:-right-52"
+            className="drop-down-menu mobileLandscape:top-full mobileLandscape:-start-52 nova:mobileLandscape:top-[calc(100%+.375rem)] nova:tablet:top-[calc(100%+.5rem)] nova:mobileLandscape:start-auto nova:mobileLandscape:end-0 nova:mobileLandscape:w-[20.625rem]"
             role="menu"
           >
+            <DropDownMenuTitleBar
+              title={l10n.getString(
+                'drop-down-menu-account-title',
+                null,
+                'Account'
+              )}
+              onClose={closeAndRefocus}
+              className="mobileLandscape:hidden"
+            />
             <div className="flex flex-wrap">
-              <div className="flex w-full p-4 items-center">
-                <div className="ltr:mr-3 rtl:ml-3 flex-none">
+              <div className="flex w-full p-4 nova:p-2 items-center">
+                <div className="ltr:mr-3 rtl:ml-3 nova:m-0 nova:me-2 flex-none">
                   <Avatar className="w-10" {...{ avatar }} />
                 </div>
                 <p className="leading-5 max-w-full truncate">
@@ -146,20 +153,22 @@ export const DropDownAvatarMenu = () => {
                 </p>
               </div>
               <div className="w-full">
-                <div className="bg-gradient-to-r from-blue-500 via-pink-700 to-yellow-500 h-px nova:bg-none nova:h-0 nova:border-t nova:border-deemphasized" />
-                <div className="px-4 py-5">
+                <div className="drop-down-menu-separator bg-gradient-to-r from-blue-500 via-pink-700 to-yellow-500 h-px" />
+                <div className="px-4 py-5 nova:p-0">
                   <button
-                    className="ml-3 group rounded-sm focus-visible-default outline-offset-2"
+                    className="drop-down-menu-item ml-3 group rounded-sm nova:transition-colors focus-visible-default outline-offset-2"
                     onClick={signOut}
                     data-testid="avatar-menu-sign-out"
                   >
                     <SignOut
                       height="18"
                       width="18"
-                      className="ltr:mr-3 rtl:ml-3 inline-block stroke-current align-middle transform rtl:-scale-x-1"
+                      className="ltr:mr-3 rtl:ml-3 inline-block nova:hidden stroke-current align-middle transform rtl:-scale-x-1"
                     />
                     <Localized id="drop-down-menu-sign-out">
-                      <span className="group-hover:underline">Sign out</span>
+                      <span className="group-hover:underline nova:group-hover:no-underline">
+                        Sign out
+                      </span>
                     </Localized>
                   </button>
                 </div>

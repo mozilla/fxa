@@ -5,6 +5,7 @@
 export * from './useAccountData';
 export * from './useChangeFocusEffect';
 export * from './useEmailBouncePolling';
+export * from './useDropDownMenu';
 export * from './useEscKeydownEffect';
 export * from './useFocusOnTriggeringElementOnClose';
 export * from './useFxAStatus';

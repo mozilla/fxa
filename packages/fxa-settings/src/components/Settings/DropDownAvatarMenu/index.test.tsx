@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { screen, fireEvent, act } from '@testing-library/react';
+import { screen, fireEvent, act, waitFor } from '@testing-library/react';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
 import {
   mockAppContext,
@@ -137,6 +137,49 @@ describe('DropDownAvatarMenu', () => {
     expect(screen.queryByTestId(dropDownId)).toBeInTheDocument();
     fireEvent.mouseDown(container);
     expect(screen.queryByTestId(dropDownId)).not.toBeInTheDocument();
+  });
+
+  describe('focus on close', () => {
+    const openMenu = () => {
+      renderWithLocalizationProvider(
+        <AppContext.Provider value={mockAppContext({ account })}>
+          <DropDownAvatarMenu />
+        </AppContext.Provider>
+      );
+      const toggleButton = screen.getByTestId('drop-down-avatar-menu-toggle');
+      fireEvent.click(toggleButton);
+      expect(screen.getByTestId(dropDownId)).toBeInTheDocument();
+      expect(toggleButton).not.toHaveFocus();
+      return toggleButton;
+    };
+
+    it('returns to the toggle on esc keypress', () => {
+      const toggleButton = openMenu();
+      fireEvent.keyDown(window, { key: 'Escape' });
+      expect(screen.queryByTestId(dropDownId)).not.toBeInTheDocument();
+      expect(toggleButton).toHaveFocus();
+    });
+
+    it('returns to the toggle on close button click', () => {
+      const toggleButton = openMenu();
+      fireEvent.click(screen.getByTitle('Close'));
+      expect(screen.queryByTestId(dropDownId)).not.toBeInTheDocument();
+      expect(toggleButton).toHaveFocus();
+    });
+
+    it('returns to the toggle on mousedown outside', async () => {
+      const toggleButton = openMenu();
+      fireEvent.mouseDown(document.body);
+      expect(screen.queryByTestId(dropDownId)).not.toBeInTheDocument();
+      await waitFor(() => expect(toggleButton).toHaveFocus());
+    });
+
+    it('does not move on esc keypress when the menu is closed', () => {
+      const toggleButton = openMenu();
+      fireEvent.click(toggleButton);
+      fireEvent.keyDown(window, { key: 'Escape' });
+      expect(toggleButton).not.toHaveFocus();
+    });
   });
 
   describe('destroySession', () => {
