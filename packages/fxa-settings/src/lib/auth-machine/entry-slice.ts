@@ -131,14 +131,20 @@ function toSigninView(pathname: string, facts: Fields): Transition {
 
 function afterAccountStatus(
   state: AuthMachineState,
+  event: Fields,
   facts: Fields
 ): Transition {
   const pathname = state.context?.pathname as string | undefined;
   if (!pathname) {
-    const { to, state: navState } = decideEmailFirstDestination(
+    const destination = decideEmailFirstDestination(
       facts as unknown as EmailFirstFacts
     );
-    return navigate(to, navState);
+    return navigate(
+      destination.to,
+      destination.kind === 'passwordless-code'
+        ? { ...destination.state, codeSent: event.codeSent }
+        : destination.state
+    );
   }
   const route = routeAccountStatus({
     ...(facts as unknown as AccountStatusRouteFacts),
@@ -176,7 +182,7 @@ export function reduceEntry(
       return go('identifying.checkingAccount');
     case 'identifying.emailFirst ACCOUNT_STATUS':
     case 'identifying.checkingAccount ACCOUNT_STATUS':
-      return afterAccountStatus(state, facts);
+      return afterAccountStatus(state, event, facts);
     case 'identifying.emailFirst ACCOUNT_STATUS_FAILED':
     case 'identifying.checkingAccount ACCOUNT_STATUS_FAILED':
       if (state.context?.pathname) {

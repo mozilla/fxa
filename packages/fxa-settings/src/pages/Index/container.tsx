@@ -15,6 +15,9 @@ import {
   AuthUiErrorNos,
   AuthUiErrors,
 } from '../../lib/auth-errors/auth-errors';
+import { useAuthMachineFlow } from '../../lib/auth-machine/flag';
+import { useMounted } from '../../lib/hooks/useMounted';
+import { useAuthMachine } from '../../lib/auth-machine/useAuthMachine';
 import { currentAccount, lastStoredAccount } from '../../lib/cache';
 import { checkEmailDomain } from '../../lib/email-domain-validator';
 import { getLocalizedErrorMessage } from '../../lib/error-utils';
@@ -85,6 +88,18 @@ const IndexContainer = ({
     shouldAttemptAutoSubmit.current = false;
   }, []);
   const [isLoading, setIsLoading] = useState(true);
+
+  const machine = useAuthMachine();
+  const machineOn = useAuthMachineFlow('entry');
+  const machineSend = machineOn && machine?.state ? machine.send : undefined;
+  // Stays 'idle' when the machine is off.
+  const machineEmailCheck = useRef<'idle' | 'pending' | 'done'>('idle');
+  const mounted = useMounted();
+  // After ACCOUNT_STATUS or a page change the machine is in the state of another route, so use the legacy path.
+  const isMachineOnPage = useCallback(
+    () => machineEmailCheck.current !== 'done' && mounted.current,
+    [mounted]
+  );
 
   const { queryParamModel, validationError } = useValidatedQueryParams(
     IndexQueryParams,
@@ -209,7 +224,7 @@ const IndexContainer = ({
       hasPasskey: boolean | undefined = undefined
     ) => {
       const storedAccount = currentAccount() || lastStoredAccount();
-      const destination = decideEmailFirstDestination({
+      const facts = {
         exists,
         hasPassword,
         hasLinkedAccount,
@@ -223,10 +238,22 @@ const IndexContainer = ({
         service: integration.getService(),
         hasPasskey,
         canLinkAccountOk,
-      });
+      };
+      const destination = decideEmailFirstDestination(facts);
+      const codeSent =
+        destination.kind === 'passwordless-code'
+          ? await sendPasswordlessCode(email)
+          : undefined;
 
-      if (destination.kind === 'passwordless-code') {
-        const codeSent = await sendPasswordlessCode(email);
+      if (machineSend && isMachineOnPage()) {
+        machineEmailCheck.current = 'done';
+        const { error } = await machineSend({
+          type: 'ACCOUNT_STATUS',
+          facts,
+          codeSent,
+        });
+        if (error) throw error;
+      } else if (destination.kind === 'passwordless-code') {
         navigateWithQuery(destination.to, {
           state: { ...destination.state, codeSent },
         });
@@ -236,6 +263,8 @@ const IndexContainer = ({
     },
     [
       integration,
+      machineSend,
+      isMachineOnPage,
       navigateWithQuery,
       queryParamModel,
       sendPasswordlessCode,
@@ -275,6 +304,11 @@ const IndexContainer = ({
       try {
         if (!isSigninEmail(email)) {
           throw AuthUiErrors.EMAIL_REQUIRED;
+        }
+
+        if (machineSend && isMachineOnPage()) {
+          machineEmailCheck.current = 'pending';
+          await machineSend({ type: 'EMAIL_SUBMITTED' });
         }
 
         const {
@@ -338,6 +372,12 @@ const IndexContainer = ({
           },
         });
       } catch (error) {
+        if (machineSend && machineEmailCheck.current === 'pending') {
+          machineEmailCheck.current = 'idle';
+          if (mounted.current) {
+            await machineSend({ type: 'ACCOUNT_STATUS_FAILED', error });
+          }
+        }
         // If we reach the catch before accountStatusByEmail resolved (e.g. a
         // network error), accountExists is undefined and we can't attribute
         // the failure to login vs registration. Skip the event in that case
@@ -365,6 +405,9 @@ const IndexContainer = ({
       handleEmailSubmissionError,
       handleSuccessNavigation,
       integration,
+      machineSend,
+      isMachineOnPage,
+      mounted,
       useFxAStatusResult.supportsCanLinkAccountUid,
     ]
   );
@@ -414,7 +457,10 @@ const IndexContainer = ({
         processEmailSubmission(suggestedEmail!, false);
         break;
       case 'show-form':
-        setIsLoading(false);
+        // A machine event rerenders the page, which runs this effect again during an auto-submit.
+        if (machineEmailCheck.current === 'idle') {
+          setIsLoading(false);
+        }
         break;
       // 'wait-browser-user' and 'wait-fxa-status' stay on the spinner.
     }
