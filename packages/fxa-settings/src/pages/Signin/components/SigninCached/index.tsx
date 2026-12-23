@@ -23,7 +23,11 @@ import { SigninCachedProps } from '../../interfaces';
 import { handleNavigation, ensureCanLinkAcountOrRedirect } from '../../utils';
 import { toSigninFacts } from '../../routeSignin';
 import { useAuthMachine } from '../../../../lib/auth-machine/useAuthMachine';
-import { isSigninMachineEnabled } from '../../../../lib/auth-machine/flag';
+import {
+  isSigninMachineEnabled,
+  useAuthMachineFlow,
+} from '../../../../lib/auth-machine/flag';
+import { isSigninAuthenticating } from '../../../../lib/auth-machine/signin-slice';
 import { getLocalizedErrorMessage } from '../../../../lib/error-utils';
 import Banner from '../../../../components/Banner';
 import CmsButtonWithFallback from '../../../../components/CmsButtonWithFallback';
@@ -50,6 +54,7 @@ const SigninCached = ({
   hasBrowserAccount = false,
   setCurrentSplitLayout,
   onSessionExpired,
+  signinViewFacts,
   supportsKeysOptionalLogin,
 }: SigninCachedProps) => {
   const authClient = useAuthClient();
@@ -63,7 +68,8 @@ const SigninCached = ({
   const machine = useAuthMachine();
   const machineOn =
     isSigninMachineEnabled(integration, location.search, config) &&
-    machine?.state?.name === 'authenticating';
+    isSigninAuthenticating(machine?.state);
+  const entryOn = useAuthMachineFlow('entry');
   const mounted = useMounted();
 
   const [signinLoading, setSigninLoading] = useState<boolean>(false);
@@ -208,6 +214,12 @@ const SigninCached = ({
         // Container hoists us out of cached signin and carries this message
         // forward as the initial banner error.
         onSessionExpired(localizedErrorMessage);
+        if (entryOn && machine && mounted.current) {
+          await machine.send({
+            type: 'CACHED_SESSION_EXPIRED',
+            facts: signinViewFacts,
+          });
+        }
         return;
       }
       setLocalizedBannerError(localizedErrorMessage);
@@ -231,6 +243,8 @@ const SigninCached = ({
     setLocalizedBannerError,
     hasPassword,
     onSessionExpired,
+    signinViewFacts,
+    entryOn,
     authClient,
     machine,
     machineOn,

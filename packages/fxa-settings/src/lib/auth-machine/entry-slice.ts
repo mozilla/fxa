@@ -59,14 +59,14 @@ const ROUTES: Record<string, EntryStateName> = {
   '/authorization': 'authenticating.promptNone',
 };
 
-const SIGNIN_ROUTES = [
+export const SIGNIN_ROUTES = [
   '/signin',
   '/oauth/signin',
   '/force_auth',
   '/oauth/force_auth',
 ];
 
-const VIEW_STATES: Record<
+export const VIEW_STATES: Record<
   Exclude<SigninView, 'redirect-passwordless'>,
   EntryStateName
 > = {
@@ -75,7 +75,7 @@ const VIEW_STATES: Record<
   password: 'authenticating.password',
 };
 
-const SIGNIN_VIEW_STATES: string[] = [
+export const SIGNIN_VIEW_STATES: string[] = [
   'authenticating.cached',
   'authenticating.password',
   'authenticating.alternativeAuth',

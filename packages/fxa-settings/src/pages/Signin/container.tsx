@@ -28,7 +28,13 @@ import {
   OAuthNativeSyncQueryParameters,
   OAuthQueryParams,
 } from '../../models/pages/signin';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 import {
   currentAccount,
   lastStoredAccount,
@@ -74,6 +80,10 @@ import {
   routeAccountStatus,
   signinGuard,
 } from './entry-routing';
+import { useAuthMachineFlow } from '../../lib/auth-machine/flag';
+import { isSigninAuthenticating } from '../../lib/auth-machine/signin-slice';
+import { useAuthMachine } from '../../lib/auth-machine/useAuthMachine';
+import { useMounted } from '../../lib/hooks/useMounted';
 import { useSigninAvatar } from './useSigninAvatar';
 import OAuthDataError from '../../components/OAuthDataError';
 import { AppLayout } from '../../components/AppLayout';
@@ -238,6 +248,19 @@ const SigninContainer = ({
   });
   const { hasLinkedAccount, hasPassword, hasPasskey } = accountStatus;
 
+  const machine = useAuthMachine();
+  const machineOn = useAuthMachineFlow('entry');
+  // The user can sign in during the status fetch, which changes the state.
+  const latestMachine = useRef(machine);
+  useLayoutEffect(() => {
+    latestMachine.current = machine;
+  });
+  const mounted = useMounted();
+  // SigninDecider can render during the fetch; the machine must wait for the result.
+  const [accountStatusPending, setAccountStatusPending] = useState(() =>
+    needsAccountStatusFetch({ ...accountStatus, skipPasswordlessRedirect })
+  );
+
   const { email, sessionToken, uid } = getAccountInfo(
     emailFromLocationState || queryParamModel.email
   );
@@ -259,12 +282,7 @@ const SigninContainer = ({
       if (!validationError && email) {
         // if you directly hit /signin with email param, or we read from localstorage
         // (on this page or email-first) this means the account status hasn't been checked
-        if (
-          needsAccountStatusFetch({
-            ...accountStatus,
-            skipPasswordlessRedirect,
-          })
-        ) {
+        if (accountStatusPending) {
           try {
             const {
               exists,
@@ -277,7 +295,7 @@ const SigninContainer = ({
               clientId: integration.getClientId(),
               service: integration.getService(),
             });
-            const route = routeAccountStatus({
+            const facts = {
               email,
               status: { exists, passwordlessSupported },
               isValidEmail: isEmail(email),
@@ -287,23 +305,45 @@ const SigninContainer = ({
               isFirefoxNonSync: integration.isFirefoxNonSync(),
               pathname: location.pathname,
               clientId: integration.getClientId(),
-            });
+            };
+            const route = routeAccountStatus(facts);
             if (route) {
-              navigateWithQuery(route.to, { state: route.state });
+              // After the user leaves the page, the machine can ignore or misread the event, so the legacy call runs.
+              const current = latestMachine.current;
+              if (
+                machineOn &&
+                isSigninAuthenticating(current?.state) &&
+                mounted.current
+              ) {
+                await current.send({ type: 'ACCOUNT_STATUS', facts });
+              } else {
+                navigateWithQuery(route.to, { state: route.state });
+              }
             } else {
               // TODO: in FXA-9177, consider persisting hasLinkedAccount and hasPassword to localStorage
               // Passwordless-redirect for existing accounts is handled in
               // SigninDecider so all routing decisions live in one place.
+              // It also sends ACCOUNT_STATUS, because it has the view facts.
               setAccountStatus({
                 hasLinkedAccount,
                 hasPassword,
                 hasPasskey,
                 passwordlessSupported,
               });
+              setAccountStatusPending(false);
             }
           } catch (error) {
-            const route = routeAccountStatus({ email, status: 'error' });
-            navigateWithQuery(route.to, { state: route.state });
+            const current = latestMachine.current;
+            if (
+              machineOn &&
+              isSigninAuthenticating(current?.state) &&
+              mounted.current
+            ) {
+              await current.send({ type: 'ACCOUNT_STATUS_FAILED', email });
+            } else {
+              const route = routeAccountStatus({ email, status: 'error' });
+              navigateWithQuery(route.to, { state: route.state });
+            }
           }
         }
       } else {
@@ -691,6 +731,7 @@ const SigninContainer = ({
         hasBrowserAccount,
         setCurrentSplitLayout,
         passwordlessSupported: accountStatus.passwordlessSupported,
+        accountStatusPending,
         skipPasswordlessRedirect,
       }}
     />

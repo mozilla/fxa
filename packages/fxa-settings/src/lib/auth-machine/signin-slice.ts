@@ -20,6 +20,11 @@ import { executeSigninDecision } from '../../pages/Signin/utils';
 import { AuthUiErrorNos, AuthUiErrors } from '../auth-errors/auth-errors';
 import { OAUTH_ERRORS } from '../oauth/oauth-errors';
 import { runEffects } from './effects';
+import {
+  EntryStateName,
+  SIGNIN_ROUTES,
+  SIGNIN_VIEW_STATES,
+} from './entry-slice';
 import type {
   AuthEffect,
   AuthMachineSlice,
@@ -67,6 +72,27 @@ const ROUTES: Record<string, SigninStateName> = {
   '/signin_recovery_code': 'verify.recoveryCode',
   '/signin_recovery_phone': 'verify.recoveryPhone',
 };
+
+/**
+ * True on a page that starts a sign-in. With the entry flow on, the entry slice
+ * owns the sign-in routes, so the state is one of its states.
+ */
+export function isSigninAuthenticating(
+  state: AuthMachineState | null | undefined
+): state is AuthMachineState & { name: 'authenticating' | EntryStateName } {
+  if (!state) return false;
+  return (
+    state.name === 'authenticating' ||
+    SIGNIN_VIEW_STATES.includes(state.name) ||
+    // Without a pathname this is the email-first page.
+    (state.name === 'identifying.checkingAccount' && !!state.context?.pathname)
+  );
+}
+
+/** The entry states need their pathname again after resolving. */
+function pathnameOf(context: Fields | undefined): Fields {
+  return context?.pathname ? { pathname: context.pathname } : {};
+}
 
 const SECOND_FACTOR_STATES: SigninStateName[] = [
   'verify.totp',
@@ -145,6 +171,7 @@ function afterSignin(state: AuthMachineState, facts: SigninFacts): Transition {
         decision,
         returnTo: state.name,
         mode: decision.mode,
+        ...pathnameOf(state.context),
       });
     case 'navigate':
       return toNavTarget(decision, decision.nav);
@@ -202,7 +229,10 @@ function afterOAuthResolved(
     return toNavTarget(decision, decision.nav);
   }
   return {
-    ...go(state.context?.returnTo as SigninStateName, { decision }),
+    ...go(state.context?.returnTo as SigninStateName, {
+      decision,
+      ...pathnameOf(state.context),
+    }),
     error:
       decision.error === 'passthrough'
         ? errorForErrno(result.ok ? undefined : result.errno)
@@ -227,7 +257,8 @@ export function reduceSignin(
     return leaveTo(event.to, event.state, event.replace as boolean | undefined);
   }
 
-  switch (`${state.name} ${type}`) {
+  const name = isSigninAuthenticating(state) ? 'authenticating' : state.name;
+  switch (`${name} ${type}`) {
     case 'authenticating SIGNIN_OK':
     case 'authenticating CACHED_SIGNIN_OK':
     case 'unblock UNBLOCK_OK':
@@ -295,7 +326,7 @@ export function reduceSignin(
       );
     case 'resolving OAUTH_FAILED':
       return {
-        ...go(context.returnTo as SigninStateName),
+        ...go(context.returnTo as SigninStateName, pathnameOf(context)),
         error: errorForErrno(event.errno),
       };
   }
@@ -305,9 +336,14 @@ export function reduceSignin(
 export const signinSlice: AuthMachineSlice = {
   name: 'signin',
   flows: ['signin', 'signinSync', 'signinOAuth'],
-  stateFromRoute(pathname, locationState) {
-    const name = ROUTES[pathname.replace(/\/$/, '')];
+  stateFromRoute(pathname, locationState, enabledFlows) {
+    const path = pathname.replace(/\/$/, '');
+    const name = ROUTES[path];
     if (!name) return null;
+    // The entry slice owns the sign-in page until the user signs in.
+    if (enabledFlows.includes('entry') && SIGNIN_ROUTES.includes(path)) {
+      return null;
+    }
     const ls = locationState as
       | (Fields & { signinState?: Fields })
       | null

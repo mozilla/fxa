@@ -8,6 +8,7 @@ import { AuthUiErrors } from '../auth-errors/auth-errors';
 import { ENTRY_DONE, EntryStateName, entrySlice } from './entry-slice';
 import { signinSlice } from './signin-slice';
 import { AUTH_MACHINE_SLICES } from './slices';
+import type { AuthMachineFlow } from './flag';
 import type { AuthMachineEvent, Transition } from './types';
 
 const EMAIL = 'user@example.com';
@@ -779,6 +780,40 @@ describe('entrySlice', () => {
     ['authenticating.thirdPartyCallback', 'PASSKEY_ASSERTED'],
   ])('%s ignores %s', (name, type) => {
     expect(reduce(name, { type })).toBeNull();
+  });
+
+  describe.each([
+    '/signin',
+    '/oauth/signin',
+    '/force_auth',
+    '/oauth/force_auth',
+  ])('%s with the entry flow and a sign-in flow on', (path) => {
+    const firstSlice = (flows: AuthMachineFlow[]) =>
+      [signinSlice, entrySlice]
+        .map((slice) => slice.stateFromRoute(path, null, flows))
+        .find(Boolean);
+
+    it.each<AuthMachineFlow>(['signin', 'signinSync', 'signinOAuth'])(
+      'starts in an entry state with %s',
+      (flow) => {
+        expect(firstSlice(['entry', flow])).toEqual({
+          name: 'identifying.checkingAccount',
+          context: { pathname: path },
+        });
+      }
+    );
+
+    it.each<[EntryStateName, string]>([
+      ['identifying.checkingAccount', 'ACCOUNT_STATUS'],
+      ['authenticating.cached', 'CACHED_SESSION_EXPIRED'],
+      ['authenticating.password', 'FXA_STATUS_CHANGED'],
+      ['authenticating.alternativeAuth', 'USE_DIFFERENT_ACCOUNT'],
+    ])('%s takes %s, and the sign-in slice does not', (name, type) => {
+      const state = { name, context: { pathname: path } };
+      const event = { type, facts: { ...accountStatus, ...view() } };
+      expect(signinSlice.reduce(state, event, {})).toBeNull();
+      expect(entrySlice.reduce(state, event, {})).not.toBeNull();
+    });
   });
 
   it('the sign-in slice passes entry events on', () => {

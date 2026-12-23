@@ -10,6 +10,7 @@ import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localiz
 import * as utils from 'fxa-react/lib/utils';
 import { AuthMachineProvider } from '../../lib/auth-machine/AuthMachineProvider';
 import type { EffectEnv } from '../../lib/auth-machine/effects';
+import { entrySlice } from '../../lib/auth-machine/entry-slice';
 import {
   leavePage,
   navigateCalls,
@@ -145,7 +146,7 @@ function render(integration: SigninIntegration, appContext = mockAppContext()) {
     <MemoryRouter initialEntries={[{ pathname: '/signin', state: null }]}>
       <AppContext.Provider value={appContext}>
         <AuthMachineProvider
-          slices={[signinSlice]}
+          slices={[signinSlice, entrySlice]}
           env={{} as EffectEnv}
           facts={{ queryParams: '' }}
         >
@@ -225,10 +226,11 @@ describe('Signin password sign-in with the auth machine', () => {
   async function offThenOn(
     integration: () => SigninIntegration,
     response: ReturnType<typeof createBeginSigninResponse>,
-    flow = 'signin'
+    flow = 'signin',
+    otherFlows: string[] = []
   ) {
     const off = await signInWith([], integration, response);
-    const on = await signInWith([flow], integration, response);
+    const on = await signInWith([flow, ...otherFlows], integration, response);
     expect(signinOkCount()).toBe(1);
     expect(on).toEqual(off);
     return on;
@@ -240,6 +242,23 @@ describe('Signin password sign-in with the auth machine', () => {
       createBeginSigninResponse()
     );
     expect(navigate[0][0]).toBe('/settings');
+  });
+
+  it('sends SIGNIN_OK from the entry state when the entry flow is also on', async () => {
+    const { navigate } = await offThenOn(
+      createMockSigninWebIntegration,
+      createBeginSigninResponse(),
+      'signin',
+      ['entry']
+    );
+    expect(navigate[0][0]).toBe('/settings');
+    expect(handleNavigationSpy).toHaveBeenCalledTimes(1);
+    expect(
+      reduceSpy.mock.calls.find(([, { type }]) => type === 'SIGNIN_OK')[0]
+    ).toEqual({
+      name: 'authenticating.password',
+      context: { pathname: '/signin' },
+    });
   });
 
   it('navigates an unverified Web sign-in to /signin_token_code', async () => {

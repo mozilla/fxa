@@ -16,6 +16,7 @@ import { useNavigateWithQuery } from '../hooks';
 import { resetSlice } from './reset-slice';
 import { signinSlice } from './signin-slice';
 import type { EffectEnv } from './effects';
+import type { AuthMachineSlice } from './types';
 
 /** Renders a reset page at `pathname` inside the reset slice; the executor navigates with `navigate`. */
 export function renderInResetMachine(
@@ -73,15 +74,17 @@ export function distinctNavigateCalls(navigate: jest.Mock) {
 
 const SigninMachineRoot = ({
   navigate,
+  slices,
   children,
 }: {
   navigate: jest.Mock;
+  slices: AuthMachineSlice[];
   children: React.ReactNode;
 }) => {
   const navigateWithQuery = useNavigateWithQuery();
   return (
     <AuthMachineProvider
-      slices={[signinSlice]}
+      slices={slices}
       env={{ navigate, navigateWithQuery } as unknown as EffectEnv}
       facts={{ queryParams: '' }}
     >
@@ -90,22 +93,24 @@ const SigninMachineRoot = ({
   );
 };
 
-/** Renders a sign-in page at `entry` inside the sign-in slice, and `elsewhere` at other routes. The test file must mock `useNavigate` with `navigate`. */
+/** Renders a sign-in page at `entry` inside `slices`, and `elsewhere` at other routes. The test file must mock `useNavigate` with `navigate`. */
 export function renderInSigninMachine(
   ui: React.ReactElement,
   {
     navigate,
     entry,
     elsewhere = null,
+    slices = [signinSlice],
   }: {
     navigate: jest.Mock;
+    slices?: AuthMachineSlice[];
     elsewhere?: React.ReactNode;
     entry: { pathname: string; search?: string; state: unknown };
   }
 ) {
   return renderWithLocalizationProvider(
     <MemoryRouter initialEntries={[entry]}>
-      <SigninMachineRoot navigate={navigate}>
+      <SigninMachineRoot navigate={navigate} slices={slices}>
         <Link to="/signin">Leave page</Link>
         <Routes>
           <Route path={entry.pathname} element={ui} />
@@ -127,7 +132,9 @@ export async function runSigninFlowsOffAndOn<T>({
   act,
   done,
   calls,
+  onFlows = ['signin', 'signinSync', 'signinOAuth'],
 }: {
+  onFlows?: string[];
   setFlows: (flows: string[]) => void;
   render: () => void;
   act: () => Promise<void>;
@@ -136,7 +143,7 @@ export async function runSigninFlowsOffAndOn<T>({
 }) {
   const runs: T[] = [];
   let machineState: string | undefined;
-  for (const flows of [[], ['signin', 'signinSync', 'signinOAuth']]) {
+  for (const flows of [[], onFlows]) {
     jest.clearAllMocks();
     setFlows(flows);
     render();

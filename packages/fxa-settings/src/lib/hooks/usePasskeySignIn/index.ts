@@ -22,6 +22,7 @@ import {
   isSigninMachineEnabled,
   useAuthMachineFlow,
 } from '../../auth-machine/flag';
+import { isSigninAuthenticating } from '../../auth-machine/signin-slice';
 import { queryParamsToMetricsContext } from '../../metrics';
 import type { QueryParams } from '../../..';
 import { isWebAuthnSupported } from '../../passkeys';
@@ -233,7 +234,7 @@ export function usePasskeySignIn({
             authClient,
           };
           const { error: navError } =
-            machine?.state?.name === 'authenticating' &&
+            isSigninAuthenticating(machine?.state) &&
             isSigninMachineEnabled(integration, queryParams, config)
               ? await machine.send(
                   {
