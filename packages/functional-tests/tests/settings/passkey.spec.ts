@@ -56,6 +56,7 @@ test.describe('severity-1 #smoke', () => {
         await settings.passkey.createButton.click();
         await settings.confirmMfaGuard(email);
       });
+      await settingsPasskeyAdd.declineSyncOfferIfShown(settings);
 
       await expect(settings.settingsHeading).toBeVisible();
       await expect(settings.alertBar).toHaveText('Passkey created');

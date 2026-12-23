@@ -140,6 +140,21 @@ describe('InlinePasswordlessSyncSetupContainer', () => {
   it('stores the wrap from the held material and lands in Settings with the banner', async () => {
     const user = userEvent.setup();
     const held = mockSensitiveDataClient.PasskeyWrapData!;
+    // Read at the call: the hook zeroes its copies when the seal returns.
+    let sealed: Record<string, unknown> | undefined;
+    mockCreateWrap.mockImplementation(
+      async (
+        _authClient: unknown,
+        args: { prfOut: Uint8Array; kB: Uint8Array }
+      ) => {
+        sealed = {
+          ...args,
+          prfOut: new Uint8Array(args.prfOut),
+          kB: new Uint8Array(args.kB),
+        };
+        return { ok: true, created: true };
+      }
+    );
     render();
 
     await user.click(screen.getByRole('button', { name: 'Enable passkey' }));
@@ -151,7 +166,7 @@ describe('InlinePasswordlessSyncSetupContainer', () => {
       'This passkey is enabled for sync sign-in'
     );
     expect(mockAlertBar.error).not.toHaveBeenCalled();
-    expect(mockCreateWrap).toHaveBeenCalledWith(mockAuthClient, {
+    expect(sealed).toEqual({
       credentialId: held.credentialId,
       mfaToken: held.mfaToken,
       sessionToken: 'session-token',
@@ -172,7 +187,10 @@ describe('InlinePasswordlessSyncSetupContainer', () => {
         // Stands in for the route cleanup arriving while sealing awaits
         // key generation, before it has read either buffer.
         mockSensitiveDataClient.clearPasskeyWrapData();
-        sealed = { prfOut: args.prfOut, kB: args.kB };
+        sealed = {
+          prfOut: new Uint8Array(args.prfOut),
+          kB: new Uint8Array(args.kB),
+        };
         return { ok: true, created: true };
       }
     );

@@ -133,6 +133,7 @@ export interface Config {
     passkeyRegistrationEnabled?: boolean;
     passkeyAuthenticationEnabled?: boolean;
     passkeyPasswordlessSyncEnabled?: boolean;
+    passkeyCreateSyncOfferEnabled?: boolean;
     passwordlessEnabled?: boolean;
     novaDesignSystem?: boolean;
     syncDataDeletionEnabled?: boolean;

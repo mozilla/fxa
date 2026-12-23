@@ -5,7 +5,11 @@
 import { ERRNO } from '@fxa/accounts/errors';
 import type AuthClient from 'fxa-auth-client/browser';
 import type { PasskeyWrapEnvelope } from 'fxa-auth-client/browser';
-import { createPasskeyWrap, retryPasskeyWrapStore } from './creation';
+import {
+  createPasskeyWrap,
+  retryPasskeyWrapStore,
+  verifyPasskeyWithPrf,
+} from './creation';
 import { AuthUiErrors } from '../../auth-errors/auth-errors';
 import { bytesToBase64url } from '../../base64url';
 import type {
@@ -555,5 +559,97 @@ describe('retryPasskeyWrapStore', () => {
       envelope,
       error: err,
     });
+  });
+});
+
+describe('verifyPasskeyWithPrf', () => {
+  const MOCK_PRF_EVAL = { first: 'c2FsdA' };
+  const verifyArgs = () => ({
+    sessionToken: MOCK_SESSION_TOKEN,
+    credentialId: MOCK_CREDENTIAL_ID,
+    prfEval: MOCK_PRF_EVAL,
+  });
+  const withPrfResult = () =>
+    mockGetCredential.mockResolvedValue({
+      id: MOCK_CREDENTIAL_ID,
+      clientExtensionResults: {
+        prf: { results: { first: MOCK_PRF_OUT.buffer.slice(0) } },
+      },
+    });
+
+  it('pins the verification to the passkey', async () => {
+    await verifyPasskeyWithPrf(authClient(), verifyArgs());
+
+    expect(beginVerificationMock).toHaveBeenCalledWith(MOCK_SESSION_TOKEN, {
+      credentialId: MOCK_CREDENTIAL_ID,
+    });
+  });
+
+  it('adds the PRF salt to the options and keeps the other extensions', async () => {
+    beginVerificationMock.mockResolvedValue({
+      challenge: 'chal',
+      extensions: { appid: 'https://example.com' },
+    });
+
+    await verifyPasskeyWithPrf(authClient(), verifyArgs());
+
+    expect(mockGetCredential).toHaveBeenCalledWith({
+      challenge: 'chal',
+      extensions: {
+        appid: 'https://example.com',
+        prf: { eval: MOCK_PRF_EVAL },
+      },
+    });
+  });
+
+  it('returns the PRF output with the proof', async () => {
+    withPrfResult();
+
+    const result = await verifyPasskeyWithPrf(authClient(), verifyArgs());
+
+    expect(result).toEqual({ mfaToken: FRESH_JWT, prfOut: MOCK_PRF_OUT });
+  });
+
+  it('sends the assertion without its PRF results', async () => {
+    withPrfResult();
+
+    await verifyPasskeyWithPrf(authClient(), verifyArgs());
+
+    expect(completeVerificationMock).toHaveBeenCalledWith(
+      MOCK_SESSION_TOKEN,
+      { id: MOCK_CREDENTIAL_ID, clientExtensionResults: {} },
+      'chal'
+    );
+  });
+
+  it('zeroes the PRF output when the server refuses the assertion', async () => {
+    const prf = Uint8Array.from(MOCK_PRF_OUT);
+    mockGetCredential.mockResolvedValue({
+      id: MOCK_CREDENTIAL_ID,
+      clientExtensionResults: { prf: { results: { first: prf.buffer } } },
+    });
+    const refusal = serverError(ERRNO.THROTTLED);
+    completeVerificationMock.mockRejectedValue(refusal);
+
+    await expect(verifyPasskeyWithPrf(authClient(), verifyArgs())).rejects.toBe(
+      refusal
+    );
+    expect(prf).toEqual(ZEROED);
+  });
+
+  it('returns no PRF output when the authenticator gave none', async () => {
+    const result = await verifyPasskeyWithPrf(authClient(), verifyArgs());
+
+    expect(result).toEqual({ mfaToken: FRESH_JWT, prfOut: undefined });
+  });
+
+  it('rejects with the prompt error when the prompt is dismissed', async () => {
+    const dismissed = new DOMException('dismissed', 'NotAllowedError');
+    mockGetCredential.mockRejectedValue(dismissed);
+
+    await expect(verifyPasskeyWithPrf(authClient(), verifyArgs())).rejects.toBe(
+      dismissed
+    );
+    expect(completeVerificationMock).not.toHaveBeenCalled();
   });
 });
