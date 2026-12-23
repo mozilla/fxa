@@ -155,11 +155,17 @@ firefox-promo-banner-switch-cta = Switch to { -brand-firefox }
 
 
 footer-nav-label = Footer
+footer-nav-label-auth = Help and feedback
+footer-mozilla-link = { -brand-mozilla }
 footer-help-link = Help
-footer-preferences-button = Language and theme
-footer-preferences-button-language = Language
+footer-feedback-link = Feedback
+footer-privacy-notice = Privacy Notice
 footer-preferences-button-theme = Theme
-footer-theme-legend = Theme
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] System default (Dark)
+       *[light] System default (Light)
+    }
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -532,6 +538,9 @@ cs-sign-out-button = Sign out
 
 
 cs-scope-firefox-vpn = { -brand-firefox }’s built-in VPN
+
+
+dark-mode-notice-description = { -product-mozilla-account } pages now follow your device’s theme preference. You can change the theme at the bottom of the page.
 
 
 dc-heading = Data Collection and Use
