@@ -16,6 +16,8 @@ import OAuthDataError from '../../../components/OAuthDataError';
 import { useEffect, useRef, useState } from 'react';
 import { queryParamsToMetricsContext } from '../../../lib/metrics';
 import { getHandledError, type HandledError } from '../../../lib/error-utils';
+import { useAuthMachineFlow } from '../../../lib/auth-machine/flag';
+import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
 
 const SigninPasswordlessCodeContainer = ({
   integration,
@@ -28,6 +30,9 @@ const SigninPasswordlessCodeContainer = ({
   const location = useLocation() as ReturnType<typeof useLocation> & {
     state?: PasswordlessLocationState;
   };
+
+  const machine = useAuthMachine();
+  const machineOn = useAuthMachineFlow('entry');
 
   const authClient = useAuthClient();
   const { finishOAuthFlowHandler, oAuthDataError } = useFinishOAuthFlowHandler(
@@ -77,6 +82,9 @@ const SigninPasswordlessCodeContainer = ({
             },
           });
           setCodeSent(true);
+          if (machineOn && machine) {
+            await machine.send({ type: 'PASSWORDLESS_CODE_SENT' });
+          }
           // Persist codeSent in location state so it survives page refresh
           navigateWithQuery(location.pathname + location.search, {
             replace: true,

@@ -9,6 +9,7 @@ import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localiz
 import * as utils from 'fxa-react/lib/utils';
 import { AuthMachineProvider } from '../../../lib/auth-machine/AuthMachineProvider';
 import type { EffectEnv } from '../../../lib/auth-machine/effects';
+import { entrySlice } from '../../../lib/auth-machine/entry-slice';
 import { signinSlice } from '../../../lib/auth-machine/signin-slice';
 import firefox from '../../../lib/channels/firefox';
 import { Integration } from '../../../models';
@@ -86,7 +87,8 @@ const signinOkCount = () =>
 async function continueWith(
   flows: string[],
   isMobile: boolean,
-  isSync: boolean
+  isSync: boolean,
+  slice = signinSlice
 ) {
   mockFlows = flows;
   const before = {
@@ -108,7 +110,7 @@ async function continueWith(
       ]}
     >
       <AuthMachineProvider
-        slices={[signinSlice]}
+        slices={[slice]}
         env={{} as EffectEnv}
         facts={{ queryParams: '' }}
       >
@@ -157,6 +159,40 @@ describe('SigninPasskeyFallback container with the auth machine', () => {
       expect(signinOkCount()).toBe(1);
       expect(handleNavigationSpy).toHaveBeenCalledTimes(1);
       expect(on).toEqual(off);
+    }
+  );
+
+  it('sends no entry event and navigates as the legacy call with the entry flow on', async () => {
+    const entryReduceSpy = jest.spyOn(entrySlice, 'reduce');
+    const off = await continueWith([], false, true, entrySlice);
+    const on = await continueWith(['entry'], false, true, entrySlice);
+    expect(entryReduceSpy).not.toHaveBeenCalled();
+    expect(handleNavigationSpy).toHaveBeenCalledTimes(2);
+    expect(on).toEqual(off);
+  });
+
+  it.each([{ flows: [] }, { flows: ['entry'] }])(
+    'goes to / without a session with the flows $flows',
+    async ({ flows }) => {
+      mockFlows = flows;
+      localStorage.clear();
+      renderWithLocalizationProvider(
+        <MemoryRouter initialEntries={['/signin_passkey_fallback']}>
+          <AuthMachineProvider
+            slices={[entrySlice]}
+            env={{} as EffectEnv}
+            facts={{ queryParams: '' }}
+          >
+            <SigninPasskeyFallbackContainer
+              integration={
+                createMockSigninOAuthNativeSyncIntegration() as unknown as Integration
+              }
+              flowQueryParams={{}}
+            />
+          </AuthMachineProvider>
+        </MemoryRouter>
+      );
+      await waitFor(() => expect(mockNavigate.mock.calls).toEqual([['/']]));
     }
   );
 });

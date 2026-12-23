@@ -471,13 +471,14 @@ stateDiagram-v2
 ### Entry (`entry-slice.ts`)
 
 Flow key: `entry`. `pages/Index/container.tsx` sends `EMAIL_SUBMITTED`,
-`ACCOUNT_STATUS` and `ACCOUNT_STATUS_FAILED`. No page sends the other events
-yet. The slice covers the email-first page and the choice of the sign-in view.
-The routing after sign-in belongs to the sign-in slice. It has no `execute`.
-Each event that sends the user to a new route emits one `NAVIGATE` (with
-`withQuery`), and its next state is the state that `stateFromRoute` gives for
-that route. A route outside this slice gives the exit `entry.done`
-(`ENTRY_DONE`).
+`ACCOUNT_STATUS` and `ACCOUNT_STATUS_FAILED`. `usePasskeySignIn` sends
+`PASSKEY_ASSERTED`, and `pages/Signin/SigninPasswordlessCode/container.tsx`
+sends `PASSWORDLESS_CODE_SENT`. No page sends the other events yet. The slice
+covers the email-first page and the choice of the sign-in view. The routing
+after sign-in belongs to the sign-in slice. It has no `execute`. Each event
+that sends the user to a new route emits one `NAVIGATE` (with `withQuery`), and
+its next state is the state that `stateFromRoute` gives for that route. A route
+outside this slice gives the exit `entry.done` (`ENTRY_DONE`).
 
 The sign-in slice also maps the sign-in routes, and it comes first in
 `AUTH_MACHINE_SLICES`. So the entry slice owns these routes only when a
@@ -504,6 +505,17 @@ Then it sends one of these events:
 - `ACCOUNT_STATUS_FAILED`, with the `error`, when the submit stops before
   `ACCOUNT_STATUS`. The page then shows the error.
 
+The passkey hook sends `PASSKEY_ASSERTED` only when the user must enter or
+create a password. A sign-in that needs no password step sends no entry event.
+The event carries the assertion facts and `fallbackCause`, the reason that a
+passkey wrap gave no key. `send` drops an event that the state does not handle
+and returns no error. So the hook sends the event only in the states of
+`PASSKEY_ASSERTED_STATES`, and else runs its legacy navigation.
+
+The passwordless code page sends `PASSWORDLESS_CODE_SENT` after it sends the
+code. The event has no effects. The page itself puts `codeSent` in the history
+state, with the flow on or off.
+
 | State                                                  | Route                                                          | Event                                               | Next state or exit                                                                                                                       |
 | ------------------------------------------------------ | -------------------------------------------------------------- | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | `identifying.emailFirst`                               | `/`, `/oauth`                                                  | `EMAIL_SUBMITTED`                                   | `identifying.checkingAccount`                                                                                                            |
@@ -516,7 +528,7 @@ Then it sends one of these events:
 | `authenticating.cached`                                | a sign-in route                                                | `CACHED_SESSION_EXPIRED`                            | `decideSigninView` with `hasCachedSession: false`: `password`, `alternativeAuth` or `passwordlessCode`                                   |
 |                                                        |                                                                | `MERGE_CANCELLED`                                   | `identifying.emailFirst`, with a `NAVIGATE` to `/` that replaces                                                                         |
 | `authenticating.cached`, `password`, `alternativeAuth` | a sign-in route                                                | `FXA_STATUS_CHANGED`                                | `decideSigninView` again                                                                                                                 |
-| `authenticating.password`, `alternativeAuth`           | a sign-in route                                                | `PASSKEY_ASSERTED`                                  | `routePasskeyAssertion`: `authenticating.passkeyFallback`, or `entry.done`                                                               |
+| each state in `PASSKEY_ASSERTED_STATES`                | `/`, `/oauth`, a sign-in or passwordless code route            | `PASSKEY_ASSERTED`                                  | `passkeyPasswordRoute`: a `NAVIGATE` to `authenticating.passkeyFallback`, or to set a password (`entry.done`)                            |
 | `authenticating.passwordlessCode`                      | `/signin_passwordless_code`, `/oauth/signin_passwordless_code` | `PASSWORDLESS_CODE_SENT`                            | `authenticating.passwordlessCode` with `codeSent`                                                                                        |
 | `authenticating.passkeyFallback`                       | `/signin_passkey_fallback`                                     |                                                     |                                                                                                                                          |
 | `authenticating.thirdPartyCallback`                    | `/post_verify/third_party_auth/callback`                       | `THIRD_PARTY_VERIFIED`                              | `entry.done`                                                                                                                             |
@@ -555,10 +567,14 @@ stateDiagram-v2
   password --> signinView: FXA_STATUS_CHANGED
   alternativeAuth --> signinView: FXA_STATUS_CHANGED
   cached --> emailFirst: MERGE_CANCELLED
+  emailFirst --> passkeyFallback: PASSKEY_ASSERTED
   password --> passkeyFallback: PASSKEY_ASSERTED
   alternativeAuth --> passkeyFallback: PASSKEY_ASSERTED
+  passwordlessCode --> passkeyFallback: PASSKEY_ASSERTED
+  emailFirst --> done: PASSKEY_ASSERTED
   password --> done: PASSKEY_ASSERTED
   alternativeAuth --> done: PASSKEY_ASSERTED
+  passwordlessCode --> done: PASSKEY_ASSERTED
   thirdPartyCallback --> done: THIRD_PARTY_VERIFIED
   promptNone --> done: PROMPT_NONE_FAILED
   promptNone --> emailFirst: PROMPT_NONE_FAILED

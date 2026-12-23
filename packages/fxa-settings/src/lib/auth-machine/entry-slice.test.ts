@@ -646,7 +646,6 @@ describe('entrySlice', () => {
     };
 
     const rows: [string, Record<string, unknown>, string, object[]][] = [
-      ['no keys', { keysRequired: false }, ENTRY_DONE, []],
       [
         'keys and a password',
         {},
@@ -673,7 +672,12 @@ describe('entrySlice', () => {
 
     it.each(
       (
-        ['authenticating.password', 'authenticating.alternativeAuth'] as const
+        [
+          'identifying.emailFirst',
+          'authenticating.password',
+          'authenticating.alternativeAuth',
+          'authenticating.passwordlessCode',
+        ] as const
       ).flatMap((from) => rows.map((row) => [from, ...row] as const))
     )(
       'PASSKEY_ASSERTED in %s with %s goes to %s',
@@ -686,6 +690,20 @@ describe('entrySlice', () => {
         expect(t?.effects).toEqual(effects);
       }
     );
+
+    it('PASSKEY_ASSERTED after a failed wrap puts the cause in the state', () => {
+      const t = reduce('authenticating.password', {
+        type: 'PASSKEY_ASSERTED',
+        facts: { ...assertion, wrapMaterialRequested: true },
+        fallbackCause: 'no_wrap',
+      });
+      expect(t?.effects).toEqual([
+        nav('/signin_passkey_fallback', {
+          passkeySurface: 'signin',
+          passkeyFallbackCause: 'no_wrap',
+        }),
+      ]);
+    });
 
     it('PASSWORDLESS_CODE_SENT keeps authenticating.passwordlessCode with codeSent', () => {
       expect(
@@ -757,6 +775,7 @@ describe('entrySlice', () => {
     ['identifying.emailFirst', 'FXA_STATUS_CHANGED'],
     ['identifying.unsupportedContext', 'ACCOUNT_STATUS'],
     ['authenticating.password', 'CACHED_SESSION_EXPIRED'],
+    ['identifying.checkingAccount', 'PASSKEY_ASSERTED'],
     ['authenticating.thirdPartyCallback', 'PASSKEY_ASSERTED'],
   ])('%s ignores %s', (name, type) => {
     expect(reduce(name, { type })).toBeNull();

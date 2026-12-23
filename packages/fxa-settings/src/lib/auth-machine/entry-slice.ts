@@ -22,8 +22,9 @@ import {
 } from '../../pages/Signin/entry-routing';
 import {
   PasskeyAssertionFacts,
-  routePasskeyAssertion,
+  passkeyPasswordRoute,
 } from '../passkeys/signin-routing';
+import type { PasskeyFallbackCause } from '../passkeys/signin-flow';
 import type {
   AuthEffect,
   AuthMachineSlice,
@@ -78,6 +79,14 @@ const SIGNIN_VIEW_STATES: string[] = [
   'authenticating.cached',
   'authenticating.password',
   'authenticating.alternativeAuth',
+];
+
+/** The states that handle PASSKEY_ASSERTED: one for each page with a passkey button. */
+export const PASSKEY_ASSERTED_STATES: string[] = [
+  'identifying.emailFirst',
+  'authenticating.password',
+  'authenticating.alternativeAuth',
+  'authenticating.passwordlessCode',
 ];
 
 function entryStateFromRoute(
@@ -176,6 +185,13 @@ export function reduceEntry(
   if (type === 'FXA_STATUS_CHANGED' && SIGNIN_VIEW_STATES.includes(name)) {
     return toSigninView(state.context?.pathname as string, facts);
   }
+  if (type === 'PASSKEY_ASSERTED' && PASSKEY_ASSERTED_STATES.includes(name)) {
+    const route = passkeyPasswordRoute(
+      facts as unknown as PasskeyAssertionFacts,
+      event.fallbackCause as PasskeyFallbackCause | undefined
+    );
+    return navigate(route.to, route.state);
+  }
 
   switch (`${name} ${type}`) {
     case 'identifying.emailFirst EMAIL_SUBMITTED':
@@ -229,17 +245,6 @@ export function reduceEntry(
 
     case 'authenticating.passwordlessCode PASSWORDLESS_CODE_SENT':
       return go('authenticating.passwordlessCode', { codeSent: true });
-
-    case 'authenticating.password PASSKEY_ASSERTED':
-    case 'authenticating.alternativeAuth PASSKEY_ASSERTED': {
-      const route = routePasskeyAssertion(
-        facts as unknown as PasskeyAssertionFacts
-      );
-      // Sign-in and try-wrap continue on the page; the sign-in slice owns what follows.
-      return 'to' in route
-        ? navigate(route.to, route.state)
-        : { state: { name: ENTRY_DONE, context: {} }, effects: [] };
-    }
 
     case 'authenticating.thirdPartyCallback THIRD_PARTY_VERIFIED':
       return { state: { name: ENTRY_DONE, context: {} }, effects: [] };
