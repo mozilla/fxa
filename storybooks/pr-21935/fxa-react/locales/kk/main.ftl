@@ -4,10 +4,14 @@
 
 -brand-mozilla = Mozilla
 -brand-firefox = Firefox
--product-firefox-accounts = Firefox accounts
+-product-firefox-accounts = Firefox тіркелгілері
 -product-mozilla-account = Mozilla тіркелгісі
--product-mozilla-accounts = Mozilla тіркелгілері
--product-firefox-account = Firefox account
+-product-mozilla-accounts =
+    { $capitalization ->
+        [uppercase] Mozilla тіркелгілері
+       *[lowercase] Mozilla тіркелгілері
+    }
+-product-firefox-account = Firefox тіркелгісі
 -product-mozilla-vpn = Mozilla VPN
 -product-mozilla-vpn-short = VPN
 -product-mozilla-hubs = Mozilla Hubs
@@ -35,7 +39,7 @@
 -app-store = App Store
 -google-play = Google Play
 
-app-something-went-wrong-heading = Бірнәрсе қате кетті
+app-something-went-wrong-heading = Бірдеңе дұрыс болмады
 app-something-went-wrong-message = Бізге мәселе туралы хабарланды. Қайталап көру үшін бетті жаңартыңыз.
 app-error-id = Қате идентификаторы: { $errorId }
 app-error-details-summary = Қате ақпараты
@@ -43,8 +47,8 @@ app-query-parameter-err-heading = Қате сұраныс: Жарамсыз сұ
 
 
 app-footer-mozilla-logo-label = { -brand-mozilla } логотипі
-app-footer-privacy-notice = Веб-сайттың құпиялылығы туралы ескерту
-app-footer-terms-of-service = Қолдану шарттары
+app-footer-privacy-notice = Веб-сайттың жекелік ескертуі
+app-footer-terms-of-service = Қызмет көрсету шарттары
 
 
 app-default-title-2 = { -product-mozilla-accounts }

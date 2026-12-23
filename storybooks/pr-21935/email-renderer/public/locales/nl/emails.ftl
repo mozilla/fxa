@@ -276,6 +276,7 @@ postAddPasskey-action = Account beheren
 postAddPassword-subject = Wachtwoord aangemaakt
 postAddPassword-preview = U kunt zich nu met uw wachtwoord aanmelden
 postAddPassword-title = U hebt een wachtwoord aangemaakt
+postAddPassword-description = U kunt nu uw wachtwoord gebruiken om u aan te melden bij uw { -product-mozilla-account }.
 # Colon is followed by user device info on a separate line (e.g., "Firefox Nightly on Mac OSX 10.11")
 postAddPassword-requested-from = U hebt dit opgevraagd van:
 postAddPassword-action = Account beheren

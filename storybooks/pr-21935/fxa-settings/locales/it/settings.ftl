@@ -1522,7 +1522,7 @@ auth-error-219 = Questo numero di telefono è stato registrato con troppi accoun
 auth-error-224 = Passkey non trovata
 auth-error-225 = Passkey già registrata
 # "one" means one of the user's existing passkeys, which they can delete in account settings.
-auth-error-226-2 = Hai raggiunto il limite di passkey. Eliminane una per crearne un'altra.
+auth-error-226-2 = Hai raggiunto il limite di passkey. Eliminane una per crearne un’altra.
 auth-error-227 = Autenticazione con passkey non riuscita
 auth-error-228 = Registrazione passkey non riuscita
 auth-error-233 = Per creare una passkey, configura un blocco schermo, un PIN, l’impronta digitale o il riconoscimento facciale sul tuo dispositivo o sulla chiave di sicurezza. Poi riprova.

@@ -268,6 +268,13 @@ postAddPasskey-sync-note = 請注意：若要存取您的 { -brand-firefox } 同
 postAddPasskey-learn-more = 更多資訊
 postAddPasskey-requested-from = 您從下列位置提出要求：
 postAddPasskey-action = 管理帳號
+postAddPassword-subject = 已設定密碼
+postAddPassword-preview = 您現在可以使用密碼登入了
+postAddPassword-title = 您已設定密碼
+postAddPassword-description = 現在起，您可以使用密碼登入 { -product-mozilla-account }。
+# Colon is followed by user device info on a separate line (e.g., "Firefox Nightly on Mac OSX 10.11")
+postAddPassword-requested-from = 您從下列位置要求：
+postAddPassword-action = 管理帳號
 postAddRecoveryPhone-subject = 已新增救援電話號碼
 postAddRecoveryPhone-preview = 已透過兩階段驗證機制保護您的帳號
 postAddRecoveryPhone-title-v2 = 您已新增救援電話號碼
