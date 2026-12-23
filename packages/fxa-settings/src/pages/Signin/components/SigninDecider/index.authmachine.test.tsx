@@ -14,6 +14,7 @@ import {
 } from '../../../../lib/auth-machine/mocks';
 import { signinSlice } from '../../../../lib/auth-machine/signin-slice';
 import { useAuthMachine } from '../../../../lib/auth-machine/useAuthMachine';
+import GleanMetrics from '../../../../lib/glean';
 import { mockUseFxAStatus } from '../../../../lib/hooks/useFxAStatus/mocks';
 import { MozServices } from '../../../../lib/types';
 import { AppContext } from '../../../../models';
@@ -300,6 +301,32 @@ describe('SigninDecider with the entry machine', () => {
       'authenticating.password',
       'FXA_STATUS_CHANGED',
     ]);
+  });
+
+  it('records only the cached view after a late fxa_status answer, as the legacy page', () => {
+    const loginView = jest.spyOn(GleanMetrics.login, 'view');
+    const cachedView = jest.spyOn(GleanMetrics.cachedLogin, 'view');
+    const status = (fxaStatusState: 'pending' | 'answered') => ({
+      useFxAStatusResult: mockUseFxAStatus({
+        fxaStatusState,
+        supportsKeysOptionalLogin: fxaStatusState === 'answered',
+      }),
+    });
+    const views = [[], FLOWS_ON].map((flows) => {
+      loginView.mockClear();
+      cachedView.mockClear();
+      render(
+        { integration: native(Relay), ...session, ...status('pending') },
+        { flows }
+      );
+      act(() => updateProps(status('answered')));
+      expect(shownView()).toBe('authenticating.cached');
+      cleanup();
+      return [loginView.mock.calls.length, cachedView.mock.calls.length];
+    });
+    expect(views[0]).toEqual([0, 1]);
+    expect(views[1]).toEqual(views[0]);
+    expect(machineState).toBe('authenticating.cached');
   });
 
   it('waits for the account status before it sends ACCOUNT_STATUS', () => {

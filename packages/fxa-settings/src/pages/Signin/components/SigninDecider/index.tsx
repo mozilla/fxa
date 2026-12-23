@@ -26,7 +26,7 @@ import { useAuthMachineFlow } from '../../../../lib/auth-machine/flag';
 import { useAuthMachine } from '../../../../lib/auth-machine/useAuthMachine';
 import { VIEW_STATES } from '../../../../lib/auth-machine/entry-slice';
 import { isSigninAuthenticating } from '../../../../lib/auth-machine/signin-slice';
-import { decideSigninView, passwordlessSigninPath, SigninView } from './decide';
+import { decideSigninView, passwordlessSigninPath } from './decide';
 
 const viewOfState = (name?: string) =>
   (Object.keys(VIEW_STATES) as (keyof typeof VIEW_STATES)[]).find(
@@ -133,18 +133,17 @@ export const SigninDecider = ({
     oauthWantsLogin:
       isOAuthIntegration(integration) && integration.wantsLogin(),
   };
-  const decidedView = decideSigninView(viewFacts);
+  const view = decideSigninView(viewFacts);
 
   const machine = useAuthMachine();
   const machineOn = useAuthMachineFlow('entry');
   const machineState = machineOn ? machine?.state : null;
   const machineView = viewOfState(machineState?.name);
-  // Before the account status and after the sign-in, the machine names no view.
-  const view: SigninView = machineView ?? decidedView;
 
   let machineEvent: string | undefined;
   if (machineView) {
-    if (machineView !== decidedView) machineEvent = 'FXA_STATUS_CHANGED';
+    // The state follows in an effect, so a render of its view here would show a stale page.
+    if (machineView !== view) machineEvent = 'FXA_STATUS_CHANGED';
   } else if (isSigninAuthenticating(machineState) && !accountStatusPending) {
     machineEvent = 'ACCOUNT_STATUS';
   }

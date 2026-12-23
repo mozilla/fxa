@@ -531,8 +531,8 @@ On a sign-in route, the state starts as `identifying.checkingAccount`:
 - When a fact changes the view, for example after a late `fxa_status` answer,
   `SigninDecider` sends `FXA_STATUS_CHANGED`.
 
-`SigninDecider` shows the view that the state names. In a state that names no
-view, such as `resolving`, it shows the view from `decideSigninView`. The
+`SigninDecider` shows the view from `decideSigninView`, so a changed fact never
+shows a stale view. The state names the same view after the event. The
 executor does the passwordless redirect, not the effect in `SigninDecider`.
 
 The passkey hook sends `PASSKEY_ASSERTED` only when the user must enter or
