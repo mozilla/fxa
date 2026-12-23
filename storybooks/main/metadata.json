@@ -1,8 +1,8 @@
 {
-  "commit": "e674d8ebca637bf7079856aaba6d800dad69012b",
-  "summary": "fix(functional-tests): give the VPN Sync sign-in test its own browser (#22113)",
-  "description": "Because:\n\n* The VPN test signs in to Firefox itself, in the shared worker browser.\n* Firefox stays signed in after cleanup deletes the account.\n* Email-first then submits the deleted account in later tests.\n\nThis commit:\n\n* Runs the VPN test in its own Firefox, which closes after the test.\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1798036785000,
+  "commit": "46e8bc072b15641028237bef16ed9258d53a8fae",
+  "summary": "test(functional): add auth machine specs for signup (#22111)",
+  "description": "Because:\n\n* No Playwright spec covers signup with the auth machine on.\n\nThis commit:\n\n* Adds web, Sync desktop and 123done signup specs.\n* Adds a signup with inline TOTP for a relier that requires 2FA.\n* Asserts the data-auth-machine signup flow key in each test.\n\nCloses FXA-15396\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1798037190000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
