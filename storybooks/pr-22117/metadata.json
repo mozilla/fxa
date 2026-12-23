@@ -1,8 +1,8 @@
 {
-  "commit": "9bf7b452cf49a4b5678a7f41cfaea248b573109b",
+  "commit": "cdf913015ec54b2830bd98b6a51b577183abe644",
   "summary": "feat(settings): send machine events from authorization and callback",
   "description": "Because:\n\n* /authorization and the third-party callback sent no entry events.\n* The sign-in slice claimed both routes, so entry events had no effect.\n\nThis commit:\n\n* Gives both routes to the entry slice when the entry flow is on.\n* Accepts SIGNIN_OK from the two entry states.\n* Sends PROMPT_NONE_FAILED from the /authorization page.\n* Sends THIRD_PARTY_VERIFIED on the first load of the callback.\n\nCloses FXA-15400",
-  "timestamp": 1798051984000,
+  "timestamp": 1798053571000,
   "storybooks": [
     "fxa-settings"
   ],
