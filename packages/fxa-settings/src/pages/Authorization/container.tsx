@@ -21,7 +21,11 @@ import OAuthDataError from '../../components/OAuthDataError';
 import { cachedSignIn, handleNavigation } from '../Signin/utils';
 import { toSigninFacts } from '../Signin/routeSignin';
 import { useAuthMachine } from '../../lib/auth-machine/useAuthMachine';
-import { isSigninMachineEnabled } from '../../lib/auth-machine/flag';
+import {
+  isSigninMachineEnabled,
+  useAuthMachineFlow,
+} from '../../lib/auth-machine/flag';
+import { isSigninAuthenticating } from '../../lib/auth-machine/signin-slice';
 import {
   AuthError,
   OAUTH_ERRORS,
@@ -69,8 +73,11 @@ const AuthorizationContainer = ({
   );
   const machine = useAuthMachine();
   const machineOn =
-    machine?.state?.name === 'authenticating' &&
+    isSigninAuthenticating(machine?.state) &&
     isSigninMachineEnabled(integration, location.search, config);
+  const entryFlowOn = useAuthMachineFlow('entry');
+  const entryMachineOn =
+    entryFlowOn && machine?.state?.name === 'authenticating.promptNone';
   const mounted = useMounted();
   const promptNoneCallCount = useRef(0);
 
@@ -79,6 +86,7 @@ const AuthorizationContainer = ({
 
     const account = currentAccount();
     const relierAccount = convertToRelierAccount(account, authClient);
+    let signinOkSent = false;
 
     try {
       await (integration as OAuthWebIntegration).validatePromptNoneRequest(
@@ -138,6 +146,7 @@ const AuthorizationContainer = ({
             isOAuthWebIntegration(integration) && integration.wantsPromptNone(),
         };
 
+        signinOkSent = machineOn && mounted.current;
         // After the user leaves the page, the machine can ignore or misread the event, so the legacy call runs.
         const { error: navError } =
           machineOn && mounted.current
@@ -153,15 +162,34 @@ const AuthorizationContainer = ({
       }
     } catch (err) {
       const oauthIntegration = integration as OAuthWebIntegration;
-      switch (
-        routePromptNoneError({
-          returnOnError: oauthIntegration.returnOnError(),
-          isNotSignedInError:
-            err?.errno === OAUTH_ERRORS['PROMPT_NONE_NOT_SIGNED_IN'].errno,
-        })
-      ) {
+      const facts = {
+        returnOnError: oauthIntegration.returnOnError(),
+        isNotSignedInError:
+          err?.errno === OAUTH_ERRORS['PROMPT_NONE_NOT_SIGNED_IN'].errno,
+      };
+      const redirectTo = facts.returnOnError
+        ? oauthIntegration.getRedirectWithErrorUrl(err)
+        : undefined;
+      // After SIGNIN_OK the machine can still be resolving and drop the event.
+      if (entryMachineOn && mounted.current && !signinOkSent) {
+        try {
+          const { error } = await machine.send({
+            type: 'PROMPT_NONE_FAILED',
+            facts,
+            redirectTo,
+            error: err,
+          });
+          if (error) {
+            setOauthError(error as AuthError);
+          }
+          return;
+        } catch {
+          // A rejected send would leave an empty page, so the legacy switch runs.
+        }
+      }
+      switch (routePromptNoneError(facts)) {
         case 'redirect-to-rp':
-          hardNavigate(oauthIntegration.getRedirectWithErrorUrl(err));
+          hardNavigate(redirectTo!);
           return;
         case 'oauth-index':
           navigateWithQuery('/oauth');
@@ -180,6 +208,7 @@ const AuthorizationContainer = ({
     navigateWithQuery,
     machine,
     machineOn,
+    entryMachineOn,
     mounted,
   ]);
 

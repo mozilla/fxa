@@ -816,6 +816,27 @@ describe('entrySlice', () => {
     });
   });
 
+  it.each<[string, EntryStateName, string]>([
+    ['/authorization', 'authenticating.promptNone', 'PROMPT_NONE_FAILED'],
+    [
+      '/post_verify/third_party_auth/callback',
+      'authenticating.thirdPartyCallback',
+      'THIRD_PARTY_VERIFIED',
+    ],
+  ])(
+    '%s starts in %s and takes %s with a sign-in flow on',
+    (path, name, type) => {
+      const [signinState, state] = [signinSlice, entrySlice].map((slice) =>
+        slice.stateFromRoute(path, null, ['entry', 'signinOAuth'])
+      );
+      expect(signinState).toBeNull();
+      expect(state).toEqual({ name, context: {} });
+      const event = { type, facts: { returnOnError: false } };
+      expect(signinSlice.reduce(state!, event, {})).toBeNull();
+      expect(entrySlice.reduce(state!, event, {})).not.toBeNull();
+    }
+  );
+
   it('the sign-in slice passes entry events on', () => {
     expect(
       signinSlice.reduce(
