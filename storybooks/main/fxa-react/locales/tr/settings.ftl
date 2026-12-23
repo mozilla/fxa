@@ -629,6 +629,8 @@ dc-learn-more = Daha fazla bilgi al
 ## Synced data row
 
 dc-subheader-synced-data = Eşitlenmiş veriler
+# <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
+dc-synced-data-content = { -brand-mozilla } sunucularında depolanan eşitlenmiş verileri silebilirsiniz. Bu işlem, cihazlarınızdaki verileri otomatik olarak silmez ve eşitlemeyi kapatmaz. Bu cihazda nelerin eşitleneceğini yönetmek için { -brand-firefox } Ayarları’nda <accountSettingsLink>Hesap ve eşitleme bölümüne gidin</accountSettingsLink>.
 dc-synced-data-delete-button = Eşitlenmiş verileri sil
 drop-down-menu-title-2 = { -product-mozilla-account } menüsü
 # This is displayed in the Settings menu after user's click on their profile icon.
@@ -2461,10 +2463,28 @@ signin-passkey-fallback-page-title = Eşitlemek için parolanızı girin
 ## Users are prompted to enter a code sent to their email for passwordless authentication.
 
 signin-passwordless-code-heading = Onay kodunu girin
+signin-passwordless-code-subheading = Bu kodu kullanarak tek adımda giriş yapabilirsiniz.
+# This string is used to show a notification to the user for them to enter
+# email confirmation code to update their multi-factor-authentication-protected
+# account settings
+# Variables:
+#   email (String) - the user's email
+#   expirationMinutes (Number) - the expiration time in minutes
+signin-passwordless-code-instruction =
+    { $expirationMinutes ->
+        [one] <email>{ $email }</email> adresine gönderdiğimiz kodu { $expirationMinutes } dakika içinde girin.
+       *[other] <email>{ $email }</email> adresine gönderdiğimiz kodu { $expirationMinutes } dakika içinde girin.
+    }
 signin-passwordless-code-input-label-v2 = 6 basamaklı kodu girin
 signin-passwordless-code-confirm-button = Onayla
 signin-passwordless-code-required-error = Onay kodu gerekli
 signin-passwordless-code-expired = Kodun süresi mi doldu?
+# { $seconds } - countdown timer showing seconds until user can request a new code
+signin-passwordless-code-resend-countdown =
+    { $seconds ->
+        [one] { $seconds } saniye sonra e-postayla yeni kod gönder
+       *[other] { $seconds } saniye sonra e-postayla yeni kod gönder
+    }
 signin-passwordless-code-resend-link = E-posta ile yeni kod gönder.
 signin-passwordless-code-resend-error = Bir sorun oluştu. Yeni kod gönderilemedi.
 signin-passwordless-code-other-account-link = Farklı bir hesap kullan
@@ -2533,6 +2553,9 @@ signin-recovery-code-required-error = Yedek kimlik doğrulama kodu gerekli
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
 signin-recovery-code-use-phone-failure = Kurtarma telefonunuza kod gönderilirken bir sorun oluştu
 signin-recovery-code-use-phone-failure-description = Lütfen daha sonra yeniden deneyin.
+# Browser tab title for the page where the user enters a backup authentication code to sign in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-recovery-code-page-title = Yedek kodla giriş yap
 
 ## SigninRecoveryPhone page
 
@@ -2582,6 +2605,13 @@ signin-token-code-confirm-button = Onayla
 signin-token-code-code-expired = Kodun süresi mi doldu?
 # Link to resend a new code to the user's email.
 signin-token-code-resend-code-link = E-posta ile yeni kod gönder.
+# Countdown message shown when user must wait before resending code
+# { $seconds } represents the number of seconds remaining
+signin-token-code-resend-code-countdown =
+    { $seconds ->
+        [one] { $seconds } saniye sonra e-postayla yeni kod gönder
+       *[other] { $seconds } saniye sonra e-postayla yeni kod gönder
+    }
 # Error displayed in a tooltip when the form is submitted without a code
 signin-token-code-required-error = Onay kodu gerekiyor
 signin-token-code-resend-error = Bir sorun oluştu. Yeni kod gönderilemedi.
@@ -2671,6 +2701,9 @@ signup-sync-info = { -brand-firefox }’u kullandığınız her yerde parolalar�
 signup-sync-info-with-payment = { -brand-firefox }’u kullandığınız her yerde parolalarınızı, ödeme yöntemlerinizi, yer imlerinizi ve daha fazlasını eşitleyin.
 # Clicking on this link returns the user to the beginning of the flow so they can enter a new email address
 signup-change-email-link = E-postayı değiştir
+# Browser tab title for the page where the user creates a password to sign up for an account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signup-page-title = Hesabınızı oluşturun
 
 ## SignupConfirmedSync page
 ## Shown to users when they finish confirming their account through Sync
@@ -2692,6 +2725,7 @@ signup-confirmed-sync-page-title = Eşitleme etkin
 ## Shown when the browser is too old to use a Mozilla account
 
 update-firefox-heading = { -brand-firefox } güncellemesi gerekiyor
+update-firefox-description = { -product-mozilla-account }nız mevcut { -brand-firefox } sürümünüzde desteklenmeyen bazı özellikleri kullanıyor. Devam etmek için lütfen en son { -brand-firefox } sürümünü indirip kurun.
 update-firefox-download-button = Son sürümü indir
 # Browser tab title for the page shown when the browser is too old to use a Mozilla account.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.

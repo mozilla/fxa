@@ -479,6 +479,7 @@ dc-learn-more = Daha fazla bilgi al
 
 
 dc-subheader-synced-data = Eşitlenmiş veriler
+dc-synced-data-content = { -brand-mozilla } sunucularında depolanan eşitlenmiş verileri silebilirsiniz. Bu işlem, cihazlarınızdaki verileri otomatik olarak silmez ve eşitlemeyi kapatmaz. Bu cihazda nelerin eşitleneceğini yönetmek için { -brand-firefox } Ayarları’nda <accountSettingsLink>Hesap ve eşitleme bölümüne gidin</accountSettingsLink>.
 dc-synced-data-delete-button = Eşitlenmiş verileri sil
 drop-down-menu-title-2 = { -product-mozilla-account } menüsü
 drop-down-menu-signed-in-as-v2 = Giriş yapan kullanıcı
@@ -1609,10 +1610,21 @@ signin-passkey-fallback-page-title = Eşitlemek için parolanızı girin
 
 
 signin-passwordless-code-heading = Onay kodunu girin
+signin-passwordless-code-subheading = Bu kodu kullanarak tek adımda giriş yapabilirsiniz.
+signin-passwordless-code-instruction =
+    { $expirationMinutes ->
+        [one] <email>{ $email }</email> adresine gönderdiğimiz kodu { $expirationMinutes } dakika içinde girin.
+       *[other] <email>{ $email }</email> adresine gönderdiğimiz kodu { $expirationMinutes } dakika içinde girin.
+    }
 signin-passwordless-code-input-label-v2 = 6 basamaklı kodu girin
 signin-passwordless-code-confirm-button = Onayla
 signin-passwordless-code-required-error = Onay kodu gerekli
 signin-passwordless-code-expired = Kodun süresi mi doldu?
+signin-passwordless-code-resend-countdown =
+    { $seconds ->
+        [one] { $seconds } saniye sonra e-postayla yeni kod gönder
+       *[other] { $seconds } saniye sonra e-postayla yeni kod gönder
+    }
 signin-passwordless-code-resend-link = E-posta ile yeni kod gönder.
 signin-passwordless-code-resend-error = Bir sorun oluştu. Yeni kod gönderilemedi.
 signin-passwordless-code-other-account-link = Farklı bir hesap kullan
@@ -1651,6 +1663,7 @@ signin-recovery-code-support-link = Hesabınız kilitlendi mi?
 signin-recovery-code-required-error = Yedek kimlik doğrulama kodu gerekli
 signin-recovery-code-use-phone-failure = Kurtarma telefonunuza kod gönderilirken bir sorun oluştu
 signin-recovery-code-use-phone-failure-description = Lütfen daha sonra yeniden deneyin.
+signin-recovery-code-page-title = Yedek kodla giriş yap
 
 
 signin-recovery-phone-flow-heading = Giriş yap
@@ -1680,6 +1693,11 @@ signin-token-code-input-label-v2 = 6 basamaklı kodu girin
 signin-token-code-confirm-button = Onayla
 signin-token-code-code-expired = Kodun süresi mi doldu?
 signin-token-code-resend-code-link = E-posta ile yeni kod gönder.
+signin-token-code-resend-code-countdown =
+    { $seconds ->
+        [one] { $seconds } saniye sonra e-postayla yeni kod gönder
+       *[other] { $seconds } saniye sonra e-postayla yeni kod gönder
+    }
 signin-token-code-required-error = Onay kodu gerekiyor
 signin-token-code-resend-error = Bir sorun oluştu. Yeni kod gönderilemedi.
 signin-token-code-instruction-desktop-relay = { -brand-firefox }, giriş yaptıktan sonra sizi e-posta maskesi kullanmaya yönlendirecektir.
@@ -1730,6 +1748,7 @@ signup-relay-info = Maskeli e-postalarınızı güvenli bir şekilde yönetmek v
 signup-sync-info = { -brand-firefox }’u kullandığınız her yerde parolalarınızı, yer imlerinizi ve daha fazlasını eşitleyin.
 signup-sync-info-with-payment = { -brand-firefox }’u kullandığınız her yerde parolalarınızı, ödeme yöntemlerinizi, yer imlerinizi ve daha fazlasını eşitleyin.
 signup-change-email-link = E-postayı değiştir
+signup-page-title = Hesabınızı oluşturun
 
 
 signup-confirmed-sync-header = Eşitleme açıldı
@@ -1744,5 +1763,6 @@ signup-confirmed-sync-page-title = Eşitleme etkin
 
 
 update-firefox-heading = { -brand-firefox } güncellemesi gerekiyor
+update-firefox-description = { -product-mozilla-account }nız mevcut { -brand-firefox } sürümünüzde desteklenmeyen bazı özellikleri kullanıyor. Devam etmek için lütfen en son { -brand-firefox } sürümünü indirip kurun.
 update-firefox-download-button = Son sürümü indir
 update-firefox-page-title = { -brand-firefox } güncellemesi gerekiyor

@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 506f73c79922d39accc507bc049cb6a4bd800ed8</title>
+  <title>Storybooks for commit 4222b931f1d2a87d9389b77e014ab3e69a9c06c8</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 506f73c79922d39accc507bc049cb6a4bd800ed8</h1>
+  <h1>Storybooks for commit 4222b931f1d2a87d9389b77e014ab3e69a9c06c8</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,61 +32,30 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/23/2026, 4:10:36 PM UTC</dd>
+    <dd>12/23/2026, 6:16:10 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>feat(settings): drive the sign-in page from the auth machine (#22114)</pre></dd>
+    <dd><pre>fix(settings): fix stale and missing accessible names on Nova images and icons (#22098)</pre></dd>
     <dt>Description</dt>
-    <dd><pre>* feat(settings): drive the sign-in page from the auth machine
+    <dd><pre>Because:
 
-Because:
-
-* Two auth machine slices claimed the four sign-in routes.
-* The sign-in page did not use the machine to choose its view.
-
-This commit:
-
-* Gives the sign-in routes to the entry slice when entry is on.
-* Accepts the sign-in events from the entry states.
-* Sends the account status events from the Signin container.
-* Shows the view that the machine state names in SigninDecider.
-* Sends CACHED_SESSION_EXPIRED from SigninCached.
-
-Closes FXA-15399
-
-* fix(settings): read the latest machine state after the account status
-
-Because:
-
-* The user can start a cached sign-in while the status request is open.
-* The container then sent an event that the machine drops, with no legacy call.
+* Several labels no longer described their Nova illustration
+* Password rule pass/fail state was icon-only (FormPassword) or hard-coded English (PasswordStrengthInline), and the inline list&#039;s live region read statuses without their rules
+* Some icons had unnamed role=&quot;img&quot;, or FTL ids that don&#039;t exist and so fell back to English
+* Success and warning banners hid their type from screen readers while error and info announced it
 
 This commit:
 
-* Reads the machine state from a ref after the request.
-* Adds a test that compares the calls with the flows off and on.
+* Relabels SyncCloudsImage (&quot;Sync icon&quot;) and AddDevicesPlatformsImage (&quot;Devices connected across platforms&quot;)
+* Points BackupRecoveryPhoneSmsImage and BackupAuthenticationCodesImage at the existing phone-code and backup-code strings
+* Hides the password rule icons; once a rule is checked, screen readers get one localized sentence per rule (e.g. &quot;At least 8 characters, met&quot;), shared by FormPassword and PasswordStrengthInline
+* Drops the live region on the inline password rules so typing no longer announces a string of bare statuses; the existing field message still announces changes
+* Describes each new password field by &quot;Password requirements&quot; and the rule list, so the rules and their states are read when the field gets focus (the fields previously passed `aria-describedby` instead of `ariaDescribedBy`, so they had no description)
+* Restores the `password-strength-balloon-heading` string, which Settings still uses but was dropped from en.ftl
+* Hides the promo dismiss glyphs, the SigninBounced illustration and the SubRow lightbulb
+* Fixes the LoadingArrowIcon and PasskeyIcon FTL ids and removes unused image strings
+* Announces every banner type via its existing localized icon label
 
-Closes #FXA-15399
-
-* fix(settings): show the current sign-in view while the machine catches up
-
-Because:
-
-* After a late fxa_status answer, one render still showed the password page.
-* That render recorded a false login.view event with the entry flow on.
-
-This commit:
-
-* Shows the view of the current facts in SigninDecider.
-* Uses the machine view only to decide which event to send.
-* Adds a test that compares the view events with the flows off and on.
-* Updates the auth machine README.
-
-Closes #FXA-15399
-
----------
-
-Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;
-Co-authored-by: Vijay Budhram &lt;vbudhram@gmail.com&gt;</pre></dd>
+Closes FXA-15012</pre></dd>
   </dl>
 </body>
 </html>
