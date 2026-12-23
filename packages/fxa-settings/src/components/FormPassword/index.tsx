@@ -18,6 +18,7 @@ import { SETTINGS_PATH } from '../../constants';
 import { logViewEvent, settingsViewName } from '../../lib/metrics';
 import { useNavigate } from 'react-router';
 import { sized, withNova } from '../../lib/nova';
+import { RequirementLabel } from '../PasswordStrengthInline';
 
 // Unset reuses the valid glyph, deemphasized, so it keeps the same footprint.
 const ValidIcon = withNova(
@@ -66,12 +67,18 @@ const ValidationIcon = ({
   hasError: ValidateResult;
 }) => {
   if (!isSet) {
-    return <UnsetIcon className="inline mr-1" data-testid="icon-unset" />;
+    return (
+      <UnsetIcon aria-hidden className="inline mr-1" data-testid="icon-unset" />
+    );
   }
   return hasError ? (
-    <InvalidIcon className="inline mr-1" data-testid="icon-invalid" />
+    <InvalidIcon
+      aria-hidden
+      className="inline mr-1"
+      data-testid="icon-invalid"
+    />
   ) : (
-    <ValidIcon className="inline mr-1" data-testid="icon-valid" />
+    <ValidIcon aria-hidden className="inline mr-1" data-testid="icon-valid" />
   );
 };
 
@@ -117,9 +124,10 @@ export const FormPassword = ({
   return (
     <form {...{ onSubmit }}>
       <Localized id="password-strength-balloon-heading">
-        <h2>Password requirements</h2>
+        <h2 id="change-password-heading">Password requirements</h2>
       </Localized>
       <ul
+        id="change-password-requirements"
         className="text-deemphasized text-xs m-3 list-inside"
         data-testid="change-password-requirements"
       >
@@ -128,32 +136,64 @@ export const FormPassword = ({
             isSet={dirtyFields.newPassword}
             hasError={errors.newPassword?.types?.length}
           />
-          <Localized id="pw-8-chars">At least 8 characters</Localized>
+          <RequirementLabel
+            ftlId="pw-8-chars"
+            hasError={
+              dirtyFields.newPassword
+                ? !!errors.newPassword?.types?.length
+                : undefined
+            }
+          >
+            At least 8 characters
+          </RequirementLabel>
         </li>
         <li data-testid="change-password-email">
           <ValidationIcon
             isSet={dirtyFields.newPassword}
             hasError={errors.newPassword?.types?.notEmail}
           />
-          <Localized id="pw-not-email">Not your email address</Localized>
+          <RequirementLabel
+            ftlId="pw-not-email"
+            hasError={
+              dirtyFields.newPassword
+                ? !!errors.newPassword?.types?.notEmail
+                : undefined
+            }
+          >
+            Not your email address
+          </RequirementLabel>
         </li>
         <li data-testid="change-password-common">
           <ValidationIcon
             isSet={dirtyFields.newPassword}
             hasError={errors.newPassword?.types?.uncommon}
           />
-          <Localized id="pw-commonly-used">
+          <RequirementLabel
+            ftlId="pw-commonly-used"
+            hasError={
+              dirtyFields.newPassword
+                ? !!errors.newPassword?.types?.uncommon
+                : undefined
+            }
+          >
             Not a commonly used password
-          </Localized>
+          </RequirementLabel>
         </li>
         <li data-testid="change-password-match">
           <ValidationIcon
             isSet={dirtyFields.confirmPassword}
             hasError={errors.confirmPassword?.types?.validate}
           />
-          <Localized id="pw-change-must-match">
+          <RequirementLabel
+            ftlId="pw-change-must-match"
+            hasError={
+              dirtyFields.confirmPassword
+                ? !!errors.confirmPassword?.types?.validate
+                : undefined
+            }
+          >
             New password matches confirmation
-          </Localized>
+          </RequirementLabel>
         </li>
       </ul>
 
@@ -227,9 +267,9 @@ export const FormPassword = ({
             label="Enter new password"
             className="mb-2"
             errorText={newPasswordErrorText}
-            ariaDescribedBy={
-              newPasswordErrorText ? 'new-password-error' : undefined
-            }
+            ariaDescribedBy={`change-password-heading change-password-requirements${
+              newPasswordErrorText ? ' new-password-error' : ''
+            }`}
             onFocusCb={
               onFocusMetricsEvent || onFirstFocus ? onFocus : undefined
             }

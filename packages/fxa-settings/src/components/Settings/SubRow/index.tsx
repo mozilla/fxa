@@ -203,7 +203,7 @@ const SubRow = ({
       </div>
       {localizedInfoMessage && (
         <div className="flex w-full max-w-full mt-2 gap-2 bg-gradient-to-tr from-blue-600/10 to-purple-500/10 nova:bg-none nova:bg-information rounded-md py-2 px-4 items-center">
-          <LightbulbIcon className="shrink-0" />
+          <LightbulbIcon className="shrink-0" ariaHidden />
           <p className="text-sm">
             {localizedInfoMessage}
             {linkExternalProps && <ExtraInfoLink />}

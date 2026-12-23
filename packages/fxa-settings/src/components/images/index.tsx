@@ -122,8 +122,8 @@ export const AddDevicesPlatformsImage = ({
   ariaHidden,
 }: ImageProps) => (
   <PreparedImage
-    ariaLabel="A computer and a mobile phone and a tablet with a pulsing heart on each"
-    ariaLabelFtlId="hearts-verified-image-aria-label"
+    ariaLabel="Devices connected across platforms"
+    ariaLabelFtlId="add-devices-platforms-image-aria-label"
     Image={HeartsVerifiedPlatforms}
     {...{ className, ariaHidden }}
   />
@@ -241,8 +241,8 @@ export const BackupRecoveryPhoneSmsImage = ({
   ariaHidden,
 }: ImageProps) => (
   <PreparedImage
-    ariaLabel="Mobile device with SMS text message capabilities"
-    ariaLabelFtlId="backup-recovery-phone-image-aria-label"
+    ariaLabel="Code received on a mobile device."
+    ariaLabelFtlId="recovery-phone-code-image-description"
     Image={BackupRecoveryPhoneSms}
     {...{ className, ariaHidden }}
   />
@@ -253,8 +253,8 @@ export const BackupAuthenticationCodesImage = ({
   ariaHidden,
 }: ImageProps) => (
   <PreparedImage
-    ariaLabel="Device screen with codes"
-    ariaLabelFtlId="backup-authentication-codes-image-aria-label"
+    ariaLabel="Document that contains hidden text."
+    ariaLabelFtlId="signin-recovery-code-image-description"
     Image={BackupAuthenticationCodes}
     {...{ className, ariaHidden }}
   />
@@ -262,8 +262,8 @@ export const BackupAuthenticationCodesImage = ({
 
 export const SyncCloudsImage = ({ className, ariaHidden }: ImageProps) => (
   <PreparedImage
-    ariaLabel="Clouds with a sync icon"
-    ariaLabelFtlId="sync-clouds-image-aria-label"
+    ariaLabel="Sync icon"
+    ariaLabelFtlId="sync-clouds-image-aria-label-v2"
     Image={SyncClouds}
     {...{ className, ariaHidden }}
   />

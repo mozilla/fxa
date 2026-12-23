@@ -10,6 +10,7 @@ import { PasswordFormType } from '../FormPasswordWithInlineCriteria';
 import { ReactComponent as Checkmark } from '../Icons/nova/checkmark.min.svg';
 import { ReactComponent as Close } from '../Icons/nova/close.min.svg';
 import { withNova } from '../../lib/nova';
+import { useFtlMsgResolver } from '../../models';
 
 const PassedIcon = withNova(PassedIconLegacy, Checkmark);
 const Failed = withNova(FailedLegacy, Close);
@@ -25,18 +26,59 @@ export type PasswordStrengthInlineProps = {
   requirePasswordConfirmation?: boolean;
 };
 
+// Label for one password rule. Once the rule is checked, screen readers get one
+// sentence (e.g. "At least 8 characters, met") instead of the visible label, so
+// the rule and its status are read together, in the order each locale chooses.
+// Also used by FormPassword so both password forms announce the same strings.
+export const RequirementLabel = ({
+  ftlId,
+  children,
+  hasError,
+  className,
+}: {
+  ftlId: string;
+  children: string;
+  hasError?: boolean;
+  className?: string;
+}) => {
+  const ftlMsgResolver = useFtlMsgResolver();
+  const isChecked = hasError !== undefined;
+  const requirement = ftlMsgResolver.getMsg(ftlId, children);
+  return (
+    <>
+      <FtlMsg id={ftlId}>
+        <span aria-hidden={isChecked} {...{ className }}>
+          {children}
+        </span>
+      </FtlMsg>
+      {isChecked && (
+        <FtlMsg
+          id={
+            hasError
+              ? 'password-requirement-not-met'
+              : 'password-requirement-met'
+          }
+          vars={{ requirement }}
+        >
+          <span className="sr-only">
+            {`${requirement}, ${hasError ? 'not met' : 'met'}`}
+          </span>
+        </FtlMsg>
+      )}
+    </>
+  );
+};
+
 const ValidationIcon = ({ hasError }: { hasError: boolean }) => {
   return hasError ? (
     <Failed
-      role="img"
+      aria-hidden
       className="inline-block nova:w-3 nova:h-3 nova:text-icon-critical"
-      aria-label="failed"
     />
   ) : (
     <PassedIcon
-      role="img"
+      aria-hidden
       className="inline-block nova:w-3 nova:h-3 nova:text-icon-success"
-      aria-label="passed"
     />
   );
 };
@@ -75,63 +117,96 @@ export const PasswordStrengthInline = ({
   }, [isNewPasswordForm]);
 
   return (
-    <div
-      className="text-sm mb-2"
-      id="password-strength-inline"
-      aria-live="polite"
-    >
+    <div className="text-sm mb-2" id="password-strength-inline">
       {passwordInstruction}
-      <ul className="mt-2 mb-2 text-deemphasized">
+      {/* Read before the list when a password field is described by it. */}
+      <FtlMsg id="password-strength-balloon-heading">
+        <span id="password-strength-inline-heading" hidden>
+          Password requirements
+        </span>
+      </FtlMsg>
+      <ul
+        id="password-strength-inline-requirements"
+        className="mt-2 mb-2 text-deemphasized"
+      >
         <li data-testid="password-min-char-req" className="flex -mb-1">
           <span className="w-7 h-7 text-center">
             {isPasswordEmpty ? (
-              <span translate="no">•</span>
+              <span translate="no" aria-hidden>
+                •
+              </span>
             ) : (
               <ValidationIcon hasError={isTooShort} />
             )}
           </span>
-          <FtlMsg id="password-strength-inline-min-length">
-            <span className="ps-2">At least 8 characters</span>
-          </FtlMsg>
+          <RequirementLabel
+            ftlId="password-strength-inline-min-length"
+            className="ps-2"
+            hasError={isPasswordEmpty ? undefined : !!isTooShort}
+          >
+            At least 8 characters
+          </RequirementLabel>
         </li>
         <li data-testid="password-not-email-req" className="flex -mb-1">
           <span className="w-7 h-7 text-center">
             {isPasswordEmpty ? (
-              <span translate="no">•</span>
+              <span translate="no" aria-hidden>
+                •
+              </span>
             ) : (
               <ValidationIcon hasError={!isTooShort && isSameAsEmail} />
             )}
           </span>
-          <FtlMsg id="password-strength-inline-not-email">
-            <span className="ps-2">Not your email address</span>
-          </FtlMsg>
+          <RequirementLabel
+            ftlId="password-strength-inline-not-email"
+            className="ps-2"
+            hasError={
+              isPasswordEmpty ? undefined : !isTooShort && !!isSameAsEmail
+            }
+          >
+            Not your email address
+          </RequirementLabel>
         </li>
         <li data-testid="password-not-common-req" className="flex -mb-1">
           <span className="w-7 h-7 text-center">
             {isPasswordEmpty ? (
-              <span translate="no">•</span>
+              <span translate="no" aria-hidden>
+                •
+              </span>
             ) : (
               <ValidationIcon hasError={isCommon} />
             )}
           </span>
-          <FtlMsg id="password-strength-inline-not-common">
-            <span className="ps-2">Not a commonly used password</span>
-          </FtlMsg>
+          <RequirementLabel
+            ftlId="password-strength-inline-not-common"
+            className="ps-2"
+            hasError={isPasswordEmpty ? undefined : !!isCommon}
+          >
+            Not a commonly used password
+          </RequirementLabel>
         </li>
         {isUnconfirmed !== undefined && isNewPasswordForm && (
           <li data-testid="passwords-match" className="flex">
             <span className="w-7 h-7 text-center">
               {isPasswordEmpty || isConfirmedPasswordEmpty ? (
-                <span translate="no">•</span>
+                <span translate="no" aria-hidden>
+                  •
+                </span>
               ) : (
                 <ValidationIcon hasError={isUnconfirmed} />
               )}
             </span>
-            <FtlMsg id="password-strength-inline-confirmed-must-match">
-              <span className="ps-2">
-                Confirmation matches the new password
-              </span>
-            </FtlMsg>
+            <RequirementLabel
+              ftlId="password-strength-inline-confirmed-must-match"
+              className="ps-2"
+              hasError={
+                isPasswordEmpty || isConfirmedPasswordEmpty
+                  ? undefined
+                  : !!isUnconfirmed
+              }
+            >
+              Confirmation matches the new password
+            </RequirementLabel>
           </li>
         )}
         {requirePasswordConfirmation &&
@@ -141,14 +216,24 @@ export const PasswordStrengthInline = ({
             <li data-testid="passwords-match" className="flex">
               <span className="w-7 h-7 text-center">
                 {isPasswordEmpty || isConfirmedPasswordEmpty ? (
-                  <span translate="no">•</span>
+                  <span translate="no" aria-hidden>
+                    •
+                  </span>
                 ) : (
                   <ValidationIcon hasError={isUnconfirmed} />
                 )}
               </span>
-              <FtlMsg id="password-strength-inline-passwords-match">
-                <span className="ps-2">Passwords match</span>
-              </FtlMsg>
+              <RequirementLabel
+                ftlId="password-strength-inline-passwords-match"
+                className="ps-2"
+                hasError={
+                  isPasswordEmpty || isConfirmedPasswordEmpty
+                    ? undefined
+                    : !!isUnconfirmed
+                }
+              >
+                Passwords match
+              </RequirementLabel>
             </li>
           )}
       </ul>

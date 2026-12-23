@@ -45,7 +45,7 @@ test.describe('severity-1 #smoke', () => {
       error: 'Not a commonly used password',
       password: 'password',
     },
-    { name: 'email as password', error: 'Not your email' },
+    { name: 'email as password', error: 'Not your email address' },
   ];
   for (const { name, error, password } of testCases) {
     test(`cannot set an invalid password - ${name}`, async ({
@@ -71,7 +71,7 @@ test.describe('severity-1 #smoke', () => {
 
       await resetPassword.fillOutNewPasswordForm(passwordValue, false);
 
-      await expect(page.getByText(error)).toBeVisible();
+      await expect(page.getByText(error, { exact: true })).toBeVisible();
       await expect(resetPassword.resetPasswordButton).toBeDisabled();
       await expect(resetPassword.newPasswordInput).toHaveClass(
         /border-red-700/

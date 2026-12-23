@@ -349,7 +349,7 @@ export const FormPasswordWithInlineCriteria = ({
                 },
               })}
               prefixDataTestId="new-password"
-              aria-describedby="password-requirements"
+              ariaDescribedBy="password-strength-inline-heading password-strength-inline-requirements password-requirements"
             />
           </FtlMsg>
         </div>
@@ -376,7 +376,7 @@ export const FormPasswordWithInlineCriteria = ({
                     value === getValues().newPassword,
                 })}
                 prefixDataTestId="verify-password"
-                aria-describedby="repeat-password-information"
+                ariaDescribedBy="repeat-password-information"
               />
             </FtlMsg>
 

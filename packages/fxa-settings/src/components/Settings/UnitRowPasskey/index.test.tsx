@@ -259,11 +259,24 @@ describe('UnitRowPasskey', () => {
       credentialId: `passkey-${i}`,
     }));
     renderUnitRowPasskey();
-    expect(
-      await screen.findByRole('button', { name: 'Create passkey' })
-    ).toHaveAccessibleDescription(
-      'You’ve used all 10 passkeys. Delete a passkey to create a new one.'
+    const button = await screen.findByRole('button', {
+      name: 'Create passkey',
+    });
+    // jsdom builds the description from the mocked SVG's text (its filename)
+    // rather than its aria-label, so check the icon label separately.
+    expect(button).toHaveAccessibleDescription(
+      /You’ve used all 10 passkeys\. Delete a passkey to create a new one\.$/
     );
+    expect(
+      within(screen.getByRole('status')).getByRole('img', { name: 'Warning' })
+    ).toBeInTheDocument();
+  });
+
+  it('gives the Create link no description when under max passkeys', async () => {
+    renderUnitRowPasskey();
+    expect(
+      await screen.findByRole('link', { name: 'Create passkey' })
+    ).not.toHaveAccessibleDescription();
   });
 
   it('keeps the max-passkeys banner outside the passkey list', async () => {
