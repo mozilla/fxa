@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 6520692e2b48a63bb1ae21dbc351c75a5dc49eb4</title>
+  <title>Storybooks for commit 347ed2070a836f1856ea52610f5deae79945817c</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,13 +23,13 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 6520692e2b48a63bb1ae21dbc351c75a5dc49eb4</h1>
+  <h1>Storybooks for commit 347ed2070a836f1856ea52610f5deae79945817c</h1>
   <ul>
     <li><a href="./fxa-settings/">fxa-settings</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/23/2026, 5:59:38 PM UTC</dd>
+    <dd>12/23/2026, 7:07:05 PM UTC</dd>
     <dt>Summary</dt>
     <dd><pre>feat(settings): grant Sync keys only when scope requests them</pre></dd>
     <dt>Description</dt>
@@ -40,11 +40,11 @@
   oldsync.
 
 This commit:
-- Forces a password and keys only when scope includes oldsync, via `wantsKeys()`.
+- Forces a password and keys whenever scope includes oldsync, via `wantsKeys()`.
 - Drops oldsync from Desktop non-Sync sign-ins that send `keys_optional`.
 - Treats a missing `service` as Sync only with an oldsync scope or Thunderbird.
 - Keeps every other Firefox request on the web channel.
-- Waits for fxa_status before Signup and the third-party callback read keys.
+- Waits for fxa_status before pages read keys or restart OAuth for lost keys.
 
 Closes #FXA-15071</pre></dd>
   </dl>
