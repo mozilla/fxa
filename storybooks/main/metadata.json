@@ -1,8 +1,8 @@
 {
-  "commit": "cb659260cadcb2b47a6c9219434cc194993af357",
-  "summary": "feat(admin-panel): show Relay information in account search (#22103)",
-  "description": "Because:\n\n* Customer Support gets more cases about Relay\n* Relay engineers must query this data by hand today\n\nThis commit:\n\n* Adds a Relay section to the admin panel account search\n* Adds a Relay service to the admin server that reads from BigQuery\n* Keeps the lookup off until FEATURE_RELAY is on\n* Parses the Relay capabilities env var as JSON\n\nOriginal work by Joe Hermann in #22022\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1797987693000,
+  "commit": "147a06637723c82308ea6b6351821e125539c39f",
+  "summary": "feat(settings): send entry flow events from the email-first page (#22104)",
+  "description": "* feat(settings): send entry flow events from the email-first page\n\nBecause:\n\n* The email-first page sent no auth machine events in the entry flow\n* The entry slice dropped codeSent, so a second code would be sent\n\nThis commit:\n\n* Sends EMAIL_SUBMITTED, ACCOUNT_STATUS and ACCOUNT_STATUS_FAILED\n* Passes codeSent to the passwordless code page in the entry slice\n* Keeps the form hidden while an auto-submit is pending\n* Updates the auth machine README\n\nCloses FXA-15398\n\n* fix(settings): keep late email-first submits on the legacy path\n\nBecause:\n - With the entry flow on, a second submit while the next route loads sends its event to the state of another route.\n - A request that ends after the user leaves the page does the same.\n - The page then uses the first email, shows an error, or moves the user back to email-first.\n\nThis commit:\n - Sends the entry events only while the page is open and the email check is not done. Later submits use the legacy path.\n - Adds tests that compare late submits with the flow on and off.\n\nIssue FXA-15398\n\n---------\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>\nCo-authored-by: Vijay Budhram <vbudhram@gmail.com>",
+  "timestamp": 1797993285000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
