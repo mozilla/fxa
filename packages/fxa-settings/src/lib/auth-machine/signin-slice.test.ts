@@ -151,7 +151,8 @@ describe('signinSlice', () => {
       ['/force_auth', null],
       ['/oauth/force_auth', null],
       ['/signin_passkey_fallback', 'authenticating'],
-      ['/authorization', 'authenticating'],
+      ['/authorization', null],
+      ['/post_verify/third_party_auth/callback', null],
       ['/signin_unblock', 'unblock'],
     ])('%s gives %s when the entry flow is on', (path, name) => {
       expect(
@@ -757,6 +758,52 @@ describe('signinSlice', () => {
         );
         expect(t?.state).toMatchObject(entryState);
         expect(t?.error?.errno).toBe(OAUTH_ERRORS.PROMPT_NONE_UNVERIFIED.errno);
+      });
+    });
+
+    describe.each([
+      'authenticating.promptNone',
+      'authenticating.thirdPartyCallback',
+    ])('from the entry state %s', (name) => {
+      const entryState = { name, context: {} };
+
+      it.each<[string, SigninSliceFacts]>([
+        ['navigates', facts()],
+        ['needs a second factor', totpRequired],
+        [
+          'refuses the session',
+          unverified({ wantsKeys: true, isPromptNoneRequest: true }),
+        ],
+      ])('SIGNIN_OK that %s gives the result of authenticating', (_, f) => {
+        const event = { type: 'SIGNIN_OK' };
+        const expected = reduce('authenticating', event, f)!;
+        const { state, ...rest } = signinSlice.reduce(entryState, event, f)!;
+        expect(rest).toEqual({
+          effects: expected.effects,
+          error: expected.error,
+        });
+        expect(state).toEqual({
+          ...expected.state,
+          name:
+            expected.state.name === 'authenticating'
+              ? name
+              : expected.state.name,
+        });
+      });
+
+      it('comes back after a failed OAuth finish', () => {
+        const resolving = signinSlice.reduce(
+          entryState,
+          { type: 'SIGNIN_OK' },
+          oauthWeb
+        );
+        expect(resolving?.state.name).toBe('resolving');
+        const t = signinSlice.reduce(
+          resolving!.state,
+          { type: 'OAUTH_FAILED', errno: AuthUiErrors.INVALID_TOKEN.errno },
+          oauthWeb
+        );
+        expect(t?.state).toEqual(entryState);
       });
     });
 

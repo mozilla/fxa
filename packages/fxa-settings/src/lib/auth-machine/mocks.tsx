@@ -85,7 +85,13 @@ const SigninMachineRoot = ({
   return (
     <AuthMachineProvider
       slices={slices}
-      env={{ navigate, navigateWithQuery } as unknown as EffectEnv}
+      env={
+        {
+          navigate,
+          navigateWithQuery,
+          hardNavigate: ReactUtils.hardNavigate,
+        } as unknown as EffectEnv
+      }
       facts={{ queryParams: '' }}
     >
       {children}
@@ -93,7 +99,7 @@ const SigninMachineRoot = ({
   );
 };
 
-/** Renders a sign-in page at `entry` inside `slices`, and `elsewhere` at other routes. The test file must mock `useNavigate` with `navigate`. */
+/** Renders a sign-in page at `entry` inside `slices`, and `elsewhere` at other routes. `Shell` wraps the provider. The test file must mock `useNavigate` with `navigate`. */
 export function renderInSigninMachine(
   ui: React.ReactElement,
   {
@@ -101,22 +107,26 @@ export function renderInSigninMachine(
     entry,
     elsewhere = null,
     slices = [signinSlice],
+    Shell = React.Fragment,
   }: {
     navigate: jest.Mock;
     slices?: AuthMachineSlice[];
     elsewhere?: React.ReactNode;
+    Shell?: React.ComponentType<{ children: React.ReactNode }>;
     entry: { pathname: string; search?: string; state: unknown };
   }
 ) {
   return renderWithLocalizationProvider(
     <MemoryRouter initialEntries={[entry]}>
-      <SigninMachineRoot navigate={navigate} slices={slices}>
-        <Link to="/signin">Leave page</Link>
-        <Routes>
-          <Route path={entry.pathname} element={ui} />
-          <Route path="*" element={elsewhere} />
-        </Routes>
-      </SigninMachineRoot>
+      <Shell>
+        <SigninMachineRoot navigate={navigate} slices={slices}>
+          <Link to="/signin">Leave page</Link>
+          <Routes>
+            <Route path={entry.pathname} element={ui} />
+            <Route path="*" element={elsewhere} />
+          </Routes>
+        </SigninMachineRoot>
+      </Shell>
     </MemoryRouter>
   );
 }
@@ -190,6 +200,9 @@ export function spyOnSigninCalls(mocks: Record<string, jest.Mock>) {
         .sort((a, b) => a.order - b.order)
         .map(({ call }) => call),
     }),
+    /** Each event with the state that got it, when `signinSlice` comes before `entrySlice`. */
+    events: () =>
+      reduce.mock.calls.map(([state, { type }]) => `${state.name} ${type}`),
     /** Everything the reducer read and returned. */
     reducerData: () =>
       JSON.stringify([

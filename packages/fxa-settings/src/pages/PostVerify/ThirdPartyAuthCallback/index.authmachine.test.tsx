@@ -2,6 +2,14 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+import {
+  createContext,
+  ReactNode,
+  startTransition,
+  useContext,
+  useEffect,
+  useState,
+} from 'react';
 import { act, waitFor } from '@testing-library/react';
 import { OAuthNativeServices } from '@fxa/accounts/oauth';
 import { AuthUiErrors } from '../../../lib/auth-errors/auth-errors';
@@ -11,11 +19,19 @@ import {
   runSigninFlowsOffAndOn,
   spyOnSigninCalls,
 } from '../../../lib/auth-machine/mocks';
+import { entrySlice } from '../../../lib/auth-machine/entry-slice';
+import { AUTH_MACHINE_SLICES } from '../../../lib/auth-machine/slices';
 import * as CacheModule from '../../../lib/cache';
 import firefox from '../../../lib/channels/firefox';
 import { mockUseFxAStatus } from '../../../lib/hooks/useFxAStatus/mocks';
+import { GenericData } from '../../../lib/model-data';
 import { OAuthError } from '../../../lib/oauth/oauth-errors';
-import { Integration, IntegrationType } from '../../../models';
+import {
+  Integration,
+  IntegrationType,
+  ThirdPartyAuthCallbackIntegration,
+} from '../../../models';
+import { THIRD_PARTY_AUTH_NONCE_KEY } from '../../../models/integrations/third-party-auth-callback-integration';
 import {
   MOCK_EMAIL,
   MOCK_OAUTH_FLOW_HANDLER_RESPONSE,
@@ -33,11 +49,13 @@ import ThirdPartyAuthCallback from '.';
 
 let mockFlows: string[] = [];
 const mockCheckTotp = jest.fn();
+const mockVerify = jest.fn();
+const mockSwitchIntegration = jest.fn();
 jest.mock('../../../models', () => ({
   ...jest.requireActual('../../../models'),
-  useAccount: () => ({}),
+  useAccount: () => ({ verifyAccountThirdParty: mockVerify }),
   useAuthClient: () => ({ checkTotpTokenExists: mockCheckTotp }),
-  useSwitchIntegration: () => jest.fn(),
+  useSwitchIntegration: () => mockSwitchIntegration,
   useConfig: () => ({
     redirectAllowlist: ['localhost'],
     featureFlags: { authStateMachineFlows: mockFlows },
@@ -211,5 +229,209 @@ describe('ThirdPartyAuthCallback with the sign-in machine', () => {
     check.resolve({ verified: false });
     await waitFor(() => expect(mockFinish).toHaveBeenCalled());
     expect(spies.outcome()).toMatchObject({ legacy: 1, sent: 0 });
+  });
+});
+
+describe('ThirdPartyAuthCallback with the entry flow on', () => {
+  const PATH = '/post_verify/third_party_auth/callback';
+  const NEXT = `${PATH}?client_id=abc`;
+  const { useNavigate: useRealNavigate } =
+    jest.requireActual<typeof import('react-router')>('react-router');
+
+  beforeEach(() => {
+    nextIntegration = createMockSigninOAuthIntegration;
+    mockVerify.mockResolvedValue({
+      uid: MOCK_UID,
+      email: MOCK_EMAIL,
+      sessionToken: MOCK_SESSION_TOKEN,
+    });
+  });
+
+  const callbackIntegration = () =>
+    new ThirdPartyAuthCallbackIntegration(
+      new GenericData({
+        code: 'code',
+        provider: 'google',
+        state: encodeURIComponent(
+          'https://accounts.firefox.com/?client_id=abc&tpaNonce=nonce'
+        ),
+      })
+    );
+  const IntegrationContext = createContext<Integration | null>(null);
+  let nextIntegration: () => SigninIntegration;
+  const mockPageMounted = jest.fn();
+
+  /** Like App: a switch unmounts the provider and the page, then mounts both with the new integration and location. */
+  const AppShell = ({ children }: { children: ReactNode }) => {
+    const navigate = useRealNavigate();
+    const [loading, setLoading] = useState(false);
+    const [integration, setIntegration] =
+      useState<Integration>(callbackIntegration);
+    mockSwitchIntegration.mockImplementation((to: string) =>
+      startTransition(() => {
+        setIntegration(nextIntegration() as Integration);
+        setLoading(true);
+        navigate(to);
+      })
+    );
+    useEffect(() => {
+      if (loading) {
+        startTransition(() => setLoading(false));
+      }
+    }, [loading]);
+    return loading ? (
+      <p>Loading</p>
+    ) : (
+      <IntegrationContext.Provider value={integration}>
+        {children}
+      </IntegrationContext.Provider>
+    );
+  };
+
+  const CallbackPage = () => {
+    const integration = useContext(IntegrationContext)!;
+    useEffect(() => {
+      mockPageMounted();
+    }, []);
+    return (
+      <ThirdPartyAuthCallback
+        integration={integration}
+        useFxAStatusResult={mockUseFxAStatus({
+          supportsKeysOptionalLogin: true,
+        })}
+      />
+    );
+  };
+
+  function renderCallback(nonce = 'nonce') {
+    sessionStorage.setItem(THIRD_PARTY_AUTH_NONCE_KEY, nonce);
+    renderInSigninMachine(<CallbackPage />, {
+      navigate: mockNavigate,
+      entry: { pathname: PATH, state: null },
+      slices: AUTH_MACHINE_SLICES,
+      Shell: AppShell,
+    });
+  }
+
+  async function runBoth(
+    done: () => void,
+    {
+      nonce,
+      signinFlow = 'signinOAuth',
+    }: { nonce?: string; signinFlow?: string } = {}
+  ) {
+    const { off, on } = await runSigninFlowsOffAndOn({
+      onFlows: ['entry', signinFlow],
+      setFlows: (flows) => (mockFlows = flows),
+      render: () => renderCallback(nonce),
+      act: () => act(async () => {}),
+      done,
+      calls: () => ({
+        ...spies.outcome(),
+        switches: mockSwitchIntegration.mock.calls,
+        events: spies.events(),
+        mounts: mockPageMounted.mock.calls.length,
+      }),
+    });
+    expect(off.events).toEqual([]);
+    expect(on.calls).toEqual(off.calls);
+    expect(on.switches).toEqual(off.switches);
+    expect(on.mounts).toBe(off.mounts);
+    return on;
+  }
+
+  const redirected = () =>
+    expect(spies.outcome().calls).toContainEqual([
+      'hardNavigate',
+      MOCK_OAUTH_FLOW_HANDLER_RESPONSE.redirect,
+      true,
+    ]);
+
+  it('sends THIRD_PARTY_VERIFIED on the first load and SIGNIN_OK on the second', async () => {
+    const on = await runBoth(redirected);
+    expect(on.events).toEqual([
+      'authenticating.thirdPartyCallback THIRD_PARTY_VERIFIED',
+      'authenticating.thirdPartyCallback SIGNIN_OK',
+      'resolving OAUTH_RESOLVED',
+    ]);
+    expect(on.calls).toEqual([
+      FINISH_CALL,
+      ['hardNavigate', MOCK_OAUTH_FLOW_HANDLER_RESPONSE.redirect, true],
+    ]);
+    expect(on.switches).toEqual([[NEXT]]);
+    expect(on.mounts).toBe(2);
+    expect(on.legacy).toBe(0);
+    expect(mockVerify).toHaveBeenCalledTimes(1);
+    expect(mockCheckTotp).toHaveBeenCalledTimes(1);
+    expect(spies.reducerData()).not.toContain(MOCK_SESSION_TOKEN);
+  });
+
+  it('sends both events and goes to set password for a passwordless Sync account', async () => {
+    nextIntegration = createMockSigninOAuthNativeSyncIntegration;
+    const on = await runBoth(() => expect(mockNavigate).toHaveBeenCalled(), {
+      signinFlow: 'signinSync',
+    });
+    expect(on.events).toEqual([
+      'authenticating.thirdPartyCallback THIRD_PARTY_VERIFIED',
+      'authenticating.thirdPartyCallback SIGNIN_OK',
+    ]);
+    expect(on.calls).toEqual([
+      navigateCall(expect.stringMatching(/^\/post_verify\/set_password/)),
+    ]);
+    expect(on.switches).toEqual([[NEXT]]);
+    expect(on.mounts).toBe(2);
+    expect(on.legacy).toBe(0);
+  });
+
+  it('goes to the index when the OAuth finish fails after SIGNIN_OK', async () => {
+    mockFinish.mockResolvedValue({ error: new OAuthError('TRY_AGAIN') });
+    const on = await runBoth(() => expect(mockNavigate).toHaveBeenCalled());
+    expect(on.calls).toEqual([FINISH_CALL, ['navigate', '/?client_id=abc']]);
+    expect(on.legacy).toBe(0);
+  });
+
+  it.each([
+    ['the nonce does not match', () => {}, 'other'],
+    [
+      'the code redeem fails',
+      () => mockVerify.mockRejectedValue(AuthUiErrors.UNEXPECTED_ERROR),
+      'nonce',
+    ],
+  ])('sends no event when %s', async (_name, arrange, nonce) => {
+    arrange();
+    const on = await runBoth(() => expect(mockNavigate).toHaveBeenCalled(), {
+      nonce,
+    });
+    expect(on.calls).toEqual([['navigate', '/']]);
+    expect(on.switches).toEqual([]);
+    expect(on.events).toEqual([]);
+  });
+
+  it('switches the integration when THIRD_PARTY_VERIFIED fails', async () => {
+    jest.spyOn(entrySlice, 'reduce').mockImplementation(() => {
+      throw new Error('reducer bug');
+    });
+    mockFlows = ['entry', 'signinOAuth'];
+    renderCallback();
+    await waitFor(redirected);
+    expect(mockSwitchIntegration.mock.calls).toEqual([[NEXT]]);
+  });
+
+  it('sends no event when the user leaves before the code redeem ends', async () => {
+    const redeem = Promise.withResolvers<object>();
+    mockVerify.mockReturnValue(redeem.promise);
+    mockFlows = ['entry', 'signinOAuth'];
+    renderCallback();
+    await waitFor(() => expect(mockVerify).toHaveBeenCalled());
+    await leavePage();
+    // A real switch starts the second load, which sends SIGNIN_OK.
+    mockSwitchIntegration.mockImplementation(() => {});
+    redeem.resolve({
+      uid: MOCK_UID,
+      email: MOCK_EMAIL,
+      sessionToken: MOCK_SESSION_TOKEN,
+    });
+    await waitFor(() => expect(mockSwitchIntegration).toHaveBeenCalled());
+    expect(spies.events()).toEqual([]);
   });
 });

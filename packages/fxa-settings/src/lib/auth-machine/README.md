@@ -373,27 +373,27 @@ The pages that finish a sign-in that started on another page also map to
 `/post_verify/set_password`, `/post_verify/third_party_auth/set_password`,
 `/post_verify/password/force_password_change`,
 `/post_verify/third_party_auth/callback`, `/authorization` and
-`/signin_permissions`. `/post_verify/set_password` sends it from two places:
-the check that finds an unverified session, and the new password form.
+`/signin_permissions`. The callback and `/authorization` map to
+`authenticating` only when the `entry` flow is off.
+`/post_verify/set_password` sends `SIGNIN_OK` from two places: the check that
+finds an unverified session, and the new password form.
 After an error, `/authorization` uses its `prompt=none` error page,
 `/signin_permissions` shows a banner, the `/post_verify/set_password` session
 check goes to `/signin`, and the third-party callback goes to `/`.
 
-The entry slice also maps `/authorization` and
-`/post_verify/third_party_auth/callback`. When a sign-in flow key is on, the
-sign-in slice comes first, so the state is `authenticating`. The entry slice
-then ignores `PROMPT_NONE_FAILED` and `THIRD_PARTY_VERIFIED` on these routes.
-
-The entry slice owns `/signin`, `/oauth/signin`, `/force_auth` and
-`/oauth/force_auth` when the `entry` flow is on. `signinSlice.stateFromRoute`
-then returns `null` for them, so the state is an entry state. `reduceSignin`
-handles these entry states as `authenticating`: `authenticating.cached`,
-`authenticating.password`, `authenticating.alternativeAuth`, and
+The entry slice owns `/signin`, `/oauth/signin`, `/force_auth`,
+`/oauth/force_auth`, `/authorization` and
+`/post_verify/third_party_auth/callback` when the `entry` flow is on.
+`signinSlice.stateFromRoute` then returns `null` for them, so the state is an
+entry state. `reduceSignin` handles these entry states as `authenticating`:
+`authenticating.cached`, `authenticating.password`,
+`authenticating.alternativeAuth`,
+`authenticating.promptNone`, `authenticating.thirdPartyCallback`, and
 `identifying.checkingAccount` with a `pathname` in its context. Without a
 `pathname`, `identifying.checkingAccount` is the email-first page. The pages on
 these routes make the same check with `isSigninAuthenticating(state)`.
-`resolving` keeps the `pathname`, so an OAuth error goes back to the same entry
-state.
+`resolving` keeps the state name and the `pathname`, if there is one, so an
+OAuth error goes back to the same entry state.
 
 | State                   | Route                                                          | Event                                   | Next state or exit                                                                                 |
 | ----------------------- | -------------------------------------------------------------- | --------------------------------------- | -------------------------------------------------------------------------------------------------- |
@@ -487,8 +487,11 @@ sends `ACCOUNT_STATUS` and `ACCOUNT_STATUS_FAILED`. `SigninDecider` sends
 `ACCOUNT_STATUS` and `FXA_STATUS_CHANGED`, and `SigninCached` sends
 `CACHED_SESSION_EXPIRED`. `usePasskeySignIn` sends `PASSKEY_ASSERTED`, and
 `pages/Signin/SigninPasswordlessCode/container.tsx` sends
-`PASSWORDLESS_CODE_SENT`. No page sends `MERGE_CANCELLED`,
-`THIRD_PARTY_VERIFIED` or `PROMPT_NONE_FAILED` yet. No page of this slice sends
+`PASSWORDLESS_CODE_SENT`. `pages/Authorization/container.tsx` sends
+`PROMPT_NONE_FAILED`, but not after it sent `SIGNIN_OK`, because the machine can
+still be in `resolving`. `pages/PostVerify/ThirdPartyAuthCallback/index.tsx`
+sends `THIRD_PARTY_VERIFIED` on its first load, and `SIGNIN_OK` on its second
+load. No page sends `MERGE_CANCELLED` yet. No page of this slice sends
 `USE_DIFFERENT_ACCOUNT`, and email-first does not send `FXA_STATUS_CHANGED`. The slice
 covers the email-first page and the choice of the sign-in view. The routing
 after sign-in belongs to the sign-in slice. It has no `execute`. Each event

@@ -73,9 +73,16 @@ const ROUTES: Record<string, SigninStateName> = {
   '/signin_recovery_phone': 'verify.recoveryPhone',
 };
 
+/** The entry slice owns these routes until the user signs in. */
+const ENTRY_OWNED_ROUTES = [
+  ...SIGNIN_ROUTES,
+  '/post_verify/third_party_auth/callback',
+  '/authorization',
+];
+
 /**
  * True on a page that starts a sign-in. With the entry flow on, the entry slice
- * owns the sign-in routes, so the state is one of its states.
+ * owns some of these routes, so the state is one of its states.
  */
 export function isSigninAuthenticating(
   state: AuthMachineState | null | undefined
@@ -84,6 +91,8 @@ export function isSigninAuthenticating(
   return (
     state.name === 'authenticating' ||
     SIGNIN_VIEW_STATES.includes(state.name) ||
+    state.name === 'authenticating.promptNone' ||
+    state.name === 'authenticating.thirdPartyCallback' ||
     // Without a pathname this is the email-first page.
     (state.name === 'identifying.checkingAccount' && !!state.context?.pathname)
   );
@@ -340,8 +349,7 @@ export const signinSlice: AuthMachineSlice = {
     const path = pathname.replace(/\/$/, '');
     const name = ROUTES[path];
     if (!name) return null;
-    // The entry slice owns the sign-in page until the user signs in.
-    if (enabledFlows.includes('entry') && SIGNIN_ROUTES.includes(path)) {
+    if (enabledFlows.includes('entry') && ENTRY_OWNED_ROUTES.includes(path)) {
       return null;
     }
     const ls = locationState as

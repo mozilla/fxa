@@ -20,7 +20,11 @@ import {
 } from '../../Signin/utils';
 import { toSigninFacts } from '../../Signin/routeSignin';
 import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
-import { isSigninMachineEnabled } from '../../../lib/auth-machine/flag';
+import {
+  isSigninMachineEnabled,
+  useAuthMachineFlow,
+} from '../../../lib/auth-machine/flag';
+import { isSigninAuthenticating } from '../../../lib/auth-machine/signin-slice';
 import type { UseFxAStatusResult } from '../../../lib/hooks';
 import {
   useMounted,
@@ -78,8 +82,11 @@ const ThirdPartyAuthCallback = ({
   const config = useConfig();
   const machine = useAuthMachine();
   const machineOn =
-    machine?.state?.name === 'authenticating' &&
+    isSigninAuthenticating(machine?.state) &&
     isSigninMachineEnabled(integration, location.search, config);
+  const entryFlowOn = useAuthMachineFlow('entry');
+  const entryMachineOn =
+    entryFlowOn && machine?.state?.name === 'authenticating.thirdPartyCallback';
   const mounted = useMounted();
 
   const storeLinkedAccountData = useCallback(
@@ -254,6 +261,11 @@ const ThirdPartyAuthCallback = ({
 
       setCurrentAccount(linkedAccount.uid);
 
+      if (entryMachineOn && mounted.current) {
+        // The event has no effects, so a failure must not stop the sign-in.
+        await machine.send({ type: 'THIRD_PARTY_VERIFIED' }).catch(() => {});
+      }
+
       // Switch from the ThirdPartyAuthCallbackIntegration to the one the relayed params describe.
       switchIntegration(
         `/post_verify/third_party_auth/callback${fxaParams.toString()}`
@@ -264,8 +276,11 @@ const ThirdPartyAuthCallback = ({
     }
   }, [
     account,
+    entryMachineOn,
     flowQueryParams,
     integration,
+    machine,
+    mounted,
     navigateWithQuery,
     storeLinkedAccountData,
     switchIntegration,
