@@ -383,11 +383,11 @@
   at: [column, row]. by: who sends the event ("page", "machine", or "none" for not wired yet).
   out: a list of outcomes, or the name of a list in "shared".
   to: a state name, "@self", an "ext:" place, or a list of states.
-  via: the route that the machine opens.
+  via: the route that the machine opens. An outcome can have its own "by".
 -->
     <script type="application/json" id="machine">
       {
-        "wiredAsOf": "2026-12-22, commit 33e5aaa0f8",
+        "wiredAsOf": "2026-12-23, commit e5548eb9cf",
         "ext": {
           "ext:settings": {
             "label": "Settings",
@@ -560,10 +560,6 @@
           ],
           "passkey": [
             {
-              "when": "The passkey is enough: the page signs in",
-              "to": "authenticating"
-            },
-            {
               "when": "The service needs keys: ask for the password",
               "to": "authenticating.passkeyFallback",
               "via": "/signin_passkey_fallback"
@@ -626,8 +622,13 @@
                 "routes": ["/", "/oauth"],
                 "events": [
                   {
+                    "type": "PASSKEY_ASSERTED",
+                    "by": "page",
+                    "out": "passkey"
+                  },
+                  {
                     "type": "EMAIL_SUBMITTED",
-                    "by": "none",
+                    "by": "page",
                     "out": [
                       { "when": "Always", "to": "identifying.checkingAccount" }
                     ]
@@ -681,10 +682,11 @@
                   "/oauth/force_auth"
                 ],
                 "handover": "authenticating",
+                "about": "The email-first page sends these events after the user enters an email. The sign-in page sends them when it opens.",
                 "events": [
                   {
                     "type": "ACCOUNT_STATUS",
-                    "by": "none",
+                    "by": "page",
                     "out": [
                       {
                         "when": "From email-first, the account exists: open the sign-in page",
@@ -722,7 +724,7 @@
                   },
                   {
                     "type": "ACCOUNT_STATUS_FAILED",
-                    "by": "none",
+                    "by": "page",
                     "out": [
                       {
                         "when": "From email-first: show the error",
@@ -746,7 +748,7 @@
                 "events": [
                   {
                     "type": "CACHED_SESSION_EXPIRED",
-                    "by": "none",
+                    "by": "page",
                     "out": "sessionExpired"
                   },
                   {
@@ -762,7 +764,7 @@
                   },
                   {
                     "type": "FXA_STATUS_CHANGED",
-                    "by": "none",
+                    "by": "page",
                     "out": "signinView"
                   },
                   {
@@ -781,12 +783,12 @@
                 "events": [
                   {
                     "type": "PASSKEY_ASSERTED",
-                    "by": "none",
+                    "by": "page",
                     "out": "passkey"
                   },
                   {
                     "type": "FXA_STATUS_CHANGED",
-                    "by": "none",
+                    "by": "page",
                     "out": "signinView"
                   },
                   {
@@ -805,12 +807,12 @@
                 "events": [
                   {
                     "type": "PASSKEY_ASSERTED",
-                    "by": "none",
+                    "by": "page",
                     "out": "passkey"
                   },
                   {
                     "type": "FXA_STATUS_CHANGED",
-                    "by": "none",
+                    "by": "page",
                     "out": "signinView"
                   },
                   {
@@ -827,11 +829,16 @@
                   "/signin_passwordless_code",
                   "/oauth/signin_passwordless_code"
                 ],
-                "about": "No machine event leaves this page after a correct code yet. The page navigates itself.",
+                "about": "No machine event leaves this page after a correct code yet. The page navigates itself. It sends PASSWORDLESS_CODE_SENT only when it sends the code itself.",
                 "events": [
                   {
+                    "type": "PASSKEY_ASSERTED",
+                    "by": "page",
+                    "out": "passkey"
+                  },
+                  {
                     "type": "PASSWORDLESS_CODE_SENT",
-                    "by": "none",
+                    "by": "page",
                     "out": [{ "when": "Always", "to": "@self" }]
                   },
                   {
@@ -858,11 +865,12 @@
                 "label": "Silent sign-in",
                 "at": [0, 4],
                 "routes": ["/authorization"],
-                "about": "An OAuth request with prompt=none.",
+                "handover": "authenticating",
+                "about": "An OAuth request with prompt=none. The page sends PROMPT_NONE_FAILED when the entry flow is on, but not after it sent SIGNIN_OK.",
                 "events": [
                   {
                     "type": "PROMPT_NONE_FAILED",
-                    "by": "none",
+                    "by": "page",
                     "out": [
                       {
                         "when": "The relying party wants the error",
@@ -887,11 +895,18 @@
                 "label": "Google or Apple return",
                 "at": [1, 4],
                 "routes": ["/post_verify/third_party_auth/callback"],
+                "handover": "authenticating",
+                "about": "The page loads two times. The first load sends THIRD_PARTY_VERIFIED when the entry flow is on. The second load sends SIGNIN_OK when a sign-in flow is on.",
                 "events": [
                   {
                     "type": "THIRD_PARTY_VERIFIED",
-                    "by": "none",
-                    "out": [{ "when": "Always", "to": "ext:page" }]
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "Always. The page loads again with the parameters of the service, and then sends SIGNIN_OK",
+                        "to": "@self"
+                      }
+                    ]
                   },
                   {
                     "type": "USE_DIFFERENT_ACCOUNT",
@@ -920,23 +935,27 @@
                   "/signin_passkey_fallback",
                   "/post_verify/set_password",
                   "/post_verify/third_party_auth/set_password",
-                  "/post_verify/password/force_password_change"
+                  "/post_verify/password/force_password_change",
+                  "/post_verify/third_party_auth/callback",
+                  "/authorization",
+                  "/signin_permissions"
                 ],
-                "about": "The pages that finish a sign-in, such as set password, also use this state.",
+                "about": "The pages that finish a sign-in, such as set password, also use this state. When the entry flow is on, the sign-in page, /authorization and the Google or Apple return page stay in their entry state, such as authenticating.password. The sign-in slice handles that state as this one.",
                 "events": [
                   { "type": "SIGNIN_OK", "by": "page", "out": "routeSignin" },
                   {
                     "type": "CACHED_SIGNIN_OK",
-                    "by": "none",
+                    "by": "page",
                     "out": "routeSignin"
                   },
                   {
                     "type": "SIGNIN_BLOCKED",
-                    "by": "none",
+                    "by": "page",
                     "out": [
                       {
                         "when": "The server blocks the sign-in",
-                        "to": "unblock"
+                        "to": "unblock",
+                        "via": "/signin_unblock"
                       }
                     ]
                   }
@@ -947,11 +966,17 @@
                 "at": [0, 3],
                 "routes": ["/signin_unblock"],
                 "events": [
-                  { "type": "UNBLOCK_OK", "by": "none", "out": "routeSignin" },
+                  { "type": "UNBLOCK_OK", "by": "page", "out": "routeSignin" },
                   {
                     "type": "UNBLOCK_REJECTED",
-                    "by": "none",
-                    "out": [{ "when": "Always", "to": "authenticating" }]
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "Always",
+                        "to": "authenticating",
+                        "via": "/signin"
+                      }
+                    ]
                   }
                 ]
               },
@@ -1024,18 +1049,36 @@
                 "events": [
                   {
                     "type": "CHOOSE_RECOVERY_CODE",
-                    "by": "none",
-                    "out": [{ "when": "Always", "to": "verify.recoveryCode" }]
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "Always",
+                        "to": "verify.recoveryCode",
+                        "via": "/signin_recovery_code"
+                      }
+                    ]
                   },
                   {
                     "type": "CHOOSE_RECOVERY_PHONE",
-                    "by": "none",
-                    "out": [{ "when": "Always", "to": "verify.recoveryPhone" }]
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "Always",
+                        "to": "verify.recoveryPhone",
+                        "via": "/signin_recovery_phone"
+                      }
+                    ]
                   },
                   {
                     "type": "BACK",
-                    "by": "none",
-                    "out": [{ "when": "Always", "to": "verify.totp" }]
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "Always",
+                        "to": "authenticating",
+                        "via": "/signin"
+                      }
+                    ]
                   },
                   { "type": "STATE_LOST", "by": "none", "out": "stateLost" }
                 ]
@@ -1045,11 +1088,17 @@
                 "at": [3, 2],
                 "routes": ["/signin_recovery_code"],
                 "events": [
-                  { "type": "CODE_VERIFIED", "by": "none", "out": "afterCode" },
+                  { "type": "CODE_VERIFIED", "by": "page", "out": "afterCode" },
                   {
                     "type": "USE_RECOVERY_PHONE",
-                    "by": "none",
-                    "out": [{ "when": "Always", "to": "verify.recoveryPhone" }]
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "Always",
+                        "to": "verify.recoveryPhone",
+                        "via": "/signin_recovery_phone"
+                      }
+                    ]
                   },
                   { "type": "STATE_LOST", "by": "none", "out": "stateLost" }
                 ]
@@ -1059,13 +1108,19 @@
                 "at": [3, 4],
                 "routes": ["/signin_recovery_phone"],
                 "events": [
-                  { "type": "CODE_VERIFIED", "by": "none", "out": "afterCode" },
+                  { "type": "CODE_VERIFIED", "by": "page", "out": "afterCode" },
                   {
                     "type": "USE_RECOVERY_CODE",
-                    "by": "none",
-                    "out": [{ "when": "Always", "to": "verify.recoveryCode" }]
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "Always",
+                        "to": "verify.recoveryCode",
+                        "via": "/signin_recovery_code"
+                      }
+                    ]
                   },
-                  { "type": "STATE_LOST", "by": "none", "out": "stateLost" }
+                  { "type": "STATE_LOST", "by": "page", "out": "stateLost" }
                 ]
               },
               "resolving": {
@@ -1234,7 +1289,7 @@
                 "events": [
                   {
                     "type": "SIGNUP_CODE_OK",
-                    "by": "none",
+                    "by": "page",
                     "out": [
                       {
                         "when": "Old Sync desktop (v3)",
@@ -1316,7 +1371,7 @@
                   },
                   {
                     "type": "REDIRECT_INVALID",
-                    "by": "none",
+                    "by": "page",
                     "out": [{ "when": "Show the error", "to": "@self" }]
                   }
                 ]
@@ -1329,7 +1384,7 @@
                 "events": [
                   {
                     "type": "INLINE_TOTP_CHECKED",
-                    "by": "none",
+                    "by": "page",
                     "out": [
                       { "when": "The user can set up 2FA", "to": "@self" },
                       {
@@ -1351,7 +1406,7 @@
                   },
                   {
                     "type": "TOTP_ENROLLED",
-                    "by": "none",
+                    "by": "page",
                     "out": [
                       {
                         "when": "Always",
@@ -1362,7 +1417,7 @@
                   },
                   {
                     "type": "TOTP_CREATE_FAILED",
-                    "by": "none",
+                    "by": "page",
                     "out": [
                       {
                         "when": "Always",
@@ -1373,7 +1428,7 @@
                   },
                   {
                     "type": "MFA_SESSION_INVALID",
-                    "by": "none",
+                    "by": "page",
                     "out": [
                       {
                         "when": "Always",
@@ -1392,14 +1447,14 @@
                 "events": [
                   {
                     "type": "RECOVERY_SETUP_DONE",
-                    "by": "none",
+                    "by": "page",
                     "out": [
                       { "when": "Always", "to": "finalizing.resolvingOAuth" }
                     ]
                   },
                   {
                     "type": "BACK_TO_TOTP",
-                    "by": "none",
+                    "by": "page",
                     "out": [
                       {
                         "when": "Always",
@@ -1410,7 +1465,7 @@
                   },
                   {
                     "type": "RECOVERY_STATE_MISSING",
-                    "by": "none",
+                    "by": "page",
                     "out": [
                       {
                         "when": "Always",
@@ -1421,7 +1476,7 @@
                   },
                   {
                     "type": "TOTP_ALREADY_VERIFIED",
-                    "by": "none",
+                    "by": "page",
                     "out": [
                       {
                         "when": "Always",
@@ -1436,7 +1491,7 @@
                 "label": "Get the OAuth code",
                 "at": [2, 1],
                 "routes": [],
-                "about": "The machine gets the OAuth code. The page does not change. No page sends the events that lead here yet.",
+                "about": "The machine gets the OAuth code. The page does not change. The 2FA setup and the confirm page send the events that lead here.",
                 "events": [
                   {
                     "type": "OAUTH_RESOLVED",
@@ -1474,11 +1529,12 @@
                     "by": "machine",
                     "out": [
                       {
-                        "when": "Go back to the state that sent the event, with the error",
-                        "to": [
-                          "verifying.signupCode",
-                          "provisioning.inlineRecovery"
-                        ]
+                        "when": "From signup: go back and show the error",
+                        "to": "verifying.signupCode"
+                      },
+                      {
+                        "when": "After 2FA setup: continue to the relying party, with no redirect URL",
+                        "to": "finalizing.rpRedirect"
                       }
                     ]
                   }
@@ -1766,8 +1822,39 @@
                 "label": "New password",
                 "at": [3, 3],
                 "routes": ["/complete_reset_password"],
-                "about": "This reset can delete encrypted Sync data.",
+                "about": "This reset can delete encrypted Sync data. When the session is verified, the page sends RESET_SESSION_VERIFIED before PASSWORD_RESET_OK.",
                 "events": [
+                  {
+                    "type": "RESET_SESSION_VERIFIED",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "Sync or a Firefox service: send the login to Firefox",
+                        "to": "@self"
+                      },
+                      { "when": "Other cases: no change", "to": "@self" }
+                    ]
+                  },
+                  {
+                    "type": "OAUTH_RESOLVED",
+                    "by": "machine",
+                    "out": [
+                      {
+                        "when": "Send the OAuth code to Firefox",
+                        "to": "@self"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "OAUTH_FAILED",
+                    "by": "machine",
+                    "out": [
+                      {
+                        "when": "Show the error. The password is reset, so the page still continues",
+                        "to": "@self"
+                      }
+                    ]
+                  },
                   {
                     "type": "PASSWORD_RESET_OK",
                     "by": "page",
@@ -1806,7 +1893,39 @@
                 "label": "Password with key",
                 "at": [3, 5],
                 "routes": ["/account_recovery_reset_password"],
+                "about": "When the session is verified, the page sends RESET_SESSION_VERIFIED before PASSWORD_RESET_OK.",
                 "events": [
+                  {
+                    "type": "RESET_SESSION_VERIFIED",
+                    "by": "page",
+                    "out": [
+                      {
+                        "when": "Sync or a Firefox service: send the login to Firefox",
+                        "to": "@self"
+                      },
+                      { "when": "Other cases: no change", "to": "@self" }
+                    ]
+                  },
+                  {
+                    "type": "OAUTH_RESOLVED",
+                    "by": "machine",
+                    "out": [
+                      {
+                        "when": "Send the OAuth code to Firefox",
+                        "to": "@self"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "OAUTH_FAILED",
+                    "by": "machine",
+                    "out": [
+                      {
+                        "when": "Show the error. The password is reset, so the page still continues",
+                        "to": "@self"
+                      }
+                    ]
+                  },
                   {
                     "type": "PASSWORD_RESET_OK",
                     "by": "page",
@@ -2513,7 +2632,7 @@
               html(
                 'p',
                 { class: 'muted' },
-                'When a sign-in flow key is on too, the sign-in slice owns this page.'
+                'When a sign-in flow key is on too, this page also sends the sign-in events, and the sign-in slice handles them.'
               ),
               goButton(
                 arrow,
