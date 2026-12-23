@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 7444773ebc74b128aecd953edafb46c13841cec6</title>
+  <title>Storybooks for commit d1d3d9ea3b88cbee3af301a1808437792f9a9fb8</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 7444773ebc74b128aecd953edafb46c13841cec6</h1>
+  <h1>Storybooks for commit d1d3d9ea3b88cbee3af301a1808437792f9a9fb8</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,36 +32,63 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/23/2026, 2:35:46 AM UTC</dd>
+    <dd>12/23/2026, 2:37:35 AM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>feat(settings): send machine events for Sync and Firefox signup finish (#22105)</pre></dd>
+    <dd><pre>feat(settings): run reset completion effects through the auth machine (#22106)</pre></dd>
     <dt>Description</dt>
-    <dd><pre>* feat(settings): send machine events for Sync and Firefox signup finish
+    <dd><pre>* feat(settings): run reset completion effects through the auth machine
 
 Because:
 
-* Sync, Firefox and 2FA signup endings skipped the auth machine
+* Sync and OAuth resets ran on the legacy path with the reset flow on
 
 This commit:
 
-* Sends the machine event for every ConfirmSignupCode ending
-* Adds email and uid to the event for inline TOTP setup
-* Passes the Sync engines as secrets for fxaOAuthLogin
-* Updates the auth-machine README
+* Runs the login, OAuth finish and navigation effects in the reset slice
+* Handles OAUTH_RESOLVED and OAUTH_FAILED after a password reset
+* Removes the Web-only condition from the new password page
+* Makes the new recovery key before the web channel messages, flow on only
 
-Closes FXA-15393
+Closes FXA-15403
 
-* fix(settings): finish signup when the user leaves during the code check
+* fix(settings): send the login messages when the user leaves during a reset
 
 Because:
- - With the signup flow on, the machine ignores the event after the user leaves the page.
+ - With the reset flow on, the machine ignores the event after the user leaves the page.
  - Firefox then gets no login message.
 
 This commit:
- - Runs the legacy code when the user leaves the page during the code check.
- - Adds a test that compares the result with the flow on and off.
+ - Sends the login messages from the legacy code when the user leaves, also during the creation of the new recovery key.
+ - Adds tests that compare the result with the flow on and off.
 
-Issue FXA-15393
+Issue FXA-15403
+
+* fix(settings): send the reset login messages before the new key is made
+
+Because:
+ - With the reset flow on, Firefox got the login message only after the page made the new recovery key. With the flow off, the message goes first.
+
+This commit:
+ - Adds the RESET_SESSION_VERIFIED event, which runs the login effects. PASSWORD_RESET_OK now only picks the next page.
+ - Compares the full order of the calls with the flow on and off.
+ - Checks that the mobile tests run through the machine.
+
+Issue FXA-15403
+
+* feat(settings): run reset completion effects through the auth machine
+
+Because:
+
+* With the reset flow on, Sync and OAuth resets used the legacy path
+
+This commit:
+
+* Runs the login messages and the OAuth finish through the machine
+* Sends the login messages before the new recovery key is made
+* Uses the legacy code when the user leaves the state of the submit
+* Updates the auth machine README
+
+Closes FXA-15403
 
 ---------
 
