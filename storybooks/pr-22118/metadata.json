@@ -1,8 +1,8 @@
 {
-  "commit": "eca3328d6cf2cd192c952d13969980d3423df5a8",
+  "commit": "9de52b2940d70874bd657389f7ba58edcb76fd1a",
   "summary": "feat(settings): add dark mode to Nova icons and illustrations",
   "description": "Because:\n* Hard-coded fills kept icons and illustrations the same in both themes,\n  and some failed contrast on the dark card.\n\nThis commit:\n* Moves the Nova illustrations, email bounced and recovery promo art onto\n  CSS color roles that swap with the theme.\n* Adds dark SVGs for the Pair V2, VPN welcome and QR phone frame art, shown\n  under `.dark` by CSS.\n* Recolors confetti in dark mode through per-piece classes on the one SVG.\n* Points Connected Services icons at `--icon-color` and the passkey icon at\n  `--color-accent-primary`.\n\nCloses #FXA-15451",
-  "timestamp": 1798058764000,
+  "timestamp": 1798063824000,
   "storybooks": [
     "fxa-settings"
   ],
