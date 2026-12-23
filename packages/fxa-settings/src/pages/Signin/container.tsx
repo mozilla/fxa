@@ -28,7 +28,13 @@ import {
   OAuthNativeSyncQueryParameters,
   OAuthQueryParams,
 } from '../../models/pages/signin';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 import {
   currentAccount,
   lastStoredAccount,
@@ -244,6 +250,11 @@ const SigninContainer = ({
 
   const machine = useAuthMachine();
   const machineOn = useAuthMachineFlow('entry');
+  // The user can sign in during the status fetch, which changes the state.
+  const latestMachine = useRef(machine);
+  useLayoutEffect(() => {
+    latestMachine.current = machine;
+  });
   const mounted = useMounted();
   // SigninDecider can render during the fetch; the machine must wait for the result.
   const [accountStatusPending, setAccountStatusPending] = useState(() =>
@@ -298,12 +309,13 @@ const SigninContainer = ({
             const route = routeAccountStatus(facts);
             if (route) {
               // After the user leaves the page, the machine can ignore or misread the event, so the legacy call runs.
+              const current = latestMachine.current;
               if (
                 machineOn &&
-                isSigninAuthenticating(machine?.state) &&
+                isSigninAuthenticating(current?.state) &&
                 mounted.current
               ) {
-                await machine.send({ type: 'ACCOUNT_STATUS', facts });
+                await current.send({ type: 'ACCOUNT_STATUS', facts });
               } else {
                 navigateWithQuery(route.to, { state: route.state });
               }
@@ -321,12 +333,13 @@ const SigninContainer = ({
               setAccountStatusPending(false);
             }
           } catch (error) {
+            const current = latestMachine.current;
             if (
               machineOn &&
-              isSigninAuthenticating(machine?.state) &&
+              isSigninAuthenticating(current?.state) &&
               mounted.current
             ) {
-              await machine.send({ type: 'ACCOUNT_STATUS_FAILED', email });
+              await current.send({ type: 'ACCOUNT_STATUS_FAILED', email });
             } else {
               const route = routeAccountStatus({ email, status: 'error' });
               navigateWithQuery(route.to, { state: route.state });

@@ -11,15 +11,22 @@ import { entrySlice } from '../../lib/auth-machine/entry-slice';
 import {
   leavePage,
   distinctNavigateCalls,
+  navigateCalls,
   renderInSigninMachine,
 } from '../../lib/auth-machine/mocks';
 import { signinSlice } from '../../lib/auth-machine/signin-slice';
 import { useAuthMachine } from '../../lib/auth-machine/useAuthMachine';
 import { mockUseFxAStatus } from '../../lib/hooks/useFxAStatus/mocks';
+import { storeAccountData, StoredAccountData } from '../../lib/storage-utils';
 import { MozServices } from '../../lib/types';
 import { AppContext, Integration } from '../../models';
 import { mockAppContext } from '../../models/mocks';
-import { MOCK_CLIENT_ID, MOCK_EMAIL } from '../mocks';
+import {
+  MOCK_CLIENT_ID,
+  MOCK_EMAIL,
+  MOCK_SESSION_TOKEN,
+  MOCK_UID,
+} from '../mocks';
 import SigninContainer from './container';
 import {
   createMockSigninOAuthNativeIntegration,
@@ -27,7 +34,14 @@ import {
 } from './mocks';
 
 let mockFlows: string[] = [];
-const mockAuthClient = { accountStatusByEmail: jest.fn() };
+const mockAuthClient = {
+  accountStatusByEmail: jest.fn(),
+  accountProfile: async () => ({ authenticationMethods: ['pwd', 'email'] }),
+  sessionStatus: async () => ({
+    state: 'verified',
+    details: { accountEmailVerified: true, sessionVerified: true },
+  }),
+};
 jest.mock('../../models', () => ({
   ...jest.requireActual('../../models'),
   useAuthClient: () => mockAuthClient,
@@ -281,6 +295,38 @@ describe('Signin container with the entry machine', () => {
       expect.stringMatching(/^\/oauth\/signup/),
     ]);
     expect(events()).toEqual([]);
+  });
+
+  it('uses the legacy call when the user signs in before the status call fails', async () => {
+    const runs = [];
+    for (const flows of [[], FLOWS_ON]) {
+      mockNavigate.mockClear();
+      const status = Promise.withResolvers<never>();
+      mockAuthClient.accountStatusByEmail.mockReturnValue(status.promise);
+      storeAccountData({
+        uid: MOCK_UID,
+        email: MOCK_EMAIL,
+        sessionToken: MOCK_SESSION_TOKEN,
+      } as StoredAccountData);
+      render({
+        flows,
+        state: {
+          email: MOCK_EMAIL,
+          hasPassword: false,
+          hasLinkedAccount: false,
+        },
+      });
+      await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+      await waitFor(() => expect(mockNavigate).toHaveBeenCalledTimes(1));
+      await act(async () => status.reject(new Error('network')));
+      cleanup();
+      runs.push(navigateCalls(mockNavigate).map(([to]) => to));
+    }
+    expect(runs[0]).toEqual([
+      expect.stringMatching(/^\/settings/),
+      expect.stringMatching(/^\/\?/),
+    ]);
+    expect(runs[1]).toEqual(runs[0]);
   });
 
   it('uses the legacy call on a path with no machine state', async () => {
