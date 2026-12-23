@@ -8,6 +8,9 @@
       "playStore": true,
       "appStore": true,
       "stripe": true
+    },
+    "relay": {
+      "enabled": true
     }
   },
   "cloudTasks": {
