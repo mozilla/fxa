@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit e27c74a23c99bdf49715af4295169f69b9476254</title>
+  <title>Storybooks for commit cb659260cadcb2b47a6c9219434cc194993af357</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit e27c74a23c99bdf49715af4295169f69b9476254</h1>
+  <h1>Storybooks for commit cb659260cadcb2b47a6c9219434cc194993af357</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,28 +32,25 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/22/2026, 10:43:57 PM UTC</dd>
+    <dd>12/23/2026, 1:01:33 AM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>deps(functional-tests): bump @playwright/test to 1.66.1 (#22076)</pre></dd>
+    <dd><pre>feat(admin-panel): show Relay information in account search (#22103)</pre></dd>
     <dt>Description</dt>
-    <dd><pre>deps(functional-tests): bump @playwright/test to 1.66.1
+    <dd><pre>Because:
 
-Because:
-
-* Playwright 1.61.1 is five minor releases behind, and its Firefox build hangs on launch on macOS 27.3.
-* Firefox 159 dropped the --remote-allow-system-access flag, so Marionette could not switch to chrome context.
-* On Firefox 160+, /pair no longer chains an fx_desktop_v3 or fake-state sign-in into an OAuth re-auth.
+* Customer Support gets more cases about Relay
+* Relay engineers must query this data by hand today
 
 This commit:
 
-* Bumps @playwright/test to 1.66.1 and updates yarn.lock.
-* Bumps the fxa-circleci CI image tag to -v15 so CI pulls the new browsers.
-* Enables Marionette system access with MOZ_REMOTE_ALLOW_SYSTEM_ACCESS.
-* Fakes a pre-147 desktop&#039;s WebChannel replies in the desktop v3 force-auth specs.
-* Moves the recovery key promo and send-tab signup specs to the real OAuth handshake.
-* Marks FxDesktopV3ForceAuthPage as legacy.
+* Adds a Relay section to the admin panel account search
+* Adds a Relay service to the admin server that reads from BigQuery
+* Keeps the lookup off until FEATURE_RELAY is on
+* Parses the Relay capabilities env var as JSON
 
-Closes #FXA-15467</pre></dd>
+Original work by Joe Hermann in #22022
+
+Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
 </body>
 </html>

@@ -1,8 +1,8 @@
 {
-  "commit": "e27c74a23c99bdf49715af4295169f69b9476254",
-  "summary": "deps(functional-tests): bump @playwright/test to 1.66.1 (#22076)",
-  "description": "deps(functional-tests): bump @playwright/test to 1.66.1\n\nBecause:\n\n* Playwright 1.61.1 is five minor releases behind, and its Firefox build hangs on launch on macOS 27.3.\n* Firefox 159 dropped the --remote-allow-system-access flag, so Marionette could not switch to chrome context.\n* On Firefox 160+, /pair no longer chains an fx_desktop_v3 or fake-state sign-in into an OAuth re-auth.\n\nThis commit:\n\n* Bumps @playwright/test to 1.66.1 and updates yarn.lock.\n* Bumps the fxa-circleci CI image tag to -v15 so CI pulls the new browsers.\n* Enables Marionette system access with MOZ_REMOTE_ALLOW_SYSTEM_ACCESS.\n* Fakes a pre-147 desktop's WebChannel replies in the desktop v3 force-auth specs.\n* Moves the recovery key promo and send-tab signup specs to the real OAuth handshake.\n* Marks FxDesktopV3ForceAuthPage as legacy.\n\nCloses #FXA-15467",
-  "timestamp": 1797979437000,
+  "commit": "cb659260cadcb2b47a6c9219434cc194993af357",
+  "summary": "feat(admin-panel): show Relay information in account search (#22103)",
+  "description": "Because:\n\n* Customer Support gets more cases about Relay\n* Relay engineers must query this data by hand today\n\nThis commit:\n\n* Adds a Relay section to the admin panel account search\n* Adds a Relay service to the admin server that reads from BigQuery\n* Keeps the lookup off until FEATURE_RELAY is on\n* Parses the Relay capabilities env var as JSON\n\nOriginal work by Joe Hermann in #22022\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1797987693000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
