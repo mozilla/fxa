@@ -26,6 +26,12 @@ export class RecoveryKeyPage extends SettingsLayout {
     });
   }
 
+  get changeRecoveryKeyHeading() {
+    return this.page.getByRole('heading', {
+      name: 'Change your account recovery key',
+    });
+  }
+
   get getStartedButton() {
     return this.page.getByRole('button', { name: 'Get started' });
   }
@@ -46,7 +52,7 @@ export class RecoveryKeyPage extends SettingsLayout {
 
   get createKeyButton() {
     return this.page.getByRole('button', {
-      name: 'Create account recovery key',
+      name: /^Create (new )?account recovery key$/,
     });
   }
 
@@ -121,6 +127,19 @@ export class RecoveryKeyPage extends SettingsLayout {
 
   async createRecoveryKey(password: string, hint: string): Promise<string> {
     await this.acknowledgeInfoForm();
+    return this.confirmPasswordAndSaveKey(password, hint);
+  }
+
+  async changeRecoveryKey(password: string, hint: string): Promise<string> {
+    await expect(this.changeRecoveryKeyHeading).toBeVisible();
+    await this.getStartedButton.click();
+    return this.confirmPasswordAndSaveKey(password, hint);
+  }
+
+  private async confirmPasswordAndSaveKey(
+    password: string,
+    hint: string
+  ): Promise<string> {
     await this.fillOutConfirmPasswordForm(password);
 
     await expect(this.recoveryKeyCreatedHeading).toBeVisible();

@@ -5,34 +5,38 @@
 import { expect, test } from '../../lib/fixtures/standard';
 
 test.describe('severity-1 #smoke', () => {
-  test('can reset password', async ({
-    target,
-    pages: { resetPassword, settings },
-    testAccountTracker,
-  }) => {
-    const credentials = await testAccountTracker.signUp();
-    const newPassword = testAccountTracker.generatePassword();
+  test(
+    'can reset password',
+    { tag: '@C1819505' },
+    async ({
+      target,
+      pages: { resetPassword, settings },
+      testAccountTracker,
+    }) => {
+      const credentials = await testAccountTracker.signUp();
+      const newPassword = testAccountTracker.generatePassword();
 
-    await resetPassword.goto();
+      await resetPassword.goto();
 
-    await resetPassword.page.waitForURL(/reset_password/);
+      await resetPassword.page.waitForURL(/reset_password/);
 
-    await resetPassword.fillOutEmailForm(credentials.email);
+      await resetPassword.fillOutEmailForm(credentials.email);
 
-    const code = await target.emailClient.getResetPasswordCode(
-      credentials.email
-    );
+      const code = await target.emailClient.getResetPasswordCode(
+        credentials.email
+      );
 
-    await resetPassword.fillOutResetPasswordCodeForm(code);
+      await resetPassword.fillOutResetPasswordCodeForm(code);
 
-    // Create and submit new password
-    await resetPassword.fillOutNewPasswordForm(newPassword);
+      // Create and submit new password
+      await resetPassword.fillOutNewPasswordForm(newPassword);
 
-    await expect(settings.settingsHeading).toBeVisible();
+      await expect(settings.settingsHeading).toBeVisible();
 
-    // Cleanup requires setting this value to correct password
-    credentials.password = newPassword;
-  });
+      // Cleanup requires setting this value to correct password
+      credentials.password = newPassword;
+    }
+  );
 
   const testCases = [
     {

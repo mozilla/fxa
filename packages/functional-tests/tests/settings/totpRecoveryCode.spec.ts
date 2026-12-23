@@ -13,121 +13,133 @@ import { SigninTotpCodePage } from '../../pages/signinTotpCode';
 
 test.describe('severity-1 #smoke', () => {
   test.describe('two step auth', () => {
-    test('totp valid recovery code', async ({
-      target,
-      pages: {
-        page,
-        settings,
-        signin,
-        signinRecoveryCode,
-        signinTotpCode,
-        totp,
-      },
-      testAccountTracker,
-    }) => {
-      const credentials = await signInAccount(
+    test(
+      'totp valid recovery code',
+      { tag: '@C1819576' },
+      async ({
         target,
-        page,
-        settings,
-        signin,
-        testAccountTracker
-      );
+        pages: {
+          page,
+          settings,
+          signin,
+          signinRecoveryCode,
+          signinTotpCode,
+          totp,
+        },
+        testAccountTracker,
+      }) => {
+        const credentials = await signInAccount(
+          target,
+          page,
+          settings,
+          signin,
+          testAccountTracker
+        );
 
-      await settings.goto();
-      const { recoveryCodes } = await addTotp(credentials, settings, totp);
-      await settings.signOut();
-      await signinWithRecoveryCode(
-        credentials,
-        recoveryCodes[0],
-        page,
-        signin,
-        signinRecoveryCode,
-        signinTotpCode
-      );
-      await expect(settings.settingsHeading).toBeVisible();
-    });
+        await settings.goto();
+        const { recoveryCodes } = await addTotp(credentials, settings, totp);
+        await settings.signOut();
+        await signinWithRecoveryCode(
+          credentials,
+          recoveryCodes[0],
+          page,
+          signin,
+          signinRecoveryCode,
+          signinTotpCode
+        );
+        await expect(settings.settingsHeading).toBeVisible();
+      }
+    );
 
-    test('totp invalid recovery code', async ({
-      target,
-      pages: {
-        page,
-        settings,
-        signin,
-        signinRecoveryCode,
-        signinTotpCode,
-        totp,
-      },
-      testAccountTracker,
-    }) => {
-      const credentials = await signInAccount(
+    test(
+      'totp invalid recovery code',
+      { tag: '@C1819576' },
+      async ({
         target,
-        page,
-        settings,
-        signin,
-        testAccountTracker
-      );
-      await settings.goto();
-      await addTotp(credentials, settings, totp);
-      await settings.signOut();
-      await signin.fillOutEmailFirstForm(credentials.email);
-      await signin.fillOutPasswordForm(credentials.password);
-      await expect(page).toHaveURL(/signin_totp_code/);
-      await signinTotpCode.useRecoveryCodeLink.click();
-      await expect(page).toHaveURL(/signin_recovery_code/);
-      await signinRecoveryCode.fillOutCodeForm('invalid!!!');
-      await expect(
-        page.getByText('Invalid backup authentication code')
-      ).toBeVisible();
-    });
+        pages: {
+          page,
+          settings,
+          signin,
+          signinRecoveryCode,
+          signinTotpCode,
+          totp,
+        },
+        testAccountTracker,
+      }) => {
+        const credentials = await signInAccount(
+          target,
+          page,
+          settings,
+          signin,
+          testAccountTracker
+        );
+        await settings.goto();
+        await addTotp(credentials, settings, totp);
+        await settings.signOut();
+        await signin.fillOutEmailFirstForm(credentials.email);
+        await signin.fillOutPasswordForm(credentials.password);
+        await expect(page).toHaveURL(/signin_totp_code/);
+        await signinTotpCode.useRecoveryCodeLink.click();
+        await expect(page).toHaveURL(/signin_recovery_code/);
+        await signinRecoveryCode.fillOutCodeForm('invalid!!!');
+        await expect(
+          page.getByText('Invalid backup authentication code')
+        ).toBeVisible();
+      }
+    );
 
-    test('can get new backup authentication codes', async ({
-      target,
-      pages: {
-        page,
-        settings,
-        signin,
-        signinTotpCode,
-        signinRecoveryCode,
-        totp,
-      },
-      testAccountTracker,
-    }) => {
-      const credentials = await signInAccount(
+    test(
+      'can get new backup authentication codes',
+      { tag: '@C1819566' },
+      async ({
         target,
-        page,
-        settings,
-        signin,
-        testAccountTracker
-      );
+        pages: {
+          page,
+          settings,
+          signin,
+          signinTotpCode,
+          signinRecoveryCode,
+          totp,
+        },
+        testAccountTracker,
+      }) => {
+        const credentials = await signInAccount(
+          target,
+          page,
+          settings,
+          signin,
+          testAccountTracker
+        );
 
-      await settings.goto();
-      const { recoveryCodes } = await addTotp(credentials, settings, totp);
-      await settings.totp.getNewBackupCodesButton.click();
+        await settings.goto();
+        const { recoveryCodes } = await addTotp(credentials, settings, totp);
+        await settings.totp.getNewBackupCodesButton.click();
 
-      const newCodes = await totp.getRecoveryCodes();
-      expect(newCodes.some((c) => recoveryCodes.includes(c))).toBe(false);
+        const newCodes = await totp.getRecoveryCodes();
+        expect(newCodes.some((c) => recoveryCodes.includes(c))).toBe(false);
 
-      await totp.backupCodesDownloadContinueButton.click();
-      await totp.confirmBackupCodeTextbox.fill(newCodes[0]);
-      await totp.confirmBackupCodeSubmitButton.click();
+        await totp.backupCodesDownloadContinueButton.click();
+        await totp.confirmBackupCodeTextbox.fill(newCodes[0]);
+        await totp.confirmBackupCodeSubmitButton.click();
 
-      await expect(settings.settingsHeading).toBeVisible();
-      await expect(settings.alertBar).toHaveText(
-        'Backup authentication codes updated'
-      );
+        await expect(settings.settingsHeading).toBeVisible();
+        await expect(settings.alertBar).toHaveText(
+          'Backup authentication codes updated'
+        );
 
-      await settings.signOut();
-      await signinWithRecoveryCode(
-        credentials,
-        newCodes[0],
-        page,
-        signin,
-        signinRecoveryCode,
-        signinTotpCode
-      );
+        await settings.signOut();
+        await signinWithRecoveryCode(
+          credentials,
+          newCodes[0],
+          page,
+          signin,
+          signinRecoveryCode,
+          signinTotpCode
+        );
 
-      await expect(settings.settingsHeading).toBeVisible();
-    });
+        await expect(settings.settingsHeading).toBeVisible();
+      }
+    );
 
     test('can get new backup authentication codes via email', async ({
       target,
