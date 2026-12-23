@@ -15,19 +15,34 @@ import { AdminPanelFeature } from '@fxa/shared/guards';
 import { MozLoggerService } from '@fxa/shared/mozlog';
 import { AuditLog } from '../../auth/audit-log.decorator';
 
+import { ConfigService } from '@nestjs/config';
 import { RateLimit, RateLimitClient } from '@fxa/accounts/rate-limit';
 import { CurrentUser } from '../../auth/auth-header.decorator';
 import { AuthHeaderGuard } from '../../auth/auth-header.guard';
 import { Features } from '../../auth/user-group-header.decorator';
-import { BlockStatus } from '../../types';
+import { BlockStatus, RateLimitRulesResponse } from '../../types';
+import { buildRulesView } from './rules-view';
+import generated from './action-routes.generated.json';
 
 @UseGuards(AuthHeaderGuard)
 @Controller('/api/rate-limits')
 export class RateLimitingController {
   constructor(
     private log: MozLoggerService,
-    @Inject(RateLimitClient) private rateLimit: RateLimit
+    @Inject(RateLimitClient) private rateLimit: RateLimit,
+    private config: ConfigService
   ) {}
+
+  @Get('rules')
+  public rules(): RateLimitRulesResponse {
+    const rulesText = this.config.get<string>('rateLimit.rules') ?? '';
+    if (!rulesText.trim()) {
+      this.log.error('rateLimitRules.notConfigured', {
+        message: 'rateLimit.rules is empty, so there are no rules to show',
+      });
+    }
+    return buildRulesView(rulesText, generated);
+  }
 
   @Get()
   @Features(AdminPanelFeature.RateLimiting)

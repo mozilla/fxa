@@ -14,6 +14,7 @@ import { AdminPanelFeature, AdminPanelGuard } from '@fxa/shared/guards';
 import PageRelyingParties from './components/PageRelyingParties';
 import PageAccountDelete from './components/PageAccountDelete';
 import PageRateLimiting from './components/PageRateLimiting';
+import PageRateLimitRules from './components/PageRateLimitRules';
 import PageAccountReset from './components/PageAccountReset';
 import PageAccountDisable from './components/PageAccountDisable';
 import PageEmailBlocklist from './components/PageEmailBlocklist';
@@ -48,6 +49,10 @@ const App = ({ config }: { config: IClientConfig }) => {
               {guard.allow(AdminPanelFeature.RateLimiting, user.group) && (
                 <Route path="/rate-limiting" element={<PageRateLimiting />} />
               )}
+              <Route
+                path="/rate-limit-rules"
+                element={<PageRateLimitRules />}
+              />
               {guard.allow(AdminPanelFeature.AccountReset, user.group) && (
                 <Route path="/account-reset" element={<PageAccountReset />} />
               )}
