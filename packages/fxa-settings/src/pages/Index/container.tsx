@@ -18,7 +18,11 @@ import {
 import { useAuthMachineFlow } from '../../lib/auth-machine/flag';
 import { useMounted } from '../../lib/hooks/useMounted';
 import { useAuthMachine } from '../../lib/auth-machine/useAuthMachine';
-import { currentAccount, lastStoredAccount } from '../../lib/cache';
+import {
+  currentAccount,
+  findAccountByEmail,
+  lastStoredAccount,
+} from '../../lib/cache';
 import { checkEmailDomain } from '../../lib/email-domain-validator';
 import { getLocalizedErrorMessage } from '../../lib/error-utils';
 import GleanMetrics from '../../lib/glean';
@@ -221,7 +225,8 @@ const IndexContainer = ({
       email: string,
       canLinkAccountOk: boolean | undefined = undefined,
       passwordlessSupported: boolean | undefined = undefined,
-      hasPasskey: boolean | undefined = undefined
+      hasPasskey: boolean | undefined = undefined,
+      canLinkAccountUid: string | undefined = undefined
     ) => {
       const storedAccount = currentAccount() || lastStoredAccount();
       const facts = {
@@ -256,6 +261,10 @@ const IndexContainer = ({
       } else if (destination.kind === 'passwordless-code') {
         navigateWithQuery(destination.to, {
           state: { ...destination.state, codeSent },
+        });
+      } else if (destination.kind === 'signin') {
+        navigateWithQuery(destination.to, {
+          state: { ...destination.state, canLinkAccountUid },
         });
       } else {
         navigateWithQuery(destination.to, { state: destination.state });
@@ -301,6 +310,7 @@ const IndexContainer = ({
     async (email: string, isManualSubmission = true) => {
       let accountExists;
       let canLinkAccountOk: boolean | undefined = undefined;
+      let canLinkAccountUid: string | undefined = undefined;
       try {
         if (!isSigninEmail(email)) {
           throw AuthUiErrors.EMAIL_REQUIRED;
@@ -334,6 +344,30 @@ const IndexContainer = ({
           await checkEmailDomain(email);
         }
 
+        // Prompt now with the stored uid so signin and signin_unblock can skip
+        // their prompt. Passwordless and third-party accounts prompt later.
+        if (
+          exists &&
+          hasPassword &&
+          !hasLinkedAccount &&
+          isOAuthNativeIntegration(integration) &&
+          useFxAStatusResult.supportsCanLinkAccountUid
+        ) {
+          const storedUid = findAccountByEmail(email)?.uid;
+          if (storedUid) {
+            const { ok } = await firefox.fxaCanLinkAccount({
+              email,
+              uid: storedUid,
+            });
+            if (!ok) {
+              canLinkAccountOk = false;
+              throw AuthUiErrors.USER_CANCELED_LOGIN;
+            }
+            canLinkAccountOk = true;
+            canLinkAccountUid = storedUid;
+          }
+        }
+
         const prompt = emailFirstCanLinkPrompt({
           exists,
           hasLinkedAccount,
@@ -361,7 +395,8 @@ const IndexContainer = ({
           email,
           canLinkAccountOk,
           passwordlessSupported,
-          hasPasskey
+          hasPasskey,
+          canLinkAccountUid
         );
 
         GleanMetrics.emailFirst.submitSuccess({
