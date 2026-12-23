@@ -9,7 +9,10 @@ import * as utils from 'fxa-react/lib/utils';
 import type { FtlMsgResolver } from 'fxa-react/lib/utils';
 import { AuthMachineProvider } from '../../auth-machine/AuthMachineProvider';
 import type { EffectEnv } from '../../auth-machine/effects';
+import { entrySlice } from '../../auth-machine/entry-slice';
+import { navigateCalls } from '../../auth-machine/mocks';
 import { signinSlice } from '../../auth-machine/signin-slice';
+import { useAuthMachine } from '../../auth-machine/useAuthMachine';
 import { bytesToBase64url } from '../../base64url';
 import firefox from '../../channels/firefox';
 import { getDefault } from '../../config';
@@ -321,4 +324,327 @@ describe('usePasskeySignIn with the auth machine', () => {
       );
     }
   );
+});
+
+type WrapResult = Awaited<ReturnType<typeof unwrapPasskeyKb>>;
+
+const VIEW_FACTS = {
+  password: { hasPassword: true, hasLinkedAccount: false },
+  alternativeAuth: { hasPassword: false, hasLinkedAccount: true },
+};
+
+const SURFACES: {
+  surface: PasskeySignInSurface;
+  entry: { pathname: string; state?: unknown };
+  stateName: string;
+}[] = [
+  {
+    surface: 'emailfirst',
+    entry: { pathname: '/' },
+    stateName: 'identifying.emailFirst',
+  },
+  {
+    surface: 'login',
+    entry: {
+      pathname: '/signin',
+      state: { signinViewFacts: VIEW_FACTS.password },
+    },
+    stateName: 'authenticating.password',
+  },
+  {
+    surface: 'alternative_auth',
+    entry: {
+      pathname: '/signin',
+      state: { signinViewFacts: VIEW_FACTS.alternativeAuth },
+    },
+    stateName: 'authenticating.alternativeAuth',
+  },
+  {
+    surface: 'login_otp',
+    entry: { pathname: '/signin_passwordless_code' },
+    stateName: 'authenticating.passwordlessCode',
+  },
+];
+
+/** Renders the hook in the entry slice. The ceremony waits until `finishCeremony` runs. */
+function renderEntryHook({
+  flows,
+  surface,
+  entry,
+  hasPassword = true,
+  integration = createMockSigninOAuthNativeSyncIntegration(),
+  withProvider = true,
+}: {
+  flows: string[];
+  surface: PasskeySignInSurface;
+  entry: { pathname: string; state?: unknown };
+  hasPassword?: boolean;
+  integration?: ReturnType<typeof createMockSigninWebIntegration>;
+  withProvider?: boolean;
+}) {
+  const legacyNavigate = jest.fn();
+  const machineNavigate = jest.fn();
+  const finishOAuthFlowHandler = jest.fn().mockResolvedValue({
+    redirect: 'https://example.com/redirect',
+    code: 'oauth-code',
+    state: 'oauth-state',
+  });
+  let finishCeremony = () => {};
+  const authClient = {
+    beginPasskeyAuthentication: async () => ({
+      challenge: 'challenge',
+      userVerification: 'required',
+      extensions: { prf: { eval: { first: 'c2FsdA' } } },
+    }),
+    completePasskeyAuthentication: () =>
+      new Promise((resolve) => {
+        finishCeremony = () =>
+          resolve({
+            uid: UID,
+            sessionToken: SESSION_TOKEN,
+            verified: true,
+            hasPassword,
+            mfaToken: MFA_TOKEN,
+          });
+      }),
+    account: async () => ({
+      emails: [{ email: EMAIL, isPrimary: true, verified: true }],
+      totp: { exists: false, verified: false },
+    }),
+  } as unknown as PasskeySignInAuthClient;
+
+  const wrapper = ({ children }: { children: React.ReactNode }) => (
+    <AppContext.Provider
+      value={mockAppContext({
+        sensitiveDataClient: new SensitiveDataClient(),
+        config: {
+          ...getDefault(),
+          featureFlags: {
+            passkeysEnabled: true,
+            passkeyAuthenticationEnabled: true,
+            passkeyPasswordlessSyncEnabled: true,
+            authStateMachineFlows: flows,
+          },
+        },
+      } as AppContextValue)}
+    >
+      <MemoryRouter initialEntries={[entry]}>
+        {withProvider ? (
+          <AuthMachineProvider
+            slices={[entrySlice]}
+            env={{ navigateWithQuery: machineNavigate } as unknown as EffectEnv}
+            facts={{ queryParams: '' }}
+          >
+            {children}
+          </AuthMachineProvider>
+        ) : (
+          children
+        )}
+      </MemoryRouter>
+    </AppContext.Provider>
+  );
+  const { result, unmount } = renderHook(
+    () => ({
+      machine: useAuthMachine(),
+      passkey: usePasskeySignIn({
+        integration,
+        authClient,
+        finishOAuthFlowHandler,
+        ftlMsgResolver: {
+          getMsg: (_id: string, text: string) => text,
+        } as unknown as FtlMsgResolver,
+        navigateWithQuery: legacyNavigate,
+        queryParams: '',
+        surface,
+      }),
+    }),
+    { wrapper }
+  );
+  return {
+    result,
+    unmount,
+    legacyNavigate,
+    machineNavigate,
+    finishOAuthFlowHandler,
+    click: async () => {
+      let done: Promise<void>;
+      await act(async () => {
+        done = result.current.passkey.onClick();
+      });
+      return () =>
+        act(async () => {
+          finishCeremony();
+          await done;
+        });
+    },
+  };
+}
+
+async function runEntryHook(args: Parameters<typeof renderEntryHook>[0]) {
+  mockNavigate.mockClear();
+  hardNavigateSpy.mockClear();
+  fxaOAuthLoginSpy.mockClear();
+  const hook = renderEntryHook(args);
+  const finish = await hook.click();
+  await finish();
+  const run = {
+    ...hook,
+    stateName: hook.result.current.machine?.state?.name,
+    isNavigating: hook.result.current.passkey.isNavigating,
+    signInCalls: {
+      navigate: [...mockNavigate.mock.calls],
+      hardNavigate: [...hardNavigateSpy.mock.calls],
+      finishOAuthFlow: hook.finishOAuthFlowHandler.mock.calls,
+      fxaOAuthLogin: [...fxaOAuthLoginSpy.mock.calls],
+    },
+  };
+  hook.unmount();
+  return run;
+}
+
+describe('usePasskeySignIn with the entry flow', () => {
+  let entryReduceSpy: jest.SpyInstance;
+  beforeEach(() => {
+    entryReduceSpy = jest.spyOn(entrySlice, 'reduce');
+    mockWrap({ ok: false, reason: 'no_wrap' });
+  });
+
+  // The hook zeroes the recovered bytes, so each call needs its own copy.
+  const mockWrap = (wrap: WrapResult) =>
+    jest
+      .mocked(unwrapPasskeyKb)
+      .mockImplementation(async () =>
+        wrap.ok ? { ok: true, kB: new Uint8Array(32).fill(0xab) } : wrap
+      );
+
+  describe.each(SURFACES)(
+    'on the $surface surface',
+    ({ surface, entry, stateName }) => {
+      it.each([
+        {
+          step: 'the fallback page with the wrap cause',
+          hasPassword: true,
+          to: '/signin_passkey_fallback',
+          cause: { passkeyFallbackCause: 'no_wrap' },
+        },
+        {
+          step: 'the set password page',
+          hasPassword: false,
+          to: '/post_verify/set_password',
+          cause: { passwordCreationReason: 'passkey' },
+        },
+      ])(
+        'sends PASSKEY_ASSERTED for $step and navigates as the legacy call',
+        async ({ hasPassword, to, cause }) => {
+          const off = await runEntryHook({
+            flows: [],
+            surface,
+            entry,
+            hasPassword,
+          });
+          expect(entryReduceSpy).not.toHaveBeenCalled();
+
+          const on = await runEntryHook({
+            flows: ['entry'],
+            surface,
+            entry,
+            hasPassword,
+          });
+          expect(entryReduceSpy.mock.calls.map(([, e]) => e.type)).toEqual([
+            'PASSKEY_ASSERTED',
+          ]);
+          expect(entryReduceSpy.mock.calls[0][0].name).toBe(stateName);
+          expect(on.legacyNavigate).not.toHaveBeenCalled();
+          expect(navigateCalls(on.machineNavigate)).toEqual(
+            navigateCalls(off.legacyNavigate)
+          );
+          expect(navigateCalls(on.machineNavigate)).toEqual([
+            [to, { state: expect.objectContaining(cause), replace: false }],
+          ]);
+          expect(on.isNavigating).toBe(true);
+        }
+      );
+
+      it.each([
+        {
+          name: 'a web sign-in',
+          createIntegration: createMockSigninWebIntegration,
+        },
+        {
+          name: 'a recovered wrap',
+          createIntegration: createMockSigninOAuthNativeSyncIntegration,
+        },
+      ])('sends no entry event for $name', async ({ createIntegration }) => {
+        mockWrap({ ok: true, kB: new Uint8Array(32) });
+        const off = await runEntryHook({
+          flows: [],
+          surface,
+          entry,
+          integration: createIntegration(),
+        });
+        const on = await runEntryHook({
+          flows: ['entry'],
+          surface,
+          entry,
+          integration: createIntegration(),
+        });
+        expect(entryReduceSpy).not.toHaveBeenCalled();
+        expect(on.stateName).toBe(stateName);
+        expect(handleNavigationSpy).toHaveBeenCalledTimes(2);
+        expect(on.signInCalls).toEqual(off.signInCalls);
+        expect(on.legacyNavigate).not.toHaveBeenCalled();
+        expect(on.machineNavigate).not.toHaveBeenCalled();
+      });
+
+      it('runs the legacy navigation with no provider', async () => {
+        const { legacyNavigate } = await runEntryHook({
+          flows: ['entry'],
+          surface,
+          entry,
+          withProvider: false,
+        });
+        expect(legacyNavigate).toHaveBeenCalledTimes(1);
+        expect(legacyNavigate.mock.calls[0][0]).toBe(
+          '/signin_passkey_fallback'
+        );
+      });
+    }
+  );
+
+  it('runs the legacy navigation from identifying.checkingAccount', async () => {
+    const page = {
+      surface: 'login' as const,
+      entry: { pathname: '/signin' },
+    };
+    const off = await runEntryHook({ flows: [], ...page });
+    const on = await runEntryHook({ flows: ['entry'], ...page });
+    expect(on.stateName).toBe('identifying.checkingAccount');
+    expect(entryReduceSpy).not.toHaveBeenCalled();
+    expect(on.legacyNavigate.mock.calls).toEqual(off.legacyNavigate.mock.calls);
+    expect(on.legacyNavigate).toHaveBeenCalledTimes(1);
+  });
+
+  it('runs the legacy navigation when the state changes during the ceremony', async () => {
+    const hook = renderEntryHook({ flows: ['entry'], ...SURFACES[0] });
+    const finish = await hook.click();
+    await act(async () => {
+      await hook.result.current.machine?.send({ type: 'EMAIL_SUBMITTED' });
+    });
+    await finish();
+    expect(hook.machineNavigate).not.toHaveBeenCalled();
+    expect(hook.legacyNavigate).toHaveBeenCalledTimes(1);
+  });
+
+  it('runs the legacy navigation when the page unmounts during the ceremony', async () => {
+    const hook = renderEntryHook({
+      flows: ['entry'],
+      ...SURFACES[0],
+      hasPassword: false,
+    });
+    const finish = await hook.click();
+    hook.unmount();
+    await finish();
+    expect(hook.machineNavigate).not.toHaveBeenCalled();
+    expect(hook.legacyNavigate).toHaveBeenCalledTimes(1);
+  });
 });

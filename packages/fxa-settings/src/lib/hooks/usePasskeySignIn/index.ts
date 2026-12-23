@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import * as Sentry from '@sentry/browser';
 import { FtlMsgResolver } from 'fxa-react/lib/utils';
 import { useNavigate } from 'react-router';
@@ -17,7 +17,11 @@ import { FinishOAuthFlowHandler } from '../../oauth/hooks';
 import { handleNavigation } from '../../../pages/Signin/utils';
 import { toSigninFacts } from '../../../pages/Signin/routeSignin';
 import { useAuthMachine } from '../../auth-machine/useAuthMachine';
-import { isSigninMachineEnabled } from '../../auth-machine/flag';
+import { PASSKEY_ASSERTED_STATES } from '../../auth-machine/entry-slice';
+import {
+  isSigninMachineEnabled,
+  useAuthMachineFlow,
+} from '../../auth-machine/flag';
 import { queryParamsToMetricsContext } from '../../metrics';
 import type { QueryParams } from '../../..';
 import { isWebAuthnSupported } from '../../passkeys';
@@ -33,6 +37,7 @@ import {
   passkeyErrorBanner,
   passkeyUnexpectedBanner,
   shouldRequestWrapMaterial,
+  type PasskeyFallbackCause,
   type PasskeySignInAuthClient,
   type PasskeySignInBanner,
   type PasskeySignInIntegration,
@@ -95,6 +100,12 @@ export function usePasskeySignIn({
   const sensitiveDataClient = useSensitiveDataClient();
   // Null on a surface with no machine provider; the legacy call runs then.
   const machine = useAuthMachine();
+  const machineOn = useAuthMachineFlow('entry');
+  // The state can change during the ceremony, after onClick captured `machine`.
+  const latestMachine = useRef(machine);
+  useLayoutEffect(() => {
+    latestMachine.current = machine;
+  });
 
   // One impression per surface when the button is shown, so click-through is measurable.
   useGleanView(
@@ -262,6 +273,7 @@ export function usePasskeySignIn({
           surface: toPasskeyMetricsSurface(surface),
         };
         let route = routePasskeyAssertion(facts);
+        let fallbackCause: PasskeyFallbackCause | undefined;
         if (route.kind === 'sign-in') {
           await signIn();
           return;
@@ -292,7 +304,8 @@ export function usePasskeySignIn({
             await signIn(recovered.kB);
             return;
           }
-          route = passkeyPasswordRoute(facts, recovered.cause);
+          fallbackCause = recovered.cause;
+          route = passkeyPasswordRoute(facts, fallbackCause);
         }
 
         // A password is needed to derive scoped keys before the browser
@@ -301,7 +314,22 @@ export function usePasskeySignIn({
         setStatus('navigating');
         // The passkey context lets the destination page tag its Glean
         // events with the originating surface.
-        navigateWithQuery(route.to, { state: route.state });
+        const current = latestMachine.current;
+        // `send` drops an event it cannot handle without an error, so check first.
+        if (
+          machineOn &&
+          mounted.current &&
+          current?.state &&
+          PASSKEY_ASSERTED_STATES.includes(current.state.name)
+        ) {
+          await current.send({
+            type: 'PASSKEY_ASSERTED',
+            facts,
+            fallbackCause,
+          });
+        } else {
+          navigateWithQuery(route.to, { state: route.state });
+        }
       } finally {
         prfOut?.fill(0);
       }
