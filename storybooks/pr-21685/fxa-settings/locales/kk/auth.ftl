@@ -4,7 +4,7 @@
 # https://twiliodeved.github.io/message-segment-calculator/
 # Messages should be limited to one segment
 # $code  - 6 digit code used to verify phone ownership when registering a recovery phone
-recovery-phone-setup-sms-body = { $code } — сіздің { -brand-mozilla } растау кодыңыз. Оның мерзімі 5 минуттан кейін бітеді.
+recovery-phone-setup-sms-body = { -brand-mozilla } растау коды: { $code }. 5 минут жарамды.
 # Shorter message sent by SMS with limited character length, please test translation with the messaging segment calculator
 # https://twiliodeved.github.io/message-segment-calculator/
 # Messages should be limited to one segment
@@ -14,7 +14,7 @@ recovery-phone-setup-sms-short-body = { -brand-mozilla } растау коды: 
 # https://twiliodeved.github.io/message-segment-calculator/
 # Messages should be limited to one segment
 # $code  - 6 digit code used to sign in with a recovery phone as backup for two-step authentication
-recovery-phone-signin-sms-body = { $code } — сіздің { -brand-mozilla } қалпына келтіру кодыңыз. Оның мерзімі 5 минуттан кейін бітеді.
+recovery-phone-signin-sms-body = { -brand-mozilla } қалпына келтіру коды: { $code }. 5 минут жарамды.
 # Shorter message sent by SMS with limited character length, please test translation with the messaging segment calculator
 # https://twiliodeved.github.io/message-segment-calculator/
 # Messages should be limited to one segment
@@ -24,7 +24,7 @@ recovery-phone-signin-sms-short-body = { -brand-mozilla } коды: { $code }
 # https://twiliodeved.github.io/message-segment-calculator/
 # Messages should be limited to one segment
 # $code  - 6 digit code used to sign in with a recovery phone as backup for account password reset
-recovery-phone-reset-password-sms-body = { $code } — сіздің { -brand-mozilla } қалпына келтіру кодыңыз. Оның мерзімі 5 минуттан кейін бітеді.
+recovery-phone-reset-password-sms-body = { -brand-mozilla } қалпына келтіру коды: { $code }. 5 минут жарамды.
 # Shorter message sent by SMS with limited character length, please test translation with the messaging segment calculator
 # https://twiliodeved.github.io/message-segment-calculator/
 # Messages should be limited to one segment
@@ -36,28 +36,28 @@ passkey-default-name = Рұқсат кілті
 # Default name given to a newly added hardware security key (such as a USB or NFC key used to sign in), shown in the user's list of passkeys in account settings. Users can rename it.
 # If the user already has a key with this name, a number is appended (e.g. “Security key 2”).
 passkey-default-name-security-key = Қауіпсіздік кілті
-subplat-header-mozilla-logo-2 = <img data-l10n-name="subplat-mozilla-logo" alt="{ -brand-mozilla } logo">
-subplat-footer-mozilla-logo-2 = <img data-l10n-name="mozilla-logo-footer" alt="{ -brand-mozilla } logo">
-subplat-automated-email = Бұл автоматтандырылған эл. пошта хаты; осыны алғаныңыз қате деп ойласаңыз, еш әрекетті жасау керек емес.
+subplat-header-mozilla-logo-2 = <img data-l10n-name="subplat-mozilla-logo" alt="{ -brand-mozilla } логотипі">
+subplat-footer-mozilla-logo-2 = <img data-l10n-name="mozilla-logo-footer" alt="{ -brand-mozilla } логотипі">
+subplat-automated-email = Бұл хат автоматты түрде жіберілді. Оны қателесіп алсаңыз, еш әрекет қажет емес.
 subplat-privacy-notice = Жекелік ескертуі
 subplat-privacy-plaintext = Жекелік ескертуі:
 subplat-update-billing-plaintext = { subplat-update-billing }:
 # Variables:
 #  $email (String) - A user's primary email address
 #  $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
-subplat-explainer-specific-2 = Бұл электрондық поштаны алып отырсыз, себебі { $email } адресінде { -product-mozilla-account } бар және сіз { $productName } қызметіне тіркелгенсіз.
+subplat-explainer-specific-2 = Бұл хат { $email } адресіне тіркелген { -product-mozilla-account } арқылы { $productName } қызметіне жазылғаныңыз үшін жіберілді.
 # Variables:
 #  $email (String) - A user's primary email address
-subplat-explainer-reminder-form-2 = Бұл электрондық поштаны алып отырсыз, себебі { $email } адресінде { -product-mozilla-account } бар.
-subplat-explainer-multiple-2 = Бұл электрондық поштаны алып отырсыз, себебі { $email } адресінде { -product-mozilla-account } бар және сіз бірнеше өнімге жазылғансыз.
-subplat-explainer-was-deleted-2 = Бұл электрондық поштаны алып отырсыз, себебі { $email } адресі { -product-mozilla-account } өніміне тіркелген.
-subplat-manage-account-2 = <a data-l10n-name="subplat-account-page">Тіркелгі парағын</a> шолу арқылы өз { -product-mozilla-account } баптауларын басқарыңыз.
+subplat-explainer-reminder-form-2 = Бұл хат { -product-mozilla-account } осы { $email } адресіне тіркелгендіктен жіберілді.
+subplat-explainer-multiple-2 = Бұл хат { $email } адресіне тіркелген { -product-mozilla-account } арқылы бірнеше өнімге жазылғаныңыз үшін жіберілді.
+subplat-explainer-was-deleted-2 = Бұл хат { -product-mozilla-account } осы { $email } адресіне тіркелгендіктен жіберілді.
+subplat-manage-account-2 = { -product-mozilla-account } баптауларын <a data-l10n-name="subplat-account-page">тіркелгі бетінен</a> басқарыңыз.
 # Variables:
 #  $accountSettingsUrl (String) - URL to Account Settings
-subplat-manage-account-plaintext-2 = Тіркелгі парағын шолу арқылы өз { -product-mozilla-account } баптауларын басқарыңыз: { $accountSettingsUrl }
+subplat-manage-account-plaintext-2 = { -product-mozilla-account } баптауларын тіркелгі бетінен басқарыңыз: { $accountSettingsUrl }
 subplat-terms-policy = Шарттар мен бас тарту саясаты
 subplat-terms-policy-plaintext = { subplat-terms-policy }:
-subplat-cancel = Жазылудан бас тарту
+subplat-cancel = Жазылымнан бас тарту
 subplat-cancel-plaintext = { subplat-cancel }:
 subplat-reactivate = Жазылуды қайта белсендіру
 subplat-reactivate-plaintext = { subplat-reactivate }:
@@ -66,15 +66,15 @@ subplat-privacy-policy = { -brand-mozilla } жекелік саясаты
 subplat-privacy-policy-2 = { -product-mozilla-accounts(capitalization: "uppercase") } жекелік ескертуі
 subplat-privacy-policy-plaintext = { subplat-privacy-policy }:
 subplat-privacy-policy-plaintext-2 = { subplat-privacy-policy-2 }:
-subplat-moz-terms = { -product-mozilla-accounts(capitalization: "uppercase") } Қолдану Шарттары
+subplat-moz-terms = { -product-mozilla-accounts(capitalization: "uppercase") } қызмет көрсету шарттары
 subplat-moz-terms-plaintext = { subplat-moz-terms }:
 subplat-legal = Құқықтық ақпарат
 subplat-legal-plaintext = { subplat-legal }:
 subplat-privacy = Жекелік
 subplat-privacy-website-plaintext = { subplat-privacy }:
-cancellationSurvey = Осы <a data-l10n-name="cancellationSurveyUrl">қысқа сауалнамаға</a> қатысу арқылы қызметтерімізді жақсартуға көмектесіңіз.
+cancellationSurvey = Қызметтерімізді жақсартуға көмектесу үшін <a data-l10n-name="cancellationSurveyUrl">қысқа сауалнамаға</a> қатысыңыз.
 # After the colon, there's a link to https://survey.alchemer.com/s3/6534408/Privacy-Security-Product-Cancellation-of-Service-Q4-21
-cancellationSurvey-plaintext = Осы қысқа сауалнамаға қатысу арқылы қызметтерімізді жақсартуға көмектесіңіз:
+cancellationSurvey-plaintext = Қызметтерімізді жақсартуға көмектесу үшін қысқа сауалнамаға қатысыңыз:
 payment-details = Төлем мәліметтері:
 # Variables:
 #  $invoiceNumber (String) - The invoice number of the subscription invoice, e.g. 8675309
@@ -82,7 +82,7 @@ payment-plan-invoice-number = Шот нөмірі: { $invoiceNumber }
 # Variables:
 #  $invoiceDateOnly (String) - The date of the invoice, e.g. 01/20/2016
 #  $invoiceTotal (String) - The amount of the subscription invoice, including currency, e.g. $10.00
-payment-plan-charged = Төлем: { $invoiceDateOnly } күні { $invoiceTotal }
+payment-plan-charged = Алынған төлем: { $invoiceDateOnly } күні { $invoiceTotal }
 # Variables
 #  $nextInvoiceDateOnly (String) - The date of the next invoice, e.g. 01/20/2016
 payment-plan-next-invoice = Келесі шот: { $nextInvoiceDateOnly }
@@ -98,10 +98,10 @@ payment-method-payment-provider-plaintext = Төлем әдісі: { $paymentPro
 ##  $cardName (String) - The brand name of the credit card, e.g. American Express
 ##  $lastFour (String) - The last four digits of the credit card, e.g. 5309
 
-payment-provider-card-name-ending-in-plaintext = Төлем әдісі: { $lastFour } сандармен аяқталатын { $cardName } картасы
-payment-provider-card-ending-in-plaintext = Төлем әдісі: { $lastFour } сандармен аяқталатын карта
-payment-provider-card-ending-in = <b>Төлем әдісі:</b> { $lastFour } сандармен аяқталатын карта
-payment-provider-card-ending-in-card-name = <b>Төлем әдісі:</b> { $lastFour } сандармен аяқталатын { $cardName }
+payment-provider-card-name-ending-in-plaintext = Төлем әдісі: соңғы төрт цифры { $lastFour } болатын { $cardName } картасы
+payment-provider-card-ending-in-plaintext = Төлем әдісі: соңғы төрт цифры { $lastFour } болатын карта
+payment-provider-card-ending-in = <b>Төлем әдісі:</b> соңғы төрт цифры { $lastFour } болатын карта
+payment-provider-card-ending-in-card-name = <b>Төлем әдісі:</b> соңғы төрт цифры { $lastFour } болатын { $cardName } картасы
 subscription-charges-invoice-summary = Шот қорытындысы
 
 ## $invoiceNumber (String) - The invoice number of the subscription invoice, e.g. 8675309
@@ -111,15 +111,15 @@ subscription-charges-invoice-number = <b>Шот нөмірі:</b> { $invoiceNumb
 subscription-charges-invoice-number-plaintext = Шот нөмірі: { $invoiceNumber }
 subscription-charges-invoice-date = <b>Күні:</b> { $invoiceDateOnly }
 subscription-charges-invoice-date-plaintext = Күні: { $invoiceDateOnly }
-subscription-charges-prorated-price = Пропорционалды баға
+subscription-charges-prorated-price = Қалған мерзімге есептелген баға
 # $remainingAmountTotal (String) - The prorated amount of the subscription invoice, including currency, e.g. $4.00
-subscription-charges-prorated-price-plaintext = Пропорционалды баға: { $remainingAmountTotal }
-subscription-charges-list-price = Прейскурант бойынша бағасы
+subscription-charges-prorated-price-plaintext = Қалған мерзімге есептелген баға: { $remainingAmountTotal }
+subscription-charges-list-price = Жарияланған баға
 # $offeringPrice (String) - The list price of the subscription offering, including currency, e.g. $10.00
-subscription-charges-list-price-plaintext = Прейскурант бойынша бағасы: { $offeringPrice }
-subscription-charges-credit-from-unused-time = Пайдаланылмаған уақыттан алынған несие
+subscription-charges-list-price-plaintext = Жарияланған баға: { $offeringPrice }
+subscription-charges-credit-from-unused-time = Пайдаланылмаған мерзім үшін қайтарым
 # $unusedAmountTotal (String) - The credit amount from unused time of the subscription invoice, including currency, e.g. $2.00
-subscription-charges-credit-from-unused-time-plaintext = Пайдаланылмаған уақыттан алынған несие: { $unusedAmountTotal }
+subscription-charges-credit-from-unused-time-plaintext = Пайдаланылмаған мерзім үшін қайтарым: { $unusedAmountTotal }
 subscription-charges-subtotal = <b>Аралық сома</b>
 # $invoiceSubtotal (String) - The amount, before discount, of the subscription invoice, including currency, e.g. $10.00
 subscriptionFirstInvoiceDiscount-content-subtotal = Аралық сома: { $invoiceSubtotal }
@@ -131,30 +131,28 @@ subscription-charges-one-time-discount = Бір реттік жеңілдік
 subscription-charges-one-time-discount-plaintext = Бір реттік жеңілдік: { $invoiceDiscountAmount }
 subscription-charges-repeating-discount =
     { $discountDuration ->
-        [one] { $discountDuration }-айлық жеңілдік
-       *[other] { $discountDuration }-айлық жеңілдік
+       *[other] { $discountDuration } айлық жеңілдік
     }
 subscription-charges-repeating-discount-plaintext =
     { $discountDuration ->
-        [one] { $discountDuration }-айлық жеңілдік: -{ $invoiceDiscountAmount }
-       *[other] { $discountDuration }-айлық жеңілдік: -{ $invoiceDiscountAmount }
+       *[other] { $discountDuration } айлық жеңілдік: { $invoiceDiscountAmount }
     }
 subscription-charges-discount = Жеңілдік
 subscription-charges-discount-plaintext = Жеңілдік: { $invoiceDiscountAmount }
 subscription-charges-taxes = Салықтар мен алымдар
 # $invoiceTaxAmount (String) - The amount of the tax of the subscription invoice, including currency, e.g. $2.00
 subscriptionCharges-content-tax-plaintext = Салықтар мен алымдар: { $invoiceTaxAmount }
-subscription-charges-total = <b>Жалпы</b>
+subscription-charges-total = <b>Жалпы сома</b>
 # $invoiceTotal (String) - The total amount of the subscription invoice, including currency, e.g. $10.00
-subscription-charges-total-plaintext = Жалпы: { $invoiceTotal }
-subscription-charges-credit-applied = Несие қолданылды
+subscription-charges-total-plaintext = Жалпы сома: { $invoiceTotal }
+subscription-charges-credit-applied = Шоттан шегерілген сома
 # $creditApplied (String) - The amount of credit applied to the subscription invoice, including currency, e.g. $2.00
-subscription-charges-credit-applied-plaintext = Несие қолданылды: { $creditApplied }
+subscription-charges-credit-applied-plaintext = Шоттан шегерілген сома: { $creditApplied }
 subscription-charges-amount-paid = <b>Төленген сома</b>
 # $invoiceAmountDue (String) - The total that the customer owes after all credits, discounts, and taxes have been applied, including currency, e.g. $8.00
 subscription-charges-amount-paid-plaintext = Төленген сома: { $invoiceAmountDue }
 # $creditReceived (String) - The amount, after discount, of the subscription invoice, including currency, e.g. $8.00
-subscription-charges-credit-received = Сіз болашақ шоттарыңызға қолданылатын { $creditReceived } шот несиесін алдыңыз.
+subscription-charges-credit-received = Тіркелгіңізге { $creditReceived } түсті. Бұл сома алдағы шоттарыңыздан шегеріледі.
 
 ##
 
@@ -163,22 +161,22 @@ subscriptionSupport = Жазылуыңыз туралы сұрақтарыңыз
 subscriptionSupport-plaintext = Жазылуыңыз туралы сұрақтарыңыз бар ма? Біздің қолдау тобы сізге көмектесе алады:
 # Variables
 #   $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
-subscriptionSupportContact = { $productName } қызметіне жазылғаныңыз үшін рақмет. Жазылуыңыз туралы сұрақтарыңыз болса немесе { $productName } туралы қосымша ақпарат қажет болса, <a data-l10n-name="subscriptionSupportUrl">бізге хабарласыңыз</a>
+subscriptionSupportContact = { $productName } қызметіне жазылғаныңыз үшін рақмет. Жазылуыңыз туралы сұрақтарыңыз болса немесе { $productName } туралы қосымша ақпарат қажет болса, <a data-l10n-name="subscriptionSupportUrl">бізге хабарласыңыз</a>.
 # After the colon, there's a link to https://accounts.firefox.com/support
-subscriptionSupportContact-plaintext = { $productName } қызметіне жазылғаныңыз үшін рақмет. Жазылуыңыз туралы сұрақтарыңыз болса немесе { $productName } туралы қосымша ақпарат қажет болса, бізге хабарласыңыз
+subscriptionSupportContact-plaintext = { $productName } қызметіне жазылғаныңыз үшін рақмет. Жазылуыңыз туралы сұрақтарыңыз болса немесе { $productName } туралы қосымша ақпарат қажет болса, бізге хабарласыңыз:
 subscription-support-get-help = Жазылымыңыз бойынша көмек алу
-subscription-support-manage-your-subscription = <a data-l10n-name="manageSubscriptionUrl">Жазылымыңызды басқарыңыз</a>
+subscription-support-manage-your-subscription = <a data-l10n-name="manageSubscriptionUrl">Жазылымды басқару</a>
 # After the colon, there's a link to https://payments.firefox.com/subscriptions
-subscription-support-manage-your-subscription-plaintext = Жазылымыңызды басқарыңыз:
+subscription-support-manage-your-subscription-plaintext = Жазылымды басқару:
 subscription-support-contact-support = <a data-l10n-name="subscriptionSupportUrl">Қолдау қызметіне хабарласу</a>
 # After the colon, there's a link to https://support.mozilla.com/products
-subscription-support-contact-support-plaintext = Қолдау қызметіне хабарласу
-subscriptionUpdateBillingEnsure = Төлем әдісіңіз бен шот ақпаратыңыздың ескірмегеніне <a data-l10n-name="updateBillingUrl">осы жерде</a> көз жеткізе аласыз.
+subscription-support-contact-support-plaintext = Қолдау қызметіне хабарласу:
+subscriptionUpdateBillingEnsure = Төлем әдісі мен тіркелгі деректерінің өзекті екенін <a data-l10n-name="updateBillingUrl">осы жерден</a> тексере аласыз.
 # After the colon, there's a link to https://accounts.firefox.com/subscriptions
-subscriptionUpdateBillingEnsure-plaintext = Төлем әдісіңіз бен шот ақпаратыңыздың ескірмегеніне осы жерде көз жеткізе аласыз:
-subscriptionUpdateBillingTry = Төлеміңізді келесі бірнеше күнде қайталап көреміз, бірақ сізге <a data-l10n-name="updateBillingUrl">төлем ақпаратын жаңарту</a> арқылы оны түзетуге көмектесу қажет болуы мүмкін.
+subscriptionUpdateBillingEnsure-plaintext = Төлем әдісі мен тіркелгі деректерінің өзекті екенін осы жерден тексере аласыз:
+subscriptionUpdateBillingTry = Алдағы бірнеше күн ішінде төлемді қайта алуға тырысамыз. Мәселені шешу үшін <a data-l10n-name="updateBillingUrl">төлем деректерін жаңарту</a> қажет болуы мүмкін.
 # After the colon, there's a link to https://accounts.firefox.com/subscriptions
-subscriptionUpdateBillingTry-plaintext = Төлеміңізді келесі бірнеше күнде қайталап көреміз, бірақ сізге төлем ақпаратын жаңарту арқылы оны түзетуге көмектесу қажет болуы мүмкін:
+subscriptionUpdateBillingTry-plaintext = Алдағы бірнеше күн ішінде төлемді қайта алуға тырысамыз. Мәселені шешу үшін төлем деректерін жаңарту қажет болуы мүмкін:
 subscriptionUpdatePayment = Қызметіңіздің үзілуіне жол бермеу үшін, мүмкіндігінше тезірек <a data-l10n-name="updateBillingUrl">төлем ақпаратыңызды жаңартыңыз</a>.
 # After the colon, there's a link to https://accounts.firefox.com/subscriptions
 subscriptionUpdatePayment-plaintext = Қызметіңіздің үзілуіне жол бермеу үшін, мүмкіндігінше тезірек төлем ақпаратыңызды жаңартыңыз:
@@ -186,33 +184,33 @@ view-invoice-link-action = Шотты қарау
 # Variables:
 #  $invoiceLink (String) - The link to the invoice
 # After the colon, there's a link to https://pay.stripe.com/
-view-invoice-plaintext = Шот-фактураны қарау: { $invoiceLink }
+view-invoice-plaintext = Шотты қарау: { $invoiceLink }
 #  Variables:
 #  $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
-downloadSubscription-subject = { $productName } ішіне қош келдіңіз
+downloadSubscription-subject = { $productName } қызметіне қош келдіңіз
 #  Variables:
 #  $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
-downloadSubscription-title = { $productName } ішіне қош келдіңіз
+downloadSubscription-title = { $productName } қызметіне қош келдіңіз
 downloadSubscription-content-2 = Жазылуыңыздағы барлық мүмкіндіктерді пайдалануды бастайық:
 downloadSubscription-link-action-2 = Бастау
 fraudulentAccountDeletion-subject-2 = Сіздің { -product-mozilla-account } өшірілді
 fraudulentAccountDeletion-title = Сіздің тіркелгіңіз өшірілді
-fraudulentAccountDeletion-content-part1-v2 = { -product-mozilla-account } жуырда жасалды және осы эл. пошта адресі арқылы жазылым ақысы алынды. Барлық жаңа тіркелгілермен сияқты, алдымен осы эл. пошта адресін растау арқылы тіркелгіңізді растауыңызды сұрадық.
-fraudulentAccountDeletion-content-part2-v2 = Қазіргі уақытта біз тіркелгінің ешқашан расталмағанын көріп отырмыз. Бұл қадам аяқталмағандықтан, бұл рұқсат етілген жазылу болғанына сенімді емеспіз. Нәтижесінде, осы эл. пошта адресіне тіркелген { -product-mozilla-account } өшірілді және барлық төлемдер қайтарылып, жазылуыңыздан бас тартылды.
+fraudulentAccountDeletion-content-part1-v2 = Жақында осы эл. пошта адресіне { -product-mozilla-account } тіркеліп, жазылым ақысы алынды. Барлық жаңа тіркелгілердегідей, тіркелгіні растау үшін алдымен осы адресті растауды сұрадық.
+fraudulentAccountDeletion-content-part2-v2 = Тіркелгі әлі расталмаған. Бұл қадам аяқталмағандықтан, жазылымға рұқсат берілгеніне көз жеткізе алмадық. Сондықтан осы эл. пошта адресіне тіркелген { -product-mozilla-account } өшірілді, жазылым тоқтатылды және барлық төлем қайтарылды.
 fraudulentAccountDeletion-contact = Сұрақтарыңыз болса, біздің <a data-l10n-name="mozillaSupportUrl">қолдау көрсету тобымызға</a> хабарласыңыз.
 # Variables:
 #  $mozillaSupportUrl (String) - Link to https://support.mozilla.org
 fraudulentAccountDeletion-contact-plaintext = Сұрақтарыңыз болса, біздің қолдау көрсету тобымызға хабарласыңыз: { $mozillaSupportUrl }
 # Variables
 #   $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
-freeTrialEndingReminder-subject = Сіздің { $productName } тегін сынақ нұсқаңыз жақында аяқталады
+freeTrialEndingReminder-subject = { $productName } қызметінің тегін сынақ мерзімі жақында аяқталады
 # Variables:
 #   $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 freeTrialEndingReminder-content-greeting = Құрметті { $productName } пайдаланушысы,
 # Variables:
 #   $serviceLastActiveDateOnly (String) - The date the free trial ends, e.g. January 20, 2016
-freeTrialEndingReminder-content-trial-ending = Сіздің тегін сынақ мерзімі <strong>{ $serviceLastActiveDateOnly }</strong> күні аяқталады деп жоспарланған.
-freeTrialEndingReminder-content-trial-ending-plaintext = Сіздің тегін сынақ мерзімі { $serviceLastActiveDateOnly } күні аяқталады деп жоспарланған.
+freeTrialEndingReminder-content-trial-ending = Тегін сынақ мерзімі <strong>{ $serviceLastActiveDateOnly }</strong> күні аяқталады.
+freeTrialEndingReminder-content-trial-ending-plaintext = Тегін сынақ мерзімі { $serviceLastActiveDateOnly } күні аяқталады.
 # Variables:
 #   $invoiceTotal (String) - The total amount that will be charged, e.g. $9.99
 #   $serviceLastActiveDateOnly (String) - The date the charge will occur, e.g. January 20, 2016
@@ -236,48 +234,48 @@ freeTrialEndingReminder-content-charge-tax-2 = Салық
 #   $serviceLastActiveDateOnly (String) - The date the charge will occur, e.g. January 20, 2016
 #   $invoiceTotal (String) - The total amount due, e.g. $9.99
 freeTrialEndingReminder-content-charge-total = { $serviceLastActiveDateOnly } күні төленуі тиіс жалпы сома: { $invoiceTotal }
-freeTrialEndingReminder-content-charge-total-2 = { $serviceLastActiveDateOnly } күнгі сома
+freeTrialEndingReminder-content-charge-total-2 = { $serviceLastActiveDateOnly } күні төленетін жалпы сома
 freeTrialEndingReminder-content-account-link = Төлем әдісі мен тіркелгі ақпаратын <a data-l10n-name="freeTrialEndingReminder-update-billing">осы жерден</a> қарап шығуға немесе жаңартуға болады.
 freeTrialEndingReminder-content-account-link-plaintext = Төлем әдісі мен тіркелгі ақпаратын мына жерден қарап шығуға немесе жаңартуға болады:
 # Variables:
 #   $serviceLastActiveDateOnly (String) - The date the trial ends, e.g. January 20, 2016
-freeTrialEndingReminder-content-cancel-link = Төлем алынбауы үшін, <strong>{ $serviceLastActiveDateOnly }</strong> мерзіміне дейін бас тартыңыз: <a data-l10n-name="freeTrialEndingReminder-cancel-subscription">Жазылымды болдырмау</a>
+freeTrialEndingReminder-content-cancel-link = Төлем алынбауы үшін, <strong>{ $serviceLastActiveDateOnly }</strong> мерзіміне дейін бас тартыңыз: <a data-l10n-name="freeTrialEndingReminder-cancel-subscription">Жазылымнан бас тарту</a>
 freeTrialEndingReminder-content-cancel-link-plaintext = Төлем алынбауы үшін, { $serviceLastActiveDateOnly } мерзіміне дейін бас тартыңыз:
 # Variables:
 #   $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
-freeTrialEndingReminder-content-thanks = { $productName } қолданып көргеніңіз үшін рақмет. Сынақ нұсқасы немесе жазылым туралы сұрақтарыңыз болса, <a data-l10n-name="freeTrialEndingReminder-contact-support">бізге хабарласыңыз</a>.
-freeTrialEndingReminder-content-thanks-plaintext = { $productName } қолданып көргеніңіз үшін рақмет. Сынақ нұсқасы немесе жазылым туралы сұрақтарыңыз болса, бізбен хабарласыңыз.
+freeTrialEndingReminder-content-thanks = { $productName } қызметін қолданып көргеніңіз үшін рақмет. Сынақ мерзімі немесе жазылым туралы сұрақтарыңыз болса, <a data-l10n-name="freeTrialEndingReminder-contact-support">бізге хабарласыңыз</a>.
+freeTrialEndingReminder-content-thanks-plaintext = { $productName } қызметін қолданып көргеніңіз үшін рақмет. Сынақ мерзімі немесе жазылым туралы сұрақтарыңыз болса, бізге хабарласыңыз.
 freeTrialEndingReminder-content-closing = Құрметпен,
 # Variables:
 #   $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 freeTrialEndingReminder-content-signature = { $productName } командасы
 # Variables:
 #  $subscriptionSupportUrlWithUtm (String) - URL to the subscription products support page
-freeTrialEndingReminder-content-support-plaintext = Бізбен хабарласу: { $subscriptionSupportUrlWithUtm }
+freeTrialEndingReminder-content-support-plaintext = Бізге хабарласу: { $subscriptionSupportUrlWithUtm }
 #  Variables:
 #  $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
-subscriptionAccountDeletion-subject = Сіздің { $productName } жазылуыңыз тоқтатылды
+subscriptionAccountDeletion-subject = Сіздің { $productName } жазылымыңыз тоқтатылды
 subscriptionAccountDeletion-title = Кеткеніңізге өкінеміз
 #  Variables:
 #  $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 #  $invoiceTotal (String) - The amount of the subscription invoice, including currency, e.g. $10.00
 #  $invoiceDateOnly (String) - The date of the next invoice, e.g. 01/20/2016
-subscriptionAccountDeletion-content-cancelled-2 = Сіз жақында { -product-mozilla-account } тіркелгіңізді өшірдіңіз. Нәтижесінде { $productName } жазылуыңызды тоқтаттық. Соңғы { $invoiceTotal } төлеміңіз { $invoiceDateOnly } күні төленді.
+subscriptionAccountDeletion-content-cancelled-2 = Сіз жақында { -product-mozilla-account } тіркелгіңізді өшірдіңіз. Нәтижесінде { $productName } жазылымыңызды тоқтаттық. Соңғы { $invoiceTotal } төлеміңіз { $invoiceDateOnly } күні төленді.
 subscriptionAccountReminderFirst-subject = Еске салғыш: тіркелгіңізді баптауды аяқтаңыз
 subscriptionAccountReminderFirst-title = Жазылуыңызға әлі қол жеткізе алмайсыз
 subscriptionAccountReminderFirst-content-info-3 = Бірнеше күн бұрын сіз { -product-mozilla-account } тіркелгісін жасадыңыз, бірақ оны ешқашан растамадыңыз. Жаңа жазылуды пайдалана алуыңыз үшін тіркелгіңізді баптауды аяқтайсыз деп үміттенеміз.
-subscriptionAccountReminderFirst-content-select-2 = Жаңа парольді орнату және тіркелгіңізді растауды аяқтау үшін "Парольді жасау" опциясын таңдаңыз.
+subscriptionAccountReminderFirst-content-select-2 = Жаңа пароль орнатып, тіркелгіңізді растауды аяқтау үшін «Парольді жасау» батырмасын таңдаңыз.
 subscriptionAccountReminderFirst-action = Парольді жасау
 subscriptionAccountReminderFirst-action-plaintext = { subscriptionAccountReminderFirst-action }:
 subscriptionAccountReminderSecond-subject = Соңғы ескерту: тіркелгіңізді баптаңыз
-subscriptionAccountReminderSecond-title-2 = { -brand-mozilla } ішіне қош келдіңіз!
+subscriptionAccountReminderSecond-title-2 = { -brand-mozilla } қызметіне қош келдіңіз!
 subscriptionAccountReminderSecond-content-info-3 = Бірнеше күн бұрын сіз { -product-mozilla-account } тіркелгісін жасадыңыз, бірақ оны ешқашан растамадыңыз. Жаңа жазылуды пайдалана алуыңыз үшін тіркелгіңізді баптауды аяқтайсыз деп үміттенеміз.
-subscriptionAccountReminderSecond-content-select-2 = Жаңа парольді орнату және тіркелгіңізді растауды аяқтау үшін "Парольді жасау" опциясын таңдаңыз.
+subscriptionAccountReminderSecond-content-select-2 = Жаңа пароль орнатып, тіркелгіңізді растауды аяқтау үшін «Парольді жасау» батырмасын таңдаңыз.
 subscriptionAccountReminderSecond-action = Парольді жасау
 subscriptionAccountReminderSecond-action-plaintext = { subscriptionAccountReminderSecond-action }:
 # Variables
 #   $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
-subscriptionCancellation-subject = Сіздің { $productName } жазылуыңыз тоқтатылды
+subscriptionCancellation-subject = Сіздің { $productName } жазылымыңыз тоқтатылды
 subscriptionCancellation-title = Кеткеніңізге өкінеміз
 
 ## Variables
@@ -285,36 +283,36 @@ subscriptionCancellation-title = Кеткеніңізге өкінеміз
 ##   $invoiceTotal (String) - The amount of the subscription invoice, including currency, e.g. $10.00
 ##   $invoiceDateOnly (String) - The date of the invoice, e.g. 01/20/2016
 
-subscriptionCancellation-content-2 = Біз сіздің { $productName } жазылуыңызды тоқтаттық. { $invoiceTotal } соңғы төлеміңіз { $invoiceDateOnly } күні төленді.
-subscriptionCancellation-outstanding-content-2 = Біз сіздің { $productName } жазылуыңызды тоқтаттық. { $invoiceTotal } соңғы төлеміңіз { $invoiceDateOnly } күні төленеді.
+subscriptionCancellation-content-2 = Біз сіздің { $productName } жазылымыңызды тоқтаттық. { $invoiceTotal } соңғы төлеміңіз { $invoiceDateOnly } күні төленді.
+subscriptionCancellation-outstanding-content-2 = Біз сіздің { $productName } жазылымыңызды тоқтаттық. { $invoiceTotal } соңғы төлеміңіз { $invoiceDateOnly } күні төленеді.
 # Variables
 #   $serviceLastActiveDateOnly (String) - The date of last active service, e.g. 01/20/2016
-subscriptionCancellation-content-continue = Сіздің қызмет көрсету ағымдағы төлем кезеңіңіздің соңына дейін жалғасады, яғни { $serviceLastActiveDateOnly } дейін.
+subscriptionCancellation-content-continue = Қызмет ағымдағы төлем кезеңі аяқталатын { $serviceLastActiveDateOnly } күніне дейін қолжетімді болады.
 # Variables
 #   $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscriptionCancellation-freeTrial-subject = { $productName } тегін сынақ мерзімінен бас тартылды
 # Variables
 #   $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 #   $trialEndDateOnly (String) - The date when the free trial ends, e.g. 01/20/2016
-subscriptionCancellation-freeTrial-content = { $productName } қызметінің тегін сынақ мерзімінен бас тартылды. Оған қолжетімділігіңіз { $trialEndDateOnly } күні аяқталады. Сізден ешқандай ақы алынбайды.
+subscriptionCancellation-freeTrial-content = { $productName } қызметінің тегін сынақ мерзімі тоқтатылды. Қызметті { $trialEndDateOnly } күніне дейін пайдалана аласыз. Ақы алынбайды.
 # Variables:
 # $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
-subscriptionDowngrade-subject = Сіз { $productName } өніміне ауыстыңыз
+subscriptionDowngrade-subject = { $productName } өніміне ауыстыңыз
 # Variables:
 # $productNameOld (String) - The name of the previously subscribed product, e.g. Mozilla VPN
 # $productName (String) - The name of the new subscribed product, e.g. Mozilla VPN
-subscriptionDowngrade-content-switch = Сіз { $productNameOld } өнімінен { $productName } өніміне сәтті ауыстыңыз.
+subscriptionDowngrade-content-switch = { $productNameOld } өнімінен { $productName } өніміне сәтті ауыстыңыз.
 # Variables:
 # $paymentAmountOld (String) - The amount of the previous subscription payment, including currency, e.g. $10.00
 # $paymentAmountNew (String) - The amount of the new subscription payment, including currency, e.g. $10.00
 # $productPaymentCycleNew (String) - The interval of time from the end of one payment statement date to the next payment statement date of the new subscription, e.g. month
 # $productPaymentCycleOld (String) - The interval of time from the end of one payment statement date to the next payment statement date of the old subscription, e.g. month
 # $paymentProrated (String) - The one time fee to reflect the higher charge for the remainder of the payment cycle, including currency, e.g. $10.00
-subscriptionDowngrade-content-charge-info = Келесі шотыңыздан бастап төлеміңіз әр { $productPaymentCycleOld } сайын { $paymentAmountOld } болса, әр { $productPaymentCycleNew } сайын { $paymentAmountNew } болып өзгереді. Сол кезде сізге осы { $productPaymentCycleOld } қалған бөлігі үшін азырақ төлемді сипаттау үшін { $paymentProrated } бір реттік бонус беріледі.
+subscriptionDowngrade-content-charge-info = Келесі шоттан бастап, әр { $productPaymentCycleOld } үшін { $paymentAmountOld } орнына әр { $productPaymentCycleNew } үшін { $paymentAmountNew } төлейсіз. Сол кезде ағымдағы { $productPaymentCycleOld } мерзімінің қалған бөлігіне төлем азайғандықтан, тіркелгіңізге бір рет { $paymentProrated } түседі.
 # Variables:
 # $productName (String) - The name of the new subscribed product, e.g. Mozilla VPN
 subscriptionDowngrade-content-install = { $productName } пайдалану үшін жаңа бағдарламалық қамтаманы орнату керек болса, жүктеп алу нұсқаулары бар бөлек электрондық хат аласыз.
-subscriptionDowngrade-content-auto-renew = Бас тартуды таңдамасаңыз, жазылуыңыз әрбір есеп айырысу кезеңінде автоматты түрде жаңартылады.
+subscriptionDowngrade-content-auto-renew = Жазылымнан бас тартпасаңыз, ол әр төлем кезеңінде автоматты түрде жаңартылады.
 # Variables
 #   $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscriptionEndingReminder-subject = Сіздің { $productName } жазылымыңыздың мерзімі жуырда аяқталады
@@ -328,31 +326,31 @@ subscriptionEndingReminder-content-line1-plaintext = Сіздің { $productName
 subscriptionEndingReminder-content-line2-plaintext-v2 = Егер { $productName } қызметін пайдалануды жалғастырғыңыз келсе, жазылымды { $serviceLastActiveDateOnly } күніне дейін Жазылымды басқару бөлімінде ұзарта аласыз. Көмек қажет болса, қолдау көрсету тобына хабарласыңыз.
 subscriptionEndingReminder-content-closing = Құрметті жазылушы болғаныңыз үшін рақмет!
 subscriptionEndingReminder-churn-title = Кіру мүмкіндігін сақтап қалғыңыз келе ме?
-subscriptionEndingReminder-churn-terms = <a data-l10n-name="subscriptionEndingReminder-churn-terms">Шектеулі шарттар мен ережелер іске асады</a>
+subscriptionEndingReminder-churn-terms = <a data-l10n-name="subscriptionEndingReminder-churn-terms">Арнайы шарттар мен шектеулер қолданылады</a>
 # Variables:
 #  $churnTermsUrlWithUtm (String) - URL to the terms and restrictions page applied to this promotion
-subscriptionEndingReminder-churn-terms-plaintext = Шектеулі шарттар мен ережелер іске асады: { $churnTermsUrlWithUtm }
+subscriptionEndingReminder-churn-terms-plaintext = Арнайы шарттар мен шектеулер қолданылады: { $churnTermsUrlWithUtm }
 # Variables:
 #  $subscriptionSupportUrlWithUtm (String) - URL to the subscription products support page
 subscriptionEndingReminder-content-support-plaintext = Қолдау көрсету тобына хабарласыңыз: { $subscriptionSupportUrlWithUtm }
 #  Variables:
 #  $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
-subscriptionFailedPaymentsCancellation-subject = Сіздің { $productName } жазылуыңыз тоқтатылды
-subscriptionFailedPaymentsCancellation-title = Сіздің жазылуыңыз тоқтатылды
+subscriptionFailedPaymentsCancellation-subject = Сіздің { $productName } жазылымыңыз тоқтатылды
+subscriptionFailedPaymentsCancellation-title = Сіздің жазылымыңыз тоқтатылды
 #  Variables:
 #  $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
-subscriptionFailedPaymentsCancellation-content = Бірнеше төлем әрекеті сәтсіз аяқталатындықтан, сіздің { $productName } жазылуыңызды тоқтаттық. Қайта қол жеткізу үшін, жаңартылған төлем әдісімен жаңа жазылуды бастаңыз.
+subscriptionFailedPaymentsCancellation-content = Төлемді бірнеше рет алу мүмкін болмағандықтан, { $productName } жазылымыңызды тоқтаттық. Қызметке қайта қол жеткізу үшін төлем әдісін жаңартып, қайта жазылыңыз.
 # Variables:
 #  $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscriptionFirstInvoice-subject = { $productName } төлемі расталды
 # Variables:
 #  $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
-subscriptionFirstInvoice-title = { $productName } қызметіне жазылғаныңыз үшін рахмет
-subscriptionFirstInvoice-content-processing = Сіздің төлеміңіз қазір өңделуде және оған төрт жұмыс күні кетуі мүмкін.
+subscriptionFirstInvoice-title = { $productName } қызметіне жазылғаныңыз үшін рақмет
+subscriptionFirstInvoice-content-processing = Төлем өңделіп жатыр. Бұл төрт жұмыс күніне дейін созылуы мүмкін.
 # Variables:
 #  $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
-subscriptionFirstInvoice-content-install-2 = Сіз { $productName } пайдалануды қалай бастау керектігі туралы бөлек электрондық хат аласыз.
-subscriptionFirstInvoice-content-auto-renew = Бас тартуды таңдамасаңыз, жазылуыңыз әрбір есеп айырысу кезеңінде автоматты түрде жаңартылады.
+subscriptionFirstInvoice-content-install-2 = { $productName } қызметін пайдалануды бастау жөніндегі нұсқаулықты бөлек хатпен жібереміз.
+subscriptionFirstInvoice-content-auto-renew = Жазылымнан бас тартпасаңыз, ол әр төлем кезеңінде автоматты түрде жаңартылады.
 # Variables:
 #  $nextInvoiceDateOnly (String) - The date of the next invoice, e.g. August 28, 2025
 subscriptionFirstInvoice-content-your-next-invoice = Келесі шотыңыз { $nextInvoiceDateOnly } күні шығарылады.
@@ -394,11 +392,11 @@ subscriptionReactivation-free-trial-title = { $productName } тегін сына
 # Variables:
 #  $invoiceTotal (String) - The amount of the subscription invoice, including currency, e.g. $10.00
 #  $nextInvoiceDateOnly (String) - The date of the next invoice, e.g. 2016/01/20
-subscriptionReactivation-content = Төлем цикліңіз бен төлеміңіз өзгеріссіз қалады. Келесі төлеміңіз { $nextInvoiceDateOnly } күні { $invoiceTotal } болады. Бас тартуды таңдамасаңыз, жазылуыңыз әрбір есеп айырысу кезеңінде автоматты түрде жаңартылады.
+subscriptionReactivation-content = Төлем цикліңіз бен төлеміңіз өзгеріссіз қалады. Келесі төлеміңіз { $nextInvoiceDateOnly } күні { $invoiceTotal } болады. Жазылымнан бас тартпасаңыз, ол әр төлем кезеңінде автоматты түрде жаңартылады.
 # Variables
 #   $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscriptionRenewalReminder-subject = { $productName } автоматты жаңарту туралы хабарлама
-subscriptionRenewalReminder-title = Сіздің жазылуыңыз жақында жаңартылады
+subscriptionRenewalReminder-title = Сіздің жазылымыңыз жақында жаңартылады
 # Variables
 #   $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscriptionRenewalReminder-content-greeting = Құрметті { $productName } пайдаланушысы,
@@ -410,48 +408,48 @@ subscriptionRenewalReminder-content-discount-ending = Алдыңғы жеңіл�
 # Variables
 #   $invoiceTotalExcludingTax (String) - The amount of the subscription invoice before tax, including currency, e.g. $10.00
 #   $invoiceTax (String) - The tax amount of the subscription invoice, including currency, e.g. $1.29
-subscriptionRenewalReminder-content-charge-with-tax-day = Сол уақытта { -brand-mozilla } сіздің күнделікті жазылымыңызды жаңартады және шотыңыздағы төлем әдісінен { $invoiceTotalExcludingTax } + { $invoiceTax } салық мөлшерінде төлем алынады.
-subscriptionRenewalReminder-content-charge-with-tax-week = Сол уақытта { -brand-mozilla } сіздің апта сайынғы жазылымыңызды жаңартады және шотыңыздағы төлем әдісінен { $invoiceTotalExcludingTax } + { $invoiceTax } салық мөлшерінде төлем алынады.
-subscriptionRenewalReminder-content-charge-with-tax-month = Сол уақытта { -brand-mozilla } сіздің ай сайынғы жазылымыңызды жаңартады және шотыңыздағы төлем әдісінен { $invoiceTotalExcludingTax } + { $invoiceTax } салық мөлшерінде төлем алынады.
-subscriptionRenewalReminder-content-charge-with-tax-halfyear = Сол уақытта { -brand-mozilla } сіздің алты ай сайынғы жазылымыңызды жаңартады және шотыңыздағы төлем әдісінен { $invoiceTotalExcludingTax } + { $invoiceTax } салық мөлшерінде төлем алынады.
-subscriptionRenewalReminder-content-charge-with-tax-year = Сол уақытта { -brand-mozilla } сіздің жыл сайынғы жазылымыңызды жаңартады және шотыңыздағы төлем әдісінен { $invoiceTotalExcludingTax } + { $invoiceTax } салық мөлшерінде төлем алынады.
-subscriptionRenewalReminder-content-charge-with-tax-default = Сол уақытта { -brand-mozilla } сіздің жазылымыңызды жаңартады және шотыңыздағы төлем әдісінен { $invoiceTotalExcludingTax } + { $invoiceTax } салық мөлшерінде төлем алынады.
+subscriptionRenewalReminder-content-charge-with-tax-day = Сол күні { -brand-mozilla } күн сайынғы жазылымыңызды жаңартады. Тіркелгіңіздегі төлем әдісі арқылы { $invoiceTotalExcludingTax } және { $invoiceTax } салық алынады.
+subscriptionRenewalReminder-content-charge-with-tax-week = Сол күні { -brand-mozilla } апта сайынғы жазылымыңызды жаңартады. Тіркелгіңіздегі төлем әдісі арқылы { $invoiceTotalExcludingTax } және { $invoiceTax } салық алынады.
+subscriptionRenewalReminder-content-charge-with-tax-month = Сол күні { -brand-mozilla } ай сайынғы жазылымыңызды жаңартады. Тіркелгіңіздегі төлем әдісі арқылы { $invoiceTotalExcludingTax } және { $invoiceTax } салық алынады.
+subscriptionRenewalReminder-content-charge-with-tax-halfyear = Сол күні { -brand-mozilla } алты ай сайынғы жазылымыңызды жаңартады. Тіркелгіңіздегі төлем әдісі арқылы { $invoiceTotalExcludingTax } және { $invoiceTax } салық алынады.
+subscriptionRenewalReminder-content-charge-with-tax-year = Сол күні { -brand-mozilla } жыл сайынғы жазылымыңызды жаңартады. Тіркелгіңіздегі төлем әдісі арқылы { $invoiceTotalExcludingTax } және { $invoiceTax } салық алынады.
+subscriptionRenewalReminder-content-charge-with-tax-default = Сол күні { -brand-mozilla } жазылымыңызды жаңартады. Тіркелгіңіздегі төлем әдісі арқылы { $invoiceTotalExcludingTax } және { $invoiceTax } салық алынады.
 # Variables
 #   $invoiceTotal (String) - The amount of the subscription invoice, including currency, e.g. $10.00
-subscriptionRenewalReminder-content-charge-invoice-total-day = Сол уақытта { -brand-mozilla } сіздің күнделікті жазылымыңызды жаңартады және шотыңыздағы төлем әдісінен { $invoiceTotal } төлем алынады.
-subscriptionRenewalReminder-content-charge-invoice-total-week = Сол уақытта { -brand-mozilla } сіздің апта сайынғы жазылымыңызды жаңартады және шотыңыздағы төлем әдісінен { $invoiceTotal } төлем алынады.
-subscriptionRenewalReminder-content-charge-invoice-total-month = Сол уақытта { -brand-mozilla } сіздің ай сайынғы жазылымыңызды жаңартады және шотыңыздағы төлем әдісінен { $invoiceTotal } төлем алынады.
-subscriptionRenewalReminder-content-charge-invoice-total-halfyear = Сол уақытта { -brand-mozilla } сіздің алты ай сайынғы жазылымыңызды жаңартады және шотыңыздағы төлем әдісінен { $invoiceTotal } төлем алынады.
-subscriptionRenewalReminder-content-charge-invoice-total-year = Сол уақытта { -brand-mozilla } сіздің жыл сайынғы жазылымыңызды жаңартады және шотыңыздағы төлем әдісінен { $invoiceTotal } төлем алынады.
-subscriptionRenewalReminder-content-charge-invoice-total-default = Сол уақытта { -brand-mozilla } сіздің жазылымыңызды жаңартады және шотыңыздағы төлем әдісінен { $invoiceTotal } төлем алынады.
+subscriptionRenewalReminder-content-charge-invoice-total-day = Сол күні { -brand-mozilla } күн сайынғы жазылымыңызды жаңартады. Тіркелгіңіздегі төлем әдісі арқылы { $invoiceTotal } алынады.
+subscriptionRenewalReminder-content-charge-invoice-total-week = Сол күні { -brand-mozilla } апта сайынғы жазылымыңызды жаңартады. Тіркелгіңіздегі төлем әдісі арқылы { $invoiceTotal } алынады.
+subscriptionRenewalReminder-content-charge-invoice-total-month = Сол күні { -brand-mozilla } ай сайынғы жазылымыңызды жаңартады. Тіркелгіңіздегі төлем әдісі арқылы { $invoiceTotal } алынады.
+subscriptionRenewalReminder-content-charge-invoice-total-halfyear = Сол күні { -brand-mozilla } алты ай сайынғы жазылымыңызды жаңартады. Тіркелгіңіздегі төлем әдісі арқылы { $invoiceTotal } алынады.
+subscriptionRenewalReminder-content-charge-invoice-total-year = Сол күні { -brand-mozilla } жыл сайынғы жазылымыңызды жаңартады. Тіркелгіңіздегі төлем әдісі арқылы { $invoiceTotal } алынады.
+subscriptionRenewalReminder-content-charge-invoice-total-default = Сол күні { -brand-mozilla } жазылымыңызды жаңартады. Тіркелгіңіздегі төлем әдісі арқылы { $invoiceTotal } алынады.
 subscriptionRenewalReminder-content-closing = Құрметпен,
 # Variables
 #   $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscriptionRenewalReminder-content-signature = { $productName } командасы
-subscriptionReplaced-subject = Жазылымыңыз жаңартудың бөлігі ретінде жаңартылды
+subscriptionReplaced-subject = Жаңа жоспарға ауысқан соң жазылымыңыз жаңартылды
 subscriptionReplaced-title = Жазылымыңыз жаңартылды
 # $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
-subscriptionReplaced-content-replaced = Сіздің жеке { $productName } жазылымыңыз ауыстырылды және енді жаңа пакетіңізге қосылды.
-subscriptionReplaced-content-credit = Алдыңғы жазылымыңыздан қалған пайдаланылмаған уақыт үшін сізге несие беріледі. Бұл несие тіркелгіңізге автоматты түрде қосылады және алдағы төлемдерге жұмсалады.
-subscriptionReplaced-content-no-action = Сіздің тарапыңыздан ешқандай әрекет қажет емес.
+subscriptionReplaced-content-replaced = { $productName } қызметінің жеке жазылымы ауыстырылды. Бұл қызмет енді жаңа топтамаға кіреді.
+subscriptionReplaced-content-credit = Алдыңғы жазылымның пайдаланылмаған мерзімі үшін қайтарылатын сома тіркелгіңізге автоматты түрде түсіп, алдағы төлемдерден шегеріледі.
+subscriptionReplaced-content-no-action = Еш әрекет қажет емес.
 # Variables:
 #  $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscriptionSubsequentInvoice-subject = { $productName } төлемі алынды
-subscriptionSubsequentInvoice-title = Жазылушы болғаныңыз үшін рахмет!
+subscriptionSubsequentInvoice-title = Жазылушы болғаныңыз үшін рақмет!
 # Variables:
 #  $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
-subscriptionSubsequentInvoice-content-received = { $productName }үшін соңғы төлеміңізді алдық.
+subscriptionSubsequentInvoice-content-received = { $productName } үшін соңғы төлеміңізді алдық.
 # Variables:
 #  $nextInvoiceDateOnly (String) - The date of the next invoice, e.g. August 28, 2025
 subscriptionSubsequentInvoice-content-your-next-invoice = Келесі шотыңыз { $nextInvoiceDateOnly } күні шығарылады.
 # Variables:
 # $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
-subscriptionUpgrade-subject = Сіз { $productName } нұсқасына жаңартылдыңыз
-subscriptionUpgrade-title = Жаңартылғаныңыз үшін рахмет!
+subscriptionUpgrade-subject = { $productName } жоспарына ауыстыңыз
+subscriptionUpgrade-title = Жаңа жоспарға ауысқаныңыз үшін рақмет!
 # Variables:
 # $productNameOld (String) - The name of the previously subscribed product, e.g. Mozilla VPN
 # $productName (String) - The name of the new subscribed product, e.g. Mozilla VPN
-subscriptionUpgrade-upgrade-info-2 = Сіз { $productName } нұсқасына сәтті жаңартылдыңыз
+subscriptionUpgrade-upgrade-info-2 = { $productName } жоспарына сәтті ауыстыңыз.
 
 ## Variables:
 ## $paymentAmountOld (String) - The amount of the previous subscription payment, including currency, e.g. $10.00
@@ -463,39 +461,39 @@ subscriptionUpgrade-upgrade-info-2 = Сіз { $productName } нұсқасына 
 ## $invoiceAmountDue (String) - The total that the customer owes after all credits, discounts, and taxes have been applied
 ## $paymentProrated (String) - The one time fee to reflect the higher charge for the remainder of the payment cycle, including currency, e.g. $10.00
 
-subscriptionUpgrade-content-charge-prorated-1 = Осы төлем кезеңінің қалған бөлігінде жазылымыңыздың жоғарылау бағасына жеткізу үшін сізден бір реттік { $invoiceAmountDue } төлем алынды ({ $productPaymentCycleOld }).
-subscriptionUpgrade-content-charge-credit = Сіз { $paymentProrated } сомасындағы шот несиесін алдыңыз.
+subscriptionUpgrade-content-charge-prorated-1 = Ағымдағы төлем кезеңінің ({ $productPaymentCycleOld }) қалған бөлігіндегі баға айырмасы үшін бір рет { $invoiceAmountDue } алынды.
+subscriptionUpgrade-content-charge-credit = Тіркелгіңізге { $paymentProrated } түсті.
 subscriptionUpgrade-content-subscription-next-bill-change = Келесі шотыңыздан бастап жазылымыңыздың бағасы өзгереді.
-subscriptionUpgrade-content-old-price-day = Бұрынғы бағам күн сайын { $paymentAmountOld } болған.
-subscriptionUpgrade-content-old-price-week = Бұрынғы бағам апта сайын { $paymentAmountOld } болған.
-subscriptionUpgrade-content-old-price-month = Бұрынғы бағам ай сайын { $paymentAmountOld } болған.
-subscriptionUpgrade-content-old-price-halfyear = Бұрынғы бағам әр 6 ай сайын { $paymentAmountOld } болған.
-subscriptionUpgrade-content-old-price-year = Бұрынғы бағам жыл сайын { $paymentAmountOld } болған.
-subscriptionUpgrade-content-old-price-default = Бұрынғы бағам әр төлем аралығы сайын { $paymentAmountOld } болған.
-subscriptionUpgrade-content-old-price-day-tax = Бұрынғы бағам әр күн сайын { $paymentAmountOld } + { $paymentTaxOld } салық болған.
-subscriptionUpgrade-content-old-price-week-tax = Бұрынғы бағам әр апта сайын { $paymentAmountOld } + { $paymentTaxOld } салық болған.
-subscriptionUpgrade-content-old-price-month-tax = Бұрынғы бағам әр ай сайын { $paymentAmountOld } + { $paymentTaxOld } салық болған.
-subscriptionUpgrade-content-old-price-halfyear-tax = Бұрынғы бағам әр 6 ай сайын { $paymentAmountOld } + { $paymentTaxOld } салық болған.
-subscriptionUpgrade-content-old-price-year-tax = Бұрынғы бағам әр жыл сайын { $paymentAmountOld } + { $paymentTaxOld } салық болған.
-subscriptionUpgrade-content-old-price-default-tax = Бұрынғы бағам әр төлем аралығы сайын { $paymentAmountOld } + { $paymentTaxOld } салық болған.
-subscriptionUpgrade-content-new-price-day = Әрі қарай сізден, жеңілдіктерді қоспағанда, әр күн сайын { $paymentAmountNew } төлем алынады.
-subscriptionUpgrade-content-new-price-week = Әрі қарай сізден, жеңілдіктерді қоспағанда, әр апта сайын { $paymentAmountNew } төлем алынады.
-subscriptionUpgrade-content-new-price-month = Әрі қарай сізден, жеңілдіктерді қоспағанда, әр ай сайын { $paymentAmountNew } төлем алынады.
-subscriptionUpgrade-content-new-price-halfyear = Әрі қарай сізден, жеңілдіктерді қоспағанда, әр 6 ай сайын { $paymentAmountNew } төлем алынады.
-subscriptionUpgrade-content-new-price-year = Әрі қарай сізден, жеңілдіктерді қоспағанда, жылына { $paymentAmountNew } төлем алынады.
-subscriptionUpgrade-content-new-price-default = Әрі қарай, жеңілдіктерді қоспағанда, әрбір төлем аралығы үшін сізден { $paymentAmountNew } төлем алынады.
-subscriptionUpgrade-content-new-price-day-dtax = Әрі қарай сізден әр күн сайын, жеңілдіктерді қоспағанда, { $paymentAmountNew } төлем + { $paymentTaxNew } салық алынады.
-subscriptionUpgrade-content-new-price-week-tax = Әрі қарай сізден әр апта сайын, жеңілдіктерді қоспағанда, { $paymentAmountNew } төлем + { $paymentTaxNew } салық алынады.
-subscriptionUpgrade-content-new-price-month-tax = Әрі қарай сізден әр ай сайын, жеңілдіктерді қоспағанда, { $paymentAmountNew } төлем + { $paymentTaxNew } салық алынады.
-subscriptionUpgrade-content-new-price-halfyear-tax = Әрі қарай сізден әрбір 6 ай сайын, жеңілдіктерді қоспағанда, { $paymentAmountNew } төлем + { $paymentTaxNew } салық алынады.
-subscriptionUpgrade-content-new-price-year-tax = Әрі қарай сізден жыл сайын, жеңілдіктерді қоспағанда, { $paymentAmountNew } төлем + { $paymentTaxNew } салық алынады.
-subscriptionUpgrade-content-new-price-default-tax = Әрі қарай сізден әр төлем аралығы үшін, жеңілдіктерді қоспағанда, { $paymentAmountNew } төлем + { $paymentTaxNew } салық алынады.
-subscriptionUpgrade-existing = Егер сіздің қолданыстағы жазылымдарыңыздың кез келгені осы жаңартумен сәйкес келсе, біз оларды өңдеп, сізге мәліметтері бар бөлек электрондық пошта жібереміз. Егер сіздің жаңа жоспарыңызда орнатуды қажет ететін өнімдер болса, біз сізге орнату нұсқаулары бар бөлек электрондық пошта жібереміз.
-subscriptionUpgrade-auto-renew = Бас тартуды таңдамасаңыз, жазылуыңыз әрбір есеп айырысу кезеңінде автоматты түрде жаңартылады.
+subscriptionUpgrade-content-old-price-day = Бұрын күніне { $paymentAmountOld } төлейтін едіңіз.
+subscriptionUpgrade-content-old-price-week = Бұрын аптасына { $paymentAmountOld } төлейтін едіңіз.
+subscriptionUpgrade-content-old-price-month = Бұрын айына { $paymentAmountOld } төлейтін едіңіз.
+subscriptionUpgrade-content-old-price-halfyear = Бұрын алты ай сайын { $paymentAmountOld } төлейтін едіңіз.
+subscriptionUpgrade-content-old-price-year = Бұрын жылына { $paymentAmountOld } төлейтін едіңіз.
+subscriptionUpgrade-content-old-price-default = Бұрын әр төлем кезеңінде { $paymentAmountOld } төлейтін едіңіз.
+subscriptionUpgrade-content-old-price-day-tax = Бұрын күніне { $paymentAmountOld } және { $paymentTaxOld } салық төлейтін едіңіз.
+subscriptionUpgrade-content-old-price-week-tax = Бұрын аптасына { $paymentAmountOld } және { $paymentTaxOld } салық төлейтін едіңіз.
+subscriptionUpgrade-content-old-price-month-tax = Бұрын айына { $paymentAmountOld } және { $paymentTaxOld } салық төлейтін едіңіз.
+subscriptionUpgrade-content-old-price-halfyear-tax = Бұрын алты ай сайын { $paymentAmountOld } және { $paymentTaxOld } салық төлейтін едіңіз.
+subscriptionUpgrade-content-old-price-year-tax = Бұрын жылына { $paymentAmountOld } және { $paymentTaxOld } салық төлейтін едіңіз.
+subscriptionUpgrade-content-old-price-default-tax = Бұрын әр төлем кезеңінде { $paymentAmountOld } және { $paymentTaxOld } салық төлейтін едіңіз.
+subscriptionUpgrade-content-new-price-day = Енді жеңілдіктерді есептемегенде күніне { $paymentAmountNew } төлейсіз.
+subscriptionUpgrade-content-new-price-week = Енді жеңілдіктерді есептемегенде аптасына { $paymentAmountNew } төлейсіз.
+subscriptionUpgrade-content-new-price-month = Енді жеңілдіктерді есептемегенде айына { $paymentAmountNew } төлейсіз.
+subscriptionUpgrade-content-new-price-halfyear = Енді жеңілдіктерді есептемегенде алты ай сайын { $paymentAmountNew } төлейсіз.
+subscriptionUpgrade-content-new-price-year = Енді жеңілдіктерді есептемегенде жылына { $paymentAmountNew } төлейсіз.
+subscriptionUpgrade-content-new-price-default = Енді жеңілдіктерді есептемегенде әр төлем кезеңінде { $paymentAmountNew } төлейсіз.
+subscriptionUpgrade-content-new-price-day-dtax = Енді жеңілдіктерді есептемегенде күніне { $paymentAmountNew } және { $paymentTaxNew } салық төлейсіз.
+subscriptionUpgrade-content-new-price-week-tax = Енді жеңілдіктерді есептемегенде аптасына { $paymentAmountNew } және { $paymentTaxNew } салық төлейсіз.
+subscriptionUpgrade-content-new-price-month-tax = Енді жеңілдіктерді есептемегенде айына { $paymentAmountNew } және { $paymentTaxNew } салық төлейсіз.
+subscriptionUpgrade-content-new-price-halfyear-tax = Енді жеңілдіктерді есептемегенде алты ай сайын { $paymentAmountNew } және { $paymentTaxNew } салық төлейсіз.
+subscriptionUpgrade-content-new-price-year-tax = Енді жеңілдіктерді есептемегенде жылына { $paymentAmountNew } және { $paymentTaxNew } салық төлейсіз.
+subscriptionUpgrade-content-new-price-default-tax = Енді жеңілдіктерді есептемегенде әр төлем кезеңінде { $paymentAmountNew } және { $paymentTaxNew } салық төлейсіз.
+subscriptionUpgrade-existing = Жаңа жоспарға бұрыннан жазылған қызметтеріңіз кірсе, сол жазылымдарды реттеп, толық мәліметті бөлек хатпен жібереміз. Жаңа жоспардағы өнімдерді орнату қажет болса, орнату нұсқауларын да бөлек хатпен жібереміз.
+subscriptionUpgrade-auto-renew = Жазылымнан бас тартпасаңыз, ол әр төлем кезеңінде автоматты түрде жаңартылады.
 subscriptionsPaymentExpired-subject-2 = Жазылымдарыңыздың төлем әдісінің мерзімі біткен немесе жақында аяқталады
 subscriptionsPaymentExpired-title-2 = Сіздің төлем әдісіңіздің мерзімі бітті немесе аяқталуға жақын
-subscriptionsPaymentExpired-content-2 = Келесі жазылымдар үшін төлем жасау үшін пайдаланып жатқан төлем әдісінің мерзімі аяқталған немесе мерзімі аяқталуға жақын.
-subscriptionsPaymentProviderCancelled-subject = { -brand-mozilla } жазылулары үшін төлем ақпаратын жаңарту қажет
+subscriptionsPaymentExpired-content-2 = Төмендегі жазылымдарға қолданылатын төлем әдісінің мерзімі біткен немесе жақында бітеді.
+subscriptionsPaymentProviderCancelled-subject = { -brand-mozilla } жазылымдары үшін төлем ақпаратын жаңарту қажет
 subscriptionsPaymentProviderCancelled-title = Кешіріңіз, төлем әдісіңізге қатысты мәселе орын алды
-subscriptionsPaymentProviderCancelled-content-detected = Келесі жазылулар үшін төлем әдісіңізге қатысты мәселелер анықтадық.
+subscriptionsPaymentProviderCancelled-content-detected = Төмендегі жазылымдарға қолданылатын төлем әдісіне қатысты мәселе анықталды.
 subscriptionsPaymentProviderCancelled-content-payment-1 = Төлем әдісіңіздің мерзімі өтіп кеткен немесе ағымдағы төлем әдісіңіз ескірген болуы мүмкін.
