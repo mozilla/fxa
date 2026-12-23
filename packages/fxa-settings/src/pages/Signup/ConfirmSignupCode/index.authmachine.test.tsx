@@ -5,7 +5,7 @@
 import React from 'react';
 import { act, cleanup, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter, useLocation } from 'react-router';
+import { Link, MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import * as ReactUtils from 'fxa-react/lib/utils';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
 import { OAuthNativeServices } from '@fxa/accounts/oauth';
@@ -24,11 +24,13 @@ import { AuthUiErrors } from '../../../lib/auth-errors/auth-errors';
 import { AuthMachineProvider } from '../../../lib/auth-machine/AuthMachineProvider';
 import type { EffectEnv } from '../../../lib/auth-machine/effects';
 import { buildAuthMachineFacts } from '../../../lib/auth-machine/facts';
-import { definedArgs, navigateCalls } from '../../../lib/auth-machine/mocks';
 import {
-  reduceSignup,
-  signupSlice,
-} from '../../../lib/auth-machine/signup-slice';
+  definedArgs,
+  leavePage,
+  navigateCalls,
+} from '../../../lib/auth-machine/mocks';
+import { signupSlice } from '../../../lib/auth-machine/signup-slice';
+import { ENTRYPOINTS } from '../../../constants';
 import firefox from '../../../lib/channels/firefox';
 import { getDefault } from '../../../lib/config';
 import { useNavigateWithQuery } from '../../../lib/hooks';
@@ -44,7 +46,10 @@ import {
   MOCK_UID,
   MOCK_UNWRAP_BKEY,
 } from '../../mocks';
-import { ConfirmSignupCodeIntegration } from './interfaces';
+import {
+  ConfirmSignupCodeIntegration,
+  ConfirmSignupCodeOAuthIntegration,
+} from './interfaces';
 import {
   MOCK_SIGNUP_CODE,
   createMockOAuthNativeIntegration,
@@ -79,6 +84,21 @@ jest.mock('../../../lib/glean', () => ({
 
 const SEARCH = '?utm_source=test';
 
+const SYNC_ENGINES = {
+  offeredSyncEngines: ['bookmarks', 'history', 'tabs'],
+  declinedSyncEngines: ['history'],
+};
+const loginPayload = (services: object) => ({
+  action: 'signup',
+  redirect: MOCK_OAUTH_FLOW_HANDLER_RESPONSE.redirect,
+  code: MOCK_OAUTH_FLOW_HANDLER_RESPONSE.code,
+  state: MOCK_OAUTH_FLOW_HANDLER_RESPONSE.state,
+  scope: MOCK_OAUTH_FLOW_HANDLER_RESPONSE.scope,
+  services,
+});
+const SYNC_LOGIN = { ...loginPayload({ sync: {} }), ...SYNC_ENGINES };
+const VPN_LOGIN = loginPayload({ vpn: {} });
+
 const finishOAuthFlowHandler = jest.fn();
 
 // Builds the env and the facts as App does.
@@ -105,6 +125,8 @@ const Machine = ({
           finishOAuthFlowHandler,
           alertBar,
           ftlMsgResolver,
+          firefox,
+          integration,
         } as Partial<EffectEnv> as EffectEnv
       }
       facts={buildAuthMachineFacts(integration, search, redirectAllowlist)}
@@ -116,14 +138,23 @@ const Machine = ({
 
 async function confirm(
   integration: ConfirmSignupCodeIntegration,
-  { machineOn, origin }: { machineOn: boolean; origin?: string }
+  {
+    machineOn,
+    origin,
+    leaveDuringVerify,
+  }: { machineOn: boolean; origin?: string; leaveDuringVerify?: boolean }
 ) {
+  let finishVerify: (value: boolean) => void = () => {};
+  const verified = new Promise<boolean>((resolve) => {
+    finishVerify = resolve;
+  });
+  if (!leaveDuringVerify) finishVerify(true);
   const config = {
     ...getDefault(),
     featureFlags: { authStateMachineFlows: machineOn ? ['signup'] : [] },
   };
   const session = {
-    verifySession: jest.fn().mockResolvedValue(true),
+    verifySession: jest.fn().mockReturnValue(verified),
   } as Partial<Session> as Session;
   renderWithLocalizationProvider(
     <AppContext.Provider value={mockAppContext({ config, session })}>
@@ -137,15 +168,25 @@ async function confirm(
         ]}
       >
         <Machine integration={integration as Integration}>
-          <ConfirmSignupCode
-            {...{ integration, finishOAuthFlowHandler, origin }}
-            flowQueryParams={{ flowId: MOCK_FLOW_ID }}
-            email={MOCK_EMAIL}
-            uid={MOCK_UID}
-            sessionToken={MOCK_SESSION_TOKEN}
-            keyFetchToken={MOCK_KEY_FETCH_TOKEN}
-            unwrapBKey={MOCK_UNWRAP_BKEY}
-          />
+          <Link to="/signin">Leave page</Link>
+          <Routes>
+            <Route
+              path="/confirm_signup_code"
+              element={
+                <ConfirmSignupCode
+                  {...{ integration, finishOAuthFlowHandler, origin }}
+                  flowQueryParams={{ flowId: MOCK_FLOW_ID }}
+                  email={MOCK_EMAIL}
+                  uid={MOCK_UID}
+                  sessionToken={MOCK_SESSION_TOKEN}
+                  keyFetchToken={MOCK_KEY_FETCH_TOKEN}
+                  unwrapBKey={MOCK_UNWRAP_BKEY}
+                  {...SYNC_ENGINES}
+                />
+              }
+            />
+            <Route path="*" element={null} />
+          </Routes>
         </Machine>
       </MemoryRouter>
     </AppContext.Provider>
@@ -157,6 +198,10 @@ async function confirm(
   await userEvent.click(submitButton());
   // The routing runs after `await GleanMetrics.isDone()`.
   await waitFor(() => expect(session.verifySession).toHaveBeenCalledTimes(1));
+  if (leaveDuringVerify) {
+    await leavePage();
+    finishVerify(true);
+  }
   await act(async () => {});
 }
 
@@ -167,7 +212,19 @@ const submitButton = () =>
     .find((button) => button.getAttribute('type') === 'submit')!;
 
 function calls() {
+  const spies = {
+    finish: finishOAuthFlowHandler,
+    webChannel: jest.mocked(firefox.fxaOAuthLogin),
+    alert: jest.mocked(AlertBarInfo.prototype.success),
+    navigate: mockNavigate,
+  };
   return {
+    order: Object.entries(spies)
+      .flatMap(([name, { mock }]) =>
+        mock.invocationCallOrder.map((order) => ({ name, order }))
+      )
+      .sort((a, b) => a.order - b.order)
+      .map(({ name }) => name),
     alert: jest.mocked(AlertBarInfo.prototype.success).mock.calls.slice(),
     navigate: navigateCalls(mockNavigate),
     hardNavigate: jest
@@ -195,11 +252,23 @@ async function confirmOffAndOn(
 const sentEvents = () =>
   jest.mocked(signupSlice.reduce).mock.calls.map(([, event]) => event.type);
 
-const createAal2Integration = () => {
-  const integration = createMockOAuthWebIntegration();
+const withAal2 = (integration: ConfirmSignupCodeOAuthIntegration) => {
   integration.data.acrValues = 'AAL2';
   return integration;
 };
+const onMobile = (integration: ConfirmSignupCodeIntegration) => {
+  const client = integration as Integration;
+  jest.spyOn(client, 'isFirefoxDesktopClient').mockReturnValue(false);
+  jest.spyOn(client, 'isFirefoxMobileClient').mockReturnValue(true);
+  return integration;
+};
+const createSendTabIntegration = () => {
+  const integration = createMockOAuthNativeIntegration();
+  integration.data.entrypoint = ENTRYPOINTS.SEND_TAB_TAB_CONTEXT_MENU;
+  return integration;
+};
+const createVpnIntegration = () =>
+  createMockOAuthNativeIntegration(false, OAuthNativeServices.Vpn);
 const createSyncV3Integration = () =>
   createMockSyncDesktopV3Integration() as ConfirmSignupCodeIntegration;
 
@@ -298,61 +367,160 @@ describe('ConfirmSignupCode with the signup auth-machine flow', () => {
     );
   });
 
-  it.each<[string, () => ConfirmSignupCodeIntegration, number]>([
-    ['Sync desktop v3', createSyncV3Integration, 0],
-    ['OAuth Sync', () => createMockOAuthNativeIntegration(), 1],
+  it.each<[string, () => ConfirmSignupCodeIntegration, string, unknown]>([
     [
-      'VPN',
-      () => createMockOAuthNativeIntegration(false, OAuthNativeServices.Vpn),
-      1,
+      'desktop',
+      () => createMockOAuthNativeIntegration(),
+      `/signup_confirmed_sync${SEARCH}&pairReason=password_reg`,
+      undefined,
     ],
-    ['Relay', () => createMockOAuthNativeIntegration(false), 1],
-    ['OAuth web with 2FA', createAal2Integration, 0],
+    [
+      'desktop from a send-tab entrypoint',
+      createSendTabIntegration,
+      `/pair${SEARCH}`,
+      { origin: 'signup', pairReason: 'password_reg' },
+    ],
   ])(
-    '%s: runs the legacy code and sends no event',
-    async (_name, createIntegration, finishCalls) => {
+    'OAuth Sync %s: logs in with the Sync engines, then navigates as with the flag off',
+    async (_name, createIntegration, to, state) => {
       const { off, on } = await confirmOffAndOn(createIntegration, 'signup');
+      expect(off.webChannel).toEqual([[SYNC_LOGIN]]);
+      expect(off.navigate).toEqual([[to, { state, replace: false }]]);
+      expect(off.order).toEqual(['finish', 'webChannel', 'navigate']);
       expect(on).toEqual(off);
-      expect(on.navigate).toHaveLength(1);
-      expect(on.finish).toHaveLength(finishCalls);
-      expect(signupSlice.reduce).not.toHaveBeenCalled();
+      expect(sentEvents()).toEqual(['SIGNUP_CODE_OK', 'OAUTH_RESOLVED']);
     }
   );
 
-  it.each<[string, () => ConfirmSignupCodeIntegration]>([
-    ['Sync desktop v3', createSyncV3Integration],
-    ['OAuth Sync', () => createMockOAuthNativeIntegration()],
+  it('Relay: logs in, then alerts and goes to Settings as with the flag off', async () => {
+    const { off, on } = await confirmOffAndOn(
+      () => createMockOAuthNativeIntegration(false),
+      'signup'
+    );
+    expect(off.webChannel).toEqual([[loginPayload({ relay: {} })]]);
+    expect(off.navigate).toEqual([
+      [`/settings${SEARCH}`, { state: undefined, replace: true }],
+    ]);
+    expect(off.order).toEqual(['finish', 'webChannel', 'alert', 'navigate']);
+    expect(on).toEqual(off);
+    expect(sentEvents()).toEqual(['SIGNUP_CODE_OK', 'OAUTH_RESOLVED']);
+  });
+
+  it('VPN desktop: logs in, then goes to the service welcome page as with the flag off', async () => {
+    const { off, on } = await confirmOffAndOn(createVpnIntegration, 'signup');
+    expect(off.webChannel).toEqual([[VPN_LOGIN]]);
+    expect(off.navigate).toEqual([
+      [
+        '/post_verify/service_welcome',
+        { state: { origin: 'signup' }, replace: false },
+      ],
+    ]);
+    expect(off.order).toEqual(['finish', 'webChannel', 'navigate']);
+    expect(on).toEqual(off);
+    expect(sentEvents()).toEqual(['SIGNUP_CODE_OK', 'OAUTH_RESOLVED']);
+  });
+
+  it.each<[string, () => ConfirmSignupCodeIntegration, object]>([
+    ['OAuth Sync', () => createMockOAuthNativeIntegration(), SYNC_LOGIN],
+    ['VPN', createVpnIntegration, VPN_LOGIN],
   ])(
-    '%s: reduceSignup navigates as the page does with the flag off',
-    async (_name, createIntegration) => {
-      const integration = createIntegration();
-      await confirm(integration, { machineOn: false, origin: 'signup' });
-
-      const facts = buildAuthMachineFacts(
-        integration as Integration,
-        SEARCH,
-        getDefault().redirectAllowlist
+    '%s mobile: logs in and does not navigate',
+    async (_name, createIntegration, login) => {
+      const { off, on } = await confirmOffAndOn(
+        () => onMobile(createIntegration()),
+        'signup'
       );
-      const context = { origin: 'signup' };
-      let transition = reduceSignup(
-        { name: 'verifying.signupCode', context },
-        { type: 'SIGNUP_CODE_OK' },
-        facts
-      )!;
-      if (transition.state.name === 'finalizing.resolvingOAuth') {
-        transition = reduceSignup(
-          transition.state,
-          { type: 'OAUTH_RESOLVED' },
-          facts
-        )!;
-      }
-      const navigations = transition.effects.flatMap((effect) =>
-        effect.type === 'NAVIGATE'
-          ? [[effect.to, { state: effect.state, replace: !!effect.replace }]]
-          : []
-      );
-      expect(navigations).toHaveLength(1);
-      expect(navigations).toEqual(navigateCalls(mockNavigate));
+      expect(off.webChannel).toEqual([[login]]);
+      expect(off.order).toEqual(['finish', 'webChannel']);
+      expect(on).toEqual(off);
+      expect(sentEvents()).toEqual(['SIGNUP_CODE_OK', 'OAUTH_RESOLVED']);
     }
   );
+
+  it('Sync desktop v3: navigates with no web channel message, as with the flag off', async () => {
+    const { off, on } = await confirmOffAndOn(
+      createSyncV3Integration,
+      'signup'
+    );
+    expect(off.navigate).toEqual([
+      [
+        `/signup_confirmed_sync${SEARCH}&pairReason=password_reg`,
+        { state: undefined, replace: false },
+      ],
+    ]);
+    expect(off.order).toEqual(['navigate']);
+    expect(on).toEqual(off);
+    expect(sentEvents()).toEqual(['SIGNUP_CODE_OK']);
+  });
+
+  it.each<[string, () => ConfirmSignupCodeOAuthIntegration]>([
+    ['web', () => createMockOAuthWebIntegration()],
+    ['native', () => createMockOAuthNativeIntegration()],
+  ])(
+    'OAuth %s with 2FA: goes to inline TOTP setup, with no token in the event',
+    async (_name, createIntegration) => {
+      const { off, on } = await confirmOffAndOn(
+        () => withAal2(createIntegration()),
+        'signup'
+      );
+      expect(off.navigate).toEqual([
+        [
+          `/inline_totp_setup${SEARCH}`,
+          {
+            state: {
+              email: MOCK_EMAIL,
+              uid: MOCK_UID,
+              sessionToken: MOCK_SESSION_TOKEN,
+              keyFetchToken: MOCK_KEY_FETCH_TOKEN,
+              unwrapBKey: MOCK_UNWRAP_BKEY,
+              verificationReason: 'signup',
+              verified: true,
+            },
+            replace: false,
+          },
+        ],
+      ]);
+      expect(off.order).toEqual(['navigate']);
+      expect(on).toEqual(off);
+      const [, event] = jest.mocked(signupSlice.reduce).mock.calls[0];
+      expect(event).toEqual({
+        type: 'SIGNUP_CODE_OK',
+        email: MOCK_EMAIL,
+        uid: MOCK_UID,
+      });
+    }
+  );
+
+  it('OAuth Sync: finishes as with the flag off when the user leaves during the code check', async () => {
+    const options = { origin: 'signup', leaveDuringVerify: true };
+    await confirm(createMockOAuthNativeIntegration(), {
+      ...options,
+      machineOn: false,
+    });
+    const off = calls();
+    cleanup();
+    jest.clearAllMocks();
+    await confirm(createMockOAuthNativeIntegration(), {
+      ...options,
+      machineOn: true,
+    });
+
+    expect(off.order).toEqual(['finish', 'webChannel', 'navigate']);
+    expect(calls()).toEqual(off);
+  });
+
+  it('OAuth Sync finish error: shows the banner and sends no web channel message', async () => {
+    finishOAuthFlowHandler.mockResolvedValue(tryAgainError());
+    const { off, on } = await confirmOffAndOn(
+      () => createMockOAuthNativeIntegration(),
+      'signup'
+    );
+    expect(off.order).toEqual(['finish']);
+    expect(on).toEqual(off);
+    expect(sentEvents()).toEqual(['SIGNUP_CODE_OK', 'OAUTH_FAILED']);
+    expect(
+      screen.getByText(OAUTH_ERRORS.TRY_AGAIN.message)
+    ).toBeInTheDocument();
+    expect(submitButton()).toBeEnabled();
+  });
 });
