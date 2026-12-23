@@ -11,7 +11,6 @@ import {
   WebIntegration,
 } from '../../../models';
 import { SigninPasswordlessCodeProps } from './interfaces';
-import { mockUseFxAStatus } from '../../../lib/hooks/useFxAStatus/mocks';
 import SigninPasswordlessCode from '.';
 import {
   MOCK_CLIENT_ID,
@@ -95,10 +94,7 @@ export const Subject = ({
   hasPasskey = undefined,
   hasBrowserAccount = false,
   sendError = null,
-  supportsKeysOptionalLogin = false,
-}: Partial<SigninPasswordlessCodeProps> & {
-  supportsKeysOptionalLogin?: boolean;
-}) => {
+}: Partial<SigninPasswordlessCodeProps>) => {
   return (
     <MemoryRouter>
       <SigninPasswordlessCode
@@ -112,7 +108,6 @@ export const Subject = ({
           hasPasskey,
           hasBrowserAccount,
           sendError,
-          useFxAStatusResult: mockUseFxAStatus({ supportsKeysOptionalLogin }),
         }}
       />
     </MemoryRouter>

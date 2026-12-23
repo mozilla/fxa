@@ -5,9 +5,9 @@
 export function needsPasswordAfterSecondFactor(facts: {
   isPasswordlessOtpSignin: boolean;
   isSignInWithThirdPartyAuth: boolean;
-  requiresPasswordForLogin: boolean;
+  wantsKeys: boolean;
 }): 'third_party_auth' | 'otp' | null {
-  if (!facts.requiresPasswordForLogin) return null;
+  if (!facts.wantsKeys) return null;
   if (facts.isSignInWithThirdPartyAuth) return 'third_party_auth';
   return facts.isPasswordlessOtpSignin ? 'otp' : null;
 }

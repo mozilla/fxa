@@ -19,12 +19,7 @@ const view = (overrides: Partial<SigninViewFacts> = {}): SigninViewFacts => ({
   hasLinkedAccount: false,
   passwordlessSupported: false,
   skipPasswordlessRedirect: false,
-  supportsKeysOptionalLogin: false,
-  isSignedIntoFirefox: false,
-  isFirefoxMobileClient: false,
-  wantsKeysIfPasswordEntered: false,
-  requiresKeys: false,
-  redirectRpRequiresKeys: false,
+  wantsKeys: false,
   oauthWantsLogin: false,
   ...overrides,
 });
@@ -375,7 +370,10 @@ describe('entrySlice', () => {
       pathname = '/signin'
     ) => reduce(name, { type, email: EMAIL, facts }, { pathname });
 
-    const nativeService = { wantsKeysIfPasswordEntered: true };
+    const nativeService = { wantsKeys: true };
+    // Until Desktop uses refresh tokens, Desktop with keys_optional drops oldsync
+    // unless service=sync, so the service wants no keys.
+    const keysOptionalService = { wantsKeys: false };
     const cached = { hasCachedSession: true };
     const passwordless = {
       hasPassword: false,
@@ -389,14 +387,14 @@ describe('entrySlice', () => {
     it.each<[string, Partial<SigninViewFacts>, string, string, object[]]>([
       [
         'relay, keys optional',
-        { ...nativeService, ...cached, supportsKeysOptionalLogin: true },
+        { ...keysOptionalService, ...cached },
         '/signin',
         'authenticating.cached',
         [],
       ],
       [
         'smartwindow, keys optional',
-        { ...nativeService, ...cached, supportsKeysOptionalLogin: true },
+        { ...keysOptionalService, ...cached },
         '/oauth/signin',
         'authenticating.cached',
         [],
@@ -409,53 +407,8 @@ describe('entrySlice', () => {
         [],
       ],
       [
-        'Mobile signed into Firefox, vpn',
-        {
-          ...nativeService,
-          ...cached,
-          isSignedIntoFirefox: true,
-          isFirefoxMobileClient: true,
-        },
-        '/oauth/signin',
-        'authenticating.cached',
-        [],
-      ],
-      [
-        'Mobile signed into Firefox, relay',
-        {
-          ...nativeService,
-          ...cached,
-          isSignedIntoFirefox: true,
-          isFirefoxMobileClient: true,
-        },
-        '/signin',
-        'authenticating.cached',
-        [],
-      ],
-      [
-        'Mobile not signed into Firefox',
-        { ...nativeService, ...cached, isFirefoxMobileClient: true },
-        '/signin',
-        'authenticating.password',
-        [],
-      ],
-      [
-        'Mobile with an unverified browser account',
-        { ...nativeService, ...cached, isFirefoxMobileClient: true },
-        '/oauth/signin',
-        'authenticating.password',
-        [],
-      ],
-      [
-        'Desktop signed into Firefox, relay',
-        { ...nativeService, ...cached, isSignedIntoFirefox: true },
-        '/signin',
-        'authenticating.password',
-        [],
-      ],
-      [
         'wants keys, has a password',
-        { ...cached, requiresKeys: true },
+        { ...cached, wantsKeys: true },
         '/signin',
         'authenticating.password',
         [],
@@ -464,7 +417,7 @@ describe('entrySlice', () => {
         'wants keys, no password',
         {
           ...cached,
-          requiresKeys: true,
+          wantsKeys: true,
           hasPassword: false,
           hasLinkedAccount: true,
         },
@@ -569,11 +522,7 @@ describe('entrySlice', () => {
         fromSigninRoute(
           'FXA_STATUS_CHANGED',
           {
-            ...view({
-              ...nativeService,
-              ...cached,
-              supportsKeysOptionalLogin: true,
-            }),
+            ...view({ ...keysOptionalService, ...cached }),
           },
           'authenticating.password'
         )?.state

@@ -9,8 +9,13 @@ import { Integration, IntegrationType } from './integration';
 import {
   OAuthIntegrationOptions,
   OAuthWebIntegration,
+  scopeStrToArray,
 } from './oauth-web-integration';
-import { OAuthNativeClients, OAuthNativeServices } from '@fxa/accounts/oauth';
+import {
+  OAUTH_SCOPE_OLD_SYNC,
+  OAuthNativeClients,
+  OAuthNativeServices,
+} from '@fxa/accounts/oauth';
 
 export function isOAuthNativeIntegration(integration: {
   type: IntegrationType;
@@ -68,12 +73,25 @@ export class OAuthNativeIntegration extends OAuthWebIntegration {
     return this.isFirefoxDesktopClient() && this.isDefaultSyncService();
   }
 
-  // Sync should always provide a `service=sync` parameter for all Fx Desktop versions
-  // and newer mobile versions. We'll default to Sync if it's missing.
+  /**
+   * Desktop requests oldsync for every service, so oldsync is dropped from its
+   * non-Sync requests that send keys_optional. If a non-Sync Desktop service ever
+   * needs Sync keys, Desktop will first need a new fxa_status signal saying its
+   * requested scope is accurate. Set in `useFxAStatus`.
+   */
+  ignoreDesktopSyncScope = false;
+
+  // iOS, and Android before Fenix 152, never send `service` on Sync sign-ins.
+  // Without it, a request is Sync only when it asks for the Sync scope (plain
+  // reauth sends only the scopes the browser had). Thunderbird has its own
+  // sync scope.
   private isDefaultSyncService() {
+    if (this.data.service !== undefined) {
+      return this.data.service === OAuthNativeServices.Sync;
+    }
     return (
-      this.data.service === undefined ||
-      this.data.service === OAuthNativeServices.Sync
+      this.data.clientId === OAuthNativeClients.Thunderbird ||
+      scopeStrToArray(this.data.scope ?? '').has(OAUTH_SCOPE_OLD_SYNC)
     );
   }
 
@@ -103,13 +121,10 @@ export class OAuthNativeIntegration extends OAuthWebIntegration {
     );
   }
 
+  // Any Firefox request that isn't Sync, including a reauth with no `service`
+  // whose scope lacks oldsync, so it still signs in over the web channel.
   isFirefoxNonSync() {
-    return (
-      this.isFirefoxClientServiceRelay() ||
-      this.isFirefoxClientServiceSmartWindow() ||
-      this.isFirefoxClientServiceVpn() ||
-      this.isFirefoxClientServiceMonitor()
-    );
+    return this.isFirefoxClient() && !this.isDefaultSyncService();
   }
 
   isFirefoxMobileClient() {
@@ -130,16 +145,9 @@ export class OAuthNativeIntegration extends OAuthWebIntegration {
     );
   }
 
-  // Sync requires keys, which forces password entry.
-  requiresKeys(): boolean {
-    return this.isSync() && this._scopeRequestsKeys();
-  }
-
-  // Non-Sync browser services (Relay, VPN, SmartWindow, Monitor) want keys
-  // opportunistically if the user enters a password for another reason,
-  // so they can turn Sync on without being bounced back to FxA.
-  wantsKeysIfPasswordEntered(): boolean {
-    return this.isFirefoxNonSync() && this._scopeRequestsKeys();
+  // A key-bearing scope (oldsync) forces password entry, whatever the service.
+  wantsKeys(): boolean {
+    return !this.ignoreDesktopSyncScope && this._scopeRequestsKeys();
   }
 
   // When the URL omits `scope=`, there's no client-side permission set
@@ -151,7 +159,10 @@ export class OAuthNativeIntegration extends OAuthWebIntegration {
     if (!this.data.scope) {
       return [];
     }
-    return super.getPermissions();
+    const permissions = super.getPermissions();
+    return this.ignoreDesktopSyncScope
+      ? permissions.filter((p) => p !== OAUTH_SCOPE_OLD_SYNC)
+      : permissions;
   }
 
   // When the URL omits `scope=`, send empty so the server's
@@ -165,11 +176,9 @@ export class OAuthNativeIntegration extends OAuthWebIntegration {
     return super.getNormalizedScope();
   }
 
-  // When the URL omits `scope=`, decide based on the service. Sync
-  // flows force password (requiresKeys); non-Sync Firefox flows offer
-  // keys opportunistically (wantsKeysIfPasswordEntered). When the user
-  // enters a password, the client wraps keysJwe and sends it; the
-  // server then adds apps/oldsync to the resolved scope set.
+  // When the URL omits `scope=`, any Firefox client sending keys_jwk wants
+  // keys. When the user enters a password, the client wraps keysJwe and
+  // sends it; the server then adds apps/oldsync to the resolved scope set.
   //
   // The redirectUri-vs-scope check that super._scopeRequestsKeys does
   // is skipped here — there is no URL scope to validate, and

@@ -31,7 +31,8 @@ import * as FirefoxModule from '../../lib/channels/firefox';
 import * as CryptoModule from 'fxa-auth-client/lib/crypto';
 // Typical imports
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
-import { screen, waitFor } from '@testing-library/react';
+import { render as rtlRender, screen, waitFor } from '@testing-library/react';
+import AppLocalizationProvider from 'fxa-react/lib/AppLocalizationProvider';
 import SignupContainer from './container';
 import { IntegrationType } from '../../models';
 import { MozServices } from '../../lib/types';
@@ -42,6 +43,7 @@ import { AuthServerError } from 'fxa-auth-client/browser';
 import { MemoryRouter } from 'react-router';
 import { MOCK_FLOW_ID, mockGetWebChannelServices } from '../mocks';
 import { mockUseFxAStatus } from '../../lib/hooks/useFxAStatus/mocks';
+import type { FxAStatusState } from '../../lib/hooks/useFxAStatus';
 
 // TIP - Sometimes, we want to mock inputs. In this case they can be mocked directly and
 // often times a mocking util isn't even necessary. Note that using the Dependency Inversion
@@ -55,9 +57,7 @@ function mockIntegration() {
     getService: () => MozServices.Default,
     getClientId: () => undefined,
     isSync: () => true,
-    requiresKeys: () => true,
     wantsKeys: () => true,
-    requiresPasswordForLogin: () => true,
     isFirefoxClientServiceRelay: () => false,
     isFirefoxClientServiceSmartWindow: () => false,
     isFirefoxClientServiceVpn: () => false,
@@ -267,6 +267,45 @@ describe('sign-up-container', () => {
       await waitFor(() => {
         expect(mockNavigate).toHaveBeenCalledWith('/');
       });
+    });
+  });
+
+  describe('account status check', () => {
+    it('looks up the account once, after the browser answers fxa_status', async () => {
+      const ui = (fxaStatusState: FxAStatusState) => (
+        <MemoryRouter>
+          <SignupContainer
+            {...{ integration, serviceName }}
+            useFxAStatusResult={mockUseFxAStatus({
+              offeredSyncEnginesOverride: [],
+              supportsCanLinkAccountUid: false,
+              fxaStatusState,
+            })}
+            flowQueryParams={{ flowId: MOCK_FLOW_ID }}
+          />
+        </MemoryRouter>
+      );
+      const { rerender } = rtlRender(ui('pending'), {
+        // Kept across rerenders, unlike renderWithLocalizationProvider's tree.
+        wrapper: ({ children }) => (
+          <AppLocalizationProvider
+            messages={{ en: ['testo: lol'] }}
+            reportError={() => {}}
+          >
+            {children}
+          </AppLocalizationProvider>
+        ),
+      });
+      await screen.findByText('signup mock');
+      expect(mockAuthClient.accountStatusByEmail).not.toHaveBeenCalled();
+
+      rerender(ui('answered'));
+      await waitFor(() =>
+        expect(mockAuthClient.accountStatusByEmail).toHaveBeenCalledTimes(1)
+      );
+
+      rerender(ui('answered'));
+      expect(mockAuthClient.accountStatusByEmail).toHaveBeenCalledTimes(1);
     });
   });
 

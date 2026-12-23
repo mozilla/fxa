@@ -10,8 +10,14 @@ import {
   useFxAStatus,
 } from '.';
 import { Constants } from '../../constants';
-import firefox from '../../channels/firefox';
-import { IntegrationType, isProbablyFirefox } from '../../../models';
+import firefox, { FxAStatusResponse } from '../../channels/firefox';
+import {
+  IntegrationType,
+  isProbablyFirefox,
+  OAuthNativeIntegration,
+} from '../../../models';
+import { GenericData } from '../../model-data';
+import { OAuthNativeClients, OAuthNativeServices } from '@fxa/accounts/oauth';
 
 jest.mock('../../channels/firefox', () => ({
   __esModule: true,
@@ -182,6 +188,7 @@ describe('useFxAStatus', () => {
           type: IntegrationType.OAuthNative,
           isSync: () => false,
           isFirefoxNonSync: () => true,
+          isFirefoxDesktopClient: () => false,
           isPairing: () => false,
         };
         const { result } = renderHook(() => useFxAStatus(integration));
@@ -207,6 +214,79 @@ describe('useFxAStatus', () => {
           expect(result.current.supportsCanLinkAccountUid).toBeDefined();
         });
         expect(result.current.supportsKeysOptionalLogin).toBe(false);
+      });
+    });
+
+    describe('ignoreDesktopSyncScope', () => {
+      const nativeIntegration = (
+        clientId: string,
+        service: string = OAuthNativeServices.Vpn
+      ) => {
+        const integration = new OAuthNativeIntegration(
+          new GenericData({ clientId, service }),
+          new GenericData({}),
+          {
+            scopedKeysEnabled: true,
+            scopedKeysValidation: {},
+            isPromptNoneEnabled: true,
+            isPromptNoneEnabledClientIds: [],
+          }
+        );
+        integration.clientInfo = {
+          clientId,
+          serviceName: 'Firefox',
+          redirectUri: 'https://mock.com',
+          trusted: true,
+          imageUri: '',
+        };
+        return integration;
+      };
+
+      const settle = async (
+        integration: OAuthNativeIntegration,
+        capabilities: Partial<FxAStatusResponse['capabilities']>
+      ) => {
+        (firefox.fxaStatus as jest.Mock).mockResolvedValue({
+          capabilities: { engines: [], ...capabilities },
+        });
+        const { result } = renderHook(() => useFxAStatus(integration));
+        await waitFor(() => {
+          expect(result.current.supportsCanLinkAccountUid).toBeDefined();
+        });
+      };
+
+      it('is set for a Desktop non-Sync service with keys_optional', async () => {
+        const integration = nativeIntegration(
+          OAuthNativeClients.FirefoxDesktop
+        );
+        await settle(integration, { keys_optional: true });
+        expect(integration.ignoreDesktopSyncScope).toBe(true);
+      });
+
+      it.each([
+        [
+          'the client is Fenix',
+          OAuthNativeClients.Fenix,
+          OAuthNativeServices.Vpn,
+          { keys_optional: true },
+        ],
+        [
+          'the browser lacks keys_optional',
+          OAuthNativeClients.FirefoxDesktop,
+          OAuthNativeServices.Vpn,
+          {},
+        ],
+        [
+          'the service is Sync',
+          OAuthNativeClients.FirefoxDesktop,
+          OAuthNativeServices.Sync,
+          { keys_optional: true },
+        ],
+      ])('is cleared when %s', async (_, clientId, service, capabilities) => {
+        const integration = nativeIntegration(clientId, service);
+        integration.ignoreDesktopSyncScope = true;
+        await settle(integration, capabilities);
+        expect(integration.ignoreDesktopSyncScope).toBe(false);
       });
     });
   });
@@ -398,6 +478,46 @@ describe('useFxAStatus', () => {
     rerender(<App pathname="/pair" />);
 
     expect(statesOnPair[0]).toBe('pending');
+  });
+
+  // switchIntegration can swap in an integration that asks the browser, e.g.
+  // after a third-party auth callback, which never asks.
+  it('reports pending before a page acts on a switch to an integration that asks the browser', async () => {
+    (firefox.fxaStatus as jest.Mock).mockReturnValue(new Promise(() => {}));
+    const callback = {
+      type: IntegrationType.ThirdPartyAuthCallback,
+      isSync: () => false,
+      isFirefoxNonSync: () => false,
+      isPairing: () => false,
+    };
+    const native = {
+      type: IntegrationType.OAuthNative,
+      isSync: () => false,
+      isFirefoxNonSync: () => true,
+      isPairing: () => false,
+    };
+    const statesAfterSwitch: string[] = [];
+    const Page = ({
+      state,
+      switched,
+    }: {
+      state: string;
+      switched: boolean;
+    }) => {
+      useEffect(() => {
+        if (switched) statesAfterSwitch.push(state);
+      });
+      return null;
+    };
+    const App = ({ integration }: { integration: typeof callback }) => {
+      const { fxaStatusState } = useFxAStatus(integration);
+      return <Page state={fxaStatusState} switched={integration === native} />;
+    };
+
+    const { rerender } = render(<App integration={callback} />);
+    rerender(<App integration={native} />);
+
+    expect(statesAfterSwitch[0]).toBe('pending');
   });
 
   // A plain /pair with no context builds a Web integration, but the page still

@@ -358,8 +358,7 @@ export function toSigninFacts(options: NavigationOptions): SigninFacts {
     syncHidePromoAfterLogin: !!options.syncHidePromoAfterLogin,
     handleFxaOAuthLogin: options.handleFxaOAuthLogin === true,
     thirdPartyAuthNeedsPassword:
-      !!options.isSignInWithThirdPartyAuth &&
-      integration.requiresPasswordForLogin(options.supportsKeysOptionalLogin),
+      !!options.isSignInWithThirdPartyAuth && integration.wantsKeys(),
     accountHasTotp: options.accountHasTotp,
     canRelayPromptNoneError: !!options.canRelayPromptNoneError,
     promptNoneNeedsConsent:

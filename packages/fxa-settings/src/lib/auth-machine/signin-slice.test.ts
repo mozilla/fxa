@@ -8,7 +8,6 @@ import { AuthUiErrors } from '../auth-errors/auth-errors';
 import { OAUTH_ERRORS } from '../oauth/oauth-errors';
 import {
   SIGNIN_DONE,
-  SigninSliceFacts,
   SigninStateName,
   isSigninAuthenticating,
   signinSlice,
@@ -17,7 +16,7 @@ import { AUTH_MACHINE_SLICES } from './slices';
 import type { AuthEffect, AuthMachineEvent, Transition } from './types';
 import type { EffectEnv } from './effects';
 import { createMockSigninWebIntegration } from '../../pages/Signin/mocks';
-import { toSigninFacts } from '../../pages/Signin/routeSignin';
+import { SigninFacts, toSigninFacts } from '../../pages/Signin/routeSignin';
 import { executeSigninDecision } from '../../pages/Signin/utils';
 import { NavigationOptions } from '../../pages/Signin/interfaces';
 import { MOCK_SESSION_TOKEN, MOCK_UID } from '../../pages/mocks';
@@ -31,8 +30,8 @@ const mockExecuteDecision = executeSigninDecision as jest.Mock;
 const QP = '?client_id=abc';
 
 const facts = (
-  overrides: Partial<SigninSliceFacts> = {}
-): SigninSliceFacts => ({
+  overrides: Partial<SigninFacts> = {}
+): SigninFacts => ({
   integrationKind: 'web',
   isSync: false,
   isFirefoxNonSync: false,
@@ -63,11 +62,10 @@ const facts = (
   canRelayPromptNoneError: false,
   promptNoneNeedsConsent: false,
   isVpnService: false,
-  requiresPasswordForLogin: false,
   ...overrides,
 });
 
-const unverified = (overrides: Partial<SigninSliceFacts> = {}) =>
+const unverified = (overrides: Partial<SigninFacts> = {}) =>
   facts({
     sessionVerified: false,
     verificationMethod: VerificationMethods.EMAIL_OTP,
@@ -83,7 +81,7 @@ const sync = facts({ isSync: true });
 function reduce(
   name: SigninStateName,
   event: AuthMachineEvent,
-  f: SigninSliceFacts = facts(),
+  f: SigninFacts = facts(),
   context: Record<string, unknown> = {}
 ): Transition | null {
   return signinSlice.reduce({ name, context }, event, f);
@@ -219,7 +217,7 @@ describe('signinSlice', () => {
         string,
         SigninStateName,
         AuthMachineEvent,
-        SigninSliceFacts,
+        SigninFacts,
         Record<string, unknown>,
         Record<string, unknown>,
       ]
@@ -630,7 +628,7 @@ describe('signinSlice', () => {
           { type: 'CODE_VERIFIED' },
           unverified({
             isPasswordlessOtpSignin: true,
-            requiresPasswordForLogin: true,
+            wantsKeys: true,
           })
         );
         const state = { passwordCreationReason: 'otp' };
@@ -649,7 +647,7 @@ describe('signinSlice', () => {
           { type: 'CODE_VERIFIED' },
           facts({
             isSignInWithThirdPartyAuth: true,
-            requiresPasswordForLogin: true,
+            wantsKeys: true,
           }),
           { aalUpgrade: true }
         );
@@ -671,7 +669,7 @@ describe('signinSlice', () => {
           { type: 'CODE_VERIFIED' },
           unverified({
             isPasswordlessOtpSignin: true,
-            requiresPasswordForLogin: true,
+            wantsKeys: true,
           })
         );
         expect(summary(t)?.category).toBe('settings');
@@ -679,7 +677,7 @@ describe('signinSlice', () => {
     });
 
     describe('AAL upgrade', () => {
-      it.each<[string, SigninSliceFacts]>([
+      it.each<[string, SigninFacts]>([
         ['web', facts()],
         ['Sync', sync],
         ['OAuth', oauthWeb],
@@ -720,7 +718,7 @@ describe('signinSlice', () => {
       const context = { pathname: '/oauth/signin' };
       const entryState = { name, context };
 
-      it.each<[string, SigninSliceFacts]>([
+      it.each<[string, SigninFacts]>([
         ['SIGNIN_OK', facts()],
         ['SIGNIN_OK', unverified()],
         ['CACHED_SIGNIN_OK', totpRequired],

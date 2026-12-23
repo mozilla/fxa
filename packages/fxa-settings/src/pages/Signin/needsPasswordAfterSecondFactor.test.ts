@@ -31,7 +31,7 @@ describe('needsPasswordAfterSecondFactor', () => {
         needsPasswordAfterSecondFactor({
           isPasswordlessOtpSignin: otp,
           isSignInWithThirdPartyAuth: thirdParty,
-          requiresPasswordForLogin: requiresPassword,
+          wantsKeys: requiresPassword,
         })
       ).toBe(expected);
     }

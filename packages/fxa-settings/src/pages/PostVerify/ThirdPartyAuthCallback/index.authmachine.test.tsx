@@ -112,12 +112,15 @@ const syncDesktopV3 = (): SigninIntegration => ({
   ...createMockSigninWebIntegration(),
   type: IntegrationType.SyncDesktopV3,
   isSync: () => true,
-  requiresKeys: () => true,
   wantsKeys: () => true,
 });
 
-const firefoxService = (service: OAuthNativeServices) => () =>
-  createMockSigninOAuthNativeIntegration({ service, isSync: false });
+// Until Desktop uses refresh tokens, Desktop with keys_optional drops oldsync
+// unless service=sync, so the service wants no keys.
+const firefoxService = (service: OAuthNativeServices) => () => ({
+  ...createMockSigninOAuthNativeIntegration({ service, isSync: false }),
+  wantsKeys: () => false,
+});
 
 const FINISH_CALL = ['finish', MOCK_UID, MOCK_SESSION_TOKEN];
 const navigateCall = (to: unknown) => ['navigate', to, expect.anything()];

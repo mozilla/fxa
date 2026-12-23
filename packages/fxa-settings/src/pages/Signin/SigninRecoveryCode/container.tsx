@@ -26,6 +26,7 @@ import { useMounted } from '../../../lib/hooks/useMounted';
 import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
 import { isSigninMachineEnabled } from '../../../lib/auth-machine/flag';
 import AppLayout from '../../../components/AppLayout';
+import type { FxAStatusState } from '../../../lib/hooks/useFxAStatus';
 
 type SigninRecoveryCodeLocationState = {
   signinState: SigninLocationState;
@@ -35,13 +36,13 @@ type SigninRecoveryCodeLocationState = {
 export type SigninRecoveryCodeContainerProps = {
   integration: Integration;
   setCurrentSplitLayout?: (value: boolean) => void;
-  supportsKeysOptionalLogin?: boolean;
+  fxaStatusState?: FxAStatusState;
 };
 
 export const SigninRecoveryCodeContainer = ({
   integration,
   setCurrentSplitLayout,
-  supportsKeysOptionalLogin,
+  fxaStatusState,
 }: SigninRecoveryCodeContainerProps) => {
   const authClient = useAuthClient();
   const { finishOAuthFlowHandler, oAuthDataError } = useFinishOAuthFlowHandler(
@@ -153,12 +154,20 @@ export const SigninRecoveryCodeContainer = ({
   if (oAuthDataError) {
     return <OAuthDataError error={oAuthDataError} />;
   }
+  const cmsInfo = integration.getCmsInfo();
+  const splitLayout = cmsInfo?.SigninRecoveryCodePage?.splitLayout;
+
+  // After a reload, wantsKeys() can change when the browser answers fxa_status.
+  if (oAuthKeysCheckError && fxaStatusState === 'pending') {
+    return (
+      <AppLayout
+        {...{ cmsInfo, loading: true, splitLayout, setCurrentSplitLayout }}
+      />
+    );
+  }
   if (oAuthKeysCheckError) {
     return <OAuthDataError error={oAuthKeysCheckError} />;
   }
-
-  const cmsInfo = integration.getCmsInfo();
-  const splitLayout = cmsInfo?.SigninRecoveryCodePage?.splitLayout;
 
   if (!signinState) {
     // Redirect runs from the effect above.
@@ -182,7 +191,6 @@ export const SigninRecoveryCodeContainer = ({
         unwrapBKey,
         loading: sendingPhoneCode,
         setCurrentSplitLayout,
-        supportsKeysOptionalLogin,
       }}
     />
   );

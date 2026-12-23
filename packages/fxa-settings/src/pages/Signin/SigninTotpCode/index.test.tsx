@@ -533,18 +533,16 @@ describe('Sign in with TOTP code page', () => {
     });
   });
 
-  // "keys not optional" = Firefox where Sync isn't decoupled: desktop before
-  // 147, and Mobile as of Firefox 153.
   describe('passwordless OTP redirect to set_password for non-Sync clients that need keys', () => {
     // A non-Sync Firefox client (VPN) whose scope requests keys.
-    const vpnIntegration = () => {
+    const vpnIntegration = (wantsKeys = true) => {
       const integration = mockOAuthNativeSigninIntegration(false);
       integration.isFirefoxClientServiceVpn = () => true;
-      integration.wantsKeysIfPasswordEntered = () => true;
+      integration.wantsKeys = () => wantsKeys;
       return integration;
     };
 
-    it('redirects to set_password when keys are not optional', async () => {
+    it('redirects to set_password when keys are required', async () => {
       const user = userEvent.setup();
       const handleNavigationSpy = jest
         .spyOn(SigninUtils, 'handleNavigation')
@@ -556,7 +554,6 @@ describe('Sign in with TOTP code page', () => {
           <Subject
             integration={vpnIntegration()}
             submitTotpCode={submitTotpCode}
-            supportsKeysOptionalLogin={false}
             signinState={{
               ...MOCK_TOTP_LOCATION_STATE,
               isPasswordlessOtpSignin: true,
@@ -580,7 +577,7 @@ describe('Sign in with TOTP code page', () => {
       expect(handleNavigationSpy).not.toHaveBeenCalled();
     });
 
-    it('continues through handleNavigation when the browser supports keys-optional login', async () => {
+    it('continues through handleNavigation when keys are not required', async () => {
       const user = userEvent.setup();
       const handleNavigationSpy = jest
         .spyOn(SigninUtils, 'handleNavigation')
@@ -590,9 +587,8 @@ describe('Sign in with TOTP code page', () => {
       renderWithLocalizationProvider(
         <MemoryRouter>
           <Subject
-            integration={vpnIntegration()}
+            integration={vpnIntegration(false)}
             submitTotpCode={submitTotpCode}
-            supportsKeysOptionalLogin={true}
             signinState={{
               ...MOCK_TOTP_LOCATION_STATE,
               isPasswordlessOtpSignin: true,
@@ -624,9 +620,8 @@ describe('Sign in with TOTP code page', () => {
       renderWithLocalizationProvider(
         <MemoryRouter>
           <Subject
-            integration={vpnIntegration()}
+            integration={vpnIntegration(false)}
             submitTotpCode={submitTotpCode}
-            supportsKeysOptionalLogin={true}
             signinState={{
               ...MOCK_TOTP_LOCATION_STATE,
               isPasswordlessOtpSignin: true,
@@ -654,9 +649,8 @@ describe('Sign in with TOTP code page', () => {
       renderWithLocalizationProvider(
         <MemoryRouter>
           <Subject
-            integration={vpnIntegration()}
+            integration={vpnIntegration(false)}
             submitTotpCode={submitTotpCode}
-            supportsKeysOptionalLogin={true}
             signinState={MOCK_TOTP_LOCATION_STATE}
           />
         </MemoryRouter>
@@ -671,7 +665,7 @@ describe('Sign in with TOTP code page', () => {
       });
     });
 
-    it('redirects a third-party-auth sign-in to set_password when keys are not optional', async () => {
+    it('redirects a third-party-auth sign-in to set_password when keys are required', async () => {
       const user = userEvent.setup();
       const handleNavigationSpy = jest
         .spyOn(SigninUtils, 'handleNavigation')
@@ -683,7 +677,6 @@ describe('Sign in with TOTP code page', () => {
           <Subject
             integration={vpnIntegration()}
             submitTotpCode={submitTotpCode}
-            supportsKeysOptionalLogin={false}
             signinState={{
               ...MOCK_TOTP_LOCATION_STATE,
               isSignInWithThirdPartyAuth: true,
@@ -718,7 +711,6 @@ describe('Sign in with TOTP code page', () => {
           <Subject
             integration={vpnIntegration()}
             submitTotpCode={submitTotpCode}
-            supportsKeysOptionalLogin={false}
             signinState={{
               ...MOCK_TOTP_LOCATION_STATE,
               isPasswordlessOtpSignin: true,
@@ -741,7 +733,7 @@ describe('Sign in with TOTP code page', () => {
       });
     });
 
-    it('continues through handleNavigation for a password sign-in when keys are not optional', async () => {
+    it('continues through handleNavigation for a password sign-in when keys are required', async () => {
       const user = userEvent.setup();
       const handleNavigationSpy = jest
         .spyOn(SigninUtils, 'handleNavigation')
@@ -753,7 +745,6 @@ describe('Sign in with TOTP code page', () => {
           <Subject
             integration={vpnIntegration()}
             submitTotpCode={submitTotpCode}
-            supportsKeysOptionalLogin={false}
             signinState={MOCK_TOTP_LOCATION_STATE}
           />
         </MemoryRouter>

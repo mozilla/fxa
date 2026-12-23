@@ -102,7 +102,6 @@ const Signin = ({
     flowQueryParams,
     surface: 'login',
     isButtonVisible: showPasskeySignin,
-    supportsKeysOptionalLogin,
   });
 
   const { clearError: clearPasskeyError } = passkey;

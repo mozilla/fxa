@@ -82,19 +82,13 @@ jest.mock('../../lib/channels/firefox', () => ({
 // page is lazy-loaded and needs far more context than these tests care about.
 jest.mock('../../pages/Signin/container', () => ({
   __esModule: true,
-  default: ({
-    isSignedIntoFirefox,
-    hasBrowserAccount,
-  }: {
-    isSignedIntoFirefox?: boolean;
-    hasBrowserAccount?: boolean;
-  }) => {
+  default: ({ hasBrowserAccount }: { hasBrowserAccount?: boolean }) => {
     const switchIntegration = jest
       .requireActual('../../models')
       .useSwitchIntegration();
     return (
       <div data-testid="signin-probe">
-        {`signedIn=${!!isSignedIntoFirefox} hasAccount=${!!hasBrowserAccount}`}
+        {`hasAccount=${!!hasBrowserAccount}`}
         <button onClick={() => switchIntegration('/signin')}>switch</button>
       </div>
     );
@@ -744,7 +738,7 @@ describe('AuthAndAccountSetupRoutes', () => {
     expect(GleanMetrics.pageLoad).toHaveBeenCalledWith('/');
   });
 
-  it('reports an unverified browser account without treating it as signed in', async () => {
+  it('reports an unverified browser account', async () => {
     (isProbablyFirefox as jest.Mock).mockReturnValueOnce(true);
 
     (useIntegration as jest.Mock).mockReturnValue({
@@ -791,7 +785,7 @@ describe('AuthAndAccountSetupRoutes', () => {
 
     await waitFor(() => {
       expect(screen.getByTestId('signin-probe')).toHaveTextContent(
-        'signedIn=false hasAccount=true'
+        'hasAccount=true'
       );
     });
   });
@@ -847,7 +841,7 @@ describe('AuthAndAccountSetupRoutes', () => {
     );
     await waitFor(() => {
       expect(screen.getByTestId('signin-probe')).toHaveTextContent(
-        'signedIn=true hasAccount=true'
+        'hasAccount=true'
       );
     });
     expect(GleanMetrics.setIntegration).not.toHaveBeenCalled();
@@ -858,7 +852,7 @@ describe('AuthAndAccountSetupRoutes', () => {
 
     await waitFor(() => {
       expect(screen.getByTestId('signin-probe')).toHaveTextContent(
-        'signedIn=false hasAccount=false'
+        'hasAccount=false'
       );
     });
     expect(useIntegration).toHaveBeenLastCalledWith(1);
@@ -913,7 +907,7 @@ describe('AuthAndAccountSetupRoutes', () => {
 
     await waitFor(() => {
       expect(screen.getByTestId('signin-probe')).toHaveTextContent(
-        'signedIn=false hasAccount=false'
+        'hasAccount=false'
       );
     });
   });

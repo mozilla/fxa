@@ -115,10 +115,12 @@ export function useFxAStatus(
     useState<FxAStatusState>('pending');
 
   // Reset during render, not in the effect: pages' effects run before this
-  // hook's and would otherwise read an answer from before sign-in.
-  const [askedForPairing, setAskedForPairing] = useState(isPairing);
-  if (askedForPairing !== isPairing) {
-    setAskedForPairing(isPairing);
+  // hook's and would otherwise read an answer from before sign-in, or from the
+  // integration before switchIntegration.
+  const askKey = `${isPairing}:${isSync || isOAuthNative}`;
+  const [askedKey, setAskedKey] = useState(askKey);
+  if (askedKey !== askKey) {
+    setAskedKey(askKey);
     setFxaStatusState('pending');
   }
 
@@ -145,6 +147,14 @@ export function useFxAStatus(
           ...status?.capabilities,
         };
 
+        // Set before any state update, so a render that sees the answer also
+        // sees the scope without oldsync.
+        if (isOAuthNativeIntegration(integration)) {
+          integration.ignoreDesktopSyncScope =
+            !!capabilities.keys_optional &&
+            integration.isFirefoxNonSync() &&
+            integration.isFirefoxDesktopClient();
+        }
         // Unconditional, and deliberately not guarded on the current state: a
         // reply that arrives after the deadline below must still win, so a slow
         // but genuine Firefox is never left on the fabricated defaults.

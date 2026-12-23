@@ -3,6 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import { MemoryRouter } from 'react-router';
+import { screen } from '@testing-library/react';
 import * as SigninRecoveryPhoneModule from './index';
 
 import { AppContext, Integration } from '../../../models';
@@ -16,6 +17,8 @@ import {
 } from '../mocks';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
 import { SigninRecoveryPhoneProps } from './interfaces';
+import type { FxAStatusState } from '../../../lib/hooks/useFxAStatus';
+import { OAUTH_ERRORS } from '../../../lib/oauth/oauth-errors';
 import { storeAccountData } from '../../../lib/storage-utils';
 import { handleNavigation } from '../utils';
 import GleanMetrics from '../../../lib/glean';
@@ -122,12 +125,13 @@ function applyDefaultMocks() {
 }
 
 const renderSigninRecoveryPhoneContainer = (
-  integration = createMockSigninWebIntegration() as Integration
+  integration = createMockSigninWebIntegration() as Integration,
+  fxaStatusState?: FxAStatusState
 ) => {
   renderWithLocalizationProvider(
     <MemoryRouter>
       <AppContext.Provider value={mockAppContext()}>
-        <SigninRecoveryPhoneContainer {...{ integration }} />
+        <SigninRecoveryPhoneContainer {...{ integration, fxaStatusState }} />
       </AppContext.Provider>
     </MemoryRouter>
   );
@@ -137,6 +141,25 @@ describe('SigninRecoveryPhoneContainer', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     applyDefaultMocks();
+  });
+
+  describe('without keys after a reload', () => {
+    beforeEach(() => {
+      (useOAuthKeysCheck as jest.Mock).mockImplementation(() => ({
+        oAuthKeysCheckError: OAUTH_ERRORS.TRY_AGAIN,
+      }));
+    });
+
+    it('shows loading while fxa_status is pending', () => {
+      renderSigninRecoveryPhoneContainer(undefined, 'pending');
+      expect(screen.getByRole('img', { name: /Loading/ })).toBeInTheDocument();
+      expect(screen.queryByText('Bad Request')).not.toBeInTheDocument();
+    });
+
+    it('shows the missing-keys error once fxa_status has answered', () => {
+      renderSigninRecoveryPhoneContainer(undefined, 'answered');
+      expect(screen.getByText('Bad Request')).toBeInTheDocument();
+    });
   });
 
   describe('pre-render navigation', () => {
@@ -236,7 +259,7 @@ describe('SigninRecoveryPhoneContainer', () => {
     const keysRequiredIntegration = () => {
       const integration =
         createMockSigninOAuthNativeSyncIntegration() as Integration;
-      integration.requiresPasswordForLogin = () => true;
+      integration.wantsKeys = () => true;
       return integration;
     };
 
@@ -294,7 +317,7 @@ describe('SigninRecoveryPhoneContainer', () => {
     it('continues through handleNavigation when keys are not required', async () => {
       const integration =
         createMockSigninOAuthNativeSyncIntegration() as Integration;
-      integration.requiresPasswordForLogin = () => false;
+      integration.wantsKeys = () => false;
       mockReachRouter('/signin_recovery_phone', {
         signinState: {
           ...mockSigninLocationState,
@@ -318,7 +341,7 @@ describe('SigninRecoveryPhoneContainer', () => {
     it('forwards isPasswordlessOtpSignin to handleNavigation for an OTP sign-in', async () => {
       const integration =
         createMockSigninOAuthNativeSyncIntegration() as Integration;
-      integration.requiresPasswordForLogin = () => false;
+      integration.wantsKeys = () => false;
       mockReachRouter('/signin_recovery_phone', {
         signinState: {
           ...mockSigninLocationState,
@@ -338,7 +361,7 @@ describe('SigninRecoveryPhoneContainer', () => {
     it('leaves isPasswordlessOtpSignin unset for a password sign-in', async () => {
       const integration =
         createMockSigninOAuthNativeSyncIntegration() as Integration;
-      integration.requiresPasswordForLogin = () => false;
+      integration.wantsKeys = () => false;
       mockReachRouter('/signin_recovery_phone', {
         signinState: mockSigninLocationState,
         lastFourPhoneDigits: '1234',

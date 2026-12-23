@@ -96,15 +96,7 @@ export function createMockSigninWebIntegration({
     isSync: () => false,
     getService: () => MozServices.Default,
     getClientId: () => undefined,
-    requiresKeys: () => false,
-    wantsKeysIfPasswordEntered: () => false,
     wantsKeys: () => false,
-    requiresPasswordForLogin(supportsKeysOptionalLogin = false) {
-      return (
-        this.requiresKeys() ||
-        (!supportsKeysOptionalLogin && this.wantsKeysIfPasswordEntered())
-      );
-    },
     data: new IntegrationData(new GenericData({})),
     isDesktopSync: () => false,
     isFirefoxClientServiceRelay: () => false,
@@ -135,15 +127,7 @@ export function createMockSigninOAuthNativeSyncIntegration({
   return {
     type,
     isSync: () => isSync,
-    requiresKeys: () => isSync,
-    wantsKeysIfPasswordEntered: () => !isSync,
     wantsKeys: () => true,
-    requiresPasswordForLogin(supportsKeysOptionalLogin = false) {
-      return (
-        this.requiresKeys() ||
-        (!supportsKeysOptionalLogin && this.wantsKeysIfPasswordEntered())
-      );
-    },
     getService: () => MozServices.FirefoxSync,
     getClientId: () => MOCK_CLIENT_ID,
     data: new IntegrationData(new GenericData({})),
@@ -180,15 +164,7 @@ export function createMockSigninOAuthIntegration({
     getService: () => service || MozServices.Default,
     getClientId: () => clientId || MOCK_CLIENT_ID,
     isSync: () => isSync,
-    requiresKeys: () => false,
-    wantsKeysIfPasswordEntered: () => false,
     wantsKeys: () => false,
-    requiresPasswordForLogin(supportsKeysOptionalLogin = false) {
-      return (
-        this.requiresKeys() ||
-        (!supportsKeysOptionalLogin && this.wantsKeysIfPasswordEntered())
-      );
-    },
     wantsLogin: () => false,
     wantsTwoStepAuthentication: () => false,
     isDesktopSync: () => isSync,
@@ -225,15 +201,7 @@ export function createMockSigninOAuthNativeIntegration({
     type: IntegrationType.OAuthNative,
     getService: () => service,
     isSync: () => isSync,
-    requiresKeys: () => isSync,
-    wantsKeysIfPasswordEntered: () => isRelay || isSmartWindow || isVpn,
-    wantsKeys: () => true,
-    requiresPasswordForLogin(supportsKeysOptionalLogin = false) {
-      return (
-        this.requiresKeys() ||
-        (!supportsKeysOptionalLogin && this.wantsKeysIfPasswordEntered())
-      );
-    },
+    wantsKeys: () => isSync || isRelay || isSmartWindow || isVpn,
     wantsLogin: () => false,
     wantsTwoStepAuthentication: () => false,
     isDesktopSync: () => isSync && !isMobile,
@@ -375,7 +343,6 @@ export type SubjectProps = Partial<SigninProps> & {
   cachedSigninHandler?: CachedSigninHandler;
   supportsKeysOptionalLogin?: boolean;
   /** Read by SigninDecider's mobile authorization gate, not by the views. */
-  isSignedIntoFirefox?: boolean;
   passwordlessSupported?: boolean;
   skipPasswordlessRedirect?: boolean;
   /**
@@ -402,7 +369,6 @@ export const Subject = ({
   cachedSigninHandler = mockCachedSigninHandler,
   sendUnblockEmailHandler = mockSendUnblockEmailHandler,
   finishOAuthFlowHandler = mockFinishOAuthFlowHandler,
-  isSignedIntoFirefox = false,
   hasBrowserAccount = false,
   supportsKeysOptionalLogin = false,
   passkeyEnabled = false,
@@ -438,7 +404,6 @@ export const Subject = ({
             avatarData,
             avatarLoading,
             useFxAStatusResult,
-            isSignedIntoFirefox,
             hasBrowserAccount,
             ...props,
           }}

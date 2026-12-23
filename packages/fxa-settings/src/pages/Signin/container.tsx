@@ -153,7 +153,6 @@ const SigninContainer = ({
   serviceName,
   flowQueryParams,
   useFxAStatusResult,
-  isSignedIntoFirefox = false,
   hasBrowserAccount = false,
   setCurrentSplitLayout,
 }: {
@@ -161,7 +160,6 @@ const SigninContainer = ({
   serviceName: MozServices;
   flowQueryParams?: QueryParams;
   useFxAStatusResult: UseFxAStatusResult;
-  isSignedIntoFirefox?: boolean;
   hasBrowserAccount?: boolean;
   setCurrentSplitLayout?: (value: boolean) => void;
 }) => {
@@ -727,7 +725,6 @@ const SigninContainer = ({
         localizedSuccessBannerDescription,
         flowQueryParams,
         useFxAStatusResult,
-        isSignedIntoFirefox,
         hasBrowserAccount,
         setCurrentSplitLayout,
         passwordlessSupported: accountStatus.passwordlessSupported,

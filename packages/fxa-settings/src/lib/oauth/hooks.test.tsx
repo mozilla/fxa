@@ -445,7 +445,7 @@ describe('useFinishOAuthFlowHandler redirect and state', () => {
 describe('useOAuthKeysCheck', () => {
   const integration = {
     type: IntegrationType.OAuthNative,
-    requiresKeys: () => true,
+    wantsKeys: () => true,
   };
   const keysCheckError = (...args: Parameters<typeof useOAuthKeysCheck>) =>
     renderHook(() => useOAuthKeysCheck(...args)).result.current
@@ -478,7 +478,7 @@ describe('useOAuthKeysCheck', () => {
 
   it('stays silent without tokens when keys are not required', () => {
     expect(
-      keysCheckError({ ...integration, requiresKeys: () => false })
+      keysCheckError({ ...integration, wantsKeys: () => false })
     ).toBeNull();
   });
 });

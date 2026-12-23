@@ -315,7 +315,7 @@ describe('PageSigninRecoveryCode', () => {
   describe('passwordless redirect to set_password when keys are required', () => {
     const keysRequiredIntegration = () => {
       const integration = createMockSigninOAuthNativeSyncIntegration();
-      integration.requiresPasswordForLogin = () => true;
+      integration.wantsKeys = () => true;
       return integration;
     };
     const submitSuccess = () =>
@@ -339,7 +339,6 @@ describe('PageSigninRecoveryCode', () => {
               navigateToRecoveryPhone={jest.fn()}
               signinState={{ ...mockSigninLocationState, [marker]: true }}
               submitRecoveryCode={submitSuccess()}
-              supportsKeysOptionalLogin={false}
             />
           </MemoryRouter>
         );
@@ -366,7 +365,7 @@ describe('PageSigninRecoveryCode', () => {
         .spyOn(SigninUtils, 'handleNavigation')
         .mockResolvedValue({ error: undefined });
       const integration = createMockSigninOAuthNativeSyncIntegration();
-      integration.requiresPasswordForLogin = () => false;
+      integration.wantsKeys = () => false;
 
       renderWithLocalizationProvider(
         <MemoryRouter>
@@ -379,7 +378,6 @@ describe('PageSigninRecoveryCode', () => {
               isPasswordlessOtpSignin: true,
             }}
             submitRecoveryCode={submitSuccess()}
-            supportsKeysOptionalLogin={true}
           />
         </MemoryRouter>
       );
@@ -403,7 +401,7 @@ describe('PageSigninRecoveryCode', () => {
         .spyOn(SigninUtils, 'handleNavigation')
         .mockResolvedValue({ error: undefined });
       const integration = createMockSigninOAuthNativeSyncIntegration();
-      integration.requiresPasswordForLogin = () => false;
+      integration.wantsKeys = () => false;
 
       renderWithLocalizationProvider(
         <MemoryRouter>
@@ -416,7 +414,6 @@ describe('PageSigninRecoveryCode', () => {
               isPasswordlessOtpSignin: true,
             }}
             submitRecoveryCode={submitSuccess()}
-            supportsKeysOptionalLogin={true}
           />
         </MemoryRouter>
       );
@@ -436,7 +433,7 @@ describe('PageSigninRecoveryCode', () => {
         .spyOn(SigninUtils, 'handleNavigation')
         .mockResolvedValue({ error: undefined });
       const integration = createMockSigninOAuthNativeSyncIntegration();
-      integration.requiresPasswordForLogin = () => false;
+      integration.wantsKeys = () => false;
 
       renderWithLocalizationProvider(
         <MemoryRouter>
@@ -446,7 +443,6 @@ describe('PageSigninRecoveryCode', () => {
             navigateToRecoveryPhone={jest.fn()}
             signinState={mockSigninLocationState}
             submitRecoveryCode={submitSuccess()}
-            supportsKeysOptionalLogin={true}
           />
         </MemoryRouter>
       );
@@ -474,7 +470,6 @@ describe('PageSigninRecoveryCode', () => {
               isSignInWithThirdPartyAuth: true,
             }}
             submitRecoveryCode={submitSuccess()}
-            supportsKeysOptionalLogin={false}
           />
         </MemoryRouter>
       );
@@ -505,7 +500,6 @@ describe('PageSigninRecoveryCode', () => {
             navigateToRecoveryPhone={jest.fn()}
             signinState={mockSigninLocationState}
             submitRecoveryCode={submitSuccess()}
-            supportsKeysOptionalLogin={false}
           />
         </MemoryRouter>
       );

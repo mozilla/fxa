@@ -7,6 +7,7 @@ import * as ConfirmSignupCodeModule from './index';
 import * as ModelsModule from '../../../models';
 import * as HooksModule from '../../../lib/oauth/hooks';
 import * as OAuthFlowRecoveryModule from '../../../lib/hooks/useOAuthFlowRecovery';
+import type { FxAStatusState } from '../../../lib/hooks/useFxAStatus';
 import * as CacheModule from '../../../lib/cache';
 import * as SentryModule from '@fxa/shared/sentry-browser';
 import * as ReactUtils from 'fxa-react/lib/utils';
@@ -114,7 +115,6 @@ function applyMocks() {
 
   integration = {
     type: ModelsModule.IntegrationType.OAuthWeb,
-    requiresKeys: () => false,
     wantsKeys: () => false,
     getCmsInfo: () => undefined,
   } as Integration;
@@ -157,12 +157,13 @@ function applyMocks() {
   });
 }
 
-async function render() {
+async function render(fxaStatusState?: FxAStatusState) {
   renderWithLocalizationProvider(
     <MemoryRouter>
       <SignupConfirmCodeContainer
         {...{
           integration,
+          fxaStatusState,
         }}
         flowQueryParams={{ flowId: MOCK_FLOW_ID }}
       />
@@ -302,7 +303,6 @@ describe('confirm-signup-container', () => {
     it('renders error component when value is undefined for non-OAuthNative', () => {
       integration = {
         type: ModelsModule.IntegrationType.OAuthWeb,
-        requiresKeys: () => true,
         wantsKeys: () => true,
         getCmsInfo: () => undefined,
       } as Integration;
@@ -318,10 +318,44 @@ describe('confirm-signup-container', () => {
   });
 
   describe('useOAuthFlowRecovery', () => {
+    it.each<[FxAStatusState, number]>([
+      ['pending', 0],
+      ['answered', 1],
+    ])(
+      'with fxa_status %s, restarts the OAuth flow for missing keys %d times',
+      async (fxaStatusState, restarts) => {
+        integration = {
+          type: ModelsModule.IntegrationType.OAuthNative,
+          wantsKeys: () => true,
+          getCmsInfo: () => undefined,
+        } as Integration;
+        mockSensitiveDataClient.AuthData = {
+          keyFetchToken: undefined,
+          unwrapBKey: undefined,
+        };
+        const attemptOAuthFlowRecovery = jest
+          .fn()
+          .mockResolvedValue({ success: false });
+        jest
+          .spyOn(OAuthFlowRecoveryModule, 'useOAuthFlowRecovery')
+          .mockReturnValue({
+            isRecovering: false,
+            recoveryFailed: false,
+            attemptOAuthFlowRecovery,
+          });
+
+        render(fxaStatusState);
+
+        await waitFor(() =>
+          expect(screen.getByText('loading spinner mock')).toBeInTheDocument()
+        );
+        expect(attemptOAuthFlowRecovery).toHaveBeenCalledTimes(restarts);
+      }
+    );
+
     it('navigates to signin with error when recovery fails for OAuthNative', async () => {
       integration = {
         type: ModelsModule.IntegrationType.OAuthNative,
-        requiresKeys: () => true,
         wantsKeys: () => true,
         getCmsInfo: () => undefined,
       } as Integration;

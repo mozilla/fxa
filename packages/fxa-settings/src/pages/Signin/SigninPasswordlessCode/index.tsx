@@ -74,7 +74,6 @@ const SigninPasswordlessCode = ({
   hasPasskey,
   hasBrowserAccount = false,
   resendCountdownSeconds = 0,
-  useFxAStatusResult,
 }: SigninPasswordlessCodeProps) => {
   usePageViewEvent(viewName, REACT_ENTRYPOINT);
   const authClient = useAuthClient();
@@ -104,7 +103,6 @@ const SigninPasswordlessCode = ({
     flowQueryParams,
     surface: 'login_otp',
     isButtonVisible: showPasskeySignin,
-    supportsKeysOptionalLogin: useFxAStatusResult.supportsKeysOptionalLogin,
   });
 
   const [localizedErrorBannerMessage, setLocalizedErrorBannerMessage] =
@@ -308,9 +306,7 @@ const SigninPasswordlessCode = ({
         isSync: integration.isSync(),
         isFirefoxNonSync: integration.isFirefoxNonSync(),
         mergePromptPassed: false,
-        requiresPassword: integration.requiresPasswordForLogin(
-          useFxAStatusResult.supportsKeysOptionalLogin
-        ),
+        requiresPassword: integration.wantsKeys(),
         isTotpAccount: result.verificationMethod === 'totp-2fa',
         isSyncDesktopV3: isSyncDesktopV3Integration(integration),
         isOAuth: isOAuthIntegration(integration),
@@ -344,11 +340,10 @@ const SigninPasswordlessCode = ({
       }
 
       switch (route) {
-        // Flows that need encryption keys (unwrapBKey) require a password first:
-        // Sync always, and non-Sync Firefox clients that want keys (e.g. VPN) when
-        // the browser hasn't decoupled Sync. Route to set_password without sending
-        // any web channel messages — they're sent after the password is created,
-        // once keys are available. TOTP accounts must verify first
+        // Flows that need encryption keys (unwrapBKey), i.e. any request for the
+        // Sync scope, require a password first. Route to set_password without
+        // sending any web channel messages — they're sent after the password is
+        // created, once keys are available. TOTP accounts must verify first
         // since /password/create requires a verifiedSessionToken.
         case 'totp-code':
         case 'set-password': {

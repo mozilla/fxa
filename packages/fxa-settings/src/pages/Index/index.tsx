@@ -69,7 +69,6 @@ export const Index = ({
     flowQueryParams,
     surface: 'emailfirst',
     isButtonVisible: showPasskeySignin,
-    supportsKeysOptionalLogin: useFxAStatusResult.supportsKeysOptionalLogin,
   });
   // Only one error belongs on the card at a time: starting a sign-in method
   // dismisses the error left by the previous one.

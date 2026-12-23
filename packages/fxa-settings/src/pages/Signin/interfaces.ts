@@ -37,10 +37,7 @@ export type SigninUnblockIntegration = Pick<
   | 'getClientId'
   | 'wantsTwoStepAuthentication'
   | 'clientInfo'
-  | 'requiresKeys'
-  | 'wantsKeysIfPasswordEntered'
   | 'wantsKeys'
-  | 'requiresPasswordForLogin'
   | 'data'
   | 'isDesktopSync'
   | 'isFirefoxClientServiceRelay'
@@ -63,10 +60,7 @@ export type SigninIntegration =
       | 'isSync'
       | 'getService'
       | 'getClientId'
-      | 'requiresKeys'
-      | 'wantsKeysIfPasswordEntered'
       | 'wantsKeys'
-      | 'requiresPasswordForLogin'
       | 'data'
       | 'isDesktopSync'
       | 'isFirefoxClientServiceRelay'
@@ -89,10 +83,7 @@ export type SigninOAuthIntegration = Pick<
   | 'getService'
   | 'getClientId'
   | 'wantsTwoStepAuthentication'
-  | 'requiresKeys'
-  | 'wantsKeysIfPasswordEntered'
   | 'wantsKeys'
-  | 'requiresPasswordForLogin'
   | 'wantsLogin'
   | 'data'
   | 'isDesktopSync'
@@ -154,12 +145,9 @@ export interface SigninCachedProps extends SigninSharedProps {
   onSessionExpired: (localizedErrorMessage: string) => void;
   /** The facts of CACHED_SESSION_EXPIRED in the entry flow of the auth machine. */
   signinViewFacts?: SigninViewFacts;
-  supportsKeysOptionalLogin?: boolean;
 }
 
-export type SigninAlternativeAuthOptionsProps = SigninSharedProps & {
-  supportsKeysOptionalLogin?: boolean;
-};
+export type SigninAlternativeAuthOptionsProps = SigninSharedProps;
 
 export type BeginSigninHandler = (
   email: string,
@@ -289,11 +277,6 @@ export interface NavigationOptions {
   showSignupConfirmedSync?: boolean;
   syncHidePromoAfterLogin?: boolean;
   isSessionAALUpgrade?: boolean;
-  // Browser "keys optional" capability (Sync decoupled from other services,
-  // Fx desktop 147+). When false, a non-Sync Firefox client that wants keys
-  // (e.g. Android VPN) must set a password before keys can be derived. Used together
-  // with `requiresPasswordForLogin` to decide the set_password redirect.
-  supportsKeysOptionalLogin?: boolean;
   handleFxaLogin?: boolean;
   handleFxaOAuthLogin?: boolean;
   syncEngines?: {

@@ -144,7 +144,6 @@ function resetMockAuthClient() {
 function render(
   props: Partial<SigninPasswordlessCodeProps> & {
     isSignup?: boolean;
-    supportsKeysOptionalLogin?: boolean;
   } = {}
 ) {
   if (!props.integration) {
@@ -728,7 +727,7 @@ describe('SigninPasswordlessCode page', () => {
       integration.isSync = jest.fn().mockReturnValue(true);
       // Sync requires keys, so a passwordless sign-in must set a password
       // (passwordless TOTP accounts verify via email first).
-      integration.requiresKeys = jest.fn().mockReturnValue(true);
+      integration.wantsKeys = jest.fn().mockReturnValue(true);
 
       render({ integration, isSignup: false });
       await submitCode();
@@ -833,7 +832,7 @@ describe('SigninPasswordlessCode page', () => {
 
         const integration = createMockSigninWebIntegration();
         integration.isSync = jest.fn().mockReturnValue(true);
-        integration.requiresKeys = jest.fn().mockReturnValue(true);
+        integration.wantsKeys = jest.fn().mockReturnValue(true);
 
         render({ integration, isSignup: false });
         await submitCode();
@@ -867,7 +866,7 @@ describe('SigninPasswordlessCode page', () => {
 
         const integration = createMockSigninWebIntegration();
         integration.isSync = jest.fn().mockReturnValue(true);
-        integration.requiresKeys = jest.fn().mockReturnValue(true);
+        integration.wantsKeys = jest.fn().mockReturnValue(true);
 
         render({ integration, isSignup: false });
         await submitCode();
@@ -888,7 +887,7 @@ describe('SigninPasswordlessCode page', () => {
 
         const integration = createMockSigninWebIntegration();
         integration.isSync = jest.fn().mockReturnValue(true);
-        integration.requiresKeys = jest.fn().mockReturnValue(true);
+        integration.wantsKeys = jest.fn().mockReturnValue(true);
 
         render({ integration, isSignup: true });
         await submitCode();
@@ -918,9 +917,7 @@ describe('SigninPasswordlessCode page', () => {
         });
         // Relay doesn't request keys, so no set_password detour — it flows
         // through handleNavigation.
-        integration.wantsKeysIfPasswordEntered = jest
-          .fn()
-          .mockReturnValue(false);
+        integration.wantsKeys = () => false;
 
         render({ integration, isSignup: false });
         await submitCode();
@@ -939,9 +936,7 @@ describe('SigninPasswordlessCode page', () => {
         });
       });
 
-      // "keys not optional" = Firefox where Sync isn't decoupled: desktop
-      // before 147, and Mobile as of Firefox 153.
-      it('redirects to set password for a non-Sync VPN signin that needs keys when keys are not optional', async () => {
+      it('redirects to set password for a non-Sync VPN signin when keys are required', async () => {
         mockEnsureCanLinkAcountOrRedirect = jest.fn().mockResolvedValue(true);
 
         const integration = createMockSigninOAuthNativeIntegration({
@@ -949,11 +944,7 @@ describe('SigninPasswordlessCode page', () => {
           isSync: false,
         });
 
-        render({
-          integration,
-          isSignup: false,
-          supportsKeysOptionalLogin: false,
-        });
+        render({ integration, isSignup: false });
         await submitCode();
 
         await waitFor(() => {
@@ -970,19 +961,16 @@ describe('SigninPasswordlessCode page', () => {
         expect(mockHandleNavigation).not.toHaveBeenCalled();
       });
 
-      it('continues through handleNavigation for a non-Sync VPN signin when the browser supports keys-optional login', async () => {
+      it('continues through handleNavigation for a non-Sync VPN signin when keys are not required', async () => {
         mockEnsureCanLinkAcountOrRedirect = jest.fn().mockResolvedValue(true);
 
         const integration = createMockSigninOAuthNativeIntegration({
           service: OAuthNativeServices.Vpn,
           isSync: false,
         });
+        integration.wantsKeys = () => false;
 
-        render({
-          integration,
-          isSignup: false,
-          supportsKeysOptionalLogin: true,
-        });
+        render({ integration, isSignup: false });
         await submitCode();
 
         await waitFor(() => {
