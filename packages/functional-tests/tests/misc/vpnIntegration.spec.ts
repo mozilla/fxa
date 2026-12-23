@@ -61,7 +61,8 @@ test.describe('vpn integration', () => {
 
   test('passwordless VPN + Sync signin on Android routes to set password when Sync is not decoupled', async ({
     target,
-    pages: { page, signin, signinPasswordlessCode },
+    // Signs in to Firefox itself, which would leak into later tests in a shared browser.
+    syncOAuthBrowserPages: { page, signin, signinPasswordlessCode },
     testAccountTracker,
   }) => {
     const { email, password } = await testAccountTracker.signUpPasswordless();
