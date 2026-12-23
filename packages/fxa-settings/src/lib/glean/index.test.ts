@@ -28,6 +28,7 @@ import * as cadFirefox from './web/cadFirefox';
 import * as cadMobilePairUseApp from './web/cadMobilePairUseApp';
 import * as cadRedirectDesktop from './web/cadRedirectDesktop';
 import * as cadRedirectMobile from './web/cadRedirectMobile';
+import * as footer from './web/footer';
 import { userIdSha256, userId } from './web/account';
 import { oauthClientId, service } from './web/relyingParty';
 import {
@@ -968,6 +969,21 @@ describe('lib/glean', () => {
         sinon.assert.calledOnce(setEventNameStub);
         sinon.assert.calledWith(setEventNameStub, 'banner_view');
         sinon.assert.calledWith(setEventReasonStub, 'passkey_signin_trouble');
+      });
+    });
+
+    describe('footer', () => {
+      it('records footer_theme_change with the page and theme', async () => {
+        const spy = sandbox.spy(footer.themeChange, 'record');
+        GleanMetrics.footer.themeChange({
+          event: { page: 'auth', theme: 'dark' },
+        });
+        await GleanMetrics.isDone();
+        sinon.assert.calledWith(setEventNameStub, 'footer_theme_change');
+        sinon.assert.calledOnceWithExactly(spy, {
+          page: 'auth',
+          theme: 'dark',
+        });
       });
     });
 

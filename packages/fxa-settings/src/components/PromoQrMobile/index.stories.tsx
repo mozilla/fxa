@@ -11,9 +11,6 @@ import { PromoQrMobile } from '.';
 import AppLayout from '../AppLayout/storybook';
 import { PromoQrAnchorContext } from '../AppLayout';
 import { NimbusContext } from '../../models/contexts/NimbusContext';
-import { AppContext } from '../../models';
-import { mockAppContext } from '../../models/mocks';
-import { getDefault } from '../../lib/config';
 
 export default {
   title: 'Components/PromoQrMobile',
@@ -63,77 +60,52 @@ export const TreatmentB = story('treatment-b');
 // Three lines, the longest string in the experiment.
 export const TreatmentA = story('treatment-a');
 
-export const WithCardAppLayout = () => (
-  <MemoryRouter initialEntries={['/']}>
-    <AppLayout>
-      <h1 className="card-header">Sign in</h1>
-      <p className="mt-2">Continue to account settings</p>
-    </AppLayout>
-    {withBranch('treatment-a', <PromoQrMobile integration={webIntegration} />)}
-  </MemoryRouter>
-);
-
-// The unifiedFooter flag on, so the promo portals into AppLayout's anchor above the footer.
-const UnifiedFooterStory = ({
+// Wires the promo anchor, so with the Footer toolbar on "Nova (Settings and auth)" the promo rides above the footer.
+const AppLayoutStory = ({
   splitLayout,
   children,
 }: {
   splitLayout?: boolean;
   children: React.ReactNode;
 }) => {
-  const config = getDefault();
   const [anchor, setAnchor] = useState<HTMLDivElement | null>(null);
   return (
-    <AppContext.Provider
-      value={mockAppContext({
-        config: {
-          ...config,
-          featureFlags: {
-            ...config.featureFlags,
-            unifiedFooter: true,
-            showLocaleToggle: true,
-          },
-          darkMode: { enabled: true },
-        },
-      })}
-    >
-      <MemoryRouter initialEntries={['/']}>
-        <PromoQrAnchorContext.Provider value={setAnchor}>
-          <AppLayout splitLayout={splitLayout}>{children}</AppLayout>
-        </PromoQrAnchorContext.Provider>
-        {withBranch(
-          'treatment-a',
-          <PromoQrMobile integration={webIntegration} anchor={anchor} />
-        )}
-      </MemoryRouter>
-    </AppContext.Provider>
+    <MemoryRouter initialEntries={['/']}>
+      <PromoQrAnchorContext.Provider value={setAnchor}>
+        <AppLayout splitLayout={splitLayout}>{children}</AppLayout>
+      </PromoQrAnchorContext.Provider>
+      {withBranch(
+        'treatment-a',
+        <PromoQrMobile integration={webIntegration} anchor={anchor} />
+      )}
+    </MemoryRouter>
   );
 };
 
-export const WithUnifiedFooter = () => (
-  <UnifiedFooterStory>
+export const WithCardAppLayout = () => (
+  <AppLayoutStory>
     <h1 className="card-header">Sign in</h1>
     <p className="mt-2">Continue to account settings</p>
-  </UnifiedFooterStory>
+  </AppLayoutStory>
 );
 
-// Taller than the screen: the promo stays 2rem above the screen bottom, then rests 2rem above the footer.
-export const WithUnifiedFooterLongContent = () => (
-  <UnifiedFooterStory>
+// Taller than the screen: with the Nova auth footer, the promo stays 2rem above the screen bottom, then rests 2rem above the footer.
+export const WithCardAppLayoutLongContent = () => (
+  <AppLayoutStory>
     <h1 className="card-header">Sign in</h1>
     {Array.from({ length: 30 }, (_, i) => (
       <p key={i} className="mt-2">
         Paragraph {i + 1} of page content.
       </p>
     ))}
-  </UnifiedFooterStory>
+  </AppLayoutStory>
 );
 
-export const WithUnifiedFooterSplitLayout = () => (
-  <UnifiedFooterStory splitLayout>
+export const WithSplitAppLayout = () => (
+  <AppLayoutStory splitLayout>
     <h1 className="card-header">Sign in</h1>
     <p className="mt-2">Continue to account settings</p>
-  </UnifiedFooterStory>
+  </AppLayoutStory>
 );
 
 export const DesktopSync = () => (

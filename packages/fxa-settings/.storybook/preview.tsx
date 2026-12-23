@@ -4,9 +4,15 @@
 
 import '../src/styles/tailwind.out.css';
 import './design-guide/design-guide.css';
-import { ReactNode, useEffect } from 'react';
+import { ReactNode, useContext, useEffect } from 'react';
 import type { Decorator } from '@storybook/react';
 import { ThemeProvider, useTheme } from '../src/models/contexts/ThemeContext';
+import { AppContext } from '../src/models/contexts/AppContext';
+import { getDefault } from '../src/lib/config';
+import {
+  storybookNovaFooter,
+  withStorybookNovaFooter,
+} from '../src/models/mocks';
 
 const ThemeSync = ({
   theme,
@@ -64,6 +70,37 @@ export const globalTypes = {
       dynamicTitle: true,
     },
   },
+  footer: {
+    name: 'Footer',
+    description:
+      'Footer shown by AppLayout and SettingsLayout; Nova needs Nova on',
+    defaultValue: 'legacy',
+    toolbar: {
+      icon: 'component',
+      title: 'Footer',
+      items: [
+        { value: 'legacy', title: 'Footer: Legacy' },
+        { value: 'nova', title: 'Footer: Nova (Settings only)' },
+        { value: 'nova-auth', title: 'Footer: Nova (Settings and auth)' },
+      ],
+      dynamicTitle: true,
+    },
+  },
+};
+
+// Covers stories with no AppContext; mockAppContext() covers the rest.
+const NovaFooterOn = ({ children }: { children: ReactNode }) => {
+  const context = useContext(AppContext);
+  return (
+    <AppContext.Provider
+      value={{
+        ...context,
+        config: withStorybookNovaFooter(context.config ?? getDefault()),
+      }}
+    >
+      {children}
+    </AppContext.Provider>
+  );
 };
 
 export const decorators: Decorator[] = [
@@ -87,6 +124,18 @@ export const decorators: Decorator[] = [
     document.documentElement.dataset.theme =
       context.globals['nova'] === 'on' ? 'nova' : '';
     return <Story />;
+  },
+  (Story, context) => {
+    // Set during render, before stories call mockAppContext().
+    const footer = context.globals['footer'];
+    storybookNovaFooter.auth = footer === 'nova-auth';
+    storybookNovaFooter.on = footer === 'nova' || storybookNovaFooter.auth;
+    if (!storybookNovaFooter.on) return <Story />;
+    return (
+      <NovaFooterOn>
+        <Story />
+      </NovaFooterOn>
+    );
   },
 ];
 

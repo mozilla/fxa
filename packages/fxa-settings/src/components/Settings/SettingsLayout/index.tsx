@@ -6,9 +6,11 @@ import React from 'react';
 import HeaderLockup from '../HeaderLockup';
 import ContentSkip from '../ContentSkip';
 import Footer from 'fxa-react/components/Footer';
-import UnifiedFooter from '../../Footer';
+import NovaFooter from '../../Footer';
 import { AlertBar } from '../AlertBar';
+import { DarkModeNotice } from '../DarkModeNotice';
 import { useConfig } from '../../../models/hooks';
+import { isNovaTheme } from '../../../lib/nova';
 import { LocaleToggle } from '../../LocaleToggle';
 import { DarkModeToggle } from '../../DarkModeToggle';
 
@@ -30,11 +32,12 @@ export const SettingsLayout = ({ children }: SettingsLayoutProps) => {
       <div className="max-w-screen-desktopXl flex-1 w-full mx-auto tablet:px-20 desktop:px-12">
         <main id="main" data-testid="main" className="w-full">
           <AlertBar />
+          <DarkModeNotice />
           {children}
         </main>
       </div>
-      {config.featureFlags?.unifiedFooter ? (
-        <UnifiedFooter className="mt-16" />
+      {config.featureFlags?.novaFooter && isNovaTheme() ? (
+        <NovaFooter page="settings" className="mt-16" />
       ) : (
         <Footer
           showLocaleToggle={config.featureFlags?.showLocaleToggle}

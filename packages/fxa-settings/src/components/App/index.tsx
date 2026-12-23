@@ -59,7 +59,10 @@ import { AuthMachineProvider } from '../../lib/auth-machine/AuthMachineProvider'
 import type { EffectEnv } from '../../lib/auth-machine/effects';
 import { buildAuthMachineFacts } from '../../lib/auth-machine/facts';
 import { AUTH_MACHINE_SLICES } from '../../lib/auth-machine/slices';
-import AppLayout, { PromoQrAnchorContext } from '../AppLayout';
+import AppLayout, {
+  FooterHiddenContext,
+  PromoQrAnchorContext,
+} from '../AppLayout';
 import { PromoQrMobile } from '../PromoQrMobile';
 import { hardNavigate } from 'fxa-react/lib/utils';
 import { registerNavigate } from '../../lib/utilities';
@@ -545,6 +548,9 @@ export const App = ({ flowQueryParams }: { flowQueryParams: QueryParams }) => {
     !!window.location.pathname?.startsWith('/pair') &&
     getPairingChannelHashParams()?.get('v') === '2';
 
+  // Firefox mobile web views have their own chrome, and the client is unknown until the integration loads.
+  const hideNovaFooter = !integration || integration.isFirefoxMobileClient();
+
   // Fail fast: if the OAuth client-info fetch in useClientInfoState exhausted its
   // retries, surface the user-facing error immediately rather than waiting downstream
   // failures to occur.
@@ -557,10 +563,13 @@ export const App = ({ flowQueryParams }: { flowQueryParams: QueryParams }) => {
     try {
       integration.checkClientInfo();
     } catch (err: any) {
+      // Without client info, a mobile client can't be ruled out.
       return (
-        <Suspense fallback={<AppLayout loading />}>
-          <OAuthDataError error={err} />
-        </Suspense>
+        <FooterHiddenContext.Provider value>
+          <Suspense fallback={<AppLayout loading />}>
+            <OAuthDataError error={err} />
+          </Suspense>
+        </FooterHiddenContext.Provider>
       );
     }
   }
@@ -575,7 +584,9 @@ export const App = ({ flowQueryParams }: { flowQueryParams: QueryParams }) => {
     return window.location.pathname?.includes('/settings') ? (
       <LoadingSpinner fullScreen />
     ) : (
-      <AppLayout cmsInfo={integration?.getCmsInfo()} loading />
+      <FooterHiddenContext.Provider value={hideNovaFooter}>
+        <AppLayout cmsInfo={integration?.getCmsInfo()} loading />
+      </FooterHiddenContext.Provider>
     );
   }
 
@@ -583,49 +594,51 @@ export const App = ({ flowQueryParams }: { flowQueryParams: QueryParams }) => {
 
   return (
     <SwitchIntegrationContext.Provider value={bumpIntegrationVersion}>
-      <Suspense
-        fallback={
-          <AppLayout
-            cmsInfo={cmsInfo}
-            loading
-            splitLayout={currentSplitLayout}
-          />
-        }
-      >
-        <Routes>
-          <Route
-            path="/settings/*"
-            element={
-              <Suspense fallback={<LoadingSpinner fullScreen />}>
-                <SettingsRoutes
+      <FooterHiddenContext.Provider value={hideNovaFooter}>
+        <Suspense
+          fallback={
+            <AppLayout
+              cmsInfo={cmsInfo}
+              loading
+              splitLayout={currentSplitLayout}
+            />
+          }
+        >
+          <Routes>
+            <Route
+              path="/settings/*"
+              element={
+                <Suspense fallback={<LoadingSpinner fullScreen />}>
+                  <SettingsRoutes
+                    {...{
+                      isSignedIn,
+                      integration,
+                      isSignedIntoFirefox,
+                      browserHasSyncKey,
+                      setCurrentSplitLayout,
+                    }}
+                  />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/*"
+              element={
+                <AuthAndAccountSetupRoutes
                   {...{
                     isSignedIn,
                     integration,
+                    flowQueryParams: updatedFlowQueryParams,
                     isSignedIntoFirefox,
-                    browserHasSyncKey,
+                    hasBrowserAccount,
                     setCurrentSplitLayout,
                   }}
                 />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/*"
-            element={
-              <AuthAndAccountSetupRoutes
-                {...{
-                  isSignedIn,
-                  integration,
-                  flowQueryParams: updatedFlowQueryParams,
-                  isSignedIntoFirefox,
-                  hasBrowserAccount,
-                  setCurrentSplitLayout,
-                }}
-              />
-            }
-          />
-        </Routes>
-      </Suspense>
+              }
+            />
+          </Routes>
+        </Suspense>
+      </FooterHiddenContext.Provider>
     </SwitchIntegrationContext.Provider>
   );
 };

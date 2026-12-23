@@ -52,7 +52,7 @@ export const PromoQrMobile = ({
   integration: PromoQrMobileIntegration;
   promoQrImageUrl?: string | null;
   cmsLoading?: boolean;
-  /** AppLayout's element above the unified footer; without it the promo is pinned to the viewport. */
+  /** AppLayout's element above the Nova footer; without it the promo is pinned to the viewport. */
   anchor?: HTMLElement | null;
 }) => {
   const location = useLocation();

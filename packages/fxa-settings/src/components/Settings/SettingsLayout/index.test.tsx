@@ -7,6 +7,11 @@ import { mockAppContext, renderWithRouter } from '../../../models/mocks';
 import { getDefault } from '../../../lib/config';
 import { SETTINGS_PATH } from '../../../constants';
 import SettingsLayout from '.';
+import { ThemeContext } from '../../../models/contexts/ThemeContext';
+
+afterEach(() => {
+  delete document.documentElement.dataset.theme;
+});
 
 it('renders the app with children', async () => {
   const { router } = renderWithRouter(
@@ -29,7 +34,8 @@ it('renders the app with children', async () => {
   );
 });
 
-it('renders the unified footer with the Help link when the flag is on', () => {
+it('renders the Nova footer with the Settings links when the flag is on', () => {
+  document.documentElement.dataset.theme = 'nova';
   const config = getDefault();
   renderWithRouter(
     <SettingsLayout>
@@ -39,22 +45,26 @@ it('renders the unified footer with the Help link when the flag is on', () => {
     mockAppContext({
       config: {
         ...config,
-        featureFlags: { ...config.featureFlags, unifiedFooter: true },
+        featureFlags: { ...config.featureFlags, novaFooter: true },
       },
     })
   );
 
+  const nav = within(screen.getByRole('contentinfo')).getByRole('navigation', {
+    name: 'Footer',
+  });
   expect(
-    within(screen.getByRole('contentinfo')).getByRole('link', {
-      name: /Help/,
-    })
-  ).toHaveAttribute(
-    'href',
-    'https://support.mozilla.org/products/mozilla-account'
-  );
+    within(nav)
+      .getAllByRole('link')
+      .map((link) => link.getAttribute('href'))
+  ).toEqual([
+    'https://www.mozilla.org/about/legal/terms/services/',
+    'https://www.mozilla.org/privacy/websites/',
+  ]);
 });
 
-it('gives the unified footer a top margin when the flag is on', () => {
+it('gives the Nova footer a top margin when the flag is on', () => {
+  document.documentElement.dataset.theme = 'nova';
   const config = getDefault();
   renderWithRouter(
     <SettingsLayout>
@@ -64,10 +74,53 @@ it('gives the unified footer a top margin when the flag is on', () => {
     mockAppContext({
       config: {
         ...config,
-        featureFlags: { ...config.featureFlags, unifiedFooter: true },
+        featureFlags: { ...config.featureFlags, novaFooter: true },
       },
     })
   );
 
   expect(screen.getByRole('contentinfo')).toHaveClass('mt-16');
+});
+
+it('keeps the legacy footer when the Nova theme is off', () => {
+  const config = getDefault();
+  renderWithRouter(
+    <SettingsLayout>
+      <p>Hello, world!</p>
+    </SettingsLayout>,
+    {},
+    mockAppContext({
+      config: {
+        ...config,
+        featureFlags: { ...config.featureFlags, novaFooter: true },
+      },
+    })
+  );
+
+  expect(
+    within(screen.getByRole('contentinfo')).queryByRole('navigation')
+  ).not.toBeInTheDocument();
+});
+
+it('shows the dark mode notice inside the main content', async () => {
+  localStorage.clear();
+  renderWithRouter(
+    <ThemeContext.Provider
+      value={{
+        themePreference: 'system',
+        effectiveTheme: 'dark',
+        setThemePreference: jest.fn(),
+      }}
+    >
+      <SettingsLayout>
+        <p>Hello, world!</p>
+      </SettingsLayout>
+    </ThemeContext.Provider>
+  );
+
+  expect(screen.getByTestId('main')).toContainElement(
+    await screen.findByText(
+      'Mozilla account pages now follow your device’s theme preference. You can change the theme at the bottom of the page.'
+    )
+  );
 });

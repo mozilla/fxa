@@ -5,257 +5,274 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
+import GleanMetrics from '../../lib/glean';
 import { Footer } from './index';
 
-const mockSwitchLocale = jest.fn();
-const mockClearLocalePreference = jest.fn();
-
-jest.mock('../../lib/hooks/useLocaleManager', () => ({
-  useLocaleManager: () => ({
-    currentLocale: 'es',
-    availableLocales: [
-      { code: 'en', name: 'English', nativeName: 'English', rtl: false },
-      { code: 'es', name: 'Spanish', nativeName: 'Español', rtl: false },
-      { code: 'he', name: 'Hebrew', nativeName: 'עברית', rtl: true },
-    ],
-    switchLocale: mockSwitchLocale,
-    clearLocalePreference: mockClearLocalePreference,
-    isUsingBrowserDefault: false,
-    isLoading: false,
-  }),
+jest.mock('../../lib/glean', () => ({
+  __esModule: true,
+  default: { footer: { themeChange: jest.fn() } },
 }));
 
 const mockSetThemePreference = jest.fn();
 const mockUseConfig = jest.fn();
+let mockTheme: { themePreference: string; effectiveTheme: string };
 
 jest.mock('../../models', () => ({
   useConfig: () => mockUseConfig(),
   useTheme: () => ({
-    themePreference: 'light',
+    ...mockTheme,
     setThemePreference: mockSetThemePreference,
   }),
   useFtlMsgResolver: () => ({
-    getMsg: (_id: string, fallback: string) => fallback,
+    getMsg: (
+      _id: string,
+      fallback: string,
+      args?: { currentTheme?: string }
+    ) =>
+      args?.currentTheme
+        ? `System default (${args.currentTheme === 'dark' ? 'Dark' : 'Light'})`
+        : fallback,
   }),
 }));
 
-const setFlags = (showLocaleToggle: boolean, darkMode: boolean) =>
-  mockUseConfig.mockReturnValue({
-    featureFlags: { showLocaleToggle },
-    darkMode: { enabled: darkMode },
-  });
+const setDarkMode = (enabled: boolean) =>
+  mockUseConfig.mockReturnValue({ darkMode: { enabled } });
 
-const openPanel = async () => {
-  await userEvent.click(
-    screen.getByRole('button', { name: /^(Language|Theme)/ })
-  );
-  return screen.getByTestId('footer-preferences-panel');
-};
+const hrefs = (nav: HTMLElement) =>
+  within(nav)
+    .getAllByRole('link')
+    .map((link) => link.getAttribute('href'));
 
 describe('Footer', () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    setFlags(true, true);
+    mockTheme = { themePreference: 'system', effectiveTheme: 'light' };
+    setDarkMode(true);
   });
 
-  it('renders a contentinfo landmark with a named nav of three links', () => {
-    renderWithLocalizationProvider(<Footer />);
+  afterEach(() => {
+    Reflect.deleteProperty(window, 'matchMedia');
+  });
 
-    const footer = screen.getByRole('contentinfo');
-    expect(footer).toHaveAttribute('data-testid', 'footer');
-    expect(
-      within(footer).getByRole('link', { name: /Mozilla logo/ })
-    ).toHaveAttribute(
-      'href',
-      'https://www.mozilla.org/about/?utm_source=firefox-accounts&utm_medium=Referral'
-    );
+  it('renders Help then Feedback on auth pages', () => {
+    renderWithLocalizationProvider(<Footer page="auth" />);
 
-    const nav = within(footer).getByRole('navigation', { name: 'Footer' });
-    const links = within(nav).getAllByRole('link');
-    expect(links.map((link) => link.getAttribute('href'))).toEqual([
-      'https://www.mozilla.org/privacy/websites/',
-      'https://www.mozilla.org/about/legal/terms/services/',
+    const nav = screen.getByRole('navigation', { name: 'Help and feedback' });
+    expect(hrefs(nav)).toEqual([
       'https://support.mozilla.org/products/mozilla-account',
+      'https://connect.mozilla.org/',
     ]);
   });
 
-  it('marks each footer link as opening in a new window', () => {
-    renderWithLocalizationProvider(<Footer />);
+  it('renders Terms of Service then Privacy Notice in Settings', () => {
+    renderWithLocalizationProvider(<Footer page="settings" />);
 
     const nav = screen.getByRole('navigation', { name: 'Footer' });
-    expect(
-      within(nav)
-        .getAllByRole('link')
-        .map((link) => link.textContent)
-    ).toEqual([
-      'Website Privacy NoticeOpens in new window',
-      'Terms of ServiceOpens in new window',
-      'HelpOpens in new window',
+    expect(hrefs(nav)).toEqual([
+      'https://www.mozilla.org/about/legal/terms/services/',
+      'https://www.mozilla.org/privacy/websites/',
     ]);
   });
 
-  it('has no preferences button when both toggle flags are off', () => {
-    setFlags(false, false);
-    renderWithLocalizationProvider(<Footer />);
+  it('names the logo link Mozilla', () => {
+    renderWithLocalizationProvider(<Footer page="auth" />);
 
-    expect(screen.queryByRole('button')).not.toBeInTheDocument();
-  });
-
-  it('names the button with the hidden text, the language and the theme', () => {
-    renderWithLocalizationProvider(<Footer />);
-
-    const button = screen.getByRole('button', {
-      name: 'Language and theme Español Light',
-    });
-    expect(within(button).getByText('Español')).toHaveAttribute('lang', 'es');
-  });
-
-  it('opens the panel and points aria-controls at it', async () => {
-    renderWithLocalizationProvider(<Footer />);
-    const button = screen.getByRole('button', { name: /Language and theme/ });
-    expect(button).toHaveAttribute('aria-expanded', 'false');
-    expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
-
-    const panel = await openPanel();
-
-    expect(button).toHaveAttribute('aria-expanded', 'true');
-    expect(button).toHaveAttribute('aria-controls', panel.id);
-  });
-
-  it('closes on Escape and moves focus to the button', async () => {
-    renderWithLocalizationProvider(<Footer />);
-    await openPanel();
-    await userEvent.tab();
-
-    await userEvent.keyboard('{Escape}');
-
-    expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
-    expect(
-      screen.getByRole('button', { name: /Language and theme/ })
-    ).toHaveFocus();
-  });
-
-  it('closes on a click outside', async () => {
-    renderWithLocalizationProvider(
-      <>
-        <p>Outside</p>
-        <Footer />
-      </>
+    expect(screen.getByRole('link', { name: /^Mozilla/ })).toHaveAttribute(
+      'data-testid',
+      'link-mozilla'
     );
-    await openPanel();
+  });
 
-    await userEvent.click(screen.getByText('Outside'));
+  it('gives both logo SVGs a viewBox, so they scale down instead of cropping', () => {
+    renderWithLocalizationProvider(<Footer page="auth" />);
+
+    const logos = screen.getByTestId('link-mozilla').querySelectorAll('svg');
+    expect(Array.from(logos).map((svg) => svg.getAttribute('viewBox'))).toEqual(
+      ['0 0 140 34', '0 0 30 36']
+    );
+  });
+
+  it('offers the theme menu only', () => {
+    renderWithLocalizationProvider(<Footer page="settings" />);
+
+    expect(screen.getAllByRole('combobox')).toEqual([
+      screen.getByRole('combobox', { name: 'Theme' }),
+    ]);
+  });
+
+  it('hides the theme menu when dark mode is off', () => {
+    setDarkMode(false);
+    renderWithLocalizationProvider(<Footer page="settings" />);
 
     expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
   });
 
-  it('labels the language select only through its label', async () => {
-    renderWithLocalizationProvider(<Footer />);
-    await openPanel();
+  it.each([
+    ['system', 'light', 'Light', 'System default (Light)'],
+    ['system', 'dark', 'Dark', 'System default (Dark)'],
+  ])(
+    'theme face follows effectiveTheme (%s, %s)',
+    (themePreference, effectiveTheme, face, systemOption) => {
+      mockTheme = { themePreference, effectiveTheme };
+      window.matchMedia = jest
+        .fn()
+        .mockReturnValue({ matches: effectiveTheme === 'dark' });
+      renderWithLocalizationProvider(<Footer page="settings" />);
 
-    const select = screen.getByRole('combobox', { name: 'Select language' });
-    expect(select).not.toHaveAttribute('aria-label');
-    expect(select).toHaveValue('es');
-    expect(
-      screen.getByRole('option', { name: 'Browser default' })
-    ).not.toHaveAttribute('lang');
-    expect(
-      screen.getByRole('option', { name: 'עברית (Hebrew)' })
-    ).toHaveAttribute('lang', 'he');
-    expect(screen.getByRole('option', { name: 'English' })).toHaveAttribute(
-      'lang',
-      'en'
-    );
-  });
-
-  it('switches to the chosen locale', async () => {
-    renderWithLocalizationProvider(<Footer />);
-    await openPanel();
-
-    await userEvent.selectOptions(
-      screen.getByRole('combobox', { name: 'Select language' }),
-      'he'
-    );
-
-    expect(mockSwitchLocale).toHaveBeenCalledWith('he');
-  });
-
-  it('clears the locale preference for the browser default', async () => {
-    renderWithLocalizationProvider(<Footer />);
-    await openPanel();
-
-    await userEvent.selectOptions(
-      screen.getByRole('combobox', { name: 'Select language' }),
-      'browser-default'
-    );
-
-    expect(mockClearLocalePreference).toHaveBeenCalledTimes(1);
-  });
-
-  const switchAndRemount = async (value: string) => {
-    const { unmount } = renderWithLocalizationProvider(<Footer />);
-    await openPanel();
-    await userEvent.selectOptions(
-      screen.getByRole('combobox', { name: 'Select language' }),
-      value
-    );
-    // The real switch remounts the app through a key change.
-    unmount();
-    return renderWithLocalizationProvider(<Footer />);
-  };
-
-  it.each(['he', 'browser-default'])(
-    'focuses the preferences button after the remount for %s',
-    async (value) => {
-      await switchAndRemount(value);
-      expect(
-        screen.getByRole('button', { name: /^Language and theme/ })
-      ).toHaveFocus();
+      const select = screen.getByRole('combobox', { name: 'Theme' });
+      expect(select.nextElementSibling).toHaveTextContent(face, {
+        normalizeWhitespace: true,
+      });
+      expect(within(select).getAllByRole('option')[0]).toHaveTextContent(
+        systemOption
+      );
     }
   );
 
-  it('does not take focus on a later mount', async () => {
-    const { unmount } = await switchAndRemount('he');
-    unmount();
-    renderWithLocalizationProvider(<Footer />);
-    expect(document.body).toHaveFocus();
+  it('theme face shows Dark for a stored dark preference', () => {
+    mockTheme = { themePreference: 'dark', effectiveTheme: 'dark' };
+    renderWithLocalizationProvider(<Footer page="settings" />);
+
+    const select = screen.getByRole('combobox', { name: 'Theme' });
+    expect(select).toHaveValue('dark');
+    expect(select.nextElementSibling).toHaveTextContent('Dark');
   });
 
-  it('shows a Theme radio group that sets the preference', async () => {
-    renderWithLocalizationProvider(<Footer />);
-    await openPanel();
+  it('system option names the OS theme, not a picked one', () => {
+    // jsdom has no matchMedia, so the OS theme resolves to light.
+    mockTheme = { themePreference: 'dark', effectiveTheme: 'dark' };
+    renderWithLocalizationProvider(<Footer page="settings" />);
 
-    const group = screen.getByRole('group', { name: 'Theme' });
-    expect(within(group).getAllByRole('radio')).toHaveLength(3);
-    expect(within(group).getByRole('radio', { name: 'Light' })).toBeChecked();
+    const select = screen.getByRole('combobox', { name: 'Theme' });
+    expect(within(select).getAllByRole('option')[0]).toHaveTextContent(
+      'System default (Light)'
+    );
+  });
 
-    await userEvent.click(within(group).getByRole('radio', { name: 'Dark' }));
+  it('applies the picked theme', async () => {
+    renderWithLocalizationProvider(<Footer page="settings" />);
+
+    await userEvent.selectOptions(
+      screen.getByRole('combobox', { name: 'Theme' }),
+      'dark'
+    );
+
     expect(mockSetThemePreference).toHaveBeenCalledWith('dark');
   });
 
-  it('shows only the theme group when only dark mode is on', async () => {
-    setFlags(false, true);
-    renderWithLocalizationProvider(<Footer />);
+  describe('metrics', () => {
+    it.each(['auth', 'settings'] as const)(
+      'records the picked theme on the %s footer',
+      async (page) => {
+        renderWithLocalizationProvider(<Footer {...{ page }} />);
 
-    expect(
-      screen.getByRole('button', { name: 'Theme Light' })
-    ).toBeInTheDocument();
-    await openPanel();
+        await userEvent.selectOptions(
+          screen.getByRole('combobox', { name: 'Theme' }),
+          'dark'
+        );
 
-    expect(screen.getByRole('group', { name: 'Theme' })).toBeInTheDocument();
-    expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
+        expect(GleanMetrics.footer.themeChange).toHaveBeenCalledWith({
+          event: { page, theme: 'dark' },
+        });
+      }
+    );
+
+    it.each([
+      { page: 'auth' as const, links: ['footer_help', 'footer_feedback'] },
+      { page: 'settings' as const, links: ['footer_terms', 'footer_privacy'] },
+    ])(
+      'tags the $page footer controls for click tracking',
+      ({ page, links }) => {
+        renderWithLocalizationProvider(<Footer {...{ page }} />);
+
+        const tagged = Array.from(
+          screen.getByTestId('footer').querySelectorAll('[data-glean-id]')
+        ).map((el) => [
+          el.getAttribute('data-glean-id'),
+          el.getAttribute('data-glean-type'),
+        ]);
+        expect(tagged).toEqual(
+          ['footer_logo', ...links, 'footer_theme_menu'].map((id) => [id, page])
+        );
+      }
+    );
   });
 
-  it('shows only the language select when only the locale toggle is on', async () => {
-    setFlags(true, false);
-    renderWithLocalizationProvider(<Footer />);
+  describe('stacking', () => {
+    const widths: Record<string, number> = {};
+    const originalOffsetWidth = Object.getOwnPropertyDescriptor(
+      HTMLElement.prototype,
+      'offsetWidth'
+    )!;
+    const widthOf = function (this: HTMLElement) {
+      return widths[this.dataset.testid ?? ''] ?? 0;
+    };
 
-    expect(
-      screen.getByRole('button', { name: 'Language Español' })
-    ).toBeInTheDocument();
-    await openPanel();
+    beforeEach(() => {
+      window.ResizeObserver = class {
+        constructor(private callback: ResizeObserverCallback) {}
+        observe() {
+          this.callback([], this as unknown as ResizeObserver);
+        }
+        unobserve() {}
+        disconnect() {}
+      };
+      Object.defineProperty(HTMLElement.prototype, 'offsetWidth', {
+        configurable: true,
+        get: widthOf,
+      });
+      Object.defineProperty(HTMLElement.prototype, 'clientWidth', {
+        configurable: true,
+        get: widthOf,
+      });
+    });
 
-    expect(screen.getByRole('combobox')).toBeInTheDocument();
-    expect(screen.queryByRole('group')).not.toBeInTheDocument();
+    afterEach(() => {
+      // @ts-expect-error jsdom has no ResizeObserver
+      delete window.ResizeObserver;
+      Object.defineProperty(
+        HTMLElement.prototype,
+        'offsetWidth',
+        originalOffsetWidth
+      );
+      // Removes the override; clientWidth falls back to Element.prototype.
+      Reflect.deleteProperty(HTMLElement.prototype, 'clientWidth');
+    });
+
+    const setWidths = (row: number, start: number, end: number) =>
+      Object.assign(widths, {
+        'footer-row': row,
+        'footer-start': start,
+        'footer-end': end,
+      });
+
+    it('stays on one row when both groups fit', () => {
+      setWidths(375, 200, 88);
+      renderWithLocalizationProvider(<Footer page="settings" />);
+
+      expect(screen.getByTestId('footer-row')).not.toHaveAttribute(
+        'data-stacked'
+      );
+    });
+
+    it('stacks when the row overflows', () => {
+      setWidths(375, 300, 88);
+      renderWithLocalizationProvider(<Footer page="settings" />);
+
+      expect(screen.getByTestId('footer-row')).toHaveAttribute(
+        'data-stacked',
+        'true'
+      );
+    });
+
+    it('never stacks without the theme menu', () => {
+      setDarkMode(false);
+      setWidths(100, 300, 0);
+      renderWithLocalizationProvider(<Footer page="settings" />);
+
+      expect(screen.getByTestId('footer-row')).not.toHaveAttribute(
+        'data-stacked'
+      );
+    });
   });
 });

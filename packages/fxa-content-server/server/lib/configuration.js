@@ -166,11 +166,17 @@ const conf = (module.exports = convict({
       format: Boolean,
       env: 'FEATURE_FLAGS_SHOW_LOCALE_TOGGLE',
     },
-    unifiedFooter: {
+    novaFooter: {
       default: false,
-      doc: 'Enables the unified footer in fxa-settings',
+      doc: 'Enables the Nova footer in fxa-settings',
       format: Boolean,
-      env: 'FEATURE_FLAGS_UNIFIED_FOOTER',
+      env: 'FEATURE_FLAGS_NOVA_FOOTER',
+    },
+    novaFooterAuth: {
+      default: false,
+      doc: 'Shows the Nova footer on auth pages; needs novaFooter',
+      format: Boolean,
+      env: 'FEATURE_FLAGS_NOVA_FOOTER_AUTH',
     },
     paymentsNextSubscriptionManagement: {
       default: false,
