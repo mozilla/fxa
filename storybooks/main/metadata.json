@@ -1,8 +1,8 @@
 {
-  "commit": "71de3b22225b753476532339d47edea2abb6bb45",
-  "summary": "chore(deps): bump actions/upload-pages-artifact from 5.0.0 to 5.0.1 (#22109)",
-  "description": "Bumps [actions/upload-pages-artifact](https://github.com/actions/upload-pages-artifact) from 5.0.0 to 5.0.1.\n- [Release notes](https://github.com/actions/upload-pages-artifact/releases)\n- [Commits](https://github.com/actions/upload-pages-artifact/compare/fc324d3547104276b827a68afc52ff2a11cc49c9...184611a949513b20f61dfa428290541c8711cfdf)\n\n---\nupdated-dependencies:\n- dependency-name: actions/upload-pages-artifact\n  dependency-version: 5.0.1\n  dependency-type: direct:production\n  update-type: version-update:semver-patch\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>",
-  "timestamp": 1798036503000,
+  "commit": "e674d8ebca637bf7079856aaba6d800dad69012b",
+  "summary": "fix(functional-tests): give the VPN Sync sign-in test its own browser (#22113)",
+  "description": "Because:\n\n* The VPN test signs in to Firefox itself, in the shared worker browser.\n* Firefox stays signed in after cleanup deletes the account.\n* Email-first then submits the deleted account in later tests.\n\nThis commit:\n\n* Runs the VPN test in its own Firefox, which closes after the test.\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1798036785000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
