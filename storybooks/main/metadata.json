@@ -1,8 +1,8 @@
 {
-  "commit": "c40910b84e40941010d4fc1266a9b927411ea429",
-  "summary": "feat(settings): use Nova icons for 2FA recovery and TOTP art (#22099)",
-  "description": "Because:\n\n* The Nova 2FA art has fixed fills, so it does not change in dark mode\n\nThis commit:\n\n* Uses acorn icons for backup codes and recovery phone under Nova\n* Shows them at 16px in Settings rows and 24px in setup-complete cards\n* Shows a 24px shield icon on both two-step code pages under Nova\n* Updates the icon tables in the design-tokens README\n\nCloses FXA-15465\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1798037302000,
+  "commit": "506f73c79922d39accc507bc049cb6a4bd800ed8",
+  "summary": "feat(settings): drive the sign-in page from the auth machine (#22114)",
+  "description": "* feat(settings): drive the sign-in page from the auth machine\n\nBecause:\n\n* Two auth machine slices claimed the four sign-in routes.\n* The sign-in page did not use the machine to choose its view.\n\nThis commit:\n\n* Gives the sign-in routes to the entry slice when entry is on.\n* Accepts the sign-in events from the entry states.\n* Sends the account status events from the Signin container.\n* Shows the view that the machine state names in SigninDecider.\n* Sends CACHED_SESSION_EXPIRED from SigninCached.\n\nCloses FXA-15399\n\n* fix(settings): read the latest machine state after the account status\n\nBecause:\n\n* The user can start a cached sign-in while the status request is open.\n* The container then sent an event that the machine drops, with no legacy call.\n\nThis commit:\n\n* Reads the machine state from a ref after the request.\n* Adds a test that compares the calls with the flows off and on.\n\nCloses #FXA-15399\n\n* fix(settings): show the current sign-in view while the machine catches up\n\nBecause:\n\n* After a late fxa_status answer, one render still showed the password page.\n* That render recorded a false login.view event with the entry flow on.\n\nThis commit:\n\n* Shows the view of the current facts in SigninDecider.\n* Uses the machine view only to decide which event to send.\n* Adds a test that compares the view events with the flows off and on.\n* Updates the auth machine README.\n\nCloses #FXA-15399\n\n---------\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>\nCo-authored-by: Vijay Budhram <vbudhram@gmail.com>",
+  "timestamp": 1798042236000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
