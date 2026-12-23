@@ -37,7 +37,7 @@ import {
   HandledError,
 } from '../../../lib/error-utils';
 import protectionShieldIconLegacy from '@fxa/shared/assets/images/protection-shield.svg';
-import codeImage from '../../../components/images/nova/code.min.svg';
+import { ReactComponent as CodeImage } from '../../../components/images/nova/code.min.svg';
 import { isNovaTheme } from '../../../lib/nova';
 import Banner from '../../../components/Banner';
 import { SensitiveData } from '../../../lib/sensitive-data-client';
@@ -72,9 +72,6 @@ export const SigninTotpCode = ({
   setCurrentSplitLayout,
   useFxAStatusResult,
 }: SigninTotpCodeProps) => {
-  const protectionShieldIcon = isNovaTheme()
-    ? codeImage
-    : protectionShieldIconLegacy;
   const ftlMsgResolver = useFtlMsgResolver();
   const location = useLocation();
   const navigate = useNavigate();
@@ -283,11 +280,12 @@ export const SigninTotpCode = ({
       )}
 
       <div className="flex space-x-4 nova:gap-4">
-        <img
-          src={protectionShieldIcon}
-          alt=""
-          className="nova:w-20 nova:shrink-0"
-        />
+        {/* Inline so the Nova art's color roles follow dark mode. */}
+        {isNovaTheme() ? (
+          <CodeImage aria-hidden className="h-auto w-20 shrink-0" />
+        ) : (
+          <img src={protectionShieldIconLegacy} alt="" />
+        )}
         {cmsPage?.description ? (
           <p className="mt-5 text-md nova:mt-2 nova:ms-1">
             {cmsPage.description}

@@ -53,12 +53,13 @@ describe('Pair2/Supplicant/PairConnectHint page', () => {
     });
   });
 
-  // The jest SVG stub renders the file name as the element's text.
+  // The jest SVG stub renders the file name as the element's text. The light
+  // artwork comes first; its dark twin follows.
   it('shows the iOS menu illustration for Firefox iOS', () => {
     jest.spyOn(navigator, 'userAgent', 'get').mockReturnValue(FIREFOX_IOS_UA);
     render(<PairConnectHint />);
 
-    expect(screen.getByTestId('aria-hidden-image')).toHaveTextContent(
+    expect(screen.getAllByTestId('aria-hidden-image')[0]).toHaveTextContent(
       'graphic_pair_menu_ios.min.svg'
     );
   });
@@ -69,7 +70,7 @@ describe('Pair2/Supplicant/PairConnectHint page', () => {
       .mockReturnValue(FIREFOX_ANDROID_UA);
     render(<PairConnectHint />);
 
-    expect(screen.getByTestId('aria-hidden-image')).toHaveTextContent(
+    expect(screen.getAllByTestId('aria-hidden-image')[0]).toHaveTextContent(
       'graphic_pair_menu_android.min.svg'
     );
   });
@@ -80,7 +81,7 @@ describe('Pair2/Supplicant/PairConnectHint page', () => {
       .mockReturnValue(CHROME_DESKTOP_UA);
     render(<PairConnectHint />);
 
-    expect(screen.getByTestId('aria-hidden-image')).toHaveTextContent(
+    expect(screen.getAllByTestId('aria-hidden-image')[0]).toHaveTextContent(
       'graphic_pair_menu_ios.min.svg'
     );
   });

@@ -772,7 +772,12 @@ export const PasskeySubRow = ({ passkey }: PasskeySubRowProps) => {
     <>
       <SubRow
         idPrefix="passkey"
-        icon={<PasskeyIcon ariaHidden className="h-8 w-5 text-purple-600" />}
+        icon={
+          <PasskeyIcon
+            ariaHidden
+            className="h-8 w-5 text-purple-600 nova:text-accent-primary"
+          />
+        }
         localizedRowTitle={passkey.name}
         rowTitleContent={
           <span className="flex items-center gap-2">
