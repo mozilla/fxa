@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 46e8bc072b15641028237bef16ed9258d53a8fae</title>
+  <title>Storybooks for commit c40910b84e40941010d4fc1266a9b927411ea429</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 46e8bc072b15641028237bef16ed9258d53a8fae</h1>
+  <h1>Storybooks for commit c40910b84e40941010d4fc1266a9b927411ea429</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,21 +32,22 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/23/2026, 2:46:30 PM UTC</dd>
+    <dd>12/23/2026, 2:48:22 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>test(functional): add auth machine specs for signup (#22111)</pre></dd>
+    <dd><pre>feat(settings): use Nova icons for 2FA recovery and TOTP art (#22099)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* No Playwright spec covers signup with the auth machine on.
+* The Nova 2FA art has fixed fills, so it does not change in dark mode
 
 This commit:
 
-* Adds web, Sync desktop and 123done signup specs.
-* Adds a signup with inline TOTP for a relier that requires 2FA.
-* Asserts the data-auth-machine signup flow key in each test.
+* Uses acorn icons for backup codes and recovery phone under Nova
+* Shows them at 16px in Settings rows and 24px in setup-complete cards
+* Shows a 24px shield icon on both two-step code pages under Nova
+* Updates the icon tables in the design-tokens README
 
-Closes FXA-15396
+Closes FXA-15465
 
 Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
