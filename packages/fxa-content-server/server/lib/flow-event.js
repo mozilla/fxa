@@ -5,7 +5,6 @@
 'use strict';
 const pick = (obj, keys) =>
   Object.fromEntries(keys.filter((k) => k in obj).map((k) => [k, obj[k]]));
-const amplitude = require('./amplitude');
 const config = require('./configuration');
 const flowMetrics = require('./flow-metrics');
 const log = require('./logging/log')('server.flow-event');
@@ -94,8 +93,6 @@ const metricsRequest = (req, metrics, requestReceivedTime) => {
         event.flowTime = event.time - metrics.flowBeginTime;
       }
     }
-
-    amplitude(event, req, metrics);
 
     if (event.type.substr(0, 7) === 'screen.') {
       event = Object.assign({}, event, {

@@ -183,7 +183,7 @@ jest.mock('../../lib/glean', () => ({
   },
 }));
 
-const mockMetricsQueryAccountAmplitude = {
+const mockMetricsQueryAccountMetricsEnabled = {
   recoveryKey: true,
   totpActive: true,
   hasSecondaryVerifiedEmail: false,
@@ -285,7 +285,7 @@ describe('metrics', () => {
       flowBeginTime: BEGIN_TIME,
     });
     expect(userPreferencesInit).toHaveBeenCalledWith(
-      mockMetricsQueryAccountAmplitude
+      mockMetricsQueryAccountMetricsEnabled
     );
     expect(window.location.replace).not.toHaveBeenCalled();
   });

@@ -122,8 +122,6 @@ export interface AuthLogger extends Logger {
 
   activityEvent(data: Record<string, any>): void;
 
-  amplitudeEvent(data: Record<string, any>): void;
-
   flowEvent(data: Record<string, any>): void;
 
   summary(request: AuthRequest, response: unknown): void;
