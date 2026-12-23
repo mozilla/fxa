@@ -3,6 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import React from 'react';
+import classNames from 'classnames';
 import {
   IllustrationsTheme,
   ImageProps,
@@ -23,16 +24,22 @@ import { ReactComponent as BackupRecoveryPhoneSmsLegacy } from './graphic_phone_
 import { ReactComponent as BackupAuthenticationCodesLegacy } from './graphic_authentication_codes.min.svg';
 import { ReactComponent as SyncCloudsLegacy } from './graphic_sync_clouds.min.svg';
 import { ReactComponent as FallingConfetti } from './graphic_celebrate_confetti.svg';
-import { ReactComponent as VpnWelcome } from './graphic_vpn_welcome.svg';
+import { ReactComponent as VpnWelcomeLight } from './graphic_vpn_welcome.svg';
+import { ReactComponent as VpnWelcomeDark } from './graphic_vpn_welcome_dark.min.svg';
 import { ReactComponent as SyncDevices } from './graphic_sync_devices.min.svg';
 import { ReactComponent as FirefoxWordmark } from './graphic_firefox_wordmark.min.svg';
-import { ReactComponent as SyncSuccess } from './graphic_sync_success.min.svg';
-import { ReactComponent as PairingInterrupted } from './graphic_pairing_interrupted.min.svg';
+import { ReactComponent as SyncSuccessLight } from './graphic_sync_success.min.svg';
+import { ReactComponent as SyncSuccessDark } from './graphic_sync_success_dark.min.svg';
+import { ReactComponent as PairingInterruptedLight } from './graphic_pairing_interrupted.min.svg';
+import { ReactComponent as PairingInterruptedDark } from './graphic_pairing_interrupted_dark.min.svg';
 import { ReactComponent as LaptopQrCode } from './graphic_laptop_qr_code.min.svg';
 import { ReactComponent as MobileDevicePairing } from './graphic_mobile_device_pairing.min.svg';
-import { ReactComponent as QrPhoneFrame } from './graphic_qr_phone_frame.min.svg';
-import { ReactComponent as PairMenuIos } from './graphic_pair_menu_ios.min.svg';
-import { ReactComponent as PairMenuAndroid } from './graphic_pair_menu_android.min.svg';
+import { ReactComponent as QrPhoneFrameLight } from './graphic_qr_phone_frame.min.svg';
+import { ReactComponent as QrPhoneFrameDark } from './graphic_qr_phone_frame_dark.min.svg';
+import { ReactComponent as PairMenuIosLight } from './graphic_pair_menu_ios.min.svg';
+import { ReactComponent as PairMenuIosDark } from './graphic_pair_menu_ios_dark.min.svg';
+import { ReactComponent as PairMenuAndroidLight } from './graphic_pair_menu_android.min.svg';
+import { ReactComponent as PairMenuAndroidDark } from './graphic_pair_menu_android_dark.min.svg';
 import { ReactComponent as AddDevices } from './nova/add-devices.min.svg';
 import { ReactComponent as AddDevicesPlatforms } from './nova/add-devices-platforms.min.svg';
 import { ReactComponent as AuthenticationPhone } from './nova/authentication-phone.min.svg';
@@ -49,7 +56,39 @@ import { ReactComponent as RecoveryCodes } from '../Icons/nova/recovery-codes.mi
 import { ReactComponent as RecoveryPhone } from '../Icons/nova/recovery-phone.min.svg';
 import { sized, withNova } from '../../lib/nova';
 
-// Nova illustrations (plain hex fills; CMS illustration colors don't apply).
+type Svg = React.ComponentType<React.SVGProps<SVGSVGElement>>;
+
+/**
+ * Mounts both artworks and lets CSS show `Dark` when <html> has `.dark` (the
+ * stored theme, or the system theme when none is stored). Pure CSS, so a theme
+ * toggle swaps at once and there's no flash before React reads the theme.
+ */
+const withDark =
+  (Light: Svg, Dark: Svg) => (props: React.SVGProps<SVGSVGElement>) => (
+    <>
+      <Light
+        {...props}
+        className={classNames(props.className, 'dark:hidden')}
+      />
+      <Dark
+        {...props}
+        className={classNames(props.className, 'hidden dark:inline')}
+      />
+    </>
+  );
+
+const VpnWelcome = withDark(VpnWelcomeLight, VpnWelcomeDark);
+const SyncSuccess = withDark(SyncSuccessLight, SyncSuccessDark);
+const PairingInterrupted = withDark(
+  PairingInterruptedLight,
+  PairingInterruptedDark
+);
+const QrPhoneFrame = withDark(QrPhoneFrameLight, QrPhoneFrameDark);
+const PairMenuIos = withDark(PairMenuIosLight, PairMenuIosDark);
+const PairMenuAndroid = withDark(PairMenuAndroidLight, PairMenuAndroidDark);
+
+// Nova illustrations. Fills take a color role class (see tailwind.css), so they
+// follow dark mode; CMS illustration colors don't apply.
 const HeartsBroken = withNova(HeartsBrokenLegacy, PairingBroken);
 const HeartsVerified = withNova(HeartsVerifiedLegacy, AddDevices);
 const HeartsVerifiedPlatforms = withNova(

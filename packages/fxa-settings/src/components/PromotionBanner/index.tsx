@@ -8,14 +8,18 @@ import { ReactComponent as IconCloseLegacy } from '@fxa/shared/assets/images/clo
 import { FtlMsg } from 'fxa-react/lib/utils';
 import GleanMetrics from '../../lib/glean';
 import { Constants } from '../../lib/constants';
-import keyImage from './key.svg';
-import phoneImage from './phone-star-icon.svg';
+import { ReactComponent as KeyLegacy } from './key.svg';
+import { ReactComponent as PhoneLegacy } from './phone-star-icon.svg';
+import { ReactComponent as KeyNova } from '../images/nova/recovery-key-promo.min.svg';
+import { ReactComponent as PhoneNova } from '../images/nova/recovery-phone-promo.min.svg';
 import { useFtlMsgResolver } from '../../models';
 import LinkExternal from 'fxa-react/components/LinkExternal';
 import { ReactComponent as Close } from '../Icons/nova/close.min.svg';
 import { withNova } from '../../lib/nova';
 
 const IconClose = withNova(IconCloseLegacy, Close);
+const KeyImage = withNova(KeyLegacy, KeyNova);
+const PhoneImage = withNova(PhoneLegacy, PhoneNova);
 
 const PromoKeys: { [key: string]: string } = {
   'account-recovery-dismissed':
@@ -26,7 +30,7 @@ const PromoKeys: { [key: string]: string } = {
 type DismissKey = keyof typeof PromoKeys;
 
 type PromotionBannerProps = {
-  image: string;
+  Image: React.ComponentType<React.SVGProps<SVGSVGElement>>;
   ctaText: string;
   heading: string;
   description: string;
@@ -42,7 +46,7 @@ export const AccountRecoveryKeyPromoBanner = () => {
 
   return (
     <PromotionBanner
-      image={keyImage}
+      Image={KeyImage}
       ctaText={ftlMsgResolver.getMsg(
         'account-recovery-notification-cta',
         'Create'
@@ -67,7 +71,7 @@ export const RecoveryPhonePromoBanner = () => {
 
   return (
     <PromotionBanner
-      image={phoneImage}
+      Image={PhoneImage}
       ctaText={ftlMsgResolver.getMsg(
         'recovery-phone-promo-cta',
         'Add recovery phone'
@@ -93,7 +97,7 @@ export const RecoveryPhonePromoBanner = () => {
 };
 
 const PromotionBanner = ({
-  image,
+  Image,
   ctaText,
   heading,
   description,
@@ -159,13 +163,10 @@ const PromotionBanner = ({
           />
         </button>
       </FtlMsg>
-      {image && (
-        <img
-          src={image}
-          alt=""
-          className="h-20 w-auto object-contain self-center mobileLandscape:h-28"
-        />
-      )}
+      <Image
+        aria-hidden
+        className="h-20 w-auto shrink-0 self-center mobileLandscape:h-28"
+      />
       <div className="flex flex-col grow text-sm">
         <p className="font-bold pe-8">{heading}</p>
         <p>{description}</p>

@@ -8,7 +8,7 @@ import PromotionBanner, {
   AccountRecoveryKeyPromoBanner,
   RecoveryPhonePromoBanner,
 } from '.';
-import keyImage from './key.svg';
+import { ReactComponent as KeyImage } from './key.svg';
 import GleanMetrics from '../../lib/glean';
 import { MemoryRouter } from 'react-router';
 
@@ -33,7 +33,7 @@ describe('PromotionBanner component', () => {
 
   it('renders as expected', () => {
     const notificationProps = {
-      image: keyImage,
+      Image: KeyImage,
       ctaText: 'Create',
       heading: 'Don’t lose your data if you forget your password',
       description:
@@ -57,7 +57,7 @@ describe('PromotionBanner component', () => {
   it('can be dismissed', () => {
     jest.useFakeTimers();
     const notificationProps = {
-      image: keyImage,
+      Image: KeyImage,
       ctaText: 'Create',
       heading: 'Don’t lose your data if you forget your password',
       description:

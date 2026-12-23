@@ -4,7 +4,9 @@
 
 import React, { useEffect } from 'react';
 import { usePageViewEvent, logViewEvent } from '../../../lib/metrics';
-import { ReactComponent as EmailBounced } from './graphic_email_bounced.svg';
+import { ReactComponent as EmailBouncedLegacy } from './graphic_email_bounced.svg';
+import { ReactComponent as EmailBouncedNova } from '../../../components/images/nova/email-bounced.min.svg';
+import { withNova } from '../../../lib/nova';
 import { FtlMsg } from 'fxa-react/lib/utils';
 import { useFtlMsgResolver } from '../../../models/hooks';
 import { useNavigateWithQuery } from '../../../lib/hooks';
@@ -15,6 +17,8 @@ import CardHeader from '../../../components/CardHeader';
 import GleanMetrics from '../../../lib/glean';
 import { flushGlean } from '../../../lib/glean/flush';
 import { useGleanView } from '../../../lib/glean/useGleanView';
+
+const EmailBounced = withNova(EmailBouncedLegacy, EmailBouncedNova);
 
 export type SigninBouncedProps = {
   email?: string;

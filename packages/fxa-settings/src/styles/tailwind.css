@@ -81,9 +81,69 @@ progress[value]::-moz-progress-bar {
  * they show in dark mode. The SVGs keep their baked fills for flag-off. Paths
  * inside <mask> and <clipPath> are left alone. */
 :root[data-theme='nova'] .mono-icon {
-  color: var(--text-color);
+  color: var(--icon-color);
 }
 
 :root[data-theme='nova'] .mono-icon :is(svg > path, svg > g > path) {
   fill: currentColor;
+}
+
+/* Nova illustrations keep their light hex in the SVG, so the files render on
+ * their own (GitHub, Figma). Each element takes a color role class, which
+ * repaints whichever of fill and stroke it has; light-dark() follows the theme
+ * toggle. */
+:root[data-theme='nova'] {
+  .nova-illustration-strong {
+    color: light-dark(var(--color-violet-60), var(--color-violet-20));
+  }
+
+  .nova-illustration-primary {
+    color: light-dark(var(--color-violet-50), var(--color-violet-40));
+  }
+
+  .nova-illustration-accent {
+    color: light-dark(var(--color-violet-40), var(--color-violet-30));
+  }
+
+  .nova-illustration-subtle {
+    color: light-dark(var(--color-violet-20), var(--color-violet-60));
+  }
+
+  .nova-illustration-knockout {
+    color: var(--background-color-box);
+  }
+
+  [class*='nova-illustration-'] {
+    &[fill] {
+      fill: currentColor;
+    }
+
+    &[stroke] {
+      stroke: currentColor;
+    }
+  }
+
+  /* Confetti keeps its baked fills in light mode; dark mode swaps each piece
+   * to a lighter Acorn color so it shows on the dark card. */
+  &.dark {
+    .nova-confetti-purple {
+      fill: var(--color-purple-30);
+    }
+
+    .nova-confetti-coral {
+      fill: var(--color-red-30);
+    }
+
+    .nova-confetti-red {
+      fill: var(--color-red-40);
+    }
+
+    .nova-confetti-pink {
+      fill: var(--color-pink-30);
+    }
+
+    .nova-confetti-ink {
+      fill: var(--color-purple-10);
+    }
+  }
 }
