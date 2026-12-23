@@ -12,93 +12,105 @@ import { SigninTotpCodePage } from '../../pages/signinTotpCode';
 
 test.describe('severity-1 #smoke', () => {
   test.describe('set up 2fa with backup codes', () => {
-    test('enable with QR code and sign in', async ({
-      target,
-      pages: { page, settings, signin, signinTotpCode, totp },
-      testAccountTracker,
-    }) => {
-      const credentials = await testAccountTracker.signUp();
-      await signInAccount(target, page, settings, signin, credentials);
+    test(
+      'enable with QR code and sign in',
+      { tag: '@C1819575' },
+      async ({
+        target,
+        pages: { page, settings, signin, signinTotpCode, totp },
+        testAccountTracker,
+      }) => {
+        const credentials = await testAccountTracker.signUp();
+        await signInAccount(target, page, settings, signin, credentials);
 
-      const { secret } = await addTotpWithQrCodeAndBackupCodeChoice(
-        credentials,
-        settings,
-        totp
-      );
+        const { secret } = await addTotpWithQrCodeAndBackupCodeChoice(
+          credentials,
+          settings,
+          totp
+        );
 
-      await page.waitForURL(/settings/);
+        await page.waitForURL(/settings/);
 
-      await expect(settings.settingsHeading).toBeVisible();
-      await expect(settings.alertBar).toContainText(
-        'Two-step authentication has been enabled'
-      );
-      await expect(settings.totp.status).toHaveText('Enabled');
+        await expect(settings.settingsHeading).toBeVisible();
+        await expect(settings.alertBar).toContainText(
+          'Two-step authentication has been enabled'
+        );
+        await expect(settings.totp.status).toHaveText('Enabled');
 
-      await settings.signOut();
+        await settings.signOut();
 
-      await signinWithTotp(
-        credentials,
-        secret,
-        page,
-        settings,
-        signin,
-        signinTotpCode
-      );
+        await signinWithTotp(
+          credentials,
+          secret,
+          page,
+          settings,
+          signin,
+          signinTotpCode
+        );
 
-      await expect(settings.totp.status).toHaveText('Enabled');
-    });
+        await expect(settings.totp.status).toHaveText('Enabled');
+      }
+    );
 
-    test('enable then disable and sign in', async ({
-      target,
-      pages: { page, settings, signin, totp },
-      testAccountTracker,
-    }) => {
-      const credentials = await testAccountTracker.signUp();
-      await signInAccount(target, page, settings, signin, credentials);
+    test(
+      'enable then disable and sign in',
+      { tag: '@C1819568' },
+      async ({
+        target,
+        pages: { page, settings, signin, totp },
+        testAccountTracker,
+      }) => {
+        const credentials = await testAccountTracker.signUp();
+        await signInAccount(target, page, settings, signin, credentials);
 
-      await settings.goto();
-      await addTotpWithQrCodeAndBackupCodeChoice(credentials, settings, totp);
+        await settings.goto();
+        await addTotpWithQrCodeAndBackupCodeChoice(credentials, settings, totp);
 
-      await page.waitForURL(/settings/);
+        await page.waitForURL(/settings/);
 
-      await expect(settings.settingsHeading).toBeVisible();
-      await expect(settings.alertBar).toContainText(
-        'Two-step authentication has been enabled'
-      );
-      await expect(settings.totp.status).toHaveText('Enabled');
+        await expect(settings.settingsHeading).toBeVisible();
+        await expect(settings.alertBar).toContainText(
+          'Two-step authentication has been enabled'
+        );
+        await expect(settings.totp.status).toHaveText('Enabled');
 
-      await settings.disconnectTotp();
+        await settings.disconnectTotp();
 
-      // No 2FA prompt on signin
-      await settings.signOut();
-      await signin.fillOutEmailFirstForm(credentials.email);
-      await signin.fillOutPasswordForm(credentials.password);
-      await expect(settings.settingsHeading).toBeVisible();
-    });
+        // No 2FA prompt on signin
+        await settings.signOut();
+        await signin.fillOutEmailFirstForm(credentials.email);
+        await signin.fillOutPasswordForm(credentials.password);
+        await expect(settings.settingsHeading).toBeVisible();
+      }
+    );
 
-    test('with manual key', async ({
-      target,
-      pages: { page, settings, totp, signin },
-      testAccountTracker,
-    }) => {
-      const credentials = await testAccountTracker.signUp();
-      await signInAccount(target, page, settings, signin, credentials);
+    test(
+      'with manual key',
+      { tag: ['@C1819562', '@C1819064'] },
+      async ({
+        target,
+        pages: { page, settings, totp, signin },
+        testAccountTracker,
+      }) => {
+        const credentials = await testAccountTracker.signUp();
+        await signInAccount(target, page, settings, signin, credentials);
 
-      await settings.goto();
-      await addTotpWithManualCodeAndBackupCodeChoice(
-        credentials,
-        settings,
-        totp
-      );
+        await settings.goto();
+        await addTotpWithManualCodeAndBackupCodeChoice(
+          credentials,
+          settings,
+          totp
+        );
 
-      await page.waitForURL(/settings/);
+        await page.waitForURL(/settings/);
 
-      await expect(settings.settingsHeading).toBeVisible();
-      await expect(settings.alertBar).toContainText(
-        'Two-step authentication has been enabled'
-      );
-      await expect(settings.totp.status).toHaveText('Enabled');
-    });
+        await expect(settings.settingsHeading).toBeVisible();
+        await expect(settings.alertBar).toContainText(
+          'Two-step authentication has been enabled'
+        );
+        await expect(settings.totp.status).toHaveText('Enabled');
+      }
+    );
 
     test('delete account with 2FA enabled', async ({
       target,

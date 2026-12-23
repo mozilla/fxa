@@ -95,41 +95,45 @@ test.describe('severity-1 #smoke', () => {
       await expect(connectAnotherDevice.fxaConnected).toBeVisible();
     });
 
-    test('error message when totp code is invalid', async ({
-      pages: { page, settings, totp, signin, signup, signinTotpCode },
-      testAccountTracker,
-    }) => {
-      const credentials = await testAccountTracker.signUp();
+    test(
+      'error message when totp code is invalid',
+      { tag: '@C1819575' },
+      async ({
+        pages: { page, settings, totp, signin, signup, signinTotpCode },
+        testAccountTracker,
+      }) => {
+        const credentials = await testAccountTracker.signUp();
 
-      await signin.goto();
-      await signin.fillOutEmailFirstForm(credentials.email);
-      await signin.fillOutPasswordForm(credentials.password);
+        await signin.goto();
+        await signin.fillOutEmailFirstForm(credentials.email);
+        await signin.fillOutPasswordForm(credentials.password);
 
-      await expect(settings.settingsHeading).toBeVisible();
-      await expect(settings.totp.status).toHaveText('Disabled');
+        await expect(settings.settingsHeading).toBeVisible();
+        await expect(settings.totp.status).toHaveText('Disabled');
 
-      await settings.totp.addButton.click();
-      await settings.confirmMfaGuard(credentials.email);
-      const { secret } =
-        await totp.setUpTwoStepAuthWithQrAndBackupCodesChoice(credentials);
+        await settings.totp.addButton.click();
+        await settings.confirmMfaGuard(credentials.email);
+        const { secret } =
+          await totp.setUpTwoStepAuthWithQrAndBackupCodesChoice(credentials);
 
-      await expect(settings.settingsHeading).toBeVisible();
-      await expect(settings.alertBar).toContainText(
-        'Two-step authentication has been enabled'
-      );
-      await expect(settings.totp.status).toHaveText('Enabled');
+        await expect(settings.settingsHeading).toBeVisible();
+        await expect(settings.alertBar).toContainText(
+          'Two-step authentication has been enabled'
+        );
+        await expect(settings.totp.status).toHaveText('Enabled');
 
-      await settings.signOut();
-      await signin.goto();
-      await signup.fillOutEmailForm(credentials.email);
-      await signin.fillOutPasswordForm(credentials.password);
+        await settings.signOut();
+        await signin.goto();
+        await signup.fillOutEmailForm(credentials.email);
+        await signin.fillOutPasswordForm(credentials.password);
 
-      await page.waitForURL(/signin_totp_code/);
-      await signinTotpCode.fillOutCodeForm('111111');
+        await page.waitForURL(/signin_totp_code/);
+        await signinTotpCode.fillOutCodeForm('111111');
 
-      await expect(signin.authenticationCodeTextboxTooltip).toHaveText(
-        'Invalid two-step authentication code'
-      );
-    });
+        await expect(signin.authenticationCodeTextboxTooltip).toHaveText(
+          'Invalid two-step authentication code'
+        );
+      }
+    );
   });
 });
