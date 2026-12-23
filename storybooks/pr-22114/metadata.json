@@ -1,8 +1,8 @@
 {
-  "commit": "3a2c25e1dcd7a740a62f5a51e609a5f494c081be",
-  "summary": "feat(settings): drive the sign-in page from the auth machine",
-  "description": "Because:\n\n* Two auth machine slices claimed the four sign-in routes.\n* The sign-in page did not use the machine to choose its view.\n\nThis commit:\n\n* Gives the sign-in routes to the entry slice when entry is on.\n* Accepts the sign-in events from the entry states.\n* Sends the account status events from the Signin container.\n* Shows the view that the machine state names in SigninDecider.\n* Sends CACHED_SESSION_EXPIRED from SigninCached.\n\nCloses FXA-15399",
-  "timestamp": 1798038873000,
+  "commit": "0a561214c0fdbebb2926ec427a8557aea3c5f4c7",
+  "summary": "fix(settings): show the current sign-in view while the machine catches up",
+  "description": "Because:\n\n* After a late fxa_status answer, one render still showed the password page.\n* That render recorded a false login.view event with the entry flow on.\n\nThis commit:\n\n* Shows the view of the current facts in SigninDecider.\n* Uses the machine view only to decide which event to send.\n* Adds a test that compares the view events with the flows off and on.\n* Updates the auth machine README.\n\nCloses #FXA-15399",
+  "timestamp": 1798040651000,
   "storybooks": [
     "fxa-settings"
   ],
