@@ -147,8 +147,8 @@ the provider, and the state is `null` when the route has no machine state.
 ## States
 
 `AUTH_MACHINE_SLICES` (`slices.ts`) registers `resetSlice`, `signupSlice`,
-`signinSlice` and `entrySlice`, in that order. Not built yet: the entry events
-of the pages after email-first (FXA-15349).
+`signinSlice` and `entrySlice`, in that order. Not built yet: some entry
+events, which the Entry section names (FXA-15349).
 
 ### Reset (`reset-slice.ts`)
 
@@ -384,6 +384,17 @@ The entry slice also maps `/authorization` and
 sign-in slice comes first, so the state is `authenticating`. The entry slice
 then ignores `PROMPT_NONE_FAILED` and `THIRD_PARTY_VERIFIED` on these routes.
 
+The entry slice owns `/signin`, `/oauth/signin`, `/force_auth` and
+`/oauth/force_auth` when the `entry` flow is on. `signinSlice.stateFromRoute`
+then returns `null` for them, so the state is an entry state. `reduceSignin`
+handles these entry states as `authenticating`: `authenticating.cached`,
+`authenticating.password`, `authenticating.alternativeAuth`, and
+`identifying.checkingAccount` with a `pathname` in its context. Without a
+`pathname`, `identifying.checkingAccount` is the email-first page. The pages on
+these routes make the same check with `isSigninAuthenticating(state)`.
+`resolving` keeps the `pathname`, so an OAuth error goes back to the same entry
+state.
+
 | State                   | Route                                                          | Event                                   | Next state or exit                                                                                 |
 | ----------------------- | -------------------------------------------------------------- | --------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | `authenticating`        | `/signin`, `/oauth/signin`, `/force_auth`, `/oauth/force_auth` | `SIGNIN_OK`, `CACHED_SIGNIN_OK`         | `routeSignin`: stay with an error, `resolving`, `verify.tokenCode`, `verify.totp` or `signin.done` |
@@ -471,18 +482,22 @@ stateDiagram-v2
 ### Entry (`entry-slice.ts`)
 
 Flow key: `entry`. `pages/Index/container.tsx` sends `EMAIL_SUBMITTED`,
-`ACCOUNT_STATUS` and `ACCOUNT_STATUS_FAILED`. `usePasskeySignIn` sends
-`PASSKEY_ASSERTED`, and `pages/Signin/SigninPasswordlessCode/container.tsx`
-sends `PASSWORDLESS_CODE_SENT`. No page sends the other events yet. The slice
+`ACCOUNT_STATUS` and `ACCOUNT_STATUS_FAILED`. `pages/Signin/container.tsx`
+sends `ACCOUNT_STATUS` and `ACCOUNT_STATUS_FAILED`. `SigninDecider` sends
+`ACCOUNT_STATUS` and `FXA_STATUS_CHANGED`, and `SigninCached` sends
+`CACHED_SESSION_EXPIRED`. `usePasskeySignIn` sends `PASSKEY_ASSERTED`, and
+`pages/Signin/SigninPasswordlessCode/container.tsx` sends
+`PASSWORDLESS_CODE_SENT`. No page sends `MERGE_CANCELLED`,
+`THIRD_PARTY_VERIFIED` or `PROMPT_NONE_FAILED` yet. No page of this slice sends
+`USE_DIFFERENT_ACCOUNT`, and email-first does not send `FXA_STATUS_CHANGED`. The slice
 covers the email-first page and the choice of the sign-in view. The routing
 after sign-in belongs to the sign-in slice. It has no `execute`. Each event
 that sends the user to a new route emits one `NAVIGATE` (with `withQuery`), and
 its next state is the state that `stateFromRoute` gives for that route. A route
 outside this slice gives the exit `entry.done` (`ENTRY_DONE`).
 
-The sign-in slice also maps the sign-in routes, and it comes first in
-`AUTH_MACHINE_SLICES`. So the entry slice owns these routes only when a
-sign-in flow key is off. On a sign-in route, `stateFromRoute` reads only
+The entry slice owns the sign-in routes until the user signs in, also when a
+sign-in flow is on. On a sign-in route, `stateFromRoute` reads only
 `signinViewFacts` from the history state. When it is present, the state is the
 one that `decideSigninView` picks. Else the state is
 `identifying.checkingAccount`. The state is also `identifying.checkingAccount`
@@ -504,6 +519,21 @@ Then it sends one of these events:
   code.
 - `ACCOUNT_STATUS_FAILED`, with the `error`, when the submit stops before
   `ACCOUNT_STATUS`. The page then shows the error.
+
+On a sign-in route, the state starts as `identifying.checkingAccount`:
+
+- If the account does not exist, the container sends `ACCOUNT_STATUS`. If the
+  request fails, it sends `ACCOUNT_STATUS_FAILED`. The executor navigates.
+- If the account exists, or the page before gave the status, `SigninDecider`
+  sends `ACCOUNT_STATUS`. Only `SigninDecider` has the facts for
+  `decideSigninView`, after the container validates the stored session. It
+  waits while `accountStatusPending` is true.
+- When a fact changes the view, for example after a late `fxa_status` answer,
+  `SigninDecider` sends `FXA_STATUS_CHANGED`.
+
+`SigninDecider` shows the view that the state names. In a state that names no
+view, such as `resolving`, it shows the view from `decideSigninView`. The
+executor does the passwordless redirect, not the effect in `SigninDecider`.
 
 The passkey hook sends `PASSKEY_ASSERTED` only when the user must enter or
 create a password. A sign-in that needs no password step sends no entry event.

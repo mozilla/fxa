@@ -25,6 +25,13 @@ import type {
   Transition,
 } from './types';
 import { useAuthMachine } from './useAuthMachine';
+import { AUTH_MACHINE_SLICES } from './slices';
+import type { NavigationOptions } from '../../pages/Signin/interfaces';
+import {
+  createBeginSigninResponse,
+  createMockSigninWebIntegration,
+} from '../../pages/Signin/mocks';
+import { toSigninFacts } from '../../pages/Signin/routeSignin';
 
 // Compile-time guard: state, events and transitions carry no token-named field.
 type TokenKey<T> = Extract<keyof T, `${string}${'token' | 'Token'}${string}`>;
@@ -214,6 +221,44 @@ describe('AuthMachineProvider', () => {
     });
     expect(screen.getByText('state: tokenCode')).toBeInTheDocument();
     expect(dataset.authMachineState).toBe('tokenCode');
+  });
+
+  it('gives /signin to the entry slice until SIGNIN_OK when both flows are on', async () => {
+    renderProvider({
+      slices: AUTH_MACHINE_SLICES,
+      flows: ['entry', 'signin'],
+    });
+    expect(
+      screen.getByText('state: identifying.checkingAccount')
+    ).toBeInTheDocument();
+
+    await act(async () => {
+      await machine!.send({
+        type: 'ACCOUNT_STATUS',
+        facts: { status: { exists: true }, hasPassword: true },
+      });
+    });
+    expect(
+      screen.getByText('state: authenticating.password')
+    ).toBeInTheDocument();
+
+    const navigate = jest.fn();
+    const options = {
+      navigate,
+      email: 'user@example.com',
+      signinData: createBeginSigninResponse().data!.signIn,
+      integration: createMockSigninWebIntegration(),
+      finishOAuthFlowHandler: jest.fn(),
+      queryParams: '',
+    } as unknown as NavigationOptions;
+    await act(async () => {
+      await machine!.send(
+        { type: 'SIGNIN_OK', facts: toSigninFacts(options) },
+        { ...options }
+      );
+    });
+    expect(screen.getByText('state: signin.done')).toBeInTheDocument();
+    expect(navigate.mock.calls[0][0]).toBe('/settings');
   });
 
   it('takes the route state again after a browser Back', async () => {

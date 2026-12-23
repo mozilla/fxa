@@ -10,6 +10,7 @@ import {
   SIGNIN_DONE,
   SigninSliceFacts,
   SigninStateName,
+  isSigninAuthenticating,
   signinSlice,
 } from './signin-slice';
 import { AUTH_MACHINE_SLICES } from './slices';
@@ -142,6 +143,21 @@ describe('signinSlice', () => {
           'signin',
         ])
       ).toEqual(name ? { name, context: {} } : null);
+    });
+
+    it.each<[string, string | null]>([
+      ['/signin', null],
+      ['/oauth/signin/', null],
+      ['/force_auth', null],
+      ['/oauth/force_auth', null],
+      ['/signin_passkey_fallback', 'authenticating'],
+      ['/authorization', 'authenticating'],
+      ['/signin_unblock', 'unblock'],
+    ])('%s gives %s when the entry flow is on', (path, name) => {
+      expect(
+        signinSlice.stateFromRoute(path, null, ['entry', 'signin'])?.name ??
+          null
+      ).toBe(name);
     });
 
     it.each<[string, Record<string, unknown>]>([
@@ -691,6 +707,64 @@ describe('signinSlice', () => {
             category: 'settings-aal-return',
           });
         }
+      );
+    });
+
+    describe.each([
+      'authenticating.cached',
+      'authenticating.password',
+      'authenticating.alternativeAuth',
+      'identifying.checkingAccount',
+    ])('from the entry state %s', (name) => {
+      const context = { pathname: '/oauth/signin' };
+      const entryState = { name, context };
+
+      it.each<[string, SigninSliceFacts]>([
+        ['SIGNIN_OK', facts()],
+        ['SIGNIN_OK', unverified()],
+        ['CACHED_SIGNIN_OK', totpRequired],
+        ['SIGNIN_BLOCKED', facts()],
+      ])('%s gives the transition of authenticating', (type, f) => {
+        const event = { type, state: { email: 'user@example.com' } };
+        const t = signinSlice.reduce(entryState, event, f);
+        expect(t).not.toBeNull();
+        expect(t).toEqual(reduce('authenticating', event, f));
+      });
+
+      it.each<AuthMachineEvent>([
+        { type: 'OAUTH_FAILED', errno: AuthUiErrors.INVALID_TOKEN.errno },
+        {
+          type: 'OAUTH_RESOLVED',
+          result: { ok: false, errno: AuthUiErrors.INVALID_TOKEN.errno },
+        },
+      ])('comes back with its pathname after $type', (event) => {
+        const resolving = signinSlice.reduce(
+          entryState,
+          { type: 'SIGNIN_OK' },
+          oauthWeb
+        );
+        expect(resolving?.state.name).toBe('resolving');
+        const t = signinSlice.reduce(resolving!.state, event, oauthWeb);
+        expect(t?.state).toMatchObject(entryState);
+        expect(t?.error).toEqual(AuthUiErrors.INVALID_TOKEN);
+      });
+
+      it('keeps the state and its context after an error decision', () => {
+        const t = signinSlice.reduce(
+          entryState,
+          { type: 'SIGNIN_OK' },
+          unverified({ wantsKeys: true, isPromptNoneRequest: true })
+        );
+        expect(t?.state).toMatchObject(entryState);
+        expect(t?.error?.errno).toBe(OAUTH_ERRORS.PROMPT_NONE_UNVERIFIED.errno);
+      });
+    });
+
+    it('identifying.checkingAccount on email-first is not a sign-in state', () => {
+      const state = { name: 'identifying.checkingAccount', context: {} };
+      expect(isSigninAuthenticating(state)).toBe(false);
+      expect(signinSlice.reduce(state, { type: 'SIGNIN_OK' }, facts())).toBe(
+        null
       );
     });
 

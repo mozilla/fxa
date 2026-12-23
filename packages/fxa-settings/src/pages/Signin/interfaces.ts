@@ -21,6 +21,7 @@ import { UseFxAStatusResult } from '../../lib/hooks';
 import AuthClient from 'fxa-auth-client/browser';
 import type { PairGleanReason } from '../../lib/glean/pair-reasons';
 import type { PasswordCreationReason } from '../PostVerify/SetPassword/interfaces';
+import type { SigninViewFacts } from './components/SigninDecider/decide';
 
 export interface AvatarResponse {
   account: {
@@ -151,6 +152,8 @@ export interface SigninCachedProps extends SigninSharedProps {
   sessionToken: hexstring;
   cachedSigninHandler: CachedSigninHandler;
   onSessionExpired: (localizedErrorMessage: string) => void;
+  /** The facts of CACHED_SESSION_EXPIRED in the entry flow of the auth machine. */
+  signinViewFacts?: SigninViewFacts;
   supportsKeysOptionalLogin?: boolean;
 }
 

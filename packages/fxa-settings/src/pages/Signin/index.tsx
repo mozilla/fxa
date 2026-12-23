@@ -32,6 +32,7 @@ import { handleNavigation } from './utils';
 import { toSigninFacts } from './routeSignin';
 import { useAuthMachine } from '../../lib/auth-machine/useAuthMachine';
 import { isSigninMachineEnabled } from '../../lib/auth-machine/flag';
+import { isSigninAuthenticating } from '../../lib/auth-machine/signin-slice';
 import { isWafBlockedError } from 'fxa-auth-client/browser';
 import {
   getLocalizedErrorMessage,
@@ -214,7 +215,7 @@ const Signin = ({
           const { error: navError } =
             // Only authenticating accepts SIGNIN_OK. After a thrown navigation the
             // state has moved on, so a retry takes the legacy path.
-            machineOn && machine?.state?.name === 'authenticating'
+            machineOn && isSigninAuthenticating(machine?.state)
               ? await machine.send(
                   {
                     type: 'SIGNIN_OK',
@@ -279,7 +280,7 @@ const Signin = ({
                 // After the user leaves the page, the machine can ignore or misread the event, so the legacy call runs.
                 if (
                   machineOn &&
-                  machine?.state?.name === 'authenticating' &&
+                  isSigninAuthenticating(machine?.state) &&
                   mounted.current
                 ) {
                   await machine.send({

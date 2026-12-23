@@ -9,6 +9,7 @@ import * as ReactUtils from 'fxa-react/lib/utils';
 import SigninCached from '.';
 import VerificationMethods from '../../../../constants/verification-methods';
 import { AuthUiErrors } from '../../../../lib/auth-errors/auth-errors';
+import { entrySlice } from '../../../../lib/auth-machine/entry-slice';
 import {
   leavePage,
   navigateCalls,
@@ -76,7 +77,9 @@ function render(props: Partial<Props>) {
       {...props}
     />,
     {
-      navigate: mockNavigate, // The leavePage link goes to /signin.
+      navigate: mockNavigate,
+      slices: [signinSlice, entrySlice],
+      // The leavePage link goes to /signin.
       entry: { pathname: '/oauth/signin', state: null },
     }
   );
@@ -127,8 +130,13 @@ const submit = () =>
 
 const navigated = () => expect(mockNavigate).toHaveBeenCalled();
 
-const runBoth = (props: () => Partial<Props>, done: () => void = navigated) =>
+const runBoth = (
+  props: () => Partial<Props>,
+  done: () => void = navigated,
+  onFlows?: string[]
+) =>
   runSigninFlowsOffAndOn({
+    onFlows,
     setFlows: (flows) => (mockFlows = flows),
     render: () => render(props()),
     act: submit,
@@ -148,6 +156,18 @@ describe('SigninCached with the sign-in machine', () => {
       expect.objectContaining({ type: 'CACHED_SIGNIN_OK' }),
     ]);
     expect(reducerData()).not.toContain(MOCK_SESSION_TOKEN);
+  });
+
+  it('CACHED_SIGNIN_OK goes through the machine when the entry flow is also on', async () => {
+    const { off, on, machineState } = await runBoth(() => ({}), navigated, [
+      'entry',
+      'signin',
+    ]);
+    expect(on).toEqual(off);
+    expect(machineState).toBe('signin.done');
+    expect(events()).toEqual([
+      expect.objectContaining({ type: 'CACHED_SIGNIN_OK' }),
+    ]);
   });
 
   it('CACHED_SIGNIN_OK navigates an unverified session as the legacy call', async () => {

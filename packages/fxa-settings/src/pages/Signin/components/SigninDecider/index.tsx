@@ -22,7 +22,16 @@ import {
   SendUnblockEmailHandler,
   SigninIntegration,
 } from '../../interfaces';
-import { decideSigninView, passwordlessSigninPath } from './decide';
+import { useAuthMachineFlow } from '../../../../lib/auth-machine/flag';
+import { useAuthMachine } from '../../../../lib/auth-machine/useAuthMachine';
+import { VIEW_STATES } from '../../../../lib/auth-machine/entry-slice';
+import { isSigninAuthenticating } from '../../../../lib/auth-machine/signin-slice';
+import { decideSigninView, passwordlessSigninPath, SigninView } from './decide';
+
+const viewOfState = (name?: string) =>
+  (Object.keys(VIEW_STATES) as (keyof typeof VIEW_STATES)[]).find(
+    (view) => VIEW_STATES[view] === name
+  );
 
 export interface SigninDeciderProps {
   integration: SigninIntegration;
@@ -55,6 +64,8 @@ export interface SigninDeciderProps {
   /** Set in location state when redirecting away from the passwordless flow
    * (e.g. on TOTP_REQUIRED) to break the redirect loop back to passwordless. */
   skipPasswordlessRedirect?: boolean;
+  /** True until the container has the account status it fetches. */
+  accountStatusPending?: boolean;
 }
 
 /**
@@ -85,6 +96,7 @@ export const SigninDecider = ({
   setCurrentSplitLayout,
   passwordlessSupported,
   skipPasswordlessRedirect,
+  accountStatusPending = false,
 }: SigninDeciderProps) => {
   const location = useLocation();
   const navigateWithQuery = useNavigateWithQuery();
@@ -102,7 +114,10 @@ export const SigninDecider = ({
     setHasCachedSession(false);
   }, []);
 
-  const view = decideSigninView({
+  const viewFacts = {
+    email,
+    clientId: integration.getClientId(),
+    hasPasskey,
     hasCachedSession,
     hasPassword,
     hasLinkedAccount,
@@ -117,16 +132,45 @@ export const SigninDecider = ({
       isOAuthWebIntegration(integration) && integration.wantsKeys(),
     oauthWantsLogin:
       isOAuthIntegration(integration) && integration.wantsLogin(),
+  };
+  const decidedView = decideSigninView(viewFacts);
+
+  const machine = useAuthMachine();
+  const machineOn = useAuthMachineFlow('entry');
+  const machineState = machineOn ? machine?.state : null;
+  const machineView = viewOfState(machineState?.name);
+  // Before the account status and after the sign-in, the machine names no view.
+  const view: SigninView = machineView ?? decidedView;
+
+  let machineEvent: string | undefined;
+  if (machineView) {
+    if (machineView !== decidedView) machineEvent = 'FXA_STATUS_CHANGED';
+  } else if (isSigninAuthenticating(machineState) && !accountStatusPending) {
+    machineEvent = 'ACCOUNT_STATUS';
+  }
+  // No layout effect: the provider sets the new location in its own, which runs later.
+  useEffect(() => {
+    if (!machineEvent) return;
+    machine!.send({
+      type: machineEvent,
+      facts: { ...viewFacts, status: { exists: true } },
+    });
   });
+
   const shouldRedirectToPasswordless = view === 'redirect-passwordless';
+  // The executor does this redirect, except after a sign-in that left the entry states.
+  const machineRedirects =
+    isSigninAuthenticating(machineState) ||
+    machineState?.name === 'authenticating.passwordlessCode';
 
   useEffect(() => {
-    if (!shouldRedirectToPasswordless) return;
+    if (!shouldRedirectToPasswordless || machineRedirects) return;
     navigateWithQuery(passwordlessSigninPath(location.pathname), {
       state: { email, clientId: integration.getClientId(), hasPasskey },
     });
   }, [
     shouldRedirectToPasswordless,
+    machineRedirects,
     navigateWithQuery,
     location.pathname,
     email,
@@ -159,6 +203,7 @@ export const SigninDecider = ({
           hasBrowserAccount,
           setCurrentSplitLayout,
           onSessionExpired,
+          signinViewFacts: viewFacts,
           supportsKeysOptionalLogin:
             useFxAStatusResult.supportsKeysOptionalLogin,
         }}
