@@ -1,0 +1,10 @@
+{
+  "commit": "3a2c25e1dcd7a740a62f5a51e609a5f494c081be",
+  "summary": "feat(settings): drive the sign-in page from the auth machine",
+  "description": "Because:\n\n* Two auth machine slices claimed the four sign-in routes.\n* The sign-in page did not use the machine to choose its view.\n\nThis commit:\n\n* Gives the sign-in routes to the entry slice when entry is on.\n* Accepts the sign-in events from the entry states.\n* Sends the account status events from the Signin container.\n* Shows the view that the machine state names in SigninDecider.\n* Sends CACHED_SESSION_EXPIRED from SigninCached.\n\nCloses FXA-15399",
+  "timestamp": 1798038873000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
