@@ -189,15 +189,15 @@ const RESET_COMPLETE_ALERT: AuthEffect = {
 };
 
 function afterResetComplete(
-  context: Fields,
+  state: AuthMachineState,
   event: Fields,
-  facts: ResetFacts,
-  usedRecoveryKey: boolean
+  facts: ResetFacts
 ): Transition {
+  const context = state.context ?? {};
   // The page sends its own integration facts with the event, and they win.
   const f = { ...facts, ...event } as ResetFacts;
   const route = routeAfterResetComplete({
-    usedRecoveryKey,
+    usedRecoveryKey: state.name === 'resetPassword.newPasswordWithKey',
     sessionVerified: !!event.sessionVerified,
     isOAuth: !!f.isOAuth,
     isSync: !!f.isSync,
@@ -238,6 +238,22 @@ function afterResetComplete(
         withQuery: true,
       });
   }
+}
+
+/** Sends the login messages to Firefox. The page moves on later, with PASSWORD_RESET_OK. */
+function loginToFirefox(
+  state: AuthMachineState,
+  event: Fields,
+  facts: ResetFacts
+): Transition {
+  const f = { ...facts, ...event } as ResetFacts;
+  if (!(f.isSync || f.isFirefoxNonSync)) return { state, effects: [] };
+  return {
+    state,
+    effects: f.isOAuth
+      ? [{ type: 'FXA_LOGIN' }, { type: 'RESOLVE_OAUTH' }]
+      : [{ type: 'FXA_LOGIN' }],
+  };
 }
 
 function reduceRecoveryMethods(context: Fields, event: Fields): Transition {
@@ -355,10 +371,22 @@ export function reduceReset(
 
     case 'resetPassword.newPassword USE_RECOVERY_KEY':
       return go('resetPassword.confirmRecoveryKey', context);
+    case 'resetPassword.newPassword RESET_SESSION_VERIFIED':
+    case 'resetPassword.newPasswordWithKey RESET_SESSION_VERIFIED':
+      return loginToFirefox(state, event, facts);
+    case 'resetPassword.newPassword OAUTH_RESOLVED':
+    case 'resetPassword.newPasswordWithKey OAUTH_RESOLVED':
+      return {
+        state,
+        effects: [{ type: 'FXA_OAUTH_LOGIN', action: 'signin' }],
+      };
+    // The password is already reset, so the page still sends PASSWORD_RESET_OK.
+    case 'resetPassword.newPassword OAUTH_FAILED':
+    case 'resetPassword.newPasswordWithKey OAUTH_FAILED':
+      return { state, effects: [] };
     case 'resetPassword.newPassword PASSWORD_RESET_OK':
-      return afterResetComplete(context, event, facts, false);
     case 'resetPassword.newPasswordWithKey PASSWORD_RESET_OK':
-      return afterResetComplete(context, event, facts, true);
+      return afterResetComplete(state, event, facts);
 
     case 'resetPassword.confirmed CONTINUE':
       if (!payload.isOAuth) {
@@ -475,8 +503,12 @@ export const resetSlice: AuthMachineSlice = {
         : effect;
     });
     const result = await runEffects(effects, secrets, env);
+    const movesToTotpSetup = effects.some(
+      (effect) =>
+        effect.type === 'NAVIGATE' && effect.to === '/inline_totp_setup'
+    );
     // An errno lookup loses OAuth errors, so return the original for the page to show.
-    if (event.type === 'OAUTH_FAILED' && transition.state.name !== RESET_DONE) {
+    if (event.type === 'OAUTH_FAILED' && !movesToTotpSetup) {
       return { error: (secrets.oauth as { error: AuthUiError }).error };
     }
     return result;

@@ -545,6 +545,67 @@ describe('resetSlice', () => {
       });
     });
 
+    describe('RESET_SESSION_VERIFIED', () => {
+      const type = 'RESET_SESSION_VERIFIED';
+      const newPassword = 'resetPassword.newPassword';
+      const newPasswordWithKey = 'resetPassword.newPasswordWithKey';
+      const login = { type: 'FXA_LOGIN' };
+      const resolve = { type: 'RESOLVE_OAUTH' };
+
+      it.each<[string, ResetStateName, Record<string, boolean>, unknown[]]>([
+        ['web', newPassword, {}, []],
+        ['OAuth web relier', newPassword, { isOAuth: true }, []],
+        ['Sync without OAuth', newPassword, { isSync: true }, [login]],
+        [
+          'Sync OAuth',
+          newPassword,
+          { isOAuth: true, isSync: true },
+          [login, resolve],
+        ],
+        [
+          'Sync OAuth with key',
+          newPasswordWithKey,
+          { isOAuth: true, isSync: true },
+          [login, resolve],
+        ],
+        [
+          'Firefox non-Sync OAuth',
+          newPassword,
+          { isOAuth: true, isFirefoxNonSync: true },
+          [login, resolve],
+        ],
+        [
+          'Firefox mobile with key',
+          newPasswordWithKey,
+          { isOAuth: true, isSync: true, isFirefoxMobileClient: true },
+          [login, resolve],
+        ],
+      ])(
+        '%s -> stay with the login effects',
+        (_label, name, integrationFacts, effects) => {
+          expect(reduce(name, { type, ...integrationFacts })).toEqual({
+            state: { name, context },
+            effects,
+          });
+        }
+      );
+
+      it.each<[ResetStateName]>([[newPassword], [newPasswordWithKey]])(
+        '%s stays after OAUTH_RESOLVED and OAUTH_FAILED',
+        (name) => {
+          const state = { name, context };
+          expect(reduce(name, { type: 'OAUTH_RESOLVED' })).toEqual({
+            state,
+            effects: [{ type: 'FXA_OAUTH_LOGIN', action: 'signin' }],
+          });
+          expect(reduce(name, { type: 'OAUTH_FAILED', errno: 1 })).toEqual({
+            state,
+            effects: [],
+          });
+        }
+      );
+    });
+
     describe('confirmed', () => {
       const name = 'resetPassword.confirmed';
       const account = { email, uid: 'abc123', verified: true };

@@ -173,8 +173,14 @@ two confirmation pages read the stored account, so their routes need no fields.
 | `resetPassword.confirmRecoveryKey` | `/account_recovery_confirm_key`              | `RECOVERY_KEY_OK`                                    | `resetPassword.newPasswordWithKey`                                                      |
 |                                    |                                              | `RECOVERY_KEY_LOST`                                  | `confirmTotp` if `totpExists`, else `newPassword`                                       |
 | `resetPassword.newPassword`        | `/complete_reset_password`                   | `USE_RECOVERY_KEY`                                   | `resetPassword.confirmRecoveryKey`                                                      |
+|                                    |                                              | `RESET_SESSION_VERIFIED`                             | stay after `FXA_LOGIN`, and resolve OAuth (Firefox OAuth)                               |
+|                                    |                                              | `OAUTH_RESOLVED`                                     | stay after `FXA_OAUTH_LOGIN`                                                            |
+|                                    |                                              | `OAUTH_FAILED`                                       | stay with the error                                                                     |
 |                                    |                                              | `PASSWORD_RESET_OK`                                  | `resetPassword.done`                                                                    |
-| `resetPassword.newPasswordWithKey` | `/account_recovery_reset_password`           | `PASSWORD_RESET_OK`                                  | `resetPassword.done`                                                                    |
+| `resetPassword.newPasswordWithKey` | `/account_recovery_reset_password`           | `RESET_SESSION_VERIFIED`                             | stay after `FXA_LOGIN`, and resolve OAuth (Firefox OAuth)                               |
+|                                    |                                              | `OAUTH_RESOLVED`                                     | stay after `FXA_OAUTH_LOGIN`                                                            |
+|                                    |                                              | `OAUTH_FAILED`                                       | stay with the error                                                                     |
+|                                    |                                              | `PASSWORD_RESET_OK`                                  | `resetPassword.done`                                                                    |
 | `resetPassword.confirmed`          | `/reset_password_verified`                   | `CONTINUE`                                           | stay and resolve OAuth, or `resetPassword.done` to `/settings` if not OAuth             |
 |                                    |                                              | `OAUTH_RESOLVED`                                     | stay and go to the RP, or `resetPassword.done` to `/settings` if no redirect            |
 |                                    |                                              | `OAUTH_FAILED`                                       | `resetPassword.done` to `/inline_totp_setup` (2FA is necessary), or stay with the error |
@@ -188,6 +194,13 @@ After `PASSWORD_RESET_OK`, `routeAfterResetComplete` picks `/signin`,
 `/reset_password_with_recovery_key_verified`, `/reset_password_verified`, or
 `/settings` with an `ALERT_SUCCESS`. It does not navigate on a Firefox mobile
 client after a recovery key reset.
+
+For a verified session, the page stores the account and sends
+`RESET_SESSION_VERIFIED` first. With `isSync` or `isFirefoxNonSync`, this event
+runs `FXA_LOGIN`. With `isOAuth` also, it then runs `RESOLVE_OAUTH`, and
+`OAUTH_RESOLVED` runs `FXA_OAUTH_LOGIN`. After `OAUTH_FAILED`, `send` returns the
+error for the page banner. The page then makes the new recovery key, if
+necessary, and sends `PASSWORD_RESET_OK`.
 
 The confirmation pages stay in their state after a hard navigation, because the
 page can stay open. The redirects to `/signin` and `/` for missing account data
@@ -229,7 +242,9 @@ stateDiagram-v2
   confirmRecoveryKey --> confirmTotp: RECOVERY_KEY_LOST
   confirmRecoveryKey --> newPassword: RECOVERY_KEY_LOST
   newPassword --> confirmRecoveryKey: USE_RECOVERY_KEY
+  newPassword --> newPassword: RESET_SESSION_VERIFIED, OAUTH_RESOLVED, OAUTH_FAILED
   newPassword --> done: PASSWORD_RESET_OK
+  newPasswordWithKey --> newPasswordWithKey: RESET_SESSION_VERIFIED, OAUTH_RESOLVED, OAUTH_FAILED
   newPasswordWithKey --> done: PASSWORD_RESET_OK
   confirmed --> confirmed: CONTINUE (OAuth), OAUTH_RESOLVED (redirect), OAUTH_FAILED (other error)
   confirmed --> done: CONTINUE (not OAuth), OAUTH_RESOLVED (no redirect), OAUTH_FAILED (2FA)
