@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 64d7a61797edf4b5a4c945d168629ffe6c32ce32</title>
+  <title>Storybooks for commit 3d8ac5c4e05ea19ff1eb81e4684bb550f03ca761</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 64d7a61797edf4b5a4c945d168629ffe6c32ce32</h1>
+  <h1>Storybooks for commit 3d8ac5c4e05ea19ff1eb81e4684bb550f03ca761</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,59 +32,23 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/23/2026, 3:20:18 AM UTC</dd>
+    <dd>12/23/2026, 2:34:42 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>feat(settings): add the Nova footer behind the novaFooter flag (#22030)</pre></dd>
+    <dd><pre>chore(deps): bump mozilla/probe-scraper/.github/workflows/glean.yaml (#22108)</pre></dd>
     <dt>Description</dt>
-    <dd><pre>* feat(settings): add the Nova footer behind the novaFooter flag
+    <dd><pre>Bumps [mozilla/probe-scraper/.github/workflows/glean.yaml](https://github.com/mozilla/probe-scraper) from 3cff8b20df77052ca9cc3ed2ad451804dd71e20c to dbd277f2adfcb9457606f2e9be87f98925f30b66.
+- [Release notes](https://github.com/mozilla/probe-scraper/releases)
+- [Commits](https://github.com/mozilla/probe-scraper/compare/3cff8b20df77052ca9cc3ed2ad451804dd71e20c...dbd277f2adfcb9457606f2e9be87f98925f30b66)
 
-Because:
-- Settings needs the Nova footer design; auth pages get it only
-  through an A/B test.
-- It supersedes the unifiedFooter POC.
+---
+updated-dependencies:
+- dependency-name: mozilla/probe-scraper/.github/workflows/glean.yaml
+  dependency-version: dbd277f2adfcb9457606f2e9be87f98925f30b66
+  dependency-type: direct:production
+...
 
-This commit:
-- Replaces unifiedFooter with novaFooter (Settings) and novaFooterAuth
-  (auth pages too); both need the Nova theme.
-- Rebuilds Footer with per-page links, language and theme menus, and
-  Glean events.
-- Hides the footer in Firefox mobile web views; sorts languages by
-  native name.
-- Defaults the theme to system; follows the OS only when dark mode is on.
-- Shows a one-time dark mode notice in Settings when the system theme
-  is dark.
-
-Closes #FXA-15408
-
-* chore(settings): add a Storybook toolbar toggle for the Nova footer
-
-Because:
-- Reviewers need to compare the legacy and Nova footers in stories.
-
-This commit:
-- Adds a Footer toolbar option (Legacy, Nova) to Storybook.
-- Nova turns on the footer, locale toggle and dark mode, matching stage.
-- Lets mockAppContext() pick up the toolbar, so page stories follow it.
-- Drops story variants that only forced the Nova footer.
-
-* feat(settings): keep only the theme menu in the Nova footer
-
-Because:
-- The first launch puts the footer in Settings only, with a dark mode toggle.
-- The language switcher needs product decisions and moves to a later ticket.
-
-This commit:
-- Removes the language menu, its string and its Glean event.
-- Hides the theme toggle on auth pages when the Nova footer is on.
-- Tells users in the dark mode notice where to change the theme.
-- Adds a DarkModeNotice story and a Settings-only footer option in Storybook.
-- Adds the missing mobile client mock to an App test from main.
-
-Closes #FXA-15408
-
----------
-
-Co-authored-by: Vijay Budhram &lt;vbudhram@gmail.com&gt;</pre></dd>
+Signed-off-by: dependabot[bot] &lt;support@github.com&gt;
+Co-authored-by: dependabot[bot] &lt;49699333+dependabot[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
 </body>
 </html>
