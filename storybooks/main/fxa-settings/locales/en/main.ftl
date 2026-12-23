@@ -559,6 +559,7 @@ dc-synced-data-delete-button = Delete synced data
 
 
 drop-down-menu-title-2 = { -product-mozilla-account } menu
+drop-down-menu-account-title = Account
 drop-down-menu-signed-in-as-v2 = Signed in as
 drop-down-menu-sign-out = Sign out
 
