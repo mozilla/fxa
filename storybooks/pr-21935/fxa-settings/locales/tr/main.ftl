@@ -479,6 +479,7 @@ dc-learn-more = Daha fazla bilgi al
 
 
 dc-subheader-synced-data = Eşitlenmiş veriler
+dc-synced-data-content = { -brand-mozilla } sunucularında depolanan eşitlenmiş verileri silebilirsiniz. Bu işlem, cihazlarınızdaki verileri otomatik olarak silmez ve eşitlemeyi kapatmaz. Bu cihazda nelerin eşitleneceğini yönetmek için { -brand-firefox } Ayarları’nda <accountSettingsLink>Hesap ve eşitleme bölümüne gidin</accountSettingsLink>.
 dc-synced-data-delete-button = Eşitlenmiş verileri sil
 drop-down-menu-title-2 = { -product-mozilla-account } menüsü
 drop-down-menu-signed-in-as-v2 = Giriş yapan kullanıcı
@@ -1046,7 +1047,7 @@ se-unverified-2 = onaylanmamış
 se-resend-code-2 = Onay gerekiyor. Onay kodu gelen kutunuzda ve spam klasörünüzde görünmüyorsa <button>tekrar gönderebilirsiniz</button>.
 se-make-primary = Birinci yap
 se-default-content = Birinci e-postanıza ulaşamasanız bile hesabınıza erişmenizi sağlar.
-se-content-note-1 = Not: İkinci e-postanızı kullandığınızda bilgileriniz geri yüklenmeyecektir. Bunun için <a>hesap kurtarma anahtarı</a> kullanmanız gerekiyor.
+se-content-note-1 = Not: İkinci e-postanızı kullandığınızda bilgileriniz geri yüklenmeyecektir. Bilgilerinizi geri yüklemek için <a>hesap kurtarma anahtarına</a> ihtiyacınız olacak.
 se-secondary-email-none = Yok
 
 
@@ -1419,6 +1420,7 @@ pair2-supplicant-timeout-and-cancel-canceled-description = Dilediğiniz zaman ci
 pair2-supplicant-timeout-and-cancel-signed-in-heading = Bu cihazdan zaten giriş yapılmış
 pair2-supplicant-timeout-and-cancel-timeout-page-title = Bağlantı zaman aşımına uğradı
 pair2-supplicant-timeout-and-cancel-cancelled-page-title = Eşleştirme iptal edildi
+pair2-supplicant-timeout-and-cancel-signed-in-page-title = Cihaz zaten giriş yapmış
 
 
 permissions-heading = { $serviceName } şunlara erişmek istiyor:
@@ -1439,6 +1441,8 @@ force-password-change-page-title = Parolanızı değiştirin
 service-welcome-signup-success-banner = { -product-mozilla-account } onaylandı
 service-welcome-signin-success-banner = Başarıyla giriş yapıldı!
 service-welcome-vpn-heading = Sonraki: VPN’i açın
+service-welcome-vpn-description = Tarayıcınızın gizliliğini güçlendirmek için son bir adım kaldı. Açık panele gidip VPN’i etkinleştirin.
+service-welcome-vpn-page-title = VPN’i aç
 
 
 set-password-heading-v2 = Eşitleme için parola oluşturun
@@ -1446,6 +1450,7 @@ set-password-info-v2 = Bu işlem verilerinizi şifreler. { -brand-google } veya 
 
 
 set-password-passwordless-info = Bu parola, eşitlenen verilerinizi şifreleyerek güvende tutar.
+set-password-page-title = Eşitleme için parola oluşturun
 
 
 third-party-auth-callback-message = Lütfen bekleyin, yetkili uygulamaya yönlendiriliyorsunuz.
@@ -1458,6 +1463,7 @@ account-recovery-confirm-key-input-label =
 account-recovery-confirm-key-hint = Saklama ipucunuz:
 account-recovery-confirm-key-button-2 = İleri
 account-recovery-lost-recovery-key-link-2 = Hesap kurtarma anahtarınızı bulamıyor musunuz?
+account-recovery-confirm-key-page-title = Kurtarma anahtarıyla parolayı sıfırla
 
 
 complete-reset-pw-header-v2 = Yeni parola oluşturun
@@ -1558,6 +1564,7 @@ complete-signin-validating-page-title = Giriş onaylanıyor
 
 signin-password-page-title = Parolanızı girin
 signin-cached-page-title = Giriş yap
+signin-alternative-auth-page-title = Giriş yöntemi seç
 signin-password-needed-header-2 = <span>{ -product-mozilla-account }</span> parolanızı yazın
 signin-button-start-syncing = Eşitlemeyi başlat
 signin-subheader-without-logo-with-servicename = { $serviceName } hizmetine devam et
@@ -1581,6 +1588,7 @@ report-signin-body = Hesabınıza yapılan bir giriş denemesiyle ilgili bir e-p
 report-signin-submit-button = Etkinliği rapor et
 report-signin-support-link = Neden böyle bir şey oldu?
 report-signin-error = Rapor gönderilirken bir sorun oluştu.
+report-signin-page-title = İzinsiz giriş rapor et
 signin-bounced-header = Kusura bakmayın, hesabınızı kilitledik.
 signin-bounced-message = { $email } adresine gönderdiğimiz onay e-postası geri döndüğü için { -brand-firefox } verilerinizi korumak amacıyla hesabınızı kilitledik.
 signin-bounced-help = Bu e-posta adresi geçerliyse <linkExternal>bize haber verirseniz</linkExternal> hesabınızı açmanıza yardımcı olabiliriz.
@@ -1591,19 +1599,32 @@ signin-bounced-page-title = Hesap kilitlendi
 
 signin-passkey-fallback-header = Girişi tamamla
 signin-passkey-fallback-heading = Eşitlemek için parolanızı yazın
+signin-passkey-fallback-body = Verilerinizi güvende tutmak için bu geçiş anahtarını kullanırken parolanızı da girmeniz gerekir.
 signin-passkey-fallback-password-label = Parola
 signin-passkey-fallback-continue = Devam et
 signin-passkey-fallback-forgot-password-link = Parolanızı unuttunuz mu?
 signin-passkey-fallback-no-prf-heading = Bu cihaz için parola gerekli
 signin-passkey-fallback-unwrap-failed-description = Bir sorun oluştu. Bu seferlik parolanızı girmeniz gerekecek.
 signin-passkey-fallback-wrap-unusable-link = Daha fazla bilgi al
+signin-passkey-fallback-page-title = Eşitlemek için parolanızı girin
 
 
 signin-passwordless-code-heading = Onay kodunu girin
+signin-passwordless-code-subheading = Bu kodu kullanarak tek adımda giriş yapabilirsiniz.
+signin-passwordless-code-instruction =
+    { $expirationMinutes ->
+        [one] <email>{ $email }</email> adresine gönderdiğimiz kodu { $expirationMinutes } dakika içinde girin.
+       *[other] <email>{ $email }</email> adresine gönderdiğimiz kodu { $expirationMinutes } dakika içinde girin.
+    }
 signin-passwordless-code-input-label-v2 = 6 basamaklı kodu girin
 signin-passwordless-code-confirm-button = Onayla
 signin-passwordless-code-required-error = Onay kodu gerekli
 signin-passwordless-code-expired = Kodun süresi mi doldu?
+signin-passwordless-code-resend-countdown =
+    { $seconds ->
+        [one] { $seconds } saniye sonra e-postayla yeni kod gönder
+       *[other] { $seconds } saniye sonra e-postayla yeni kod gönder
+    }
 signin-passwordless-code-resend-link = E-posta ile yeni kod gönder.
 signin-passwordless-code-resend-error = Bir sorun oluştu. Yeni kod gönderilemedi.
 signin-passwordless-code-other-account-link = Farklı bir hesap kullan
@@ -1613,6 +1634,8 @@ signup-passwordless-code-subheading = Bu kodu kullandığınızda tek adımda ka
 
 
 signin-passwordless-totp-required = Hesabınızda iki aşamalı doğrulama etkin. Lütfen parolanızla giriş yapın.
+signin-passwordless-code-page-title = E-posta kodu ile giriş yap
+signup-passwordless-code-page-title = E-posta kodu ile kaydol
 
 
 signin-recovery-method-header = Giriş yap
@@ -1627,6 +1650,7 @@ signin-recovery-method-code-info-v2 =
     }
 signin-recovery-method-send-code-error-heading = Kurtarma telefonunuza kod gönderilirken bir sorun oluştu
 signin-recovery-method-send-code-error-description = Lütfen daha sonra yeniden deneyin veya yedek kimlik doğrulama kodlarınızı kullanın.
+signin-recovery-method-page-title = Kurtarma yöntemi ile giriş yap
 
 
 signin-recovery-code-heading = Giriş yap
@@ -1639,6 +1663,7 @@ signin-recovery-code-support-link = Hesabınız kilitlendi mi?
 signin-recovery-code-required-error = Yedek kimlik doğrulama kodu gerekli
 signin-recovery-code-use-phone-failure = Kurtarma telefonunuza kod gönderilirken bir sorun oluştu
 signin-recovery-code-use-phone-failure-description = Lütfen daha sonra yeniden deneyin.
+signin-recovery-code-page-title = Yedek kodla giriş yap
 
 
 signin-recovery-phone-flow-heading = Giriş yap
@@ -1655,6 +1680,7 @@ signin-recovery-phone-general-error-description = Lütfen daha sonra yeniden den
 signin-recovery-phone-invalid-code-error-description = Kod geçersiz veya süresi dolmuş.
 signin-recovery-phone-invalid-code-error-link = Bunun yerine yedek kimlik doğrulama kodları kullanılsın mı?
 signin-recovery-phone-success-message = Başarıyla giriş yapıldı. Kurtarma telefonunuzu tekrar kullanırsanız kısıtlamalar uygulanabilir.
+signin-recovery-phone-page-title = Kurtarma telefonu ile giriş yap
 
 
 signin-reported-header = Desteğiniz için teşekkür ederiz
@@ -1667,6 +1693,11 @@ signin-token-code-input-label-v2 = 6 basamaklı kodu girin
 signin-token-code-confirm-button = Onayla
 signin-token-code-code-expired = Kodun süresi mi doldu?
 signin-token-code-resend-code-link = E-posta ile yeni kod gönder.
+signin-token-code-resend-code-countdown =
+    { $seconds ->
+        [one] { $seconds } saniye sonra e-postayla yeni kod gönder
+       *[other] { $seconds } saniye sonra e-postayla yeni kod gönder
+    }
 signin-token-code-required-error = Onay kodu gerekiyor
 signin-token-code-resend-error = Bir sorun oluştu. Yeni kod gönderilemedi.
 signin-token-code-instruction-desktop-relay = { -brand-firefox }, giriş yaptıktan sonra sizi e-posta maskesi kullanmaya yönlendirecektir.
@@ -1717,6 +1748,7 @@ signup-relay-info = Maskeli e-postalarınızı güvenli bir şekilde yönetmek v
 signup-sync-info = { -brand-firefox }’u kullandığınız her yerde parolalarınızı, yer imlerinizi ve daha fazlasını eşitleyin.
 signup-sync-info-with-payment = { -brand-firefox }’u kullandığınız her yerde parolalarınızı, ödeme yöntemlerinizi, yer imlerinizi ve daha fazlasını eşitleyin.
 signup-change-email-link = E-postayı değiştir
+signup-page-title = Hesabınızı oluşturun
 
 
 signup-confirmed-sync-header = Eşitleme açıldı
@@ -1727,8 +1759,10 @@ signup-confirmed-sync-description-v2 = Parolalarınız, adresleriniz, yer imleri
 signup-confirmed-sync-add-device-link = Başka bir cihaz ekle
 signup-confirmed-sync-manage-sync-button = Eşitlemeyi yönet
 signup-confirmed-sync-set-password-success-banner = Sync parolası oluşturuldu
+signup-confirmed-sync-page-title = Eşitleme etkin
 
 
 update-firefox-heading = { -brand-firefox } güncellemesi gerekiyor
+update-firefox-description = { -product-mozilla-account }nız mevcut { -brand-firefox } sürümünüzde desteklenmeyen bazı özellikleri kullanıyor. Devam etmek için lütfen en son { -brand-firefox } sürümünü indirip kurun.
 update-firefox-download-button = Son sürümü indir
 update-firefox-page-title = { -brand-firefox } güncellemesi gerekiyor

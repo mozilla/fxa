@@ -629,6 +629,8 @@ dc-learn-more = Daha fazla bilgi al
 ## Synced data row
 
 dc-subheader-synced-data = Eşitlenmiş veriler
+# <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
+dc-synced-data-content = { -brand-mozilla } sunucularında depolanan eşitlenmiş verileri silebilirsiniz. Bu işlem, cihazlarınızdaki verileri otomatik olarak silmez ve eşitlemeyi kapatmaz. Bu cihazda nelerin eşitleneceğini yönetmek için { -brand-firefox } Ayarları’nda <accountSettingsLink>Hesap ve eşitleme bölümüne gidin</accountSettingsLink>.
 dc-synced-data-delete-button = Eşitlenmiş verileri sil
 drop-down-menu-title-2 = { -product-mozilla-account } menüsü
 # This is displayed in the Settings menu after user's click on their profile icon.
@@ -1427,7 +1429,7 @@ se-resend-code-2 = Onay gerekiyor. Onay kodu gelen kutunuzda ve spam klasörün�
 # Button to make secondary email the primary
 se-make-primary = Birinci yap
 se-default-content = Birinci e-postanıza ulaşamasanız bile hesabınıza erişmenizi sağlar.
-se-content-note-1 = Not: İkinci e-postanızı kullandığınızda bilgileriniz geri yüklenmeyecektir. Bunun için <a>hesap kurtarma anahtarı</a> kullanmanız gerekiyor.
+se-content-note-1 = Not: İkinci e-postanızı kullandığınızda bilgileriniz geri yüklenmeyecektir. Bilgilerinizi geri yüklemek için <a>hesap kurtarma anahtarına</a> ihtiyacınız olacak.
 # Default value for the secondary email
 se-secondary-email-none = Yok
 
@@ -2138,6 +2140,9 @@ pair2-supplicant-timeout-and-cancel-timeout-page-title = Bağlantı zaman aşım
 # Browser tab title for the page shown on the mobile device when the device pairing attempt was cancelled.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
 pair2-supplicant-timeout-and-cancel-cancelled-page-title = Eşleştirme iptal edildi
+# Browser tab title for the page shown on the mobile device when it is already signed in to an account and cannot be paired.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+pair2-supplicant-timeout-and-cancel-signed-in-page-title = Cihaz zaten giriş yapmış
 
 ## Permissions page
 ## Users see this page during sign-in or sign-up when a relying party is not a
@@ -2173,6 +2178,10 @@ service-welcome-signup-success-banner = { -product-mozilla-account } onaylandı
 service-welcome-signin-success-banner = Başarıyla giriş yapıldı!
 # In this context, "VPN" is a VPN service built into the Firefox browser, and generally isn't localized differently than "VPN"
 service-welcome-vpn-heading = Sonraki: VPN’i açın
+service-welcome-vpn-description = Tarayıcınızın gizliliğini güçlendirmek için son bir adım kaldı. Açık panele gidip VPN’i etkinleştirin.
+# Browser tab title for the page telling the user to turn on VPN as their next step after signing up or signing in. "VPN" is a VPN service built into the Firefox browser.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+service-welcome-vpn-page-title = VPN’i aç
 
 ## SetPassword page
 ## Third party auth users that do not have a password set yet are prompted for a
@@ -2185,6 +2194,9 @@ set-password-info-v2 = Bu işlem verilerinizi şifreler. { -brand-google } veya 
 ## Users who signed in via passwordless OTP and need to create a password for Sync
 
 set-password-passwordless-info = Bu parola, eşitlenen verilerinizi şifreleyerek güvende tutar.
+# Browser tab title for the page where the user creates a password so they can sync.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+set-password-page-title = Eşitleme için parola oluşturun
 
 ## ThirdPartyAuthCallback Page
 ## This page is called after a user completes the third party authentication flow from Google or Apple.
@@ -2205,6 +2217,9 @@ account-recovery-confirm-key-hint = Saklama ipucunuz:
 account-recovery-confirm-key-button-2 = İleri
 # Link that leads to the password reset page (without recovery code)
 account-recovery-lost-recovery-key-link-2 = Hesap kurtarma anahtarınızı bulamıyor musunuz?
+# Browser tab title for the page where the user enters their account recovery key to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+account-recovery-confirm-key-page-title = Kurtarma anahtarıyla parolayı sıfırla
 
 ## CompleteResetPassword component
 ## User followed a password reset link and is now prompted to create a new password
@@ -2372,6 +2387,9 @@ signin-password-page-title = Parolanızı girin
 # Browser tab title for the sign-in page shown when the user already has a saved session on this device.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
 signin-cached-page-title = Giriş yap
+# Browser tab title for the page where the user picks how to sign in when their account has no password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-alternative-auth-page-title = Giriş yöntemi seç
 # Strings within the <span> elements appear as a subheading.
 signin-password-needed-header-2 = <span>{ -product-mozilla-account }</span> parolanızı yazın
 # Submit button label when the sign-in turns Sync on (user was sent here to set up Sync, e.g. from pairing)
@@ -2408,6 +2426,9 @@ report-signin-body = Hesabınıza yapılan bir giriş denemesiyle ilgili bir e-p
 report-signin-submit-button = Etkinliği rapor et
 report-signin-support-link = Neden böyle bir şey oldu?
 report-signin-error = Rapor gönderilirken bir sorun oluştu.
+# Browser tab title for the page where the user can report a sign-in attempt to their account that they did not make.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+report-signin-page-title = İzinsiz giriş rapor et
 signin-bounced-header = Kusura bakmayın, hesabınızı kilitledik.
 # $email (string) - The user's email.
 signin-bounced-message = { $email } adresine gönderdiğimiz onay e-postası geri döndüğü için { -brand-firefox } verilerinizi korumak amacıyla hesabınızı kilitledik.
@@ -2424,6 +2445,7 @@ signin-bounced-page-title = Hesap kilitlendi
 
 signin-passkey-fallback-header = Girişi tamamla
 signin-passkey-fallback-heading = Eşitlemek için parolanızı yazın
+signin-passkey-fallback-body = Verilerinizi güvende tutmak için bu geçiş anahtarını kullanırken parolanızı da girmeniz gerekir.
 signin-passkey-fallback-password-label = Parola
 signin-passkey-fallback-continue = Devam et
 signin-passkey-fallback-forgot-password-link = Parolanızı unuttunuz mu?
@@ -2433,15 +2455,36 @@ signin-passkey-fallback-no-prf-heading = Bu cihaz için parola gerekli
 signin-passkey-fallback-unwrap-failed-description = Bir sorun oluştu. Bu seferlik parolanızı girmeniz gerekecek.
 # Link in a banner explaining why a passkey couldn’t be used to sign in to sync. Opens a support article about troubleshooting passkeys.
 signin-passkey-fallback-wrap-unusable-link = Daha fazla bilgi al
+# Browser tab title for the page where the user enters their password after using a passkey to sign in, so they can sync.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-passkey-fallback-page-title = Eşitlemek için parolanızı girin
 
 ## SigninPasswordlessCode page
 ## Users are prompted to enter a code sent to their email for passwordless authentication.
 
 signin-passwordless-code-heading = Onay kodunu girin
+signin-passwordless-code-subheading = Bu kodu kullanarak tek adımda giriş yapabilirsiniz.
+# This string is used to show a notification to the user for them to enter
+# email confirmation code to update their multi-factor-authentication-protected
+# account settings
+# Variables:
+#   email (String) - the user's email
+#   expirationMinutes (Number) - the expiration time in minutes
+signin-passwordless-code-instruction =
+    { $expirationMinutes ->
+        [one] <email>{ $email }</email> adresine gönderdiğimiz kodu { $expirationMinutes } dakika içinde girin.
+       *[other] <email>{ $email }</email> adresine gönderdiğimiz kodu { $expirationMinutes } dakika içinde girin.
+    }
 signin-passwordless-code-input-label-v2 = 6 basamaklı kodu girin
 signin-passwordless-code-confirm-button = Onayla
 signin-passwordless-code-required-error = Onay kodu gerekli
 signin-passwordless-code-expired = Kodun süresi mi doldu?
+# { $seconds } - countdown timer showing seconds until user can request a new code
+signin-passwordless-code-resend-countdown =
+    { $seconds ->
+        [one] { $seconds } saniye sonra e-postayla yeni kod gönder
+       *[other] { $seconds } saniye sonra e-postayla yeni kod gönder
+    }
 signin-passwordless-code-resend-link = E-posta ile yeni kod gönder.
 signin-passwordless-code-resend-error = Bir sorun oluştu. Yeni kod gönderilemedi.
 signin-passwordless-code-other-account-link = Farklı bir hesap kullan
@@ -2456,6 +2499,12 @@ signup-passwordless-code-subheading = Bu kodu kullandığınızda tek adımda ka
 # Shown when a user with 2FA enabled tries to use passwordless flow
 # They are redirected to password signin instead
 signin-passwordless-totp-required = Hesabınızda iki aşamalı doğrulama etkin. Lütfen parolanızla giriş yapın.
+# Browser tab title for the page where the user enters the confirmation code emailed to them to sign in to their account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-passwordless-code-page-title = E-posta kodu ile giriş yap
+# Browser tab title for the page where the user enters the confirmation code emailed to them to sign up for an account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signup-passwordless-code-page-title = E-posta kodu ile kaydol
 
 ## Signin recovery method page
 ## This page is shown to users when they are having trouble signing in with
@@ -2475,6 +2524,9 @@ signin-recovery-method-code-info-v2 =
 # Shown when a backend service fails and a code cannot be sent to the user's recovery phone.
 signin-recovery-method-send-code-error-heading = Kurtarma telefonunuza kod gönderilirken bir sorun oluştu
 signin-recovery-method-send-code-error-description = Lütfen daha sonra yeniden deneyin veya yedek kimlik doğrulama kodlarınızı kullanın.
+# Browser tab title for the page where the user chooses a recovery method to sign in when they cannot use their authenticator app.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-recovery-method-page-title = Kurtarma yöntemi ile giriş yap
 
 ## SigninRecoveryCode page
 ## Users are prompted to enter a backup authentication code
@@ -2501,6 +2553,9 @@ signin-recovery-code-required-error = Yedek kimlik doğrulama kodu gerekli
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
 signin-recovery-code-use-phone-failure = Kurtarma telefonunuza kod gönderilirken bir sorun oluştu
 signin-recovery-code-use-phone-failure-description = Lütfen daha sonra yeniden deneyin.
+# Browser tab title for the page where the user enters a backup authentication code to sign in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-recovery-code-page-title = Yedek kodla giriş yap
 
 ## SigninRecoveryPhone page
 
@@ -2525,6 +2580,9 @@ signin-recovery-phone-invalid-code-error-link = Bunun yerine yedek kimlik doğru
 # "Limits" refers to potential restrictions on how often a recovery phone number can be used for signing in within a given time period.
 # If limits are reached, users may have to use an alternate two-step authentication method or wait until the restriction period is over.
 signin-recovery-phone-success-message = Başarıyla giriş yapıldı. Kurtarma telefonunuzu tekrar kullanırsanız kısıtlamalar uygulanabilir.
+# Browser tab title for the page where the user enters a code sent to their recovery phone to sign in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-recovery-phone-page-title = Kurtarma telefonu ile giriş yap
 
 ## Signin reported page: this page is shown when a user receives an email notifying them of a new account signin, and the user clicks a button indicating that the signin was not them so that we know it was someone trying to break into their account.
 
@@ -2547,6 +2605,13 @@ signin-token-code-confirm-button = Onayla
 signin-token-code-code-expired = Kodun süresi mi doldu?
 # Link to resend a new code to the user's email.
 signin-token-code-resend-code-link = E-posta ile yeni kod gönder.
+# Countdown message shown when user must wait before resending code
+# { $seconds } represents the number of seconds remaining
+signin-token-code-resend-code-countdown =
+    { $seconds ->
+        [one] { $seconds } saniye sonra e-postayla yeni kod gönder
+       *[other] { $seconds } saniye sonra e-postayla yeni kod gönder
+    }
 # Error displayed in a tooltip when the form is submitted without a code
 signin-token-code-required-error = Onay kodu gerekiyor
 signin-token-code-resend-error = Bir sorun oluştu. Yeni kod gönderilemedi.
@@ -2636,6 +2701,9 @@ signup-sync-info = { -brand-firefox }’u kullandığınız her yerde parolalar�
 signup-sync-info-with-payment = { -brand-firefox }’u kullandığınız her yerde parolalarınızı, ödeme yöntemlerinizi, yer imlerinizi ve daha fazlasını eşitleyin.
 # Clicking on this link returns the user to the beginning of the flow so they can enter a new email address
 signup-change-email-link = E-postayı değiştir
+# Browser tab title for the page where the user creates a password to sign up for an account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signup-page-title = Hesabınızı oluşturun
 
 ## SignupConfirmedSync page
 ## Shown to users when they finish confirming their account through Sync
@@ -2649,11 +2717,15 @@ signup-confirmed-sync-description-v2 = Parolalarınız, adresleriniz, yer imleri
 signup-confirmed-sync-add-device-link = Başka bir cihaz ekle
 signup-confirmed-sync-manage-sync-button = Eşitlemeyi yönet
 signup-confirmed-sync-set-password-success-banner = Sync parolası oluşturuldu
+# Browser tab title for the page confirming that sync is turned on after the user confirmed their account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signup-confirmed-sync-page-title = Eşitleme etkin
 
 ## UpdateFirefox page
 ## Shown when the browser is too old to use a Mozilla account
 
 update-firefox-heading = { -brand-firefox } güncellemesi gerekiyor
+update-firefox-description = { -product-mozilla-account }nız mevcut { -brand-firefox } sürümünüzde desteklenmeyen bazı özellikleri kullanıyor. Devam etmek için lütfen en son { -brand-firefox } sürümünü indirip kurun.
 update-firefox-download-button = Son sürümü indir
 # Browser tab title for the page shown when the browser is too old to use a Mozilla account.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.

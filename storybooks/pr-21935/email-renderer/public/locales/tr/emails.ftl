@@ -279,6 +279,7 @@ postAddPassword-title = Parola oluşturdunuz
 postAddPassword-description = Artık parolanızı kullanarak { -product-mozilla-account }nıza giriş yapabilirsiniz.
 # Colon is followed by user device info on a separate line (e.g., "Firefox Nightly on Mac OSX 10.11")
 postAddPassword-requested-from = İşlemi yapan cihaz:
+postAddPassword-action = Hesabı yönet
 postAddRecoveryPhone-subject = Kurtarma telefonu eklendi
 postAddRecoveryPhone-preview = Hesabınız iki aşamalı doğrulamayla korunuyor
 postAddRecoveryPhone-title-v2 = Kurtarma telefon numarası eklediniz
