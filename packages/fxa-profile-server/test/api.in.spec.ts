@@ -88,7 +88,7 @@ describe('#integration - api', () => {
       config.set('secretBearerToken', EXPECTED_TOKEN);
       mockProfileCacheDrop = sinon
         .stub(Server.server.methods.profileCache, 'drop')
-        .callsFake((_uid: string) => Promise.resolve([]));
+        .callsFake((_uid: any) => Promise.resolve([]));
     });
 
     afterEach(() => {
@@ -357,7 +357,7 @@ describe('#integration - api', () => {
     it('should handle oauth server failure', async () => {
       mock.tokenFailure();
 
-      mock.log('server', function (rec: any) {
+      mock.log('server', function (rec: any): boolean | void {
         return (
           rec.levelname === 'ERROR' &&
           rec.args[0] === 'summary' &&
@@ -1027,7 +1027,7 @@ describe('#integration - api', () => {
           scope: ['profile:avatar'],
         });
 
-        mock.log('routes.avatar.get', function (rec: any) {
+        mock.log('routes.avatar.get', function (rec: any): boolean | void {
           if (rec.levelname === 'INFO') {
             expect(rec.args[0]).toBe('activityEvent');
             expect(rec.args[1].event).toBe('avatar.get');
@@ -1086,12 +1086,12 @@ describe('#integration - api', () => {
           email: 'user@example.domain',
           scope: ['profile:avatar:write'],
         });
-        mock.log('img_workers', function (rec: any) {
+        mock.log('img_workers', function (rec: any): boolean | void {
           if (rec.levelname === 'ERROR') {
             return true;
           }
         });
-        mock.log('server', function (rec: any) {
+        mock.log('server', function (rec: any): boolean | void {
           if (rec.levelname === 'ERROR') {
             return true;
           }
@@ -1117,13 +1117,13 @@ describe('#integration - api', () => {
           scope: ['profile:avatar:write'],
         });
         mock.workerFailure('post', imageData.length, [{ error: 'wibble' }]);
-        mock.log('img_workers', function (rec: any) {
+        mock.log('img_workers', function (rec: any): boolean | void {
           if (rec.levelname === 'ERROR') {
             expect(rec.message).toBe('upload.worker.error wibble');
             return true;
           }
         });
-        mock.log('server', function (rec: any) {
+        mock.log('server', function (rec: any): boolean | void {
           if (rec.levelname === 'ERROR') {
             expect(rec.args[0]).toBe('summary');
             return true;
@@ -1178,7 +1178,7 @@ describe('#integration - api', () => {
           user: USERID,
           scope: ['profile:avatar:write'],
         });
-        mock.log('img_workers', function (rec: any) {
+        mock.log('img_workers', function (rec: any): boolean | void {
           if (rec.levelname === 'DEBUG' && rec.args[0] === 'upload.headers') {
             expect(rec.args[1]['x-my-header']).toBeUndefined();
             expect(rec.args[1].authorization).toBe('Bearer ' + tok);
@@ -1230,7 +1230,7 @@ describe('#integration - api', () => {
           scope: ['profile:avatar:write'],
         });
         mock.image(imageData.length);
-        mock.log('img_workers', function (rec: any) {
+        mock.log('img_workers', function (rec: any): boolean | void {
           if (rec.levelname === 'DEBUG' && rec.args[0] === 'upload.headers') {
             expect(rec.args[1]['host']).toBe('profile.firefox.local');
             expect(rec.args[1]['x-my-header']).toBe('some value');

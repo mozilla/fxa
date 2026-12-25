@@ -1,0 +1,145 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+import type { Request } from '@hapi/hapi';
+import Joi = require('joi');
+
+import AppError = require('../error');
+import config = require('../config');
+import loggerFactory = require('../logging');
+
+const logger = loggerFactory('routes._core_profile');
+
+const AUTH_SERVER_URL = config.get('authServer.url') + '/account/profile';
+const AUTH_SERVER_TIMEOUT_MS = config.get('authServer.timeoutMs') || 5000;
+
+/**
+ * This is an internal-use route that retrieves all the user
+ * profile data available from the auth-server.  Various public
+ * routes can call into it and return a subset of the info.
+ */
+export = {
+  isInternal: true,
+  auth: {
+    strategy: 'oauth',
+    scope: [
+      'profile:email',
+      'profile:additionalEmails',
+      'profile:locale',
+      'profile:amr',
+      'profile:subscriptions',
+      /* openid-connect scope */ 'email',
+      'profile:account_disabled_at',
+      'profile:account_locked_at',
+    ],
+  },
+  response: {
+    schema: Joi.object({
+      email: Joi.string().optional(),
+      additionalEmails: Joi.array().items(Joi.string()).optional(),
+      locale: Joi.string().optional(),
+      amrValues: Joi.array().items(Joi.string().required()).optional(),
+      twoFactorAuthentication: Joi.boolean().optional(),
+      subscriptions: Joi.array().items(Joi.string().required()).optional(),
+      subscriptionsByClientId: Joi.object().unknown(true).optional(),
+      profileChangedAt: Joi.number().optional(),
+      metricsEnabled: Joi.boolean().optional(),
+      accountLockedAt: Joi.number().optional().allow(null),
+      accountDisabledAt: Joi.number().optional().allow(null),
+    }),
+  },
+  handler: async function _core_profile(req: Request) {
+    async function makeReq() {
+      let res: Response, body;
+      try {
+        res = await fetch(AUTH_SERVER_URL, {
+          headers: {
+            Authorization: 'Bearer ' + req.auth.credentials.token,
+          },
+          signal: AbortSignal.timeout(AUTH_SERVER_TIMEOUT_MS),
+        });
+        const text = await res.text();
+        try {
+          body = JSON.parse(text);
+        } catch (e) {
+          body = undefined;
+        }
+      } catch (err) {
+        logger.error('request.auth_server.network', err);
+        throw AppError.authError('network error');
+      }
+
+      if (res.status >= 400) {
+        body = body && body.code ? body : { code: res.status };
+        if (res.status >= 500) {
+          logger.error('request.auth_server.fail', body);
+          throw AppError.authError('auth-server server error');
+        }
+        // Return Unauthorized if the token turned out to be invalid,
+        // or if the account has been deleted on the auth-server.
+        // (we can still have valid oauth tokens for deleted accounts,
+        // because distributed state).
+        if (body.code === 401 || body.errno === 102) {
+          logger.info('request.auth_server.fail', body);
+          throw AppError.unauthorized(body.message);
+        }
+        // Preserve upstream errno/message instead of collapsing to errno 999.
+        logger.error('request.auth_server.fail', body);
+        throw new AppError(
+          {
+            code: body.code || body.statusCode || 500,
+            errno: body.errno,
+            error: body.error,
+            message: body.message,
+            info: body.info,
+          },
+          { upstream: body }
+        );
+      }
+
+      if (!body) {
+        // @ts-expect-error a string has no message property, so the default message is used
+        throw new AppError('empty body from auth response');
+      }
+      const result: Record<string, any> = {};
+      if (typeof body.email !== 'undefined') {
+        result.email = body.email;
+      }
+      if (typeof body.additionalEmails !== 'undefined') {
+        result.additionalEmails = body.additionalEmails;
+      }
+      if (typeof body.locale !== 'undefined') {
+        result.locale = body.locale;
+      }
+      // Translate from internal terminology into OAuth-style terminology.
+      if (typeof body.authenticationMethods !== 'undefined') {
+        result.amrValues = body.authenticationMethods;
+      }
+      if (typeof body.authenticatorAssuranceLevel !== 'undefined') {
+        result.twoFactorAuthentication = body.authenticatorAssuranceLevel >= 2;
+      }
+      if (typeof body.subscriptions !== 'undefined') {
+        result.subscriptions = body.subscriptions;
+      }
+      if (typeof body.subscriptionsByClientId !== 'undefined') {
+        result.subscriptionsByClientId = body.subscriptionsByClientId;
+      }
+      if (typeof body.profileChangedAt !== 'undefined') {
+        result.profileChangedAt = body.profileChangedAt;
+      }
+      if (typeof body.metricsEnabled !== 'undefined') {
+        result.metricsEnabled = body.metricsEnabled;
+      }
+      if (typeof body.accountLockedAt === 'number') {
+        result.accountLockedAt = body.accountLockedAt;
+      }
+      if (typeof body.accountDisabledAt === 'number') {
+        result.accountDisabledAt = body.accountDisabledAt;
+      }
+      return result;
+    }
+
+    return makeReq();
+  },
+};

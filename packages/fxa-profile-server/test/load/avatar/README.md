@@ -1,6 +1,6 @@
 # avatar-load
 
-./load.js --help
+node -r ts-node/register/transpile-only load.ts --help
 
 Usage: load [options]
 

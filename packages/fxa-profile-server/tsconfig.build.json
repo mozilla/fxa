@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["lib/**/*"],
+  "exclude": ["lib/**/*.spec.ts"],
+  "compilerOptions": {
+    "noEmit": false,
+    "incremental": false,
+    // dist is as deep as lib, so paths from __dirname stay correct.
+    "rootDir": "./lib",
+    "outDir": "./dist",
+    // Use the built libs, because the library sources are outside rootDir.
+    "paths": {
+      "@fxa/*": ["./dist/libs/*/src/index.d.ts"]
+    }
+  }
+}

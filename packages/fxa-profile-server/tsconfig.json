@@ -1,15 +1,15 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "outDir": "./dist",
-    "allowJs": true,
-    "checkJs": false,
+    "noEmit": true,
     "module": "commonjs",
     "target": "ES2021",
     "esModuleInterop": true,
     "resolveJsonModule": true,
-    "types": ["jest", "node"]
+    "noImplicitAny": false,
+    "importHelpers": false,
+    "types": ["jest", "mozlog", "node"]
   },
-  "include": ["lib/**/*", "test/**/*"],
+  "include": ["lib/**/*", "scripts/**/*", "test/**/*", "jest.config.ts"],
   "exclude": ["node_modules", "dist"]
 }
