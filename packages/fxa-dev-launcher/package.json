@@ -3,11 +3,12 @@
   "version": "0.0.0",
   "description": "",
   "scripts": {
-    "lint": "eslint . --ext .mjs",
-    "start": "./bin/fxa-dev-launcher.mjs",
+    "compile": "yarn run -T tsc -p tsconfig.json",
+    "lint": "eslint . --ext .mts",
+    "start": "./bin/fxa-dev-launcher.mts",
     "format": "prettier --write --config ../../_dev/.prettierrc '**'"
   },
-  "bin": "./bin/fxa-dev-launcher.mjs",
+  "bin": "./bin/fxa-dev-launcher.mts",
   "repository": {
     "type": "git",
     "url": "https://github.com/vladikoff/fxa-dev-launcher"

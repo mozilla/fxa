@@ -4,7 +4,7 @@
   "ignorePatterns": ["dist", "databases", "contentful"],
   "overrides": [
     {
-      "files": ["**/*.spec.js"],
+      "files": ["**/*.spec.ts"],
       "env": {
         "jest": true
       }

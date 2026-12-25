@@ -133,7 +133,7 @@ jobs:
               rm -rf "$d"
             done < "${REMOVE_LIST:-/dev/null}"
 
-            node main-repo/_scripts/generate-storybook-index.js
+            node main-repo/_scripts/generate-storybook-index.mts
 
             git -C gh-pages add -A
             if git -C gh-pages diff --cached --quiet; then

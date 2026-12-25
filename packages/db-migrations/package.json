@@ -6,7 +6,8 @@
   "license": "MPL-2.0",
   "bin": "./bin/patcher.mjs",
   "scripts": {
-    "lint": "eslint . --ext .js,.mjs",
+    "compile": "yarn run -T tsc -p tsconfig.json",
+    "lint": "eslint . --ext .ts,.mjs",
     "format": "prettier --write --config ../../_dev/.prettierrc '**'"
   },
   "dependencies": {

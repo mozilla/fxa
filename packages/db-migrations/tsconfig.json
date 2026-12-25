@@ -1,0 +1,20 @@
+{
+  "extends": "../../tsconfig.base.json",
+  // Jest loads jest.config.ts through ts-node as CommonJS.
+  "ts-node": {
+    "compilerOptions": {
+      "moduleResolution": "node",
+      "verbatimModuleSyntax": false
+    }
+  },
+  "compilerOptions": {
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "noEmit": true,
+    // Node runs these files without a build, so imports name the .ts file.
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "types": ["jest", "node"]
+  },
+  "include": ["bin/*.ts", "lib", "test", "jest.config.ts"]
+}

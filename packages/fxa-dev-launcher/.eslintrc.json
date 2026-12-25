@@ -1,15 +1,17 @@
 {
-  "extends": [
-    "react-app",
-    "react-app/jest"
-  ],
-  "ignorePatterns": [
-    "build",
-    "storybook-static"
-  ],
+  "extends": ["react-app", "react-app/jest"],
+  "ignorePatterns": ["build", "storybook-static"],
   "rules": {
     "jest/no-jest-import": "off",
     "jest/valid-describe": "off"
   },
+  "overrides": [
+    {
+      "files": ["**/*.mts"],
+      "rules": {
+        "no-undef": "off"
+      }
+    }
+  ],
   "root": true
 }

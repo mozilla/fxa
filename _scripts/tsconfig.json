@@ -1,0 +1,15 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "esnext",
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "include": [
+    "./*.ts",
+    "./*.mts",
+    "../.circleci/*.mts",
+    "../_dev/**/*.ts",
+    "../package-scripts.ts"
+  ]
+}

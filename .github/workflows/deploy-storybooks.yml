@@ -78,7 +78,7 @@ jobs:
 
       - name: Organize Storybooks for deployment
         if: github.event_name == 'push' || steps.check-affected.outputs.has_storybooks == 'true'
-        run: node _scripts/organize-storybooks.js
+        run: node _scripts/organize-storybooks.mts
         env:
           DEPLOY_DIR: deploy/
 
@@ -172,7 +172,7 @@ jobs:
             mkdir -p "gh-pages/${DEPLOY_DIR}"
             cp -R "${ARTIFACT_DIR}/." "gh-pages/${DEPLOY_DIR}/"
 
-            node repo/_scripts/generate-storybook-index.js
+            node repo/_scripts/generate-storybook-index.mts
 
             git -C gh-pages add -A
             git -C gh-pages commit -m "$COMMIT_MSG" || { echo "Nothing to update"; break; }

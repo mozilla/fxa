@@ -1,10 +1,12 @@
 {
   "name": "eslint-plugin-fxa",
   "version": "0.0.0",
+  "type": "module",
   "description": "eslint plugin for Firefox Accounts",
-  "main": "lib/index.js",
+  "main": "lib/index.ts",
   "scripts": {
-    "test": "mocha",
+    "compile": "yarn run -T tsc -p tsconfig.json",
+    "test": "mocha 'test/*.ts'",
     "format": "prettier --write --config ../../_dev/.prettierrc '**'"
   },
   "dependencies": {

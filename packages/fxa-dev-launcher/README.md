@@ -6,7 +6,7 @@ This package starts Firefox with a profile that points at an FxA stack.
 
 ## Entry points
 
-Both entry points run `bin/fxa-dev-launcher.mjs`. Only the debugger default is different.
+Both entry points run `bin/fxa-dev-launcher.mts`. Only the debugger default is different.
 
 - `yarn firefox` from the repo root. The root script sets `FIREFOX_DEBUGGER=true`, so this always opens the [Browser Toolbox](https://firefox-source-docs.mozilla.org/devtools-user/browser_toolbox/).
 - `yarn start` in `packages/fxa-dev-launcher`. The toolbox stays closed unless you set `FIREFOX_DEBUGGER` yourself.

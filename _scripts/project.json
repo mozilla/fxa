@@ -1,0 +1,15 @@
+{
+  "name": "repo-scripts",
+  "$schema": "../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "compile": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": {
+        "command": "tsc -p _scripts/tsconfig.json"
+      }
+    }
+  }
+}

@@ -9,21 +9,21 @@
       "executor": "@nx/eslint:lint",
       "outputs": ["{options.outputFile}"],
       "options": {
-        "lintFilePatterns": ["packages/db-migrations/**/*.js", "packages/db-migrations/**/*.mjs"]
+        "lintFilePatterns": ["packages/db-migrations/**/*.ts", "packages/db-migrations/**/*.mjs"]
       }
     },
     "test-unit": {
       "executor": "nx:run-commands",
       "options": {
         "cwd": "packages/db-migrations",
-        "command": "NODE_OPTIONS='--experimental-vm-modules' npx jest --no-coverage --forceExit --testPathPattern='^(?!.*\\.in\\.spec\\.js$).*\\.spec\\.js$'"
+        "command": "NODE_OPTIONS='--experimental-vm-modules' npx jest --no-coverage --forceExit --testPathPattern='^(?!.*\\.in\\.spec\\.ts$).*\\.spec\\.ts$'"
       }
     },
     "test-integration": {
       "executor": "nx:run-commands",
       "options": {
         "cwd": "packages/db-migrations",
-        "command": "NODE_OPTIONS='--experimental-vm-modules' npx jest --no-coverage --forceExit --testPathPattern='\\.in\\.spec\\.js$'"
+        "command": "NODE_OPTIONS='--experimental-vm-modules' npx jest --no-coverage --forceExit --testPathPattern='\\.in\\.spec\\.ts$'"
       }
     }
   }
