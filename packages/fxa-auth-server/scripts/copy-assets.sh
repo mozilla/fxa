@@ -6,7 +6,7 @@ xargs -L1 bash -c 'mkdir -p dist/packages/fxa-auth-server/$0'
 
 # Copy all non-code files into the dist. Basically everything except javascript, typescript and shell scripts.
 find config lib scripts bin public -type f | \
-grep --invert -E "\.js$|\.ts$|\.sh" | \
+grep --invert -E "\.js$|\.m?ts$|\.sh" | \
 xargs -L1 bash -c 'cp $0 dist/packages/fxa-auth-server/$0'
 
 # Copy email templates into dist...
@@ -19,7 +19,7 @@ xargs -L1 bash -c 'mkdir -p packages/fxa-auth-server/$0'
 
 # Then copy the template files
 find dist/libs/accounts/email-renderer -type f | \
-grep --invert -E "\.js$|\.ts$|\.sh" | \
+grep --invert -E "\.js$|\.m?ts$|\.sh" | \
 xargs -L1 bash -c 'cp $0 packages/fxa-auth-server/$0'
 
 # config geodb.dbPath resolves here when run from dist

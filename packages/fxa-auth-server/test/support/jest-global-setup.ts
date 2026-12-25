@@ -53,7 +53,7 @@ function generateKeysIfNeeded(): void {
   const keyScripts = [
     {
       label: 'auth keys',
-      script: path.join(AUTH_SERVER_ROOT, 'scripts', 'gen_keys.js'),
+      script: path.join(AUTH_SERVER_ROOT, 'scripts', 'gen_keys.ts'),
       // The scripts do nothing when these exist, so skip the slow node spawn.
       // Paths track the convict defaults; this helper forces NODE_ENV=dev.
       outputs: ['public-key.json', 'secret-key.json'],
@@ -64,7 +64,7 @@ function generateKeysIfNeeded(): void {
     },
     {
       label: 'OAuth keys',
-      script: path.join(AUTH_SERVER_ROOT, 'scripts', 'oauth_gen_keys.js'),
+      script: path.join(AUTH_SERVER_ROOT, 'scripts', 'oauth_gen_keys.ts'),
       outputs: ['key.json'],
       env: {
         ...process.env,

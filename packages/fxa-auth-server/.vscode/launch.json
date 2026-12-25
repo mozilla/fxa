@@ -57,7 +57,7 @@
         "ts-node/register/transpile-only",
         "-r",
         "tsconfig-paths/register",
-        "${workspaceFolder}/scripts/verification-reminders.js"
+        "${workspaceFolder}/scripts/verification-reminders.ts"
       ],
       "console": "integratedTerminal",
       "internalConsoleOptions": "neverOpen",
