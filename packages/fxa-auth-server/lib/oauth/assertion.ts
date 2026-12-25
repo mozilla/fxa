@@ -14,12 +14,12 @@
  *
  */
 
-const Joi = require('joi');
-const validators = require('./validators');
+import Joi = require('joi');
+import validators = require('./validators');
 
-const { OauthError } = require('@fxa/accounts/errors');
-const { config } = require('../../config');
-const { verifyJWT } = require('../../lib/serverJWT');
+import { OauthError } from '@fxa/accounts/errors';
+import { config } from '../../config';
+import { verifyJWT } from '../../lib/serverJWT';
 
 const HEX_STRING = /^[0-9a-f]+$/;
 
@@ -42,11 +42,11 @@ const CLAIMS_SCHEMA = Joi.object({
 const AUDIENCE = config.get('oauthServer.audience');
 const ALLOWED_ISSUER = config.get('oauthServer.browserid.issuer');
 
-function error(assertion, msg, val) {
+function error(assertion, msg, val?) {
   throw OauthError.invalidAssertion();
 }
 
-module.exports = async function verifyAssertion(assertion) {
+export = async function verifyAssertion(assertion) {
   let claims;
   try {
     claims = await verifyJWT(
@@ -54,6 +54,7 @@ module.exports = async function verifyAssertion(assertion) {
       AUDIENCE,
       ALLOWED_ISSUER,
       config.get('oauthServer.authServerSecrets'),
+      // @ts-expect-error verifyJWT takes 4 arguments and ignores this one.
       error
     );
     claims.uid = claims.sub;

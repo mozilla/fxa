@@ -2,19 +2,19 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-const crypto = require('crypto');
+import crypto = require('crypto');
 const buf = (v) => (Buffer.isBuffer(v) ? v : Buffer.from(v, 'hex'));
-const Joi = require('joi');
+import Joi = require('joi');
 
-const { OauthError } = require('@fxa/accounts/errors');
-const validators = require('./validators');
-const db = require('./db');
-const encrypt = require('@fxa/shared/crypto');
+import { OauthError } from '@fxa/accounts/errors';
+import validators = require('./validators');
+import db = require('./db');
+import encrypt = require('@fxa/shared/crypto');
 
 // Client credentials can be provided in either the Authorization header
 // or the request body, but not both.
 // These are some re-useable validators to assert that requirement.
-module.exports.clientAuthValidators = {
+export const clientAuthValidators = {
   headers: Joi.object({
     authorization: Joi.string().regex(validators.BASIC_AUTH_HEADER).optional(),
   }).options({ allowUnknown: true, stripUnknown: false }),
@@ -45,11 +45,11 @@ module.exports.clientAuthValidators = {
  *   @param {String} client_id
  *   @param {String} [client_secret]
  */
-module.exports.getClientCredentials = function getClientCredentials(
+export const getClientCredentials = function getClientCredentials(
   headers,
   params
 ) {
-  const creds = {};
+  const creds: Record<string, any> = {};
   creds.client_id = params.client_id;
   if (params.client_secret) {
     creds.client_secret = params.client_secret;
@@ -94,13 +94,13 @@ module.exports.getClientCredentials = function getClientCredentials(
  * @returns {Promise} resolves with info about the client, or
  *                    rejects if invalid credentials were provided
  */
-module.exports.authenticateClient = async function authenticateClient(
+export const authenticateClient = async function authenticateClient(
   headers,
   params
 ) {
-  const creds = exports.getClientCredentials(headers, params);
+  const creds = getClientCredentials(headers, params);
 
-  const client = await exports.getClientById(creds.client_id);
+  const client = await getClientById(creds.client_id);
 
   // Public clients can't be authenticated in any useful way,
   // and should never submit a client_secret.
@@ -130,10 +130,10 @@ module.exports.authenticateClient = async function authenticateClient(
   throw OauthError.incorrectSecret(client.id);
 };
 
-module.exports.getClientById = async function getClientById(clientId) {
+export async function getClientById(clientId) {
   const client = await db.getClient(buf(clientId));
   if (!client) {
     throw OauthError.unknownClient(clientId);
   }
   return client;
-};
+}

@@ -2,16 +2,17 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-const { Container } = require('typedi');
+import { Container } from 'typedi';
 
-const { CapabilityService } = require('../payments/capability');
-const { config } = require('../../config');
-const { OauthError, AppError } = require('@fxa/accounts/errors');
-const db = require('./db');
-const util = require('./util');
-const ScopeSet = require('@fxa/accounts/oauth').scopeSetHelpers;
-const JWTAccessToken = require('./jwt_access_token');
-const sub = require('./jwt_sub');
+import { CapabilityService } from '../payments/capability';
+import { config } from '../../config';
+import { OauthError, AppError } from '@fxa/accounts/errors';
+import db = require('./db');
+import util = require('./util');
+import { scopeSetHelpers as ScopeSet } from '@fxa/accounts/oauth';
+import JWTAccessToken = require('./jwt_access_token');
+import sub = require('./jwt_sub');
+import type { StepUpEvaluation } from '../metrics/step-up';
 
 const ACR_VALUE_AAL2 = 'AAL2';
 const ACCESS_TYPE_OFFLINE = 'offline';
@@ -22,17 +23,16 @@ const ACCESS_TYPE_OFFLINE = 'offline';
 // would re-challenge in a loop. A few seconds of grace lets a just-completed
 // challenge satisfy the request while relaxing larger `max_age` values only
 // negligibly.
-const MAX_AGE_LEEWAY_SECONDS = 5;
-module.exports.MAX_AGE_LEEWAY_SECONDS = MAX_AGE_LEEWAY_SECONDS;
+export const MAX_AGE_LEEWAY_SECONDS = 5;
 
 const SCOPE_OPENID = ScopeSet.fromArray(['openid']);
-const { OAUTH_SCOPE_SESSION_TOKEN } = require('@fxa/accounts/oauth');
+import { OAUTH_SCOPE_SESSION_TOKEN } from '@fxa/accounts/oauth';
 
 const ID_TOKEN_EXPIRATION = Math.floor(
   config.get('oauthServer.openid.ttl') / 1000
 );
 
-const jwt = require('./jwt');
+import jwt = require('./jwt');
 
 const JWT_ACCESS_TOKENS_ENABLED = config.get(
   'oauthServer.jwtAccessTokens.enabled'
@@ -56,10 +56,9 @@ const TRUSTED_CLIENT_ALLOWED_SCOPES = ScopeSet.fromArray([
   'profile:subscriptions',
 ]);
 
-/** @type {CapabilityService} */
-let capabilityService = undefined;
+let capabilityService: CapabilityService;
 
-module.exports.setStripeHelper = function (val) {
+export const setStripeHelper = function (val) {
   // This is a less than ideal hook into the existing call-stack to
   // set the capabilityService at a time after the primary initialization
   // of objects has occurred.
@@ -72,9 +71,11 @@ module.exports.setStripeHelper = function (val) {
  *
  * @param {object} verifiedClaims - verified identity assertion claims
  * @param {object} requestedGrant - the requested grant, carrying any `acr_values` / `max_age`
- * @returns {import('../metrics/step-up').StepUpEvaluation}
  */
-function evaluateStepUp(verifiedClaims, requestedGrant) {
+export function evaluateStepUp(
+  verifiedClaims,
+  requestedGrant
+): StepUpEvaluation {
   const authAt = verifiedClaims['fxa-lastAuthAt'];
   // Clamped because cross-pod clock skew can put `authAt` in the future, and the
   // value is recorded as a histogram sample.
@@ -127,7 +128,6 @@ function evaluateStepUp(verifiedClaims, requestedGrant) {
 
   return { requested: true, satisfied: true, authAgeSeconds };
 }
-module.exports.evaluateStepUp = evaluateStepUp;
 
 // Given a set of verified user identity claims, can the given client
 // be granted the specified access to the user's data?
@@ -142,11 +142,13 @@ module.exports.evaluateStepUp = evaluateStepUp;
 // `onStepUpEvaluated` observes the step-up verdict for telemetry. It receives a
 // copy and its failures are swallowed, so telemetry can neither change nor block
 // the outcome of this gate.
-module.exports.validateRequestedGrant = async function validateRequestedGrant(
+export const validateRequestedGrant = async function validateRequestedGrant(
   verifiedClaims,
   client,
   requestedGrant,
-  { onStepUpEvaluated } = {}
+  {
+    onStepUpEvaluated,
+  }: { onStepUpEvaluated?: (evaluation: StepUpEvaluation) => void } = {}
 ) {
   requestedGrant.scope = requestedGrant.scope || ScopeSet.fromArray([]);
 
@@ -179,7 +181,7 @@ module.exports.validateRequestedGrant = async function validateRequestedGrant(
 
   // For custom scopes, is the client allowed to request them?
   let requiresVerifiedToken = false;
-  const scopeConfig = {};
+  const scopeConfig: Record<string, any> = {};
   const customScopes = ScopeSet.fromArray([]);
   const notFoundCustomScopes = ScopeSet.fromArray([]);
   for (const scope of requestedGrant.scope.getScopeValues()) {
@@ -265,11 +267,11 @@ module.exports.validateRequestedGrant = async function validateRequestedGrant(
 //
 // This function does *not* perform any authentication or validation, assuming that
 // the specified grant has been sufficiently vetted by calling code.
-module.exports.generateTokens = async function generateTokens(grant) {
+export const generateTokens = async function generateTokens(grant) {
   // We always generate an access_token.
-  const access = await exports.generateAccessToken(grant);
+  const access = await generateAccessToken(grant);
 
-  const result = {
+  const result: Record<string, any> = {
     access_token: access.jwt_token || access.token.toString('hex'),
     token_type: access.type,
     scope: access.scope.toString(),
@@ -301,10 +303,10 @@ module.exports.generateTokens = async function generateTokens(grant) {
 };
 
 async function generateIdToken(grant, accessToken) {
-  var now = Math.floor(Date.now() / 1000);
+  const now = Math.floor(Date.now() / 1000);
   const clientId = grant.clientId.toString('hex');
   // The id_token audience is only the client id; resource indicators go in the access token.
-  const claims = {
+  const claims: Record<string, any> = {
     sub: await sub(grant.userId, grant.clientId, grant.ppidSeed),
     aud: clientId,
     //iss set in jwt.sign
@@ -332,7 +334,7 @@ async function generateIdToken(grant, accessToken) {
   return jwt.sign(claims);
 }
 
-exports.generateAccessToken = async function generateAccessToken(grant) {
+export async function generateAccessToken(grant) {
   const clientId = grant.clientId.toString('hex').toLowerCase();
   const accessToken = await db.generateAccessToken(grant);
   if (
@@ -365,4 +367,4 @@ exports.generateAccessToken = async function generateAccessToken(grant) {
   }
 
   return JWTAccessToken.create(accessToken, grant);
-};
+}

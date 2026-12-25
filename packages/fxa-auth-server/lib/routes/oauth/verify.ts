@@ -2,17 +2,16 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-const {
+import {
   oauthVerifyRequestSchemaFor,
   oauthVerifyResponseSchema,
-} = require('@fxa/accounts/dto');
-const { config } = require('../../../config');
-const token = require('../../oauth/token');
-const { zodValidator } = require('../utils/zod');
-const OAUTH_SERVER_DOCS =
-  require('../../../docs/swagger/oauth-server-api').default;
+} from '@fxa/accounts/dto';
+import { config } from '../../../config';
+import token = require('../../oauth/token');
+import { zodValidator } from '../utils/zod';
+import OAUTH_SERVER_DOCS from '../../../docs/swagger/oauth-server-api';
 
-module.exports = ({ log, glean }) => ({
+export = ({ log, glean }) => ({
   method: 'POST',
   path: '/verify',
   config: {

@@ -75,7 +75,7 @@ describe('oauth accessToken validator', () => {
 
   // A JWT access token grows with the scopes on the grant: real tokens reach
   // ~1150 characters with sync, session, VPN and Relay together. The bound
-  // also gates the is-this-a-JWT test in ./token.js, so an undersized one
+  // also gates the is-this-a-JWT test in ./token.ts, so an undersized one
   // breaks verification as well as minting.
   it.each([1030, 1147])(
     'accepts a %i character JWT access token',

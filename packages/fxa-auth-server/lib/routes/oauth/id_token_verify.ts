@@ -2,15 +2,15 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-const {
+import {
   idTokenVerifyRequestSchema,
   idTokenVerifyResponseSchema,
-} = require('@fxa/accounts/dto');
-const JWTIdToken = require('../../oauth/jwt_id_token');
-const { zodValidator } = require('../utils/zod');
-const MISC_DOCS = require('../../../docs/swagger/misc-api').default;
+} from '@fxa/accounts/dto';
+import JWTIdToken = require('../../oauth/jwt_id_token');
+import { zodValidator } from '../utils/zod';
+import MISC_DOCS from '../../../docs/swagger/misc-api';
 
-module.exports = () => ({
+export = () => ({
   method: 'POST',
   path: '/oauth/id-token-verify',
   config: {

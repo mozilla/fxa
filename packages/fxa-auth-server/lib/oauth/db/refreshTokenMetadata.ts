@@ -3,8 +3,9 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 class RefreshTokenMetadata {
+  lastUsedAt: Date;
+
   constructor(lastUsedAt) {
-    /** @type {Date} */
     this.lastUsedAt = lastUsedAt || new Date();
   }
 
@@ -29,4 +30,4 @@ class RefreshTokenMetadata {
   }
 }
 
-module.exports = RefreshTokenMetadata;
+export = RefreshTokenMetadata;

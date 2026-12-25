@@ -2,10 +2,10 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-const { OauthError } = require('@fxa/accounts/errors');
-const oauthDB = require('./db');
-const ScopeSet = require('@fxa/accounts/oauth').scopeSetHelpers;
-const { deauthorizeOnDisconnect } = require('./deauthorize-on-disconnect');
+import { OauthError } from '@fxa/accounts/errors';
+import oauthDB = require('./db');
+import { scopeSetHelpers as ScopeSet } from '@fxa/accounts/oauth';
+import { deauthorizeOnDisconnect } from './deauthorize-on-disconnect';
 
 // Helper function to render each returned record in the expected form.
 function serialize(clientIdHex, token) {
@@ -103,7 +103,7 @@ function processAccessTokens(accessTokens, seenClientIds) {
  * @returns {Object} { records: Array, seenClientIds: Set }
  */
 function processRefreshTokens(refreshTokens) {
-  const records = [];
+  const records: any[] = [];
   const seenClientIds = new Set();
 
   for (const token of refreshTokens) {
@@ -115,7 +115,7 @@ function processRefreshTokens(refreshTokens) {
   return { records, seenClientIds };
 }
 
-module.exports = {
+const oauthAuthorizedClients = {
   async destroy(clientId, uid, refreshTokenId) {
     await oauthDB.ready();
     try {
@@ -187,3 +187,5 @@ module.exports = {
     return sortAuthorizedClients(authorizedClients);
   },
 };
+
+export = oauthAuthorizedClients;

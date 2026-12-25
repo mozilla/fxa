@@ -706,7 +706,7 @@ export class CapabilityService {
    */
   public determineClientVisibleSubscriptionCapabilities(
     clientIdRaw: Buffer | string | null,
-    allCapabilities: Record<string, string[]>
+    allCapabilities: ClientIdCapabilityMap
   ) {
     if (!allCapabilities) {
       return undefined;

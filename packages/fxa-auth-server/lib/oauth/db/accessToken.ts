@@ -2,14 +2,16 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-const unique = require('../unique');
-const encrypt = require('@fxa/shared/crypto');
-const { config } = require('../../../config');
+import unique = require('../unique');
+import encrypt = require('@fxa/shared/crypto');
+import { config } from '../../../config';
 const MAX_TTL = config.get('oauthServer.expiration.accessToken');
 
-const {
-  AccessToken,
-} = require('@fxa/shared/db/mysql/legacy/models/auth/access-token');
+import { AccessToken as SharedAccessToken } from '@fxa/shared/db/mysql/legacy/models/auth/access-token';
+
+const AccessToken = SharedAccessToken as typeof SharedAccessToken & {
+  generate: (...args: any[]) => SharedAccessToken;
+};
 
 // Tack on static function
 AccessToken.generate = function (
@@ -51,4 +53,4 @@ AccessToken.generate = function (
   );
 };
 
-module.exports = AccessToken;
+export = AccessToken;

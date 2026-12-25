@@ -134,7 +134,7 @@ export = (log, Token, config) => {
     // to RPs via profile:amr — that reflects mandatory second factors
     // configured on the account; this reflects what actually happened
     // during authentication. The fxa-aal JWT claim in OAuth assertions
-    // and the acr_values enforcement in grant.js both use this value.
+    // and the acr_values enforcement in grant.ts both use this value.
     get authenticatorAssuranceLevel() {
       return authMethods.maximumAssuranceLevel(this.authenticationMethods);
     }

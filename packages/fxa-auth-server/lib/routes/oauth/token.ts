@@ -26,44 +26,44 @@
 // So, we've tried to make it as readable as possible, but...be careful in there!
 
 /*jshint camelcase: false*/
-const crypto = require('crypto');
-const { OauthError } = require('@fxa/accounts/errors');
-const { AppError: AuthError } = require('@fxa/accounts/errors');
+import crypto = require('crypto');
+import { OauthError } from '@fxa/accounts/errors';
+import { AppError as AuthError } from '@fxa/accounts/errors';
 const buf = (v) => (Buffer.isBuffer(v) ? v : Buffer.from(v, 'hex'));
 const hex = (v) => (Buffer.isBuffer(v) ? v.toString('hex') : v);
-const { z } = require('zod');
-const {
+import { z } from 'zod';
+import {
   oauthDestroyHeadersSchema,
   oauthServerTokenRequestSchemaFor,
   oauthServerTokenResponseSchemaFor,
   oauthTokenRequestSchemaFor,
   oauthTokenResponseSchemaFor,
-} = require('@fxa/accounts/dto');
-const { zodClientAuthPayloadValidator, zodValidator } = require('../utils/zod');
+} from '@fxa/accounts/dto';
+import { zodClientAuthPayloadValidator, zodValidator } from '../utils/zod';
 
-const {
+import {
   OAUTH_SCOPE_OLD_SYNC,
   OAUTH_SCOPE_SESSION_TOKEN,
-} = require('@fxa/accounts/oauth');
-const { config } = require('../../../config');
-const encrypt = require('@fxa/shared/crypto');
-const util = require('../../oauth/util');
-const oauthRouteUtils = require('../utils/oauth');
-const { wasNewDeviceEmailSent } = require('../utils/new-device-email-sent');
-const token = require('../../oauth/token');
-const validators = require('../../oauth/validators');
-const { validateRequestedGrant, generateTokens } = require('../../oauth/grant');
-const verifyAssertion = require('../../oauth/assertion');
-const { makeAssertionJWT } = require('../../oauth/util');
-const { authenticateClient } = require('../../oauth/client');
-const ScopeSet = require('@fxa/accounts/oauth').scopeSetHelpers;
-const OAUTH_DOCS = require('../../../docs/swagger/oauth-api').default;
-const OAUTH_SERVER_DOCS =
-  require('../../../docs/swagger/oauth-server-api').default;
-const { getClientServiceTags } = require('../../metrics/client-tags');
-const { EXCHANGE_DECISION, EXCHANGE_DENY_REASON } = require('../../oauth/db');
-const accountActivity = require('../../oauth/account-activity');
-const { assertAccountEnabledByUid } = require('../utils/account');
+} from '@fxa/accounts/oauth';
+import { config } from '../../../config';
+import encrypt = require('@fxa/shared/crypto');
+import util = require('../../oauth/util');
+import oauthRouteUtils = require('../utils/oauth');
+import { wasNewDeviceEmailSent } from '../utils/new-device-email-sent';
+import token = require('../../oauth/token');
+import validators = require('../../oauth/validators');
+import { validateRequestedGrant, generateTokens } from '../../oauth/grant';
+import verifyAssertion = require('../../oauth/assertion');
+import { makeAssertionJWT } from '../../oauth/util';
+import { authenticateClient } from '../../oauth/client';
+import { scopeSetHelpers as ScopeSet } from '@fxa/accounts/oauth';
+import OAUTH_DOCS from '../../../docs/swagger/oauth-api';
+import OAUTH_SERVER_DOCS from '../../../docs/swagger/oauth-server-api';
+import { getClientServiceTags } from '../../metrics/client-tags';
+import oauthRawDB = require('../../oauth/db');
+import accountActivity = require('../../oauth/account-activity');
+import { assertAccountEnabledByUid } from '../utils/account';
+const { EXCHANGE_DECISION, EXCHANGE_DENY_REASON } = oauthRawDB;
 const updateLastAccessTime = config.get(
   'lastAccessTimeUpdates.onOAuthTokenCreation'
 );
@@ -106,12 +106,10 @@ const ACCOUNT_ACTIVITY_UPDATE_AFTER_MS = config.get(
 );
 
 // VPN-in-Desktop DAU bandaid (FXA-14159).
-const vpnInDesktopDauBandaid = require('../../oauth/vpn-in-desktop-dau-bandaid');
-const {
-  excludeDauCacheKey,
-} = require('../../oauth/desktop-sync-dau-authorization-bandaid');
-const { pairingCodeCacheKey } = require('../../oauth/pairing-code');
-const { MOBILE_OAUTH_NATIVE_CLIENT_IDS } = require('@fxa/accounts/oauth');
+import vpnInDesktopDauBandaid = require('../../oauth/vpn-in-desktop-dau-bandaid');
+import { excludeDauCacheKey } from '../../oauth/desktop-sync-dau-authorization-bandaid';
+import { pairingCodeCacheKey } from '../../oauth/pairing-code';
+import { MOBILE_OAUTH_NATIVE_CLIENT_IDS } from '@fxa/accounts/oauth';
 // The client and scope the bandaid targets are fixed product facts, not
 // operational knobs, so they're constants rather than config: Firefox Desktop
 // is the only client that mints a VPN token for every signed-in user, and the
@@ -149,7 +147,7 @@ const serverTokenPayloadValidator = zodClientAuthPayloadValidator(
   })
 );
 
-module.exports = ({
+export = ({
   log,
   oauthDB,
   db,
@@ -343,7 +341,7 @@ module.exports = ({
         }
         // Keyed scopes need a verified session, which this grant cannot check.
         // Check implicants too, since a keyed parent grants its sub-scopes.
-        const keyedImplicants = [];
+        const keyedImplicants: string[] = [];
         for (const scope of added.getImplicantValues()) {
           if ((await oauthDB.getScope(scope))?.hasScopedKeys) {
             keyedImplicants.push(scope);
@@ -368,7 +366,7 @@ module.exports = ({
     // An additional sanity-check that we don't accidentally grant refresh tokens
     // from other refresh tokens.  There should be no way to trigger this in practice.
     if (tokObj.offline) {
-      throw OauthError.invalidRequestParameter();
+      throw OauthError.invalidRequestParameter(undefined as any);
     }
     return tokObj;
   }
@@ -436,7 +434,7 @@ module.exports = ({
 
     // Lazily loaded for fall-through scopes; null until first use, then a
     // ScopeSet of the subject_token's client.allowedScopes.
-    let subjectClientAllowedScopes = null;
+    let subjectClientAllowedScopes: any = null;
     async function getSubjectClientAllowedScopes() {
       if (subjectClientAllowedScopes === null) {
         const subjectClient = await oauthDB.getClient(subjectToken.clientId);
@@ -556,11 +554,11 @@ module.exports = ({
   }
 
   async function tokenHandler(req) {
-    var params = req.payload;
+    const params = req.payload;
 
     // Token exchange doesn't require client authentication since the
     // subject_token is already bound to an allowed client.
-    let client = null;
+    let client: any = null;
     if (params.grant_type === GRANT_TOKEN_EXCHANGE) {
       // A successful exchange revokes the subject token, so a repeat with the
       // same token is a retry of a rejection. Must stay ahead of the db reads.
@@ -801,7 +799,7 @@ module.exports = ({
             }
             break;
           default:
-            throw AuthError.internalValidationError();
+            throw (AuthError as any).internalValidationError();
         }
 
         const scopeSet = ScopeSet.fromString(grant.scope);

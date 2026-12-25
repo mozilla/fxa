@@ -2,15 +2,15 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-const encrypt = require('@fxa/shared/crypto');
-const ScopeSet = require('@fxa/accounts/oauth').scopeSetHelpers;
-const unique = require('../../unique');
+import encrypt = require('@fxa/shared/crypto');
+import { scopeSetHelpers as ScopeSet } from '@fxa/accounts/oauth';
+import unique = require('../../unique');
 
 // Shared base class
-const { MysqlOAuthShared } = require('@fxa/shared/db/mysql/legacy/mysql');
-const { Container } = require('typedi');
-const { AuthLogger } = require('../../../types');
-const { StatsD } = require('hot-shots');
+import { MysqlOAuthShared } from '@fxa/shared/db/mysql/legacy/mysql';
+import { Container } from 'typedi';
+import { AuthLogger } from '../../../types';
+import { StatsD } from 'hot-shots';
 
 const REQUIRED_SQL_MODES = ['STRICT_ALL_TABLES', 'NO_ENGINE_SUBSTITUTION'];
 
@@ -249,10 +249,10 @@ function firstRow(rows) {
   return rows[0];
 }
 
-function resolveLogger() {
+function resolveLogger(): any {
   if (Container.has(AuthLogger)) return Container.get(AuthLogger);
 }
-function resolveMetrics() {
+function resolveMetrics(): any {
   if (Container.has(StatsD)) return Container.get(StatsD);
 }
 
@@ -291,7 +291,7 @@ class MysqlStore extends MysqlOAuthShared {
 
   // createdAt is DEFAULT NOW() in the schema.sql
   registerClient(client) {
-    var id;
+    let id;
     if (client.id) {
       id = buf(client.id);
     } else {
@@ -315,11 +315,13 @@ class MysqlStore extends MysqlOAuthShared {
   }
   registerClientDeveloper(developerId, clientId) {
     if (!developerId || !clientId) {
-      var err = new Error('Owner registration requires user and developer id');
+      const err = new Error(
+        'Owner registration requires user and developer id'
+      );
       return Promise.reject(err);
     }
 
-    var rowId = unique.id();
+    const rowId = unique.id();
 
     return this._write(QUERY_CLIENT_DEVELOPER_INSERT, [
       buf(rowId),
@@ -340,9 +342,9 @@ class MysqlStore extends MysqlOAuthShared {
       return Promise.reject(new Error('Email is required'));
     }
 
-    var developerId = unique.developerId();
+    const developerId = unique.developerId();
     return this._write(QUERY_DEVELOPER_INSERT, [developerId, email]).then(
-      function () {
+      function (this: MysqlStore) {
         return this.getDeveloper(email);
       }.bind(this)
     );
@@ -377,12 +379,12 @@ class MysqlStore extends MysqlOAuthShared {
     if (!client.id) {
       return Promise.reject(new Error('Update client needs an id'));
     }
-    var secret = client.hashedSecret;
+    let secret = client.hashedSecret;
     if (secret) {
       secret = buf(secret);
     }
 
-    var secretPrevious = client.hashedSecretPrevious;
+    let secretPrevious = client.hashedSecretPrevious;
     if (secretPrevious) {
       secretPrevious = buf(secretPrevious);
     }
@@ -415,8 +417,8 @@ class MysqlStore extends MysqlOAuthShared {
     return this._write(QUERY_CLIENT_DELETE, [buf(id)]);
   }
   generateCode(codeObj) {
-    var code = unique.code();
-    var hash = encrypt.hash(code);
+    const code = unique.code();
+    const hash = encrypt.hash(code);
     return this._write(QUERY_CODE_INSERT, [
       codeObj.clientId,
       codeObj.userId,
@@ -436,7 +438,7 @@ class MysqlStore extends MysqlOAuthShared {
     });
   }
   getCode(code) {
-    var hash = encrypt.hash(code);
+    const hash = encrypt.hash(code);
     return this._readOne(QUERY_CODE_FIND, [hash]).then(function (code) {
       if (code) {
         code.scope = ScopeSet.fromString(code.scope);
@@ -448,7 +450,7 @@ class MysqlStore extends MysqlOAuthShared {
     });
   }
   removeCode(code) {
-    var hash = encrypt.hash(code);
+    const hash = encrypt.hash(code);
     return this._write(QUERY_CODE_DELETE, [hash]);
   }
 
@@ -510,7 +512,7 @@ class MysqlStore extends MysqlOAuthShared {
    *
    * The caller is responsible for also revoking this pair's access tokens,
    * which live only in redis — see `deleteClientAuthorization` in
-   * lib/oauth/db/index.js.
+   * lib/oauth/db/index.ts.
    *
    * @param {String} clientId Client ID
    * @param {String} uid User Id as Hex
@@ -577,7 +579,7 @@ class MysqlStore extends MysqlOAuthShared {
   }
 
   generateRefreshToken(vals) {
-    const t = {
+    const t: Record<string, any> = {
       clientId: vals.clientId,
       userId: vals.userId,
       scope: vals.scope,
@@ -630,7 +632,7 @@ class MysqlStore extends MysqlOAuthShared {
     const uidBuf = buf(uid);
     const clientIdBuf = buf(clientId);
     const tuples = scopes.map(() => '(?, ?, ?, ?, ?, ?)').join(', ');
-    const params = [];
+    const params: any[] = [];
     for (const scope of scopes) {
       params.push(uidBuf, scope, service, clientIdBuf, now, now);
     }
@@ -725,11 +727,11 @@ class MysqlStore extends MysqlOAuthShared {
   }
 
   getEncodingInfo() {
-    var info = {};
+    const info: Record<string, any> = {};
 
     // eslint-disable-next-line @typescript-eslint/no-this-alias
-    var self = this;
-    var qry = 'SHOW VARIABLES LIKE "%character\\_set\\_%"';
+    const self = this;
+    let qry = 'SHOW VARIABLES LIKE "%character\\_set\\_%"';
     return this._read(qry).then(function (rows) {
       rows.forEach(function (row) {
         info[row.Variable_name] = row.Value;
@@ -746,10 +748,10 @@ class MysqlStore extends MysqlOAuthShared {
   }
 
   // Access tokens are not touched here; they live only in redis and are
-  // revoked by the caller in lib/oauth/db/index.js.
+  // revoked by the caller in lib/oauth/db/index.ts.
   _removeTokensAndCodes(userId) {
     // TODO this should be a transaction or stored procedure
-    var id = buf(userId);
+    const id = buf(userId);
     return this._write(QUERY_REFRESH_TOKEN_DELETE_USER, [id])
       .then(this._write.bind(this, QUERY_CODE_DELETE_USER, [id]))
       .then(this._write.bind(this, QUERY_ACCOUNT_ACTIVITY_DELETE_USER, [id]));
@@ -796,7 +798,7 @@ class MysqlStore extends MysqlOAuthShared {
       const placeholders = resolvedScopes
         .map(() => '(?, ?, ?, ?, ?)')
         .join(', ');
-      const params = [];
+      const params: any[] = [];
       for (const scope of resolvedScopes) {
         params.push(userIdBuf, clientIdBuf, scopeById.get(scope), now, now);
       }
@@ -831,7 +833,7 @@ class MysqlStore extends MysqlOAuthShared {
   /**
    * Removes user's refreshTokens for canGrant and publicClient clients.
    * Their access tokens live only in redis and are revoked by the caller in
-   * lib/oauth/db/index.js.
+   * lib/oauth/db/index.ts.
    *
    * @param {Buffer | string} userId
    * @returns {Promise}
@@ -855,11 +857,11 @@ class MysqlStore extends MysqlOAuthShared {
     return this._write(QUERY_SCOPES_INSERT, [scope.scope, scope.hasScopedKeys]);
   }
 
-  _write(sql, params) {
+  _write(sql, params?): Promise<any> {
     return this._query(sql, params);
   }
 
-  _read(sql, params) {
+  _read(sql, params?): Promise<any> {
     return this._query(sql, params);
   }
 
@@ -867,10 +869,10 @@ class MysqlStore extends MysqlOAuthShared {
     return this._read(sql, params).then(firstRow);
   }
 
-  async _getConnection() {
-    var pool = this._pool;
+  async _getConnection(): Promise<any> {
+    const pool = this._pool;
     return new Promise(function (resolve, reject) {
-      pool.getConnection(function (err, conn) {
+      pool.getConnection(function (err, conn: any) {
         if (err) {
           return reject(err);
         }
@@ -883,7 +885,7 @@ class MysqlStore extends MysqlOAuthShared {
         // These *should* be set by the database by default, but it's nice
         // to have an additional layer of protection here.
         const query = (sql) =>
-          new Promise((resolve, reject) => {
+          new Promise<any>((resolve, reject) => {
             conn.query(sql, (err, result) => {
               if (err) {
                 return reject(err);
@@ -923,7 +925,7 @@ class MysqlStore extends MysqlOAuthShared {
     });
   }
 
-  async _query(sql, params) {
+  async _query(sql, params?): Promise<any> {
     const conn = await this._getConnection();
     try {
       return await this._queryWithConnection(conn, sql, params);
@@ -932,7 +934,7 @@ class MysqlStore extends MysqlOAuthShared {
     }
   }
 
-  async _queryWithConnection(conn, sql, params) {
+  async _queryWithConnection(conn, sql, params?): Promise<any> {
     return await new Promise(function (resolve, reject) {
       conn.query(sql, params || [], function (err, results) {
         if (err) {
@@ -945,7 +947,7 @@ class MysqlStore extends MysqlOAuthShared {
 
   getProxyableFunctions() {
     return Reflect.ownKeys(MysqlStore.prototype).filter(
-      (x) => x !== 'constructor' && /^[a-zA-Z]/.test(x)
+      (x) => x !== 'constructor' && /^[a-zA-Z]/.test(x as string)
     );
   }
 }
@@ -954,5 +956,6 @@ function connect(config) {
   return new MysqlStore(config);
 }
 
-module.exports = connect;
-module.exports.connect = connect;
+connect.connect = connect;
+
+export = connect;

@@ -47,7 +47,7 @@ const AMR_TO_TYPE = {
   // + 'have'), so a passkey session should yield AAL2 on its own. Mapping only
   // to 'have' here means the AAL2 result for passkey sessions currently depends
   // on the 'pwd' entry always being present in the session AMR set — see the
-  // comment in session_token.js authenticationMethods. Fixing this requires
+  // comment in session_token.ts authenticationMethods. Fixing this requires
   // maximumAssuranceLevel to support multi-type AMR entries — FXA-13432.
   webauthn: 'have',
 };

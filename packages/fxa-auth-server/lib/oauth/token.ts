@@ -2,15 +2,15 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-const ScopeSet = require('@fxa/accounts/oauth').scopeSetHelpers;
+import { scopeSetHelpers as ScopeSet } from '@fxa/accounts/oauth';
 
-const { OauthError } = require('@fxa/accounts/errors');
-const { config } = require('../../config');
-const db = require('./db');
-const encrypt = require('@fxa/shared/crypto');
-const JWTAccessToken = require('./jwt_access_token');
-const validators = require('./validators');
-const { SHORT_ACCESS_TOKEN_TTL_IN_MS } = require('@fxa/accounts/oauth');
+import { OauthError } from '@fxa/accounts/errors';
+import { config } from '../../config';
+import db = require('./db');
+import encrypt = require('@fxa/shared/crypto');
+import JWTAccessToken = require('./jwt_access_token');
+import validators = require('./validators');
+import { SHORT_ACCESS_TOKEN_TTL_IN_MS } from '@fxa/accounts/oauth';
 
 /**
  * Get the tokenId stored in the DB for `accessToken`
@@ -18,7 +18,7 @@ const { SHORT_ACCESS_TOKEN_TTL_IN_MS } = require('@fxa/accounts/oauth');
  * @throws `invalidToken` error if a JWT access token
  *   is passed and invalid.
  */
-exports.getTokenId = async function getTokenId(accessToken) {
+export const getTokenId = async function getTokenId(accessToken) {
   let unhashedAccessTokenId = accessToken;
 
   if (!validators.jwt.validate(accessToken).error) {
@@ -30,7 +30,9 @@ exports.getTokenId = async function getTokenId(accessToken) {
 /**
  * Verify an accessToken.
  */
-exports.verify = async function verify(accessToken) {
+export const verify = async function verify(
+  accessToken
+): Promise<Record<string, any>> {
   // JWT tokens with lifespan < SHORT_ACCESS_TOKEN_TTL_IN_MS are not
   // stored in the db
   if (!validators.jwt.validate(accessToken).error) {
@@ -50,7 +52,7 @@ exports.verify = async function verify(accessToken) {
   // These JWT access tokens are still database backed, continue
   // to use the database as the canonical source of info
   // until we fully migrate to JWTs.
-  const token = await db.getAccessToken(await exports.getTokenId(accessToken));
+  const token = await db.getAccessToken(await getTokenId(accessToken));
   if (!token) {
     throw OauthError.invalidToken();
   }
@@ -77,7 +79,7 @@ exports.verify = async function verify(accessToken) {
     throw OauthError.expiredToken(token.expiresAt);
   }
 
-  var tokenInfo = {
+  const tokenInfo: Record<string, any> = {
     user: token.userId.toString('hex'),
     client_id: token.clientId.toString('hex'),
     scope: token.scope,

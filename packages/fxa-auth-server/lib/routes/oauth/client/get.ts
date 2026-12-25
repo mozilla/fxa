@@ -2,16 +2,15 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-const { AppError } = require('@fxa/accounts/errors');
-const {
+import { AppError } from '@fxa/accounts/errors';
+import {
   oauthClientParamsSchema,
   oauthClientResponseSchema,
-} = require('@fxa/accounts/dto');
-const { zodValidator } = require('../../utils/zod');
-const OAUTH_SERVER_DOCS =
-  require('../../../../docs/swagger/oauth-server-api').default;
+} from '@fxa/accounts/dto';
+import { zodValidator } from '../../utils/zod';
+import OAUTH_SERVER_DOCS from '../../../../docs/swagger/oauth-server-api';
 
-module.exports = ({ log, oauthDB }) => ({
+export = ({ log, oauthDB }) => ({
   method: 'GET',
   path: '/client/{client_id}',
   config: {

@@ -2,9 +2,9 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-const { AppError: AuthError } = require('@fxa/accounts/errors');
-const { signJWT } = require('../serverJWT');
-const crypto = require('crypto');
+import { AppError as AuthError } from '@fxa/accounts/errors';
+import { signJWT } from '../serverJWT';
+import crypto = require('crypto');
 
 /**
  * .base64URLEncode
@@ -75,8 +75,4 @@ function makeAssertionJWT(config, credentials) {
   );
 }
 
-module.exports = {
-  base64URLEncode,
-  generateTokenHash,
-  makeAssertionJWT,
-};
+export { base64URLEncode, generateTokenHash, makeAssertionJWT };

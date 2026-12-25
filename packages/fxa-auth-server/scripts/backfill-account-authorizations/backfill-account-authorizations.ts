@@ -9,7 +9,7 @@
  * per (uid, scope, service, clientId) tuple for every scope on every token,
  * plus the service's canonical scope when the token lacks it. Each token's
  * `service` is inferred from its scopes and clientId (see
- * inferServicesForToken, which mirrors lib/routes/oauth/authorization.js).
+ * inferServicesForToken, which mirrors lib/routes/oauth/authorization.ts).
  * A token with one service scope has that service on every row, so
  * backfilled rows look identical to organic ones, including the service=''
  * rows that future ToS-rejection logic on /authorization will read for
@@ -25,8 +25,8 @@
  *     lastAuthorizedTosAt columns are a per-user ToS-acceptance ledger
  *     independent of how exchange decides today, and (b) the bypass is
  *     explicitly transitional — see EXCHANGE_DECISION.BYPASS in
- *     lib/oauth/db/index.js and the "Remove this path once application-
- *     services ships a 4xx handler" comment in lib/routes/oauth/token.js.
+ *     lib/oauth/db/index.ts and the "Remove this path once application-
+ *     services ships a 4xx handler" comment in lib/routes/oauth/token.ts.
  *     Backfilled rows prevent existing users from being re-prompted when
  *     that bypass is eventually removed. A relay scope that arrived via the
  *     exchange (alongside another service scope) gets no row; see below.
@@ -214,7 +214,7 @@ function buildServiceConfig(
 }
 
 // Per-token service inference. Mirrors the runtime path
-// (lib/routes/oauth/authorization.js:recordAuthorizationRows): the URL
+// (lib/routes/oauth/authorization.ts:recordAuthorizationRows): the URL
 // ?service= param is the source of truth in runtime but isn't preserved on
 // the refreshToken, so we fall back to runtime's inference branch — if
 // exactly one of the token's scopes is a configured service's scope URL,
@@ -222,7 +222,7 @@ function buildServiceConfig(
 // getFallbackServiceForClient); otherwise service=''.
 //
 // Two or more service-scope URLs on one token come from the token exchange
-// (lib/routes/oauth/token.js unions the subject token's scope with the
+// (lib/routes/oauth/token.ts unions the subject token's scope with the
 // requested one): a Firefox client signed in to one service and exchanged
 // for others. Each service is returned, minus those in bypassConsent: the
 // exchange granted those without a consent check, so the scope says nothing
@@ -253,7 +253,7 @@ function inferServicesForToken(
   return [cfg.serviceForClient.get(clientHex.toLowerCase()) ?? ''];
 }
 
-// Follows lib/routes/oauth/authorization.js:recordAuthorizationRows where a
+// Follows lib/routes/oauth/authorization.ts:recordAuthorizationRows where a
 // token has one service, and differs for exchange-derived tokens, which
 // runtime never records at all:
 //   - A Firefox Desktop token carrying the Sync scope plus one other service

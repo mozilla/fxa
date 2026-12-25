@@ -17,7 +17,7 @@ function wantsKeys(request) {
 /**
  * Returns `true` if the request's session is past the `mustVerify` gate: the
  * account email is verified, and the session owes no confirmation. This is the
- * same check `makeAssertionJWT` in `oauth/util.js` makes.
+ * same check `makeAssertionJWT` in `oauth/util.ts` makes.
  *
  * This is not a measure of assurance. A password-only session that was never
  * asked to confirm passes, and so do passkey and third-party sessions, which

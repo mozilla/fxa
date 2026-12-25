@@ -2,10 +2,10 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-const jsonwebtoken = require('jsonwebtoken');
+import jsonwebtoken = require('jsonwebtoken');
 const { publicPEM, SIGNING_PEM, SIGNING_KID, SIGNING_ALG } = require('./keys');
 
-const { config } = require('../../config');
+import { config } from '../../config';
 const ISSUER = config.get('oauthServer.openid.issuer');
 
 const jwtverify = require('util').promisify(jsonwebtoken.verify);
@@ -17,7 +17,7 @@ const jwtverify = require('util').promisify(jsonwebtoken.verify);
  * @param {Object} [options]
  * @returns {Promise} resolves with signed JWT when complete
  */
-exports.sign = function sign(claims, options) {
+export const sign = function sign(claims, options?) {
   return jsonwebtoken.sign(
     {
       // force an issuer to be set for direct calls to .sign,
@@ -41,7 +41,10 @@ exports.sign = function sign(claims, options) {
  * @param {Object} [options]
  * @returns {Promise<Record<string, unknown>>} resolves with the verified payload
  */
-exports.verify = async function verify(jwt, options = {}) {
+export const verify = async function verify(
+  jwt,
+  options: Record<string, any> = {}
+): Promise<any> {
   const getKey = (header, callback) => {
     if (options.typ) {
       if (normalizeTyp(options.typ) !== normalizeTyp(header.typ)) {

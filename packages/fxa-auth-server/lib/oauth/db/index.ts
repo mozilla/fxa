@@ -4,15 +4,15 @@
 
 const hex = (v) => (Buffer.isBuffer(v) ? v.toString('hex') : v);
 
-const { config } = require('../../../config');
-const encrypt = require('@fxa/shared/crypto');
-const mysql = require('./mysql');
-const redis = require('./redis');
-const AccessToken = require('./accessToken');
-const { SHORT_ACCESS_TOKEN_TTL_IN_MS } = require('@fxa/accounts/oauth');
-const RefreshTokenMetadata = require('./refreshTokenMetadata');
-const { ConnectedServicesDb } = require('@fxa/accounts/connected-services');
-const resolveScopesForService = require('./resolve-scopes-for-service');
+import { config } from '../../../config';
+import encrypt = require('@fxa/shared/crypto');
+import mysql = require('./mysql');
+import redis = require('./redis');
+import AccessToken = require('./accessToken');
+import { SHORT_ACCESS_TOKEN_TTL_IN_MS } from '@fxa/accounts/oauth';
+import RefreshTokenMetadata = require('./refreshTokenMetadata');
+import { ConnectedServicesDb } from '@fxa/accounts/connected-services';
+import resolveScopesForService = require('./resolve-scopes-for-service');
 
 const JWT_ACCESS_TOKENS_ENABLED = config.get(
   'oauthServer.jwtAccessTokens.enabled'
@@ -49,7 +49,7 @@ const EXCHANGE_BYPASS_CONSENT_FOR_SERVICES = new Set(
 // service -> Set<clientId> of OAuth clients permitted to write a consent row
 // for that service. Services not present here are unrestricted.
 const EXCHANGE_ALLOWED_CLIENTS_FOR_SERVICE = new Map(
-  Object.entries(
+  Object.entries<string[]>(
     config.get('oauthServer.exchange.allowedClientsForService') || {}
   ).map(([service, clientIds]) => [
     service,
@@ -60,9 +60,9 @@ const EXCHANGE_ALLOWED_CLIENTS_FOR_SERVICE = new Map(
 // clientId -> service for clients that sign in without their service's
 // canonical scope. Bandaid; see oauthServer.exchange.serviceForClient.
 const EXCHANGE_SERVICE_FOR_CLIENT = new Map(
-  Object.entries(config.get('oauthServer.exchange.serviceForClient') || {}).map(
-    ([clientId, service]) => [clientId.toLowerCase(), service]
-  )
+  Object.entries<string>(
+    config.get('oauthServer.exchange.serviceForClient') || {}
+  ).map(([clientId, service]) => [clientId.toLowerCase(), service])
 );
 
 // `/oauth/authorization` scope resolution: per-service base scope set,
@@ -74,7 +74,7 @@ const AUTHORIZATION_KEYS_CONDITIONAL_SCOPE = config.get(
   'oauthServer.authorization.keysConditionalScope'
 );
 
-// Token-exchange consent-check outcomes. Callers in lib/routes/oauth/token.js
+// Token-exchange consent-check outcomes. Callers in lib/routes/oauth/token.ts
 // switch on `result` and convert to metric outcomes and HTTP responses.
 const EXCHANGE_DECISION = Object.freeze({
   // The user has a recorded consent row for this (scope, service).
@@ -95,11 +95,14 @@ const EXCHANGE_DENY_REASON = Object.freeze({
 });
 
 class OauthDB extends ConnectedServicesDb {
-  get mysql() {
+  // The constructor adds a proxy for each public MysqlStore method.
+  [functionName: string]: any;
+
+  get mysql(): any {
     return this.db;
   }
 
-  get redis() {
+  get redis(): any {
     return this.cache;
   }
 
@@ -181,7 +184,7 @@ class OauthDB extends ConnectedServicesDb {
       await this.redis.setRefreshToken(t.userId, id, extraMetadata);
       // Periodically update timestamp in MySQL as well.
       if (
-        extraMetadata.lastUsedAt - t.lastUsedAt >
+        +extraMetadata.lastUsedAt - t.lastUsedAt >
         REFRESH_LAST_USED_AT_UPDATE_AFTER_MS
       ) {
         await this.mysql._touchRefreshToken(
@@ -526,11 +529,11 @@ class OauthDB extends ConnectedServicesDb {
 
 // Helper functions
 function clientEquals(configClient, dbClient) {
-  var props = Object.keys(configClient);
-  for (var i = 0; i < props.length; i++) {
-    var prop = props[i];
-    var configProp = hex(configClient[prop]);
-    var dbProp = hex(dbClient[prop]);
+  const props = Object.keys(configClient);
+  for (let i = 0; i < props.length; i++) {
+    const prop = props[i];
+    const configProp = hex(configClient[prop]);
+    const dbProp = hex(dbClient[prop]);
     if (configProp !== dbProp) {
       return false;
     }
@@ -539,9 +542,9 @@ function clientEquals(configClient, dbClient) {
 }
 
 function convertClientToConfigFormat(client) {
-  var out = {};
+  const out: Record<string, any> = {};
 
-  for (var key in client) {
+  for (const key in client) {
     if (key === 'hashedSecret' || key === 'hashedSecretPrevious') {
       out[key] = hex(client[key]);
     } else if (key === 'trusted' || key === 'canGrant') {
@@ -558,11 +561,11 @@ async function initDb(db) {
   await scopes(db);
 }
 
-async function preClients(db) {
-  var clients = config.get('oauthServer.clients');
+async function preClients(db): Promise<any> {
+  const clients = config.get('oauthServer.clients');
   if (clients && clients.length) {
     return await Promise.all(
-      clients.map(async function (c) {
+      clients.map(async function (c): Promise<any> {
         if (c.secret) {
           // eslint-disable-next-line no-console
           console.error(
@@ -577,7 +580,7 @@ async function preClients(db) {
         }
 
         // ensure the required keys are present.
-        var REQUIRED_CLIENTS_KEYS = [
+        const REQUIRED_CLIENTS_KEYS = [
           'id',
           'hashedSecret',
           'name',
@@ -620,11 +623,11 @@ async function preClients(db) {
 /**
  * Insert pre-defined list of scopes into the DB
  */
-async function scopes(db) {
-  var scopes = config.get('oauthServer.scopes');
+async function scopes(db): Promise<any> {
+  const scopes = config.get('oauthServer.scopes');
   if (scopes && scopes.length) {
     return await Promise.all(
-      scopes.map(async function (s) {
+      scopes.map(async function (s): Promise<any> {
         const existing = await db.getScope(s.scope);
         if (existing) {
           return;
@@ -635,6 +638,10 @@ async function scopes(db) {
     );
   }
 }
-module.exports = new OauthDB();
-module.exports.EXCHANGE_DECISION = EXCHANGE_DECISION;
-module.exports.EXCHANGE_DENY_REASON = EXCHANGE_DENY_REASON;
+
+const oauthDB = Object.assign(new OauthDB(), {
+  EXCHANGE_DECISION,
+  EXCHANGE_DENY_REASON,
+});
+
+export = oauthDB;

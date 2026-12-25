@@ -240,7 +240,7 @@ export class OauthError extends Error {
     });
   }
 
-  static invalidRequestParameter(val: string) {
+  static invalidRequestParameter(val: string | { keys: string[] }) {
     return new OauthError(
       {
         code: 400,
@@ -295,7 +295,7 @@ export class OauthError extends Error {
     });
   }
 
-  static invalidScopes(scopes: string) {
+  static invalidScopes(scopes: string | string[]) {
     return new OauthError(
       {
         code: 400,

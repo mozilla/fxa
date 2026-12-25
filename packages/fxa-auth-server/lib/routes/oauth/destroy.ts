@@ -2,26 +2,25 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-const crypto = require('crypto');
+import crypto = require('crypto');
 
-const { OauthError } = require('@fxa/accounts/errors');
-const { AppError: AuthError } = require('@fxa/accounts/errors');
-const encrypt = require('@fxa/shared/crypto');
-const validators = require('../../oauth/validators');
-const { getTokenId } = require('../../oauth/token');
-const { authenticateClient } = require('../../oauth/client');
-const OAUTH_DOCS = require('../../../docs/swagger/oauth-api').default;
-const {
+import { OauthError } from '@fxa/accounts/errors';
+import { AppError as AuthError } from '@fxa/accounts/errors';
+import encrypt = require('@fxa/shared/crypto');
+import validators = require('../../oauth/validators');
+import { getTokenId } from '../../oauth/token';
+import { authenticateClient } from '../../oauth/client';
+import OAUTH_DOCS from '../../../docs/swagger/oauth-api';
+import {
   oauthDestroyBasicAuthRequestSchemaFor,
   oauthDestroyHeadersSchema,
   oauthDestroyRequestSchemaFor,
   oauthServerDestroyRequestSchemaFor,
   oauthServerDestroyResponseSchema,
-} = require('@fxa/accounts/dto');
-const { zodClientAuthPayloadValidator, zodValidator } = require('../utils/zod');
-const { config } = require('../../../config');
-const OAUTH_SERVER_DOCS =
-  require('../../../docs/swagger/oauth-server-api').default;
+} from '@fxa/accounts/dto';
+import { zodClientAuthPayloadValidator, zodValidator } from '../utils/zod';
+import { config } from '../../../config';
+import OAUTH_SERVER_DOCS from '../../../docs/swagger/oauth-server-api';
 
 // Hex lengths from config, as the Joi validators had them.
 const oauthHexLengths = {
@@ -39,7 +38,7 @@ const serverDestroyPayloadValidator = zodClientAuthPayloadValidator(
 );
 
 /*jshint camelcase: false*/
-module.exports = ({ log, oauthDB }) => {
+export = ({ log, oauthDB }) => {
   async function destroyHandler(req) {
     let tokenId;
     let getToken;
@@ -47,7 +46,7 @@ module.exports = ({ log, oauthDB }) => {
 
     // If client credentials were provided, validate them.
     // For legacy reasons it is possible to call this endpoint without credentials.
-    let client = null;
+    let client: any = null;
     if (req.headers.authorization || req.payload.client_id) {
       client = await authenticateClient(req.headers, req.payload);
     }

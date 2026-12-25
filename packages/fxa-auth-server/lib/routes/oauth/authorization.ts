@@ -3,37 +3,36 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 const hex = (v) => (Buffer.isBuffer(v) ? v.toString('hex') : v);
-const {
+import {
   oauthAssertionAuthorizationRequestSchemaFor,
   oauthAssertionAuthorizationResponseSchemaFor,
   oauthAuthorizationRequestSchema,
   oauthAuthorizationResponseSchema,
-} = require('@fxa/accounts/dto');
+} from '@fxa/accounts/dto';
 
-const { OauthError } = require('@fxa/accounts/errors');
-const { AppError: AuthError } = require('@fxa/accounts/errors');
-const {
+import { OauthError } from '@fxa/accounts/errors';
+import { AppError as AuthError } from '@fxa/accounts/errors';
+import {
   MOBILE_OAUTH_NATIVE_CLIENT_IDS,
   OAUTH_NATIVE_CLIENT_IDS,
   OAuthNativeClients,
-} = require('@fxa/accounts/oauth');
-const ScopeSet = require('@fxa/accounts/oauth').scopeSetHelpers;
-const { validateRequestedGrant, generateTokens } = require('../../oauth/grant');
-const { recordStepUpMetrics } = require('../../metrics/step-up');
-const { makeAssertionJWT } = require('../../oauth/util');
-const verifyAssertion = require('../../oauth/assertion');
-const { isFirstAuthorization } = require('../../oauth/first-authorization');
-const encrypt = require('@fxa/shared/crypto');
-const {
+} from '@fxa/accounts/oauth';
+import { scopeSetHelpers as ScopeSet } from '@fxa/accounts/oauth';
+import { validateRequestedGrant, generateTokens } from '../../oauth/grant';
+import { recordStepUpMetrics } from '../../metrics/step-up';
+import { makeAssertionJWT } from '../../oauth/util';
+import verifyAssertion = require('../../oauth/assertion');
+import { isFirstAuthorization } from '../../oauth/first-authorization';
+import encrypt = require('@fxa/shared/crypto');
+import {
   dropUnconsentedSyncScope,
   excludeDauCacheKey,
-} = require('../../oauth/desktop-sync-dau-authorization-bandaid');
-const { pairingCodeCacheKey } = require('../../oauth/pairing-code');
-const { zodValidator } = require('../utils/zod');
-const { config: appConfig } = require('../../../config');
-const OAUTH_DOCS = require('../../../docs/swagger/oauth-api').default;
-const OAUTH_SERVER_DOCS =
-  require('../../../docs/swagger/oauth-server-api').default;
+} from '../../oauth/desktop-sync-dau-authorization-bandaid';
+import { pairingCodeCacheKey } from '../../oauth/pairing-code';
+import { zodValidator } from '../utils/zod';
+import { config as appConfig } from '../../../config';
+import OAUTH_DOCS from '../../../docs/swagger/oauth-api';
+import OAUTH_SERVER_DOCS from '../../../docs/swagger/oauth-server-api';
 
 // Hex lengths from config, as the Joi validators had them.
 const oauthHexLengths = {
@@ -82,7 +81,7 @@ function isPairingAuthorization(request, clientId) {
   return ua?.browser === 'Firefox' && !ua?.deviceType;
 }
 
-module.exports = ({
+const authorizationRoutes = ({
   log,
   oauthDB,
   db,
@@ -90,7 +89,7 @@ module.exports = ({
   statsd,
   glean,
   authServerCacheRedis,
-}) => {
+}: Record<string, any>) => {
   if (!config) {
     config = require('../../../config').default.getProperties();
   }
@@ -206,7 +205,7 @@ module.exports = ({
     } else {
       if (payload.code_challenge_method || payload.code_challenge) {
         log.info('client.notPublicClient');
-        throw OauthError.notPublicClient({ id: payload.client_id });
+        throw OauthError.notPublicClient({ id: payload.client_id } as any);
       }
     }
 
@@ -276,19 +275,19 @@ module.exports = ({
 
   function validateClientDetails(client, payload) {
     if (!payload.redirect_uri && !client.redirectUri) {
-      throw OauthError.incorrectRedirect();
+      throw OauthError.incorrectRedirect(undefined as any);
     }
 
     // Starting in train-248, FxA added the ability for an OAuth client to support
     // multiple redirect uris (comma separated list). The authorization flow redirect uri
     // must match one of these exactly. Pattern matching is not supported.
-    const redirectUris = client.redirectUri.split(',');
+    const redirectUris: string[] = client.redirectUri.split(',');
 
     // Authorization flow must use a single specific redirect_uri,
     // but allowed to not provide one and have us fill it in automatically.
     payload.redirect_uri = payload.redirect_uri || redirectUris[0];
 
-    const validUri = redirectUris.some((uri) => {
+    const validUri = redirectUris.some((uri): any => {
       if (uri === payload.redirect_uri) {
         return true;
       }
@@ -351,7 +350,7 @@ module.exports = ({
     if (clientIdHex !== OAuthNativeClients.FirefoxDesktop) {
       return false;
     }
-    const requestedScopes = grant.scope.getScopeValues();
+    const requestedScopes: string[] = grant.scope.getScopeValues();
     if (requestedScopes.length === 0) {
       return false;
     }
@@ -369,7 +368,7 @@ module.exports = ({
       });
       return;
     }
-    const requestedScopes = grant.scope.getScopeValues();
+    const requestedScopes: string[] = grant.scope.getScopeValues();
     if (requestedScopes.length === 0) {
       return;
     }
@@ -455,7 +454,10 @@ module.exports = ({
     });
   }
 
-  async function authorizationHandler(req, payloadOverride) {
+  async function authorizationHandler(
+    req,
+    payloadOverride?
+  ): Promise<Record<string, any>> {
     // payloadOverride lets the /oauth/authorization route inject a
     // server-resolved `scope` without mutating req.payload.
     const payload = payloadOverride ?? req.payload;
@@ -484,10 +486,15 @@ module.exports = ({
       glean,
       log,
     };
-    const grant = await validateRequestedGrant(claims, client, payload, {
-      onStepUpEvaluated: (stepUp) =>
-        recordStepUpMetrics(stepUp, stepUpMetricsDeps),
-    });
+    const grant: Record<string, any> = await validateRequestedGrant(
+      claims,
+      client,
+      payload,
+      {
+        onStepUpEvaluated: (stepUp) =>
+          recordStepUpMetrics(stepUp, stepUpMetricsDeps),
+      }
+    );
     // Set before recordAuthorizationRows so the decision survives its early
     // returns and its swallow-all catch — the token is minted either way.
     grant.excludeDau = shouldExcludeSyncDau(req, grant);
@@ -534,7 +541,7 @@ module.exports = ({
 
           const redirect = new URL(contentUrl);
           redirect.pathname = '/authorization';
-          redirect.search = new URLSearchParams(req.query);
+          redirect.search = String(new URLSearchParams(req.query));
           return h.redirect(redirect.href);
         },
       },
@@ -657,7 +664,7 @@ module.exports = ({
 
         // In pair2 the browser only reaches this endpoint after both devices
         // have confirmed, so a successful code here is a completed pairing.
-        // Not awaited, matching the access_token.created call in token.js: a
+        // Not awaited, matching the access_token.created call in token.ts: a
         // metrics failure must not fail the authorization.
         if (isPairing) {
           glean.pairing.success(req);
@@ -710,7 +717,7 @@ module.exports = ({
           // Resolved browser service (an OAuthNative service) when there is
           // one, so consumers can distinguish services that share a clientId
           // (Smart Window vs Sync on Desktop); else serviceTag, else the clientId
-          // (mapped by log.js) for web RPs.
+          // (mapped by log.ts) for web RPs.
           service: req.app.oauthService || req.app.serviceTag || clientId,
           clientId,
           uid,
@@ -723,5 +730,7 @@ module.exports = ({
   ];
 };
 
-module.exports.isLocalHost = isLocalHost;
-module.exports.isPairingAuthorization = isPairingAuthorization;
+authorizationRoutes.isLocalHost = isLocalHost;
+authorizationRoutes.isPairingAuthorization = isPairingAuthorization;
+
+export = authorizationRoutes;

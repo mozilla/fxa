@@ -181,7 +181,7 @@ const extraKeyReasonCb = (metrics: Record<string, any>) => ({
 });
 
 // `scopes` may arrive as a string[] (e.g. verify.js getScopeValues()) or a
-// space/comma-separated string (token.js ScopeSet.toString()); normalize both to
+// space/comma-separated string (token.ts ScopeSet.toString()); normalize both to
 // a sorted, comma-separated string.
 const normalizeScopes = (scopes?: string | string[]): string => {
   if (!scopes) {

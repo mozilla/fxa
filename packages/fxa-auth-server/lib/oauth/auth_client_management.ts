@@ -2,11 +2,11 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-const ScopeSet = require('@fxa/accounts/oauth').scopeSetHelpers;
+import { scopeSetHelpers as ScopeSet } from '@fxa/accounts/oauth';
 
-const { OauthError } = require('@fxa/accounts/errors');
-const token = require('./token');
-const validators = require('./validators');
+import { OauthError } from '@fxa/accounts/errors';
+import token = require('./token');
+import validators = require('./validators');
 
 const WHITELIST = require('../../config')
   .default.get('oauthServer.admin.whitelist')
@@ -14,12 +14,12 @@ const WHITELIST = require('../../config')
     return new RegExp(re);
   });
 
-exports.AUTH_STRATEGY = 'dogfood';
-exports.AUTH_SCHEME = 'bearer';
+export const AUTH_STRATEGY = 'dogfood';
+export const AUTH_SCHEME = 'bearer';
 
-exports.SCOPE_CLIENT_MANAGEMENT = ScopeSet.fromArray(['oauth']);
+export const SCOPE_CLIENT_MANAGEMENT = ScopeSet.fromArray(['oauth']);
 
-exports.strategy = function () {
+export const strategy = function () {
   return {
     authenticate: async function dogfoodStrategy(req, h) {
       const auth = req.headers.authorization;
@@ -33,7 +33,7 @@ exports.strategy = function () {
       }
       try {
         const details = await token.verify(tok);
-        if (details.scope.contains(exports.SCOPE_CLIENT_MANAGEMENT)) {
+        if (details.scope.contains(SCOPE_CLIENT_MANAGEMENT)) {
           const blocked = !WHITELIST.some(function (re) {
             return re.test(details.email);
           });

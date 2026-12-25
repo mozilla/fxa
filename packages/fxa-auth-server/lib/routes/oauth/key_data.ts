@@ -2,19 +2,19 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-const {
+import {
   scopedKeyDataRequestSchema,
   scopedKeyDataResponseSchema,
-} = require('@fxa/accounts/dto');
-const { OauthError } = require('@fxa/accounts/errors');
-const { AppError: AuthError } = require('@fxa/accounts/errors');
+} from '@fxa/accounts/dto';
+import { OauthError } from '@fxa/accounts/errors';
+import { AppError as AuthError } from '@fxa/accounts/errors';
 const config = require('../../../config').default.getProperties();
-const verifyAssertion = require('../../oauth/assertion');
-const { validateRequestedGrant } = require('../../oauth/grant');
-const { makeAssertionJWT } = require('../../oauth/util');
-const OAUTH_DOCS = require('../../../docs/swagger/oauth-api').default;
-const { getClientServiceTags } = require('../../metrics/client-tags');
-const { zodValidator } = require('../utils/zod');
+import verifyAssertion = require('../../oauth/assertion');
+import { validateRequestedGrant } from '../../oauth/grant';
+import { makeAssertionJWT } from '../../oauth/util';
+import OAUTH_DOCS from '../../../docs/swagger/oauth-api';
+import { getClientServiceTags } from '../../metrics/client-tags';
+import { zodValidator } from '../utils/zod';
 
 /**
  * We don't yet support rotating individual scoped keys,
@@ -38,7 +38,7 @@ function checkDisabledClientId(payload) {
   }
 }
 
-module.exports = ({ log, oauthDB, statsd }) => {
+export = ({ log, oauthDB, statsd }) => {
   async function keyDataHandler(req) {
     const claims = await verifyAssertion(req.payload.assertion);
 
@@ -58,7 +58,7 @@ module.exports = ({ log, oauthDB, statsd }) => {
       req.payload
     );
 
-    const keyBearingScopes = [];
+    const keyBearingScopes: any[] = [];
     for (const scope of req.payload.scope.getScopeValues()) {
       const s = requestedGrant.scopeConfig[scope];
       if (s && s.hasScopedKeys) {
@@ -73,7 +73,7 @@ module.exports = ({ log, oauthDB, statsd }) => {
     const iat = claims.iat || claims['fxa-lastAuthAt'];
     const keysChangedAt =
       claims['fxa-keysChangedAt'] || claims['fxa-generation'];
-    const response = {};
+    const response: Record<string, any> = {};
     for (const keyScope of keyBearingScopes) {
       const keyRotationTimestamp = Math.max(
         keysChangedAt,

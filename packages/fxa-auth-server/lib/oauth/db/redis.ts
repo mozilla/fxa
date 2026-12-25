@@ -2,20 +2,20 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-const { config } = require('../../../config');
-const redis = require('../../redis');
-const { ConnectedServicesCache } = require('@fxa/accounts/connected-services');
-const { AuthLogger } = require('../../types');
-const { Container } = require('typedi');
+import { config } from '../../../config';
+import redis = require('../../redis');
+import { ConnectedServicesCache } from '@fxa/accounts/connected-services';
+import { AuthLogger } from '../../types';
+import { Container } from 'typedi';
 
 // These are used only in type declarations.
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-const AccessToken = require('./accessToken');
+import AccessToken = require('./accessToken');
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-const RefreshTokenMetadata = require('./refreshTokenMetadata');
+import RefreshTokenMetadata = require('./refreshTokenMetadata');
 
-function resolveLogger() {
+function resolveLogger(): any {
   if (Container.has(AuthLogger)) return Container.get(AuthLogger);
 }
 
@@ -29,6 +29,9 @@ function resolveLogger() {
 // to keep the calling code a bit simpler.
 
 class OAuthRedis extends ConnectedServicesCache {
+  declare protected readonly redisAccessTokens: any;
+  declare protected readonly redisRefreshTokens: any;
+
   constructor() {
     super(
       redis({
@@ -126,6 +129,6 @@ class OAuthRedis extends ConnectedServicesCache {
   }
 }
 
-module.exports = () => {
+export = () => {
   return new OAuthRedis();
 };

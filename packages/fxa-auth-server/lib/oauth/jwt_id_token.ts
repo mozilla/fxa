@@ -2,8 +2,8 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-const { OauthError } = require('@fxa/accounts/errors');
-const jwt = require('./jwt');
+import { OauthError } from '@fxa/accounts/errors';
+import jwt = require('./jwt');
 
 /**
  * Verify the Expiration Time ('exp') claim value from an ID Token.
@@ -15,7 +15,7 @@ const jwt = require('./jwt');
  * @param {Any} exp
  * @returns {Boolean} whether the value is a valid number
  */
-exports._isValidExp = (exp) => {
+export const _isValidExp = (exp) => {
   return typeof exp === 'number' && !isNaN(exp);
 };
 
@@ -44,7 +44,7 @@ exports._isValidExp = (exp) => {
  * @throws `invalidToken` error if ID Token is invalid.
  * @returns {Promise<Object>} resolves with claims in Token
  */
-exports.verify = async function verify(
+export const verify = async function verify(
   idToken,
   clientId,
   expiryGracePeriod = 0
@@ -125,7 +125,7 @@ exports.verify = async function verify(
   // 'exp' claim value ourselves.
   //
   // Note also that this time is specified to be in seconds, not milliseconds.
-  if (!exports._isValidExp(claims.exp)) {
+  if (!_isValidExp(claims.exp)) {
     throw OauthError.invalidToken();
   }
 

@@ -91,7 +91,7 @@ export async function recordActivity(
 
   // Grant validation upstream guarantees clientId is in the OAuth clients
   // table, so the metric tag's cardinality is naturally bounded (matches the
-  // sibling oauth.rp.keys-jwe metric in token.js). No separate allowlist
+  // sibling oauth.rp.keys-jwe metric in token.ts). No separate allowlist
   // pass needed.
   const clientIdHex = hex(clientId);
   const scopes = extractScopes(scopeSet);

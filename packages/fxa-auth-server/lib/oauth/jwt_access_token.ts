@@ -2,11 +2,11 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-const { OauthError } = require('@fxa/accounts/errors');
-const jwt = require('./jwt');
-const sub = require('./jwt_sub');
-const { OAUTH_SCOPE_OLD_SYNC } = require('@fxa/accounts/oauth');
-const { config } = require('../../config');
+import { OauthError } from '@fxa/accounts/errors';
+import jwt = require('./jwt');
+import sub = require('./jwt_sub');
+import { OAUTH_SCOPE_OLD_SYNC } from '@fxa/accounts/oauth';
+import { config } from '../../config';
 const TOKEN_SERVER_URL = config.get('syncTokenserverUrl');
 
 const HEADER_TYP = 'at+JWT';
@@ -14,7 +14,10 @@ const HEADER_TYP = 'at+JWT';
 /**
  * Create a JWT access token from `grant`
  */
-exports.create = async function generateJWTAccessToken(accessToken, grant) {
+export const create = async function generateJWTAccessToken(
+  accessToken,
+  grant
+) {
   const clientId = grant.clientId.toString('hex');
   // For historical reasons (based on an early draft of the JWT-access-token spec) we
   // always include the client_id in the `aud` claim. A future iteration of this code
@@ -28,7 +31,7 @@ exports.create = async function generateJWTAccessToken(accessToken, grant) {
 
   // Claims list from:
   // https://tools.ietf.org/html/draft-ietf-oauth-access-token-jwt#section-2.2
-  const claims = {
+  const claims: Record<string, any> = {
     aud: audience,
     client_id: clientId,
     exp: Math.floor(accessToken.expiresAt / 1000),
@@ -59,7 +62,7 @@ exports.create = async function generateJWTAccessToken(accessToken, grant) {
 
   // RFC 9470 §5: reflect the session's authentication level (acr) and the time of
   // the authentication event (auth_time) on the access token, mirroring the ID
-  // token (see grant.js `generateIdToken`). `grant.authAt` is already in seconds
+  // token (see grant.ts `generateIdToken`). `grant.authAt` is already in seconds
   // (the same value emitted as `auth_at` on the token response), so it is emitted
   // directly without further conversion.
   if (grant.aal) {
@@ -72,7 +75,7 @@ exports.create = async function generateJWTAccessToken(accessToken, grant) {
 
   return {
     ...accessToken,
-    jwt_token: await exports.sign(claims),
+    jwt_token: await sign(claims),
   };
 };
 
@@ -82,13 +85,13 @@ exports.create = async function generateJWTAccessToken(accessToken, grant) {
  * @param {Object} claims
  * @returns {Promise<JWT>}
  */
-exports.sign = function sign(claims) {
+export function sign(claims) {
   return jwt.sign(claims, {
     header: {
       typ: HEADER_TYP,
     },
   });
-};
+}
 
 /**
  * Get the token ID of the JWT access token.
@@ -96,10 +99,10 @@ exports.sign = function sign(claims) {
  * @param {String} accessToken
  * @throws `invalidToken` error if access token is invalid.
  */
-exports.tokenId = async function tokenId(accessToken) {
+export const tokenId = async function tokenId(accessToken) {
   // The access token ID is stored in the jti field of
   // a JWT access token.
-  const payload = await exports.verify(accessToken);
+  const payload = await verify(accessToken);
   if (!payload.jti) {
     throw OauthError.invalidToken();
   }
@@ -113,7 +116,7 @@ exports.tokenId = async function tokenId(accessToken) {
  * @throws `invalidToken` error if access token is invalid.
  * @returns {Promise<Object>}
  */
-exports.verify = async function verify(accessToken) {
+export async function verify(accessToken) {
   let payload;
   try {
     payload = await jwt.verify(accessToken, {
@@ -128,4 +131,4 @@ exports.verify = async function verify(accessToken) {
   }
 
   return payload;
-};
+}

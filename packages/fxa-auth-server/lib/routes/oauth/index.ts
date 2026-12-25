@@ -1,6 +1,6 @@
-const oauthDB = require('../../oauth/db');
+import oauthDB = require('../../oauth/db');
 
-module.exports = (
+export = (
   log,
   config,
   db,

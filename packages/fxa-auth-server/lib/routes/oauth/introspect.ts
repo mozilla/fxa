@@ -3,18 +3,17 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 /*jshint camelcase: false*/
-const { OauthError } = require('@fxa/accounts/errors');
-const {
+import { OauthError } from '@fxa/accounts/errors';
+import {
   DEFAULT_OAUTH_HEX_LENGTHS,
   oauthIntrospectRequestSchema,
   oauthIntrospectResponseSchemaFor,
-} = require('@fxa/accounts/dto');
-const { getTokenId } = require('../../oauth/token');
-const generateSub = require('../../oauth/jwt_sub');
-const { zodValidator } = require('../utils/zod');
-const { config } = require('../../../config');
-const OAUTH_SERVER_DOCS =
-  require('../../../docs/swagger/oauth-server-api').default;
+} from '@fxa/accounts/dto';
+import { getTokenId } from '../../oauth/token';
+import generateSub = require('../../oauth/jwt_sub');
+import { zodValidator } from '../utils/zod';
+import { config } from '../../../config';
+import OAUTH_SERVER_DOCS from '../../../docs/swagger/oauth-server-api';
 
 const responseSchema = oauthIntrospectResponseSchemaFor({
   ...DEFAULT_OAUTH_HEX_LENGTHS,
@@ -23,7 +22,7 @@ const responseSchema = oauthIntrospectResponseSchemaFor({
 
 // The "token introspection" endpoint, per https://tools.ietf.org/html/rfc7662
 
-module.exports = ({ oauthDB, customs }) => ({
+export = ({ oauthDB, customs }) => ({
   method: 'POST',
   path: '/introspect',
   config: {
@@ -70,7 +69,7 @@ module.exports = ({ oauthDB, customs }) => ({
           }
         }
       }
-      const response = {
+      const response: Record<string, any> = {
         active: !!token,
       };
 

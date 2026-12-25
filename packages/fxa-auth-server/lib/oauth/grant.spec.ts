@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-// `grant.js` captures `JWT_ACCESS_TOKENS_ENABLED` and the allow-list at
+// `grant.ts` captures `JWT_ACCESS_TOKENS_ENABLED` and the allow-list at
 // module load, so the config is fixed once here. validateRequestedGrant
 // tests don't depend on those values; generateTokens tests do.
 let mockSubscriptionsEnabled = true;
@@ -388,7 +388,7 @@ describe('validateRequestedGrant', () => {
 });
 
 describe('evaluateStepUp', () => {
-  // Must match MAX_AGE_LEEWAY_SECONDS in grant.js.
+  // Must match MAX_AGE_LEEWAY_SECONDS in grant.ts.
   const LEEWAY_SECONDS = 5;
   const MOCK_NOW_SECONDS = 1_700_000_000;
   const claimsAuthedAt = (secondsAgo: number, aal = 1) => ({
@@ -649,7 +649,9 @@ describe('generateTokens', () => {
     const result = await generateTokens(requestedGrant);
 
     expect(result.access_token).toBe('signed jwt access token');
-    expect(mockCapabilityService.subscriptionCapabilities).not.toHaveBeenCalled();
+    expect(
+      mockCapabilityService.subscriptionCapabilities
+    ).not.toHaveBeenCalled();
     expect(mockJWTAccessToken.create).toHaveBeenCalledWith(
       mockAccessToken,
       requestedGrant

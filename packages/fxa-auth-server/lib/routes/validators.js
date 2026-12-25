@@ -175,7 +175,7 @@ module.exports.jwe = isA
     /^[A-Za-z0-9-_]+\.[A-Za-z0-9-_]*\.[A-Za-z0-9-_]+\.[A-Za-z0-9-_]+\.[A-Za-z0-9-_]+$/
   );
 
-// lib/oauth/validators.js has a separate jwt validator; keep the bounds in sync.
+// lib/oauth/validators.ts has a separate jwt validator; keep the bounds in sync.
 module.exports.jwt = isA
   .string()
   .max(2048)

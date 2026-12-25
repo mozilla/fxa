@@ -23,7 +23,7 @@ const mockGlean = { oauth: { tokenCreated: jest.fn() } };
 const mockAuthServerCacheRedis = { get: jest.fn(), set: jest.fn() };
 // The vpn-in-desktop-dau-bandaid helper's own decision logic is unit-tested in
 // lib/oauth/vpn-in-desktop-dau-bandaid.spec.ts; here we mock it at the module
-// boundary to verify token.js applies its result to the Glean event and still
+// boundary to verify token.ts applies its result to the Glean event and still
 // returns the token.
 const mockShouldExcludeFromDau = jest.fn();
 
@@ -113,7 +113,7 @@ beforeAll(() => {
   const realClient = require('../../lib/oauth/client');
   jest.resetModules();
   // Mock the modules at their resolved paths (relative to this test file).
-  // token.js at lib/routes/oauth/token.js requires('../../oauth/...') which
+  // token.ts at lib/routes/oauth/token.ts requires('../../oauth/...') which
   // resolves to lib/oauth/..., so from test/remote/ that's ../../lib/oauth/...
   jest.doMock(
     '../../lib/oauth/assertion',
