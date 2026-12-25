@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.spec.json",
+  "files": [
+    "../../../node_modules/next/image-types/global.d.ts",
+    "../../../node_modules/@nx/react/typings/cssmodule.d.ts"
+  ],
+  "include": ["jest.config.ts", "src/**/*.ts", "src/**/*.tsx", "test/**/*.ts"]
+}

@@ -7,5 +7,6 @@
     "emitDecoratorMetadata": true,
     "types": ["jest", "mozlog"]
   },
-  "include": ["."]
+  "include": ["."],
+  "exclude": ["jest.config.ts"]
 }

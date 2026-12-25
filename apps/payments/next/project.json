@@ -5,6 +5,13 @@
   "projectType": "application",
   "tags": ["app", "payments", "type:sp3"],
   "targets": {
+    "compile": {
+      "command": "tsc -p apps/payments/next/tsconfig.json --noEmit",
+      "dependsOn": [
+        "glean-generate",
+        "payments-metrics:glean-generate-frontend"
+      ]
+    },
     "build": {
       "dependsOn": [
         "l10n-bundle",
@@ -72,7 +79,7 @@
       "cache": true,
       "command": "yarn grunt --gruntfile='apps/payments/next/Gruntfile.js' merge-ftl",
       "dependsOn": ["l10n-prime"],
-      "inputs": ["{projectRoot}/gruntfile.js", "{projectRoot}/app/**/en.ftl"],
+      "inputs": ["{projectRoot}/Gruntfile.ts", "{projectRoot}/app/**/en.ftl"],
       "outputs": ["{projectRoot}/public/locales/en/payments-next.ftl"]
     },
     "l10n-prime": {

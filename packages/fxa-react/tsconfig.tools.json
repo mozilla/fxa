@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    // Jest loads its transformers without a build, so their imports name the .ts file.
+    "allowImportingTsExtensions": true
+  },
+  "include": ["*.ts", ".storybook/*.ts", "configs"],
+  "exclude": []
+}

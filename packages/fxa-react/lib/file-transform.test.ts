@@ -3,7 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 // Component naming is covered where that logic lives, in ./svg-transform.test.ts.
-const fileTransform = require('../file-transform');
+const fileTransform = require('../file-transform').default;
 
 describe('file-transform', () => {
   it('turns an SVG into a component via the svg transform', () => {

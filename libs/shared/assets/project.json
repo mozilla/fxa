@@ -5,6 +5,9 @@
   "projectType": "library",
   "tags": [],
   "targets": {
+    "compile": {
+      "command": "tsc -p libs/shared/assets/tsconfig.lib.json --noEmit && tsc -p libs/shared/assets/tsconfig.spec.json --noEmit"
+    },
     "build": {
       "dependsOn": ["build-ts"],
       "executor": "nx:run-commands",

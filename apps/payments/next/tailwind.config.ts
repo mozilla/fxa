@@ -4,10 +4,11 @@
 
 import { createGlobPatternsForDependencies } from '@nx/react/tailwind';
 import { join } from 'path';
+import sharedConfig from '../../../libs/shared/assets/src/configs/tailwind.config';
 import type { Config } from 'tailwindcss';
 
 export default <Partial<Config>>{
-  presets: [require('../../../libs/shared/assets/src/configs/tailwind.config')],
+  presets: [sharedConfig],
   content: [
     join(
       __dirname,

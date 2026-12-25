@@ -10,7 +10,7 @@
     "copy-email-l10n-assets": "copyfiles --up 1 '../../libs/accounts/email-renderer/public/locales' dist/libs/accounts/email-render/public/locales ",
     "clean": "rimraf dist",
     "compile": "tsc --noEmit",
-    "lint": "eslint .",
+    "lint": "eslint . --ext .js,.ts",
     "start": "pm2 start pm2.config.js",
     "stop": "pm2 stop pm2.config.js",
     "start-prod": "node dist/packages/fxa-admin-server/src/main",
@@ -24,7 +24,7 @@
     "test-watch": "jest --watch",
     "test-cov": "jest --coverage",
     "test-debug": "node --inspect-brk -r tsconfig-paths/register node_modules/.bin/jest --runInBand",
-    "test-e2e": "jest --runInBand --config ./jest-e2e.config.js --forceExit",
+    "test-e2e": "jest --runInBand --config ./jest-e2e.config.ts --forceExit",
     "email-bounce": "node -r ts-node/register/transpile-only -r tsconfig-paths/register ./src/scripts/email-bounce.ts"
   },
   "repository": {

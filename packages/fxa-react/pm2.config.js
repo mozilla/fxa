@@ -31,9 +31,9 @@ if (process.env.CI !== 'true') {
       filter_env: ['npm_'],
       autorestart: false,
       watch: [
-        'postcss.config.js',
-        'tailwind.config.js',
-        'configs/tailwind.js',
+        'postcss.config.ts',
+        'tailwind.config.ts',
+        'configs/tailwind.ts',
         'styles',
         'components/**/*.tsx',
       ],

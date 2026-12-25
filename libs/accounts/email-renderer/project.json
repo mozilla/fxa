@@ -5,6 +5,9 @@
   "projectType": "library",
   "tags": ["scope:shared:lib"],
   "targets": {
+    "compile": {
+      "command": "tsc -p libs/accounts/email-renderer/tsconfig.lib.json --noEmit && tsc -p libs/accounts/email-renderer/tsconfig.spec.json --noEmit"
+    },
     "build": {
       "dependsOn": ["build-ts", "l10n-merge", "build-css"],
       "executor": "nx:run-commands",
@@ -132,7 +135,7 @@
         "command": "npx grunt --gruntfile libs/accounts/email-renderer/gruntfile.js l10n-watch",
         "cwd": "."
       },
-      "inputs": ["{projectRoot}/gruntfile.js", "{projectRoot}/src/**/en.ftl"],
+      "inputs": ["{projectRoot}/gruntfile.ts", "{projectRoot}/src/**/en.ftl"],
       "outputs": [
         "{projectRoot}/public/locales/en/branding.ftl",
         "{projectRoot}/public/locales/en/emails.ftl"
@@ -146,7 +149,7 @@
         "command": "yarn grunt --gruntfile libs/accounts/email-renderer/gruntfile.js l10n-merge",
         "cwd": "."
       },
-      "inputs": ["{projectRoot}/gruntfile.js", "{projectRoot}/src/**/en.ftl"],
+      "inputs": ["{projectRoot}/gruntfile.ts", "{projectRoot}/src/**/en.ftl"],
       "outputs": [
         "{projectRoot}/public/locales/en/emails.ftl",
         "{projectRoot}/public/locales/en/branding.ftl"

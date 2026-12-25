@@ -8,6 +8,7 @@
   },
   "include": [
     "jest.config.ts",
+    "webpack.config.ts",
     "src/**/*.test.ts",
     "src/**/*.spec.ts",
     "src/**/*.d.ts"

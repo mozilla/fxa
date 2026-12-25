@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-const svgTransform = require('../svg-transform');
+const svgTransform = require('../svg-transform').default;
 
 // The transform emits `React.forwardRef(function <ComponentName>(props, ref)`.
 function componentNameFor(basename: string): string {

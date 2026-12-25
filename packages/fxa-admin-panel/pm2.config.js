@@ -59,8 +59,8 @@ module.exports = {
       filter_env: ['npm_'],
       autorestart: false,
       watch: [
-        'postcss.config.js',
-        'tailwind.config.js',
+        'postcss.config.ts',
+        'tailwind.config.ts',
         'src/styles',
         'src/components/**/*.css',
         'src/**/*.tsx',

@@ -7,12 +7,12 @@
     "build-ts-client": "tsc --build",
     "build-ts-server": "tsc -p server/tsconfig.json && tsc-alias",
     "build-css": "npx tailwindcss -i ./src/styles/tailwind.css -o ./src/styles/tailwind.out.css --postcss",
-    "build-react": "NODE_ENV=production PUBLIC_URL=/ webpack --config config/webpack.config.js",
+    "build-react": "NODE_ENV=production PUBLIC_URL=/ webpack --config config/webpack.config.ts",
     "build-storybook": "NODE_ENV=production yarn build-css && storybook build",
     "clean": "rimraf dist",
-    "compile": "tsc --noEmit",
+    "compile": "tsc --noEmit && tsc -p tsconfig.tools.json",
     "format": "prettier --write --config ../../_dev/.prettierrc '**'",
-    "lint": "eslint .",
+    "lint": "eslint . --ext .js,.ts,.tsx",
     "restart": "pm2 restart pm2.config.js",
     "start": "pm2 start pm2.config.js",
     "stop": "pm2 stop pm2.config.js",
@@ -20,9 +20,9 @@
     "delete": "pm2 delete pm2.config.js",
     "test": "yarn test-unit",
     "test-frontend": "JEST_JUNIT_OUTPUT_FILE=../../artifacts/tests/$npm_package_name/fxa-admin-panel-frontend-jest-unit-results.xml jest --coverage --verbose --ci --reporters=default --reporters=jest-junit -t '^(?!.*#integration)'",
-    "test-server": "JEST_JUNIT_OUTPUT_FILE=../../artifacts/tests/$npm_package_name/fxa-admin-panel-server-jest-unit-results.xml jest --runInBand --coverage --verbose --config server/jest.config.js --forceExit --ci --reporters=default --reporters=jest-junit -t '^(?!.*#integration)'",
+    "test-server": "JEST_JUNIT_OUTPUT_FILE=../../artifacts/tests/$npm_package_name/fxa-admin-panel-server-jest-unit-results.xml jest --runInBand --coverage --verbose --config server/jest.config.ts --forceExit --ci --reporters=default --reporters=jest-junit -t '^(?!.*#integration)'",
     "test-unit": "CI=true yarn test-frontend && CI=true yarn test-server",
-    "start-react": "NODE_ENV=development webpack serve --config config/webpack.config.js"
+    "start-react": "NODE_ENV=development webpack serve --config config/webpack.config.ts"
   },
   "browserslist": {
     "production": [

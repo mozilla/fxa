@@ -5,6 +5,9 @@
   "projectType": "application",
   "tags": ["app", "payments", "type:sp3"],
   "targets": {
+    "compile": {
+      "command": "tsc -p apps/payments/api/tsconfig.app.json --noEmit && tsc -p apps/payments/api/tsconfig.spec.json --noEmit"
+    },
     "build": {
       "executor": "nx:run-commands",
       "options": {

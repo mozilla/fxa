@@ -1,5 +1,7 @@
 {
   "extends": "../../tsconfig.base.json",
+  // Jest loads its config through ts-node as CommonJS.
+  "ts-node": { "compilerOptions": { "moduleResolution": "node" } },
   "compilerOptions": {
     "moduleResolution": "bundler",
     "outDir": "./dist",

@@ -5,9 +5,9 @@
 // Please refer to fxa-react/configs/tailwind for the main config file
 
 const { resolve } = require('path');
-const extractImportedComponents = require('fxa-react/extract-imported-components');
+const extractImportedComponents = require('fxa-react/extract-imported-components').default;
 const plugin = require('tailwindcss/plugin');
-const config = require('fxa-react/configs/tailwind');
+const config = require('fxa-react/configs/tailwind').default;
 
 if (process.env.NODE_ENV === 'production') {
   const matches = extractImportedComponents(

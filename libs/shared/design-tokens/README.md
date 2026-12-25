@@ -26,7 +26,7 @@ in `nova-aliases.css`). Never redefine an `--color-*` name that Acorn already ow
 
 ## Non-color tokens
 
-`fxa-react/configs/tailwind.js` keeps Tailwind's scale names and points only the
+`fxa-react/configs/tailwind.ts` keeps Tailwind's scale names and points only the
 steps that have an Acorn equal at Acorn's vars:
 
 - Spacing: `0.5/1/2/3/4/6/8` → `--space-xxsmall…xxlarge`.

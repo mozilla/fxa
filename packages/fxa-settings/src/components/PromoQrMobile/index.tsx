@@ -20,7 +20,7 @@ export type PromoQrMobileIntegration = Pick<
   'type' | 'isDesktopSync'
 >;
 
-// Must match the `desktop` breakpoint in packages/fxa-react/configs/tailwind.js.
+// Must match the `desktop` breakpoint in packages/fxa-react/configs/tailwind.ts.
 // This is a little fragile, but we're doing it to fire a Glean event only at
 // desktop when the QR code is shown. We won't worry about window resizing.
 const DESKTOP_MQ = '(min-width: 1024px)';

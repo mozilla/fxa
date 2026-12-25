@@ -40,7 +40,7 @@ const config: Config = {
   moduleNameMapper: {
     '\\.(css|scss|sass|less)$': 'identity-obj-proxy',
     '\\.(svg|png|jpg|jpeg|gif|webp|ico)$':
-      '<rootDir>/test/__mocks__/file-mock.js',
+      '<rootDir>/test/__mocks__/file-mock.ts',
   },
   coverageDirectory: '../../../coverage/libs/payments/ui',
   reporters: [

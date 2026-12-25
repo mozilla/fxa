@@ -4,7 +4,7 @@
   "private": true,
   "description": "WebSocket message relay server for device pairing.",
   "scripts": {
-    "lint": "eslint .",
+    "lint": "eslint . --ext .js,.ts",
     "build": "tsc && tsc-alias",
     "compile": "tsc --noEmit",
     "start": "pm2 start pm2.config.js",

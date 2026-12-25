@@ -12,11 +12,11 @@
     "server/coverage/lcov-report/block-navigation.js",
     "server/coverage/lcov-report/prettify.js",
     "server/coverage/lcov-report/sorter.js",
-    "server/jest.config.js",
+    "server/jest.config.ts",
     "pm2.config.js",
-    "postcss.config.js",
-    "tailwind.config.js",
-    "src/setupTests.js"
+    "postcss.config.ts",
+    "tailwind.config.ts",
+    "src/setupTests.ts"
   ],
   "rules": {
     "jest/no-jest-import": "off",
