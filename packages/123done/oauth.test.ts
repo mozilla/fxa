@@ -2,14 +2,14 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
-
-const express = require('express');
-const oauth = require('./oauth');
+import express from 'express';
+import type { Server } from 'http';
+import type { AddressInfo } from 'net';
+import oauth from './oauth.ts';
 
 describe('GET /api/oauth', () => {
-  let server;
-  let baseUrl;
+  let server: Server;
+  let baseUrl: string;
 
   beforeAll((done) => {
     const app = express();
@@ -19,7 +19,7 @@ describe('GET /api/oauth', () => {
     });
     oauth(app, null, (req, res, next) => next());
     server = app.listen(0, () => {
-      baseUrl = `http://127.0.0.1:${server.address().port}`;
+      baseUrl = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
       done();
     });
   });
@@ -28,7 +28,7 @@ describe('GET /api/oauth', () => {
     server.close(done);
   });
 
-  function getOAuth(error) {
+  function getOAuth(error: string) {
     return fetch(`${baseUrl}/api/oauth?error=${encodeURIComponent(error)}`, {
       redirect: 'manual',
     });

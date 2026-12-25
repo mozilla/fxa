@@ -5,21 +5,23 @@
 // Vendored from the shared FxA lib (@fxa/vendored/jwtool) so 123done stays
 // self-contained and deployable without the monorepo.
 
-'use strict';
+import crypto from 'crypto';
+import fs from 'fs';
 
-const crypto = require('crypto');
-const fs = require('fs');
+import { jwk2pem, pem2jwk, type Jwk } from './pem-jwk.ts';
 
-const { jwk2pem, pem2jwk } = require('./pem-jwk');
+type Claims = Record<string, any>;
+type Jwt = { header: Claims; payload: Claims };
+type JwkSet = Record<string, PublicJWK>;
 
 const JWT_STRING = /^([a-zA-Z0-9\-_]+)\.([a-zA-Z0-9\-_]+)\.([a-zA-Z0-9\-_]+)$/;
 
-function base64url(str) {
-  const base64 = Buffer.from(str).toString('base64');
+function base64url(str: string | Buffer) {
+  const base64 = Buffer.from(str as string).toString('base64');
   return base64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
 }
 
-function sign(jwt, pem) {
+function sign(jwt: Jwt, pem: string) {
   const header = base64url(JSON.stringify(jwt.header));
   const payload = base64url(JSON.stringify(jwt.payload));
   const signed = header + '.' + payload;
@@ -29,7 +31,7 @@ function sign(jwt, pem) {
   return signed + '.' + sig;
 }
 
-function decode(str) {
+function decode(str: string) {
   const match = JWT_STRING.exec(str);
   if (!match) {
     return null;
@@ -45,7 +47,7 @@ function decode(str) {
   }
 }
 
-function verify(str, pem) {
+function verify(str: string, pem: string): Claims | false {
   const jwt = decode(str);
   if (!jwt) {
     return false;
@@ -56,18 +58,28 @@ function verify(str, pem) {
   return v.verify(pem, jwt.signature) ? jwt.payload : false;
 }
 
-function addExtras(obj, extras) {
+function addExtras(obj: Jwk, extras?: Claims) {
   extras = extras || {};
   Object.keys(extras).forEach((key) => {
-    obj[key] = extras[key];
+    obj[key] = (extras as Claims)[key];
   });
   return obj;
 }
 
 class JWK {
-  constructor(jwk, pem) {
-    this.jwk = jwk || (pem && pem2jwk(pem));
-    this.pem = pem || jwk2pem(jwk);
+  static fromPEM: (pem: string, extras?: Claims) => PrivateJWK | PublicJWK;
+  static fromObject: (obj: Jwk, extras?: Claims) => PrivateJWK | PublicJWK;
+  static fromFile: (
+    filename: string,
+    extras?: Claims
+  ) => PrivateJWK | PublicJWK;
+
+  jwk: Jwk;
+  pem: string;
+
+  constructor(jwk?: Jwk | null, pem?: string) {
+    this.jwk = (jwk || (pem && pem2jwk(pem))) as Jwk;
+    this.pem = pem || jwk2pem(jwk as Jwk);
   }
 
   toJSON() {
@@ -76,7 +88,7 @@ class JWK {
 }
 
 class PrivateJWK extends JWK {
-  signSync(data) {
+  signSync(data?: Claims) {
     const payload = data || {};
     payload.iss = this.jwk.iss;
     return sign(
@@ -92,17 +104,17 @@ class PrivateJWK extends JWK {
     );
   }
 
-  async sign(data) {
+  async sign(data?: Claims) {
     return Promise.resolve(this.signSync(data));
   }
 }
 
 class PublicJWK extends JWK {
-  verifySync(str) {
+  verifySync(str: string) {
     return verify(str, this.pem);
   }
 
-  async verify(str) {
+  async verify(str: string) {
     return Promise.resolve(this.verifySync(str));
   }
 }
@@ -133,22 +145,22 @@ JWK.fromFile = function (filename, extras) {
 };
 
 class JWTVerificationError extends Error {
-  constructor(msg) {
+  constructor(msg: string) {
     super(msg);
     this.name = 'JWTVerificationError';
     this.message = msg;
   }
 }
 
-async function getJwkSet(jku) {
+async function getJwkSet(jku: string) {
   try {
     const res = await fetch(jku, {
       redirect: 'error',
     });
     const body = await res.text();
     const json = JSON.parse(body);
-    const set = {};
-    json.keys.forEach((key) => {
+    const set: JwkSet = {};
+    json.keys.forEach((key: Jwk) => {
       set[key.kid] = new PublicJWK(key);
     });
     return set;
@@ -158,12 +170,23 @@ async function getJwkSet(jku) {
 }
 
 class JWTool {
-  constructor(trusted) {
+  static JWK = JWK;
+  static PublicJWK = PublicJWK;
+  static PrivateJWK = PrivateJWK;
+  static JWTVerificationError = JWTVerificationError;
+  static unverify = decode;
+  static verify = verify;
+  static sign = sign;
+
+  trusted: string[];
+  jwkSets: Record<string, JwkSet>;
+
+  constructor(trusted: string[]) {
     this.trusted = trusted;
     this.jwkSets = {};
   }
 
-  async fetch(jku, kid) {
+  async fetch(jku: string, kid: string) {
     let set = this.jwkSets[jku];
     if (set && set[kid]) {
       return set[kid];
@@ -176,9 +199,12 @@ class JWTool {
     return set[kid];
   }
 
-  async verify(str, defaults) {
+  async verify(
+    str: string,
+    defaults?: { jku?: string; kid?: string }
+  ): Promise<Claims> {
     defaults = defaults || {};
-    let jwt = decode(str);
+    const jwt = decode(str);
     if (!jwt) {
       throw new JWTVerificationError('malformed');
     }
@@ -189,26 +215,12 @@ class JWTool {
       throw new JWTVerificationError('untrusted');
     }
     const jwk = await this.fetch(jku, kid);
-    jwt = await jwk.verify(str);
-    if (!jwt) {
+    const claims = await jwk.verify(str);
+    if (!claims) {
       throw new JWTVerificationError('invalid');
     }
-    return jwt;
+    return claims;
   }
 }
 
-JWTool.JWK = JWK;
-JWTool.PublicJWK = PublicJWK;
-JWTool.PrivateJWK = PrivateJWK;
-JWTool.JWTVerificationError = JWTVerificationError;
-JWTool.unverify = decode;
-JWTool.verify = verify;
-JWTool.sign = sign;
-
-module.exports = {
-  JWK,
-  PublicJWK,
-  PrivateJWK,
-  JWTVerificationError,
-  JWTool,
-};
+export { JWK, PublicJWK, PrivateJWK, JWTVerificationError, JWTool };

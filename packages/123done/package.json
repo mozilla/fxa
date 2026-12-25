@@ -20,7 +20,7 @@
   },
   "private": true,
   "engines": {
-    "node": "^22.15.1"
+    "node": "^22.18.0"
   },
   "dependencies": {
     "convict": "^6.2.5",
@@ -37,13 +37,30 @@
     "prettier": "^3.5.3"
   },
   "scripts": {
-    "lint": "eslint .",
+    "compile": "yarn run -T tsc -p tsconfig.json && yarn run -T tsc -p browser/tsconfig.json",
+    "lint": "eslint . --ext .js,.ts",
     "test-unit": "JEST_JUNIT_OUTPUT_FILE=../../artifacts/tests/$npm_package_name/123done-jest-unit-results.xml npx jest --ci --reporters=default --reporters=jest-junit",
     "start": "pm2 start pm2.config.js",
     "stop": "pm2 stop pm2.config.js",
     "restart": "pm2 restart pm2.config.js",
     "delete": "pm2 delete pm2.config.js",
     "format": "prettier --write --config ../../_dev/.prettierrc '**'"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "transform": {
+      "^.+\\.ts$": [
+        "@swc/jest",
+        {
+          "jsc": {
+            "parser": {
+              "syntax": "typescript"
+            },
+            "target": "es2022"
+          }
+        }
+      ]
+    }
   },
   "nx": {
     "tags": [

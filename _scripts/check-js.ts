@@ -110,17 +110,6 @@ const keep: Array<{ path: string; reason: string }> = [
 
 // JavaScript files that still need to become TypeScript.
 const pending: string[] = [
-  'packages/123done/config.js',
-  'packages/123done/lib/jwtool.js',
-  'packages/123done/lib/pem-jwk.js',
-  'packages/123done/lib/verify-jwt.js',
-  'packages/123done/oauth.js',
-  'packages/123done/oauth.test.js',
-  'packages/123done/server.js',
-  'packages/123done/static/js/123done.js',
-  'packages/123done/static/js/pkce.js',
-  'packages/123done/static/js/state.js',
-  'packages/123done/version.js',
   'packages/fxa-auth-server/.storybook/main.js',
   'packages/fxa-auth-server/.storybook/preview.js',
   'packages/fxa-auth-server/Gruntfile.js',

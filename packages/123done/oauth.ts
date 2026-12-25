@@ -1,34 +1,45 @@
-'use strict';
+import conf from './config.ts';
 
-var config = require('./config').getProperties();
+import crypto from 'crypto';
+import querystring from 'querystring';
+import { verifyJwt } from './lib/verify-jwt.ts';
+import type { Next, Req, Res } from './lib/express.ts';
 
-var crypto = require('crypto');
-var querystring = require('querystring');
-var { verifyJwt } = require('./lib/verify-jwt');
+const config = conf.getProperties();
+
+// The issuer's discovery document.
+type IssuerConfig = Record<string, any>;
+type Params = Record<string, any>;
+type FlowOptions = { acrValues?: string; prompt?: string; max_age?: number };
 
 // oauth flows are stored in memory
-var oauthFlows = {};
+var oauthFlows: Record<string, { params: Params; config: IssuerConfig }> = {};
 
 // construct a redirect URL
-function toQueryString(obj) {
+function toQueryString(obj: Params) {
   return '?' + querystring.stringify(obj);
 }
 
-function verifyIdToken(oauthConfig, token) {
-  return verifyJwt(oauthConfig.jwks_uri, token)
-    .then(function (claims) {
-      if (claims.aud !== config.client_id) {
-        throw new Error('unexpected id_token audience: ' + claims.aud);
-      }
-      if (claims.iss !== oauthConfig.issuer) {
-        throw new Error('unexpected id_token issuer: ' + claims.iss);
-      }
-      return claims;
-    });
+function verifyIdToken(oauthConfig: IssuerConfig, token: string) {
+  return verifyJwt(oauthConfig.jwks_uri, token).then(function (claims) {
+    if (claims.aud !== config.client_id) {
+      throw new Error('unexpected id_token audience: ' + claims.aud);
+    }
+    if (claims.iss !== oauthConfig.issuer) {
+      throw new Error('unexpected id_token issuer: ' + claims.iss);
+    }
+    return claims;
+  });
 }
 
-async function setupOAuthFlow(req, action, options = {}, cb) {
-  var params = {
+async function setupOAuthFlow(
+  req: Req,
+  action: string | null,
+  options: FlowOptions = {},
+  // On an error, the callback gets no params and no config.
+  cb: (err: unknown, params?: any, oauthConfig?: any) => unknown
+) {
+  var params: Params = {
     access_type: 'offline',
     client_id: config.client_id,
     pkce_client_id: config.pkce_client_id,
@@ -44,7 +55,7 @@ async function setupOAuthFlow(req, action, options = {}, cb) {
   if (options.prompt) {
     params.prompt = options.prompt;
   }
-  if (options.max_age >= 0) {
+  if ((options.max_age as number) >= 0) {
     params.max_age = options.max_age;
   }
 
@@ -88,13 +99,18 @@ async function setupOAuthFlow(req, action, options = {}, cb) {
   );
 }
 
-function redirectUrl(params, oauthConfig) {
+function redirectUrl(params: Params, oauthConfig: IssuerConfig) {
   return oauthConfig.authorization_endpoint + toQueryString(params);
 }
 
-module.exports = function (app, db, checkAuth) {
+export default function (
+  // The Express types make the session optional, so routes take the app untyped.
+  app: any,
+  db: unknown,
+  checkAuth: (req: Req, res: Res, next: Next) => void
+) {
   // begin a new oauth log in flow
-  app.get('/api/login', function (req, res) {
+  app.get('/api/login', function (req: Req, res: Res) {
     setupOAuthFlow(req, 'signin', {}, function (err, params, oauthConfig) {
       if (err) {
         return res.status(400).send(err);
@@ -104,7 +120,7 @@ module.exports = function (app, db, checkAuth) {
   });
 
   // begin a new oauth sign up flow
-  app.get('/api/signup', function (req, res) {
+  app.get('/api/signup', function (req: Req, res: Res) {
     setupOAuthFlow(req, 'signup', {}, function (err, params, oauthConfig) {
       if (err) {
         return res.status(400).send(err);
@@ -114,7 +130,7 @@ module.exports = function (app, db, checkAuth) {
   });
 
   // let the content server choose the flow
-  app.get('/api/best_choice', function (req, res) {
+  app.get('/api/best_choice', function (req: Req, res: Res) {
     setupOAuthFlow(req, null, {}, function (err, params, oauthConfig) {
       if (err) {
         return res.status(400).send(err);
@@ -124,7 +140,7 @@ module.exports = function (app, db, checkAuth) {
   });
 
   // begin a new oauth email-first flow
-  app.get('/api/email_first', function (req, res) {
+  app.get('/api/email_first', function (req: Req, res: Res) {
     setupOAuthFlow(req, 'email', {}, function (err, params, oauthConfig) {
       if (err) {
         return res.status(400).send(err);
@@ -133,7 +149,7 @@ module.exports = function (app, db, checkAuth) {
     });
   });
 
-  app.get('/api/two_step_authentication', function (req, res) {
+  app.get('/api/two_step_authentication', function (req: Req, res: Res) {
     setupOAuthFlow(
       req,
       'email',
@@ -151,9 +167,9 @@ module.exports = function (app, db, checkAuth) {
   // profile.twoFactorAuthentication check. Passkey-only accounts satisfy
   // session AAL2 but not profile AAL2, so the RP bounces back unless the
   // FxA-side divert to /inline_totp_setup runs.
-  app.get('/api/profile_aal2', function (req, res) {
+  app.get('/api/profile_aal2', function (req: Req, res: Res) {
     const wasBounced = !!req.session.profileAal2Bounced;
-    const opts = { acrValues: 'AAL2' };
+    const opts: FlowOptions = { acrValues: 'AAL2' };
     if (wasBounced) {
       // Skip the cached-session short-circuit so the divert can re-run.
       opts.prompt = 'login';
@@ -171,7 +187,7 @@ module.exports = function (app, db, checkAuth) {
   });
 
   // begin a force auth flow
-  app.get('/api/force_auth', function (req, res) {
+  app.get('/api/force_auth', function (req: Req, res: Res) {
     setupOAuthFlow(req, 'force_auth', {}, function (err, params, oauthConfig) {
       if (err) {
         return res.status(400).send(err);
@@ -180,7 +196,7 @@ module.exports = function (app, db, checkAuth) {
     });
   });
 
-  app.get('/api/prompt_none', function (req, res) {
+  app.get('/api/prompt_none', function (req: Req, res: Res) {
     setupOAuthFlow(
       req,
       null,
@@ -210,7 +226,7 @@ module.exports = function (app, db, checkAuth) {
   //
   // Gated on checkAuth, unlike the sign-in routes above: without a session there is
   // nothing to step up, and an unguarded direct hit would start a cold AAL2 sign-in.
-  app.get('/api/step_up', checkAuth, function (req, res) {
+  app.get('/api/step_up', checkAuth, function (req: Req, res: Res) {
     setupOAuthFlow(
       req,
       null,
@@ -227,7 +243,7 @@ module.exports = function (app, db, checkAuth) {
     );
   });
 
-  app.get('/api/prompt_login', function (req, res) {
+  app.get('/api/prompt_login', function (req: Req, res: Res) {
     setupOAuthFlow(
       req,
       null,
@@ -244,8 +260,8 @@ module.exports = function (app, db, checkAuth) {
     );
   });
 
-  app.get('/api/oauth', async function (req, res) {
-    var state = req.query.state;
+  app.get('/api/oauth', async function (req: Req, res: Res) {
+    var state = req.query.state as string;
     var code = req.query.code;
 
     if (
@@ -401,4 +417,4 @@ module.exports = function (app, db, checkAuth) {
       res.status(400).send(msg);
     }
   });
-};
+}

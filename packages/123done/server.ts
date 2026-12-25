@@ -1,18 +1,21 @@
-const express = require('express');
-const morgan = require('morgan');
-const path = require('path');
-const Redis = require('ioredis');
+import fs from 'fs';
+import { stripTypeScriptTypes } from 'module';
+import express from 'express';
+import morgan from 'morgan';
+import path from 'path';
+import { Redis } from 'ioredis';
 
-const oauth = require('./oauth');
-const { verifyJwt } = require('./lib/verify-jwt');
-const config = require('./config');
-const version = require('./version');
-const cookieSession = require('cookie-session');
+import oauth from './oauth.ts';
+import { verifyJwt } from './lib/verify-jwt.ts';
+import config from './config.ts';
+import version from './version.ts';
+import cookieSession from 'cookie-session';
+import type { Next, Req, Res } from './lib/express.ts';
 
 const logger = morgan('short');
 
 // create a connection to the redis datastore
-let db = new Redis({
+let db: Redis | null = new Redis({
   password: process.env.REDIS_PASSWORD || '',
 });
 
@@ -25,15 +28,16 @@ db.on('error', function () {
   );
 });
 
-const app = express();
+// The Express types make the session optional, so routes take the app untyped.
+const app: any = express();
 
 app.use(logger, express.json());
 
-app.get('/__version__', (_, res) =>
+app.get('/__version__', (_: Req, res: Res) =>
   res.type('application/json').send(JSON.stringify(version))
 );
 
-app.use(function (req, res, next) {
+app.use(function (req: Req, res: Res, next: Next) {
   if (/^\/api/.test(req.url)) {
     res.setHeader('Cache-Control', 'no-cache, max-age=0');
 
@@ -42,7 +46,7 @@ app.use(function (req, res, next) {
       secret: config.get('cookie_secret'),
       path: '/api',
       httpOnly: true,
-    })(req, res, next);
+    })(req as any, res as any, next);
   } else {
     return next();
   }
@@ -53,7 +57,7 @@ app.use(function (req, res, next) {
 oauth(app, db, checkAuth);
 
 // a function to verify that the current user is authenticated
-function checkAuth(req, res, next) {
+function checkAuth(req: Req, res: Res, next: Next) {
   if (!req.session.email) {
     res.status(401).send('authentication required\n');
   } else {
@@ -63,14 +67,14 @@ function checkAuth(req, res, next) {
 
 // auth status reports who the currently logged in user is on this
 // session
-app.get('/api/auth_status', async function (req, res) {
+app.get('/api/auth_status', async function (req: Req, res: Res) {
   if (req.session.token) {
-    req.session.subscriptions = await fetchSubscriptions(req.session.token).catch(
-      function (err) {
-        console.log('auth_status subscriptions', err.message); //eslint-disable-line no-console
-        return req.session.subscriptions;
-      }
-    );
+    req.session.subscriptions = await fetchSubscriptions(
+      req.session.token
+    ).catch(function (err) {
+      console.log('auth_status subscriptions', err.message); //eslint-disable-line no-console
+      return req.session.subscriptions;
+    });
   }
 
   // Logged field by field rather than spreading the session: this runs on every page
@@ -113,7 +117,7 @@ app.get('/api/auth_status', async function (req, res) {
 // encrypted, so a session-supplied URL would be an attacker-influenced target for
 // requests that carry our access token or client_secret. Doing the lookup per call
 // also means sessions minted before this route existed keep working.
-async function fetchDiscovery(signal) {
+async function fetchDiscovery(signal?: AbortSignal) {
   const response = await fetch(
     `${config.get('issuer_uri')}/.well-known/openid-configuration`,
     { signal }
@@ -121,14 +125,14 @@ async function fetchDiscovery(signal) {
   return response.json();
 }
 
-async function discoverEndpoint(name, signal) {
+async function discoverEndpoint(name: string, signal?: AbortSignal) {
   return (await fetchDiscovery(signal))[name];
 }
 
 // Runs on every page load, so a stalled issuer must not hold the page on its splash.
 const SUBSCRIPTIONS_TIMEOUT_MS = 5000;
 
-async function fetchSubscriptions(token) {
+async function fetchSubscriptions(token: string) {
   const signal = AbortSignal.timeout(SUBSCRIPTIONS_TIMEOUT_MS);
   const response = await fetch(
     await discoverEndpoint('userinfo_endpoint', signal),
@@ -149,7 +153,7 @@ async function fetchSubscriptions(token) {
 // the id_token it received at redirect time.
 //
 // Called once per page load, never polled — /v1/introspect is rate-limited per IP.
-app.get('/api/token_claims', checkAuth, async function (req, res) {
+app.get('/api/token_claims', checkAuth, async function (req: Req, res: Res) {
   if (!req.session.token) {
     return res.status(409).json({ error: 'no access token on this session' });
   }
@@ -186,7 +190,7 @@ app.get('/api/token_claims', checkAuth, async function (req, res) {
       .json({ error: 'introspection response was not JSON' });
   }
 
-  res.json({
+  return res.json({
     active: body.active,
     acr: body.acr || null,
     // Seconds, while iat/exp below are milliseconds. Intentional upstream, for RP
@@ -204,7 +208,7 @@ app.get('/api/token_claims', checkAuth, async function (req, res) {
 // refresh grant never re-evaluates acr_values/max_age and the stored refresh token
 // holds no authentication event. An RP must therefore treat a refreshed token as
 // unelevated and run step-up again, rather than assuming elevation persists.
-app.post('/api/refresh_token', checkAuth, async function (req, res) {
+app.post('/api/refresh_token', checkAuth, async function (req: Req, res: Res) {
   if (!req.session.refresh_token) {
     return res.status(409).json({ error: 'no refresh token on this session' });
   }
@@ -235,17 +239,17 @@ app.post('/api/refresh_token', checkAuth, async function (req, res) {
   req.session.token = body.access_token;
   req.session.token_type = body.token_type;
 
-  res.json({ token_type: body.token_type, expires_in: body.expires_in });
+  return res.json({ token_type: body.token_type, expires_in: body.expires_in });
 });
 
 // logout clears the current authenticated user
-app.post('/api/logout', checkAuth, function (req, res) {
+app.post('/api/logout', checkAuth, function (req: Req, res: Res) {
   req.session = null;
   res.sendStatus(200);
 });
 
 // the 'todo/save' api saves a todo list
-app.post('/api/todos/save', checkAuth, function (req, res) {
+app.post('/api/todos/save', checkAuth, function (req: Req, res: Res) {
   if (db) {
     db.set(req.session.user, JSON.stringify(req.body || {}));
   }
@@ -253,7 +257,7 @@ app.post('/api/todos/save', checkAuth, function (req, res) {
 });
 
 const WEBHOOK_EVENTS_MAX = 50;
-const webhookEventsByUid = new Map();
+const webhookEventsByUid = new Map<string, object[]>();
 
 // Local event-broker signs with auth-server's secret-key.json and an empty
 // issuer, so config-local.json points at auth-server's /.well-known/public-keys
@@ -267,7 +271,7 @@ async function webhookVerification() {
   return { jwksUri: discovery.jwks_uri, issuer: discovery.issuer };
 }
 
-app.post('/api/webhook', async function (req, res) {
+app.post('/api/webhook', async function (req: Req, res: Res) {
   const match = /^Bearer (\S+)$/.exec(req.get('authorization') || '');
   if (!match) {
     return res.status(401).json({ error: 'missing bearer token' });
@@ -294,16 +298,16 @@ app.post('/api/webhook', async function (req, res) {
   const events = webhookEventsByUid.get(claims.sub) || [];
   events.unshift({ receivedAt: Date.now(), ...claims });
   webhookEventsByUid.set(claims.sub, events.slice(0, WEBHOOK_EVENTS_MAX));
-  res.sendStatus(200);
+  return res.sendStatus(200);
 });
 
-app.get('/api/webhook_events', checkAuth, function (req, res) {
+app.get('/api/webhook_events', checkAuth, function (req: Req, res: Res) {
   res.json(webhookEventsByUid.get(req.session.uid) || []);
 });
 
 // the 'todo/get' api gets the current version of the todo list
 // from the server
-app.get('/api/todos/get', checkAuth, function (req, res) {
+app.get('/api/todos/get', checkAuth, function (req: Req, res: Res) {
   if (db) {
     db.get(req.session.user, function (err, reply) {
       if (err) {
@@ -321,12 +325,24 @@ app.get('/api/todos/get', checkAuth, function (req, res) {
   }
 });
 
-app.get(/^\/iframe(:?\/(?:index.html)?)?$/, function (req, res, next) {
-  req.url = '/index.html';
-  next();
+app.get(
+  /^\/iframe(:?\/(?:index.html)?)?$/,
+  function (req: Req, res: Res, next: Next) {
+    req.url = '/index.html';
+    next();
+  }
+);
+
+// The browser scripts are TypeScript, and the page asks for them as JavaScript.
+app.get(/^\/js\/(123done|pkce|state)\.js$/, function (req: Req, res: Res) {
+  const file = path.join(import.meta.dirname, 'browser', `${req.params[0]}.ts`);
+  res
+    .type('text/javascript')
+    .set('Cache-Control', 'public, max-age=0')
+    .send(stripTypeScriptTypes(fs.readFileSync(file, 'utf8')));
 });
 
-app.use(express.static(path.join(__dirname, 'static')));
+app.use(express.static(path.join(import.meta.dirname, 'static')));
 
 const port = config.get('port');
 app.listen(port, '0.0.0.0');

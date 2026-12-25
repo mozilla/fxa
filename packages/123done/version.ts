@@ -13,18 +13,19 @@
  * just show UNKNOWN for commitHash and sourceRepo.
  */
 
-'use strict';
+import cp from 'child_process';
+import path from 'path';
+import { createRequire } from 'module';
 
-const cp = require('child_process');
-const path = require('path');
+const require = createRequire(import.meta.url);
 const pckg = require('./package.json');
 
 const UNKNOWN = 'unknown';
 const versionJsonPath = './version.json';
-const gitDir = path.resolve(__dirname, '..', '..', '.git');
+const gitDir = path.resolve(import.meta.dirname, '..', '..', '.git');
 
 function getCommitHash() {
-  let stdout = UNKNOWN;
+  let stdout: string | Buffer = UNKNOWN;
 
   try {
     const { version } = require(versionJsonPath);
@@ -43,7 +44,7 @@ function getCommitHash() {
 }
 
 function getSourceRepo() {
-  let stdout = UNKNOWN;
+  let stdout: string | Buffer = UNKNOWN;
 
   try {
     const { version } = require(versionJsonPath);
@@ -56,6 +57,7 @@ function getSourceRepo() {
   const cmd = 'git config --get remote.origin.url';
 
   try {
+    // @ts-expect-error the repeated argument makes Node ignore the env below
     stdout = cp.execSync(cmd, cmd, { env: { GIT_CONFIG: configPath } });
   } catch (e) {
     /* Ignore, shell out to `git` for repo */
@@ -64,7 +66,8 @@ function getSourceRepo() {
   return stdout && stdout.toString().trim();
 }
 
-let version = null;
+type VersionInfo = { version: string; commit: string; source: string };
+let version: VersionInfo | null = null;
 function getVersionInfo() {
   if (!version) {
     // Only fetch version info if it
@@ -81,4 +84,4 @@ function getVersionInfo() {
 
 getVersionInfo();
 
-module.exports = version;
+export default version;

@@ -5,11 +5,12 @@
 // Vendored from the shared FxA lib (@fxa/shared/pem-jwk) so 123done stays
 // self-contained and deployable without the monorepo.
 
-'use strict';
+import { createPrivateKey, createPublicKey, type JsonWebKey } from 'crypto';
 
-const { createPrivateKey, createPublicKey } = require('crypto');
+// Callers add their own fields, such as iss and jku.
+export type Jwk = JsonWebKey & Record<string, any>;
 
-function pem2jwk(pem, extras) {
+export function pem2jwk(pem: string, extras?: object): Jwk {
   if (pem.includes('PUBLIC')) {
     return Object.assign(
       createPublicKey({ key: pem }).export({ format: 'jwk' }),
@@ -22,7 +23,7 @@ function pem2jwk(pem, extras) {
   );
 }
 
-function jwk2pem(jwk) {
+export function jwk2pem(jwk: Jwk): string {
   if (jwk.d) {
     return createPrivateKey({ key: jwk, format: 'jwk' })
       .export({
@@ -40,5 +41,3 @@ function jwk2pem(jwk) {
     .toString()
     .trim();
 }
-
-module.exports = { pem2jwk, jwk2pem };

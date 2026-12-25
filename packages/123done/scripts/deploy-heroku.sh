@@ -5,7 +5,7 @@
 # 123done is self-contained (no monorepo imports), so we publish ONLY the
 # packages/123done subtree as the app's slug root. The slug's package.json is
 # 123done's own, so npm installs just its deps and the standard root Procfile
-# (web: node server.js) starts it.
+# (web: node server.ts) starts it.
 #
 # We build the slug commit with git plumbing (commit-tree on the subdirectory's
 # tree object) rather than `git subtree split`, which would walk the entire

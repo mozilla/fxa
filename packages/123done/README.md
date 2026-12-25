@@ -15,7 +15,7 @@ belongs to the trusted client. The untrusted client keeps its own secret in
 demo client and the local auth server seeds its hash from
 `packages/fxa-auth-server/config/dev.json`.
 
-`config.js` loads `secrets.json` first and the per-instance config file second.
+`config.ts` loads `secrets.json` first and the per-instance config file second.
 Convict lets the later file win, so a `client_secret` in a per-instance config
 overrides `secrets.json`. If the token exchange fails with no other error, check
 that the app resolved the secret you expect.
@@ -94,7 +94,7 @@ See [fxa-dev 123done](https://github.com/mozilla/fxa-dev/tree/docker/roles/rp) A
 123Done is self-contained (it has no monorepo imports), so it deploys as a standalone slug:
 only the `packages/123done` subtree is published as the Heroku app's git root. The slug's
 `package.json` is 123Done's own, so `npm install` pulls just its dependencies, and the standard
-root `Procfile` (`web: node server.js`) starts it. There are no root-`package.json` overrides
+root `Procfile` (`web: node server.ts`) starts it. There are no root-`package.json` overrides
 and no shared deploy branch to maintain.
 
 #### Account and access
@@ -133,7 +133,7 @@ harmless no-op on a brand-new app (which auto-detects the Node buildpack from `p
 
 #### Config vars (per app)
 
-`config.js` reads its configuration from these env vars. Set them on the app (Heroku dashboard
+`config.ts` reads its configuration from these env vars. Set them on the app (Heroku dashboard
 or `heroku config:set`); never commit secret values to the repo.
 
 - `CLIENT_ID`, `CLIENT_SECRET_123DONE` — OAuth client id and secret
@@ -178,7 +178,7 @@ at the right app (stage/prod, trusted/untrusted).
 #### Verify
 
 ```sh
-heroku ps -a stage-123done                          # web dyno "up", running `node server.js`
+heroku ps -a stage-123done                          # web dyno "up", running `node server.ts`
 curl https://stage-123done.herokuapp.com/__version__ # "commit" matches the deployed source ref
 ```
 

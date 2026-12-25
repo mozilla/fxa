@@ -1,7 +1,8 @@
-const fs = require('fs');
-const path = require('path');
-const convict = require('convict');
-convict.addFormats(require('convict-format-with-validator'));
+import fs from 'fs';
+import path from 'path';
+import convict from 'convict';
+import formats from 'convict-format-with-validator';
+convict.addFormats(formats);
 
 const conf = convict({
   client_id: {
@@ -85,8 +86,8 @@ const conf = convict({
 });
 
 const configTarget = process.env.CONFIG_123DONE || './config.json';
-const configFile = path.resolve(__dirname, configTarget);
-const secretsFile = path.resolve(__dirname, './secrets.json');
+const configFile = path.resolve(import.meta.dirname, configTarget);
+const secretsFile = path.resolve(import.meta.dirname, './secrets.json');
 // Convict lets a later file override an earlier one, so the per-instance config
 // wins over the shared secrets file. Each client needs its own secret.
 const file = [secretsFile, configFile].filter(fs.existsSync);
@@ -94,4 +95,4 @@ conf.loadFile(file);
 
 conf.validate();
 
-module.exports = conf;
+export default conf;

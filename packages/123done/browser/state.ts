@@ -15,6 +15,8 @@
 
 /* eslint-disable */
 
+type TodoItem = { v: string; done?: boolean };
+
 // enable experimental API features
 (function () {
   var todo = $('#todolist'),
@@ -22,7 +24,7 @@
     field = $('#newitem');
   var hasSomething = /\S/;
 
-  var lastSync = localStorage.lastSync
+  var lastSync: number | string = localStorage.lastSync
     ? parseInt(localStorage.lastSync, 10)
     : 0;
 
@@ -31,13 +33,13 @@
     localStorage.lastSync = lastSync = ls;
   }
 
-  function setSyncStatus(status) {
+  function setSyncStatus(status: string) {
     $('#dataState > div').css('display', 'none');
     $('#dataState > div.' + status).css('display', 'block');
   }
 
   // upon form submission to add a new element, add it to the list
-  form.on('submit', function (e) {
+  form.on('submit', function (e: Event) {
     e.preventDefault();
     if (!field.val().match(hasSomething)) {
       return field.val('').focus();
@@ -54,7 +56,7 @@
 
   // when a todolist item is clicked on, it is marked done.  if it was already
   // done, it's removed.
-  todo.click(function (ev) {
+  todo.click(function (ev: Event) {
     var t = $(ev.target);
     if (t.is('li')) {
       if (t.hasClass('done')) {
@@ -74,7 +76,7 @@
 
   //sort done items
 
-  function done(t) {
+  function done(t: any) {
     t.prependTo('ul#donelist');
     t.addClass('done');
     t.mouseout(function () {
@@ -106,8 +108,8 @@
       setSyncStatus('inprogress');
 
       // let's extract the state from the dom
-      var l = [];
-      $('#todolist > li').each(function (e) {
+      var l: TodoItem[] = [];
+      $('#todolist > li').each(function (this: Element, e: number) {
         var self = $(this);
         l.push({
           v: self.text(),
@@ -132,7 +134,7 @@
     }
   }
 
-  function updateDomWithArray(a) {
+  function updateDomWithArray(a: TodoItem[]) {
     for (var i = 0; i < a.length; i++) {
       var li = $('<li/>').text(a[i].v);
       if (a[i].done) li.addClass('done');
@@ -144,7 +146,7 @@
   function loadstate() {
     if (loggedInEmail) {
       setSyncStatus('inprogress');
-      $.get('/api/todos/get', function (data) {
+      $.get('/api/todos/get', function (data: TodoItem[]) {
         if (!data || !data.length) data = [];
         updateDomWithArray(data);
         setSyncStatus('saved');
@@ -162,15 +164,15 @@
 
     setSyncStatus('inprogress');
 
-    var l = [];
+    var l: TodoItem[] = [];
 
     // first let's get the list of todo items from the server
-    $.get('/api/todos/get', function (data) {
+    $.get('/api/todos/get', function (data: TodoItem[]) {
       if (!data || !data.length) data = [];
       for (var i = 0; i < data.length; i++) l.push(data[i]);
 
       // now let's that list with local items added since the last sync
-      $('#todolist > li').each(function (e) {
+      $('#todolist > li').each(function (this: Element, e: number) {
         var self = $(this);
         var when = self.attr('when') || 0;
         if (when <= lastSync) return;

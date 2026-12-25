@@ -1,13 +1,46 @@
 {
-  "extends": ["plugin:fxa/server"],
-  "plugins": ["fxa"],
+  "extends": [
+    "plugin:fxa/server"
+  ],
+  "plugins": [
+    "fxa"
+  ],
   "ignorePatterns": [
-    "static"
+    "static",
+    "browser"
   ],
   "overrides": [
     {
-      "files": ["*.test.js"],
-      "env": { "jest": true }
+      "files": [
+        "*.ts"
+      ],
+      "parser": "@typescript-eslint/parser",
+      "plugins": [
+        "@typescript-eslint"
+      ],
+      "parserOptions": {
+        "sourceType": "module"
+      },
+      "rules": {
+        "no-undef": "off",
+        "no-unused-vars": "off",
+        "no-use-before-define": "off",
+        "@typescript-eslint/no-unused-vars": [
+          "error",
+          {
+            "args": "none",
+            "caughtErrors": "none"
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "*.test.ts"
+      ],
+      "env": {
+        "jest": true
+      }
     }
   ],
   "root": true

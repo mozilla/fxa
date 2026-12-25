@@ -37,7 +37,7 @@ $(document).ready(function () {
     },
   };
 
-  let paymentConfig = {};
+  let paymentConfig: Record<string, any> = {};
   switch (window.location.host) {
     case '123done-latest.dev.lcip.org':
       paymentConfig = {
@@ -69,12 +69,15 @@ $(document).ready(function () {
       break;
   }
 
-  let flowData;
+  let flowData: any;
   $.getJSON(
     `${paymentConfig.contentEnv}metrics-flow?form_type=button&utm_campaign=123done`
-  ).done(function (data) {
+  ).done(function (data: any) {
     // Because this is an async request, this happens AFTER we update the href on this button below
-    $('.btn-subscribe-rp-provided-flow-metrics').each(function (index) {
+    $('.btn-subscribe-rp-provided-flow-metrics').each(function (
+      this: Element,
+      index: number
+    ) {
       let currencyMappedURL = $(this).attr('href');
 
       if (data) {
@@ -93,17 +96,18 @@ $(document).ready(function () {
   if (paymentConfig.env === 'prod') {
     $('.btn-subscribe').hide();
   } else {
-    $('.btn-subscribe, .btn-subscribe-rp-provided-flow-metrics').each(
-      function (index) {
-        const { env, plans, product, sp3Url, sp3links } = paymentConfig;
-        const currency = $(this).attr('data-currency');
-        const sp3 = $(this).attr('data-sp3');
-        const currencyMappedURL = sp3
-          ? `${sp3Url}${sp3links[sp3]}`
-          : `${env}${product}?plan=${plans[currency]}`;
-        $(this).attr('href', currencyMappedURL);
-      }
-    );
+    $('.btn-subscribe, .btn-subscribe-rp-provided-flow-metrics').each(function (
+      this: Element,
+      index: number
+    ) {
+      const { env, plans, product, sp3Url, sp3links } = paymentConfig;
+      const currency = $(this).attr('data-currency');
+      const sp3 = $(this).attr('data-sp3');
+      const currencyMappedURL = sp3
+        ? `${sp3Url}${sp3links[sp3]}`
+        : `${env}${product}?plan=${plans[currency]}`;
+      $(this).attr('href', currencyMappedURL);
+    });
   }
 
   function isSubscribed() {
@@ -114,7 +118,7 @@ $(document).ready(function () {
   }
 
   // now check with the server to get our current login state
-  $.get('/api/auth_status', function (data) {
+  $.get('/api/auth_status', function (data: string) {
     loggedInState = JSON.parse(data);
     loggedInEmail = loggedInState.email;
     loggedInSubscriptions = loggedInState.subscriptions;
@@ -131,7 +135,7 @@ $(document).ready(function () {
       loggedInEmail += ' ' + String.fromCodePoint(0x1f6e1);
     }
 
-    function updateUI(email) {
+    function updateUI(email: string | null) {
       $('ul.loginarea li').css('display', 'none');
       if (email) {
         console.log(email);
@@ -161,7 +165,7 @@ $(document).ready(function () {
       renderCapabilities(email);
     }
 
-    function renderCapabilities(email) {
+    function renderCapabilities(email: string | null) {
       const list = $('#capabilities').empty();
       if (!email) {
         return;
@@ -176,7 +180,7 @@ $(document).ready(function () {
     }
 
     // auth_time is seconds since the epoch; show the raw value and a readable one.
-    function formatAuthTime(authTime) {
+    function formatAuthTime(authTime: number | null) {
       if (!authTime) {
         return 'auth_time: (none)';
       }
@@ -185,7 +189,7 @@ $(document).ready(function () {
 
     // Two views of the same elevation, which should agree: the id_token claims from
     // redirect time, and what the authorization server reports for the access token.
-    function renderStepUpClaims(email) {
+    function renderStepUpClaims(email: string | null) {
       $('#id-token-acr, #id-token-auth-time').text('');
       $('#introspect-acr, #introspect-auth-time, #introspect-amr').text('');
       if (!email) {
@@ -197,19 +201,19 @@ $(document).ready(function () {
 
       // Fetched once per page load; /v1/introspect is rate-limited per IP.
       $.get('/api/token_claims')
-        .done(function (claims) {
+        .done(function (claims: any) {
           $('#introspect-acr').text(`acr: ${claims.acr || '(none)'}`);
           $('#introspect-auth-time').text(formatAuthTime(claims.auth_time));
           $('#introspect-amr').text(
             `amr: ${claims.amr ? claims.amr.join(' ') : '(none)'}`
           );
         })
-        .fail(function (xhr) {
+        .fail(function (xhr: any) {
           $('#introspect-acr').text(`introspection failed: ${xhr.status}`);
         });
     }
 
-    function updateListArea(email) {
+    function updateListArea(email: string | null) {
       $('section.todo ul').css('display', 'none');
       $('section.todo form').css('display', 'none');
       if (email) {
@@ -248,7 +252,7 @@ $(document).ready(function () {
         });
     };
 
-    function authenticate(endpoint, params = {}) {
+    function authenticate(endpoint: string, params: Record<string, any> = {}) {
       // propagate or override query parameters to the authorization request.
       // This is used by the functional tests to, e.g., override
       // the client_id or propagate an email.
@@ -267,35 +271,35 @@ $(document).ready(function () {
       window.location.href = `/api/${endpoint}?${currentParams.toString()}`;
     }
 
-    $('button.signin').click(function (ev) {
+    $('button.signin').click(function (ev: Event) {
       authenticate('login');
     });
 
-    $('button.signup').click(function (ev) {
+    $('button.signup').click(function (ev: Event) {
       authenticate('signup');
     });
 
-    $('button.sign-choose').click(function (ev) {
+    $('button.sign-choose').click(function (ev: Event) {
       authenticate('best_choice');
     });
 
-    $('button.sign-choose').click(function (ev) {
+    $('button.sign-choose').click(function (ev: Event) {
       authenticate('best_choice');
     });
 
-    $('button.email-first').click(function (ev) {
+    $('button.email-first').click(function (ev: Event) {
       authenticate('email_first');
     });
 
-    $('button.two-step-authentication').click(function (ev) {
+    $('button.two-step-authentication').click(function (ev: Event) {
       authenticate('two_step_authentication');
     });
 
-    $('button.profile-aal2').click(function (ev) {
+    $('button.profile-aal2').click(function (ev: Event) {
       authenticate('profile_aal2');
     });
 
-    $('button.third-party').click(function (ev) {
+    $('button.third-party').click(function (ev: Event) {
       authenticate('best_choice', {
         forceExperiment: 'thirdPartyAuth',
         forceExperimentGroup: 'google',
@@ -303,7 +307,7 @@ $(document).ready(function () {
       });
     });
 
-    $('button.scope-keys').click(function (ev) {
+    $('button.scope-keys').click(function (ev: Event) {
       authenticate('best_choice', {
         keys_jwk:
           'eyJrdHkiOiJFQyIsImtpZCI6Im9DNGFudFBBSFZRX1pmQ09RRUYycTRaQlZYblVNZ2xISGpVRzdtSjZHOEEiLCJjcnYiOi' +
@@ -313,7 +317,7 @@ $(document).ready(function () {
       });
     });
 
-    $('button.force-auth').click(function (ev) {
+    $('button.force-auth').click(function (ev: Event) {
       if (
         !window.location.search.includes('email=') &&
         !window.location.search.includes('login_hint=') &&
@@ -325,11 +329,11 @@ $(document).ready(function () {
       authenticate('force_auth');
     });
 
-    $('button.prompt-none').click(function (ev) {
+    $('button.prompt-none').click(function (ev: Event) {
       authenticate('prompt_none');
     });
 
-    $('button.prompt-login').click(function (ev) {
+    $('button.prompt-login').click(function (ev: Event) {
       authenticate('prompt_login');
     });
 
@@ -343,7 +347,7 @@ $(document).ready(function () {
       urlMaxAge === null ? loggedInState.step_up_max_age : urlMaxAge
     );
 
-    $('button.step-up-auth').click(function (ev) {
+    $('button.step-up-auth').click(function (ev: Event) {
       // An empty or non-integer box means "use the route default". Forwarding it raw
       // would send `max_age=`, which fails authorization-parameter validation and
       // drops the tester on an error page.
@@ -354,7 +358,7 @@ $(document).ready(function () {
     });
 
     // upon click of logout link navigator.id.logout()
-    $('#logout').click(function (ev) {
+    $('#logout').click(function (ev: Event) {
       ev.preventDefault();
       logout();
     });

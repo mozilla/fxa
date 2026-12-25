@@ -7,7 +7,7 @@
 $(document).ready(function () {
   detectCompletePkceFlow();
 
-  $('button.signin-pkce').click(function (ev) {
+  $('button.signin-pkce').click(function (ev: Event) {
     authenticatePkce();
   });
 });
@@ -16,12 +16,12 @@ $(document).ready(function () {
  * Starts a FxA OAuth Pkce flow
  */
 function authenticatePkce() {
-  $.getJSON('/api/login').done(function (data) {
+  $.getJSON('/api/login').done(function (data: any) {
     const codeVerifier = createRandomString(32);
     console.log('codeVerifier', codeVerifier);
     sha256(codeVerifier).then(function (res) {
       const codeChallenge = btoa(
-        String.fromCharCode.apply(null, new Uint8Array(res))
+        String.fromCharCode.apply(null, new Uint8Array(res) as any)
       )
         .replace(/\+/g, '-')
         .replace(/\//g, '_')
@@ -53,7 +53,7 @@ function detectCompletePkceFlow() {
   if (params.has('code')) {
     var code = params.get('code');
 
-    $.getJSON('/api/login').done(function (config) {
+    $.getJSON('/api/login').done(function (config: any) {
       var tokenHeaders = new Headers();
       tokenHeaders.append('Content-Type', 'application/json');
 
@@ -104,15 +104,16 @@ function detectCompletePkceFlow() {
 }
 
 // Util functions
-function str2base64url(str) {
+function str2base64url(str: string) {
   return btoa(str).replace(/\+/g, '-').replace(/\//g, '_').replace(/\=+$/, '');
 }
-function sha256(str) {
+function sha256(str: string) {
+  // @ts-expect-error TextEncoder ignores the encoding name
   var buffer = new TextEncoder('utf-8').encode(str);
   return crypto.subtle.digest('SHA-256', buffer);
 }
 
-function createRandomString(length) {
+function createRandomString(length: number) {
   if (length <= 0) {
     return '';
   }
@@ -134,7 +135,7 @@ function createRandomString(length) {
  * @returns {String}
  * URL safe serialized query parameter
  */
-function createQueryParam(key, value) {
+function createQueryParam(key: string, value: string) {
   return encodeURIComponent(key) + '=' + encodeURIComponent(value);
 }
 
@@ -146,7 +147,7 @@ function createQueryParam(key, value) {
  * @returns {String}
  * URL safe query string
  */
-function objectToQueryString(obj) {
+function objectToQueryString(obj: Record<string, string>) {
   var queryParams = [];
 
   for (var key in obj) {
