@@ -2,15 +2,12 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
+import RECOVERY_KEY_DOCS from '../../docs/swagger/recovery-key-api';
 
-const RECOVERY_KEY_DOCS =
-  require('../../docs/swagger/recovery-key-api').default;
-
-const { AppError: errors } = require('@fxa/accounts/errors');
-const { recordSecurityEvent } = require('./utils/security-event');
-const validators = require('./validators');
-const {
+import { AppError as errors } from '@fxa/accounts/errors';
+import { recordSecurityEvent } from './utils/security-event';
+import validators = require('./validators');
+import {
   recoveryKeyCreateRequestSchema,
   recoveryKeyExistsRequestSchema,
   recoveryKeyExistsResponseSchema,
@@ -18,26 +15,18 @@ const {
   recoveryKeyHintRequestSchema,
   recoveryKeyParamsSchema,
   recoveryKeyUpdateResponseSchema,
-} = require('@fxa/accounts/dto');
-const { zodValidator } = require('./utils/zod');
-const { OAUTH_SCOPE_OLD_SYNC } = require('@fxa/accounts/oauth');
-const { list } = require('../oauth/authorized_clients');
-const { Container } = require('typedi');
-const { FxaMailer } = require('../senders/fxa-mailer');
-const { FxaMailerFormat } = require('../senders/fxa-mailer-format');
+} from '@fxa/accounts/dto';
+import { zodValidator } from './utils/zod';
+import { OAUTH_SCOPE_OLD_SYNC } from '@fxa/accounts/oauth';
+import { list } from '../oauth/authorized_clients';
+import { Container } from 'typedi';
+import { FxaMailer } from '../senders/fxa-mailer';
+import { FxaMailerFormat } from '../senders/fxa-mailer-format';
 
-module.exports = (
-  log,
-  db,
-  Password,
-  verifierVersion,
-  customs,
-  mailer,
-  glean
-) => {
+export = (log, db, Password, verifierVersion, customs, mailer, glean) => {
   const fxaMailer = Container.get(FxaMailer);
 
-  const routes = [
+  const routes: any[] = [
     {
       method: 'POST',
       path: '/recoveryKey',

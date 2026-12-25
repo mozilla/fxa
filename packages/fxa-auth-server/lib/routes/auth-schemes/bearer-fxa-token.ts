@@ -2,10 +2,8 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
-
-const { AppError } = require('@fxa/accounts/errors');
-const Sentry = require('@sentry/node');
+import { AppError } from '@fxa/accounts/errors';
+import Sentry = require('@sentry/node');
 
 // GitHub/Stripe-style typed prefix per token kind so the FxA strategies
 // never collide with the refresh-token strategy (plain `Bearer <hex>`) on
@@ -88,7 +86,7 @@ function strategy(kind, getCredentialsFunc, options) {
   const headerRe = makeHeaderRegex(prefix);
 
   const tokenNotFoundError = () => {
-    const err = AppError.unauthorized('Token not found');
+    const err: any = AppError.unauthorized('Token not found');
     err.isMissing = true;
     return err;
   };
@@ -113,7 +111,7 @@ function strategy(kind, getCredentialsFunc, options) {
     ]);
   };
 
-  return function (server, options) {
+  return function (server?, options?) {
     return {
       authenticate: async function (req, h) {
         const auth = req.headers.authorization;
@@ -156,7 +154,7 @@ function strategy(kind, getCredentialsFunc, options) {
       payload: async function (req, h) {
         // Hapi requires a `payload` hook on the strategy whenever a route
         // declares `auth: { payload: 'required' }`. Neither this strategy
-        // nor the sibling Hawk one (see hawk-fxa-token.js) validates a
+        // nor the sibling Hawk one (see hawk-fxa-token.ts) validates a
         // payload signature; this is purely a body-presence check.
         if (req.route.settings.auth.payload === 'required' && !req.payload) {
           throw AppError.invalidSignature('Payload is required');
@@ -167,7 +165,4 @@ function strategy(kind, getCredentialsFunc, options) {
   };
 }
 
-module.exports = {
-  strategy,
-  KIND_PREFIXES,
-};
+export { strategy, KIND_PREFIXES };

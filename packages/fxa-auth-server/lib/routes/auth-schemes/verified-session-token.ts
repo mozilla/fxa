@@ -2,11 +2,9 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
-
-const { AppError } = require('@fxa/accounts/errors');
-const authMethods = require('../../authMethods');
-const { parseAuthorizationHeader } = require('./hawk-fxa-token');
+import { AppError } from '@fxa/accounts/errors';
+import authMethods = require('../../authMethods');
+import { parseAuthorizationHeader } from './hawk-fxa-token';
 
 /**
  * Authentication strategy that validates a Hawk session token and ensures:
@@ -93,14 +91,14 @@ function makePostLookupGuard(db, config, statsd) {
 
 function strategy(getCredentialsFunc, db, config, statsd) {
   const tokenNotFoundError = () => {
-    const error = AppError.unauthorized('Token not found');
+    const error: any = AppError.unauthorized('Token not found');
     error.isMissing = true;
     return error;
   };
 
   const postLookupGuard = makePostLookupGuard(db, config, statsd);
 
-  return function (server, options) {
+  return function (server?, options?) {
     return {
       authenticate: async function (req, h) {
         const auth = req.headers.authorization;
@@ -131,7 +129,4 @@ function strategy(getCredentialsFunc, db, config, statsd) {
   };
 }
 
-module.exports = {
-  strategy,
-  makePostLookupGuard,
-};
+export { strategy, makePostLookupGuard };

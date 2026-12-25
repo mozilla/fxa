@@ -2,16 +2,14 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
-
-const { URL } = require('url');
-const Ajv = require('ajv');
+import { URL } from 'url';
+import Ajv from 'ajv';
 const ajv = new Ajv();
 const hex = (v) => (Buffer.isBuffer(v) ? v.toString('hex') : v);
-const { AppError: error } = require('@fxa/accounts/errors');
-const fs = require('fs');
-const path = require('path');
-const {
+import { AppError as error } from '@fxa/accounts/errors';
+import fs = require('fs');
+import path = require('path');
+import {
   deviceCommandsQuerySchema,
   deviceCommandsResponseSchema,
   deviceDestroyRequestSchema,
@@ -23,13 +21,12 @@ const {
   deviceResponseSchema,
   devicesNotifyRequestSchema,
   devicesQuerySchema,
-} = require('@fxa/accounts/dto');
-const { z } = require('zod');
-const { zodValidator } = require('./utils/zod');
+} from '@fxa/accounts/dto';
+import { z } from 'zod';
+import { zodValidator } from './utils/zod';
 
-const DEVICES_AND_SERVICES_DOCS =
-  require('../../docs/swagger/devices-and-sessions-api').default;
-const { pushCallback } = require('../devices');
+import DEVICES_AND_SERVICES_DOCS from '../../docs/swagger/devices-and-sessions-api';
+import { pushCallback } from '../devices';
 const PUSH_PAYLOADS_SCHEMA_PATH = path.resolve(
   __dirname,
   '../pushpayloads.schema.json'
@@ -40,7 +37,7 @@ const DEFAULT_COMMAND_TTL = new Map([
   ['https://identity.mozilla.com/cmd/open-uri', 30 * 24 * 3600], // 30 days
 ]);
 
-module.exports = (
+export = (
   log,
   db,
   oauth,
@@ -55,7 +52,7 @@ module.exports = (
   // Loads and compiles a json validator for the payloads received
   // in /account/devices/notify
   const validatePushSchema = JSON.parse(
-    fs.readFileSync(PUSH_PAYLOADS_SCHEMA_PATH)
+    fs.readFileSync(PUSH_PAYLOADS_SCHEMA_PATH) as any
   );
   const validatePushPayloadAjv = ajv.compile(validatePushSchema);
 
@@ -76,7 +73,7 @@ module.exports = (
 
   // Creates a "full" device response, provided a credentials object and an optional
   // updated DB device record.
-  function buildDeviceResponse(credentials, device = {}) {
+  function buildDeviceResponse(credentials, device: Record<string, any> = {}) {
     // We must respond with the full device record,
     // including any default values for missing fields.
     return {
@@ -323,7 +320,7 @@ module.exports = (
 
         // Only include sender if it exists, since the validation schema expects
         // it to be optional (missing) or a valid device ID string, not null
-        const data = { command, payload };
+        const data: Record<string, any> = { command, payload };
         if (sender) {
           data.sender = sender;
         }
@@ -346,7 +343,7 @@ module.exports = (
 
         const url = new URL('v1/account/device/commands', config.publicUrl);
         url.searchParams.set('index', index);
-        url.searchParams.set('limit', 1);
+        url.searchParams.set('limit', '1');
 
         let notifyError;
         try {
@@ -416,7 +413,7 @@ module.exports = (
           throw error.invalidRequestParameter('invalid payload');
         }
 
-        const pushOptions = {
+        const pushOptions: Record<string, any> = {
           data: payload,
         };
 

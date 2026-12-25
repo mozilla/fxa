@@ -2,24 +2,21 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
+import UNBLOCK_CODES_DOCS from '../../docs/swagger/unblock-codes-api';
 
-const UNBLOCK_CODES_DOCS =
-  require('../../docs/swagger/unblock-codes-api').default;
-
-const validators = require('./validators');
-const { zodValidator } = require('./utils/zod');
-const {
+import validators = require('./validators');
+import { zodValidator } from './utils/zod';
+import {
   rejectUnblockCodeRequestSchema,
   sendUnblockCodeRequestSchema,
   unblockCode,
   unblockCodeResponseSchema,
-} = require('@fxa/accounts/dto');
-const { Container } = require('typedi');
-const { FxaMailer } = require('../senders/fxa-mailer');
-const { FxaMailerFormat } = require('../senders/fxa-mailer-format');
+} from '@fxa/accounts/dto';
+import { Container } from 'typedi';
+import { FxaMailer } from '../senders/fxa-mailer';
+import { FxaMailerFormat } from '../senders/fxa-mailer-format';
 
-module.exports = (log, db, mailer, config, customs) => {
+export = (log, db, mailer, config, customs) => {
   const unblockCodeLen = (config && config.codeLength) || 0;
   const fxaMailer = Container.get(FxaMailer);
   const unblockResponse = zodValidator(unblockCodeResponseSchema);

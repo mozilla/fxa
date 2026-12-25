@@ -36,7 +36,7 @@ import {
   recoveryPhoneStatusResponseSchema,
 } from '@fxa/accounts/dto';
 import { zodValidator } from './utils/zod';
-import requestHelper from './utils/request_helper';
+import * as requestHelper from './utils/request_helper';
 import { AppError } from '@fxa/accounts/errors';
 import Localizer from '../l10n';
 import NodeRendererBindings from '../senders/renderer/bindings-node';

@@ -2,11 +2,9 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
-
-const butil = require('../crypto/butil');
-const emailUtils = require('./utils/email');
-const {
+import butil = require('../crypto/butil');
+import emailUtils = require('./utils/email');
+import {
   recoveryEmailRequestSchema,
   recoveryEmailResendCodeQuerySchema,
   recoveryEmailResendCodeRequestSchema,
@@ -16,27 +14,23 @@ const {
   recoveryEmailVerifyCodeRequestSchema,
   recoveryEmailVerifyRequestSchema,
   recoveryEmailsResponseSchema,
-} = require('@fxa/accounts/dto');
-const { AppError: error } = require('@fxa/accounts/errors');
-const { ReasonForDeletion } = require('@fxa/shared/cloud-tasks');
-const random = require('../crypto/random');
-const Sentry = require('@sentry/node');
-const { Container } = require('typedi');
-const { FxaMailer } = require('../senders/fxa-mailer');
-const { FxaMailerFormat } = require('../senders/fxa-mailer-format');
-const validators = require('./validators');
-const { z } = require('zod');
-const { zodValidator } = require('./utils/zod');
-const { reportSentryError } = require('../sentry');
-const {
-  emailsMatch,
-  isEmailStrict,
-  normalizeEmail,
-} = require('@fxa/shared/email');
-const { recordSecurityEvent } = require('./utils/security-event');
-const { checkBlocklists } = require('./utils/account');
-const { OAuthClientInfoServiceName } = require('../senders/oauth_client_info');
-const EMAILS_DOCS = require('../../docs/swagger/emails-api').default;
+} from '@fxa/accounts/dto';
+import { AppError as error } from '@fxa/accounts/errors';
+import { ReasonForDeletion } from '@fxa/shared/cloud-tasks';
+import random = require('../crypto/random');
+import Sentry = require('@sentry/node');
+import { Container } from 'typedi';
+import { FxaMailer } from '../senders/fxa-mailer';
+import { FxaMailerFormat } from '../senders/fxa-mailer-format';
+import validators = require('./validators');
+import { z } from 'zod';
+import { zodValidator } from './utils/zod';
+import { reportSentryError } from '../sentry';
+import { emailsMatch, isEmailStrict, normalizeEmail } from '@fxa/shared/email';
+import { recordSecurityEvent } from './utils/security-event';
+import { checkBlocklists } from './utils/account';
+import { OAuthClientInfoServiceName } from '../senders/oauth_client_info';
+import EMAILS_DOCS from '../../docs/swagger/emails-api';
 const MAX_SECONDARY_EMAILS = 3;
 
 async function updateZendeskPrimaryEmail(
@@ -98,11 +92,11 @@ async function updateStripeEmail(
   });
 }
 
-export function toRedisSecondaryEmailReservationKey(normalizedEmail) {
+function toRedisSecondaryEmailReservationKey(normalizedEmail) {
   return `secondary_email:reservation:${normalizedEmail}`;
 }
 
-export async function getExistingSecondaryEmailRecord(
+async function getExistingSecondaryEmailRecord(
   normalizedEmail,
   request,
   authServerCacheRedis
@@ -140,7 +134,7 @@ export async function getExistingSecondaryEmailRecord(
   }
 }
 
-module.exports = (
+const emailRoutes = (
   log,
   db,
   mailer,
@@ -159,7 +153,7 @@ module.exports = (
   profileClient
 ) => {
   const fxaMailer = Container.get(FxaMailer);
-  const oauthClientInfoService = Container.get(OAuthClientInfoServiceName);
+  const oauthClientInfoService = Container.get<any>(OAuthClientInfoServiceName);
 
   const REMINDER_PATTERN = new RegExp(
     `^(?:${verificationReminders.keys.join('|')})$`
@@ -1167,7 +1161,9 @@ module.exports = (
 
         // Notify any verified email address associated with the account of the deletion.
         const accountData = FxaMailerFormat.account(account);
-        accountData.cc = accountData.cc.filter((e) => e !== email);
+        accountData.cc = (accountData.cc as string[]).filter(
+          (e) => e !== email
+        );
         await fxaMailer.sendPostRemoveSecondaryEmail({
           ...accountData,
           ...FxaMailerFormat.localTime(request),
@@ -1489,9 +1485,9 @@ module.exports = (
 };
 
 // Exported for testing purposes.
-module.exports._updateZendeskPrimaryEmail = updateZendeskPrimaryEmail;
-module.exports._updateStripeEmail = updateStripeEmail;
-module.exports.toRedisSecondaryEmailReservationKey =
+emailRoutes._updateZendeskPrimaryEmail = updateZendeskPrimaryEmail;
+emailRoutes._updateStripeEmail = updateStripeEmail;
+emailRoutes.toRedisSecondaryEmailReservationKey =
   toRedisSecondaryEmailReservationKey;
-module.exports.getExistingSecondaryEmailRecord =
-  getExistingSecondaryEmailRecord;
+emailRoutes.getExistingSecondaryEmailRecord = getExistingSecondaryEmailRecord;
+export = emailRoutes;

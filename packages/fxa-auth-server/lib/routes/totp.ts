@@ -2,10 +2,8 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
-
-const { AppError: errors } = require('@fxa/accounts/errors');
-const {
+import { AppError as errors } from '@fxa/accounts/errors';
+import {
   sessionVerifyRecoveryCodeRequestSchema,
   sessionVerifyRecoveryCodeResponseSchema,
   sessionVerifyTotpRequestSchema,
@@ -18,26 +16,26 @@ const {
   totpSetupVerifyRequestSchema,
   totpVerifyRequestSchema,
   totpVerifyResponseSchema,
-} = require('@fxa/accounts/dto');
-const { zodValidator } = require('./utils/zod');
-const otplib = require('otplib');
-const qrcode = require('qrcode');
-const { promisify } = require('util');
-const crypto = require('crypto');
-const TOTP_DOCS = require('../../docs/swagger/totp-api').default;
-const { Container } = require('typedi');
-const {
+} from '@fxa/accounts/dto';
+import { zodValidator } from './utils/zod';
+import otplib = require('otplib');
+import qrcode = require('qrcode');
+import { promisify } from 'util';
+import crypto = require('crypto');
+import TOTP_DOCS from '../../docs/swagger/totp-api';
+import { Container } from 'typedi';
+import {
   RecoveryPhoneService,
   RecoveryNumberNotExistsError,
-} = require('@fxa/accounts/recovery-phone');
-const { BackupCodeManager } = require('@fxa/accounts/two-factor');
-const { recordSecurityEvent } = require('./utils/security-event');
-const { claimOtpStep } = require('./utils/otp');
-const { markNewDeviceEmailSent } = require('./utils/new-device-email-sent');
-const { FxaMailer } = require('../senders/fxa-mailer');
-const { FxaMailerFormat } = require('../senders/fxa-mailer-format');
-const { OAuthClientInfoServiceName } = require('../senders/oauth_client_info');
-const { getClientServiceTags } = require('../metrics/client-tags');
+} from '@fxa/accounts/recovery-phone';
+import { BackupCodeManager } from '@fxa/accounts/two-factor';
+import { recordSecurityEvent } from './utils/security-event';
+import { claimOtpStep } from './utils/otp';
+import { markNewDeviceEmailSent } from './utils/new-device-email-sent';
+import { FxaMailer } from '../senders/fxa-mailer';
+import { FxaMailerFormat } from '../senders/fxa-mailer-format';
+import { OAuthClientInfoServiceName } from '../senders/oauth_client_info';
+import { getClientServiceTags } from '../metrics/client-tags';
 
 const TOTP_SECRET_REDIS_TTL = 3600; // 1 hour in seconds
 
@@ -55,7 +53,7 @@ function toRedisTotpVerifiedKey(uid) {
   return `totp:new:verified:${uid}`;
 }
 
-module.exports = (
+export = (
   log,
   db,
   mailer,
@@ -92,7 +90,7 @@ module.exports = (
   promisify(qrcode.toDataURL);
 
   const fxaMailer = Container.get(FxaMailer);
-  const oauthClientInfoService = Container.get(OAuthClientInfoServiceName);
+  const oauthClientInfoService = Container.get<any>(OAuthClientInfoServiceName);
   const recoveryPhoneService = Container.get(RecoveryPhoneService);
   const backupCodeManager = Container.get(BackupCodeManager);
 
@@ -835,7 +833,7 @@ module.exports = (
 
         const { remaining } = await db.consumeRecoveryCode(uid, code);
 
-        const mailerPromises = [];
+        const mailerPromises: Promise<any>[] = [];
 
         mailerPromises.push(
           fxaMailer.sendPostConsumeRecoveryCodeEmail({

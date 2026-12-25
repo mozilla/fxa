@@ -2,14 +2,14 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-const { AppError } = require('@fxa/accounts/errors');
-const token = require('../../oauth/token');
+import { AppError } from '@fxa/accounts/errors';
+import token = require('../../oauth/token');
 
 const authName = 'fxa-oauth';
 
-exports.AUTH_SCHEME = authName;
+export const AUTH_SCHEME = authName;
 
-exports.strategy = function () {
+export const strategy = function () {
   return {
     authenticate: async function (req, h) {
       const auth = req.headers.authorization;

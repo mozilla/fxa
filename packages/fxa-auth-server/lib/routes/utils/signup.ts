@@ -2,16 +2,15 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
-const ScopeSet = require('@fxa/accounts/oauth').scopeSetHelpers;
-const { OAUTH_SCOPE_OLD_SYNC } = require('@fxa/accounts/oauth');
-const { Container } = require('typedi');
-const { FxaMailer } = require('../../senders/fxa-mailer');
-const { FxaMailerFormat } = require('../../senders/fxa-mailer-format');
-const { getClientServiceTags } = require('../../metrics/client-tags');
+import { scopeSetHelpers as ScopeSet } from '@fxa/accounts/oauth';
+import { OAUTH_SCOPE_OLD_SYNC } from '@fxa/accounts/oauth';
+import { Container } from 'typedi';
+import { FxaMailer } from '../../senders/fxa-mailer';
+import { FxaMailerFormat } from '../../senders/fxa-mailer-format';
+import { getClientServiceTags } from '../../metrics/client-tags';
 const NOTIFICATION_SCOPES = ScopeSet.fromArray([OAUTH_SCOPE_OLD_SYNC]);
 
-module.exports = (log, db, mailer, push, verificationReminders, glean) => {
+export = (log, db, mailer, push, verificationReminders, glean) => {
   const fxaMailer = Container.get(FxaMailer);
 
   return {

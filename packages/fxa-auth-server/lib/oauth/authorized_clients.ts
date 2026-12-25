@@ -116,7 +116,7 @@ function processRefreshTokens(refreshTokens) {
 }
 
 const oauthAuthorizedClients = {
-  async destroy(clientId, uid, refreshTokenId) {
+  async destroy(clientId, uid, refreshTokenId?) {
     await oauthDB.ready();
     try {
       if (refreshTokenId) {

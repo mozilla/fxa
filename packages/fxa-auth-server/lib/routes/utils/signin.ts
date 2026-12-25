@@ -2,25 +2,21 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
-
-const emailUtils = require('./email');
-const isA = require('joi');
-const validators = require('../validators');
-const butil = require('../../crypto/butil');
-const { AppError: error } = require('@fxa/accounts/errors');
-const { Container } = require('typedi');
-const { recordSecurityEvent } = require('./security-event');
-const { emailsMatch } = require('@fxa/shared/email');
-const otp = require('../utils/otp');
-const { assertAccountEnabled, fetchRpCmsData } = require('../utils/account');
-const { RelyingPartyConfigurationManager } = require('@fxa/shared/cms');
-const requestHelper = require('./request_helper');
-const { FxaMailer } = require('../../senders/fxa-mailer');
-const { FxaMailerFormat } = require('../../senders/fxa-mailer-format');
-const {
-  OAuthClientInfoServiceName,
-} = require('../../senders/oauth_client_info');
+import emailUtils = require('./email');
+import isA = require('joi');
+import validators = require('../validators');
+import butil = require('../../crypto/butil');
+import { AppError as error } from '@fxa/accounts/errors';
+import { Container } from 'typedi';
+import { recordSecurityEvent } from './security-event';
+import { emailsMatch } from '@fxa/shared/email';
+import otp = require('../utils/otp');
+import { assertAccountEnabled, fetchRpCmsData } from '../utils/account';
+import { RelyingPartyConfigurationManager } from '@fxa/shared/cms';
+import requestHelper = require('./request_helper');
+import { FxaMailer } from '../../senders/fxa-mailer';
+import { FxaMailerFormat } from '../../senders/fxa-mailer-format';
+import { OAuthClientInfoServiceName } from '../../senders/oauth_client_info';
 
 const BASE_36 = validators.BASE_36;
 
@@ -28,16 +24,7 @@ const BASE_36 = validators.BASE_36;
 // Currently, only for metrics purposes, not enforced.
 const MAX_ACTIVE_SESSIONS = 200;
 
-module.exports = (
-  log,
-  config,
-  customs,
-  db,
-  mailer,
-  cadReminders,
-  glean,
-  statsd
-) => {
+export = (log, config, customs, db, mailer, cadReminders, glean, statsd) => {
   const unblockCodeLifetime =
     (config.signinUnblock && config.signinUnblock.codeLifetime) || 0;
   const unblockCodeLen =
@@ -50,7 +37,7 @@ module.exports = (
     : null;
 
   const fxaMailer = Container.get(FxaMailer);
-  const oauthClientInfoService = Container.get(OAuthClientInfoServiceName);
+  const oauthClientInfoService = Container.get<any>(OAuthClientInfoServiceName);
 
   return {
     validators: {
@@ -600,8 +587,8 @@ module.exports = (
           accountRecord.primaryEmail,
           sessionToken
         );
-        const code = otpUtils.generateOtpCode(secret, otpOptions);
-        const rpCmsConfig = await fetchRpCmsData(request, cmsManager, log);
+        const code = otpUtils.generateOtpCode(secret as string, otpOptions);
+        const rpCmsConfig: any = await fetchRpCmsData(request, cmsManager, log);
 
         try {
           const clientInfo = await oauthClientInfoService.fetch(service);

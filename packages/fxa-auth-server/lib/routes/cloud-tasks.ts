@@ -10,7 +10,7 @@ import { ConfigType } from '../../config';
 import DESCRIPTION from '../../docs/swagger/shared/descriptions';
 import { AccountDeleteManager } from '../account-delete';
 import { AuthLogger, AuthRequest } from '../types';
-import validators from './validators';
+import * as validators from './validators';
 
 import { DeleteAccountTask, EmailTypes } from '@fxa/shared/cloud-tasks';
 import { EmailCloudTaskManager } from '../email-cloud-tasks';
@@ -22,7 +22,11 @@ export class CloudTaskHandler {
   private accountDeleteManager: AccountDeleteManager;
   private emailCloudTaskManager: EmailCloudTaskManager;
 
-  constructor(private log: AuthLogger, config: ConfigType, statsd: StatsD) {
+  constructor(
+    private log: AuthLogger,
+    config: ConfigType,
+    statsd: StatsD
+  ) {
     this.accountDeleteManager = Container.get(AccountDeleteManager);
     this.emailCloudTaskManager = Container.get(EmailCloudTaskManager);
   }

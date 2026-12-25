@@ -3,67 +3,48 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
-
-const { URL } = require('url');
-const punycode = require('punycode.js');
-const isA = require('joi');
-const { isEmailStrict } = require('@fxa/shared/email');
-const { VALID_SCOPE_VALUE } = require('@fxa/accounts/oauth');
-const { email: dtoEmail } = require('@fxa/accounts/dto');
-const {
-  MozillaSubscriptionTypes,
-} = require('@fxa/accounts/subscriptions-legacy/subscriptions/types');
-const {
-  minimalConfigSchema,
-} = require('@fxa/accounts/subscriptions-legacy/subscriptions/configuration/base');
-const {
-  productConfigJoiKeys,
-} = require('@fxa/accounts/subscriptions-legacy/subscriptions/configuration/product');
-const {
-  planConfigJoiKeys,
-} = require('@fxa/accounts/subscriptions-legacy/subscriptions/configuration/plan');
-const {
+import { URL } from 'url';
+import punycode = require('punycode.js');
+import isA = require('joi');
+import { isEmailStrict } from '@fxa/shared/email';
+import { VALID_SCOPE_VALUE } from '@fxa/accounts/oauth';
+import { email as dtoEmail } from '@fxa/accounts/dto';
+import { MozillaSubscriptionTypes } from '@fxa/accounts/subscriptions-legacy/subscriptions/types';
+import { minimalConfigSchema } from '@fxa/accounts/subscriptions-legacy/subscriptions/configuration/base';
+import { productConfigJoiKeys } from '@fxa/accounts/subscriptions-legacy/subscriptions/configuration/product';
+import { planConfigJoiKeys } from '@fxa/accounts/subscriptions-legacy/subscriptions/configuration/plan';
+import {
   appStoreSubscriptionSchema,
   playStoreSubscriptionSchema,
-} = require('@fxa/accounts/subscriptions-legacy/dto/auth/payments/iap-subscription');
-const {
-  latestInvoiceItemsSchema,
-} = require('@fxa/accounts/subscriptions-legacy/dto/auth/payments/invoice');
-const {
-  default: DESCRIPTIONS,
-} = require('../../docs/swagger/shared/descriptions');
-const {
-  subscriptionProductMetadataBaseValidator,
-} = require('@fxa/accounts/subscriptions-legacy/subscriptions/validation');
-const {
-  VX_REGEX: CLIENT_SALT_STRING,
-} = require('../../lib/routes/utils/client-key-stretch');
+} from '@fxa/accounts/subscriptions-legacy/dto/auth/payments/iap-subscription';
+import { latestInvoiceItemsSchema } from '@fxa/accounts/subscriptions-legacy/dto/auth/payments/invoice';
+import DESCRIPTIONS from '../../docs/swagger/shared/descriptions';
+import { subscriptionProductMetadataBaseValidator } from '@fxa/accounts/subscriptions-legacy/subscriptions/validation';
+import { VX_REGEX as CLIENT_SALT_STRING } from '../../lib/routes/utils/client-key-stretch';
 // Import ReasonForDeletion from its source package rather than the local
 // ./cloud-tasks route module, which re-exports it: ./cloud-tasks imports this
 // validators module, so requiring it here created a circular dependency that
 // left ReasonForDeletion undefined depending on module load order.
-const { ReasonForDeletion } = require('@fxa/shared/cloud-tasks');
+import { ReasonForDeletion } from '@fxa/shared/cloud-tasks';
 
 // Match any non-empty hex-encoded string.
-const HEX_STRING = /^(?:[a-fA-F0-9]{2})+$/;
-module.exports.HEX_STRING = HEX_STRING;
+export const HEX_STRING = /^(?:[a-fA-F0-9]{2})+$/;
 
-module.exports.BASE_36 = /^[a-zA-Z0-9]*$/;
-module.exports.BASE_10 = /^[0-9]*$/;
+export const BASE_36 = /^[a-zA-Z0-9]*$/;
+export const BASE_10 = /^[0-9]*$/;
 
 // RFC 4648, section 5
-module.exports.URL_SAFE_BASE_64 = /^[A-Za-z0-9_-]+$/;
+export const URL_SAFE_BASE_64 = /^[A-Za-z0-9_-]+$/;
 
 // RFC 7636, section 4.1
-module.exports.PKCE_CODE_VERIFIER = /^[A-Za-z0-9-\._~]{43,128}$/;
+export const PKCE_CODE_VERIFIER = /^[A-Za-z0-9-\._~]{43,128}$/;
 
 // Crude phone number validation. The handler code does it more thoroughly.
-exports.E164_NUMBER = /^\+[1-9]\d{1,14}$/;
+export const E164_NUMBER = /^\+[1-9]\d{1,14}$/;
 
-exports.DIGITS = /^[0-9]+$/;
+export const DIGITS = /^[0-9]+$/;
 
-exports.IP_ADDRESS = isA.string().ip();
+export const IP_ADDRESS = isA.string().ip();
 
 // Match display-safe unicode characters.
 // We're pretty liberal with what's allowed in a unicode string,
@@ -83,26 +64,24 @@ exports.IP_ADDRESS = isA.string().ip();
 //
 // We might tweak this list in future.
 
-const DISPLAY_SAFE_UNICODE =
+export const DISPLAY_SAFE_UNICODE =
   /^(?:[^\u0000-\u001F\u007F\u0080-\u009F\u2028-\u2029\uD800-\uDFFF\uE000-\uF8FF\uFFF9-\uFFFC\uFFFE-\uFFFF])*$/;
-module.exports.DISPLAY_SAFE_UNICODE = DISPLAY_SAFE_UNICODE;
 
 // Bearer auth header regex
-const BEARER_AUTH_REGEX = /^Bearer\s+([a-z0-9+\/]+)$/i;
-module.exports.BEARER_AUTH_REGEX = BEARER_AUTH_REGEX;
+export const BEARER_AUTH_REGEX = /^Bearer\s+([a-z0-9+\/]+)$/i;
 
 // Joi validator to match any valid email address.
 // This is different to Joi's builtin email validator, and
 // requires a custom validation function.
 
-module.exports.email = function () {
+export const email = function () {
   const email = isA
     .string()
     .max(255)
     .regex(DISPLAY_SAFE_UNICODE)
     .custom((value) => {
       // Do custom validation
-      const isValid = module.exports.isValidEmailAddress(value);
+      const isValid = isValidEmailAddress(value);
 
       if (!isValid) {
         throw new Error('Not a valid email address');
@@ -114,8 +93,8 @@ module.exports.email = function () {
 };
 
 // For a new account or address only: some existing accounts fail this check.
-module.exports.strictEmail = function () {
-  return module.exports.email().custom((value) => {
+export const strictEmail = function () {
+  return email().custom((value) => {
     if (!isEmailStrict(value)) {
       throw new Error('Not a valid email address');
     }
@@ -123,51 +102,50 @@ module.exports.strictEmail = function () {
   });
 };
 
-module.exports.service = isA
+export const service = isA
   .string()
   .max(16)
   .regex(/^[a-zA-Z0-9\-]*$/);
-module.exports.hexString = isA.string().regex(HEX_STRING);
-module.exports.uid = module.exports.hexString.length(32);
-module.exports.clientId = module.exports.hexString.length(16);
-module.exports.clientSecret = module.exports.hexString;
-module.exports.reasonForAccountDeletion = isA
+export const hexString = isA.string().regex(HEX_STRING);
+export const uid = hexString.length(32);
+export const clientId = hexString.length(16);
+export const clientSecret = hexString;
+export const reasonForAccountDeletion = isA
   .string()
   .valid(...Object.values(ReasonForDeletion));
-module.exports.refreshToken = module.exports.hexString.length(64);
-module.exports.sessionToken = module.exports.hexString.length(64);
-module.exports.sessionTokenId = module.exports.hexString.length(64);
-module.exports.authorizationCode = module.exports.hexString.length(64);
+export const refreshToken = hexString.length(64);
+export const sessionToken = hexString.length(64);
+export const sessionTokenId = hexString.length(64);
+export const authorizationCode = hexString.length(64);
 // Note that the empty string is a valid scope value (meaning "no permissions").
-const scope = isA
+export const scope = isA
   .string()
   .max(256)
   .regex(/^[a-zA-Z0-9 _\/.:-]*$/)
   .allow('');
-module.exports.scope = scope;
 // For responses only: stored scopes already passed ScopeSet when loaded, and
 // this checks characters alone, so it must not validate request input.
-module.exports.storedScope = isA
+export const storedScope = isA
   .string()
   .max(256)
   .regex(VALID_SCOPE_VALUE)
   .allow('');
-module.exports.assertion = isA
+export const assertion = isA
   .string()
   .min(50)
   .max(10240)
   .regex(/^[a-zA-Z0-9_\-\.~=]+$/);
-module.exports.pkceCodeChallengeMethod = isA.string().valid('S256');
-module.exports.pkceCodeChallenge = isA
+export const pkceCodeChallengeMethod = isA.string().valid('S256');
+export const pkceCodeChallenge = isA
   .string()
   .length(43)
-  .regex(module.exports.URL_SAFE_BASE_64);
-module.exports.pkceCodeVerifier = isA
+  .regex(URL_SAFE_BASE_64);
+export const pkceCodeVerifier = isA
   .string()
   .min(43)
   .max(128)
-  .regex(module.exports.PKCE_CODE_VERIFIER);
-module.exports.jwe = isA
+  .regex(PKCE_CODE_VERIFIER);
+export const jwe = isA
   .string()
   .max(1024)
   // JWE token format: 'protectedheader.encryptedkey.iv.cyphertext.authenticationtag'
@@ -176,17 +154,15 @@ module.exports.jwe = isA
   );
 
 // lib/oauth/validators.ts has a separate jwt validator; keep the bounds in sync.
-module.exports.jwt = isA
+export const jwt = isA
   .string()
   .max(2048)
   // JWT format: 'header.payload.signature'
   .regex(/^([a-zA-Z0-9\-_]+)\.([a-zA-Z0-9\-_]+)\.([a-zA-Z0-9\-_]+)$/);
 
-module.exports.idToken = module.exports.jwt;
+export const idToken = jwt;
 
-module.exports.accessToken = isA
-  .alternatives()
-  .try(module.exports.hexString.length(64), module.exports.jwt);
+export const accessToken = isA.alternatives().try(hexString.length(64), jwt);
 
 // Function to validate an email address.
 //
@@ -202,7 +178,7 @@ const EMAIL_USER = /^[A-Z0-9.!#$%&'*+\/=?^_`{|}~-]{1,64}$/i;
 const EMAIL_DOMAIN =
   /^[A-Z0-9](?:[A-Z0-9-]{0,253}[A-Z0-9])?(?:\.[A-Z0-9](?:[A-Z0-9-]{0,253}[A-Z0-9])?)+$/i;
 
-module.exports.isValidEmailAddress = function (value) {
+export function isValidEmailAddress(value) {
   if (!value) {
     return false;
   }
@@ -228,17 +204,17 @@ module.exports.isValidEmailAddress = function (value) {
   }
 
   return true;
-};
+}
 
 // Same as email(); the DTO lib cannot punycode the domain.
-module.exports.zodEmail = dtoEmail.refine(module.exports.isValidEmailAddress);
+export const zodEmail = dtoEmail.refine(isValidEmailAddress);
 
-module.exports.redirectTo = function redirectTo(base) {
+export const redirectTo = function redirectTo(base?) {
   const validator = isA
     .string()
     .max(2048)
     .custom((value) => {
-      if (!module.exports.isValidRedirectTo(value, base)) {
+      if (!isValidRedirectTo(value, base)) {
         throw new Error('Not a valid URL');
       }
       return value;
@@ -246,14 +222,14 @@ module.exports.redirectTo = function redirectTo(base) {
   return validator;
 };
 
-module.exports.isValidRedirectTo = function (value, base) {
+export function isValidRedirectTo(value, base?) {
   const hostnameRegex = base
     ? new RegExp(`(?:\\.|^)${base.replaceAll('.', '\\.')}$`)
     : '';
   return !!isValidUrl(value, hostnameRegex);
-};
+}
 
-module.exports.url = function url(options) {
+export const url = function url(options?) {
   const validator = isA
     .string()
     .uri(options)
@@ -269,9 +245,9 @@ module.exports.url = function url(options) {
 
 // resourceUrls must *not* contain a hash fragment.
 // See https://tools.ietf.org/html/draft-ietf-oauth-resource-indicators-02#section-2
-module.exports.resourceUrl = module.exports.url().regex(/#/, { invert: true });
+export const resourceUrl = url().regex(/#/, { invert: true });
 
-function isValidUrl(url, hostnameRegex) {
+function isValidUrl(url, hostnameRegex?) {
   let parsed;
   try {
     parsed = new URL(url);
@@ -296,7 +272,7 @@ function isValidUrl(url, hostnameRegex) {
   return parsed.href;
 }
 
-module.exports.verificationMethod = isA.string().valid(
+export const verificationMethod = isA.string().valid(
   'email', // Verification by email link
   'email-otp', // Verification by email otp code using account long code (`emailCode`) as secret
   'email-2fa', // Verification by email code using randomly generated code (used in login flow)
@@ -304,24 +280,24 @@ module.exports.verificationMethod = isA.string().valid(
   'totp-2fa' // Verification by TOTP authenticator device code, secret is randomly generated
 );
 
-module.exports.authPW = isA.string().length(64).regex(HEX_STRING).required();
-module.exports.wrapKb = isA.string().length(64).regex(HEX_STRING);
-module.exports.authPWVersion2 = isA.string().length(64).regex(HEX_STRING);
-module.exports.clientSalt = isA.string().regex(CLIENT_SALT_STRING);
+export const authPW = isA.string().length(64).regex(HEX_STRING).required();
+export const wrapKb = isA.string().length(64).regex(HEX_STRING);
+export const authPWVersion2 = isA.string().length(64).regex(HEX_STRING);
+export const clientSalt = isA.string().regex(CLIENT_SALT_STRING);
 
-module.exports.recoveryKeyId = isA.string().regex(HEX_STRING).max(32);
+export const recoveryKeyId = isA.string().regex(HEX_STRING).max(32);
 
-module.exports.recoveryCode = function (len, base) {
-  const regex = base || module.exports.BASE_36;
+export const recoveryCode = function (len, base) {
+  const regex = base || BASE_36;
   return isA.string().regex(regex).min(8).max(len);
 };
 
-module.exports.subscriptionsSubscriptionId = isA.string().max(255);
-module.exports.subscriptionsPlanId = isA.string().max(255);
-module.exports.subscriptionsProductId = isA.string().max(255);
-module.exports.subscriptionsProductName = isA.string().max(255);
+export const subscriptionsSubscriptionId = isA.string().max(255);
+export const subscriptionsPlanId = isA.string().max(255);
+export const subscriptionsProductId = isA.string().max(255);
+export const subscriptionsProductName = isA.string().max(255);
 
-module.exports.subscriptionsSubscriptionValidator = isA.object({
+export const subscriptionsSubscriptionValidator = isA.object({
   _subscription_type: MozillaSubscriptionTypes.WEB,
   created: isA.number().required().description(DESCRIPTIONS.createdAt),
   current_period_end: isA
@@ -347,10 +323,8 @@ module.exports.subscriptionsSubscriptionValidator = isA.object({
     .required()
     .description(DESCRIPTIONS.latestInvoice),
   latest_invoice_items: latestInvoiceItemsSchema.required(),
-  plan_id: module.exports.subscriptionsPlanId
-    .required()
-    .description(DESCRIPTIONS.planId),
-  product_id: module.exports.subscriptionsProductId
+  plan_id: subscriptionsPlanId.required().description(DESCRIPTIONS.planId),
+  product_id: subscriptionsProductId
     .required()
     .description(DESCRIPTIONS.productId),
   product_name: isA.string().required().description(DESCRIPTIONS.productName),
@@ -361,7 +335,7 @@ module.exports.subscriptionsSubscriptionValidator = isA.object({
     interval_count: isA.number().required(),
   }),
   status: isA.string().required().description(DESCRIPTIONS.status),
-  subscription_id: module.exports.subscriptionsSubscriptionId
+  subscription_id: subscriptionsSubscriptionId
     .required()
     .description(DESCRIPTIONS.subscriptionId),
   promotion_amount_off: isA
@@ -401,7 +375,7 @@ module.exports.subscriptionsSubscriptionValidator = isA.object({
 });
 
 // This is support-panel's perspective on a subscription
-module.exports.subscriptionsWebSubscriptionSupportValidator = isA
+export const subscriptionsWebSubscriptionSupportValidator = isA
   .object({
     created: isA.number().required().description(DESCRIPTIONS.createdAt),
     current_period_end: isA
@@ -418,13 +392,13 @@ module.exports.subscriptionsWebSubscriptionSupportValidator = isA
       .description(DESCRIPTIONS.previousProduct),
     product_name: isA.string().required().description(DESCRIPTIONS.productName),
     status: isA.string().required().description(DESCRIPTIONS.status),
-    subscription_id: module.exports.subscriptionsSubscriptionId
+    subscription_id: subscriptionsSubscriptionId
       .required()
       .description(DESCRIPTIONS.subscriptionId),
   })
   .unknown(true);
 
-module.exports.subscriptionsPlaySubscriptionSupportValidator = isA
+export const subscriptionsPlaySubscriptionSupportValidator = isA
   .object({
     _subscription_type: MozillaSubscriptionTypes.IAP_GOOGLE,
     auto_renewing: isA.bool().required(),
@@ -438,7 +412,7 @@ module.exports.subscriptionsPlaySubscriptionSupportValidator = isA
   })
   .unknown(true);
 
-module.exports.subscriptionsAppStoreSubscriptionSupportValidator = isA
+export const subscriptionsAppStoreSubscriptionSupportValidator = isA
   .object({
     _subscription_type: MozillaSubscriptionTypes.IAP_APPLE,
     app_store_product_id: isA.string().required(),
@@ -452,16 +426,16 @@ module.exports.subscriptionsAppStoreSubscriptionSupportValidator = isA
   })
   .unknown(true);
 
-module.exports.subscriptionsSubscriptionSupportValidator = isA.object({
+export const subscriptionsSubscriptionSupportValidator = isA.object({
   [MozillaSubscriptionTypes.WEB]: isA
     .array()
-    .items(module.exports.subscriptionsWebSubscriptionSupportValidator),
+    .items(subscriptionsWebSubscriptionSupportValidator),
   [MozillaSubscriptionTypes.IAP_GOOGLE]: isA
     .array()
-    .items(module.exports.subscriptionsPlaySubscriptionSupportValidator),
+    .items(subscriptionsPlaySubscriptionSupportValidator),
   [MozillaSubscriptionTypes.IAP_APPLE]: isA
     .array()
-    .items(module.exports.subscriptionsAppStoreSubscriptionSupportValidator),
+    .items(subscriptionsAppStoreSubscriptionSupportValidator),
 });
 
 // https://mana.mozilla.org/wiki/pages/viewpage.action?spaceKey=COPS&title=SP+Tiered+Product+Support#SPTieredProductSupport-MetadataAgreements
@@ -469,16 +443,14 @@ module.exports.subscriptionsSubscriptionSupportValidator = isA.object({
 // - subhub may not yet be including product / plan metadata in responses
 // - metadata can contain arbitrary keys that we don't expect (e.g. used by other systems)
 // - but we can make a good effort at validating what we expect to see when we see it
-module.exports.subscriptionPlanMetadataValidator = isA.object().unknown(true);
+export const subscriptionPlanMetadataValidator = isA.object().unknown(true);
 
-module.exports.subscriptionsPlanWithMetaDataValidator = isA.object({
-  plan_id: module.exports.subscriptionsPlanId
-    .required()
-    .description(DESCRIPTIONS.planId),
-  plan_metadata: module.exports.subscriptionPlanMetadataValidator
+export const subscriptionsPlanWithMetaDataValidator = isA.object({
+  plan_id: subscriptionsPlanId.required().description(DESCRIPTIONS.planId),
+  plan_metadata: subscriptionPlanMetadataValidator
     .optional()
     .description(DESCRIPTIONS.planMetadata),
-  product_id: module.exports.subscriptionsProductId
+  product_id: subscriptionsProductId
     .required()
     .description(DESCRIPTIONS.productId),
   product_name: isA.string().required().description(DESCRIPTIONS.productName),
@@ -505,12 +477,10 @@ module.exports.subscriptionsPlanWithMetaDataValidator = isA.object({
     .allow(null),
 });
 
-module.exports.subscriptionsPlanWithProductConfigValidator = isA.object({
-  plan_id: module.exports.subscriptionsPlanId
-    .required()
-    .description(DESCRIPTIONS.planId),
+export const subscriptionsPlanWithProductConfigValidator = isA.object({
+  plan_id: subscriptionsPlanId.required().description(DESCRIPTIONS.planId),
   plan_metadata: isA.object().optional().description(DESCRIPTIONS.planMetadata),
-  product_id: module.exports.subscriptionsProductId
+  product_id: subscriptionsProductId
     .required()
     .description(DESCRIPTIONS.productId),
   product_name: isA.string().required().description(DESCRIPTIONS.productName),
@@ -537,17 +507,17 @@ module.exports.subscriptionsPlanWithProductConfigValidator = isA.object({
     .required(),
 });
 
-module.exports.subscriptionsGooglePlaySubscriptionValidator =
+export const subscriptionsGooglePlaySubscriptionValidator =
   playStoreSubscriptionSchema;
 
-module.exports.subscriptionsAppStoreSubscriptionValidator =
+export const subscriptionsAppStoreSubscriptionValidator =
   appStoreSubscriptionSchema;
 
-module.exports.ppidSeed = isA.number().integer().min(0).max(1024);
+export const ppidSeed = isA.number().integer().min(0).max(1024);
 
-module.exports.scopes = isA.array().items(scope).default([]).optional();
+export const scopes = isA.array().items(scope).default([]).optional();
 
-module.exports.newsletters = isA
+export const newsletters = isA
   .array()
   .items(
     isA
@@ -568,22 +538,22 @@ module.exports.newsletters = isA
   .default([])
   .optional();
 
-module.exports.thirdPartyProvider = isA
+export const thirdPartyProvider = isA
   .string()
   .max(256)
   .allow('google', 'apple')
   .required();
 
-module.exports.thirdPartyIdToken = module.exports.jwt.optional();
-module.exports.thirdPartyOAuthCode = isA.string().optional();
+export const thirdPartyIdToken = jwt.optional();
+export const thirdPartyOAuthCode = isA.string().optional();
 
-module.exports.entrypoint = isA
+export const entrypoint = isA
   .string()
   .regex(/^[a-zA-Z0-9_.-]+$/) // Only allow letters, digits, underscores, dots, and dashes
   .max(256)
   .required();
 
-module.exports.locale = isA
+export const locale = isA
   .string()
   .regex(/^[a-z]{2}(-[A-Z]{2})?$/) // ISO 639-1 language codes (e.g., 'en', 'es', 'en-US', 'es-MX')
   .max(10)

@@ -2,14 +2,12 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
+import Sentry = require('@sentry/node');
+import random = require('../crypto/random');
+import UTIL_DOCS from '../../docs/swagger/util-api';
+import { AppError } from '../../../../libs/accounts/errors/src';
 
-const Sentry = require('@sentry/node');
-const random = require('../crypto/random');
-const UTIL_DOCS = require('../../docs/swagger/util-api').default;
-const { AppError } = require('../../../../libs/accounts/errors/src');
-
-module.exports = (log, config, redirectDomain) => {
+export = (log, config, redirectDomain) => {
   return [
     {
       method: 'POST',
@@ -34,10 +32,10 @@ module.exports = (log, config, redirectDomain) => {
       options: {},
       handler: async function (request, h) {
         if (config.sentry.env === 'local') {
-          const traceId = Sentry.getActiveSpan().spanContext().traceId;
+          const traceId = (Sentry.getActiveSpan() as any).spanContext().traceId;
           console.log(`${traceId}: crumb ${new Date().toString()}`);
           await (async () => {
-            await new Promise((r) => {
+            await new Promise<void>((r) => {
               setTimeout(() => {
                 console.log(`${traceId}: crumb ${new Date().toString()}`);
                 r();

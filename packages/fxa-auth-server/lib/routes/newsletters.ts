@@ -2,17 +2,15 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
+import MISC_DOCS from '../../docs/swagger/misc-api';
+import validators = require('./validators');
+import { scopeSetHelpers as ScopeSet } from '@fxa/accounts/oauth';
+import { AppError } from '@fxa/accounts/errors';
+import Joi = require('joi');
 
-const MISC_DOCS = require('../../docs/swagger/misc-api').default;
-const validators = require('./validators');
-const ScopeSet = require('@fxa/accounts/oauth').scopeSetHelpers;
-const { AppError } = require('@fxa/accounts/errors');
-const Joi = require('joi');
+import { OAUTH_SCOPE_NEWSLETTERS } from '@fxa/accounts/oauth';
 
-const { OAUTH_SCOPE_NEWSLETTERS } = require('@fxa/accounts/oauth');
-
-module.exports = (log, db) => {
+export = (log, db) => {
   return [
     {
       method: 'POST',

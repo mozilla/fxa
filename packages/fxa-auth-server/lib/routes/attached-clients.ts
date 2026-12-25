@@ -2,31 +2,26 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
-
-const isA = require('joi');
-const validators = require('./validators');
-const authorizedClients = require('../oauth/authorized_clients');
-const { AppError: error } = require('@fxa/accounts/errors');
+import isA = require('joi');
+import validators = require('./validators');
+import authorizedClients = require('../oauth/authorized_clients');
+import { AppError as error } from '@fxa/accounts/errors';
 
 const HEX_STRING = validators.HEX_STRING;
-const DEVICES_AND_SESSIONS_DOC =
-  require('../../docs/swagger/devices-and-sessions-api').default;
+import DEVICES_AND_SESSIONS_DOC from '../../docs/swagger/devices-and-sessions-api';
 
-const {
-  ConnectedServicesFactory,
-} = require('@fxa/accounts/connected-services');
-const { computeSessionTokenHandle } = require('./utils/session-token-handle');
-const { recordSecurityEvent } = require('./utils/security-event');
-const {
+import { ConnectedServicesFactory } from '@fxa/accounts/connected-services';
+import { computeSessionTokenHandle } from './utils/session-token-handle';
+import { recordSecurityEvent } from './utils/security-event';
+import {
   attachedClientDestroyRequestSchema,
   attachedClientDestroyResponseSchema,
   attachedClientsQuerySchema,
   attachedClientsResponseSchema,
-} = require('@fxa/accounts/dto');
-const { zodValidator } = require('./utils/zod');
+} from '@fxa/accounts/dto';
+import { zodValidator } from './utils/zod';
 
-module.exports = (log, db, devices, clientUtils, config) => {
+export = (log, db, devices, clientUtils, config) => {
   const sessionTokenHandleKey = config.sessionTokenHandle.key;
   return [
     {
@@ -222,7 +217,9 @@ module.exports = (log, db, devices, clientUtils, config) => {
             );
           }
           if (payload.reason) {
-            const additionalInfo = { reason: payload.reason };
+            const additionalInfo: Record<string, any> = {
+              reason: payload.reason,
+            };
             if (payload.reason === 'suspicious' || payload.reason === 'lost') {
               // Listed before the destroy, so it still holds the device.
               const device = (await request.app.devices).find(

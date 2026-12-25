@@ -2,15 +2,13 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
-
-const { AppError: error } = require('@fxa/accounts/errors');
-const requestHelper = require('../routes/utils/request_helper');
-const validators = require('./validators');
-const SESSION_DOCS = require('../../docs/swagger/session-api').default;
-const { recordSecurityEvent } = require('./utils/security-event');
-const { zodValidator } = require('./utils/zod');
-const {
+import { AppError as error } from '@fxa/accounts/errors';
+import requestHelper = require('../routes/utils/request_helper');
+import validators = require('./validators');
+import SESSION_DOCS from '../../docs/swagger/session-api';
+import { recordSecurityEvent } from './utils/security-event';
+import { zodValidator } from './utils/zod';
+import {
   sessionDestroyRequestSchema,
   sessionDuplicateRequestSchema,
   sessionDuplicateResponseSchema,
@@ -21,23 +19,21 @@ const {
   sessionVerifyCodeRequestSchema,
   sessionVerifyCodeResponseSchema,
   unblockCode,
-} = require('@fxa/accounts/dto');
-const { platformFromOS } = require('@fxa/shared/user-agent');
-const { getOptionalCmsEmailConfig } = require('./utils/account');
-const { computeSessionTokenHandle } = require('./utils/session-token-handle');
-const { markNewDeviceEmailSent } = require('./utils/new-device-email-sent');
-const { Container } = require('typedi');
-const { RelyingPartyConfigurationManager } = require('@fxa/shared/cms');
-const authMethods = require('../authMethods');
-const { FxaMailer } = require('../senders/fxa-mailer');
-const { FxaMailerFormat } = require('../senders/fxa-mailer-format');
-const { OAuthClientInfoServiceName } = require('../senders/oauth_client_info');
-const { getClientServiceTags } = require('../metrics/client-tags');
-const {
-  makePostLookupGuard,
-} = require('./auth-schemes/verified-session-token');
+} from '@fxa/accounts/dto';
+import { platformFromOS } from '@fxa/shared/user-agent';
+import { getOptionalCmsEmailConfig } from './utils/account';
+import { computeSessionTokenHandle } from './utils/session-token-handle';
+import { markNewDeviceEmailSent } from './utils/new-device-email-sent';
+import { Container } from 'typedi';
+import { RelyingPartyConfigurationManager } from '@fxa/shared/cms';
+import authMethods = require('../authMethods');
+import { FxaMailer } from '../senders/fxa-mailer';
+import { FxaMailerFormat } from '../senders/fxa-mailer-format';
+import { OAuthClientInfoServiceName } from '../senders/oauth_client_info';
+import { getClientServiceTags } from '../metrics/client-tags';
+import { makePostLookupGuard } from './auth-schemes/verified-session-token';
 
-module.exports = function (
+export = function (
   log,
   db,
   Password,
@@ -73,7 +69,7 @@ module.exports = function (
     : null;
 
   const fxaMailer = Container.get(FxaMailer);
-  const oauthClientInfoService = Container.get(OAuthClientInfoServiceName);
+  const oauthClientInfoService = Container.get<any>(OAuthClientInfoServiceName);
 
   const routes = [
     {
@@ -302,7 +298,7 @@ module.exports = function (
           verificationMethod
         );
 
-        const response = {
+        const response: Record<string, any> = {
           uid: sessionToken.uid,
           authAt: sessionToken.lastAuthAt(),
           metricsEnabled: !accountRecord.metricsOptOut,
@@ -435,7 +431,7 @@ module.exports = function (
         const newSessionToken =
           await db.createSessionToken(sessionTokenOptions);
 
-        const response = {
+        const response: Record<string, any> = {
           uid: newSessionToken.uid,
           sessionToken: newSessionToken.data,
           authAt: newSessionToken.lastAuthAt(),
@@ -671,6 +667,7 @@ module.exports = function (
             ...FxaMailerFormat.cmsLogo(cmsConfig),
             ...FxaMailerFormat.cmsEmailSubject(cmsConfig),
             code,
+            // @ts-expect-error The mailer type does not list service.
             service: clientInfo.name,
             serviceName: clientInfo.name,
           });

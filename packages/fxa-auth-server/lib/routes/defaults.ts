@@ -2,13 +2,11 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
+import { AppError as error } from '@fxa/accounts/errors';
 
-const { AppError: error } = require('@fxa/accounts/errors');
+import { getVersion } from '../version';
 
-const getVersion = require('../version').getVersion;
-
-module.exports = (log, config, db) => {
+export = (log, config, db) => {
   async function versionHandler(request, h) {
     log.begin('Defaults.root', request);
     const versionData = await getVersion();

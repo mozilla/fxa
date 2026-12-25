@@ -2,27 +2,24 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
-
-const { AppError: errors } = require('@fxa/accounts/errors');
-const {
+import { AppError as errors } from '@fxa/accounts/errors';
+import {
   recoveryCodesExistsResponseSchema,
   recoveryCodesRequestSchema,
   recoveryCodesResponseSchema,
   recoveryCodesSetResponseSchema,
   sessionVerifyRecoveryCodeRequestSchema,
   sessionVerifyRecoveryCodeResponseSchema,
-} = require('@fxa/accounts/dto');
-const { zodValidator } = require('./utils/zod');
-const { Container } = require('typedi');
-const RECOVERY_CODES_DOCS =
-  require('../../docs/swagger/recovery-codes-api').default;
-const { BackupCodeManager } = require('@fxa/accounts/two-factor');
-const { recordSecurityEvent } = require('./utils/security-event');
-const { FxaMailer } = require('../senders/fxa-mailer');
-const { FxaMailerFormat } = require('../senders/fxa-mailer-format');
+} from '@fxa/accounts/dto';
+import { zodValidator } from './utils/zod';
+import { Container } from 'typedi';
+import RECOVERY_CODES_DOCS from '../../docs/swagger/recovery-codes-api';
+import { BackupCodeManager } from '@fxa/accounts/two-factor';
+import { recordSecurityEvent } from './utils/security-event';
+import { FxaMailer } from '../senders/fxa-mailer';
+import { FxaMailerFormat } from '../senders/fxa-mailer-format';
 
-module.exports = (log, db, config, customs, mailer, glean, statsd) => {
+export = (log, db, config, customs, mailer, glean, statsd) => {
   const otpUtils = require('./utils/otp').default(db, statsd);
   const codeConfig = config.recoveryCodes;
   const RECOVERY_CODE_COUNT = (codeConfig && codeConfig.count) || 8;
@@ -322,7 +319,7 @@ module.exports = (log, db, config, customs, mailer, glean, statsd) => {
 
         const account = await db.account(uid);
 
-        const mailerPromises = [];
+        const mailerPromises: Promise<any>[] = [];
 
         mailerPromises.push(
           fxaMailer.sendPostSigninRecoveryCodeEmail({

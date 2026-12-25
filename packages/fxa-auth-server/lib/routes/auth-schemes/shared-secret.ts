@@ -2,11 +2,11 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-const Boom = require('@hapi/boom');
-const { AppError } = require('@fxa/accounts/errors');
-const { bufferEqualsConstantTime } = require('@fxa/shared/crypto');
+import Boom = require('@hapi/boom');
+import { AppError } from '@fxa/accounts/errors';
+import { bufferEqualsConstantTime } from '@fxa/shared/crypto';
 
-exports.strategy =
+export const strategy =
   (secret, authStrategyOptions = { throwOnFailure: true }) =>
   (server, options) => ({
     authenticate: (request, h) => {

@@ -4,7 +4,7 @@ import { bearerHeader, TOKEN_PREFIXES } from 'fxa-auth-client/lib/bearer';
 
 // Test vectors pinned against the HKDF derivation so the exact on-the-wire
 // header format is fixed. Any change here means the server-side parser in
-// `packages/fxa-auth-server/lib/routes/auth-schemes/bearer-fxa-token.js`
+// `packages/fxa-auth-server/lib/routes/auth-schemes/bearer-fxa-token.ts`
 // must be updated in lockstep. See FXA-9392 / ADR-0022.
 
 const SESSION_TOKEN =

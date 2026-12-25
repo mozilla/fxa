@@ -44,9 +44,9 @@ import {
   isPasswordlessEligible,
 } from './utils/passwordless';
 import emailUtils from './utils/email';
-import requestHelper from './utils/request_helper';
+import * as requestHelper from './utils/request_helper';
 import { markNewDeviceEmailSent } from './utils/new-device-email-sent';
-import validators from './validators';
+import * as validators from './validators';
 import { AccountEventsManager } from '../account-events';
 import { gleanMetrics } from '../metrics/glean';
 import { AccountDeleteManager } from '../account-delete';

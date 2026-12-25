@@ -2,11 +2,9 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
+import jwksRsa = require('jwks-rsa');
 
-const jwksRsa = require('jwks-rsa');
-
-exports.strategy = (config) => {
+export const strategy = (config) => {
   const shouldValidate = config.pubsub.authenticate;
   const verificationToken = config.pubsub.verificationToken;
 

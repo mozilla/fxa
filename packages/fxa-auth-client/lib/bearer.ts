@@ -5,7 +5,7 @@
 import { deriveTokenCredentials } from './hawk';
 
 // Prefix per FxA token kind. Must stay in sync with the server-side table
-// in `packages/fxa-auth-server/lib/routes/auth-schemes/bearer-fxa-token.js`.
+// in `packages/fxa-auth-server/lib/routes/auth-schemes/bearer-fxa-token.ts`.
 //
 // Every prefix is `fx` (FxA) plus the first letter(s) of the kind:
 //   fxs_   sessionToken

@@ -2,14 +2,14 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-const { AppError } = require('@fxa/accounts/errors');
-const Boom = require('@hapi/boom');
+import { AppError } from '@fxa/accounts/errors';
+import Boom = require('@hapi/boom');
 
 // The following regexes and Hawk header parsing are taken from the Hawk library.
 // See https://github.com/mozilla/hawk/blob/01f3d35479fe76654bb50f2886b37310555d088e/lib/utils.js#L126
 const authHeaderRegex = /^(\w+)(?:\s+(.*))?$/; // Header: scheme[ something]
 const attributeRegex = /^[ \w!#$%&'()*+,\-./:;<=>?@[\]^`{|}~]+$/; // !#$%&'()*+,-./:;<=>?@[]^_`{|}~ and space, a-z, A-Z, 0-9
-function parseAuthorizationHeader(header, keys) {
+function parseAuthorizationHeader(header, keys?) {
   keys = keys || ['id', 'ts', 'nonce', 'hash', 'ext', 'mac', 'app', 'dlg'];
 
   if (!header) {
@@ -35,7 +35,7 @@ function parseAuthorizationHeader(header, keys) {
     throw Boom.badRequest('Invalid header syntax');
   }
 
-  const attributes = {};
+  const attributes: Record<string, any> = {};
   let errorMessage = '';
   const verify = attributesString.replace(
     /(\w+)="([^"\\]*)"\s*(?:,\s*|$)/g,
@@ -112,7 +112,7 @@ function strategy(getCredentialsFunc, options) {
   const { throwOnFailure, statsd, kind } = options;
 
   const tokenNotFoundError = () => {
-    const error = AppError.unauthorized('Token not found');
+    const error: any = AppError.unauthorized('Token not found');
     error.isMissing = true;
     return error;
   };
@@ -137,7 +137,7 @@ function strategy(getCredentialsFunc, options) {
     ]);
   };
 
-  return function (server, options) {
+  return function (server?, options?) {
     return {
       authenticate: async function (req, h) {
         const auth = req.headers.authorization;
@@ -183,7 +183,4 @@ function strategy(getCredentialsFunc, options) {
   };
 }
 
-module.exports = {
-  strategy,
-  parseAuthorizationHeader,
-};
+export { strategy, parseAuthorizationHeader };

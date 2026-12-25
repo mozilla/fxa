@@ -2,21 +2,19 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
-
-const { AppError } = require('@fxa/accounts/errors');
-const joi = require('joi');
-const validators = require('../validators');
+import { AppError } from '@fxa/accounts/errors';
+import joi = require('joi');
+import validators = require('../validators');
 const { BEARER_AUTH_REGEX } = validators;
-const { OAUTH_SCOPE_OLD_SYNC } = require('@fxa/accounts/oauth');
-const encrypt = require('@fxa/shared/crypto');
-const oauthDB = require('../../oauth/db');
-const client = require('../../oauth/client');
-const ScopeSet = require('@fxa/accounts/oauth').scopeSetHelpers;
+import { OAUTH_SCOPE_OLD_SYNC } from '@fxa/accounts/oauth';
+import encrypt = require('@fxa/shared/crypto');
+import oauthDB = require('../../oauth/db');
+import client = require('../../oauth/client');
+import { scopeSetHelpers as ScopeSet } from '@fxa/accounts/oauth';
 
 const OLD_SYNC_SCOPE = ScopeSet.fromArray([OAUTH_SCOPE_OLD_SYNC]);
 
-module.exports = function schemeRefreshTokenScheme(config, db) {
+export = function schemeRefreshTokenScheme(config, db) {
   // A refresh token may manage devices if it carries the Sync (oldsync) scope
   // or its client_id is allowlisted. The allowlist covers Firefox sign-ins
   // without Sync, which have no oldsync scope to match on.
@@ -58,7 +56,7 @@ module.exports = function schemeRefreshTokenScheme(config, db) {
 
         const { ua = {} } = request.app;
 
-        const credentials = {
+        const credentials: Record<string, any> = {
           uid: refreshToken.userId.toString('hex'),
           emailVerified: true,
           tokenVerified: true,

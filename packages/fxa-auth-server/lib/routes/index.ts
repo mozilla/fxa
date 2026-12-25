@@ -2,12 +2,10 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
+import url = require('url');
+import tracing = require('@fxa/shared/otel');
 
-const url = require('url');
-const tracing = require('@fxa/shared/otel');
-
-module.exports = function (
+export = function (
   log,
   serverPublicKeys,
   signer,
@@ -290,7 +288,7 @@ module.exports = function (
     basePath = '';
   }
 
-  const v1Routes = [].concat(
+  const v1Routes = ([] as any[]).concat(
     account,
     oauth,
     devicesSessions,

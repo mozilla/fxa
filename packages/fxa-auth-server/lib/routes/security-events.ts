@@ -2,14 +2,11 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
+import { securityEventsResponseSchema } from '@fxa/accounts/dto';
+import SECURITY_EVENTS_DOCS from '../../docs/swagger/security-events-api';
+import { zodValidator } from './utils/zod';
 
-const { securityEventsResponseSchema } = require('@fxa/accounts/dto');
-const SECURITY_EVENTS_DOCS =
-  require('../../docs/swagger/security-events-api').default;
-const { zodValidator } = require('./utils/zod');
-
-module.exports = (log, db, config) => {
+export = (log, db, config) => {
   return [
     {
       method: 'GET',

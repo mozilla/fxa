@@ -2,35 +2,28 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
-
-const encrypt = require('@fxa/shared/crypto');
-const client = require('../../oauth/client');
-const {
-  OAUTH_SCOPE_OLD_SYNC,
-  MAX_NEW_ACCOUNT_AGE,
-} = require('@fxa/accounts/oauth');
-const token = require('../../oauth/token');
-const ScopeSet = require('@fxa/accounts/oauth').scopeSetHelpers;
-const { Container } = require('typedi');
-const { FxaMailer } = require('../../senders/fxa-mailer');
-const { FxaMailerFormat } = require('../../senders/fxa-mailer-format');
-const {
-  OAuthClientInfoServiceName,
-} = require('../../senders/oauth_client_info');
+import encrypt = require('@fxa/shared/crypto');
+import client = require('../../oauth/client');
+import { OAUTH_SCOPE_OLD_SYNC, MAX_NEW_ACCOUNT_AGE } from '@fxa/accounts/oauth';
+import token = require('../../oauth/token');
+import { scopeSetHelpers as ScopeSet } from '@fxa/accounts/oauth';
+import { Container } from 'typedi';
+import { FxaMailer } from '../../senders/fxa-mailer';
+import { FxaMailerFormat } from '../../senders/fxa-mailer-format';
+import { OAuthClientInfoServiceName } from '../../senders/oauth_client_info';
 
 // right now we only care about notifications for the following scopes
 // if not a match, then we don't notify
 const NOTIFICATION_SCOPES = ScopeSet.fromArray([OAUTH_SCOPE_OLD_SYNC]);
 
-module.exports = {
+export = {
   newTokenNotification: async function newTokenNotification(
     db,
     mailer,
     devices,
     request,
     grant,
-    options = {}
+    options: Record<string, any> = {}
   ) {
     const {
       skipEmail = false,
@@ -39,7 +32,9 @@ module.exports = {
       uid: optionsUid,
     } = options;
     const fxaMailer = Container.get(FxaMailer);
-    const oauthClientInfoService = Container.get(OAuthClientInfoServiceName);
+    const oauthClientInfoService = Container.get<any>(
+      OAuthClientInfoServiceName
+    );
 
     // Use clientId from options if provided (e.g., for token exchange where
     // client_id is not in the request payload), otherwise fall back to payload
