@@ -4,6 +4,7 @@
 
 import ComputeCluster = require('compute-cluster');
 import toArray = require('stream-to-array');
+import type { Readable } from 'stream';
 
 import AppError = require('../error');
 import config = require('../config');
@@ -22,7 +23,15 @@ import { SIZES } from '../img';
 
 const logger = loggerFactory('compute');
 
-var imageCc;
+type Variant = {
+  id: string;
+  suffix: string;
+  height: number;
+  width: number;
+  payload: Buffer;
+};
+
+var imageCc: any;
 if (MAX_PROCESSES > 0) {
   /*jshint camelcase: false*/
   imageCc = new ComputeCluster({
@@ -33,30 +42,33 @@ if (MAX_PROCESSES > 0) {
   });
 
   imageCc
-    .on('error', function (e) {
+    .on('error', function (e: Error) {
       logger.critical('image-cc.error', e);
       process.exit(1);
     })
-    .on('info', function (msg) {
+    .on('info', function (msg: unknown) {
       logger.info('image-cc', msg);
     })
-    .on('debug', function (msg) {
+    .on('debug', function (msg: unknown) {
       logger.debug('image-cc', msg);
     });
 } else {
   logger.info('compute-cluster.disabled');
   imageCc = {
-    enqueue: function sameProcessEnqueue(msg, callback) {
-      require('./image-cc').compute(msg, function (res) {
+    enqueue: function sameProcessEnqueue(
+      msg: Variant,
+      callback: (err: Error | null, res: unknown) => void
+    ) {
+      require('./image-cc').compute(msg, function (res: unknown) {
         callback(null, res);
       });
     },
   };
 }
 
-function enqueue(msg) {
+function enqueue(msg: Variant) {
   return new Promise(function enqueuePromise(resolve, reject) {
-    imageCc.enqueue(msg, function (err, res) {
+    imageCc.enqueue(msg, function (err: Error | null, res: unknown) {
       if (err) {
         logger.error('process.error', err);
         reject(AppError.processingError(err));
@@ -67,9 +79,9 @@ function enqueue(msg) {
   });
 }
 
-export const image = function image(id, payload) {
+export const image = function image(id: string, payload: Readable) {
   return new Promise(function (resolve, reject) {
-    toArray(payload, function (err, arr) {
+    toArray(payload, function (err: Error | null, arr: Buffer[]) {
       if (err) {
         return reject(err);
       }
@@ -99,16 +111,18 @@ export const image = function image(id, payload) {
 
       resolve(
         Promise.all(
-          Object.keys(SIZES).map(function (variant) {
-            var size = SIZES[variant];
-            return enqueue({
-              id: id,
-              suffix: variant === 'default' ? '' : variant,
-              height: size.h,
-              width: size.w,
-              payload: buf,
-            });
-          })
+          (Object.keys(SIZES) as (keyof typeof SIZES)[]).map(
+            function (variant) {
+              var size = SIZES[variant];
+              return enqueue({
+                id: id,
+                suffix: variant === 'default' ? '' : variant,
+                height: size.h,
+                width: size.w,
+                payload: buf,
+              });
+            }
+          )
         )
       );
     });

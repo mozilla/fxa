@@ -9,7 +9,7 @@ import path = require('path');
 import Joi = require('joi');
 
 import { version } from '../../package.json';
-let commitHash, source;
+let commitHash: string | undefined, source: string | undefined;
 
 // See if config/version.json exists (part of rpm builds)
 try {

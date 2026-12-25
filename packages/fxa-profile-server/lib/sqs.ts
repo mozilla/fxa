@@ -4,8 +4,8 @@
 
 import { SQS } from '@aws-sdk/client-sqs';
 
-export = function (logger) {
-  function SQSSender(this: any, region, queueURL) {
+export = function (logger: Pick<Console, 'error'>) {
+  function SQSSender(this: any, region: string, queueURL: string) {
     if (region === '' || queueURL === '') {
       logger.error(
         'SQSSender.send',
@@ -19,24 +19,32 @@ export = function (logger) {
     this.queueUrl = queueURL;
   }
 
-  SQSSender.prototype.send = function (body) {
+  SQSSender.prototype.send = function (body: unknown) {
     if (!this.sqs) {
       return;
     }
     return new Promise(
-      function (this: any, resolve, reject) {
+      function (
+        this: any,
+        resolve: (data: unknown) => void,
+        reject: (err: Error) => void
+      ) {
         var params = {
           MessageBody: JSON.stringify({ Message: JSON.stringify(body) }),
           QueueUrl: this.queueUrl,
         };
-        this.sqs.sendMessage(params, function (err, data) {
-          err ? reject(err) : resolve(data);
-        });
+        this.sqs.sendMessage(
+          params,
+          function (err: Error | null, data: unknown) {
+            err ? reject(err) : resolve(data);
+          }
+        );
       }.bind(this)
     ).catch(function (err) {
       logger.error('SQSSender.send', { op: 'send', body: body, err: err });
     });
   };
 
-  return SQSSender;
+  return SQSSender as typeof SQSSender &
+    (new (region: string, queueURL: string) => any);
 };

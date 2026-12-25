@@ -63,13 +63,23 @@ function AppError(
     this.output.payload[keys[i]] = extra?.[keys[i]];
   }
 }
+type AppErrorClass = typeof AppError &
+  (new (
+    options: AppErrorOptions,
+    extra?: Record<string, any> | null,
+    headers?: Record<string, any>
+  ) => AppError);
 util.inherits(AppError, Error);
 
 AppError.prototype.toString = function () {
   return 'Error: ' + this.message;
 };
 
-AppError.prototype.header = function (name, value) {
+AppError.prototype.header = function (
+  this: AppError,
+  name: string,
+  value: unknown
+) {
   this.output.headers[name] = value;
 };
 
@@ -96,7 +106,7 @@ AppError.from = function from(
   var message =
     safe.message || (obj instanceof Error ? obj.message : undefined);
 
-  var err = new AppError(
+  var err = new (AppError as AppErrorClass)(
     {
       code: code,
       errno: errno,
@@ -116,7 +126,7 @@ AppError.from = function from(
   return err;
 };
 
-AppError.translate = function translate(response): AppError {
+AppError.translate = function translate(response: any): AppError {
   if (response instanceof (AppError as any)) {
     return response;
   }
@@ -126,7 +136,7 @@ AppError.translate = function translate(response): AppError {
   if (payload.validation) {
     error = AppError.invalidRequestParameter(payload.validation);
   } else {
-    error = new AppError({
+    error = new (AppError as AppErrorClass)({
       message: payload.message,
       code: payload.statusCode,
       error: payload.error,
@@ -139,7 +149,7 @@ AppError.translate = function translate(response): AppError {
 };
 
 AppError.notFound = function notFound(): AppError {
-  return new AppError({
+  return new (AppError as AppErrorClass)({
     code: 404,
     error: 'Bad Request',
     message: 'Not Found',
@@ -147,7 +157,7 @@ AppError.notFound = function notFound(): AppError {
 };
 
 AppError.unauthorized = function unauthorized(msg?: string): AppError {
-  return new AppError(
+  return new (AppError as AppErrorClass)(
     {
       code: 401,
       error: 'Bad Request',
@@ -161,7 +171,7 @@ AppError.unauthorized = function unauthorized(msg?: string): AppError {
 };
 
 AppError.deprecated = function unauthorized(msg?: string): AppError {
-  return new AppError({
+  return new (AppError as AppErrorClass)({
     code: 410,
     error: 'Gone',
     message: 'This endpoint is no longer supported',
@@ -171,7 +181,7 @@ AppError.deprecated = function unauthorized(msg?: string): AppError {
 AppError.invalidRequestParameter = function invalidRequestParameter(
   val?: unknown
 ): AppError {
-  return new AppError(
+  return new (AppError as AppErrorClass)(
     {
       code: 400,
       error: 'Bad Request',
@@ -187,7 +197,7 @@ AppError.invalidRequestParameter = function invalidRequestParameter(
 AppError.unsupportedProvider = function unsupportedProvider(
   url?: unknown
 ): AppError {
-  return new AppError(
+  return new (AppError as AppErrorClass)(
     {
       code: 400,
       error: 'Bad Request',
@@ -201,7 +211,7 @@ AppError.unsupportedProvider = function unsupportedProvider(
 };
 
 AppError.requestBlocked = function (): AppError {
-  return new AppError({
+  return new (AppError as AppErrorClass)({
     code: 400,
     error: 'Request blocked',
     errno: 125,
@@ -213,7 +223,7 @@ AppError.tooManyRequests = function (retryAfter?: number): AppError {
   if (!retryAfter) {
     retryAfter = 30;
   }
-  return new AppError(
+  return new (AppError as AppErrorClass)(
     {
       code: 429,
       error: 'Too Many Requests',
@@ -230,7 +240,7 @@ AppError.tooManyRequests = function (retryAfter?: number): AppError {
 };
 
 AppError.processingError = function processingError(res?: unknown): AppError {
-  var err = new AppError({
+  var err = new (AppError as AppErrorClass)({
     code: 500,
     error: 'Internal Server Error',
     errno: 103,
@@ -241,7 +251,7 @@ AppError.processingError = function processingError(res?: unknown): AppError {
 };
 
 AppError.oauthError = function oauthError(err?: unknown): AppError {
-  return new AppError(
+  return new (AppError as AppErrorClass)(
     {
       code: 503,
       error: 'Service Unavailable',
@@ -255,7 +265,7 @@ AppError.oauthError = function oauthError(err?: unknown): AppError {
 };
 
 AppError.authError = function authError(err?: unknown): AppError {
-  return new AppError(
+  return new (AppError as AppErrorClass)(
     {
       code: 503,
       error: 'Service Unavailable',
@@ -268,4 +278,4 @@ AppError.authError = function authError(err?: unknown): AppError {
   );
 };
 
-export = AppError;
+export = AppError as AppErrorClass;

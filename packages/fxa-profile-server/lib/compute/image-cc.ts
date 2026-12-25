@@ -13,14 +13,23 @@ const CONTENT_TYPE_PNG = 'image/png';
 
 logger.info('worker.config', { config: config.get('img') });
 
-function processImage(src, width, height) {
+type ComputeMessage = {
+  id: string;
+  suffix: string;
+  width: number;
+  height: number;
+  payload: Buffer;
+};
+type ComputeResult = { id: string; error?: string };
+
+function processImage(src: Buffer, width: number, height: number) {
   return sharp(src)
     .resize(width, height, { withoutEnlargement: true })
     .png()
     .toBuffer();
 }
 
-function compute(msg: any, callback: (res: any) => void) {
+function compute(msg: ComputeMessage, callback: (res: ComputeResult) => void) {
   var id = msg.id;
   var variant = msg.suffix || 'default';
   var suffix = msg.suffix ? '_' + msg.suffix : '';
@@ -50,11 +59,11 @@ function compute(msg: any, callback: (res: any) => void) {
 }
 export { compute };
 
-function response(res) {
-  (process.send as (message: any) => boolean)(res);
+function response(res: ComputeResult) {
+  (process.send as (message: ComputeResult) => boolean)(res);
 }
 
-process.on('message', function onMessage(msg: any) {
+process.on('message', function onMessage(msg: ComputeMessage) {
   logger.debug('onMessage', msg.id);
   compute(msg, response);
 });

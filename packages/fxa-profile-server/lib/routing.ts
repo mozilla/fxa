@@ -7,7 +7,7 @@ import configuration = require('./config');
 const config = configuration.getProperties();
 const version = config.api.version;
 
-function v(url) {
+function v(url: string) {
   return '/v' + version + url;
 }
 export = [

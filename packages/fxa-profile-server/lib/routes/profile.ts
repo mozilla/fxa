@@ -16,14 +16,14 @@ const logger = loggerFactory('routes.profile');
 const monogramUrl = config.get('publicUrl');
 const ALPHANUMERIC = /^[a-zA-Z0-9]/;
 
-function computeEtag(profile) {
+function computeEtag(profile: unknown) {
   if (profile) {
     return crypto.hash('sha1', JSON.stringify(profile), 'hex');
   }
   return false;
 }
 
-function nextAvatar(result) {
+function nextAvatar(result: Record<string, any>) {
   if (
     result.avatar &&
     (result.avatarDefault || result.avatar.startsWith(monogramUrl))
@@ -49,7 +49,11 @@ function nextAvatar(result) {
 // Whether monograms should be persisted at all is under review in FXA-14383:
 // `/v1/avatar` cannot compute one, so this row is the only way a monogram
 // reaches a `profile:avatar`-only client.
-async function changeAvatar(avatarUrl, uid, selectedAvatar) {
+async function changeAvatar(
+  avatarUrl: string,
+  uid: string,
+  selectedAvatar?: { id: Buffer; url: string }
+) {
   if (avatarUrl === avatarShared.DEFAULT_AVATAR.avatar) {
     await db.deleteUserAvatars(uid);
     return;
@@ -96,7 +100,7 @@ export = {
     const server = req.server;
     const creds: Record<string, any> = req.auth.credentials;
 
-    function createResponse(response) {
+    function createResponse(response: any) {
       const { value, cached, report } = response;
       const result = value;
       // `profileChangedAt` is an internal implementation detail that we don't

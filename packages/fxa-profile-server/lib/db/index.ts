@@ -12,45 +12,48 @@ const klass =
     ? require('./mysql')
     : require('./memory');
 
+type Db = { [method: string]: (...args: any[]) => Promise<any> };
+
 /**
  * Ensure that the database contains references
  * for all the avatar providers mentioned in config.
  */
-function initializeProvidersFromConfig(store) {
+function initializeProvidersFromConfig(store: Db) {
   var providers = Object.keys(config.get('img.providers'));
   logger.debug('providers.from-config', { providers: providers });
   return Promise.all(
     providers.map((name) => {
-      return store.getProviderByName(name).then((provider) => {
-        if (provider) {
-          logger.debug('providers.exists', { name: name });
-        } else {
-          return store.addProvider(name);
-        }
-      });
+      return store
+        .getProviderByName(name)
+        .then((provider: unknown): Promise<unknown> | void => {
+          if (provider) {
+            logger.debug('providers.exists', { name: name });
+          } else {
+            return store.addProvider(name);
+          }
+        });
     })
   );
 }
 
-type Db = { [method: string]: (...args: any[]) => Promise<any> };
 const db: Db = {};
 
-let driverPromise;
-let driver;
+let driverPromise: Promise<Db> | null;
+let driver: Db | null;
 
 /**
  * Return a promise of a database instance,
  * using the existing instance if available
  * but creating a new one if necessary.
  */
-function withDriver() {
+function withDriver(): Promise<Db> {
   if (driver) {
     return Promise.resolve(driver);
   }
   if (driverPromise) {
     return driverPromise;
   }
-  let connectPromise;
+  let connectPromise: Promise<Db>;
   if (config.get('db.driver') === 'mysql') {
     connectPromise = klass.connect(config.get('mysql'));
   } else {
@@ -103,7 +106,7 @@ db._teardown = function _teardown() {
  * through to the active db instance, creating it
  * if necessary.
  */
-function proxy(method) {
+function proxy(method: string) {
   return function proxied() {
     const args = arguments;
     return withDriver()
@@ -114,9 +117,9 @@ function proxy(method) {
             args: [].slice.call(args),
           });
         }
-        let ret = driver[method].apply(driver, args);
+        let ret = driver[method].apply(driver, args as unknown as any[]);
         if (logger.isEnabledFor(logger.VERBOSE)) {
-          ret = ret.then((val) => {
+          ret = ret.then((val: unknown) => {
             logger.verbose('proxied', { method: method, ret: val });
             return val;
           });

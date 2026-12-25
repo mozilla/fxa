@@ -8,7 +8,7 @@ import Server = require('../../lib/server');
 const version = config.get('api.version');
 const client: Record<string, any> = {};
 const api: Record<string, any> = {};
-let server;
+let server: any;
 
 async function create() {
   const wrap: Record<string, any> = {};
@@ -20,15 +20,15 @@ async function create() {
   return wrap;
 }
 
-function request(options) {
+function request(options: Record<string, any>) {
   return new Promise((resolve) => {
-    server.inject(options).then((res) => {
+    server.inject(options).then((res: unknown) => {
       return resolve(res);
     });
   });
 }
 
-function opts(options) {
+function opts(options: string | Record<string, any>) {
   if (typeof options === 'string') {
     options = { url: options };
   }
@@ -37,7 +37,9 @@ function opts(options) {
 
 async function expose() {
   ['GET', 'POST', 'PUT', 'DELETE'].forEach(function (method) {
-    client[method.toLowerCase()] = client[method] = async function (options) {
+    client[method.toLowerCase()] = client[method] = async function (
+      options: string | Record<string, any>
+    ) {
       options = opts(options);
       options.method = method;
       return request(options);
@@ -45,7 +47,7 @@ async function expose() {
   });
 
   Object.keys(client).forEach(function (key) {
-    api[key] = function api(options) {
+    api[key] = function api(options: string | Record<string, any>) {
       options = opts(options);
       options.url = '/v' + version + options.url;
       return client[key](options);

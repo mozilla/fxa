@@ -16,19 +16,19 @@ if (!fs.existsSync(PUBLIC_DIR)) {
   throw new Error('PUBLIC_DIR does not exist: ' + PUBLIC_DIR);
 }
 
-function LocalDriver(this: any, options?) {
+function LocalDriver(this: any, options?: unknown) {
   var env = config.get('env');
   if (env !== 'development' && env !== 'test') {
     logger.warn('sanity-check', 'using img.local driver with non-dev env!');
   }
 }
 
-LocalDriver.connect = function localConnect(options) {
-  return Promise.resolve(new LocalDriver(options));
+LocalDriver.connect = function localConnect(options?: unknown) {
+  return Promise.resolve(new (LocalDriver as any)(options));
 };
 
 LocalDriver.prototype = {
-  upload: function localUpload(name, buf) {
+  upload: function localUpload(name: string, buf: Buffer) {
     return new Promise(function uploadPromise(resolve, reject) {
       var dir = PUBLIC_DIR;
       logger.debug('upload.start', name);
@@ -47,7 +47,7 @@ LocalDriver.prototype = {
     });
   },
 
-  delete: function localDelete(key) {
+  delete: function localDelete(key: string) {
     return new Promise(function deletePromise(resolve, reject) {
       var dir = PUBLIC_DIR;
       logger.debug('delete.start', key);

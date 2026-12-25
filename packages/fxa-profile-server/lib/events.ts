@@ -15,8 +15,10 @@ import { hex as HEX_STRING } from './validate';
 const logger = loggerFactory('events');
 const config = configuration.getProperties();
 
-export = function (server) {
-  function getUserId(message) {
+type ProfileEvent = { event: string; uid: string; del: () => void };
+
+export = function (server: { methods: Record<string, any> }) {
+  function getUserId(message: ProfileEvent) {
     var userId = message.uid.split('@')[0];
     if (!HEX_STRING.test(userId)) {
       message.del();
@@ -27,7 +29,7 @@ export = function (server) {
     return userId;
   }
 
-  function deleteUser(message) {
+  function deleteUser(message: ProfileEvent) {
     var userId = getUserId(message);
     return Promise.all([
       db
@@ -46,7 +48,7 @@ export = function (server) {
     });
   }
 
-  function primaryEmailChanged(message) {
+  function primaryEmailChanged(message: ProfileEvent) {
     var userId = getUserId(message);
     return Promise.resolve()
       .then(() => {
@@ -56,7 +58,7 @@ export = function (server) {
           .then(() => {
             logger.info('primaryEmailChanged:cacheCleared', { uid: userId });
           })
-          .catch((err) => {
+          .catch((err: Error) => {
             logger.error('primaryEmailChanged:cacheClearFailed', err);
           });
       })
@@ -65,7 +67,7 @@ export = function (server) {
       });
   }
 
-  function profileDataChange(message) {
+  function profileDataChange(message: ProfileEvent) {
     var userId = getUserId(message);
     return Promise.resolve()
       .then(function () {
@@ -75,7 +77,7 @@ export = function (server) {
           .then(() => {
             logger.info('profileDataChange:cacheCleared', { uid: userId });
           })
-          .catch((err) => {
+          .catch((err: Error) => {
             logger.error('profileDataChange:cacheClearFailed', err);
           });
       })
@@ -84,7 +86,7 @@ export = function (server) {
       });
   }
 
-  function onData(message) {
+  function onData(message: ProfileEvent) {
     logger.verbose('data', message);
     var messageEvent = message.event;
     return Promise.resolve()
@@ -112,7 +114,7 @@ export = function (server) {
       );
   }
 
-  function onError(err) {
+  function onError(err: Error) {
     logger.error('accountEvent', err);
   }
 

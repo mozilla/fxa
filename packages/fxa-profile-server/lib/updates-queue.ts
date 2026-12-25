@@ -14,7 +14,7 @@ const profileUpdatedQueue = new SQSSender(
   config.get('authServerMessaging.profileUpdatesQueueUrl')
 );
 
-function notifyProfileUpdated(uid) {
+function notifyProfileUpdated(uid: Buffer | string) {
   return profileUpdatedQueue.send({ uid: uid.toString('hex') });
 }
 

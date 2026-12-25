@@ -12,7 +12,7 @@ import pngparse = require('pngparse');
 
 import { SIZES } from '../../../lib/img';
 
-function jsonParse(content) {
+function jsonParse(content: string) {
   try {
     return JSON.parse(content);
   } catch (e) {
@@ -20,9 +20,12 @@ function jsonParse(content) {
   }
 }
 
-function isValidPng(image, cb) {
+function isValidPng(
+  image: Buffer,
+  cb: (err: Error | null, data?: any) => void
+) {
   // must parse ok, and be expected pixel dimensions
-  pngparse.parseBuffer(image, function (err, data) {
+  pngparse.parseBuffer(image, function (err: Error | null, data: any) {
     if (err) {
       return cb(err);
     }
@@ -38,7 +41,7 @@ function isValidPng(image, cb) {
   });
 }
 
-function Avatar(this: any, options) {
+function Avatar(this: any, options: Record<string, any>) {
   events.EventEmitter.call(this);
   options = options || {};
 
@@ -74,7 +77,9 @@ Avatar.prototype.log = function avatarLog(
   process.stderr.write(util.format.apply(null, args.concat('\n')));
 };
 
-Avatar.prototype.upload = async function avatarUpload(options) {
+Avatar.prototype.upload = async function avatarUpload(
+  options: Record<string, any>
+) {
   var transactionid = options.transactionid || 'no-transaction-id';
   this.log('start:upload      -> %s %s', transactionid, this.host);
 
@@ -122,14 +127,16 @@ Avatar.prototype.upload = async function avatarUpload(options) {
   return this.emit('complete:upload', result);
 };
 
-Avatar.prototype.download = async function avatarDownload(options) {
+Avatar.prototype.download = async function avatarDownload(
+  options: Record<string, any>
+) {
   var transactionid = options.transactionid || 'no-transaction-id';
   var startTime = Date.now();
   var self = this;
 
   this.log('start:download    -> %s', options.url);
 
-  var res, body;
+  var res: Response, body: Buffer;
   try {
     res = await fetch(options.url);
     body = Buffer.from(await res.arrayBuffer());
@@ -159,7 +166,7 @@ Avatar.prototype.download = async function avatarDownload(options) {
     return this.emit('error', result);
   }
 
-  isValidPng(body, function (err /*, data */) {
+  isValidPng(body, function (err: Error | null /*, data */) {
     if (err) {
       result.error = err;
       return self.emit('error', result);
@@ -172,7 +179,9 @@ Avatar.prototype.download = async function avatarDownload(options) {
   });
 };
 
-Avatar.prototype.delete = async function avatarDelete(options) {
+Avatar.prototype.delete = async function avatarDelete(
+  options: Record<string, any>
+) {
   var transactionid = options.transactionid || 'no-transaction-id';
   var startTime = Date.now();
 
@@ -222,4 +231,4 @@ Avatar.prototype.delete = async function avatarDelete(options) {
   return this.emit('complete:delete', result);
 };
 
-export = Avatar;
+export = Avatar as typeof Avatar & (new (options: Record<string, any>) => any);

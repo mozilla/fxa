@@ -2,6 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+import type { Request } from '@hapi/hapi';
 import { scopeSetHelpers as ScopeSet } from '@fxa/accounts/oauth';
 
 import batch = require('./batch');
@@ -26,8 +27,8 @@ const CACHEABLE_SCOPES = [
   SCOPE_UNTRUSTED.getScopeValues(),
 ];
 
-function getProfileCacheKey(req) {
-  const creds = req.auth.credentials;
+function getProfileCacheKey(req: Request) {
+  const creds: Record<string, any> = req.auth.credentials;
   // We stash the result on the request object to avoid doing these checks multiple times.
   // eslint-disable-next-line no-prototype-builtins
   if (!creds.hasOwnProperty('_fxaProfileCacheKey')) {
@@ -55,13 +56,16 @@ function getProfileCacheKey(req) {
   return creds._fxaProfileCacheKey;
 }
 
-export = function profileCache(server, options) {
+export = function profileCache(
+  server: any,
+  options: { expiresIn: number; generateTimeout: number }
+) {
   // Fetch all available profile data given the scopes on the request,
   // using cached data if possible.
 
   server.method(
     'profileCache.get',
-    (req, flags) => {
+    (req: Request, flags: { ttl?: number }) => {
       return batch(req, {
         '/v1/_core_profile': true,
         '/v1/uid': true,
@@ -83,14 +87,14 @@ export = function profileCache(server, options) {
         // As of Hapi 17 we must set 'getDecoratedValue' to get information about the cache result
         getDecoratedValue: true,
       },
-      generateKey: (req) => {
+      generateKey: (req: Request) => {
         return getProfileCacheKey(req) || 'can-not-cache';
       },
     }
   );
 
   // Drop any cached profile data for the given user.
-  server.method('profileCache.drop', async (uid) => {
+  server.method('profileCache.drop', async (uid: string) => {
     // To work transparently with hapi's caching and `getProfileCacheKey` above,
     // we make a bunch of synthetic request objects on which to drop the
     // cache, one for each possible set of scopes in the cache.

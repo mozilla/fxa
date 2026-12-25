@@ -423,7 +423,10 @@ conf.validate(options);
 
 // Recursively replace values of fields flagged `sensitive: true` in the schema
 // so secrets (DB/Redis passwords, bearer token) never reach the startup log.
-function maskSensitive(properties, schemaProps) {
+function maskSensitive(
+  properties: Record<string, any>,
+  schemaProps: Record<string, any>
+) {
   if (!properties || !schemaProps) {
     return;
   }

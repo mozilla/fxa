@@ -21,16 +21,16 @@ if (!/^[a-zA-Z0-9_\-]+$/.test(PUBLIC_BUCKET)) {
   throw new Error('Illegal Bucket Name: ' + PUBLIC_BUCKET);
 }
 
-function AwsDriver(this: any, options?) {
+function AwsDriver(this: any, options?: unknown) {
   this._s3 = new S3({ region: PUBLIC_REGION });
 }
 
-AwsDriver.connect = function awsConnect(options) {
-  return Promise.resolve(new AwsDriver(options));
+AwsDriver.connect = function awsConnect(options?: unknown) {
+  return Promise.resolve(new (AwsDriver as any)(options));
 };
 
 AwsDriver.prototype = {
-  upload: function awsUpload(key, buf, contentType) {
+  upload: function awsUpload(key: string, buf: Buffer, contentType?: string) {
     var s3 = this._s3;
     var bucket = PUBLIC_BUCKET;
     return new Promise(function (resolve, reject) {
@@ -43,7 +43,7 @@ AwsDriver.prototype = {
           CacheControl: CACHE_CONTROL_HEADER,
           ContentType: contentType || CONTENT_TYPE_PNG,
         },
-        function (err, data) {
+        function (err: Error | null, data: unknown) {
           if (err) {
             reject(err);
           } else {
@@ -55,7 +55,7 @@ AwsDriver.prototype = {
     });
   },
 
-  delete: function awsDelete(key) {
+  delete: function awsDelete(key: string) {
     var s3 = this._s3;
     var bucket = PUBLIC_BUCKET;
     return new Promise(function (resolve, reject) {
@@ -67,7 +67,7 @@ AwsDriver.prototype = {
             Objects: [{ Key: key }],
           },
         },
-        function (err, data) {
+        function (err: Error | null, data: unknown) {
           if (err) {
             reject(err);
           } else {

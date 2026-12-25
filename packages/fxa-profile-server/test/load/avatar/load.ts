@@ -7,11 +7,11 @@
 /*jshint -W116*/ import util = require('util');
 import crypto = require('crypto');
 import { program } from 'commander';
-var options;
+var options: any;
 import Avatar = require('./avatar');
 
-var transactions = {},
-  avatar;
+var transactions: Record<string, string> = {},
+  avatar: any;
 
 var stats = {
   uploads: {
@@ -34,7 +34,7 @@ var stats = {
   },
 };
 
-function updateStats(type, info) {
+function updateStats(type: 'uploads' | 'downloads' | 'deletes', info: any) {
   var element = stats[type];
   element.count++;
   element.bytes += info.bytes;
@@ -73,7 +73,7 @@ function reportStats() {
   );
 }
 
-function intParse(string, defvalue) {
+function intParse(string: string, defvalue: number) {
   var intvalue = parseInt(string, 10);
   if (typeof intvalue === 'number') {
     return intvalue;
@@ -149,7 +149,7 @@ function startUpload() {
   }
 })();
 
-avatar.on('error', function onError(error) {
+avatar.on('error', function onError(error: any) {
   log(
     'error: %s %s %s',
     error.transactionid,
@@ -163,7 +163,7 @@ avatar.on('error', function onError(error) {
   startUpload();
 });
 
-avatar.on('complete:upload', function onCompleteUpload(info) {
+avatar.on('complete:upload', function onCompleteUpload(info: any) {
   if (options.verbose) {
     var activeCount = Object.keys(transactions).length;
     log(
@@ -185,7 +185,7 @@ avatar.on('complete:upload', function onCompleteUpload(info) {
   });
 });
 
-avatar.on('complete:download', function onCompleteDownload(info) {
+avatar.on('complete:download', function onCompleteDownload(info: any) {
   if (options.verbose) {
     var activeCount = Object.keys(transactions).length;
     log(
@@ -210,7 +210,7 @@ avatar.on('complete:download', function onCompleteDownload(info) {
   }
 });
 
-avatar.on('complete:delete', function onCompleteDelete(info) {
+avatar.on('complete:delete', function onCompleteDelete(info: any) {
   if (options.verbose) {
     var activeCount = Object.keys(transactions).length;
     log(

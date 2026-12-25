@@ -7,7 +7,8 @@ import config = require('../config');
 // mozlog@3 depends on intel@1.x which calls util.isError(), removed in Node 24.
 // Polyfill it before mozlog/intel loads. util is a singleton so this applies globally.
 import util = require('util');
-if (!(util as any).isError) (util as any).isError = (e) => e instanceof Error;
+if (!(util as any).isError)
+  (util as any).isError = (e: unknown) => e instanceof Error;
 
 import mozlog = require('mozlog');
 

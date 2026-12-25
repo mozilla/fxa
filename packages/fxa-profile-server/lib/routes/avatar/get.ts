@@ -12,7 +12,7 @@ import avatarShared = require('./_shared');
 
 const logger = loggerFactory('routes.avatar.get');
 
-async function avatarOrDefault(uid) {
+async function avatarOrDefault(uid: unknown) {
   const avatar = await db.getSelectedAvatar(uid);
   if (avatar) {
     return {

@@ -2,12 +2,12 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { SQS } from '@aws-sdk/client-sqs';
+import { SQS, type Message } from '@aws-sdk/client-sqs';
 
 import { inherits } from 'util';
 import { EventEmitter } from 'events';
 
-function Sink(this: any, region, url) {
+function Sink(this: any, region: string, url: string) {
   this.sqs = new SQS({
     region: region,
   });
@@ -19,13 +19,13 @@ function Sink(this: any, region, url) {
 }
 inherits(Sink, EventEmitter);
 
-function messageDeleted(this: any, err) {
+function messageDeleted(this: any, err: Error | null) {
   if (err) {
     this.emit('error', err);
   }
 }
 
-function deleteMessage(this: any, message) {
+function deleteMessage(this: any, message: Message) {
   this.sqs.deleteMessage(
     {
       QueueUrl: this.url,
@@ -35,7 +35,11 @@ function deleteMessage(this: any, message) {
   );
 }
 
-function messageReceived(this: any, err, data) {
+function messageReceived(
+  this: any,
+  err: Error | null,
+  data: { Messages?: any[] }
+) {
   if (err) {
     return this.errorReceived(err);
   }
@@ -56,7 +60,7 @@ function messageReceived(this: any, err, data) {
   this.fetch();
 }
 
-Sink.prototype.errorReceived = function (err) {
+Sink.prototype.errorReceived = function (err: Error) {
   clearTimeout(this.errTimer);
   this.errTimer = setTimeout(this.fetch.bind(this), 2000);
   this.emit('error', err);
@@ -74,4 +78,4 @@ Sink.prototype.fetch = function () {
   );
 };
 
-export = Sink;
+export = Sink as typeof Sink & (new (region: string, url: string) => any);

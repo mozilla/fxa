@@ -5,8 +5,8 @@
 // This is an abbreviated version of the function from
 // fxa-auth-server/lib/routes/utils/subscriptions.js
 export const determineClientVisibleSubscriptionCapabilities = function (
-  clientId,
-  allCapabilities
+  clientId: string,
+  allCapabilities: Record<string, string[]>
 ) {
   const capabilitiesToReveal = new Set([
     ...(allCapabilities['*'] || []),

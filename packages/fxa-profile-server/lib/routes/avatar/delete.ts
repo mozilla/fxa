@@ -36,7 +36,7 @@ export = {
     }
 
     const uid = req.auth.credentials.user as string;
-    let avatar, lookup;
+    let avatar: any, lookup;
 
     return req.server.methods.profileCache.drop(uid).then(() => {
       if (req.params.id) {
@@ -67,7 +67,7 @@ export = {
   },
 };
 
-function getAvatar(id, uid) {
+function getAvatar(id: string, uid: string) {
   return db.getAvatar(id).then(function (avatar) {
     logger.debug('avatar', avatar);
     if (!avatar) {
@@ -80,7 +80,7 @@ function getAvatar(id, uid) {
   });
 }
 
-function getSelectedAvatar(uid) {
+function getSelectedAvatar(uid: string) {
   return db.getSelectedAvatar(uid).then(function (avatar) {
     if (avatar) {
       return avatar;

@@ -18,7 +18,7 @@ const WORKER_AVATAR_URL = new RegExp(
 );
 
 // Gather a request body, which may be a hapi payload stream on upload.
-async function readBody(body) {
+async function readBody(body: any) {
   if (body == null) {
     return Buffer.alloc(0);
   }
@@ -35,7 +35,7 @@ async function readBody(body) {
   return Buffer.concat(chunks);
 }
 
-function reply(status, body) {
+function reply(status: number, body: unknown) {
   const text = typeof body === 'string' ? body : JSON.stringify(body);
   return new Response(status === 204 || body == null ? null : text, {
     status,
@@ -44,7 +44,7 @@ function reply(status, body) {
   });
 }
 
-export = async function mock(options) {
+export = async function mock(options: { userid: string }) {
   const WORKER = await require('../../lib/server/worker').create();
 
   assert(options.userid);
@@ -56,7 +56,7 @@ export = async function mock(options) {
   // Each entry matches at most one request, and `done()` asserts it was used.
   let outstanding: any[] = [];
 
-  function intercept(spec) {
+  function intercept(spec: Record<string, any>) {
     const entry = Object.assign({ called: false }, spec);
     entry.done = function () {
       assert(entry.called, 'Mock never called: ' + spec.describe);
@@ -67,7 +67,8 @@ export = async function mock(options) {
 
   global.fetch = async function mockFetch(input, init) {
     init = init || {};
-    const reqUrl = typeof input === 'string' ? input : String(input.url);
+    const reqUrl =
+      typeof input === 'string' ? input : String((input as Request).url);
     const method = (init.method || 'GET').toUpperCase();
     const entry = outstanding.find(
       (e) => !e.called && e.method === method && e.matches(reqUrl)
@@ -79,32 +80,32 @@ export = async function mock(options) {
     return entry.respond(reqUrl, init);
   };
 
-  function interceptVerify(status, body) {
+  function interceptVerify(status: number, body: unknown) {
     return intercept({
       method: 'POST',
       describe: 'oauth /verify',
-      matches: (u) => u === OAUTH_VERIFY_URL,
+      matches: (u: string) => u === OAUTH_VERIFY_URL,
       respond: () => reply(status, body),
     });
   }
 
-  function interceptProfile(status, body) {
+  function interceptProfile(status: number, body: unknown) {
     return intercept({
       method: 'GET',
       describe: 'auth-server /account/profile',
-      matches: (u) => u === AUTH_PROFILE_URL,
+      matches: (u: string) => u === AUTH_PROFILE_URL,
       respond: () => reply(status, body),
     });
   }
 
   // Hands the uploaded bytes to the real worker, so the image pipeline still
   // runs and the resized files land where later assertions look for them.
-  function worker(bytes) {
+  function worker(bytes: number) {
     return intercept({
       method: 'POST',
       describe: 'image worker upload',
-      matches: (u) => WORKER_AVATAR_URL.test(u),
-      respond: async (reqUrl, init) => {
+      matches: (u: string) => WORKER_AVATAR_URL.test(u),
+      respond: async (reqUrl: string, init: RequestInit) => {
         const headers = new Headers(init.headers || {});
         assert.strictEqual(headers.get('content-type'), 'image/png');
         assert.strictEqual(headers.get('content-length'), String(bytes));
@@ -136,7 +137,7 @@ export = async function mock(options) {
       return interceptVerify(200, TOKEN_GOOD);
     },
 
-    token: function token(tok) {
+    token: function token(tok: unknown) {
       return interceptVerify(200, JSON.stringify(tok));
     },
 
@@ -144,28 +145,35 @@ export = async function mock(options) {
       return interceptVerify(500, null);
     },
 
-    email: function mockEmail(email) {
+    email: function mockEmail(email: unknown) {
       return interceptProfile(200, { email: email });
     },
 
-    subscriptions: function mockSubscriptions(subscriptions) {
+    subscriptions: function mockSubscriptions(subscriptions: unknown) {
       return interceptProfile(200, { subscriptions });
     },
 
-    profileChangedAt: function mockProfileChangedAt(email, profileChangedAt) {
+    profileChangedAt: function mockProfileChangedAt(
+      email: unknown,
+      profileChangedAt: unknown
+    ) {
       return interceptProfile(200, { email: email, profileChangedAt });
     },
 
-    emailFailure: function mockEmailFailure(body) {
+    emailFailure: function mockEmailFailure(body?: any) {
       body = body || {};
       return interceptProfile(body.code || 500, body);
     },
 
-    coreProfile: function mockEmail(body) {
+    coreProfile: function mockEmail(body: unknown) {
       return interceptProfile(200, body);
     },
 
-    workerFailure: function workerFailure(action, bytes, response) {
+    workerFailure: function workerFailure(
+      action: string,
+      bytes?: number,
+      response?: unknown
+    ) {
       if (action !== 'post' && action !== 'delete') {
         throw new Error('failure must be post or delete');
       }
@@ -175,8 +183,8 @@ export = async function mock(options) {
       return intercept({
         method: action.toUpperCase(),
         describe: 'image worker ' + action + ' failure',
-        matches: (u) => WORKER_AVATAR_URL.test(u),
-        respond: (reqUrl, init) => {
+        matches: (u: string) => WORKER_AVATAR_URL.test(u),
+        respond: (reqUrl: string, init: RequestInit) => {
           if (action === 'post') {
             const headers = new Headers(init.headers || {});
             assert.strictEqual(headers.get('content-type'), 'image/png');
@@ -187,7 +195,7 @@ export = async function mock(options) {
       });
     },
 
-    image: function image(bytes) {
+    image: function image(bytes: number) {
       worker(bytes);
     },
 
@@ -195,8 +203,8 @@ export = async function mock(options) {
       intercept({
         method: 'DELETE',
         describe: 'image worker delete',
-        matches: (u) => WORKER_AVATAR_URL.test(u),
-        respond: async (reqUrl) => {
+        matches: (u: string) => WORKER_AVATAR_URL.test(u),
+        respond: async (reqUrl: string) => {
           const res = await WORKER.inject({
             method: 'DELETE',
             url: new URL(reqUrl).pathname,
@@ -206,13 +214,13 @@ export = async function mock(options) {
       });
     },
 
-    log: function mockLog(logger, cb) {
+    log: function mockLog(logger: string, cb: (record: any) => boolean) {
       var root = require('../../lib/logging')();
       var log = require('../../lib/logging')(logger);
       log.setLevel('verbose');
       var isDone = false;
       var filter = {
-        filter: function (record) {
+        filter: function (record: any) {
           if (cb(record)) {
             isDone = true;
             log.removeFilter(filter);

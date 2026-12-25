@@ -2,6 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+import type { Readable } from 'stream';
 import AppError = require('./error');
 import config = require('./config');
 import loggerFactory = require('./logging');
@@ -13,7 +14,7 @@ const ACCEPT_ENCODING_HEADER = 'identity';
 
 // The worker replies with JSON, but keep a non-JSON body as text so the
 // error checks below still see it.
-function parseBody(text) {
+function parseBody(text: string) {
   try {
     return JSON.parse(text);
   } catch (e) {
@@ -21,7 +22,11 @@ function parseBody(text) {
   }
 }
 
-export const upload = async function upload(id, payload, headers) {
+export const upload = async function upload(
+  id: Buffer | string,
+  payload: Readable,
+  headers: Record<string, any>
+) {
   var url = WORKER_URL + '/a/' + id.toString('hex');
 
   // filter incoming headers
@@ -36,7 +41,7 @@ export const upload = async function upload(id, payload, headers) {
   // https://www.exratione.com/2014/07/nodejs-handling-uncertain-http-response-compression/
   worker_headers['accept-encoding'] = ACCEPT_ENCODING_HEADER;
 
-  payload.on('error', function (err) {
+  payload.on('error', function (err: Error) {
     logger.error('upload.payload.error', err);
   });
 
@@ -50,7 +55,7 @@ export const upload = async function upload(id, payload, headers) {
       headers: worker_headers,
       body: payload,
       duplex: 'half',
-    } as RequestInit);
+    } as unknown as RequestInit);
     body = parseBody(await res.text());
   } catch (err) {
     logger.error('upload.network.error', err);
@@ -70,7 +75,7 @@ export const upload = async function upload(id, payload, headers) {
   return body;
 };
 
-async function deleteAvatar(id) {
+async function deleteAvatar(id: Buffer | string) {
   var url = WORKER_URL + '/a/' + id.toString('hex');
   logger.verbose('delete', url);
 

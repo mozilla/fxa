@@ -6,7 +6,7 @@ import config = require('../../config');
 
 const FXA_URL_TEMPLATE = config.get('img.url');
 
-function fxaUrl(id) {
+function fxaUrl(id: string) {
   return FXA_URL_TEMPLATE.replace('{id}', id);
 }
 

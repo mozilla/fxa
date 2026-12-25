@@ -4,7 +4,8 @@
 
 import mysql = require('mysql2');
 import { promisify } from 'util';
-const buf = (v) => (Buffer.isBuffer(v) ? v : Buffer.from(v, 'hex'));
+type Id = Buffer | string;
+const buf = (v: Id): Buffer => (Buffer.isBuffer(v) ? v : Buffer.from(v, 'hex'));
 
 import AppError = require('../../error');
 import config = require('../../config');
@@ -15,14 +16,14 @@ const logger = loggerFactory('db.mysql');
 const REQUIRED_SQL_MODES = ['STRICT_ALL_TABLES', 'NO_ENGINE_SUBSTITUTION'];
 const REQUIRED_CHARSET = 'UTF8MB4_BIN';
 
-function MysqlStore(this: any, options) {
+function MysqlStore(this: any, options: Record<string, any>) {
   if (options.charset && options.charset !== REQUIRED_CHARSET) {
     logger.error('createDatabase.invalidCharset', { charset: options.charset });
     throw new Error('You cannot use any charset besides ' + REQUIRED_CHARSET);
   } else {
     options.charset = REQUIRED_CHARSET;
   }
-  options.typeCast = function (field, next) {
+  options.typeCast = function (field: any, next: () => unknown) {
     if (field.type === 'TINY' && field.length === 1) {
       return field.string() === '1';
     }
@@ -33,8 +34,11 @@ function MysqlStore(this: any, options) {
   this._pool = mysql.createPool(options);
 }
 
-MysqlStore.connect = function mysqlConnect(options) {
-  return Promise.resolve(new MysqlStore(options));
+type MysqlStoreClass = typeof MysqlStore &
+  (new (options: Record<string, any>) => any);
+
+MysqlStore.connect = function mysqlConnect(options: Record<string, any>) {
+  return Promise.resolve(new (MysqlStore as MysqlStoreClass)(options));
 };
 
 const Q_AVATAR_INSERT =
@@ -62,16 +66,16 @@ const Q_PROFILE_DISPLAY_NAME_GET =
   'SELECT displayName FROM profile ' + 'WHERE userId=?';
 const Q_PROFILE_DELETE = 'DELETE FROM profile WHERE userId=?';
 
-function firstRow(rows) {
+function firstRow(rows: any[]) {
   return rows[0];
 }
 
 MysqlStore.prototype = {
   ping: function ping() {
     logger.debug('ping');
-    return this._withConnection(function (conn) {
+    return this._withConnection(function (conn: any) {
       return new Promise<void>(function (resolve, reject) {
-        conn.ping(function (err) {
+        conn.ping(function (err: Error | null) {
           if (err) {
             logger.error('ping', err);
             reject(err);
@@ -83,11 +87,16 @@ MysqlStore.prototype = {
     });
   },
 
-  addAvatar: function addAvatar(id, uid, url, provider) {
+  addAvatar: function addAvatar(
+    id: Id,
+    uid: Id,
+    url: string,
+    provider: string
+  ) {
     id = buf(id);
     uid = buf(uid);
     var store = this;
-    return this.getProviderByName(provider).then(function (prov) {
+    return this.getProviderByName(provider).then(function (prov: any) {
       if (!prov) {
         throw AppError.unsupportedProvider(url);
       }
@@ -101,55 +110,55 @@ MysqlStore.prototype = {
     });
   },
 
-  getAvatar: function getAvatar(id) {
+  getAvatar: function getAvatar(id: Id) {
     return this._readOne(Q_AVATAR_GET, [buf(id)]);
   },
 
-  getSelectedAvatar: function getSelectedAvatar(uid) {
+  getSelectedAvatar: function getSelectedAvatar(uid: Id) {
     return this._readOne(Q_SELECTED_AVATAR, [buf(uid)]);
   },
 
-  deleteAvatar: function deleteAvatar(id) {
+  deleteAvatar: function deleteAvatar(id: Id) {
     return this._write(Q_AVATAR_DELETE, [buf(id)]);
   },
 
-  deleteUserAvatars: function deleteUserAvatars(uid) {
+  deleteUserAvatars: function deleteUserAvatars(uid: Id) {
     return this._write(Q_USER_AVATARS_DELETE, [buf(uid)]);
   },
 
-  addProvider: function addProvider(name) {
+  addProvider: function addProvider(name: string) {
     return this._write(Q_PROVIDER_INSERT, [name]);
   },
 
-  getProviderByName: function getProviderByName(name) {
+  getProviderByName: function getProviderByName(name: string) {
     return this._readOne(Q_PROVIDER_GET_BY_NAME, [name]);
   },
 
-  getProviderById: function getProviderById(id) {
+  getProviderById: function getProviderById(id: number) {
     return this._readOne(Q_PROVIDER_GET_BY_ID, [id]);
   },
 
-  setDisplayName: function setDisplayName(uid, displayName) {
+  setDisplayName: function setDisplayName(uid: Id, displayName: string) {
     return this._write(Q_PROFILE_DISPLAY_NAME_UPDATE, [buf(uid), displayName]);
   },
 
-  getDisplayName: function getDisplayName(uid) {
+  getDisplayName: function getDisplayName(uid: Id) {
     return this._readOne(Q_PROFILE_DISPLAY_NAME_GET, [buf(uid)]);
   },
 
-  removeProfile: function removeProfile(uid) {
+  removeProfile: function removeProfile(uid: Id) {
     return this._write(Q_PROFILE_DELETE, [buf(uid)]);
   },
 
-  _write: function _write(sql, params) {
+  _write: function _write(sql: string, params?: unknown[]) {
     return this._query(sql, params);
   },
 
-  _read: function _read(sql, params) {
+  _read: function _read(sql: string, params?: unknown[]) {
     return this._query(sql, params);
   },
 
-  _readOne: function _readOne(sql, params) {
+  _readOne: function _readOne(sql: string, params?: unknown[]) {
     return this._read(sql, params).then(firstRow);
   },
 
@@ -196,7 +205,9 @@ MysqlStore.prototype = {
   },
 
   // Release the connection once `fn` settles, whatever the outcome.
-  _withConnection: async function _withConnection(fn) {
+  _withConnection: async function _withConnection(
+    fn: (conn: any) => Promise<unknown>
+  ) {
     const conn = await this._getConnection();
     try {
       return await fn(conn);
@@ -205,23 +216,27 @@ MysqlStore.prototype = {
     }
   },
 
-  _query: function _query(sql, params) {
-    return this._withConnection(function (conn) {
+  _query: function _query(sql: string, params?: unknown[]) {
+    return this._withConnection(function (conn: any) {
       return new Promise(function (resolve, reject) {
-        conn.query(sql, params || [], function (err, results) {
-          if (err) {
-            reject(err);
-          } else {
-            resolve(results);
+        conn.query(
+          sql,
+          params || [],
+          function (err: Error | null, results: unknown) {
+            if (err) {
+              reject(err);
+            } else {
+              resolve(results);
+            }
           }
-        });
+        );
       });
     });
   },
 
   disconnect: function disconnect() {
     return new Promise<void>((resolve, reject) => {
-      this._pool.end((err) => {
+      this._pool.end((err: Error | null) => {
         if (err) {
           return reject(err);
         }
@@ -244,4 +259,4 @@ if (config.get('env') === 'test') {
   };
 }
 
-export = MysqlStore;
+export = MysqlStore as MysqlStoreClass;

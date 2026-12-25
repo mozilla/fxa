@@ -4,20 +4,20 @@
 
 import Static = require('../../lib/server/_static');
 
-function request(options) {
+function request(options: any) {
   return Static.create().then((server) => {
     return server.inject(options);
   });
 }
 
-function opts(options) {
+function opts(options: string | Record<string, any>) {
   if (typeof options === 'string') {
     options = { url: options };
   }
   return options;
 }
 
-export const get = function get(options) {
+export const get = function get(options: string | Record<string, any>) {
   options = opts(options);
   options.url = options.url.replace('http://localhost:1112', '');
   options.method = 'GET';

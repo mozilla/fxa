@@ -15,7 +15,9 @@ import summary = require('../logging/summary');
 const logger = loggerFactory('server.web');
 const config = configuration.getProperties();
 
-function trimLocale(header) {
+type RouteDefinition = { config: Record<string, any> };
+
+function trimLocale(header?: string) {
   if (!header) {
     return header;
   }
@@ -106,7 +108,7 @@ export const create = async function createServer() {
   });
   server.validator(require('joi'));
 
-  function reportSentryError(err, request) {
+  function reportSentryError(err: any, request: Hapi.Request) {
     if (!config.sentry || !config.sentry.dsn) {
       return;
     }
@@ -278,7 +280,7 @@ export const create = async function createServer() {
   var routes = require('../routing');
   if (isProd) {
     logger.info('production', 'Disabling response schema validation');
-    routes.forEach(function (route) {
+    routes.forEach(function (route: RouteDefinition) {
       delete route.config.response;
     });
   }
@@ -286,7 +288,7 @@ export const create = async function createServer() {
   // Expand the scope list on each route to include all super-scopes,
   // so that Hapi can easily check them via simple string comparison.
   routes = routes
-    .map(function (routeDefinition) {
+    .map(function (routeDefinition: RouteDefinition) {
       // create a copy of the route definition to avoid cross-unit test
       // contamination since we make local changes to the definition object.
       // Only route.config.auth.scope is mutated, so shallow-spread those
@@ -307,7 +309,7 @@ export const create = async function createServer() {
       }
       return route;
     })
-    .map(function (route) {
+    .map(function (route: RouteDefinition) {
       if (route.config.cache === undefined) {
         route.config.cache = {
           otherwise: 'private, no-cache, no-store, must-revalidate',
@@ -323,7 +325,7 @@ export const create = async function createServer() {
     var xff = (request.headers['x-forwarded-for'] || '').split(/\s*,\s*/);
     xff.push(request.info.remoteAddress);
     // Remove empty items from the list, in case of badly-formed header.
-    xff = xff.filter(function (x) {
+    xff = xff.filter(function (x: string) {
       return x;
     });
     // Skip over entries for our own infra, loadbalancers, etc.

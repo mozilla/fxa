@@ -30,7 +30,7 @@ function unique() {
   return crypto.randomBytes(16).toString('hex'); // eslint-disable-line fxa/async-crypto-random
 }
 
-var driver;
+var driver: any;
 function withDriver() {
   if (driver) {
     return Promise.resolve(driver);
@@ -41,22 +41,22 @@ function withDriver() {
   } else {
     p = klass.connect();
   }
-  return p.then(function (store) {
+  return p.then(function (store: any) {
     store.id = unique;
     logger.debug('connected', config.get('img.driver'));
     return (driver = store); // eslint-disable-line no-return-assign
   });
 }
 
-function proxy(method) {
+function proxy(method: string) {
   return function proxied() {
     var args = arguments;
     return withDriver()
-      .then(function withDriverProxiedThen(driver) {
+      .then(function withDriverProxiedThen(driver: any) {
         logger.verbose('proxied', { method: method, args: args.length });
         return driver[method].apply(driver, args);
       })
-      .catch(function (err) {
+      .catch(function (err: Error) {
         logger.error('proxied.error.' + method, err);
         throw err;
       });
@@ -64,7 +64,7 @@ function proxy(method) {
 }
 Object.keys(klass.prototype).forEach(function (key) {
   if (typeof klass.prototype[key] === 'function') {
-    img[key] = proxy(key);
+    img[key as 'upload' | 'delete'] = proxy(key);
   }
 });
 

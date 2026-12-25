@@ -4,7 +4,7 @@
 
 import Poolee = require('poolee');
 
-function parseUrl(url) {
+function parseUrl(url: string) {
   var match = /([a-zA-Z]+):\/\/(\S+)/.exec(url);
   if (match) {
     return {
@@ -15,7 +15,7 @@ function parseUrl(url) {
   throw new Error('url is invalid: ' + url);
 }
 
-function Pool(this: any, url, options?) {
+function Pool(this: any, url: string, options?: { timeout?: number }) {
   options = options || {};
   var parsedUrl = parseUrl(url);
   var protocol = require(parsedUrl.protocol);
@@ -26,7 +26,11 @@ function Pool(this: any, url, options?) {
   });
 }
 
-Pool.prototype.request = function (method, path, data) {
+Pool.prototype.request = function (
+  method: string,
+  path: string,
+  data?: unknown
+) {
   var poolee = this.poolee;
   return new Promise<any>(function (resolve, reject) {
     poolee.request(
@@ -38,7 +42,7 @@ Pool.prototype.request = function (method, path, data) {
         },
         data: data ? JSON.stringify(data) : undefined,
       },
-      function handleResponse(err, res, body) {
+      function handleResponse(err: Error | null, res: any, body: string) {
         var parsedBody = safeParse(body);
 
         if (err) {
@@ -65,7 +69,7 @@ Pool.prototype.request = function (method, path, data) {
   });
 };
 
-Pool.prototype.post = function (path, data) {
+Pool.prototype.post = function (path: string, data?: unknown) {
   return this.request('POST', path, data);
 };
 
@@ -91,7 +95,7 @@ Pool.prototype.close = function () {
 
 export = Pool;
 
-function safeParse(json) {
+function safeParse(json: string) {
   try {
     return JSON.parse(json);
   } catch (e) {}

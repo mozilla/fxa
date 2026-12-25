@@ -65,7 +65,7 @@ export const create = async function () {
         allow: ['image/png', 'image/jpeg'],
         maxBytes: config.img.uploads.maxSize,
       },
-      handler: async function upload(req) {
+      handler: async function upload(req: Hapi.Request) {
         logger.debug('worker.receive', {
           contentLength: req.headers['content-length'],
         });
@@ -81,7 +81,7 @@ export const create = async function () {
       validate: {
         params,
       },
-      handler: async function delete_(req) {
+      handler: async function delete_(req: Hapi.Request) {
         return Promise.all(
           Object.keys(SIZES).map(function (name) {
             if (name === 'default') {
