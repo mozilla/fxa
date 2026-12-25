@@ -412,12 +412,12 @@ const convictConf = convict({
   smtp: {
     api: {
       host: {
-        doc: 'host for test/mail_helper.js',
+        doc: 'host for test/mail_helper.ts',
         default: 'localhost',
         env: 'MAILER_HOST',
       },
       port: {
-        doc: 'port for test/mail_helper.js',
+        doc: 'port for test/mail_helper.ts',
         default: 9001,
         env: 'MAILER_PORT',
       },

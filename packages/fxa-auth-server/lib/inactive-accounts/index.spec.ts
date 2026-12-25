@@ -17,7 +17,7 @@ import {
 } from '../../test/fixtures/fxa-mailer';
 
 // Mock @fxa/shared/db/mysql/legacy/models/auth with real exports plus mock EmailBounce for chaining.
-// Must be before any require() that pulls this module (including test/mocks.js).
+// Must be before any require() that pulls this module (including test/mocks.ts).
 const _mockEmailBounce: any = {};
 function resetEmailBounceMock() {
   for (const method of ['query', 'where', 'whereIn', 'whereNull', 'join']) {

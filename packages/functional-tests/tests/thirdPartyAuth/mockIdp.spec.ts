@@ -5,7 +5,7 @@
 import { Page } from '@playwright/test';
 import { expect, test } from '../../lib/fixtures/standard';
 
-// See packages/fxa-auth-server/test/mock-idp/server.js. Only the local stack
+// See packages/fxa-auth-server/test/mock-idp/server.ts. Only the local stack
 // points the Google and Apple buttons and the auth-server at it.
 const MOCK_IDP_URL = 'http://localhost:9300';
 

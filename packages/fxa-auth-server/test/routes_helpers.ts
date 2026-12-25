@@ -2,9 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
-
-exports.getRoute = function (routes, path, method) {
+export const getRoute = function (routes, path, method) {
   let route = null;
 
   routes.some((r) => {
@@ -20,6 +18,7 @@ exports.getRoute = function (routes, path, method) {
 
       return true;
     }
+    return undefined;
   });
 
   return route;

@@ -46,4 +46,4 @@ async function deleteCollection(db, collectionRef, batchSize) {
   });
 }
 
-module.exports = { deepCopy, deleteCollection };
+export { deepCopy, deleteCollection };

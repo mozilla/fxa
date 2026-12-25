@@ -57,7 +57,7 @@ For each source file, read nearby test files and shared mocks to understand the 
 #    fxa-settings uses co-located *.test.tsx next to components)
 find packages/<pkg>/<src-dir> -maxdepth 2 \( -name '*.spec.ts' -o -name '*.test.ts' -o -name '*.test.tsx' \) | head -20
 
-# 2. Find shared mocks at the package root (e.g. packages/fxa-auth-server/test/mocks.js
+# 2. Find shared mocks at the package root (e.g. packages/fxa-auth-server/test/mocks.ts
 #    exposes mockDB, mockLog, mockMailer, mockPush, etc.)
 find packages/<pkg>/test -maxdepth 3 \( -iname 'mocks*' -o -iname 'mock-*' \) 2>/dev/null
 
@@ -72,7 +72,7 @@ grep -rn 'renderWithLocalizationProvider\|renderWithRouter' packages/fxa-setting
 Determine:
 - Framework in use — must be Jest. Flag if Mocha is present (legacy; no new Mocha tests).
 - Co-location convention: `*.spec.ts` (auth-server `lib/`) or `*.test.tsx` (fxa-settings)
-- Available shared mocks: `mockDB`, `mockLog`, `mockMailer`, `mockPush`, etc. from `test/mocks.js`
+- Available shared mocks: `mockDB`, `mockLog`, `mockMailer`, `mockPush`, etc. from `test/mocks.ts`
 - How `jest.mock()` is structured in this package
 
 ---

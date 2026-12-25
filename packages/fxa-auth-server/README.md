@@ -87,7 +87,7 @@ See the ["Emails" page in ecosystem platform](https://mozilla.github.io/ecosyste
 
 ### Local emails and codes
 
-Locally, emails are caught by [`test/mail_helper.js`](test/mail_helper.js) — a fake SMTP server that `yarn start` runs under pm2 as the `inbox` service. Rather than delivering anything, it logs the code or link from each email, so watch it while signing in or signing up:
+Locally, emails are caught by [`test/mail_helper.ts`](test/mail_helper.ts) — a fake SMTP server that `yarn start` runs under pm2 as the `inbox` service. Rather than delivering anything, it logs the code or link from each email, so watch it while signing in or signing up:
 
 ```sh
 pm2 logs inbox

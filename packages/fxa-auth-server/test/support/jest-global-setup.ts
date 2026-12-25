@@ -214,7 +214,7 @@ export default async function globalSetup(): Promise<void> {
       '@swc-node/register',
       '-r',
       'tsconfig-paths/register',
-      path.join(AUTH_SERVER_ROOT, 'test', 'mail_helper.js'),
+      path.join(AUTH_SERVER_ROOT, 'test', 'mail_helper.ts'),
     ],
     {
       cwd: AUTH_SERVER_ROOT,

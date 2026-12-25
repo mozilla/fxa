@@ -56,7 +56,7 @@ When simplifying test files, follow these patterns:
 ### Jest (preferred for all new tests)
 - Co-located `*.spec.ts` files next to source in `lib/`
 - Integration tests use `*.in.spec.ts` suffix in `test/remote/`
-- Use shared mocks from `test/mocks.js` (`mockDB()`, `mockLog()`, `mockMailer()`, `mockPush()`, etc.)
+- Use shared mocks from `test/mocks.ts` (`mockDB()`, `mockLog()`, `mockMailer()`, `mockPush()`, etc.)
 - `jest.mock()` with factory functions for module mocking (replaces `proxyquire`)
 - For parameterized tests: prefer `it.each()` over `forEach` wrapping `it()`
 - `clearMocks: true` is set only in the `fxa-auth-server` and `fxa-profile-server` Jest configs, so check the package's `jest.config.*` before you remove `jest.clearAllMocks()` from `beforeEach`

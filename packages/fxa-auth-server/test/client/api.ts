@@ -2,16 +2,14 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
-
-module.exports = (config) => {
+export = (config?: any) => {
   const EventEmitter = require('events').EventEmitter;
   const util = require('util');
 
   const tokens = require('../../lib/tokens')({ trace: function () {} }, config);
 
   util.inherits(ClientApi, EventEmitter);
-  function ClientApi(origin) {
+  function ClientApi(this: any, origin) {
     EventEmitter.call(this);
     this.origin = origin;
     this.baseURL = `${origin}/v1`;
@@ -21,7 +19,7 @@ module.exports = (config) => {
   ClientApi.prototype.Token = tokens;
 
   function hawkHeader(token, method, url, payload, offset) {
-    const verify = {
+    const verify: Record<string, any> = {
       credentials: token,
     };
     if (payload) {
@@ -166,7 +164,11 @@ module.exports = (config) => {
    *   {}
    *
    */
-  ClientApi.prototype.accountCreate = function (email, authPW, options = {}) {
+  ClientApi.prototype.accountCreate = function (
+    email,
+    authPW,
+    options: Record<string, any> = {}
+  ) {
     const url = `${this.baseURL}/account/create${getQueryString(options)}`;
     return this.doRequest(
       'POST',
@@ -196,7 +198,7 @@ module.exports = (config) => {
     wrapKb,
     wrapKbVersion2,
     clientSalt,
-    options = {}
+    options: Record<string, any> = {}
   ) {
     const url = `${this.baseURL}/account/create${getQueryString(options)}`;
 
@@ -409,7 +411,7 @@ module.exports = (config) => {
     accountResetTokenHex,
     authPW,
     headers,
-    options = {}
+    options: Record<string, any> = {}
   ) {
     const qs = getQueryString(options);
 
@@ -444,7 +446,7 @@ module.exports = (config) => {
     wrapKbVersion2,
     clientSalt,
     headers,
-    options = {}
+    options: Record<string, any> = {}
   ) {
     const qs = getQueryString(options);
 
@@ -455,7 +457,7 @@ module.exports = (config) => {
 
     return tokens.AccountResetToken.fromHex(accountResetTokenHex).then(
       (token) => {
-        const payload = {
+        const payload: Record<string, any> = {
           authPW: authPW.toString('hex'),
           authPWVersion2: authPWVersion2.toString('hex'),
           wrapKb: wrapKb.toString('hex'),
@@ -481,7 +483,7 @@ module.exports = (config) => {
     wrapKb,
     recoveryKeyId,
     headers,
-    options = {}
+    options: Record<string, any> = {}
   ) {
     const qs = getQueryString(options);
 
@@ -512,7 +514,7 @@ module.exports = (config) => {
     clientSalt,
     recoveryKeyId,
     headers,
-    options = {}
+    options: Record<string, any> = {}
   ) {
     const qs = getQueryString(options);
 
@@ -569,7 +571,7 @@ module.exports = (config) => {
 
   ClientApi.prototype.recoveryEmailResendCode = function (
     sessionTokenHex,
-    options = {}
+    options: Record<string, any> = {}
   ) {
     return tokens.SessionToken.fromHex(sessionTokenHex).then((token) => {
       return this.doRequest(
@@ -590,7 +592,7 @@ module.exports = (config) => {
   ClientApi.prototype.recoveryEmailVerifyCode = function (
     uid,
     code,
-    options = {}
+    options: Record<string, any> = {}
   ) {
     return this.doRequest(
       'POST',
@@ -644,7 +646,7 @@ module.exports = (config) => {
   ClientApi.prototype.accountCreateWithShortCode = async function (
     sessionTokenHex,
     code,
-    options = {}
+    options: Record<string, any> = {}
   ) {
     const token = await tokens.SessionToken.fromHex(sessionTokenHex);
     return this.doRequest(
@@ -675,7 +677,10 @@ module.exports = (config) => {
     return this.doRequest('POST', `${this.baseURL}/get_random_bytes`);
   };
 
-  ClientApi.prototype.changePasswordJWT = function (jwt, options = {}) {
+  ClientApi.prototype.changePasswordJWT = function (
+    jwt,
+    options: Record<string, any> = {}
+  ) {
     return this.doRequestWithBearerToken(
       'POST',
       `${this.baseURL}/mfa/password/change`,
@@ -736,7 +741,7 @@ module.exports = (config) => {
     headers,
     sessionToken
   ) {
-    const options = {};
+    const options: Record<string, any> = {};
 
     if (typeof sessionToken === 'string') {
       sessionToken = await tokens.SessionToken.fromHex(sessionToken);
@@ -746,7 +751,7 @@ module.exports = (config) => {
       passwordChangeTokenHex
     );
 
-    const requestData = {
+    const requestData: Record<string, any> = {
       authPW: authPW.toString('hex'),
       wrapKb: wrapKb.toString('hex'),
     };
@@ -776,7 +781,7 @@ module.exports = (config) => {
     headers,
     sessionToken
   ) {
-    const options = {};
+    const options: Record<string, any> = {};
 
     const token = await tokens.PasswordChangeToken.fromHex(
       passwordChangeTokenHex
@@ -786,7 +791,7 @@ module.exports = (config) => {
       sessionToken = await tokens.SessionToken.fromHex(sessionToken);
     }
 
-    const requestData = {
+    const requestData: Record<string, any> = {
       authPW: authPW.toString('hex'),
       authPWVersion2: authPWVersion2.toString('hex'),
       wrapKb: wrapKb.toString('hex'),
@@ -813,7 +818,7 @@ module.exports = (config) => {
 
   ClientApi.prototype.passwordForgotSendCode = function (
     email,
-    options = {},
+    options: Record<string, any> = {},
     lang
   ) {
     let headers = {};
@@ -838,7 +843,7 @@ module.exports = (config) => {
   ClientApi.prototype.passwordForgotResendCode = function (
     passwordForgotTokenHex,
     email,
-    options = {}
+    options: Record<string, any> = {}
   ) {
     return tokens.PasswordForgotToken.fromHex(passwordForgotTokenHex).then(
       (token) => {
@@ -911,7 +916,7 @@ module.exports = (config) => {
   ClientApi.prototype.passwordForgotVerifyOtp = function (
     email,
     code,
-    options = {}
+    options: Record<string, any> = {}
   ) {
     return this.doRequest(
       'POST',
@@ -1031,7 +1036,7 @@ module.exports = (config) => {
   };
 
   ClientApi.prototype.sessionDestroy = function (sessionTokenHex, options) {
-    let data = null;
+    let data: { customSessionTokenHandle: string } | null = null;
 
     if (options && options.customSessionTokenHandle) {
       data = {
@@ -1053,7 +1058,7 @@ module.exports = (config) => {
     sessionTokenHex,
     email,
     authPW,
-    options = {}
+    options: Record<string, any> = {}
   ) {
     return tokens.SessionToken.fromHex(sessionTokenHex).then((token) => {
       return this.doRequest(
@@ -1145,7 +1150,11 @@ module.exports = (config) => {
     });
   };
 
-  ClientApi.prototype.createEmail = function (jwt, email, options = {}) {
+  ClientApi.prototype.createEmail = function (
+    jwt,
+    email,
+    options: Record<string, any> = {}
+  ) {
     return this.doRequestWithBearerToken(
       'POST',
       `${this.baseURL}/mfa/recovery_email`,
@@ -1202,7 +1211,10 @@ module.exports = (config) => {
     return this.doRequest('POST', `${this.baseURL}/signinCodes`, token, {});
   };
 
-  ClientApi.prototype.createTotpToken = function (jwt, options = {}) {
+  ClientApi.prototype.createTotpToken = function (
+    jwt,
+    options: Record<string, any> = {}
+  ) {
     return this.doRequestWithBearerToken(
       'POST',
       `${this.baseURL}/mfa/totp/create`,
@@ -1211,7 +1223,11 @@ module.exports = (config) => {
     );
   };
 
-  ClientApi.prototype.verifyTotpSetupCode = function (jwt, code, options = {}) {
+  ClientApi.prototype.verifyTotpSetupCode = function (
+    jwt,
+    code,
+    options: Record<string, any> = {}
+  ) {
     return this.doRequestWithBearerToken(
       'POST',
       `${this.baseURL}/mfa/totp/setup/verify`,
@@ -1220,7 +1236,10 @@ module.exports = (config) => {
     );
   };
 
-  ClientApi.prototype.completeTotpSetup = function (jwt, options = {}) {
+  ClientApi.prototype.completeTotpSetup = function (
+    jwt,
+    options: Record<string, any> = {}
+  ) {
     return this.doRequestWithBearerToken(
       'POST',
       `${this.baseURL}/mfa/totp/setup/complete`,
@@ -1247,7 +1266,7 @@ module.exports = (config) => {
   ClientApi.prototype.verifyTotpCode = function (
     sessionTokenHex,
     code,
-    options = {}
+    options: Record<string, any> = {}
   ) {
     return tokens.SessionToken.fromHex(sessionTokenHex).then((token) => {
       return this.doRequest(
@@ -1287,7 +1306,7 @@ module.exports = (config) => {
   ClientApi.prototype.consumeRecoveryCode = function (
     sessionTokenHex,
     code,
-    options = {}
+    options: Record<string, any> = {}
   ) {
     return tokens.SessionToken.fromHex(sessionTokenHex).then((token) => {
       return this.doRequest(
@@ -1464,7 +1483,7 @@ module.exports = (config) => {
   };
 
   function getQueryString(options) {
-    const qs = [];
+    const qs: string[] = [];
 
     if (options.keys) {
       qs.push('keys=true');

@@ -43,7 +43,7 @@ const apps = [
   {
     name: 'inbox',
     script:
-      'node -r ts-node/register/transpile-only -r tsconfig-paths/register test/mail_helper.js',
+      'node -r ts-node/register/transpile-only -r tsconfig-paths/register test/mail_helper.ts',
     cwd: __dirname,
     env: {
       NODE_ENV: 'dev',
@@ -58,7 +58,7 @@ const apps = [
   },
   {
     name: 'mock-idp',
-    script: 'node test/mock-idp/server.js',
+    script: 'node test/mock-idp/server.ts',
     cwd: __dirname,
     env: {
       NODE_OPTIONS: `${process.env.NODE_OPTIONS || ''} --dns-result-order=ipv4first`.trim(),

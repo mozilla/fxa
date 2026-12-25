@@ -4,7 +4,7 @@
 
 # Test fixtures (typed Jest mocks)
 
-Replacement for the legacy `test/mocks.js` monolith (**FXA-13708**). Most specs
+Replacement for the legacy `test/mocks.ts` monolith (**FXA-13708**). Most specs
 need no fixture file at all — this directory exists only for the cases where a
 typed inline `createMock<T>()` is not enough.
 

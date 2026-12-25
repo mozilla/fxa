@@ -6,23 +6,21 @@
  * Shared helpers for mocking things out in the tests.
  */
 
-'use strict';
-
-const assert = require('assert');
+import assert = require('assert');
 const config = require('../config').default.getProperties();
-const crypto = require('crypto');
-const { AppError: error } = require('@fxa/accounts/errors');
-const knownIpLocation = require('./known-ip-location');
-const { normalizeEmail } = require('@fxa/shared/email');
-const { Container } = require('typedi');
-const { AccountEventsManager } = require('../lib/account-events');
-const { gleanMetrics } = require('../lib/metrics/glean');
-const { ProductConfigurationManager } = require('@fxa/shared/cms');
+import crypto = require('crypto');
+import { AppError as error } from '@fxa/accounts/errors';
+import knownIpLocation = require('./known-ip-location');
+import { normalizeEmail } from '@fxa/shared/email';
+import { Container } from 'typedi';
+import { AccountEventsManager } from '../lib/account-events';
+import { gleanMetrics } from '../lib/metrics/glean';
+import { ProductConfigurationManager } from '@fxa/shared/cms';
 
 // Patch Account.metricsEnabled before loading amplitude (replicates what
 // proxyquire used to do without replacing the entire auth models module).
 // Guard: some test files mock '@fxa/shared/db/mysql/legacy/models/auth' as {} before this runs.
-const _authModels = require('@fxa/shared/db/mysql/legacy/models/auth');
+import _authModels = require('@fxa/shared/db/mysql/legacy/models/auth');
 const _Account = _authModels.Account;
 let _origMetricsEnabled;
 if (_Account) {
@@ -328,7 +326,7 @@ const mockCloudTasksConfig = {
   },
 };
 
-module.exports = {
+export = {
   MOCK_PUSH_KEY:
     'BDLugiRzQCANNj5KI1fAqui8ELrE7qboxzfa5K_R0wnUoJ89xY1D_SOXI_QJKNmellykaW_7U2BZ7hnrPW3A3LM',
   asyncIterable: asyncIterable,
@@ -382,7 +380,7 @@ function optionallyThrow(errors, methodName) {
   });
 }
 
-function mockDB(data, errors) {
+function mockDB(data?, errors?) {
   data = data || {};
   errors = errors || {};
 
@@ -768,8 +766,8 @@ function mockDB(data, errors) {
   });
 }
 
-function mockObject(methodNames, baseObj) {
-  return (methods) => {
+function mockObject(methodNames, baseObj?) {
+  return (methods?) => {
     methods = methods || {};
     return methodNames.reduce((object, name) => {
       object[name] = methods[name] || jest.fn(() => Promise.resolve());
@@ -1019,7 +1017,7 @@ function mockRequest(data, errors) {
   };
 }
 
-function mockVerificationReminders(data = {}) {
+function mockVerificationReminders(data: Record<string, any> = {}) {
   return {
     keys: ['first', 'second', 'third', 'final'],
     create: jest.fn(
@@ -1049,7 +1047,7 @@ function asyncIterable(lst) {
   };
 }
 
-function mockCadReminders(data = {}) {
+function mockCadReminders(data: Record<string, any> = {}) {
   return {
     keys: ['first', 'second', 'third'],
     create: jest.fn(() => data.create || { first: 1, second: 1, third: 1 }),
@@ -1101,14 +1099,14 @@ function unMockAccountEventsManager() {
 }
 
 function mockGlean() {
-  const glean = gleanMetrics({
+  const glean: any = gleanMetrics({
     gleanMetrics: {
       enabled: true,
       applicationId: 'accounts_backend_test',
       channel: 'test',
       loggerAppName: 'auth-server-tests',
     },
-  });
+  } as Parameters<typeof gleanMetrics>[0]);
 
   for (const i in glean) {
     for (const j in glean[i]) {

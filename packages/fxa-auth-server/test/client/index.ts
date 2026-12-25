@@ -2,12 +2,12 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
+import apiFactory = require('./api');
 
-module.exports = (config) => {
+export = (config?: any) => {
   const otplib = require('otplib');
   const crypto = require('crypto');
-  const ClientApi = require('./api')(config);
+  const ClientApi = apiFactory(config);
   const butil = require('../../lib/crypto/butil');
   const pbkdf2 = require('../../lib/crypto/pbkdf2');
   const hkdf = require('../../lib/crypto/hkdf');
@@ -22,7 +22,7 @@ module.exports = (config) => {
     { encoding: 'hex' }
   );
 
-  function Client(origin, options) {
+  function Client(this: any, origin, options) {
     this.uid = null;
     this.authAt = 0;
     this.api = new ClientApi(origin);
@@ -104,7 +104,12 @@ module.exports = (config) => {
     this.unwrapBKeyVersion2 = unwrapBKeyVersion2;
   };
 
-  Client.create = async function (origin, email, password, options = {}) {
+  Client.create = async function (
+    origin,
+    email,
+    password,
+    options: Record<string, any> = {}
+  ) {
     const c = new Client(origin, options);
 
     if (options.version === 'V2') {
@@ -164,7 +169,7 @@ module.exports = (config) => {
     oldPassword,
     newPassword,
     headers,
-    options = {}
+    options: Record<string, any> = {}
   ) {
     const c = new Client(origin, options);
     if (options.version === 'V2') {
@@ -516,7 +521,10 @@ module.exports = (config) => {
     return this.api.recoveryEmailVerifyCode(this.uid, code, options);
   };
 
-  Client.prototype.verifyShortCodeEmail = async function (code, options = {}) {
+  Client.prototype.verifyShortCodeEmail = async function (
+    code,
+    options: Record<string, any> = {}
+  ) {
     return this.api.accountCreateWithShortCode(
       this.sessionToken,
       code,
@@ -561,7 +569,10 @@ module.exports = (config) => {
     });
   };
 
-  Client.prototype.changePasswordJWT = function (jwt, options = {}) {
+  Client.prototype.changePasswordJWT = function (
+    jwt,
+    options: Record<string, any> = {}
+  ) {
     return this.api.changePasswordJWT(jwt, options);
   };
 
@@ -922,7 +933,9 @@ module.exports = (config) => {
     });
   };
 
-  Client.prototype.createTotpToken = async function (options = {}) {
+  Client.prototype.createTotpToken = async function (
+    options: Record<string, any> = {}
+  ) {
     return this.api.createTotpToken(await this.mfa2faJwt(), options);
   };
 
@@ -934,15 +947,23 @@ module.exports = (config) => {
     return this.api.checkTotpTokenExists(this.sessionToken);
   };
 
-  Client.prototype.verifyTotpCode = function (code, options = {}) {
+  Client.prototype.verifyTotpCode = function (
+    code,
+    options: Record<string, any> = {}
+  ) {
     return this.api.verifyTotpCode(this.sessionToken, code, options);
   };
 
-  Client.prototype.verifyTotpSetupCode = async function (code, options = {}) {
+  Client.prototype.verifyTotpSetupCode = async function (
+    code,
+    options: Record<string, any> = {}
+  ) {
     return this.api.verifyTotpSetupCode(await this.mfa2faJwt(), code, options);
   };
 
-  Client.prototype.completeTotpSetup = async function (options = {}) {
+  Client.prototype.completeTotpSetup = async function (
+    options: Record<string, any> = {}
+  ) {
     return this.api.completeTotpSetup(await this.mfa2faJwt(), options);
   };
 
@@ -950,7 +971,9 @@ module.exports = (config) => {
     return this.api.geoEligibilityCheck(this.sessionToken, feature);
   };
 
-  Client.prototype.replaceRecoveryCodes = function (options = {}) {
+  Client.prototype.replaceRecoveryCodes = function (
+    options: Record<string, any> = {}
+  ) {
     return this.api.replaceRecoveryCodes(this.sessionToken, options);
   };
 
@@ -966,7 +989,10 @@ module.exports = (config) => {
     return this.api.getRecoveryCodesExist(this.sessionToken);
   };
 
-  Client.prototype.consumeRecoveryCode = function (code, options = {}) {
+  Client.prototype.consumeRecoveryCode = function (
+    code,
+    options: Record<string, any> = {}
+  ) {
     return this.api.consumeRecoveryCode(this.sessionToken, code, options);
   };
 
@@ -1006,7 +1032,7 @@ module.exports = (config) => {
     kB,
     recoveryKeyId,
     headers,
-    options = {}
+    options: Record<string, any> = {}
   ) {
     if (this.options.version === 'V2') {
       return this.resetAccountWithRecoveryKeyV2(
@@ -1059,7 +1085,7 @@ module.exports = (config) => {
     kB,
     recoveryKeyId,
     headers,
-    options = {}
+    options: Record<string, any> = {}
   ) {
     if (!this.accountResetToken) {
       throw new Error(
@@ -1208,7 +1234,6 @@ module.exports = (config) => {
   Client.prototype.getSubscriptionClients = function (secret) {
     return this.api.getSubscriptionClients(secret);
   };
-
 
   Client.prototype.getActiveSubscriptions = function (refreshToken) {
     return this.api.getActiveSubscriptions(refreshToken);

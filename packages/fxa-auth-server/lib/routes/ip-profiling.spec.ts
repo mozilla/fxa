@@ -6,7 +6,7 @@
  * NOTE: This test has been migrated from test/local/ip_profiling.js
  * It tests the IP profiling behavior in the account login route.
  *
- * This test uses shared mocks from test/mocks.js where possible, but keeps
+ * This test uses shared mocks from test/mocks.ts where possible, but keeps
  * paths that don't work from lib/routes/.
  */
 

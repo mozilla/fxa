@@ -236,15 +236,6 @@ const pending: string[] = [
   'packages/fxa-auth-server/lib/tokens/token.js',
   'packages/fxa-auth-server/lib/verification-reminders.js',
   'packages/fxa-auth-server/lib/version.js',
-  'packages/fxa-auth-server/test/client/api.js',
-  'packages/fxa-auth-server/test/client/index.js',
-  'packages/fxa-auth-server/test/known-ip-location.js',
-  'packages/fxa-auth-server/test/local/payments/util.js',
-  'packages/fxa-auth-server/test/mail_helper.js',
-  'packages/fxa-auth-server/test/mock-idp/server.js',
-  'packages/fxa-auth-server/test/mocks.js',
-  'packages/fxa-auth-server/test/recovery-phone-code.js',
-  'packages/fxa-auth-server/test/routes_helpers.js',
 ];
 
 const tracked = execFileSync('git', ['ls-files'], { encoding: 'utf8' })

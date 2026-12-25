@@ -2,8 +2,6 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
-
 // Local stand-in for the Google and Apple OpenID Connect providers, so the
 // third-party sign-in flow can run end to end without leaving the machine.
 //
@@ -14,9 +12,9 @@
 // Without a profile cookie, /authorize refuses, so nothing can mint a code for
 // an identity a test did not choose.
 
-const crypto = require('crypto');
-const http = require('http');
-const jose = require('jose');
+import crypto from 'crypto';
+import http from 'http';
+import * as jose from 'jose';
 
 const PORT = Number(process.env.MOCK_IDP_PORT || 9300);
 const ISSUER = `http://localhost:${PORT}`;
@@ -42,12 +40,18 @@ const escapeHtml = (value) =>
   String(value).replace(
     /[&<>"']/g,
     (c) =>
-      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[
-        c
-      ]
+      (
+        ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;',
+        }) as Record<string, string>
+      )[c]
   );
 
-function signIdToken(profile, audience) {
+function signIdToken(profile: Record<string, string>, audience: string) {
   return new jose.SignJWT({
     email: profile.email,
     email_verified: profile.email_verified !== 'false',
@@ -71,10 +75,12 @@ function readProfile(req) {
   if (!cookie) {
     return null;
   }
-  return JSON.parse(Buffer.from(cookie.slice(COOKIE.length + 1), 'base64url'));
+  return JSON.parse(
+    Buffer.from(cookie.slice(COOKIE.length + 1), 'base64url').toString()
+  );
 }
 
-function readBody(req) {
+function readBody(req): Promise<string> {
   return new Promise((resolve) => {
     let data = '';
     req.on('data', (chunk) => (data += chunk));

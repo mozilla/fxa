@@ -4,16 +4,15 @@
 
 /* eslint-disable no-console */
 
-'use strict';
-const { spawn } = require('child_process');
-const { simpleParser } = require('mailparser');
+import { spawn } from 'child_process';
+import { simpleParser } from 'mailparser';
 // rai, a simplesmtp dependency, reads buffer.SlowBuffer, which Node 25 removed.
 require('buffer').SlowBuffer ??= Buffer;
 const simplesmtp = require('simplesmtp');
-const Redis = require('ioredis');
+import Redis from 'ioredis';
 const config = require('../config').default.getProperties();
-const { RECOVERY_PHONE_REDIS_PREFIX } = require('@fxa/accounts/recovery-phone');
-const { findRecoveryPhoneCode } = require('./recovery-phone-code');
+import { RECOVERY_PHONE_REDIS_PREFIX } from '@fxa/accounts/recovery-phone';
+import { findRecoveryPhoneCode } from './recovery-phone-code';
 
 const TEMPLATES_WITH_NO_CODE = new Set(['passwordResetEmail']);
 
@@ -136,7 +135,7 @@ function emailName(emailAddress) {
   return utf8Address.split('@')[0];
 }
 
-module.exports = (printLogs) => {
+const mailHelper = (printLogs) => {
   printLogs = printLogs || process.env.MAIL_HELPER_LOGS;
   const console = printLogs
     ? global.console
@@ -308,7 +307,7 @@ module.exports = (printLogs) => {
       printMatchingKeys(true);
       return resolve({
         close() {
-          return new Promise((resolve, reject) => {
+          return new Promise<void>((resolve, reject) => {
             const numStops = 3;
             let stops = 0;
             const cb = () => {
@@ -326,6 +325,8 @@ module.exports = (printLogs) => {
   });
 };
 
+export = mailHelper;
+
 if (require.main === module) {
-  module.exports(true);
+  mailHelper(true);
 }
