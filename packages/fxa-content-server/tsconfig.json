@@ -1,8 +1,10 @@
 {
   "extends": "../../tsconfig.base.json",
-  "include": ["./**/*.ts"],
+  "include": ["server/**/*.ts", "scripts/*.ts"],
   "compilerOptions": {
-    "outDir": "./.tscompiled/",
-    "noImplicitAny": false
+    "module": "commonjs",
+    "noEmit": true,
+    "noImplicitAny": false,
+    "types": ["mocha", "mozlog", "node"]
   }
 }

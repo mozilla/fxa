@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["server/**/*.ts"],
+  "exclude": ["server/**/*.test.ts"],
+  "compilerOptions": {
+    "noEmit": false,
+    "incremental": false,
+    // dist/bin and dist/lib are as deep as server/bin and server/lib, so paths from __dirname stay correct.
+    "rootDir": "./server",
+    "outDir": "./dist",
+    // Use the built libs, because the library sources are outside rootDir.
+    "paths": {
+      "@fxa/shared/email/server": ["./dist/libs/shared/email/src/server.d.ts"],
+      "@fxa/*": ["./dist/libs/*/src/index.d.ts"]
+    }
+  }
+}

@@ -11,9 +11,9 @@ const apps = [];
 apps.push({
   name: 'content',
   script:
-    'node --inspect=9130 -r ts-node/register/transpile-only -r tsconfig-paths/register server/bin/fxa-content-server.js',
+    'node --inspect=9130 -r ts-node/register/transpile-only -r tsconfig-paths/register server/bin/fxa-content-server.ts',
   cwd: __dirname,
-  watch: ['server/**/*.js', 'server/**/*.html', 'server/**/*.json'],
+  watch: ['server/**/*.ts', 'server/**/*.html', 'server/**/*.json'],
   env: {
     NODE_ENV: 'development',
     NODE_OPTIONS:

@@ -4,13 +4,14 @@
   "description": "Firefox Accounts Content Server",
   "scripts": {
     "prebuild": "yarn l10n-prime && yarn copy-local-config && yarn check-local-config ",
-    "build": "exit 0",
-    "build-fast": "exit 0",
-    "check-local-config": "node scripts/check-local-config",
+    "build": "tsc -p tsconfig.build.json",
+    "build-fast": "tsc -p tsconfig.build.json",
+    "compile": "tsc -p tsconfig.json",
+    "check-local-config": "node scripts/check-local-config.ts",
     "copy-local-config": "cp server/config/local.json-dist server/config/local.json",
-    "glean-generate": "npx glean translate ../../libs/shared/metrics/glean/src/registry/fxa-backend-pings.yaml ../../libs/shared/metrics/glean/src/registry/fxa-backend-metrics.yaml -f javascript_server -s module_spec=commonjs -o server/lib/glean && prettier --config ../../_dev/.prettierrc --write server/lib/glean/*.js",
+    "glean-generate": "npx glean translate ../../libs/shared/metrics/glean/src/registry/fxa-backend-pings.yaml ../../libs/shared/metrics/glean/src/registry/fxa-backend-metrics.yaml -f typescript_server -o server/lib/glean && prettier --config ../../_dev/.prettierrc --write server/lib/glean/*.ts",
     "l10n-prime": "yarn l10n:prime packages/fxa-content-server",
-    "lint": "yarn lint-glean && eslint server --cache",
+    "lint": "yarn lint-glean && eslint server scripts --ext .js,.ts --cache",
     "lint-glean": "npx glean glinter ../../libs/shared/metrics/glean/src/registry/fxa-ui-pings.yaml ../../libs/shared/metrics/glean/src/registry/fxa-ui-metrics.yaml",
     "start": "pm2 start pm2.config.js && yarn check:url localhost:3030/__lbheartbeat__ 200 fxa-content-server",
     "stop": "pm2 stop pm2.config.js",
@@ -18,7 +19,7 @@
     "delete": "pm2 delete pm2.config.js",
     "start-production": "NODE_ENV=production CONFIG_FILES=server/config/local.json,server/config/production.json,server/config/secrets.json node server/bin/fxa-content-server.js",
     "start-remote": "scripts/run_remote_dev.sh",
-    "test-unit": "MOCHA_FILE=../../artifacts/tests/$npm_package_name/fxa-content-server-mocha-unit-results.xml NODE_ENV=test mocha 'server/lib/**/*.test.js'",
+    "test-unit": "MOCHA_FILE=../../artifacts/tests/$npm_package_name/fxa-content-server-mocha-unit-results.xml NODE_ENV=test mocha -r ts-node/register/transpile-only 'server/lib/**/*.test.ts'",
     "format": "prettier --write --config ../../_dev/.prettierrc '**'"
   },
   "repository": {
