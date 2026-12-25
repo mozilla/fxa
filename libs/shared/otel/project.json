@@ -35,14 +35,13 @@
       }
     },
     "test-integration": {
-      "executor": "@nx/jest:jest",
+      "executor": "nx:run-commands",
       "outputs": [
         "{workspaceRoot}/coverage/{projectRoot}",
         "{workspaceRoot}/artifacts/tests/{projectName}"
       ],
       "options": {
-        "jestConfig": "libs/shared/otel/jest.config.ts",
-        "testPathPatterns": ["\\.in\\.spec\\.ts$"]
+        "command": "NODE_OPTIONS=\"$NODE_OPTIONS --experimental-vm-modules\" npx jest --config libs/shared/otel/jest.config.ts '\\.in\\.spec\\.ts$'"
       }
     }
   }
