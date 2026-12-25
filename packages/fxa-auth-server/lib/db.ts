@@ -109,7 +109,7 @@ export const createDB = (
       this.metrics = options.metrics || resolveMetrics();
     }
 
-    static async connect(config: any, redis: any) {
+    static async connect(config: any, redis?: any) {
       // Establish database connection and bind instance to Model using Knex
       const metrics = resolveMetrics();
       const knex = setupAuthDatabase(

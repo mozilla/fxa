@@ -2,26 +2,25 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
-
 // Important! Must be required first to get proper hooks in place.
-require('../lib/monitoring');
+import '../lib/monitoring';
 
-const Sentry = require('@sentry/node');
+import Sentry = require('@sentry/node');
 const config = require('../config').default.getProperties();
-const StatsD = require('hot-shots');
-const { CurrencyHelper } = require('../lib/payments/currencies');
+import { StatsD } from 'hot-shots';
+import { CurrencyHelper } from '../lib/payments/currencies';
 
-const { Container } = require('typedi');
-const { AuthFirestore, AppConfig, AuthLogger } = require('../lib/types');
-const { StripeHelper } = require('../lib/payments/stripe');
-const { setupFirestore } = require('../lib/firestore-db');
-const { gleanMetrics } = require('../lib/metrics/glean');
+import { Container } from 'typedi';
+import { AuthFirestore, AppConfig, AuthLogger } from '../lib/types';
+import { StripeHelper } from '../lib/payments/stripe';
+import { setupFirestore } from '../lib/firestore-db';
+import { gleanMetrics } from '../lib/metrics/glean';
 const glean = gleanMetrics(config);
 
 const statsd = new StatsD(config.statsd);
 Container.set(StatsD, statsd);
-const log = require('../lib/log')(config.log.level, 'fxa-email-bouncer', {
+import logFactory = require('../lib/log');
+const log = logFactory(config.log.level, 'fxa-email-bouncer', {
   statsd,
 });
 
@@ -43,8 +42,7 @@ try {
 const authFirestore = setupFirestore(config);
 Container.set(AuthFirestore, authFirestore);
 
-/** @type {undefined | import('../lib/payments/stripe').StripeHelper} */
-let stripeHelper = undefined;
+let stripeHelper: StripeHelper | undefined = undefined;
 if (config.subscriptions && config.subscriptions.stripeApiKey) {
   const { createStripeHelper } = require('../lib/payments/stripe');
   stripeHelper = createStripeHelper(log, config, statsd);
@@ -63,15 +61,22 @@ if (config.subscriptions && config.subscriptions.stripeApiKey) {
   }
 }
 
-const { AppError: error } = require('@fxa/accounts/errors');
-const Token = require('../lib/tokens')(log, config);
-const SQSReceiver = require('../lib/sqs')(log, statsd);
-const bounces = require('../lib/email/bounces')(log, error, config, statsd);
-const delivery = require('../lib/email/delivery')(log, glean);
-const deliveryDelay = require('../lib/email/delivery-delay')(log, statsd);
-const notifications = require('../lib/email/notifications')(log, error);
+import { AppError as error } from '@fxa/accounts/errors';
+import TokenFactory = require('../lib/tokens');
+import SQSReceiverFactory = require('../lib/sqs');
+import bouncesFactory = require('../lib/email/bounces');
+import deliveryFactory = require('../lib/email/delivery');
+import deliveryDelayFactory = require('../lib/email/delivery-delay');
+import notificationsFactory = require('../lib/email/notifications');
 
-const { createDB } = require('../lib/db');
+import { createDB } from '../lib/db';
+
+const Token = TokenFactory(log, config);
+const SQSReceiver = SQSReceiverFactory(log, statsd);
+const bounces = bouncesFactory(log, error, config, statsd);
+const delivery = deliveryFactory(log, glean);
+const deliveryDelay = deliveryDelayFactory(log, statsd);
+const notifications = notificationsFactory(log, error);
 const DB = createDB(config, log, Token);
 
 const {

@@ -2,31 +2,29 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
-
-const fs = require('fs');
-const Hapi = require('@hapi/hapi');
-const path = require('path');
-const { getRemoteAddressChain } = require('./getRemoteAddressChain');
-const userAgent = require('@fxa/shared/user-agent').parseToScalars;
-const schemeRefreshToken = require('./routes/auth-schemes/refresh-token');
-const authOauth = require('./routes/auth-schemes/auth-oauth');
-const sharedSecretAuth = require('./routes/auth-schemes/shared-secret');
-const pubsubAuth = require('./routes/auth-schemes/pubsub');
-const googleOIDC = require('./routes/auth-schemes/google-oidc');
-const { HEX_STRING } = require('./routes/validators');
-const Sentry = require('@sentry/node');
-const { configureSentry } = require('./sentry');
-const { resolveClientTags } = require('./metrics/client-tags');
-const { swaggerOptions } = require('../docs/swagger/swagger-options');
-const { buildSwagger } = require('./api-docs');
-const { assertNoMixedValidators } = require('./routes/utils/zod');
-const { Account } = require('@fxa/shared/db/mysql/legacy/models/auth');
-const { determineLocale } = require('../../../libs/shared/l10n/src');
-const { logErrorWithGlean } = require('./metrics/glean');
-const { retryAfterHeaderValue } = require('@fxa/accounts/errors');
-const mfa = require('./routes/auth-schemes/mfa');
-const verifiedSessionToken = require('./routes/auth-schemes/verified-session-token');
+import fs = require('fs');
+import Hapi = require('@hapi/hapi');
+import path = require('path');
+import { getRemoteAddressChain } from './getRemoteAddressChain';
+import { parseToScalars as userAgent } from '@fxa/shared/user-agent';
+import schemeRefreshToken = require('./routes/auth-schemes/refresh-token');
+import authOauth = require('./routes/auth-schemes/auth-oauth');
+import sharedSecretAuth = require('./routes/auth-schemes/shared-secret');
+import pubsubAuth = require('./routes/auth-schemes/pubsub');
+import googleOIDC = require('./routes/auth-schemes/google-oidc');
+import { HEX_STRING } from './routes/validators';
+import Sentry = require('@sentry/node');
+import { configureSentry } from './sentry';
+import { resolveClientTags } from './metrics/client-tags';
+import { swaggerOptions } from '../docs/swagger/swagger-options';
+import { buildSwagger } from './api-docs';
+import { assertNoMixedValidators } from './routes/utils/zod';
+import { Account } from '@fxa/shared/db/mysql/legacy/models/auth';
+import { determineLocale } from '../../../libs/shared/l10n/src';
+import { logErrorWithGlean } from './metrics/glean';
+import { retryAfterHeaderValue } from '@fxa/accounts/errors';
+import mfa = require('./routes/auth-schemes/mfa');
+import verifiedSessionToken = require('./routes/auth-schemes/verified-session-token');
 
 function trimLocale(header) {
   if (!header) {
@@ -123,7 +121,7 @@ function logEndpointErrors(response, log) {
   // The error response hides error information from the user, but we log it here
   // to better understand the DB timeouts.
   if (response.__proto__ && response.__proto__.name === 'EndpointError') {
-    const endpointLog = {
+    const endpointLog: Record<string, any> = {
       message: response.message,
       reason: response.reason,
     };
@@ -169,7 +167,7 @@ async function create(
   const { sharedSecret: SUBSCRIPTIONS_SECRET } = config.subscriptions;
 
   function makeCredentialFn(dbGetFn) {
-    return function (id) {
+    return function (id): any {
       log.trace('DB.getToken', { id: id });
       if (!HEX_STRING.test(id)) {
         return null;
@@ -208,7 +206,7 @@ async function create(
     };
   }
 
-  const serverOptions = {
+  const serverOptions: Hapi.ServerOptions = {
     host: config.listen.host,
     port: config.listen.port,
     routes: {
@@ -222,6 +220,7 @@ async function create(
       security: {
         hsts: {
           maxAge: 31536000,
+          // @ts-expect-error Hapi accepts this spelling, but its type does not.
           includeSubdomains: true,
         },
         // Hapi defaults this to 'disabled'. Keep the header on.
@@ -272,7 +271,7 @@ async function create(
     return h.continue;
   });
 
-  server.ext('onPreAuth', (request, h) => {
+  server.ext('onPreAuth', (request: any, h) => {
     defineLazyGetter(request.app, 'remoteAddressChain', () => {
       return getRemoteAddressChain(request, config.remoteAddressChainOverride);
     });
@@ -362,7 +361,7 @@ async function create(
           const account = await Account.findByPrimaryEmail(
             request.payload.email
           );
-          uid = account.uid;
+          uid = (account as Account).uid;
         } catch (err) {
           // Unknown accounts will have the default experience
         }
@@ -395,7 +394,7 @@ async function create(
     return h.continue;
   });
 
-  server.ext('onPreHandler', async (request, h) => {
+  server.ext('onPreHandler', async (request: any, h) => {
     const features = request.payload && request.payload.features;
     request.app.features = new Set(Array.isArray(features) ? features : []);
 
@@ -429,7 +428,7 @@ async function create(
     return h.continue;
   });
 
-  server.ext('onPreResponse', (request, h) => {
+  server.ext('onPreResponse', (request: any, h) => {
     let response = request.response;
     if (response.isBoom) {
       logEndpointErrors(response, log);
@@ -517,7 +516,7 @@ async function create(
     metricsEvents.emitRouteFlowEvent
   );
 
-  server.stat = function () {
+  (server as any).stat = function () {
     return {
       stat: 'mem',
       rss: server.load.rss,
@@ -880,7 +879,7 @@ function metricFactory(statsdClient) {
       path = '/{cors*}';
     }
 
-    const tags = {
+    const tags: Record<string, any> = {
       path: normalizePath(path),
       method: request.method.toUpperCase(),
       statusCode,
@@ -902,7 +901,7 @@ function metricFactory(statsdClient) {
   return reportMetrics;
 }
 
-module.exports = {
+export = {
   create: create,
   // Functions below exported for testing
   _configureSentry: configureSentry,

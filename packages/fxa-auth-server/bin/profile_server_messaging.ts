@@ -2,26 +2,25 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
-
 // Important! Must be required first to get proper hooks in place.
-require('../lib/monitoring');
-const Sentry = require('@sentry/node');
+import '../lib/monitoring';
+import Sentry = require('@sentry/node');
 
 const config = require('../config').default.getProperties();
-const StatsD = require('hot-shots');
+import { StatsD } from 'hot-shots';
 const statsd = new StatsD(config.statsd);
-const log = require('../lib/log')(
-  config.log.level,
-  'profile-server-messaging',
-  statsd
-);
-const Token = require('../lib/tokens')(log, config);
-const SQSReceiver = require('../lib/sqs')(log, statsd);
-const profileUpdates = require('../lib/profile/updates')(log);
-const push = require('../lib/push');
+import logFactory = require('../lib/log');
+import TokenFactory = require('../lib/tokens');
+import SQSReceiverFactory = require('../lib/sqs');
+import profileUpdatesFactory = require('../lib/profile/updates');
+import push = require('../lib/push');
 
-const { createDB } = require('../lib/db');
+import { createDB } from '../lib/db';
+
+const log = logFactory(config.log.level, 'profile-server-messaging', statsd);
+const Token = TokenFactory(log, config);
+const SQSReceiver = SQSReceiverFactory(log, statsd);
+const profileUpdates = profileUpdatesFactory(log);
 const DB = createDB(config, log, Token);
 
 const profileUpdatesQueue = new SQSReceiver(

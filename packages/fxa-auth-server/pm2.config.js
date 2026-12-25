@@ -10,7 +10,7 @@ const apps = [
   {
     name: 'auth',
     script:
-      'node -r ts-node/register/transpile-only -r tsconfig-paths/register bin/key_server.js',
+      'node -r ts-node/register/transpile-only -r tsconfig-paths/register bin/key_server.ts',
     cwd: __dirname,
     env: {
       DB: 'mysql',

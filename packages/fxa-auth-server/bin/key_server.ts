@@ -2,92 +2,82 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
-
 // Important! Must be required first to get proper hooks in place.
-require('../lib/monitoring');
-const Sentry = require('@sentry/node');
+import '../lib/monitoring';
+import Sentry = require('@sentry/node');
 
-const { config } = require('../config');
-const Redis = require('ioredis');
-const { CapabilityManager } = require('@fxa/payments/capability');
-const { FreeAccessProgramConfigurationManager } = require('@fxa/shared/cms');
-const {
+import { config } from '../config';
+import Redis from 'ioredis';
+import { CapabilityManager } from '@fxa/payments/capability';
+import { FreeAccessProgramConfigurationManager } from '@fxa/shared/cms';
+import {
   FreeAccessProgramJournalManager,
   FreeAccessProgramJournalManagerConfig,
   FreeAccessProgramService,
-} = require('@fxa/free-access-program');
-const {
-  FreeAccessInProcessNotifier,
-} = require('../lib/payments/free-access-in-process-notifier');
-const { EligibilityManager } = require('@fxa/payments/eligibility');
-const {
-  PriceManager,
-  PromotionCodeManager,
-} = require('@fxa/payments/customer');
-const { StripeClient } = require('@fxa/payments/stripe');
-const {
-  ProductConfigurationManager,
-  StrapiClient,
-} = require('@fxa/shared/cms');
-const TracingProvider = require('@fxa/shared/otel');
+} from '@fxa/free-access-program';
+import { FreeAccessInProcessNotifier } from '../lib/payments/free-access-in-process-notifier';
+import { EligibilityManager } from '@fxa/payments/eligibility';
+import { PriceManager, PromotionCodeManager } from '@fxa/payments/customer';
+import { StripeClient } from '@fxa/payments/stripe';
+import { ProductConfigurationManager, StrapiClient } from '@fxa/shared/cms';
+import TracingProvider = require('@fxa/shared/otel');
 
-const { createNoopStatsd } = require('../lib/noop-statsd');
-const { AppError: error } = require('@fxa/accounts/errors');
-const { JWTool } = require('@fxa/vendored/jwtool');
-const { StatsD } = require('hot-shots');
-const { Container } = require('typedi');
-const { StripeHelper } = require('../lib/payments/stripe');
-const { PlayBilling } = require('../lib/payments/iap/google-play');
-const { CurrencyHelper } = require('../lib/payments/currencies');
-const { AuthLogger, AuthFirestore, AppConfig } = require('../lib/types');
-const { setupFirestore } = require('../lib/firestore-db');
-const { AppleIAP } = require('../lib/payments/iap/apple-app-store/apple-iap');
-const { AccountEventsManager } = require('../lib/account-events');
-const { AccountDeleteManager } = require('../lib/account-delete');
-const { gleanMetrics } = require('../lib/metrics/glean');
-const Customs = require('../lib/customs');
-const { ProfileClient } = require('@fxa/profile/client');
-const { BackupCodeManager } = require('@fxa/accounts/two-factor');
-const { Bounces, EmailSender } = require('@fxa/accounts/email-sender');
-const {
+import { createNoopStatsd } from '../lib/noop-statsd';
+import { AppError as error } from '@fxa/accounts/errors';
+import { JWTool } from '@fxa/vendored/jwtool';
+import { StatsD } from 'hot-shots';
+import { Container } from 'typedi';
+import { StripeHelper } from '../lib/payments/stripe';
+import { PlayBilling } from '../lib/payments/iap/google-play';
+import { CurrencyHelper } from '../lib/payments/currencies';
+import { AuthLogger, AuthFirestore, AppConfig } from '../lib/types';
+import { setupFirestore } from '../lib/firestore-db';
+import { AppleIAP } from '../lib/payments/iap/apple-app-store/apple-iap';
+import { AccountEventsManager } from '../lib/account-events';
+import { AccountDeleteManager } from '../lib/account-delete';
+import { gleanMetrics } from '../lib/metrics/glean';
+import Customs = require('../lib/customs');
+import { ProfileClient } from '@fxa/profile/client';
+import { BackupCodeManager } from '@fxa/accounts/two-factor';
+import { Bounces, EmailSender } from '@fxa/accounts/email-sender';
+import {
   DeleteAccountTasks,
   DeleteAccountTasksFactory,
-} = require('@fxa/shared/cloud-tasks');
-const { OtpManager } = require('@fxa/shared/otp');
-const {
+} from '@fxa/shared/cloud-tasks';
+import { OtpManager } from '@fxa/shared/otp';
+import {
   RecoveryPhoneManager,
   SmsManager,
   RecoveryPhoneService,
   TwilioFactory,
-} = require('@fxa/accounts/recovery-phone');
-const {
+} from '@fxa/accounts/recovery-phone';
+import {
   buildPasskeyConfig,
   isPrfSigninConfigured,
   PasskeyService,
   PasskeyManager,
   PasskeyChallengeManager,
-} = require('@fxa/accounts/passkey');
-const { parseConfigRules, RateLimit } = require('@fxa/accounts/rate-limit');
-const {
+} from '@fxa/accounts/passkey';
+import { parseConfigRules, RateLimit } from '@fxa/accounts/rate-limit';
+import {
   RelyingPartyConfigurationManager,
   LegalTermsConfigurationManager,
   DefaultCmsConfigurationManager,
-} = require('@fxa/shared/cms');
-const { AccountManager } = require('@fxa/shared/account/account');
-const { setupAccountDatabase } = require('@fxa/shared/db/mysql/account');
-const { EmailCloudTaskManager } = require('../lib/email-cloud-tasks');
-const { OtpUtils } = require('../lib/routes/utils/otp');
-const { FxaMailer } = require('../lib/senders/fxa-mailer');
-const {
+} from '@fxa/shared/cms';
+import { AccountManager } from '@fxa/shared/account/account';
+import { setupAccountDatabase } from '@fxa/shared/db/mysql/account';
+import { EmailCloudTaskManager } from '../lib/email-cloud-tasks';
+import { OtpUtils } from '../lib/routes/utils/otp';
+import { FxaMailer } from '../lib/senders/fxa-mailer';
+import {
   EmailLinkBuilder,
   NodeRendererBindings,
-} = require('@fxa/accounts/email-renderer');
+} from '@fxa/accounts/email-renderer';
 
 async function run(config) {
   Container.set(AppConfig, config);
 
-  const statsd = config.statsd.enabled
+  const statsd: StatsD = config.statsd.enabled
     ? new StatsD({
         ...config.statsd,
         errorHandler: (err) => {
@@ -95,7 +85,7 @@ async function run(config) {
           log.error('statsd.error', err);
         },
       })
-    : createNoopStatsd();
+    : (createNoopStatsd() as any);
   Container.set(StatsD, statsd);
 
   const log = require('../lib/log')({
@@ -126,7 +116,7 @@ async function run(config) {
     require('../lib/tokens')(log, config),
     require('../lib/crypto/random').base32(config.signinUnblock.codeLength)
   );
-  let database = null;
+  let database: any = null;
   try {
     database = await DB.connect(config, sessionTokensRedis);
   } catch (err) {
@@ -142,8 +132,9 @@ async function run(config) {
   const otpUtils = new OtpUtils(database, statsd);
   Container.set(OtpUtils, otpUtils);
 
-  const accountEventsManager = config.accountEvents.enabled
-    ? new AccountEventsManager(database)
+  const accountEventsManager: any = config.accountEvents.enabled
+    ? // @ts-expect-error The constructor ignores this argument.
+      new AccountEventsManager(database)
     : {
         recordEmailEvent: async () => Promise.resolve(),
         recordSecurityEvent: async () => Promise.resolve(),
@@ -172,13 +163,15 @@ async function run(config) {
     process.exit(1);
   }
 
-  /** @type {undefined | import('../lib/payments/stripe').StripeHelper} */
-  let stripeHelper = undefined;
-  /** @type {import('@fxa/shared/cms').FreeAccessProgramConfigurationManager | undefined} */
-  let freeAccessConfigurationManager;
-  /** @type {import('@fxa/free-access-program').FreeAccessProgramJournalManagerConfig | undefined} */
-  let freeAccessJournalManagerConfig;
+  let stripeHelper: StripeHelper | undefined = undefined;
+  let freeAccessConfigurationManager:
+    | FreeAccessProgramConfigurationManager
+    | undefined;
+  let freeAccessJournalManagerConfig:
+    | FreeAccessProgramJournalManagerConfig
+    | undefined;
   if (config.subscriptions && config.subscriptions.stripeApiKey) {
+    // @ts-expect-error The third argument, log, is not passed here.
     const stripeClient = new StripeClient(
       {
         apiKey: config.subscriptions.stripeApiKey,
@@ -187,6 +180,7 @@ async function run(config) {
     );
     const priceManager = new PriceManager(stripeClient);
     Container.set(PriceManager, priceManager);
+    // @ts-expect-error The second argument, invoiceManager, is not passed here.
     const promotionCodeManager = new PromotionCodeManager(stripeClient);
     Container.set(PromotionCodeManager, promotionCodeManager);
 
@@ -204,6 +198,7 @@ async function run(config) {
         throw new Error('Missing required configuration for CMS Strapi Client');
       }
       const firestore = Container.get(AuthFirestore);
+      // @ts-expect-error The third argument, log, is not passed here.
       const strapiClient = new StrapiClient(strapiClientConfig, firestore);
       Container.set(StrapiClient, strapiClient);
       const productConfigurationManager = new ProductConfigurationManager(
@@ -332,14 +327,15 @@ async function run(config) {
   Container.set(RateLimit, rateLimit);
 
   // Create Recovery Phone Service
-  const twilio = TwilioFactory.useFactory(config.twilio);
+  const twilio = (TwilioFactory as any).useFactory(config.twilio);
   const recoveryPhoneRedis = new Redis({
     ...config.redis,
     ...config.redis.recoveryPhone,
   });
   const otpCodeManager = new OtpManager(
     { ...config.recoveryPhone.otp, hashKey: config.otp.hashKey },
-    recoveryPhoneRedis
+    // This manager only generates codes, so it does not need delIfEqual.
+    recoveryPhoneRedis as any
   );
   const recoveryPhoneManager = new RecoveryPhoneManager(
     accountDatabase,
@@ -667,6 +663,6 @@ async function main() {
 
 if (require.main === module) {
   main();
-} else {
-  module.exports = run;
 }
+
+export = run;

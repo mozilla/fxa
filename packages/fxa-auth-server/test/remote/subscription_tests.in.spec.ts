@@ -186,7 +186,7 @@ describe('#integration - remote subscriptions (enabled)', () => {
     config.subscriptions.stripeApiKey = 'sk_test_fake';
     config.subscriptions.paypalNvpSigCredentials = { enabled: false };
     config.subscriptions.productConfigsFirestore = { enabled: true };
-    // bin/key_server.js throws "Missing required configuration for CMS
+    // bin/key_server.ts throws "Missing required configuration for CMS
     // Strapi Client" when `cms.enabled` is true but apiKey is empty. The
     // managers that talk to Strapi are mocked above (CapabilityManager,
     // ProductConfigurationManager etc.), so no network calls are issued

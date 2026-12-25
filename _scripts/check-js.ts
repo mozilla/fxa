@@ -129,16 +129,6 @@ const keep: Array<{ path: string; reason: string }> = [
   },
 ];
 
-// JavaScript files that still need to become TypeScript.
-const pending: string[] = [
-  'packages/fxa-auth-server/bin/email_notifications.js',
-  'packages/fxa-auth-server/bin/key_server.js',
-  'packages/fxa-auth-server/bin/profile_server_messaging.js',
-  'packages/fxa-auth-server/lib/senders/index.js',
-  'packages/fxa-auth-server/lib/senders/oauth_client_info.js',
-  'packages/fxa-auth-server/lib/server.js',
-];
-
 const tracked = execFileSync('git', ['ls-files'], { encoding: 'utf8' })
   .split('\n')
   .filter((file) => /\.(js|jsx|mjs|cjs)$/.test(file));
@@ -146,7 +136,7 @@ const tracked = execFileSync('git', ['ls-files'], { encoding: 'utf8' })
 const covers = (path: string, file: string) =>
   path.endsWith('/') ? file.startsWith(path) : file === path;
 
-const allowed = [...keep.map(({ path }) => path), ...pending];
+const allowed = keep.map(({ path }) => path);
 const unexpected = tracked.filter(
   (file) => !allowed.some((path) => covers(path, file))
 );
@@ -158,9 +148,7 @@ for (const { path, reason } of keep) {
   const count = tracked.filter((file) => covers(path, file)).length;
   console.log(`keep ${path} (${count}): ${reason}`);
 }
-console.log(
-  `${tracked.length} JavaScript files tracked, ${pending.length} still to convert`
-);
+console.log(`${tracked.length} JavaScript files tracked`);
 
 if (unexpected.length || stale.length) {
   unexpected.forEach((file) =>

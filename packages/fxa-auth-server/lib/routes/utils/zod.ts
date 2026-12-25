@@ -20,7 +20,7 @@ class ZodValidationError extends Error {
   }
 }
 
-// On the prototype, because lib/server.js checks `__proto__.name` to log
+// On the prototype, because lib/server.ts checks `__proto__.name` to log
 // response validation failures.
 ZodValidationError.prototype.name = 'ValidationError';
 

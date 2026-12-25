@@ -186,7 +186,7 @@ export function spawnAuthServer(
       '@swc-node/register',
       '-r',
       'tsconfig-paths/register',
-      path.join(AUTH_SERVER_ROOT, 'bin', 'key_server.js'),
+      path.join(AUTH_SERVER_ROOT, 'bin', 'key_server.ts'),
     ],
     {
       cwd: AUTH_SERVER_ROOT,
@@ -202,7 +202,7 @@ export function spawnAuthServer(
   if (!printLogs) {
     // Consume stdout to prevent backpressure from stalling the server.
     // stdout must be piped (not ignored) to avoid EPIPE → log error → shutdown
-    // in key_server.js.
+    // in key_server.ts.
     serverProcess.stdout?.resume();
     serverProcess.stderr?.on('data', (chunk: Buffer) => {
       const str = chunk.toString();

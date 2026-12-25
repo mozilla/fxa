@@ -2,11 +2,9 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
+import createMailer = require('./email');
 
-const createMailer = require('./email');
-
-module.exports = async (
+export = async (
   log,
   config,
   bounces,
@@ -53,7 +51,11 @@ module.exports = async (
       (wrappedMailer, [name]) => {
         const wrappedName = `send${name[0].toUpperCase()}${name.substr(1)}`;
 
-        wrappedMailer[wrappedName] = (emails, account, options = {}) => {
+        wrappedMailer[wrappedName] = (
+          emails,
+          account,
+          options: Record<string, any> = {}
+        ) => {
           const { to, cc } = splitEmails(emails);
 
           // We can't invoke fn directly here because some of the tests monkey-patch mailer

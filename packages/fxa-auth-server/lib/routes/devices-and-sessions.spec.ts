@@ -1812,7 +1812,7 @@ describe('/account/devices', () => {
 });
 
 describe('Firefox device contracts', () => {
-  // Matches the route validate options in lib/server.js.
+  // Matches the route validate options in lib/server.ts.
   const VALIDATE_OPTIONS = { stripUnknown: true };
   const wireKeys = (value: object) =>
     Object.keys(JSON.parse(JSON.stringify(value))).sort();

@@ -1242,7 +1242,7 @@ export class StripeWebhookHandler extends StripeHandler {
       // Has the user's account been deleted?
       if (err.errno === error.ERRNO.ACCOUNT_UNKNOWN) {
         // HACK: Minimal account-like object that mailer should accept.
-        // see also: lib/senders/index.js senders.email wrappedMailer
+        // see also: lib/senders/index.ts senders.email wrappedMailer
         account = { email, uid, emails: [{ email, isPrimary: true }] };
 
         await this.mailer.sendSubscriptionAccountDeletionEmail(

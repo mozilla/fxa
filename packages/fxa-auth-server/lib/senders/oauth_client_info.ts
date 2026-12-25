@@ -2,15 +2,13 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
-
-const { Keyv } = require('keyv');
-const client = require('../oauth/client');
-const { OAuthNativeServices } = require('@fxa/accounts/oauth');
+import { Keyv } from 'keyv';
+import client = require('../oauth/client');
+import { OAuthNativeServices } from '@fxa/accounts/oauth';
 
 const NATIVE_SERVICES = new Set(Object.values(OAuthNativeServices));
 
-module.exports = (log, config) => {
+const oauthClientInfo = (log, config) => {
   const OAUTH_CLIENT_INFO_CACHE_TTL = config.oauth.clientInfoCacheTTL;
   const OAUTH_CLIENT_INFO_CACHE_NAMESPACE = 'oauthClientInfo';
   const FIREFOX_CLIENT = {
@@ -85,4 +83,5 @@ module.exports = (log, config) => {
   };
 };
 
-module.exports.OAuthClientInfoServiceName = 'OAuthClientInfo';
+oauthClientInfo.OAuthClientInfoServiceName = 'OAuthClientInfo';
+export = oauthClientInfo;

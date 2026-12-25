@@ -8,7 +8,7 @@ import { z } from 'zod';
 import { AppError } from '@fxa/accounts/errors';
 import { assertNoMixedValidators, zodValidator } from './zod';
 
-// Same validation settings and error translation as lib/server.js, so a Zod
+// Same validation settings and error translation as lib/server.ts, so a Zod
 // route must answer bad input exactly like the equivalent Joi route.
 async function makeServer() {
   const server = Hapi.server({
@@ -243,7 +243,7 @@ describe('zodValidator errors', () => {
     }
   };
 
-  it('name ValidationError on the prototype, which lib/server.js logs', () => {
+  it('name ValidationError on the prototype, which lib/server.ts logs', () => {
     let caught: unknown;
     try {
       zodValidator(z.string()).validate(1);

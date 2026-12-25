@@ -28,7 +28,7 @@ describe('POST /oauth/id-token-verify', () => {
   let verify: jest.SpyInstance;
 
   beforeAll(async () => {
-    // The validation settings of lib/server.js.
+    // The validation settings of lib/server.ts.
     server = Hapi.server({
       routes: {
         validate: {
