@@ -560,7 +560,7 @@ import { ReactComponent as CloseIcon } from 'fxa-react/images/close.svg';
 </button>
 ```
 
-You can also inline background-images like so, assuming `post-css/assets` is installed and in the `postcss.config.js`:
+You can also inline background-images like so, assuming `post-css/assets` is installed and in the `postcss.config.ts`:
 
 ```css
 background-image: inline('/path-to-image.svg');

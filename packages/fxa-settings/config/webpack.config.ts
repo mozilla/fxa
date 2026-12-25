@@ -2,38 +2,43 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+/* eslint-disable import/first */
 // This file was created by react-scripts' (create-react-app) eject script.
 
-const fs = require('fs');
-const path = require('path');
-const webpack = require('webpack');
-const resolve = require('resolve');
-const HtmlWebpackPlugin = require('html-webpack-plugin');
-const CaseSensitivePathsPlugin = require('case-sensitive-paths-webpack-plugin');
-const InlineChunkHtmlPlugin = require('react-dev-utils/InlineChunkHtmlPlugin');
-const TerserPlugin = require('terser-webpack-plugin');
-const MiniCssExtractPlugin = require('mini-css-extract-plugin');
-const CssMinimizerPlugin = require('css-minimizer-webpack-plugin');
-const { WebpackManifestPlugin } = require('webpack-manifest-plugin');
-const InterpolateHtmlPlugin = require('react-dev-utils/InterpolateHtmlPlugin');
-const WorkboxWebpackPlugin = require('workbox-webpack-plugin');
-const ModuleScopePlugin = require('react-dev-utils/ModuleScopePlugin');
-const getCSSModuleLocalIdent = require('react-dev-utils/getCSSModuleLocalIdent');
-const ESLintPlugin = require('eslint-webpack-plugin');
-const paths = require('./paths');
-const modules = require('./modules');
-const getClientEnvironment = require('./env');
-const ModuleNotFoundPlugin = require('react-dev-utils/ModuleNotFoundPlugin');
+import fs from 'fs';
+import path from 'path';
+import webpack, {
+  type Compiler,
+  type Configuration,
+  type RuleSetUseItem,
+} from 'webpack';
+import resolve from 'resolve';
+import HtmlWebpackPlugin from 'html-webpack-plugin';
+import CaseSensitivePathsPlugin from 'case-sensitive-paths-webpack-plugin';
+import InlineChunkHtmlPlugin from 'react-dev-utils/InlineChunkHtmlPlugin';
+import TerserPlugin from 'terser-webpack-plugin';
+import MiniCssExtractPlugin from 'mini-css-extract-plugin';
+import CssMinimizerPlugin from 'css-minimizer-webpack-plugin';
+import { WebpackManifestPlugin } from 'webpack-manifest-plugin';
+import InterpolateHtmlPlugin from 'react-dev-utils/InterpolateHtmlPlugin';
+import WorkboxWebpackPlugin from 'workbox-webpack-plugin';
+import ModuleScopePlugin from 'react-dev-utils/ModuleScopePlugin';
+import getCSSModuleLocalIdent from 'react-dev-utils/getCSSModuleLocalIdent';
+import ESLintPlugin from 'eslint-webpack-plugin';
+import paths from './paths';
+import modules from './modules';
+import getClientEnvironment from './env';
+import ModuleNotFoundPlugin from 'react-dev-utils/ModuleNotFoundPlugin';
 const ForkTsCheckerWebpackPlugin =
   process.env.TSC_COMPILE_ON_ERROR === 'true'
     ? require('react-dev-utils/ForkTsCheckerWarningWebpackPlugin')
     : require('react-dev-utils/ForkTsCheckerWebpackPlugin');
-const ReactRefreshWebpackPlugin = require('@pmmmwh/react-refresh-webpack-plugin');
-const TsconfigPathsPlugin = require('tsconfig-paths-webpack-plugin');
-const { BundleAnalyzerPlugin } = require('webpack-bundle-analyzer');
-const { sentryWebpackPlugin } = require('@sentry/webpack-plugin/webpack5');
+import ReactRefreshWebpackPlugin from '@pmmmwh/react-refresh-webpack-plugin';
+import TsconfigPathsPlugin from 'tsconfig-paths-webpack-plugin';
+import { BundleAnalyzerPlugin } from 'webpack-bundle-analyzer';
+import { sentryWebpackPlugin } from '@sentry/webpack-plugin/webpack5';
 
-const createEnvironmentHash = require('./webpack/persistentCache/createEnvironmentHash');
+import createEnvironmentHash from './webpack/persistentCache/createEnvironmentHash';
 
 // Source maps are resource heavy and can cause out of memory issue for large source files.
 const shouldUseSourceMap = process.env.GENERATE_SOURCEMAP !== 'false';
@@ -67,7 +72,7 @@ const useTypeScript = fs.existsSync(paths.appTsConfig);
 
 // Check if Tailwind config exists
 const useTailwind = fs.existsSync(
-  path.join(paths.appPath, 'tailwind.config.js')
+  path.join(paths.appPath, 'tailwind.config.ts')
 );
 
 // Get the path to the uncompiled service worker (if it exists).
@@ -79,7 +84,7 @@ const cssModuleRegex = /\.module\.css$/;
 const sassRegex = /\.(scss|sass)$/;
 const sassModuleRegex = /\.module\.(scss|sass)$/;
 
-require('module-alias/register');
+import 'module-alias/register';
 
 const hasJsxRuntime = (() => {
   if (process.env.DISABLE_NEW_JSX_TRANSFORM === 'true') {
@@ -104,7 +109,7 @@ const importPaths = [
 
 // This is the production and development configuration.
 // It is focused on developer experience, fast rebuilds, and a minimal bundle.
-module.exports = function (webpackEnv) {
+export default function (webpackEnv: 'development' | 'production') {
   const isEnvDevelopment = webpackEnv === 'development';
   const isEnvProduction = webpackEnv === 'production';
 
@@ -122,7 +127,7 @@ module.exports = function (webpackEnv) {
   const shouldUseReactRefresh = env.raw.FAST_REFRESH;
 
   // common function to get style loaders
-  const getStyleLoaders = (cssOptions, preProcessor) => {
+  const getStyleLoaders = (cssOptions: object, preProcessor?: string) => {
     const loaders = [
       isEnvDevelopment && require.resolve('style-loader'),
       isEnvProduction && {
@@ -182,7 +187,7 @@ module.exports = function (webpackEnv) {
           sourceMap: isEnvProduction ? shouldUseSourceMap : isEnvDevelopment,
         },
       },
-    ].filter(Boolean);
+    ].filter(Boolean) as RuleSetUseItem[];
     if (preProcessor) {
       loaders.push(
         {
@@ -275,10 +280,12 @@ module.exports = function (webpackEnv) {
               // into invalid ecma 5 code. This is why the 'compress' and 'output'
               // sections only apply transformations that are ecma 5 safe
               // https://github.com/facebook/create-react-app/pull/4234
+              // @ts-expect-error terser accepts ecma 8, but its types do not
               ecma: 8,
             },
             compress: {
               ecma: 5,
+              // @ts-expect-error an old terser option that its types do not have
               warnings: false,
               // Disabled because of an issue with Uglify breaking seemingly valid code:
               // https://github.com/facebook/create-react-app/issues/2376
@@ -666,7 +673,7 @@ module.exports = function (webpackEnv) {
       // the requesting resource.
       new ModuleNotFoundPlugin(paths.appPath),
       // Makes some environment variables available to the JS code, for example:
-      // if (process.env.NODE_ENV === 'production') { ... }. See `./env.js`.
+      // if (process.env.NODE_ENV === 'production') { ... }. See `./env.ts`.
       // It is absolutely essential that NODE_ENV is set to production
       // during a production build.
       // Otherwise React will be compiled in the very slow development mode.
@@ -691,7 +698,7 @@ module.exports = function (webpackEnv) {
         }),
       isEnvProduction &&
         new (class {
-          apply(compiler) {
+          apply(compiler: Compiler) {
             compiler.hooks.compilation.tap(
               'LinkTagRewritePlugin',
               (compilation) => {
@@ -710,6 +717,7 @@ module.exports = function (webpackEnv) {
                         tag.attributes.crossorigin = 'anonymous';
                       }
                     });
+                    return data;
                   }
                 );
               }
@@ -719,7 +727,7 @@ module.exports = function (webpackEnv) {
       // Start the Index route chunks with the entry JS, not after l10n loads
       isEnvProduction &&
         new (class {
-          apply(compiler) {
+          apply(compiler: Compiler) {
             compiler.hooks.compilation.tap(
               'RoutePreloadPlugin',
               (compilation) => {
@@ -741,6 +749,7 @@ module.exports = function (webpackEnv) {
                             data.headTags.push({
                               tagName: 'link',
                               voidTag: true,
+                              meta: {},
                               attributes: {
                                 rel: 'preload',
                                 as: 'script',
@@ -752,6 +761,7 @@ module.exports = function (webpackEnv) {
                           }
                         });
                       });
+                    return data;
                   }
                 );
               }
@@ -907,5 +917,5 @@ module.exports = function (webpackEnv) {
     // Turn off performance processing because we utilize
     // our own hints via the FileSizeReporter
     performance: false,
-  };
-};
+  } as Configuration;
+}

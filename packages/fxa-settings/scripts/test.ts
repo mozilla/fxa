@@ -1,6 +1,9 @@
-// This file was created by react-scripts' (create-react-app) eject script.
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-'use strict';
+/* eslint-disable import/first */
+// This file was created by react-scripts' (create-react-app) eject script.
 
 // Do this as the first thing so that any code reading it knows the right env.
 process.env.BABEL_ENV = 'test';
@@ -15,10 +18,10 @@ process.on('unhandledRejection', (err) => {
 });
 
 // Ensure environment variables are read.
-require('../config/env');
+import '../config/env';
 
-const jest = require('jest');
-const execSync = require('child_process').execSync;
+import * as jest from 'jest';
+import { execSync } from 'child_process';
 let argv = process.argv.slice(2);
 
 function isInGitRepository() {

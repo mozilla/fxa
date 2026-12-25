@@ -12,7 +12,7 @@ const apps = [];
 apps.push({
   name: 'settings-react',
   cwd: __dirname,
-  script: 'node scripts/start.js',
+  script: 'node -r ts-node/register/transpile-only scripts/start.ts',
   max_restarts: '1',
   min_uptime: '2m',
   env: {
@@ -42,8 +42,8 @@ if (process.env.CI !== 'true') {
     filter_env: ['npm_'],
     autorestart: false,
     watch: [
-      'postcss.config.js',
-      'tailwind.config.js',
+      'postcss.config.ts',
+      'tailwind.config.ts',
       'src/styles',
       'src/**/*.tsx',
       path.normalize(

@@ -2,6 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+/* eslint-disable import/first */
 // This file was created by react-scripts' (create-react-app) eject script.
 
 // Do this as the first thing so that any code reading it knows the right env.
@@ -15,47 +16,40 @@ process.on('unhandledRejection', (err) => {
   throw err;
 });
 
-// Cache-bust public/ scripts (same as build.js). In dev the hash is stable
+// Cache-bust public/ scripts (same as build.ts). In dev the hash is stable
 // so the browser won't refetch on every reload, but it keeps the URL shape
 // consistent with production. Must run before require('../config/env') so
 // getClientEnvironment picks up the REACT_APP_ vars.
-const crypto = require('crypto');
-const path = require('path');
-const fs = require('fs');
-const publicDir = path.join(__dirname, '../public');
-const hashFile = (name) =>
-  crypto
-    .createHash('md5')
-    .update(fs.readFileSync(path.join(publicDir, name)))
-    .digest('hex');
-process.env.REACT_APP_QUERY_FIX_HASH = hashFile('query-fix.js');
-process.env.REACT_APP_LANG_FIX_HASH = hashFile('lang-fix.js');
+import fs from 'fs';
+import { compilePublicScript } from './public-scripts';
+process.env.REACT_APP_QUERY_FIX_HASH = compilePublicScript('query-fix');
+process.env.REACT_APP_LANG_FIX_HASH = compilePublicScript('lang-fix');
 
 // Embed the hashed l10n file map into index.html so the client does not have to
 // fetch the manifest. The dev server reads it once, so restart it after a new
 // hash-static run.
-const { encodeL10nAssetMap } = require('./l10n-asset-map');
+import { encodeL10nAssetMap } from './l10n-asset-map';
 process.env.REACT_APP_L10N_ASSET_MAP = encodeL10nAssetMap();
 
 // Ensure environment variables are read.
-require('../config/env');
-const chalk = require('react-dev-utils/chalk');
-const webpack = require('webpack');
-const WebpackDevServer = require('webpack-dev-server');
-const clearConsole = require('react-dev-utils/clearConsole');
-const checkRequiredFiles = require('react-dev-utils/checkRequiredFiles');
-const {
+import '../config/env';
+import chalk from 'react-dev-utils/chalk';
+import webpack from 'webpack';
+import WebpackDevServer from 'webpack-dev-server';
+import clearConsole from 'react-dev-utils/clearConsole';
+import checkRequiredFiles from 'react-dev-utils/checkRequiredFiles';
+import {
   choosePort,
   createCompiler,
   prepareProxy,
   prepareUrls,
-} = require('react-dev-utils/WebpackDevServerUtils');
-const openBrowser = require('react-dev-utils/openBrowser');
-const semver = require('semver');
-const paths = require('../config/paths');
-const configFactory = require('../config/webpack.config');
-const createDevServerConfig = require('../config/webpackDevServer.config');
-const getClientEnvironment = require('../config/env');
+} from 'react-dev-utils/WebpackDevServerUtils';
+import openBrowser from 'react-dev-utils/openBrowser';
+import semver from 'semver';
+import paths from '../config/paths';
+import configFactory from '../config/webpack.config';
+import createDevServerConfig from '../config/webpackDevServer.config';
+import getClientEnvironment from '../config/env';
 const react = require(require.resolve('react', { paths: [paths.appPath] }));
 
 const env = getClientEnvironment(paths.publicUrlOrPath.slice(0, -1));
@@ -68,7 +62,7 @@ if (!checkRequiredFiles([paths.appHtml, paths.appIndexJs])) {
 }
 
 // Tools like Cloud9 rely on this.
-const DEFAULT_PORT = parseInt(process.env.PORT, 10) || 3000;
+const DEFAULT_PORT = parseInt(process.env.PORT as string, 10) || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
 
 if (process.env.HOST) {
@@ -90,14 +84,14 @@ if (process.env.HOST) {
 
 // We require that you explicitly set browsers and do not fall back to
 // browserslist defaults.
-const { checkBrowsers } = require('react-dev-utils/browsersHelper');
+import { checkBrowsers } from 'react-dev-utils/browsersHelper';
 checkBrowsers(paths.appPath, isInteractive)
   .then(() => {
     // We attempt to use the default port but if it is busy, we offer the user to
     // run on a different port. `choosePort()` Promise resolves to the next free port.
     return choosePort(HOST, DEFAULT_PORT);
   })
-  .then((port) => {
+  .then((port: number | null) => {
     if (port == null) {
       // We have not found a port.
       return;
@@ -157,6 +151,7 @@ checkBrowsers(paths.appPath, isInteractive)
 
     ['SIGINT', 'SIGTERM'].forEach(function (sig) {
       process.on(sig, function () {
+        // @ts-expect-error webpack-dev-server 6 has no close()
         devServer.close();
         process.exit();
       });
@@ -165,12 +160,13 @@ checkBrowsers(paths.appPath, isInteractive)
     if (process.env.CI !== 'true') {
       // Gracefully exit when stdin ends
       process.stdin.on('end', function () {
+        // @ts-expect-error webpack-dev-server 6 has no close()
         devServer.close();
         process.exit();
       });
     }
   })
-  .catch((err) => {
+  .catch((err: Error) => {
     if (err && err.message) {
       console.log(err.message);
     }

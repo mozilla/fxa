@@ -1,3 +1,8 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* eslint-disable import/first */
 // This file was created by react-scripts' (create-react-app) eject script.
 
 // Here we determine which builds to create. Webpack will configure assets
@@ -15,7 +20,7 @@ const buildDirTarget = (process.env.BUILD_PATH || 'build/dev').replace(
 );
 if (!buildTargets.includes(buildDirTarget)) {
   console.log(`Skipping ${buildDirTarget} build.`);
-  return;
+  process.exit(0);
 }
 switch (buildDirTarget) {
   case 'prod':
@@ -48,21 +53,26 @@ process.on('unhandledRejection', (err) => {
 });
 
 // Ensure environment variables are read.
-require('../config/env');
+import '../config/env';
 
-const path = require('path');
-const crypto = require('crypto');
-const chalk = require('react-dev-utils/chalk');
-const fs = require('fs-extra');
-const bfj = require('bfj');
-const webpack = require('webpack');
-const configFactory = require('../config/webpack.config');
-const paths = require('../config/paths');
-const checkRequiredFiles = require('react-dev-utils/checkRequiredFiles');
-const formatWebpackMessages = require('react-dev-utils/formatWebpackMessages');
-const printHostingInstructions = require('react-dev-utils/printHostingInstructions');
-const FileSizeReporter = require('react-dev-utils/FileSizeReporter');
-const printBuildError = require('react-dev-utils/printBuildError');
+import path from 'path';
+import chalk from 'react-dev-utils/chalk';
+import fs from 'fs-extra';
+import bfj from 'bfj';
+import webpack from 'webpack';
+import configFactory from '../config/webpack.config';
+import paths from '../config/paths';
+import checkRequiredFiles from 'react-dev-utils/checkRequiredFiles';
+import formatWebpackMessages from 'react-dev-utils/formatWebpackMessages';
+import printHostingInstructions from 'react-dev-utils/printHostingInstructions';
+import FileSizeReporter from 'react-dev-utils/FileSizeReporter';
+import printBuildError from 'react-dev-utils/printBuildError';
+
+type BuildResult = {
+  stats?: webpack.Stats;
+  previousFileSizes: unknown;
+  warnings: string[];
+};
 
 const measureFileSizesBeforeBuild =
   FileSizeReporter.measureFileSizesBeforeBuild;
@@ -72,18 +82,13 @@ const useYarn = fs.existsSync(paths.yarnLockFile);
 // Cache-bust public/ scripts that bypass webpack's [contenthash] naming.
 // Sets REACT_APP_ env vars so InterpolateHtmlPlugin can inject them into
 // index.html as query strings (e.g. query-fix.js?v=a1b2c3d4).
-const publicDir = path.join(__dirname, '../public');
-const hashFile = (name) =>
-  crypto
-    .createHash('md5')
-    .update(fs.readFileSync(path.join(publicDir, name)))
-    .digest('hex');
-process.env.REACT_APP_QUERY_FIX_HASH = hashFile('query-fix.js');
-process.env.REACT_APP_LANG_FIX_HASH = hashFile('lang-fix.js');
+import { compilePublicScript } from './public-scripts';
+process.env.REACT_APP_QUERY_FIX_HASH = compilePublicScript('query-fix');
+process.env.REACT_APP_LANG_FIX_HASH = compilePublicScript('lang-fix');
 
 // Embed the hashed l10n file map into index.html so the client does not have to
 // fetch the manifest.
-const { encodeL10nAssetMap } = require('./l10n-asset-map');
+import { encodeL10nAssetMap } from './l10n-asset-map';
 process.env.REACT_APP_L10N_ASSET_MAP = encodeL10nAssetMap();
 
 // These sizes are pretty large. We'll warn for bundles exceeding them.
@@ -105,14 +110,14 @@ const config = configFactory('production');
 
 // We require that you explicitly set browsers and do not fall back to
 // browserslist defaults.
-const { checkBrowsers } = require('react-dev-utils/browsersHelper');
+import { checkBrowsers } from 'react-dev-utils/browsersHelper';
 checkBrowsers(paths.appPath, isInteractive)
   .then(() => {
     // First, read the current file sizes in build directory.
     // This lets us display how much they changed later.
     return measureFileSizesBeforeBuild(paths.appBuild);
   })
-  .then((previousFileSizes) => {
+  .then((previousFileSizes: unknown) => {
     // Remove all content but keep the directory so that
     // if you're in it, you don't end up in Trash
     fs.emptyDirSync(paths.appBuild);
@@ -122,7 +127,7 @@ checkBrowsers(paths.appPath, isInteractive)
     return build(previousFileSizes);
   })
   .then(
-    ({ stats, previousFileSizes, warnings }) => {
+    ({ stats, previousFileSizes, warnings }: BuildResult) => {
       if (warnings.length) {
         console.log(chalk.yellow('Compiled with warnings.\n'));
         console.log(warnings.join('\n\n'));
@@ -152,7 +157,7 @@ checkBrowsers(paths.appPath, isInteractive)
 
       const appPackage = require(paths.appPackageJson);
       const publicUrl = paths.publicUrlOrPath;
-      const publicPath = config.output.publicPath;
+      const publicPath = config.output?.publicPath;
       const buildFolder = path.relative(process.cwd(), paths.appBuild);
       printHostingInstructions(
         appPackage,
@@ -162,7 +167,7 @@ checkBrowsers(paths.appPath, isInteractive)
         useYarn
       );
     },
-    (err) => {
+    (err: Error) => {
       const tscCompileOnError = process.env.TSC_COMPILE_ON_ERROR === 'true';
       if (tscCompileOnError) {
         console.log(
@@ -178,7 +183,7 @@ checkBrowsers(paths.appPath, isInteractive)
       }
     }
   )
-  .catch((err) => {
+  .catch((err: Error) => {
     if (err && err.message) {
       console.log(err.message);
     }
@@ -186,7 +191,7 @@ checkBrowsers(paths.appPath, isInteractive)
   });
 
 // Create the production build and print the deployment instructions.
-function build(previousFileSizes) {
+function build(previousFileSizes: unknown): Promise<BuildResult> {
   console.log('Creating an optimized production build...');
 
   const compiler = webpack(config);
@@ -204,7 +209,7 @@ function build(previousFileSizes) {
         if (Object.prototype.hasOwnProperty.call(err, 'postcssNode')) {
           errMessage +=
             '\nCompileError: Begins at CSS selector ' +
-            err['postcssNode'].selector;
+            (err as any)['postcssNode'].selector;
         }
 
         messages = formatWebpackMessages({
@@ -213,7 +218,7 @@ function build(previousFileSizes) {
         });
       } else {
         messages = formatWebpackMessages(
-          stats.toJson({ all: false, warnings: true, errors: true })
+          stats?.toJson({ all: false, warnings: true, errors: true })
         );
       }
       if (messages.errors.length) {
@@ -232,7 +237,7 @@ function build(previousFileSizes) {
       ) {
         // Ignore sourcemap warnings in CI builds. See #8227 for more info.
         const filteredWarnings = messages.warnings.filter(
-          (w) => !/Failed to parse source map/.test(w)
+          (w: string) => !/Failed to parse source map/.test(w)
         );
         if (filteredWarnings.length) {
           console.log(
@@ -253,9 +258,9 @@ function build(previousFileSizes) {
 
       if (writeStatsJson) {
         return bfj
-          .write(paths.appBuild + '/bundle-stats.json', stats.toJson())
+          .write(paths.appBuild + '/bundle-stats.json', stats?.toJson())
           .then(() => resolve(resolveArgs))
-          .catch((error) => reject(new Error(error)));
+          .catch((error: any) => reject(new Error(error)));
       }
 
       return resolve(resolveArgs);
@@ -266,6 +271,6 @@ function build(previousFileSizes) {
 function copyPublicFolder() {
   fs.copySync(paths.appPublic, paths.appBuild, {
     dereference: true,
-    filter: (file) => file !== paths.appHtml,
+    filter: (file: string) => file !== paths.appHtml,
   });
 }

@@ -1,5 +1,9 @@
 {
   "extends": "../../tsconfig.base.json",
+  // Node loads the ESLint plugin itself, because ts-node cannot require an ES module.
+  "ts-node": {
+    "ignore": ["(?:^|/)node_modules/", "/eslint-plugin-fxa/"]
+  },
   "compilerOptions": {
     "lib": [
       "dom",

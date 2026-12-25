@@ -8,7 +8,9 @@
  * based on the initial 'en' language attribute, before client-side rendering
  * can correct it. (FXA-12013) */
 try {
-  const configTag = document.querySelector('meta[name="fxa-config"]');
+  const configTag = document.querySelector(
+    'meta[name="fxa-config"]'
+  ) as HTMLMetaElement;
   const serverConfig = JSON.parse(decodeURIComponent(configTag.content));
   const { supportedLanguages, rtlLocales } = serverConfig.l10n;
   const supported = new Set(supportedLanguages);

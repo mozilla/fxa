@@ -1,29 +1,36 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
 // This file was created by react-scripts' (create-react-app) eject script.
 
-'use strict';
-
-const fs = require('fs');
-const evalSourceMapMiddleware = require('react-dev-utils/evalSourceMapMiddleware');
-const noopServiceWorkerMiddleware = require('react-dev-utils/noopServiceWorkerMiddleware');
-const ignoredFiles = require('react-dev-utils/ignoredFiles');
-const redirectServedPath = require('react-dev-utils/redirectServedPathMiddleware');
-const paths = require('./paths');
-const getHttpsConfig = require('./getHttpsConfig');
-const compression = require('compression');
+import fs from 'fs';
+import evalSourceMapMiddleware from 'react-dev-utils/evalSourceMapMiddleware';
+import noopServiceWorkerMiddleware from 'react-dev-utils/noopServiceWorkerMiddleware';
+import ignoredFiles from 'react-dev-utils/ignoredFiles';
+import redirectServedPath from 'react-dev-utils/redirectServedPathMiddleware';
+import paths from './paths';
+import getHttpsConfig from './getHttpsConfig';
+import compression from 'compression';
+import type { Request, Response } from 'express';
+import type { Configuration } from 'webpack-dev-server';
 
 const host = process.env.HOST || '0.0.0.0';
 const sockHost = process.env.WDS_SOCKET_HOST;
 const sockPath = process.env.WDS_SOCKET_PATH; // default: '/ws'
 const sockPort = process.env.WDS_SOCKET_PORT;
 
-module.exports = function (proxy, allowedHost) {
+export default function (
+  proxy: Configuration['proxy'],
+  allowedHost: string
+): Configuration {
   const disableFirewall =
     !proxy || process.env.DANGEROUSLY_DISABLE_HOST_CHECK === 'true';
   const httpsConfig = getHttpsConfig();
   // webpack-dev-server v5 replaced the top-level `https` option with `server`.
   // getHttpsConfig() returns `false` (http), `true` (https with a generated
   // cert), or a `{ cert, key }` object (https with those files).
-  let server = 'http';
+  let server: Configuration['server'] = 'http';
   if (httpsConfig === true) {
     server = 'https';
   } else if (typeof httpsConfig === 'object') {
@@ -131,7 +138,7 @@ module.exports = function (proxy, allowedHost) {
       // front to avoid content-encoding issues (see #19012 / #19127). The HTML
       // is exempt because fxa-content-server proxies it and rewrites the body as
       // text, which a compressed response does not survive.
-      function compressAsset(req, res) {
+      function compressAsset(req: Request, res: Response) {
         const type = String(res.getHeader('Content-Type') || '');
         return !type.includes('text/html') && compression.filter(req, res);
       }
@@ -149,4 +156,4 @@ module.exports = function (proxy, allowedHost) {
       return middlewares;
     },
   };
-};
+}

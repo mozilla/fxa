@@ -48,7 +48,7 @@ user's root font size.
 
 ## Semantic colors (fxa-settings only)
 
-`fxa-settings/tailwind.config.js` adds utilities that point at Acorn's semantic tokens.
+`fxa-settings/tailwind.config.ts` adds utilities that point at Acorn's semantic tokens.
 They aren't in the shared base config, so admin-panel and fxa-react components it renders
 (`Footer`, `Header`, `AppErrorDialog`) can't use them. `legacy.css` gives each one the
 light/dark pair it replaces, so flag-off rendering is unchanged once the `dark:` class is
@@ -113,7 +113,7 @@ Tailwind emits later), for styling that differs only under the flag
 (`w-6 nova:w-4`). For structural differences, branch on `config.featureFlags.novaDesignSystem`.
 
 **`light-dark()` fallback.** Acorn's semantic tokens use `light-dark()`.
-`@csstools/postcss-light-dark-function` in `fxa-settings/postcss.config.js` emits a plain
+`@csstools/postcss-light-dark-function` in `fxa-settings/postcss.config.ts` emits a plain
 fallback for browsers without it, toggled by the `color-scheme` set in `nova-aliases.css`.
 
 ### Mapping cheat-sheet

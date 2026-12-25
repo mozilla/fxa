@@ -1,19 +1,21 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
 // This file was created by react-scripts' (create-react-app) eject script.
 
-'use strict';
-
-const fs = require('fs');
-const path = require('path');
-const paths = require('./paths');
-const chalk = require('react-dev-utils/chalk');
-const resolve = require('resolve');
+import fs from 'fs';
+import path from 'path';
+import paths from './paths';
+import chalk from 'react-dev-utils/chalk';
+import resolve from 'resolve';
 
 /**
  * Get additional module paths based on the baseUrl of a compilerOptions object.
  *
- * @param {Object} options
+ * @param options
  */
-function getAdditionalModulePaths(options = {}) {
+function getAdditionalModulePaths(options: { baseUrl?: string } = {}) {
   const baseUrl = options.baseUrl;
 
   if (!baseUrl) {
@@ -54,9 +56,9 @@ function getAdditionalModulePaths(options = {}) {
 /**
  * Get webpack aliases based on the baseUrl of a compilerOptions object.
  *
- * @param {*} options
+ * @param options
  */
-function getWebpackAliases(options = {}) {
+function getWebpackAliases(options: { baseUrl?: string } = {}) {
   const baseUrl = options.baseUrl;
 
   if (!baseUrl) {
@@ -70,14 +72,15 @@ function getWebpackAliases(options = {}) {
       src: paths.appSrc,
     };
   }
+  return undefined;
 }
 
 /**
  * Get jest aliases based on the baseUrl of a compilerOptions object.
  *
- * @param {*} options
+ * @param options
  */
-function getJestAliases(options = {}) {
+function getJestAliases(options: { baseUrl?: string } = {}) {
   const baseUrl = options.baseUrl;
 
   if (!baseUrl) {
@@ -91,6 +94,7 @@ function getJestAliases(options = {}) {
       '^src/(.*)$': '<rootDir>/src/$1',
     };
   }
+  return undefined;
 }
 
 function getModules() {
@@ -110,9 +114,11 @@ function getModules() {
   // TypeScript project and set up the config
   // based on tsconfig.json
   if (hasTsConfig) {
-    const ts = require(resolve.sync('typescript', {
-      basedir: paths.appNodeModules,
-    }));
+    const ts = require(
+      resolve.sync('typescript', {
+        basedir: paths.appNodeModules,
+      })
+    );
     config = ts.readConfigFile(paths.appTsConfig, ts.sys.readFile).config;
     // Otherwise we'll check if there is jsconfig.json
     // for non TS projects.
@@ -133,4 +139,4 @@ function getModules() {
   };
 }
 
-module.exports = getModules();
+export default getModules();

@@ -41,5 +41,5 @@
       }
     }
   ],
-  "ignorePatterns": ["build/", "scripts/build.js", "dist/"]
+  "ignorePatterns": ["build/", "dist/"]
 }

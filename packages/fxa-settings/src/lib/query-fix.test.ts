@@ -2,15 +2,14 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-// query-fix.js is a plain JS script with no exports, so we test it by reading
-// the file from disk and executing it with vm.runInNewContext inside a sandbox
+// query-fix.js is a plain script with no exports, so we test it by compiling
+// the file and executing it with vm.runInNewContext inside a sandbox
 // that provides fake window.location and a jest.fn() for history.replaceState.
 // Each test builds a FakeLocation matching a specific URL scenario and asserts
 // on what replaceState was (or wasn't) called with.
 
-import { readFileSync } from 'fs';
-import path from 'path';
 import { runInNewContext } from 'vm';
+import { transpilePublicScript } from '../../scripts/public-scripts';
 
 type FakeLocation = {
   readonly href: string;
@@ -20,10 +19,7 @@ type FakeLocation = {
 
 function runQueryFix(location: FakeLocation) {
   const replaceState = jest.fn();
-  const script = readFileSync(
-    path.join(__dirname, '../../public/query-fix.js'),
-    'utf8'
-  );
+  const script = transpilePublicScript('query-fix');
 
   runInNewContext(script, {
     location,

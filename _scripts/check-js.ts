@@ -101,6 +101,11 @@ const keep: Array<{ path: string; reason: string }> = [
     reason:
       'Loader for the TypeScript file, Grunt 1.6 loads only js, cjs and coffee',
   },
+  {
+    path: 'packages/fxa-settings/Gruntfile.js',
+    reason:
+      'Loader for the TypeScript file, Grunt 1.6 loads only js, cjs and coffee',
+  },
 ];
 
 // JavaScript files that still need to become TypeScript.
@@ -380,28 +385,6 @@ const pending: string[] = [
   'packages/fxa-profile-server/test/lib/util.js',
   'packages/fxa-profile-server/test/load/avatar/avatar.js',
   'packages/fxa-profile-server/test/load/avatar/load.js',
-  'packages/fxa-settings/.storybook/fxaTheme.js',
-  'packages/fxa-settings/.storybook/main.js',
-  'packages/fxa-settings/.storybook/manager.js',
-  'packages/fxa-settings/.storybook/webpack.config.js',
-  'packages/fxa-settings/Gruntfile.js',
-  'packages/fxa-settings/config/env.js',
-  'packages/fxa-settings/config/getHttpsConfig.js',
-  'packages/fxa-settings/config/jest/babelTransform.js',
-  'packages/fxa-settings/config/jest/cssTransform.js',
-  'packages/fxa-settings/config/modules.js',
-  'packages/fxa-settings/config/paths.js',
-  'packages/fxa-settings/config/webpack.config.js',
-  'packages/fxa-settings/config/webpack/persistentCache/createEnvironmentHash.js',
-  'packages/fxa-settings/config/webpackDevServer.config.js',
-  'packages/fxa-settings/postcss.config.js',
-  'packages/fxa-settings/public/lang-fix.js',
-  'packages/fxa-settings/public/query-fix.js',
-  'packages/fxa-settings/scripts/build.js',
-  'packages/fxa-settings/scripts/l10n-asset-map.js',
-  'packages/fxa-settings/scripts/start.js',
-  'packages/fxa-settings/scripts/test.js',
-  'packages/fxa-settings/tailwind.config.js',
 ];
 
 const tracked = execFileSync('git', ['ls-files'], { encoding: 'utf8' })

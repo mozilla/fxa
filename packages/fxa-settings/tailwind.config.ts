@@ -4,10 +4,13 @@
 
 // Please refer to fxa-react/configs/tailwind for the main config file
 
-const { resolve } = require('path');
-const extractImportedComponents = require('fxa-react/extract-imported-components').default;
-const plugin = require('tailwindcss/plugin');
-const config = require('fxa-react/configs/tailwind').default;
+import { resolve } from 'path';
+import extractImportedComponents from 'fxa-react/extract-imported-components';
+import plugin from 'tailwindcss/plugin';
+import baseConfig from 'fxa-react/configs/tailwind';
+
+// The theme below adds keys that the inferred type of the base does not have.
+const config: Record<string, any> = baseConfig;
 
 if (process.env.NODE_ENV === 'production') {
   const matches = extractImportedComponents(
@@ -391,4 +394,4 @@ config.plugins.push(
   })
 );
 
-module.exports = config;
+export default config;

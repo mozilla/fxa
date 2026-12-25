@@ -1,5 +1,4 @@
 storybook-static
-.storybook/*.js
 config/
 public/
 scripts/

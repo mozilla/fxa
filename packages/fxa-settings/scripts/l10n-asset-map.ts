@@ -4,8 +4,8 @@
 
 // The hashed l10n file map that gets embedded into index.html at build time.
 
-const fs = require('fs');
-const path = require('path');
+import fs from 'fs';
+import path from 'path';
 
 const MANIFEST_PATH = path.join(
   __dirname,
@@ -32,7 +32,7 @@ function readL10nAssetMap() {
 }
 
 // URI encoded like the fxa-config meta, so it is safe in an attribute.
-function encodeL10nAssetMap() {
+export function encodeL10nAssetMap() {
   const map = readL10nAssetMap();
 
   // An embedded empty map resolves every locale to no strings at all. Embed
@@ -43,5 +43,3 @@ function encodeL10nAssetMap() {
 
   return encodeURIComponent(JSON.stringify(map));
 }
-
-module.exports = { encodeL10nAssetMap };
