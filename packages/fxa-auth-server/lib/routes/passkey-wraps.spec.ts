@@ -837,11 +837,11 @@ describe('passkey wraps routes', () => {
     let schema: Schema;
 
     beforeEach(() => {
-      schema = buildRoute().options.validate.payload as Schema;
+      schema = buildRoute().options.validate.payload as unknown as Schema;
     });
 
     it('validates the payload and the response with the Zod DTOs', () => {
-      const { validate, response } = buildRoute().options;
+      const { validate, response } = buildRoute().options as any;
       expect(validate.payload.zodSchema).toBe(passkeyWrapCreateRequestSchema);
       expect(response.schema.zodSchema).toBe(passkeyWrapCreateResponseSchema);
     });

@@ -26,6 +26,7 @@
     "check:url": "_scripts/check-url.sh",
     "prepare": "husky",
     "check:frozen": "ts-node _scripts/check-frozen.ts",
+    "check:js": "ts-node _scripts/check-js.ts",
     "trigger:docker-push": "_scripts/trigger-docker-push.sh",
     "trigger:docker-push-subplat": "_scripts/trigger-docker-push-subplat.sh",
     "trigger:smoke-tests": "_scripts/trigger-smoke-tests.sh",

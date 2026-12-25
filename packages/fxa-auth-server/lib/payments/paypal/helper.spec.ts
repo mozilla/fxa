@@ -125,7 +125,10 @@ describe('PayPalHelper', () => {
       Container.set(PayPalClient, paypalClient);
       Container.set(StatsD, statsd);
 
-      const pph: any = new PayPalHelper({ log: mockLog, config: mockConfig });
+      const pph: any = new PayPalHelper({
+        log: mockLog,
+        config: mockConfig,
+      } as any);
       expect(pph.client).toBe(paypalClient);
       expect(pph.log).toBe(mockLog);
       expect(pph.metrics).toBe(statsd);

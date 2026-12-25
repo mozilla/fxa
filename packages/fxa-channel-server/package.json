@@ -6,6 +6,7 @@
   "scripts": {
     "lint": "eslint .",
     "build": "tsc && tsc-alias",
+    "compile": "tsc --noEmit",
     "start": "pm2 start pm2.config.js",
     "stop": "pm2 stop pm2.config.js",
     "restart": "pm2 restart pm2.config.js",

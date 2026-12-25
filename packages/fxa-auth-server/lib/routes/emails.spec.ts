@@ -164,7 +164,7 @@ const updateZendeskPrimaryEmail =
   require('./emails')._updateZendeskPrimaryEmail;
 const updateStripeEmail = require('./emails')._updateStripeEmail;
 
-const makeRoutes = function (options: any = {}) {
+const makeRoutes = function (options: any = {}, _requireMocks?: any) {
   const config = options.config || {};
   config.verifierVersion = config.verifierVersion || 0;
   config.smtp = config.smtp || {};
@@ -601,7 +601,7 @@ describe('/recovery_email/resend_code', () => {
     email: TEST_EMAIL,
   });
   const mockLog = createMock<AuthLogger>();
-  mockLog.flowEvent = jest.fn(() => {
+  mockLog.flowEvent = jest.fn((_data: any): any => {
     return Promise.resolve();
   });
   const mockMailer = mocks.mockMailer();
@@ -819,7 +819,7 @@ describe('/recovery_email/verify_code', () => {
         expect(mockCustoms.checkAuthenticated).toHaveBeenCalledTimes(1);
 
         expect(mockLog.notifyAttachedServices).toHaveBeenCalledTimes(1);
-        let args = mockLog.notifyAttachedServices.mock.calls[0];
+        let args: any = mockLog.notifyAttachedServices.mock.calls[0];
         expect(args[0]).toBe('verified');
         expect(args[2].uid).toBe(uid);
         expect(args[2].service).toBe('sync');
@@ -886,7 +886,7 @@ describe('/recovery_email/verify_code', () => {
       mockRequest.payload.newsletters = ['test-pilot', 'firefox-pilot'];
       return runTest(route, mockRequest, (response: any) => {
         expect(mockLog.notifyAttachedServices).toHaveBeenCalledTimes(1);
-        let args = mockLog.notifyAttachedServices.mock.calls[0];
+        let args: any = mockLog.notifyAttachedServices.mock.calls[0];
         expect(args[0]).toBe('verified');
         expect(args[2].uid).toBe(uid);
         expect(args[2].newsletters).toEqual(['test-pilot', 'firefox-pilot']);

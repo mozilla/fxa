@@ -346,7 +346,7 @@ describe('/token POST', () => {
       emitMetricsEvent: () => {},
     });
 
-    it.each([
+    it.each<Record<string, string>>([
       { grant_type: 'authorization_code', code: CODE_WITH_KEYS },
       { grant_type: 'fxa-credentials' },
     ])('rejects a $grant_type grant with ACCOUNT_DISABLED', async (payload) => {

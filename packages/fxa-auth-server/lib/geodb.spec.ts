@@ -57,7 +57,9 @@ describe('geodb', () => {
     if (!location) {
       throw new Error('expected geoData.location to be defined when enabled');
     }
-    expect(knownIpLocation.location.city.has(location.city)).toBe(true);
+    expect(knownIpLocation.location.city.has(location.city as string)).toBe(
+      true
+    );
     expect(location.country).toBe(knownIpLocation.location.country);
     expect(location.countryCode).toBe(knownIpLocation.location.countryCode);
     expect(geoData.timeZone).toBe(knownIpLocation.location.tz);

@@ -159,7 +159,7 @@ describe('mfa', () => {
         code = data.code;
       }
     );
-    fxaMailer.sendVerifyAccountChangeEmail = jest.fn((data: any) => {
+    fxaMailer.sendVerifyAccountChangeEmail = jest.fn((data: any): any => {
       code = data.code;
     });
   });

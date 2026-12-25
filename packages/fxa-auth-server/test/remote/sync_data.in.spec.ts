@@ -136,7 +136,15 @@ describe('#integration - remote sync data deletion', () => {
       scope: 'sync_data:delete',
       iss: oauthServer.openid.issuer,
     });
-    const { iat = 0, exp = 0, jti } = decoded.payload as jwt.JwtPayload;
+    const {
+      iat = 0,
+      exp = 0,
+      jti,
+    } = decoded.payload as {
+      iat?: number;
+      exp?: number;
+      jti?: string;
+    };
     expect(exp - iat).toBe(30);
     expect(jti).toEqual(expect.any(String));
   });

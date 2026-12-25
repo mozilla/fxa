@@ -19,7 +19,7 @@
   },
   // Default config for editors and type-checking: includes test/ and specs so
   // jest types apply in-editor (no spurious "Cannot find name 'describe'").
-  // Emit and `yarn compile` use tsconfig.build.json, which excludes tests so
+  // Emit uses tsconfig.build.json, which excludes tests so
   // dist stays test-free. See FXA-13782.
   "include": [
     "bin/*",

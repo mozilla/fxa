@@ -86,7 +86,7 @@ describe('token', () => {
         dbTokenExpiringAt(Date.now() - 1)
       );
       const actualGet = config.get.bind(config);
-      jest.spyOn(config, 'get').mockImplementation((key: string) => {
+      jest.spyOn(config, 'get').mockImplementation((key: any) => {
         if (key === EPOCH_CONFIG_KEY) {
           return Date.now() + 100000;
         }

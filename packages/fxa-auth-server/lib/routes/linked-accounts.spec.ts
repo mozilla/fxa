@@ -104,7 +104,9 @@ const makeRoutes = function (options: any = {}, requireMocks?: any) {
 
   // Reset FxaMailer mocks
   mockFxaMailer.sendPostAddLinkedAccountEmail.mockClear();
-  mockFxaMailer.sendPostAddLinkedAccountEmail.mockResolvedValue(undefined);
+  mockFxaMailer.sendPostAddLinkedAccountEmail.mockResolvedValue(
+    undefined as any
+  );
 
   return linkedAccountRoutes(log, db, config, mailer, profile, statsd, glean);
 };

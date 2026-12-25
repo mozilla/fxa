@@ -363,7 +363,7 @@ describe('push', () => {
 
   it('sendPush sends notifications with user-defined TTL', async () => {
     const push = loadMockedPushModule();
-    const options = { TTL: TTL };
+    const options = { TTL: TTL as any };
     await push.sendPush(mockUid, mockDevices, 'accountVerify', options);
     expect(mockSendNotification).toHaveBeenCalledTimes(2);
     for (const call of mockSendNotification.mock.calls) {

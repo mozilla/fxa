@@ -1,7 +1,7 @@
 {
-  // Build/emit + `yarn compile` config. The default tsconfig.json includes
+  // Build/emit config. The default tsconfig.json includes
   // tests so editors get jest types; this re-excludes them so dist never
-  // contains test files and the type-check covers only shipped code.
+  // contains test files. `yarn compile` checks the default config.
   // See FXA-13782.
   "extends": "./tsconfig.json",
   "compilerOptions": {

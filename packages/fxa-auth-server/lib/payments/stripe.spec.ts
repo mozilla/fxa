@@ -404,7 +404,7 @@ describe('StripeHelper', () => {
   beforeEach(() => {
     mockRedis = createMockRedis();
     (globalThis as any).__testMockRedis = mockRedis;
-    log = createMock<AuthLogger>();
+    log = createMock<import('../types').AuthLogger>();
     mockStatsd = createMock<StatsD>();
     const currencyHelper = new CurrencyHelper(mockConfig);
     Container.set(CurrencyHelper, currencyHelper);
@@ -6228,7 +6228,7 @@ describe('StripeHelper', () => {
               product_metadata: p.product.metadata,
               product_name: p.product.name,
               active: true,
-              configuration: null,
+              configuration: null as any,
             }))
           )
       );

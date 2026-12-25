@@ -297,7 +297,7 @@ describe('/account/passwordless/send_code', () => {
     );
 
     await expect(runTest(route, mockRequest)).rejects.toThrow(
-      error.requestBlocked()
+      error.requestBlocked(undefined as any)
     );
     (EmailBlocklist.findMatchingRegex as jest.Mock).mockResolvedValue(null);
   });
@@ -314,7 +314,7 @@ describe('/account/passwordless/send_code', () => {
     );
 
     await expect(runTest(route, mockRequest)).rejects.toThrow(
-      error.requestBlocked()
+      error.requestBlocked(undefined as any)
     );
     (DomainBlocklist.findMatchingDomain as jest.Mock).mockResolvedValue(null);
   });
@@ -405,7 +405,9 @@ describe('/account/passwordless/send_code', () => {
   });
 
   it('should apply rate limiting', () => {
-    mockCustoms.check = jest.fn(() => Promise.reject(error.tooManyRequests()));
+    mockCustoms.check = jest.fn(() =>
+      Promise.reject(error.tooManyRequests(undefined as any))
+    );
 
     return runTest(route, mockRequest).then(
       () => {
@@ -577,7 +579,7 @@ describe('/account/passwordless/confirm_code', () => {
     );
 
     await expect(runTest(route, mockRequest)).rejects.toThrow(
-      error.requestBlocked()
+      error.requestBlocked(undefined as any)
     );
     expect(mockDB.createAccount).toHaveBeenCalledTimes(0);
     (EmailBlocklist.findMatchingRegex as jest.Mock).mockResolvedValue(null);
@@ -596,7 +598,7 @@ describe('/account/passwordless/confirm_code', () => {
     );
 
     await expect(runTest(route, mockRequest)).rejects.toThrow(
-      error.requestBlocked()
+      error.requestBlocked(undefined as any)
     );
     expect(mockDB.createAccount).toHaveBeenCalledTimes(0);
     (DomainBlocklist.findMatchingDomain as jest.Mock).mockResolvedValue(null);
@@ -1908,7 +1910,7 @@ describe('/account/passwordless/resend_code', () => {
     );
 
     await expect(runTest(route, mockRequest)).rejects.toThrow(
-      error.requestBlocked()
+      error.requestBlocked(undefined as any)
     );
     // No OTP sent to a blocked address.
     expect(mockOtpManagerDelete).toHaveBeenCalledTimes(0);
@@ -1928,7 +1930,7 @@ describe('/account/passwordless/resend_code', () => {
     );
 
     await expect(runTest(route, mockRequest)).rejects.toThrow(
-      error.requestBlocked()
+      error.requestBlocked(undefined as any)
     );
     expect(mockOtpManagerDelete).toHaveBeenCalledTimes(0);
     expect(mockOtpManagerCreate).toHaveBeenCalledTimes(0);

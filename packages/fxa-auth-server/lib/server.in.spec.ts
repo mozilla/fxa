@@ -383,7 +383,7 @@ describe('lib/server', () => {
               .mockResolvedValue(expected);
             const accountEmailStub = jest
               .spyOn(Account, 'findByPrimaryEmail')
-              .mockResolvedValue({ uid: 'emailUID' });
+              .mockResolvedValue({ uid: 'emailUID' } as any);
             const result = await request.app.isMetricsEnabled;
             expect(accountStub).toHaveBeenCalled();
             expect(accountEmailStub).toHaveBeenCalled();

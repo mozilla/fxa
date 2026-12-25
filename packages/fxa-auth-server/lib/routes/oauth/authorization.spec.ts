@@ -369,6 +369,12 @@ describe('/oauth/authorization POST', () => {
       credentials = freshTotpSession(),
       clientId = OAuthNativeClients.Fenix,
       userAgent = DESKTOP_FIREFOX_UA,
+    }: {
+      credentials?: Omit<ReturnType<typeof freshTotpSession>, 'verifiedAt'> & {
+        verifiedAt: number | null;
+      };
+      clientId?: string;
+      userAgent?: string;
     } = {}) => ({
       headers: {},
       app: {

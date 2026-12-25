@@ -111,7 +111,7 @@ describe('/password', () => {
     const mockMailer = mocks.mockMailer();
     const mockMetricsContext = mocks.mockMetricsContext();
     const mockLog = createMock<AuthLogger>();
-    mockLog.flowEvent = jest.fn(() => {
+    mockLog.flowEvent = jest.fn((_data: any): any => {
       return Promise.resolve();
     });
     const mockRedis = {
@@ -278,7 +278,7 @@ describe('/password', () => {
     const mockMailer = mocks.mockMailer();
     const mockMetricsContext = mocks.mockMetricsContext();
     const mockLog = createMock<AuthLogger>();
-    mockLog.flowEvent = jest.fn(() => {
+    mockLog.flowEvent = jest.fn((_data: any): any => {
       return Promise.resolve();
     });
     const code = '97236000';
@@ -971,7 +971,7 @@ describe('/password', () => {
           event: 'account.changedPassword',
           region: 'California',
           service: undefined,
-          uid: uid.toString('hex'),
+          uid: uid,
           userAgent: 'test user-agent',
           sigsciRequestId: 'test-sigsci-id',
           clientJa4: 'test-ja4',
@@ -1089,7 +1089,7 @@ describe('/password', () => {
           event: 'account.changedPassword',
           region: 'California',
           service: undefined,
-          uid: uid.toString('hex'),
+          uid: uid,
           userAgent: 'test user-agent',
           sigsciRequestId: 'test-sigsci-id',
           clientJa4: 'test-ja4',

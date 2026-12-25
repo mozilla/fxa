@@ -91,7 +91,7 @@ describe('/oauth/ routes', () => {
   });
 
   describe('/oauth/id-token-verify', () => {
-    let MOCK_ID_TOKEN_CLAIMS: any, mockVerify: jest.Mock;
+    let MOCK_ID_TOKEN_CLAIMS: any, mockVerify: jest.SpyInstance;
 
     beforeEach(() => {
       MOCK_ID_TOKEN_CLAIMS = {

@@ -18,7 +18,7 @@
     "build-ts": "tsc --build && tsc-alias",
     "build-storybook": "NODE_ENV=production yarn build-css && storybook build",
     "build-l10n": "exit 0",
-    "compile": "exit 0",
+    "compile": "tsc --noEmit",
     "clean": "rimraf dist",
     "l10n-bundle": "yarn l10n:bundle packages/fxa-react branding,react",
     "l10n-prime": "yarn l10n:prime packages/fxa-react",

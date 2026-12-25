@@ -490,11 +490,13 @@ describe('delete inactive accounts script lib', () => {
       dataset = bq.dataset('active_accounts', { projectId: 'fxa-testo' });
       jest.spyOn(bq, 'dataset').mockReturnValue(dataset);
       tables = [dataset.table(clientId1), dataset.table(clientId2)];
-      jest.spyOn(dataset, 'getTables').mockResolvedValue([tables]);
+      jest.spyOn(dataset, 'getTables').mockResolvedValue([tables] as never);
       for (const table of tables) {
         jest
           .spyOn(table, 'getMetadata')
-          .mockResolvedValue([{ numRows: '1', lastModifiedTime: String(now) }]);
+          .mockResolvedValue([
+            { numRows: '1', lastModifiedTime: String(now) },
+          ] as never);
       }
     });
 
@@ -529,7 +531,7 @@ describe('delete inactive accounts script lib', () => {
         .spyOn(tables[0], 'getMetadata')
         .mockResolvedValue([
           { numRows: '1', lastModifiedTime: String(cutoff) },
-        ]);
+        ] as never);
       await expect(
         lib.getActiveAccountLists(
           bq,
@@ -547,12 +549,14 @@ describe('delete inactive accounts script lib', () => {
     it('reports every empty and stale table before rejecting the lists', async () => {
       jest
         .spyOn(tables[0], 'getMetadata')
-        .mockResolvedValue([{ numRows: '0', lastModifiedTime: String(now) }]);
+        .mockResolvedValue([
+          { numRows: '0', lastModifiedTime: String(now) },
+        ] as never);
       jest
         .spyOn(tables[1], 'getMetadata')
         .mockResolvedValue([
           { numRows: '1', lastModifiedTime: String(cutoff - 1) },
-        ]);
+        ] as never);
       await expect(
         lib.getActiveAccountLists(
           bq,
@@ -588,7 +592,7 @@ describe('delete inactive accounts script lib', () => {
         .spyOn(tables[0], 'getMetadata')
         .mockResolvedValue([
           { numRows: '0', lastModifiedTime: String(cutoff - 1) },
-        ]);
+        ] as never);
       await expect(
         lib.getActiveAccountLists(
           bq,
@@ -619,7 +623,9 @@ describe('delete inactive accounts script lib', () => {
       { numRows: '1', lastModifiedTime: 'invalid' },
       { numRows: '1', lastModifiedTime: '0' },
     ])('rejects unusable table metadata %j', async (metadata) => {
-      jest.spyOn(tables[0], 'getMetadata').mockResolvedValue([metadata]);
+      jest
+        .spyOn(tables[0], 'getMetadata')
+        .mockResolvedValue([metadata] as never);
       await expect(
         lib.getActiveAccountLists(
           bq,
@@ -635,7 +641,7 @@ describe('delete inactive accounts script lib', () => {
     it('propagates metadata lookup failures', async () => {
       jest
         .spyOn(tables[0], 'getMetadata')
-        .mockRejectedValue(new Error('Access denied'));
+        .mockRejectedValue(new Error('Access denied') as never);
       await expect(
         lib.getActiveAccountLists(
           bq,
@@ -647,7 +653,7 @@ describe('delete inactive accounts script lib', () => {
     });
 
     it('rejects an active accounts dataset with no tables', async () => {
-      jest.spyOn(dataset, 'getTables').mockResolvedValue([[]]);
+      jest.spyOn(dataset, 'getTables').mockResolvedValue([[]] as never);
       await expect(
         lib.getActiveAccountLists(
           bq,
@@ -663,7 +669,7 @@ describe('delete inactive accounts script lib', () => {
     it('propagates table lookup failures', async () => {
       jest
         .spyOn(dataset, 'getTables')
-        .mockRejectedValue(new Error('Access denied'));
+        .mockRejectedValue(new Error('Access denied') as never);
       await expect(
         lib.getActiveAccountLists(
           bq,

@@ -51,7 +51,9 @@ describe('/introspect POST', () => {
       token: {
         getTokenId: jest.fn(async () => MOCK_TOKEN_ID),
       },
-      generateSub: jest.fn(jest.requireActual('../../oauth/jwt_sub')),
+      generateSub: jest.fn(
+        jest.requireActual<(...args: any[]) => any>('../../oauth/jwt_sub')
+      ),
     };
 
     jest.resetModules();

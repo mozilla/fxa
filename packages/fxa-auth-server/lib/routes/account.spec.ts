@@ -1397,7 +1397,9 @@ describe('/account/create', () => {
     const { mockRequest, route, verificationReminders, mockFxaMailer } =
       setup();
 
-    mockFxaMailer.sendVerifyEmail = jest.fn(() => Promise.reject());
+    mockFxaMailer.sendVerifyEmail = jest.fn((_opts: any): any =>
+      Promise.reject()
+    );
 
     await expect(runTest(route, mockRequest)).rejects.toMatchObject({
       message: 'Failed to send email',
@@ -1416,7 +1418,7 @@ describe('/account/create', () => {
     const { mockRequest, route, verificationReminders, mockFxaMailer } =
       setup();
 
-    mockFxaMailer.sendVerifyEmail = jest.fn(() =>
+    mockFxaMailer.sendVerifyEmail = jest.fn((_opts: any): any =>
       Promise.reject(error.emailBouncedHard(42))
     );
 
@@ -3038,7 +3040,9 @@ describe('/account/login', () => {
     });
 
     it('should return an error if email fails to send', async () => {
-      mockFxaMailer.sendVerifyLoginEmail = jest.fn(() => Promise.reject());
+      mockFxaMailer.sendVerifyLoginEmail = jest.fn((_opts: any): any =>
+        Promise.reject()
+      );
 
       await expect(runTest(route, mockRequest)).rejects.toMatchObject({
         message: 'Failed to send email',
@@ -3734,7 +3738,7 @@ describe('/account/login', () => {
     });
     return runTest(route, mockRequest, () => {
       expect(mockDB.securityEvent).toHaveBeenCalledTimes(
-        expect.toBeGreaterThanOrEqual ? undefined : 1
+        ((expect as any).toBeGreaterThanOrEqual ? undefined : 1) as number
       );
       expect(securityQuery.uid).toBe(uid);
       expect(securityQuery.ipAddr).toBe(clientAddress);

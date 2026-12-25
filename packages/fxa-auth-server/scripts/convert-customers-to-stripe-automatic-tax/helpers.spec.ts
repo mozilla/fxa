@@ -93,6 +93,7 @@ describe('StripeAutomaticTaxConverterHelpers', () => {
         tax: {
           ip_address: null,
           location: null,
+          provider: 'stripe' as Stripe.Customer.Tax.Provider,
           automatic_tax: 'supported' as Stripe.Customer.Tax.AutomaticTax,
         },
       };
@@ -108,6 +109,7 @@ describe('StripeAutomaticTaxConverterHelpers', () => {
         tax: {
           ip_address: null,
           location: null,
+          provider: 'stripe' as Stripe.Customer.Tax.Provider,
           automatic_tax: 'not_collecting' as Stripe.Customer.Tax.AutomaticTax,
         },
       };
@@ -123,6 +125,7 @@ describe('StripeAutomaticTaxConverterHelpers', () => {
         tax: {
           ip_address: null,
           location: null,
+          provider: 'stripe' as Stripe.Customer.Tax.Provider,
           automatic_tax:
             'unrecognized_location' as Stripe.Customer.Tax.AutomaticTax,
         },
@@ -139,6 +142,7 @@ describe('StripeAutomaticTaxConverterHelpers', () => {
         tax: {
           ip_address: null,
           location: null,
+          provider: 'stripe' as Stripe.Customer.Tax.Provider,
           automatic_tax: 'failed' as Stripe.Customer.Tax.AutomaticTax,
         },
       };
@@ -236,6 +240,7 @@ describe('StripeAutomaticTaxConverterHelpers', () => {
         ...mockSubscription,
         automatic_tax: {
           enabled: false,
+          disabled_reason: null,
           liability: null,
         },
       });
@@ -248,6 +253,7 @@ describe('StripeAutomaticTaxConverterHelpers', () => {
         ...mockSubscription,
         automatic_tax: {
           enabled: true,
+          disabled_reason: null,
           liability: null,
         },
       });

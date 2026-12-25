@@ -16,7 +16,7 @@ const Client = require('../client')();
 
 const password = 'pssssst';
 const { rpId, allowedOrigins } = Config.getProperties().passkeys;
-const origin = allowedOrigins[0];
+const origin = (allowedOrigins as string[])[0];
 
 let server: TestServerInstance;
 
