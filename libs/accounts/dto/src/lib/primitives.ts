@@ -47,7 +47,7 @@ export const convertedNumber = <T extends z.ZodType<number, number>>(
     .refine((value) => Math.abs(value) <= Number.MAX_SAFE_INTEGER)
     .pipe(schema);
 
-/** Port of the auth server's `METRICS_CONTEXT_SCHEMA` (lib/metrics/context.js). */
+/** Port of the auth server's `METRICS_CONTEXT_SCHEMA` (lib/metrics/context.ts). */
 export const metricsContext = z
   .strictObject({
     deviceId: hexOfLength(32).optional(),

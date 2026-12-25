@@ -26,7 +26,7 @@ function configure() {
     .option(
       '-l, --locales [path]',
       'Path to file with a list of locales to test',
-      '../../config/supportedLanguages.js'
+      '../../config/supportedLanguages'
     )
     .option(
       '-r, --restmail-domain [fqdn]',

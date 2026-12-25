@@ -53,7 +53,7 @@ export interface AuthCredential {
   email: string | null;
 }
 
-// Type declaration for SessionToken found in lib/tokens/session_token.js
+// Type declaration for SessionToken found in lib/tokens/session_token.ts
 export interface SessionTokenAuthCredential {
   id: string;
   uid: string;

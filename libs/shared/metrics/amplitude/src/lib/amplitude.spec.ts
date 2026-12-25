@@ -189,7 +189,7 @@ describe('metrics/amplitude:', () => {
       it('returned the correct result', () => {
         // HACK: app_version is set if the tests are run in the monorepo but not if
         //       they're run inside a container, due to the resolution or otherwise
-        //       of `require('../../../package.json')` in metrics/amplitude.js
+        //       of `require('../../../package.json')` in metrics/amplitude.ts
         if (result.app_version) {
           expect(APP_VERSION.test(result.app_version)).toBe(true);
         }
@@ -259,7 +259,7 @@ describe('metrics/amplitude:', () => {
       it('returned the correct result', () => {
         // HACK: app_version is set if the tests are run in the monorepo but not if
         //       they're run inside a container, due to the resolution or otherwise
-        //       of `require('../../../package.json')` in metrics/amplitude.js
+        //       of `require('../../../package.json')` in metrics/amplitude.ts
         if (result.app_version) {
           expect(APP_VERSION.test(result.app_version)).toBe(true);
         }

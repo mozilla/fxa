@@ -3,7 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import { AppError as error } from '@fxa/accounts/errors';
-import * as authMethods from './authMethods';
+import authMethods = require('./authMethods');
 
 const MOCK_ACCOUNT = {
   uid: 'abcdef123456',

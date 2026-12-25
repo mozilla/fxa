@@ -185,7 +185,7 @@ export const passkeyRegistrationFinishRequestSchema = z.object({
     authenticatorAttachment: z.string().min(1).optional(),
     // Not loose, so `prf.results` is stripped: the PRF output is the
     // client-side kB wrapping key and must never reach request.payload, which
-    // lib/sentry.js attaches to events.
+    // lib/sentry.ts attaches to events.
     clientExtensionResults: z
       .object({
         prf: z.object({ enabled: convertedBoolean.optional() }).optional(),

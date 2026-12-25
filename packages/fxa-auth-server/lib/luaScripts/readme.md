@@ -19,4 +19,4 @@ redis-cli --ldb --eval touchSessionToken_1.lua 93197c2820ea4a5e8ef6d497e4d3c0d0 
 
 ## Unit tests
 
-Scripts should be unit tested though the js interface of `lib/redis.js`. See [test/local/redis.js](../../test/local/redis.js)
+Scripts should be unit tested though the js interface of `lib/redis.ts`. See [test/local/redis.js](../../test/local/redis.js)
