@@ -420,7 +420,7 @@ const BROWSER_SERVICE_BASE = {
 };
 
 // Scopes are sorted alphabetically to match how fxa-auth-server returns them
-// (see authorized_clients.js#serialize).
+// (see authorized_clients.ts#serialize).
 export const MOCK_BROWSER_SERVICES = [
   {
     ...BROWSER_SERVICE_BASE,

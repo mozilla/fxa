@@ -4,11 +4,11 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-/* scripts/gen_keys.js creates public and private keys suitable for
+/* scripts/gen_keys.ts creates public and private keys suitable for
    key signing Persona Primary IdP's.
 
    Usage:
-   scripts/gen_keys.js
+   scripts/gen_keys.ts
 
    Will create these files
 

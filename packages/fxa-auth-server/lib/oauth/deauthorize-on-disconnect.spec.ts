@@ -206,7 +206,7 @@ describe('deauthorizeOnDisconnect', () => {
   });
 
   it('does nothing when the caller removed no client’s tokens', async () => {
-    // devices.js leaves clientId unset when the refresh token was already gone.
+    // devices.ts leaves clientId unset when the refresh token was already gone.
     const db = mockDb();
     const deps = mockDeps(db);
 

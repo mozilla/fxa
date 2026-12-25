@@ -2824,7 +2824,7 @@ describe('/account/login', () => {
 
     // Regression test: when a session is unverified but mustVerify=false (e.g. a non-sync
     // login for an older account), the newDeviceLogin email must NOT be sent during login.
-    // It will be sent by session.js:verify_code after the user completes token verification.
+    // It will be sent by session.ts:verify_code after the user completes token verification.
     // Previously the condition `tokenVerified || !mustVerify` would send it here too,
     // resulting in two emails.
     it('does not send new device login email during login when session is unverified (deferred to verify_code)', () => {
@@ -2866,7 +2866,7 @@ describe('/account/login', () => {
         const tokenData = mockDB.createSessionToken.mock.calls[0][0];
         expect(tokenData.tokenVerificationId).toBeTruthy();
         // newDeviceLogin email must NOT be sent during login when the session is
-        // unverified — it will be sent by session.js:verify_code after verification.
+        // unverified — it will be sent by session.ts:verify_code after verification.
         expect(mockFxaMailer.sendNewDeviceLoginEmail).toHaveBeenCalledTimes(0);
         expect(response.verified).toBeFalsy();
 

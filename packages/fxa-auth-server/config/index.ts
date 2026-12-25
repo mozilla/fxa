@@ -1214,7 +1214,7 @@ const convictConf = convict({
       env: 'OAUTH_CLIENT_IDS',
     },
     oldSyncClientIds: {
-      doc: 'Client IDs of sync clients that migrated to OAuth. Used only by routes/oauth/token.js to label the account.signed metrics event service as "sync" for continuity with the retired BrowserID /certificate/sign flow',
+      doc: 'Client IDs of sync clients that migrated to OAuth. Used only by routes/oauth/token.ts to label the account.signed metrics event service as "sync" for continuity with the retired BrowserID /certificate/sign flow',
       format: Array,
       default: ['5882386c6d801776', '1b1a3e44c54fbb58'],
       env: 'OAUTH_OLD_SYNC_CLIENT_IDS',

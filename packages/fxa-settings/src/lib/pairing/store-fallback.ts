@@ -19,7 +19,7 @@
  *    it. Universal Links are the only alert-free mechanism, and they don't work
  *    yet: we serve accounts.firefox.com's apple-app-site-association claiming
  *    `/pair` and `/pair/*` (see
- *    fxa-content-server/server/lib/routes/get-apple-app-site-association.js),
+ *    fxa-content-server/server/lib/routes/get-apple-app-site-association.ts),
  *    but Universal Links are a two-sided handshake and Firefox iOS ships
  *    `com.apple.developer.associated-domains` as an EMPTY array. Until the app
  *    adds `applinks:accounts.firefox.com` (FXA-13732), our AASA entries are inert.

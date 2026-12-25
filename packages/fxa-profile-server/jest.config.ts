@@ -4,7 +4,7 @@ const { compilerOptions } = require('../../tsconfig.base.json');
 module.exports = {
   testEnvironment: 'node',
   rootDir: '.',
-  // Jest ignores the tsconfig-paths hook that lib/config.js registers.
+  // Jest ignores the tsconfig-paths hook that lib/config.ts registers.
   moduleNameMapper: pathsToModuleNameMapper(compilerOptions.paths, {
     prefix: '<rootDir>/../../',
   }),

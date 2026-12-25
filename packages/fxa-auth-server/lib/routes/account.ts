@@ -1084,7 +1084,7 @@ export class AccountHandler {
       // is aware that something happened on their account.
       // Only send immediately if the session is already verified (i.e. verification
       // was skipped). When the session is unverified the user will be taken through
-      // the token-code flow, and session.js:verify_code sends this email after
+      // the token-code flow, and session.ts:verify_code sends this email after
       // successful verification — sending it here too would result in a duplicate.
       if (accountRecord.primaryEmail.isVerified) {
         if (sessionToken.tokenVerified) {

@@ -194,7 +194,7 @@ app.get('/api/token_claims', checkAuth, async function (req: Req, res: Res) {
     active: body.active,
     acr: body.acr || null,
     // Seconds, while iat/exp below are milliseconds. Intentional upstream, for RP
-    // back-compat — see lib/routes/oauth/introspect.js in fxa-auth-server.
+    // back-compat — see lib/routes/oauth/introspect.ts in fxa-auth-server.
     auth_time: body.auth_time || null,
     amr: body.amr || null,
     iat: body.iat || null,

@@ -66,7 +66,7 @@ Once we start using this library to render a given email template, we want to st
 
 To do this, do the following steps:
 
-1. Uncomment (or add) a reference to the .ftl files that are currently being used in this library. These references are held in gruntfile.js
+1. Uncomment (or add) a reference to the .ftl files that are currently being used in this library. These references are held in gruntfile.ts
 2. Next go to the auth-server, and comment out the lines that were tracking the template which is longer referenced.
 
 When you do these two steps what will happen is the languages strings in this library will be start being exported to the emails.ftl l10n translation file, and they will stop being exported to the auth.ftl translation file.

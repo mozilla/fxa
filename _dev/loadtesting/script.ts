@@ -6,7 +6,7 @@
  * Load testing script for the FxA Auth Server.
  *
  * 1. Ensure `k6` is installed. [official k6 installation guide](https://k6.io/docs/getting-started/installation/)
- * 3. Execute the script with the command: `k6 run script.js`.
+ * 3. Execute the script with the command: `k6 run script.ts`.
  *
  */
 import http from 'k6/http';

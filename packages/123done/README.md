@@ -44,7 +44,7 @@ re-authenticated.
 
 To watch a re-challenge, set `max_age` to 0 and click twice. The authorization server
 allows a few seconds of leeway on the comparison (`MAX_AGE_LEEWAY_SECONDS` in
-`fxa-auth-server/lib/oauth/grant.js`), so a click straight after a challenge is satisfied
+`fxa-auth-server/lib/oauth/grant.ts`), so a click straight after a challenge is satisfied
 silently and one a little later re-challenges.
 
 Elevation does not survive a token refresh. `POST /api/refresh_token` (no UI, used by the

@@ -36,7 +36,7 @@ export = async function generateSub(userIdBuf, clientIdBuf, clientSeed = 0) {
     // collisions are not possible by manipulating the input.
     // userIdHex is guaranteed to be a hex string and not contain any '.'
     // clientIdHex is guaranteed to be a hex string and not contain any '.'
-    // clientSeed is a constrained integer between 0 and 1024. See validators.js->ppidSeed
+    // clientSeed is a constrained integer between 0 and 1024. See validators.ts->ppidSeed
     let timeBasedContext = 0;
     if (PPID_ROTATING_CLIENT_IDS.has(clientIdHex)) {
       timeBasedContext = Math.floor(Date.now() / PPID_ROTATION_PERIOD_MS);

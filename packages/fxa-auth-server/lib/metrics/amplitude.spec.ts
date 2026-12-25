@@ -9,7 +9,7 @@ import { AuthLogger } from '../types';
 
 // ---------------------------------------------------------------------------
 // Ensure StatsD is available in the Container before any module-level code
-// runs (amplitude.js reads Container.has(StatsD) during initialization).
+// runs (amplitude.ts reads Container.has(StatsD) during initialization).
 // ---------------------------------------------------------------------------
 Container.set(StatsD, { increment: jest.fn() });
 

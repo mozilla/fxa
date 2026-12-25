@@ -59,7 +59,7 @@ test.describe('severity-2 #smoke', () => {
       // signin page to confirm — with no password field, which is the point of
       // step-up. max_age is well inside the sign-in challenge above, so confirming
       // returns to the relier without a second factor. Whether a *stale* session gets
-      // re-challenged is grant.js's rule, pinned in its own unit tests.
+      // re-challenged is grant.ts's rule, pinned in its own unit tests.
       await expect(signin.cachedSigninSubmitButton).toBeVisible();
       await expect(signin.passwordTextbox).toBeHidden();
       await signin.signInButton.click();

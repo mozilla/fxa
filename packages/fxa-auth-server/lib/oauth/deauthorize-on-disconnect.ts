@@ -64,7 +64,7 @@ export interface DeauthorizeOnDisconnectOauthDB {
 
 export interface DeauthorizeOnDisconnectDeps {
   oauthDB: DeauthorizeOnDisconnectOauthDB;
-  // Callers omit these; they resolve from the container, like redis.js and
+  // Callers omit these; they resolve from the container, like redis.ts and
   // db.ts do. Injectable so unit tests can assert on them.
   statsd?: Pick<StatsD, 'increment'>;
   log?: Pick<Logger, 'warn'>;

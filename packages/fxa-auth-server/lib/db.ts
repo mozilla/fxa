@@ -168,7 +168,7 @@ export const createDB = (
 
     // Every sign-in and reset path ends by creating one of the tokens below,
     // so refusing here blocks a disabled account whichever route it came
-    // through. Existing sessions are rejected at lookup instead (server.js).
+    // through. Existing sessions are rejected at lookup instead (server.ts).
     private async assertAccountEnabled(uid: string) {
       if (await this.accountDisabledAt(uid)) {
         throw error.accountDisabled();

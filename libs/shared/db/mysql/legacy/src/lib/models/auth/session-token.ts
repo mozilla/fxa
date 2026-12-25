@@ -52,7 +52,7 @@ export function verificationMethodToString(
 /** Session Token
  *
  * Note that this class does not currently implement all the functionality of the
- * `session_token.js` version from `fxa-auth-server`.
+ * `session_token.ts` version from `fxa-auth-server`.
  */
 export class SessionToken extends BaseToken {
   public static tableName = 'sessionTokens';

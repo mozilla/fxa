@@ -18,7 +18,7 @@ import { parseAuthorizationHeader } from './hawk-fxa-token';
  */
 // Exported so the Bearer-backed `verifiedSessionTokenBearer` strategy can
 // reuse the exact same email/token/AAL checks via its `postAuthenticate`
-// hook (see `server.js`).
+// hook (see `server.ts`).
 function makePostLookupGuard(db, config, statsd) {
   const verifiedSessionTokenConfig =
     config?.authStrategies?.verifiedSessionToken;

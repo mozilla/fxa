@@ -96,7 +96,7 @@ const PAIR2_PATHS = [
   'pair/supplicant/timeout_and_cancel',
 ].map(toExpressPath);
 
-// Same conversion as toPath in react-app.js, as a string so paths compare.
+// Same conversion as toPath in react-app.ts, as a string so paths compare.
 function toExpressPath(name) {
   return name.startsWith('/') ? name : String(new RegExp(`^/${name}/?$`));
 }

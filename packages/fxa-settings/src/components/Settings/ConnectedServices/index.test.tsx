@@ -788,7 +788,7 @@ describe('Connected Services', () => {
         clientId: OAuthNativeClients.FirefoxIOS,
         name: 'Firefox for iOS',
         // Scopes are alphabetized to mirror the order returned by
-        // fxa-auth-server (authorized_clients.js#serialize).
+        // fxa-auth-server (authorized_clients.ts#serialize).
         scope: [
           'https://identity.mozilla.com/apps/oldsync',
           'https://identity.mozilla.com/apps/relay',

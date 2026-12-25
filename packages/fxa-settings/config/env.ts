@@ -8,7 +8,7 @@ import fs from 'fs';
 import path from 'path';
 import paths from './paths';
 
-// Make sure that including paths.js after env.js will read .env variables.
+// Make sure that including paths.ts after env.ts will read .env variables.
 delete require.cache[require.resolve('./paths')];
 
 const NODE_ENV = process.env.NODE_ENV;

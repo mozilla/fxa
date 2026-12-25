@@ -18,8 +18,8 @@ const log = {
 const mocks = require('../../test/mocks');
 const glean = mocks.mockGlean();
 
-// The jest.mock above ensures amplitude.js gets the mocked
-// @fxa/shared/db/mysql/legacy/models/auth when events.js requires it.
+// The jest.mock above ensures amplitude.ts gets the mocked
+// @fxa/shared/db/mysql/legacy/models/auth when events.ts requires it.
 const eventsModule = require('./events');
 
 const events = eventsModule(

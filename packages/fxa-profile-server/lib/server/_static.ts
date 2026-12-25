@@ -42,7 +42,7 @@ export const create = async function () {
             : (config.corsOrigin[0] as any),
       },
       // These routes are loaded by `<img>`, so cookies ride along. See the
-      // `state` note in server/web.js.
+      // `state` note in server/web.ts.
       state: {
         parse: false,
       },

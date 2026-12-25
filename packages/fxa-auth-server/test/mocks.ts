@@ -697,7 +697,7 @@ function mockDB(data?, errors?) {
       return Promise.resolve([]);
     }),
     sessionToken: jest.fn(() => {
-      // server.js reads token.constructor.tokenTypeID.
+      // server.ts reads token.constructor.tokenTypeID.
       class MockSessionToken {
         static tokenTypeID = 'sessionToken';
       }

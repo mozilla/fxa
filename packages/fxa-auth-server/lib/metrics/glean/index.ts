@@ -180,7 +180,7 @@ const extraKeyReasonCb = (metrics: Record<string, any>) => ({
   reason: metrics.reason ?? '',
 });
 
-// `scopes` may arrive as a string[] (e.g. verify.js getScopeValues()) or a
+// `scopes` may arrive as a string[] (e.g. verify.ts getScopeValues()) or a
 // space/comma-separated string (token.ts ScopeSet.toString()); normalize both to
 // a sorted, comma-separated string.
 const normalizeScopes = (scopes?: string | string[]): string => {
@@ -188,7 +188,7 @@ const normalizeScopes = (scopes?: string | string[]): string => {
     return '';
   }
   // Copy the array before sorting — sort() mutates in place, and a caller may
-  // pass an array they still use (e.g. verify.js getScopeValues()).
+  // pass an array they still use (e.g. verify.ts getScopeValues()).
   const list = Array.isArray(scopes)
     ? [...scopes]
     : scopes.split(/[,\s]+/).filter(Boolean);

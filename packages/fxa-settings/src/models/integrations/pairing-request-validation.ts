@@ -86,7 +86,7 @@ export function validateSupplicantRequest(
   // OAUTH_NATIVE_CLIENT_IDS is the floor: it is compiled in and cannot be
   // emptied by config. `pairing.clients` narrows further when it is populated
   // (it carries the real mobile-client list in production, see
-  // fxa-content-server server/lib/configuration.js), but an unhydrated or empty
+  // fxa-content-server server/lib/configuration.ts), but an unhydrated or empty
   // list must not widen the floor.
   const clientId = asString(data.client_id);
   if (!clientId) {

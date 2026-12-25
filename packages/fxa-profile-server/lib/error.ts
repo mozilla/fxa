@@ -75,7 +75,7 @@ AppError.prototype.header = function (name, value) {
 
 // Accepts AppError-shape, Boom-shape (statusCode), Boom errors (output.payload),
 // plain Errors, or null/undefined; merges `context` into payload so callers like
-// batch.js can attach the failing sub-request URL for Sentry.
+// batch.ts can attach the failing sub-request URL for Sentry.
 AppError.from = function from(
   obj: any,
   context?: Record<string, any>

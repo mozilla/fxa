@@ -14,10 +14,7 @@ const config: Config = {
   testEnvironment: 'jsdom',
   setupFilesAfterEnv: ['<rootDir>/src/setupTests.ts'],
   transform: {
-    '^.+\\.(ts|tsx|js|jsx)$': [
-      'ts-jest',
-      { isolatedModules: true, tsconfig: { allowJs: true } },
-    ],
+    '^.+\\.(ts|tsx|js|jsx)$': ['ts-jest', { isolatedModules: true }],
     '^(?!.*\\.(js|jsx|ts|tsx|css|json)$)':
       '<rootDir>/../fxa-react/file-transform.ts',
   },

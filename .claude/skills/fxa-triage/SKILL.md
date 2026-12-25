@@ -415,7 +415,7 @@ Query the FxA Sentry projects using `mcp__sentry__search_issues`. The team uses 
 **Daily sweep covers three projects:**
 1. `fxa-auth` — auth server (Hapi/Node)
 2. `fxa-content` — content server (legacy + React settings frame)
-3. `fxa-profile` — profile API. Errors here often proxy auth/oauth failures and surface as generic `errno: 999` via the `AppError.from()` wrapper in `lib/batch.js`. When investigating, check sub-clusters like `Auth server error` / `OAuth server error` — they point at the upstream source.
+3. `fxa-profile` — profile API. Errors here often proxy auth/oauth failures and surface as generic `errno: 999` via the `AppError.from()` wrapper in `lib/batch.ts`. When investigating, check sub-clusters like `Auth server error` / `OAuth server error` — they point at the upstream source.
 
 **Env passes to run** — based on `$ENVS` from Phase 1I:
 - `prod` → prod pass only
@@ -482,7 +482,7 @@ mcp__sentry__search_issues(
 
 Optionally use `mcp__sentry__find_releases` to identify the latest deploy and correlate new issues with it.
 
-**Cross-source signal — auth-server errno 999:** When the auth-server errors dashboard shows elevated errno 999 (generic internal validation), the dominant source is usually the `AppError.from()` wrapper in `fxa-profile`'s `lib/batch.js`, which strips the underlying error context. Cross-reference the profile project's top issues to confirm.
+**Cross-source signal — auth-server errno 999:** When the auth-server errors dashboard shows elevated errno 999 (generic internal validation), the dominant source is usually the `AppError.from()` wrapper in `fxa-profile`'s `lib/batch.ts`, which strips the underlying error context. Cross-reference the profile project's top issues to confirm.
 
 ### 2E: Sentry — [FIXED] Issue Deploy Verification
 

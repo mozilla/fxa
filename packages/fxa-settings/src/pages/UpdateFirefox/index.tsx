@@ -11,7 +11,7 @@ import { useViewEvent } from '../../lib/metrics';
 import { useFtlMsgResolver } from '../../models';
 
 // /download_firefox returns 400 for a param outside this list, or a value that
-// fails its check (content-server redirect-download-firefox.js)
+// fails its check (content-server redirect-download-firefox.ts)
 const ENTRYPOINT = /^[\w.:-]+$/;
 const isUtm = (v: string) => v.length <= 128 && /^[\w/.%-]+$/.test(v);
 const FORWARDED_PARAMS: Record<string, (value: string) => boolean> = {

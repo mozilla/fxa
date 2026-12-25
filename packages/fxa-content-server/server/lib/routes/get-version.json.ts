@@ -5,8 +5,8 @@
 /**
  * Return version info based on package.json, the git sha, and source repo
  *
- * @see lib/version.js
- * @see lib/routes/get-ver.json.js
+ * @see lib/version.ts
+ * @see lib/routes/get-ver.json.ts
  */
 
 import type { Request, Response } from 'express';

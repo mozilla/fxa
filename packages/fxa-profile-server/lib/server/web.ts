@@ -67,7 +67,7 @@ export const create = async function createServer() {
       },
       // Byte-range slicing is meaningless for a JSON API and triggers Hapi's
       // 206 partial-content path on otherwise-fine responses (FXA-13625).
-      // Static image serving lives on a separate server (server/_static.js).
+      // Static image serving lives on a separate server (server/_static.ts).
       response: {
         ranges: false,
       },

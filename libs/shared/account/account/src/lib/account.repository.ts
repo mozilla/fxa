@@ -87,7 +87,7 @@ export function getPrimaryEmailByUid(db: AccountDatabase, uid: Buffer) {
     .executeTakeFirst();
 }
 
-/** See session_token.js in auth server for master list. */
+/** See session_token.ts in auth server for master list. */
 export enum VerificationMethods {
   email = 0,
   email2fa = 1,
