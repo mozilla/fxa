@@ -620,6 +620,77 @@ describe('#integration - api', () => {
       expect(await db.getAvatar(staleAvatarId)).toBeUndefined();
       assertSecurityHeaders(res);
     });
+
+    // A server that serves uploads from its own host (`img.url` under
+    // `publicUrl`) stores avatar URLs that start with `publicUrl`, as the
+    // monograms do. Only `${publicUrl}/v1/avatar/` makes a monogram.
+    describe('uploaded avatar served from under the public URL', () => {
+      it('should keep the uploaded avatar', async () => {
+        const uploadUser = uid();
+        const uploadedId = avatarId();
+        const uploaded = `${PUBLIC_URL}/img/a/${uploadedId}`;
+        await db.addAvatar(uploadedId, uploadUser, uploaded, 'fxa');
+        mock.token({
+          user: uploadUser,
+          scope: ['profile'],
+        });
+        mock.email('user@example.com');
+        const res = await Server.api.get({
+          url: '/profile',
+          headers: {
+            authorization: 'Bearer ' + tok,
+          },
+        });
+        const selected = await db.getSelectedAvatar(uploadUser);
+        expect(selected.url).toBe(uploaded);
+        expect(res.statusCode).toBe(200);
+        expect(res.result.avatar).toBe(uploaded);
+        expect(res.result.avatarDefault).toBe(false);
+        assertSecurityHeaders(res);
+      });
+
+      it('should keep an upload selected after the profile was read', async () => {
+        const uploadUser = uid();
+        const monogramId = avatarId();
+        await db.addAvatar(
+          monogramId,
+          uploadUser,
+          `${PUBLIC_URL}/v1/avatar/a`,
+          'fxa'
+        );
+        const monogramRow = await db.getAvatar(monogramId);
+        const uploadedId = avatarId();
+        const uploaded = `${PUBLIC_URL}/img/a/${uploadedId}`;
+        await db.addAvatar(uploadedId, uploadUser, uploaded, 'fxa');
+        // The profile read (the first lookup) still saw the monogram; the
+        // handler's own lookup sees the upload.
+        const getSelectedAvatar = db.getSelectedAvatar;
+        const stub = sinon.stub(db, 'getSelectedAvatar');
+        stub.callsFake(getSelectedAvatar);
+        stub.onFirstCall().resolves(monogramRow);
+        try {
+          mock.token({
+            user: uploadUser,
+            scope: ['profile'],
+          });
+          mock.email('bob@example.com');
+          mock.email('bob@example.com'); // a second time for the refetch
+          const res = await Server.api.get({
+            url: '/profile',
+            headers: {
+              authorization: 'Bearer ' + tok,
+            },
+          });
+          expect(await db.getAvatar(uploadedId)).toBeDefined();
+          const selected = await db.getSelectedAvatar(uploadUser);
+          expect(selected.url).toBe(uploaded);
+          expect(res.statusCode).toBe(200);
+          expect(res.result.avatar).toBe(uploaded);
+        } finally {
+          stub.restore();
+        }
+      });
+    });
   });
 
   describe('/email', () => {

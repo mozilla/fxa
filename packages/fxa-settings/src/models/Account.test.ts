@@ -156,6 +156,34 @@ describe('Account', () => {
       expect(avatar.url).toBe('default-url/v1/avatar/t');
     });
 
+    it('should keep a picture uploaded to the profile server', () => {
+      const avatar = getNextAvatar(
+        'abc',
+        'default-url/img/a/abc',
+        'test@example.com',
+        'me'
+      );
+      expect(avatar).toEqual({
+        id: 'abc',
+        url: 'default-url/img/a/abc',
+        isDefault: false,
+      });
+    });
+
+    it('should replace a monogram', () => {
+      const avatar = getNextAvatar(
+        'abc',
+        'default-url/v1/avatar/x',
+        'test@example.com',
+        'me'
+      );
+      expect(avatar).toEqual({
+        id: 'default-m',
+        url: 'default-url/v1/avatar/m',
+        isDefault: true,
+      });
+    });
+
     it('should be "null" as a last resort', () => {
       const avatar = getNextAvatar(undefined, undefined, '!@example.com', '@#');
       expect(avatar.id).toBe(null);
