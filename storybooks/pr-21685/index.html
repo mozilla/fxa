@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 365288a220056c7d30ff4d16b250a05e538ddfe6</title>
+  <title>Storybooks for commit a4a0df18efcfb2e033cd3b6a4d8048f970752dd1</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,13 +23,13 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 365288a220056c7d30ff4d16b250a05e538ddfe6</h1>
+  <h1>Storybooks for commit a4a0df18efcfb2e033cd3b6a4d8048f970752dd1</h1>
   <ul>
     <li><a href="./fxa-settings/">fxa-settings</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/23/2026, 12:24:44 PM UTC</dd>
+    <dd>12/28/2026, 4:45:55 PM UTC</dd>
     <dt>Summary</dt>
     <dd><pre>fix(settings): send can_link_account with stored uid in email-first</pre></dd>
     <dt>Description</dt>
@@ -41,7 +41,8 @@
 This commit:
 
 * Sends can_link_account with the stored uid from email-first.
-* Passes the approved uid to signin and signin_unblock.
+* Passes the approved uid to signin and signin_unblock, also when the
+  auth machine picks the page.
 * Skips the post-auth prompt there only when the real uid matches.
 
 Closes FXA-13012</pre></dd>

@@ -294,8 +294,6 @@ signin-recovery-code-image-description =
   .aria-label = Document that contains hidden text.
 signin-totp-code-image-label =
   .aria-label = A device with a hidden 6-digit code.
-security-shield-aria-label =
-  .aria-label = Illustration to represent an account recovery key.
 recovery-key-image-aria-label =
   .aria-label = Illustration to represent an account recovery key.
 password-image-aria-label =
@@ -308,12 +306,10 @@ recovery-phone-image-description =
   .aria-label = Mobile device that receives a code by text message.
 recovery-phone-code-image-description =
   .aria-label = Code received on a mobile device.
-backup-recovery-phone-image-aria-label =
-  .aria-label = Mobile device with SMS text message capabilities
-backup-authentication-codes-image-aria-label =
-  .aria-label = Device screen with codes
-sync-clouds-image-aria-label =
-  .aria-label = Clouds with a sync icon
+sync-clouds-image-aria-label-v2 =
+  .aria-label = Sync icon
+add-devices-platforms-image-aria-label =
+  .aria-label = Devices connected across platforms
 confetti-falling-image-aria-label =
   .aria-label = Animated falling confetti
 vpn-welcome-image-aria-label =
@@ -381,6 +377,7 @@ pair-unsupported-hint-step-sign-in = <b>Sign in</b>, then scan the code
 pair-unsupported-hint-learn-more-link = Learn more
 
 
+password-strength-balloon-heading = Password requirements
 password-strength-long-instruction = Pick a strong password you haven’t used on other sites. Ensure it meets the security requirements:
 password-strength-short-instruction = Pick a strong password:
 password-strength-inline-min-length = At least 8 characters
@@ -388,6 +385,8 @@ password-strength-inline-not-email = Not your email address
 password-strength-inline-not-common = Not a commonly used password
 password-strength-inline-confirmed-must-match = Confirmation matches the new password
 password-strength-inline-passwords-match = Passwords match
+password-requirement-met = { $requirement }, met
+password-requirement-not-met = { $requirement }, not met
 
 
 
@@ -560,6 +559,7 @@ dc-synced-data-delete-button = Delete synced data
 
 
 drop-down-menu-title-2 = { -product-mozilla-account } menu
+drop-down-menu-account-title = Account
 drop-down-menu-signed-in-as-v2 = Signed in as
 drop-down-menu-sign-out = Sign out
 
