@@ -765,7 +765,7 @@ describe('signinSlice', () => {
     ])('from the entry state %s', (name) => {
       const entryState = { name, context: {} };
 
-      it.each<[string, SigninSliceFacts]>([
+      it.each<[string, SigninFacts]>([
         ['navigates', facts()],
         ['needs a second factor', totpRequired],
         [
