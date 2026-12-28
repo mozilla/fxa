@@ -1,8 +1,8 @@
 {
-  "commit": "092f5c65cc42c3db8f0d4779364a980d7362bb97",
+  "commit": "86453457ec50491f36ce335e16cc89b18be06707",
   "summary": "fix(settings): make code pages act on the shown account",
   "description": "Because:\n\n* Another tab can change the current account in local storage\n* The code pages then rejected correct codes and misdirected resends\n\nThis commit:\n\n* Lets Session verify and resend for a given account\n* Passes the page's account from the sign-up and sign-in code pages\n* Makes the account current after its sign-in code is accepted\n* Sends the inline 2FA setup code with that page's token\n\nCloses FXA-15472",
-  "timestamp": 1798476450000,
+  "timestamp": 1798480302000,
   "storybooks": [
     "fxa-settings"
   ],
