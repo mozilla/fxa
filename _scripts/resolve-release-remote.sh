@@ -1,6 +1,6 @@
 #! /bin/bash
 #
-# Sourced by the trigger-dot-release scripts. Sets `remote` to the git remote
+# Sourced by trigger-dot-release-subplat.sh. Sets `remote` to the git remote
 # a release branch and tag should be pushed to:
 #
 #   1. FXA_REMOTE, if set.
