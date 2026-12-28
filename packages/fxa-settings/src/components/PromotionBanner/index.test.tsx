@@ -93,6 +93,49 @@ describe('PromotionBanner component', () => {
     expect(cta).not.toBeInTheDocument();
   });
 
+  // The jest SVG stub renders the file name as the element's text.
+  describe.each([
+    {
+      name: 'recovery key',
+      Banner: AccountRecoveryKeyPromoBanner,
+      legacy: 'key.svg',
+      nova: 'recovery-key-promo.min.svg',
+    },
+    {
+      name: 'recovery phone',
+      Banner: RecoveryPhonePromoBanner,
+      legacy: 'phone-star-icon.svg',
+      nova: 'recovery-phone-promo.min.svg',
+    },
+  ])('$name promotion banner artwork', ({ Banner, legacy, nova }) => {
+    afterEach(() => {
+      delete document.documentElement.dataset.theme;
+    });
+
+    it('shows the Nova artwork under Nova, hidden from screen readers', () => {
+      document.documentElement.dataset.theme = 'nova';
+      renderWithLocalizationProvider(
+        <MemoryRouter>
+          <Banner />
+        </MemoryRouter>
+      );
+
+      expect(screen.getByText(nova)).toHaveAttribute('aria-hidden', 'true');
+      expect(screen.queryByText(legacy)).not.toBeInTheDocument();
+    });
+
+    it('shows the legacy artwork otherwise, hidden from screen readers', () => {
+      renderWithLocalizationProvider(
+        <MemoryRouter>
+          <Banner />
+        </MemoryRouter>
+      );
+
+      expect(screen.getByText(legacy)).toHaveAttribute('aria-hidden', 'true');
+      expect(screen.queryByText(nova)).not.toBeInTheDocument();
+    });
+  });
+
   describe('recovery key promotion banner', () => {
     it('renders as expected', () => {
       renderWithLocalizationProvider(
