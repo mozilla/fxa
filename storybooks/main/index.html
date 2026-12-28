@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit b88a6c61694bc7b653c30566d08241ba5aaeda9a</title>
+  <title>Storybooks for commit b0558ab9afd2492ddfd17ae9574565d77b3cb064</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit b88a6c61694bc7b653c30566d08241ba5aaeda9a</h1>
+  <h1>Storybooks for commit b0558ab9afd2492ddfd17ae9574565d77b3cb064</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,24 +32,24 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/28/2026, 5:30:18 PM UTC</dd>
+    <dd>12/28/2026, 5:34:28 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>chore(scripts): remove the unused trigger:dot-release script (#22124)</pre></dd>
+    <dd><pre>test(functional): add auth machine specs for the entry flow (#22119)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* FxA dot releases do not use this script anymore
-* A run by mistake publishes an FxA release tag
+* The auth machine entry flow has no Playwright coverage.
 
 This commit:
 
-* Deletes trigger-dot-release.sh and its package.json entry
-* Names the one remaining caller in the remote helper&#039;s header
+* Adds six severity-3 specs that run with authMachineFlows=entry,signin.
+* Covers password, cached, expired cached session and login_hint sign-in.
+* Covers a passwordless account, and prompt=none with no signed-in user.
+* Asserts the machine flow and state, so a legacy path fails the test.
 
-Closes FXA-15492
+Closes FXA-15402
 
-Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;
-Co-authored-by: Vijay Budhram &lt;vbudhram@mozilla.com&gt;</pre></dd>
+Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
 </body>
 </html>

@@ -1,8 +1,8 @@
 {
-  "commit": "b88a6c61694bc7b653c30566d08241ba5aaeda9a",
-  "summary": "chore(scripts): remove the unused trigger:dot-release script (#22124)",
-  "description": "Because:\n\n* FxA dot releases do not use this script anymore\n* A run by mistake publishes an FxA release tag\n\nThis commit:\n\n* Deletes trigger-dot-release.sh and its package.json entry\n* Names the one remaining caller in the remote helper's header\n\nCloses FXA-15492\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>\nCo-authored-by: Vijay Budhram <vbudhram@mozilla.com>",
-  "timestamp": 1798479018000,
+  "commit": "b0558ab9afd2492ddfd17ae9574565d77b3cb064",
+  "summary": "test(functional): add auth machine specs for the entry flow (#22119)",
+  "description": "Because:\n\n* The auth machine entry flow has no Playwright coverage.\n\nThis commit:\n\n* Adds six severity-3 specs that run with authMachineFlows=entry,signin.\n* Covers password, cached, expired cached session and login_hint sign-in.\n* Covers a passwordless account, and prompt=none with no signed-in user.\n* Asserts the machine flow and state, so a legacy path fails the test.\n\nCloses FXA-15402\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1798479268000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
