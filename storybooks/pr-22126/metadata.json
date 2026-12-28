@@ -1,0 +1,10 @@
+{
+  "commit": "3047787abb09622f698325b23ebb8150bfafd697",
+  "summary": "fix(settings): sign in the account shown on the cached sign-in page",
+  "description": "Because:\n\n* Another tab can change the current account in local storage.\n* Cached sign-in then opened that account, not the one on the page.\n* An expired session cleared the token of the wrong account.\n\nThis commit:\n\n* Takes the uid from the session status of the token.\n* Clears only the account that holds the expired token.\n* Makes the shown account current before navigation.\n* Keeps the sign-in page on the account that it first showed.\n\nCloses FXA-15477",
+  "timestamp": 1798476724000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
