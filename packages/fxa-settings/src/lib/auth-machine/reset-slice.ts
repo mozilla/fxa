@@ -221,6 +221,7 @@ function afterResetComplete(
         type: 'NAVIGATE',
         to: route,
         state: { email: context.emailToHashWith || email },
+        replace: true,
         withQuery: true,
       });
     case '/reset_password_verified':

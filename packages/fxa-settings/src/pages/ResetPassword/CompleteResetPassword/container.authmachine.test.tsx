@@ -241,14 +241,14 @@ describe.each([
     ]);
   });
 
-  it('pushes /reset_password_with_recovery_key_verified with the original email after a reset with key and a verified session', async () => {
+  it('replaces to /reset_password_with_recovery_key_verified with the original email after a reset with key and a verified session', async () => {
     render(createMockWebIntegration({}), true, true);
     await submit();
 
     expect(navigateCalls(mockNavigate)).toEqual([
       [
         '/reset_password_with_recovery_key_verified',
-        { state: { email: 'original@example.com' }, replace: false },
+        { state: { email: 'original@example.com' }, replace: true },
       ],
     ]);
   });
