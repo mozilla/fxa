@@ -1,8 +1,8 @@
 {
-  "commit": "72a8a5da3001ddaaa3dd0cc7d7f632ce6f3a55e2",
-  "summary": "test(functional): assert the machine state in the sign-in specs (#22137)",
-  "description": "Because:\n\n* Most sign-in spec steps checked only that the auth machine was on\n\nThis commit:\n\n* Moves expectMachineState to a helper that the three specs share\n* Asserts the machine state on each sign-in page that has one\n* Removes an outdated comment about when the attribute is written\n\nCloses FXA-15488\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1798493748000,
+  "commit": "4e999facea68ffab9883872a4a796ebdc184edfc",
+  "summary": "fix(settings): finish the sign-in after Back during a code check (#22136)",
+  "description": "Because:\n\n* With the sign-in machine on, Back during an email code check used\n  the code but dropped the sign-in.\n\nThis commit:\n\n* Stops the email code page only after a TOTP redirect.\n* Runs the legacy navigation after any other unmount, such as Back.\n\nCloses FXA-15476\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1798493990000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

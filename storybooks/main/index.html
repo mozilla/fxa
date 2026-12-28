@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 72a8a5da3001ddaaa3dd0cc7d7f632ce6f3a55e2</title>
+  <title>Storybooks for commit 4e999facea68ffab9883872a4a796ebdc184edfc</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 72a8a5da3001ddaaa3dd0cc7d7f632ce6f3a55e2</h1>
+  <h1>Storybooks for commit 4e999facea68ffab9883872a4a796ebdc184edfc</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,21 +32,21 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/28/2026, 9:35:48 PM UTC</dd>
+    <dd>12/28/2026, 9:39:50 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>test(functional): assert the machine state in the sign-in specs (#22137)</pre></dd>
+    <dd><pre>fix(settings): finish the sign-in after Back during a code check (#22136)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* Most sign-in spec steps checked only that the auth machine was on
+* With the sign-in machine on, Back during an email code check used
+  the code but dropped the sign-in.
 
 This commit:
 
-* Moves expectMachineState to a helper that the three specs share
-* Asserts the machine state on each sign-in page that has one
-* Removes an outdated comment about when the attribute is written
+* Stops the email code page only after a TOTP redirect.
+* Runs the legacy navigation after any other unmount, such as Back.
 
-Closes FXA-15488
+Closes FXA-15476
 
 Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>

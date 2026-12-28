@@ -129,13 +129,13 @@ firefox-promo-banner-switch-cta = Byt till { -brand-firefox }
 # Accessible name of the navigation landmark that holds the footer links
 footer-nav-label = Sidfot
 # Accessible name of the navigation landmark that holds the Help and Feedback links on sign-in and sign-up pages
-footer-nav-label-auth = Hjälp och feedback
+footer-nav-label-auth = Hjälp och synpunkter
 # Hidden name of the footer link to mozilla.org. A screen reader says it in place of the Mozilla logo.
 footer-mozilla-link = { -brand-mozilla }
 # Link to the Mozilla accounts help site
 footer-help-link = Hjälp
 # Link to Mozilla Connect, a site where people share ideas and feedback about Mozilla products
-footer-feedback-link = Återkoppling
+footer-feedback-link = Synpunkter
 # Link to the Mozilla privacy notice for websites
 footer-privacy-notice = Sekretesspolicy
 # Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
@@ -145,8 +145,8 @@ footer-preferences-button-theme = Tema
 #   $currentTheme (String) - the theme the operating system is using: "light" or "dark"
 footer-theme-system-default =
     { $currentTheme ->
-        [dark] Systemstandard (mörk)
-       *[light] Systemstandard (lätt)
+        [dark] Systemstandard (Mörk)
+       *[light] Systemstandard (Ljus)
     }
 
 ## FormPasswordInlineCriteria
@@ -291,10 +291,10 @@ recovery-phone-image-description =
 recovery-phone-code-image-description =
     .aria-label = Kod mottagen på en mobil enhet.
 sync-clouds-image-aria-label-v2 =
-    .aria-label = Sync-ikon
+    .aria-label = Ikon för synkronisering
 # Used for an illustration of a laptop, tablet and phone, each showing a different operating system logo.
 add-devices-platforms-image-aria-label =
-    .aria-label = Enheter anslutna mellan plattformar
+    .aria-label = Enheter anslutna på olika plattformar
 confetti-falling-image-aria-label =
     .aria-label = Animerad fallande konfetti
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -414,10 +414,10 @@ password-strength-inline-confirmed-must-match = Bekräftelse matchar det nya lö
 password-strength-inline-passwords-match = Lösenorden matchar
 # Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
 # $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
-password-requirement-met = { $requirement }, träffad
+password-requirement-met = { $requirement }, uppfyllt
 # Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
 # $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
-password-requirement-not-met = { $requirement }, ej uppfyllt
+password-requirement-not-met = { $requirement }, inte uppfyllt
 
 ## PromoQrMobile component
 ## Promotional aside encouraging users to download the Firefox mobile app via QR code.
@@ -632,7 +632,7 @@ cs-scope-firefox-vpn = { -brand-firefox }:s inbyggda VPN
 
 ## DarkModeNotice component, shown in account settings the first time the device's dark theme applies
 
-dark-mode-notice-description = { -product-mozilla-account } sidor följer nu enhetens teman. Du kan ändra tema längst ned på sidan.
+dark-mode-notice-description = Sidorna för { -product-mozilla-account } följer nu enhetens temainställning. Du kan byta tema längst ned på sidan.
 
 ## Data collection section
 

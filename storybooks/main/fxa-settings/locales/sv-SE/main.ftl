@@ -137,16 +137,16 @@ firefox-promo-banner-switch-cta = Byt till { -brand-firefox }
 
 
 footer-nav-label = Sidfot
-footer-nav-label-auth = Hjälp och feedback
+footer-nav-label-auth = Hjälp och synpunkter
 footer-mozilla-link = { -brand-mozilla }
 footer-help-link = Hjälp
-footer-feedback-link = Återkoppling
+footer-feedback-link = Synpunkter
 footer-privacy-notice = Sekretesspolicy
 footer-preferences-button-theme = Tema
 footer-theme-system-default =
     { $currentTheme ->
-        [dark] Systemstandard (mörk)
-       *[light] Systemstandard (lätt)
+        [dark] Systemstandard (Mörk)
+       *[light] Systemstandard (Ljus)
     }
 
 
@@ -258,9 +258,9 @@ recovery-phone-image-description =
 recovery-phone-code-image-description =
     .aria-label = Kod mottagen på en mobil enhet.
 sync-clouds-image-aria-label-v2 =
-    .aria-label = Sync-ikon
+    .aria-label = Ikon för synkronisering
 add-devices-platforms-image-aria-label =
-    .aria-label = Enheter anslutna mellan plattformar
+    .aria-label = Enheter anslutna på olika plattformar
 confetti-falling-image-aria-label =
     .aria-label = Animerad fallande konfetti
 vpn-welcome-image-aria-label =
@@ -331,8 +331,8 @@ password-strength-inline-not-email = Inte din e-postadress
 password-strength-inline-not-common = Inte ett vanligt använt lösenord
 password-strength-inline-confirmed-must-match = Bekräftelse matchar det nya lösenordet
 password-strength-inline-passwords-match = Lösenorden matchar
-password-requirement-met = { $requirement }, träffad
-password-requirement-not-met = { $requirement }, ej uppfyllt
+password-requirement-met = { $requirement }, uppfyllt
+password-requirement-not-met = { $requirement }, inte uppfyllt
 
 
 promo-qr-mobile-heading = Din telefon. Dina regler.
@@ -469,7 +469,7 @@ cs-sign-out-button = Logga ut
 cs-scope-firefox-vpn = { -brand-firefox }:s inbyggda VPN
 
 
-dark-mode-notice-description = { -product-mozilla-account } sidor följer nu enhetens teman. Du kan ändra tema längst ned på sidan.
+dark-mode-notice-description = Sidorna för { -product-mozilla-account } följer nu enhetens temainställning. Du kan byta tema längst ned på sidan.
 
 
 dc-heading = Datainsamling och användning
