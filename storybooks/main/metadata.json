@@ -1,8 +1,8 @@
 {
-  "commit": "ab47da945dee86e850d2c5dbc486b500aa7a09fb",
-  "summary": "fix(scripts): correct the Cloud Tasks emulator flags (#22134)",
-  "description": "Because:\n\n* The emulator rejects -initial-queue and exits at startup.\n* Local account deletion then returns a 500 error.\n\nThis commit:\n\n* Replaces the four -initial-queue flags with -queue.\n* Pins the emulator image to 1.2.0, the version that CI uses.\n\nCloses FXA-15480\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1798491636000,
+  "commit": "d724851802439f97f361722b442c4bc2971ec37f",
+  "summary": "feat(settings): report dropped auth machine events (#22127)",
+  "description": "Because:\n\n* A page cannot tell a dropped auth machine event from a handled one.\n* data-auth-machine-state is stale or absent after Back or a reload.\n\nThis commit:\n\n* Makes send resolve handled: false when no slice takes the first event.\n* Adds useMachineSend, a stable send that stops when the page is gone.\n* Keeps data-auth-machine-state equal to the provider's current state.\n* Updates the tests that read the attribute as proof of an event.\n\nCloses FXA-15486\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1798491953000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit ab47da945dee86e850d2c5dbc486b500aa7a09fb</title>
+  <title>Storybooks for commit d724851802439f97f361722b442c4bc2971ec37f</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit ab47da945dee86e850d2c5dbc486b500aa7a09fb</h1>
+  <h1>Storybooks for commit d724851802439f97f361722b442c4bc2971ec37f</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,21 +32,23 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/28/2026, 9:00:36 PM UTC</dd>
+    <dd>12/28/2026, 9:05:53 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>fix(scripts): correct the Cloud Tasks emulator flags (#22134)</pre></dd>
+    <dd><pre>feat(settings): report dropped auth machine events (#22127)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* The emulator rejects -initial-queue and exits at startup.
-* Local account deletion then returns a 500 error.
+* A page cannot tell a dropped auth machine event from a handled one.
+* data-auth-machine-state is stale or absent after Back or a reload.
 
 This commit:
 
-* Replaces the four -initial-queue flags with -queue.
-* Pins the emulator image to 1.2.0, the version that CI uses.
+* Makes send resolve handled: false when no slice takes the first event.
+* Adds useMachineSend, a stable send that stops when the page is gone.
+* Keeps data-auth-machine-state equal to the provider&#039;s current state.
+* Updates the tests that read the attribute as proof of an event.
 
-Closes FXA-15480
+Closes FXA-15486
 
 Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
