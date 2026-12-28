@@ -177,12 +177,14 @@ function applyMocks() {
 
 // TIP - Since render looks more or less the same each time, we can tease this out
 // as a helper function.
-async function render(text?: string) {
+async function render(text?: string, locationState?: { email: string }) {
   // Even though we aren't testing presentation, there still might be presentation
   // state/context driven by react or l10n that's required. Therefore we will invoke the
   // container component as follows.
   renderWithLocalizationProvider(
-    <MemoryRouter>
+    <MemoryRouter
+      initialEntries={[{ pathname: '/signup', state: locationState }]}
+    >
       <SignupContainer
         {...{
           integration,
@@ -271,6 +273,37 @@ describe('sign-up-container', () => {
   });
 
   describe('account status check', () => {
+    // The query params are valid here, so only the missing email stops the lookup.
+    function mockNoQueryEmail() {
+      jest.spyOn(UseValidateModule, 'useValidatedQueryParams').mockReturnValue({
+        queryParamModel: {
+          email: undefined,
+          isV2: () => false,
+        } as unknown as ModelDataProvider,
+        validationError: undefined,
+      });
+    }
+
+    it('redirects to / and sends no request without an email', async () => {
+      mockNoQueryEmail();
+      await render('loading spinner mock');
+
+      expect(mockNavigate).toHaveBeenCalledTimes(1);
+      expect(mockNavigate).toHaveBeenCalledWith('/');
+      expect(mockAuthClient.accountStatusByEmail).not.toHaveBeenCalled();
+    });
+
+    it('looks up the email from the location state', async () => {
+      mockNoQueryEmail();
+      await render('signup mock', { email: 'user@example.com' });
+
+      expect(mockAuthClient.accountStatusByEmail).toHaveBeenCalledTimes(1);
+      expect(mockAuthClient.accountStatusByEmail).toHaveBeenCalledWith(
+        'user@example.com',
+        expect.objectContaining({ thirdPartyAuthStatus: true })
+      );
+    });
+
     it('looks up the account once, after the browser answers fxa_status', async () => {
       const ui = (fxaStatusState: FxAStatusState) => (
         <MemoryRouter>

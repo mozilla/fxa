@@ -96,6 +96,7 @@ const SignupContainer = ({
     (async () => {
       // wantsKeys() can change when the browser answers fxa_status.
       if (
+        email &&
         !validationError &&
         !emailStatusChecked &&
         !attemptedEmailStatusCheck.current &&
@@ -103,7 +104,7 @@ const SignupContainer = ({
       ) {
         attemptedEmailStatusCheck.current = true;
         const { exists, hasLinkedAccount, hasPassword, passwordlessSupported } =
-          await authClient.accountStatusByEmail(queryParamModel.email, {
+          await authClient.accountStatusByEmail(email, {
             thirdPartyAuthStatus: true,
             clientId: integration.getClientId(),
             service: integration.getService(),
