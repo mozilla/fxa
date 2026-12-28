@@ -131,10 +131,26 @@ firefox-promo-banner-switch-cta = Перейти на { -brand-firefox }
 
 # Accessible name of the navigation landmark that holds the footer links
 footer-nav-label = Нижний колонтитул
+# Accessible name of the navigation landmark that holds the Help and Feedback links on sign-in and sign-up pages
+footer-nav-label-auth = Справка и обратная связь
+# Hidden name of the footer link to mozilla.org. A screen reader says it in place of the Mozilla logo.
+footer-mozilla-link = { -brand-mozilla }
 # Link to the Mozilla accounts help site
 footer-help-link = Справка
+# Link to Mozilla Connect, a site where people share ideas and feedback about Mozilla products
+footer-feedback-link = Отзывы
+# Link to the Mozilla privacy notice for websites
+footer-privacy-notice = Политика приватности
 # Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = Тема
+# Theme menu choice that follows the operating system setting. The text in parentheses is the theme the system is using now.
+# Variables:
+#   $currentTheme (String) - the theme the operating system is using: "light" or "dark"
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] Системная по умолчанию (Тёмная)
+       *[light] Системная по умолчанию (Светлая)
+    }
 
 ## FormPasswordInlineCriteria
 
@@ -277,6 +293,11 @@ recovery-phone-image-description =
     .aria-label = Мобильное устройство, получающее код в виде текстового сообщения.
 recovery-phone-code-image-description =
     .aria-label = Код, полученный на мобильное устройство.
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Значок синхронизации
+# Used for an illustration of a laptop, tablet and phone, each showing a different operating system logo.
+add-devices-platforms-image-aria-label =
+    .aria-label = Устройства, подключённые на разных платформах
 confetti-falling-image-aria-label =
     .aria-label = Анимированное падающее конфетти
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -394,6 +415,12 @@ password-strength-inline-not-email = Не ваш адрес электронно
 password-strength-inline-not-common = Не часто используемый пароль
 password-strength-inline-confirmed-must-match = Подтверждение соответствует новому паролю
 password-strength-inline-passwords-match = Пароли совпадают
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-met = { $requirement } — выполнено
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-not-met = { $requirement } — не выполнено
 
 ## PromoQrMobile component
 ## Promotional aside encouraging users to download the Firefox mobile app via QR code.
@@ -604,6 +631,10 @@ cs-sign-out-button = Выйти
 # generally isn’t localized differently than "VPN".
 cs-scope-firefox-vpn = Встроенный VPN в { -brand-firefox }
 
+## DarkModeNotice component, shown in account settings the first time the device's dark theme applies
+
+dark-mode-notice-description = Страницы { -product-mozilla-account } теперь следуют настройкам темы вашего устройства. Вы можете сменить тему внизу страницы.
+
 ## Data collection section
 
 dc-heading = Сбор и использование данных
@@ -623,6 +654,8 @@ dc-subheader-synced-data = Синхронизированные данные
 dc-synced-data-content = Удалять синхронизированные данные, хранящиеся на серверах { -brand-mozilla }. Это не приведет к автоматическому удалению данных на ваших устройствах или отключению синхронизации. Чтобы управлять тем, что синхронизируется на этом устройстве, <accountSettingsLink>перейдите в раздел «Аккаунт» и синхронизируйте</accountSettingsLink> в настройках { -brand-firefox }.
 dc-synced-data-delete-button = Удалить синхронизированные данные
 drop-down-menu-title-2 = Меню { -product-mozilla-account(case: "genitive") }
+# Title at the top of the account menu when it fills the screen on small devices
+drop-down-menu-account-title = Аккаунт
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
 drop-down-menu-signed-in-as-v2 = Вы вошли как

@@ -176,8 +176,17 @@ firefox-promo-banner-switch-cta = Перейти на { -brand-firefox }
 
 
 footer-nav-label = Нижний колонтитул
+footer-nav-label-auth = Справка и обратная связь
+footer-mozilla-link = { -brand-mozilla }
 footer-help-link = Справка
+footer-feedback-link = Отзывы
+footer-privacy-notice = Политика приватности
 footer-preferences-button-theme = Тема
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] Системная по умолчанию (Тёмная)
+       *[light] Системная по умолчанию (Светлая)
+    }
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -287,6 +296,10 @@ recovery-phone-image-description =
     .aria-label = Мобильное устройство, получающее код в виде текстового сообщения.
 recovery-phone-code-image-description =
     .aria-label = Код, полученный на мобильное устройство.
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Значок синхронизации
+add-devices-platforms-image-aria-label =
+    .aria-label = Устройства, подключённые на разных платформах
 confetti-falling-image-aria-label =
     .aria-label = Анимированное падающее конфетти
 vpn-welcome-image-aria-label =
@@ -357,6 +370,8 @@ password-strength-inline-not-email = Не ваш адрес электронно
 password-strength-inline-not-common = Не часто используемый пароль
 password-strength-inline-confirmed-must-match = Подтверждение соответствует новому паролю
 password-strength-inline-passwords-match = Пароли совпадают
+password-requirement-met = { $requirement } — выполнено
+password-requirement-not-met = { $requirement } — не выполнено
 
 
 promo-qr-mobile-heading = Ваш телефон. Ваши правила.
@@ -491,6 +506,9 @@ cs-sign-out-button = Выйти
 cs-scope-firefox-vpn = Встроенный VPN в { -brand-firefox }
 
 
+dark-mode-notice-description = Страницы { -product-mozilla-account } теперь следуют настройкам темы вашего устройства. Вы можете сменить тему внизу страницы.
+
+
 dc-heading = Сбор и использование данных
 dc-subheader-moz-accounts = { -product-mozilla-accounts(case: "nominative_uppercase") }
 dc-subheader-ff-browser = Браузер { -brand-firefox }
@@ -506,6 +524,7 @@ dc-subheader-synced-data = Синхронизированные данные
 dc-synced-data-content = Удалять синхронизированные данные, хранящиеся на серверах { -brand-mozilla }. Это не приведет к автоматическому удалению данных на ваших устройствах или отключению синхронизации. Чтобы управлять тем, что синхронизируется на этом устройстве, <accountSettingsLink>перейдите в раздел «Аккаунт» и синхронизируйте</accountSettingsLink> в настройках { -brand-firefox }.
 dc-synced-data-delete-button = Удалить синхронизированные данные
 drop-down-menu-title-2 = Меню { -product-mozilla-account(case: "genitive") }
+drop-down-menu-account-title = Аккаунт
 drop-down-menu-signed-in-as-v2 = Вы вошли как
 drop-down-menu-sign-out = Выйти
 drop-down-menu-sign-out-error-2 = К сожалению, при выходе возникла проблема

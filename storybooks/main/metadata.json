@@ -1,8 +1,8 @@
 {
-  "commit": "d724851802439f97f361722b442c4bc2971ec37f",
-  "summary": "feat(settings): report dropped auth machine events (#22127)",
-  "description": "Because:\n\n* A page cannot tell a dropped auth machine event from a handled one.\n* data-auth-machine-state is stale or absent after Back or a reload.\n\nThis commit:\n\n* Makes send resolve handled: false when no slice takes the first event.\n* Adds useMachineSend, a stable send that stops when the page is gone.\n* Keeps data-auth-machine-state equal to the provider's current state.\n* Updates the tests that read the attribute as proof of an event.\n\nCloses FXA-15486\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1798491953000,
+  "commit": "72a8a5da3001ddaaa3dd0cc7d7f632ce6f3a55e2",
+  "summary": "test(functional): assert the machine state in the sign-in specs (#22137)",
+  "description": "Because:\n\n* Most sign-in spec steps checked only that the auth machine was on\n\nThis commit:\n\n* Moves expectMachineState to a helper that the three specs share\n* Asserts the machine state on each sign-in page that has one\n* Removes an outdated comment about when the attribute is written\n\nCloses FXA-15488\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1798493748000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
