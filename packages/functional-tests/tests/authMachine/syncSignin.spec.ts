@@ -11,6 +11,7 @@ import {
 import { gotoSyncSession } from '../../lib/sync-helpers';
 import { getTotpCode } from '../../lib/totp';
 import { SigninPage } from '../../pages/signin';
+import { expectMachineState } from './helpers';
 
 test.skip(
   ({ target }) => target.name === 'production',
@@ -36,6 +37,7 @@ test.describe('severity-3 auth machine: Sync signin', () => {
       await signin.fillOutEmailFirstForm(email);
       await expect(signin.passwordTextbox).toBeVisible();
       await expectSyncMachineOn(page);
+      await expectMachineState(page, 'authenticating');
       await signin.fillOutPasswordForm(password);
 
       await expect(connectAnotherDevice.fxaConnected).toBeVisible();
@@ -65,6 +67,8 @@ test.describe('severity-3 auth machine: Sync signin', () => {
 
       await gotoWithFlows(signin, route, query);
       await signin.fillOutEmailFirstForm(credentials.email);
+      await expect(signin.passwordTextbox).toBeVisible();
+      await expectMachineState(page, 'authenticating');
       await signin.fillOutPasswordForm(credentials.password);
 
       await expect(page).toHaveURL(/signin_totp_code/);
@@ -94,6 +98,8 @@ test.describe('severity-3 auth machine: Sync signin', () => {
     await expect(signin.emailTextbox).toBeVisible();
     await gotoWithFlows(signin, '/', new URL(page.url()).searchParams);
     await signin.fillOutEmailFirstForm(email);
+    await expect(signin.passwordTextbox).toBeVisible();
+    await expectMachineState(page, 'authenticating');
     await signin.fillOutPasswordForm(password);
 
     await expect(page).toHaveURL(/signin_token_code/);
@@ -114,6 +120,8 @@ test.describe('severity-3 auth machine: Sync signin', () => {
 
     await gotoWithFlows(signin, '/', syncDesktopV3QueryParams);
     await signin.fillOutEmailFirstForm(email);
+    await expect(signin.passwordTextbox).toBeVisible();
+    await expectMachineState(page, 'authenticating');
     await signin.fillOutPasswordForm(password);
 
     await expect(page).toHaveURL(/signin_token_code/);
@@ -145,13 +153,5 @@ async function expectSyncMachineOn(page: Page) {
   await expect(page.locator('html')).toHaveAttribute(
     'data-auth-machine',
     /\bsigninSync\b/
-  );
-}
-
-// Only an event that the machine accepts writes this attribute.
-async function expectMachineState(page: Page, state: string) {
-  await expect(page.locator('html')).toHaveAttribute(
-    'data-auth-machine-state',
-    state
   );
 }

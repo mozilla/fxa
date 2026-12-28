@@ -5,6 +5,7 @@
 import { Page, expect, test } from '../../lib/fixtures/standard';
 import { enableTotpOnAccount } from '../../lib/pairing-helpers';
 import { getTotpCode } from '../../lib/totp';
+import { expectMachineState } from './helpers';
 
 // 123done forwards its query to the authorization request.
 const RELIER_QUERY =
@@ -28,6 +29,7 @@ test.describe('severity-3 auth machine: OAuth signin', () => {
     await signin.fillOutEmailFirstForm(email);
     await expect(signin.passwordTextbox).toBeVisible();
     await expectOAuthMachineOn(page);
+    await expectMachineState(page, 'authenticating');
     await signin.fillOutPasswordForm(password);
 
     expect(await relier.isLoggedIn()).toBe(true);
@@ -54,15 +56,13 @@ test.describe('severity-3 auth machine: OAuth signin', () => {
     await relier.goto(RELIER_QUERY);
     await relier.clickRequire2FA();
     await signin.fillOutEmailFirstForm(credentials.email);
+    await expect(signin.passwordTextbox).toBeVisible();
+    await expectMachineState(page, 'authenticating');
     await signin.fillOutPasswordForm(credentials.password);
 
     await expect(page).toHaveURL(/signin_totp_code/);
     await expectOAuthMachineOn(page);
-    // Only an event that the machine accepts writes this attribute.
-    await expect(page.locator('html')).toHaveAttribute(
-      'data-auth-machine-state',
-      'verify.totp'
-    );
+    await expectMachineState(page, 'verify.totp');
     await signinTotpCode.fillOutCodeForm(await getTotpCode(secret));
 
     expect(await relier.isLoggedIn()).toBe(true);
