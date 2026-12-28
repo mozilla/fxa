@@ -1,8 +1,8 @@
 {
-  "commit": "8d7f5e0f6bced328dab6f00bde008cd63f04e4b5",
-  "summary": "chore(deps): bump google-github-actions/auth from 3.0.0 to 3.1.0 (#22121)",
-  "description": "Bumps [google-github-actions/auth](https://github.com/google-github-actions/auth) from 3.0.0 to 3.1.0.\n- [Release notes](https://github.com/google-github-actions/auth/releases)\n- [Changelog](https://github.com/google-github-actions/auth/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/google-github-actions/auth/compare/7c6bc770dae815cd3e89ee6cdf493a5fab2cc093...9f7340860df7cdfaba9f643d21e26ff0024a5e77)\n\n---\nupdated-dependencies:\n- dependency-name: google-github-actions/auth\n  dependency-version: 3.1.0\n  dependency-type: direct:production\n  update-type: version-update:semver-minor\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>",
-  "timestamp": 1798480850000,
+  "commit": "aa9501ad6cab4d4de7ab223ee9c1312b1fc755cf",
+  "summary": "chore(deps): bump node-forge from 1.4.4 to 1.5.0 (#22128)",
+  "description": "Bumps [node-forge](https://github.com/digitalbazaar/forge) from 1.4.4 to 1.5.0.\n- [Changelog](https://github.com/digitalbazaar/forge/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/digitalbazaar/forge/compare/v1.4.4...v1.5.0)\n\n---\nupdated-dependencies:\n- dependency-name: node-forge\n  dependency-version: 1.5.0\n  dependency-type: indirect\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>",
+  "timestamp": 1798485289000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
