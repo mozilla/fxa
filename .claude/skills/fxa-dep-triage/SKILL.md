@@ -93,7 +93,7 @@ Common signatures and what to recommend:
 
 | Failure signature | Recommend to the human |
 |-------------------|------------------------|
-| `check:frozen` / YN0028 "lockfile would have been modified" | Regenerate the lockfile (`yarn install`), verify `yarn install --immutable`. |
+| YN0028 "lockfile would have been modified" | Regenerate the lockfile (`yarn install`), verify `yarn install --immutable`. |
 | grpc `TS2322 … ChannelCredentials` / duplicate `@grpc/grpc-js` | `yarn dedupe @grpc/grpc-js`. |
 | Type error from a duplicated transitive dep | `yarn dedupe <pkg>`. |
 | CodeQL: `Loaded a configuration file for version X, but running Y` | Align `github/codeql-action/{init,autobuild,analyze}` to one SHA. |
