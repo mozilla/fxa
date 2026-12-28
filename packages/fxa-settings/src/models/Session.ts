@@ -11,11 +11,18 @@ import {
 } from '../lib/cache';
 import {
   isSignedIn as checkIsSignedIn,
+  getAccountData,
   getSessionVerified,
   setSessionVerified,
   updateAccountData,
   dispatchStorageEvent,
 } from '../lib/account-storage';
+
+/** The account a page shows. Another tab can make a different account current. */
+export interface SessionAccount {
+  sessionToken: string;
+  uid: string;
+}
 
 export interface SessionData {
   verified: boolean | null;
@@ -27,7 +34,8 @@ export interface SessionData {
       scopes?: string[];
       marketingOptIn?: boolean;
       newsletters?: string[];
-    }
+    },
+    account?: SessionAccount
   ) => Promise<void>;
   destroy?: () => void;
 }
@@ -84,19 +92,26 @@ export class Session implements SessionData {
       scopes?: string[];
       marketingOptIn?: boolean;
       newsletters?: string[];
-    } = {}
+    } = {},
+    account?: SessionAccount
   ) {
+    const token = account?.sessionToken ?? sessionToken()!;
     await this.withLoadingStatus(
-      this.authClient.sessionVerifyCode(sessionToken()!, code, options)
+      this.authClient.sessionVerifyCode(token, code, options)
     );
-    setSessionVerified(true);
-    updateAccountData({ verified: true });
-    setStoredSignedInStatus(true);
+    // Another tab can store a different, unverified session for the same account.
+    const isStoredSession =
+      !account || getAccountData(account.uid)?.sessionToken === token;
+    updateAccountData(
+      { verified: true, ...(isStoredSession && { sessionVerified: true }) },
+      account?.uid
+    );
+    dispatchStorageEvent('isSignedIn');
   }
 
-  async sendVerificationCode() {
+  async sendVerificationCode(token = sessionToken()!) {
     await this.withLoadingStatus(
-      this.authClient.sessionResendVerifyCode(sessionToken()!)
+      this.authClient.sessionResendVerifyCode(token)
     );
   }
 

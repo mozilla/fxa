@@ -136,13 +136,15 @@ export const InlineTotpSetupContainer = ({
         // The emailed code wins, because the machine takes only one exit.
         if (codeSend.current && (await codeSend.current)) return;
         if (redirect === '/signin_token_code') {
-          codeSend.current = session.sendVerificationCode().then(
-            () => true,
-            (error) => {
-              Sentry.captureException(error);
-              return false;
-            }
-          );
+          codeSend.current = session
+            .sendVerificationCode(signinState?.sessionToken)
+            .then(
+              () => true,
+              (error) => {
+                Sentry.captureException(error);
+                return false;
+              }
+            );
           if (!(await codeSend.current)) return;
         }
         await machineSend(
@@ -167,7 +169,7 @@ export const InlineTotpSetupContainer = ({
         (async () => {
           // The `/signin_token_code` does not automatically send a verification code, so we need to do it manually
           // before redirecting to the page
-          await session.sendVerificationCode();
+          await session.sendVerificationCode(signinState?.sessionToken);
           navTo('/signin_token_code', signinState ? signinState : undefined);
         })();
         return;

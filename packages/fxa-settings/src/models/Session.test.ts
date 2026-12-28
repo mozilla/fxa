@@ -7,7 +7,12 @@ import {
   sessionToken as mockSessionToken,
   clearSignedInAccountUid,
 } from '../lib/cache';
-import { dispatchStorageEvent } from '../lib/account-storage';
+import {
+  dispatchStorageEvent,
+  getAccountData,
+  setCurrentAccountUid,
+  updateAccountData,
+} from '../lib/account-storage';
 import { ERRNO } from '@fxa/accounts/errors';
 import AuthClient from 'fxa-auth-client/browser';
 
@@ -26,6 +31,91 @@ jest.mock('../lib/account-storage', () => ({
 }));
 
 describe('Session', () => {
+  describe('with two accounts in local storage', () => {
+    const SHOWN = { uid: 'shown-uid', sessionToken: 'shown-token' };
+    const CURRENT = { uid: 'current-uid', sessionToken: 'current-token' };
+    const VERIFIED = { verified: true, sessionVerified: true };
+    const UNVERIFIED = { verified: false, sessionVerified: false };
+    const authClient = {
+      sessionVerifyCode: jest.fn(),
+      sessionResendVerifyCode: jest.fn(),
+    };
+    const session = new Session(authClient as unknown as AuthClient);
+
+    beforeEach(() => {
+      jest.clearAllMocks();
+      localStorage.clear();
+      authClient.sessionVerifyCode.mockResolvedValue({});
+      authClient.sessionResendVerifyCode.mockResolvedValue({});
+      jest.mocked(mockSessionToken).mockReturnValue(CURRENT.sessionToken);
+      updateAccountData({ ...SHOWN, ...UNVERIFIED }, SHOWN.uid);
+      updateAccountData({ ...CURRENT, ...UNVERIFIED }, CURRENT.uid);
+      setCurrentAccountUid(CURRENT.uid);
+    });
+
+    afterAll(() => localStorage.clear());
+
+    it('verifies only the given account', async () => {
+      await session.verifySession('123456', { service: 'sync' }, SHOWN);
+
+      expect(authClient.sessionVerifyCode).toHaveBeenCalledWith(
+        SHOWN.sessionToken,
+        '123456',
+        { service: 'sync' }
+      );
+      expect(getAccountData(SHOWN.uid)).toMatchObject(VERIFIED);
+      expect(getAccountData(CURRENT.uid)).toMatchObject(UNVERIFIED);
+      expect(dispatchStorageEvent).toHaveBeenCalledWith('isSignedIn');
+    });
+
+    it('does not mark a different stored session of the same account as verified', async () => {
+      authClient.sessionVerifyCode.mockImplementation(async () => {
+        updateAccountData({ sessionToken: 'newer-token' }, SHOWN.uid);
+      });
+
+      await session.verifySession('123456', {}, SHOWN);
+
+      expect(getAccountData(SHOWN.uid)).toMatchObject({
+        verified: true,
+        sessionVerified: false,
+        sessionToken: 'newer-token',
+      });
+    });
+
+    it('verifies the current account when no account is given', async () => {
+      await session.verifySession('123456');
+
+      expect(authClient.sessionVerifyCode).toHaveBeenCalledWith(
+        CURRENT.sessionToken,
+        '123456',
+        {}
+      );
+      expect(getAccountData(CURRENT.uid)).toMatchObject(VERIFIED);
+      expect(getAccountData(SHOWN.uid)).toMatchObject(UNVERIFIED);
+    });
+
+    it('leaves both accounts unverified when the code is rejected', async () => {
+      authClient.sessionVerifyCode.mockRejectedValue(new Error('invalid code'));
+
+      await expect(session.verifySession('123456', {}, SHOWN)).rejects.toThrow(
+        'invalid code'
+      );
+
+      expect(getAccountData(SHOWN.uid)).toMatchObject(UNVERIFIED);
+      expect(getAccountData(CURRENT.uid)).toMatchObject(UNVERIFIED);
+    });
+
+    it('resends the code with the given token, or the current one', async () => {
+      await session.sendVerificationCode(SHOWN.sessionToken);
+      await session.sendVerificationCode();
+
+      expect(authClient.sessionResendVerifyCode.mock.calls).toEqual([
+        [SHOWN.sessionToken],
+        [CURRENT.sessionToken],
+      ]);
+    });
+  });
+
   describe('destroy', () => {
     let session: Session;
     let mockAuthClient: jest.Mocked<AuthClient>;

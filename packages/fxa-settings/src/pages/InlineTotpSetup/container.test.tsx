@@ -65,7 +65,10 @@ function setMocks() {
     sendVerificationCode: mockSendVerificationCode,
   });
   // Default: TOTP doesn't exist, so enrolment should proceed
-  mockCheckTotpTokenExists.mockResolvedValue({ exists: false, verified: false });
+  mockCheckTotpTokenExists.mockResolvedValue({
+    exists: false,
+    verified: false,
+  });
   jest.spyOn(InlineTotpSetupModule, 'default');
   (InlineTotpSetupModule.default as jest.Mock).mockReset();
   mockNavigateHook.mockReset();
@@ -154,7 +157,9 @@ describe('InlineTotpSetupContainer', () => {
       render();
       const location = mockLocationHook();
       await waitFor(() => {
-        expect(mockSendVerificationCode).toHaveBeenCalled();
+        expect(mockSendVerificationCode).toHaveBeenCalledWith(
+          MOCK_SIGNIN_LOCATION_STATE.sessionToken
+        );
         expect(mockNavigateHook).toHaveBeenCalledWith(
           `/signin_token_code${location.search}`,
           { state: MOCK_SIGNIN_LOCATION_STATE }
@@ -319,7 +324,8 @@ describe('InlineTotpSetupContainer', () => {
       await waitFor(() => {
         expect(InlineTotpSetupModule.default).toHaveBeenCalled();
       });
-      const args = (InlineTotpSetupModule.default as jest.Mock).mock.calls[0][0];
+      const args = (InlineTotpSetupModule.default as jest.Mock).mock
+        .calls[0][0];
       expect(args.signedInWithPasskey).toBe(true);
     });
 
@@ -329,7 +335,8 @@ describe('InlineTotpSetupContainer', () => {
       await waitFor(() => {
         expect(InlineTotpSetupModule.default).toHaveBeenCalled();
       });
-      const args = (InlineTotpSetupModule.default as jest.Mock).mock.calls[0][0];
+      const args = (InlineTotpSetupModule.default as jest.Mock).mock
+        .calls[0][0];
       expect(args.signedInWithPasskey).toBe(false);
     });
   });
