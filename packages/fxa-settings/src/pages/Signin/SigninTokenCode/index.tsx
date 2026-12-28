@@ -46,6 +46,7 @@ const SigninTokenCode = ({
   keyFetchToken,
   unwrapBKey,
   onSessionVerified,
+  totpRedirected,
   setCurrentSplitLayout,
 }: SigninTokenCodeProps) => {
   usePageViewEvent(viewName, REACT_ENTRYPOINT);
@@ -211,20 +212,21 @@ const SigninTokenCode = ({
 
         await GleanMetrics.isDone();
 
-        // After a TOTP redirect, the machine would read this event as the second factor.
-        if (machineOn && !mounted.current) {
+        // Only a TOTP redirect stops here; after any other unmount, such as Back, the legacy call finishes.
+        if (machineOn && totpRedirected.current) {
           return;
         }
 
-        const { error: navError } = machineOn
-          ? await machine.send(
-              {
-                type: 'CODE_VERIFIED',
-                facts: toSigninFacts(navigationOptions),
-              },
-              navigationOptions
-            )
-          : await handleNavigation(navigationOptions);
+        const { error: navError } =
+          machineOn && mounted.current
+            ? await machine.send(
+                {
+                  type: 'CODE_VERIFIED',
+                  facts: toSigninFacts(navigationOptions),
+                },
+                navigationOptions
+              )
+            : await handleNavigation(navigationOptions);
         if (navError) {
           setLocalizedErrorBannerMessage(
             getLocalizedErrorMessage(ftlMsgResolver, navError)
@@ -268,6 +270,7 @@ const SigninTokenCode = ({
       machine,
       machineOn,
       mounted,
+      totpRedirected,
       authClient,
     ]
   );
