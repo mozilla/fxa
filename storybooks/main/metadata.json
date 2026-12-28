@@ -1,8 +1,8 @@
 {
-  "commit": "53c1a4957bb1c273e2850dffd0d50b7beeb8c902",
-  "summary": "fix(settings): use SigninFacts in the signin slice test table (#22123)",
-  "description": "Because:\n\n* The fxa-settings type check fails on main with TS2552\n* One PR removed a type that another merged PR had just used\n\nThis commit:\n\n* Uses SigninFacts for the test table that named SigninSliceFacts\n\nCloses FXA-15491\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1798475283000,
+  "commit": "b32df78d153fb07821c877347550702bded70240",
+  "summary": "fix(skills): correct instructions that the repo contradicts (#22122)",
+  "description": "Because:\n\n* Agents load these files on each run, so a wrong rule misleads them.\n* Some commands and rules no longer match the repo.\n\nThis commit:\n\n* Adds ports 9300 and 8040 to the fxa-pr-debug port check.\n* Adds mock-idp to the pm2 delete in fxa-issue-verification.\n* Removes check:frozen from the fxa-dep-triage lockfile row.\n* Says in both review skills that admin-server GraphQL is gone.\n* Corrects the browser install command in the pairing CLAUDE.md.\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>\nCo-authored-by: Vijay Budhram <vbudhram@mozilla.com>",
+  "timestamp": 1798478996000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
