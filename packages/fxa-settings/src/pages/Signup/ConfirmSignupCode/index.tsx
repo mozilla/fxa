@@ -154,7 +154,7 @@ const ConfirmSignupCode = ({
   async function handleResendCode() {
     setResendCodeLoading(true);
     try {
-      await session.sendVerificationCode();
+      await session.sendVerificationCode(sessionToken);
 
       // if resending a code is successful, clear any banner already present on screen
       setLocalizedErrorBannerHeading('');
@@ -205,7 +205,7 @@ const ConfirmSignupCode = ({
         ...(isFirefoxService(service) ? { service } : { service: clientId }),
       };
 
-      await session.verifySession(code, options);
+      await session.verifySession(code, options, { sessionToken, uid });
       setIsNavigating(true);
 
       logViewEvent(

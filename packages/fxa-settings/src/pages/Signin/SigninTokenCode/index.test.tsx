@@ -8,6 +8,13 @@ import userEvent from '@testing-library/user-event';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider'; // import { getFtlBundle, testAllL10n } from 'fxa-react/lib/test-utils';
 // import { FluentBundle } from '@fluent/bundle';
 import { usePageViewEvent } from '../../../lib/metrics';
+import AuthClient from 'fxa-auth-client/browser';
+import {
+  getAccountData,
+  getCurrentAccountUid,
+  setCurrentAccountUid,
+  updateAccountData,
+} from '../../../lib/account-storage';
 import GleanMetrics from '../../../lib/glean';
 import { MemoryRouter } from 'react-router';
 import { viewName } from '.';
@@ -25,6 +32,8 @@ import {
   MOCK_CMS_INFO,
   MOCK_EMAIL,
   MOCK_OAUTH_FLOW_HANDLER_RESPONSE,
+  MOCK_SESSION_TOKEN,
+  MOCK_UID,
 } from '../../mocks';
 import { AuthUiErrors } from '../../../lib/auth-errors/auth-errors';
 import {
@@ -162,6 +171,83 @@ describe('SigninTokenCode page', () => {
     render();
     expect(usePageViewEvent).toHaveBeenCalledWith(viewName, REACT_ENTRYPOINT);
     expect(GleanMetrics.loginConfirmation.view).toHaveBeenCalledTimes(1);
+  });
+
+  describe('when another tab made a different account current', () => {
+    const OTHER_UID = 'other-uid';
+    const UNVERIFIED = { verified: false, sessionVerified: false };
+    const authClient = {
+      sessionVerifyCode: jest.fn(),
+      sessionResendVerifyCode: jest.fn(),
+    };
+
+    beforeEach(() => {
+      authClient.sessionVerifyCode.mockResolvedValue({});
+      authClient.sessionResendVerifyCode.mockResolvedValue({});
+      session = new Session(authClient as unknown as AuthClient);
+      updateAccountData(
+        { sessionToken: MOCK_SESSION_TOKEN, ...UNVERIFIED },
+        MOCK_UID
+      );
+      updateAccountData(
+        { sessionToken: 'other-token', ...UNVERIFIED },
+        OTHER_UID
+      );
+      setCurrentAccountUid(OTHER_UID);
+    });
+
+    afterEach(() => localStorage.clear());
+
+    it('confirms the account that the page shows', async () => {
+      const user = userEvent.setup();
+      render();
+      await user.type(
+        screen.getByLabelText('Enter 6-digit code'),
+        MOCK_SIGNUP_CODE
+      );
+      await user.click(screen.getByRole('button', { name: 'Confirm' }));
+
+      await waitFor(() => expect(getCurrentAccountUid()).toBe(MOCK_UID));
+      expect(authClient.sessionVerifyCode).toHaveBeenCalledWith(
+        MOCK_SESSION_TOKEN,
+        MOCK_SIGNUP_CODE,
+        {}
+      );
+      expect(getAccountData(MOCK_UID)).toMatchObject({
+        verified: true,
+        sessionVerified: true,
+      });
+      expect(getAccountData(OTHER_UID)).toMatchObject(UNVERIFIED);
+    });
+
+    it('keeps the current account when the code is rejected', async () => {
+      authClient.sessionVerifyCode.mockRejectedValue(
+        AuthUiErrors.INVALID_EXPIRED_OTP_CODE
+      );
+      const user = userEvent.setup();
+      render();
+      await user.type(
+        screen.getByLabelText('Enter 6-digit code'),
+        MOCK_SIGNUP_CODE
+      );
+      await user.click(screen.getByRole('button', { name: 'Confirm' }));
+
+      await screen.findByText('Invalid or expired confirmation code');
+      expect(getCurrentAccountUid()).toBe(OTHER_UID);
+      expect(getAccountData(MOCK_UID)).toMatchObject(UNVERIFIED);
+    });
+
+    it('resends the code to the account that the page shows', async () => {
+      const user = userEvent.setup();
+      render();
+      await user.click(screen.getByRole('button', { name: 'Email new code.' }));
+
+      await waitFor(() =>
+        expect(authClient.sessionResendVerifyCode).toHaveBeenCalledWith(
+          MOCK_SESSION_TOKEN
+        )
+      );
+    });
   });
 
   describe('handleResendCode submission', () => {

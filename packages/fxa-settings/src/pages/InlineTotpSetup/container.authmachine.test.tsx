@@ -151,7 +151,9 @@ describe('InlineTotpSetupContainer with the inlineSetup auth-machine flow', () =
     it('T3: sends a code, then goes to /signin_token_code when the session is not verified', async () => {
       mockSession.isSessionVerified.mockResolvedValue(false);
       await expectSameNavigation({ state }, '/signin_token_code', state);
-      expect(mockSession.sendVerificationCode).toHaveBeenCalled();
+      expect(mockSession.sendVerificationCode).toHaveBeenLastCalledWith(
+        state.sessionToken
+      );
     });
 
     it.each(['session invalid', 'fatal error'])(

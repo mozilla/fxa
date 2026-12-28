@@ -37,6 +37,13 @@ import {
   MOCK_UNWRAP_BKEY,
   mockFinishOAuthFlowHandler,
 } from '../../mocks';
+import AuthClient from 'fxa-auth-client/browser';
+import {
+  getAccountData,
+  getCurrentAccountUid,
+  setCurrentAccountUid,
+  updateAccountData,
+} from '../../../lib/account-storage';
 import GleanMetrics from '../../../lib/glean';
 import { ConfirmSignupCodeIntegration } from './interfaces';
 import * as ReactUtils from 'fxa-react/lib/utils';
@@ -188,6 +195,61 @@ describe('ConfirmSignupCode page', () => {
     });
   });
 
+  describe('when another tab made a different account current', () => {
+    const OTHER_UID = 'other-uid';
+    const UNVERIFIED = { verified: false, sessionVerified: false };
+    const authClient = {
+      sessionVerifyCode: jest.fn(),
+      sessionResendVerifyCode: jest.fn(),
+    };
+
+    beforeEach(() => {
+      authClient.sessionVerifyCode.mockResolvedValue({});
+      authClient.sessionResendVerifyCode.mockResolvedValue({});
+      session = new Session(authClient as unknown as AuthClient);
+      updateAccountData(
+        { sessionToken: MOCK_SESSION_TOKEN, ...UNVERIFIED },
+        MOCK_UID
+      );
+      updateAccountData(
+        { sessionToken: 'other-token', ...UNVERIFIED },
+        OTHER_UID
+      );
+      setCurrentAccountUid(OTHER_UID);
+    });
+
+    afterEach(() => localStorage.clear());
+
+    it('confirms the account that the page shows', async () => {
+      renderWithSession({ session, integration: createMockWebIntegration({}) });
+      submit();
+
+      await waitFor(() => expect(getCurrentAccountUid()).toBe(MOCK_UID));
+      expect(authClient.sessionVerifyCode).toHaveBeenCalledWith(
+        MOCK_SESSION_TOKEN,
+        MOCK_SIGNUP_CODE,
+        {}
+      );
+      expect(getAccountData(MOCK_UID)).toMatchObject({
+        verified: true,
+        sessionVerified: true,
+      });
+      expect(getAccountData(OTHER_UID)).toMatchObject(UNVERIFIED);
+    });
+
+    it('resends the code to the account that the page shows', async () => {
+      const user = userEvent.setup();
+      renderWithSession({ session, integration: createMockWebIntegration({}) });
+      await user.click(screen.getByRole('button', { name: 'Email new code.' }));
+
+      await waitFor(() =>
+        expect(authClient.sessionResendVerifyCode).toHaveBeenCalledWith(
+          MOCK_SESSION_TOKEN
+        )
+      );
+    });
+  });
+
   it('emits a metrics event on successful form submission', async () => {
     renderWithSession({ session });
     submit();
@@ -228,9 +290,11 @@ describe('ConfirmSignupCode page', () => {
     submit();
 
     await waitFor(() => {
-      expect(session.verifySession).toHaveBeenCalledWith(MOCK_SIGNUP_CODE, {
-        newsletters: mockNewsletterArray,
-      });
+      expect(session.verifySession).toHaveBeenCalledWith(
+        MOCK_SIGNUP_CODE,
+        { newsletters: mockNewsletterArray },
+        { sessionToken: MOCK_SESSION_TOKEN, uid: MOCK_UID }
+      );
       expect(logViewEvent).toHaveBeenCalledTimes(4);
       expect(logViewEvent).toHaveBeenCalledWith(
         'flow',
@@ -399,7 +463,8 @@ describe('ConfirmSignupCode page', () => {
       await user.paste('123456');
       expect(session.verifySession).toHaveBeenCalledWith(
         '123456',
-        expect.anything()
+        expect.anything(),
+        { sessionToken: MOCK_SESSION_TOKEN, uid: MOCK_UID }
       );
     });
 

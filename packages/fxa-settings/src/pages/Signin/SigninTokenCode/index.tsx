@@ -29,6 +29,7 @@ import { toSigninFacts } from '../routeSignin';
 import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
 import { isSigninMachineEnabled } from '../../../lib/auth-machine/flag';
 import { getLocalizedErrorMessage } from '../../../lib/error-utils';
+import { setCurrentAccount } from '../../../lib/storage-utils';
 import { useWebRedirect, useThrottle } from '../../../lib/hooks';
 import { useMounted } from '../../../lib/hooks/useMounted';
 import Banner, { ResendCodeSuccessBanner } from '../../../components/Banner';
@@ -126,7 +127,7 @@ const SigninTokenCode = ({
   const handleResendCode = async () => {
     setResendCodeLoading(true);
     try {
-      await session.sendVerificationCode();
+      await session.sendVerificationCode(sessionToken);
 
       if (showResendSuccessBanner) {
         // shake the banner if it is already displayed
@@ -171,7 +172,9 @@ const SigninTokenCode = ({
 
       GleanMetrics.loginConfirmation.submit();
       try {
-        await session.verifySession(code);
+        await session.verifySession(code, {}, { sessionToken, uid });
+        // Settings opens the current account, which another tab can change.
+        setCurrentAccount(uid);
 
         // Attempt to finish any key stretching upgrades
         await onSessionVerified(sessionToken);
