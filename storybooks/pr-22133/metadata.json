@@ -1,0 +1,10 @@
+{
+  "commit": "89e672d27b9d02a0e6e35921023a44a9aae33382",
+  "summary": "fix(settings): skip the signup status check without an email",
+  "description": "Because:\n\n* /signup without an email sent an account status request that failed\n* An email from the location state was missing from that request\n\nThis commit:\n\n* Skips the account status check when there is no email\n* Sends the resolved email, from the query or the location state\n\nCloses FXA-15475",
+  "timestamp": 1798490780000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
