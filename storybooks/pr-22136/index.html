@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Storybooks for commit 9bf0f30d3e2f0d22cee0965b1b90d652081bc948</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.6;
+    }
+    h1 { font-size: 1.5rem; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 0.75rem 0; }
+    a { color: #0969da; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    dl { margin-top: 2rem; }
+    dt { font-weight: 600; margin-top: 1rem; color: #333; }
+    dd { margin: 0.25rem 0 0 0; color: #666; }
+    pre { margin: 0; white-space: pre-wrap; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <h1>Storybooks for commit 9bf0f30d3e2f0d22cee0965b1b90d652081bc948</h1>
+  <ul>
+    <li><a href="./fxa-settings/">fxa-settings</a></li>
+  </ul>
+  <dl>
+    <dt>Date</dt>
+    <dd>12/28/2026, 9:09:35 PM UTC</dd>
+    <dt>Summary</dt>
+    <dd><pre>fix(settings): finish the sign-in after Back during a code check</pre></dd>
+    <dt>Description</dt>
+    <dd><pre>Because:
+
+* With the sign-in machine on, Back during an email code check used
+  the code but dropped the sign-in.
+
+This commit:
+
+* Stops the email code page only after a TOTP redirect.
+* Runs the legacy navigation after any other unmount, such as Back.
+
+Closes FXA-15476</pre></dd>
+  </dl>
+</body>
+</html>
