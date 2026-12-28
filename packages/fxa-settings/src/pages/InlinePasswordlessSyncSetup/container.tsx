@@ -2,29 +2,19 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { useCallback, useEffect, useRef, useState } from 'react';
-import * as Sentry from '@sentry/browser';
+import { useCallback, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
-import { useMounted } from '../../lib/hooks/useMounted';
 import GleanMetrics from '../../lib/glean';
 import { useGleanView } from '../../lib/glean/useGleanView';
 import InlinePasswordlessSyncSetup from '.';
 import AppLayout from '../../components/AppLayout';
 import { ERRNO } from '@fxa/accounts/errors';
-import { AuthUiErrors } from '../../lib/auth-errors/auth-errors';
 import { getLocalizedErrorMessage } from '../../lib/error-utils';
-import type { PasskeyWrapEnvelope } from 'fxa-auth-client/browser';
 import type { BannerProps } from '../../components/Banner/interfaces';
-import {
-  createPasskeyWrap,
-  retryPasskeyWrapStore,
-  type CreatePasskeyWrapResult,
-} from '../../lib/passkeys/wrap/creation';
+import { usePasskeyWrapCreation } from '../../lib/passkeys/wrap/use-passkey-wrap-creation';
 import { PASSKEY_TROUBLESHOOT_URL } from '../../lib/passkeys/constants';
-import { sessionToken } from '../../lib/cache';
 import {
   useAlertBar,
-  useAuthClient,
   useFtlMsgResolver,
   useSensitiveDataClient,
 } from '../../models';
@@ -49,27 +39,14 @@ const InlinePasswordlessSyncSetupContainer = () => {
   const ftlMsgResolver = useFtlMsgResolver();
   const alertBar = useAlertBar();
   const sensitiveDataClient = useSensitiveDataClient();
-  const authClient = useAuthClient();
-  const [isEnabling, setIsEnabling] = useState(false);
+  const { isCreating, createFromKb } = usePasskeyWrapCreation();
   const [error, setError] =
     useState<Pick<BannerProps, 'type' | 'content' | 'link'>>();
-
-  // Set when the prompt that would have submitted the envelope was dismissed
-  // or timed out. Holding it lets the next click skip straight to a fresh
-  // prompt, which is the only way back: the key material it was sealed from
-  // is zeroed once an envelope exists.
-  const pendingRetry = useRef<
-    { envelope: PasskeyWrapEnvelope; credentialId: string } | undefined
-  >(undefined);
 
   // Read once: leaving the route zeroes and drops the client's entry, and
   // the exit to Settings suspends on its chunk with this page still mounted.
   // A live read would have the offer vanish mid-render on the way out.
   const [pendingWrap] = useState(() => sensitiveDataClient.PasskeyWrapData);
-
-  // Guards the continuations below: the seal and the step-up prompt both
-  // await, and by the time they resolve the user may have left.
-  const mounted = useMounted();
 
   // Leaving the route zeroes the material, so this only has to pick the exit.
   const continueToSettings = useCallback(() => {
@@ -91,76 +68,47 @@ const InlinePasswordlessSyncSetupContainer = () => {
     }
   }, [isMissingWrapData, continueToSettings]);
 
-  // Synchronous re-entry guard: `createPasskeyWrap` zeroes the buffers in
-  // place, so a second click before `isEnabling` renders would seal zeros.
-  const inFlight = useRef(false);
   const onEnable = useCallback(async () => {
-    if (inFlight.current) {
-      return;
-    }
     if (!pendingWrap?.kB) {
       continueToSettings();
       return;
     }
-    GleanMetrics.passkey.upgradePromptSubmit({ event: { reason: surface } });
-    setError(undefined);
-    inFlight.current = true;
-    setIsEnabling(true);
-    const retry = pendingRetry.current;
-    const session = sessionToken();
-    let result: CreatePasskeyWrapResult;
-    try {
-      result =
-        retry && session
-          ? await retryPasskeyWrapStore(
-              authClient,
-              { credentialId: retry.credentialId, sessionToken: session },
-              retry.envelope
-            )
-          : await createPasskeyWrap(authClient, {
-              credentialId: pendingWrap.credentialId,
-              mfaToken: pendingWrap.mfaToken,
-              sessionToken: session,
-              // Copies, because sealing reads these after an await it cannot
-              // see past: leaving the route zeroes the held buffers in place,
-              // and an envelope sealed over zeroes still passes the round-trip
-              // self-check, which compares zeroes to zeroes.
-              prfOut: new Uint8Array(pendingWrap.prfOut),
-              kB: new Uint8Array(pendingWrap.kB),
-            });
-    } catch (err) {
-      // Synthetic Error: backend error bodies may carry identifiers.
-      Sentry.captureException(new Error('passkey-wrap-store error'), {
-        tags: { errno: String((err as { errno?: number })?.errno ?? 'none') },
-      });
-      result = { ok: false, error: AuthUiErrors.UNEXPECTED_ERROR };
-    }
-    // The user left during the store or the step-up prompt. Everything below
-    // is a global side effect — alert bar, navigation — that would land on
-    // whatever page they are on now.
-    if (!mounted.current) {
+    const outcome = await createFromKb(
+      {
+        credentialId: pendingWrap.credentialId,
+        mfaToken: pendingWrap.mfaToken,
+        prfOut: pendingWrap.prfOut,
+        kB: pendingWrap.kB,
+      },
+      () => {
+        GleanMetrics.passkey.upgradePromptSubmit({
+          event: { reason: surface },
+        });
+        setError(undefined);
+      }
+    );
+    // A second click, or the user left during the store or the step-up
+    // prompt. Everything below is a global side effect — alert bar,
+    // navigation — that would land on whatever page they are on now.
+    if (!outcome) {
       return;
     }
-    if (!result.ok && 'retryable' in result) {
-      pendingRetry.current = {
-        envelope: result.envelope,
-        credentialId: pendingWrap.credentialId,
-      };
+    if (outcome.status === 'retryable') {
       // The envelope is everything a retry needs, so the material it was
       // sealed from has no reader left. The offer stays on this route, so
       // nothing else will zero it until the user leaves.
       pendingWrap.kB.fill(0);
       pendingWrap.prfOut.fill(0);
-      const errorLabel = !result.error
+      const errorLabel = !outcome.error
         ? 'cancelled'
-        : result.error.errno === ERRNO.THROTTLED
+        : outcome.error.errno === ERRNO.THROTTLED
           ? 'throttled'
           : 'unexpected';
       GleanMetrics.passkey.upgradePromptFrontendError({
         event: { reason: `${surface}_${errorLabel}` },
       });
       setError(
-        result.error
+        outcome.error
           ? // A server refusal says when to come back, which is only useful
             // while the button to come back to is still on screen.
             {
@@ -168,7 +116,7 @@ const InlinePasswordlessSyncSetupContainer = () => {
               content: {
                 localizedHeading: getLocalizedErrorMessage(
                   ftlMsgResolver,
-                  result.error
+                  outcome.error
                 ),
               },
             }
@@ -195,19 +143,9 @@ const InlinePasswordlessSyncSetupContainer = () => {
               },
             }
       );
-      // The only outcome that keeps the offer on screen, so the re-entry
-      // guard has to reopen for the retry click.
-      inFlight.current = false;
-      setIsEnabling(false);
       return;
     }
-    // A live wrap with different bytes was stored meanwhile, by another device
-    // or a retry whose response was lost. Either one opens with the current kB.
-    const alreadyStored =
-      !result.ok &&
-      'error' in result &&
-      result.error.errno === ERRNO.PASSKEY_WRAP_CONFLICT;
-    if (result.ok || alreadyStored) {
+    if (outcome.status === 'stored') {
       GleanMetrics.passkey.upgradePromptSuccess({ event: { reason: surface } });
       alertBar.success(
         ftlMsgResolver.getMsg(
@@ -232,9 +170,8 @@ const InlinePasswordlessSyncSetupContainer = () => {
   }, [
     pendingWrap,
     surface,
-    mounted,
+    createFromKb,
     continueToSettings,
-    authClient,
     ftlMsgResolver,
     alertBar,
   ]);
@@ -252,7 +189,7 @@ const InlinePasswordlessSyncSetupContainer = () => {
     <InlinePasswordlessSyncSetup
       onEnable={onEnable}
       onNotNow={onNotNow}
-      isEnabling={isEnabling}
+      isEnabling={isCreating}
       error={error}
     />
   );

@@ -27,6 +27,9 @@ import { ReactComponent as VpnWelcome } from './graphic_vpn_welcome.svg';
 import { ReactComponent as SyncDevices } from './graphic_sync_devices.min.svg';
 import { ReactComponent as FirefoxWordmark } from './graphic_firefox_wordmark.min.svg';
 import { ReactComponent as SyncSuccess } from './graphic_sync_success.min.svg';
+import { ReactComponent as PasskeySyncOffer } from './graphic_passkey_sync_offer.svg';
+import { ReactComponent as PasskeySyncConfirm } from './graphic_passkey_sync_confirm.svg';
+import { ReactComponent as PasskeySyncRetry } from './graphic_passkey_sync_retry.svg';
 import { ReactComponent as PairingInterrupted } from './graphic_pairing_interrupted.min.svg';
 import { ReactComponent as LaptopQrCode } from './graphic_laptop_qr_code.min.svg';
 import { ReactComponent as MobileDevicePairing } from './graphic_mobile_device_pairing.min.svg';
@@ -324,6 +327,18 @@ export const FirefoxWordmarkImage = ({ className, ariaHidden }: ImageProps) => (
 
 export const SyncSuccessImage = ({ className }: ImageProps) => (
   <PreparedImage ariaHidden Image={SyncSuccess} {...{ className }} />
+);
+
+export const PasskeySyncOfferImage = ({ className }: ImageProps) => (
+  <PreparedImage ariaHidden Image={PasskeySyncOffer} {...{ className }} />
+);
+
+export const PasskeySyncConfirmImage = ({ className }: ImageProps) => (
+  <PreparedImage ariaHidden Image={PasskeySyncConfirm} {...{ className }} />
+);
+
+export const PasskeySyncRetryImage = ({ className }: ImageProps) => (
+  <PreparedImage ariaHidden Image={PasskeySyncRetry} {...{ className }} />
 );
 
 export const PairingInterruptedImage = ({ className }: ImageProps) => (
