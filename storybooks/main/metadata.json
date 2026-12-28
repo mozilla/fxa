@@ -1,8 +1,8 @@
 {
-  "commit": "b32df78d153fb07821c877347550702bded70240",
-  "summary": "fix(skills): correct instructions that the repo contradicts (#22122)",
-  "description": "Because:\n\n* Agents load these files on each run, so a wrong rule misleads them.\n* Some commands and rules no longer match the repo.\n\nThis commit:\n\n* Adds ports 9300 and 8040 to the fxa-pr-debug port check.\n* Adds mock-idp to the pm2 delete in fxa-issue-verification.\n* Removes check:frozen from the fxa-dep-triage lockfile row.\n* Says in both review skills that admin-server GraphQL is gone.\n* Corrects the browser install command in the pairing CLAUDE.md.\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>\nCo-authored-by: Vijay Budhram <vbudhram@mozilla.com>",
-  "timestamp": 1798478996000,
+  "commit": "b88a6c61694bc7b653c30566d08241ba5aaeda9a",
+  "summary": "chore(scripts): remove the unused trigger:dot-release script (#22124)",
+  "description": "Because:\n\n* FxA dot releases do not use this script anymore\n* A run by mistake publishes an FxA release tag\n\nThis commit:\n\n* Deletes trigger-dot-release.sh and its package.json entry\n* Names the one remaining caller in the remote helper's header\n\nCloses FXA-15492\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>\nCo-authored-by: Vijay Budhram <vbudhram@mozilla.com>",
+  "timestamp": 1798479018000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
