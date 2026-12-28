@@ -39,7 +39,7 @@ automated-email-support = Daha fazla bilgi için <a data-l10n-name="supportLink"
 automated-email-change-plaintext-2 = Bu işlemi siz yapmadıysanız hemen parolanızı değiştirin:
 #  After the colon, there's a link to https://support.mozilla.org/kb/im-having-problems-my-firefox-account
 automated-email-support-plaintext = Daha fazla bilgi için { -brand-mozilla } Destek sayfasını ziyaret edin:
-automated-email-inactive-account = Bu otomatik bir e-postadır. Bu e-postayı bir { -product-mozilla-account }nız olduğu ve son oturum açmanızın üzerinden 2 yıl geçtiği için alıyorsunuz.
+automated-email-inactive-account = Bu otomatik bir e-postadır. Bu e-postayı bir { -product-mozilla-account }nız olduğu ve son girişinizin üzerinden 2 yıl geçtiği için alıyorsunuz.
 # supportLink - https://support.mozilla.org/kb/im-having-problems-my-firefox-account
 automated-email-no-action = { automated-email-no-action-plaintext } Daha fazla bilgi için <a data-l10n-name="supportLink">{ -brand-mozilla } Destek</a>'i ziyaret edin.
 automated-email-no-action-plaintext = Bu otomatik bir e-postadır. Bu e-postayı yanlışlıkla aldıysanız herhangi bir şey yapmanıza gerek yok.

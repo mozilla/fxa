@@ -30,6 +30,12 @@ recovery-phone-reset-password-sms-body = { $code }는 { -brand-mozilla } 복구 
 # Messages should be limited to one segment
 # $code  - 6 digit code used to sign in with a recovery phone as backup for account password reset
 recovery-phone-reset-password-short-body = { -brand-mozilla } 코드: { $code }
+# Default name given to a newly added passkey, shown in the user's list of passkeys in account settings. Users can rename it.
+# If the user already has a passkey with this name, a number is appended (e.g. “Passkey 2”).
+passkey-default-name = 패스키
+# Default name given to a newly added hardware security key (such as a USB or NFC key used to sign in), shown in the user's list of passkeys in account settings. Users can rename it.
+# If the user already has a key with this name, a number is appended (e.g. “Security key 2”).
+passkey-default-name-security-key = 보안 키
 subplat-header-mozilla-logo-2 = <img data-l10n-name="subplat-mozilla-logo" alt="{ -brand-mozilla } 로고">
 subplat-footer-mozilla-logo-2 = <img data-l10n-name="mozilla-logo-footer" alt="{ -brand-mozilla } 로고">
 subplat-automated-email = 자동으로 발송된 이메일입니다; 잘못 온 경우, 별도의 조치가 필요하지 않습니다.

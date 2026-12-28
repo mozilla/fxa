@@ -212,8 +212,6 @@ signin-recovery-code-image-description =
     .aria-label = Piilotettua tekstiä sisältävä asiakirja.
 signin-totp-code-image-label =
     .aria-label = Laite piilotetulla 6-numeroisella koodilla.
-security-shield-aria-label =
-    .aria-label = Tilin palautusavainta esittävä kuva.
 recovery-key-image-aria-label =
     .aria-label = Tilin palautusavainta esittävä kuva.
 password-image-aria-label =
@@ -226,12 +224,6 @@ recovery-phone-image-description =
     .aria-label = Mobiililaite, joka vastaanottaa koodin tekstiviestillä.
 recovery-phone-code-image-description =
     .aria-label = Koodi vastaanotettu mobiililaitteeseen.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Mobiililaite tekstiviestitoiminnoilla
-backup-authentication-codes-image-aria-label =
-    .aria-label = Laitteen näyttö ja koodeja
-sync-clouds-image-aria-label =
-    .aria-label = Pilviä, joissa on synkronointikuvake
 firefox-wordmark-image-aria-label =
     .aria-label = { -brand-firefox }in logo
 
@@ -276,6 +268,7 @@ locale-toggle-browser-default = Selaimen oletus
 error-bad-request = Virheellinen pyyntö
 
 
+password-strength-balloon-heading = Salasanan vaatimukset
 password-strength-long-instruction = Valitse vahva salasana, jota et ole käyttänyt muilla sivustoilla. Varmista, että se täyttää turvallisuusvaatimukset:
 password-strength-short-instruction = Valitse vahva salasana:
 password-strength-inline-min-length = Vähintään 8 merkkiä

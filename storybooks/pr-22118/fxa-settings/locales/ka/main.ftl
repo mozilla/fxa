@@ -170,10 +170,7 @@ firefox-promo-banner-switch-cta = გადასვლა { -brand-firefox }-�
 
 footer-nav-label = ბოლოსართი
 footer-help-link = დახმარება
-footer-preferences-button = ენა და იერსახე
-footer-preferences-button-language = ენა
 footer-preferences-button-theme = იერსახე
-footer-theme-legend = იერსახე
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -271,8 +268,6 @@ signin-recovery-code-image-description =
     .aria-label = დოკუმენტი დაფარული ტექსტით
 signin-totp-code-image-label =
     .aria-label = მოწყობილობა დაფარული 6-ციფრიანი კოდით.
-security-shield-aria-label =
-    .aria-label = გამოსახულებაზე წარმოდგენილი ანგარიშის აღდგენის გასაღები.
 recovery-key-image-aria-label =
     .aria-label = გამოსახულებაზე წარმოდგენილი ანგარიშის აღდგენის გასაღები.
 password-image-aria-label =
@@ -285,12 +280,6 @@ recovery-phone-image-description =
     .aria-label = მობილური მოწყობილობა, რომელიც კოდს იღებს ტექსტური შეტყობინებით.
 recovery-phone-code-image-description =
     .aria-label = მობილურ მოწყობილობაზე მიღებული კოდი.
-backup-recovery-phone-image-aria-label =
-    .aria-label = მობილური მოწყობილობა SMS-შეტყობინების მიღების შესაძლებლობით
-backup-authentication-codes-image-aria-label =
-    .aria-label = მოწყობილობის ეკრანი კოდებით
-sync-clouds-image-aria-label =
-    .aria-label = ღრუბლები სინქრონიზაციის ხატულით
 confetti-falling-image-aria-label =
     .aria-label = მოძრავი ტკბილეულობის ცვენა
 vpn-welcome-image-aria-label =
@@ -353,6 +342,7 @@ pair-unsupported-hint-step-sign-in = <b>შედით</b>, შემდეგ 
 pair-unsupported-hint-learn-more-link = ვრცლად
 
 
+password-strength-balloon-heading = პაროლის მოთხოვნები
 password-strength-long-instruction = აირჩიეთ ძლიერი პაროლი, რომელიც არ გამოგიყენებიათ სხვა საიტებზე. დარწმუნდით, რომ აკმაყოფილებს უსაფრთხოების მოთხოვნებს:
 password-strength-short-instruction = აირჩიეთ მძლავრი პაროლი:
 password-strength-inline-min-length = სულ მცირე 8 სიმბოლო

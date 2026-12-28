@@ -109,14 +109,8 @@ device-info-ip-address = IP adresa: { $ipAddress }
 footer-nav-label = Podnožje
 # Link to the Mozilla accounts help site
 footer-help-link = Pomoć
-# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
-footer-preferences-button = Jezik i tema
-# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
-footer-preferences-button-language = Jezik
-# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+# Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = Tema
-# Label for the group of theme choices: System, Light, Dark
-footer-theme-legend = Tema
 
 ## FormPasswordInlineCriteria
 
@@ -237,10 +231,6 @@ signin-recovery-code-image-description =
     .aria-label = Dokument koji sadrži skriveni tekst.
 signin-totp-code-image-label =
     .aria-label = Uređaj sa skrivenim 6-znamenkastim kodom.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Ilustracija za ključ za obnavljanje računa.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Ilustracija za ključ za obnavljanje računa.
@@ -254,12 +244,6 @@ recovery-phone-image-description =
     .aria-label = Mobilni uređaj koji prima kod putem SMS poruke.
 recovery-phone-code-image-description =
     .aria-label = Kod je primljen na mobilnom uređaju.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Mobilni uređaj s mogućnostima slanja SMS poruka
-backup-authentication-codes-image-aria-label =
-    .aria-label = Ekran uređaja s kodovima
-sync-clouds-image-aria-label =
-    .aria-label = Oblaci s ikonom sinkronizacije
 confetti-falling-image-aria-label =
     .aria-label = Animirani padajući konfeti
 
@@ -337,6 +321,8 @@ error-bad-request-page-title = Loš zahtjev
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Preduvjeti za lozinku
 password-strength-short-instruction = Odaberi snažnu lozinku:
 password-strength-inline-min-length = Barem 8 znakova
 password-strength-inline-not-email = Nije tvoja e-mail adresa

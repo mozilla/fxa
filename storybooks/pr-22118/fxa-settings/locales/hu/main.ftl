@@ -174,11 +174,17 @@ firefox-promo-banner-switch-cta = Váltás erre: { -brand-firefox }
 
 
 footer-nav-label = Lábléc
+footer-nav-label-auth = Segítség és visszajelzések
+footer-mozilla-link = { -brand-mozilla }
 footer-help-link = Súgó
-footer-preferences-button = Nyelv és téma
-footer-preferences-button-language = Nyelv
+footer-feedback-link = Visszajelzés
+footer-privacy-notice = Adatvédelmi nyilatkozat
 footer-preferences-button-theme = Téma
-footer-theme-legend = Téma
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] Rendszer alapbeállítása (sötét)
+       *[light] Rendszer alapbeállítása (világos)
+    }
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -276,8 +282,6 @@ signin-recovery-code-image-description =
     .aria-label = Rejtett szöveget tartalmazó dokumentum.
 signin-totp-code-image-label =
     .aria-label = Egy eszköz egy rejtett 6 számjegyű kóddal.
-security-shield-aria-label =
-    .aria-label = Az illusztráció egy fiók-helyreállítási kulcsot reprezentál.
 recovery-key-image-aria-label =
     .aria-label = Az illusztráció egy fiók-helyreállítási kulcsot reprezentál.
 password-image-aria-label =
@@ -290,12 +294,10 @@ recovery-phone-image-description =
     .aria-label = Mobileszköz, amely kódot kap SMS-ben.
 recovery-phone-code-image-description =
     .aria-label = Mobileszközön kapott kód.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Mobileszköz SMS lehetőséggel
-backup-authentication-codes-image-aria-label =
-    .aria-label = Eszközképernyő kódokkal
-sync-clouds-image-aria-label =
-    .aria-label = Felhők egy szinkronizálási ikonnal
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Szinkronizálás ikonra
+add-devices-platforms-image-aria-label =
+    .aria-label = Platformok között csatlakoztatott eszközök
 confetti-falling-image-aria-label =
     .aria-label = Animált hulló konfetti
 vpn-welcome-image-aria-label =
@@ -358,6 +360,7 @@ pair-unsupported-hint-step-sign-in = <b>Jelentkezzen be</b>, majd olvassa le a k
 pair-unsupported-hint-learn-more-link = További tudnivalók
 
 
+password-strength-balloon-heading = Jelszókövetelmények
 password-strength-long-instruction = Válasszon erős jelszót, melyet más oldalakon nem használt. Győződjön meg róla, hogy megfelel a biztonsági követelményeknek:
 password-strength-short-instruction = Válasszon erős jelszót:
 password-strength-inline-min-length = Legalább 8 karakter
@@ -365,6 +368,8 @@ password-strength-inline-not-email = Nem az Ön e-mail-címe
 password-strength-inline-not-common = Nem gyakran használt jelszó
 password-strength-inline-confirmed-must-match = A megerősítés egyezik az új jelszóval
 password-strength-inline-passwords-match = A jelszavak egyeznek
+password-requirement-met = { $requirement }, elérve
+password-requirement-not-met = { $requirement }, nem teljesült
 
 
 promo-qr-mobile-heading = Az Ön telefonja. Az Ön szabályai.
@@ -505,6 +510,9 @@ cs-sign-out-button = Kijelentkezés
 cs-scope-firefox-vpn = A { -brand-firefox } beépített VPN-je
 
 
+dark-mode-notice-description = Mostantól { -product-mozilla-account } oldal követi az eszköze témabeállításait. A témát az oldal alján módosíthatja.
+
+
 dc-heading = Adatgyűjtés és -felhasználás
 dc-subheader-moz-accounts = { -product-mozilla-accounts }
 dc-subheader-ff-browser = { -brand-firefox } böngésző
@@ -520,6 +528,7 @@ dc-subheader-synced-data = Szinkronizált adatok
 dc-synced-data-content = A { -brand-mozilla } kiszolgálóin tárolt szinkronizált adatok törlése. Ez nem törli automatikusan az adatokat az eszközeiről, és nem kapcsolja ki automatikusan a szinkronizálást. Hogy kezelje, hogy mi legyen szinkronizálva ezen az eszközön, <accountSettingsLink>ugorjon a Fiók és szinkronizálás</accountSettingsLink> részhez a { -brand-firefox } beállításaiban.
 dc-synced-data-delete-button = Szinkronizált adatok törlése
 drop-down-menu-title-2 = { -product-mozilla-account } menü
+drop-down-menu-account-title = Fiók
 drop-down-menu-signed-in-as-v2 = Bejelentkezve mint
 drop-down-menu-sign-out = Kijelentkezés
 drop-down-menu-sign-out-error-2 = Sajnos probléma merült fel a kijelentkezésekor

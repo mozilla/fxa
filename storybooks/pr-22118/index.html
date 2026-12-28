@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 9de52b2940d70874bd657389f7ba58edcb76fd1a</title>
+  <title>Storybooks for commit 253a1d9e097671adf88d1f45576ccf8b5a34e209</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,28 +23,28 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 9de52b2940d70874bd657389f7ba58edcb76fd1a</h1>
+  <h1>Storybooks for commit 253a1d9e097671adf88d1f45576ccf8b5a34e209</h1>
   <ul>
     <li><a href="./fxa-settings/">fxa-settings</a></li>
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/23/2026, 10:10:24 PM UTC</dd>
+    <dd>12/28/2026, 9:26:01 PM UTC</dd>
     <dt>Summary</dt>
     <dd><pre>feat(settings): add dark mode to Nova icons and illustrations</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
-* Hard-coded fills kept icons and illustrations the same in both themes,
-  and some failed contrast on the dark card.
+
+* Hard-coded fills kept the art the same in both themes.
+* Some art failed contrast on the dark card.
 
 This commit:
-* Moves the Nova illustrations, email bounced and recovery promo art onto
-  CSS color roles that swap with the theme.
-* Adds dark SVGs for the Pair V2, VPN welcome and QR phone frame art, shown
-  under `.dark` by CSS.
-* Recolors confetti in dark mode through per-piece classes on the one SVG.
-* Points Connected Services icons at `--icon-color` and the passkey icon at
-  `--color-accent-primary`.
+
+* Moves the Nova illustrations onto color roles that swap by theme.
+* Adds dark SVGs for Pair V2, VPN welcome and the QR phone frame.
+* Recolors the confetti in dark mode through per-piece classes.
+* Uses theme tokens for Connected Services and passkey icons.
+* Tests the artwork selection of the promo banners.
 
 Closes #FXA-15451</pre></dd>
   </dl>

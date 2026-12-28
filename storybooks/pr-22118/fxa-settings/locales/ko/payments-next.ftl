@@ -156,6 +156,7 @@ subscription-management-jump-to-heading = 이동
 subscription-management-nav-free-trials = 무료 평가판
 subscription-management-nav-payment-details = 지불 상세 사항
 subscription-management-nav-active-subscriptions = 활성화된 구독
+subscription-management-nav-explore-products = { -brand-mozilla } 제품 살펴보기
 subscription-management-payment-details-heading = 지불 상세 사항
 subscription-management-email-label = 이메일
 subscription-management-credit-balance-label = 잔액
@@ -186,6 +187,20 @@ subscription-management-iap-sub-expires-on-expiry-date = { $date }에 만료
 # $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscription-management-button-manage-subscription-aria = { $productName } 구독 관리
 subscription-management-button-manage-subscription-1 = 구독 관리
+# Heading for a section that lists other Mozilla products the customer can explore
+subscription-management-explore-products-heading = { -brand-mozilla } 제품 살펴보기
+# Accessible label for the list of Mozilla products the customer can explore
+subscription-management-explore-products-aria = 살펴볼 만한 { -brand-mozilla } 제품
+subscription-management-explore-vpn-name = { -product-mozilla-vpn }
+subscription-management-explore-vpn-description = 30개국 이상에 위치한 서버를 통해 안전하게 인터넷을 이용하세요. 웹 서핑부터 스트리밍, 업무까지 자유롭게 즐길 수 있습니다.
+subscription-management-explore-vpn-button = { -product-mozilla-vpn } 살펴보기
+subscription-management-explore-relay-name = { -product-firefox-relay }
+subscription-management-explore-relay-description = 받은 편지함을 제어할 수 있도록 실제 이메일 주소를 보호하세요.
+subscription-management-explore-relay-button = { -product-firefox-relay } 살펴보기
+subscription-management-explore-mdn-plus-name = { -product-mdn-plus }
+subscription-management-explore-mdn-plus-description = 개발자에 의한, 개발자를 위한 자료입니다. { -product-mdn }을 지원하고 콜렉션과 알림, 플레이그라운드를 나만의 것으로 만드세요.
+# Button that links to the MDN Plus page, where people can support MDN
+subscription-management-explore-mdn-plus-button = { -product-mdn } 지원
 error-payment-method-banner-title-expired-card = 만료된 카드
 error-payment-method-banner-message-add-new-card = 구독이 끊기지 않도록 새 카드나 결제 수단을 추가하세요.
 error-payment-method-banner-label-update-payment-method = 결제 수단 변경

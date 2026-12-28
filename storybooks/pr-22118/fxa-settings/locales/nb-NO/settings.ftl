@@ -130,14 +130,8 @@ firefox-promo-banner-switch-cta = Bytt til { -brand-firefox }
 footer-nav-label = Bunntekst
 # Link to the Mozilla accounts help site
 footer-help-link = Hjelp
-# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
-footer-preferences-button = Språk og tema
-# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
-footer-preferences-button-language = Språk
-# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+# Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = Tema
-# Label for the group of theme choices: System, Light, Dark
-footer-theme-legend = Tema
 
 ## FormPasswordInlineCriteria
 
@@ -267,10 +261,6 @@ signin-recovery-code-image-description =
     .aria-label = Dokument som inneholder skjult tekst.
 signin-totp-code-image-label =
     .aria-label = En enhet med en skjult 6-sifret kode.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Illustrasjon som representerer en kontogjenopprettingsnøkkel.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Illustrasjon som representerer en kontogjenopprettingsnøkkel.
@@ -284,12 +274,6 @@ recovery-phone-image-description =
     .aria-label = Mobilenhet som mottar en kode via tekstmelding.
 recovery-phone-code-image-description =
     .aria-label = Kode mottatt på en mobilenhet.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Mobilenhet med SMS-funksjonalitet
-backup-authentication-codes-image-aria-label =
-    .aria-label = Enhetsskjerm med koder
-sync-clouds-image-aria-label =
-    .aria-label = Skyer med et synkroniseringsikon
 confetti-falling-image-aria-label =
     .aria-label = Animert fallende konfetti
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -398,6 +382,8 @@ pair-unsupported-hint-learn-more-link = Les mer
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Passordkrav
 password-strength-long-instruction = Velg et sterkt passord du ikke har brukt på andre nettsteder. Sørg for at det oppfyller sikkerhetskravene:
 password-strength-short-instruction = Velg et sterkt passord:
 password-strength-inline-min-length = Minst 8 tegn

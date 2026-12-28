@@ -142,10 +142,7 @@ firefox-promo-banner-switch-cta = Byt til { -brand-firefox }
 
 footer-nav-label = Botntekst
 footer-help-link = Hjelp
-footer-preferences-button = Språk og tema
-footer-preferences-button-language = Språk
 footer-preferences-button-theme = Tema
-footer-theme-legend = Tema
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -243,8 +240,6 @@ signin-recovery-code-image-description =
     .aria-label = Dokument som inneheld skjult tekst.
 signin-totp-code-image-label =
     .aria-label = Ei eining med ein skjult 6-sifra kode.
-security-shield-aria-label =
-    .aria-label = Illustrasjon som representerer ein kontogjenopprettingsnøkkel.
 recovery-key-image-aria-label =
     .aria-label = Illustrasjon som representerer ein kontogjenopprettingsnøkkel.
 password-image-aria-label =
@@ -257,12 +252,6 @@ recovery-phone-image-description =
     .aria-label = Mobileining som får ein tekstmeldingskode
 recovery-phone-code-image-description =
     .aria-label = Kode motteken på ei mobil eining.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Mobileining med tekstmeldingsfunksjonar
-backup-authentication-codes-image-aria-label =
-    .aria-label = Einingsskjerm med kodar
-sync-clouds-image-aria-label =
-    .aria-label = Skyer med eit synkroniseringsikon
 confetti-falling-image-aria-label =
     .aria-label = Animert fallande konfetti
 vpn-welcome-image-aria-label =
@@ -325,6 +314,7 @@ pair-unsupported-hint-step-sign-in = <b>Logg inn</b>, og skann deretter koden
 pair-unsupported-hint-learn-more-link = Les meir
 
 
+password-strength-balloon-heading = Passordkrav
 password-strength-long-instruction = Vel eit sterkt passord du ikkje har brukt på andre nettstadar. Sørg for at det oppfyller tryggingskrava:
 password-strength-short-instruction = Vel eit sterkt passord:
 password-strength-inline-min-length = Minst 8 teikn

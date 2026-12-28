@@ -138,10 +138,7 @@ firefox-promo-banner-switch-cta = Passar a { -brand-firefox }
 
 footer-nav-label = Pede de pagina
 footer-help-link = Guida
-footer-preferences-button = Lingua e thema
-footer-preferences-button-language = Lingua
 footer-preferences-button-theme = Thema
-footer-theme-legend = Thema
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -239,8 +236,6 @@ signin-recovery-code-image-description =
     .aria-label = Documento que contine texto occulte.
 signin-totp-code-image-label =
     .aria-label = Un apparato con un codice occulte de 6 cifras.
-security-shield-aria-label =
-    .aria-label = Illustration pro representar un clave de recuperation de conto.
 recovery-key-image-aria-label =
     .aria-label = Illustration pro representar un clave de recuperation de conto.
 password-image-aria-label =
@@ -253,12 +248,6 @@ recovery-phone-image-description =
     .aria-label = Apparato mobile que recipe un codice per SMS.
 recovery-phone-code-image-description =
     .aria-label = Codice recipite sur un apparato mobile.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Apparato mobile con capacitates de messages de texto SMS
-backup-authentication-codes-image-aria-label =
-    .aria-label = Schermo de apparato con codices
-sync-clouds-image-aria-label =
-    .aria-label = Nubes con un icone de synchronisation
 confetti-falling-image-aria-label =
     .aria-label = Confectos cadente animate
 vpn-welcome-image-aria-label =
@@ -321,6 +310,7 @@ pair-unsupported-hint-step-sign-in = <b>Accede</b>, pois scande le codice
 pair-unsupported-hint-learn-more-link = Pro saper plus
 
 
+password-strength-balloon-heading = Requisitos del contrasigno
 password-strength-long-instruction = Elige un contrasigno complexe que tu non ha usate sur altere sitos.
 password-strength-short-instruction = Elige un contrasigno complexe:
 password-strength-inline-min-length = Al minus 8 characteres

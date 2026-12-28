@@ -142,10 +142,7 @@ firefox-promo-banner-switch-cta = { -brand-firefox } браузеріне ауы
 
 footer-nav-label = Төменгі колонтитул
 footer-help-link = Көмек
-footer-preferences-button = Тіл және тема
-footer-preferences-button-language = Тіл
 footer-preferences-button-theme = Тема
-footer-theme-legend = Тема
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -243,8 +240,6 @@ signin-recovery-code-image-description =
     .aria-label = Жасырын мәтіні бар құжат.
 signin-totp-code-image-label =
     .aria-label = Жасырын 6 цифрлық коды бар құрылғы.
-security-shield-aria-label =
-    .aria-label = Тіркелгіні қалпына келтіру кілтін бейнелейтін сурет.
 recovery-key-image-aria-label =
     .aria-label = Тіркелгіні қалпына келтіру кілтін бейнелейтін сурет.
 password-image-aria-label =
@@ -257,12 +252,6 @@ recovery-phone-image-description =
     .aria-label = Мәтіндік хабарлама арқылы кодты қабылдайтын мобильді құрылғы.
 recovery-phone-code-image-description =
     .aria-label = Мобильді құрылғыда алынған код.
-backup-recovery-phone-image-aria-label =
-    .aria-label = SMS жібере алатын мобильді құрылғы
-backup-authentication-codes-image-aria-label =
-    .aria-label = Кодтары бар құрылғы экраны
-sync-clouds-image-aria-label =
-    .aria-label = Синхрондау белгішесі бар бұлттар
 confetti-falling-image-aria-label =
     .aria-label = Шашылып жатқан конфетти анимациясы
 vpn-welcome-image-aria-label =
@@ -325,6 +314,7 @@ pair-unsupported-hint-step-sign-in = <b>Кіріңіз</b>, содан кейі�
 pair-unsupported-hint-learn-more-link = Көбірек білу
 
 
+password-strength-balloon-heading = Парольге қойылатын талаптар
 password-strength-long-instruction = Басқа сайттарда пайдаланбаған берік пароль таңдаңыз. Оның қауіпсіздік талаптарына сай екенін тексеріңіз:
 password-strength-short-instruction = Берік пароль таңдаңыз:
 password-strength-inline-min-length = Кемінде 8 таңба

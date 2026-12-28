@@ -143,11 +143,17 @@ firefox-promo-banner-switch-cta = K { -brand-firefox } přeńć
 
 
 footer-nav-label = Noha
+footer-nav-label-auth = Pomoc a komentar
+footer-mozilla-link = { -brand-mozilla }
 footer-help-link = Pomoc
-footer-preferences-button = Rěč a drasta
-footer-preferences-button-language = Rěč
+footer-feedback-link = Komentar
+footer-privacy-notice = Zdźělenka priwatnosće
 footer-preferences-button-theme = Drasta
-footer-theme-legend = Drasta
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] Systemowy standard (ćmowy)
+       *[light] Systemowy standard (swětły)
+    }
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -245,8 +251,6 @@ signin-recovery-code-image-description =
     .aria-label = Dokument, kotryž schowany tekst wobsahuje.
 signin-totp-code-image-label =
     .aria-label = Grat ze schowanym 6-městnowym kodom.
-security-shield-aria-label =
-    .aria-label = Ilustracija za kontowy wobnowjenski kluč.
 recovery-key-image-aria-label =
     .aria-label = Ilustracija za kontowy wobnowjenski kluč.
 password-image-aria-label =
@@ -259,12 +263,10 @@ recovery-phone-image-description =
     .aria-label = Mobilny grat, kotryž kod přez tekstowu zdźělenku dóstawa.
 recovery-phone-code-image-description =
     .aria-label = Kod je so na mobilnym graće přijał.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Mobilny grat z móžnosću, tekstowe zdźělenki SMS słać
-backup-authentication-codes-image-aria-label =
-    .aria-label = Gratowa wobrazowka z kodami
-sync-clouds-image-aria-label =
-    .aria-label = Mróčele ze synchronizaciskim symbolom
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Symbol synchronizacije
+add-devices-platforms-image-aria-label =
+    .aria-label = Graty, kotrež su přez platformy zwjazane
 confetti-falling-image-aria-label =
     .aria-label = Animěrowany padacy konfetti
 vpn-welcome-image-aria-label =
@@ -327,6 +329,7 @@ pair-unsupported-hint-step-sign-in = <b>Přizjewće so</b> a skenujće potom kod
 pair-unsupported-hint-learn-more-link = Dalše informacije
 
 
+password-strength-balloon-heading = Hesłowe žadanja
 password-strength-long-instruction = Wubjerće mócne hesło, kotrež njejsće na druhich sydłach wužił. Dźiwajće na to, zo wěstotnym žadanjam wotpowěduje:
 password-strength-short-instruction = Wubjerće mócne hesło:
 password-strength-inline-min-length = Znajmjeńša 8 znamješkow
@@ -334,6 +337,8 @@ password-strength-inline-not-email = Nic waša e-mejlowa adresa
 password-strength-inline-not-common = Nic husto wužiwane hesło
 password-strength-inline-confirmed-must-match = Wobkrućenje nowemu hesłu wotpowěduje
 password-strength-inline-passwords-match = Hesle stej jenakej
+password-requirement-met = { $requirement }, je přitrjechiło
+password-requirement-not-met = { $requirement }, njeje přitrjechiło
 
 
 promo-qr-mobile-heading = Waš telefon. Waše prawidła.
@@ -470,6 +475,9 @@ cs-sign-out-button = Wotzjewić
 cs-scope-firefox-vpn = Zatwarjeny VPN { -brand-firefox }
 
 
+dark-mode-notice-description = Strony { -product-mozilla-account } drastowe nastajenje wašeho grata njewužiwa. Móžeće drastu deleka na stronje změnić.
+
+
 dc-heading = Zběranje a wužiwanje datow
 dc-subheader-moz-accounts = { -product-mozilla-accounts }
 dc-subheader-ff-browser = Wobhladowak { -brand-firefox }
@@ -485,6 +493,7 @@ dc-subheader-synced-data = Synchronizowane daty
 dc-synced-data-content = Zhašejće synchronizowane daty, kotrež su na serwerach { -brand-mozilla } składowane. To daty na wašich gratach awtomatisce njezhaša abo synchronizaciju znjemóžni. Zo byšće rjadował, štož so na tutym graće synchronizuje, <accountSettingsLink>dźiće ke Konto a synchronizacija</accountSettingsLink> w nastajenjach { -brand-firefox }.
 dc-synced-data-delete-button = Synchronizowane daty zhašeć
 drop-down-menu-title-2 = Meni { -product-mozilla-account(capitalization: "lower", case: "gen") }
+drop-down-menu-account-title = Konto
 drop-down-menu-signed-in-as-v2 = Přizjewjeny jako
 drop-down-menu-sign-out = Wotzjewić
 drop-down-menu-sign-out-error-2 = Bohužel je při wotzjewjenju problem nastał

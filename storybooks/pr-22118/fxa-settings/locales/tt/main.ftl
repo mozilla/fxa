@@ -177,6 +177,7 @@ remember-password-signin-link = Керү
 error-bad-request = Яраксыз сорау
 
 
+password-strength-balloon-heading = Серсүз таләпләре
 password-strength-inline-min-length = Кимендә 8 символ
 password-strength-inline-not-email = Эл. почта адресыгыз түгел
 password-strength-inline-not-common = Еш кулланылучы серсүз түгел

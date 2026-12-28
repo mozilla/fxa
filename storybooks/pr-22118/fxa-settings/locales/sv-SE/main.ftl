@@ -137,11 +137,17 @@ firefox-promo-banner-switch-cta = Byt till { -brand-firefox }
 
 
 footer-nav-label = Sidfot
+footer-nav-label-auth = Hjälp och feedback
+footer-mozilla-link = { -brand-mozilla }
 footer-help-link = Hjälp
-footer-preferences-button = Språk och tema
-footer-preferences-button-language = Språk
+footer-feedback-link = Återkoppling
+footer-privacy-notice = Sekretesspolicy
 footer-preferences-button-theme = Tema
-footer-theme-legend = Tema
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] Systemstandard (mörk)
+       *[light] Systemstandard (lätt)
+    }
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -239,8 +245,6 @@ signin-recovery-code-image-description =
     .aria-label = Dokument som innehåller dold text.
 signin-totp-code-image-label =
     .aria-label = En enhet med en dold 6-siffrig kod.
-security-shield-aria-label =
-    .aria-label = Illustration som representerar en kontoåterställningsnyckel.
 recovery-key-image-aria-label =
     .aria-label = Illustration som representerar en kontoåterställningsnyckel.
 password-image-aria-label =
@@ -253,12 +257,10 @@ recovery-phone-image-description =
     .aria-label = Mobil enhet som tar emot en kod via sms.
 recovery-phone-code-image-description =
     .aria-label = Kod mottagen på en mobil enhet.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Mobil enhet med SMS-funktioner
-backup-authentication-codes-image-aria-label =
-    .aria-label = Enhetens skärm med koder
-sync-clouds-image-aria-label =
-    .aria-label = Moln med en synkroniseringsikon
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Sync-ikon
+add-devices-platforms-image-aria-label =
+    .aria-label = Enheter anslutna mellan plattformar
 confetti-falling-image-aria-label =
     .aria-label = Animerad fallande konfetti
 vpn-welcome-image-aria-label =
@@ -321,6 +323,7 @@ pair-unsupported-hint-step-sign-in = <b>Logga in</b> och skanna sedan koden
 pair-unsupported-hint-learn-more-link = Läs mer
 
 
+password-strength-balloon-heading = Lösenordskrav
 password-strength-long-instruction = Välj ett starkt lösenord som du inte har använt på andra webbplatser. Se till att det uppfyller säkerhetskraven:
 password-strength-short-instruction = Välj ett starkt lösenord:
 password-strength-inline-min-length = Minst 8 tecken
@@ -328,6 +331,8 @@ password-strength-inline-not-email = Inte din e-postadress
 password-strength-inline-not-common = Inte ett vanligt använt lösenord
 password-strength-inline-confirmed-must-match = Bekräftelse matchar det nya lösenordet
 password-strength-inline-passwords-match = Lösenorden matchar
+password-requirement-met = { $requirement }, träffad
+password-requirement-not-met = { $requirement }, ej uppfyllt
 
 
 promo-qr-mobile-heading = Din telefon. Dina regler.
@@ -464,6 +469,9 @@ cs-sign-out-button = Logga ut
 cs-scope-firefox-vpn = { -brand-firefox }:s inbyggda VPN
 
 
+dark-mode-notice-description = { -product-mozilla-account } sidor följer nu enhetens teman. Du kan ändra tema längst ned på sidan.
+
+
 dc-heading = Datainsamling och användning
 dc-subheader-moz-accounts = { -product-mozilla-accounts }
 dc-subheader-ff-browser = { -brand-firefox } webbläsare
@@ -479,6 +487,7 @@ dc-subheader-synced-data = Synkroniserad data
 dc-synced-data-content = Ta bort synkroniserade data som lagras på { -brand-mozilla }:s servrar. Det här tar inte automatiskt bort data från dina enheter eller inaktiverar synkroniseringen. Om du vill hantera vad som synkroniseras på den här enheten kan du <accountSettingsLink>gå till Konto och synkronisering</accountSettingsLink> i inställningarna för { -brand-firefox }.
 dc-synced-data-delete-button = Ta bort synkroniserad data
 drop-down-menu-title-2 = { -product-mozilla-account }-meny
+drop-down-menu-account-title = Konto
 drop-down-menu-signed-in-as-v2 = Inloggad som
 drop-down-menu-sign-out = Logga ut
 drop-down-menu-sign-out-error-2 = Tyvärr, det gick inte att logga ut dig

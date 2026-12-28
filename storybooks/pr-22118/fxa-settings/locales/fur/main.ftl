@@ -191,8 +191,6 @@ signin-recovery-code-image-description =
     .aria-label = Document che al conten test platât.
 signin-totp-code-image-label =
     .aria-label = Un dispositîf cuntun codiç platât a 6 cifris.
-security-shield-aria-label =
-    .aria-label = Ilustrazion par rapresentâ une clâf di recupar dal account.
 recovery-key-image-aria-label =
     .aria-label = Ilustrazion par rapresentâ une clâf di recupar dal account.
 password-image-aria-label =
@@ -205,12 +203,6 @@ recovery-phone-image-description =
     .aria-label = Dispositîf mobil che al ricêf un codiç midiant SMS.
 recovery-phone-code-image-description =
     .aria-label = Codiç ricevût suntun dispositîf mobil.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Dispositîf mobil cun funzionalitâts SMS
-backup-authentication-codes-image-aria-label =
-    .aria-label = Schermi dal dispositîf cun codiçs
-sync-clouds-image-aria-label =
-    .aria-label = Nui cuntune icone di sincronizazion
 confetti-falling-image-aria-label =
     .aria-label = Animazion cun coriandui che a colin
 
@@ -255,6 +247,7 @@ locale-toggle-browser-default = Predefinide dal navigadôr
 error-bad-request = Richieste sbaliade
 
 
+password-strength-balloon-heading = Recuisîts de password
 password-strength-long-instruction = Sielç une password complicade che no tu âs doprât in altris sîts. Verifiche che a sedin sodisfats i recuisîts di sigurece:
 password-strength-short-instruction = Sielç une password complicade:
 password-strength-inline-min-length = Almancul 8 caratars

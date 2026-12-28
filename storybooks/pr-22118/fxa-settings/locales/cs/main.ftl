@@ -349,7 +349,7 @@ app-logo-alt-3 =
 
 
 badge-beta = Beta
-badge-new = Nový
+badge-new = Novinka
 
 
 resend-code-success-banner-heading = Na váš e-mail byl odeslán nový kód.
@@ -426,11 +426,17 @@ firefox-promo-banner-switch-cta = Přejít na { -brand-firefox(case: "acc") }
 
 
 footer-nav-label = Patička
+footer-nav-label-auth = Nápověda a zpětná vazba
+footer-mozilla-link = { -brand-mozilla }
 footer-help-link = Nápověda
-footer-preferences-button = Jazyk a vzhled
-footer-preferences-button-language = Jazyk
+footer-feedback-link = Zpětná vazba
+footer-privacy-notice = Zásady ochrany osobních údajů
 footer-preferences-button-theme = Vzhled
-footer-theme-legend = Vzhled
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] Výchozí nastavení (tmavý)
+       *[light] Výchozí nastavení (Light)
+    }
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -528,8 +534,6 @@ signin-recovery-code-image-description =
     .aria-label = Dokument, který obsahuje skrytý text.
 signin-totp-code-image-label =
     .aria-label = Zařízení se skrytým 6místným kódem.
-security-shield-aria-label =
-    .aria-label = Ilustrace představující klíč pro obnovení účtu.
 recovery-key-image-aria-label =
     .aria-label = Ilustrace představující klíč pro obnovení účtu.
 password-image-aria-label =
@@ -542,12 +546,10 @@ recovery-phone-image-description =
     .aria-label = Mobilní zařízení, které přijímá kód prostřednictvím textové zprávy.
 recovery-phone-code-image-description =
     .aria-label = Kód byl přijat na mobilní zařízení.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Mobilní zařízení s možností zasílání SMS zpráv
-backup-authentication-codes-image-aria-label =
-    .aria-label = Obrazovka zařízení s kódy
-sync-clouds-image-aria-label =
-    .aria-label = Mraky s ikonou synchronizace
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Ikona Sync
+add-devices-platforms-image-aria-label =
+    .aria-label = Zařízení propojená napříč platformami
 confetti-falling-image-aria-label =
     .aria-label = Animované padající konfety
 vpn-welcome-image-aria-label =
@@ -610,6 +612,7 @@ pair-unsupported-hint-step-sign-in = <b>Přihlaste se</b>, a poté naskenujte k�
 pair-unsupported-hint-learn-more-link = Zjistit více
 
 
+password-strength-balloon-heading = Požadavky na heslo
 password-strength-long-instruction = Zvolte si silné heslo, které jste na jiných stránkách ještě nepoužívali. Ujistěte se, že splňuje bezpečnostní požadavky:
 password-strength-short-instruction = Zvolte silné heslo:
 password-strength-inline-min-length = Alespoň 8 znaků
@@ -617,6 +620,8 @@ password-strength-inline-not-email = Není vaše e-mailová adresa
 password-strength-inline-not-common = Není běžně používané heslo
 password-strength-inline-confirmed-must-match = Potvrzení odpovídá novému heslu
 password-strength-inline-passwords-match = Hesla se shodují
+password-requirement-met = { $requirement }, splněno
+password-requirement-not-met = { $requirement }, nesplněno
 
 
 promo-qr-mobile-heading = Váš telefon. Vaše pravidla.
@@ -755,6 +760,9 @@ cs-sign-out-button = Odhlásit se
 cs-scope-firefox-vpn = Vestavěná VPN aplikace { -brand-firefox }
 
 
+dark-mode-notice-description = { -product-mozilla-account } stránek nyní odpovídá motivu vzhledu nastavenému na vašem zařízení. Vzhled můžete změnit ve spodní části stránky.
+
+
 dc-heading = Sběr dat a jejich použití
 dc-subheader-moz-accounts = { -product-mozilla-accounts }
 dc-subheader-ff-browser = Prohlížeč { -brand-firefox }
@@ -767,9 +775,10 @@ dc-learn-more = Zjistit více
 
 
 dc-subheader-synced-data = Synchronizovaná data
-dc-synced-data-content = Smazat synchronizovaná data uložená na serverech aplikace { -brand-mozilla }. Tímto automaticky nesmažete data na vašich zařízeních ani nevypnete synchronizaci. Pro správu toho, co se má synchronizovat na tomto zařízení, <accountSettingsLink>přejděte do Účtu a synchronizace</accountSettingsLink> v nastavení { -brand-firefox }.
+dc-synced-data-content = Smažte synchronizovaná data uložená na serverech { -brand-mozilla }. Data ve vašich zařízeních se tím automaticky nesmažou ani se nevypne synchronizace. Chcete-li nastavit, co se má v tomto zařízení synchronizovat, <accountSettingsLink>přejděte do sekce Účet a synchronizace</accountSettingsLink> v nastavení aplikace { -brand-firefox }.
 dc-synced-data-delete-button = Smazat synchronizovaná data
 drop-down-menu-title-2 = Nabídka { -product-mozilla-account(capitalization: "lower", case: "gen") }
+drop-down-menu-account-title = Účet
 drop-down-menu-signed-in-as-v2 = Přihlášen(a) jako
 drop-down-menu-sign-out = Odhlásit se
 drop-down-menu-sign-out-error-2 = Omlouváme se, odhlášení se nezdařilo
@@ -786,7 +795,7 @@ delete-sync-data-confirm-pwd-submit-button = Pokračovat
 
 delete-sync-data-step-2 = Krok 2 ze 2
 delete-sync-data-heading = Smazat synchronizovaná data?
-delete-sync-data-content = Tímto smažete synchronizovaná data ze serverů aplikace { -brand-mozilla }, nikoliv ze svých zařízení. Pokud je synchronizace zapnutá, vaše data se budou synchronizovat zpět na servery aplikace { -brand-mozilla }. Synchronizace bude pokračovat všude, kde budete přihlášeni.
+delete-sync-data-content = Tímto odstraníte synchronizovaná data ze serverů { -brand-mozilla }, nikoli ze svých zařízení. Pokud je synchronizace zapnutá, data se na servery { -brand-mozilla } znovu nahrají. Synchronizace bude pokračovat na všech zařízeních, na kterých jste přihlášeni.
 delete-sync-data-this-device = { $deviceName } (toto zařízení)
 delete-sync-data-unknown-device = Neznámé zařízení
 delete-sync-data-sign-out-heading = Odhlášením zastavíte synchronizaci dat
@@ -1061,10 +1070,10 @@ delete-account-delete-button-2 = Smazat
 
 delete-sync-data-page-title = Smazat synchronizovaná data
 delete-sync-data-back-button-title = Zpět na nastavení
-delete-sync-data-success = Synchronizovaná data byla smazána ze serverů aplikace { -brand-mozilla }.
-delete-sync-data-success-still-signed-in = Synchronizovaná data byla smazána ze serverů aplikace { -brand-mozilla }. Data se budou zpětně synchronizovat všude, kde jste ještě přihlášeni.
-delete-sync-data-error = Nemohli jsme smazat vaše synchronizovaná data ze serverů aplikace { -brand-mozilla }. Zkuste to znovu později.
-delete-sync-data-sign-out-error = Synchronizovaná data byla smazána ze serverů aplikace { -brand-mozilla }. Odhlášení z některých zařízení se nezdařilo. Zkuste to znovu později.
+delete-sync-data-success = Vaše synchronizovaná data byla ze serverů { -brand-mozilla(case: "gen") } odstraněna.
+delete-sync-data-success-still-signed-in = Vaše synchronizovaná data byla ze serverů { -brand-mozilla(case: "gen") } odstraněna. Na zařízeních, kde jste stále přihlášeni, se znovu synchronizují.
+delete-sync-data-error = Vaše synchronizovaná data se ze serverů { -brand-mozilla(case: "gen") } nepodařilo smazat. Zkuste to znovu později.
+delete-sync-data-sign-out-error = Vaše synchronizovaná data byla ze serverů { -brand-mozilla } odstraněna. Některá zařízení se nepodařilo odhlásit. Zkuste to znovu později.
 
 
 display-name-page-title =
@@ -1083,7 +1092,7 @@ page-passkey-add-cancel = Zrušit
 
 
 page-passkey-add-success = Přístupový klíč byl vytvořen
-page-passkey-add-error-system-v3 = Nastavení přístupového klíče se nepodařilo dokončit. Zkuste to znovu později.
+page-passkey-add-error-system-v3 = Přístupový klíč se nepodařilo nastavit. Zkuste to znovu později.
 
 
 recent-activity-title = Nedávná aktivita účtu
@@ -1339,7 +1348,7 @@ se-remove-email =
 se-refresh-email =
     .title = Obnovit e-mail
 se-unverified-2 = nepotvrzeno
-se-unverified-3 = Nepotvrzené
+se-unverified-3 = Neověřená
 se-resend-code-2 =
     Je nutné potvrzení. Pokud jste potvrzovací kód nenašli v doručené ani nevyžádané
     poště, můžete ho nechat <button>znovu odeslat</button>.
@@ -1408,7 +1417,7 @@ auth-error-218 = Telefon pro obnovení nelze odebrat. Chybí záložní ověřov
 auth-error-219 = K tomuto telefonnímu číslu je již zaregistrováno příliš mnoho účtů. Zkuste prosím jiné číslo.
 auth-error-224 = Přístupový klíč nebyl nalezen
 auth-error-225 = Přístupový klíč je již zaregistrován
-auth-error-226-2 = Dosažen limit přístupových klíčů. Smažte jednu pro vytvoření další.
+auth-error-226-2 = Dosáhli jste limitu přístupových klíčů. Chcete-li vytvořit nový, jeden ze stávajících smažte.
 auth-error-227 = Ověření přístupovým klíčem selhalo
 auth-error-228 = Registrace přístupového klíče selhala
 auth-error-233 = Chcete-li vytvořit přístupový klíč, nastavte na svém zařízení nebo bezpečnostním klíči zámek obrazovky, PIN, otisk prstu nebo rozpoznávání obličeje. Poté to zkuste znovu.
@@ -1437,21 +1446,21 @@ oauth-error-1000 = Nastala nespecifikovaná chyba. Zavřete prosím tento panel 
 
 
 passkey-registration-canceled-v3 = Nastavení přístupového klíče bylo zrušeno. Zkuste to znovu.
-passkey-registration-error-try-again = Nastavení přístupového klíče se nepodařilo dokončit. Zkuste to znovu.
-passkey-registration-error-not-allowed-existing-v2 = Nastavení přístupového klíče se nepodařilo dokončit. Tento přístupový kód už může být zaregistrován.
-passkey-registration-error-timeout-v2 = Vypršel časový limit nastavení přístupového klíče. Zkuste to znovu.
-passkey-registration-error-not-supported-v3 = Váš prohlížeč nebo zařízení možná nepodporuje přístupové klíče.
+passkey-registration-error-try-again = Přístupový klíč se nepodařilo nastavit. Zkuste to znovu.
+passkey-registration-error-not-allowed-existing-v2 = Nastavení přístupového klíče se nepodařilo dokončit. Tento přístupový klíč už může být zaregistrovaný.
+passkey-registration-error-timeout-v2 = Nastavení přístupového klíče vypršelo. Zkuste to znovu.
+passkey-registration-error-not-supported-v3 = Je možné, že váš prohlížeč nebo zařízení přístupové klíče nepodporuje.
 passkey-registration-error-not-supported-link = Zjistit více
-passkey-registration-error-could-not-complete-v2 = Nastavení přístupového klíče se nepodařilo dokončit.
+passkey-registration-error-could-not-complete-v2 = Přístupový klíč se nepodařilo nastavit.
 passkey-registration-error-could-not-complete-link = Zjistit více
-passkey-registration-error-invalid-state-v2 = Nastavení přístupového klíče se nepodařilo dokončit. Tento přístupový klíč je již zaregistrován.
-passkey-registration-error-constraint-v2 = Nastavení přístupového klíče se nepodařilo dokončit. Zkuste to znovu s jiným ověřovatelem.
+passkey-registration-error-invalid-state-v2 = Nastavení přístupového klíče se nepodařilo dokončit. Tento přístupový klíč už je zaregistrovaný.
+passkey-registration-error-constraint-v2 = Nastavení přístupového klíče se nepodařilo dokončit. Zkuste použít jiné zařízení nebo správce přístupových klíčů.
 passkey-authentication-trouble-heading = Přihlášení pomocí přístupového klíče se nezdařilo
 passkey-authentication-trouble-description = Zkuste to znovu nebo použijte jinou možnost přihlášení.
 passkey-authentication-trouble-link = Jak používat přístupové klíče
 passkey-authentication-error-timeout-v2 = Vypršela časová lhůta pro přihlášení pomocí přístupového klíče. Zkuste to znovu.
 passkey-authentication-error-not-supported-v3 = Váš prohlížeč nebo zařízení možná nepodporuje přístupové klíče.
-passkey-authentication-error-not-found-v2 = Přístupový klíč nebyl rozpoznán. Zkuste se přihlásit pomocí jiné metody.
+passkey-authentication-error-not-found-v2 = Přístupový klíč se nepodařilo rozpoznat. Zkuste se přihlásit jiným způsobem.
 
 
 connect-another-device-signed-in-header = Jste přihlášen(a) do { -brand-firefox(case: "gen") }
@@ -1489,8 +1498,8 @@ index-account-info = { -product-mozilla-account } odemyká přístup k dalším 
 index-email-input =
     .label = Zadejte svoji e-mailovou adresu
 index-account-delete-success = Účet byl úspěšně smazán
-index-delete-sync-data-success = Synchronizovaná data byla smazána ze serverů aplikace { -brand-mozilla }.
-index-delete-sync-data-success-still-signed-in = Synchronizovaná data byla smazána ze serverů aplikace { -brand-mozilla }. Data se budou zpětně synchronizovat všude, kde jste ještě přihlášeni.
+index-delete-sync-data-success = Vaše synchronizovaná data byla odstraněna ze serverů { -brand-mozilla }.
+index-delete-sync-data-success-still-signed-in = Vaše synchronizovaná data byla ze serverů { -brand-mozilla } odstraněna. Na zařízeních, kde jste stále přihlášeni, se data znovu synchronizují.
 index-email-bounced = Odeslaná potvrzující e-mailová zpráva se právě vrátila zpět. Nemáte překlep v e-mailové adrese?
 
 

@@ -292,10 +292,7 @@ firefox-promo-banner-switch-cta = Przejdź na { -brand-firefox(case: "acc") }
 
 footer-nav-label = Stopka
 footer-help-link = Pomoc
-footer-preferences-button = Język i motyw
-footer-preferences-button-language = Język
 footer-preferences-button-theme = Motyw
-footer-theme-legend = Motyw
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -393,8 +390,6 @@ signin-recovery-code-image-description =
     .aria-label = Dokument zawierający ukryty tekst.
 signin-totp-code-image-label =
     .aria-label = Urządzenie z ukrytym sześciocyfrowym kodem.
-security-shield-aria-label =
-    .aria-label = Rysunek przedstawiający klucz odzyskiwania konta.
 recovery-key-image-aria-label =
     .aria-label = Rysunek przedstawiający klucz odzyskiwania konta.
 password-image-aria-label =
@@ -407,12 +402,6 @@ recovery-phone-image-description =
     .aria-label = Telefon odbierający kod SMS-em.
 recovery-phone-code-image-description =
     .aria-label = Kod odebrany na telefonie.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Telefon z możliwością wysyłania i odbierania wiadomości SMS
-backup-authentication-codes-image-aria-label =
-    .aria-label = Ekran urządzenia z kodami
-sync-clouds-image-aria-label =
-    .aria-label = Chmury z ikoną synchronizacji
 confetti-falling-image-aria-label =
     .aria-label = Animowane spadające konfetti
 
@@ -460,6 +449,7 @@ error-bad-request = Błędne żądanie
 pair-unsupported-hint-learn-more-link = Więcej informacji
 
 
+password-strength-balloon-heading = Wymagania względem hasła
 password-strength-long-instruction = Wybierz silne hasło, którego wcześniej nie używano na innych witrynach. Upewnij się, że spełnia ono wymagania bezpieczeństwa:
 password-strength-short-instruction = Wybierz silne hasło:
 password-strength-inline-min-length = Musi mieć co najmniej 8 znaków

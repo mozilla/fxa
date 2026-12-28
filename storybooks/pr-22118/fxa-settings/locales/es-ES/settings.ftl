@@ -196,10 +196,6 @@ signin-recovery-code-image-description =
     .aria-label = Documento que contiene texto oculto.
 signin-totp-code-image-label =
     .aria-label = Un dispositivo con un código oculto de 6 dígitos.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Ilustración para representar una clave de recuperación de cuenta.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Ilustración para representar una clave de recuperación de cuenta.
@@ -213,12 +209,6 @@ recovery-phone-image-description =
     .aria-label = Dispositivo móvil que recibe un código por mensaje de texto.
 recovery-phone-code-image-description =
     .aria-label = Código recibido en un dispositivo móvil.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Dispositivo móvil con capacidad para enviar mensajes de texto SMS
-backup-authentication-codes-image-aria-label =
-    .aria-label = Pantalla de dispositivo con códigos
-sync-clouds-image-aria-label =
-    .aria-label = Nubes con un icono de sincronización
 confetti-falling-image-aria-label =
     .aria-label = Animación de confeti cayendo
 
@@ -293,6 +283,8 @@ error-bad-request = Solicitud incorrecta
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Requisitos de contraseña
 password-strength-long-instruction = Elige una contraseña segura que no hayas usado en otros sitios. Asegúrate de que cumpla con los requisitos de seguridad:
 password-strength-short-instruction = Elige una contraseña segura:
 password-strength-inline-min-length = Al menos 8 caracteres

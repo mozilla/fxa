@@ -153,11 +153,17 @@ firefox-promo-banner-switch-cta = Passa a { -brand-firefox }
 
 
 footer-nav-label = Piè di pagina
+footer-nav-label-auth = Aiuto e feedback
+footer-mozilla-link = { -brand-mozilla }
 footer-help-link = Supporto
-footer-preferences-button = Lingua e tema
-footer-preferences-button-language = Lingua
+footer-feedback-link = Feedback
+footer-privacy-notice = Informativa sulla privacy
 footer-preferences-button-theme = Tema
-footer-theme-legend = Tema
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] Predefinito di sistema (scuro)
+       *[light] Predefinito sistema (chiaro)
+    }
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -255,8 +261,6 @@ signin-recovery-code-image-description =
     .aria-label = Documento che contiene testo nascosto.
 signin-totp-code-image-label =
     .aria-label = Un dispositivo con un codice nascosto a 6 cifre.
-security-shield-aria-label =
-    .aria-label = Illustrazione per rappresentare una chiave di recupero dell’account.
 recovery-key-image-aria-label =
     .aria-label = Illustrazione per rappresentare una chiave di recupero dell’account.
 password-image-aria-label =
@@ -269,12 +273,10 @@ recovery-phone-image-description =
     .aria-label = Dispositivo mobile che riceve un codice tramite SMS.
 recovery-phone-code-image-description =
     .aria-label = Codice ricevuto su un dispositivo mobile.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Dispositivo mobile con funzionalità SMS
-backup-authentication-codes-image-aria-label =
-    .aria-label = Schermo del dispositivo con codici
-sync-clouds-image-aria-label =
-    .aria-label = Nuvole con un’icona che rappresenta la sincronizzazione
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Icona di sincronizzazione
+add-devices-platforms-image-aria-label =
+    .aria-label = Dispositivi connessi su più piattaforme
 confetti-falling-image-aria-label =
     .aria-label = Animazione con coriandoli che cadono
 vpn-welcome-image-aria-label =
@@ -337,6 +339,7 @@ pair-unsupported-hint-step-sign-in = <b>Accedi</b>, quindi scansiona il codice
 pair-unsupported-hint-learn-more-link = Ulteriori informazioni
 
 
+password-strength-balloon-heading = Requisiti della password
 password-strength-long-instruction = Scegli una password complessa che non hai utilizzato su altri siti. Assicurati che soddisfi i requisiti di sicurezza:
 password-strength-short-instruction = Scegli una password complessa:
 password-strength-inline-min-length = Almeno 8 caratteri
@@ -344,6 +347,8 @@ password-strength-inline-not-email = Non uguale al tuo indirizzo email
 password-strength-inline-not-common = Non una password di uso comune
 password-strength-inline-confirmed-must-match = La conferma corrisponde alla nuova password
 password-strength-inline-passwords-match = Le password corrispondono
+password-requirement-met = { $requirement }, raggiunto
+password-requirement-not-met = { $requirement }, non raggiunto
 
 
 promo-qr-mobile-heading = Il tuo telefono. Le tue regole.
@@ -476,6 +481,9 @@ cs-sign-out-button = Disconnetti
 cs-scope-firefox-vpn = VPN integrata in { -brand-firefox }
 
 
+dark-mode-notice-description = Ora { -product-mozilla-account } pagine seguono il tema preferito del tuo dispositivo. È possibile modificare il tema in fondo alla pagina.
+
+
 dc-heading = Raccolta e utilizzo dati
 dc-subheader-moz-accounts = { -product-mozilla-accounts(capitalization: "uppercase") }
 dc-subheader-ff-browser = Browser { -brand-firefox }
@@ -491,6 +499,7 @@ dc-subheader-synced-data = Dati sincronizzati
 dc-synced-data-content = Elimina i dati sincronizzati archiviati sui server di { -brand-mozilla }. Questa operazione non eliminerà automaticamente i dati dai tuoi dispositivi né disattiverà la sincronizzazione. Per scegliere quali dati sincronizzare su questo dispositivo, nelle impostazioni di { -brand-firefox } <accountSettingsLink>vai a Account e sincronizzazione</accountSettingsLink>.
 dc-synced-data-delete-button = Elimina i dati sincronizzati
 drop-down-menu-title-2 = Menu dell’{ -product-mozilla-account }
+drop-down-menu-account-title = Account
 drop-down-menu-signed-in-as-v2 = Accesso effettuato come
 drop-down-menu-sign-out = Disconnetti
 drop-down-menu-sign-out-error-2 = Si è verificato un problema durante la disconnessione

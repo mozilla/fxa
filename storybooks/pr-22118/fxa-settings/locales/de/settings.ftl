@@ -128,16 +128,26 @@ firefox-promo-banner-switch-cta = Zu { -brand-firefox } wechseln
 
 # Accessible name of the navigation landmark that holds the footer links
 footer-nav-label = Fußbereich
+# Accessible name of the navigation landmark that holds the Help and Feedback links on sign-in and sign-up pages
+footer-nav-label-auth = Hilfe und Feedback
+# Hidden name of the footer link to mozilla.org. A screen reader says it in place of the Mozilla logo.
+footer-mozilla-link = { -brand-mozilla }
 # Link to the Mozilla accounts help site
 footer-help-link = Hilfe
-# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
-footer-preferences-button = Sprache und Theme
-# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
-footer-preferences-button-language = Sprache
-# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+# Link to Mozilla Connect, a site where people share ideas and feedback about Mozilla products
+footer-feedback-link = Feedback
+# Link to the Mozilla privacy notice for websites
+footer-privacy-notice = Datenschutzhinweis
+# Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = Theme
-# Label for the group of theme choices: System, Light, Dark
-footer-theme-legend = Theme
+# Theme menu choice that follows the operating system setting. The text in parentheses is the theme the system is using now.
+# Variables:
+#   $currentTheme (String) - the theme the operating system is using: "light" or "dark"
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] Systemstandard (dunkel)
+       *[light] Systemstandard (hell)
+    }
 
 ## FormPasswordInlineCriteria
 
@@ -267,10 +277,6 @@ signin-recovery-code-image-description =
     .aria-label = Dokument, das verborgenen Text enthält.
 signin-totp-code-image-label =
     .aria-label = Ein Gerät mit einem versteckten 6-stelligen Code.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Illustration für einen Kontowiederherstellungsschlüssel.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Illustration für einen Kontowiederherstellungsschlüssel.
@@ -284,12 +290,11 @@ recovery-phone-image-description =
     .aria-label = Mobilgerät, das einen Code per Textnachricht erhält.
 recovery-phone-code-image-description =
     .aria-label = Code auf einem Mobilgerät empfangen.
-backup-recovery-phone-image-aria-label =
-    .aria-label = SMS-fähiges Mobilgerät
-backup-authentication-codes-image-aria-label =
-    .aria-label = Gerätebildschirm mit Codes
-sync-clouds-image-aria-label =
-    .aria-label = Wolken mit einem Sync-Symbol
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Sync-Symbol
+# Used for an illustration of a laptop, tablet and phone, each showing a different operating system logo.
+add-devices-platforms-image-aria-label =
+    .aria-label = Geräte plattformübergreifend verbunden
 confetti-falling-image-aria-label =
     .aria-label = Animiertes fallendes Konfetti
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -398,6 +403,8 @@ pair-unsupported-hint-learn-more-link = Weitere Informationen
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Kennwortanforderungen
 password-strength-long-instruction = Wählen Sie ein starkes Passwort, das Sie auf anderen Websites nicht verwendet haben. Stellen Sie sicher, dass es die Sicherheitsanforderungen erfüllt:
 password-strength-short-instruction = Wählen Sie ein starkes Passwort:
 password-strength-inline-min-length = Mindestens 8 Zeichen
@@ -405,6 +412,12 @@ password-strength-inline-not-email = Nicht Ihre E-Mail-Adresse
 password-strength-inline-not-common = Kein häufig verwendetes Passwort
 password-strength-inline-confirmed-must-match = Bestätigung stimmt mit neuem Passwort überein
 password-strength-inline-passwords-match = Passwörter stimmen überein
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-met = { $requirement }, Met
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-not-met = { $requirement }, nicht erfüllt
 
 ## PromoQrMobile component
 ## Promotional aside encouraging users to download the Firefox mobile app via QR code.
@@ -615,6 +628,10 @@ cs-sign-out-button = Abmelden
 # generally isn’t localized differently than "VPN".
 cs-scope-firefox-vpn = Integriertes VPN von { -brand-firefox }
 
+## DarkModeNotice component, shown in account settings the first time the device's dark theme applies
+
+dark-mode-notice-description = { -product-mozilla-account } Seiten folgen jetzt den Theme-Einstellungen Ihres Geräts. Sie können das Theme am Ende der Seite ändern.
+
 ## Data collection section
 
 dc-heading = Datenerfassung und -nutzung
@@ -634,6 +651,8 @@ dc-subheader-synced-data = Synchronisierte Daten
 dc-synced-data-content = Löschen Sie synchronisierte Daten, die auf { -brand-mozilla }s Servern gespeichert sind. Dadurch werden weder automatisch Daten auf Ihren Geräten gelöscht noch wird die Synchronisation deaktiviert. Um zu verwalten, was auf diesem Gerät synchronisiert wird, <accountSettingsLink>gehen Sie in den { -brand-firefox }-Einstellungen zu Konto und Synchronisierung</accountSettingsLink>.
 dc-synced-data-delete-button = Synchronisierte Daten löschen
 drop-down-menu-title-2 = { -product-mozilla-account }-Menü
+# Title at the top of the account menu when it fills the screen on small devices
+drop-down-menu-account-title = Konto
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
 drop-down-menu-signed-in-as-v2 = Angemeldet als
