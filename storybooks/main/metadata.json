@@ -1,8 +1,8 @@
 {
-  "commit": "9dd0008786176b8279d0413f0e9aa4aa61b93592",
-  "summary": "fix(settings): make code pages act on the shown account (#22125)",
-  "description": "Because:\n\n* Another tab can change the current account in local storage\n* The code pages then rejected correct codes and misdirected resends\n\nThis commit:\n\n* Lets Session verify and resend for a given account\n* Passes the page's account from the sign-up and sign-in code pages\n* Makes the account current after its sign-in code is accepted\n* Sends the inline 2FA setup code with that page's token\n\nCloses FXA-15472\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1798491204000,
+  "commit": "55d4763ca6c5932c9dbadd9a5cce33be70b6668d",
+  "summary": "fix(settings): replace the finished recovery key reset form in history (#22132)",
+  "description": "Because:\n\n* Back after a recovery key reset reopened the finished reset form\n* A second submit there failed and suggested the reset did not work\n\nThis commit:\n\n* Replaces the form's history entry when the reset succeeds\n* Covers the flow with the reset state machine off and on\n\nCloses FXA-15471\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1798491463000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
