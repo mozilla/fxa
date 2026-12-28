@@ -141,8 +141,17 @@ firefox-promo-banner-switch-cta = Mudar para { -brand-firefox }
 
 
 footer-nav-label = Rodapé
+footer-nav-label-auth = Ajuda e opinião
+footer-mozilla-link = { -brand-mozilla }
 footer-help-link = Ajuda
+footer-feedback-link = Feedback
+footer-privacy-notice = Aviso de privacidade
 footer-preferences-button-theme = Tema
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] Predefinição do sistema (escuro)
+       *[light] Predefinição do sistema (Claro)
+    }
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -252,6 +261,10 @@ recovery-phone-image-description =
     .aria-label = Dispositivo móvel que recebe um código por mensagem de texto.
 recovery-phone-code-image-description =
     .aria-label = Código recebido num dispositivo móvel.
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Ícone de sincronização
+add-devices-platforms-image-aria-label =
+    .aria-label = Dispositivos ligados entre plataformas
 confetti-falling-image-aria-label =
     .aria-label = Animação de confetes a cair
 vpn-welcome-image-aria-label =
@@ -322,6 +335,8 @@ password-strength-inline-not-email = Não é o seu endereço de e-mail
 password-strength-inline-not-common = Não é uma palavra-passe habitualmente utilizada
 password-strength-inline-confirmed-must-match = A confirmação corresponde à nova palavra-passe
 password-strength-inline-passwords-match = As palavras-passe coincidem
+password-requirement-met = { $requirement }, atingido
+password-requirement-not-met = { $requirement }, não atingido
 
 
 promo-qr-mobile-heading = O seu telefone. As suas regras.
@@ -456,6 +471,9 @@ cs-sign-out-button = Terminar sessão
 cs-scope-firefox-vpn = VPN integrada do { -brand-firefox }
 
 
+dark-mode-notice-description = { -product-mozilla-account } páginas seguem agora as preferências de tema do seu dispositivo. Pode alterar o tema na parte inferior da página.
+
+
 dc-heading = Recolha e utilização de dados
 dc-subheader-moz-accounts = { -product-mozilla-accounts }
 dc-subheader-ff-browser = Navegador { -brand-firefox }
@@ -471,6 +489,7 @@ dc-subheader-synced-data = Dados sincronizados
 dc-synced-data-content = Apagar os dados sincronizados armazenados nos servidores da { -brand-mozilla }. Isto não irá apagar automaticamente os dados nos seus dispositivos ou desativar a sincronização. Para gerir o que é sincronizado neste dispositivo, <accountSettingsLink>aceda a Conta e sincronize</accountSettingsLink> nas Definições do { -brand-firefox }.
 dc-synced-data-delete-button = Apagar dados sincronizados
 drop-down-menu-title-2 = Menu { -product-mozilla-account }
+drop-down-menu-account-title = Conta
 drop-down-menu-signed-in-as-v2 = Sessão iniciada como
 drop-down-menu-sign-out = Terminar sessão
 drop-down-menu-sign-out-error-2 = Pedimos desculpa, mas ocorreu um problema ao terminar a sua sessão

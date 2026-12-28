@@ -1,8 +1,8 @@
 {
-  "commit": "55d4763ca6c5932c9dbadd9a5cce33be70b6668d",
-  "summary": "fix(settings): replace the finished recovery key reset form in history (#22132)",
-  "description": "Because:\n\n* Back after a recovery key reset reopened the finished reset form\n* A second submit there failed and suggested the reset did not work\n\nThis commit:\n\n* Replaces the form's history entry when the reset succeeds\n* Covers the flow with the reset state machine off and on\n\nCloses FXA-15471\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1798491463000,
+  "commit": "ab47da945dee86e850d2c5dbc486b500aa7a09fb",
+  "summary": "fix(scripts): correct the Cloud Tasks emulator flags (#22134)",
+  "description": "Because:\n\n* The emulator rejects -initial-queue and exits at startup.\n* Local account deletion then returns a 500 error.\n\nThis commit:\n\n* Replaces the four -initial-queue flags with -queue.\n* Pins the emulator image to 1.2.0, the version that CI uses.\n\nCloses FXA-15480\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1798491636000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

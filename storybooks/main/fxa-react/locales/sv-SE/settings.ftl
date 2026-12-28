@@ -128,10 +128,26 @@ firefox-promo-banner-switch-cta = Byt till { -brand-firefox }
 
 # Accessible name of the navigation landmark that holds the footer links
 footer-nav-label = Sidfot
+# Accessible name of the navigation landmark that holds the Help and Feedback links on sign-in and sign-up pages
+footer-nav-label-auth = Hjälp och feedback
+# Hidden name of the footer link to mozilla.org. A screen reader says it in place of the Mozilla logo.
+footer-mozilla-link = { -brand-mozilla }
 # Link to the Mozilla accounts help site
 footer-help-link = Hjälp
+# Link to Mozilla Connect, a site where people share ideas and feedback about Mozilla products
+footer-feedback-link = Återkoppling
+# Link to the Mozilla privacy notice for websites
+footer-privacy-notice = Sekretesspolicy
 # Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = Tema
+# Theme menu choice that follows the operating system setting. The text in parentheses is the theme the system is using now.
+# Variables:
+#   $currentTheme (String) - the theme the operating system is using: "light" or "dark"
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] Systemstandard (mörk)
+       *[light] Systemstandard (lätt)
+    }
 
 ## FormPasswordInlineCriteria
 
@@ -274,6 +290,11 @@ recovery-phone-image-description =
     .aria-label = Mobil enhet som tar emot en kod via sms.
 recovery-phone-code-image-description =
     .aria-label = Kod mottagen på en mobil enhet.
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Sync-ikon
+# Used for an illustration of a laptop, tablet and phone, each showing a different operating system logo.
+add-devices-platforms-image-aria-label =
+    .aria-label = Enheter anslutna mellan plattformar
 confetti-falling-image-aria-label =
     .aria-label = Animerad fallande konfetti
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -391,6 +412,12 @@ password-strength-inline-not-email = Inte din e-postadress
 password-strength-inline-not-common = Inte ett vanligt använt lösenord
 password-strength-inline-confirmed-must-match = Bekräftelse matchar det nya lösenordet
 password-strength-inline-passwords-match = Lösenorden matchar
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-met = { $requirement }, träffad
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-not-met = { $requirement }, ej uppfyllt
 
 ## PromoQrMobile component
 ## Promotional aside encouraging users to download the Firefox mobile app via QR code.
@@ -603,6 +630,10 @@ cs-sign-out-button = Logga ut
 # generally isn’t localized differently than "VPN".
 cs-scope-firefox-vpn = { -brand-firefox }:s inbyggda VPN
 
+## DarkModeNotice component, shown in account settings the first time the device's dark theme applies
+
+dark-mode-notice-description = { -product-mozilla-account } sidor följer nu enhetens teman. Du kan ändra tema längst ned på sidan.
+
 ## Data collection section
 
 dc-heading = Datainsamling och användning
@@ -622,6 +653,8 @@ dc-subheader-synced-data = Synkroniserad data
 dc-synced-data-content = Ta bort synkroniserade data som lagras på { -brand-mozilla }:s servrar. Det här tar inte automatiskt bort data från dina enheter eller inaktiverar synkroniseringen. Om du vill hantera vad som synkroniseras på den här enheten kan du <accountSettingsLink>gå till Konto och synkronisering</accountSettingsLink> i inställningarna för { -brand-firefox }.
 dc-synced-data-delete-button = Ta bort synkroniserad data
 drop-down-menu-title-2 = { -product-mozilla-account }-meny
+# Title at the top of the account menu when it fills the screen on small devices
+drop-down-menu-account-title = Konto
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
 drop-down-menu-signed-in-as-v2 = Inloggad som

@@ -137,8 +137,17 @@ firefox-promo-banner-switch-cta = Zu { -brand-firefox } wechseln
 
 
 footer-nav-label = Fußbereich
+footer-nav-label-auth = Hilfe und Feedback
+footer-mozilla-link = { -brand-mozilla }
 footer-help-link = Hilfe
+footer-feedback-link = Feedback
+footer-privacy-notice = Datenschutzhinweis
 footer-preferences-button-theme = Theme
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] Systemstandard (dunkel)
+       *[light] Systemstandard (hell)
+    }
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -248,6 +257,10 @@ recovery-phone-image-description =
     .aria-label = Mobilgerät, das einen Code per Textnachricht erhält.
 recovery-phone-code-image-description =
     .aria-label = Code auf einem Mobilgerät empfangen.
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Sync-Symbol
+add-devices-platforms-image-aria-label =
+    .aria-label = Geräte plattformübergreifend verbunden
 confetti-falling-image-aria-label =
     .aria-label = Animiertes fallendes Konfetti
 vpn-welcome-image-aria-label =
@@ -318,6 +331,8 @@ password-strength-inline-not-email = Nicht Ihre E-Mail-Adresse
 password-strength-inline-not-common = Kein häufig verwendetes Passwort
 password-strength-inline-confirmed-must-match = Bestätigung stimmt mit neuem Passwort überein
 password-strength-inline-passwords-match = Passwörter stimmen überein
+password-requirement-met = { $requirement }, Met
+password-requirement-not-met = { $requirement }, nicht erfüllt
 
 
 promo-qr-mobile-heading = Ihr Smartphone. Ihre Regeln.
@@ -452,6 +467,9 @@ cs-sign-out-button = Abmelden
 cs-scope-firefox-vpn = Integriertes VPN von { -brand-firefox }
 
 
+dark-mode-notice-description = { -product-mozilla-account } Seiten folgen jetzt den Theme-Einstellungen Ihres Geräts. Sie können das Theme am Ende der Seite ändern.
+
+
 dc-heading = Datenerfassung und -nutzung
 dc-subheader-moz-accounts = { -product-mozilla-accounts }
 dc-subheader-ff-browser = { -brand-firefox }-Browser
@@ -467,6 +485,7 @@ dc-subheader-synced-data = Synchronisierte Daten
 dc-synced-data-content = Löschen Sie synchronisierte Daten, die auf { -brand-mozilla }s Servern gespeichert sind. Dadurch werden weder automatisch Daten auf Ihren Geräten gelöscht noch wird die Synchronisation deaktiviert. Um zu verwalten, was auf diesem Gerät synchronisiert wird, <accountSettingsLink>gehen Sie in den { -brand-firefox }-Einstellungen zu Konto und Synchronisierung</accountSettingsLink>.
 dc-synced-data-delete-button = Synchronisierte Daten löschen
 drop-down-menu-title-2 = { -product-mozilla-account }-Menü
+drop-down-menu-account-title = Konto
 drop-down-menu-signed-in-as-v2 = Angemeldet als
 drop-down-menu-sign-out = Abmelden
 drop-down-menu-sign-out-error-2 = Beim Abmelden ist ein Fehler aufgetreten.

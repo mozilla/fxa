@@ -426,8 +426,17 @@ firefox-promo-banner-switch-cta = Přejít na { -brand-firefox(case: "acc") }
 
 
 footer-nav-label = Patička
+footer-nav-label-auth = Nápověda a zpětná vazba
+footer-mozilla-link = { -brand-mozilla }
 footer-help-link = Nápověda
+footer-feedback-link = Zpětná vazba
+footer-privacy-notice = Zásady ochrany osobních údajů
 footer-preferences-button-theme = Vzhled
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] Výchozí nastavení (tmavý)
+       *[light] Výchozí nastavení (Light)
+    }
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -537,6 +546,10 @@ recovery-phone-image-description =
     .aria-label = Mobilní zařízení, které přijímá kód prostřednictvím textové zprávy.
 recovery-phone-code-image-description =
     .aria-label = Kód byl přijat na mobilní zařízení.
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Ikona Sync
+add-devices-platforms-image-aria-label =
+    .aria-label = Zařízení propojená napříč platformami
 confetti-falling-image-aria-label =
     .aria-label = Animované padající konfety
 vpn-welcome-image-aria-label =
@@ -607,6 +620,8 @@ password-strength-inline-not-email = Není vaše e-mailová adresa
 password-strength-inline-not-common = Není běžně používané heslo
 password-strength-inline-confirmed-must-match = Potvrzení odpovídá novému heslu
 password-strength-inline-passwords-match = Hesla se shodují
+password-requirement-met = { $requirement }, splněno
+password-requirement-not-met = { $requirement }, nesplněno
 
 
 promo-qr-mobile-heading = Váš telefon. Vaše pravidla.
@@ -745,6 +760,9 @@ cs-sign-out-button = Odhlásit se
 cs-scope-firefox-vpn = Vestavěná VPN aplikace { -brand-firefox }
 
 
+dark-mode-notice-description = { -product-mozilla-account } stránek nyní odpovídá motivu vzhledu nastavenému na vašem zařízení. Vzhled můžete změnit ve spodní části stránky.
+
+
 dc-heading = Sběr dat a jejich použití
 dc-subheader-moz-accounts = { -product-mozilla-accounts }
 dc-subheader-ff-browser = Prohlížeč { -brand-firefox }
@@ -760,6 +778,7 @@ dc-subheader-synced-data = Synchronizovaná data
 dc-synced-data-content = Smažte synchronizovaná data uložená na serverech { -brand-mozilla }. Data ve vašich zařízeních se tím automaticky nesmažou ani se nevypne synchronizace. Chcete-li nastavit, co se má v tomto zařízení synchronizovat, <accountSettingsLink>přejděte do sekce Účet a synchronizace</accountSettingsLink> v nastavení aplikace { -brand-firefox }.
 dc-synced-data-delete-button = Smazat synchronizovaná data
 drop-down-menu-title-2 = Nabídka { -product-mozilla-account(capitalization: "lower", case: "gen") }
+drop-down-menu-account-title = Účet
 drop-down-menu-signed-in-as-v2 = Přihlášen(a) jako
 drop-down-menu-sign-out = Odhlásit se
 drop-down-menu-sign-out-error-2 = Omlouváme se, odhlášení se nezdařilo

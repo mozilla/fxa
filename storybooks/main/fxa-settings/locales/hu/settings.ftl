@@ -128,10 +128,26 @@ firefox-promo-banner-switch-cta = Váltás erre: { -brand-firefox }
 
 # Accessible name of the navigation landmark that holds the footer links
 footer-nav-label = Lábléc
+# Accessible name of the navigation landmark that holds the Help and Feedback links on sign-in and sign-up pages
+footer-nav-label-auth = Segítség és visszajelzések
+# Hidden name of the footer link to mozilla.org. A screen reader says it in place of the Mozilla logo.
+footer-mozilla-link = { -brand-mozilla }
 # Link to the Mozilla accounts help site
 footer-help-link = Súgó
+# Link to Mozilla Connect, a site where people share ideas and feedback about Mozilla products
+footer-feedback-link = Visszajelzés
+# Link to the Mozilla privacy notice for websites
+footer-privacy-notice = Adatvédelmi nyilatkozat
 # Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = Téma
+# Theme menu choice that follows the operating system setting. The text in parentheses is the theme the system is using now.
+# Variables:
+#   $currentTheme (String) - the theme the operating system is using: "light" or "dark"
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] Rendszer alapbeállítása (sötét)
+       *[light] Rendszer alapbeállítása (világos)
+    }
 
 ## FormPasswordInlineCriteria
 
@@ -274,6 +290,11 @@ recovery-phone-image-description =
     .aria-label = Mobileszköz, amely kódot kap SMS-ben.
 recovery-phone-code-image-description =
     .aria-label = Mobileszközön kapott kód.
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Szinkronizálás ikonra
+# Used for an illustration of a laptop, tablet and phone, each showing a different operating system logo.
+add-devices-platforms-image-aria-label =
+    .aria-label = Platformok között csatlakoztatott eszközök
 confetti-falling-image-aria-label =
     .aria-label = Animált hulló konfetti
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -391,6 +412,12 @@ password-strength-inline-not-email = Nem az Ön e-mail-címe
 password-strength-inline-not-common = Nem gyakran használt jelszó
 password-strength-inline-confirmed-must-match = A megerősítés egyezik az új jelszóval
 password-strength-inline-passwords-match = A jelszavak egyeznek
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-met = { $requirement }, elérve
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-not-met = { $requirement }, nem teljesült
 
 ## PromoQrMobile component
 ## Promotional aside encouraging users to download the Firefox mobile app via QR code.
@@ -607,6 +634,10 @@ cs-sign-out-button = Kijelentkezés
 # generally isn’t localized differently than "VPN".
 cs-scope-firefox-vpn = A { -brand-firefox } beépített VPN-je
 
+## DarkModeNotice component, shown in account settings the first time the device's dark theme applies
+
+dark-mode-notice-description = Mostantól { -product-mozilla-account } oldal követi az eszköze témabeállításait. A témát az oldal alján módosíthatja.
+
 ## Data collection section
 
 dc-heading = Adatgyűjtés és -felhasználás
@@ -626,6 +657,8 @@ dc-subheader-synced-data = Szinkronizált adatok
 dc-synced-data-content = A { -brand-mozilla } kiszolgálóin tárolt szinkronizált adatok törlése. Ez nem törli automatikusan az adatokat az eszközeiről, és nem kapcsolja ki automatikusan a szinkronizálást. Hogy kezelje, hogy mi legyen szinkronizálva ezen az eszközön, <accountSettingsLink>ugorjon a Fiók és szinkronizálás</accountSettingsLink> részhez a { -brand-firefox } beállításaiban.
 dc-synced-data-delete-button = Szinkronizált adatok törlése
 drop-down-menu-title-2 = { -product-mozilla-account } menü
+# Title at the top of the account menu when it fills the screen on small devices
+drop-down-menu-account-title = Fiók
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
 drop-down-menu-signed-in-as-v2 = Bejelentkezve mint

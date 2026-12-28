@@ -131,10 +131,26 @@ firefox-promo-banner-switch-cta = Přejít na { -brand-firefox(case: "acc") }
 
 # Accessible name of the navigation landmark that holds the footer links
 footer-nav-label = Patička
+# Accessible name of the navigation landmark that holds the Help and Feedback links on sign-in and sign-up pages
+footer-nav-label-auth = Nápověda a zpětná vazba
+# Hidden name of the footer link to mozilla.org. A screen reader says it in place of the Mozilla logo.
+footer-mozilla-link = { -brand-mozilla }
 # Link to the Mozilla accounts help site
 footer-help-link = Nápověda
+# Link to Mozilla Connect, a site where people share ideas and feedback about Mozilla products
+footer-feedback-link = Zpětná vazba
+# Link to the Mozilla privacy notice for websites
+footer-privacy-notice = Zásady ochrany osobních údajů
 # Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = Vzhled
+# Theme menu choice that follows the operating system setting. The text in parentheses is the theme the system is using now.
+# Variables:
+#   $currentTheme (String) - the theme the operating system is using: "light" or "dark"
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] Výchozí nastavení (tmavý)
+       *[light] Výchozí nastavení (Light)
+    }
 
 ## FormPasswordInlineCriteria
 
@@ -277,6 +293,11 @@ recovery-phone-image-description =
     .aria-label = Mobilní zařízení, které přijímá kód prostřednictvím textové zprávy.
 recovery-phone-code-image-description =
     .aria-label = Kód byl přijat na mobilní zařízení.
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Ikona Sync
+# Used for an illustration of a laptop, tablet and phone, each showing a different operating system logo.
+add-devices-platforms-image-aria-label =
+    .aria-label = Zařízení propojená napříč platformami
 confetti-falling-image-aria-label =
     .aria-label = Animované padající konfety
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -394,6 +415,12 @@ password-strength-inline-not-email = Není vaše e-mailová adresa
 password-strength-inline-not-common = Není běžně používané heslo
 password-strength-inline-confirmed-must-match = Potvrzení odpovídá novému heslu
 password-strength-inline-passwords-match = Hesla se shodují
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-met = { $requirement }, splněno
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-not-met = { $requirement }, nesplněno
 
 ## PromoQrMobile component
 ## Promotional aside encouraging users to download the Firefox mobile app via QR code.
@@ -608,6 +635,10 @@ cs-sign-out-button = Odhlásit se
 # generally isn’t localized differently than "VPN".
 cs-scope-firefox-vpn = Vestavěná VPN aplikace { -brand-firefox }
 
+## DarkModeNotice component, shown in account settings the first time the device's dark theme applies
+
+dark-mode-notice-description = { -product-mozilla-account } stránek nyní odpovídá motivu vzhledu nastavenému na vašem zařízení. Vzhled můžete změnit ve spodní části stránky.
+
 ## Data collection section
 
 dc-heading = Sběr dat a jejich použití
@@ -627,6 +658,8 @@ dc-subheader-synced-data = Synchronizovaná data
 dc-synced-data-content = Smažte synchronizovaná data uložená na serverech { -brand-mozilla }. Data ve vašich zařízeních se tím automaticky nesmažou ani se nevypne synchronizace. Chcete-li nastavit, co se má v tomto zařízení synchronizovat, <accountSettingsLink>přejděte do sekce Účet a synchronizace</accountSettingsLink> v nastavení aplikace { -brand-firefox }.
 dc-synced-data-delete-button = Smazat synchronizovaná data
 drop-down-menu-title-2 = Nabídka { -product-mozilla-account(capitalization: "lower", case: "gen") }
+# Title at the top of the account menu when it fills the screen on small devices
+drop-down-menu-account-title = Účet
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
 drop-down-menu-signed-in-as-v2 = Přihlášen(a) jako

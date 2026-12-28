@@ -134,10 +134,26 @@ firefox-promo-banner-switch-cta = Preklopi na { -brand-firefox(sklon: "tozilnik"
 
 # Accessible name of the navigation landmark that holds the footer links
 footer-nav-label = Noga
+# Accessible name of the navigation landmark that holds the Help and Feedback links on sign-in and sign-up pages
+footer-nav-label-auth = Pomoč in povratne informacije
+# Hidden name of the footer link to mozilla.org. A screen reader says it in place of the Mozilla logo.
+footer-mozilla-link = { -brand-mozilla }
 # Link to the Mozilla accounts help site
 footer-help-link = Pomoč
+# Link to Mozilla Connect, a site where people share ideas and feedback about Mozilla products
+footer-feedback-link = Povratne informacije
+# Link to the Mozilla privacy notice for websites
+footer-privacy-notice = Obvestilo o zasebnosti
 # Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = Tema
+# Theme menu choice that follows the operating system setting. The text in parentheses is the theme the system is using now.
+# Variables:
+#   $currentTheme (String) - the theme the operating system is using: "light" or "dark"
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] Sistemsko privzeto (temno)
+       *[light] Sistemsko privzeto (svetlo)
+    }
 
 ## FormPasswordInlineCriteria
 
@@ -280,6 +296,11 @@ recovery-phone-image-description =
     .aria-label = Mobilnik, ki prejme sporočilo s kodo.
 recovery-phone-code-image-description =
     .aria-label = Koda, prejeta na mobilno napravo.
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Ikona za sinhronizacijo
+# Used for an illustration of a laptop, tablet and phone, each showing a different operating system logo.
+add-devices-platforms-image-aria-label =
+    .aria-label = Naprave, povezane med platformami
 confetti-falling-image-aria-label =
     .aria-label = Animirani padajoči konfeti
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -397,6 +418,12 @@ password-strength-inline-not-email = ni vaš e-poštni naslov
 password-strength-inline-not-common = ni eno od pogostih gesel
 password-strength-inline-confirmed-must-match = Potrditev se ujema z novim geslom
 password-strength-inline-passwords-match = Gesli se ujemata
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-met = { $requirement }, dopolnjen
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-not-met = { $requirement }, ni izpolnjeno
 
 ## PromoQrMobile component
 ## Promotional aside encouraging users to download the Firefox mobile app via QR code.
@@ -609,6 +636,10 @@ cs-sign-out-button = Odjava
 # generally isn’t localized differently than "VPN".
 cs-scope-firefox-vpn = { -brand-firefox }ov vgrajeni VPN
 
+## DarkModeNotice component, shown in account settings the first time the device's dark theme applies
+
+dark-mode-notice-description = { -product-mozilla-account } strani sedaj sledijo nastavitvi tem vaše naprave. Temo lahko spremenite na dnu strani.
+
 ## Data collection section
 
 dc-heading = Zbiranje in uporaba podatkov
@@ -628,6 +659,8 @@ dc-subheader-synced-data = Sinhronizirani podatki
 dc-synced-data-content = Izbriši sinhronizirane podatke, shranjene v strežnikih { -brand-mozilla }. To ne bo samodejno izbrisalo podatkov v vaših napravah ali izključilo sinhronizacije. Če želite upravljati, kaj se sinhronizira v tej napravi, <accountSettingsLink>odprite Račun in sinhronizacija</accountSettingsLink> v nastavitvah { -brand-firefox }.
 dc-synced-data-delete-button = Izbriši sinhronizirane podatke
 drop-down-menu-title-2 = Meni { -product-mozilla-account(sklon: "rodilnik") }
+# Title at the top of the account menu when it fills the screen on small devices
+drop-down-menu-account-title = Račun
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
 drop-down-menu-signed-in-as-v2 = Prijavljeni kot
