@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 4e999facea68ffab9883872a4a796ebdc184edfc</title>
+  <title>Storybooks for commit f41b9b2d2fad93d506c83c0826983db1f9d81f43</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 4e999facea68ffab9883872a4a796ebdc184edfc</h1>
+  <h1>Storybooks for commit f41b9b2d2fad93d506c83c0826983db1f9d81f43</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,21 +32,21 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/28/2026, 9:39:50 PM UTC</dd>
+    <dd>12/28/2026, 9:49:18 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>fix(settings): finish the sign-in after Back during a code check (#22136)</pre></dd>
+    <dd><pre>fix(settings): skip the signup status check without an email (#22133)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* With the sign-in machine on, Back during an email code check used
-  the code but dropped the sign-in.
+* /signup without an email sent an account status request that failed
+* An email from the location state was missing from that request
 
 This commit:
 
-* Stops the email code page only after a TOTP redirect.
-* Runs the legacy navigation after any other unmount, such as Back.
+* Skips the account status check when there is no email
+* Sends the resolved email, from the query or the location state
 
-Closes FXA-15476
+Closes FXA-15475
 
 Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
