@@ -5,6 +5,7 @@
 import { Page, expect, test } from '../../lib/fixtures/standard';
 import { getTotpCode } from '../../lib/totp';
 import { SigninPage } from '../../pages/signin';
+import { expectMachineState } from './helpers';
 
 test.skip(
   ({ target }) => target.name === 'production',
@@ -23,6 +24,7 @@ test.describe('severity-3 auth machine: signin', () => {
     await signin.fillOutEmailFirstForm(email);
     await expect(signin.passwordTextbox).toBeVisible();
     await expectSigninMachineOn(page);
+    await expectMachineState(page, 'authenticating');
     await signin.fillOutPasswordForm(password);
 
     await expect(page).toHaveURL(/settings/);
@@ -40,11 +42,14 @@ test.describe('severity-3 auth machine: signin', () => {
 
     await gotoWithFlows(signin, 'signin');
     await signin.fillOutEmailFirstForm(email);
+    await expect(signin.passwordTextbox).toBeVisible();
+    await expectMachineState(page, 'authenticating');
     await signin.fillOutPasswordForm(password);
 
     await expect(page).toHaveURL(/signin_token_code/);
     const code = await target.emailClient.getVerifyLoginCode(email);
     await expectSigninMachineOn(page);
+    await expectMachineState(page, 'verify.tokenCode');
     await signinTokenCode.fillOutCodeForm(code);
 
     await expect(page).toHaveURL(/settings/);
@@ -72,10 +77,13 @@ test.describe('severity-3 auth machine: signin', () => {
 
     await gotoWithFlows(signin, 'signin');
     await signin.fillOutEmailFirstForm(credentials.email);
+    await expect(signin.passwordTextbox).toBeVisible();
+    await expectMachineState(page, 'authenticating');
     await signin.fillOutPasswordForm(credentials.password);
 
     await expect(page).toHaveURL(/signin_totp_code/);
     await expectSigninMachineOn(page);
+    await expectMachineState(page, 'verify.totp');
     await signinTotpCode.fillOutCodeForm(await getTotpCode(secret));
 
     await expect(page).toHaveURL(/settings/);
@@ -92,11 +100,14 @@ test.describe('severity-3 auth machine: signin', () => {
 
     await gotoWithFlows(signin, 'signin');
     await signin.fillOutEmailFirstForm(email);
+    await expect(signin.passwordTextbox).toBeVisible();
+    await expectMachineState(page, 'authenticating');
     await signin.fillOutPasswordForm(password);
 
     await expect(page).toHaveURL(/signin_unblock/);
     const code = await target.emailClient.getUnblockCode(email);
     await expectSigninMachineOn(page);
+    await expectMachineState(page, 'unblock');
     await signinUnblock.fillOutCodeForm(code);
 
     await expect(page).toHaveURL(/settings/);
@@ -117,6 +128,8 @@ test.describe('severity-3 auth machine: signin', () => {
 
     await gotoWithFlows(signin, 'signin');
     await signin.fillOutEmailFirstForm(email);
+    await expect(signin.passwordTextbox).toBeVisible();
+    await expectMachineState(page, 'authenticating');
     await signin.fillOutPasswordForm(password);
     await expect(settings.settingsHeading).toBeVisible();
 
@@ -125,6 +138,7 @@ test.describe('severity-3 auth machine: signin', () => {
     await expect(signin.cachedSigninSubmitButton).toBeVisible();
     await expect(page.getByText(email)).toBeVisible();
     await expectSigninMachineOn(page);
+    await expectMachineState(page, 'authenticating');
     await signin.cachedSigninSubmitButton.click();
 
     await expect(page).toHaveURL(/settings/);
