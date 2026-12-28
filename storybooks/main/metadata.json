@@ -1,8 +1,8 @@
 {
-  "commit": "b0558ab9afd2492ddfd17ae9574565d77b3cb064",
-  "summary": "test(functional): add auth machine specs for the entry flow (#22119)",
-  "description": "Because:\n\n* The auth machine entry flow has no Playwright coverage.\n\nThis commit:\n\n* Adds six severity-3 specs that run with authMachineFlows=entry,signin.\n* Covers password, cached, expired cached session and login_hint sign-in.\n* Covers a passwordless account, and prompt=none with no signed-in user.\n* Asserts the machine flow and state, so a legacy path fails the test.\n\nCloses FXA-15402\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1798479268000,
+  "commit": "acfb26e46169d7874e8fa83fc6388a8c639e8e71",
+  "summary": "chore(deps): bump aws-actions/configure-aws-credentials (#22120)",
+  "description": "Bumps [aws-actions/configure-aws-credentials](https://github.com/aws-actions/configure-aws-credentials) from 6.3.2 to 6.3.3.\n- [Release notes](https://github.com/aws-actions/configure-aws-credentials/releases)\n- [Changelog](https://github.com/aws-actions/configure-aws-credentials/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/aws-actions/configure-aws-credentials/compare/dc15517bef6b1d2dbba9c6871a971c61ecfbc08e...789683517d297d8e6dae7a179e3ab5483a61a739)\n\n---\nupdated-dependencies:\n- dependency-name: aws-actions/configure-aws-credentials\n  dependency-version: 6.3.3\n  dependency-type: direct:production\n  update-type: version-update:semver-patch\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>",
+  "timestamp": 1798480834000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
