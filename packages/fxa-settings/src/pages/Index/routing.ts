@@ -21,6 +21,7 @@ export type EmailFirstFacts = {
   service?: string;
   hasPasskey?: boolean;
   canLinkAccountOk?: boolean;
+  canLinkAccountUid?: string;
 };
 
 export type EmailFirstDestination =
@@ -73,6 +74,7 @@ export function decideEmailFirstDestination(
         hasPassword: facts.hasPassword,
         hasPasskey: facts.hasPasskey,
         canLinkAccountOk: facts.canLinkAccountOk,
+        canLinkAccountUid: facts.canLinkAccountUid,
       },
     };
   }
