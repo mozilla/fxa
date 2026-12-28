@@ -39,6 +39,7 @@ import {
   currentAccount,
   lastStoredAccount,
   findAccountByEmail,
+  getAccountByUid,
   discardSessionToken,
 } from '../../lib/cache';
 import { hardNavigate } from 'fxa-react/lib/utils';
@@ -259,19 +260,28 @@ const SigninContainer = ({
     needsAccountStatusFetch({ ...accountStatus, skipPasswordlessRedirect })
   );
 
-  const { email, sessionToken, uid } = getAccountInfo(
-    emailFromLocationState || queryParamModel.email
-  );
+  const providedEmail = emailFromLocationState || queryParamModel.email;
+  // Keeps the page on one account when another tab changes the current account.
+  const [initialAccount] = useState(() => getAccountInfo(providedEmail));
+  const { email, sessionToken, uid } =
+    !providedEmail && initialAccount.uid
+      ? {
+          sessionToken: undefined,
+          uid: undefined,
+          email: initialAccount.email,
+          ...getAccountByUid(initialAccount.uid),
+        }
+      : getAccountInfo(providedEmail);
 
   // Handle setCurrentAccount side effect after render to avoid updating parent during child render
   useEffect(() => {
     if (uid) {
       setCurrentAccount(uid);
-    } else if (email && !uid) {
+    } else if (providedEmail) {
       // Email provided but no matching account in storage
       setCurrentAccount('');
     }
-  }, [uid, email]);
+  }, [uid, providedEmail]);
 
   const wantsKeys = integration.wantsKeys();
 

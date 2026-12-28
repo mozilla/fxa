@@ -15,7 +15,11 @@ import {
   createMockSigninWebIntegration,
   createMockSigninOAuthNativeIntegration,
 } from '../../mocks';
-import { handleNavigation } from '../../utils';
+import {
+  cachedSignIn,
+  ensureCanLinkAcountOrRedirect,
+  handleNavigation,
+} from '../../utils';
 import {
   MOCK_AVATAR_NON_DEFAULT,
   MOCK_CMS_INFO,
@@ -28,10 +32,13 @@ import { MozServices } from '../../../../lib/types';
 import { OAuthNativeServices } from '@fxa/accounts/oauth';
 import VerificationMethods from '../../../../constants/verification-methods';
 import VerificationReasons from '../../../../constants/verification-reasons';
-
-jest.mock('../../../../lib/storage-utils', () => ({
-  storeAccountData: jest.fn(),
-}));
+import firefox from '../../../../lib/channels/firefox';
+import {
+  accounts,
+  currentAccount,
+  getAccountByUid,
+} from '../../../../lib/cache';
+import { setCurrentAccount } from '../../../../lib/storage-utils';
 
 jest.mock('../../utils', () => ({
   __esModule: true,
@@ -40,7 +47,7 @@ jest.mock('../../utils', () => ({
   ensureCanLinkAcountOrRedirect: jest.fn().mockResolvedValue(true),
 }));
 
-const mockCachedSigninSuccess = () =>
+const mockCachedSigninSuccess = (overrides = {}) =>
   jest.fn().mockResolvedValue({
     data: {
       uid: MOCK_UID,
@@ -49,6 +56,7 @@ const mockCachedSigninSuccess = () =>
       verificationMethod: VerificationMethods.EMAIL,
       verificationReason: VerificationReasons.SIGN_IN,
       totpIsActive: false,
+      ...overrides,
     },
   });
 
@@ -79,6 +87,10 @@ const renderSigninCached = (
 describe('SigninCached', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+  });
+
+  afterEach(() => {
+    localStorage.clear();
   });
 
   it('renders the cached signin UI without password input or third-party auth', () => {
@@ -142,6 +154,157 @@ describe('SigninCached', () => {
     expect(
       screen.queryByRole('link', { name: 'Use a different account' })
     ).not.toBeInTheDocument();
+  });
+
+  describe('on submit with another account as the current one', () => {
+    const OTHER_UID = 'f'.repeat(32);
+    const OTHER_ACCOUNT = {
+      uid: OTHER_UID,
+      email: 'other@example.com',
+      sessionToken: 'b'.repeat(64),
+    };
+
+    const storeAccounts = (shownAccountToken?: string) => {
+      accounts({
+        [MOCK_UID]: {
+          uid: MOCK_UID,
+          email: MOCK_EMAIL,
+          sessionToken: shownAccountToken,
+        },
+        [OTHER_UID]: OTHER_ACCOUNT,
+      });
+      setCurrentAccount(OTHER_UID);
+    };
+
+    const submit = async (
+      props: Partial<React.ComponentProps<typeof SigninCached>> = {}
+    ) => {
+      renderSigninCached({
+        cachedSigninHandler: mockCachedSigninSuccess(),
+        ...props,
+      });
+      await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+    };
+
+    it('makes the shown account current before it navigates', async () => {
+      storeAccounts(MOCK_SESSION_TOKEN);
+      let uidAtNavigation: string | undefined;
+      (handleNavigation as jest.Mock).mockImplementationOnce(async () => {
+        uidAtNavigation = currentAccount()?.uid;
+        return { error: undefined };
+      });
+
+      await submit();
+
+      await waitFor(() => expect(uidAtNavigation).toBe(MOCK_UID));
+    });
+
+    it('stores the session again when another tab removed the account', async () => {
+      accounts({ [OTHER_UID]: OTHER_ACCOUNT });
+      setCurrentAccount(OTHER_UID);
+
+      await submit();
+
+      await waitFor(() =>
+        expect(currentAccount()).toEqual(
+          expect.objectContaining({
+            uid: MOCK_UID,
+            email: MOCK_EMAIL,
+            sessionToken: MOCK_SESSION_TOKEN,
+          })
+        )
+      );
+    });
+
+    it('stores the metrics opt-out when another tab removed the account', async () => {
+      accounts({ [OTHER_UID]: OTHER_ACCOUNT });
+      setCurrentAccount(OTHER_UID);
+
+      await submit({
+        cachedSigninHandler: mockCachedSigninSuccess({ metricsEnabled: false }),
+      });
+
+      await waitFor(() =>
+        expect(getAccountByUid(MOCK_UID)?.metricsEnabled).toBe(false)
+      );
+    });
+
+    it('keeps a stored metrics opt-out when the server sends no value', async () => {
+      accounts({
+        [MOCK_UID]: { uid: MOCK_UID, email: MOCK_EMAIL, metricsEnabled: false },
+        [OTHER_UID]: OTHER_ACCOUNT,
+      });
+      setCurrentAccount(OTHER_UID);
+
+      await submit();
+
+      await waitFor(() => expect(currentAccount()?.uid).toBe(MOCK_UID));
+      expect(currentAccount()?.metricsEnabled).toBe(false);
+    });
+
+    it('keeps a token that another tab stored for the shown account', async () => {
+      const replacementToken = 'c'.repeat(64);
+      storeAccounts(replacementToken);
+
+      await submit();
+
+      await waitFor(() => expect(currentAccount()?.uid).toBe(MOCK_UID));
+      expect(getAccountByUid(MOCK_UID)?.sessionToken).toBe(replacementToken);
+    });
+
+    it('keeps the current account when the user cancels the merge', async () => {
+      storeAccounts(MOCK_SESSION_TOKEN);
+      (ensureCanLinkAcountOrRedirect as jest.Mock).mockResolvedValueOnce(false);
+
+      await submit({
+        integration: createMockSigninOAuthNativeIntegration({
+          service: OAuthNativeServices.Relay,
+          isSync: false,
+        }),
+        hasPassword: false,
+      });
+
+      await waitFor(() =>
+        expect(ensureCanLinkAcountOrRedirect).toHaveBeenCalled()
+      );
+      expect(currentAccount()?.uid).toBe(OTHER_UID);
+    });
+
+    it('sends fxaccounts:login with the email and uid of the shown account', async () => {
+      storeAccounts(MOCK_SESSION_TOKEN);
+      const fxaLogin = jest.spyOn(firefox, 'fxaLogin').mockImplementation();
+      (handleNavigation as jest.Mock).mockImplementationOnce(
+        jest.requireActual('../../utils').handleNavigation
+      );
+      const authClient = {
+        accountProfile: jest
+          .fn()
+          .mockResolvedValue({ authenticationMethods: ['pwd'] }),
+        sessionStatus: jest.fn().mockResolvedValue({
+          uid: MOCK_UID,
+          details: { accountEmailVerified: true, sessionVerified: true },
+        }),
+      } as unknown as Parameters<typeof cachedSignIn>[1];
+
+      await submit({
+        integration: createMockSigninOAuthNativeIntegration({
+          service: OAuthNativeServices.Relay,
+          isSync: false,
+        }),
+        cachedSigninHandler: (token) => cachedSignIn(token, authClient),
+      });
+
+      await waitFor(() =>
+        expect(fxaLogin).toHaveBeenCalledWith(
+          expect.objectContaining({
+            email: MOCK_EMAIL,
+            uid: MOCK_UID,
+            sessionToken: MOCK_SESSION_TOKEN,
+          })
+        )
+      );
+      fxaLogin.mockRestore();
+    });
   });
 
   describe('on submit', () => {

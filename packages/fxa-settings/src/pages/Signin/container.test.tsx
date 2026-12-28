@@ -9,6 +9,7 @@ import * as ModelsModule from '../../models';
 import { OAuthNativeServices } from '@fxa/accounts/oauth';
 import * as ReactUtils from 'fxa-react/lib/utils';
 import * as CacheModule from '../../lib/cache';
+import * as StorageUtilsModule from '../../lib/storage-utils';
 import * as OAuthFlowRecoveryModule from '../../lib/hooks/useOAuthFlowRecovery';
 import * as CryptoModule from 'fxa-auth-client/lib/crypto';
 import * as SentryModule from '@sentry/browser';
@@ -317,8 +318,18 @@ function mockCurrentAccount(storedAccount: any) {
   jest
     .spyOn(CacheModule, 'findAccountByEmail')
     .mockImplementation((email: string) => {
-      return email === storedAccount.email ? storedAccount : undefined;
+      return email === storedAccount?.email ? storedAccount : undefined;
     });
+  jest
+    .spyOn(CacheModule, 'getAccountByUid')
+    .mockImplementation((uid: string) =>
+      uid === storedAccount?.uid ? storedAccount : undefined
+    );
+  jest
+    .spyOn(CacheModule, 'findAccountBySessionToken')
+    .mockImplementation((token: string) =>
+      token === storedAccount?.sessionToken ? storedAccount : undefined
+    );
   jest.spyOn(CacheModule, 'discardSessionToken');
 }
 
@@ -522,6 +533,76 @@ describe('signin container', () => {
           expect(currentSigninProps?.email).toBe(MOCK_STORED_ACCOUNT.email);
         });
         expect(SigninDeciderModule.default).toHaveBeenCalled();
+      });
+      it('stays on the same account when another tab changes the current account', async () => {
+        const otherAccount = {
+          ...MOCK_STORED_ACCOUNT,
+          uid: 'f'.repeat(32),
+          email: 'other@example.com',
+        };
+        mockCurrentAccount(MOCK_STORED_ACCOUNT);
+        mockAuthClient.accountStatusByEmail = jest
+          .fn()
+          .mockImplementation(async () => {
+            (CacheModule.currentAccount as jest.Mock).mockReturnValue(
+              otherAccount
+            );
+            return { exists: true, hasLinkedAccount: false, hasPassword: true };
+          });
+        render();
+        await waitFor(() => {
+          expect(currentSigninProps?.email).toBe(MOCK_STORED_ACCOUNT.email);
+        });
+      });
+      it('uses the new email when another tab changes the email of the shown account', async () => {
+        const newEmail = 'new@example.com';
+        mockCurrentAccount(MOCK_STORED_ACCOUNT);
+        mockAuthClient.accountStatusByEmail = jest
+          .fn()
+          .mockImplementation(async () => {
+            (CacheModule.getAccountByUid as jest.Mock).mockReturnValue({
+              ...MOCK_STORED_ACCOUNT,
+              email: newEmail,
+            });
+            return { exists: true, hasLinkedAccount: false, hasPassword: true };
+          });
+        render();
+        await waitFor(() => {
+          expect(currentSigninProps?.email).toBe(newEmail);
+        });
+      });
+      it('uses the current account when an older stored account has the same email', async () => {
+        mockCurrentAccount(MOCK_STORED_ACCOUNT);
+        (CacheModule.findAccountByEmail as jest.Mock).mockReturnValue({
+          ...MOCK_STORED_ACCOUNT,
+          uid: 'f'.repeat(32),
+          sessionToken: 'stale-session-token',
+        });
+        render();
+        await waitFor(() => {
+          expect(currentSigninProps?.sessionToken).toBe(MOCK_SESSION_TOKEN);
+        });
+      });
+      it('keeps the current account when another tab removes the shown account', async () => {
+        const setCurrentAccount = jest.spyOn(
+          StorageUtilsModule,
+          'setCurrentAccount'
+        );
+        mockCurrentAccount(MOCK_STORED_ACCOUNT);
+        mockAuthClient.accountStatusByEmail = jest
+          .fn()
+          .mockImplementation(async () => {
+            (CacheModule.getAccountByUid as jest.Mock).mockReturnValue(
+              undefined
+            );
+            return { exists: true, hasLinkedAccount: false, hasPassword: true };
+          });
+        render();
+        await waitFor(() => {
+          expect(currentSigninProps?.email).toBe(MOCK_STORED_ACCOUNT.email);
+        });
+        expect(currentSigninProps?.sessionToken).toBeUndefined();
+        expect(setCurrentAccount).not.toHaveBeenCalledWith('');
       });
       it('falls back to last logged in account in local storage if current local storage account does not exist', async () => {
         const LAST_STORED_ACCOUNT = {
@@ -1444,7 +1525,7 @@ describe('signin container', () => {
 
   describe('cachedSigninHandler', () => {
     beforeEach(() => {
-      mockCurrentAccount(MOCK_STORED_ACCOUNT);
+      mockCurrentAccount({ ...MOCK_STORED_ACCOUNT });
     });
 
     it('runs handler, calls accountProfile and recoveryEmailStatus', async () => {
@@ -1606,7 +1687,9 @@ describe('signin container', () => {
       await waitFor(async () => {
         const handlerResult =
           await currentSigninProps?.cachedSigninHandler(MOCK_SESSION_TOKEN);
-        expect(CacheModule.discardSessionToken).toHaveBeenCalled();
+        expect(CacheModule.discardSessionToken).toHaveBeenCalledWith(
+          expect.objectContaining({ uid: MOCK_STORED_ACCOUNT.uid })
+        );
         expect(handlerResult?.data).toBeUndefined();
         expect(handlerResult?.error?.errno).toEqual(
           AuthUiErrors.SESSION_EXPIRED.errno

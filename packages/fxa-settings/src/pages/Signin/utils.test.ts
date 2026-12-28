@@ -19,6 +19,7 @@ import {
   createMockSigninWebIntegration,
 } from './mocks';
 import {
+  cachedSignIn,
   handleNavigation,
   ensureCanLinkAcountOrRedirect,
   getSyncNavigate,
@@ -30,6 +31,8 @@ import { OAuthNativeServices } from '@fxa/accounts/oauth';
 import { OAUTH_ERRORS, OAuthError } from '../../lib/oauth';
 import { AuthUiErrors } from '../../lib/auth-errors/auth-errors';
 import { SensitiveDataClient } from '../../lib/sensitive-data-client';
+import { accounts, getAccountByUid } from '../../lib/cache';
+import { setCurrentAccount } from '../../lib/storage-utils';
 
 jest.mock('react-router', () => ({
   ...jest.requireActual('react-router'),
@@ -1383,6 +1386,103 @@ describe('Signin utils', () => {
           (options as unknown as { state: { origin: string } }).state.origin
         ).toBe('post-verify-set-password');
       });
+    });
+  });
+
+  describe('cachedSignIn with another account as the current one', () => {
+    const OTHER_UID = 'f'.repeat(32);
+    const OTHER_TOKEN = 'b'.repeat(64);
+    const REPLACEMENT_TOKEN = 'c'.repeat(64);
+
+    const storeAccounts = (shownAccountToken?: string) => {
+      accounts({
+        [MOCK_UID]: {
+          uid: MOCK_UID,
+          email: MOCK_EMAIL,
+          sessionToken: shownAccountToken,
+        },
+        [OTHER_UID]: {
+          uid: OTHER_UID,
+          email: 'other@example.com',
+          sessionToken: OTHER_TOKEN,
+        },
+      });
+      setCurrentAccount(OTHER_UID);
+    };
+
+    const signIn = (accountProfile: jest.Mock) =>
+      cachedSignIn(MOCK_SESSION_TOKEN, {
+        accountProfile,
+        sessionStatus: jest.fn().mockResolvedValue({
+          uid: MOCK_UID,
+          details: { accountEmailVerified: true, sessionVerified: true },
+        }),
+      } as unknown as Parameters<typeof cachedSignIn>[1]);
+
+    const validSession = () =>
+      jest.fn().mockResolvedValue({ authenticationMethods: ['pwd'] });
+    const expiredSession = () =>
+      jest.fn().mockRejectedValue(AuthUiErrors.INVALID_TOKEN);
+
+    afterEach(() => {
+      localStorage.clear();
+    });
+
+    it.each([
+      ['is stored', MOCK_SESSION_TOKEN],
+      ['was removed', undefined],
+      ['was replaced', REPLACEMENT_TOKEN],
+    ])(
+      'returns the uid that owns the token when the token %s',
+      async (_, stored) => {
+        storeAccounts(stored);
+
+        const { data } = await signIn(validSession());
+
+        expect(data?.uid).toBe(MOCK_UID);
+      }
+    );
+
+    it('returns the metrics opt-out from the account profile', async () => {
+      const { data } = await signIn(
+        jest.fn().mockResolvedValue({
+          authenticationMethods: ['pwd'],
+          metricsEnabled: false,
+        })
+      );
+
+      expect(data?.metricsEnabled).toBe(false);
+    });
+
+    it('reports an expired session when the page has no token', async () => {
+      storeAccounts();
+
+      const { error } = await cachedSignIn(
+        '',
+        {} as Parameters<typeof cachedSignIn>[1]
+      );
+
+      expect(error).toBe(AuthUiErrors.SESSION_EXPIRED);
+      expect(getAccountByUid(OTHER_UID)?.sessionToken).toBe(OTHER_TOKEN);
+    });
+
+    it('clears only the expired token', async () => {
+      storeAccounts(MOCK_SESSION_TOKEN);
+
+      const { error } = await signIn(expiredSession());
+
+      expect(error).toBe(AuthUiErrors.SESSION_EXPIRED);
+      expect(getAccountByUid(MOCK_UID)?.sessionToken).toBeUndefined();
+      expect(getAccountByUid(OTHER_UID)?.sessionToken).toBe(OTHER_TOKEN);
+    });
+
+    it('keeps every stored token when the expired one was replaced', async () => {
+      storeAccounts(REPLACEMENT_TOKEN);
+
+      await signIn(expiredSession());
+
+      expect(getAccountByUid(MOCK_UID)?.sessionToken).toBe(REPLACEMENT_TOKEN);
+      expect(getAccountByUid(OTHER_UID)?.sessionToken).toBe(OTHER_TOKEN);
     });
   });
 

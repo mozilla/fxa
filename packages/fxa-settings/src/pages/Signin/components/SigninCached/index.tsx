@@ -12,6 +12,7 @@ import AppLayout from '../../../../components/AppLayout';
 import CardHeader from '../../../../components/CardHeader';
 import TermsPrivacyAgreement from '../../../../components/TermsPrivacyAgreement';
 import { AuthUiErrors } from '../../../../lib/auth-errors/auth-errors';
+import { getAccountByUid } from '../../../../lib/cache';
 import GleanMetrics from '../../../../lib/glean';
 import { useGleanView } from '../../../../lib/glean/useGleanView';
 import {
@@ -29,6 +30,10 @@ import {
 } from '../../../../lib/auth-machine/flag';
 import { isSigninAuthenticating } from '../../../../lib/auth-machine/signin-slice';
 import { getLocalizedErrorMessage } from '../../../../lib/error-utils';
+import {
+  persistAccount,
+  setCurrentAccount,
+} from '../../../../lib/storage-utils';
 import Banner from '../../../../components/Banner';
 import CmsButtonWithFallback from '../../../../components/CmsButtonWithFallback';
 import { useConfig } from '../../../../models';
@@ -139,6 +144,23 @@ const SigninCached = ({
           return;
         }
       }
+
+      // Another tab may have removed this account's token or changed the current account.
+      if (!getAccountByUid(data.uid)?.sessionToken) {
+        persistAccount({
+          uid: data.uid,
+          email,
+          sessionToken,
+          lastLogin: Date.now(),
+          verified: data.emailVerified && data.sessionVerified,
+          sessionVerified: data.sessionVerified,
+          // An undefined value would erase a stored opt-out.
+          ...(data.metricsEnabled !== undefined && {
+            metricsEnabled: data.metricsEnabled,
+          }),
+        });
+      }
+      setCurrentAccount(data.uid);
 
       // Passwordless accounts that need keys (the request includes the Sync
       // scope) need to defer the browser login/OAuth messages and let

@@ -11,7 +11,11 @@ import { isOAuthIntegration, useAuthClient } from '../../models';
 import { FtlMsgResolver } from 'fxa-react/lib/utils';
 import { useNavigateWithQuery } from '../../lib/hooks';
 import { hardNavigate } from 'fxa-react/lib/utils';
-import { currentAccount, discardSessionToken } from '../../lib/cache';
+import {
+  currentAccount,
+  discardSessionToken,
+  findAccountBySessionToken,
+} from '../../lib/cache';
 import firefox from '../../lib/channels/firefox';
 import { AuthError, OAuthError } from '../../lib/oauth';
 import GleanMetrics from '../../lib/glean';
@@ -37,11 +41,15 @@ export const cachedSignIn = async (
   sessionToken: string,
   authClient: ReturnType<typeof useAuthClient>
 ) => {
+  // Another tab can remove the stored token while the page is open.
+  if (!sessionToken) {
+    return { error: AuthUiErrors.SESSION_EXPIRED };
+  }
   try {
     // retrieves the account's authentication methods only
     // authenticatorAssuranceLevel reflects account AAL
     // and does not reflect the token's AAL (==> not useful here)
-    const { authenticationMethods } =
+    const { authenticationMethods, metricsEnabled } =
       await authClient.accountProfile(sessionToken);
 
     // A session token has every profile scope, so the server always sends it.
@@ -50,7 +58,7 @@ export const cachedSignIn = async (
     );
 
     // after accountProfile data is retrieved we must check verified status
-    const { details } = await authClient.sessionStatus(sessionToken);
+    const { uid, details } = await authClient.sessionStatus(sessionToken);
     const sessionVerified = !!details?.sessionVerified;
     const emailVerified = !!details?.accountEmailVerified;
 
@@ -77,18 +85,17 @@ export const cachedSignIn = async (
       }
     }
 
-    const storedLocalAccount = currentAccount();
-
     return {
       data: {
         verificationMethod,
         verificationReason,
-        // Because the cached signin was a success, we know 'uid' exists
-        uid: storedLocalAccount!.uid,
+        // From the server, because another tab can change the current account.
+        uid,
         sessionVerified,
         emailVerified,
         // Return TOTP status for components that need it
         totpIsActive,
+        ...(metricsEnabled !== undefined && { metricsEnabled }),
       },
     };
   } catch (error) {
@@ -96,7 +103,10 @@ export const cachedSignIn = async (
     // the session token has expired
     const { errno } = error as AuthUiError;
     if (errno === AuthUiErrors.INVALID_TOKEN.errno) {
-      discardSessionToken();
+      const expiredAccount = findAccountBySessionToken(sessionToken);
+      if (expiredAccount) {
+        discardSessionToken(expiredAccount);
+      }
       return { error: AuthUiErrors.SESSION_EXPIRED };
     }
     return { error };

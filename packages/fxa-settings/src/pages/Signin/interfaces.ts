@@ -188,6 +188,7 @@ export interface CachedSigninHandlerResponse {
     sessionVerified: boolean;
     emailVerified: boolean;
     totpIsActive: boolean;
+    metricsEnabled?: boolean;
   };
   error?: AuthUiError;
 }
