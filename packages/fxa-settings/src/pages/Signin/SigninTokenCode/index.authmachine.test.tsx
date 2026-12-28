@@ -10,7 +10,11 @@ import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localiz
 import * as ReactUtils from 'fxa-react/lib/utils';
 import { AuthMachineProvider } from '../../../lib/auth-machine/AuthMachineProvider';
 import type { EffectEnv } from '../../../lib/auth-machine/effects';
-import { navigateCalls } from '../../../lib/auth-machine/mocks';
+import {
+  leavePage,
+  navigateCalls,
+  renderInSigninMachine,
+} from '../../../lib/auth-machine/mocks';
 import { signinSlice } from '../../../lib/auth-machine/signin-slice';
 import firefox from '../../../lib/channels/firefox';
 import * as CacheModule from '../../../lib/cache';
@@ -391,6 +395,73 @@ describe('SigninTokenCode with the sign-in machine', () => {
       fxaOAuthLogin: [],
     });
   });
+
+  it.each([
+    {
+      name: 'web',
+      createIntegration: createMockSigninWebIntegration,
+      finished: () =>
+        expect(navigateCalls(mockNavigate)).toEqual([
+          ['/settings', { state: undefined, replace: false }],
+        ]),
+    },
+    {
+      name: 'OAuth',
+      createIntegration: createMockSigninOAuthIntegration,
+      finished: () =>
+        expect(hardNavigate.mock.calls).toEqual([
+          ['someUri', undefined, undefined, true],
+        ]),
+    },
+    {
+      name: 'Sync',
+      createIntegration: createMockSigninOAuthNativeSyncIntegration,
+      finished: () => {
+        expect(fxaOAuthLogin).toHaveBeenCalledTimes(1);
+        expect(mockNavigate.mock.calls[0][0]).toBe('/pair');
+      },
+    },
+  ])(
+    'finishes as the legacy call when the code result arrives after Back for $name',
+    async ({ createIntegration, finished }) => {
+      jest
+        .spyOn(OAuthHooksModule, 'useFinishOAuthFlowHandler')
+        .mockReturnValue({
+          finishOAuthFlowHandler: jest
+            .fn()
+            .mockResolvedValue(MOCK_OAUTH_FLOW_HANDLER_RESPONSE),
+          oAuthDataError: null,
+        });
+      jest
+        .spyOn(OAuthHooksModule, 'useOAuthKeysCheck')
+        .mockReturnValue({ oAuthKeysCheckError: null });
+      const integration = createIntegration() as Integration;
+      let verification: PromiseWithResolvers<void>;
+      const { off, on } = await runBoth(
+        () => {
+          verification = Promise.withResolvers<void>();
+          mockVerifySession.mockReturnValue(verification.promise);
+          renderInSigninMachine(
+            <SigninTokenCodeContainer integration={integration} />,
+            {
+              navigate: mockNavigate,
+              entry: { pathname: '/signin_token_code', state: SIGNIN_STATE },
+            }
+          );
+        },
+        async () => {
+          await submitCode();
+          await leavePage();
+          expect(
+            screen.queryByLabelText('Enter 6-digit code')
+          ).not.toBeInTheDocument();
+          await act(async () => verification.resolve());
+        },
+        finished
+      );
+      expect(on).toEqual(off);
+    }
+  );
 
   it('STATE_LOST navigates to the index when the sign-in state is missing', async () => {
     const integration = createMockSigninWebIntegration() as Integration;

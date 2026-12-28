@@ -80,6 +80,7 @@ export const Subject = ({
   integration = createMockWebIntegration(),
   verificationReason = undefined,
   onSessionVerified = async () => {},
+  totpRedirected = { current: false },
   signinState,
 }: Partial<SigninTokenCodeProps> & {
   verificationReason?: VerificationReasons;
@@ -90,6 +91,7 @@ export const Subject = ({
         finishOAuthFlowHandler,
         integration,
         onSessionVerified,
+        totpRedirected,
       }}
       signinState={
         signinState ??

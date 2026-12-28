@@ -58,6 +58,7 @@ const SigninTokenCodeContainer = ({
       ? machine.send
       : undefined;
   const redirectSent = useRef(false);
+  const totpRedirected = useRef(false);
   /** Sends at most one redirect. False means the machine cannot take it, so the caller navigates. */
   const sendRedirect = useCallback(
     (...args: Parameters<AuthMachineContextValue['send']>) => {
@@ -180,6 +181,7 @@ const SigninTokenCodeContainer = ({
   // Redirect if 2FA is set up for the account but session is not TOTP verified
   useEffect(() => {
     if (totpVerified && signinState) {
+      totpRedirected.current = true;
       if (!sendRedirect({ type: 'TOTP_DETECTED' }, { signinState })) {
         navigateWithQuery('/signin_totp_code', {
           state: signinState,
@@ -251,6 +253,7 @@ const SigninTokenCodeContainer = ({
         keyFetchToken,
         unwrapBKey,
         onSessionVerified,
+        totpRedirected,
         setCurrentSplitLayout,
       }}
     />
