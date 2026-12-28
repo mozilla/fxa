@@ -175,7 +175,7 @@ describe.each([
 
       afterEach(() => {
         if (machineOn) expect(legacyNavigates(mockNavigate)).toEqual([]);
-        // Only a sent event sets this attribute.
+        // The attribute shows the route state too, so it proves only that the machine is on.
         expect('authMachineState' in document.documentElement.dataset).toBe(
           machineOn
         );

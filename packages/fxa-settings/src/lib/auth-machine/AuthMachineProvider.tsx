@@ -27,10 +27,11 @@ const MAX_ROUNDS = 5;
 
 export interface AuthMachineContextValue {
   state: AuthMachineState | null;
+  /** `handled` is false when the machine dropped the event and ran no effect. */
   send: (
     event: AuthMachineEvent,
     secrets?: AuthSecrets
-  ) => Promise<Pick<EffectResult, 'error'>>;
+  ) => Promise<Pick<EffectResult, 'error'> & { handled: boolean }>;
 }
 
 export const AuthMachineContext = createContext<AuthMachineContextValue | null>(
@@ -109,13 +110,24 @@ export const AuthMachineProvider = ({
     };
   }, [hasActiveSlice, flowKeys]);
 
+  const stateName = state?.name;
+  // `flowKeys` and `sent`: the cleanup above and a late `send` change the attribute without a new name.
+  useEffect(() => {
+    const { dataset } = document.documentElement;
+    if (stateName) {
+      dataset.authMachineState = stateName;
+    } else {
+      delete dataset.authMachineState;
+    }
+  }, [stateName, flowKeys, sent]);
+
   const send = useCallback<AuthMachineContextValue['send']>(
     async (event, secrets = {}) => {
       const { activeSlices, facts, env, location } = latest.current;
       let current = latest.current.state;
       let nextEvent = event;
       for (let round = 0; round < MAX_ROUNDS; round++) {
-        if (!current) return {};
+        if (!current) return { handled: false };
         let slice: AuthMachineSlice | undefined;
         let transition = null;
         for (const candidate of activeSlices) {
@@ -125,7 +137,7 @@ export const AuthMachineProvider = ({
             break;
           }
         }
-        if (!slice || !transition) return {};
+        if (!slice || !transition) return { handled: round > 0 };
 
         current = transition.state;
         setSent({ location, state: current });
@@ -135,7 +147,7 @@ export const AuthMachineProvider = ({
           ? await slice.execute(transition, nextEvent, secrets, env)
           : await runEffects(transition.effects, secrets, env);
         const error = result.error ?? transition.error;
-        if (error || !result.followUp) return { error };
+        if (error || !result.followUp) return { error, handled: true };
         nextEvent = result.followUp;
       }
       throw new Error(`Auth machine follow-up events exceeded ${MAX_ROUNDS}`);
