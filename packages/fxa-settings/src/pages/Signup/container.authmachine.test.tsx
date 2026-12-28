@@ -187,6 +187,19 @@ describe('SignupContainer with the signup auth-machine flow', () => {
       expect(on.calls).toEqual([['/', { state: undefined, replace: false }]]);
       expect(on.machineState).toBe('signup.done');
     });
+
+    it('S3: navigates to / and sends no account status request without an email', async () => {
+      mockQueryParams(undefined);
+      mockAuthClient.accountStatusByEmail.mockResolvedValue({ exists: false });
+
+      const off = await navigateCalls(integration, path, false);
+      const on = await navigateCalls(integration, path, true);
+
+      expect(off.calls).toEqual([['/']]);
+      expect(on.calls).toEqual([['/', { state: undefined, replace: false }]]);
+      expect(on.machineState).toBe('signup.done');
+      expect(mockAuthClient.accountStatusByEmail).not.toHaveBeenCalled();
+    });
   });
 
   describe('on a /signup/* route with no machine state', () => {
