@@ -499,6 +499,7 @@ describe('resetSlice', () => {
             type: 'NAVIGATE',
             to: '/reset_password_with_recovery_key_verified',
             state: { email },
+            replace: true,
             withQuery: true,
           },
         ]);

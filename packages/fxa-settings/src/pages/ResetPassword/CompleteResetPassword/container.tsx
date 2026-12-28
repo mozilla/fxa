@@ -228,7 +228,10 @@ const CompleteResetPasswordContainer = ({
           } as LocationState,
         });
       case '/reset_password_with_recovery_key_verified':
-        return navigateWithQuery(route, { state: { email: emailToUse } });
+        return navigateWithQuery(route, {
+          replace: true,
+          state: { email: emailToUse },
+        });
       case '/reset_password_verified':
         // For verified users with OAuth integration, navigate to confirmation page then to the relying party
         return navigateWithQuery(route, { replace: true });

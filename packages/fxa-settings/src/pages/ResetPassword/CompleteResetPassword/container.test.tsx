@@ -470,7 +470,7 @@ describe('CompleteResetPasswordContainer', () => {
       await waitFor(() => {
         expect(mockNavigateWithQuery).toHaveBeenCalledWith(
           '/reset_password_with_recovery_key_verified',
-          { state: { email: MOCK_EMAIL } }
+          { replace: true, state: { email: MOCK_EMAIL } }
         );
       });
     }
