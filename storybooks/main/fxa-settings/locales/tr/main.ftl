@@ -498,6 +498,7 @@ delete-sync-data-confirm-pwd-submit-button = Devam et
 
 delete-sync-data-step-2 = Adım 2/2
 delete-sync-data-heading = Eşitlenmiş veriler silinsin mi?
+delete-sync-data-content = Bu işlem, eşitlenmiş verilerinizi cihazlarınızdan değil, { -brand-mozilla } sunucularından siler. Eşitleme açıksa verileriniz yeniden { -brand-mozilla } sunucularına eşitlenir. Eşitleme işlemi giriş yaptığınız her yerde devam eder.
 delete-sync-data-this-device = { $deviceName } (bu cihaz)
 delete-sync-data-unknown-device = Bilinmeyen cihaz
 delete-sync-data-sign-out-heading = Veri eşitlemeyi durdurmak için çıkış yapın
@@ -773,6 +774,7 @@ delete-sync-data-back-button-title = Ayarlara dön
 delete-sync-data-success = Eşitlenmiş verileriniz { -brand-mozilla } sunucularından silindi.
 delete-sync-data-success-still-signed-in = Eşitlenmiş verileriniz { -brand-mozilla } sunucularından silindi. Giriş yapmış olduğunuz cihazlardaki veriler yeniden eşitlenecek.
 delete-sync-data-error = { -brand-mozilla } sunucularındaki eşitlenmiş verilerinizi silemedik. Daha sonra yeniden deneyin.
+delete-sync-data-sign-out-error = Eşitlenmiş verileriniz { -brand-mozilla } sunucularından silindi. Ancak bazı cihazlardaki oturumlarınız kapatılamadı. Daha sonra tekrar deneyin.
 
 
 display-name-page-title =
@@ -791,6 +793,7 @@ page-passkey-add-cancel = Vazgeç
 
 
 page-passkey-add-success = Geçiş anahtarı oluşturuldu
+page-passkey-add-error-system-v3 = Geçiş anahtarı kurulumu tamamlanamadı. Daha sonra tekrar deneyin.
 
 
 recent-activity-title = Son hesap etkinlikleri
@@ -1044,6 +1047,7 @@ se-remove-email =
 se-refresh-email =
     .title = E-postayı yenile
 se-unverified-2 = onaylanmamış
+se-unverified-3 = Onaylanmamış
 se-resend-code-2 = Onay gerekiyor. Onay kodu gelen kutunuzda ve spam klasörünüzde görünmüyorsa <button>tekrar gönderebilirsiniz</button>.
 se-make-primary = Birinci yap
 se-default-content = Birinci e-postanıza ulaşamasanız bile hesabınıza erişmenizi sağlar.
@@ -1138,17 +1142,22 @@ recovery-phone-number-ending-digits = { $lastFourPhoneNumber } ile biten numara
 oauth-error-1000 = Bir şeyler yanlış gitti. Lütfen bu sekmeyi kapatıp yeniden deneyin.
 
 
+passkey-registration-canceled-v3 = Geçiş anahtarı kurulumu iptal edildi. Tekrar deneyin.
+passkey-registration-error-try-again = Geçiş anahtarı kurulumu tamamlanamadı. Tekrar deneyin.
 passkey-registration-error-not-allowed-existing-v2 = Geçiş anahtarı kurulumu tamamlanamadı. Bu geçiş anahtarı zaten kayıtlı olabilir.
+passkey-registration-error-timeout-v2 = Geçiş anahtarı kurulumu zaman aşımına uğradı. Tekrar deneyin.
 passkey-registration-error-not-supported-v3 = Tarayıcınız ya da cihazınız geçiş anahtarlarını desteklemiyor olabilir.
 passkey-registration-error-not-supported-link = Daha fazla bilgi al
 passkey-registration-error-could-not-complete-v2 = Geçiş anahtarı kurulumu tamamlanamadı.
 passkey-registration-error-could-not-complete-link = Daha fazla bilgi alın
 passkey-registration-error-invalid-state-v2 = Geçiş anahtarı kurulumu tamamlanamadı. Bu geçiş anahtarı zaten kayıtlı.
+passkey-registration-error-constraint-v2 = Geçiş anahtarı kurulumu tamamlanamadı. Farklı bir kimlik doğrulayıcı ile tekrar deneyin.
 passkey-authentication-trouble-heading = Geçiş anahtarıyla giriş yapılamadı
 passkey-authentication-trouble-description = Yeniden deneyin veya farklı bir giriş yöntemi kullanın.
 passkey-authentication-trouble-link = Geçiş anahtarları nasıl kullanılır?
 passkey-authentication-error-timeout-v2 = Geçiş anahtarıyla giriş zaman aşımına uğradı. Yeniden deneyin.
 passkey-authentication-error-not-supported-v3 = Tarayıcınız ya da cihazınız geçiş anahtarlarını desteklemiyor olabilir.
+passkey-authentication-error-not-found-v2 = Geçiş anahtarı tanınamadı. Başka bir yöntemle giriş yapmayı deneyin.
 
 
 connect-another-device-signed-in-header = { -brand-firefox }’a giriş yaptınız
@@ -1187,6 +1196,7 @@ index-email-input =
     .label = E-posta adresinizi yazın
 index-account-delete-success = Hesap başarıyla silindi
 index-delete-sync-data-success = Eşitlenmiş verileriniz { -brand-mozilla } sunucularından silindi.
+index-delete-sync-data-success-still-signed-in = Eşitlenmiş verileriniz { -brand-mozilla } sunucularından silindi. Veriler, giriş yapmış olduğunuz cihazlarda yeniden eşitlenecek.
 index-email-bounced = Onay e-postanız geri döndü. E-posta adresinizi yanlış yazmış olabilir misiniz?
 
 
@@ -1197,6 +1207,10 @@ inline-passwordless-sync-setup-description = Daha hızlı giriş yapmak için bu
 inline-passwordless-sync-setup-enable-button = Geçiş anahtarını etkinleştir
 inline-passwordless-sync-setup-enabling = Etkinleştiriliyor…
 inline-passwordless-sync-setup-not-now-button = Şimdi değil
+inline-passwordless-sync-setup-success-alert-v2 = Bu geçiş anahtarı, eşitleme özellikli giriş için etkinleştirildi
+inline-passwordless-sync-setup-error-cancelled = Geçiş anahtarı doğrulaması tamamlanmadı
+inline-passwordless-sync-setup-error-cancelled-description = Daha sonra parola girmemek için geçiş anahtarınızı onaylayın.
+inline-passwordless-sync-setup-error-generic-v2 = Bu geçiş anahtarını eşitleme özellikli giriş için etkinleştiremedik. Bir sonraki oturum açışınızda şifrenizi girmeniz gerekecek.
 
 
 inline-recovery-key-setup-create-error = Hesap kurtarma anahtarınızı oluşturamadık. Lütfen daha sonra yeniden deneyin.
@@ -1210,6 +1224,7 @@ inline-recovery-key-setup-download-page-title = Hesap kurtarma anahtarını indi
 inline-recovery-key-setup-hint-page-title = Kurtarma anahtarı ipucu ekle
 inline-recovery-setup-choice-page-title = Kurtarma yöntemi seç
 inline-recovery-setup-download-codes-page-title = Yedek kodlarınızı kaydedin
+inline-recovery-setup-confirm-code-page-title = Yedek kodu onaylayın
 inline-recovery-setup-phone-number-page-title = Kurtarma telefonu ekle
 inline-recovery-setup-phone-code-page-title = Kurtarma telefonunu doğrula
 inline-recovery-setup-complete-page-title = İki aşamalı doğrulama açık
@@ -1232,6 +1247,8 @@ inline-totp-setup-security-code-placeholder = Kimlik doğrulama kodu
 inline-totp-setup-code-required-error = Kimlik doğrulama kodu gerekli
 tfa-qr-code-alt = Desteklenen uygulamalarda iki aşamalı doğrulamayı kurmak için { $code } kodunu kullanın.
 inline-totp-setup-page-title = İki aşamalı doğrulama
+inline-totp-setup-intro-page-title = İki aşamalı kimlik doğrulamayı kurun
+inline-totp-setup-enrol-page-title = Kimlik doğrulama uygulamanızı bağlayın
 
 
 page-not-found-heading = Sayfa bulunamadı
@@ -1243,6 +1260,7 @@ page-not-found-page-title = Sayfa bulunamadı
 pair-auth-allow-heading-text = Az önce { -brand-firefox }’a giriş yaptınız mı?
 pair-auth-allow-confirm-button = Evet, cihazı onayla
 pair-auth-allow-refuse-device-link = Giriş yapan siz değilseniz <a>parolanızı değiştirin</a>
+pair-auth-allow-page-title = { -brand-firefox } girişini onaylayın
 
 
 pair-auth-complete-heading = Cihaz bağlandı
@@ -1256,6 +1274,7 @@ pair-auth-complete-send-tab-heading = Sekme göndermeye hazırsınız
 pair-auth-complete-send-tab-device-connected = { $deviceOS } - { $deviceFamily } bağlandı.
 pair-auth-complete-send-tab-benefits = Açık sekmeleri, parolaları ve yer imlerini cihazlarınız arasında anında gönderebilirsiniz.
 pair-auth-complete-page-title = Cihaz bağlandı
+pair-auth-complete-send-tab-page-title = Sekme göndermeye hazır
 
 
 auth-totp-heading-w-default-service = <span>Hesap ayarlarına devam etmek için</span> kimlik doğrulama kodunu yazın
@@ -1309,6 +1328,7 @@ pair-download-step-scan-qr = <b>{ $stepNumber }. adım</b>: Bu QR kodunu mobil c
 pair-download-step-continue-sync = <b>{ $stepNumber }. adım</b>: { -brand-firefox }’u mobil cihazınızla eşitlemek için “Eşitlemeye devam et”i seçin.
 pair-continue-to-sync-button = Eşitlemeye devam et
 pair-choice-page-title = Başka bir cihaz bağla
+pair-choice-send-tab-page-title = Sekmeleri başka bir cihaza gönder
 pair-download-page-title = Mobil cihazlar için { -brand-firefox }’u indirin
 
 
@@ -1347,6 +1367,7 @@ pair-unsupported-desktop-firefox-fallback-page-title = Bir şeyler ters gitti
 pair2-authority-approve-sign-in-heading = Giriş onaylansın mı?
 pair2-authority-approve-sign-in-confirm-button = Evet, girişi onayla
 pair2-authority-approve-sign-in-change-password = Siz değil misiniz? <changePassword>Parolanızı değiştirin</changePassword>
+pair2-authority-approve-sign-in-page-title = Girişi onayla
 
 
 pair2-authority-continue-on-mobile-heading = Mobil cihazınızdan devam edin
@@ -1376,6 +1397,7 @@ pair2-authority-sync-success-page-title = Cihaz bağlandı
 
 
 pair2-authority-timeout-and-cancel-timeout-heading = Hâlâ cihaz bağlamak istiyor musunuz?
+pair2-authority-timeout-and-cancel-timeout-description = Zaman aşımına uğradık. Hâlâ mobil cihazınızı bağlamak ve { -brand-firefox } verilerinizi eşitlemek istiyorsanız yeniden deneyin.
 pair2-authority-timeout-and-cancel-cancelled-heading = Vazgeçildi
 pair2-authority-timeout-and-cancel-canceled-description = Fikrinizi değiştirirseniz veya başka bir cihaz bağlamak isterseniz yeniden deneyin.
 pair2-authority-timeout-and-cancel-try-again-button = Yeniden dene
@@ -1403,10 +1425,16 @@ pair2-supplicant-download-firefox-opening-button = { -brand-firefox } açılıyo
 pair2-supplicant-download-firefox-download-button = { -brand-firefox }’u indir
 pair2-supplicant-download-firefox-have-firefox-button = { -brand-firefox } zaten yüklü
 pair2-supplicant-download-firefox-learn-more-link = Daha fazla bilgi al
+pair2-supplicant-download-firefox-page-title = { -brand-firefox } tarayıcısını bu cihazda açın
+
+
+pair2-supplicant-connect-hint-page-title = Eşleştirmeyi uygulamada tamamlayın
 
 
 pair2-supplicant-ready-to-scan-heading = Cihaz bağlamak için
+pair2-supplicant-ready-to-scan-instruction = Bu mobil cihazı bağlamak için bilgisayarınızda { -brand-firefox } tarayıcısını açın ve <b>firefox.com/pair</b> adresine gidip ekrandaki talimatları izleyin.
 pair2-supplicant-ready-to-scan-learn-more-link = Daha fazla bilgi al
+pair2-supplicant-ready-to-scan-page-title = Taramaya hazır
 
 
 pair2-supplicant-sync-success-heading = Cihazınız bağlandı
@@ -1415,9 +1443,11 @@ pair2-supplicant-sync-success-page-title = Cihaz bağlandı
 
 
 pair2-supplicant-timeout-and-cancel-timeout-heading = Zaman aşımına uğradık
+pair2-supplicant-timeout-and-cancel-timeout-description = Mobil cihazınızı bağlamak ve { -brand-firefox } verilerinizi eşitlemek için bilgisayarınızdan <b>firefox.com/pair</b> adresine gidin.
 pair2-supplicant-timeout-and-cancel-cancelled-heading = Vazgeçildi
 pair2-supplicant-timeout-and-cancel-canceled-description = Dilediğiniz zaman cihaz bağlamak için bilgisayarınızdan <b>firefox.com/pair</b> adresini ziyaret edebilirsiniz.
 pair2-supplicant-timeout-and-cancel-signed-in-heading = Bu cihazdan zaten giriş yapılmış
+pair2-supplicant-timeout-and-cancel-signed-in-description = Masaüstü hesabınızı bağlanmak için bu cihazdaki { -brand-firefox } oturumunuzu kapatın. Ardından bilgisayarınızdan <b>firefox.com/pair</b> adresine giderek giriş yapın.
 pair2-supplicant-timeout-and-cancel-timeout-page-title = Bağlantı zaman aşımına uğradı
 pair2-supplicant-timeout-and-cancel-cancelled-page-title = Eşleştirme iptal edildi
 pair2-supplicant-timeout-and-cancel-signed-in-page-title = Cihaz zaten giriş yapmış
@@ -1479,6 +1509,7 @@ confirm-backup-code-reset-password-confirm-button = Onayla
 confirm-backup-code-reset-password-subheader = Yedek kimlik doğrulama kodunu yazın
 confirm-backup-code-reset-password-instruction = İki aşamalı doğrulamayı kurarken kaydettiğiniz tek kullanımlık kodlardan birini girin.
 confirm-backup-code-reset-password-locked-out-link = Hesabınız kilitlendi mi?
+confirm-backup-code-reset-password-page-title = Yedek bir kodla parolayı sıfırlayın
 
 
 confirm-reset-password-with-code-heading = E-postanızı kontrol edin
@@ -1487,6 +1518,7 @@ confirm-reset-password-code-input-group-label = 8 basamaklı kodu 10 dakika içi
 confirm-reset-password-otp-submit-button = Devam
 confirm-reset-password-otp-resend-code-button = Kodu yeniden gönder
 confirm-reset-password-otp-different-account-link = Farklı bir hesap kullan
+confirm-reset-password-with-code-page-title = Parolanızı sıfırlamak için e-postanızı kontrol edin
 
 
 confirm-totp-reset-password-header = Parolanızı sıfırlayın
@@ -1496,10 +1528,12 @@ confirm-totp-reset-password-trouble-code = Kod girerken sorun mu yaşıyorsunuz?
 confirm-totp-reset-password-confirm-button = Onayla
 confirm-totp-reset-password-input-label-v2 = 6 basamaklı kodu yazın
 confirm-totp-reset-password-use-different-account = Farklı bir hesap kullan
+confirm-totp-reset-password-page-title = İki aşamalı kimlik doğrulama ile parolayı sıfırlayın
 
 
 password-reset-flow-heading = Parolanızı sıfırlayın
 password-reset-forgot-heading = Parolanızı mı unuttunuz?
+password-reset-alternatives-body = <signInLink>{ -brand-google }, { -brand-apple } ya da geçiş anahtarıyla giriş yapmayı da deneyebilirsiniz.</signInLink> Alternatif olarak e-posta adresinizi girerseniz, parolanızı sıfırlamanız için size bir kod gönderebiliriz.
 password-reset-email-input =
     .label = E-posta adresinizi yazın
 password-reset-submit-button-2 = Devam et
@@ -1685,6 +1719,7 @@ signin-recovery-phone-page-title = Kurtarma telefonu ile giriş yap
 
 signin-reported-header = Desteğiniz için teşekkür ederiz
 signin-reported-message = Ekibimiz bilgilendirildi. Bu gibi raporlar, saldırganları dışarıda tutmamıza yardımcı oluyor.
+signin-reported-page-title = Giriş işlemi bildirildi
 
 
 signin-token-code-heading-2 = <span>{ -product-mozilla-account }</span> onay kodunuzu yazın
@@ -1701,6 +1736,7 @@ signin-token-code-resend-code-countdown =
 signin-token-code-required-error = Onay kodu gerekiyor
 signin-token-code-resend-error = Bir sorun oluştu. Yeni kod gönderilemedi.
 signin-token-code-instruction-desktop-relay = { -brand-firefox }, giriş yaptıktan sonra sizi e-posta maskesi kullanmaya yönlendirecektir.
+signin-token-code-page-title = Giriş işlemini e-posta koduyla onaylayın
 
 
 signin-totp-code-header = Giriş yap
@@ -1708,6 +1744,7 @@ signin-totp-code-subheader-v2 = İki aşamalı kimlik doğrulama kodunuzu yazın
 signin-totp-code-instruction-v4 = Giriş işleminizi onaylamak için <strong>kimlik doğrulama uygulamanızı</strong> kontrol edin.
 signin-totp-code-input-label-v4 = 6 basamaklı kodu yazın
 signin-totp-code-aal-banner-header = Neden kimliğinizi doğrulamanız isteniyor?
+signin-totp-code-aal-banner-content = İki aşamalı kimlik doğrulamayı hesabınızda etkinleştirdiniz; ancak bu cihazda henüz bir kod kullanarak giriş yapmadınız.
 signin-totp-code-aal-sign-out = Bu cihazdaki oturumu kapat
 signin-totp-code-aal-sign-out-error = Üzgünüz, çıkış yapılırken bir sorun oluştu
 signin-totp-code-confirm-button = Onayla
@@ -1715,6 +1752,7 @@ signin-totp-code-other-account-link = Farklı bir hesap kullan
 signin-totp-code-recovery-code-link = Kod girerken sorun mu yaşıyorsunuz?
 signin-totp-code-required-error = Kimlik doğrulama kodu gerekli
 signin-totp-code-desktop-relay = { -brand-firefox }, giriş yaptıktan sonra sizi e-posta maskesi kullanmaya yönlendirecektir.
+signin-totp-code-page-title = İki aşamalı kimlik doğrulama ile giriş yap
 
 
 signin-unblock-header = Bu girişe izin ver
@@ -1738,6 +1776,11 @@ confirm-signup-code-confirm-button = Onayla
 confirm-signup-code-sync-button = Eşitlemeyi başlat
 confirm-signup-code-code-expired = Kodun süresi mi doldu?
 confirm-signup-code-resend-code-link = E-posta ile yeni kod gönder.
+confirm-signup-code-resend-code-countdown =
+    { $seconds ->
+        [one] Yeni kodu { $seconds } saniye içinde e-postayla gönder
+       *[other] Yeni kodu { $seconds } saniye içinde e-postayla gönder
+    }
 confirm-signup-code-success-alert = Hesap başarıyla onaylandı
 confirm-signup-code-is-required-error = Onay kodu gerekli
 confirm-signup-code-desktop-relay = { -brand-firefox }, giriş yaptıktan sonra sizi e-posta maskesi kullanmaya yönlendirecektir.

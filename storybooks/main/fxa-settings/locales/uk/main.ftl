@@ -184,6 +184,9 @@ button-back-title = Назад
 recovery-key-pdf-download-error = На жаль, виникла проблема із завантаженням ключа відновлення облікового запису.
 
 
+button-passkey-signin = Увійти з ключем доступу
+
+
 datablock-download =
     .message = Завантажено
 datablock-copy =
@@ -346,6 +349,9 @@ password-strength-inline-min-length = Принаймні 8 символів
 password-strength-inline-not-email = Не ваша адреса електронної пошти
 password-strength-inline-not-common = Не загальновживаний пароль
 password-strength-inline-confirmed-must-match = Підтвердження відповідає новому паролю
+
+
+promo-qr-mobile-heading-treatment-g = З вашим телефоном це можна зробити простіше
 
 
 account-recovery-notification-cta = Створити
@@ -526,6 +532,10 @@ flow-setup-2fa-backup-code-confirm-button-finish = Завершити
 flow-setup-2fa-backup-code-dl-heading = Збережіть резервні коди автентифікації
 flow-setup-2fa-backup-code-dl-save-these-codes = Зберігайте їх у надійному місці, яке ви пам'ятаєте. Якщо у вас немає доступу до програми автентифікації, вам потрібно буде ввести код, щоб увійти.
 flow-setup-2fa-backup-code-dl-button-continue = Продовжити
+
+
+flow-setup-2fa-prompt-passkey-success-banner = Успішно виконано вхід з ключем доступу
+flow-setup-2fa-prompt-passkey-description = { $serviceName } також потребує двоетапної перевірки для вашого { -product-mozilla-account }. Після налаштування вона більше не знадобиться під час входу за допомогою ключа доступу.
 
 
 flow-setup-phone-confirm-code-heading = Введіть код підтвердження
@@ -715,6 +725,8 @@ recent-activity-account-recovery-codes-signin-complete = Вхід із кода�
 recent-activity-password-reset-otp-sent = Код підтвердження для відновлення пароля надіслано
 recent-activity-password-reset-otp-verified = Код підтвердження для відновлення пароля перевірено
 recent-activity-must-reset-password = Потрібне скидання пароля
+recent-activity-account-passkey-authentication-success = Виконано вхід з ключем доступу
+recent-activity-account-passkey-authentication-failure = Збій входу з ключем доступу
 recent-activity-unknown = Інші дії в обліковому записі
 
 
@@ -946,6 +958,10 @@ recovery-phone-number-ending-digits = Номер, що закінчується 
 oauth-error-1000 = Щось пішло не так. Закрийте цю вкладку і спробуйте знову.
 
 
+passkey-authentication-trouble-heading = Не вдалося увійти з ключем доступу
+passkey-authentication-error-not-found-v2 = Ключ доступу не розпізнано. Спробуйте ввійти іншим способом.
+
+
 connect-another-device-signed-in-header = Ви ввійшли до { -brand-firefox }
 connect-another-device-email-confirmed-banner = Електронну адресу підтверджено
 connect-another-device-signin-confirmed-banner = Вхід підтверджено
@@ -974,7 +990,7 @@ index-relay-subheader = Вкажіть адресу електронної по�
 index-subheader-with-servicename = Продовжити в { $serviceName }
 index-subheader-default = Перейти до налаштувань облікового запису
 index-cta = Зареєструватися або увійти
-index-account-info = { -product-mozilla-account } також відкриває доступ до інших продуктів { -brand-mozilla }, які захищають вашу приватність.
+index-account-info = { -product-mozilla-account(capitalization: "upper", case: "nom") } також відкриває доступ до інших продуктів { -brand-mozilla }, які захищають вашу приватність.
 index-email-input =
     .label = Введіть свою адресу електронної пошти
 index-account-delete-success = Обліковий запис успішно видалено
@@ -1101,6 +1117,7 @@ confirm-totp-reset-password-use-different-account = Використати ін�
 
 
 password-reset-flow-heading = Відновити свій пароль
+password-reset-alternatives-body = <signInLink>Спробуйте ввійти за допомогою { -brand-google }, { -brand-apple } або ключа доступу.</signInLink> Або введіть свою  адресу електронної пошти, і ми надішлемо вам код для скидання пароля.
 password-reset-email-input =
     .label = Адреса електронної пошти
 password-reset-submit-button-2 = Продовжити
