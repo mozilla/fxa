@@ -1,0 +1,10 @@
+{
+  "commit": "392311d7bbc4755fc2df1b0d8655328be5aee81b",
+  "summary": "feat(settings): report dropped auth machine events",
+  "description": "Because:\n\n* A page cannot tell a dropped auth machine event from a handled one.\n* data-auth-machine-state is stale or absent after Back or a reload.\n\nThis commit:\n\n* Makes send resolve handled: false when no slice takes the first event.\n* Adds useMachineSend, a stable send that stops when the page is gone.\n* Keeps data-auth-machine-state equal to the provider's current state.\n* Updates the tests that read the attribute as proof of an event.\n\nCloses FXA-15486",
+  "timestamp": 1798482874000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
