@@ -845,15 +845,23 @@ describe('toRemoteMetadata', () => {
       ipAddress: '127.0.0.1',
       deviceFamily: 'Firefox',
       deviceOS: 'iOS',
-      deviceName: 'Firefox',
+      deviceName: undefined,
     });
   });
 
-  it('prefers an explicit device name over the browser name', () => {
+  it('keeps a device name that was sent', () => {
     expect(toRemoteMetadata(REMOTE, "Dana's iPhone").deviceName).toBe(
       "Dana's iPhone"
     );
   });
+
+  // Without a name, the v2 card shows the operating system.
+  it.each([undefined, ''])(
+    'leaves the device name empty when %p is sent',
+    (deviceName) => {
+      expect(toRemoteMetadata(REMOTE, deviceName).deviceName).toBeUndefined();
+    }
+  );
 
   it('normalizes the OS name reported by the user agent', () => {
     const androidUa =
@@ -864,8 +872,7 @@ describe('toRemoteMetadata', () => {
     );
   });
 
-  // The channel server does not guarantee any of the sender fields, and a
-  // blank heading in the UI is worse than a generic one.
+  // The channel server does not guarantee any of the sender fields.
   it('falls back to Unknown when the user agent cannot be parsed', () => {
     expect(toRemoteMetadata({ ...REMOTE, ua: 'not-a-user-agent' })).toEqual({
       city: 'Vancouver',
@@ -874,7 +881,7 @@ describe('toRemoteMetadata', () => {
       ipAddress: '127.0.0.1',
       deviceFamily: 'Unknown',
       deviceOS: 'Unknown',
-      deviceName: 'Unknown',
+      deviceName: undefined,
     });
   });
 

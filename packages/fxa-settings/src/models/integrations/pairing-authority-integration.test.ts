@@ -591,7 +591,7 @@ describe('PairingAuthorityIntegration', () => {
           ipAddress: '127.0.0.1',
           deviceFamily: 'Firefox',
           deviceOS: 'Android',
-          deviceName: 'Firefox',
+          deviceName: undefined,
         });
       });
 

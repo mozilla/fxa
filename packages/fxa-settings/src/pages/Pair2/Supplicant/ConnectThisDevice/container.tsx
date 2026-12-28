@@ -68,7 +68,7 @@ export const ConnectThisDeviceContainer = ({
             city: integration.remoteMetadata?.city || 'Unknown',
             country: integration.remoteMetadata?.country || 'Unknown',
             deviceFamily: integration.remoteMetadata?.deviceFamily || 'Unknown',
-            deviceName: integration.remoteMetadata?.deviceName || 'Unknown',
+            deviceName: integration.remoteMetadata?.deviceName,
             deviceOS: integration.remoteMetadata?.deviceOS || 'Unknown',
             region: integration.remoteMetadata?.region || 'Unknown',
           });
