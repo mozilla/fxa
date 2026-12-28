@@ -136,14 +136,8 @@ firefox-promo-banner-switch-cta = K { -brand-firefox } přeńć
 footer-nav-label = Noha
 # Link to the Mozilla accounts help site
 footer-help-link = Pomoc
-# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
-footer-preferences-button = Rěč a drasta
-# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
-footer-preferences-button-language = Rěč
-# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+# Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = Drasta
-# Label for the group of theme choices: System, Light, Dark
-footer-theme-legend = Drasta
 
 ## FormPasswordInlineCriteria
 
@@ -273,10 +267,6 @@ signin-recovery-code-image-description =
     .aria-label = Dokument, kotryž schowany tekst wobsahuje.
 signin-totp-code-image-label =
     .aria-label = Grat ze schowanym 6-městnowym kodom.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Ilustracija za kontowy wobnowjenski kluč.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Ilustracija za kontowy wobnowjenski kluč.
@@ -290,12 +280,6 @@ recovery-phone-image-description =
     .aria-label = Mobilny grat, kotryž kod přez tekstowu zdźělenku dóstawa.
 recovery-phone-code-image-description =
     .aria-label = Kod je so na mobilnym graće přijał.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Mobilny grat z móžnosću, tekstowe zdźělenki SMS słać
-backup-authentication-codes-image-aria-label =
-    .aria-label = Gratowa wobrazowka z kodami
-sync-clouds-image-aria-label =
-    .aria-label = Mróčele ze synchronizaciskim symbolom
 confetti-falling-image-aria-label =
     .aria-label = Animěrowany padacy konfetti
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -404,6 +388,8 @@ pair-unsupported-hint-learn-more-link = Dalše informacije
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Hesłowe žadanja
 password-strength-long-instruction = Wubjerće mócne hesło, kotrež njejsće na druhich sydłach wužił. Dźiwajće na to, zo wěstotnym žadanjam wotpowěduje:
 password-strength-short-instruction = Wubjerće mócne hesło:
 password-strength-inline-min-length = Znajmjeńša 8 znamješkow

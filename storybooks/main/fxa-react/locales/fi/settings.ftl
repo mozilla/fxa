@@ -227,10 +227,6 @@ signin-recovery-code-image-description =
     .aria-label = Piilotettua tekstiä sisältävä asiakirja.
 signin-totp-code-image-label =
     .aria-label = Laite piilotetulla 6-numeroisella koodilla.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Tilin palautusavainta esittävä kuva.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Tilin palautusavainta esittävä kuva.
@@ -244,12 +240,6 @@ recovery-phone-image-description =
     .aria-label = Mobiililaite, joka vastaanottaa koodin tekstiviestillä.
 recovery-phone-code-image-description =
     .aria-label = Koodi vastaanotettu mobiililaitteeseen.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Mobiililaite tekstiviestitoiminnoilla
-backup-authentication-codes-image-aria-label =
-    .aria-label = Laitteen näyttö ja koodeja
-sync-clouds-image-aria-label =
-    .aria-label = Pilviä, joissa on synkronointikuvake
 # Aria label for the Firefox logo and wordmark shown together as a brand lockup
 firefox-wordmark-image-aria-label =
     .aria-label = { -brand-firefox }in logo
@@ -325,6 +315,8 @@ error-bad-request = Virheellinen pyyntö
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Salasanan vaatimukset
 password-strength-long-instruction = Valitse vahva salasana, jota et ole käyttänyt muilla sivustoilla. Varmista, että se täyttää turvallisuusvaatimukset:
 password-strength-short-instruction = Valitse vahva salasana:
 password-strength-inline-min-length = Vähintään 8 merkkiä

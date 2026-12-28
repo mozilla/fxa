@@ -132,14 +132,8 @@ firefox-promo-banner-switch-cta = Przejdź na { -brand-firefox(case: "acc") }
 footer-nav-label = Stopka
 # Link to the Mozilla accounts help site
 footer-help-link = Pomoc
-# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
-footer-preferences-button = Język i motyw
-# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
-footer-preferences-button-language = Język
-# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+# Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = Motyw
-# Label for the group of theme choices: System, Light, Dark
-footer-theme-legend = Motyw
 
 ## FormPasswordInlineCriteria
 
@@ -269,10 +263,6 @@ signin-recovery-code-image-description =
     .aria-label = Dokument zawierający ukryty tekst.
 signin-totp-code-image-label =
     .aria-label = Urządzenie z ukrytym sześciocyfrowym kodem.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Rysunek przedstawiający klucz odzyskiwania konta.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Rysunek przedstawiający klucz odzyskiwania konta.
@@ -286,12 +276,6 @@ recovery-phone-image-description =
     .aria-label = Telefon odbierający kod SMS-em.
 recovery-phone-code-image-description =
     .aria-label = Kod odebrany na telefonie.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Telefon z możliwością wysyłania i odbierania wiadomości SMS
-backup-authentication-codes-image-aria-label =
-    .aria-label = Ekran urządzenia z kodami
-sync-clouds-image-aria-label =
-    .aria-label = Chmury z ikoną synchronizacji
 confetti-falling-image-aria-label =
     .aria-label = Animowane spadające konfetti
 
@@ -373,6 +357,8 @@ pair-unsupported-hint-learn-more-link = Więcej informacji
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Wymagania względem hasła
 password-strength-long-instruction = Wybierz silne hasło, którego wcześniej nie używano na innych witrynach. Upewnij się, że spełnia ono wymagania bezpieczeństwa:
 password-strength-short-instruction = Wybierz silne hasło:
 password-strength-inline-min-length = Musi mieć co najmniej 8 znaków

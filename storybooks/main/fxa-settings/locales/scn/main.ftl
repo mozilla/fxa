@@ -170,8 +170,6 @@ signin-recovery-code-image-description =
     .aria-label = Ducumentu chi àvi testu ammucciatu
 signin-totp-code-image-label =
     .aria-label = Un dispusitivu c’un còdici a 6 cifri ammucciatu
-security-shield-aria-label =
-    .aria-label = Mmàggini chi riprisenta na chiavi di ricùpiru dû cuntu.
 recovery-key-image-aria-label =
     .aria-label = Mmàggini chi riprisenta na chiavi di ricùpiru dû cuntu.
 password-image-aria-label =
@@ -184,12 +182,6 @@ recovery-phone-image-description =
     .aria-label = Dispusitivu mòbbili chi ricivi un còdici pi SMS.
 recovery-phone-code-image-description =
     .aria-label = Còdici ricivutu d’un dispusitivu mòbbili.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Dispusitivu mòbbili chi po mannari SMS
-backup-authentication-codes-image-aria-label =
-    .aria-label = Schirmu dû dispusitivu cu còdici
-sync-clouds-image-aria-label =
-    .aria-label = Nèvuli cu na cona di sincrunizzazzioni
 
 
 inline-recovery-key-setup-signed-in-firefox-2 = Trasisti nne { -brand-firefox }.
@@ -230,6 +222,7 @@ remember-password-signin-link = Trasi
 error-bad-request = Dumanna nun vàlita
 
 
+password-strength-balloon-heading = Riquisiti dî chiavi
 password-strength-inline-min-length = Armenu 8 caràttari
 password-strength-inline-not-email = Nun cci àv’a èssiri u to nnirizzu di posta elittrònica
 password-strength-inline-not-common = Nun àv’a èssiri na chiavi cumuni

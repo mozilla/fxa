@@ -177,10 +177,7 @@ firefox-promo-banner-switch-cta = Перейти на { -brand-firefox }
 
 footer-nav-label = Нижний колонтитул
 footer-help-link = Справка
-footer-preferences-button = Язык и тема
-footer-preferences-button-language = Язык
 footer-preferences-button-theme = Тема
-footer-theme-legend = Тема
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -278,8 +275,6 @@ signin-recovery-code-image-description =
     .aria-label = Документ, содержащий скрытый текст.
 signin-totp-code-image-label =
     .aria-label = Устройство со скрытым 6-значным кодом.
-security-shield-aria-label =
-    .aria-label = Иллюстрация для представления ключа восстановления аккаунта.
 recovery-key-image-aria-label =
     .aria-label = Иллюстрация для представления ключа восстановления аккаунта.
 password-image-aria-label =
@@ -292,12 +287,6 @@ recovery-phone-image-description =
     .aria-label = Мобильное устройство, получающее код в виде текстового сообщения.
 recovery-phone-code-image-description =
     .aria-label = Код, полученный на мобильное устройство.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Мобильное устройство с возможностью отправки текстовых СМС-сообщений
-backup-authentication-codes-image-aria-label =
-    .aria-label = Экран устройства с кодами
-sync-clouds-image-aria-label =
-    .aria-label = Облака со значком синхронизации
 confetti-falling-image-aria-label =
     .aria-label = Анимированное падающее конфетти
 vpn-welcome-image-aria-label =
@@ -360,6 +349,7 @@ pair-unsupported-hint-step-sign-in = <b>Войдите</b>, а затем отс
 pair-unsupported-hint-learn-more-link = Подробнее
 
 
+password-strength-balloon-heading = Требования к паролю
 password-strength-long-instruction = Выберите надёжный пароль, который вы не использовали на других сайтах. Убедитесь, что он соответствует требованиям безопасности:
 password-strength-short-instruction = Выберите надёжный пароль:
 password-strength-inline-min-length = Не менее 8 символов

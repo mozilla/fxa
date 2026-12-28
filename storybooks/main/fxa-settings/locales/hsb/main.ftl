@@ -144,10 +144,7 @@ firefox-promo-banner-switch-cta = K { -brand-firefox } přeńć
 
 footer-nav-label = Noha
 footer-help-link = Pomoc
-footer-preferences-button = Rěč a drasta
-footer-preferences-button-language = Rěč
 footer-preferences-button-theme = Drasta
-footer-theme-legend = Drasta
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -245,8 +242,6 @@ signin-recovery-code-image-description =
     .aria-label = Dokument, kotryž schowany tekst wobsahuje.
 signin-totp-code-image-label =
     .aria-label = Grat ze schowanym 6-městnowym kodom.
-security-shield-aria-label =
-    .aria-label = Ilustracija za kontowy wobnowjenski kluč.
 recovery-key-image-aria-label =
     .aria-label = Ilustracija za kontowy wobnowjenski kluč.
 password-image-aria-label =
@@ -259,12 +254,6 @@ recovery-phone-image-description =
     .aria-label = Mobilny grat, kotryž kod přez tekstowu zdźělenku dóstawa.
 recovery-phone-code-image-description =
     .aria-label = Kod je so na mobilnym graće přijał.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Mobilny grat z móžnosću, tekstowe zdźělenki SMS słać
-backup-authentication-codes-image-aria-label =
-    .aria-label = Gratowa wobrazowka z kodami
-sync-clouds-image-aria-label =
-    .aria-label = Mróčele ze synchronizaciskim symbolom
 confetti-falling-image-aria-label =
     .aria-label = Animěrowany padacy konfetti
 vpn-welcome-image-aria-label =
@@ -327,6 +316,7 @@ pair-unsupported-hint-step-sign-in = <b>Přizjewće so</b> a skenujće potom kod
 pair-unsupported-hint-learn-more-link = Dalše informacije
 
 
+password-strength-balloon-heading = Hesłowe žadanja
 password-strength-long-instruction = Wubjerće mócne hesło, kotrež njejsće na druhich sydłach wužił. Dźiwajće na to, zo wěstotnym žadanjam wotpowěduje:
 password-strength-short-instruction = Wubjerće mócne hesło:
 password-strength-inline-min-length = Znajmjeńša 8 znamješkow

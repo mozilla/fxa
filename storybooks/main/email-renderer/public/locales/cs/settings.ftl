@@ -133,14 +133,8 @@ firefox-promo-banner-switch-cta = Přejít na { -brand-firefox(case: "acc") }
 footer-nav-label = Patička
 # Link to the Mozilla accounts help site
 footer-help-link = Nápověda
-# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
-footer-preferences-button = Jazyk a vzhled
-# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
-footer-preferences-button-language = Jazyk
-# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+# Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = Vzhled
-# Label for the group of theme choices: System, Light, Dark
-footer-theme-legend = Vzhled
 
 ## FormPasswordInlineCriteria
 
@@ -270,10 +264,6 @@ signin-recovery-code-image-description =
     .aria-label = Dokument, který obsahuje skrytý text.
 signin-totp-code-image-label =
     .aria-label = Zařízení se skrytým 6místným kódem.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Ilustrace představující klíč pro obnovení účtu.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Ilustrace představující klíč pro obnovení účtu.
@@ -287,12 +277,6 @@ recovery-phone-image-description =
     .aria-label = Mobilní zařízení, které přijímá kód prostřednictvím textové zprávy.
 recovery-phone-code-image-description =
     .aria-label = Kód byl přijat na mobilní zařízení.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Mobilní zařízení s možností zasílání SMS zpráv
-backup-authentication-codes-image-aria-label =
-    .aria-label = Obrazovka zařízení s kódy
-sync-clouds-image-aria-label =
-    .aria-label = Mraky s ikonou synchronizace
 confetti-falling-image-aria-label =
     .aria-label = Animované padající konfety
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -401,6 +385,8 @@ pair-unsupported-hint-learn-more-link = Zjistit více
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Požadavky na heslo
 password-strength-long-instruction = Zvolte si silné heslo, které jste na jiných stránkách ještě nepoužívali. Ujistěte se, že splňuje bezpečnostní požadavky:
 password-strength-short-instruction = Zvolte silné heslo:
 password-strength-inline-min-length = Alespoň 8 znaků

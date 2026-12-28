@@ -264,10 +264,7 @@ firefox-promo-banner-switch-cta = Preklopi na { -brand-firefox(sklon: "tozilnik"
 
 footer-nav-label = Noga
 footer-help-link = Pomoč
-footer-preferences-button = Jezik in tema
-footer-preferences-button-language = Jezik
 footer-preferences-button-theme = Tema
-footer-theme-legend = Tema
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -365,8 +362,6 @@ signin-recovery-code-image-description =
     .aria-label = Dokument, ki vsebuje skrito besedilo.
 signin-totp-code-image-label =
     .aria-label = Naprava s skrito 6-mestno kodo.
-security-shield-aria-label =
-    .aria-label = Slika, ki predstavlja ključ za obnovitev računa.
 recovery-key-image-aria-label =
     .aria-label = Slika, ki predstavlja ključ za obnovitev računa.
 password-image-aria-label =
@@ -379,12 +374,6 @@ recovery-phone-image-description =
     .aria-label = Mobilnik, ki prejme sporočilo s kodo.
 recovery-phone-code-image-description =
     .aria-label = Koda, prejeta na mobilno napravo.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Mobilnik z možnostjo prejemanja sporočil SMS
-backup-authentication-codes-image-aria-label =
-    .aria-label = Zaslon naprave s kodami
-sync-clouds-image-aria-label =
-    .aria-label = Oblaki z ikono za sinhronizacijo
 confetti-falling-image-aria-label =
     .aria-label = Animirani padajoči konfeti
 vpn-welcome-image-aria-label =
@@ -447,6 +436,7 @@ pair-unsupported-hint-step-sign-in = <b>Prijavite se</b> in preberite kodo
 pair-unsupported-hint-learn-more-link = Več o tem
 
 
+password-strength-balloon-heading = Zahteve za geslo
 password-strength-long-instruction = Izberite močno geslo, ki ga ne uporabljate na drugih spletnih mestih. Zagotovite, da ustreza varnostnim zahtevam:
 password-strength-short-instruction = Izberite močno geslo:
 password-strength-inline-min-length = vsebuje vsaj 8 znakov

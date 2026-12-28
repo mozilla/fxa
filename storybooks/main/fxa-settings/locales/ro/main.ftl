@@ -175,10 +175,7 @@ firefox-promo-banner-switch-cta = Treci pe { -brand-firefox }
 
 footer-nav-label = Subsol
 footer-help-link = Ajutor
-footer-preferences-button = Limbă și temă
-footer-preferences-button-language = Limbă
 footer-preferences-button-theme = Temă
-footer-theme-legend = Temă
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -276,8 +273,6 @@ signin-recovery-code-image-description =
     .aria-label = Document care conține text ascuns.
 signin-totp-code-image-label =
     .aria-label = Un dispozitiv cu un cod ascuns de 6 cifre.
-security-shield-aria-label =
-    .aria-label = Ilustrație care reprezintă o cheie de recuperare a contului.
 recovery-key-image-aria-label =
     .aria-label = Ilustrație care reprezintă o cheie de recuperare a contului.
 password-image-aria-label =
@@ -290,12 +285,6 @@ recovery-phone-image-description =
     .aria-label = Dispozitiv mobil care primește un cod prin mesaj text.
 recovery-phone-code-image-description =
     .aria-label = Cod primit pe un dispozitiv mobil.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Dispozitiv mobil cu funcții de trimitere mesaje text SMS
-backup-authentication-codes-image-aria-label =
-    .aria-label = Ecranul dispozitivului cu coduri
-sync-clouds-image-aria-label =
-    .aria-label = Nori cu o pictogramă de sincronizare
 confetti-falling-image-aria-label =
     .aria-label = Confeti animate care cad
 vpn-welcome-image-aria-label =

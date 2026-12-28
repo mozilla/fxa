@@ -142,10 +142,7 @@ firefox-promo-banner-switch-cta = { -brand-firefox }’a geçin
 
 footer-nav-label = Altbilgi
 footer-help-link = Yardım
-footer-preferences-button = Dil ve tema
-footer-preferences-button-language = Dil
 footer-preferences-button-theme = Tema
-footer-theme-legend = Tema
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -243,8 +240,6 @@ signin-recovery-code-image-description =
     .aria-label = Gizli metin içeren belge.
 signin-totp-code-image-label =
     .aria-label = 6 basamaklı gizli kodu olan bir cihaz.
-security-shield-aria-label =
-    .aria-label = Bir hesap kurtarma anahtarını betimleyen resim.
 recovery-key-image-aria-label =
     .aria-label = Bir hesap kurtarma anahtarını betimleyen resim.
 password-image-aria-label =
@@ -257,12 +252,6 @@ recovery-phone-image-description =
     .aria-label = Kısa mesajla kod alan bir mobil cihaz.
 recovery-phone-code-image-description =
     .aria-label = Bir mobil cihaza ulaşan kod.
-backup-recovery-phone-image-aria-label =
-    .aria-label = SMS mesajı özelliğine sahip mobil cihaz
-backup-authentication-codes-image-aria-label =
-    .aria-label = Kodlar görünen cihaz ekranı
-sync-clouds-image-aria-label =
-    .aria-label = Eşitleme simgesi olan bulutlar
 confetti-falling-image-aria-label =
     .aria-label = Düşen konfeti animasyonu
 vpn-welcome-image-aria-label =
@@ -324,6 +313,7 @@ pair-unsupported-hint-step-sign-in = <b>Giriş yapın</b>, ardından kodu taray�
 pair-unsupported-hint-learn-more-link = Daha fazla bilgi al
 
 
+password-strength-balloon-heading = Parola gereksinimleri
 password-strength-long-instruction = Başka sitelerde kullanmadığınız, güçlü bir parola seçin. Güvenlik gereksinimlerini karşıladığından emin olun:
 password-strength-short-instruction = Güçlü bir parola seçin:
 password-strength-inline-min-length = En az 8 karakter

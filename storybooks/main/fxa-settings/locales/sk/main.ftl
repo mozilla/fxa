@@ -287,10 +287,7 @@ firefox-promo-banner-switch-cta = Prejsť na { -brand-firefox(case: "acc") }
 
 footer-nav-label = Päta
 footer-help-link = Pomocník
-footer-preferences-button = Jazyk a téma vzhľadu
-footer-preferences-button-language = Jazyk
 footer-preferences-button-theme = Téma vzhľadu
-footer-theme-legend = Téma vzhľadu
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -388,8 +385,6 @@ signin-recovery-code-image-description =
     .aria-label = Dokument, ktorý obsahuje skrytý text.
 signin-totp-code-image-label =
     .aria-label = Zariadenie so skrytým šesťmiestnym kódom.
-security-shield-aria-label =
-    .aria-label = Obrázok predstavujúci kľúč na obnovenie účtu.
 recovery-key-image-aria-label =
     .aria-label = Obrázok predstavujúci kľúč na obnovenie účtu.
 password-image-aria-label =
@@ -402,12 +397,6 @@ recovery-phone-image-description =
     .aria-label = Mobilné zariadenie, ktoré prijíma kód prostredníctvom textovej správy.
 recovery-phone-code-image-description =
     .aria-label = Kód prijatý na mobilné zariadenie.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Mobilné zariadenie s možnosťou textových správ SMS
-backup-authentication-codes-image-aria-label =
-    .aria-label = Obrazovka zariadenia s kódmi
-sync-clouds-image-aria-label =
-    .aria-label = Oblaky s ikonou synchronizácie
 confetti-falling-image-aria-label =
     .aria-label = Animované padajúce konfety
 vpn-welcome-image-aria-label =
@@ -470,6 +459,7 @@ pair-unsupported-hint-step-sign-in = <b>Prihláste sa</b> a potom naskenujte kó
 pair-unsupported-hint-learn-more-link = Ďalšie informácie
 
 
+password-strength-balloon-heading = Požiadavky na heslo
 password-strength-long-instruction = Zvoľte si silné heslo, ktoré ste ešte nepoužívali na iných stránkach. Uistite sa, že spĺňa bezpečnostné požiadavky:
 password-strength-short-instruction = Zvoľte si silné heslo:
 password-strength-inline-min-length = Minimálne 8 znakov

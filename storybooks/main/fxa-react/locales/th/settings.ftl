@@ -209,10 +209,6 @@ signin-recovery-code-image-description =
     .aria-label = เอกสารที่มีข้อความที่ซ่อนอยู่
 signin-totp-code-image-label =
     .aria-label = อุปกรณ์ที่มีรหัส 6 หลักซ่อนอยู่
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = ภาพประกอบที่สื่อถึงคีย์กู้คืนบัญชี
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = ภาพประกอบที่สื่อถึงคีย์กู้คืนบัญชี
@@ -226,12 +222,6 @@ recovery-phone-image-description =
     .aria-label = อุปกรณ์มือถือที่รับรหัสจากข้อความตัวอักษร
 recovery-phone-code-image-description =
     .aria-label = รหัสที่ได้รับบนอุปกรณ์มือถือ
-backup-recovery-phone-image-aria-label =
-    .aria-label = อุปกรณ์มือถือที่มีความสามารถในการส่งข้อความ SMS
-backup-authentication-codes-image-aria-label =
-    .aria-label = หน้าจออุปกรณ์ที่แสดงรหัส
-sync-clouds-image-aria-label =
-    .aria-label = ก้อนเมฆที่มีไอคอนซิงค์
 confetti-falling-image-aria-label =
     .aria-label = ภาพเคลื่อนไหวของเศษกระดาษสีที่โปรยปราย
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -309,6 +299,8 @@ error-bad-request = คำขอไม่ถูกต้อง
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = ข้อกำหนดรหัสผ่าน
 password-strength-long-instruction = เลือกใช้รหัสผ่านที่ปลอดภัยและไม่เคยใช้ในไซต์อื่นมาก่อน ตรวจสอบให้แน่ใจว่าตรงตามข้อกำหนดด้านความปลอดภัย:
 password-strength-short-instruction = เลือกใช้รหัสผ่านที่ปลอดภัย:
 password-strength-inline-min-length = อย่างน้อย 8 ตัวอักษร

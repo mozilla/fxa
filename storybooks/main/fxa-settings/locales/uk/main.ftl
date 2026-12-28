@@ -287,8 +287,6 @@ signin-recovery-code-image-description =
     .aria-label = Документ, який містить прихований текст.
 signin-totp-code-image-label =
     .aria-label = Пристрій з прихованим 6-значним кодом.
-security-shield-aria-label =
-    .aria-label = Ілюстрація ключа відновлення облікового запису.
 recovery-key-image-aria-label =
     .aria-label = Ілюстрація ключа відновлення облікового запису.
 password-image-aria-label =
@@ -301,10 +299,6 @@ recovery-phone-image-description =
     .aria-label = Мобільний пристрій, який отримує код у текстовому повідомленні.
 recovery-phone-code-image-description =
     .aria-label = Код, отриманий на мобільному пристрої.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Мобільний пристрій з можливістю надсилання SMS-повідомлень
-backup-authentication-codes-image-aria-label =
-    .aria-label = Екран пристрою з кодами
 
 
 inline-recovery-key-setup-signed-in-firefox-2 = Ви ввійшли в { -brand-firefox }.
@@ -345,6 +339,7 @@ remember-password-signin-link = Увійти
 error-bad-request = Неправильний запит
 
 
+password-strength-balloon-heading = Вимоги до пароля
 password-strength-inline-min-length = Принаймні 8 символів
 password-strength-inline-not-email = Не ваша адреса електронної пошти
 password-strength-inline-not-common = Не загальновживаний пароль

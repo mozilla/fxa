@@ -130,14 +130,8 @@ firefox-promo-banner-switch-cta = Mudar para { -brand-firefox }
 footer-nav-label = Rodapé
 # Link to the Mozilla accounts help site
 footer-help-link = Ajuda
-# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
-footer-preferences-button = Idioma e tema
-# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
-footer-preferences-button-language = Idioma
-# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+# Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = Tema
-# Label for the group of theme choices: System, Light, Dark
-footer-theme-legend = Tema
 
 ## FormPasswordInlineCriteria
 
@@ -267,10 +261,6 @@ signin-recovery-code-image-description =
     .aria-label = Documento que contém texto oculto.
 signin-totp-code-image-label =
     .aria-label = Um dispositivo com um código oculto de 6 dígitos.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Ilustração para representar uma chave de recuperação da conta.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Ilustração para representar uma chave de recuperação da conta.
@@ -284,12 +274,6 @@ recovery-phone-image-description =
     .aria-label = Dispositivo móvel que recebe um código por mensagem de texto.
 recovery-phone-code-image-description =
     .aria-label = Código recebido num dispositivo móvel.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Dispositivo móvel com capacidades de mensagem de texto SMS
-backup-authentication-codes-image-aria-label =
-    .aria-label = Ecrã de dispositivo com códigos
-sync-clouds-image-aria-label =
-    .aria-label = Nuvens com um ícone de sincronização
 confetti-falling-image-aria-label =
     .aria-label = Animação de confetes a cair
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -398,6 +382,8 @@ pair-unsupported-hint-learn-more-link = Saber mais
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Requisitos da palavra-passe
 password-strength-long-instruction = Escolha uma palavra-passe forte que não tenha utilizado noutros sites. Certifique-se que cumpre os requisitos de segurança:
 password-strength-short-instruction = Escolha uma palavra-passe forte:
 password-strength-inline-min-length = Pelo menos 8 caracteres

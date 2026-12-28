@@ -130,10 +130,7 @@ firefox-promo-banner-switch-cta = { -brand-firefox }로 전환
 
 footer-nav-label = 푸터
 footer-help-link = 도움말
-footer-preferences-button = 언어와 테마
-footer-preferences-button-language = 언어
 footer-preferences-button-theme = 테마
-footer-theme-legend = 테마
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -231,8 +228,6 @@ signin-recovery-code-image-description =
     .aria-label = 숨겨진 텍스트가 포함된 문서입니다.
 signin-totp-code-image-label =
     .aria-label = 6자리 코드가 숨겨져 있는 기기입니다.
-security-shield-aria-label =
-    .aria-label = 계정 복구 키를 나타내는 그림입니다.
 recovery-key-image-aria-label =
     .aria-label = 계정 복구 키를 나타내는 그림입니다.
 password-image-aria-label =
@@ -245,12 +240,6 @@ recovery-phone-image-description =
     .aria-label = 문자 메시지로 코드를 받는 모바일 기기.
 recovery-phone-code-image-description =
     .aria-label = 모바일 기기로 받은 코드.
-backup-recovery-phone-image-aria-label =
-    .aria-label = SMS 문자 메시지 기능이 있는 모바일 기기
-backup-authentication-codes-image-aria-label =
-    .aria-label = 코드가 있는 기기 화면
-sync-clouds-image-aria-label =
-    .aria-label = 동기화 아이콘이 있는 구름
 confetti-falling-image-aria-label =
     .aria-label = 움직이며 떨어지는 색종이 조각
 vpn-welcome-image-aria-label =
@@ -313,6 +302,7 @@ pair-unsupported-hint-step-sign-in = <b>로그인</b> 후, 코드 스캔
 pair-unsupported-hint-learn-more-link = 더 알아보기
 
 
+password-strength-balloon-heading = 비밀번호 요구 사항
 password-strength-long-instruction = 다른 사이트에서 사용하지 않는 강력한 비밀번호를 선택하세요. 보안 요구사항을 충족하는지 확인 하세요:
 password-strength-short-instruction = 강력한 비밀번호 사용:
 password-strength-inline-min-length = 최소 8자 이상

@@ -136,14 +136,8 @@ firefox-promo-banner-switch-cta = Preklopi na { -brand-firefox(sklon: "tozilnik"
 footer-nav-label = Noga
 # Link to the Mozilla accounts help site
 footer-help-link = Pomoč
-# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
-footer-preferences-button = Jezik in tema
-# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
-footer-preferences-button-language = Jezik
-# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+# Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = Tema
-# Label for the group of theme choices: System, Light, Dark
-footer-theme-legend = Tema
 
 ## FormPasswordInlineCriteria
 
@@ -273,10 +267,6 @@ signin-recovery-code-image-description =
     .aria-label = Dokument, ki vsebuje skrito besedilo.
 signin-totp-code-image-label =
     .aria-label = Naprava s skrito 6-mestno kodo.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Slika, ki predstavlja ključ za obnovitev računa.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Slika, ki predstavlja ključ za obnovitev računa.
@@ -290,12 +280,6 @@ recovery-phone-image-description =
     .aria-label = Mobilnik, ki prejme sporočilo s kodo.
 recovery-phone-code-image-description =
     .aria-label = Koda, prejeta na mobilno napravo.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Mobilnik z možnostjo prejemanja sporočil SMS
-backup-authentication-codes-image-aria-label =
-    .aria-label = Zaslon naprave s kodami
-sync-clouds-image-aria-label =
-    .aria-label = Oblaki z ikono za sinhronizacijo
 confetti-falling-image-aria-label =
     .aria-label = Animirani padajoči konfeti
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -404,6 +388,8 @@ pair-unsupported-hint-learn-more-link = Več o tem
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Zahteve za geslo
 password-strength-long-instruction = Izberite močno geslo, ki ga ne uporabljate na drugih spletnih mestih. Zagotovite, da ustreza varnostnim zahtevam:
 password-strength-short-instruction = Izberite močno geslo:
 password-strength-inline-min-length = vsebuje vsaj 8 znakov

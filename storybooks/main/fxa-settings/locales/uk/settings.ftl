@@ -176,10 +176,6 @@ signin-recovery-code-image-description =
     .aria-label = Документ, який містить прихований текст.
 signin-totp-code-image-label =
     .aria-label = Пристрій з прихованим 6-значним кодом.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Ілюстрація ключа відновлення облікового запису.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Ілюстрація ключа відновлення облікового запису.
@@ -193,10 +189,6 @@ recovery-phone-image-description =
     .aria-label = Мобільний пристрій, який отримує код у текстовому повідомленні.
 recovery-phone-code-image-description =
     .aria-label = Код, отриманий на мобільному пристрої.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Мобільний пристрій з можливістю надсилання SMS-повідомлень
-backup-authentication-codes-image-aria-label =
-    .aria-label = Екран пристрою з кодами
 
 ## InlineRecoveryKeySetupCreate component
 ## Users see this view when we prompt them to generate an account recovery key
@@ -267,6 +259,8 @@ error-bad-request = Неправильний запит
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Вимоги до пароля
 password-strength-inline-min-length = Принаймні 8 символів
 password-strength-inline-not-email = Не ваша адреса електронної пошти
 password-strength-inline-not-common = Не загальновживаний пароль

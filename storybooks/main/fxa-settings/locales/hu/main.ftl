@@ -175,10 +175,7 @@ firefox-promo-banner-switch-cta = Váltás erre: { -brand-firefox }
 
 footer-nav-label = Lábléc
 footer-help-link = Súgó
-footer-preferences-button = Nyelv és téma
-footer-preferences-button-language = Nyelv
 footer-preferences-button-theme = Téma
-footer-theme-legend = Téma
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -276,8 +273,6 @@ signin-recovery-code-image-description =
     .aria-label = Rejtett szöveget tartalmazó dokumentum.
 signin-totp-code-image-label =
     .aria-label = Egy eszköz egy rejtett 6 számjegyű kóddal.
-security-shield-aria-label =
-    .aria-label = Az illusztráció egy fiók-helyreállítási kulcsot reprezentál.
 recovery-key-image-aria-label =
     .aria-label = Az illusztráció egy fiók-helyreállítási kulcsot reprezentál.
 password-image-aria-label =
@@ -290,12 +285,6 @@ recovery-phone-image-description =
     .aria-label = Mobileszköz, amely kódot kap SMS-ben.
 recovery-phone-code-image-description =
     .aria-label = Mobileszközön kapott kód.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Mobileszköz SMS lehetőséggel
-backup-authentication-codes-image-aria-label =
-    .aria-label = Eszközképernyő kódokkal
-sync-clouds-image-aria-label =
-    .aria-label = Felhők egy szinkronizálási ikonnal
 confetti-falling-image-aria-label =
     .aria-label = Animált hulló konfetti
 vpn-welcome-image-aria-label =
@@ -358,6 +347,7 @@ pair-unsupported-hint-step-sign-in = <b>Jelentkezzen be</b>, majd olvassa le a k
 pair-unsupported-hint-learn-more-link = További tudnivalók
 
 
+password-strength-balloon-heading = Jelszókövetelmények
 password-strength-long-instruction = Válasszon erős jelszót, melyet más oldalakon nem használt. Győződjön meg róla, hogy megfelel a biztonsági követelményeknek:
 password-strength-short-instruction = Válasszon erős jelszót:
 password-strength-inline-min-length = Legalább 8 karakter

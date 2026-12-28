@@ -118,14 +118,8 @@ firefox-promo-banner-switch-cta = 改用 { -brand-firefox }
 footer-nav-label = 頁尾
 # Link to the Mozilla accounts help site
 footer-help-link = 說明
-# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
-footer-preferences-button = 語言與佈景主題
-# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
-footer-preferences-button-language = 語言
-# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+# Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = 佈景主題
-# Label for the group of theme choices: System, Light, Dark
-footer-theme-legend = 佈景主題
 
 ## FormPasswordInlineCriteria
 
@@ -255,10 +249,6 @@ signin-recovery-code-image-description =
     .aria-label = 包含隱藏文字的文件。
 signin-totp-code-image-label =
     .aria-label = 包含隱藏六位數安全碼的裝置。
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = 表示帳號救援金鑰的插圖。
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = 表示帳號救援金鑰的插圖。
@@ -272,12 +262,6 @@ recovery-phone-image-description =
     .aria-label = 透過簡訊收到驗證碼的行動裝置。
 recovery-phone-code-image-description =
     .aria-label = 在行動裝置上收到的驗證碼。
-backup-recovery-phone-image-aria-label =
-    .aria-label = 可收發簡訊的行動裝置
-backup-authentication-codes-image-aria-label =
-    .aria-label = 裝置畫面中顯示驗證碼
-sync-clouds-image-aria-label =
-    .aria-label = 雲端同步圖示
 confetti-falling-image-aria-label =
     .aria-label = 射出紙花的動畫
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -386,6 +370,8 @@ pair-unsupported-hint-learn-more-link = 更多資訊
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = 密碼要求
 password-strength-long-instruction = 請使用您從未使用過的、足夠強大的密碼。密碼應符合下列安全性要求：
 password-strength-short-instruction = 使用較強的密碼：
 password-strength-inline-min-length = 至少八個字元長

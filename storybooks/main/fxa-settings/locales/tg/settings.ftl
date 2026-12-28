@@ -191,10 +191,6 @@ signin-recovery-code-image-description =
     .aria-label = Ҳуҷҷате, ки дорои матни ноаён мебошад.
 signin-totp-code-image-label =
     .aria-label = Дастгоҳе, ки дорои рамзи 6-рақамаи ноаён мебошад.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Тасвир барои муаррифӣ кардани калиди барқарорсозии ҳисоб.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Тасвир барои муаррифӣ кардани калиди барқарорсозии ҳисоб.
@@ -208,12 +204,6 @@ recovery-phone-image-description =
     .aria-label = Дастгоҳи мобилие, ки рамзро тавассути паёми матнӣ қабул мекунад.
 recovery-phone-code-image-description =
     .aria-label = Рамзе, ки дар дастгоҳи мобилӣ қабул карда шуд.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Дастгоҳи мобилӣ бо имкониятҳои интиқоли паёмҳои матнии «SMS»
-backup-authentication-codes-image-aria-label =
-    .aria-label = Экрани дастгоҳ бо рамзҳо
-sync-clouds-image-aria-label =
-    .aria-label = Абрҳо бо нишонаи ҳамоҳангсозӣ
 
 ## InlineRecoveryKeySetupCreate component
 ## Users see this view when we prompt them to generate an account recovery key
@@ -269,6 +259,8 @@ remember-password-signin-link = Ворид шудан
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Талаботи ниҳонвожа
 password-strength-inline-passwords-match = Ниҳонвожаҳо мувофиқат мекунанд
 
 ## Notification Promo Banner component

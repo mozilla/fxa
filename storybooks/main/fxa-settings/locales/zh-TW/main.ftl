@@ -126,10 +126,7 @@ firefox-promo-banner-switch-cta = 改用 { -brand-firefox }
 
 footer-nav-label = 頁尾
 footer-help-link = 說明
-footer-preferences-button = 語言與佈景主題
-footer-preferences-button-language = 語言
 footer-preferences-button-theme = 佈景主題
-footer-theme-legend = 佈景主題
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -227,8 +224,6 @@ signin-recovery-code-image-description =
     .aria-label = 包含隱藏文字的文件。
 signin-totp-code-image-label =
     .aria-label = 包含隱藏六位數安全碼的裝置。
-security-shield-aria-label =
-    .aria-label = 表示帳號救援金鑰的插圖。
 recovery-key-image-aria-label =
     .aria-label = 表示帳號救援金鑰的插圖。
 password-image-aria-label =
@@ -241,12 +236,6 @@ recovery-phone-image-description =
     .aria-label = 透過簡訊收到驗證碼的行動裝置。
 recovery-phone-code-image-description =
     .aria-label = 在行動裝置上收到的驗證碼。
-backup-recovery-phone-image-aria-label =
-    .aria-label = 可收發簡訊的行動裝置
-backup-authentication-codes-image-aria-label =
-    .aria-label = 裝置畫面中顯示驗證碼
-sync-clouds-image-aria-label =
-    .aria-label = 雲端同步圖示
 confetti-falling-image-aria-label =
     .aria-label = 射出紙花的動畫
 vpn-welcome-image-aria-label =
@@ -309,6 +298,7 @@ pair-unsupported-hint-step-sign-in = <b>登入</b>，然後掃描 QR Code
 pair-unsupported-hint-learn-more-link = 更多資訊
 
 
+password-strength-balloon-heading = 密碼要求
 password-strength-long-instruction = 請使用您從未使用過的、足夠強大的密碼。密碼應符合下列安全性要求：
 password-strength-short-instruction = 使用較強的密碼：
 password-strength-inline-min-length = 至少八個字元長

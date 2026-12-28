@@ -118,14 +118,8 @@ firefox-promo-banner-switch-cta = { -brand-firefox }로 전환
 footer-nav-label = 푸터
 # Link to the Mozilla accounts help site
 footer-help-link = 도움말
-# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
-footer-preferences-button = 언어와 테마
-# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
-footer-preferences-button-language = 언어
-# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+# Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = 테마
-# Label for the group of theme choices: System, Light, Dark
-footer-theme-legend = 테마
 
 ## FormPasswordInlineCriteria
 
@@ -255,10 +249,6 @@ signin-recovery-code-image-description =
     .aria-label = 숨겨진 텍스트가 포함된 문서입니다.
 signin-totp-code-image-label =
     .aria-label = 6자리 코드가 숨겨져 있는 기기입니다.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = 계정 복구 키를 나타내는 그림입니다.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = 계정 복구 키를 나타내는 그림입니다.
@@ -272,12 +262,6 @@ recovery-phone-image-description =
     .aria-label = 문자 메시지로 코드를 받는 모바일 기기.
 recovery-phone-code-image-description =
     .aria-label = 모바일 기기로 받은 코드.
-backup-recovery-phone-image-aria-label =
-    .aria-label = SMS 문자 메시지 기능이 있는 모바일 기기
-backup-authentication-codes-image-aria-label =
-    .aria-label = 코드가 있는 기기 화면
-sync-clouds-image-aria-label =
-    .aria-label = 동기화 아이콘이 있는 구름
 confetti-falling-image-aria-label =
     .aria-label = 움직이며 떨어지는 색종이 조각
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -386,6 +370,8 @@ pair-unsupported-hint-learn-more-link = 더 알아보기
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = 비밀번호 요구 사항
 password-strength-long-instruction = 다른 사이트에서 사용하지 않는 강력한 비밀번호를 선택하세요. 보안 요구사항을 충족하는지 확인 하세요:
 password-strength-short-instruction = 강력한 비밀번호 사용:
 password-strength-inline-min-length = 최소 8자 이상

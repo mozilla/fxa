@@ -78,10 +78,7 @@ firefox-promo-banner-switch-cta = { -brand-firefox }-ا کئچین
 
 footer-nav-label = آلت‌بیلگی
 footer-help-link = کؤمک
-footer-preferences-button = دیل و تئم
-footer-preferences-button-language = دیل
 footer-preferences-button-theme = تئم
-footer-theme-legend = تئم
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -179,8 +176,6 @@ signin-recovery-code-image-description =
     .aria-label = گیزلی متنی اوْلان سند.
 signin-totp-code-image-label =
     .aria-label = گیزلی ۶ عدد کوْدو اوْلان دستگاه.
-security-shield-aria-label =
-    .aria-label = حساب قئیترمک آچاریْنی گؤرسدن تصویر.
 recovery-key-image-aria-label =
     .aria-label = حساب قئیترمک آچاریْنی گؤرسدن تصویر.
 password-image-aria-label =
@@ -193,12 +188,6 @@ recovery-phone-image-description =
     .aria-label = متنی ساوْلا کوْد آلان موبایل دستگاه.
 recovery-phone-code-image-description =
     .aria-label = موبایلدا آلینان کوْد.
-backup-recovery-phone-image-aria-label =
-    .aria-label = متنی ساو امکانی اوْلان موبایل
-backup-authentication-codes-image-aria-label =
-    .aria-label = کوْدلاری اوْلان دستگاه صفحه‌سی
-sync-clouds-image-aria-label =
-    .aria-label = دؤنگل‌لشدیرمه ایکونو اوْلان بولودلار
 confetti-falling-image-aria-label =
     .aria-label = دۆشن آنیمیشن‌لی کونفئتی
 vpn-welcome-image-aria-label =

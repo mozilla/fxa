@@ -142,14 +142,8 @@ firefox-promo-banner-switch-cta = Newid i { -brand-firefox }
 footer-nav-label = Troedyn
 # Link to the Mozilla accounts help site
 footer-help-link = Cymorth
-# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
-footer-preferences-button = Iaith a thema
-# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
-footer-preferences-button-language = Iaith
-# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+# Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = Thema
-# Label for the group of theme choices: System, Light, Dark
-footer-theme-legend = Thema
 
 ## FormPasswordInlineCriteria
 
@@ -279,10 +273,6 @@ signin-recovery-code-image-description =
     .aria-label = Dogfen sy'n cynnwys testun cudd.
 signin-totp-code-image-label =
     .aria-label = Dyfais gyda chod 6 digid cudd.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Darlun i gynrychioli allwedd adfer cyfrif.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Darlun i gynrychioli allwedd adfer cyfrif.
@@ -296,12 +286,6 @@ recovery-phone-image-description =
     .aria-label = Dyfais symudol sy'n derbyn cod trwy neges destun.
 recovery-phone-code-image-description =
     .aria-label = Cod wedi'i dderbyn ar ddyfais symudol.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Dyfais symudol gyda galluoedd neges destun SMS
-backup-authentication-codes-image-aria-label =
-    .aria-label = Sgrin dyfais gyda chodau
-sync-clouds-image-aria-label =
-    .aria-label = Cymylau gydag eicon cydweddu
 confetti-falling-image-aria-label =
     .aria-label = Animeiddiad conffeti'n disgyn
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -410,6 +394,8 @@ pair-unsupported-hint-learn-more-link = Dysgu rhagor
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Gofynion cyfrinair
 password-strength-long-instruction = Dewiswch gyfrinair cryf nad ydych wedi'i ddefnyddio ar wefannau eraill. Gwnewch yn siŵr ei fod yn bodloni'r gofynion diogelwch:
 password-strength-short-instruction = Dewiswch gyfrinair cryf:
 password-strength-inline-min-length = O leiaf 8 nod

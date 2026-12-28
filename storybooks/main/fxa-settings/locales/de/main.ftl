@@ -138,10 +138,7 @@ firefox-promo-banner-switch-cta = Zu { -brand-firefox } wechseln
 
 footer-nav-label = Fußbereich
 footer-help-link = Hilfe
-footer-preferences-button = Sprache und Theme
-footer-preferences-button-language = Sprache
 footer-preferences-button-theme = Theme
-footer-theme-legend = Theme
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -239,8 +236,6 @@ signin-recovery-code-image-description =
     .aria-label = Dokument, das verborgenen Text enthält.
 signin-totp-code-image-label =
     .aria-label = Ein Gerät mit einem versteckten 6-stelligen Code.
-security-shield-aria-label =
-    .aria-label = Illustration für einen Kontowiederherstellungsschlüssel.
 recovery-key-image-aria-label =
     .aria-label = Illustration für einen Kontowiederherstellungsschlüssel.
 password-image-aria-label =
@@ -253,12 +248,6 @@ recovery-phone-image-description =
     .aria-label = Mobilgerät, das einen Code per Textnachricht erhält.
 recovery-phone-code-image-description =
     .aria-label = Code auf einem Mobilgerät empfangen.
-backup-recovery-phone-image-aria-label =
-    .aria-label = SMS-fähiges Mobilgerät
-backup-authentication-codes-image-aria-label =
-    .aria-label = Gerätebildschirm mit Codes
-sync-clouds-image-aria-label =
-    .aria-label = Wolken mit einem Sync-Symbol
 confetti-falling-image-aria-label =
     .aria-label = Animiertes fallendes Konfetti
 vpn-welcome-image-aria-label =
@@ -321,6 +310,7 @@ pair-unsupported-hint-step-sign-in = <b>Melden Sie sich an</b> und scannen Sie a
 pair-unsupported-hint-learn-more-link = Weitere Informationen
 
 
+password-strength-balloon-heading = Kennwortanforderungen
 password-strength-long-instruction = Wählen Sie ein starkes Passwort, das Sie auf anderen Websites nicht verwendet haben. Stellen Sie sicher, dass es die Sicherheitsanforderungen erfüllt:
 password-strength-short-instruction = Wählen Sie ein starkes Passwort:
 password-strength-inline-min-length = Mindestens 8 Zeichen
