@@ -888,6 +888,75 @@ describe('ConfirmSignupCode page with error states', () => {
   });
 });
 
+describe('ConfirmSignupCode page when the session is deleted', () => {
+  const signinCall = [
+    '/signin',
+    {
+      state: {
+        localizedErrorMessage: 'Something went wrong. Please sign in again.',
+      },
+    },
+  ];
+
+  const submitCode = async (name = 'Confirm') => {
+    await userEvent.type(
+      screen.getByLabelText('Enter 6-digit code'),
+      MOCK_SIGNUP_CODE
+    );
+    await userEvent.click(screen.getByRole('button', { name }));
+  };
+
+  afterEach(() => {
+    jest.clearAllMocks();
+  });
+
+  it('goes to sign-in when the code check fails', async () => {
+    session = {
+      verifySession: jest.fn().mockRejectedValue(AuthUiErrors.INVALID_TOKEN),
+    } as unknown as Session;
+    renderWithSession({ session, integration: createMockWebIntegration({}) });
+    await submitCode();
+
+    await waitFor(() => expect(mockNavigate).toHaveBeenCalledTimes(1));
+    expect(mockNavigate).toHaveBeenCalledWith(...signinCall);
+    expect(GleanMetrics.signupConfirmation.error).toHaveBeenCalledWith({
+      event: { reason: String(AuthUiErrors.INVALID_TOKEN.errno) },
+    });
+  });
+
+  it('goes to sign-in when the resend fails', async () => {
+    session = {
+      sendVerificationCode: jest
+        .fn()
+        .mockRejectedValue(AuthUiErrors.INVALID_TOKEN),
+    } as unknown as Session;
+    renderWithSession({ session, integration: createMockWebIntegration({}) });
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Email new code.' })
+    );
+
+    await waitFor(() => expect(mockNavigate).toHaveBeenCalledTimes(1));
+    expect(mockNavigate).toHaveBeenCalledWith(...signinCall);
+  });
+
+  it('stays on the page when a step after the code check fails with the same error', async () => {
+    session = {
+      verifySession: jest.fn().mockResolvedValue(undefined),
+    } as unknown as Session;
+    renderWithSession({
+      session,
+      integration: createMockOAuthWebIntegration(),
+      finishOAuthFlowHandler: jest
+        .fn()
+        .mockRejectedValue(AuthUiErrors.INVALID_TOKEN),
+    });
+    await submitCode(MOCK_CMS_INFO.SignupConfirmCodePage.primaryButtonText);
+
+    expect(await screen.findByText('Invalid token')).toBeInTheDocument();
+    expect(mockNavigate).not.toHaveBeenCalled();
+  });
+});
+
 describe('Resending a new code from ConfirmSignupCode page', () => {
   afterEach(() => {
     jest.clearAllMocks();

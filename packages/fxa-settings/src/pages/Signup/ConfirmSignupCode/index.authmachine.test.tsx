@@ -136,26 +136,15 @@ const Machine = ({
   );
 };
 
-async function confirm(
+function renderPage(
   integration: ConfirmSignupCodeIntegration,
-  {
-    machineOn,
-    origin,
-    leaveDuringVerify,
-  }: { machineOn: boolean; origin?: string; leaveDuringVerify?: boolean }
+  session: Session,
+  { machineOn, origin }: { machineOn: boolean; origin?: string }
 ) {
-  let finishVerify: (value: boolean) => void = () => {};
-  const verified = new Promise<boolean>((resolve) => {
-    finishVerify = resolve;
-  });
-  if (!leaveDuringVerify) finishVerify(true);
   const config = {
     ...getDefault(),
     featureFlags: { authStateMachineFlows: machineOn ? ['signup'] : [] },
   };
-  const session = {
-    verifySession: jest.fn().mockReturnValue(verified),
-  } as Partial<Session> as Session;
   renderWithLocalizationProvider(
     <AppContext.Provider value={mockAppContext({ config, session })}>
       <MemoryRouter
@@ -191,6 +180,25 @@ async function confirm(
       </MemoryRouter>
     </AppContext.Provider>
   );
+}
+
+async function confirm(
+  integration: ConfirmSignupCodeIntegration,
+  {
+    machineOn,
+    origin,
+    leaveDuringVerify,
+  }: { machineOn: boolean; origin?: string; leaveDuringVerify?: boolean }
+) {
+  let finishVerify: (value: boolean) => void = () => {};
+  const verified = new Promise<boolean>((resolve) => {
+    finishVerify = resolve;
+  });
+  if (!leaveDuringVerify) finishVerify(true);
+  const session = {
+    verifySession: jest.fn().mockReturnValue(verified),
+  } as Partial<Session> as Session;
+  renderPage(integration, session, { machineOn, origin });
   await userEvent.type(
     screen.getByLabelText('Enter 6-digit code'),
     MOCK_SIGNUP_CODE
@@ -522,5 +530,93 @@ describe('ConfirmSignupCode with the signup auth-machine flow', () => {
       screen.getByText(OAUTH_ERRORS.TRY_AGAIN.message)
     ).toBeInTheDocument();
     expect(submitButton()).toBeEnabled();
+  });
+
+  describe('when the session is deleted', () => {
+    const signinCall = [
+      `/signin${SEARCH}`,
+      {
+        state: {
+          localizedErrorMessage: 'Something went wrong. Please sign in again.',
+        },
+        replace: false,
+      },
+    ];
+    const submitCode = async () => {
+      await userEvent.type(
+        screen.getByLabelText('Enter 6-digit code'),
+        MOCK_SIGNUP_CODE
+      );
+      await userEvent.click(submitButton());
+    };
+    const resendCode = () =>
+      userEvent.click(screen.getByRole('button', { name: 'Email new code.' }));
+
+    it.each([
+      ['code check', false, submitCode],
+      ['code check', true, submitCode],
+      ['resend', false, resendCode],
+      ['resend', true, resendCode],
+    ])(
+      '%s with the flag %s: goes to sign-in with the query',
+      async (_name, machineOn, triggerCall) => {
+        const session = {
+          verifySession: jest
+            .fn()
+            .mockRejectedValue(AuthUiErrors.INVALID_TOKEN),
+          sendVerificationCode: jest
+            .fn()
+            .mockRejectedValue(AuthUiErrors.INVALID_TOKEN),
+        } as Partial<Session> as Session;
+        renderPage(createMockOAuthWebIntegration(), session, { machineOn });
+        await triggerCall();
+
+        await waitFor(() => expect(calls().navigate).toEqual([signinCall]));
+        expect(sentEvents()).toEqual(
+          machineOn ? ['OAUTH_RECOVERY_FAILED'] : []
+        );
+      }
+    );
+
+    it.each([
+      ['code check', submitCode],
+      ['resend', resendCode],
+    ])(
+      '%s: does not navigate when the user already left the page',
+      async (_name, triggerCall) => {
+        let failRequest: (error: unknown) => void = () => {};
+        const pending = new Promise<void>((_resolve, reject) => {
+          failRequest = reject;
+        });
+        const session = {
+          verifySession: jest.fn().mockReturnValue(pending),
+          sendVerificationCode: jest.fn().mockReturnValue(pending),
+        } as Partial<Session> as Session;
+        renderPage(createMockOAuthWebIntegration(), session, {
+          machineOn: false,
+        });
+        await triggerCall();
+        await leavePage();
+        await act(async () => failRequest(AuthUiErrors.INVALID_TOKEN));
+
+        expect(calls().navigate).toEqual([]);
+      }
+    );
+
+    it('goes to sign-in when the code check fails after the OAuth finish threw', async () => {
+      finishOAuthFlowHandler.mockRejectedValueOnce(new Error('fail'));
+      const session = {
+        verifySession: jest
+          .fn()
+          .mockResolvedValueOnce(undefined)
+          .mockRejectedValue(AuthUiErrors.INVALID_TOKEN),
+      } as Partial<Session> as Session;
+      renderPage(createMockOAuthWebIntegration(), session, { machineOn: true });
+      await submitCode();
+      expect(await screen.findByText('Unexpected error')).toBeInTheDocument();
+
+      await userEvent.click(submitButton());
+      await waitFor(() => expect(calls().navigate).toEqual([signinCall]));
+    });
   });
 });

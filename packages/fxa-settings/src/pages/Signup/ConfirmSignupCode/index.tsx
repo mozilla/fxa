@@ -151,6 +151,24 @@ const ConfirmSignupCode = ({
     navigateWithQuery('/settings', { replace: true });
   }
 
+  // The auth-server deletes this session when another tab signs up again with the same email.
+  function isSessionLost(error: { errno?: number }) {
+    return error?.errno === AuthUiErrors.INVALID_TOKEN.errno && mounted.current;
+  }
+
+  function goToSigninWithError() {
+    const localizedErrorMessage = ftlMsgResolver.getMsg(
+      'signin-recovery-error',
+      'Something went wrong. Please sign in again.'
+    );
+    // The machine ignores this event in any other state.
+    if (machineOn && machine?.state?.name === 'verifying.signupCode') {
+      machine.send({ type: 'OAUTH_RECOVERY_FAILED', localizedErrorMessage });
+    } else {
+      navigateWithQuery('/signin', { state: { localizedErrorMessage } });
+    }
+  }
+
   async function handleResendCode() {
     setResendCodeLoading(true);
     try {
@@ -160,6 +178,10 @@ const ConfirmSignupCode = ({
       setLocalizedErrorBannerHeading('');
       setResendStatus(ResendStatus.sent);
     } catch (error) {
+      if (isSessionLost(error)) {
+        goToSigninWithError();
+        return;
+      }
       setResendStatus(ResendStatus.error);
       if (error?.errno === AuthUiErrors.THROTTLED.errno) {
         throttle.startThrottle(error);
@@ -191,6 +213,7 @@ const ConfirmSignupCode = ({
     clearErrorMessages();
     logViewEvent(`flow.${viewName}`, 'submit', REACT_ENTRYPOINT);
     GleanMetrics.signupConfirmation.submit({ event: { reason } });
+    let codeAccepted = false;
     try {
       const hasSelectedNewsletters = newsletters && newsletters.length > 0;
       const service = integration.getService();
@@ -206,6 +229,7 @@ const ConfirmSignupCode = ({
       };
 
       await session.verifySession(code, options, { sessionToken, uid });
+      codeAccepted = true;
       setIsNavigating(true);
 
       logViewEvent(
@@ -440,6 +464,10 @@ const ConfirmSignupCode = ({
       GleanMetrics.signupConfirmation.error({
         event: { reason: error.errno?.toString() },
       });
+      if (!codeAccepted && isSessionLost(error)) {
+        goToSigninWithError();
+        return;
+      }
       let localizedErrorMessage: string;
       // Intercept invalid parameter error and set the error message to INVALID_EXPIRED_OTP_CODE
       // This error occurs when the submitted code does not pass validation for the code param
