@@ -1,0 +1,10 @@
+{
+  "commit": "de6486287c44c8cb005ad2dc78d303356eb5b69b",
+  "summary": "fix(settings): run the legacy call when the auth machine drops an event",
+  "description": "Because:\n\n* A page did nothing when the auth machine dropped its event.\n* With the flow off, the legacy navigation runs in the same case.\n\nThis commit:\n\n* Sends the listed page events through useMachineSend.\n* Runs the legacy call when the result has handled: false.\n* Keeps the stop after a TOTP redirect in SigninTokenCode.\n* Updates the auth machine README.\n\nCloses FXA-15487",
+  "timestamp": 1798496320000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
