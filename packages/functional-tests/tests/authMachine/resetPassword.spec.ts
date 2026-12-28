@@ -65,7 +65,7 @@ test.describe('severity-3 auth machine: reset password', () => {
 
     await expect(resetPassword.passwordResetPasswordSaved).toBeVisible();
     testAccountTracker.updateAccountPassword(email, newPassword);
-    await expectResetMachineState(page, 'resetPassword.done');
+    await expectResetMachineState(page, 'resetPassword.confirmedWithKey');
     await resetPassword.continueWithoutDownloadingRecoveryKey();
     await resetPassword.recoveryKeyFinishButton.click();
 
@@ -149,7 +149,7 @@ test.describe('severity-3 auth machine: reset password', () => {
     await expect(page).toHaveURL(/reset_password_verified/);
     await expect(resetPassword.passwordResetSuccessMessage).toBeVisible();
     testAccountTracker.updateAccountPassword(email, newPassword);
-    await expectResetMachineState(page, 'resetPassword.done');
+    await expectResetMachineState(page, 'resetPassword.confirmed');
     await resetPassword.passwordResetConfirmationContinueButton.click();
 
     expect(await relier.isLoggedIn()).toBe(true);
@@ -190,7 +190,7 @@ async function expectResetMachineState(page: Page, state: string) {
     'data-auth-machine',
     /\breset\b/
   );
-  // Only an event that the machine accepts writes this attribute.
+  // The provider writes the name of its current state here: from the route, or from the last event.
   await expect(page.locator('html')).toHaveAttribute(
     'data-auth-machine-state',
     state

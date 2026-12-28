@@ -172,7 +172,7 @@ describe('SignupContainer with the signup auth-machine flow', () => {
       );
       expect(on.calls).toEqual(off.calls);
       expect(on.machineState).toBe(
-        integration.wantsKeys() ? undefined : 'signup.done'
+        integration.wantsKeys() ? 'provisioning.signupPassword' : 'signup.done'
       );
     });
 

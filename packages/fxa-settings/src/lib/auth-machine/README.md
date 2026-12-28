@@ -31,7 +31,9 @@ When a slice is active, the provider writes two attributes on `<html>` for the
 browser tools and tests:
 
 - `data-auth-machine`: the enabled flow keys that a registered slice uses.
-- `data-auth-machine-state`: the state name after the last `send`.
+- `data-auth-machine-state`: the name of the provider's current state, from the
+  route or from the last `send`. It is absent when the state is `null`. It does
+  not prove that a page sent an event.
 
 ## Concepts
 
@@ -64,13 +66,16 @@ The types are in `types.ts`, unless the line names another file.
 
 1. The page calls `send(event, secrets)` from `useAuthMachine()`.
 2. The provider gives the current state, the event and the facts to `reduce`
-   of each active slice. The first slice that returns a transition wins. If no
-   slice returns one, `send` does nothing.
+   of each active slice. The first slice that returns a transition wins. If
+   there is no state, or no slice returns a transition for the first event,
+   `send` runs no effect and returns `{ handled: false }`.
 3. The provider stores the new state and writes `data-auth-machine-state`.
 4. The provider calls the slice's `execute`. A slice without `execute` gets
    `runEffects(transition.effects, secrets, env)`.
 5. If the result has a follow-up event, the provider goes back to step 2 with
-   that event. If not, `send` returns `{ error }`.
+   that event. If not, `send` returns `{ error, handled: true }`. `handled` is
+   about the first event only, so it stays `true` when no slice takes a
+   follow-up event.
 
 ```mermaid
 sequenceDiagram
@@ -86,7 +91,7 @@ sequenceDiagram
     Slice->>Executor: runEffects(effects, secrets, env)
     Executor-->>Provider: EffectResult (error or followUp)
   end
-  Provider-->>Page: { error }
+  Provider-->>Page: { error, handled }
 ```
 
 The route is the source of truth. The provider gets the state from
@@ -143,6 +148,21 @@ if (machineOn && machine?.state) {
 
 The `machine?.state` check matters. `useAuthMachine()` returns `null` outside
 the provider, and the state is `null` when the route has no machine state.
+
+`useMachineSend(active)` (`useMachineSend.ts`) returns a stable `send` for a page
+that must run its legacy code when the machine drops the event:
+
+```tsx
+const sendToMachine = useMachineSend(machineOn);
+// ...
+const { handled, error } = await sendToMachine(event, secrets);
+if (!handled) {
+  legacy();
+}
+```
+
+It returns `{ handled: false }` and sends nothing when, at call time, `active` is
+`false`, the page is unmounted or there is no provider.
 
 ## States
 

@@ -11,6 +11,7 @@ import { MOCK_ENTRY_STATES, MOCK_QUERY_PARAMS } from './mocks';
 import { AuthMachineTestRoot } from '../Signup/mocks';
 import { MOCK_FLOW_ID, MOCK_STORED_ACCOUNT } from '../mocks';
 import { distinctNavigateCalls } from '../../lib/auth-machine/mocks';
+import { signupSlice } from '../../lib/auth-machine/signup-slice';
 import { setCurrentAccount, storeAccountData } from '../../lib/storage-utils';
 import { JwtTokenCache } from '../../lib/cache';
 import { MfaContext, MfaSessionTokenContext } from '../../lib/hooks';
@@ -265,11 +266,14 @@ describe('InlineTotpSetupContainer with the inlineSetup auth-machine flow', () =
     ])('when %s', async (_name, totp, verified, introShown) => {
       mockAuthClient.checkTotpTokenExists.mockReturnValue(totp);
       mockSession.isSessionVerified.mockReturnValue(verified);
+      const reduce = jest.spyOn(signupSlice, 'reduce').mockClear();
       const options = { state: MOCK_ENTRY_STATES.signin };
       const off = await visit(false, options);
       const on = await visit(true, options);
       expect(off).toEqual({ calls: [], machineState: undefined, introShown });
-      expect(on).toEqual(off);
+      expect(on).toEqual({ ...off, machineState: 'provisioning.inlineTotp' });
+      // INLINE_TOTP_CHECKED can keep the state, so the state does not prove that no event was sent.
+      expect(reduce).not.toHaveBeenCalled();
     });
   });
 
@@ -331,6 +335,7 @@ describe('InlineTotpSetupContainer with the inlineSetup auth-machine flow', () =
     });
 
     it('T4: shows the intro when both checks pass', async () => {
+      const reduce = jest.spyOn(signupSlice, 'reduce').mockClear();
       const off = await visit(false, {});
       const on = await visit(true, {});
       expect(off).toEqual({
@@ -338,7 +343,8 @@ describe('InlineTotpSetupContainer with the inlineSetup auth-machine flow', () =
         machineState: undefined,
         introShown: true,
       });
-      expect(on).toEqual(off);
+      expect(on).toEqual({ ...off, machineState: 'provisioning.inlineTotp' });
+      expect(reduce).not.toHaveBeenCalled();
     });
   });
 });

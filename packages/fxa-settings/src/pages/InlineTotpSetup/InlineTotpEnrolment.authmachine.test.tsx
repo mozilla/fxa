@@ -190,7 +190,8 @@ describe('InlineTotpEnrolment with the inlineSetup auth-machine flow', () => {
       const on = await visit(true, state);
       expect(on.calls).toEqual([]);
       expect(on.sentry).toEqual([]);
-      expect(on.machineState).toBeUndefined();
+      // The route state: a sent event changes it.
+      expect(on.machineState).toBe('provisioning.inlineTotp');
     });
 
     it('when it verifies the code', async () => {
@@ -200,7 +201,8 @@ describe('InlineTotpEnrolment with the inlineSetup auth-machine flow', () => {
       const on = await visit(true, state, submitCode);
       expect(on.calls).toEqual([]);
       expect(on.glean).toBe(0);
-      expect(on.machineState).toBeUndefined();
+      // The route state: a sent event changes it.
+      expect(on.machineState).toBe('provisioning.inlineTotp');
     });
   });
 });

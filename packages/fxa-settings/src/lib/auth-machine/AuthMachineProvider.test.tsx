@@ -15,7 +15,10 @@ import { AppContext } from '../../models';
 import { mockAppContext } from '../../models/mocks';
 import { AuthUiErrors } from '../auth-errors/auth-errors';
 import { getDefault } from '../config';
-import { AuthMachineProvider } from './AuthMachineProvider';
+import {
+  AuthMachineProvider,
+  type AuthMachineContextValue,
+} from './AuthMachineProvider';
 import type { EffectEnv } from './effects';
 import type {
   AuthMachineEvent,
@@ -98,6 +101,12 @@ const Probe = () => {
   return <p>state: {machine?.state?.name ?? 'none'}</p>;
 };
 
+let navigateTo: NavigateFunction;
+const RouterProbe = () => {
+  navigateTo = useNavigate();
+  return null;
+};
+
 function renderProvider({
   slices,
   env = createEnv(),
@@ -111,12 +120,16 @@ function renderProvider({
 }) {
   const config = {
     ...getDefault(),
-    featureFlags: { authStateMachineFlows: flows },
+    featureFlags: {
+      authStateMachineFlows: flows,
+      authStateMachineUrlOverride: true,
+    },
   };
   return render(
     <AppContext.Provider value={mockAppContext({ config })}>
       <MemoryRouter initialEntries={[path]}>
         <AuthMachineProvider slices={slices} env={env}>
+          <RouterProbe />
           <Probe />
         </AuthMachineProvider>
       </MemoryRouter>
@@ -143,7 +156,9 @@ describe('AuthMachineProvider', () => {
     expect(screen.getByText('state: none')).toBeInTheDocument();
     expect(dataset.authMachine).toBeUndefined();
     await act(async () => {
-      expect(await machine!.send({ type: 'SUBMIT' })).toEqual({});
+      expect(await machine!.send({ type: 'SUBMIT' })).toEqual({
+        handled: false,
+      });
     });
     expect(dataset.authMachineState).toBeUndefined();
   });
@@ -194,6 +209,7 @@ describe('AuthMachineProvider', () => {
 
     expect(screen.getByText('state: enterPassword')).toBeInTheDocument();
     expect(dataset.authMachine).toBe('signin');
+    expect(dataset.authMachineState).toBe('enterPassword');
     expect(slice.stateFromRoute).toHaveBeenCalledWith('/signin', null, [
       'signin',
     ]);
@@ -209,12 +225,14 @@ describe('AuthMachineProvider', () => {
     const env = createEnv();
     renderProvider({ slices: [createSlice()], env });
 
-    let result: Pick<EffectResult, 'error'> | undefined;
+    let result:
+      | Awaited<ReturnType<AuthMachineContextValue['send']>>
+      | undefined;
     await act(async () => {
       result = await machine!.send({ type: 'SUBMIT' });
     });
 
-    expect(result).toEqual({ error: undefined });
+    expect(result).toEqual({ error: undefined, handled: true });
     expect(env.navigate).toHaveBeenCalledWith('/signin_token_code', {
       state: undefined,
       replace: undefined,
@@ -294,15 +312,18 @@ describe('AuthMachineProvider', () => {
     act(() => routerNavigate(-1));
 
     expect(screen.getByText('state: enterPassword')).toBeInTheDocument();
+    expect(dataset.authMachineState).toBe('enterPassword');
   });
 
-  it('resolves {} and calls nothing when the slice flow is disabled', async () => {
+  it('resolves handled: false and calls nothing when the slice flow is disabled', async () => {
     const slice = createSlice();
     const env = createEnv();
     renderProvider({ slices: [slice], env, flows: [] });
 
     await act(async () => {
-      expect(await machine!.send({ type: 'SUBMIT' })).toEqual({});
+      expect(await machine!.send({ type: 'SUBMIT' })).toEqual({
+        handled: false,
+      });
     });
 
     expect(slice.stateFromRoute).not.toHaveBeenCalled();
@@ -311,16 +332,18 @@ describe('AuthMachineProvider', () => {
     expect(dataset.authMachine).toBeUndefined();
   });
 
-  it('resolves {} and keeps the state when no slice takes the event', async () => {
+  it('resolves handled: false and keeps the state when no slice takes the event', async () => {
     const env = createEnv();
     renderProvider({ slices: [createSlice()], env });
 
     await act(async () => {
-      expect(await machine!.send({ type: 'UNKNOWN' })).toEqual({});
+      expect(await machine!.send({ type: 'UNKNOWN' })).toEqual({
+        handled: false,
+      });
     });
 
     expect(screen.getByText('state: enterPassword')).toBeInTheDocument();
-    expect(dataset.authMachineState).toBeUndefined();
+    expect(dataset.authMachineState).toBe('enterPassword');
     expect(env.navigate).not.toHaveBeenCalled();
   });
 
@@ -333,7 +356,7 @@ describe('AuthMachineProvider', () => {
     await act(async () => {
       expect(
         await machine!.send({ type: 'RESEND' }, { sessionToken: 'st' })
-      ).toEqual({ error });
+      ).toEqual({ error, handled: true });
     });
   });
 
@@ -352,6 +375,84 @@ describe('AuthMachineProvider', () => {
     expect(slice.execute).toHaveBeenCalledTimes(2);
     expect(screen.getByText('state: round1')).toBeInTheDocument();
     expect(dataset.authMachineState).toBe('round1');
+  });
+
+  it('resolves handled: true when no slice takes a follow-up event', async () => {
+    const execute = async (): Promise<EffectResult> => ({
+      followUp: { type: 'UNKNOWN' },
+    });
+    renderProvider({ slices: [createSlice(execute)] });
+
+    await act(async () => {
+      expect(await machine!.send({ type: 'START' })).toEqual({ handled: true });
+    });
+    expect(screen.getByText('state: started')).toBeInTheDocument();
+  });
+
+  it('reduces a second send from the last committed state', async () => {
+    const slice = createSlice();
+    renderProvider({ slices: [slice] });
+
+    await act(async () => {
+      await Promise.all([
+        machine!.send({ type: 'START' }),
+        machine!.send({ type: 'NEXT', round: 1 }),
+      ]);
+    });
+
+    expect(slice.reduce.mock.calls.map(([state]) => state.name)).toEqual([
+      'enterPassword',
+      'enterPassword',
+    ]);
+    expect(screen.getByText('state: round1')).toBeInTheDocument();
+    expect(dataset.authMachineState).toBe('round1');
+  });
+
+  it('marks the route state after a navigation without send', () => {
+    renderProvider({ slices: [createSlice()] });
+
+    act(() => navigateTo('/signin_token_code'));
+    expect(dataset.authMachineState).toBe('tokenCode');
+
+    act(() => navigateTo('/no_machine_state'));
+    expect('authMachineState' in dataset).toBe(false);
+  });
+
+  it('keeps the state marker when only the enabled flows change', () => {
+    const slice = { ...createSlice(), flows: ['signin', 'signinSync'] };
+    renderProvider({
+      slices: [slice as AuthMachineSlice],
+      path: '/signin?authMachineFlows=signin',
+    });
+
+    act(() => navigateTo('/signin?authMachineFlows=signin,signinSync'));
+
+    expect(dataset.authMachine).toBe('signin,signinSync');
+    expect(dataset.authMachineState).toBe('enterPassword');
+  });
+
+  it('keeps the route state marker when a follow-up ends after the location changed', async () => {
+    let finishStart: (result: EffectResult) => void;
+    const execute = (transition: Transition): Promise<EffectResult> =>
+      transition.state.name === 'started'
+        ? new Promise((resolve) => (finishStart = resolve))
+        : Promise.resolve({});
+    renderProvider({ slices: [createSlice(execute)] });
+
+    let sent: Promise<unknown>;
+    await act(async () => {
+      sent = machine!.send({ type: 'START' });
+    });
+    act(() => navigateTo('/signin?changed=1'));
+    expect(dataset.authMachineState).toBe('enterPassword');
+
+    await act(async () => {
+      finishStart({ followUp: { type: 'NEXT', round: 1 } });
+      await sent;
+    });
+
+    expect(screen.getByText('state: enterPassword')).toBeInTheDocument();
+    expect(dataset.authMachineState).toBe('enterPassword');
   });
 
   it('throws on a sixth round', async () => {

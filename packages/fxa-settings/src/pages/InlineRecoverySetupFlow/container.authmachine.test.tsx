@@ -222,7 +222,10 @@ describe('InlineRecoverySetupContainer with the inlineSetup auth-machine flow', 
       const off = await visit(false, { state });
       const on = await visit(true, { state });
       expect(off.calls).toEqual([]);
-      expect(on).toEqual(off);
+      expect(on).toEqual({
+        ...off,
+        machineState: 'provisioning.inlineRecovery',
+      });
     });
 
     it.each(['dismiss', 'session invalid', 'fatal error'])(
@@ -232,7 +235,7 @@ describe('InlineRecoverySetupContainer with the inlineSetup auth-machine flow', 
           { state, click },
           '/signin',
           undefined,
-          undefined
+          'provisioning.inlineRecovery'
         );
       }
     );
