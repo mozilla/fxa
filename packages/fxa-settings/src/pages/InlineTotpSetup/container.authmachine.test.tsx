@@ -10,7 +10,11 @@ import InlineTotpSetupContainer from './container';
 import { MOCK_ENTRY_STATES, MOCK_QUERY_PARAMS } from './mocks';
 import { AuthMachineTestRoot } from '../Signup/mocks';
 import { MOCK_FLOW_ID, MOCK_STORED_ACCOUNT } from '../mocks';
-import { distinctNavigateCalls } from '../../lib/auth-machine/mocks';
+import {
+  distinctNavigateCalls,
+  LeavablePage,
+  leavePage,
+} from '../../lib/auth-machine/mocks';
 import { signupSlice } from '../../lib/auth-machine/signup-slice';
 import { setCurrentAccount, storeAccountData } from '../../lib/storage-utils';
 import { JwtTokenCache } from '../../lib/cache';
@@ -82,21 +86,23 @@ async function visit(machineOn: boolean, options: Options) {
       state={options.state}
       machineOn={machineOn}
     >
-      <MfaContext.Provider value="2fa">
-        <MfaSessionTokenContext.Provider value={SESSION_TOKEN}>
-          <InlineTotpSetupContainer
-            isSignedIn={options.isSignedIn ?? true}
-            integration={
-              {
-                type: IntegrationType.OAuthWeb,
-                getCmsInfo: () => undefined,
-              } as Integration
-            }
-            serviceName={MozServices.Default}
-            flowQueryParams={{ flowId: MOCK_FLOW_ID }}
-          />
-        </MfaSessionTokenContext.Provider>
-      </MfaContext.Provider>
+      <LeavablePage pathname="/inline_totp_setup">
+        <MfaContext.Provider value="2fa">
+          <MfaSessionTokenContext.Provider value={SESSION_TOKEN}>
+            <InlineTotpSetupContainer
+              isSignedIn={options.isSignedIn ?? true}
+              integration={
+                {
+                  type: IntegrationType.OAuthWeb,
+                  getCmsInfo: () => undefined,
+                } as Integration
+              }
+              serviceName={MozServices.Default}
+              flowQueryParams={{ flowId: MOCK_FLOW_ID }}
+            />
+          </MfaSessionTokenContext.Provider>
+        </MfaContext.Provider>
+      </LeavablePage>
     </AuthMachineTestRoot>
   );
   await flush();
@@ -178,6 +184,28 @@ describe('InlineTotpSetupContainer with the inlineSetup auth-machine flow', () =
         user.click(screen.getByRole('button', { name: 'Continue' }));
       await expectSameNavigation({ state, interact }, '/');
     });
+  });
+
+  it('T6: goes to / when the TOTP token is not created and the user left the page', async () => {
+    const state = MOCK_ENTRY_STATES.signin;
+    const user = userEvent.setup();
+    const visitAndLeave = async (machineOn: boolean) => {
+      const createTotp = Promise.withResolvers();
+      mockAuthClient.createTotpTokenWithJwt.mockReturnValue(createTotp.promise);
+      const { calls } = await visit(machineOn, {
+        state,
+        interact: async () => {
+          await user.click(screen.getByRole('button', { name: 'Continue' }));
+          await leavePage();
+          createTotp.reject(new Error('create failed'));
+        },
+      });
+      return calls;
+    };
+    const off = await visitAndLeave(false);
+    const on = await visitAndLeave(true);
+    expect(off).toEqual([[`/${SEARCH}`, { state: undefined, replace: false }]]);
+    expect(on).toEqual(off);
   });
 
   it('T3: does not wait for the TOTP check', async () => {

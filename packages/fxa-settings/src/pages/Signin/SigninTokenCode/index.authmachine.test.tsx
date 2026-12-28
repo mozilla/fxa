@@ -12,6 +12,7 @@ import { AuthMachineProvider } from '../../../lib/auth-machine/AuthMachineProvid
 import type { EffectEnv } from '../../../lib/auth-machine/effects';
 import {
   leavePage,
+  moveMachine,
   navigateCalls,
   renderInSigninMachine,
 } from '../../../lib/auth-machine/mocks';
@@ -34,6 +35,7 @@ import {
   createMockSigninWebIntegration,
 } from '../mocks';
 import { SigninIntegration } from '../interfaces';
+import * as SigninUtils from '../utils';
 import SigninTokenCodeContainer from './container';
 import {
   createMockSigninLocationState,
@@ -172,6 +174,82 @@ const noAction = async () => {};
 const navigated = () => expect(mockNavigate).toHaveBeenCalled();
 
 describe('SigninTokenCode with the sign-in machine', () => {
+  describe.each([
+    { name: 'web', createIntegration: createMockSigninWebIntegration },
+    { name: 'OAuth', createIntegration: createMockSigninOAuthIntegration },
+    {
+      name: 'Sync',
+      createIntegration: createMockSigninOAuthNativeSyncIntegration,
+    },
+  ])('for $name', ({ createIntegration }) => {
+    let handleNavigation: jest.SpyInstance;
+    let reduce: jest.SpyInstance;
+
+    beforeEach(() => {
+      handleNavigation = jest.spyOn(SigninUtils, 'handleNavigation');
+      reduce = jest.spyOn(signinSlice, 'reduce');
+    });
+
+    const renderPage = () =>
+      renderInSigninMachine(
+        <Subject
+          integration={createIntegration() as SigninIntegration}
+          finishOAuthFlowHandler={jest
+            .fn()
+            .mockResolvedValue(MOCK_OAUTH_FLOW_HANDLER_RESPONSE)}
+        />,
+        {
+          navigate: mockNavigate,
+          entry: { pathname: '/signin_token_code', state: SIGNIN_STATE },
+        }
+      );
+    const events = () => reduce.mock.calls.map(([, { type }]) => type);
+    const finished = () =>
+      expect(
+        mockNavigate.mock.calls.length + hardNavigate.mock.calls.length
+      ).toBe(1);
+
+    it('does not run the legacy call when the machine handles CODE_VERIFIED', async () => {
+      mockFlows = ALL_SIGNIN_FLOWS;
+      renderPage();
+      await submitCode();
+      await waitFor(finished);
+      expect(events()).toContain('CODE_VERIFIED');
+      expect(handleNavigation).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      { when: 'the user leaves the page', drop: leavePage },
+      {
+        when: 'the state changes',
+        drop: () => moveMachine({ type: 'STATE_LOST', to: '/' }),
+      },
+    ])(
+      'runs the legacy call once and sends no CODE_VERIFIED when $when during the code check',
+      async ({ drop }) => {
+        let verification: PromiseWithResolvers<void>;
+        const { off, on } = await runBoth(
+          () => {
+            verification = Promise.withResolvers<void>();
+            mockVerifySession.mockReturnValue(verification.promise);
+            renderPage();
+          },
+          async () => {
+            await submitCode();
+            await drop();
+            mockNavigate.mockClear();
+            await act(async () => verification.resolve());
+          },
+          finished
+        );
+        expect(on).toEqual(off);
+        // The last run has the flows on.
+        expect(handleNavigation).toHaveBeenCalledTimes(1);
+        expect(events()).not.toContain('CODE_VERIFIED');
+      }
+    );
+  });
+
   it('CODE_VERIFIED navigates as the legacy call for web', async () => {
     const { off, on, machineState } = await runBoth(
       () =>
@@ -269,6 +347,22 @@ describe('SigninTokenCode with the sign-in machine', () => {
       expect(machineState).toBe('signin.done');
     }
   );
+
+  it('does not run the legacy call when the machine returns an error', async () => {
+    const handleNavigation = jest.spyOn(SigninUtils, 'handleNavigation');
+    mockFlows = ALL_SIGNIN_FLOWS;
+    renderAt(
+      <Subject
+        integration={createMockSigninOAuthIntegration()}
+        finishOAuthFlowHandler={jest
+          .fn()
+          .mockResolvedValue(OAuthHooksModule.tryAgainError())}
+      />
+    );
+    await submitCode();
+    await screen.findByText(OAUTH_ERRORS.TRY_AGAIN.message);
+    expect(handleNavigation).not.toHaveBeenCalled();
+  });
 
   it('shows a returned error in the page banner', async () => {
     for (const flows of [[], ALL_SIGNIN_FLOWS]) {

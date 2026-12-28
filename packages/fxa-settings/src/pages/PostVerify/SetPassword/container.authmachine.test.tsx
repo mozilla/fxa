@@ -3,18 +3,20 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import { MemoryRouter } from 'react-router';
-import { act, waitFor } from '@testing-library/react';
+import { act, screen, waitFor } from '@testing-library/react';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
 import * as utils from 'fxa-react/lib/utils';
 import { AuthMachineProvider } from '../../../lib/auth-machine/AuthMachineProvider';
 import type { EffectEnv } from '../../../lib/auth-machine/effects';
 import {
   leavePage,
+  moveMachine,
   renderInSigninMachine,
   runSigninFlowsOffAndOn,
   spyOnSigninCalls,
 } from '../../../lib/auth-machine/mocks';
 import { signinSlice } from '../../../lib/auth-machine/signin-slice';
+import { AuthUiErrors } from '../../../lib/auth-errors/auth-errors';
 import * as CacheModule from '../../../lib/cache';
 import firefox from '../../../lib/channels/firefox';
 import { mockUseFxAStatus } from '../../../lib/hooks/useFxAStatus/mocks';
@@ -42,10 +44,12 @@ import { SetPasswordProps } from './interfaces';
 
 let mockFlows: string[] = [];
 const mockResend = jest.fn();
+const mockAccountEmails = jest.fn();
+const mockFinishOAuthFlow = jest.fn();
 jest.mock('../../../models', () => ({
   ...jest.requireActual('../../../models'),
   useAuthClient: () => ({
-    accountEmails: () => Promise.resolve({ original: MOCK_EMAIL }),
+    accountEmails: mockAccountEmails,
     createPassword: () =>
       Promise.resolve({ authPW: MOCK_AUTH_PW, unwrapBKey: MOCK_UNWRAP_BKEY }),
     sessionReauthWithAuthPW: () =>
@@ -67,8 +71,7 @@ jest.mock('../../../lib/glean', () => ({
 
 jest.mock('../../../lib/oauth/hooks', () => ({
   useFinishOAuthFlowHandler: () => ({
-    finishOAuthFlowHandler: () =>
-      Promise.resolve({ redirect: 'https://example.com/redirect' }),
+    finishOAuthFlowHandler: mockFinishOAuthFlow,
     oAuthDataError: null,
   }),
 }));
@@ -88,6 +91,10 @@ let handleNavigationSpy: jest.SpyInstance;
 beforeEach(() => {
   jest.clearAllMocks();
   pageProps = undefined;
+  mockAccountEmails.mockResolvedValue({ original: MOCK_EMAIL });
+  mockFinishOAuthFlow.mockResolvedValue({
+    redirect: 'https://example.com/redirect',
+  });
   reduceSpy = jest.spyOn(signinSlice, 'reduce');
   hardNavigateSpy = jest.spyOn(utils, 'hardNavigate').mockImplementation();
   fxaLoginSpy = jest.spyOn(firefox, 'fxaLogin').mockImplementation();
@@ -205,6 +212,86 @@ describe('SetPassword container with the auth machine', () => {
       expect(on.result).toEqual({ error: undefined });
     }
   );
+
+  it('returns the error of the machine and does not run the legacy call', async () => {
+    const error = AuthUiErrors.INVALID_TOKEN;
+    mockFinishOAuthFlow.mockResolvedValue({ error });
+    const { result } = await createPasswordWith(
+      ['signinSync'],
+      false,
+      'otp',
+      true
+    );
+    expect(result).toEqual({ error });
+    expect(signinOkCount()).toBe(1);
+    expect(handleNavigationSpy).not.toHaveBeenCalled();
+  });
+
+  // The page redirects unless the integration wants keys, so web has no case here.
+  describe.each([
+    { name: 'Sync', flow: 'signinSync', isSync: true },
+    { name: 'Relay', flow: 'signinOAuth', isSync: false },
+  ])('for $name', ({ flow, isSync }) => {
+    it.each([
+      { when: 'the user leaves the page', drop: leavePage },
+      {
+        when: 'the state changes',
+        drop: () => moveMachine({ type: 'SIGNIN_BLOCKED' }),
+      },
+    ])(
+      'runs the legacy call once and sends no SIGNIN_OK when $when during the creation',
+      async ({ drop }) => {
+        const runs = [];
+        for (const flows of [[], [flow]]) {
+          jest.clearAllMocks();
+          pageProps = undefined;
+          mockFlows = flows;
+          const emails = Promise.withResolvers<{ original: string }>();
+          mockAccountEmails.mockReturnValue(emails.promise);
+          const { unmount } = renderInSigninMachine(
+            <SetPasswordContainer
+              integration={
+                createMockSigninOAuthNativeSyncIntegration({
+                  isSync,
+                }) as unknown as Integration
+              }
+              flowQueryParams={{}}
+              useFxAStatusResult={mockUseFxAStatus()}
+            />,
+            {
+              navigate: mockNavigate,
+              entry: {
+                pathname: '/post_verify/set_password',
+                state: { passwordCreationReason: 'otp' },
+              },
+            }
+          );
+          await screen.findByText('set password mock');
+          const creation = pageProps!.createPasswordHandler(MOCK_PASSWORD);
+          await drop();
+          mockNavigate.mockClear();
+          let result;
+          await act(async () => {
+            emails.resolve({ original: MOCK_EMAIL });
+            result = await creation;
+          });
+          expect(handleNavigationSpy).toHaveBeenCalledTimes(1);
+          expect(signinOkCount()).toBe(0);
+          runs.push({
+            result,
+            navigate: [...mockNavigate.mock.calls],
+            hardNavigate: [...hardNavigateSpy.mock.calls],
+            fxaLogin: [...fxaLoginSpy.mock.calls],
+          });
+          unmount();
+        }
+        const [off, on] = runs;
+        expect(off.navigate).toHaveLength(1);
+        expect(off.fxaLogin).toHaveLength(1);
+        expect(on).toEqual(off);
+      }
+    );
+  });
 });
 
 describe('SetPassword session check with the auth machine', () => {

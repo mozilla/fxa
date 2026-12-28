@@ -28,6 +28,7 @@ import {
   useAuthMachine,
 } from '../../../lib/auth-machine/useAuthMachine';
 import { isSigninMachineEnabled } from '../../../lib/auth-machine/flag';
+import { useMachineSend } from '../../../lib/auth-machine/useMachineSend';
 import { needsPasswordAfterSecondFactor } from '../needsPasswordAfterSecondFactor';
 import { FinishOAuthFlowHandler } from '../../../lib/oauth/hooks';
 import { storeAccountData } from '../../../lib/storage-utils';
@@ -88,6 +89,7 @@ export const SigninTotpCode = ({
   // A ref, because the machine can leave this state while a request is pending.
   const machineSend = useRef(machine?.send);
   machineSend.current = machineOn ? machine.send : undefined;
+  const sendSignOut = useMachineSend(machineOn);
   const mounted = useMounted();
 
   const [bannerError, setBannerError] = useState<string>('');
@@ -101,9 +103,8 @@ export const SigninTotpCode = ({
       // destroyed session token. Mobile users will have the web view closed
       // and can start the signin process from the menu.
       firefox.fxaLogout({ uid: signinState.uid });
-      if (machineOn) {
-        await machine.send({ type: 'SIGNED_OUT' });
-      } else {
+      const { handled } = await sendSignOut({ type: 'SIGNED_OUT' });
+      if (!handled) {
         navigateWithQuery('/');
       }
     } catch (error) {

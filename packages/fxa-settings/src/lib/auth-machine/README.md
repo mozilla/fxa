@@ -64,7 +64,8 @@ The types are in `types.ts`, unless the line names another file.
 
 ## How one send runs
 
-1. The page calls `send(event, secrets)` from `useAuthMachine()`.
+1. The page calls the function from `useMachineSend(active)`, which calls
+   `send(event, secrets)` of the provider.
 2. The provider gives the current state, the event and the facts to `reduce`
    of each active slice. The first slice that returns a transition wins. If
    there is no state, or no slice returns a transition for the first event,
@@ -131,38 +132,39 @@ From `pages/ResetPassword/ConfirmResetPassword/container.tsx`:
 ```tsx
 const machine = useAuthMachine();
 const machineOn = useAuthMachineFlow('reset');
+const sendToMachine = useMachineSend(machineOn && !!machine?.state);
 // ...
-if (machineOn && machine?.state) {
-  await machine.send(
-    {
-      type: 'RESET_OTP_VERIFIED',
-      totpExists,
-      // ...
-    },
-    { code, token, recoveryKeyHint: recoveryKeyHint ?? undefined }
-  );
-} else {
+const { handled } = await sendToMachine(
+  {
+    type: 'RESET_OTP_VERIFIED',
+    totpExists,
+    // ...
+  },
+  { code, token, recoveryKeyHint: recoveryKeyHint ?? undefined }
+);
+if (!handled) {
   handleNavigation({ code, token /* ... */ });
 }
 ```
 
-The `machine?.state` check matters. `useAuthMachine()` returns `null` outside
-the provider, and the state is `null` when the route has no machine state.
+`useMachineSend(active)` (`useMachineSend.ts`) returns a stable function. It
+returns `{ handled: false }` and sends nothing when, at call time, `active` is
+`false`, the page is unmounted or there is no provider. The `machine?.state`
+check matters, because the state is `null` when the route has no machine state.
 
-`useMachineSend(active)` (`useMachineSend.ts`) returns a stable `send` for a page
-that must run its legacy code when the machine drops the event:
+- Run the legacy call only when `handled` is `false`. This covers a flow that is
+  off, a user who left the page during a request, and a state that does not take
+  the event. The result is then the same as with the flow off.
+- A handled event can return an `error`. Show it, and do not run the legacy call.
+- In an effect, use `.then` on the result, and put the returned function in the
+  dependencies, not `machine`. `machine` changes after each send, so the effect
+  would run again and navigate a second time.
+- `SigninTokenCode` has one exception. After a redirect to the TOTP page, it does
+  not send `CODE_VERIFIED` and does not run the legacy call, because an email
+  code must not count as the second factor.
 
-```tsx
-const sendToMachine = useMachineSend(machineOn);
-// ...
-const { handled, error } = await sendToMachine(event, secrets);
-if (!handled) {
-  legacy();
-}
-```
-
-It returns `{ handled: false }` and sends nothing when, at call time, `active` is
-`false`, the page is unmounted or there is no provider.
+Use `useMachineSend` for each new send. Some pages are not converted, and still
+call `machine.send` directly.
 
 ## States
 
@@ -661,8 +663,8 @@ These functions make routing decisions. They have no side effects.
 
 - Add an event to a state: add a `case '<state> <EVENT>'` to the slice's
   reduce function, and put the routing decision in a pure router. Send the
-  event from the page in the `machineOn && machine?.state` branch, with tokens
-  as secrets.
+  event from the page with `useMachineSend`, with tokens as secrets, and run
+  the legacy call when `handled` is `false`.
 - Add a state to a slice: add the name to the `*StateName` union, map its
   route in the slice's `ROUTES` if it has one, and add the cases that enter and
   leave it.

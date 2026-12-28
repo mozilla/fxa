@@ -4,8 +4,11 @@
 
 import { act } from '@testing-library/react';
 import {
+  leavePage,
+  moveMachine,
   navigateCalls,
   renderInResetMachine,
+  runResetWithDrop,
   legacyNavigates,
 } from '../../../lib/auth-machine/mocks';
 import { MOCK_EMAIL, MOCK_PASSWORD_CHANGE_TOKEN, MOCK_UID } from '../../mocks';
@@ -205,3 +208,49 @@ describe.each([
     mockNavigate.mockClear();
   });
 });
+
+it.each([
+  { when: 'the user leaves the page', drop: leavePage, events: [] },
+  {
+    when: 'the state changes',
+    drop: () => moveMachine({ type: 'USE_DIFFERENT_ACCOUNT' }),
+    events: ['USE_DIFFERENT_ACCOUNT', 'RESET_OTP_VERIFIED'],
+  },
+])(
+  'navigates once as with the flow off when $when before the OTP is verified',
+  async ({ drop, events }) => {
+    mockRecoveryKeyStatus.mockResolvedValue({
+      exists: true,
+      hint: HINT,
+      estimatedSyncDeviceCount: 2,
+    });
+    mockTotpExists.mockResolvedValue({ exists: true, verified: true });
+    const { off, on } = await runResetWithDrop({
+      navigate: mockNavigate,
+      setFlows: (flows) => (mockFlows = flows),
+      ui: <ConfirmResetPasswordContainer integration={mockIntegration} />,
+      pathname: '/confirm_reset_password',
+      state: LOCATION_STATE,
+      request: mockVerifyOtp,
+      response: VERIFY_OTP_RESULT,
+      submit: () => capturedProps!.verifyCode('12345678'),
+      drop,
+    });
+
+    expect(off.legacy).toEqual([
+      [
+        '/account_recovery_confirm_key',
+        {
+          state: {
+            ...COMMON_STATE,
+            recoveryKeyExists: true,
+            recoveryKeyHint: HINT,
+            totpExists: true,
+          },
+          replace: true,
+        },
+      ],
+    ]);
+    expect(on).toEqual({ legacy: off.legacy, events });
+  }
+);

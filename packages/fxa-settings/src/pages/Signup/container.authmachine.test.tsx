@@ -5,6 +5,12 @@
 import { act, cleanup } from '@testing-library/react';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
 import { IntegrationType } from '../../models';
+import {
+  LeavablePage,
+  leavePage,
+  moveMachine,
+} from '../../lib/auth-machine/mocks';
+import { signupSlice } from '../../lib/auth-machine/signup-slice';
 import { AuthMachineTestRoot } from './mocks';
 import * as SignupModule from './index';
 import * as ModelsModule from '../../models';
@@ -91,18 +97,22 @@ function mockQueryParams(email?: string, validationError?: Error) {
 async function navigateCalls(
   integration: SignupIntegration,
   path: string,
-  machineOn: boolean
+  machineOn: boolean,
+  interact?: () => Promise<void>
 ) {
   mockNavigate.mockClear();
   renderWithLocalizationProvider(
     <AuthMachineTestRoot path={path} machineOn={machineOn}>
-      <SignupContainer
-        integration={integration}
-        flowQueryParams={{ flowId: MOCK_FLOW_ID }}
-        useFxAStatusResult={mockUseFxAStatus()}
-      />
+      <LeavablePage pathname={path}>
+        <SignupContainer
+          integration={integration}
+          flowQueryParams={{ flowId: MOCK_FLOW_ID }}
+          useFxAStatusResult={mockUseFxAStatus()}
+        />
+      </LeavablePage>
     </AuthMachineTestRoot>
   );
+  await interact?.();
   await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
   const calls = [...mockNavigate.mock.calls];
   const machineState = document.documentElement.dataset.authMachineState;
@@ -187,6 +197,56 @@ describe('SignupContainer with the signup auth-machine flow', () => {
       expect(on.calls).toEqual([['/', { state: undefined, replace: false }]]);
       expect(on.machineState).toBe('signup.done');
     });
+  });
+
+  describe.each([
+    {
+      event: 'SIGNUP_ACCOUNT_EXISTS',
+      status: { exists: true, hasLinkedAccount: false, hasPassword: true },
+      to: '/oauth/signin',
+      state: { email: EMAIL, hasLinkedAccount: false, hasPassword: true },
+    },
+    {
+      event: 'SIGNUP_PASSWORDLESS_ELIGIBLE',
+      status: { exists: false, passwordlessSupported: true },
+      to: '/signin_passwordless_code',
+      state: { email: EMAIL, clientId: 'abc123', isSignup: true },
+    },
+  ])('when the machine drops $event', ({ event, status, to, state }) => {
+    const [, path, integration] = INTEGRATIONS[1];
+
+    it.each([
+      { when: 'the user leaves the page', drop: leavePage, sent: false },
+      {
+        when: 'the state changes',
+        drop: () => moveMachine({ type: 'CHANGE_EMAIL' }),
+        sent: true,
+      },
+    ])(
+      'navigates once as with the flag off when $when before the account status arrives',
+      async ({ drop, sent }) => {
+        const reduce = jest.spyOn(signupSlice, 'reduce');
+        const run = (machineOn: boolean) => {
+          const accountStatus = Promise.withResolvers<typeof status>();
+          mockAuthClient.accountStatusByEmail.mockReturnValue(
+            accountStatus.promise
+          );
+          return navigateCalls(integration, path, machineOn, async () => {
+            await drop();
+            mockNavigate.mockClear();
+            accountStatus.resolve(status);
+          });
+        };
+        const off = await run(false);
+        const on = await run(true);
+
+        expect(off.calls).toEqual([[to, { replace: true, state }]]);
+        expect(on.calls).toEqual(off.calls);
+        expect(reduce.mock.calls.map(([, { type }]) => type)).toEqual(
+          sent ? ['CHANGE_EMAIL', event] : []
+        );
+      }
+    );
   });
 
   describe('on a /signup/* route with no machine state', () => {

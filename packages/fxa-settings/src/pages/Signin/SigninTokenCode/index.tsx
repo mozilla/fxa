@@ -28,10 +28,10 @@ import { handleNavigation } from '../utils';
 import { toSigninFacts } from '../routeSignin';
 import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
 import { isSigninMachineEnabled } from '../../../lib/auth-machine/flag';
+import { useMachineSend } from '../../../lib/auth-machine/useMachineSend';
 import { getLocalizedErrorMessage } from '../../../lib/error-utils';
 import { setCurrentAccount } from '../../../lib/storage-utils';
 import { useWebRedirect, useThrottle } from '../../../lib/hooks';
-import { useMounted } from '../../../lib/hooks/useMounted';
 import Banner, { ResendCodeSuccessBanner } from '../../../components/Banner';
 
 export const viewName = 'signin-token-code';
@@ -53,7 +53,6 @@ const SigninTokenCode = ({
   const session = useSession();
   const location = useLocation();
   const navigate = useNavigate();
-  const mounted = useMounted();
 
   const {
     email,
@@ -80,6 +79,7 @@ const SigninTokenCode = ({
   const machineOn =
     isSigninMachineEnabled(integration, location.search, config) &&
     machine?.state?.name === 'verify.tokenCode';
+  const sendToMachine = useMachineSend(machineOn);
   const webRedirectCheck = useWebRedirect(integration.data.redirectTo);
   const redirectTo =
     isWebIntegration(integration) && webRedirectCheck?.isValid
@@ -217,16 +217,16 @@ const SigninTokenCode = ({
           return;
         }
 
-        const { error: navError } =
-          machineOn && mounted.current
-            ? await machine.send(
-                {
-                  type: 'CODE_VERIFIED',
-                  facts: toSigninFacts(navigationOptions),
-                },
-                navigationOptions
-              )
-            : await handleNavigation(navigationOptions);
+        const sent = await sendToMachine(
+          {
+            type: 'CODE_VERIFIED',
+            facts: toSigninFacts(navigationOptions),
+          },
+          navigationOptions
+        );
+        const { error: navError } = sent.handled
+          ? sent
+          : await handleNavigation(navigationOptions);
         if (navError) {
           setLocalizedErrorBannerMessage(
             getLocalizedErrorMessage(ftlMsgResolver, navError)
@@ -267,9 +267,8 @@ const SigninTokenCode = ({
       isSignInWithThirdPartyAuth,
       onSessionVerified,
       startThrottle,
-      machine,
       machineOn,
-      mounted,
+      sendToMachine,
       totpRedirected,
       authClient,
     ]
