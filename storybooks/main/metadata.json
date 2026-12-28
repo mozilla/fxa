@@ -1,8 +1,8 @@
 {
-  "commit": "f41b9b2d2fad93d506c83c0826983db1f9d81f43",
-  "summary": "fix(settings): skip the signup status check without an email (#22133)",
-  "description": "Because:\n\n* /signup without an email sent an account status request that failed\n* An email from the location state was missing from that request\n\nThis commit:\n\n* Skips the account status check when there is no email\n* Sends the resolved email, from the query or the location state\n\nCloses FXA-15475\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1798494558000,
+  "commit": "027f2f3b7eb694f110aa454a98970cd551d46686",
+  "summary": "fix(settings): send a lost sign-up session to sign-in (#22138)",
+  "description": "Because:\n\n* A second sign-up with the same email deletes the first account.\n* The first tab then showed only \"Invalid token\", with no next step.\n\nThis commit:\n\n* Goes to /signin when the code check or the resend returns errno 110.\n* Shows the existing recovery message and keeps the query.\n* Leaves errors from later steps on the page.\n\nCloses FXA-15473\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1798494962000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
