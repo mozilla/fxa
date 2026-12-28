@@ -49,7 +49,7 @@ description. Either is optional.
   ask them to `ssh-add` it in their terminal and stop until they confirm.
 - Existing tunnel: `pgrep -fl fxa-pr-debug-tunnel` (see hard rules).
 - Forwarded ports free:
-  `for p in 3030 3000 9000 9001 1111 1112 8080 8091 8095 9130 9160 6379; do nc -z -w1 127.0.0.1 $p && echo "$p busy"; done`.
+  `for p in 3030 3000 9000 9001 9300 1111 1112 8040 8080 8091 8095 9130 9160 6379; do nc -z -w1 127.0.0.1 $p && echo "$p busy"; done`.
   Busy ports with no tunnel running usually mean a local `yarn start`; ask
   before `yarn stop`.
 - With a test description: a local Firefox for Playwright

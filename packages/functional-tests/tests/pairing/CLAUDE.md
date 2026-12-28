@@ -40,8 +40,9 @@ mza` for a faster core subset). Needs Docker; `yarn start infrastructure` if it
   isn't up. Provides content-server :3030, auth-server :9000; Fenix/iOS client
   ids are registered in `packages/fxa-auth-server/config/dev.json`.
 - **The authority browser** (Marionette): the v1 specs run on Playwright's
-  bundled Firefox, pulled by `yarn install`. The **v2** specs need **Firefox
-  Nightly**, because the v2 chrome commands ship there; they skip without it.
+  bundled Firefox, installed by `npx playwright install firefox`. The **v2**
+  specs need **Firefox Nightly**, because the v2 chrome commands ship there;
+  they skip without it.
   Install it from https://www.mozilla.org/firefox/channel/desktop/#nightly.
   `lib/firefox-binary.ts` finds it at the default install path and falls back to
   the bundled build. Override with `FIREFOX_BINARY`.
