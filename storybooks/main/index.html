@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 9d60b66871729dc746796d4fa346c7ef9b5bc156</title>
+  <title>Storybooks for commit 88530894d2c416fe359552e9971c80441b5e3457</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 9d60b66871729dc746796d4fa346c7ef9b5bc156</h1>
+  <h1>Storybooks for commit 88530894d2c416fe359552e9971c80441b5e3457</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,22 +32,20 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/29/2026, 6:45:54 PM UTC</dd>
+    <dd>12/29/2026, 7:51:16 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>fix(settings): show the operating system on v2 pairing device cards (#22135)</pre></dd>
+    <dd><pre>fix(rate-limit): match IPv6 and exact IPs in admin search (#22143)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* The v2 pairing cards said &quot;Firefox on Firefox&quot; on both devices
-* An empty device name was filled with the browser name
+* Admin search and clear missed IPv6 blocks and bans
+* A search for one IP also matched and cleared longer IPs
 
 This commit:
 
-* Leaves the device name empty when none is sent
-* Removes the &#039;Unknown&#039; device name from the phone&#039;s connect card
-* Removes the v1 heading that repeated the browser name
-
-Closes FXA-15484
+* Sanitizes the identifier before the Redis scan
+* Keeps only the keys that end with the searched value
+* Adds integration tests for IPv6 and similar addresses
 
 Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
