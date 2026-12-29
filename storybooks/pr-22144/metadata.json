@@ -1,0 +1,10 @@
+{
+  "commit": "df39778f1e921bbf513d9f8746e805260ec7017b",
+  "summary": "feat(admin-panel): add a read-only account timeline page",
+  "description": "Because:\n\n* Support must join account history and email history by hand.\n* The team wants feedback without a change to Account Search.\n\nThis commit:\n\n* Adds a read-only /account-timeline page and its nav link.\n* Merges security events, emails and bounces into one list.\n* Gives each busy network, admin actions and email a lane.\n* Lets both pages share the account search form.",
+  "timestamp": 1798565400000,
+  "storybooks": [
+    "fxa-admin-panel"
+  ],
+  "deployDir": "deploy/"
+}
