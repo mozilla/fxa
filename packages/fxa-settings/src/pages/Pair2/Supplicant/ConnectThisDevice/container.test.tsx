@@ -7,7 +7,10 @@ import userEvent from '@testing-library/user-event';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
 import * as Sentry from '@sentry/browser';
 import ConnectThisDeviceContainer from './container';
-import { MOCK_METADATA_WITH_DEVICE_NAME } from '../../../../components/DeviceInfoBlock/mocks';
+import {
+  MOCK_METADATA_WITH_DEVICE_NAME,
+  MOCK_METADATA_WITH_LOCATION,
+} from '../../../../components/DeviceInfoBlock/mocks';
 import { MOCK_EMAIL } from '../../../mocks';
 import {
   Integration,
@@ -49,6 +52,7 @@ type MockSupplicantIntegration = PairingSupplicantIntegration & {
  */
 function mockSupplicantIntegration({
   canceledByAuthority = false,
+  remoteMetadata = MOCK_METADATA_WITH_DEVICE_NAME,
 } = {}): MockSupplicantIntegration {
   const integration = Object.create(
     PairingSupplicantIntegration.prototype
@@ -59,7 +63,7 @@ function mockSupplicantIntegration({
   // All four are getters on the prototype, so they cannot be assigned.
   Object.defineProperty(integration, 'state', { get: () => state });
   Object.defineProperty(integration, 'remoteMetadata', {
-    get: () => MOCK_METADATA_WITH_DEVICE_NAME,
+    get: () => remoteMetadata,
   });
   Object.defineProperty(integration, 'email', { get: () => MOCK_EMAIL });
   Object.defineProperty(integration, 'canceledByAuthority', {
@@ -153,6 +157,19 @@ describe('Pair2/Supplicant/ConnectThisDevice container', () => {
       await screen.findByRole('heading', { level: 1 })
     ).toBeInTheDocument();
     screen.getByText(MOCK_EMAIL);
+    screen.getByText('Firefox on Ultron');
+  });
+
+  it('names the operating system when no device name was sent', async () => {
+    integration = mockSupplicantIntegration({
+      remoteMetadata: MOCK_METADATA_WITH_LOCATION,
+    });
+    renderContainer();
+    await waitFor(() => expect(integration.onStateChange).toBeTruthy());
+
+    emitState(integration, SupplicantState.WaitingForAuthorizations);
+
+    expect(await screen.findByText('Firefox on macOS')).toBeInTheDocument();
   });
 
   it('navigates to the approve-sign-in screen once the supplicant is approved', async () => {

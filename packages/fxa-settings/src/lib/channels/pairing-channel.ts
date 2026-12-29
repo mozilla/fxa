@@ -53,7 +53,7 @@ export function toRemoteMetadata(
     ipAddress: remote.ipAddress || '',
     deviceFamily: browser.name || 'Unknown',
     deviceOS: toGenericOSName(os.name || ''),
-    deviceName: deviceName || browser.name || 'Unknown',
+    deviceName: deviceName || undefined,
   };
 }
 
