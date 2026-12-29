@@ -127,14 +127,8 @@ firefox-promo-banner-switch-cta = Hidhuni në { -brand-firefox }
 footer-nav-label = Fundfaqe
 # Link to the Mozilla accounts help site
 footer-help-link = Ndihmë
-# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
-footer-preferences-button = Gjuhë dhe temë
-# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
-footer-preferences-button-language = Gjuhë
-# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+# Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = Temë
-# Label for the group of theme choices: System, Light, Dark
-footer-theme-legend = Temë
 
 ## FormPasswordInlineCriteria
 
@@ -261,10 +255,6 @@ signin-recovery-code-image-description =
     .aria-label = Dokument që përmban tekst të fshehur.
 signin-totp-code-image-label =
     .aria-label = Një pajisje me një kod të fshehur prej 6 shifrash.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Ilustrim që përfaqëson një kyç rimarrjeje llogarie.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Ilustrim që përfaqëson një kyç rimarrjeje llogarie.
@@ -278,12 +268,6 @@ recovery-phone-image-description =
     .aria-label = Pajisja celulare që merr një kod përmes një mesazhi tekst.
 recovery-phone-code-image-description =
     .aria-label = Kod i marrë në një pajisje celulare.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Pajisje celulare me aftësi mesazhesh tekst SMS
-backup-authentication-codes-image-aria-label =
-    .aria-label = Ekran pajisje me kode
-sync-clouds-image-aria-label =
-    .aria-label = Re me një ikonë njëkohësimi
 confetti-falling-image-aria-label =
     .aria-label = Karamele që bien nga qielli
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -385,6 +369,8 @@ pair-unsupported-hint-learn-more-link = Mësoni më tepër
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Domosdoshmëri fjalëkalimi
 password-strength-long-instruction = Zgjidhni një fjalëkalim të fuqishëm që s’e keni përdorur në sajte të tjerë. Sigurohuni se plotëson domosdoshmëritë për sigurinë.
 password-strength-short-instruction = Zgjidhni një fjalëkalim të fuqishëm:
 password-strength-inline-min-length = Të paktën 8 shenja

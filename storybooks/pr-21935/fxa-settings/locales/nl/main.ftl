@@ -138,10 +138,7 @@ firefox-promo-banner-switch-cta = Overstappen naar { -brand-firefox }
 
 footer-nav-label = Footer
 footer-help-link = Help
-footer-preferences-button = Taal en thema
-footer-preferences-button-language = Taal
 footer-preferences-button-theme = Thema
-footer-theme-legend = Thema
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -239,8 +236,6 @@ signin-recovery-code-image-description =
     .aria-label = Document dat verborgen tekst bevat.
 signin-totp-code-image-label =
     .aria-label = Een apparaat met een verborgen 6-cijferige code.
-security-shield-aria-label =
-    .aria-label = Illustratie om een sleutel voor accountherstel weer te geven.
 recovery-key-image-aria-label =
     .aria-label = Illustratie om een sleutel voor accountherstel weer te geven.
 password-image-aria-label =
@@ -253,12 +248,6 @@ recovery-phone-image-description =
     .aria-label = Mobiel apparaat dat een code per sms ontvangt.
 recovery-phone-code-image-description =
     .aria-label = Code ontvangen op een mobiel apparaat.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Mobiel apparaat met sms-mogelijkheden
-backup-authentication-codes-image-aria-label =
-    .aria-label = Apparaatscherm met codes
-sync-clouds-image-aria-label =
-    .aria-label = Wolken met een synchronisatiepictogram
 confetti-falling-image-aria-label =
     .aria-label = Geanimeerde vallende confetti
 vpn-welcome-image-aria-label =
@@ -321,6 +310,7 @@ pair-unsupported-hint-step-sign-in = <b>Aanmelden</b> en scan de code
 pair-unsupported-hint-learn-more-link = Meer info
 
 
+password-strength-balloon-heading = Wachtwoordvereisten
 password-strength-long-instruction = Kies een sterk wachtwoord dat u niet op andere websites hebt gebruikt. Zorg ervoor dat het aan de beveiligingsvereisten voldoet:
 password-strength-short-instruction = Kies een sterk wachtwoord:
 password-strength-inline-min-length = Ten minste 8 tekens

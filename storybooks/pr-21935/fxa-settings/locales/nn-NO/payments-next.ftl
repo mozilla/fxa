@@ -198,6 +198,7 @@ subscription-management-explore-relay-name = { -product-firefox-relay }
 subscription-management-explore-relay-description = Vern den verkelege e-postadressa din for å få kontroll over innboksen din.
 subscription-management-explore-relay-button = Utforsk { -product-firefox-relay }
 subscription-management-explore-mdn-plus-name = { -product-mdn-plus }
+subscription-management-explore-mdn-plus-description = Ressursar for utviklarar, av utviklarar. Støtt { -product-mdn } og gjer det til ditt eige med samlingar, varsel og område for å teste koden din.
 # Button that links to the MDN Plus page, where people can support MDN
 subscription-management-explore-mdn-plus-button = Støtt { -product-mdn }
 error-payment-method-banner-title-expired-card = Utgått kort

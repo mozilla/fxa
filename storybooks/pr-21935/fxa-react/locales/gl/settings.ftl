@@ -77,10 +77,6 @@ signin-recovery-code-image-description =
     .aria-label = Documento que contén texto oculto.
 signin-totp-code-image-label =
     .aria-label = Un dispositivo cun código oculto de 6 díxitos.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Ilustración para representar unha clave de recuperación da conta.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Ilustración para representar unha clave de recuperación da conta.

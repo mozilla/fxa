@@ -122,8 +122,6 @@ signin-recovery-code-image-description =
     .aria-label = Дакумент, які змяшчае схаваны тэкст.
 signin-totp-code-image-label =
     .aria-label = Прылада са схаваным 6-значным кодам.
-security-shield-aria-label =
-    .aria-label = Ілюстрацыя, якая прадстаўляе ключ аднаўлення ўліковага запісу.
 recovery-key-image-aria-label =
     .aria-label = Ілюстрацыя, якая прадстаўляе ключ аднаўлення ўліковага запісу.
 lightbulb-aria-label =
@@ -156,6 +154,7 @@ remember-password-signin-link = Увайсці
 error-bad-request = Дрэнны запыт
 
 
+password-strength-balloon-heading = Патрабаванні да пароля
 password-strength-inline-not-email = Не ваш адрас электроннай пошты
 
 

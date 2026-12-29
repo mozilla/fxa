@@ -125,10 +125,7 @@ device-info-ip-address = IP adresa: { $ipAddress }
 
 footer-nav-label = Podnožje
 footer-help-link = Pomoć
-footer-preferences-button = Jezik i tema
-footer-preferences-button-language = Jezik
 footer-preferences-button-theme = Tema
-footer-theme-legend = Tema
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -219,8 +216,6 @@ signin-recovery-code-image-description =
     .aria-label = Dokument koji sadrži skriveni tekst.
 signin-totp-code-image-label =
     .aria-label = Uređaj sa skrivenim 6-znamenkastim kodom.
-security-shield-aria-label =
-    .aria-label = Ilustracija za ključ za obnavljanje računa.
 recovery-key-image-aria-label =
     .aria-label = Ilustracija za ključ za obnavljanje računa.
 password-image-aria-label =
@@ -233,12 +228,6 @@ recovery-phone-image-description =
     .aria-label = Mobilni uređaj koji prima kod putem SMS poruke.
 recovery-phone-code-image-description =
     .aria-label = Kod je primljen na mobilnom uređaju.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Mobilni uređaj s mogućnostima slanja SMS poruka
-backup-authentication-codes-image-aria-label =
-    .aria-label = Ekran uređaja s kodovima
-sync-clouds-image-aria-label =
-    .aria-label = Oblaci s ikonom sinkronizacije
 confetti-falling-image-aria-label =
     .aria-label = Animirani padajući konfeti
 
@@ -283,6 +272,7 @@ error-bad-request = Neispravan zahtjev
 error-bad-request-page-title = Loš zahtjev
 
 
+password-strength-balloon-heading = Preduvjeti za lozinku
 password-strength-short-instruction = Odaberi snažnu lozinku:
 password-strength-inline-min-length = Barem 8 znakova
 password-strength-inline-not-email = Nije tvoja e-mail adresa

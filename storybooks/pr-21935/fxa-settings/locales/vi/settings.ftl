@@ -232,10 +232,6 @@ signin-recovery-code-image-description =
     .aria-label = Tài liệu chứa văn bản ẩn.
 signin-totp-code-image-label =
     .aria-label = Một thiết bị có mã gồm 6 chữ số.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Hình minh họa đại diện cho khóa khôi phục tài khoản.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Hình minh họa đại diện cho khóa khôi phục tài khoản.
@@ -249,12 +245,6 @@ recovery-phone-image-description =
     .aria-label = Thiết bị di động nhận mã qua tin nhắn văn bản.
 recovery-phone-code-image-description =
     .aria-label = Mã xác minh nhận được trên thiết bị di động.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Thiết bị di động có khả năng nhắn tin văn bản SMS
-backup-authentication-codes-image-aria-label =
-    .aria-label = Màn hình thiết bị có mã
-sync-clouds-image-aria-label =
-    .aria-label = Đám mây có biểu tượng đồng bộ
 confetti-falling-image-aria-label =
     .aria-label = Hoạt ảnh những mảnh giấy rơi
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -357,6 +347,8 @@ pair-unsupported-hint-learn-more-link = Tìm hiểu thêm
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Yêu cầu mật khẩu
 password-strength-long-instruction = Chọn một mật khẩu mạnh mà bạn chưa từng sử dụng trên các trang web khác. Đảm bảo nó đáp ứng các yêu cầu bảo mật:
 password-strength-short-instruction = Chọn một mật khẩu mạnh:
 password-strength-inline-min-length = Ít nhất 8 ký tự

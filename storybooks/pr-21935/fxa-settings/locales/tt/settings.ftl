@@ -192,6 +192,8 @@ error-bad-request = Яраксыз сорау
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Серсүз таләпләре
 password-strength-inline-min-length = Кимендә 8 символ
 password-strength-inline-not-email = Эл. почта адресыгыз түгел
 password-strength-inline-not-common = Еш кулланылучы серсүз түгел

@@ -130,14 +130,8 @@ firefox-promo-banner-switch-cta = { -brand-firefox } браузеріне ауы
 footer-nav-label = Төменгі колонтитул
 # Link to the Mozilla accounts help site
 footer-help-link = Көмек
-# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
-footer-preferences-button = Тіл және тема
-# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
-footer-preferences-button-language = Тіл
-# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+# Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = Тема
-# Label for the group of theme choices: System, Light, Dark
-footer-theme-legend = Тема
 
 ## FormPasswordInlineCriteria
 
@@ -267,10 +261,6 @@ signin-recovery-code-image-description =
     .aria-label = Жасырын мәтіні бар құжат.
 signin-totp-code-image-label =
     .aria-label = Жасырын 6 цифрлық коды бар құрылғы.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Тіркелгіні қалпына келтіру кілтін бейнелейтін сурет.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Тіркелгіні қалпына келтіру кілтін бейнелейтін сурет.
@@ -284,12 +274,6 @@ recovery-phone-image-description =
     .aria-label = Мәтіндік хабарлама арқылы кодты қабылдайтын мобильді құрылғы.
 recovery-phone-code-image-description =
     .aria-label = Мобильді құрылғыда алынған код.
-backup-recovery-phone-image-aria-label =
-    .aria-label = SMS жібере алатын мобильді құрылғы
-backup-authentication-codes-image-aria-label =
-    .aria-label = Кодтары бар құрылғы экраны
-sync-clouds-image-aria-label =
-    .aria-label = Синхрондау белгішесі бар бұлттар
 confetti-falling-image-aria-label =
     .aria-label = Шашылып жатқан конфетти анимациясы
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -398,6 +382,8 @@ pair-unsupported-hint-learn-more-link = Көбірек білу
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Парольге қойылатын талаптар
 password-strength-long-instruction = Басқа сайттарда пайдаланбаған берік пароль таңдаңыз. Оның қауіпсіздік талаптарына сай екенін тексеріңіз:
 password-strength-short-instruction = Берік пароль таңдаңыз:
 password-strength-inline-min-length = Кемінде 8 таңба

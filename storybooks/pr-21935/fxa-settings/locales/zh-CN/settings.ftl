@@ -221,10 +221,6 @@ signin-recovery-code-image-description =
     .aria-label = 包含隐藏文本的文档。
 signin-totp-code-image-label =
     .aria-label = 包含隐藏 6 位验证码的设备。
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = 表示账户恢复密钥的插图。
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = 账户恢复密钥的图案。
@@ -238,12 +234,6 @@ recovery-phone-image-description =
     .aria-label = 收到验证码短信的移动设备。
 recovery-phone-code-image-description =
     .aria-label = 一台移动设备收到验证码。
-backup-recovery-phone-image-aria-label =
-    .aria-label = 具有短信功能的移动设备
-backup-authentication-codes-image-aria-label =
-    .aria-label = 显示验证码的设备屏幕
-sync-clouds-image-aria-label =
-    .aria-label = 带同步图标的云朵图案
 confetti-falling-image-aria-label =
     .aria-label = 五彩纸屑飘落动画
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -328,6 +318,8 @@ error-bad-request = 错误请求
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = 密码要求
 password-strength-long-instruction = 请使用您没有在其它网站使用过的强密码。确保其符合安全要求：
 password-strength-short-instruction = 使用强密码：
 password-strength-inline-min-length = 至少 8 个字符

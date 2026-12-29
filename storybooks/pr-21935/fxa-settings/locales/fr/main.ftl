@@ -153,11 +153,17 @@ firefox-promo-banner-switch-cta = Passer à { -brand-firefox }
 
 
 footer-nav-label = Pied de page
+footer-nav-label-auth = Aide et commentaires
+footer-mozilla-link = { -brand-mozilla }
 footer-help-link = Aide
-footer-preferences-button = Langue et thème
-footer-preferences-button-language = Langue
+footer-feedback-link = Votre avis
+footer-privacy-notice = Politique de confidentialité
 footer-preferences-button-theme = Thème
-footer-theme-legend = Thème
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] Système par défaut (foncé)
+       *[light] Système par défaut (léger)
+    }
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -255,8 +261,6 @@ signin-recovery-code-image-description =
     .aria-label = Document contenant du texte masqué.
 signin-totp-code-image-label =
     .aria-label = Un appareil avec un code caché à 6 chiffres.
-security-shield-aria-label =
-    .aria-label = Illustration représentant une clé de récupération de compte.
 recovery-key-image-aria-label =
     .aria-label = Illustration représentant une clé de récupération de compte.
 password-image-aria-label =
@@ -269,12 +273,10 @@ recovery-phone-image-description =
     .aria-label = Appareil mobile qui reçoit un code par SMS.
 recovery-phone-code-image-description =
     .aria-label = Code reçu sur un appareil mobile.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Appareil mobile avec capacité d’envoi de SMS
-backup-authentication-codes-image-aria-label =
-    .aria-label = Écran de l’appareil avec des codes
-sync-clouds-image-aria-label =
-    .aria-label = Nuages avec une icône de synchronisation
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Icône de synchronisation
+add-devices-platforms-image-aria-label =
+    .aria-label = Appareils connectés entre différentes plateformes
 confetti-falling-image-aria-label =
     .aria-label = Animation de confettis qui tombent
 vpn-welcome-image-aria-label =
@@ -337,6 +339,7 @@ pair-unsupported-hint-step-sign-in = <b>Connectez-vous</b>, puis scannez le code
 pair-unsupported-hint-learn-more-link = En savoir plus
 
 
+password-strength-balloon-heading = Exigences relatives aux mots de passe
 password-strength-long-instruction = Choisissez un mot de passe compliqué que vous n’avez pas utilisé sur d’autres sites. Assurez-vous qu’il répond aux exigences de sécurité :
 password-strength-short-instruction = Choisissez un mot de passe compliqué :
 password-strength-inline-min-length = Au moins 8 caractères
@@ -344,6 +347,8 @@ password-strength-inline-not-email = Pas votre adresse e-mail
 password-strength-inline-not-common = Pas un mot de passe trop commun
 password-strength-inline-confirmed-must-match = La confirmation correspond au nouveau mot de passe
 password-strength-inline-passwords-match = Les mots de passe correspondent
+password-requirement-met = { $requirement }, rencontré
+password-requirement-not-met = { $requirement }, non atteint
 
 
 promo-qr-mobile-heading = Votre téléphone. Vos règles.
@@ -476,6 +481,9 @@ cs-sign-out-button = Se déconnecter
 cs-scope-firefox-vpn = VPN intégré à { -brand-firefox }
 
 
+dark-mode-notice-description = { -product-mozilla-account } pages suivent désormais les préférences de thème de votre appareil. Vous pouvez changer le thème au bas de la page.
+
+
 dc-heading = Collecte et utilisation de données
 dc-subheader-moz-accounts = { -product-mozilla-accounts(capitalization: "uppercase") }
 dc-subheader-ff-browser = Navigateur { -brand-firefox }
@@ -491,6 +499,7 @@ dc-subheader-synced-data = Données synchronisées
 dc-synced-data-content = Supprime les données synchronisées stockées sur les serveurs de { -brand-mozilla }. Cela ne supprimera pas automatiquement les données de vos appareils et ne désactivera pas la synchronisation. Pour choisir les données à synchroniser sur cet appareil, <accountSettingsLink>accédez à Compte et synchronisation</accountSettingsLink> dans les paramètres de { -brand-firefox }.
 dc-synced-data-delete-button = Supprimer les données synchronisées
 drop-down-menu-title-2 = Menu { -product-mozilla-account(capitalization: "uppercase") }
+drop-down-menu-account-title = Compte
 drop-down-menu-signed-in-as-v2 = Connecté·e en tant que
 drop-down-menu-sign-out = Déconnexion
 drop-down-menu-sign-out-error-2 = Un problème est survenu lors de votre déconnexion

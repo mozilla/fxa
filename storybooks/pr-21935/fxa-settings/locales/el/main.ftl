@@ -205,10 +205,7 @@ firefox-promo-banner-switch-cta = Μετάβαση στο { -brand-firefox }
 
 footer-nav-label = Υποσέλιδο
 footer-help-link = Βοήθεια
-footer-preferences-button = Γλώσσα και θέμα
-footer-preferences-button-language = Γλώσσα
 footer-preferences-button-theme = Θέμα
-footer-theme-legend = Θέμα
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -306,8 +303,6 @@ signin-recovery-code-image-description =
     .aria-label = Έγγραφο που περιέχει κρυφό κείμενο.
 signin-totp-code-image-label =
     .aria-label = Μια συσκευή με κρυφό εξαψήφιο κωδικό.
-security-shield-aria-label =
-    .aria-label = Απεικόνιση ενός κλειδιού ανάκτησης λογαριασμού.
 recovery-key-image-aria-label =
     .aria-label = Απεικόνιση που αναπαριστά ένα κλειδί ανάκτησης λογαριασμού.
 password-image-aria-label =
@@ -320,12 +315,6 @@ recovery-phone-image-description =
     .aria-label = Κινητή συσκευή που λαμβάνει κωδικό μέσω μηνύματος κειμένου.
 recovery-phone-code-image-description =
     .aria-label = Ελήφθη κωδικός σε κινητή συσκευή.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Κινητή συσκευή με δυνατότητες μηνυμάτων κειμένου SMS
-backup-authentication-codes-image-aria-label =
-    .aria-label = Οθόνη συσκευής με κωδικούς
-sync-clouds-image-aria-label =
-    .aria-label = Σύννεφα με εικονίδιο συγχρονισμού
 confetti-falling-image-aria-label =
     .aria-label = Κινούμενη πτώση κομφετί
 vpn-welcome-image-aria-label =
@@ -387,6 +376,7 @@ pair-unsupported-hint-step-sign-in = <b>Συνδεθείτε</b> και σαρώ
 pair-unsupported-hint-learn-more-link = Μάθετε περισσότερα
 
 
+password-strength-balloon-heading = Απαιτήσεις κωδικού πρόσβασης
 password-strength-long-instruction = Επιλέξτε έναν ισχυρό κωδικό πρόσβασης που δεν έχετε χρησιμοποιήσει σε άλλους ιστοτόπους. Βεβαιωθείτε ότι πληροί τις απαιτήσεις ασφαλείας:
 password-strength-short-instruction = Επιλέξτε έναν ισχυρό κωδικό πρόσβασης:
 password-strength-inline-min-length = Τουλάχιστον 8 χαρακτήρες

@@ -128,16 +128,26 @@ firefox-promo-banner-switch-cta = Byt till { -brand-firefox }
 
 # Accessible name of the navigation landmark that holds the footer links
 footer-nav-label = Sidfot
+# Accessible name of the navigation landmark that holds the Help and Feedback links on sign-in and sign-up pages
+footer-nav-label-auth = Hjälp och synpunkter
+# Hidden name of the footer link to mozilla.org. A screen reader says it in place of the Mozilla logo.
+footer-mozilla-link = { -brand-mozilla }
 # Link to the Mozilla accounts help site
 footer-help-link = Hjälp
-# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
-footer-preferences-button = Språk och tema
-# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
-footer-preferences-button-language = Språk
-# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+# Link to Mozilla Connect, a site where people share ideas and feedback about Mozilla products
+footer-feedback-link = Synpunkter
+# Link to the Mozilla privacy notice for websites
+footer-privacy-notice = Sekretesspolicy
+# Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = Tema
-# Label for the group of theme choices: System, Light, Dark
-footer-theme-legend = Tema
+# Theme menu choice that follows the operating system setting. The text in parentheses is the theme the system is using now.
+# Variables:
+#   $currentTheme (String) - the theme the operating system is using: "light" or "dark"
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] Systemstandard (Mörk)
+       *[light] Systemstandard (Ljus)
+    }
 
 ## FormPasswordInlineCriteria
 
@@ -267,10 +277,6 @@ signin-recovery-code-image-description =
     .aria-label = Dokument som innehåller dold text.
 signin-totp-code-image-label =
     .aria-label = En enhet med en dold 6-siffrig kod.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Illustration som representerar en kontoåterställningsnyckel.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Illustration som representerar en kontoåterställningsnyckel.
@@ -284,12 +290,11 @@ recovery-phone-image-description =
     .aria-label = Mobil enhet som tar emot en kod via sms.
 recovery-phone-code-image-description =
     .aria-label = Kod mottagen på en mobil enhet.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Mobil enhet med SMS-funktioner
-backup-authentication-codes-image-aria-label =
-    .aria-label = Enhetens skärm med koder
-sync-clouds-image-aria-label =
-    .aria-label = Moln med en synkroniseringsikon
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Ikon för synkronisering
+# Used for an illustration of a laptop, tablet and phone, each showing a different operating system logo.
+add-devices-platforms-image-aria-label =
+    .aria-label = Enheter anslutna på olika plattformar
 confetti-falling-image-aria-label =
     .aria-label = Animerad fallande konfetti
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -398,6 +403,8 @@ pair-unsupported-hint-learn-more-link = Läs mer
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Lösenordskrav
 password-strength-long-instruction = Välj ett starkt lösenord som du inte har använt på andra webbplatser. Se till att det uppfyller säkerhetskraven:
 password-strength-short-instruction = Välj ett starkt lösenord:
 password-strength-inline-min-length = Minst 8 tecken
@@ -405,6 +412,12 @@ password-strength-inline-not-email = Inte din e-postadress
 password-strength-inline-not-common = Inte ett vanligt använt lösenord
 password-strength-inline-confirmed-must-match = Bekräftelse matchar det nya lösenordet
 password-strength-inline-passwords-match = Lösenorden matchar
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-met = { $requirement }, uppfyllt
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-not-met = { $requirement }, inte uppfyllt
 
 ## PromoQrMobile component
 ## Promotional aside encouraging users to download the Firefox mobile app via QR code.
@@ -617,6 +630,10 @@ cs-sign-out-button = Logga ut
 # generally isn’t localized differently than "VPN".
 cs-scope-firefox-vpn = { -brand-firefox }:s inbyggda VPN
 
+## DarkModeNotice component, shown in account settings the first time the device's dark theme applies
+
+dark-mode-notice-description = Sidorna för { -product-mozilla-account } följer nu enhetens temainställning. Du kan byta tema längst ned på sidan.
+
 ## Data collection section
 
 dc-heading = Datainsamling och användning
@@ -636,6 +653,8 @@ dc-subheader-synced-data = Synkroniserad data
 dc-synced-data-content = Ta bort synkroniserade data som lagras på { -brand-mozilla }:s servrar. Det här tar inte automatiskt bort data från dina enheter eller inaktiverar synkroniseringen. Om du vill hantera vad som synkroniseras på den här enheten kan du <accountSettingsLink>gå till Konto och synkronisering</accountSettingsLink> i inställningarna för { -brand-firefox }.
 dc-synced-data-delete-button = Ta bort synkroniserad data
 drop-down-menu-title-2 = { -product-mozilla-account }-meny
+# Title at the top of the account menu when it fills the screen on small devices
+drop-down-menu-account-title = Konto
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
 drop-down-menu-signed-in-as-v2 = Inloggad som

@@ -130,14 +130,8 @@ firefox-promo-banner-switch-cta = Eguerova { -brand-firefox }-pe
 footer-nav-label = Kuatiarogueguygua
 # Link to the Mozilla accounts help site
 footer-help-link = Pytyvõ
-# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
-footer-preferences-button = Ñe’ẽ ha téma
-# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
-footer-preferences-button-language = Ñe’ẽ
-# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+# Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = Téma
-# Label for the group of theme choices: System, Light, Dark
-footer-theme-legend = Téma
 
 ## FormPasswordInlineCriteria
 
@@ -267,10 +261,6 @@ signin-recovery-code-image-description =
     .aria-label = Kuatiaite orekóva moñe’ẽrã kañymby.
 signin-totp-code-image-label =
     .aria-label = Mba’e’oka ayvu kañymby 6 tai reheve.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Ta’ãnga ehechauka hag̃ua mba’ete mba’eñemi guerujeyrã.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Ta’ãnga ehechauka hag̃ua mba’ete mba’eñemi guerujeyrã.
@@ -284,12 +274,6 @@ recovery-phone-image-description =
     .aria-label = Pumbyrýpe og̃uahẽva ayvu ñe’ẽmondo jehaíva rehegua.
 recovery-phone-code-image-description =
     .aria-label = Ayvu og̃uahẽva pumbyry popeguápe.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Pumbyry popegua ikatuhápe eñe’ẽmondo
-backup-authentication-codes-image-aria-label =
-    .aria-label = Mba’e’oka rechaha ijayvúva
-sync-clouds-image-aria-label =
-    .aria-label = Arai ñembojuehe ra’ãnga’i ndive
 confetti-falling-image-aria-label =
     .aria-label = Kuatia vore’i ho’áva vevépe
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -398,6 +382,8 @@ pair-unsupported-hint-learn-more-link = Eikuaave
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Ñe’ẽñemi oikotevẽva
 password-strength-long-instruction = Eiporavo ñe’ẽñemi hekorosãva eiporu’ỹva ambue tendápe. Ehecha omoañetépa ojejeruréva tekorosãrã:
 password-strength-short-instruction = Eiporavo ñe’ẽñemi hekorosãva:
 password-strength-inline-min-length = Michĩvéramo 8 tai

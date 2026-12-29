@@ -66,6 +66,10 @@ app-logo-alt-3 =
 
 
 
+badge-beta = 베타
+badge-new = 신규
+
+
 resend-code-success-banner-heading = 이메일로 새 코드를 발송했습니다.
 resend-link-success-banner-heading = 이메일로 새 링크를 발송했습니다.
 resend-success-banner-description = 원활한 전송을 위해 { $accountsEmail } 주소를 연락처에 추가하세요.
@@ -122,6 +126,11 @@ firefox-promo-banner-mobile-cta = 기기 연결
 firefox-promo-banner-switch-heading = 빠르게 전환. 손쉽게 적응.
 firefox-promo-banner-switch-description = { -brand-firefox }로 전환하면 북마크, 비밀번호, 방문 기록 등을 가져올 수 있으므로 막힘없이 탐색을 시작할 수 있습니다.
 firefox-promo-banner-switch-cta = { -brand-firefox }로 전환
+
+
+footer-nav-label = 푸터
+footer-help-link = 도움말
+footer-preferences-button-theme = 테마
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -219,8 +228,6 @@ signin-recovery-code-image-description =
     .aria-label = 숨겨진 텍스트가 포함된 문서입니다.
 signin-totp-code-image-label =
     .aria-label = 6자리 코드가 숨겨져 있는 기기입니다.
-security-shield-aria-label =
-    .aria-label = 계정 복구 키를 나타내는 그림입니다.
 recovery-key-image-aria-label =
     .aria-label = 계정 복구 키를 나타내는 그림입니다.
 password-image-aria-label =
@@ -233,12 +240,6 @@ recovery-phone-image-description =
     .aria-label = 문자 메시지로 코드를 받는 모바일 기기.
 recovery-phone-code-image-description =
     .aria-label = 모바일 기기로 받은 코드.
-backup-recovery-phone-image-aria-label =
-    .aria-label = SMS 문자 메시지 기능이 있는 모바일 기기
-backup-authentication-codes-image-aria-label =
-    .aria-label = 코드가 있는 기기 화면
-sync-clouds-image-aria-label =
-    .aria-label = 동기화 아이콘이 있는 구름
 confetti-falling-image-aria-label =
     .aria-label = 움직이며 떨어지는 색종이 조각
 vpn-welcome-image-aria-label =
@@ -301,6 +302,7 @@ pair-unsupported-hint-step-sign-in = <b>로그인</b> 후, 코드 스캔
 pair-unsupported-hint-learn-more-link = 더 알아보기
 
 
+password-strength-balloon-heading = 비밀번호 요구 사항
 password-strength-long-instruction = 다른 사이트에서 사용하지 않는 강력한 비밀번호를 선택하세요. 보안 요구사항을 충족하는지 확인 하세요:
 password-strength-short-instruction = 강력한 비밀번호 사용:
 password-strength-inline-min-length = 최소 8자 이상
@@ -454,6 +456,7 @@ dc-learn-more = 자세히 알아보기
 
 
 dc-subheader-synced-data = 동기화된 데이터
+dc-synced-data-content = { -brand-mozilla } 서버에 저장된 동기화 데이터를 삭제합니다. 자동으로 기기의 데이터를 지우거나 동기화를 끄지는 않습니다. 이 기기에서 동기화할 항목을 관리하려면 { -brand-firefox } 설정에서 <accountSettingsLink>계정 및 동기화로 이동</accountSettingsLink>하세요.
 dc-synced-data-delete-button = 동기화된 데이터 삭제
 drop-down-menu-title-2 = { -product-mozilla-account } 메뉴
 drop-down-menu-signed-in-as-v2 = 로그인 됨
@@ -472,9 +475,14 @@ delete-sync-data-confirm-pwd-submit-button = 계속
 
 delete-sync-data-step-2 = 2/2 단계
 delete-sync-data-heading = 동기화한 데이터를 삭제하시겠습니까?
+delete-sync-data-content = 동기화한 데이터를 기기가 아닌, { -brand-mozilla } 서버에서 삭제합니다. 동기화가 켜져 있으면, 데이터가 { -brand-mozilla } 서버로 다시 동기화 됩니다. 로그인한 곳 어디에서나 동기화가 계속 진행됩니다.
+delete-sync-data-this-device = { $deviceName } (이 기기)
 delete-sync-data-unknown-device = 알 수 없는 기기
 delete-sync-data-sign-out-heading = 데이터 동기화를 중지하려면 로그아웃하세요
 delete-sync-data-sign-out-badge = 로그아웃
+delete-sync-data-cancel = 취소
+delete-sync-data-delete = 삭제
+delete-sync-data-delete-and-sign-out = 삭제 및 로그아웃
 
 
 flow-recovery-key-confirm-pwd-heading-v2 = 보안을 위해 비밀번호를 다시 입력하세요.
@@ -732,6 +740,10 @@ delete-account-delete-button-2 = 삭제
 
 delete-sync-data-page-title = 동기화된 데이터 삭제
 delete-sync-data-back-button-title = 설정으로 돌아가기
+delete-sync-data-success = 동기화한 데이터가 { -brand-mozilla } 서버에서 삭제되었습니다.
+delete-sync-data-success-still-signed-in = 동기화한 데이터가 { -brand-mozilla } 서버에서 삭제되었습니다. 여전히 로그인한 곳 어디에서나 데이터가 다시 동기화될 수 있습니다.
+delete-sync-data-error = 동기화한 데이터를 { -brand-mozilla } 서버에서 삭제하지 못했습니다. 나중에 다시 시도하세요.
+delete-sync-data-sign-out-error = 동기화한 데이터가 { -brand-mozilla } 서버에서 삭제되었습니다. 일부 기기에서 로그아웃하지 못했습니다. 나중에 다시 시도하세요.
 
 
 display-name-page-title =
@@ -750,6 +762,7 @@ page-passkey-add-cancel = 취소
 
 
 page-passkey-add-success = 패스키 생성됨
+page-passkey-add-error-system-v3 = 패스키 설정을 완료하지 못했습니다. 나중에 다시 시도하세요.
 
 
 recent-activity-title = 최근 계정 활동
@@ -917,6 +930,7 @@ passkey-sub-row-created-date = 생성: { $createdDate }
 passkey-sub-row-last-used-date = 최근 사용: { $lastUsedDate }
 passkey-sub-row-delete-title = 패스키 삭제
 passkey-sub-row-delete-label = { $nickname } 삭제
+passkey-sub-row-remove-button = 제거
 passkey-delete-modal-heading = 패스키를 삭제 하시겠습니까?
 passkey-delete-modal-content-v3 = 이 패스키는 계정에서 삭제됩니다. 비밀번호나 다른 패스키 또는 연결된 계정을 사용하여 로그인해야 합니다.
 passkey-delete-modal-cancel-button = 취소
@@ -924,6 +938,7 @@ passkey-delete-modal-confirm-button = 패스키 삭제
 passkey-delete-success = 패스키 삭제됨
 passkey-delete-error = 패스키를 삭제하는 데 문제가 발생했습니다. 몇 분 후 다시 시도하세요.
 passkey-sub-row-rename-title = 패스키 이름 변경
+passkey-sub-row-rename-label = { $nickname } 이름 변경
 passkey-rename-modal-heading = 패스키 이름 변경
 passkey-rename-modal-description = 이 패스키의 새 이름을 입력하세요.
 passkey-rename-input-label = 패스키 이름
@@ -995,6 +1010,7 @@ se-remove-email =
 se-refresh-email =
     .title = 이메일 새로고침
 se-unverified-2 = 확인되지 않음
+se-unverified-3 = 미확인
 se-resend-code-2 =
     확인이 필요합니다. 받은 편지함이나 스팸 폴더에 없는 경우
     <button>인증 코드를 재전송하세요.</button>
@@ -1067,6 +1083,7 @@ auth-error-218 = 백업 인증 코드가 없어 복구 전화번호를 제거할
 auth-error-219 = 이 전화 번호는 너무 많은 계정에 등록되었습니다. 다른 번호로 시도해 주세요.
 auth-error-224 = 패스키를 찾을 수 없음
 auth-error-225 = 패스키가 이미 등록됨
+auth-error-226-2 = 패스키 제한에 도달했습니다. 다른 키를 만드려면 하나를 삭제하세요.
 auth-error-227 = 패스키 인증 실패
 auth-error-228 = 패스키 등록 실패
 auth-error-233 = 패스 키를 만드려면 기기에서 화면 잠금이나 PIN, 지문, 얼굴 인식, 보안 키를 설정하고 다시 시도하세요.
@@ -1094,12 +1111,22 @@ recovery-phone-number-ending-digits = { $lastFourPhoneNumber }로 끝나는 번�
 oauth-error-1000 = 오류가 발생했습니다. 현재 탭을 닫고 다시 실행해주세요.
 
 
+passkey-registration-canceled-v3 = 패스키 설정이 취소되었습니다. 다시 시도하세요.
+passkey-registration-error-try-again = 패스키 설정을 완료하지 못했습니다. 다시 시도하세요.
+passkey-registration-error-not-allowed-existing-v2 = 패스키 설정을 완료하지 못했습니다. 이 패스키는 이미 등록되어 있을 수 있습니다.
+passkey-registration-error-timeout-v2 = 패스키 설정 제한 시간이 초과되었습니다. 다시 시도하세요.
+passkey-registration-error-not-supported-v3 = 브라우저나 기기가 패스키를 지원하지 않는 것 같습니다.
 passkey-registration-error-not-supported-link = 더 알아보기
+passkey-registration-error-could-not-complete-v2 = 패스키 설정을 완료하지 못했습니다.
 passkey-registration-error-could-not-complete-link = 더 알아보기
+passkey-registration-error-invalid-state-v2 = 패스키 설정을 완료하지 못했습니다. 이 패스키는 이미 등록되었습니다.
+passkey-registration-error-constraint-v2 = 패스키 설정을 완료하지 못했습니다. 다른 인증기로 다시 시도하세요.
 passkey-authentication-trouble-heading = 패스키로 로그인할 수 없음
 passkey-authentication-trouble-description = 다시 시도하거나 다른 로그인 옵션을 이용하세요.
 passkey-authentication-trouble-link = 패스키 사용 방법
 passkey-authentication-error-timeout-v2 = 패스키 로그인 제한 시간이 초과되었습니다. 다시 시도하세요.
+passkey-authentication-error-not-supported-v3 = 브라우저나 기기가 패스키를 지원하지 않는 것 같습니다.
+passkey-authentication-error-not-found-v2 = 패스키를 인식할 수 없습니다. 다른 방식으로 로그인을 시도하세요.
 
 
 connect-another-device-signed-in-header = { -brand-firefox }에 로그인했습니다.
@@ -1137,6 +1164,8 @@ index-account-info = { -product-mozilla-account }를 사용하면 { -brand-mozil
 index-email-input =
     .label = 이메일 입력
 index-account-delete-success = 계정이 성공적으로 삭제됨
+index-delete-sync-data-success = 동기화한 데이터가 { -brand-mozilla } 서버에서 삭제되었습니다.
+index-delete-sync-data-success-still-signed-in = 동기화한 데이터가 { -brand-mozilla } 서버에서 삭제되었습니다. 여전히 로그인한 곳 어디에서나 데이터가 다시 동기화될 수 있습니다.
 index-email-bounced = 확인 이메일이 반송되었습니다. 이메일을 잘못 입력했나요?
 
 

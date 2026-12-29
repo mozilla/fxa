@@ -153,8 +153,6 @@ signin-recovery-code-image-description =
     .aria-label = Skjal sem inniheldur falinn texta.
 signin-totp-code-image-label =
     .aria-label = Tæki með falinn 6-stafa kóða.
-security-shield-aria-label =
-    .aria-label = Skýringarmynd til að tákna endurheimtulykil reiknings.
 recovery-key-image-aria-label =
     .aria-label = Skýringarmynd til að tákna endurheimtulykil reiknings.
 password-image-aria-label =
@@ -167,10 +165,6 @@ recovery-phone-image-description =
     .aria-label = Farsímatæki sem fær kóða með textaskilaboðum.
 recovery-phone-code-image-description =
     .aria-label = Kóði móttekinn í farsíma.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Farsímatæki með SMS textaskilaboðum
-backup-authentication-codes-image-aria-label =
-    .aria-label = Skjár tækis með kóða
 
 
 inline-recovery-key-setup-signed-in-firefox-2 = Þú hefur skráð inn á { -brand-firefox }.
@@ -211,6 +205,7 @@ remember-password-signin-link = Skrá inn
 error-bad-request = Röng beiðni
 
 
+password-strength-balloon-heading = Kröfur um lykilorð
 password-strength-inline-min-length = Að minnsta kosti 8 stafir
 password-strength-inline-not-email = Ekki tölvupóstfangið þitt
 password-strength-inline-not-common = Ekki algengt lykilorð

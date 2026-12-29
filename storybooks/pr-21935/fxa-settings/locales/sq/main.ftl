@@ -139,10 +139,7 @@ firefox-promo-banner-switch-cta = Hidhuni në { -brand-firefox }
 
 footer-nav-label = Fundfaqe
 footer-help-link = Ndihmë
-footer-preferences-button = Gjuhë dhe temë
-footer-preferences-button-language = Gjuhë
 footer-preferences-button-theme = Temë
-footer-theme-legend = Temë
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -238,8 +235,6 @@ signin-recovery-code-image-description =
     .aria-label = Dokument që përmban tekst të fshehur.
 signin-totp-code-image-label =
     .aria-label = Një pajisje me një kod të fshehur prej 6 shifrash.
-security-shield-aria-label =
-    .aria-label = Ilustrim që përfaqëson një kyç rimarrjeje llogarie.
 recovery-key-image-aria-label =
     .aria-label = Ilustrim që përfaqëson një kyç rimarrjeje llogarie.
 password-image-aria-label =
@@ -252,12 +247,6 @@ recovery-phone-image-description =
     .aria-label = Pajisja celulare që merr një kod përmes një mesazhi tekst.
 recovery-phone-code-image-description =
     .aria-label = Kod i marrë në një pajisje celulare.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Pajisje celulare me aftësi mesazhesh tekst SMS
-backup-authentication-codes-image-aria-label =
-    .aria-label = Ekran pajisje me kode
-sync-clouds-image-aria-label =
-    .aria-label = Re me një ikonë njëkohësimi
 confetti-falling-image-aria-label =
     .aria-label = Karamele që bien nga qielli
 vpn-welcome-image-aria-label =
@@ -316,6 +305,7 @@ pair-unsupported-hint-step-sign-in = <b>Bëni hyrjen</b>, mandej skanoni kodin
 pair-unsupported-hint-learn-more-link = Mësoni më tepër
 
 
+password-strength-balloon-heading = Domosdoshmëri fjalëkalimi
 password-strength-long-instruction = Zgjidhni një fjalëkalim të fuqishëm që s’e keni përdorur në sajte të tjerë. Sigurohuni se plotëson domosdoshmëritë për sigurinë.
 password-strength-short-instruction = Zgjidhni një fjalëkalim të fuqishëm:
 password-strength-inline-min-length = Të paktën 8 shenja
