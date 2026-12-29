@@ -153,7 +153,7 @@ firefox-promo-banner-switch-cta = Passa a { -brand-firefox }
 
 
 footer-nav-label = Piè di pagina
-footer-nav-label-auth = Aiuto e feedback
+footer-nav-label-auth = Assistenza e feedback
 footer-mozilla-link = { -brand-mozilla }
 footer-help-link = Supporto
 footer-feedback-link = Feedback
@@ -347,8 +347,8 @@ password-strength-inline-not-email = Non uguale al tuo indirizzo email
 password-strength-inline-not-common = Non una password di uso comune
 password-strength-inline-confirmed-must-match = La conferma corrisponde alla nuova password
 password-strength-inline-passwords-match = Le password corrispondono
-password-requirement-met = { $requirement }, raggiunto
-password-requirement-not-met = { $requirement }, non raggiunto
+password-requirement-met = { $requirement }, soddisfatto
+password-requirement-not-met = { $requirement }, non soddisfatto
 
 
 promo-qr-mobile-heading = Il tuo telefono. Le tue regole.
@@ -481,7 +481,7 @@ cs-sign-out-button = Disconnetti
 cs-scope-firefox-vpn = VPN integrata in { -brand-firefox }
 
 
-dark-mode-notice-description = Ora { -product-mozilla-account } pagine seguono il tema preferito del tuo dispositivo. È possibile modificare il tema in fondo alla pagina.
+dark-mode-notice-description = Le pagine di { -product-mozilla-account } ora rispettano la preferenza del tema del tuo dispositivo. Puoi cambiare tema in fondo alla pagina.
 
 
 dc-heading = Raccolta e utilizzo dati

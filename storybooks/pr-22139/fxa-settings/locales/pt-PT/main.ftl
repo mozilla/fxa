@@ -141,7 +141,7 @@ firefox-promo-banner-switch-cta = Mudar para { -brand-firefox }
 
 
 footer-nav-label = Rodapé
-footer-nav-label-auth = Ajuda e opinião
+footer-nav-label-auth = Ajuda e feedback
 footer-mozilla-link = { -brand-mozilla }
 footer-help-link = Ajuda
 footer-feedback-link = Feedback
@@ -149,7 +149,7 @@ footer-privacy-notice = Aviso de privacidade
 footer-preferences-button-theme = Tema
 footer-theme-system-default =
     { $currentTheme ->
-        [dark] Predefinição do sistema (escuro)
+        [dark] Predefinição do sistema (Escuro)
        *[light] Predefinição do sistema (Claro)
     }
 
@@ -264,7 +264,7 @@ recovery-phone-code-image-description =
 sync-clouds-image-aria-label-v2 =
     .aria-label = Ícone de sincronização
 add-devices-platforms-image-aria-label =
-    .aria-label = Dispositivos ligados entre plataformas
+    .aria-label = Dispositivos ligados entre várias plataformas
 confetti-falling-image-aria-label =
     .aria-label = Animação de confetes a cair
 vpn-welcome-image-aria-label =
@@ -335,8 +335,8 @@ password-strength-inline-not-email = Não é o seu endereço de e-mail
 password-strength-inline-not-common = Não é uma palavra-passe habitualmente utilizada
 password-strength-inline-confirmed-must-match = A confirmação corresponde à nova palavra-passe
 password-strength-inline-passwords-match = As palavras-passe coincidem
-password-requirement-met = { $requirement }, atingido
-password-requirement-not-met = { $requirement }, não atingido
+password-requirement-met = { $requirement }, cumprido
+password-requirement-not-met = { $requirement }, não cumprido
 
 
 promo-qr-mobile-heading = O seu telefone. As suas regras.
@@ -471,7 +471,7 @@ cs-sign-out-button = Terminar sessão
 cs-scope-firefox-vpn = VPN integrada do { -brand-firefox }
 
 
-dark-mode-notice-description = { -product-mozilla-account } páginas seguem agora as preferências de tema do seu dispositivo. Pode alterar o tema na parte inferior da página.
+dark-mode-notice-description = As páginas da { -product-mozilla-account } agora seguem as preferências de tema do seu dispositivo. Pode alterar o tema na parte inferior da página.
 
 
 dc-heading = Recolha e utilização de dados

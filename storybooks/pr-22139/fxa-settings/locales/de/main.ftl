@@ -260,7 +260,7 @@ recovery-phone-code-image-description =
 sync-clouds-image-aria-label-v2 =
     .aria-label = Sync-Symbol
 add-devices-platforms-image-aria-label =
-    .aria-label = Geräte plattformübergreifend verbunden
+    .aria-label = Plattformübergreifend verbundene Geräte
 confetti-falling-image-aria-label =
     .aria-label = Animiertes fallendes Konfetti
 vpn-welcome-image-aria-label =
@@ -331,8 +331,8 @@ password-strength-inline-not-email = Nicht Ihre E-Mail-Adresse
 password-strength-inline-not-common = Kein häufig verwendetes Passwort
 password-strength-inline-confirmed-must-match = Bestätigung stimmt mit neuem Passwort überein
 password-strength-inline-passwords-match = Passwörter stimmen überein
-password-requirement-met = { $requirement }, Met
-password-requirement-not-met = { $requirement }, nicht erfüllt
+password-requirement-met = { $requirement }, Anforderung erfüllt
+password-requirement-not-met = { $requirement }, Anforderung nicht erfüllt
 
 
 promo-qr-mobile-heading = Ihr Smartphone. Ihre Regeln.
@@ -467,7 +467,7 @@ cs-sign-out-button = Abmelden
 cs-scope-firefox-vpn = Integriertes VPN von { -brand-firefox }
 
 
-dark-mode-notice-description = { -product-mozilla-account } Seiten folgen jetzt den Theme-Einstellungen Ihres Geräts. Sie können das Theme am Ende der Seite ändern.
+dark-mode-notice-description = Die Seiten von { -product-mozilla-account } übernehmen jetzt die Design-Einstellung Ihres Geräts. Sie können das Design unten auf der Seite ändern.
 
 
 dc-heading = Datenerfassung und -nutzung

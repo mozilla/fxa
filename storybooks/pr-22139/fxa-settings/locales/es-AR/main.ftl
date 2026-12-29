@@ -467,7 +467,7 @@ cs-sign-out-button = Cerrar la sesión
 cs-scope-firefox-vpn = VPN integrada de { -brand-firefox }
 
 
-dark-mode-notice-description = { -product-mozilla-account } páginas ahora siguen las preferencias de tema de su dispositivo. Podés cambiar el tema en la parte inferior de la página.
+dark-mode-notice-description = Las páginas de { -product-mozilla-account } ahora siguen las preferencias de tema de tu dispositivo. Podés cambiar el tema en la parte inferior de la página.
 
 
 dc-heading = Recolección y uso de datos

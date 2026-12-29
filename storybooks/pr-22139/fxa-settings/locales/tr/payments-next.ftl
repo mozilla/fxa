@@ -156,6 +156,7 @@ subscription-management-jump-to-heading = Atla
 subscription-management-nav-free-trials = Ücretsiz denemeler
 subscription-management-nav-payment-details = Ödeme ayrıntıları
 subscription-management-nav-active-subscriptions = Aktif abonelikler
+subscription-management-nav-explore-products = { -brand-mozilla } ürünlerini keşfedin
 subscription-management-payment-details-heading = Ödeme ayrıntıları
 subscription-management-email-label = E-posta
 subscription-management-credit-balance-label = Kredi bakiyesi
@@ -186,6 +187,10 @@ subscription-management-iap-sub-expires-on-expiry-date = Son geçerlilik tarihi:
 # $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscription-management-button-manage-subscription-aria = { $productName } aboneliğini yönet
 subscription-management-button-manage-subscription-1 = Abonelikleri yönet
+# Heading for a section that lists other Mozilla products the customer can explore
+subscription-management-explore-products-heading = { -brand-mozilla } ürünlerini keşfedin
+# Accessible label for the list of Mozilla products the customer can explore
+subscription-management-explore-products-aria = Keşfedilecek { -brand-mozilla } ürünleri
 subscription-management-explore-vpn-name = { -product-mozilla-vpn }
 subscription-management-explore-vpn-description = Güvenli bir internet bağlantısı için 30’dan fazla ülkedeki sunucularla internette gezinin, video izleyin ve işlerinizi halledin.
 subscription-management-explore-vpn-button = { -product-mozilla-vpn }’i keşfet
@@ -512,6 +517,8 @@ subscription-content-expires-on-expiry-date = Son geçerlilik tarihi: { $date }
 subscription-content-next-bill = Sonraki fatura • { $billedOnDate }
 subscription-content-next-bill-with-tax-1 = { $nextInvoiceTotal } + { $taxDue } vergi
 subscription-content-next-bill-no-tax-1 = { $nextInvoiceTotal }
+subscription-content-button-stay-subscribed = Aboneliğimi sürdür
+    .aria-label = { $productName } aboneliğimi sürdür
 subscription-content-button-cancel-subscription = Aboneliği iptal et
     .aria-label = { $productName } aboneliğinizi iptal edin
 # Link to the terms and restrictions for a coupon offer.

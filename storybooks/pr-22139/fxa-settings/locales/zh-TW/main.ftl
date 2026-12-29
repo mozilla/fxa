@@ -125,8 +125,17 @@ firefox-promo-banner-switch-cta = 改用 { -brand-firefox }
 
 
 footer-nav-label = 頁尾
+footer-nav-label-auth = 說明與意見回饋
+footer-mozilla-link = { -brand-mozilla }
 footer-help-link = 說明
+footer-feedback-link = 意見回饋
+footer-privacy-notice = 隱私權公告
 footer-preferences-button-theme = 佈景主題
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] 系統預設（暗色）
+       *[light] 系統預設（亮色）
+    }
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -236,6 +245,10 @@ recovery-phone-image-description =
     .aria-label = 透過簡訊收到驗證碼的行動裝置。
 recovery-phone-code-image-description =
     .aria-label = 在行動裝置上收到的驗證碼。
+sync-clouds-image-aria-label-v2 =
+    .aria-label = 同步圖示
+add-devices-platforms-image-aria-label =
+    .aria-label = 跨平台連線的裝置
 confetti-falling-image-aria-label =
     .aria-label = 射出紙花的動畫
 vpn-welcome-image-aria-label =
@@ -306,6 +319,8 @@ password-strength-inline-not-email = 不可以與您的電子郵件地址相同
 password-strength-inline-not-common = 不可以是常見的密碼
 password-strength-inline-confirmed-must-match = 再次輸入的密碼與新密碼相符
 password-strength-inline-passwords-match = 密碼符合
+password-requirement-met = { $requirement }，符合
+password-requirement-not-met = { $requirement }，不符合
 
 
 promo-qr-mobile-heading = 您的手機，由您掌控。
@@ -438,6 +453,9 @@ cs-sign-out-button = 登出
 cs-scope-firefox-vpn = { -brand-firefox } 內建的 VPN 功能
 
 
+dark-mode-notice-description = 現在起，{ -product-mozilla-account }的頁面亮暗配色，會依照您裝置的佈景主題偏好設定來顯示。您可以在頁面底部變更佈景主題。
+
+
 dc-heading = 資料收集與使用
 dc-subheader-moz-accounts = { -product-mozilla-accounts }
 dc-subheader-ff-browser = { -brand-firefox } 瀏覽器
@@ -453,6 +471,7 @@ dc-subheader-synced-data = 同步資料
 dc-synced-data-content = 刪除儲存在 { -brand-mozilla } 伺服器上的同步資料。此操作不會刪除您裝置上的資料，也不會關閉同步功能。若要管理此裝置要同步的內容，請前往 { -brand-firefox } 設定中的<accountSettingsLink>帳號與同步</accountSettingsLink>。
 dc-synced-data-delete-button = 刪除同步的資料
 drop-down-menu-title-2 = { -product-mozilla-account } 選單
+drop-down-menu-account-title = 帳號
 drop-down-menu-signed-in-as-v2 = 已登入為
 drop-down-menu-sign-out = 登出
 drop-down-menu-sign-out-error-2 = 很抱歉，將您登出時發生問題

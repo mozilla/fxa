@@ -1,8 +1,8 @@
 {
-  "commit": "7c331c075e5bdbc983bef45e05c3effc94390c25",
+  "commit": "a03e7cc32600a6311eed052a84994dcd21640a38",
   "summary": "fix(settings): continue sign-up when a resend finds a confirmed session",
   "description": "Because:\n\n* The auth-server sends no email for a confirmed session.\n* The sign-up code page still said that a new code was sent.\n\nThis commit:\n\n* Reads the session status after a resend.\n* Goes to the next step when the session is confirmed.\n* Shares the routing after a correct code between both paths.\n\nCloses FXA-15474",
-  "timestamp": 1798496246000,
+  "timestamp": 1798552450000,
   "storybooks": [
     "fxa-settings"
   ],

@@ -294,7 +294,7 @@ sync-clouds-image-aria-label-v2 =
     .aria-label = Sync-Symbol
 # Used for an illustration of a laptop, tablet and phone, each showing a different operating system logo.
 add-devices-platforms-image-aria-label =
-    .aria-label = Geräte plattformübergreifend verbunden
+    .aria-label = Plattformübergreifend verbundene Geräte
 confetti-falling-image-aria-label =
     .aria-label = Animiertes fallendes Konfetti
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -414,10 +414,10 @@ password-strength-inline-confirmed-must-match = Bestätigung stimmt mit neuem Pa
 password-strength-inline-passwords-match = Passwörter stimmen überein
 # Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
 # $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
-password-requirement-met = { $requirement }, Met
+password-requirement-met = { $requirement }, Anforderung erfüllt
 # Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
 # $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
-password-requirement-not-met = { $requirement }, nicht erfüllt
+password-requirement-not-met = { $requirement }, Anforderung nicht erfüllt
 
 ## PromoQrMobile component
 ## Promotional aside encouraging users to download the Firefox mobile app via QR code.
@@ -630,7 +630,7 @@ cs-scope-firefox-vpn = Integriertes VPN von { -brand-firefox }
 
 ## DarkModeNotice component, shown in account settings the first time the device's dark theme applies
 
-dark-mode-notice-description = { -product-mozilla-account } Seiten folgen jetzt den Theme-Einstellungen Ihres Geräts. Sie können das Theme am Ende der Seite ändern.
+dark-mode-notice-description = Die Seiten von { -product-mozilla-account } übernehmen jetzt die Design-Einstellung Ihres Geräts. Sie können das Design unten auf der Seite ändern.
 
 ## Data collection section
 
