@@ -1,8 +1,8 @@
 {
-  "commit": "3946e0b58196d73974604fd84c028c94e6ea561c",
-  "summary": "fix(settings): keep the promo QR card white in forced colors (#22142)",
-  "description": "Because:\n\n* The promo QR is black on transparent, so its white is only the card\n* Windows High Contrast Mode repaints the card dark and hides the QR\n\nThis commit:\n\n* Opts the card out of forced colors, as QRCode does\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1798569829000,
+  "commit": "9d60b66871729dc746796d4fa346c7ef9b5bc156",
+  "summary": "fix(settings): show the operating system on v2 pairing device cards (#22135)",
+  "description": "Because:\n\n* The v2 pairing cards said \"Firefox on Firefox\" on both devices\n* An empty device name was filled with the browser name\n\nThis commit:\n\n* Leaves the device name empty when none is sent\n* Removes the 'Unknown' device name from the phone's connect card\n* Removes the v1 heading that repeated the browser name\n\nCloses FXA-15484\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1798569954000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 3946e0b58196d73974604fd84c028c94e6ea561c</title>
+  <title>Storybooks for commit 9d60b66871729dc746796d4fa346c7ef9b5bc156</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 3946e0b58196d73974604fd84c028c94e6ea561c</h1>
+  <h1>Storybooks for commit 9d60b66871729dc746796d4fa346c7ef9b5bc156</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,18 +32,22 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/29/2026, 6:43:49 PM UTC</dd>
+    <dd>12/29/2026, 6:45:54 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>fix(settings): keep the promo QR card white in forced colors (#22142)</pre></dd>
+    <dd><pre>fix(settings): show the operating system on v2 pairing device cards (#22135)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* The promo QR is black on transparent, so its white is only the card
-* Windows High Contrast Mode repaints the card dark and hides the QR
+* The v2 pairing cards said &quot;Firefox on Firefox&quot; on both devices
+* An empty device name was filled with the browser name
 
 This commit:
 
-* Opts the card out of forced colors, as QRCode does
+* Leaves the device name empty when none is sent
+* Removes the &#039;Unknown&#039; device name from the phone&#039;s connect card
+* Removes the v1 heading that repeated the browser name
+
+Closes FXA-15484
 
 Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
