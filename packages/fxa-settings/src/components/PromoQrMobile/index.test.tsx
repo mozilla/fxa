@@ -295,6 +295,13 @@ describe('PromoQrMobile', () => {
       expect(qrImage()).toBeInTheDocument();
     });
 
+    it('opts the white QR card out of forced-colors mode', () => {
+      renderAtRoute('/', webIntegration);
+      expect(qrImage().closest('.bg-white')).toHaveClass(
+        'forced-color-adjust-none'
+      );
+    });
+
     it('does not render a separate Firefox logo, since the QR carries the glyph', () => {
       renderAtRoute('/', webIntegration);
       expect(screen.queryByAltText('Firefox logo')).not.toBeInTheDocument();
