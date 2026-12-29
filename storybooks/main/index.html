@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 88530894d2c416fe359552e9971c80441b5e3457</title>
+  <title>Storybooks for commit a00064e208f17bf4024912ea93592778442c28f7</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 88530894d2c416fe359552e9971c80441b5e3457</h1>
+  <h1>Storybooks for commit a00064e208f17bf4024912ea93592778442c28f7</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,20 +32,22 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/29/2026, 7:51:16 PM UTC</dd>
+    <dd>12/29/2026, 9:57:40 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>fix(rate-limit): match IPv6 and exact IPs in admin search (#22143)</pre></dd>
+    <dd><pre>fix(content-server): load local.json only in dev and test (#22023)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
-
-* Admin search and clear missed IPv6 blocks and bans
-* A search for one IP also matched and cleared longer IPs
+- With CONFIG_FILES unset, the content server loaded local.json in any environment.
+- The production image ships local.json.
+- A gate on the fallback makes it safe to drop CONFIG_FILES later.
 
 This commit:
+- Adds configFilesToLoad in config-files.js as a pure function.
+- Calls it from configuration.js instead of the inline branch.
+- Loads the local.json fallback only for NODE_ENV development or test.
+- Adds config-files.test.js with 7 tests.
 
-* Sanitizes the identifier before the Redis scan
-* Keeps only the keys that end with the searched value
-* Adds integration tests for IPv6 and similar addresses
+Closes FXA-15341
 
 Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>

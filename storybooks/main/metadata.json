@@ -1,8 +1,8 @@
 {
-  "commit": "88530894d2c416fe359552e9971c80441b5e3457",
-  "summary": "fix(rate-limit): match IPv6 and exact IPs in admin search (#22143)",
-  "description": "Because:\n\n* Admin search and clear missed IPv6 blocks and bans\n* A search for one IP also matched and cleared longer IPs\n\nThis commit:\n\n* Sanitizes the identifier before the Redis scan\n* Keeps only the keys that end with the searched value\n* Adds integration tests for IPv6 and similar addresses\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1798573876000,
+  "commit": "a00064e208f17bf4024912ea93592778442c28f7",
+  "summary": "fix(content-server): load local.json only in dev and test (#22023)",
+  "description": "Because:\n- With CONFIG_FILES unset, the content server loaded local.json in any environment.\n- The production image ships local.json.\n- A gate on the fallback makes it safe to drop CONFIG_FILES later.\n\nThis commit:\n- Adds configFilesToLoad in config-files.js as a pure function.\n- Calls it from configuration.js instead of the inline branch.\n- Loads the local.json fallback only for NODE_ENV development or test.\n- Adds config-files.test.js with 7 tests.\n\nCloses FXA-15341\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1798581460000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
