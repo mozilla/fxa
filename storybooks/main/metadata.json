@@ -1,8 +1,8 @@
 {
-  "commit": "a51ce78a01da35cfa88542aa1ec3f916247b37c1",
-  "summary": "feat(settings): add dark mode to Nova icons and illustrations (#22118)",
-  "description": "* feat(settings): add dark mode to Nova icons and illustrations\n\nBecause:\n* Hard-coded fills kept icons and illustrations the same in both themes,\n  and some failed contrast on the dark card.\n\nThis commit:\n* Moves the Nova illustrations, email bounced and recovery promo art onto\n  CSS color roles that swap with the theme.\n* Adds dark SVGs for the Pair V2, VPN welcome and QR phone frame art, shown\n  under `.dark` by CSS.\n* Recolors confetti in dark mode through per-piece classes on the one SVG.\n* Points Connected Services icons at `--icon-color` and the passkey icon at\n  `--color-accent-primary`.\n\nCloses #FXA-15451\n\n* feat(settings): add dark mode to Nova icons and illustrations\n\nBecause:\n\n* Hard-coded fills kept the art the same in both themes.\n* Some art failed contrast on the dark card.\n\nThis commit:\n\n* Moves the Nova illustrations onto color roles that swap by theme.\n* Adds dark SVGs for Pair V2, VPN welcome and the QR phone frame.\n* Recolors the confetti in dark mode through per-piece classes.\n* Uses theme tokens for Connected Services and passkey icons.\n* Tests the artwork selection of the promo banners.\n\nCloses #FXA-15451\n\n---------\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1798565777000,
+  "commit": "3946e0b58196d73974604fd84c028c94e6ea561c",
+  "summary": "fix(settings): keep the promo QR card white in forced colors (#22142)",
+  "description": "Because:\n\n* The promo QR is black on transparent, so its white is only the card\n* Windows High Contrast Mode repaints the card dark and hides the QR\n\nThis commit:\n\n* Opts the card out of forced colors, as QRCode does\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1798569829000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
