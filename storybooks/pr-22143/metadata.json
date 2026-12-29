@@ -1,0 +1,10 @@
+{
+  "commit": "94af4e164bbd32405df0026dc0e05bef595c800f",
+  "summary": "fix(rate-limit): match IPv6 and exact IPs in admin search",
+  "description": "Because:\n\n* Admin search and clear missed IPv6 blocks and bans\n* A search for one IP also matched and cleared longer IPs\n\nThis commit:\n\n* Sanitizes the identifier before the Redis scan\n* Keeps only the keys that end with the searched value\n* Adds integration tests for IPv6 and similar addresses",
+  "timestamp": 1798560447000,
+  "storybooks": [
+    "fxa-admin-panel"
+  ],
+  "deployDir": "deploy/"
+}
