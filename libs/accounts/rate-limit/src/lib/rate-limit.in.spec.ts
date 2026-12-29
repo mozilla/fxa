@@ -571,6 +571,130 @@ describe('rate-limit', () => {
     });
   });
 
+  describe('search and clear match only the given IP', () => {
+    const block = async (ip: string) => {
+      const opts = {
+        ip,
+        ip_email: `${ip}_test@example.com`,
+        ip_uid: `${ip}_user123`,
+      };
+      for (const action of ['testIp', 'testIpEmail', 'testIpUid']) {
+        await rateLimit.check(action, opts);
+        await rateLimit.check(action, opts);
+      }
+    };
+
+    const ban = async (ip: string) => {
+      await rateLimit.check('testBan', { ip });
+      await rateLimit.check('testBan', { ip });
+    };
+
+    beforeEach(() => {
+      rateLimit = new RateLimit(
+        {
+          rules: parseConfigRules([
+            'testIp:ip:1:10s:10s:block',
+            'testIpEmail:ip_email:1:10s:10s:block',
+            'testIpUid:ip_uid:1:10s:10s:block',
+            'testBan:ip:1:10s:10s:ban',
+          ]),
+        },
+        redis,
+        statsd
+      );
+    });
+
+    it.each(['2001:db8::1', '::1', '::ffff:192.0.2.1'])(
+      'finds the ip, ip_email and ip_uid blocks of %s',
+      async (ip) => {
+        await block(ip);
+
+        const results = await rateLimit.search({ ip });
+
+        expect(results.map((r) => r.blockingOn).sort()).toEqual([
+          'ip',
+          'ip_email',
+          'ip_uid',
+        ]);
+      }
+    );
+
+    it('finds the ip_email block of an IPv6 address by email alone', async () => {
+      await block('2001:db8::1');
+
+      const results = await rateLimit.search({ email: 'test@example.com' });
+
+      expect(results.map((r) => r.blockingOn)).toEqual(['ip_email']);
+    });
+
+    it('does not clear the ip_email block of a longer email', async () => {
+      await block('2001:db8::1');
+
+      expect(await rateLimit.searchAndClear({ email: 'test@example.co' })).toBe(
+        0
+      );
+    });
+
+    it.each([
+      { given: 'foo@example.com', other: 'a_foo@example.com' },
+      { given: 'a_foo@example.com', other: 'foo@example.com' },
+    ])(
+      'clears the ip_email block of $given but not of $other',
+      async ({ given, other }) => {
+        for (const email of [given, other]) {
+          const opts = { ip_email: `192.0.2.1_${email}` };
+          await rateLimit.check('testIpEmail', opts);
+          await rateLimit.check('testIpEmail', opts);
+        }
+
+        await rateLimit.searchAndClear({ email: given });
+
+        expect(await rateLimit.search({ email: given })).toEqual([]);
+        expect(await rateLimit.search({ email: other })).toHaveLength(1);
+      }
+    );
+
+    it('clears a ban on an IPv6 address', async () => {
+      await ban('2001:db8::1');
+
+      expect(await rateLimit.searchAndClear({ ip: '2001:db8::1' })).toBe(1);
+
+      expect(
+        await rateLimit.check('testBan', { ip: '2001:db8::1' })
+      ).toBeNull();
+    });
+
+    it.each([
+      { ip: '192.0.2.1', other: '192.0.2.10' },
+      { ip: '2001:db8::1', other: '2001:db8::10' },
+      { ip: '2001:db8::1', other: '2001:db8::1:5' },
+      { ip: '2001:db8::1', other: '2001:db8::1:5:6' },
+    ])(
+      'does not clear the blocks of $other when given $ip',
+      async ({ ip, other }) => {
+        await block(other);
+
+        expect(await rateLimit.searchAndClear({ ip })).toBe(0);
+
+        expect(await rateLimit.search({ ip: other })).toHaveLength(3);
+      }
+    );
+
+    it.each([
+      { ip: '192.0.2.1', other: '192.0.2.10' },
+      { ip: '2001:db8::1', other: '2001:db8::1:5:6' },
+    ])(
+      'does not clear the ban of $other when given $ip',
+      async ({ ip, other }) => {
+        await ban(other);
+
+        expect(await rateLimit.searchAndClear({ ip })).toBe(0);
+
+        expect(await rateLimit.search({ ip: other })).toHaveLength(1);
+      }
+    );
+  });
+
   describe('searchAndClear method', () => {
     beforeEach(async () => {
       rateLimit = new RateLimit(
