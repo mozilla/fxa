@@ -3,6 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import React from 'react';
+import userEvent from '@testing-library/user-event';
 import App from './App';
 import { mockConfigBuilder } from './lib/config';
 import { GuardEnv, AdminPanelGroup, AdminPanelGuard } from '@fxa/shared/guards';
@@ -10,7 +11,7 @@ import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localiz
 
 jest.mock('./lib/api', () => ({ adminApi: {} }));
 
-it('renders without imploding', () => {
+const renderApp = () => {
   const guard = new AdminPanelGuard(GuardEnv.Prod);
   const config = mockConfigBuilder({
     guard,
@@ -19,8 +20,18 @@ it('renders without imploding', () => {
       group: guard.getGroup(AdminPanelGroup.SupportAgentProd),
     },
   });
-  const { queryByTestId } = renderWithLocalizationProvider(
-    <App {...{ config }} />
-  );
+  return renderWithLocalizationProvider(<App {...{ config }} />);
+};
+
+it('renders without imploding', () => {
+  const { queryByTestId } = renderApp();
   expect(queryByTestId('app')).toBeInTheDocument();
+});
+
+it('opens the account timeline from the nav link', async () => {
+  const { getByRole } = renderApp();
+  await userEvent.click(getByRole('link', { name: /Account Timeline/ }));
+  expect(
+    getByRole('heading', { name: 'Account Timeline (preview)' })
+  ).toBeInTheDocument();
 });

@@ -38,6 +38,19 @@ export const Nav = () => (
               Account Search
             </NavLink>
           </li>
+          <li>
+            <NavLink
+              to="/account-timeline"
+              className={({ isActive }) => getNavLinkClassName(isActive)}
+            >
+              <img
+                className="inline-flex mr-2 w-4"
+                src={logsIcon}
+                alt="logs icon"
+              />
+              Account Timeline
+            </NavLink>
+          </li>
         </Guard>
         <Guard features={[AdminPanelFeature.AccountDelete]}>
           <li>

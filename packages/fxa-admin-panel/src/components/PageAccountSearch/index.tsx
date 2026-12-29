@@ -3,7 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import React, { useState, useCallback } from 'react';
-import Account from './Account';
+import Account, { AccountProps } from './Account';
 import { Account as AccountType } from 'fxa-admin-server/src/types';
 import iconSearch from '../../images/icon-search.svg';
 import ErrorAlert from '../ErrorAlert';
@@ -44,7 +44,37 @@ export function emailMatchLabel(
   return 'Sign-up email (no longer on account)';
 }
 
-export const AccountSearch = () => {
+const defaultIntro = (
+  <>
+    <p className="mb-1">
+      Search for a Mozilla user account by email, recovery phone, or UID, and
+      view its details, including: secondary emails, email bounces, time-based
+      one-time passwords, recovery keys, and current session.
+    </p>
+    <p className="mb-1">
+      Email addresses are blocked from the FxA email sender when an email sent
+      to the address has bounced. Remove an email address from the blocked list
+      by first searching for an account by email. Brief account information will
+      be displayed as well as email bounces attached to the account. Delete the
+      block on the email by deleting the bounced email data.
+    </p>
+    <p className="mb-1">
+      <strong>NOTE:</strong> Searching by recovery phone requires the full phone
+      number, including the country code, without any spaces, dashes, or
+      parentheses (e.g., +12345678900).
+    </p>
+  </>
+);
+
+export const AccountSearch = ({
+  heading = 'Account Search',
+  intro = defaultIntro,
+  AccountView = Account,
+}: {
+  heading?: string;
+  intro?: React.ReactNode;
+  AccountView?: React.ComponentType<AccountProps>;
+}) => {
   const [showResult, setShowResult] = useState<boolean>(false);
   const [showSuggestion, setShowSuggestion] = useState<boolean>(false);
   const [searchInput, setSearchInput] = useState<string>('');
@@ -197,25 +227,8 @@ export const AccountSearch = () => {
 
   return (
     <div data-testid="account-search">
-      <h2 className="header-page">Account Search</h2>
-      <p className="mb-1">
-        Search for a Mozilla user account by email, recovery phone, or UID, and
-        view its details, including: secondary emails, email bounces, time-based
-        one-time passwords, recovery keys, and current session.
-      </p>
-      <p className="mb-1">
-        Email addresses are blocked from the FxA email sender when an email sent
-        to the address has bounced. Remove an email address from the blocked
-        list by first searching for an account by email. Brief account
-        information will be displayed as well as email bounces attached to the
-        account. Delete the block on the email by deleting the bounced email
-        data.
-      </p>
-      <p className="mb-1">
-        <strong>NOTE:</strong> Searching by recovery phone requires the full
-        phone number, including the country code, without any spaces, dashes, or
-        parentheses (e.g., +12345678900).
-      </p>
+      <h2 className="header-page">{heading}</h2>
+      {intro}
 
       <form
         onSubmit={handleSubmit}
@@ -268,6 +281,7 @@ export const AccountSearch = () => {
         <AccountSearchResult
           onCleared={onCleared}
           {...{
+            AccountView,
             loading,
             error,
             data: searchData,
@@ -280,12 +294,14 @@ export const AccountSearch = () => {
 };
 
 const AccountSearchResult = ({
+  AccountView,
   onCleared,
   loading,
   error,
   data,
   query,
 }: {
+  AccountView: React.ComponentType<AccountProps>;
   onCleared: () => void;
   loading: boolean;
   error?: Error;
@@ -309,7 +325,7 @@ const AccountSearchResult = ({
     return (
       <>
         <hr />
-        <Account {...{ query, onCleared }} {...data.accountByUid} />
+        <AccountView {...{ query, onCleared }} {...data.accountByUid} />
       </>
     );
   }
@@ -332,7 +348,7 @@ const AccountSearchResult = ({
         {isEmailSearch && (
           <p className="mb-1">Matched by{matchChip(accounts[0])}</p>
         )}
-        <Account {...{ query, onCleared }} {...accounts[0]} />
+        <AccountView {...{ query, onCleared }} {...accounts[0]} />
       </>
     );
   }
@@ -352,7 +368,7 @@ const AccountSearchResult = ({
               {isEmailSearch && matchChip(account)}
             </summary>
             <div className="px-4 bg-white">
-              <Account {...{ query, onCleared }} {...account} />
+              <AccountView {...{ query, onCleared }} {...account} />
             </div>
           </details>
         ))}

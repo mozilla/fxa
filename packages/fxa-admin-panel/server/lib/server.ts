@@ -129,6 +129,7 @@ if (proxyUrl) {
   [
     '/',
     '/account-search',
+    '/account-timeline',
     '/account-delete',
     '/account-reset',
     '/account-disable',

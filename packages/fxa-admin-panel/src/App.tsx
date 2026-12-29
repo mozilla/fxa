@@ -8,6 +8,7 @@ import { GuardContext } from './hooks/GuardContext';
 import { Route, Routes, BrowserRouter, Navigate } from 'react-router';
 import AppLayout from './components/AppLayout';
 import AccountSearch from './components/PageAccountSearch';
+import PageAccountTimeline from './components/PageAccountTimeline';
 import { PagePermissions } from './components/PagePermissions';
 import { IClientConfig, IUserInfo } from '../interfaces';
 import { AdminPanelFeature, AdminPanelGuard } from '@fxa/shared/guards';
@@ -33,6 +34,10 @@ const App = ({ config }: { config: IClientConfig }) => {
               {guard.allow(AdminPanelFeature.AccountSearch, user.group) && (
                 <>
                   <Route path="/account-search" element={<AccountSearch />} />
+                  <Route
+                    path="/account-timeline"
+                    element={<PageAccountTimeline />}
+                  />
                   <Route path="/" element={<Navigate to="/account-search" />} />
                 </>
               )}
