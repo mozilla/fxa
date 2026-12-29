@@ -6,6 +6,7 @@ import ConfirmSignupCode from '.';
 import { Meta } from '@storybook/react';
 import { withLocalization } from 'fxa-react/lib/storybooks';
 import {
+  createMockAuthClient,
   createMockOAuthNativeIntegration,
   createMockOAuthWebIntegration,
   Subject,
@@ -21,6 +22,8 @@ export default {
   decorators: [withLocalization],
 } as Meta;
 
+const authClient = createMockAuthClient();
+
 const accountWithSuccess = {
   verifySession: () => alert('success!'),
   sendVerificationCode: () => Promise.resolve(true),
@@ -32,24 +35,32 @@ const accountWithErrors = {
 } as unknown as Account;
 
 export const WithSuccess = () => (
-  <AppContext.Provider value={mockAppContext({ account: accountWithSuccess })}>
+  <AppContext.Provider
+    value={mockAppContext({ account: accountWithSuccess, authClient })}
+  >
     <Subject />
   </AppContext.Provider>
 );
 export const WithSuccessSync = () => (
-  <AppContext.Provider value={mockAppContext({ account: accountWithSuccess })}>
+  <AppContext.Provider
+    value={mockAppContext({ account: accountWithSuccess, authClient })}
+  >
     <Subject integration={createMockOAuthNativeIntegration()} />
   </AppContext.Provider>
 );
 
 export const WithErrors = () => (
-  <AppContext.Provider value={mockAppContext({ account: accountWithErrors })}>
+  <AppContext.Provider
+    value={mockAppContext({ account: accountWithErrors, authClient })}
+  >
     <Subject />
   </AppContext.Provider>
 );
 
 export const WithSuccessCms = () => (
-  <AppContext.Provider value={mockAppContext({ account: accountWithSuccess })}>
+  <AppContext.Provider
+    value={mockAppContext({ account: accountWithSuccess, authClient })}
+  >
     <Subject
       integration={createMockOAuthWebIntegration(undefined, MOCK_CMS_INFO)}
     />
@@ -57,7 +68,9 @@ export const WithSuccessCms = () => (
 );
 
 export const WithSuccessCmsSplitLayout = () => (
-  <AppContext.Provider value={mockAppContext({ account: accountWithSuccess })}>
+  <AppContext.Provider
+    value={mockAppContext({ account: accountWithSuccess, authClient })}
+  >
     <Subject
       integration={createMockOAuthWebIntegration(undefined, {
         ...MOCK_CMS_INFO,

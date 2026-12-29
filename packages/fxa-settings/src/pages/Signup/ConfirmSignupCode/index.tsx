@@ -17,6 +17,7 @@ import { logViewEvent, usePageViewEvent } from '../../../lib/metrics';
 import { FtlMsg, hardNavigate } from 'fxa-react/lib/utils';
 import {
   useAlertBar,
+  useAuthClient,
   useFtlMsgResolver,
   useSession,
 } from '../../../models/hooks';
@@ -82,16 +83,18 @@ const ConfirmSignupCode = ({
   const navigate = useNavigate();
   const alertBar = useAlertBar();
   const session = useSession();
+  const authClient = useAuthClient();
   const [codeErrorMessage, setCodeErrorMessage] = useState<string>('');
   const [resendStatus, setResendStatus] = useState<ResendStatus>(
     ResendStatus.none
   );
   const [resendCodeLoading, setResendCodeLoading] = useState<boolean>(false);
   const [resendCountdown, setResendCountdown] = useState<number>(0);
-  // The code is single-use, so block a resubmit once verifySession succeeds.
+  // The code is single-use, so block a submit once the session is confirmed.
   const [isNavigating, setIsNavigating] = useState<boolean>(false);
   // Paste auto-submit can start a second attempt while the first is pending.
   const verifyInFlight = useRef(false);
+  const confirmedDuringVerify = useRef(false);
   const throttle = useThrottle();
 
   const navigateWithQuery = useNavigateWithQuery();
@@ -169,10 +172,50 @@ const ConfirmSignupCode = ({
     }
   }
 
+  // The resend also succeeds for a confirmed session, but then the auth-server sends no email.
+  async function isSessionConfirmed() {
+    try {
+      const { details } = await authClient.sessionStatus(sessionToken);
+      return details?.verified === true;
+    } catch (error) {
+      if (error?.errno === AuthUiErrors.INVALID_TOKEN.errno) {
+        throw error;
+      }
+      return false;
+    }
+  }
+
+  async function continueConfirmedSession() {
+    if (!mounted.current) {
+      return;
+    }
+    // A code check in progress does its own routing, and calls this again if the check itself fails.
+    if (verifyInFlight.current) {
+      confirmedDuringVerify.current = true;
+      return;
+    }
+    verifyInFlight.current = true;
+    setIsNavigating(true);
+    clearErrorMessages();
+    setResendStatus(ResendStatus.none);
+    try {
+      await goToNextStep();
+    } catch (error) {
+      unlockForm();
+      setLocalizedErrorBannerHeading(
+        getLocalizedErrorMessage(ftlMsgResolver, error)
+      );
+    }
+  }
+
   async function handleResendCode() {
     setResendCodeLoading(true);
     try {
       await session.sendVerificationCode(sessionToken);
+      if (await isSessionConfirmed()) {
+        await continueConfirmedSession();
+        return;
+      }
 
       // if resending a code is successful, clear any banner already present on screen
       setLocalizedErrorBannerHeading('');
@@ -205,11 +248,227 @@ const ConfirmSignupCode = ({
     setCodeErrorMessage('');
   }
 
+  async function goToNextStep() {
+    storeAccountData({
+      sessionToken,
+      email,
+      uid,
+      // Update verification status of stored current account
+      verified: true,
+      sessionVerified: true,
+    });
+
+    const category = routeSignupCategory({
+      isSyncDesktopV3: isSyncDesktopV3Integration(integration),
+      isOAuth: isOAuthIntegration(integration),
+      wantsTwoStepAuthentication:
+        isOAuthIntegration(integration) &&
+        integration.wantsTwoStepAuthentication(),
+      isWeb: isWebIntegration(integration),
+      hasRedirectTo:
+        isWebIntegration(integration) && !!integration.data.redirectTo,
+      isRedirectToValid: webRedirectCheck.isValid,
+    });
+
+    if (
+      machineOn &&
+      // After the user leaves the page, the machine ignores the event, so the legacy code runs.
+      mounted.current &&
+      // A finish that throws leaves the machine in finalizing.resolvingOAuth.
+      machine?.state?.name === 'verifying.signupCode'
+    ) {
+      const { error } = await machine.send(
+        {
+          type:
+            category === 'web-redirect-invalid'
+              ? 'REDIRECT_INVALID'
+              : 'SIGNUP_CODE_OK',
+          email,
+          uid,
+        },
+        {
+          uid,
+          sessionToken,
+          keyFetchToken,
+          unwrapBKey,
+          syncEngines: {
+            offeredEngines: offeredSyncEngines,
+            declinedEngines: declinedSyncEngines,
+          },
+        }
+      );
+      if (error) {
+        unlockForm();
+        setLocalizedErrorBannerHeading(
+          getLocalizedErrorMessage(ftlMsgResolver, error)
+        );
+      } else if (category === 'web-redirect-invalid') {
+        unlockForm();
+        setLocalizedErrorBannerHeading(
+          webRedirectCheck.localizedInvalidRedirectError
+        );
+      }
+      return;
+    }
+
+    switch (category) {
+      case 'sync-desktop-v3': {
+        const { to } = getSyncNavigate(location.search, {
+          showSignupConfirmedSync: true,
+          origin: 'signup',
+        });
+        navigate(to);
+        return;
+      }
+      case 'oauth-totp-setup':
+        // Certain reliers (currently AMO only) may require users to set up 2FA / TOTP
+        // before they can be redirected back to the RP.
+        // Newly created accounts wouldn't have this so let's redirect them to inline_totp_setup.
+        navigateWithQuery('/inline_totp_setup', {
+          state: {
+            email,
+            uid,
+            sessionToken,
+            keyFetchToken,
+            unwrapBKey,
+            verificationReason: 'signup',
+            verified: true,
+          },
+        });
+        return;
+      case 'oauth-resolve': {
+        // Narrows the type; the router already checked it.
+        if (!isOAuthIntegration(integration)) {
+          return;
+        }
+        // `scope` is the server-resolved scope per ADR 0049, only
+        // forwarded to Firefox via fxaOAuthLogin; ignored otherwise.
+        const { redirect, code, state, scope, error } =
+          await finishOAuthFlowHandler(
+            uid,
+            sessionToken,
+            keyFetchToken,
+            unwrapBKey
+          );
+        if (error) {
+          unlockForm();
+          setLocalizedErrorBannerHeading(
+            getLocalizedErrorMessage(ftlMsgResolver, error)
+          );
+          return;
+        }
+
+        const resolved = routeSignupOAuthResolved({
+          isSync: integration.isSync(),
+          isFirefoxDesktopClient: integration.isFirefoxDesktopClient(),
+          isSendTabEntrypoint: isSendTabEntrypoint(integration.data.entrypoint),
+          isFirefoxNonSync: integration.isFirefoxNonSync(),
+          isFirefoxClientServiceVpn: integration.isFirefoxClientServiceVpn(),
+          isFirefoxMobileClient: integration.isFirefoxMobileClient(),
+          origin,
+        });
+        switch (resolved.kind) {
+          case 'native-sync': {
+            firefox.fxaOAuthLogin({
+              // Read by OAuth mobile. OAuth desktop reads sync engines from fxaLogin.
+              // See comment above OAuthLogin services.
+              declinedSyncEngines,
+              offeredSyncEngines,
+              action: 'signup',
+              code,
+              redirect,
+              state,
+              scope,
+              services: integration.getWebChannelServices(),
+            });
+            // Mobile sync will close the web view, OAuth Desktop mimics DesktopV3 behavior
+            if (resolved.nav !== 'none') {
+              const isSendTab = resolved.nav === 'pair';
+              const { to, shouldHardNavigate, locationState } = getSyncNavigate(
+                location.search,
+                {
+                  showSignupConfirmedSync: !isSendTab,
+                  signupSuccess: isSendTab,
+                  // Needed for the !isSendTab branch: signupSuccess is false
+                  // there, so without this the /pair reason would fall through
+                  // to password_login instead of password_reg.
+                  origin: 'signup',
+                }
+              );
+              if (shouldHardNavigate) {
+                hardNavigate(to);
+              } else if (locationState) {
+                navigate(to, { state: locationState });
+              } else {
+                navigate(to);
+              }
+            }
+            return;
+          }
+          case 'native-service':
+            firefox.fxaOAuthLogin({
+              action: 'signup',
+              code,
+              redirect,
+              state,
+              scope,
+              services: integration.getWebChannelServices(),
+            });
+            // Don't navigate mobile VPN users. The client controls the web view
+            // and users will see a "blip" of the service welcome page before
+            // the client closes the view in response to the fxaOAuthLogin web
+            // channel message. See FXA-11944.
+            if (resolved.nav === 'service-welcome') {
+              navigate('/post_verify/service_welcome', {
+                state: { origin: 'signup' },
+              });
+            } else if (resolved.nav === 'settings') {
+              goToSettingsWithAlertSuccess();
+            }
+            return;
+          case 'rp-redirect':
+            if (resolved.param === 'newAccount') {
+              hardNavigate(redirect, { newAccount: 'true' });
+            } else {
+              hardNavigate(redirect, {
+                newAccountVerification: 'true',
+              });
+            }
+            return;
+        }
+        return;
+      }
+      case 'web-redirect':
+        // Narrows the type; the router already checked it.
+        if (integration.data.redirectTo) {
+          hardNavigate(integration.data.redirectTo);
+        }
+        return;
+      case 'web-redirect-invalid':
+        // Even if the code submission is successful, show the user this error
+        // message if the redirect is invalid to match parity with content-server.
+        // This may but may be revisited when we look at our signup flows as a whole.
+        if (webRedirectCheck?.localizedInvalidRedirectError) {
+          unlockForm();
+          setLocalizedErrorBannerHeading(
+            webRedirectCheck.localizedInvalidRedirectError
+          );
+        }
+        return;
+      case 'web-settings':
+        goToSettingsWithAlertSuccess();
+        return;
+      case 'none':
+        return;
+    }
+  }
+
   async function verifySession(code: string) {
     if (verifyInFlight.current) {
       return;
     }
     verifyInFlight.current = true;
+    confirmedDuringVerify.current = false;
     clearErrorMessages();
     logViewEvent(`flow.${viewName}`, 'submit', REACT_ENTRYPOINT);
     GleanMetrics.signupConfirmation.submit({ event: { reason } });
@@ -243,222 +502,11 @@ const ConfirmSignupCode = ({
       // the Glean requests
       await GleanMetrics.isDone();
 
-      storeAccountData({
-        sessionToken,
-        email,
-        uid,
-        // Update verification status of stored current account
-        verified: true,
-        sessionVerified: true,
-      });
-
       if (hasSelectedNewsletters) {
         logViewEvent(`flow`, 'newsletter.subscribed', REACT_ENTRYPOINT);
       }
 
-      const category = routeSignupCategory({
-        isSyncDesktopV3: isSyncDesktopV3Integration(integration),
-        isOAuth: isOAuthIntegration(integration),
-        wantsTwoStepAuthentication:
-          isOAuthIntegration(integration) &&
-          integration.wantsTwoStepAuthentication(),
-        isWeb: isWebIntegration(integration),
-        hasRedirectTo:
-          isWebIntegration(integration) && !!integration.data.redirectTo,
-        isRedirectToValid: webRedirectCheck.isValid,
-      });
-
-      if (
-        machineOn &&
-        // After the user leaves the page, the machine ignores the event, so the legacy code runs.
-        mounted.current &&
-        // A finish that throws leaves the machine in finalizing.resolvingOAuth.
-        machine?.state?.name === 'verifying.signupCode'
-      ) {
-        const { error } = await machine.send(
-          {
-            type:
-              category === 'web-redirect-invalid'
-                ? 'REDIRECT_INVALID'
-                : 'SIGNUP_CODE_OK',
-            email,
-            uid,
-          },
-          {
-            uid,
-            sessionToken,
-            keyFetchToken,
-            unwrapBKey,
-            syncEngines: {
-              offeredEngines: offeredSyncEngines,
-              declinedEngines: declinedSyncEngines,
-            },
-          }
-        );
-        if (error) {
-          unlockForm();
-          setLocalizedErrorBannerHeading(
-            getLocalizedErrorMessage(ftlMsgResolver, error)
-          );
-        } else if (category === 'web-redirect-invalid') {
-          unlockForm();
-          setLocalizedErrorBannerHeading(
-            webRedirectCheck.localizedInvalidRedirectError
-          );
-        }
-        return;
-      }
-
-      switch (category) {
-        case 'sync-desktop-v3': {
-          const { to } = getSyncNavigate(location.search, {
-            showSignupConfirmedSync: true,
-            origin: 'signup',
-          });
-          navigate(to);
-          return;
-        }
-        case 'oauth-totp-setup':
-          // Certain reliers (currently AMO only) may require users to set up 2FA / TOTP
-          // before they can be redirected back to the RP.
-          // Newly created accounts wouldn't have this so let's redirect them to inline_totp_setup.
-          navigateWithQuery('/inline_totp_setup', {
-            state: {
-              email,
-              uid,
-              sessionToken,
-              keyFetchToken,
-              unwrapBKey,
-              verificationReason: 'signup',
-              verified: true,
-            },
-          });
-          return;
-        case 'oauth-resolve': {
-          // Narrows the type; the router already checked it.
-          if (!isOAuthIntegration(integration)) {
-            return;
-          }
-          // `scope` is the server-resolved scope per ADR 0049, only
-          // forwarded to Firefox via fxaOAuthLogin; ignored otherwise.
-          const { redirect, code, state, scope, error } =
-            await finishOAuthFlowHandler(
-              uid,
-              sessionToken,
-              keyFetchToken,
-              unwrapBKey
-            );
-          if (error) {
-            unlockForm();
-            setLocalizedErrorBannerHeading(
-              getLocalizedErrorMessage(ftlMsgResolver, error)
-            );
-            return;
-          }
-
-          const resolved = routeSignupOAuthResolved({
-            isSync: integration.isSync(),
-            isFirefoxDesktopClient: integration.isFirefoxDesktopClient(),
-            isSendTabEntrypoint: isSendTabEntrypoint(
-              integration.data.entrypoint
-            ),
-            isFirefoxNonSync: integration.isFirefoxNonSync(),
-            isFirefoxClientServiceVpn: integration.isFirefoxClientServiceVpn(),
-            isFirefoxMobileClient: integration.isFirefoxMobileClient(),
-            origin,
-          });
-          switch (resolved.kind) {
-            case 'native-sync': {
-              firefox.fxaOAuthLogin({
-                // Read by OAuth mobile. OAuth desktop reads sync engines from fxaLogin.
-                // See comment above OAuthLogin services.
-                declinedSyncEngines,
-                offeredSyncEngines,
-                action: 'signup',
-                code,
-                redirect,
-                state,
-                scope,
-                services: integration.getWebChannelServices(),
-              });
-              // Mobile sync will close the web view, OAuth Desktop mimics DesktopV3 behavior
-              if (resolved.nav !== 'none') {
-                const isSendTab = resolved.nav === 'pair';
-                const { to, shouldHardNavigate, locationState } =
-                  getSyncNavigate(location.search, {
-                    showSignupConfirmedSync: !isSendTab,
-                    signupSuccess: isSendTab,
-                    // Needed for the !isSendTab branch: signupSuccess is false
-                    // there, so without this the /pair reason would fall through
-                    // to password_login instead of password_reg.
-                    origin: 'signup',
-                  });
-                if (shouldHardNavigate) {
-                  hardNavigate(to);
-                } else if (locationState) {
-                  navigate(to, { state: locationState });
-                } else {
-                  navigate(to);
-                }
-              }
-              return;
-            }
-            case 'native-service':
-              firefox.fxaOAuthLogin({
-                action: 'signup',
-                code,
-                redirect,
-                state,
-                scope,
-                services: integration.getWebChannelServices(),
-              });
-              // Don't navigate mobile VPN users. The client controls the web view
-              // and users will see a "blip" of the service welcome page before
-              // the client closes the view in response to the fxaOAuthLogin web
-              // channel message. See FXA-11944.
-              if (resolved.nav === 'service-welcome') {
-                navigate('/post_verify/service_welcome', {
-                  state: { origin: 'signup' },
-                });
-              } else if (resolved.nav === 'settings') {
-                goToSettingsWithAlertSuccess();
-              }
-              return;
-            case 'rp-redirect':
-              if (resolved.param === 'newAccount') {
-                hardNavigate(redirect, { newAccount: 'true' });
-              } else {
-                hardNavigate(redirect, {
-                  newAccountVerification: 'true',
-                });
-              }
-              return;
-          }
-          return;
-        }
-        case 'web-redirect':
-          // Narrows the type; the router already checked it.
-          if (integration.data.redirectTo) {
-            hardNavigate(integration.data.redirectTo);
-          }
-          return;
-        case 'web-redirect-invalid':
-          // Even if the code submission is successful, show the user this error
-          // message if the redirect is invalid to match parity with content-server.
-          // This may but may be revisited when we look at our signup flows as a whole.
-          if (webRedirectCheck?.localizedInvalidRedirectError) {
-            unlockForm();
-            setLocalizedErrorBannerHeading(
-              webRedirectCheck.localizedInvalidRedirectError
-            );
-          }
-          return;
-        case 'web-settings':
-          goToSettingsWithAlertSuccess();
-          return;
-        case 'none':
-          return;
-      }
+      await goToNextStep();
     } catch (error) {
       unlockForm();
       GleanMetrics.signupConfirmation.error({
@@ -466,6 +514,10 @@ const ConfirmSignupCode = ({
       });
       if (!codeAccepted && isSessionLost(error)) {
         goToSigninWithError();
+        return;
+      }
+      if (!codeAccepted && confirmedDuringVerify.current) {
+        await continueConfirmedSession();
         return;
       }
       let localizedErrorMessage: string;

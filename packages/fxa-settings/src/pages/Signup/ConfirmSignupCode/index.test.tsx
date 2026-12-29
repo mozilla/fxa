@@ -20,6 +20,7 @@ import {
   MOCK_AUTH_ERROR,
   MOCK_SIGNUP_CODE,
   Subject,
+  createMockAuthClient,
   createMockOAuthNativeIntegration,
   createMockOAuthWebIntegration,
   createMockWebIntegration,
@@ -124,7 +125,9 @@ function renderWithSession({
   origin?: string;
 }) {
   renderWithLocalizationProvider(
-    <AppContext.Provider value={mockAppContext({ session })}>
+    <AppContext.Provider
+      value={mockAppContext({ session, authClient: createMockAuthClient() })}
+    >
       <Subject
         {...{
           newsletterSlugs,
