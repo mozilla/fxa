@@ -68,8 +68,8 @@ const ScanQR = ({ qrCodeValue, onSkip }: ScanQRProps) => {
 
           {/* Stacked onto the phone's blank screen, which the artwork
               deliberately leaves empty. `top` is where that screen starts.
-              No dark-mode variant for the link: it overlaps the screen, which
-              is white in the artwork under either theme. */}
+              The screen is dark in the dark artwork, so the link lightens
+              with it; the QR code keeps its own white quiet zone. */}
           <div className="absolute inset-x-0 top-[26.9%] flex flex-col items-center">
             {/* `border-none` drops the outline `QRCode` draws by default: in
                 this composite the code sits bare on the phone's screen. The
@@ -100,7 +100,7 @@ const ScanQR = ({ qrCodeValue, onSkip }: ScanQRProps) => {
                 bottom edge. */}
             <LinkExternal
               href={Constants.PAIR_WITHOUT_QR_SUMO_URL}
-              className="mt-2 max-w-[46%] rounded-sm text-sm text-grey-900 underline focus-visible-default hover:text-grey-700"
+              className="mt-2 max-w-[46%] rounded-sm text-sm text-grey-900 underline focus-visible-default hover:text-grey-700 dark:text-grey-10 dark:hover:text-grey-100"
               gleanDataAttrs={{ id: 'dtm_desktop_qr_help' }}
             >
               <FtlMsg id="pair2-authority-scan-qr-other-ways-link">

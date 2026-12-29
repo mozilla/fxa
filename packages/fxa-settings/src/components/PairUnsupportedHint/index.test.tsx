@@ -34,14 +34,18 @@ describe('PairUnsupportedHint', () => {
   });
 
   // The jest SVG stub renders the file name as the element's text.
-  it.each([
-    ['ios', 'graphic_pair_menu_ios.min.svg'],
-    ['android', 'graphic_pair_menu_android.min.svg'],
-  ] as const)('shows the %s menu illustration', (os, file) => {
-    renderWithLocalizationProvider(<PairUnsupportedHint view="tab" os={os} />);
+  it.each(['ios', 'android'] as const)(
+    'shows the %s menu illustration, light and dark',
+    (os) => {
+      renderWithLocalizationProvider(
+        <PairUnsupportedHint view="tab" os={os} />
+      );
 
-    expect(screen.getByTestId('aria-hidden-image')).toHaveTextContent(file);
-  });
+      const [light, dark] = screen.getAllByTestId('aria-hidden-image');
+      expect(light).toHaveTextContent(`graphic_pair_menu_${os}.min.svg`);
+      expect(dark).toHaveTextContent(`graphic_pair_menu_${os}_dark.min.svg`);
+    }
+  );
 
   it('renders the heading and the learn more link', () => {
     renderWithLocalizationProvider(

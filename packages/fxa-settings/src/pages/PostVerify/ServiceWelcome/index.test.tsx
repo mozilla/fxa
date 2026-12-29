@@ -29,10 +29,11 @@ describe('ServiceWelcome', () => {
         'One more step to boost your browser\u2019s privacy. Go to the open panel and turn it on.'
       )
     ).toBeInTheDocument();
+    // Light and dark artwork; CSS shows one.
     expect(
-      screen.getByRole('img', {
+      screen.getAllByRole('img', {
         name: 'Firefox window with a circular badge showing a green checkmark and \u201CVPN,\u201D showing the VPN is active.',
       })
-    ).toBeInTheDocument();
+    ).toHaveLength(2);
   });
 });

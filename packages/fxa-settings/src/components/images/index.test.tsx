@@ -8,7 +8,7 @@ import { getFtlBundle } from 'fxa-react/lib/test-utils';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
 import { ImageProps } from '../PreparedImage';
 import * as images from '.';
-import { HeartsVerifiedImage, RecoveryKeyImage } from '.';
+import { HeartsVerifiedImage, RecoveryKeyImage, SyncSuccessImage } from '.';
 
 // `testAllL10n` can't cover these: the jest SVG stub renders the file name as
 // the element's text, so an attribute-only message never matches its fallback.
@@ -59,7 +59,10 @@ describe('components/images aria labels', () => {
     (_name, Image) => {
       renderWithLocalizationProvider(<Image />);
 
-      expect(screen.getByTestId('aria-hidden-image')).toBeInTheDocument();
+      // Light/dark pairs render two hidden SVGs.
+      expect(screen.getAllByTestId('aria-hidden-image').length).toBeGreaterThan(
+        0
+      );
     }
   );
 
@@ -75,6 +78,18 @@ describe('components/images aria labels', () => {
 });
 
 // The jest SVG stub renders the file name, which identifies the asset.
+describe('components/images in dark mode', () => {
+  it('mounts the dark artwork too, shown only under .dark', () => {
+    renderWithLocalizationProvider(<SyncSuccessImage className="h-40" />);
+    const [light, dark] = screen.getAllByTestId('aria-hidden-image');
+
+    expect(light).toHaveTextContent('graphic_sync_success.min.svg');
+    expect(light).toHaveClass('h-40 dark:hidden');
+    expect(dark).toHaveTextContent('graphic_sync_success_dark.min.svg');
+    expect(dark).toHaveClass('h-40 hidden dark:inline');
+  });
+});
+
 describe('components/images under Nova', () => {
   afterEach(() => {
     delete document.documentElement.dataset.theme;
