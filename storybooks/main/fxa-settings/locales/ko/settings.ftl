@@ -118,6 +118,8 @@ firefox-promo-banner-switch-cta = { -brand-firefox }로 전환
 footer-nav-label = 푸터
 # Link to the Mozilla accounts help site
 footer-help-link = 도움말
+# Link to Mozilla Connect, a site where people share ideas and feedback about Mozilla products
+footer-feedback-link = 사용자 의견
 # Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = 테마
 
@@ -379,6 +381,12 @@ password-strength-inline-not-email = 이메일 주소가 아님
 password-strength-inline-not-common = 흔히 사용되는 비밀번호가 아님
 password-strength-inline-confirmed-must-match = 새 비밀번호 확인이 새 비밀번호와 일치
 password-strength-inline-passwords-match = 비밀번호가 일치함
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-met = { $requirement }, 충족
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-not-met = { $requirement }, 충족되지 않음
 
 ## PromoQrMobile component
 ## Promotional aside encouraging users to download the Firefox mobile app via QR code.
@@ -608,6 +616,8 @@ dc-subheader-synced-data = 동기화된 데이터
 dc-synced-data-content = { -brand-mozilla } 서버에 저장된 동기화 데이터를 삭제합니다. 자동으로 기기의 데이터를 지우거나 동기화를 끄지는 않습니다. 이 기기에서 동기화할 항목을 관리하려면 { -brand-firefox } 설정에서 <accountSettingsLink>계정 및 동기화로 이동</accountSettingsLink>하세요.
 dc-synced-data-delete-button = 동기화된 데이터 삭제
 drop-down-menu-title-2 = { -product-mozilla-account } 메뉴
+# Title at the top of the account menu when it fills the screen on small devices
+drop-down-menu-account-title = 계정
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
 drop-down-menu-signed-in-as-v2 = 로그인 됨

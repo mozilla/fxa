@@ -141,7 +141,11 @@ firefox-promo-banner-switch-cta = Byt til { -brand-firefox }
 
 
 footer-nav-label = Botntekst
+footer-nav-label-auth = Hjelp og tilbakemelding
+footer-mozilla-link = { -brand-mozilla }
 footer-help-link = Hjelp
+footer-feedback-link = Tilbakemelding
+footer-privacy-notice = Personvernfråsegn
 footer-preferences-button-theme = Tema
 
 
@@ -470,8 +474,10 @@ dc-learn-more = Les meir
 
 
 dc-subheader-synced-data = Synkroniserte data
+dc-synced-data-content = Slett synkroniserte data som er lagra på { -brand-mozilla } serverane sine. Dette vil ikkje automatisk slette data på einingane dine eller slå av synkronisering. For å behandle kva som blir synkronisert på denne eininga, <accountSettingsLink>gå til «Konto og synkroniser»</accountSettingsLink> i { -brand-firefox } Innstillingar.
 dc-synced-data-delete-button = Slett synkroniserte data
 drop-down-menu-title-2 = { -product-mozilla-account }-meny
+drop-down-menu-account-title = Konto
 drop-down-menu-signed-in-as-v2 = Innlogga som
 drop-down-menu-sign-out = Logg ut
 drop-down-menu-sign-out-error-2 = Beklagar, det oppstod eit problem med å logge deg ut
@@ -488,6 +494,7 @@ delete-sync-data-confirm-pwd-submit-button = Hald fram
 
 delete-sync-data-step-2 = Steg 2 av 2
 delete-sync-data-heading = Slette synkroniserte data?
+delete-sync-data-content = Dette slettar dei synkroniserte dataa dine frå serverane til { -brand-mozilla }, ikkje frå einingane dine. Viss synkronisering er aktivert, blir dataa dine synkroniserte tilbake til serverane til { -brand-mozilla }. Synkronisering held fram same kvar du er logga på.
 delete-sync-data-this-device = { $deviceName } (denne eininga)
 delete-sync-data-unknown-device = Ukjend eining
 delete-sync-data-sign-out-heading = Logg ut for å stoppe synkronisering av data
@@ -631,6 +638,7 @@ modal-mfa-protected-cancel-button = Avbryt
 modal-mfa-protected-confirm-button = Stadfest
 modal-mfa-protected-code-expired = Har koden gått ut?
 modal-mfa-protected-resend-code-link = Send ny kode på e-post.
+modal-mfa-protected-clock-skew-error = Klokka på eininga di er feil. Korriger dato og klokkeslett på eininga, og prøv deretter på nytt.
 
 
 mvs-verify-your-email-2 = Stadfest e-postadressa di
@@ -759,6 +767,10 @@ delete-account-delete-button-2 = Slett
 
 delete-sync-data-page-title = Slett synkroniserte data
 delete-sync-data-back-button-title = Tilbake til innstillingar
+delete-sync-data-success = Dei synkroniserte dataa dine er sletta frå serverane til { -brand-mozilla }.
+delete-sync-data-success-still-signed-in = Dei synkroniserte dataa dine er sletta frå serverane til { -brand-mozilla }. Dataa vil bli synkroniserte tilbake der du framleis er logga på.
+delete-sync-data-error = Vi klarte ikkje å slette dei synkroniserte dataa dine frå serverane til { -brand-mozilla }. Prøv på nytt seinare.
+delete-sync-data-sign-out-error = Dei synkroniserte dataa dine er sletta frå serverane til { -brand-mozilla }. Vi klarte ikkje å logge av enkelte einingar. Prøv på nytt seinare.
 
 
 display-name-page-title =
@@ -777,6 +789,7 @@ page-passkey-add-cancel = Avbryt
 
 
 page-passkey-add-success = Passnøkkel oppretta
+page-passkey-add-error-system-v3 = Klarte ikkje å fullføre oppsettet av passnøkkelen. Prøv på nytt seinare.
 
 
 recent-activity-title = Nyleg kontoaktivitet
@@ -1104,6 +1117,7 @@ auth-error-218 = Klarte ikkje å fjerne gjenopprettingstelefonen, manglar reserv
 auth-error-219 = Dette telefonnummeret er registrert med for mange kontoar. Prøv eit anna nummer.
 auth-error-224 = Fann ikkje passnøkkel
 auth-error-225 = Passnøkkelen er allereie registrert
+auth-error-226-2 = Grensa for antal passnøklar er nådd. Slett ein for å opprette ein ny.
 auth-error-227 = Mislykka passnøkkelautentisering
 auth-error-228 = Mislykka registrering av passnøkkel
 auth-error-233 = For å opprette ein passnøkkel må du konfigurere skjermlås, PIN-kode, fingeravtrykk eller ansiktsgjenkjenning på eininga eller sikkerheitsnøkkelen. Prøv deretter på nytt.
@@ -1131,12 +1145,22 @@ recovery-phone-number-ending-digits = Nummer som sluttar på { $lastFourPhoneNum
 oauth-error-1000 = Noko gjekk gale. Lat att fana og prøv på nytt.
 
 
+passkey-registration-canceled-v3 = Oppsettet av passnøkkel vart avbrote. Prøv på nytt.
+passkey-registration-error-try-again = Klarte ikkje å fullføre oppsettet av passnøkkelen. Prøv på nytt.
+passkey-registration-error-not-allowed-existing-v2 = Klarte ikkje å fullføre oppsettet av passnøkkelen. Denne passnøkkelen er kanskje allereie registrert.
+passkey-registration-error-timeout-v2 = Det oppstod et tidsavbrudd under oppsettet av passnøkkelen. Prøv på nytt.
+passkey-registration-error-not-supported-v3 = Nettlesaren eller eininga di støttar kanskje ikkje passnøklar.
 passkey-registration-error-not-supported-link = Les meir
+passkey-registration-error-could-not-complete-v2 = Klarte ikkje å fullføre oppsettet av passnøkkelen.
 passkey-registration-error-could-not-complete-link = Les meir
+passkey-registration-error-invalid-state-v2 = Klarte ikkje å fullføre oppsettet av passnøkkelen. Denne passnøkkelen er allereie registrert.
+passkey-registration-error-constraint-v2 = Klarte ikkje å fullføre oppsettet av passnøkkelen. Prøv på nytt med ei anna autentiseringsløysing.
 passkey-authentication-trouble-heading = Klarte ikkje å logge inn med ein passnøkkel
 passkey-authentication-trouble-description = Prøv på nytt eller bruk ein annan påloggingsmetode.
 passkey-authentication-trouble-link = Slik brukar du passnøklar
 passkey-authentication-error-timeout-v2 = Tidsavbrot ved pålogging med passnøkkel. Prøv på nytt.
+passkey-authentication-error-not-supported-v3 = Nettlesaren eller eininga di støttar kanskje ikkje passnøklar.
+passkey-authentication-error-not-found-v2 = Passnøkkelen vart ikkje gjenkjend. Prøv å logge inn med ein annan metode.
 
 
 connect-another-device-signed-in-header = Du er logga inn på { -brand-firefox }
@@ -1158,6 +1182,7 @@ cookies-disabled-header = Lokal lagring og infokapslar er påkravd
 cookies-disabled-enable-prompt-2 = Slå på infokapslar og lokal lagring i nettlesaren din for å få tilgang til { -product-mozilla-account }en din. Dette vil aktivere funksjonalitet som for til dømes å hugse deg mellom økter.
 cookies-disabled-button-try-again = Prøv igjen
 cookies-disabled-learn-more = Les meir
+cookies-disabled-page-title = Infokapslar og lokal lagring er påkravd
 
 
 index-page-title = Logg inn eller opprett ein konto
@@ -1173,6 +1198,8 @@ index-account-info = Ein { -product-mozilla-account } låser også opp tilgang t
 index-email-input =
     .label = Skriv inn e-postadressa di
 index-account-delete-success = Kontoen er no sletta
+index-delete-sync-data-success = Dei synkroniserte dataa dine er sletta frå serverane til { -brand-mozilla }.
+index-delete-sync-data-success-still-signed-in = Dei synkroniserte dataa dine er sletta frå serverane til { -brand-mozilla }. Dataa vil bli synkroniserte tilbake der du framleis er logga på.
 index-email-bounced = Stadfestings e-posten din kom i retur. Feil i e-postadressa?
 
 
@@ -1195,7 +1222,14 @@ inline-recovery-key-setup-download-header = Sikre kontoen din
 inline-recovery-key-setup-download-subheader = Last ned og lagre han no
 inline-recovery-key-setup-download-info = Oppbevar denne nøkkelen ein stad du vil hugse - du vil ikkje kunne kome tilbake til denne sida seinare.
 inline-recovery-key-setup-hint-header = Tryggingstilråding
+inline-recovery-key-setup-create-page-title = Opprett ein kontogjenopprettingsnøkkel
+inline-recovery-key-setup-download-page-title = Last ned kontogjenopprettingsnøkkelen
+inline-recovery-key-setup-hint-page-title = Legg til eit hint for gjenopprettingsnøkkelen
 inline-recovery-setup-choice-page-title = Vel ein gjenopprettingsmetode
+inline-recovery-setup-download-codes-page-title = Lagre reservekodane dine
+inline-recovery-setup-confirm-code-page-title = Stadfest ein reservekode
+inline-recovery-setup-phone-number-page-title = Legg til ein gjenopprettingstelefon
+inline-recovery-setup-phone-code-page-title = Stadfest gjenopprettingstelefonen din
 inline-recovery-setup-complete-page-title = Tostegs-autentisering på
 
 
@@ -1252,6 +1286,7 @@ auth-totp-instruction = Opne autentiseringsappen din og skriv inn autentiserings
 auth-totp-input-label = Skriv inn 6-sifra kode
 auth-totp-confirm-button = Stadfest
 auth-totp-code-required-error = Autentiseringskode påkravd
+auth-totp-page-title = Kople til med tostegs-autentisering
 
 
 pair-wait-for-supp-heading-text = Godkjenning er no påkravd <span>frå den andre eininga di</span>
@@ -1427,6 +1462,7 @@ permissions-label-display-name = Visingsnamn
 permissions-label-avatar = Kontobilde
 permissions-continue-button = Hald fram
 permissions-cancel-button = Avbryt
+permissions-page-title = Gå gjennom løyve
 
 
 force-password-change-heading = Endre passordet ditt
@@ -1476,6 +1512,7 @@ confirm-backup-code-reset-password-confirm-button = Stadfest
 confirm-backup-code-reset-password-subheader = Skriv inn reserve-autentiseringskode
 confirm-backup-code-reset-password-instruction = Skriv inn ein av eingongskodane du lagra då du konfigurerte tostegs-autentisering
 confirm-backup-code-reset-password-locked-out-link = Er du sperra ute?
+confirm-backup-code-reset-password-page-title = Nullstill passordet med ein reservekode
 
 
 confirm-reset-password-with-code-heading = Sjekk e-posten din
@@ -1484,6 +1521,7 @@ confirm-reset-password-code-input-group-label = Skriv inn 8-sifra kode innan 10 
 confirm-reset-password-otp-submit-button = Hald fram
 confirm-reset-password-otp-resend-code-button = Send koden på nytt
 confirm-reset-password-otp-different-account-link = Bruk ein annan konto
+confirm-reset-password-with-code-page-title = Sjekk e-posten din for å tilbakestille passordet ditt
 
 
 confirm-totp-reset-password-header = Tilbakestill passord
@@ -1493,6 +1531,7 @@ confirm-totp-reset-password-trouble-code = Har du poblem med å taste inn koden?
 confirm-totp-reset-password-confirm-button = Stadfest
 confirm-totp-reset-password-input-label-v2 = Skriv inn 6-sifra kode
 confirm-totp-reset-password-use-different-account = Bruk ein annan konto
+confirm-totp-reset-password-page-title = Tilbakestill passord med tostegs-autentisering
 
 
 password-reset-flow-heading = Tilbakestill passordet ditt
@@ -1507,6 +1546,7 @@ password-reset-flow-page-title = Tilbakestill passord
 
 reset-password-complete-header = Passordet ditt er tilbakestilt
 reset-password-confirmed-cta = Hald fram til { $serviceName }
+reset-password-confirmed-page-title = Tilbakestilling av passord fullført
 
 
 password-reset-recovery-method-header = Tilbakestill passord
@@ -1521,6 +1561,7 @@ password-reset-recovery-method-code-info =
     }
 password-reset-recovery-method-send-code-error-heading = Det oppstod eit problem med å sende ein kode til gjenopprettingstelefonen din
 password-reset-recovery-method-send-code-error-description = Prøv igjen seinare eller bruk reserve-autentiseringskodane dine.
+password-reset-recovery-method-page-title = Tilbakestill passord med ein gjenopprettingsmetode
 
 
 reset-password-recovery-phone-flow-heading = Tilbakestill passord
@@ -1536,6 +1577,7 @@ reset-password-recovery-phone-code-verification-error-heading = Det oppstod eit 
 reset-password-recovery-phone-general-error-description = Prøv igjen seinare.
 reset-password-recovery-phone-invalid-code-error-description = Koden er ugyldig eller utgått.
 reset-password-recovery-phone-invalid-code-error-link = Vil du bruke reserve-autentiseringskodar i staden?
+reset-password-recovery-phone-page-title = Tilbakestill passord med gjenopprettingstelefon
 reset-password-with-recovery-key-verified-page-title = Passordet er tilbakestilt
 reset-password-complete-new-password-saved = Nytt passord lagra!
 reset-password-complete-recovery-key-created = Ny kontogjenopprettingsnøkkel oppretta. Last ned og lagre han no.
@@ -1543,6 +1585,7 @@ reset-password-complete-recovery-key-download-info =
     Denne nøkkelen er viktig for
     datagjenoppretting viss du gløymer passordet ditt. <b>Last ned og lagre han sikkert
     no, sidan du ikkje vil få tilgang til denne sida igjen seinare.</b>
+reset-password-with-recovery-key-verified-hint-page-title = Legg til eit hint for gjenopprettingsnøkkelen
 
 
 server-error-heading = Feil 500
@@ -1556,6 +1599,8 @@ validating-signin = Validerer innlogging…
 complete-signin-error-header = Stadfestingsfeil
 signin-link-expired-header = Stadfestingslenka har gått ut
 signin-link-expired-message-2 = Lenka du klikka på har gått ut, eller er allereie brukt.
+complete-signin-error-page-title = Feil ved stadfesting av innlogging
+complete-signin-validating-page-title = Stadfestar innlogging
 
 
 signin-password-page-title = Skriv inn passordet ditt
@@ -1584,6 +1629,7 @@ report-signin-body = Du har fått e-post om forsøk på å få tillgang til kont
 report-signin-submit-button = Rapporter aktivitet
 report-signin-support-link = Kvifor skjer dette?
 report-signin-error = Beklagar, det oppstod eit problem med å sende inn rapporten.
+report-signin-page-title = Rapporter uautorisert innlogging
 signin-bounced-header = Beklagar. Vi har låst kontoen din.
 signin-bounced-message = E-poststadfestinga vi sende til { $email } kom i retur, og vi låste kontoen din for å verne { -brand-firefox }-dataa dine.
 signin-bounced-help = Dersom dette er en gyldig e-postadresse, <linkExternal>gi oss beskjed</linkExternal>, så kan vi hjelpe deg med å låse opp kontoen din.
@@ -1631,6 +1677,8 @@ signup-passwordless-code-subheading = Registreringa går raskt om du brukar denn
 
 
 signin-passwordless-totp-required = Tostegs-autentisering er aktivert på kontoen din. Logg inn med passordet ditt.
+signin-passwordless-code-page-title = Logg inn med e-postkode
+signup-passwordless-code-page-title = Registrer deg med e-postkode
 
 
 signin-recovery-method-header = Logg inn
@@ -1645,6 +1693,7 @@ signin-recovery-method-code-info-v2 =
     }
 signin-recovery-method-send-code-error-heading = Det oppstod eit problem med å sende ein kode til gjenopprettingstelefonen din
 signin-recovery-method-send-code-error-description = Prøv igjen seinare eller bruk reserve-autentiseringskodane dine.
+signin-recovery-method-page-title = Logg på med ein gjenopprettingsmetode
 
 
 signin-recovery-code-heading = Logg inn
@@ -1657,6 +1706,7 @@ signin-recovery-code-support-link = Er du sperra ute?
 signin-recovery-code-required-error = Reserve-autentiseringskode påkravd
 signin-recovery-code-use-phone-failure = Det oppstod eit problem med å sende ein kode til gjenopprettingstelefonen din
 signin-recovery-code-use-phone-failure-description = Prøv igjen seinare.
+signin-recovery-code-page-title = Logg inn med ein reservekode
 
 
 signin-recovery-phone-flow-heading = Logg inn
@@ -1673,10 +1723,12 @@ signin-recovery-phone-general-error-description = Prøv igjen seinare.
 signin-recovery-phone-invalid-code-error-description = Koden er ugyldig eller utgått.
 signin-recovery-phone-invalid-code-error-link = Vil du bruke reserve-godkjenningskodar i staden?
 signin-recovery-phone-success-message = Inlogga. Avgrensingar kan gjelde om du brukar gjenopprettingstelefonen din igjen.
+signin-recovery-phone-page-title = Logg på med gjenopprettingstelefon
 
 
 signin-reported-header = Takk før vaktsemda di
 signin-reported-message = Teamet vårt er varsla. Rapportar som denne hjelper oss med å avverja inntrengarar.
+signin-reported-page-title = Innlogging rapportert
 
 
 signin-token-code-heading-2 = Skriv inn stadfestingskode<span> for { -product-mozilla-account }en din</span>
@@ -1693,6 +1745,7 @@ signin-token-code-resend-code-countdown =
 signin-token-code-required-error = Stadfestingskode påkravd
 signin-token-code-resend-error = Noko gjekk gale. Klarte ikkje å sende ein ny kode.
 signin-token-code-instruction-desktop-relay = { -brand-firefox } vil prøve å sende deg tilbake for å bruke eit e-postalias etter at du har logga på.
+signin-token-code-page-title = Stadfest innlogging med e-postkode
 
 
 signin-totp-code-header = Logg inn

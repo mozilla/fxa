@@ -291,7 +291,10 @@ firefox-promo-banner-switch-cta = Przejdź na { -brand-firefox(case: "acc") }
 
 
 footer-nav-label = Stopka
+footer-mozilla-link = { -brand-mozilla }
 footer-help-link = Pomoc
+footer-feedback-link = Opinie
+footer-privacy-notice = Zasady ochrony prywatności
 footer-preferences-button-theme = Motyw
 
 
@@ -402,6 +405,8 @@ recovery-phone-image-description =
     .aria-label = Telefon odbierający kod SMS-em.
 recovery-phone-code-image-description =
     .aria-label = Kod odebrany na telefonie.
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Ikona synchronizacji
 confetti-falling-image-aria-label =
     .aria-label = Animowane spadające konfetti
 
@@ -590,6 +595,7 @@ dc-subheader-synced-data = Synchronizowane dane
 dc-synced-data-content = Usuń zsynchronizowane dane przechowywane na serwerach { -brand-mozilla(case: "gen") }. Nie spowoduje to automatycznego usunięcia danych z urządzeń ani wyłączenia synchronizacji. Aby wybrać dane synchronizowane na tym urządzeniu, w ustawieniach przeglądarki { -brand-firefox } <accountSettingsLink>otwórz panel „Konto i synchronizacja”</accountSettingsLink>.
 dc-synced-data-delete-button = Usuń zsynchronizowane dane
 drop-down-menu-title-2 = Menu { -product-mozilla-account(capitalization: "lower", case: "gen") }
+drop-down-menu-account-title = Konto
 drop-down-menu-signed-in-as-v2 = Zalogowano jako
 drop-down-menu-sign-out = Wyloguj się
 drop-down-menu-sign-out-error-2 = Przepraszamy, wystąpił problem z wylogowaniem

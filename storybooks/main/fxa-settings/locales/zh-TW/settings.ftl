@@ -116,10 +116,26 @@ firefox-promo-banner-switch-cta = 改用 { -brand-firefox }
 
 # Accessible name of the navigation landmark that holds the footer links
 footer-nav-label = 頁尾
+# Accessible name of the navigation landmark that holds the Help and Feedback links on sign-in and sign-up pages
+footer-nav-label-auth = 說明與意見回饋
+# Hidden name of the footer link to mozilla.org. A screen reader says it in place of the Mozilla logo.
+footer-mozilla-link = { -brand-mozilla }
 # Link to the Mozilla accounts help site
 footer-help-link = 說明
+# Link to Mozilla Connect, a site where people share ideas and feedback about Mozilla products
+footer-feedback-link = 意見回饋
+# Link to the Mozilla privacy notice for websites
+footer-privacy-notice = 隱私權公告
 # Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = 佈景主題
+# Theme menu choice that follows the operating system setting. The text in parentheses is the theme the system is using now.
+# Variables:
+#   $currentTheme (String) - the theme the operating system is using: "light" or "dark"
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] 系統預設（暗色）
+       *[light] 系統預設（亮色）
+    }
 
 ## FormPasswordInlineCriteria
 
@@ -262,6 +278,11 @@ recovery-phone-image-description =
     .aria-label = 透過簡訊收到驗證碼的行動裝置。
 recovery-phone-code-image-description =
     .aria-label = 在行動裝置上收到的驗證碼。
+sync-clouds-image-aria-label-v2 =
+    .aria-label = 同步圖示
+# Used for an illustration of a laptop, tablet and phone, each showing a different operating system logo.
+add-devices-platforms-image-aria-label =
+    .aria-label = 跨平台連線的裝置
 confetti-falling-image-aria-label =
     .aria-label = 射出紙花的動畫
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -379,6 +400,12 @@ password-strength-inline-not-email = 不可以與您的電子郵件地址相同
 password-strength-inline-not-common = 不可以是常見的密碼
 password-strength-inline-confirmed-must-match = 再次輸入的密碼與新密碼相符
 password-strength-inline-passwords-match = 密碼符合
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-met = { $requirement }，符合
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-not-met = { $requirement }，不符合
 
 ## PromoQrMobile component
 ## Promotional aside encouraging users to download the Firefox mobile app via QR code.
@@ -587,6 +614,10 @@ cs-sign-out-button = 登出
 # generally isn’t localized differently than "VPN".
 cs-scope-firefox-vpn = { -brand-firefox } 內建的 VPN 功能
 
+## DarkModeNotice component, shown in account settings the first time the device's dark theme applies
+
+dark-mode-notice-description = 現在起，{ -product-mozilla-account }的頁面亮暗配色，會依照您裝置的佈景主題偏好設定來顯示。您可以在頁面底部變更佈景主題。
+
 ## Data collection section
 
 dc-heading = 資料收集與使用
@@ -606,6 +637,8 @@ dc-subheader-synced-data = 同步資料
 dc-synced-data-content = 刪除儲存在 { -brand-mozilla } 伺服器上的同步資料。此操作不會刪除您裝置上的資料，也不會關閉同步功能。若要管理此裝置要同步的內容，請前往 { -brand-firefox } 設定中的<accountSettingsLink>帳號與同步</accountSettingsLink>。
 dc-synced-data-delete-button = 刪除同步的資料
 drop-down-menu-title-2 = { -product-mozilla-account } 選單
+# Title at the top of the account menu when it fills the screen on small devices
+drop-down-menu-account-title = 帳號
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
 drop-down-menu-signed-in-as-v2 = 已登入為

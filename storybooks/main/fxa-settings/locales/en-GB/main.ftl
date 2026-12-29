@@ -137,8 +137,17 @@ firefox-promo-banner-switch-cta = Switch to { -brand-firefox }
 
 
 footer-nav-label = Footer
+footer-nav-label-auth = Help and feedback
+footer-mozilla-link = { -brand-mozilla }
 footer-help-link = Help
+footer-feedback-link = Feedback
+footer-privacy-notice = Privacy Notice
 footer-preferences-button-theme = Theme
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] System default (Dark)
+       *[light] System default (Light)
+    }
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -248,6 +257,10 @@ recovery-phone-image-description =
     .aria-label = Mobile device that receives a code by text message.
 recovery-phone-code-image-description =
     .aria-label = Code received on a mobile device.
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Synchronisation icon
+add-devices-platforms-image-aria-label =
+    .aria-label = Devices connected across platforms
 confetti-falling-image-aria-label =
     .aria-label = Animated falling confetti
 vpn-welcome-image-aria-label =
@@ -318,6 +331,8 @@ password-strength-inline-not-email = Not your email address
 password-strength-inline-not-common = Not a commonly used password
 password-strength-inline-confirmed-must-match = Confirmation matches the new password
 password-strength-inline-passwords-match = Passwords match
+password-requirement-met = { $requirement }, met
+password-requirement-not-met = { $requirement }, not met
 
 
 promo-qr-mobile-heading = Your phone. Your rules.
@@ -454,6 +469,9 @@ cs-sign-out-button = Sign out
 cs-scope-firefox-vpn = { -brand-firefox }’s built-in VPN
 
 
+dark-mode-notice-description = { -product-mozilla-account } pages now follow your device’s theme preference. You can change the theme at the bottom of the page.
+
+
 dc-heading = Data Collection and Use
 dc-subheader-moz-accounts = { -product-mozilla-accounts }
 dc-subheader-ff-browser = { -brand-firefox } browser
@@ -469,6 +487,7 @@ dc-subheader-synced-data = Synchronised data
 dc-synced-data-content = Delete synchronised data stored on { -brand-mozilla }’s servers. This won’t automatically delete data on your devices or turn off synchronisation. To manage what synchronises on this device, <accountSettingsLink>go to Account and synchronisation</accountSettingsLink> in { -brand-firefox } Settings.
 dc-synced-data-delete-button = Delete synchronised data
 drop-down-menu-title-2 = { -product-mozilla-account } menu
+drop-down-menu-account-title = Account
 drop-down-menu-signed-in-as-v2 = Signed in as
 drop-down-menu-sign-out = Sign out
 drop-down-menu-sign-out-error-2 = Sorry, there was a problem signing you out

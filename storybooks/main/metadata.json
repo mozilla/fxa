@@ -1,8 +1,8 @@
 {
-  "commit": "027f2f3b7eb694f110aa454a98970cd551d46686",
-  "summary": "fix(settings): send a lost sign-up session to sign-in (#22138)",
-  "description": "Because:\n\n* A second sign-up with the same email deletes the first account.\n* The first tab then showed only \"Invalid token\", with no next step.\n\nThis commit:\n\n* Goes to /signin when the code check or the resend returns errno 110.\n* Shows the existing recovery message and keeps the query.\n* Leaves errors from later steps on the page.\n\nCloses FXA-15473\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1798494962000,
+  "commit": "a51ce78a01da35cfa88542aa1ec3f916247b37c1",
+  "summary": "feat(settings): add dark mode to Nova icons and illustrations (#22118)",
+  "description": "* feat(settings): add dark mode to Nova icons and illustrations\n\nBecause:\n* Hard-coded fills kept icons and illustrations the same in both themes,\n  and some failed contrast on the dark card.\n\nThis commit:\n* Moves the Nova illustrations, email bounced and recovery promo art onto\n  CSS color roles that swap with the theme.\n* Adds dark SVGs for the Pair V2, VPN welcome and QR phone frame art, shown\n  under `.dark` by CSS.\n* Recolors confetti in dark mode through per-piece classes on the one SVG.\n* Points Connected Services icons at `--icon-color` and the passkey icon at\n  `--color-accent-primary`.\n\nCloses #FXA-15451\n\n* feat(settings): add dark mode to Nova icons and illustrations\n\nBecause:\n\n* Hard-coded fills kept the art the same in both themes.\n* Some art failed contrast on the dark card.\n\nThis commit:\n\n* Moves the Nova illustrations onto color roles that swap by theme.\n* Adds dark SVGs for Pair V2, VPN welcome and the QR phone frame.\n* Recolors the confetti in dark mode through per-piece classes.\n* Uses theme tokens for Connected Services and passkey icons.\n* Tests the artwork selection of the promo banners.\n\nCloses #FXA-15451\n\n---------\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1798565777000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

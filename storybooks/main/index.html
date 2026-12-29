@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 027f2f3b7eb694f110aa454a98970cd551d46686</title>
+  <title>Storybooks for commit a51ce78a01da35cfa88542aa1ec3f916247b37c1</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 027f2f3b7eb694f110aa454a98970cd551d46686</h1>
+  <h1>Storybooks for commit a51ce78a01da35cfa88542aa1ec3f916247b37c1</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,22 +32,45 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/28/2026, 9:56:02 PM UTC</dd>
+    <dd>12/29/2026, 5:36:17 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>fix(settings): send a lost sign-up session to sign-in (#22138)</pre></dd>
+    <dd><pre>feat(settings): add dark mode to Nova icons and illustrations (#22118)</pre></dd>
     <dt>Description</dt>
-    <dd><pre>Because:
+    <dd><pre>* feat(settings): add dark mode to Nova icons and illustrations
 
-* A second sign-up with the same email deletes the first account.
-* The first tab then showed only &quot;Invalid token&quot;, with no next step.
+Because:
+* Hard-coded fills kept icons and illustrations the same in both themes,
+  and some failed contrast on the dark card.
+
+This commit:
+* Moves the Nova illustrations, email bounced and recovery promo art onto
+  CSS color roles that swap with the theme.
+* Adds dark SVGs for the Pair V2, VPN welcome and QR phone frame art, shown
+  under `.dark` by CSS.
+* Recolors confetti in dark mode through per-piece classes on the one SVG.
+* Points Connected Services icons at `--icon-color` and the passkey icon at
+  `--color-accent-primary`.
+
+Closes #FXA-15451
+
+* feat(settings): add dark mode to Nova icons and illustrations
+
+Because:
+
+* Hard-coded fills kept the art the same in both themes.
+* Some art failed contrast on the dark card.
 
 This commit:
 
-* Goes to /signin when the code check or the resend returns errno 110.
-* Shows the existing recovery message and keeps the query.
-* Leaves errors from later steps on the page.
+* Moves the Nova illustrations onto color roles that swap by theme.
+* Adds dark SVGs for Pair V2, VPN welcome and the QR phone frame.
+* Recolors the confetti in dark mode through per-piece classes.
+* Uses theme tokens for Connected Services and passkey icons.
+* Tests the artwork selection of the promo banners.
 
-Closes FXA-15473
+Closes #FXA-15451
+
+---------
 
 Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>

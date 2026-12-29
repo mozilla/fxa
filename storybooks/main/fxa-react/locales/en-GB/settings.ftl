@@ -128,10 +128,26 @@ firefox-promo-banner-switch-cta = Switch to { -brand-firefox }
 
 # Accessible name of the navigation landmark that holds the footer links
 footer-nav-label = Footer
+# Accessible name of the navigation landmark that holds the Help and Feedback links on sign-in and sign-up pages
+footer-nav-label-auth = Help and feedback
+# Hidden name of the footer link to mozilla.org. A screen reader says it in place of the Mozilla logo.
+footer-mozilla-link = { -brand-mozilla }
 # Link to the Mozilla accounts help site
 footer-help-link = Help
+# Link to Mozilla Connect, a site where people share ideas and feedback about Mozilla products
+footer-feedback-link = Feedback
+# Link to the Mozilla privacy notice for websites
+footer-privacy-notice = Privacy Notice
 # Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = Theme
+# Theme menu choice that follows the operating system setting. The text in parentheses is the theme the system is using now.
+# Variables:
+#   $currentTheme (String) - the theme the operating system is using: "light" or "dark"
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] System default (Dark)
+       *[light] System default (Light)
+    }
 
 ## FormPasswordInlineCriteria
 
@@ -274,6 +290,11 @@ recovery-phone-image-description =
     .aria-label = Mobile device that receives a code by text message.
 recovery-phone-code-image-description =
     .aria-label = Code received on a mobile device.
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Synchronisation icon
+# Used for an illustration of a laptop, tablet and phone, each showing a different operating system logo.
+add-devices-platforms-image-aria-label =
+    .aria-label = Devices connected across platforms
 confetti-falling-image-aria-label =
     .aria-label = Animated falling confetti
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -391,6 +412,12 @@ password-strength-inline-not-email = Not your email address
 password-strength-inline-not-common = Not a commonly used password
 password-strength-inline-confirmed-must-match = Confirmation matches the new password
 password-strength-inline-passwords-match = Passwords match
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-met = { $requirement }, met
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-not-met = { $requirement }, not met
 
 ## PromoQrMobile component
 ## Promotional aside encouraging users to download the Firefox mobile app via QR code.
@@ -603,6 +630,10 @@ cs-sign-out-button = Sign out
 # generally isn’t localized differently than "VPN".
 cs-scope-firefox-vpn = { -brand-firefox }’s built-in VPN
 
+## DarkModeNotice component, shown in account settings the first time the device's dark theme applies
+
+dark-mode-notice-description = { -product-mozilla-account } pages now follow your device’s theme preference. You can change the theme at the bottom of the page.
+
 ## Data collection section
 
 dc-heading = Data Collection and Use
@@ -622,6 +653,8 @@ dc-subheader-synced-data = Synchronised data
 dc-synced-data-content = Delete synchronised data stored on { -brand-mozilla }’s servers. This won’t automatically delete data on your devices or turn off synchronisation. To manage what synchronises on this device, <accountSettingsLink>go to Account and synchronisation</accountSettingsLink> in { -brand-firefox } Settings.
 dc-synced-data-delete-button = Delete synchronised data
 drop-down-menu-title-2 = { -product-mozilla-account } menu
+# Title at the top of the account menu when it fills the screen on small devices
+drop-down-menu-account-title = Account
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
 drop-down-menu-signed-in-as-v2 = Signed in as

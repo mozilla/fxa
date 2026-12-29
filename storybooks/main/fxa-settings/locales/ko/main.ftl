@@ -130,6 +130,7 @@ firefox-promo-banner-switch-cta = { -brand-firefox }로 전환
 
 footer-nav-label = 푸터
 footer-help-link = 도움말
+footer-feedback-link = 사용자 의견
 footer-preferences-button-theme = 테마
 
 
@@ -310,6 +311,8 @@ password-strength-inline-not-email = 이메일 주소가 아님
 password-strength-inline-not-common = 흔히 사용되는 비밀번호가 아님
 password-strength-inline-confirmed-must-match = 새 비밀번호 확인이 새 비밀번호와 일치
 password-strength-inline-passwords-match = 비밀번호가 일치함
+password-requirement-met = { $requirement }, 충족
+password-requirement-not-met = { $requirement }, 충족되지 않음
 
 
 promo-qr-mobile-heading = 나의 폰, 나의 규칙.
@@ -459,6 +462,7 @@ dc-subheader-synced-data = 동기화된 데이터
 dc-synced-data-content = { -brand-mozilla } 서버에 저장된 동기화 데이터를 삭제합니다. 자동으로 기기의 데이터를 지우거나 동기화를 끄지는 않습니다. 이 기기에서 동기화할 항목을 관리하려면 { -brand-firefox } 설정에서 <accountSettingsLink>계정 및 동기화로 이동</accountSettingsLink>하세요.
 dc-synced-data-delete-button = 동기화된 데이터 삭제
 drop-down-menu-title-2 = { -product-mozilla-account } 메뉴
+drop-down-menu-account-title = 계정
 drop-down-menu-signed-in-as-v2 = 로그인 됨
 drop-down-menu-sign-out = 로그아웃
 drop-down-menu-sign-out-error-2 = 로그아웃 중 문제가 발생했습니다.
