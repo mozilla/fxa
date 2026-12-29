@@ -1,0 +1,10 @@
+{
+  "commit": "f93e684e1f6376ecc3c8791614eff902afe83f5f",
+  "summary": "fix(settings): keep the promo QR card white in forced colors",
+  "description": "Because:\n\n* The promo QR is black on transparent, so its white is only the card\n* Windows High Contrast Mode repaints the card dark and hides the QR\n\nThis commit:\n\n* Opts the card out of forced colors, as QRCode does",
+  "timestamp": 1798558271000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}
