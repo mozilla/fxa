@@ -21,7 +21,9 @@ import {
   getKey,
   getLargestRetryAfter,
   getKeyType,
+  matchesIdentifier,
   parseBlockRecord,
+  sanitizeKeyValue,
 } from './util';
 
 import { StatsD } from '@fxa/shared/metrics/statsd';
@@ -447,11 +449,14 @@ export class RateLimit {
       const [next, batch] = await this.redis.scan(
         cursor,
         'MATCH',
-        `rate-limit:*:${attr}=${identifier}*`,
+        `rate-limit:*:${attr}=${sanitizeKeyValue(identifier)}*`,
         'COUNT',
         1000
       );
-      keys.push(...batch);
+      // The scan pattern is open-ended, so 10.0.0.1 also matches 10.0.0.10.
+      keys.push(
+        ...batch.filter((key) => matchesIdentifier(key, attr, identifier))
+      );
       cursor = next;
     } while (cursor !== '0' && keys.length <= 1000);
     return keys;

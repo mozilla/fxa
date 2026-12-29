@@ -6,7 +6,7 @@ import { RateLimit } from './rate-limit';
 import { parseConfigRules } from './config';
 import { Redis } from 'ioredis';
 import { BlockRecord, Rule, TOO_MANY_ATTEMPTS } from './models';
-import { calculateRetryAfter, getKey } from './util';
+import { calculateRetryAfter, getBanKey, getKey, getKeyTarget } from './util';
 import { StatsD } from 'hot-shots';
 
 const MOCK_NOW = 1_700_000_000_000;
@@ -33,6 +33,17 @@ describe('rate-limit', () => {
   it('creates rate limiter', () => {
     rateLimit = new RateLimit({ rules: {} }, redis, statsd);
     expect(rateLimit).toBeDefined();
+  });
+
+  it('stores an IPv6 address without the key separator', () => {
+    const [rule] = parseConfigRules(['test:ip:1:1s:1s:block'])['test'];
+    const blockKey = getKey('block', 'test', rule, '2001:db8::1');
+    const banKey = getBanKey('ip', '2001:db8::1');
+
+    expect(blockKey).toBe('rate-limit:block:ip=2001 db8  1:test:1-1-1');
+    expect(banKey).toBe('rate-limit:ban:ip=2001 db8  1');
+    expect(getKeyTarget(blockKey)).toBe('ip=2001 db8  1');
+    expect(getKeyTarget(banKey)).toBe('ip=2001 db8  1');
   });
 
   it('can determine if action is supported', () => {
@@ -421,10 +432,7 @@ describe('rate-limit', () => {
       };
 
       mockScan
-        .mockResolvedValueOnce([
-          '0',
-          [`rate-limit:ban:email=${testEmail}:passwordReset:5-60-7200`],
-        ]) // for email
+        .mockResolvedValueOnce(['0', [`rate-limit:ban:email=${testEmail}`]]) // for email
         .mockResolvedValueOnce(['0', []]); // for ip_email
 
       mockGet.mockResolvedValue(JSON.stringify(mockBanRecord));
@@ -495,10 +503,7 @@ describe('rate-limit', () => {
           '0',
           [`rate-limit:block:ip=${testIp}:login:1-60-3600`],
         ])
-        .mockResolvedValueOnce([
-          '0',
-          [`rate-limit:ban:email=${testEmail}:signup:3-120-7200`],
-        ])
+        .mockResolvedValueOnce(['0', [`rate-limit:ban:email=${testEmail}`]])
         .mockResolvedValueOnce(['0', []])
         .mockResolvedValueOnce([
           '0',
@@ -811,22 +816,22 @@ describe('rate-limit', () => {
         .mockResolvedValueOnce([
           '0',
           [
-            'rate-limit:block:ip=192.168.1.1:test',
-            'rate-limit:ban:ip=192.168.1.1:other',
+            'rate-limit:block:ip=192.168.1.1:test:1-1-1',
+            'rate-limit:ban:ip=192.168.1.1',
           ],
         ]) // for ip
         .mockResolvedValueOnce([
           '0',
           [
-            'rate-limit:block:ip_email=192.168.1.1_user@example.com:test',
-            'rate-limit:ban:ip_email=192.168.1.1_another@example.com:other',
+            'rate-limit:block:ip_email=192.168.1.1_user@example.com:test:1-1-1',
+            'rate-limit:ban:ip_email=192.168.1.1_another@example.com',
           ],
         ]) // for ip_email
         .mockResolvedValueOnce([
           '0',
           [
-            'rate-limit:block:ip_uid=192.168.1.1_uid123:test',
-            'rate-limit:ban:ip_uid=192.168.1.1_uid456:other',
+            'rate-limit:block:ip_uid=192.168.1.1_uid123:test:1-1-1',
+            'rate-limit:ban:ip_uid=192.168.1.1_uid456',
           ],
         ]); // for ip_uid
       mockDel.mockResolvedValue(1);
@@ -842,11 +847,11 @@ describe('rate-limit', () => {
       mockScan
         .mockResolvedValueOnce([
           '0',
-          ['rate-limit:block:email=test@example.com:test'],
+          ['rate-limit:block:email=test@example.com:test:1-1-1'],
         ]) // for email
         .mockResolvedValueOnce([
           '0',
-          ['rate-limit:block:ip_email=192.168.1.1_test@example.com:test'],
+          ['rate-limit:block:ip_email=192.168.1.1_test@example.com:test:1-1-1'],
         ]); // for ip_email
       mockDel.mockResolvedValue(1);
 
@@ -879,19 +884,21 @@ describe('rate-limit', () => {
         if (pattern.includes('ip=192.168.1.1')) {
           return Promise.resolve([
             '0',
-            ['rate-limit:block:ip=192.168.1.1:test'],
+            ['rate-limit:block:ip=192.168.1.1:test:1-1-1'],
           ]);
         }
         if (pattern.includes('email=test@example.com')) {
           return Promise.resolve([
             '0',
-            ['rate-limit:block:email=test@example.com:test'],
+            ['rate-limit:block:email=test@example.com:test:1-1-1'],
           ]);
         }
         if (pattern.includes('ip_email=192.168.1.1_test@example.com')) {
           return Promise.resolve([
             '0',
-            ['rate-limit:block:ip_email=192.168.1.1_test@example.com:test'],
+            [
+              'rate-limit:block:ip_email=192.168.1.1_test@example.com:test:1-1-1',
+            ],
           ]);
         }
         return Promise.resolve(['0', []]);
@@ -912,10 +919,10 @@ describe('rate-limit', () => {
         .mockResolvedValueOnce([
           '0',
           [
-            'rate-limit:block:ip=192.168.1.1:test',
-            'rate-limit:attempt:ip=192.168.1.1:test', // should be ignored
-            'rate-limit:report:ip=192.168.1.1:test', // should be ignored
-            'rate-limit:ban:ip=192.168.1.1:other',
+            'rate-limit:block:ip=192.168.1.1:test:1-1-1',
+            'rate-limit:attempt:ip=192.168.1.1:test:1-1-1', // should be ignored
+            'rate-limit:report:ip=192.168.1.1:test:1-1-1', // should be ignored
+            'rate-limit:ban:ip=192.168.1.1',
           ],
         ]) // for ip
         .mockResolvedValueOnce(['0', []]) // for email

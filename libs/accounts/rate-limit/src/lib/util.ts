@@ -44,6 +44,34 @@ export function getKeyType(key: string): RateLimitKeyType | undefined {
     : undefined;
 }
 
+/** Extracts `blockingOn=value` from a redis key. */
+export function getKeyTarget(key: string) {
+  return key.split(':')[2];
+}
+
+/**
+ * Checks that a redis key holds exactly the searched identifier.
+ * In ip_email and ip_uid, `*` stands for a part that was not searched.
+ */
+export function matchesIdentifier(
+  key: string,
+  attr: BlockOn,
+  identifier: string
+) {
+  const value = getKeyTarget(key).slice(`${attr}=`.length);
+  const wanted = sanitizeKeyValue(identifier);
+  if (attr !== 'ip_email' && attr !== 'ip_uid') {
+    return value === wanted;
+  }
+  // Split at the first underscore: an email can contain one, an IP cannot.
+  const [ip] = wanted.split('_');
+  const rest = wanted.slice(ip.length + 1);
+  return (
+    (ip === '*' || value.startsWith(`${ip}_`)) &&
+    (rest === '*' || value.slice(value.indexOf('_') + 1) === rest)
+  );
+}
+
 /**
  * Calculates the amount of time that must elapse in seconds before the action can be retried.
  * @param now The current time.
@@ -60,7 +88,7 @@ export function calculateRetryAfter(now: number, block: BlockRecord) {
  * @returns sanitized key value
  */
 export function sanitizeKeyValue(val: string) {
-  return val.replace(':', ' ');
+  return val.replaceAll(':', ' ');
 }
 
 export function getLargestRetryAfter(blocks: BlockStatus[]) {
