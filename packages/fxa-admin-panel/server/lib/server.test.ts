@@ -58,6 +58,7 @@ describe('Test client routes', () => {
   it.each([
     '/',
     '/account-search',
+    '/account-timeline',
     '/account-delete',
     '/account-reset',
     '/account-disable',

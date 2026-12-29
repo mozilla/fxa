@@ -2,7 +2,11 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { getEventBrokerTfPath, getFormattedDuration } from './utils';
+import {
+  getEventBrokerTfPath,
+  getFormattedDuration,
+  getRelativeTime,
+} from './utils';
 
 const setHost = (host: string) => {
   Object.defineProperty(window, 'location', {
@@ -12,6 +16,19 @@ const setHost = (host: string) => {
 };
 
 describe('utils', () => {
+  describe('getRelativeTime', () => {
+    const NOW = Date.parse('2026-12-20T12:00:00Z');
+
+    it.each([
+      ['2026-12-20T11:59:30Z', '0 minutes ago'],
+      ['2026-12-20T10:00:00Z', '2 hours ago'],
+      ['2026-12-19T10:00:00Z', '1 day ago'],
+      ['2026-10-01T12:00:00Z', '2 months ago'],
+    ])('formats %s as "%s"', (at, expected) => {
+      expect(getRelativeTime(Date.parse(at), NOW)).toBe(expected);
+    });
+  });
+
   describe('formatDuration', () => {
     it('should format seconds only when less than 60', () => {
       expect(getFormattedDuration(0)).toBe('0s');

@@ -3,6 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import React from 'react';
+import { useMatch } from 'react-router';
 import Header from 'fxa-react/components/Header';
 import LinkAbout from '../../components/LinkAbout';
 import Nav from '../../components/Nav';
@@ -14,6 +15,7 @@ type AppLayoutProps = {
 };
 
 export const AppLayout = ({ children }: AppLayoutProps) => {
+  const isWide = !!useMatch('/account-timeline');
   const Title = (
     <h1
       data-testid="logo-text"
@@ -32,7 +34,9 @@ export const AppLayout = ({ children }: AppLayoutProps) => {
         styles={{ backgroundImage: `url(${headerBackground})` }}
       />
 
-      <div className="flex flex-1 flex-col desktop:flex-row px-4 desktop:px-6 mx-auto max-w-screen-desktopXl pt-6 w-full">
+      <div
+        className={`flex flex-1 flex-col desktop:flex-row px-4 desktop:px-6 mx-auto ${isWide ? '' : 'max-w-screen-desktopXl '}pt-6 w-full`}
+      >
         <Nav />
 
         <main className="flex-4 min-w-0">
