@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit a00064e208f17bf4024912ea93592778442c28f7</title>
+  <title>Storybooks for commit 2c0b8bb01b4bed8ddcf0b1898e03a2e6141d74ca</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit a00064e208f17bf4024912ea93592778442c28f7</h1>
+  <h1>Storybooks for commit 2c0b8bb01b4bed8ddcf0b1898e03a2e6141d74ca</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,22 +32,21 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/29/2026, 9:57:40 PM UTC</dd>
+    <dd>12/29/2026, 11:49:19 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>fix(content-server): load local.json only in dev and test (#22023)</pre></dd>
+    <dd><pre>feat(admin-panel): add a read-only account timeline page (#22144)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
-- With CONFIG_FILES unset, the content server loaded local.json in any environment.
-- The production image ships local.json.
-- A gate on the fallback makes it safe to drop CONFIG_FILES later.
+
+* Support must join account history and email history by hand.
+* The team wants feedback without a change to Account Search.
 
 This commit:
-- Adds configFilesToLoad in config-files.js as a pure function.
-- Calls it from configuration.js instead of the inline branch.
-- Loads the local.json fallback only for NODE_ENV development or test.
-- Adds config-files.test.js with 7 tests.
 
-Closes FXA-15341
+* Adds a read-only /account-timeline page and its nav link.
+* Merges security events, emails and bounces into one list.
+* Gives each busy network, admin actions and email a lane.
+* Lets both pages share the account search form.
 
 Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>

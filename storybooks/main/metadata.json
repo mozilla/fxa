@@ -1,8 +1,8 @@
 {
-  "commit": "a00064e208f17bf4024912ea93592778442c28f7",
-  "summary": "fix(content-server): load local.json only in dev and test (#22023)",
-  "description": "Because:\n- With CONFIG_FILES unset, the content server loaded local.json in any environment.\n- The production image ships local.json.\n- A gate on the fallback makes it safe to drop CONFIG_FILES later.\n\nThis commit:\n- Adds configFilesToLoad in config-files.js as a pure function.\n- Calls it from configuration.js instead of the inline branch.\n- Loads the local.json fallback only for NODE_ENV development or test.\n- Adds config-files.test.js with 7 tests.\n\nCloses FXA-15341\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1798581460000,
+  "commit": "2c0b8bb01b4bed8ddcf0b1898e03a2e6141d74ca",
+  "summary": "feat(admin-panel): add a read-only account timeline page (#22144)",
+  "description": "Because:\n\n* Support must join account history and email history by hand.\n* The team wants feedback without a change to Account Search.\n\nThis commit:\n\n* Adds a read-only /account-timeline page and its nav link.\n* Merges security events, emails and bounces into one list.\n* Gives each busy network, admin actions and email a lane.\n* Lets both pages share the account search form.\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1798588159000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
