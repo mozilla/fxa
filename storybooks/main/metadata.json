@@ -1,8 +1,8 @@
 {
-  "commit": "ea181d96fb6fc9e34780b331f0bffadc83256826",
-  "summary": "fix(settings): sign in the account shown on the cached sign-in page (#22126)",
-  "description": "Because:\n\n* Another tab can change the current account in local storage.\n* Cached sign-in then opened that account, not the one on the page.\n* An expired session cleared the token of the wrong account.\n\nThis commit:\n\n* Takes the uid from the session status of the token.\n* Clears only the account that holds the expired token.\n* Makes the shown account current before navigation.\n* Keeps the sign-in page on the account that it first showed.\n\nCloses FXA-15477\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1798645254000,
+  "commit": "005461b84241dd44d673127d84c3a83b0ad29ff5",
+  "summary": "fix(auth): record login.complete for mobile Sync password sign-ins (#22148)",
+  "description": "Because:\n\n* Mobile Sync password sign-ins never recorded login.complete\n* Mobile token requests carry no session token to restore the flow from\n\nThis commit:\n\n* Completes these sign-ins at /oauth/authorization once keys are sent\n* Skips unverified sessions, pairings, sign-ups and other auth methods\n* Keeps a metrics failure from failing the authorization\n\nCloses FXA-15508\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1798646197000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
