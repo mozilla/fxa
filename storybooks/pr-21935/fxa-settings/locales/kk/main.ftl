@@ -141,8 +141,17 @@ firefox-promo-banner-switch-cta = { -brand-firefox } браузеріне ауы
 
 
 footer-nav-label = Төменгі колонтитул
+footer-nav-label-auth = Көмек пен пікір
+footer-mozilla-link = { -brand-mozilla }
 footer-help-link = Көмек
+footer-feedback-link = Пікір
+footer-privacy-notice = Жекелік ескертуі
 footer-preferences-button-theme = Тема
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] Жүйенің әдепкі темасы (күңгірт)
+       *[light] Жүйенің әдепкі темасы (ашық)
+    }
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -252,6 +261,10 @@ recovery-phone-image-description =
     .aria-label = Мәтіндік хабарлама арқылы кодты қабылдайтын мобильді құрылғы.
 recovery-phone-code-image-description =
     .aria-label = Мобильді құрылғыда алынған код.
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Синхрондау белгішесі
+add-devices-platforms-image-aria-label =
+    .aria-label = Әртүрлі платформалардағы байланыстырылған құрылғылар
 confetti-falling-image-aria-label =
     .aria-label = Шашылып жатқан конфетти анимациясы
 vpn-welcome-image-aria-label =
@@ -322,6 +335,8 @@ password-strength-inline-not-email = Сіздің эл. пошта адресі�
 password-strength-inline-not-common = Жиі қолданылатын пароль емес
 password-strength-inline-confirmed-must-match = Растау жаңа парольге сәйкес келеді
 password-strength-inline-passwords-match = Парольдер өзара сәйкес келеді
+password-requirement-met = { $requirement }, талап орындалды
+password-requirement-not-met = { $requirement }, талап орындалмады
 
 
 promo-qr-mobile-heading = Сіздің телефоныңыз. Сіздің ережелеріңіз.
@@ -460,6 +475,9 @@ cs-sign-out-button = Шығу
 cs-scope-firefox-vpn = { -brand-firefox } құрамындағы VPN
 
 
+dark-mode-notice-description = Енді { -product-mozilla-account } беттері құрылғыңызда таңдалған темаға сай көрсетіледі. Теманы беттің төменгі жағынан өзгерте аласыз.
+
+
 dc-heading = Деректерді жинау және қолдану
 dc-subheader-moz-accounts = { -product-mozilla-accounts }
 dc-subheader-ff-browser = { -brand-firefox } браузері
@@ -475,6 +493,7 @@ dc-subheader-synced-data = Синхрондалған деректер
 dc-synced-data-content = { -brand-mozilla } серверлерінде сақталған синхрондалған деректерді өшіру. Бұл құрылғыларыңыздағы деректерді автоматты түрде өшірмейді немесе синхрондауды сөндірмейді. Бұл құрылғыда синхрондалатын деректерді басқару үшін, { -brand-firefox } баптауларындағы <accountSettingsLink>Тіркелгі және синхрондау</accountSettingsLink> бөліміне өтіңіз.
 dc-synced-data-delete-button = Синхрондалған деректерді өшіру
 drop-down-menu-title-2 = { -product-mozilla-account } мәзірі
+drop-down-menu-account-title = Тіркелгі
 drop-down-menu-signed-in-as-v2 = Кіру тіркелгісі
 drop-down-menu-sign-out = Шығу
 drop-down-menu-sign-out-error-2 = Кешіріңіз, жүйеден шығу кезінде мәселе туындады

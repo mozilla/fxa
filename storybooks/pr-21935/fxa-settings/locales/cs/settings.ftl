@@ -132,7 +132,7 @@ firefox-promo-banner-switch-cta = Přejít na { -brand-firefox(case: "acc") }
 # Accessible name of the navigation landmark that holds the footer links
 footer-nav-label = Patička
 # Accessible name of the navigation landmark that holds the Help and Feedback links on sign-in and sign-up pages
-footer-nav-label-auth = Nápověda a zpětná vazba
+footer-nav-label-auth = Podpora a zpětná vazba
 # Hidden name of the footer link to mozilla.org. A screen reader says it in place of the Mozilla logo.
 footer-mozilla-link = { -brand-mozilla }
 # Link to the Mozilla accounts help site
@@ -149,7 +149,7 @@ footer-preferences-button-theme = Vzhled
 footer-theme-system-default =
     { $currentTheme ->
         [dark] Výchozí nastavení (tmavý)
-       *[light] Výchozí nastavení (Light)
+       *[light] Výchozí nastavení (světlý)
     }
 
 ## FormPasswordInlineCriteria
@@ -297,7 +297,7 @@ sync-clouds-image-aria-label-v2 =
     .aria-label = Ikona Sync
 # Used for an illustration of a laptop, tablet and phone, each showing a different operating system logo.
 add-devices-platforms-image-aria-label =
-    .aria-label = Zařízení propojená napříč platformami
+    .aria-label = Zařízení propojená mezi různými platformami
 confetti-falling-image-aria-label =
     .aria-label = Animované padající konfety
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -417,10 +417,10 @@ password-strength-inline-confirmed-must-match = Potvrzení odpovídá novému he
 password-strength-inline-passwords-match = Hesla se shodují
 # Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
 # $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
-password-requirement-met = { $requirement }, splněno
+password-requirement-met = { $requirement }, požadavky jsou splněny
 # Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
 # $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
-password-requirement-not-met = { $requirement }, nesplněno
+password-requirement-not-met = { $requirement }, požadavky nejsou splněny
 
 ## PromoQrMobile component
 ## Promotional aside encouraging users to download the Firefox mobile app via QR code.
@@ -637,7 +637,7 @@ cs-scope-firefox-vpn = Vestavěná VPN aplikace { -brand-firefox }
 
 ## DarkModeNotice component, shown in account settings the first time the device's dark theme applies
 
-dark-mode-notice-description = { -product-mozilla-account } stránek nyní odpovídá motivu vzhledu nastavenému na vašem zařízení. Vzhled můžete změnit ve spodní části stránky.
+dark-mode-notice-description = Stránky { -product-mozilla-account } se nyní přizpůsobují motivu nastavenému ve vašem zařízení. Motiv můžete změnit v dolní části stránky.
 
 ## Data collection section
 

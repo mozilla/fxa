@@ -330,6 +330,8 @@ password-strength-inline-not-email = לא כתובת הדוא״ל שלך
 password-strength-inline-not-common = לא ססמה נפוצה
 password-strength-inline-confirmed-must-match = האימות מתאים לססמה החדשה
 password-strength-inline-passwords-match = הססמאות תואמות
+password-requirement-met = { $requirement }, הדרישה התקיימה
+password-requirement-not-met = { $requirement }, הדרישה לא התקיימה
 
 
 promo-qr-mobile-heading = הטלפון שלך. החוקים שלך.
@@ -462,6 +464,9 @@ cs-sign-out-button = התנתקות
 cs-scope-firefox-vpn = ה־VPN המובנה של { -brand-firefox }
 
 
+dark-mode-notice-description = דפי { -product-mozilla-account } כעת עוקבים אחר העדפות ערכת הנושא של המכשיר שלך. באפשרותך לשנות את ערכת הנושא בתחתית הדף.
+
+
 dc-heading = איסוף ושימוש בנתונים
 dc-subheader-moz-accounts = { -product-mozilla-accounts }
 dc-subheader-ff-browser = דפדפן { -brand-firefox }
@@ -477,6 +482,7 @@ dc-subheader-synced-data = נתונים מסונכרנים
 dc-synced-data-content = מחיקת נתונים מסונכרנים המאוחסנים בשרתים של { -brand-mozilla }. פעולה זו לא תמחק אוטומטית נתונים במכשירים שלך או תבטל את הסנכרון. כדי לנהל את הפריטים המסונכרנים במכשיר זה, <accountSettingsLink>יש לעבור אל חשבון וסנכרון</accountSettingsLink> בהגדרות של { -brand-firefox }.
 dc-synced-data-delete-button = מחיקת נתונים מסונכרנים
 drop-down-menu-title-2 = תפריט { -product-mozilla-account(case: "a") }
+drop-down-menu-account-title = חשבון
 drop-down-menu-signed-in-as-v2 = מחובר בתור
 drop-down-menu-sign-out = התנתקות
 drop-down-menu-sign-out-error-2 = הייתה בעיה בהתנתקות מהחשבון שלך, עמך הסליחה

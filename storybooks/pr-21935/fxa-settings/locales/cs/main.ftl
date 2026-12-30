@@ -426,7 +426,7 @@ firefox-promo-banner-switch-cta = Přejít na { -brand-firefox(case: "acc") }
 
 
 footer-nav-label = Patička
-footer-nav-label-auth = Nápověda a zpětná vazba
+footer-nav-label-auth = Podpora a zpětná vazba
 footer-mozilla-link = { -brand-mozilla }
 footer-help-link = Nápověda
 footer-feedback-link = Zpětná vazba
@@ -435,7 +435,7 @@ footer-preferences-button-theme = Vzhled
 footer-theme-system-default =
     { $currentTheme ->
         [dark] Výchozí nastavení (tmavý)
-       *[light] Výchozí nastavení (Light)
+       *[light] Výchozí nastavení (světlý)
     }
 
 
@@ -549,7 +549,7 @@ recovery-phone-code-image-description =
 sync-clouds-image-aria-label-v2 =
     .aria-label = Ikona Sync
 add-devices-platforms-image-aria-label =
-    .aria-label = Zařízení propojená napříč platformami
+    .aria-label = Zařízení propojená mezi různými platformami
 confetti-falling-image-aria-label =
     .aria-label = Animované padající konfety
 vpn-welcome-image-aria-label =
@@ -620,8 +620,8 @@ password-strength-inline-not-email = Není vaše e-mailová adresa
 password-strength-inline-not-common = Není běžně používané heslo
 password-strength-inline-confirmed-must-match = Potvrzení odpovídá novému heslu
 password-strength-inline-passwords-match = Hesla se shodují
-password-requirement-met = { $requirement }, splněno
-password-requirement-not-met = { $requirement }, nesplněno
+password-requirement-met = { $requirement }, požadavky jsou splněny
+password-requirement-not-met = { $requirement }, požadavky nejsou splněny
 
 
 promo-qr-mobile-heading = Váš telefon. Vaše pravidla.
@@ -760,7 +760,7 @@ cs-sign-out-button = Odhlásit se
 cs-scope-firefox-vpn = Vestavěná VPN aplikace { -brand-firefox }
 
 
-dark-mode-notice-description = { -product-mozilla-account } stránek nyní odpovídá motivu vzhledu nastavenému na vašem zařízení. Vzhled můžete změnit ve spodní části stránky.
+dark-mode-notice-description = Stránky { -product-mozilla-account } se nyní přizpůsobují motivu nastavenému ve vašem zařízení. Motiv můžete změnit v dolní části stránky.
 
 
 dc-heading = Sběr dat a jejich použití

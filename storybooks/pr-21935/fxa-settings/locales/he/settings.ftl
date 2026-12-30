@@ -402,6 +402,12 @@ password-strength-inline-not-email = לא כתובת הדוא״ל שלך
 password-strength-inline-not-common = לא ססמה נפוצה
 password-strength-inline-confirmed-must-match = האימות מתאים לססמה החדשה
 password-strength-inline-passwords-match = הססמאות תואמות
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-met = { $requirement }, הדרישה התקיימה
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-not-met = { $requirement }, הדרישה לא התקיימה
 
 ## PromoQrMobile component
 ## Promotional aside encouraging users to download the Firefox mobile app via QR code.
@@ -610,6 +616,10 @@ cs-sign-out-button = התנתקות
 # generally isn’t localized differently than "VPN".
 cs-scope-firefox-vpn = ה־VPN המובנה של { -brand-firefox }
 
+## DarkModeNotice component, shown in account settings the first time the device's dark theme applies
+
+dark-mode-notice-description = דפי { -product-mozilla-account } כעת עוקבים אחר העדפות ערכת הנושא של המכשיר שלך. באפשרותך לשנות את ערכת הנושא בתחתית הדף.
+
 ## Data collection section
 
 dc-heading = איסוף ושימוש בנתונים
@@ -629,6 +639,8 @@ dc-subheader-synced-data = נתונים מסונכרנים
 dc-synced-data-content = מחיקת נתונים מסונכרנים המאוחסנים בשרתים של { -brand-mozilla }. פעולה זו לא תמחק אוטומטית נתונים במכשירים שלך או תבטל את הסנכרון. כדי לנהל את הפריטים המסונכרנים במכשיר זה, <accountSettingsLink>יש לעבור אל חשבון וסנכרון</accountSettingsLink> בהגדרות של { -brand-firefox }.
 dc-synced-data-delete-button = מחיקת נתונים מסונכרנים
 drop-down-menu-title-2 = תפריט { -product-mozilla-account(case: "a") }
+# Title at the top of the account menu when it fills the screen on small devices
+drop-down-menu-account-title = חשבון
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
 drop-down-menu-signed-in-as-v2 = מחובר בתור

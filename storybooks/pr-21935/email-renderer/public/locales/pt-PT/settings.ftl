@@ -129,7 +129,7 @@ firefox-promo-banner-switch-cta = Mudar para { -brand-firefox }
 # Accessible name of the navigation landmark that holds the footer links
 footer-nav-label = Rodapé
 # Accessible name of the navigation landmark that holds the Help and Feedback links on sign-in and sign-up pages
-footer-nav-label-auth = Ajuda e opinião
+footer-nav-label-auth = Ajuda e feedback
 # Hidden name of the footer link to mozilla.org. A screen reader says it in place of the Mozilla logo.
 footer-mozilla-link = { -brand-mozilla }
 # Link to the Mozilla accounts help site
@@ -145,7 +145,7 @@ footer-preferences-button-theme = Tema
 #   $currentTheme (String) - the theme the operating system is using: "light" or "dark"
 footer-theme-system-default =
     { $currentTheme ->
-        [dark] Predefinição do sistema (escuro)
+        [dark] Predefinição do sistema (Escuro)
        *[light] Predefinição do sistema (Claro)
     }
 
@@ -294,7 +294,7 @@ sync-clouds-image-aria-label-v2 =
     .aria-label = Ícone de sincronização
 # Used for an illustration of a laptop, tablet and phone, each showing a different operating system logo.
 add-devices-platforms-image-aria-label =
-    .aria-label = Dispositivos ligados entre plataformas
+    .aria-label = Dispositivos ligados entre várias plataformas
 confetti-falling-image-aria-label =
     .aria-label = Animação de confetes a cair
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -414,10 +414,10 @@ password-strength-inline-confirmed-must-match = A confirmação corresponde à n
 password-strength-inline-passwords-match = As palavras-passe coincidem
 # Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
 # $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
-password-requirement-met = { $requirement }, atingido
+password-requirement-met = { $requirement }, cumprido
 # Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
 # $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
-password-requirement-not-met = { $requirement }, não atingido
+password-requirement-not-met = { $requirement }, não cumprido
 
 ## PromoQrMobile component
 ## Promotional aside encouraging users to download the Firefox mobile app via QR code.
@@ -630,7 +630,7 @@ cs-scope-firefox-vpn = VPN integrada do { -brand-firefox }
 
 ## DarkModeNotice component, shown in account settings the first time the device's dark theme applies
 
-dark-mode-notice-description = { -product-mozilla-account } páginas seguem agora as preferências de tema do seu dispositivo. Pode alterar o tema na parte inferior da página.
+dark-mode-notice-description = As páginas da { -product-mozilla-account } agora seguem as preferências de tema do seu dispositivo. Pode alterar o tema na parte inferior da página.
 
 ## Data collection section
 

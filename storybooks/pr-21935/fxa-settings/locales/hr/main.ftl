@@ -124,8 +124,17 @@ device-info-ip-address = IP adresa: { $ipAddress }
 
 
 footer-nav-label = Podnožje
+footer-nav-label-auth = Pomoć i povratne informacije
+footer-mozilla-link = { -brand-mozilla }
 footer-help-link = Pomoć
+footer-feedback-link = Povratne informacije
+footer-privacy-notice = Politika privatnosti
 footer-preferences-button-theme = Tema
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] Standard sustava (Tamna)
+       *[light] Standard sustava (Svijetla)
+    }
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -228,6 +237,10 @@ recovery-phone-image-description =
     .aria-label = Mobilni uređaj koji prima kod putem SMS poruke.
 recovery-phone-code-image-description =
     .aria-label = Kod je primljen na mobilnom uređaju.
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Ikona sinkronizacije
+add-devices-platforms-image-aria-label =
+    .aria-label = Povezani uređaji na različitim platformama
 confetti-falling-image-aria-label =
     .aria-label = Animirani padajući konfeti
 
@@ -279,6 +292,8 @@ password-strength-inline-not-email = Nije tvoja e-mail adresa
 password-strength-inline-not-common = Nije često korištena lozinka
 password-strength-inline-confirmed-must-match = Potvrda odgovara novoj lozinci
 password-strength-inline-passwords-match = Lozinke se podudaraju
+password-requirement-met = { $requirement }, odgovara
+password-requirement-not-met = { $requirement }, ne odgovara
 
 
 account-recovery-notification-cta = Stvori
@@ -382,6 +397,9 @@ cs-disconnect-suspicious-advice-heading = Prekinuta veza sa sumnjivim uređajem
 cs-sign-out-button = Odjava
 
 
+dark-mode-notice-description = { -product-mozilla-account } stranice sada prate postavke teme tvog uređaja. Temu možeš promijeniti na dnu stranice.
+
+
 dc-heading = Prikupljanje i upotreba podataka
 dc-subheader-moz-accounts = { -product-mozilla-accounts }
 dc-subheader-ff-browser = { -brand-firefox } preglednik
@@ -395,6 +413,7 @@ dc-subheader-synced-data = Sinkronizirani podaci
 dc-synced-data-content = Izbriši sinkronizirane podatke spremljene na { -brand-mozilla } serverima. Ovo neće automatski izbrisati podatke na tvojim uređajima niti isključiti sinkronizaciju. Za upravljanje sinkronizacije na ovom uređaju, <accountSettingsLink>idi na Račun i sinkronizacija</accountSettingsLink> u { -brand-firefox } postavkama.
 dc-synced-data-delete-button = Izbriši sinkronizirane podatke
 drop-down-menu-title-2 = Izbornik za { -product-mozilla-account }
+drop-down-menu-account-title = Račun
 drop-down-menu-signed-in-as-v2 = Prijavljen/a si kao
 drop-down-menu-sign-out = Odjava
 drop-down-menu-sign-out-error-2 = Žao nam je. Došlo je do greške prilikom odjave
