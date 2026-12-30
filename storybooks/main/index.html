@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit aa1a3543024ebecd264ede651f6a6e3b30225a01</title>
+  <title>Storybooks for commit 06376e11d9d80105c28bc1fca10f7c1af9bbddc3</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit aa1a3543024ebecd264ede651f6a6e3b30225a01</h1>
+  <h1>Storybooks for commit 06376e11d9d80105c28bc1fca10f7c1af9bbddc3</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,19 +32,23 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/30/2026, 2:47:16 PM UTC</dd>
+    <dd>12/30/2026, 3:37:05 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>fix(settings): stop the dev server from watching files in CI (#22149)</pre></dd>
+    <dd><pre>fix(settings): run the legacy call when the auth machine drops an event (#22140)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* The CI Playwright step rebuilds fxa-auth-client as tests start
-* The settings dev server then recompiles and holds page requests
-* Tests that load a page at that time can hit the 10 s timeout
+* A page did nothing when the auth machine dropped its event.
+* With the flow off, the legacy navigation runs in the same case.
 
 This commit:
 
-* Ignores all files in webpack watchOptions when CI=true
+* Sends the listed page events through useMachineSend.
+* Runs the legacy call when the result has handled: false.
+* Keeps the stop after a TOTP redirect in SigninTokenCode.
+* Updates the auth machine README.
+
+Closes FXA-15487
 
 Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>

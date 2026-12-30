@@ -1,8 +1,8 @@
 {
-  "commit": "aa1a3543024ebecd264ede651f6a6e3b30225a01",
-  "summary": "fix(settings): stop the dev server from watching files in CI (#22149)",
-  "description": "Because:\n\n* The CI Playwright step rebuilds fxa-auth-client as tests start\n* The settings dev server then recompiles and holds page requests\n* Tests that load a page at that time can hit the 10 s timeout\n\nThis commit:\n\n* Ignores all files in webpack watchOptions when CI=true\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1798642036000,
+  "commit": "06376e11d9d80105c28bc1fca10f7c1af9bbddc3",
+  "summary": "fix(settings): run the legacy call when the auth machine drops an event (#22140)",
+  "description": "Because:\n\n* A page did nothing when the auth machine dropped its event.\n* With the flow off, the legacy navigation runs in the same case.\n\nThis commit:\n\n* Sends the listed page events through useMachineSend.\n* Runs the legacy call when the result has handled: false.\n* Keeps the stop after a TOTP redirect in SigninTokenCode.\n* Updates the auth machine README.\n\nCloses FXA-15487\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1798645025000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
