@@ -13,6 +13,13 @@ import {
 } from './integration';
 
 export const THIRD_PARTY_AUTH_NONCE_KEY = 'thirdPartyAuthNonce';
+// The PKCE code_verifier of an oidc provider flow this tab started
+export const THIRD_PARTY_AUTH_CODE_VERIFIER_KEY = 'thirdPartyAuthCodeVerifier';
+
+// Ties the stored third-party provider to the session it was issued for
+export function thirdPartyAuthSessionMarker(sessionToken: string) {
+  return sessionToken.slice(0, 8);
+}
 
 export function isThirdPartyAuthCallbackIntegration(
   integration: null | Integration
@@ -49,11 +56,16 @@ export class ThirdPartyAuthCallbackIntegration extends GenericIntegration<
     let provider: AUTH_PROVIDER;
     if (providerFromParams === 'apple') {
       provider = AUTH_PROVIDER.APPLE;
+    } else if (providerFromParams === 'oidc') {
+      provider = AUTH_PROVIDER.OIDC;
     } else {
       provider = AUTH_PROVIDER.GOOGLE;
     }
 
-    return { code, provider };
+    // RFC 9207: the issuer that sent the code, when the provider says
+    const iss = this.data.iss;
+
+    return { code, provider, iss };
   }
 
   getFxAParams() {

@@ -105,6 +105,7 @@ enum tokenType {
 export enum AUTH_PROVIDER {
   GOOGLE = 'google',
   APPLE = 'apple',
+  OIDC = 'oidc',
 }
 
 export type BoolString = 'true' | 'false' | 'yes' | 'no';
@@ -1229,12 +1230,17 @@ export default class AuthClient {
     );
   }
 
+  /**
+   * `options` are the oidc provider's: the PKCE `codeVerifier` of the flow,
+   * and the authorization response's `iss` (RFC 9207) when there is one.
+   */
   async verifyAccountThirdParty(
     code: string,
     provider: AUTH_PROVIDER = AUTH_PROVIDER.GOOGLE,
     service: string | undefined,
     metricsContext: MetricsContext | undefined,
-    headers?: Headers
+    headers?: Headers,
+    options: { codeVerifier?: string; iss?: string } = {}
   ): Promise<LinkedAccountLoginResponse> {
     metricsContext = metricsContext || {};
     const payload = {
@@ -1242,6 +1248,8 @@ export default class AuthClient {
       provider,
       service,
       metricsContext,
+      ...(options.codeVerifier ? { codeVerifier: options.codeVerifier } : {}),
+      ...(options.iss ? { iss: options.iss } : {}),
     };
     return await this.request(
       'POST',
@@ -1261,6 +1269,10 @@ export default class AuthClient {
     switch (providerId) {
       case 2: {
         provider = AUTH_PROVIDER.APPLE;
+        break;
+      }
+      case 3: {
+        provider = AUTH_PROVIDER.OIDC;
         break;
       }
       default: {

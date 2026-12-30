@@ -372,4 +372,9 @@ export class ThirdPartyAuthCallbackIntegrationData extends WebIntegrationData {
   @IsString()
   @bind()
   error: string | undefined;
+
+  @IsOptional()
+  @IsString()
+  @bind()
+  iss: string | undefined;
 }

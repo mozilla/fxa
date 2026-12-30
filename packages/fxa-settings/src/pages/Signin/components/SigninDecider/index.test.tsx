@@ -28,7 +28,11 @@ jest.mock('../../../../models', () => ({
   ...jest.requireActual('../../../../models'),
   useSensitiveDataClient: () => mockSensitiveDataClient,
   useSession: () => ({ sendVerificationCode: jest.fn() }),
-  useConfig: () => ({ servicesWithEmailVerification: ['123456'] }),
+  useConfig: () => ({
+    servicesWithEmailVerification: ['123456'],
+    googleAuthConfig: { enabled: true },
+    appleAuthConfig: { enabled: true },
+  }),
 }));
 
 const mockPasswordlessNavigate = jest.fn();

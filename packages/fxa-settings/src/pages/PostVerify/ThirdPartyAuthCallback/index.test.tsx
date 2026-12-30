@@ -23,7 +23,10 @@ import type { FxAStatusState } from '../../../lib/hooks/useFxAStatus';
 import { MOCK_EMAIL, MOCK_SESSION_TOKEN } from '../../mocks';
 import { MemoryRouter } from 'react-router';
 import { GenericData } from '../../../lib/model-data';
-import { THIRD_PARTY_AUTH_NONCE_KEY } from '../../../models/integrations/third-party-auth-callback-integration';
+import {
+  THIRD_PARTY_AUTH_CODE_VERIFIER_KEY,
+  THIRD_PARTY_AUTH_NONCE_KEY,
+} from '../../../models/integrations/third-party-auth-callback-integration';
 
 const mockSwitchIntegration = jest.fn();
 jest.mock('../../../models', () => {
@@ -49,6 +52,14 @@ jest.mock('react-router', () => ({
     };
   },
 }));
+
+// The provider stored on the account record, for the set-password page
+function storedThirdPartyAuth(uid = 'uid') {
+  const accounts = JSON.parse(
+    window.localStorage.getItem('__fxa_storage.accounts') || '{}'
+  );
+  return accounts[uid]?.thirdPartyAuth;
+}
 
 function mockCurrentAccount(
   storedAccount = {
@@ -92,12 +103,15 @@ const MOCK_NONCE = 'abc123';
 
 function mockThirdPartyAuthCallbackIntegration({
   error,
-}: { error?: string } = {}) {
+  provider = 'google',
+  iss,
+}: { error?: string; provider?: string; iss?: string } = {}) {
   return new ModelsModule.ThirdPartyAuthCallbackIntegration(
     new GenericData({
       code: 'code',
-      provider: 'google',
+      provider,
       error,
+      iss,
       state: encodeURIComponent(
         `https://accounts.firefox.com/?flowId=aaaa&flowBeginTime=1734112296000&utm_campaign=testo&tpaNonce=${MOCK_NONCE}`
       ),
@@ -199,6 +213,8 @@ describe('ThirdPartyAuthCallback component', () => {
     mockNavigateWithQuery.mockClear();
     mockCurrentAccount();
     sessionStorage.setItem(THIRD_PARTY_AUTH_NONCE_KEY, MOCK_NONCE);
+    sessionStorage.removeItem(THIRD_PARTY_AUTH_CODE_VERIFIER_KEY);
+    window.localStorage.clear();
   });
 
   afterEach(() => {
@@ -244,13 +260,35 @@ describe('ThirdPartyAuthCallback component', () => {
           utmCampaign: 'testo',
           flowId: 'aaaa',
           flowBeginTime: 1734112296000,
-        }
+        },
+        undefined
       );
     });
 
-    expect(mockSwitchIntegration).toHaveBeenCalledWith(
-      '/post_verify/third_party_auth/callback?flowId=aaaa&flowBeginTime=1734112296000&utm_campaign=testo'
-    );
+    await waitFor(() => {
+      expect(mockSwitchIntegration).toHaveBeenCalledWith(
+        '/post_verify/third_party_auth/callback?flowId=aaaa&flowBeginTime=1734112296000&utm_campaign=testo'
+      );
+    });
+    // The set-password page reads it to name the provider
+    expect(storedThirdPartyAuth()).toEqual({
+      provider: 'google',
+      session: 'sessionT',
+    });
+  });
+
+  it('does not record the provider when the code is not redeemed', async () => {
+    const verifyAccountThirdParty = jest
+      .fn()
+      .mockRejectedValue(new Error('nope'));
+    (useAccount as jest.Mock).mockReturnValue({ verifyAccountThirdParty });
+    renderWith({ integration: mockThirdPartyAuthCallbackIntegration() });
+
+    await waitFor(() => {
+      expect(mockNavigateWithQuery).toHaveBeenCalledWith('/');
+    });
+    expect(verifyAccountThirdParty).toHaveBeenCalled();
+    expect(storedThirdPartyAuth()).toBeUndefined();
   });
 
   describe('state nonce', () => {
@@ -353,6 +391,111 @@ describe('ThirdPartyAuthCallback component', () => {
 
       expect(() => renderWith({ integration })).toThrow('Invalid URL');
       consoleError.mockRestore();
+    });
+
+    describe('oidc provider', () => {
+      const CODE_VERIFIER = 'v'.repeat(43);
+      const ISSUER = 'https://sso.example.org/realms/fxa';
+
+      it('redeems the code with the PKCE code_verifier and the iss, and spends both', async () => {
+        sessionStorage.setItem(
+          THIRD_PARTY_AUTH_CODE_VERIFIER_KEY,
+          CODE_VERIFIER
+        );
+        renderWith({
+          integration: mockThirdPartyAuthCallbackIntegration({
+            provider: 'oidc',
+            iss: ISSUER,
+          }),
+        });
+
+        await waitFor(() => {
+          expect(mockVerifyAccountThirdParty).toHaveBeenCalledWith(
+            'code',
+            'oidc',
+            undefined,
+            expect.any(Object),
+            { codeVerifier: CODE_VERIFIER, iss: ISSUER }
+          );
+        });
+        expect(sessionStorage.getItem(THIRD_PARTY_AUTH_NONCE_KEY)).toBeNull();
+        expect(
+          sessionStorage.getItem(THIRD_PARTY_AUTH_CODE_VERIFIER_KEY)
+        ).toBeNull();
+        await waitFor(() => {
+          expect(storedThirdPartyAuth()).toEqual({
+            provider: 'oidc',
+            session: 'sessionT',
+          });
+        });
+      });
+
+      it('does not redeem the code without a code_verifier', async () => {
+        renderWith({
+          integration: mockThirdPartyAuthCallbackIntegration({
+            provider: 'oidc',
+          }),
+        });
+
+        await waitFor(() => {
+          expect(mockNavigateWithQuery).toHaveBeenCalledWith('/');
+        });
+        expect(mockVerifyAccountThirdParty).not.toHaveBeenCalled();
+      });
+
+      it('does not redeem the code when the nonce does not match', async () => {
+        sessionStorage.setItem(THIRD_PARTY_AUTH_NONCE_KEY, 'other');
+        sessionStorage.setItem(
+          THIRD_PARTY_AUTH_CODE_VERIFIER_KEY,
+          CODE_VERIFIER
+        );
+        renderWith({
+          integration: mockThirdPartyAuthCallbackIntegration({
+            provider: 'oidc',
+          }),
+        });
+
+        await waitFor(() => {
+          expect(mockNavigateWithQuery).toHaveBeenCalledWith('/');
+        });
+        expect(mockVerifyAccountThirdParty).not.toHaveBeenCalled();
+        expect(
+          sessionStorage.getItem(THIRD_PARTY_AUTH_CODE_VERIFIER_KEY)
+        ).toBeNull();
+      });
+
+      it('does not redeem the code when the callback does not match the oidc flow this tab started', async () => {
+        sessionStorage.setItem(
+          THIRD_PARTY_AUTH_CODE_VERIFIER_KEY,
+          CODE_VERIFIER
+        );
+        renderWith();
+
+        await waitFor(() => {
+          expect(mockNavigateWithQuery).toHaveBeenCalledWith('/');
+        });
+        expect(mockVerifyAccountThirdParty).not.toHaveBeenCalled();
+      });
+
+      it('spends the code_verifier when the provider returns an error', async () => {
+        sessionStorage.setItem(
+          THIRD_PARTY_AUTH_CODE_VERIFIER_KEY,
+          CODE_VERIFIER
+        );
+        renderWith({
+          integration: mockThirdPartyAuthCallbackIntegration({
+            provider: 'oidc',
+            error: 'access_denied',
+          }),
+        });
+
+        await waitFor(() => {
+          expect(mockSwitchIntegration).toHaveBeenCalled();
+        });
+        expect(
+          sessionStorage.getItem(THIRD_PARTY_AUTH_CODE_VERIFIER_KEY)
+        ).toBeNull();
+      });
     });
 
     it('spends the nonce when the callback has no code', async () => {

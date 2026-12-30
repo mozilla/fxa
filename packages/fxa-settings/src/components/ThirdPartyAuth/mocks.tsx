@@ -6,10 +6,16 @@ import ThirdPartyAuth, { ThirdPartyAuthProps } from '.';
 import { AppContext } from '../../models';
 import { mockAppContext } from '../../models/mocks';
 import { MemoryRouter } from 'react-router';
+import { Config, getDefault } from '../../lib/config';
 
-export const Subject = (props: ThirdPartyAuthProps) => {
+export const Subject = ({
+  config,
+  ...props
+}: ThirdPartyAuthProps & { config?: Partial<Config> }) => {
   return (
-    <AppContext.Provider value={mockAppContext()}>
+    <AppContext.Provider
+      value={mockAppContext({ config: { ...getDefault(), ...config } })}
+    >
       <MemoryRouter>
         <ThirdPartyAuth {...props} />
       </MemoryRouter>

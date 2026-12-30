@@ -10,6 +10,11 @@ import { LinkedAccount } from './LinkedAccount';
 export const LinkedAccounts = forwardRef<HTMLDivElement>((_, ref) => {
   const account = useAccount();
   const linkedAccounts = account.linkedAccounts;
+  // One entry per provider: an account can have several links to one (an
+  // oidc link per issuer, say), and unlinking removes them all.
+  const providerIds = Array.from(
+    new Set(linkedAccounts.map(({ providerId }) => providerId))
+  );
 
   return (
     <>
@@ -30,11 +35,8 @@ export const LinkedAccounts = forwardRef<HTMLDivElement>((_, ref) => {
               </Localized>
             </div>
 
-            {linkedAccounts.map((linkedAccount) => (
-              <LinkedAccount
-                key={linkedAccount.providerId}
-                providerId={linkedAccount.providerId}
-              />
+            {providerIds.map((providerId) => (
+              <LinkedAccount key={providerId} providerId={providerId} />
             ))}
           </div>
         </section>

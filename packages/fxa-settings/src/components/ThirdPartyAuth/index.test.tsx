@@ -7,7 +7,12 @@ import userEvent from '@testing-library/user-event';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
 import * as ReactUtils from 'fxa-react/lib/utils';
 import { Subject } from './mocks';
-import { THIRD_PARTY_AUTH_NONCE_KEY } from '../../models/integrations/third-party-auth-callback-integration';
+import {
+  THIRD_PARTY_AUTH_CODE_VERIFIER_KEY,
+  THIRD_PARTY_AUTH_NONCE_KEY,
+} from '../../models/integrations/third-party-auth-callback-integration';
+import { createHash } from 'crypto';
+import { getDefault } from '../../lib/config';
 
 const mockStartGoogleAuthFromIndex = jest.fn();
 const mockStartAppleAuthFromIndex = jest.fn();
@@ -85,6 +90,7 @@ describe('ThirdPartyAuthComponent', () => {
   afterEach(() => {
     hardNavigateSpy.mockRestore();
     jest.clearAllMocks();
+    sessionStorage.clear();
   });
 
   it('renders', async () => {
@@ -206,6 +212,291 @@ describe('ThirdPartyAuthComponent', () => {
 
     const chevrons = screen.getAllByText('icon_chevron_right.min.svg');
     expect(chevrons).toHaveLength(2);
+  });
+
+  describe('provider config', () => {
+    const { googleAuthConfig, appleAuthConfig } = getDefault();
+
+    it('leaves out the Apple button when Apple is not enabled', async () => {
+      renderWith({
+        config: { appleAuthConfig: { ...appleAuthConfig, enabled: false } },
+      });
+
+      await screen.findByLabelText('Continue with Google');
+      expect(
+        screen.queryByLabelText('Continue with Apple')
+      ).not.toBeInTheDocument();
+    });
+
+    it('leaves out the Google button when Google is not enabled', async () => {
+      renderWith({
+        config: { googleAuthConfig: { ...googleAuthConfig, enabled: false } },
+      });
+
+      await screen.findByLabelText('Continue with Apple');
+      expect(
+        screen.queryByLabelText('Continue with Google')
+      ).not.toBeInTheDocument();
+    });
+
+    it('renders no button when neither provider is enabled', () => {
+      renderWith({
+        config: {
+          googleAuthConfig: { ...googleAuthConfig, enabled: false },
+          appleAuthConfig: { ...appleAuthConfig, enabled: false },
+        },
+      });
+
+      expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    });
+
+    it('renders nothing for a flag that is 0 rather than false', () => {
+      const { container } = renderWith({
+        config: {
+          googleAuthConfig: {
+            ...googleAuthConfig,
+            enabled: 0 as unknown as boolean,
+          },
+          appleAuthConfig: {
+            ...appleAuthConfig,
+            enabled: 0 as unknown as boolean,
+          },
+        },
+      });
+
+      expect(screen.queryByRole('button')).not.toBeInTheDocument();
+      expect(container).not.toHaveTextContent('0');
+    });
+  });
+
+  describe('oidc provider', () => {
+    const { oidcAuthConfig } = getDefault();
+    const oidc = {
+      ...oidcAuthConfig,
+      enabled: true,
+      name: 'Example SSO',
+      clientId: 'fxa',
+      redirectUri:
+        'https://accounts.example.org/post_verify/third_party_auth/callback?provider=oidc',
+      authorizationEndpoint: 'https://sso.example.org/auth',
+    };
+
+    it('is not shown by default', async () => {
+      renderWith();
+      await screen.findByLabelText('Continue with Google');
+      expect(screen.getAllByRole('button')).toHaveLength(2);
+    });
+
+    it.each([
+      ['an authorization endpoint', { authorizationEndpoint: '' }],
+      ['a client id', { clientId: '' }],
+    ])('is not shown without %s', async (_case, overrides) => {
+      renderWith({
+        config: { oidcAuthConfig: { ...oidc, ...overrides } },
+      });
+      await screen.findByLabelText('Continue with Google');
+      expect(screen.getAllByRole('button')).toHaveLength(2);
+    });
+
+    it.each(['', '  '])(
+      'falls back to a generic label when the name is %p',
+      async (name) => {
+        renderWith({ config: { oidcAuthConfig: { ...oidc, name } } });
+
+        const button = await screen.findByRole('button', {
+          name: 'Continue with single sign-on',
+        });
+        expect(button).toHaveTextContent('Continue with single sign-on');
+      }
+    );
+
+    it('shows the configured name in the localized label, and the logo', async () => {
+      renderWith({
+        config: {
+          oidcAuthConfig: { ...oidc, logoUrl: '/images/sso.svg' },
+        },
+      });
+
+      const button = await screen.findByRole('button', {
+        name: 'Continue with Example SSO',
+      });
+      expect(button).toHaveTextContent('Continue with Example SSO');
+      expect(button.querySelector('img')).toHaveAttribute(
+        'src',
+        '/images/sso.svg'
+      );
+    });
+
+    it('shows no logo when none is configured', async () => {
+      renderWith({ config: { oidcAuthConfig: oidc } });
+
+      const button = await screen.findByRole('button', {
+        name: 'Continue with Example SSO',
+      });
+      expect(button.querySelector('img')).toBeNull();
+    });
+
+    it('starts an authorization code flow with the configured scopes and PKCE', async () => {
+      const user = userEvent.setup();
+      renderWith({
+        flowQueryParams: { flowId: '123' },
+        config: {
+          oidcAuthConfig: { ...oidc, scope: 'openid email profile' },
+        },
+      });
+
+      await user.click(
+        await screen.findByRole('button', { name: 'Continue with Example SSO' })
+      );
+
+      await waitFor(() => {
+        expect(hardNavigateSpy).toHaveBeenCalled();
+      });
+      const codeVerifier = sessionStorage.getItem(
+        THIRD_PARTY_AUTH_CODE_VERIFIER_KEY
+      );
+      expect(codeVerifier).toMatch(/^[A-Za-z0-9_-]{43}$/);
+      expect(hardNavigateSpy).toHaveBeenCalledWith(
+        'https://sso.example.org/auth',
+        {
+          state: expectedState(),
+          client_id: 'fxa',
+          scope: 'openid email profile',
+          redirect_uri: oidc.redirectUri,
+          response_type: 'code',
+          code_challenge: createHash('sha256')
+            .update(codeVerifier!)
+            .digest('base64url'),
+          code_challenge_method: 'S256',
+        },
+        false,
+        false,
+        0
+      );
+    });
+
+    it("calls onContinueWithOidc, and not the other providers' callbacks, on click", async () => {
+      const user = userEvent.setup();
+      const onContinueWithOidc = jest.fn();
+      renderWith({
+        onContinueWithApple,
+        onContinueWithGoogle,
+        onContinueWithOidc,
+        config: { oidcAuthConfig: oidc },
+      });
+
+      await user.click(
+        await screen.findByRole('button', { name: 'Continue with Example SSO' })
+      );
+
+      expect(onContinueWithOidc).toHaveBeenCalledTimes(1);
+      expect(onContinueWithGoogle).not.toHaveBeenCalled();
+      expect(onContinueWithApple).not.toHaveBeenCalled();
+      await waitFor(() => expect(hardNavigateSpy).toHaveBeenCalled());
+    });
+
+    it('uses a new code_verifier for each flow', async () => {
+      const user = userEvent.setup();
+      renderWith({ config: { oidcAuthConfig: oidc } });
+      const button = await screen.findByRole('button', {
+        name: 'Continue with Example SSO',
+      });
+
+      await user.click(button);
+      await waitFor(() => expect(hardNavigateSpy).toHaveBeenCalledTimes(1));
+      const first = sessionStorage.getItem(THIRD_PARTY_AUTH_CODE_VERIFIER_KEY);
+      await user.click(button);
+      await waitFor(() => expect(hardNavigateSpy).toHaveBeenCalledTimes(2));
+
+      expect(
+        sessionStorage.getItem(THIRD_PARTY_AUTH_CODE_VERIFIER_KEY)
+      ).not.toBe(first);
+    });
+
+    it('starting any sign-in clears the code_verifier of an earlier oidc flow', async () => {
+      const user = userEvent.setup();
+      sessionStorage.setItem(THIRD_PARTY_AUTH_CODE_VERIFIER_KEY, 'left-over');
+      renderWith({ config: { oidcAuthConfig: oidc } });
+
+      await user.click(await screen.findByLabelText('Continue with Google'));
+
+      await waitFor(() => expect(hardNavigateSpy).toHaveBeenCalled());
+      expect(
+        sessionStorage.getItem(THIRD_PARTY_AUTH_CODE_VERIFIER_KEY)
+      ).toBeNull();
+    });
+
+    describe('without crypto.subtle (not a secure context)', () => {
+      const subtle = globalThis.crypto.subtle;
+
+      beforeEach(() => {
+        Object.defineProperty(globalThis.crypto, 'subtle', {
+          value: undefined,
+          configurable: true,
+        });
+      });
+
+      afterEach(() => {
+        Object.defineProperty(globalThis.crypto, 'subtle', {
+          value: subtle,
+          configurable: true,
+        });
+      });
+
+      it('disables the button and says why', async () => {
+        renderWith({ config: { oidcAuthConfig: oidc } });
+
+        const button = await screen.findByRole('button', {
+          name: 'Continue with Example SSO',
+        });
+        expect(button).toBeDisabled();
+        expect(button).toHaveAccessibleDescription(
+          'This sign-in option needs a secure (HTTPS) connection to this site.'
+        );
+      });
+
+      it('does not start a flow when the button is clicked', async () => {
+        const user = userEvent.setup();
+        renderWith({ config: { oidcAuthConfig: oidc } });
+
+        await user.click(
+          await screen.findByRole('button', {
+            name: 'Continue with Example SSO',
+          })
+        );
+
+        expect(hardNavigateSpy).not.toHaveBeenCalled();
+        expect(sessionStorage.getItem(THIRD_PARTY_AUTH_NONCE_KEY)).toBeNull();
+      });
+
+      it('leaves the Google and Apple buttons alone', async () => {
+        renderWith({ config: { oidcAuthConfig: oidc } });
+
+        expect(
+          await screen.findByLabelText('Continue with Google')
+        ).toBeEnabled();
+        expect(screen.getByLabelText('Continue with Apple')).toBeEnabled();
+        expect(
+          screen.getAllByText(
+            'This sign-in option needs a secure (HTTPS) connection to this site.'
+          )
+        ).toHaveLength(1);
+      });
+    });
+
+    it('is the only button when Google and Apple are disabled', async () => {
+      const { googleAuthConfig, appleAuthConfig } = getDefault();
+      renderWith({
+        config: {
+          googleAuthConfig: { ...googleAuthConfig, enabled: false },
+          appleAuthConfig: { ...appleAuthConfig, enabled: false },
+          oidcAuthConfig: oidc,
+        },
+      });
+
+      await screen.findByRole('button', { name: 'Continue with Example SSO' });
+      expect(screen.getAllByRole('button')).toHaveLength(1);
+    });
   });
 
   describe('emits metrics', () => {

@@ -38,6 +38,7 @@ export enum ProviderId {
   unmapped = 'unmapped',
   GOOGLE = 'GOOGLE',
   APPLE = 'APPLE',
+  OIDC = 'OIDC',
 }
 
 export interface RelyingPartyUpdateDto {

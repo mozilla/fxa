@@ -8,6 +8,7 @@ import {
   CreatePasswordHandler,
   PasswordCreationReason,
   PostVerifySetPasswordIntegration,
+  SetPasswordProps,
 } from './interfaces';
 import { MOCK_EMAIL } from '../../mocks';
 import { mockUseFxAStatus } from '../../../lib/hooks/useFxAStatus/mocks';
@@ -34,12 +35,14 @@ export const Subject = ({
   integration = createMockIntegration(),
   passwordCreationReason,
   gleanReason,
+  oidcProvider,
 }: {
   email?: string;
   createPasswordHandler?: CreatePasswordHandler;
   integration?: PostVerifySetPasswordIntegration;
   passwordCreationReason?: PasswordCreationReason;
   gleanReason?: string;
+  oidcProvider?: SetPasswordProps['oidcProvider'];
 }) => {
   const { offeredSyncEngineConfigs } = mockUseFxAStatus();
   return (
@@ -52,6 +55,7 @@ export const Subject = ({
           integration,
           passwordCreationReason,
           gleanReason,
+          oidcProvider,
         }}
       />
     </MemoryRouter>

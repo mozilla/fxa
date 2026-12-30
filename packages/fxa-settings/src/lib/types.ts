@@ -87,6 +87,7 @@ export enum ResendStatus {
 export enum LinkedAccountProviderIds {
   Google = 1,
   Apple = 2,
+  Oidc = 3,
 }
 export type UnlinkAccountLocationState = {
   wantsUnlinkProviderId?: LinkedAccountProviderIds;

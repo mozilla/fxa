@@ -45,6 +45,12 @@ export interface SetPasswordProps {
    * value (e.g. `signin_passkey`).
    */
   gleanReason?: string;
+  /**
+   * Set when the session came from signing in with the deployment's own
+   * OpenID Connect provider, so the copy names it instead of Google and
+   * Apple. `name` is its configured name, empty when it has none.
+   */
+  oidcProvider?: { name: string };
 }
 
 export interface SetPasswordLocationState {

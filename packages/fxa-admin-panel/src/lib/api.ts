@@ -183,10 +183,10 @@ export const adminApi = {
     });
   },
 
-  unlinkAccount(uid: string): Promise<boolean> {
+  unlinkAccount(uid: string, providerId: number): Promise<boolean> {
     return apiFetch('/api/account/unlink', {
       method: 'POST',
-      body: JSON.stringify({ uid }),
+      body: JSON.stringify({ uid, providerId }),
     });
   },
 

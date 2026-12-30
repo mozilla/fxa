@@ -6,7 +6,7 @@ import { Localized } from '@fluent/react';
 import { ReactComponent as GoogleIcon } from './google.svg';
 import { ReactComponent as AppleIcon } from './apple.svg';
 import { Modal } from '../Modal';
-import { useAccount, useFtlMsgResolver } from '../../../models';
+import { useAccount, useConfig, useFtlMsgResolver } from '../../../models';
 import { useBooleanState } from 'fxa-react/lib/hooks';
 import { useLocation } from 'react-router';
 import { useNavigateWithQuery } from '../../../lib/hooks';
@@ -23,6 +23,7 @@ export function LinkedAccount({
   providerId: LinkedAccountProviderIds;
 }) {
   const account = useAccount();
+  const { oidcAuthConfig } = useConfig();
   const ftlMsgResolver = useFtlMsgResolver();
   const navigateWithQuery = useNavigateWithQuery();
   const location = useLocation() as ReturnType<typeof useLocation> & {
@@ -121,12 +122,25 @@ export function LinkedAccount({
             {providerId === 2 && (
               <AppleIcon role="img" aria-label="Apple" className="mono-icon" />
             )}
+            {providerId === 3 && oidcAuthConfig?.logoUrl && (
+              <img
+                src={oidcAuthConfig.logoUrl}
+                alt=""
+                className="w-6 h-6 object-contain"
+              />
+            )}
           </span>
           <div className="flex flex-col flex-5 mobileLandscape:items-center mobileLandscape:flex-row justify-center">
             <div className="flex flex-col mobileLandscape:flex-2">
               <p className="text-xs break-word" data-testid="provider-name">
                 {providerId === 1 && 'Google'}
                 {providerId === 2 && 'Apple'}
+                {providerId === 3 &&
+                  (oidcAuthConfig?.name?.trim() ||
+                    ftlMsgResolver.getMsg(
+                      'la-oidc-default-name',
+                      'Single sign-on'
+                    ))}
               </p>
             </div>
           </div>

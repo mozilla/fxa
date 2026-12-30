@@ -8,3 +8,10 @@ third-party-auth-options-or = or
 
 continue-with-google-button = Continue with { -brand-google }
 continue-with-apple-button = Continue with { -brand-apple }
+# Button of a sign-in provider set up by the people running this site (OpenID Connect single sign-on)
+# $providerName (String) - the provider's name, as they configured it, e.g. "Example SSO"
+continue-with-oidc-button = Continue with { $providerName }
+# Button of a sign-in provider set up by the people running this site, when they gave it no name
+continue-with-oidc-default-button = Continue with single sign-on
+# Shown under a sign-in provider's button that can't be used, because this site was opened without HTTPS
+third-party-auth-needs-secure-context = This sign-in option needs a secure (HTTPS) connection to this site.

@@ -5,7 +5,9 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
+import * as ReactUtils from 'fxa-react/lib/utils';
 import { Subject } from './mocks';
+import { getDefault } from '../../lib/config';
 
 const mockGleanIsDone = jest.fn().mockResolvedValue(undefined);
 
@@ -76,6 +78,108 @@ describe('AlternativeAuthOptions', () => {
         expect(googleButton).toHaveTextContent('Continue with Google');
       }
     );
+  });
+
+  describe('third-party provider config', () => {
+    const noProviders = (() => {
+      const { googleAuthConfig, appleAuthConfig } = getDefault();
+      return {
+        googleAuthConfig: { ...googleAuthConfig, enabled: false },
+        appleAuthConfig: { ...appleAuthConfig, enabled: false },
+      };
+    })();
+
+    it('renders nothing, not even the separator, when no provider is enabled', () => {
+      const { container } = renderWithLocalizationProvider(
+        <Subject config={noProviders} />
+      );
+      expect(screen.queryByText('or')).not.toBeInTheDocument();
+      expect(container).toBeEmptyDOMElement();
+    });
+
+    it('renders the separator and the button of an enabled OpenID Connect provider alone', async () => {
+      const { oidcAuthConfig } = getDefault();
+      renderWithLocalizationProvider(
+        <Subject
+          config={{
+            ...noProviders,
+            oidcAuthConfig: {
+              ...oidcAuthConfig,
+              enabled: true,
+              name: 'Example SSO',
+              clientId: 'fxa',
+              authorizationEndpoint: 'https://sso.example.org/auth',
+            },
+          }}
+        />
+      );
+      expect(screen.getByText('or')).toBeInTheDocument();
+      await screen.findByRole('button', { name: 'Continue with Example SSO' });
+    });
+
+    it('passes onContinueWithOidc to the OpenID Connect button', async () => {
+      const user = userEvent.setup();
+      const hardNavigateSpy = jest
+        .spyOn(ReactUtils, 'hardNavigate')
+        .mockImplementation(() => {});
+      const onContinueWithOidc = jest.fn();
+      const { oidcAuthConfig } = getDefault();
+      renderWithLocalizationProvider(
+        <Subject
+          onContinueWithOidc={onContinueWithOidc}
+          config={{
+            ...noProviders,
+            oidcAuthConfig: {
+              ...oidcAuthConfig,
+              enabled: true,
+              name: 'Example SSO',
+              clientId: 'fxa',
+              authorizationEndpoint: 'https://sso.example.org/auth',
+            },
+          }}
+        />
+      );
+
+      await user.click(
+        await screen.findByRole('button', { name: 'Continue with Example SSO' })
+      );
+
+      expect(onContinueWithOidc).toHaveBeenCalledTimes(1);
+      hardNavigateSpy.mockRestore();
+      sessionStorage.clear();
+    });
+
+    it('still renders the passkey button when no provider is enabled', () => {
+      renderWithLocalizationProvider(
+        <Subject
+          config={noProviders}
+          showPasskeySignin
+          passkeySignIn={{ onClick: jest.fn() }}
+        />
+      );
+      screen.getByText('Sign in with passkey');
+      expect(screen.getByText('or')).toBeInTheDocument();
+      expect(
+        screen.queryByLabelText('Continue with Google')
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByLabelText('Continue with Apple')
+      ).not.toBeInTheDocument();
+    });
+
+    it('renders the separator and the other button when one provider is enabled', async () => {
+      const { appleAuthConfig } = getDefault();
+      renderWithLocalizationProvider(
+        <Subject
+          config={{ appleAuthConfig: { ...appleAuthConfig, enabled: false } }}
+        />
+      );
+      expect(screen.getByText('or')).toBeInTheDocument();
+      await screen.findByLabelText('Continue with Google');
+      expect(
+        screen.queryByLabelText('Continue with Apple')
+      ).not.toBeInTheDocument();
+    });
   });
 
   describe('passkey button rendering', () => {
@@ -235,6 +339,9 @@ describe('AlternativeAuthOptions', () => {
       screen.getByText('Sign in with passkey');
       expect(
         screen.queryByLabelText('Continue with Google')
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByLabelText('Continue with Apple')
       ).not.toBeInTheDocument();
     });
   });

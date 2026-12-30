@@ -10,6 +10,12 @@ import path from 'path';
 import url from 'url';
 
 import { makeConvictMySQLConfig as makeMySQLConfig } from '@fxa/shared/db/mysql/core';
+import {
+  configuredOidcAlgs,
+  isAllowedOidcUrl,
+  isPlainProviderName,
+  OIDC_ASYMMETRIC_ALGS,
+} from '../lib/routes/utils/oidc';
 
 const DEFAULT_SUPPORTED_LANGUAGES = require('./supportedLanguages');
 const ONE_DAY = 1000 * 60 * 60 * 24;
@@ -17,6 +23,20 @@ const FIVE_MINUTES = 1000 * 60 * 5;
 
 convict.addFormats(require('convict-format-with-moment'));
 convict.addFormats(require('convict-format-with-validator'));
+
+// A lenient on/off switch, read the same way as the content server's "switch"
+// format: '', '0', 'false', 'no' and 'off' (any case) turn it off, any other
+// value turns it on. Convict's Boolean only treats 'false' as off.
+convict.addFormat({
+  name: 'switch',
+  validate: (value: unknown) => {
+    if (typeof value !== 'boolean') {
+      throw new Error('must be a boolean');
+    }
+  },
+  coerce: (value: unknown) =>
+    !/^(|0|false|no|off)$/i.test(String(value).trim()),
+});
 
 const convictConf = convict({
   env: {
@@ -308,6 +328,70 @@ const convictConf = convict({
       env: 'GOOGLE_AUTH_SECURITY_EVENTS_CLIENT_IDS',
       format: Array,
       doc: 'Google auth security events client ids',
+    },
+  },
+  oidcAuthConfig: {
+    enabled: {
+      default: false,
+      env: 'OIDC_AUTH_ENABLED',
+      format: 'switch',
+      doc: 'WARNING: a new link is made by email, so whoever can get an address marked verified at the provider signs in to the Mozilla account with that address (with two-step authentication it still asks for the code, but the link is made). Turn this on only if no user can set or change an email there without proving they own it, and emails from brokered identity providers and user federation (LDAP) are not taken as verified. Whoever administers users at the provider can sign in to any matching Mozilla account, so turn this on only if you trust them that far. A link made this way stays after the email is fixed: remove it in Settings or with the admin panel\'s Unlink, then sign out its sessions (Settings > Connected services, or a password change), which unlinking doesn\'t end. Startup logs linked_account.oidc_links_by_email as a reminder. Allows sign-in with a self-hosted OpenID Connect provider (provider "oidc"). Off when empty, 0, false, no or off (any case), any other value is on; the content server reads OIDC_AUTH_ENABLED the same way, and the same OIDC_AUTH_* variables for the button. Some providers send email_verified=false by default, which makes linking fail. An existing link signs in by issuer and sub alone, so it works without an email claim; an email claim that is there must be a valid address, or the sign-in is refused. A new account also needs an address that signup accepts. Needs an issuer and a client id, checked at startup',
+    },
+    name: {
+      default: '',
+      env: 'OIDC_AUTH_NAME',
+      format: (value: unknown) => {
+        if (!isPlainProviderName(value)) {
+          throw new Error(
+            'must be plain text, without < > & " or control characters'
+          );
+        }
+      },
+      doc: 'The provider name in the "new account linked" email (default "OpenID Connect"). The content server reads its own OIDC_AUTH_NAME for the button, the linked accounts settings and the "Create password to sync" page: set the same name on both',
+    },
+    issuer: {
+      default: '',
+      env: 'OIDC_AUTH_ISSUER',
+      format: String,
+      doc: "The issuer, exactly as in its id_tokens; the endpoints left empty come from its /.well-known/openid-configuration. Needs HTTPS outside NODE_ENV=dev, except on a loopback host (localhost, 127.0.0.0/8 or [::1]; not *.localhost, which the auth server resolves through the system resolver). It and the endpoints may not include a user name or password. The provider's sub must be stable and never reused for another user: don't configure an email- or username-based subject, since whoever is later given a sub signs in to the account linked to it. The links are stored per issuer: after a change, the users link again by email. Settings shows one entry per provider, and the old rows can be deleted with DELETE FROM linkedAccounts WHERE providerId = 3 AND id NOT LIKE '<hash>:%', where <hash> is the first 16 hex digits of the SHA-256 of the new issuer",
+    },
+    tokenEndpoint: {
+      default: '',
+      env: 'OIDC_AUTH_TOKEN_ENDPOINT',
+      format: String,
+      doc: "Token endpoint, overrides discovery. Needs HTTPS like the issuer. With both this and jwksUri set, discovery isn't fetched, so the discovery document's issuer isn't compared, the S256 warning isn't logged, and an authorization response without an iss is accepted (an iss that is there is still checked)",
+    },
+    jwksUri: {
+      default: '',
+      env: 'OIDC_AUTH_JWKS_URI',
+      format: String,
+      doc: "JWKS for the id_token signatures, overrides discovery. Needs HTTPS like the issuer. With both this and tokenEndpoint set, discovery isn't fetched: see tokenEndpoint for the checks that are then left out",
+    },
+    idTokenSigningAlgs: {
+      default: [] as string[],
+      env: 'OIDC_AUTH_ID_TOKEN_SIGNING_ALGS',
+      format: Array,
+      doc: `The id_token signature algorithms accepted, e.g. RS256,ES256; empty takes the discovery document's id_token_signing_alg_values_supported, or RS256. Only asymmetric algorithms (${OIDC_ASYMMETRIC_ALGS.join(', ')}) can be listed, checked at startup`,
+    },
+    clientId: {
+      default: '',
+      env: 'OIDC_AUTH_CLIENT_ID',
+      format: String,
+      doc: 'Client id at the provider, the id_token audience',
+    },
+    clientSecret: {
+      default: '',
+      env: 'OIDC_AUTH_CLIENT_SECRET',
+      format: String,
+      doc: 'Client secret at the provider (client_secret_post); leave empty for a public client. The code is only bound to the browser if the provider checks the PKCE challenge, so make its client require S256 (in Keycloak, pkce.code.challenge.method=S256); a discovery document without S256 in code_challenge_methods_supported is logged as linked_account.oidc_pkce_s256_not_offered',
+      sensitive: true,
+    },
+    redirectUri: {
+      default:
+        'http://localhost:3030/post_verify/third_party_auth/callback?provider=oidc',
+      env: 'OIDC_AUTH_REDIRECT_URI',
+      format: String,
+      doc: 'Redirect uri registered at the provider. It must be the same as the content server sends (its OIDC_AUTH_REDIRECT_URI), or the code exchange fails',
     },
   },
   googleMapsApiKey: {
@@ -3296,6 +3380,51 @@ if (convictConf.get('env') !== 'dev') {
     if (convictConf.get(key)) {
       throw new Error(`Config '${key}' may only be set when NODE_ENV=dev`);
     }
+  }
+}
+
+// The OpenID Connect provider needs an issuer and a client id. Its URLs carry
+// the client secret, the code and the keys of its id_tokens, so they need
+// HTTPS outside dev (a provider on a loopback host is fine), and can't hold a
+// user name or password. Endpoints from discovery are checked when fetched.
+if (convictConf.get('oidcAuthConfig.enabled')) {
+  for (const key of [
+    'oidcAuthConfig.issuer',
+    'oidcAuthConfig.clientId',
+  ] as const) {
+    if (!convictConf.get(key).trim()) {
+      throw new Error(
+        `Config '${key}' must be set when oidcAuthConfig.enabled is on`
+      );
+    }
+  }
+  // The issuer is used as it is: in the discovery URL and in the exact iss
+  // checks, so surrounding whitespace would fail every sign-in.
+  const issuer = convictConf.get('oidcAuthConfig.issuer');
+  if (issuer !== issuer.trim()) {
+    throw new Error(
+      "Config 'oidcAuthConfig.issuer' may not have leading or trailing whitespace"
+    );
+  }
+  for (const key of [
+    'oidcAuthConfig.issuer',
+    'oidcAuthConfig.tokenEndpoint',
+    'oidcAuthConfig.jwksUri',
+  ] as const) {
+    const value = convictConf.get(key);
+    if (value && !isAllowedOidcUrl(value, convictConf.get('env'))) {
+      throw new Error(
+        `Config '${key}' must be an https URL without a user name or password (http only on a loopback host or with NODE_ENV=dev)`
+      );
+    }
+  }
+  const unusableAlgs = configuredOidcAlgs(
+    convictConf.get('oidcAuthConfig.idTokenSigningAlgs')
+  ).filter((alg) => !OIDC_ASYMMETRIC_ALGS.includes(alg));
+  if (unusableAlgs.length) {
+    throw new Error(
+      `Config 'oidcAuthConfig.idTokenSigningAlgs' may only list ${OIDC_ASYMMETRIC_ALGS.join(', ')}, not ${unusableAlgs.join(', ')}`
+    );
   }
 }
 

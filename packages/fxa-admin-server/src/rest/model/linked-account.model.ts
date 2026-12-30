@@ -6,6 +6,7 @@ export enum ProviderId {
   unmapped,
   GOOGLE,
   APPLE,
+  OIDC,
 }
 
 export class LinkedAccount {

@@ -6,7 +6,8 @@ import React from 'react';
 import { FtlMsg } from 'fxa-react/lib/utils';
 import { QueryParams } from '../..';
 import ButtonPasskeySignin from '../ButtonPasskeySignin';
-import ThirdPartyAuth from '../ThirdPartyAuth';
+import ThirdPartyAuth, { isOidcAuthConfigured } from '../ThirdPartyAuth';
+import { useConfig } from '../../models';
 
 export interface PasskeySignInBinding {
   isLoading?: boolean;
@@ -26,6 +27,7 @@ export interface AlternativeAuthOptionsProps {
   disabled?: boolean;
   onContinueWithGoogle?: () => void;
   onContinueWithApple?: () => void;
+  onContinueWithOidc?: () => void;
 }
 
 const AlternativeAuthOptions = ({
@@ -39,9 +41,16 @@ const AlternativeAuthOptions = ({
   disabled = false,
   onContinueWithGoogle,
   onContinueWithApple,
+  onContinueWithOidc,
 }: AlternativeAuthOptionsProps) => {
+  const { googleAuthConfig, appleAuthConfig, oidcAuthConfig } = useConfig();
   const renderPasskey = showPasskeySignin && !!passkeySignIn;
-  const hasContent = renderPasskey || showThirdPartyAuth;
+  const renderThirdPartyAuth =
+    showThirdPartyAuth &&
+    (!!googleAuthConfig.enabled ||
+      !!appleAuthConfig.enabled ||
+      isOidcAuthConfigured(oidcAuthConfig));
+  const hasContent = renderPasskey || renderThirdPartyAuth;
 
   if (!hasContent) {
     return null;
@@ -75,7 +84,7 @@ const AlternativeAuthOptions = ({
             onClick={passkeySignIn.onClick}
           />
         )}
-        {showThirdPartyAuth && (
+        {renderThirdPartyAuth && (
           <ThirdPartyAuth
             {...{
               viewName,
@@ -83,6 +92,7 @@ const AlternativeAuthOptions = ({
               disabled,
               onContinueWithGoogle,
               onContinueWithApple,
+              onContinueWithOidc,
             }}
           />
         )}

@@ -263,6 +263,235 @@ describe('Config', () => {
     });
   });
 
+  describe('OIDC_AUTH_*', () => {
+    let originalEnv: Record<string, string | undefined>;
+
+    function mockEnv(key: string, value: string | undefined) {
+      if (!(key in originalEnv)) {
+        originalEnv[key] = process.env[key];
+      }
+      if (value === undefined) {
+        delete process.env[key];
+      } else {
+        process.env[key] = value;
+      }
+    }
+
+    // Loads the config with only the given OIDC_AUTH_* variables set
+    function loadConfig(env: Record<string, string>) {
+      for (const key of Object.keys(process.env)) {
+        if (key.startsWith('OIDC_AUTH_')) {
+          mockEnv(key, undefined);
+        }
+      }
+      for (const [key, value] of Object.entries(env)) {
+        mockEnv(key, value);
+      }
+      return require('./index').config;
+    }
+
+    beforeEach(() => {
+      originalEnv = {};
+      jest.resetModules();
+      mockEnv('NODE_ENV', 'test');
+      mockEnv('CONFIG_FILES', undefined);
+    });
+
+    afterEach(() => {
+      for (const key in originalEnv) {
+        if (originalEnv[key] === undefined) {
+          delete process.env[key];
+        } else {
+          process.env[key] = originalEnv[key];
+        }
+      }
+    });
+
+    it('is off by default', () => {
+      expect(loadConfig({}).get('oidcAuthConfig.enabled')).toBe(false);
+    });
+
+    it.each(['', '0', 'false', 'FALSE', ' False ', 'no', 'No', 'off', 'OFF'])(
+      'is off with OIDC_AUTH_ENABLED=%j',
+      (value) => {
+        expect(
+          loadConfig({ OIDC_AUTH_ENABLED: value }).get('oidcAuthConfig.enabled')
+        ).toBe(false);
+      }
+    );
+
+    it.each(['true', 'TRUE', '1', 'yes', 'on'])(
+      'is on with OIDC_AUTH_ENABLED=%j',
+      (value) => {
+        expect(
+          loadConfig({
+            OIDC_AUTH_ENABLED: value,
+            OIDC_AUTH_ISSUER: 'https://sso.example.org/realms/fxa',
+            OIDC_AUTH_CLIENT_ID: 'fxa',
+          }).get('oidcAuthConfig.enabled')
+        ).toBe(true);
+      }
+    );
+
+    describe('when enabled', () => {
+      const enabled = {
+        OIDC_AUTH_ENABLED: 'true',
+        OIDC_AUTH_ISSUER: 'https://sso.example.org/realms/fxa',
+        OIDC_AUTH_CLIENT_ID: 'fxa',
+      };
+
+      it.each([
+        ['OIDC_AUTH_ISSUER', 'oidcAuthConfig.issuer', ''],
+        ['OIDC_AUTH_ISSUER', 'oidcAuthConfig.issuer', '  '],
+        ['OIDC_AUTH_CLIENT_ID', 'oidcAuthConfig.clientId', ''],
+        ['OIDC_AUTH_CLIENT_ID', 'oidcAuthConfig.clientId', '  '],
+      ])('refuses %s=%j', (variable, key, value) => {
+        expect(() => loadConfig({ ...enabled, [variable]: value })).toThrow(
+          `Config '${key}' must be set when oidcAuthConfig.enabled is on`
+        );
+      });
+
+      it.each([
+        ' https://sso.example.org/realms/fxa',
+        'https://sso.example.org/realms/fxa ',
+        'https://sso.example.org/realms/fxa/\n',
+      ])('refuses the issuer %j, with surrounding whitespace', (issuer) => {
+        expect(() =>
+          loadConfig({ ...enabled, OIDC_AUTH_ISSUER: issuer })
+        ).toThrow(
+          "Config 'oidcAuthConfig.issuer' may not have leading or trailing whitespace"
+        );
+      });
+
+      it("doesn't need an issuer or a client id when OIDC_AUTH_ENABLED is off", () => {
+        expect(() => loadConfig({ OIDC_AUTH_ENABLED: 'off' })).not.toThrow();
+      });
+
+      it.each([
+        ['OIDC_AUTH_ISSUER', 'oidcAuthConfig.issuer'],
+        ['OIDC_AUTH_TOKEN_ENDPOINT', 'oidcAuthConfig.tokenEndpoint'],
+        ['OIDC_AUTH_JWKS_URI', 'oidcAuthConfig.jwksUri'],
+      ])(
+        'refuses a %s with a user name or password, without repeating it',
+        (variable, key) => {
+          for (const url of [
+            'https://user:secret-pw@sso.example.org/x',
+            'https://secret-user@sso.example.org/x',
+          ]) {
+            let thrown: any;
+            try {
+              loadConfig({ ...enabled, [variable]: url });
+            } catch (err) {
+              thrown = err;
+            }
+            expect(thrown?.message).toContain(
+              `Config '${key}' must be an https URL without a user name or password`
+            );
+            expect(thrown.message).not.toContain('secret');
+          }
+        }
+      );
+
+      it.each([
+        ['OIDC_AUTH_ISSUER', 'oidcAuthConfig.issuer'],
+        ['OIDC_AUTH_TOKEN_ENDPOINT', 'oidcAuthConfig.tokenEndpoint'],
+        ['OIDC_AUTH_JWKS_URI', 'oidcAuthConfig.jwksUri'],
+      ])('refuses an http %s outside dev', (variable, key) => {
+        expect(() =>
+          loadConfig({ ...enabled, [variable]: 'http://sso.example.org/x' })
+        ).toThrow(`Config '${key}' must be an https URL`);
+      });
+
+      it.each([
+        'https://sso.example.org/realms/fxa',
+        'http://localhost:8080/realms/fxa',
+        'http://127.0.0.1:8080/realms/fxa',
+      ])('accepts the issuer %s', (issuer) => {
+        expect(
+          loadConfig({ ...enabled, OIDC_AUTH_ISSUER: issuer }).get(
+            'oidcAuthConfig.issuer'
+          )
+        ).toBe(issuer);
+      });
+
+      it('accepts an http issuer with NODE_ENV=dev', () => {
+        mockEnv('NODE_ENV', 'dev');
+        expect(() =>
+          loadConfig({
+            ...enabled,
+            OIDC_AUTH_ISSUER: 'http://sso.example.org/realms/fxa',
+          })
+        ).not.toThrow();
+      });
+
+      it("doesn't check the URLs when OIDC_AUTH_ENABLED is off", () => {
+        expect(() =>
+          loadConfig({
+            OIDC_AUTH_ENABLED: 'off',
+            OIDC_AUTH_ISSUER: 'http://sso.example.org/realms/fxa',
+          })
+        ).not.toThrow();
+      });
+
+      it('refuses an http issuer on a *.localhost name', () => {
+        expect(() =>
+          loadConfig({
+            ...enabled,
+            OIDC_AUTH_ISSUER: 'http://sso.localhost/realms/fxa',
+          })
+        ).toThrow(`Config 'oidcAuthConfig.issuer' must be an https URL`);
+      });
+
+      it.each(['RS256', 'RS256,ES256', 'ES256, EdDSA', ''])(
+        'accepts OIDC_AUTH_ID_TOKEN_SIGNING_ALGS=%j',
+        (algs) => {
+          expect(() =>
+            loadConfig({ ...enabled, OIDC_AUTH_ID_TOKEN_SIGNING_ALGS: algs })
+          ).not.toThrow();
+        }
+      );
+
+      it.each([
+        ['HS256', 'HS256'],
+        ['RS256, HS256', 'HS256'],
+        ['none', 'none'],
+        ['RS265', 'RS265'],
+      ])('refuses OIDC_AUTH_ID_TOKEN_SIGNING_ALGS=%j', (algs, unusable) => {
+        expect(() =>
+          loadConfig({ ...enabled, OIDC_AUTH_ID_TOKEN_SIGNING_ALGS: algs })
+        ).toThrow(
+          new RegExp(
+            `Config 'oidcAuthConfig.idTokenSigningAlgs' may only list .*, not ${unusable}$`
+          )
+        );
+      });
+
+      it("doesn't check the algorithms when OIDC_AUTH_ENABLED is off", () => {
+        expect(() =>
+          loadConfig({
+            OIDC_AUTH_ENABLED: 'off',
+            OIDC_AUTH_ID_TOKEN_SIGNING_ALGS: 'HS256',
+          })
+        ).not.toThrow();
+      });
+    });
+
+    it.each(['Bad <b>', 'A & B', 'Say "hi"', 'Line\nbreak'])(
+      'refuses the name %j',
+      (name) => {
+        expect(() => loadConfig({ OIDC_AUTH_NAME: name })).toThrow(
+          /oidcAuthConfig\.name: must be plain text/
+        );
+      }
+    );
+
+    it('accepts a plain name', () => {
+      expect(
+        loadConfig({ OIDC_AUTH_NAME: 'Example SSO' }).get('oidcAuthConfig.name')
+      ).toBe('Example SSO');
+    });
+  });
+
   describe('rate limit rules', () => {
     // The shipped rules file is otherwise only parsed at server boot, so a typo
     // here surfaces as a deploy-time crash rather than a failing test.

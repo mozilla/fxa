@@ -531,6 +531,91 @@ it('does not record the event or clear when no passkey was removed', async () =>
   }
 });
 
+describe('unlinking a linked account', () => {
+  const linkedAccounts = [
+    {
+      uid: accountResponse.uid,
+      authAt: 1589467100316,
+      providerId: 3,
+      enabled: true,
+    },
+  ];
+  let confirmSpy: jest.SpyInstance;
+  let alertSpy: jest.SpyInstance;
+
+  beforeEach(() => {
+    confirmSpy = jest.spyOn(window, 'confirm').mockReturnValue(true);
+    alertSpy = jest.spyOn(window, 'alert').mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    confirmSpy.mockRestore();
+    alertSpy.mockRestore();
+  });
+
+  it('unlinks the provider of the row', async () => {
+    (adminApi.unlinkAccount as jest.Mock).mockResolvedValue(true);
+    const onCleared = jest.fn();
+    const user = userEvent.setup();
+    render(<Account {...{ ...accountResponse, onCleared, linkedAccounts }} />);
+
+    await user.click(screen.getByRole('button', { name: 'Unlink' }));
+
+    await waitFor(() => {
+      expect(adminApi.unlinkAccount).toHaveBeenCalledWith(
+        accountResponse.uid,
+        3
+      );
+      expect(alertSpy).toHaveBeenCalledWith(
+        'The linked account has been removed.'
+      );
+      expect(onCleared).toHaveBeenCalled();
+    });
+  });
+
+  it('renders a row per link without duplicate keys', () => {
+    const consoleErrorSpy = jest
+      .spyOn(console, 'error')
+      .mockImplementation(() => {});
+    try {
+      render(
+        <Account
+          {...{
+            ...accountResponse,
+            onCleared: jest.fn(),
+            linkedAccounts: [
+              { ...linkedAccounts[0], providerId: 1 },
+              ...linkedAccounts,
+              { ...linkedAccounts[0], authAt: 1589467200316 },
+            ],
+          }}
+        />
+      );
+
+      expect(screen.getAllByRole('button', { name: 'Unlink' })).toHaveLength(3);
+      expect(JSON.stringify(consoleErrorSpy.mock.calls)).not.toContain(
+        'same key'
+      );
+    } finally {
+      consoleErrorSpy.mockRestore();
+    }
+  });
+
+  it('says so when no linked account was removed', async () => {
+    (adminApi.unlinkAccount as jest.Mock).mockResolvedValue(false);
+    const onCleared = jest.fn();
+    const user = userEvent.setup();
+    render(<Account {...{ ...accountResponse, onCleared, linkedAccounts }} />);
+
+    await user.click(screen.getByRole('button', { name: 'Unlink' }));
+
+    await waitFor(() => {
+      expect(alertSpy).toHaveBeenCalledWith('No linked account was removed.');
+    });
+    expect(onCleared).not.toHaveBeenCalled();
+  });
+});
+
 it('targets the clicked passkey by its own credentialId with multiple passkeys', async () => {
   const allowSpy = jest
     .spyOn(AdminPanelGuard.prototype, 'allow')

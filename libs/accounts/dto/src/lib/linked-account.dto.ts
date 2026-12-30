@@ -14,6 +14,13 @@ export const linkedAccountLoginRequestSchema = z.object({
     .optional(),
   provider: z.string().min(1).max(256),
   code: z.string().min(1).optional(),
+  // PKCE code_verifier (RFC 7636 4.1), sent by the oidc provider's flow
+  codeVerifier: z
+    .string()
+    .regex(/^[A-Za-z0-9\-._~]{43,128}$/)
+    .optional(),
+  // The iss authorization response parameter (RFC 9207), when there is one
+  iss: z.string().min(1).max(2048).optional(),
   metricsContext,
   service: service.optional(),
 });

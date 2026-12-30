@@ -7,9 +7,15 @@ import AlternativeAuthOptions, { AlternativeAuthOptionsProps } from '.';
 import Banner from '../Banner';
 import { AppContext } from '../../models';
 import { mockAppContext } from '../../models/mocks';
+import { Config, getDefault } from '../../lib/config';
 
-export const Subject = (props: AlternativeAuthOptionsProps) => (
-  <AppContext.Provider value={mockAppContext()}>
+export const Subject = ({
+  config,
+  ...props
+}: AlternativeAuthOptionsProps & { config?: Partial<Config> }) => (
+  <AppContext.Provider
+    value={mockAppContext({ config: { ...getDefault(), ...config } })}
+  >
     <MemoryRouter>
       <AlternativeAuthOptions {...props} />
     </MemoryRouter>
