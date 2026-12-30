@@ -12,7 +12,9 @@ const config = require('../config');
 const db = require('../db');
 const logger = require('../logging')('routes.profile');
 const avatarShared = require('./avatar/_shared');
-const monogramUrl = config.get('publicUrl');
+// Uploaded avatars can be served from the same host (`img.url`), so only this
+// prefix, not `publicUrl` alone, tells a monogram apart.
+const MONOGRAM_PREFIX = `${config.get('publicUrl')}/v1/avatar/`;
 const ALPHANUMERIC = /^[a-zA-Z0-9]/;
 
 function computeEtag(profile) {
@@ -25,7 +27,7 @@ function computeEtag(profile) {
 function nextAvatar(result) {
   if (
     result.avatar &&
-    (result.avatarDefault || result.avatar.startsWith(monogramUrl))
+    (result.avatarDefault || result.avatar.startsWith(MONOGRAM_PREFIX))
   ) {
     // `ALPHANUMERIC.test(undefined)` matches the coerced string `'undefined'`,
     // so check the type first.
@@ -33,7 +35,7 @@ function nextAvatar(result) {
       (value) => typeof value === 'string' && ALPHANUMERIC.test(value)
     );
     if (initial) {
-      return `${monogramUrl}/v1/avatar/${initial[0]}`;
+      return `${MONOGRAM_PREFIX}${initial[0]}`;
     }
     // A missing email means scope hid it, so no initial is knowable yet. Keep
     // the stored avatar: `changeAvatar` deletes every row for the uid when it
@@ -62,7 +64,7 @@ async function changeAvatar(avatarUrl, uid, selectedAvatar) {
   // `addAvatar` inserts and re-points the selection, orphaning the monogram row
   // it supersedes. A monogram has no uploaded image, so the row is the whole
   // cleanup; the URL check keeps an uploaded avatar out of this branch.
-  if (selectedAvatar && selectedAvatar.url.startsWith(monogramUrl)) {
+  if (selectedAvatar && selectedAvatar.url.startsWith(MONOGRAM_PREFIX)) {
     await db.deleteAvatar(selectedAvatar.id);
   }
 }
@@ -143,7 +145,14 @@ module.exports = {
     if (avatarChanged) {
       // Check if the db needs to be updated or just the profileCache
       const selectedAvatar = await db.getSelectedAvatar(creds.user);
-      if (!selectedAvatar || selectedAvatar.url !== newAvatar) {
+      // A selection that is not a monogram was set after this profile was read
+      // (or cached), an upload or another provider's avatar: keep it, the
+      // refetch below returns it.
+      if (
+        !selectedAvatar ||
+        (selectedAvatar.url !== newAvatar &&
+          selectedAvatar.url.startsWith(MONOGRAM_PREFIX))
+      ) {
         await changeAvatar(newAvatar, creds.user, selectedAvatar);
       }
     }

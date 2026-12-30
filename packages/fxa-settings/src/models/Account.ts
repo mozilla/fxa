@@ -219,10 +219,14 @@ export function getNextAvatar(
   } else if (email) {
     char = email[0];
   }
-  const url = `${config.servers.profile.url}/v1/avatar/${char}`;
+  // Every monogram is under this prefix. An uploaded picture can be served
+  // from the profile server's host too, so its URL also starts with the
+  // profile server's URL.
+  const monogramPrefix = `${config.servers.profile.url}/v1/avatar/`;
+  const url = `${monogramPrefix}${char}`;
   if (
     !existingUrl ||
-    existingUrl.startsWith(config.servers.profile.url) ||
+    existingUrl.startsWith(monogramPrefix) ||
     existingId?.startsWith('default')
   ) {
     if (/[a-zA-Z0-9]/.test(char)) {
