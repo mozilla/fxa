@@ -29,6 +29,7 @@ export type ThirdPartyAuthProps = {
  * ThirdPartyAuth component
  * A React component that renders Google and Apple third-party authentication buttons.
  * It handles user sign-in with the respective provider when the buttons are clicked.
+ * A provider's button is only rendered when its `enabled` config is on.
  */
 const ThirdPartyAuth = ({
   onContinueWithGoogle,
@@ -37,39 +38,43 @@ const ThirdPartyAuth = ({
   flowQueryParams,
   disabled = false,
 }: ThirdPartyAuthProps) => {
-  const config = useConfig();
+  const { googleAuthConfig, appleAuthConfig } = useConfig();
 
   return (
     <div className="flex flex-col gap-2.5">
-      <ThirdPartySignInButton
-        {...{
-          party: 'google',
-          ...config.googleAuthConfig,
-          scope: 'openid email profile',
-          responseType: 'code',
-          accessType: 'offline',
-          prompt: 'consent',
-          viewName,
-          flowQueryParams,
-          disabled,
-          onSubmit: onContinueWithGoogle,
-        }}
-      />
-      <ThirdPartySignInButton
-        {...{
-          party: 'apple',
-          ...config.appleAuthConfig,
-          scope: 'email',
-          responseType: 'code id_token',
-          accessType: 'offline',
-          prompt: 'consent',
-          viewName,
-          responseMode: 'form_post',
-          flowQueryParams,
-          disabled,
-          onSubmit: onContinueWithApple,
-        }}
-      />
+      {!!googleAuthConfig.enabled && (
+        <ThirdPartySignInButton
+          {...{
+            party: 'google',
+            ...googleAuthConfig,
+            scope: 'openid email profile',
+            responseType: 'code',
+            accessType: 'offline',
+            prompt: 'consent',
+            viewName,
+            flowQueryParams,
+            disabled,
+            onSubmit: onContinueWithGoogle,
+          }}
+        />
+      )}
+      {!!appleAuthConfig.enabled && (
+        <ThirdPartySignInButton
+          {...{
+            party: 'apple',
+            ...appleAuthConfig,
+            scope: 'email',
+            responseType: 'code id_token',
+            accessType: 'offline',
+            prompt: 'consent',
+            viewName,
+            responseMode: 'form_post',
+            flowQueryParams,
+            disabled,
+            onSubmit: onContinueWithApple,
+          }}
+        />
+      )}
     </div>
   );
 };

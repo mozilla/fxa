@@ -121,6 +121,8 @@ jest.mock('../../models', () => {
     }),
     useConfig: () => ({
       servicesWithEmailVerification: ['123456'],
+      googleAuthConfig: { enabled: true },
+      appleAuthConfig: { enabled: true },
       featureFlags: {
         passkeysEnabled: true,
         passkeyAuthenticationEnabled: true,

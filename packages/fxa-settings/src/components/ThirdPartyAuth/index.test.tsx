@@ -8,6 +8,7 @@ import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localiz
 import * as ReactUtils from 'fxa-react/lib/utils';
 import { Subject } from './mocks';
 import { THIRD_PARTY_AUTH_NONCE_KEY } from '../../models/integrations/third-party-auth-callback-integration';
+import { getDefault } from '../../lib/config';
 
 const mockStartGoogleAuthFromIndex = jest.fn();
 const mockStartAppleAuthFromIndex = jest.fn();
@@ -206,6 +207,61 @@ describe('ThirdPartyAuthComponent', () => {
 
     const chevrons = screen.getAllByText('icon_chevron_right.min.svg');
     expect(chevrons).toHaveLength(2);
+  });
+
+  describe('provider config', () => {
+    const { googleAuthConfig, appleAuthConfig } = getDefault();
+
+    it('leaves out the Apple button when Apple is not enabled', async () => {
+      renderWith({
+        config: { appleAuthConfig: { ...appleAuthConfig, enabled: false } },
+      });
+
+      await screen.findByLabelText('Continue with Google');
+      expect(
+        screen.queryByLabelText('Continue with Apple')
+      ).not.toBeInTheDocument();
+    });
+
+    it('leaves out the Google button when Google is not enabled', async () => {
+      renderWith({
+        config: { googleAuthConfig: { ...googleAuthConfig, enabled: false } },
+      });
+
+      await screen.findByLabelText('Continue with Apple');
+      expect(
+        screen.queryByLabelText('Continue with Google')
+      ).not.toBeInTheDocument();
+    });
+
+    it('renders no button when neither provider is enabled', () => {
+      renderWith({
+        config: {
+          googleAuthConfig: { ...googleAuthConfig, enabled: false },
+          appleAuthConfig: { ...appleAuthConfig, enabled: false },
+        },
+      });
+
+      expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    });
+
+    it('renders nothing for a flag that is 0 rather than false', () => {
+      const { container } = renderWith({
+        config: {
+          googleAuthConfig: {
+            ...googleAuthConfig,
+            enabled: 0 as unknown as boolean,
+          },
+          appleAuthConfig: {
+            ...appleAuthConfig,
+            enabled: 0 as unknown as boolean,
+          },
+        },
+      });
+
+      expect(screen.queryByRole('button')).not.toBeInTheDocument();
+      expect(container).not.toHaveTextContent('0');
+    });
   });
 
   describe('emits metrics', () => {

@@ -39,6 +39,19 @@ convict.addFormats(require('convict-format-with-moment'));
 convict.addFormats(require('convict-format-with-validator'));
 convict.addFormats(require('@fxa/shared/url-allow-list').format);
 
+// A lenient on/off switch: '', '0', 'false', 'no' and 'off' (any case) turn
+// it off, any other value turns it on. Convict's Boolean only treats 'false'
+// as off.
+convict.addFormat({
+  name: 'switch',
+  validate: (val) => {
+    if (typeof val !== 'boolean') {
+      throw new Error('must be a boolean');
+    }
+  },
+  coerce: (val) => !/^(|0|false|no|off)$/i.test(String(val).trim()),
+});
+
 const conf = (module.exports = convict({
   allowed_metrics_flow_cors_origins: {
     default: [null],
@@ -372,7 +385,8 @@ const conf = (module.exports = convict({
     enabled: {
       default: true,
       env: 'GOOGLE_AUTH_ENABLED',
-      format: String,
+      format: 'switch',
+      doc: 'Show the "Continue with Google" button and allow its form action in the CSP. Off when empty, 0, false, no or off (any case), any other value is on',
     },
     clientId: {
       default:
@@ -398,7 +412,8 @@ const conf = (module.exports = convict({
     enabled: {
       default: true,
       env: 'APPLE_AUTH_ENABLED',
-      format: String,
+      format: 'switch',
+      doc: 'Show the "Continue with Apple" button and allow its form action in the CSP. Off when empty, 0, false, no or off (any case), any other value is on',
     },
     clientId: {
       default: 'com.mozilla.firefox.accounts.auth',

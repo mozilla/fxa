@@ -6,6 +6,7 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
 import { Subject } from './mocks';
+import { getDefault } from '../../lib/config';
 
 const mockGleanIsDone = jest.fn().mockResolvedValue(undefined);
 
@@ -76,6 +77,56 @@ describe('AlternativeAuthOptions', () => {
         expect(googleButton).toHaveTextContent('Continue with Google');
       }
     );
+  });
+
+  describe('third-party provider config', () => {
+    const noProviders = (() => {
+      const { googleAuthConfig, appleAuthConfig } = getDefault();
+      return {
+        googleAuthConfig: { ...googleAuthConfig, enabled: false },
+        appleAuthConfig: { ...appleAuthConfig, enabled: false },
+      };
+    })();
+
+    it('renders nothing, not even the separator, when no provider is enabled', () => {
+      const { container } = renderWithLocalizationProvider(
+        <Subject config={noProviders} />
+      );
+      expect(screen.queryByText('or')).not.toBeInTheDocument();
+      expect(container).toBeEmptyDOMElement();
+    });
+
+    it('still renders the passkey button when no provider is enabled', () => {
+      renderWithLocalizationProvider(
+        <Subject
+          config={noProviders}
+          showPasskeySignin
+          passkeySignIn={{ onClick: jest.fn() }}
+        />
+      );
+      screen.getByText('Sign in with passkey');
+      expect(screen.getByText('or')).toBeInTheDocument();
+      expect(
+        screen.queryByLabelText('Continue with Google')
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByLabelText('Continue with Apple')
+      ).not.toBeInTheDocument();
+    });
+
+    it('renders the separator and the other button when one provider is enabled', async () => {
+      const { appleAuthConfig } = getDefault();
+      renderWithLocalizationProvider(
+        <Subject
+          config={{ appleAuthConfig: { ...appleAuthConfig, enabled: false } }}
+        />
+      );
+      expect(screen.getByText('or')).toBeInTheDocument();
+      await screen.findByLabelText('Continue with Google');
+      expect(
+        screen.queryByLabelText('Continue with Apple')
+      ).not.toBeInTheDocument();
+    });
   });
 
   describe('passkey button rendering', () => {
@@ -235,6 +286,9 @@ describe('AlternativeAuthOptions', () => {
       screen.getByText('Sign in with passkey');
       expect(
         screen.queryByLabelText('Continue with Google')
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByLabelText('Continue with Apple')
       ).not.toBeInTheDocument();
     });
   });
