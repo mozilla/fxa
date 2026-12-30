@@ -1,8 +1,8 @@
 {
-  "commit": "adf61aec54af39366ab263e6855bbef738a8c0ba",
-  "summary": "Merge pull request #21928 from mozilla/fxa-13382-remove-amplitude",
-  "description": "chore(metrics): remove the Amplitude emitters",
-  "timestamp": 1798647748000,
+  "commit": "eecdc5e4bc2c91520790d60bff98a5c6f1292f45",
+  "summary": "Merge pull request #22069 from mozilla/fxa-14668-remove-client-id-map",
+  "description": "chore(auth): remove Amplitude-era client-id service special cases",
+  "timestamp": 1798648457000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
