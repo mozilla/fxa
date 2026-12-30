@@ -1,0 +1,12 @@
+<%# This Source Code Form is subject to the terms of the Mozilla Public
+  # License, v. 2.0. If a copy of the MPL was not distributed with this
+  # file, You can obtain one at http://mozilla.org/MPL/2.0/. %>
+
+<%# Not inlined: Gmail wraps the postal address in its own link to Maps
+  # after delivery, so only a head style can reach it. Known gap: the Gmail
+  # mobile app drops head styles for non-Gmail addresses added over IMAP,
+  # so the link keeps Gmail's blue there. Same purple as
+  # $nova-accent-primary in global.scss. %>
+<mj-style>
+  .text-footer a { color: #7542e5 !important; }
+</mj-style>
