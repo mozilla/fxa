@@ -34,7 +34,6 @@ const NOT_FLOW_EVENTS = new Set([
   'device.deleted',
   'device.updated',
   'sync.sentTabToDevice',
-  'token.created',
   'verify.success',
 ]);
 
