@@ -695,6 +695,32 @@ module.exports = ({
               err: err.message,
             });
           }
+        } else if (
+          // Mobile's token request has no session token to restore the stash
+          // from, so its Sync password sign-ins complete here too. A pairing
+          // carries the desktop's session, whose flow is not the phone's.
+          req.payload.keys_jwe != null &&
+          MOBILE_OAUTH_NATIVE_CLIENT_IDS.has(clientId.toLowerCase()) &&
+          sessionToken.tokenVerified &&
+          !isPairing
+        ) {
+          try {
+            const stashed = await req.getStashedMetricsContext(sessionToken);
+            if (
+              stashed.flowCompleteSignal === 'account.signed' &&
+              stashed.flowType === 'login' &&
+              stashed.authMethod === 'email'
+            ) {
+              await req.emitMetricsEvent('account.signed', {
+                uid: sessionToken.uid,
+                service: 'sync',
+              });
+            }
+          } catch (err) {
+            log.warn('oauth.authorization.passwordLoginComplete.error', {
+              err: err.message,
+            });
+          }
         }
 
         const geoData = req.app.geo;

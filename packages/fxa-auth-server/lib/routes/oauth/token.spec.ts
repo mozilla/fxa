@@ -1866,6 +1866,70 @@ describe('/oauth/token POST', () => {
   });
 });
 
+describe('account.signed on a Sync token request', () => {
+  async function requestSyncToken(
+    credentials: { uid: string } | undefined,
+    payload: Record<string, unknown>
+  ) {
+    resetAndMockDeps();
+    const scope = ScopeSet.fromString(OAUTH_SCOPE_OLD_SYNC);
+    jest.doMock('../../oauth/grant', () => ({
+      validateRequestedGrant: () => ({ offline: true, scope }),
+      generateTokens: () => ({
+        access_token: 'mock-access-token',
+        scope: OAUTH_SCOPE_OLD_SYNC,
+      }),
+    }));
+    const routes = require('./token')({
+      ...tokenRoutesArgMocks,
+      oauthDB: {
+        ...tokenRoutesArgMocks.oauthDB,
+        async getCode() {
+          return {
+            userId: buf(UID),
+            clientId: buf(OAuthNativeClients.Fenix),
+            createdAt: Date.now(),
+            scope,
+          };
+        },
+      },
+    });
+    const emitMetricsEvent = jest.fn().mockResolvedValue(undefined);
+    const grant = await routes[1].handler({
+      app: {},
+      auth: { credentials },
+      headers: {},
+      payload,
+      emitMetricsEvent,
+    });
+    return {
+      grant,
+      events: emitMetricsEvent.mock.calls.map(([event]) => event),
+    };
+  }
+
+  it('is emitted for a desktop request with a session token', async () => {
+    const { events } = await requestSyncToken(
+      { uid: UID },
+      { client_id: FIREFOX_DESKTOP_CLIENT_ID, grant_type: 'fxa-credentials' }
+    );
+
+    expect(events).toContain('account.signed');
+  });
+
+  // Mobile completes at /oauth/authorization, so an emit here would repeat it.
+  it('is not emitted for a mobile code exchange, which has no session token', async () => {
+    const { grant, events } = await requestSyncToken(undefined, {
+      client_id: OAuthNativeClients.Fenix,
+      grant_type: 'authorization_code',
+      code: CODE_WITH_KEYS,
+    });
+
+    expect(grant.access_token).toBe('mock-access-token');
+    expect(events).not.toContain('account.signed');
+  });
+});
+
 // FXA-14263: /oauth/authorization is the only request that sees `service=`, so
 // it decides whether a Desktop sign-in counts toward Sync DAU and leaves the
 // answer in Redis against the code's hash. Here we assert the read side.
