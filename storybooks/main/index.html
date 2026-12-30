@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit f3ada3cb7a0ab44029a43083846156186cfa7f18</title>
+  <title>Storybooks for commit aa1a3543024ebecd264ede651f6a6e3b30225a01</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit f3ada3cb7a0ab44029a43083846156186cfa7f18</h1>
+  <h1>Storybooks for commit aa1a3543024ebecd264ede651f6a6e3b30225a01</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,39 +32,21 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/30/2026, 4:18:34 AM UTC</dd>
+    <dd>12/30/2026, 2:47:16 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>chore(deps): bump @grpc/grpc-js from 1.14.5 to 1.14.6 (#22147)</pre></dd>
+    <dd><pre>fix(settings): stop the dev server from watching files in CI (#22149)</pre></dd>
     <dt>Description</dt>
-    <dd><pre>* chore(deps): bump @grpc/grpc-js from 1.14.5 to 1.14.6
+    <dd><pre>Because:
 
-Bumps [@grpc/grpc-js](https://github.com/grpc/grpc-node) from 1.14.5 to 1.14.6.
-- [Release notes](https://github.com/grpc/grpc-node/releases)
-- [Commits](https://github.com/grpc/grpc-node/compare/@grpc/grpc-js@1.14.5...@grpc/grpc-js@1.14.6)
+* The CI Playwright step rebuilds fxa-auth-client as tests start
+* The settings dev server then recompiles and holds page requests
+* Tests that load a page at that time can hit the 10 s timeout
 
----
-updated-dependencies:
-- dependency-name: &quot;@grpc/grpc-js&quot;
-  dependency-version: 1.14.6
-  dependency-type: direct:production
-...
+This commit:
 
-Signed-off-by: dependabot[bot] &lt;support@github.com&gt;
+* Ignores all files in webpack watchOptions when CI=true
 
-* BLEnder fix(@grpc/grpc-js): dedupe @grpc/grpc-js to a single 1.14.6 copy
-
-The bump left two copies of @grpc/grpc-js in yarn.lock: 1.14.6 at the root
-and 1.14.5 for google-gax and the OpenTelemetry exporters. Code that passes
-grpc.credentials.createInsecure() into Firestore/Cloud Tasks options then mixes
-ChannelCredentials types from both copies. Their private members make them
-incompatible, which likely broke the TypeScript build. Merged the lockfile
-entries so every range resolves to 1.14.6.
-
----------
-
-Signed-off-by: dependabot[bot] &lt;support@github.com&gt;
-Co-authored-by: dependabot[bot] &lt;49699333+dependabot[bot]@users.noreply.github.com&gt;
-Co-authored-by: mozilla-blender[bot] &lt;278738169+mozilla-blender[bot]@users.noreply.github.com&gt;</pre></dd>
+Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>
 </body>
 </html>

@@ -1,8 +1,8 @@
 {
-  "commit": "f3ada3cb7a0ab44029a43083846156186cfa7f18",
-  "summary": "chore(deps): bump @grpc/grpc-js from 1.14.5 to 1.14.6 (#22147)",
-  "description": "* chore(deps): bump @grpc/grpc-js from 1.14.5 to 1.14.6\n\nBumps [@grpc/grpc-js](https://github.com/grpc/grpc-node) from 1.14.5 to 1.14.6.\n- [Release notes](https://github.com/grpc/grpc-node/releases)\n- [Commits](https://github.com/grpc/grpc-node/compare/@grpc/grpc-js@1.14.5...@grpc/grpc-js@1.14.6)\n\n---\nupdated-dependencies:\n- dependency-name: \"@grpc/grpc-js\"\n  dependency-version: 1.14.6\n  dependency-type: direct:production\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\n\n* BLEnder fix(@grpc/grpc-js): dedupe @grpc/grpc-js to a single 1.14.6 copy\n\nThe bump left two copies of @grpc/grpc-js in yarn.lock: 1.14.6 at the root\nand 1.14.5 for google-gax and the OpenTelemetry exporters. Code that passes\ngrpc.credentials.createInsecure() into Firestore/Cloud Tasks options then mixes\nChannelCredentials types from both copies. Their private members make them\nincompatible, which likely broke the TypeScript build. Merged the lockfile\nentries so every range resolves to 1.14.6.\n\n---------\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>\nCo-authored-by: mozilla-blender[bot] <278738169+mozilla-blender[bot]@users.noreply.github.com>",
-  "timestamp": 1798604314000,
+  "commit": "aa1a3543024ebecd264ede651f6a6e3b30225a01",
+  "summary": "fix(settings): stop the dev server from watching files in CI (#22149)",
+  "description": "Because:\n\n* The CI Playwright step rebuilds fxa-auth-client as tests start\n* The settings dev server then recompiles and holds page requests\n* Tests that load a page at that time can hit the 10 s timeout\n\nThis commit:\n\n* Ignores all files in webpack watchOptions when CI=true\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1798642036000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

@@ -147,6 +147,11 @@ footer-help-link = Hjelp
 footer-feedback-link = Tilbakemelding
 footer-privacy-notice = Personvernfråsegn
 footer-preferences-button-theme = Tema
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] Systemstandard (mørkt)
+       *[light] Systemstandard (lyst)
+    }
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -256,6 +261,10 @@ recovery-phone-image-description =
     .aria-label = Mobileining som får ein tekstmeldingskode
 recovery-phone-code-image-description =
     .aria-label = Kode motteken på ei mobil eining.
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Synkroniseringsikon
+add-devices-platforms-image-aria-label =
+    .aria-label = Einingar kopla til på tvers av plattformer
 confetti-falling-image-aria-label =
     .aria-label = Animert fallande konfetti
 vpn-welcome-image-aria-label =
@@ -326,6 +335,8 @@ password-strength-inline-not-email = Ikkje di e-postadresse
 password-strength-inline-not-common = Ikkje eit vanleg brukt passord
 password-strength-inline-confirmed-must-match = Stadfesting samsvarar med det nye passordet
 password-strength-inline-passwords-match = Passorda samsvarar
+password-requirement-met = { $requirement }, oppfylt
+password-requirement-not-met = { $requirement }, ikkje oppfylt
 
 
 promo-qr-mobile-heading = Din telefon. Dine reglar.
@@ -460,6 +471,9 @@ cs-sign-out-button = Logg ut
 
 
 cs-scope-firefox-vpn = Innebygd VPN frå { -brand-firefox }
+
+
+dark-mode-notice-description = Sidene for { -product-mozilla-account } følgjer no temainnstillinga på eininga di. Du kan endre temaet nedst på sida.
 
 
 dc-heading = Datainnsamling og bruk
