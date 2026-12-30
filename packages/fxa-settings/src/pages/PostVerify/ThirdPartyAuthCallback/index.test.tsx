@@ -6,7 +6,7 @@ import * as ModelsModule from '../../../models';
 import { OAuthNativeClients, OAuthNativeServices } from '@fxa/accounts/oauth';
 import * as CacheModule from '../../../lib/cache';
 
-import { act, screen, waitFor } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
 import ThirdPartyAuthCallback from '.';
 import { AppContext } from '../../../models';
@@ -18,8 +18,6 @@ import {
   ensureCanLinkAcountOrRedirect,
 } from '../../Signin/utils';
 import { QueryParams } from '../../../index';
-import { mockUseFxAStatus } from '../../../lib/hooks/useFxAStatus/mocks';
-import type { FxAStatusState } from '../../../lib/hooks/useFxAStatus';
 import { MOCK_EMAIL, MOCK_SESSION_TOKEN } from '../../mocks';
 import { MemoryRouter } from 'react-router';
 import { GenericData } from '../../../lib/model-data';
@@ -151,7 +149,6 @@ function mockOAuthNativeIntegration({
 function renderWith(props?: {
   flowQueryParams?: QueryParams;
   integration: ModelsModule.Integration;
-  fxaStatusState?: FxAStatusState;
 }) {
   const {
     flowQueryParams = {
@@ -159,17 +156,13 @@ function renderWith(props?: {
       flowBeginTime: 1734112296874,
     },
     integration = mockThirdPartyAuthCallbackIntegration(),
-    fxaStatusState = 'answered',
   } = props ?? {};
-  const useFxAStatusResult = mockUseFxAStatus({ fxaStatusState });
   return renderWithLocalizationProvider(
     <MemoryRouter>
       <AppContext.Provider
         value={{ ...mockAppContext(), ...createAppContext() }}
       >
-        <ThirdPartyAuthCallback
-          {...{ flowQueryParams, integration, useFxAStatusResult }}
-        />
+        <ThirdPartyAuthCallback {...{ flowQueryParams, integration }} />
       </AppContext.Provider>
     </MemoryRouter>
   );
@@ -508,16 +501,6 @@ describe('ThirdPartyAuthCallback component', () => {
         })
       );
     });
-  });
-
-  it('waits for fxa_status before navigating', async () => {
-    const integration = mockOAuthNativeIntegration({
-      service: OAuthNativeServices.Vpn,
-      keysJwk: 'mock-keys-jwk',
-    });
-    renderWith({ integration, fxaStatusState: 'pending' });
-    await act(async () => {});
-    expect(handleNavigation).not.toHaveBeenCalled();
   });
 
   it('defers handleFxaLogin and handleFxaOAuthLogin for service=relay when the request includes the Sync scope', async () => {

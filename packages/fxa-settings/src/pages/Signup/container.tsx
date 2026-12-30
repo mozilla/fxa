@@ -96,13 +96,11 @@ const SignupContainer = ({
 
   useEffect(() => {
     (async () => {
-      // wantsKeys() can change when the browser answers fxa_status.
       if (
         email &&
         !validationError &&
         !emailStatusChecked &&
-        !attemptedEmailStatusCheck.current &&
-        useFxAStatusResult.fxaStatusState !== 'pending'
+        !attemptedEmailStatusCheck.current
       ) {
         attemptedEmailStatusCheck.current = true;
         const { exists, hasLinkedAccount, hasPassword, passwordlessSupported } =
@@ -152,7 +150,7 @@ const SignupContainer = ({
       }
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [useFxAStatusResult.fxaStatusState]);
+  }, []);
 
   const beginSignupHandler: BeginSignupHandler = useCallback(
     async (email, password) => {

@@ -22,7 +22,6 @@ import {
   createMockWebIntegration,
   createOAuthNativeIntegration,
 } from '../SigninTokenCode/mocks';
-import type { FxAStatusState } from '../../../lib/hooks/useFxAStatus';
 import {
   Integration,
   useSensitiveDataClient,
@@ -185,17 +184,13 @@ describe('signin totp code container', () => {
   });
 
   /** Renders the container with a fake page component */
-  async function render(
-    waitForPageToRender = true,
-    fxaStatusState?: FxAStatusState
-  ) {
+  async function render(waitForPageToRender = true) {
     renderWithLocalizationProvider(
       <MemoryRouter>
         <SigninTotpCodeContainer
           {...{
             integration,
             serviceName: MozServices.Default,
-            fxaStatusState,
           }}
         />
       </MemoryRouter>
@@ -219,14 +214,8 @@ describe('signin totp code container', () => {
         });
     });
 
-    it('shows loading while fxa_status is pending', async () => {
-      await render(false, 'pending');
-      expect(screen.getByRole('img', { name: /Loading/ })).toBeInTheDocument();
-      expect(screen.queryByText('Bad Request')).not.toBeInTheDocument();
-    });
-
-    it('shows the missing-keys error once fxa_status has answered', async () => {
-      await render(false, 'answered');
+    it('shows the missing-keys error', async () => {
+      await render(false);
       expect(screen.getByText('Bad Request')).toBeInTheDocument();
     });
   });

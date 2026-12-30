@@ -27,7 +27,6 @@ import { AuthUiErrors } from '../../../lib/auth-errors/auth-errors';
 import type { AuthMachineContextValue } from '../../../lib/auth-machine/AuthMachineProvider';
 import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
 import { isSigninMachineEnabled } from '../../../lib/auth-machine/flag';
-import type { FxAStatusState } from '../../../lib/hooks/useFxAStatus';
 
 // The email with token code (verifyLoginCodeEmail) is sent on `/signin`
 // submission if conditions are met.
@@ -35,11 +34,9 @@ import type { FxAStatusState } from '../../../lib/hooks/useFxAStatus';
 const SigninTokenCodeContainer = ({
   integration,
   setCurrentSplitLayout,
-  fxaStatusState,
 }: {
   integration: Integration;
   setCurrentSplitLayout?: (value: boolean) => void;
-  fxaStatusState?: FxAStatusState;
 }) => {
   const navigateWithQuery = useNavigateWithQuery();
   const ftlMsgResolver = useFtlMsgResolver();
@@ -102,8 +99,7 @@ const SigninTokenCodeContainer = ({
       isOAuthNativeIntegration(integration) &&
       (!signinState ||
         !signinState.sessionToken ||
-        // After a reload, wantsKeys() can change when the browser answers fxa_status.
-        (oAuthKeysCheckError && fxaStatusState !== 'pending') ||
+        oAuthKeysCheckError ||
         sessionTokenInvalid);
 
     if (shouldAttemptRecovery) {
@@ -115,7 +111,6 @@ const SigninTokenCodeContainer = ({
     integration,
     signinState,
     oAuthKeysCheckError,
-    fxaStatusState,
     sessionTokenInvalid,
     attemptOAuthFlowRecovery,
   ]);
@@ -224,14 +219,6 @@ const SigninTokenCodeContainer = ({
   // For OAuth Native, recovery should have been attempted; for others, show error
   if (oAuthKeysCheckError && !isOAuthNativeIntegration(integration)) {
     return <OAuthDataError error={oAuthKeysCheckError} />;
-  }
-  // Recovery waits for fxa_status, so don't offer the form meanwhile.
-  if (oAuthKeysCheckError && fxaStatusState === 'pending') {
-    return (
-      <AppLayout
-        {...{ cmsInfo, loading: true, splitLayout, setCurrentSplitLayout }}
-      />
-    );
   }
 
   const onSessionVerified = async (sessionId: string) => {

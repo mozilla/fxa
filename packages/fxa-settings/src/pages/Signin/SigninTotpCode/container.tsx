@@ -31,21 +31,18 @@ import { getHandledError, HandledError } from '../../../lib/error-utils';
 import { tryFinalizeUpgrade } from '../../../lib/auth-key-stretch-upgrade';
 import { AuthUiErrors } from '../../../lib/auth-errors/auth-errors';
 import AppLayout from '../../../components/AppLayout';
-import type { FxAStatusState } from '../../../lib/hooks/useFxAStatus';
 import { recordTotpVerified } from '../../../lib/account-storage';
 
 export type SigninTotpCodeContainerProps = {
   integration: Integration;
   serviceName: MozServices;
   setCurrentSplitLayout?: (value: boolean) => void;
-  fxaStatusState?: FxAStatusState;
 };
 
 export const SigninTotpCodeContainer = ({
   integration,
   serviceName,
   setCurrentSplitLayout,
-  fxaStatusState,
 }: SigninTotpCodeContainerProps) => {
   const authClient = useAuthClient();
   const session = useSession();
@@ -161,14 +158,6 @@ export const SigninTotpCodeContainer = ({
   const cmsInfo = integration.getCmsInfo();
   const splitLayout = cmsInfo?.SigninTotpCodePage?.splitLayout;
 
-  // After a reload, wantsKeys() can change when the browser answers fxa_status.
-  if (oAuthKeysCheckError && fxaStatusState === 'pending') {
-    return (
-      <AppLayout
-        {...{ cmsInfo, loading: true, splitLayout, setCurrentSplitLayout }}
-      />
-    );
-  }
   if (oAuthKeysCheckError) {
     return <OAuthDataError error={oAuthKeysCheckError} />;
   }

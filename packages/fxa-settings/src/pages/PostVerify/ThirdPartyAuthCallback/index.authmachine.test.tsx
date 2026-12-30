@@ -23,7 +23,6 @@ import { entrySlice } from '../../../lib/auth-machine/entry-slice';
 import { AUTH_MACHINE_SLICES } from '../../../lib/auth-machine/slices';
 import * as CacheModule from '../../../lib/cache';
 import firefox from '../../../lib/channels/firefox';
-import { mockUseFxAStatus } from '../../../lib/hooks/useFxAStatus/mocks';
 import { GenericData } from '../../../lib/model-data';
 import { OAuthError } from '../../../lib/oauth/oauth-errors';
 import {
@@ -94,10 +93,7 @@ afterEach(() => {
 
 function render(integration: SigninIntegration) {
   renderInSigninMachine(
-    <ThirdPartyAuthCallback
-      integration={integration as Integration}
-      useFxAStatusResult={mockUseFxAStatus({ supportsKeysOptionalLogin: true })}
-    />,
+    <ThirdPartyAuthCallback integration={integration as Integration} />,
     {
       navigate: mockNavigate,
       entry: {
@@ -296,14 +292,7 @@ describe('ThirdPartyAuthCallback with the entry flow on', () => {
     useEffect(() => {
       mockPageMounted();
     }, []);
-    return (
-      <ThirdPartyAuthCallback
-        integration={integration}
-        useFxAStatusResult={mockUseFxAStatus({
-          supportsKeysOptionalLogin: true,
-        })}
-      />
-    );
+    return <ThirdPartyAuthCallback integration={integration} />;
   };
 
   function renderCallback(nonce = 'nonce') {

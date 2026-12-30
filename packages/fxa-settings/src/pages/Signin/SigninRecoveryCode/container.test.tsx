@@ -25,7 +25,6 @@ import {
 import { SigninRecoveryCodeProps } from './interfaces';
 import { mockSigninLocationState } from '../mocks';
 import { screen, waitFor } from '@testing-library/react';
-import type { FxAStatusState } from '../../../lib/hooks/useFxAStatus';
 import { AuthUiErrors } from '../../../lib/auth-errors/auth-errors';
 import { OAUTH_ERRORS } from '../../../lib/oauth/oauth-errors';
 import {
@@ -150,13 +149,12 @@ function applyDefaultMocks() {
   }));
 }
 
-function render(fxaStatusState?: FxAStatusState) {
+function render() {
   renderWithLocalizationProvider(
     <MemoryRouter>
       <SigninRecoveryCodeContainer
         {...{
           integration,
-          fxaStatusState,
         }}
       />
     </MemoryRouter>
@@ -174,14 +172,8 @@ describe('SigninRecoveryCode container', () => {
       }));
     });
 
-    it('shows loading while fxa_status is pending', () => {
-      render('pending');
-      expect(screen.getByRole('img', { name: /Loading/ })).toBeInTheDocument();
-      expect(screen.queryByText('Bad Request')).not.toBeInTheDocument();
-    });
-
-    it('shows the missing-keys error once fxa_status has answered', () => {
-      render('answered');
+    it('shows the missing-keys error', () => {
+      render();
       expect(screen.getByText('Bad Request')).toBeInTheDocument();
     });
   });
