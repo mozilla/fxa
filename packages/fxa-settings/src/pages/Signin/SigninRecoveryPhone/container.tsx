@@ -27,7 +27,6 @@ import {
   useOAuthKeysCheck,
 } from '../../../lib/oauth/hooks';
 import OAuthDataError from '../../../components/OAuthDataError';
-import AppLayout from '../../../components/AppLayout';
 import { storeAccountData } from '../../../lib/storage-utils';
 import {
   SigninRecoveryPhoneContainerProps,
@@ -40,7 +39,6 @@ import { SigninLocationState } from '../interfaces';
 const SigninRecoveryPhoneContainer = ({
   integration,
   setCurrentSplitLayout,
-  fxaStatusState,
 }: SigninRecoveryPhoneContainerProps) => {
   const alertBar = useAlertBar();
   const authClient = useAuthClient();
@@ -247,16 +245,6 @@ const SigninRecoveryPhoneContainer = ({
     return <OAuthDataError error={oAuthDataError} />;
   }
 
-  // After a reload, wantsKeys() can change when the browser answers fxa_status.
-  if (oAuthKeysCheckError && fxaStatusState === 'pending') {
-    return (
-      <AppLayout
-        cmsInfo={integration.getCmsInfo()}
-        loading
-        setCurrentSplitLayout={setCurrentSplitLayout}
-      />
-    );
-  }
   if (oAuthKeysCheckError) {
     return <OAuthDataError error={oAuthKeysCheckError} />;
   }

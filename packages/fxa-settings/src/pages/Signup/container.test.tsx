@@ -43,7 +43,6 @@ import { AuthServerError } from 'fxa-auth-client/browser';
 import { MemoryRouter } from 'react-router';
 import { MOCK_FLOW_ID, mockGetWebChannelServices } from '../mocks';
 import { mockUseFxAStatus } from '../../lib/hooks/useFxAStatus/mocks';
-import type { FxAStatusState } from '../../lib/hooks/useFxAStatus';
 
 // TIP - Sometimes, we want to mock inputs. In this case they can be mocked directly and
 // often times a mocking util isn't even necessary. Note that using the Dependency Inversion
@@ -304,21 +303,20 @@ describe('sign-up-container', () => {
       );
     });
 
-    it('looks up the account once, after the browser answers fxa_status', async () => {
-      const ui = (fxaStatusState: FxAStatusState) => (
+    it('looks up the account once across rerenders', async () => {
+      const ui = () => (
         <MemoryRouter>
           <SignupContainer
             {...{ integration, serviceName }}
             useFxAStatusResult={mockUseFxAStatus({
               offeredSyncEnginesOverride: [],
               supportsCanLinkAccountUid: false,
-              fxaStatusState,
             })}
             flowQueryParams={{ flowId: MOCK_FLOW_ID }}
           />
         </MemoryRouter>
       );
-      const { rerender } = rtlRender(ui('pending'), {
+      const { rerender } = rtlRender(ui(), {
         // Kept across rerenders, unlike renderWithLocalizationProvider's tree.
         wrapper: ({ children }) => (
           <AppLocalizationProvider
@@ -330,14 +328,9 @@ describe('sign-up-container', () => {
         ),
       });
       await screen.findByText('signup mock');
-      expect(mockAuthClient.accountStatusByEmail).not.toHaveBeenCalled();
+      expect(mockAuthClient.accountStatusByEmail).toHaveBeenCalledTimes(1);
 
-      rerender(ui('answered'));
-      await waitFor(() =>
-        expect(mockAuthClient.accountStatusByEmail).toHaveBeenCalledTimes(1)
-      );
-
-      rerender(ui('answered'));
+      rerender(ui());
       expect(mockAuthClient.accountStatusByEmail).toHaveBeenCalledTimes(1);
     });
   });

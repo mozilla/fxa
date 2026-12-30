@@ -25,7 +25,6 @@ import {
   useAuthMachineFlow,
 } from '../../../lib/auth-machine/flag';
 import { isSigninAuthenticating } from '../../../lib/auth-machine/signin-slice';
-import type { UseFxAStatusResult } from '../../../lib/hooks';
 import {
   useMounted,
   useWebRedirect,
@@ -59,11 +58,9 @@ type LinkedAccountData = {
 const ThirdPartyAuthCallback = ({
   integration,
   flowQueryParams,
-  useFxAStatusResult,
 }: {
   integration: Integration;
   flowQueryParams?: QueryParams;
-  useFxAStatusResult: UseFxAStatusResult;
 }) => {
   const account = useAccount();
   const authClient = useAuthClient();
@@ -323,11 +320,7 @@ const ThirdPartyAuthCallback = ({
   // Once we have verified the third party auth, navigate to the next page
   const isVerifyFxAAuth = useRef(false);
   useEffect(() => {
-    // wantsKeys() can change when the browser answers fxa_status.
-    if (
-      isVerifyFxAAuth.current ||
-      useFxAStatusResult.fxaStatusState === 'pending'
-    ) {
+    if (isVerifyFxAAuth.current) {
       return;
     }
 
@@ -343,7 +336,7 @@ const ThirdPartyAuthCallback = ({
       isVerifyFxAAuth.current = true;
       navigateNext(currentData);
     }
-  }, [integration, navigateNext, useFxAStatusResult.fxaStatusState]);
+  }, [integration, navigateNext]);
 
   return <AppLayout cmsInfo={integration.getCmsInfo()} loading />;
 };

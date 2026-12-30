@@ -6,7 +6,6 @@ import * as SigninTokenCodeModule from '.';
 import * as ReactUtils from 'fxa-react/lib/utils';
 import * as CacheModule from '../../../lib/cache';
 import * as OAuthFlowRecoveryModule from '../../../lib/hooks/useOAuthFlowRecovery';
-import * as OAuthHooksModule from '../../../lib/oauth/hooks';
 
 import { SigninTokenCodeProps } from './interfaces';
 import { Integration, useSensitiveDataClient } from '../../../models';
@@ -27,7 +26,6 @@ import {
 } from './mocks';
 import { mockSensitiveDataClient as createMockSensitiveDataClient } from '../../../models/mocks';
 import { AuthUiErrors } from '../../../lib/auth-errors/auth-errors';
-import type { FxAStatusState } from '../../../lib/hooks/useFxAStatus';
 
 let integration: Integration;
 const mockSensitiveDataClient = createMockSensitiveDataClient();
@@ -109,13 +107,12 @@ function resetMockSensitiveDataClient() {
   mockSensitiveDataClient.KeyStretchUpgradeData = undefined;
 }
 
-async function render(fxaStatusState?: FxAStatusState) {
+async function render() {
   renderWithLocalizationProvider(
     <MemoryRouter>
       <SigninTokenCodeContainer
         {...{
           integration,
-          fxaStatusState,
         }}
       />
     </MemoryRouter>
@@ -262,58 +259,27 @@ describe('SigninTokenCode container', () => {
         expect(attemptOAuthFlowRecovery).not.toHaveBeenCalled();
       });
 
-      it.each<[FxAStatusState, number]>([
-        ['pending', 0],
-        ['answered', 1],
-      ])(
-        'with fxa_status %s, restarts the OAuth flow for missing keys %d times',
-        async (fxaStatusState, restarts) => {
-          const nativeIntegration = createOAuthNativeIntegration();
-          nativeIntegration.wantsKeys = () => true;
-          integration = nativeIntegration as Integration;
-          mockSensitiveDataClient.AuthData = {};
-          mockLocationState = createMockSigninLocationState();
-          const attemptOAuthFlowRecovery = jest.fn();
-          jest
-            .spyOn(OAuthFlowRecoveryModule, 'useOAuthFlowRecovery')
-            .mockReturnValue({
-              isRecovering: false,
-              recoveryFailed: false,
-              attemptOAuthFlowRecovery,
-            });
-          render(fxaStatusState);
-
-          // The recovery effect runs before the TOTP check.
-          await waitFor(() =>
-            expect(mockCheckTotpTokenExists).toHaveBeenCalled()
-          );
-          expect(attemptOAuthFlowRecovery).toHaveBeenCalledTimes(restarts);
-        }
-      );
-
-      it('shows loading instead of the form for missing keys while fxa_status is pending', async () => {
+      it('restarts the OAuth flow once for missing keys', async () => {
         const nativeIntegration = createOAuthNativeIntegration();
         nativeIntegration.wantsKeys = () => true;
         integration = nativeIntegration as Integration;
         mockSensitiveDataClient.AuthData = {};
         mockLocationState = createMockSigninLocationState();
+        const attemptOAuthFlowRecovery = jest.fn();
         jest
-          .spyOn(OAuthHooksModule, 'useFinishOAuthFlowHandler')
+          .spyOn(OAuthFlowRecoveryModule, 'useOAuthFlowRecovery')
           .mockReturnValue({
-            finishOAuthFlowHandler: jest.fn(),
-            oAuthDataError: null,
+            isRecovering: false,
+            recoveryFailed: false,
+            attemptOAuthFlowRecovery,
           });
-        render('pending');
+        render();
 
+        // The recovery effect runs before the TOTP check.
         await waitFor(() =>
           expect(mockCheckTotpTokenExists).toHaveBeenCalled()
         );
-        expect(
-          screen.getByRole('img', { name: /Loading/ })
-        ).toBeInTheDocument();
-        expect(
-          screen.queryByText('signin token code mock')
-        ).not.toBeInTheDocument();
+        expect(attemptOAuthFlowRecovery).toHaveBeenCalledTimes(1);
       });
 
       it('does not redirect on any other error', async () => {

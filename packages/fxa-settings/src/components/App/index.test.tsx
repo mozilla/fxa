@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import React, { ReactNode } from 'react';
+import React, { ReactNode, useState } from 'react';
 import { act, screen, waitFor } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
@@ -38,6 +38,7 @@ import Storage from '../../lib/storage';
 import { MozServices } from '../../lib/types';
 import mockUseFxAStatus from '../../lib/hooks/useFxAStatus/mocks';
 import { useFxAStatus } from '../../lib/hooks';
+import type { FxAStatusState } from '../../lib/hooks/useFxAStatus';
 import sentryMetrics from '@fxa/shared/sentry-browser';
 import { flushL10nErrorReports } from '../../lib/l10n-error-reporter';
 import { OAuthError, OAUTH_ERRORS } from '../../lib/oauth';
@@ -93,6 +94,24 @@ jest.mock('../../pages/Signin/container', () => ({
       </div>
     );
   },
+}));
+
+const mockPairingProbe = () => <div>pairing page</div>;
+jest.mock('../../pages/Pair/Index', () => ({
+  __esModule: true,
+  default: () => mockPairingProbe(),
+}));
+jest.mock('../../pages/Pair/Unsupported', () => ({
+  __esModule: true,
+  default: () => mockPairingProbe(),
+}));
+jest.mock('../../pages/Pair/Success', () => ({
+  __esModule: true,
+  default: () => mockPairingProbe(),
+}));
+jest.mock('../../pages/ConnectAnotherDevice', () => ({
+  __esModule: true,
+  default: () => mockPairingProbe(),
 }));
 
 // The real Signup page, so its Change email link sends through App's auth machine.
@@ -867,6 +886,93 @@ describe('AuthAndAccountSetupRoutes', () => {
     expect(GleanMetrics.setIntegration).toHaveBeenCalledWith(
       switchedIntegration
     );
+  });
+
+  describe('while fxa_status is pending', () => {
+    const integrationOfType = (type: IntegrationType) => ({
+      type,
+      getServiceName: () => MozServices.Default,
+      getClientId: () => undefined,
+      isSync: () => false,
+      isDesktopSync: () => false,
+      isFirefoxClientServiceRelay: () => false,
+      isFirefoxDesktopClient: () => true,
+      isFirefoxMobileClient: () => false,
+      getCmsInfo: () => undefined,
+      getLegalTerms: () => undefined,
+      data: {},
+    });
+    const ui = () => (
+      <AppContext.Provider
+        value={{ ...mockAppContext(), ...createAppContext() }}
+      >
+        <App flowQueryParams={updatedFlowQueryParams} />
+      </AppContext.Provider>
+    );
+
+    beforeEach(() => {
+      (useFxAStatus as jest.Mock).mockReturnValue(
+        mockUseFxAStatus({ fxaStatusState: 'pending' })
+      );
+      (useInitialMetricsQueryState as jest.Mock).mockReturnValue({
+        loading: false,
+      });
+      (useLocalSignedInQueryState as jest.Mock).mockReturnValue({
+        data: { isSignedIn: true },
+      });
+    });
+
+    afterEach(() => {
+      delete (window as Partial<Window>).matchMedia;
+    });
+
+    it.each(['answered', 'unanswered'] as const)(
+      'shows loading for OAuth Native, then the route once %s',
+      async (fxaStatusState) => {
+        (useIntegration as jest.Mock).mockReturnValue(
+          integrationOfType(IntegrationType.OAuthNative)
+        );
+        let settle = (_state: FxAStatusState) => {};
+        (useFxAStatus as jest.Mock).mockImplementation(() => {
+          const [state, setState] = useState<FxAStatusState>('pending');
+          settle = setState;
+          return mockUseFxAStatus({ fxaStatusState: state });
+        });
+        renderWithRouter(ui(), { route: '/signin' });
+        await waitFor(() => expect(useFxAStatus).toHaveBeenCalled());
+        await act(async () => {});
+        expect(
+          screen.getByRole('img', { name: /Loading/ })
+        ).toBeInTheDocument();
+        expect(screen.queryByTestId('signin-probe')).not.toBeInTheDocument();
+
+        act(() => settle(fxaStatusState));
+        expect(await screen.findByTestId('signin-probe')).toBeInTheDocument();
+      }
+    );
+
+    it('renders the route for Web', async () => {
+      // jsdom does not implement matchMedia, which PromoQrMobile reads for Web.
+      window.matchMedia = jest.fn().mockReturnValue({ matches: false });
+      (useIntegration as jest.Mock).mockReturnValue(
+        integrationOfType(IntegrationType.Web)
+      );
+      renderWithRouter(ui(), { route: '/signin' });
+      expect(await screen.findByTestId('signin-probe')).toBeInTheDocument();
+    });
+
+    it.each([
+      '/pair',
+      '/pair/unsupported',
+      '/connect_another_device',
+      '/oauth/success/abc',
+    ])('renders %s for OAuth Native', async (route) => {
+      (useIntegration as jest.Mock).mockReturnValue(
+        integrationOfType(IntegrationType.OAuthNative)
+      );
+      renderWithRouter(ui(), { route });
+      expect(await screen.findByText('pairing page')).toBeInTheDocument();
+    });
   });
 
   it('reports no browser account when Firefox does not answer fxa_status', async () => {

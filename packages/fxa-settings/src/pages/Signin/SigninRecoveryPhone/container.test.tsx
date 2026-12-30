@@ -17,7 +17,6 @@ import {
 } from '../mocks';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
 import { SigninRecoveryPhoneProps } from './interfaces';
-import type { FxAStatusState } from '../../../lib/hooks/useFxAStatus';
 import { OAUTH_ERRORS } from '../../../lib/oauth/oauth-errors';
 import { storeAccountData } from '../../../lib/storage-utils';
 import { handleNavigation } from '../utils';
@@ -125,13 +124,12 @@ function applyDefaultMocks() {
 }
 
 const renderSigninRecoveryPhoneContainer = (
-  integration = createMockSigninWebIntegration() as Integration,
-  fxaStatusState?: FxAStatusState
+  integration = createMockSigninWebIntegration() as Integration
 ) => {
   renderWithLocalizationProvider(
     <MemoryRouter>
       <AppContext.Provider value={mockAppContext()}>
-        <SigninRecoveryPhoneContainer {...{ integration, fxaStatusState }} />
+        <SigninRecoveryPhoneContainer {...{ integration }} />
       </AppContext.Provider>
     </MemoryRouter>
   );
@@ -150,14 +148,8 @@ describe('SigninRecoveryPhoneContainer', () => {
       }));
     });
 
-    it('shows loading while fxa_status is pending', () => {
-      renderSigninRecoveryPhoneContainer(undefined, 'pending');
-      expect(screen.getByRole('img', { name: /Loading/ })).toBeInTheDocument();
-      expect(screen.queryByText('Bad Request')).not.toBeInTheDocument();
-    });
-
-    it('shows the missing-keys error once fxa_status has answered', () => {
-      renderSigninRecoveryPhoneContainer(undefined, 'answered');
+    it('shows the missing-keys error', () => {
+      renderSigninRecoveryPhoneContainer();
       expect(screen.getByText('Bad Request')).toBeInTheDocument();
     });
   });

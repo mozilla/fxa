@@ -6,12 +6,10 @@ import { HandledError } from '../../../lib/error-utils';
 import { AuthUiError } from '../../../lib/auth-errors/auth-errors';
 import { Integration } from '../../../models';
 import { SigninIntegration, SigninLocationState } from '../interfaces';
-import type { FxAStatusState } from '../../../lib/hooks/useFxAStatus';
 
 export interface SigninRecoveryPhoneContainerProps {
   integration: Integration;
   setCurrentSplitLayout?: (value: boolean) => void;
-  fxaStatusState?: FxAStatusState;
 }
 
 export interface SigninRecoveryPhoneLocationState extends SigninLocationState {
