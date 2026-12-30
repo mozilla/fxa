@@ -157,26 +157,30 @@ test.describe('severity-1 #smoke', () => {
       credentials.password = thirdPassword;
     });
 
-    test('reset password via settings works', async ({
-      target,
-      pages: { page, changePassword, resetPassword, settings, signin },
-      testAccountTracker,
-    }) => {
-      const credentials = await testAccountTracker.signUp();
-      await signInAccount(target, page, settings, signin, credentials);
+    test(
+      'reset password via settings works',
+      { tag: '@C1819505' },
+      async ({
+        target,
+        pages: { page, changePassword, resetPassword, settings, signin },
+        testAccountTracker,
+      }) => {
+        const credentials = await testAccountTracker.signUp();
+        await signInAccount(target, page, settings, signin, credentials);
 
-      await settings.goto();
+        await settings.goto();
 
-      await settings.password.changeButton.click();
+        await settings.password.changeButton.click();
 
-      await settings.confirmMfaGuard(credentials.email);
+        await settings.confirmMfaGuard(credentials.email);
 
-      await expect(changePassword.changePasswordHeading).toBeVisible();
+        await expect(changePassword.changePasswordHeading).toBeVisible();
 
-      await changePassword.forgotPasswordLink.click();
+        await changePassword.forgotPasswordLink.click();
 
-      await expect(resetPassword.resetPasswordHeading).toBeVisible();
-    });
+        await expect(resetPassword.resetPasswordHeading).toBeVisible();
+      }
+    );
 
     test('create password for a passwordless account', async ({
       target,

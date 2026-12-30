@@ -30,7 +30,36 @@ test.describe('severity-1 #smoke', () => {
       },
     ];
     for (const { name, error, password, confirmPassword } of testCases) {
-      test(`new password validation - ${name}`, async ({
+      test(
+        `new password validation - ${name}`,
+        { tag: '@C1819496' },
+        async ({
+          target,
+          pages: { page, changePassword, settings, signin },
+          testAccountTracker,
+        }) => {
+          const credentials = await testAccountTracker.signUp();
+          await signInAccount(target, page, settings, signin, credentials);
+
+          await settings.goto();
+          await settings.password.changeButton.click();
+
+          await settings.confirmMfaGuard(credentials.email);
+
+          await expect(changePassword.changePasswordHeading).toBeVisible();
+
+          await changePassword.newPasswordTextbox.fill(password);
+          await changePassword.confirmPasswordTextbox.fill(confirmPassword);
+
+          await expect(changePassword.passwordError).toContainText(error);
+        }
+      );
+    }
+
+    test(
+      `new password validation - email as password`,
+      { tag: '@C1819496' },
+      async ({
         target,
         pages: { page, changePassword, settings, signin },
         testAccountTracker,
@@ -45,34 +74,13 @@ test.describe('severity-1 #smoke', () => {
 
         await expect(changePassword.changePasswordHeading).toBeVisible();
 
-        await changePassword.newPasswordTextbox.fill(password);
-        await changePassword.confirmPasswordTextbox.fill(confirmPassword);
+        await changePassword.newPasswordTextbox.fill(credentials.email);
 
-        await expect(changePassword.passwordError).toContainText(error);
-      });
-    }
-
-    test(`new password validation - email as password`, async ({
-      target,
-      pages: { page, changePassword, settings, signin },
-      testAccountTracker,
-    }) => {
-      const credentials = await testAccountTracker.signUp();
-      await signInAccount(target, page, settings, signin, credentials);
-
-      await settings.goto();
-      await settings.password.changeButton.click();
-
-      await settings.confirmMfaGuard(credentials.email);
-
-      await expect(changePassword.changePasswordHeading).toBeVisible();
-
-      await changePassword.newPasswordTextbox.fill(credentials.email);
-
-      await expect(changePassword.passwordError).toContainText(
-        'Not your email address'
-      );
-    });
+        await expect(changePassword.passwordError).toContainText(
+          'Not your email address'
+        );
+      }
+    );
   });
 });
 

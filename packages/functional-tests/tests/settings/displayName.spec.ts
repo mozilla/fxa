@@ -8,24 +8,28 @@ import { SettingsPage } from '../../pages/settings';
 import { SigninPage } from '../../pages/signin';
 
 test.describe('severity-2 #smoke', () => {
-  test('add the display name', async ({
-    target,
-    pages: { page, displayName, settings, signin },
-    testAccountTracker,
-  }) => {
-    const credentials = await testAccountTracker.signUp();
-    await signInAccount(target, page, settings, signin, credentials);
+  test(
+    'add the display name',
+    { tag: '@C1819487' },
+    async ({
+      target,
+      pages: { page, displayName, settings, signin },
+      testAccountTracker,
+    }) => {
+      const credentials = await testAccountTracker.signUp();
+      await signInAccount(target, page, settings, signin, credentials);
 
-    await settings.goto();
+      await settings.goto();
 
-    await expect(settings.displayName.status).toHaveText('None');
+      await expect(settings.displayName.status).toHaveText('None');
 
-    await settings.displayName.addButton.click();
-    await displayName.fillOutForm('TestUser1', true);
+      await settings.displayName.addButton.click();
+      await displayName.fillOutForm('TestUser1', true);
 
-    await expect(settings.alertBar).toHaveText('Display name updated');
-    await expect(settings.displayName.status).toHaveText('TestUser1');
-  });
+      await expect(settings.alertBar).toHaveText('Display name updated');
+      await expect(settings.displayName.status).toHaveText('TestUser1');
+    }
+  );
 
   test('cancel add the display name', async ({
     target,

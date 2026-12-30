@@ -2,7 +2,8 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { Page, expect, test } from '../../lib/fixtures/standard';
+import { EmailType } from '../../lib/email';
+import { Page, expect, newPages, test } from '../../lib/fixtures/standard';
 import { BaseTarget, Credentials } from '../../lib/targets/base';
 import { SettingsPage } from '../../pages/settings';
 import { ChangePasswordPage } from '../../pages/settings/changePassword';
@@ -11,45 +12,49 @@ import { SigninPage } from '../../pages/signin';
 
 test.describe('severity-1 #smoke', () => {
   test.describe('change primary email tests', () => {
-    test('change primary email and login', async ({
-      target,
-      pages: { page, secondaryEmail, settings, signin },
-      testAccountTracker,
-    }) => {
-      const credentials = await testAccountTracker.signUpAndPrimeMfa({
-        scopes: 'email',
-      });
-      await signInAccount(target, page, settings, signin, credentials);
-      const initialEmail = credentials.email;
-      const newEmail = testAccountTracker.generateEmail();
-
-      await settings.goto();
-
-      await changePrimaryEmail(
+    test(
+      'change primary email and login',
+      { tag: '@C1819507' },
+      async ({
         target,
-        settings,
-        secondaryEmail,
-        newEmail,
-        credentials
-      );
+        pages: { page, secondaryEmail, settings, signin },
+        testAccountTracker,
+      }) => {
+        const credentials = await testAccountTracker.signUpAndPrimeMfa({
+          scopes: 'email',
+        });
+        await signInAccount(target, page, settings, signin, credentials);
+        const initialEmail = credentials.email;
+        const newEmail = testAccountTracker.generateEmail();
 
-      await settings.signOut();
+        await settings.goto();
 
-      // Sign in with old primary email fails
-      await signin.fillOutEmailFirstForm(initialEmail);
-      await signin.fillOutPasswordForm(credentials.password);
+        await changePrimaryEmail(
+          target,
+          settings,
+          secondaryEmail,
+          newEmail,
+          credentials
+        );
 
-      await expect(
-        page.getByText('Primary account email required for sign-in')
-      ).toBeVisible();
+        await settings.signOut();
 
-      // Success signing in with New email
-      await signin.useDifferentAccountLink.click();
-      await signin.fillOutEmailFirstForm(newEmail);
-      await signin.fillOutPasswordForm(credentials.password);
+        // Sign in with old primary email fails
+        await signin.fillOutEmailFirstForm(initialEmail);
+        await signin.fillOutPasswordForm(credentials.password);
 
-      await expect(settings.primaryEmail.status).toHaveText(newEmail);
-    });
+        await expect(
+          page.getByText('Primary account email required for sign-in')
+        ).toBeVisible();
+
+        // Success signing in with New email
+        await signin.useDifferentAccountLink.click();
+        await signin.fillOutEmailFirstForm(newEmail);
+        await signin.fillOutPasswordForm(credentials.password);
+
+        await expect(settings.primaryEmail.status).toHaveText(newEmail);
+      }
+    );
 
     test('change primary email, password and login', async ({
       target,
@@ -221,31 +226,35 @@ test.describe('severity-1 #smoke', () => {
       await expect(settings.primaryEmail.status).toHaveText(newEmail);
     });
 
-    test('removing secondary emails', async ({
-      target,
-      pages: { page, secondaryEmail, settings, signin },
-      testAccountTracker,
-    }) => {
-      const credentials = await testAccountTracker.signUpAndPrimeMfa({
-        scopes: 'email',
-      });
-      await signInAccount(target, page, settings, signin, credentials);
-      const newEmail = testAccountTracker.generateEmail();
+    test(
+      'removing secondary emails',
+      { tag: '@C1819523' },
+      async ({
+        target,
+        pages: { page, secondaryEmail, settings, signin },
+        testAccountTracker,
+      }) => {
+        const credentials = await testAccountTracker.signUpAndPrimeMfa({
+          scopes: 'email',
+        });
+        await signInAccount(target, page, settings, signin, credentials);
+        const newEmail = testAccountTracker.generateEmail();
 
-      await settings.goto();
-      await settings.secondaryEmail.addButton.click();
-      await secondaryEmail.fillOutEmail(newEmail);
-      const code: string =
-        await target.emailClient.getVerifySecondaryCode(newEmail);
-      await secondaryEmail.fillOutVerificationCode(code);
+        await settings.goto();
+        await settings.secondaryEmail.addButton.click();
+        await secondaryEmail.fillOutEmail(newEmail);
+        const code: string =
+          await target.emailClient.getVerifySecondaryCode(newEmail);
+        await secondaryEmail.fillOutVerificationCode(code);
 
-      await expect(settings.alertBar).toHaveText(/successfully added/);
+        await expect(settings.alertBar).toHaveText(/successfully added/);
 
-      await settings.alertBarDismissButton.click();
-      await settings.secondaryEmail.deleteButton.click();
+        await settings.alertBarDismissButton.click();
+        await settings.secondaryEmail.deleteButton.click();
 
-      await expect(settings.alertBar).toHaveText(/successfully deleted/);
-    });
+        await expect(settings.alertBar).toHaveText(/successfully deleted/);
+      }
+    );
 
     test('cannot add a secondary email that signup rejects', async ({
       target,
@@ -265,32 +274,36 @@ test.describe('severity-1 #smoke', () => {
       await expect(secondaryEmail.saveButton).toBeDisabled();
     });
 
-    test('resend secondary email code and verify', async ({
-      target,
-      pages: { page, secondaryEmail, settings, signin },
-      testAccountTracker,
-    }) => {
-      const credentials = await testAccountTracker.signUpAndPrimeMfa({
-        scopes: 'email',
-      });
-      await signInAccount(target, page, settings, signin, credentials);
+    test(
+      'resend secondary email code and verify',
+      { tag: '@C1819518' },
+      async ({
+        target,
+        pages: { page, secondaryEmail, settings, signin },
+        testAccountTracker,
+      }) => {
+        const credentials = await testAccountTracker.signUpAndPrimeMfa({
+          scopes: 'email',
+        });
+        await signInAccount(target, page, settings, signin, credentials);
 
-      const newEmail = testAccountTracker.generateEmail();
+        const newEmail = testAccountTracker.generateEmail();
 
-      await settings.goto();
-      await settings.secondaryEmail.addButton.click();
-      await secondaryEmail.fillOutEmail(newEmail);
-      // let's make sure to retrieve and clear the initial code
-      // to make sure that the next code we get is the one we just resent
-      await target.emailClient.getVerifySecondaryCode(newEmail);
-      await secondaryEmail.clickResendConfirmationCode();
-      // Fetch the new secondary verification code and submit
-      const resentCode: string =
+        await settings.goto();
+        await settings.secondaryEmail.addButton.click();
+        await secondaryEmail.fillOutEmail(newEmail);
+        // let's make sure to retrieve and clear the initial code
+        // to make sure that the next code we get is the one we just resent
         await target.emailClient.getVerifySecondaryCode(newEmail);
-      await secondaryEmail.fillOutVerificationCode(resentCode);
+        await secondaryEmail.clickResendConfirmationCode();
+        // Fetch the new secondary verification code and submit
+        const resentCode: string =
+          await target.emailClient.getVerifySecondaryCode(newEmail);
+        await secondaryEmail.fillOutVerificationCode(resentCode);
 
-      await expect(settings.alertBar).toHaveText(/successfully added/);
-    });
+        await expect(settings.alertBar).toHaveText(/successfully added/);
+      }
+    );
 
     test('records Glean events for adding a secondary email', async ({
       target,
@@ -334,6 +347,95 @@ test.describe('severity-1 #smoke', () => {
       ).toHaveLength(2);
     });
   });
+});
+
+test.describe('severity-2 #smoke', () => {
+  test(
+    'primary email change shows in a second signed-in browser',
+    { tag: '@C1819058' },
+    async ({
+      browser,
+      target,
+      pages: { page, secondaryEmail, settings, signin },
+      testAccountTracker,
+    }) => {
+      const credentials = await testAccountTracker.signUpAndPrimeMfa({
+        scopes: 'email',
+      });
+      const initialEmail = credentials.email;
+      const newEmail = testAccountTracker.generateEmail();
+      const second = await newPages(browser, target);
+
+      await signInAccount(target, page, settings, signin, credentials);
+      await signInAccount(
+        target,
+        second.page,
+        second.settings,
+        second.signin,
+        credentials
+      );
+      await expect(second.settings.primaryEmail.status).toHaveText(
+        initialEmail
+      );
+
+      await settings.goto();
+      await changePrimaryEmail(
+        target,
+        settings,
+        secondaryEmail,
+        newEmail,
+        credentials
+      );
+      await expect(settings.primaryEmail.status).toHaveText(newEmail);
+
+      await second.page.reload();
+      await expect(second.settings.primaryEmail.status).toHaveText(newEmail);
+
+      await second.page.context().close();
+    }
+  );
+
+  test(
+    'password change emails the primary and the secondary address',
+    { tag: '@C1819059' },
+    async ({
+      target,
+      pages: { page, changePassword, secondaryEmail, settings, signin },
+      testAccountTracker,
+    }) => {
+      const credentials = await testAccountTracker.signUpAndPrimeMfa({
+        scopes: 'email',
+      });
+      const secondary = testAccountTracker.generateEmail();
+      await signInAccount(target, page, settings, signin, credentials);
+
+      await settings.goto();
+      await settings.secondaryEmail.addButton.click();
+      await secondaryEmail.fillOutEmail(secondary);
+      await secondaryEmail.fillOutVerificationCode(
+        await target.emailClient.getVerifySecondaryCode(secondary)
+      );
+      await expect(settings.alertBar).toHaveText(/successfully added/);
+      await settings.alertBarDismissButton.click();
+
+      await setNewPassword(
+        settings,
+        changePassword,
+        credentials.password,
+        testAccountTracker.generatePassword(),
+        target,
+        credentials.email,
+        credentials
+      );
+
+      for (const address of [credentials.email, secondary]) {
+        await target.emailClient.waitForEmail(
+          address,
+          EmailType.passwordChanged
+        );
+      }
+    }
+  );
 });
 
 async function signInAccount(

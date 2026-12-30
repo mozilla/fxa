@@ -5,29 +5,33 @@
 import { expect, test } from '../../lib/fixtures/standard';
 
 test.describe('severity-1 #smoke', () => {
-  test('signin to sync and disconnect', async ({
-    target,
-    syncBrowserPages: { connectAnotherDevice, page, settings, signin },
-    testAccountTracker,
-  }) => {
-    const credentials = await testAccountTracker.signUp();
+  test(
+    'signin to sync and disconnect',
+    { tag: ['@C1819585', '@C1819589'] },
+    async ({
+      target,
+      syncBrowserPages: { connectAnotherDevice, page, settings, signin },
+      testAccountTracker,
+    }) => {
+      const credentials = await testAccountTracker.signUp();
 
-    const url = new URL(target.contentServerUrl);
-    url.searchParams.set('context', 'fx_desktop_v3');
-    url.searchParams.set('entrypoint', 'fxa:enter_email');
-    url.searchParams.set('service', 'sync');
-    url.searchParams.set('action', 'email');
-    await page.goto(url.toString());
-    await signin.fillOutEmailFirstForm(credentials.email);
-    await signin.fillOutPasswordForm(credentials.password);
+      const url = new URL(target.contentServerUrl);
+      url.searchParams.set('context', 'fx_desktop_v3');
+      url.searchParams.set('entrypoint', 'fxa:enter_email');
+      url.searchParams.set('service', 'sync');
+      url.searchParams.set('action', 'email');
+      await page.goto(url.toString());
+      await signin.fillOutEmailFirstForm(credentials.email);
+      await signin.fillOutPasswordForm(credentials.password);
 
-    await expect(connectAnotherDevice.fxaConnected).toBeVisible();
+      await expect(connectAnotherDevice.fxaConnected).toBeVisible();
 
-    await settings.disconnectSync(credentials);
+      await settings.disconnectSync(credentials);
 
-    // confirm left settings and back at sign in
-    await page.waitForURL(`${target.contentServerUrl}/signin`);
-  });
+      // confirm left settings and back at sign in
+      await page.waitForURL(`${target.contentServerUrl}/signin`);
+    }
+  );
 
   test('disconnect RP', async ({
     page,

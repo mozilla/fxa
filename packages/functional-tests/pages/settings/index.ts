@@ -91,6 +91,18 @@ export class SettingsPage extends SettingsLayout {
     return this.lazyRow('data-collection', DataCollectionRow);
   }
 
+  get linkedAccounts() {
+    return this.page.getByTestId('settings-linked-accounts');
+  }
+
+  unlinkButton(providerId: number) {
+    return this.page.getByTestId(`linked-account-unlink-${providerId}`);
+  }
+
+  get unlinkModalHeading() {
+    return this.page.getByTestId('linked-account-modal-header');
+  }
+
   get deleteAccountButton() {
     return this.page.getByTestId('settings-delete-account');
   }

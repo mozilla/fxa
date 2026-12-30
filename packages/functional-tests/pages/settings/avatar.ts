@@ -25,6 +25,14 @@ export class AvatarPage extends SettingsLayout {
     return this.page.getByRole('button', { name: 'Remove photo' });
   }
 
+  get cameraPreview() {
+    return this.page.locator('video');
+  }
+
+  get takePhotoButton() {
+    return this.page.getByRole('button', { name: 'Take photo' });
+  }
+
   get saveButton() {
     return this.page.getByRole('button', { name: 'Save' });
   }

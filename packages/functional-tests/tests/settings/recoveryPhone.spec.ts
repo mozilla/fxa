@@ -137,49 +137,53 @@ test.describe('severity-1 #smoke', () => {
       await expect(settings.alertBar).toHaveText('Recovery phone changed');
     });
 
-    test('can sign-in to settings with recovery phone #phone', async ({
-      target,
-      pages: {
-        page,
-        settings,
-        signin,
-        recoveryPhone,
-        totp,
-        signinTotpCode,
-        signinRecoveryChoice,
-        signinRecoveryPhone,
-      },
-      testAccountTracker,
-    }) => {
-      const credentials = await testAccountTracker.signUp();
-      await signInAccount(target, page, settings, signin, credentials);
-      await setup2faWithBackupCodeChoice(credentials, settings, totp);
-      await expect(settings.totp.status).toHaveText('Enabled');
-
-      await addRecoveryPhone(
-        settings,
-        recoveryPhone,
-        page,
-        credentials,
-        target
-      );
-
-      await settings.signOut();
-      await page.waitForURL(/\//);
-
-      await fillOutRecoveryPhoneFromEmailFirst({
-        page,
-        signin,
-        signinTotpCode,
-        signinRecoveryChoice,
-        signinRecoveryPhone,
-        credentials,
+    test(
+      'can sign-in to settings with recovery phone #phone',
+      { tag: '@C3135114' },
+      async ({
         target,
-      });
+        pages: {
+          page,
+          settings,
+          signin,
+          recoveryPhone,
+          totp,
+          signinTotpCode,
+          signinRecoveryChoice,
+          signinRecoveryPhone,
+        },
+        testAccountTracker,
+      }) => {
+        const credentials = await testAccountTracker.signUp();
+        await signInAccount(target, page, settings, signin, credentials);
+        await setup2faWithBackupCodeChoice(credentials, settings, totp);
+        await expect(settings.totp.status).toHaveText('Enabled');
 
-      // assert that we're signed in
-      await page.waitForURL(/settings/);
-    });
+        await addRecoveryPhone(
+          settings,
+          recoveryPhone,
+          page,
+          credentials,
+          target
+        );
+
+        await settings.signOut();
+        await page.waitForURL(/\//);
+
+        await fillOutRecoveryPhoneFromEmailFirst({
+          page,
+          signin,
+          signinTotpCode,
+          signinRecoveryChoice,
+          signinRecoveryPhone,
+          credentials,
+          target,
+        });
+
+        // assert that we're signed in
+        await page.waitForURL(/settings/);
+      }
+    );
 
     test('can set up recovery phone during initial 2FA setup #phone', async ({
       target,

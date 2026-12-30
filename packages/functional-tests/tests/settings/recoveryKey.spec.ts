@@ -116,50 +116,54 @@ test.describe('severity-1 #smoke', () => {
       ]);
     });
 
-    test('revoke recovery key', async ({
-      target,
-      pages: { page, recoveryKey, settings, signin },
-      testAccountTracker,
-    }) => {
-      const credentials = await signInAccount(
+    test(
+      'revoke recovery key',
+      { tag: ['@C2234683', '@C2234686'] },
+      async ({
         target,
-        page,
-        settings,
-        signin,
-        testAccountTracker
-      );
+        pages: { page, recoveryKey, settings, signin },
+        testAccountTracker,
+      }) => {
+        const credentials = await signInAccount(
+          target,
+          page,
+          settings,
+          signin,
+          testAccountTracker
+        );
 
-      await settings.goto();
+        await settings.goto();
 
-      await expect(settings.settingsHeading).toBeVisible();
-      await expect(settings.recoveryKey.status).toHaveText('Not set');
+        await expect(settings.settingsHeading).toBeVisible();
+        await expect(settings.recoveryKey.status).toHaveText('Not set');
 
-      await settings.recoveryKey.createButton.click();
+        await settings.recoveryKey.createButton.click();
 
-      await settings.confirmMfaGuard(credentials.email);
+        await settings.confirmMfaGuard(credentials.email);
 
-      await recoveryKey.createRecoveryKey(credentials.password, HINT);
-      await expect(page.getByRole('alert')).toHaveText(
-        'Account recovery key created'
-      );
+        await recoveryKey.createRecoveryKey(credentials.password, HINT);
+        await expect(page.getByRole('alert')).toHaveText(
+          'Account recovery key created'
+        );
 
-      await expect(settings.settingsHeading).toBeVisible();
-      await expect(settings.recoveryKey.status).toHaveText('Enabled');
-      await expect(settings.recoveryKey.deleteButton).toBeVisible();
-      await expect(settings.recoveryKey.deleteButton).toBeEnabled();
+        await expect(settings.settingsHeading).toBeVisible();
+        await expect(settings.recoveryKey.status).toHaveText('Enabled');
+        await expect(settings.recoveryKey.deleteButton).toBeVisible();
+        await expect(settings.recoveryKey.deleteButton).toBeEnabled();
 
-      await settings.recoveryKey.deleteButton.click();
+        await settings.recoveryKey.deleteButton.click();
 
-      await expect(settings.recoveryKeyModalHeading).toBeVisible();
+        await expect(settings.recoveryKeyModalHeading).toBeVisible();
 
-      await settings.modalConfirmButton.click();
+        await settings.modalConfirmButton.click();
 
-      await expect(settings.settingsHeading).toBeVisible();
-      await expect(settings.alertBar).toHaveText(
-        'Account recovery key removed'
-      );
-      await expect(settings.recoveryKey.status).toHaveText('Not set');
-    });
+        await expect(settings.settingsHeading).toBeVisible();
+        await expect(settings.alertBar).toHaveText(
+          'Account recovery key removed'
+        );
+        await expect(settings.recoveryKey.status).toHaveText('Not set');
+      }
+    );
 
     test('v1 account: confirm password with an incorrect password after a primary email swap', async ({
       target,
@@ -190,6 +194,45 @@ test.describe('severity-1 #smoke', () => {
       await expect(recoveryKey.recoveryKeyCreatedHeading).toBeVisible();
     });
   });
+});
+
+test.describe('severity-2 #smoke', () => {
+  test(
+    'change recovery key',
+    { tag: '@C2234685' },
+    async ({
+      target,
+      pages: { page, recoveryKey, settings, signin },
+      testAccountTracker,
+    }) => {
+      const { email, password } = await signInAccount(
+        target,
+        page,
+        settings,
+        signin,
+        testAccountTracker
+      );
+
+      await settings.goto();
+      await settings.recoveryKey.createButton.click();
+      await settings.confirmMfaGuard(email);
+      const firstKey = await recoveryKey.createRecoveryKey(password, HINT);
+      await expect(settings.recoveryKey.status).toHaveText('Enabled');
+      await settings.alertBarDismissButton.click();
+
+      await settings.recoveryKey.createButton.click();
+      const secondKey = await recoveryKey.changeRecoveryKey(
+        password,
+        'new key location'
+      );
+
+      await expect(settings.alertBar).toHaveText(
+        'Account recovery key created'
+      );
+      await expect(settings.recoveryKey.status).toHaveText('Enabled');
+      expect(secondKey).not.toEqual(firstKey);
+    }
+  );
 });
 
 async function signInAccount(
