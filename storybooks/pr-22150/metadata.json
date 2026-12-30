@@ -1,0 +1,10 @@
+{
+  "commit": "394bd933f6ad8503dd95889d5a571f3649fd2394",
+  "summary": "refactor(settings): wait for fxa_status once in App",
+  "description": "Because:\n\n* The browser's fxa_status reply can change what an OAuth Native page does.\n* Each page that reads the reply had its own wait, and a new page could miss it.\n\nThis commit:\n\n* Shows the loading layout in App until fxa_status settles for OAuth Native.\n* Lets web and pairing pages render without the wait.\n* Removes the per-page waits and the fxaStatusState prop.\n\nCloses FXA-15490",
+  "timestamp": 1798646551000,
+  "storybooks": [
+    "fxa-settings"
+  ],
+  "deployDir": "deploy/"
+}

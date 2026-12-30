@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Storybooks for commit 394bd933f6ad8503dd95889d5a571f3649fd2394</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.6;
+    }
+    h1 { font-size: 1.5rem; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 0.75rem 0; }
+    a { color: #0969da; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    dl { margin-top: 2rem; }
+    dt { font-weight: 600; margin-top: 1rem; color: #333; }
+    dd { margin: 0.25rem 0 0 0; color: #666; }
+    pre { margin: 0; white-space: pre-wrap; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <h1>Storybooks for commit 394bd933f6ad8503dd95889d5a571f3649fd2394</h1>
+  <ul>
+    <li><a href="./fxa-settings/">fxa-settings</a></li>
+  </ul>
+  <dl>
+    <dt>Date</dt>
+    <dd>12/30/2026, 4:02:31 PM UTC</dd>
+    <dt>Summary</dt>
+    <dd><pre>refactor(settings): wait for fxa_status once in App</pre></dd>
+    <dt>Description</dt>
+    <dd><pre>Because:
+
+* The browser&#039;s fxa_status reply can change what an OAuth Native page does.
+* Each page that reads the reply had its own wait, and a new page could miss it.
+
+This commit:
+
+* Shows the loading layout in App until fxa_status settles for OAuth Native.
+* Lets web and pairing pages render without the wait.
+* Removes the per-page waits and the fxaStatusState prop.
+
+Closes FXA-15490</pre></dd>
+  </dl>
+</body>
+</html>
