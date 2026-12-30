@@ -1420,74 +1420,82 @@ describe('/authorization POST consent write', () => {
     );
   });
 
-  describe('completing a mobile Sync passkey sign-in', () => {
-    async function runWithStash(opts: {
-      stashed: Record<string, unknown>;
-      verificationMethodValue?: string;
-      keysJwe?: string;
-      getStashedMetricsContext?: jest.Mock;
-    }) {
-      const getStashedMetricsContext =
-        opts.getStashedMetricsContext ??
-        jest.fn().mockResolvedValue(opts.stashed);
-      const emitMetricsEvent = jest.fn().mockResolvedValue(undefined);
-      const statsd = { increment: jest.fn() };
-      const result = {
+  async function runWithStash(opts: {
+    stashed: Record<string, unknown>;
+    verificationMethodValue?: string;
+    keysJwe?: string;
+    getStashedMetricsContext?: jest.Mock;
+    emitMetricsEvent?: jest.Mock;
+    clientId?: string;
+    credentials?: Record<string, unknown>;
+    ua?: Record<string, unknown>;
+  }) {
+    const clientId = opts.clientId ?? OAuthNativeClients.Fenix;
+    const getStashedMetricsContext =
+      opts.getStashedMetricsContext ??
+      jest.fn().mockResolvedValue(opts.stashed);
+    const emitMetricsEvent =
+      opts.emitMetricsEvent ?? jest.fn().mockResolvedValue(undefined);
+    const statsd = { increment: jest.fn() };
+    const result = {
+      getStashedMetricsContext,
+      emitMetricsEvent,
+      statsd,
+      code: '',
+    };
+    await jest.isolateModulesAsync(async () => {
+      jest.doMock('../../oauth/assertion', () =>
+        jest.fn(async () => ({ uid: UID_HEX }))
+      );
+      jest.doMock('../../oauth/util', () => ({
+        makeAssertionJWT: jest.fn(async () => 'assertion.jwt'),
+      }));
+      jest.doMock('../../oauth/grant', () => ({
+        validateRequestedGrant: jest.fn(async (_claims, _client, payload) => ({
+          clientId: Buffer.from(clientId, 'hex'),
+          userId: Buffer.from(UID_HEX, 'hex'),
+          scope: payload.scope,
+          offline: true,
+        })),
+        generateTokens: jest.fn(async () => ({})),
+      }));
+      const routes = require('./authorization')({
+        glean: mockGlean,
+        log: mockLog,
+        oauthDB: buildOauthDB(),
+        config: baseConfig,
+        db: {
+          totpToken: jest.fn().mockRejectedValue(AppError.totpTokenNotFound()),
+        },
+        statsd,
+        authServerCacheRedis: { set: jest.fn() },
+      });
+      ({ code: result.code } = await routes[2].handler({
+        headers: {},
+        app: { ua: opts.ua ?? {}, geo: {}, devices: Promise.resolve([]) },
+        auth: {
+          credentials: {
+            tokenVerified: true,
+            uid: UID_HEX,
+            email: 'test@example.com',
+            id: 'sessionTokenId',
+            verificationMethodValue: opts.verificationMethodValue ?? 'passkey',
+            ...opts.credentials,
+          },
+        },
         getStashedMetricsContext,
         emitMetricsEvent,
-        statsd,
-        code: '',
-      };
-      await jest.isolateModulesAsync(async () => {
-        jest.doMock('../../oauth/assertion', () =>
-          jest.fn(async () => ({ uid: UID_HEX }))
-        );
-        jest.doMock('../../oauth/util', () => ({
-          makeAssertionJWT: jest.fn(async () => 'assertion.jwt'),
-        }));
-        jest.doMock('../../oauth/grant', () => ({
-          validateRequestedGrant: jest.fn(
-            async (_claims, _client, payload) => ({
-              clientId: Buffer.from(OAuthNativeClients.Fenix, 'hex'),
-              userId: Buffer.from(UID_HEX, 'hex'),
-              scope: payload.scope,
-              offline: true,
-            })
-          ),
-          generateTokens: jest.fn(async () => ({})),
-        }));
-        const routes = require('./authorization')({
-          glean: mockGlean,
-          log: mockLog,
-          oauthDB: buildOauthDB(),
-          config: baseConfig,
-          statsd,
-        });
-        ({ code: result.code } = await routes[2].handler({
-          headers: {},
-          app: { ua: {}, geo: {}, devices: Promise.resolve([]) },
-          auth: {
-            credentials: {
-              tokenVerified: true,
-              uid: UID_HEX,
-              email: 'test@example.com',
-              id: 'sessionTokenId',
-              verificationMethodValue:
-                opts.verificationMethodValue ?? 'passkey',
-            },
-          },
-          getStashedMetricsContext,
-          emitMetricsEvent,
-          payload: buildPayload({
-            client_id: OAuthNativeClients.Fenix,
-            scope: ScopeSet.fromString(`profile ${SYNC_SCOPE}`),
-            ...(opts.keysJwe !== undefined ? { keys_jwe: opts.keysJwe } : {}),
-          }),
-        }));
-      });
-      return result;
-    }
+        payload: buildPayload({
+          client_id: clientId,
+          scope: ScopeSet.fromString(`profile ${SYNC_SCOPE}`),
+          ...(opts.keysJwe !== undefined ? { keys_jwe: opts.keysJwe } : {}),
+        }),
+      }));
+    });
+    return result;
+  }
 
+  describe('completing a mobile Sync passkey sign-in', () => {
     it('emits the stashed account.login once keys are sent, completing the flow', async () => {
       const { emitMetricsEvent } = await runWithStash({
         stashed: { flowCompleteSignal: 'account.login' },
@@ -1526,14 +1534,14 @@ describe('/authorization POST consent write', () => {
       expect(getStashedMetricsContext).not.toHaveBeenCalled();
     });
 
-    it('does not read the stash for a password session', async () => {
-      const { getStashedMetricsContext } = await runWithStash({
+    it('does not emit the stashed account.login for a password session', async () => {
+      const { emitMetricsEvent } = await runWithStash({
         stashed: { flowCompleteSignal: 'account.login' },
         verificationMethodValue: 'email',
         keysJwe: 'mock.jwe.payload',
       });
 
-      expect(getStashedMetricsContext).not.toHaveBeenCalled();
+      expect(emitMetricsEvent).not.toHaveBeenCalled();
     });
 
     it('still returns the code when reading the stash fails', async () => {
@@ -1584,6 +1592,109 @@ describe('/authorization POST consent write', () => {
         'passkeys.signin.authorization_stash',
         { stash: 'error' }
       );
+    });
+  });
+
+  describe('completing a mobile Sync password sign-in', () => {
+    const PASSWORD_STASH = {
+      flowCompleteSignal: 'account.signed',
+      flowType: 'login',
+      authMethod: 'email',
+    };
+    const DESKTOP_FIREFOX_UA = { browser: 'Firefox', deviceType: null };
+
+    const runPasswordSignin = (
+      opts: Partial<Parameters<typeof runWithStash>[0]> = {}
+    ) =>
+      runWithStash({
+        stashed: PASSWORD_STASH,
+        keysJwe: 'mock.jwe.payload',
+        ...opts,
+        credentials: {
+          verificationMethodValue: undefined,
+          ...opts.credentials,
+        },
+      });
+
+    it.each([
+      { name: 'Android' },
+      {
+        name: 'Android after an email code',
+        credentials: { verificationMethodValue: 'email-2fa' },
+      },
+      {
+        name: 'Android after 2FA',
+        credentials: { verificationMethodValue: 'totp-2fa' },
+      },
+      { name: 'iOS', clientId: OAuthNativeClients.FirefoxIOS },
+      {
+        name: 'an upper-case client id',
+        clientId: OAuthNativeClients.Fenix.toUpperCase(),
+      },
+    ])(
+      'emits account.signed once with the sync service for $name',
+      async ({ name: _name, ...opts }) => {
+        const { emitMetricsEvent } = await runPasswordSignin(opts);
+
+        expect(emitMetricsEvent).toHaveBeenCalledTimes(1);
+        expect(emitMetricsEvent).toHaveBeenCalledWith('account.signed', {
+          uid: UID_HEX,
+          service: 'sync',
+        });
+      }
+    );
+
+    it.each([
+      {
+        name: 'a session that still needs verification',
+        credentials: { tokenVerified: false },
+      },
+      { name: 'a request without keys', keysJwe: undefined },
+      {
+        name: 'desktop, which completes at /oauth/token',
+        clientId: OAuthNativeClients.FirefoxDesktop,
+      },
+      {
+        name: 'a pairing, which carries the desktop session',
+        ua: DESKTOP_FIREFOX_UA,
+      },
+      {
+        name: 'a registration',
+        stashed: { ...PASSWORD_STASH, flowType: 'registration' },
+      },
+      {
+        name: 'a stash with no auth method',
+        stashed: { ...PASSWORD_STASH, authMethod: undefined },
+      },
+      {
+        name: 'a stash that another event completes',
+        stashed: { ...PASSWORD_STASH, flowCompleteSignal: 'account.confirmed' },
+      },
+      { name: 'a flow that already completed', stashed: {} },
+    ])('does not emit for $name', async ({ name: _name, ...opts }) => {
+      const { code, emitMetricsEvent } = await runPasswordSignin(opts);
+
+      expect(code).toBe('code-xyz');
+      expect(emitMetricsEvent).not.toHaveBeenCalled();
+    });
+
+    it('does not count a password sign-in as a passkey stash', async () => {
+      const { statsd } = await runPasswordSignin();
+
+      expect(statsd.increment).not.toHaveBeenCalledWith(
+        'passkeys.signin.authorization_stash',
+        expect.anything()
+      );
+    });
+
+    it('still returns the code when the metrics event fails', async () => {
+      const emitMetricsEvent = jest
+        .fn()
+        .mockRejectedValue(new Error('redis down'));
+      const { code } = await runPasswordSignin({ emitMetricsEvent });
+
+      expect(emitMetricsEvent).toHaveBeenCalledTimes(1);
+      expect(code).toBe('code-xyz');
     });
   });
 });
