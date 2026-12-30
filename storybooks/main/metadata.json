@@ -1,8 +1,8 @@
 {
-  "commit": "005461b84241dd44d673127d84c3a83b0ad29ff5",
-  "summary": "fix(auth): record login.complete for mobile Sync password sign-ins (#22148)",
-  "description": "Because:\n\n* Mobile Sync password sign-ins never recorded login.complete\n* Mobile token requests carry no session token to restore the flow from\n\nThis commit:\n\n* Completes these sign-ins at /oauth/authorization once keys are sent\n* Skips unverified sessions, pairings, sign-ups and other auth methods\n* Keeps a metrics failure from failing the authorization\n\nCloses FXA-15508\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1798646197000,
+  "commit": "adf61aec54af39366ab263e6855bbef738a8c0ba",
+  "summary": "Merge pull request #21928 from mozilla/fxa-13382-remove-amplitude",
+  "description": "chore(metrics): remove the Amplitude emitters",
+  "timestamp": 1798647748000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
