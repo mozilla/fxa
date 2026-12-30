@@ -628,6 +628,10 @@ cs-sign-out-button = Logg ut
 # generally isn’t localized differently than "VPN".
 cs-scope-firefox-vpn = { -brand-firefox } sin innebygde VPN
 
+## DarkModeNotice component, shown in account settings the first time the device's dark theme applies
+
+dark-mode-notice-description = Sidene for { -product-mozilla-account } følger nå temainnstillingen på enheten din. Du kan endre temaet nederst på siden.
+
 ## Data collection section
 
 dc-heading = Datainnsamling og -bruk

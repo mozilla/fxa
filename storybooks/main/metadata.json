@@ -1,8 +1,8 @@
 {
-  "commit": "2c0b8bb01b4bed8ddcf0b1898e03a2e6141d74ca",
-  "summary": "feat(admin-panel): add a read-only account timeline page (#22144)",
-  "description": "Because:\n\n* Support must join account history and email history by hand.\n* The team wants feedback without a change to Account Search.\n\nThis commit:\n\n* Adds a read-only /account-timeline page and its nav link.\n* Merges security events, emails and bounces into one list.\n* Gives each busy network, admin actions and email a lane.\n* Lets both pages share the account search form.\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1798588159000,
+  "commit": "74bf81a6ef995c50c3e70a42fbdefcdf5676ad7f",
+  "summary": "chore(deps): bump ua-parser-js from 1.0.35 to 1.0.42 (#22146)",
+  "description": "Bumps [ua-parser-js](https://github.com/faisalman/ua-parser-js) from 1.0.35 to 1.0.42.\n- [Release notes](https://github.com/faisalman/ua-parser-js/releases)\n- [Changelog](https://github.com/faisalman/ua-parser-js/blob/master/CHANGELOG.md)\n- [Commits](https://github.com/faisalman/ua-parser-js/compare/1.0.35...1.0.42)\n\n---\nupdated-dependencies:\n- dependency-name: ua-parser-js\n  dependency-version: 1.0.42\n  dependency-type: direct:production\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>",
+  "timestamp": 1798600686000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",

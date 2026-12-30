@@ -471,6 +471,9 @@ cs-sign-out-button = Logg ut
 cs-scope-firefox-vpn = { -brand-firefox } sin innebygde VPN
 
 
+dark-mode-notice-description = Sidene for { -product-mozilla-account } følger nå temainnstillingen på enheten din. Du kan endre temaet nederst på siden.
+
+
 dc-heading = Datainnsamling og -bruk
 dc-subheader-moz-accounts = { -product-mozilla-accounts }
 dc-subheader-ff-browser = { -brand-firefox }-nettleser
