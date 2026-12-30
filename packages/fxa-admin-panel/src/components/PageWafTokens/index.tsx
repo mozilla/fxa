@@ -85,7 +85,10 @@ const WafTokenRow = ({
       <td className="p-2">
         {rpName ?? <span className="text-grey-400">—</span>}
       </td>
-      <td className="p-2">{getFormattedDate(token.createdAt)}</td>
+      {/* An older admin server omits updatedAt */}
+      <td className="p-2">
+        {getFormattedDate(token.updatedAt || token.createdAt)}
+      </td>
       <td className="p-2 whitespace-nowrap">
         <Guard features={[AdminPanelFeature.ManageWafTokens]}>
           <button className={btnClass} onClick={handleRotate}>
@@ -380,7 +383,7 @@ export const PageWafTokens = () => {
                   <th className="p-2">Name</th>
                   <th className="p-2">Token</th>
                   <th className="p-2">Linked RP</th>
-                  <th className="p-2">Created</th>
+                  <th className="p-2">Last updated</th>
                   <th className="p-2">Actions</th>
                 </tr>
               </thead>

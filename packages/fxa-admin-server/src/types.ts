@@ -384,6 +384,8 @@ export interface WafBypassTokenDto {
   /** null for standalone tokens not tied to an OAuth client (e.g. FxA itself) */
   clientId: string | null;
   createdAt: number;
+  /** set on create and on each rotate */
+  updatedAt: number;
 }
 
 export interface WafBypassTokenCreateDto {
