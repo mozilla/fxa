@@ -136,7 +136,7 @@ not-found-loyalty-discount-button-back-to-subscriptions = Aboneliklere dön
 interstitial-offer-error-subscription-not-found-heading = Etkin bir abonelik bulamadık
 interstitial-offer-error-subscription-not-found-message = Bu abonelik artık etkin olmayabilir.
 interstitial-offer-error-customer-mismatch-heading = Bu abonelik sizin hesabınıza bağlı değil
-interstitial-offer-error-customer-mismatch-message = Doğru hesapta oturum açtığınızı kontrol edin. Yardıma ihtiyacınız varsa destek ekibiyle iletişime geçin.
+interstitial-offer-error-customer-mismatch-message = Doğru hesapla giriş yaptığınızdan emin olun. Yardıma ihtiyacınız varsa destek ekibiyle iletişime geçin.
 interstitial-offer-error-general-heading = Teklif mevcut değil
 interstitial-offer-error-general-message = Bu teklif şu anda mevcut değil.
 interstitial-offer-error-button-back-to-subscriptions = Aboneliklere dön
@@ -156,6 +156,7 @@ subscription-management-jump-to-heading = Atla
 subscription-management-nav-free-trials = Ücretsiz denemeler
 subscription-management-nav-payment-details = Ödeme ayrıntıları
 subscription-management-nav-active-subscriptions = Aktif abonelikler
+subscription-management-nav-explore-products = { -brand-mozilla } ürünlerini keşfedin
 subscription-management-payment-details-heading = Ödeme ayrıntıları
 subscription-management-email-label = E-posta
 subscription-management-credit-balance-label = Kredi bakiyesi
@@ -186,6 +187,20 @@ subscription-management-iap-sub-expires-on-expiry-date = Son geçerlilik tarihi:
 # $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscription-management-button-manage-subscription-aria = { $productName } aboneliğini yönet
 subscription-management-button-manage-subscription-1 = Abonelikleri yönet
+# Heading for a section that lists other Mozilla products the customer can explore
+subscription-management-explore-products-heading = { -brand-mozilla } ürünlerini keşfedin
+# Accessible label for the list of Mozilla products the customer can explore
+subscription-management-explore-products-aria = Keşfedilecek { -brand-mozilla } ürünleri
+subscription-management-explore-vpn-name = { -product-mozilla-vpn }
+subscription-management-explore-vpn-description = Güvenli bir internet bağlantısı için 30’dan fazla ülkedeki sunucularla internette gezinin, video izleyin ve işlerinizi halledin.
+subscription-management-explore-vpn-button = { -product-mozilla-vpn }’i keşfet
+subscription-management-explore-relay-name = { -product-firefox-relay }
+subscription-management-explore-relay-description = Gerçek e-posta adresinizi gizleyerek gelen kutunuzu koruyun.
+subscription-management-explore-relay-button = { -product-firefox-relay }’i keşfet
+subscription-management-explore-mdn-plus-name = { -product-mdn-plus }
+subscription-management-explore-mdn-plus-description = Geliştiriciler için, geliştiriciler tarafından hazırlanan kaynaklar. { -product-mdn }’i destekleyin; koleksiyonlar, bildirimler ve oyun alanlarıyla kişiselleştirin.
+# Button that links to the MDN Plus page, where people can support MDN
+subscription-management-explore-mdn-plus-button = { -product-mdn }’i destekle
 error-payment-method-banner-title-expired-card = Kartın süresi dolmuş
 error-payment-method-banner-message-add-new-card = Aboneliklerinizde kesinti olmaması için yeni bir kart veya ödeme yöntemi ekleyin.
 error-payment-method-banner-label-update-payment-method = Ödeme yöntemini güncelle
@@ -502,6 +517,8 @@ subscription-content-expires-on-expiry-date = Son geçerlilik tarihi: { $date }
 subscription-content-next-bill = Sonraki fatura • { $billedOnDate }
 subscription-content-next-bill-with-tax-1 = { $nextInvoiceTotal } + { $taxDue } vergi
 subscription-content-next-bill-no-tax-1 = { $nextInvoiceTotal }
+subscription-content-button-stay-subscribed = Aboneliğimi sürdür
+    .aria-label = { $productName } aboneliğimi sürdür
 subscription-content-button-cancel-subscription = Aboneliği iptal et
     .aria-label = { $productName } aboneliğinizi iptal edin
 # Link to the terms and restrictions for a coupon offer.

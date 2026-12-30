@@ -141,11 +141,17 @@ firefox-promo-banner-switch-cta = Aldatu { -brand-firefox }(e)ra
 
 
 footer-nav-label = Oina
+footer-nav-label-auth = Laguntza eta iritzia
+footer-mozilla-link = { -brand-mozilla }
 footer-help-link = Laguntza
-footer-preferences-button = Hizkuntza eta itxura
-footer-preferences-button-language = Hizkuntza
+footer-feedback-link = Iritzia
+footer-privacy-notice = Pribatutasun-oharra
 footer-preferences-button-theme = Itxura
-footer-theme-legend = Itxura
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] Sistemaren lehenetsia (iluna)
+       *[light] Sistemaren lehenetsia (argia)
+    }
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -243,8 +249,6 @@ signin-recovery-code-image-description =
     .aria-label = Ezkutuko testua duen dokumentua.
 signin-totp-code-image-label =
     .aria-label = Ezkutuko 6 digituko kodea duen gailua.
-security-shield-aria-label =
-    .aria-label = Kontua berreskuratzeko gako bat irudikatzeko irudia.
 recovery-key-image-aria-label =
     .aria-label = Kontua berreskuratzeko gako bat irudikatzeko irudia.
 password-image-aria-label =
@@ -257,12 +261,10 @@ recovery-phone-image-description =
     .aria-label = Testu-mezu bidez kode bat jasotzen duen gailu mugikorra.
 recovery-phone-code-image-description =
     .aria-label = Gailu mugikor batean jasotako kodea.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Telefono mugikorra SMS testu-mezuen gaitasunak dituena
-backup-authentication-codes-image-aria-label =
-    .aria-label = Gailuaren pantaila kodeekin
-sync-clouds-image-aria-label =
-    .aria-label = Hodeiak sinkronizatzeko ikono batekin
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Sinkronizazioaren ikonoa
+add-devices-platforms-image-aria-label =
+    .aria-label = Plataformen artean konektatutako gailuak
 confetti-falling-image-aria-label =
     .aria-label = Konfeti biziduna erortzen
 vpn-welcome-image-aria-label =
@@ -325,6 +327,7 @@ pair-unsupported-hint-step-sign-in = <b>Hasi saioa</b>, gero eskaneatu kodea
 pair-unsupported-hint-learn-more-link = Argibide gehiago
 
 
+password-strength-balloon-heading = Pasahitzaren betebeharrak
 password-strength-long-instruction = Hautatu aurretik beste guneetan erabili ez duzun pasahitz sendo bat. Ziurtatu segurtasun-eskakizunak betetzen dituela:
 password-strength-short-instruction = Hautatu pasahitz sendoa:
 password-strength-inline-min-length = Gutxienez 8 karaktere
@@ -332,6 +335,8 @@ password-strength-inline-not-email = Ezin da zure helbide elektronikoa izan
 password-strength-inline-not-common = Ezin da askotan erabilitako pasahitza izan
 password-strength-inline-confirmed-must-match = Berrespena pasahitz berriarekin bat dator
 password-strength-inline-passwords-match = Pasahitzak bat datoz
+password-requirement-met = { $requirement }, eskakizuna kbeteta
+password-requirement-not-met = { $requirement }, eskakizunak bete gabe
 
 
 promo-qr-mobile-heading = Zure telefonoa. Zure arauak.
@@ -474,6 +479,9 @@ cs-sign-out-button = Amaitu saioa
 cs-scope-firefox-vpn = { -brand-firefox }(r)en integratutako VPNa
 
 
+dark-mode-notice-description = { -product-mozilla-account } orriek zure gailuaren itxuraren hobespena kontuan hartzen dute orain. Orriaren beheko aldean alda dezakezu itxura.
+
+
 dc-heading = Datuen bilketa eta erabilera
 dc-subheader-moz-accounts = { -product-mozilla-accounts }
 dc-subheader-ff-browser = { -brand-firefox } nabigatzailea
@@ -489,6 +497,7 @@ dc-subheader-synced-data = Sinkronizatutako datuak
 dc-synced-data-content = Ezabatu { -brand-mozilla }(r)en zerbitzarietan biltegiratuta dauden sinkronizatutako datuak. Honek ez ditu zure gailuetako datuak automatikoki ezabatuko edo sinkronizazioa desaktibatuko. Gailu honetan sinkronizatzen dena kudeatzeko, <accountSettingsLink>zoaz Kontua eta sinkronizazioa</accountSettingsLink> atalera { -brand-firefox }(r)en ezarpenetan.
 dc-synced-data-delete-button = Ezabatu sinkronizatutako datuak
 drop-down-menu-title-2 = { -product-mozilla-account } menua
+drop-down-menu-account-title = Kontua
 drop-down-menu-signed-in-as-v2 = Saioa hasita:
 drop-down-menu-sign-out = Amaitu saioa
 drop-down-menu-sign-out-error-2 = Barkatu, arazo bat gertatu da zure saioa amaitzean

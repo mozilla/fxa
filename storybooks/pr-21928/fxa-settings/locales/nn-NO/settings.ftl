@@ -128,16 +128,26 @@ firefox-promo-banner-switch-cta = Byt til { -brand-firefox }
 
 # Accessible name of the navigation landmark that holds the footer links
 footer-nav-label = Botntekst
+# Accessible name of the navigation landmark that holds the Help and Feedback links on sign-in and sign-up pages
+footer-nav-label-auth = Hjelp og tilbakemelding
+# Hidden name of the footer link to mozilla.org. A screen reader says it in place of the Mozilla logo.
+footer-mozilla-link = { -brand-mozilla }
 # Link to the Mozilla accounts help site
 footer-help-link = Hjelp
-# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
-footer-preferences-button = Språk og tema
-# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
-footer-preferences-button-language = Språk
-# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+# Link to Mozilla Connect, a site where people share ideas and feedback about Mozilla products
+footer-feedback-link = Tilbakemelding
+# Link to the Mozilla privacy notice for websites
+footer-privacy-notice = Personvernfråsegn
+# Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = Tema
-# Label for the group of theme choices: System, Light, Dark
-footer-theme-legend = Tema
+# Theme menu choice that follows the operating system setting. The text in parentheses is the theme the system is using now.
+# Variables:
+#   $currentTheme (String) - the theme the operating system is using: "light" or "dark"
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] Systemstandard (mørkt)
+       *[light] Systemstandard (lyst)
+    }
 
 ## FormPasswordInlineCriteria
 
@@ -267,10 +277,6 @@ signin-recovery-code-image-description =
     .aria-label = Dokument som inneheld skjult tekst.
 signin-totp-code-image-label =
     .aria-label = Ei eining med ein skjult 6-sifra kode.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Illustrasjon som representerer ein kontogjenopprettingsnøkkel.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Illustrasjon som representerer ein kontogjenopprettingsnøkkel.
@@ -284,12 +290,11 @@ recovery-phone-image-description =
     .aria-label = Mobileining som får ein tekstmeldingskode
 recovery-phone-code-image-description =
     .aria-label = Kode motteken på ei mobil eining.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Mobileining med tekstmeldingsfunksjonar
-backup-authentication-codes-image-aria-label =
-    .aria-label = Einingsskjerm med kodar
-sync-clouds-image-aria-label =
-    .aria-label = Skyer med eit synkroniseringsikon
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Synkroniseringsikon
+# Used for an illustration of a laptop, tablet and phone, each showing a different operating system logo.
+add-devices-platforms-image-aria-label =
+    .aria-label = Einingar kopla til på tvers av plattformer
 confetti-falling-image-aria-label =
     .aria-label = Animert fallande konfetti
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -398,6 +403,8 @@ pair-unsupported-hint-learn-more-link = Les meir
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Passordkrav
 password-strength-long-instruction = Vel eit sterkt passord du ikkje har brukt på andre nettstadar. Sørg for at det oppfyller tryggingskrava:
 password-strength-short-instruction = Vel eit sterkt passord:
 password-strength-inline-min-length = Minst 8 teikn
@@ -405,6 +412,12 @@ password-strength-inline-not-email = Ikkje di e-postadresse
 password-strength-inline-not-common = Ikkje eit vanleg brukt passord
 password-strength-inline-confirmed-must-match = Stadfesting samsvarar med det nye passordet
 password-strength-inline-passwords-match = Passorda samsvarar
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-met = { $requirement }, oppfylt
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-not-met = { $requirement }, ikkje oppfylt
 
 ## PromoQrMobile component
 ## Promotional aside encouraging users to download the Firefox mobile app via QR code.
@@ -617,6 +630,10 @@ cs-sign-out-button = Logg ut
 # generally isn’t localized differently than "VPN".
 cs-scope-firefox-vpn = Innebygd VPN frå { -brand-firefox }
 
+## DarkModeNotice component, shown in account settings the first time the device's dark theme applies
+
+dark-mode-notice-description = Sidene for { -product-mozilla-account } følgjer no temainnstillinga på eininga di. Du kan endre temaet nedst på sida.
+
 ## Data collection section
 
 dc-heading = Datainnsamling og bruk
@@ -632,8 +649,12 @@ dc-learn-more = Les meir
 ## Synced data row
 
 dc-subheader-synced-data = Synkroniserte data
+# <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
+dc-synced-data-content = Slett synkroniserte data som er lagra på { -brand-mozilla } serverane sine. Dette vil ikkje automatisk slette data på einingane dine eller slå av synkronisering. For å behandle kva som blir synkronisert på denne eininga, <accountSettingsLink>gå til «Konto og synkroniser»</accountSettingsLink> i { -brand-firefox } Innstillingar.
 dc-synced-data-delete-button = Slett synkroniserte data
 drop-down-menu-title-2 = { -product-mozilla-account }-meny
+# Title at the top of the account menu when it fills the screen on small devices
+drop-down-menu-account-title = Konto
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
 drop-down-menu-signed-in-as-v2 = Innlogga som
@@ -655,6 +676,7 @@ delete-sync-data-confirm-pwd-submit-button = Hald fram
 
 delete-sync-data-step-2 = Steg 2 av 2
 delete-sync-data-heading = Slette synkroniserte data?
+delete-sync-data-content = Dette slettar dei synkroniserte dataa dine frå serverane til { -brand-mozilla }, ikkje frå einingane dine. Viss synkronisering er aktivert, blir dataa dine synkroniserte tilbake til serverane til { -brand-mozilla }. Synkronisering held fram same kvar du er logga på.
 # $deviceName (String) - the name of the device the user is currently using
 delete-sync-data-this-device = { $deviceName } (denne eininga)
 # Shown in place of a device name when the device didn't report one
@@ -878,6 +900,8 @@ modal-mfa-protected-confirm-button = Stadfest
 modal-mfa-protected-code-expired = Har koden gått ut?
 # Link to resend a new code to the user's email.
 modal-mfa-protected-resend-code-link = Send ny kode på e-post.
+# Error shown when the code is correct but the device clock is too far ahead of the server time.
+modal-mfa-protected-clock-skew-error = Klokka på eininga di er feil. Korriger dato og klokkeslett på eininga, og prøv deretter på nytt.
 
 ## Modal Verify Session
 
@@ -1032,6 +1056,12 @@ delete-account-delete-button-2 = Slett
 
 delete-sync-data-page-title = Slett synkroniserte data
 delete-sync-data-back-button-title = Tilbake til innstillingar
+# Shown in Settings after the user deletes their synced data and signs out of every device
+delete-sync-data-success = Dei synkroniserte dataa dine er sletta frå serverane til { -brand-mozilla }.
+# Shown in Settings after the user deletes their synced data but stays signed in on at least one device
+delete-sync-data-success-still-signed-in = Dei synkroniserte dataa dine er sletta frå serverane til { -brand-mozilla }. Dataa vil bli synkroniserte tilbake der du framleis er logga på.
+delete-sync-data-error = Vi klarte ikkje å slette dei synkroniserte dataa dine frå serverane til { -brand-mozilla }. Prøv på nytt seinare.
+delete-sync-data-sign-out-error = Dei synkroniserte dataa dine er sletta frå serverane til { -brand-mozilla }. Vi klarte ikkje å logge av enkelte einingar. Prøv på nytt seinare.
 
 ## Display name page
 
@@ -1053,6 +1083,7 @@ page-passkey-add-cancel = Avbryt
 ## Success / Error messages (shown in alert bar after returning to settings)
 
 page-passkey-add-success = Passnøkkel oppretta
+page-passkey-add-error-system-v3 = Klarte ikkje å fullføre oppsettet av passnøkkelen. Prøv på nytt seinare.
 
 ## Recent account activity
 ## All strings except title indicate an event that occurred from the user's account
@@ -1524,6 +1555,8 @@ auth-error-218 = Klarte ikkje å fjerne gjenopprettingstelefonen, manglar reserv
 auth-error-219 = Dette telefonnummeret er registrert med for mange kontoar. Prøv eit anna nummer.
 auth-error-224 = Fann ikkje passnøkkel
 auth-error-225 = Passnøkkelen er allereie registrert
+# "one" means one of the user's existing passkeys, which they can delete in account settings.
+auth-error-226-2 = Grensa for antal passnøklar er nådd. Slett ein for å opprette ein ny.
 auth-error-227 = Mislykka passnøkkelautentisering
 auth-error-228 = Mislykka registrering av passnøkkel
 auth-error-233 = For å opprette ein passnøkkel må du konfigurere skjermlås, PIN-kode, fingeravtrykk eller ansiktsgjenkjenning på eininga eller sikkerheitsnøkkelen. Prøv deretter på nytt.
@@ -1558,10 +1591,35 @@ oauth-error-1000 = Noko gjekk gale. Lat att fana og prøv på nytt.
 ## Passkey error messages
 ## Surfaced when a WebAuthn ceremony (registration or sign-in) fails.
 
+# Shown as a warning when the user cancels passkey setup, from the page or the browser prompt.
+passkey-registration-canceled-v3 = Oppsettet av passnøkkel vart avbrote. Prøv på nytt.
+# Shown as a warning when the browser prompt was dismissed, verification failed, or no authenticator was available.
+# Also shown as an error when the authenticator stopped responding partway through setup.
+passkey-registration-error-try-again = Klarte ikkje å fullføre oppsettet av passnøkkelen. Prøv på nytt.
+# Shown as a warning when the account already has passkeys and the browser prompt fails. Some browsers
+# report a duplicate passkey and a cancelled prompt the same way, so either may be the cause.
+# "Registered" means already saved to this Mozilla account. "This passkey" is the passkey that the
+# device or password manager already holds for the account.
+passkey-registration-error-not-allowed-existing-v2 = Klarte ikkje å fullføre oppsettet av passnøkkelen. Denne passnøkkelen er kanskje allereie registrert.
+# Shown as a warning when the browser prompt was left open until it expired.
+passkey-registration-error-timeout-v2 = Det oppstod et tidsavbrudd under oppsettet av passnøkkelen. Prøv på nytt.
+# Shown before setup starts, when the browser reports no passkey support.
+# "may" expresses uncertainty, not permission.
+passkey-registration-error-not-supported-v3 = Nettlesaren eller eininga di støttar kanskje ikkje passnøklar.
 # Link label appended after passkey-registration-error-not-supported-v3, opens a SUMO support article.
 passkey-registration-error-not-supported-link = Les meir
+# Shown when passkey setup fails and retrying is unlikely to help.
+passkey-registration-error-could-not-complete-v2 = Klarte ikkje å fullføre oppsettet av passnøkkelen.
 # Link label appended after a passkey setup error message, opens a SUMO support article.
 passkey-registration-error-could-not-complete-link = Les meir
+# Shown when this device already holds a passkey for this account.
+# "Registered" means already saved to this Mozilla account. "This passkey" is the passkey that the
+# device or password manager already holds for the account.
+passkey-registration-error-invalid-state-v2 = Klarte ikkje å fullføre oppsettet av passnøkkelen. Denne passnøkkelen er allereie registrert.
+# Shown when the chosen authenticator (for example, a security key or password manager) can’t meet the passkey requirements.
+# "Authenticator" means whatever stores the passkey (a device, security key, or password manager),
+# not an authenticator app that generates two-step authentication codes.
+passkey-registration-error-constraint-v2 = Klarte ikkje å fullføre oppsettet av passnøkkelen. Prøv på nytt med ei anna autentiseringsløysing.
 # Heading of the banner shown when passkey sign-in fails or is cancelled.
 passkey-authentication-trouble-heading = Klarte ikkje å logge inn med ein passnøkkel
 # Shown when a passkey sign-in doesn't complete. "Try again" means retry signing in with the
@@ -1572,6 +1630,13 @@ passkey-authentication-trouble-description = Prøv på nytt eller bruk ein annan
 passkey-authentication-trouble-link = Slik brukar du passnøklar
 # Shown in a warning (not error) banner when the passkey sign-in ceremony times out.
 passkey-authentication-error-timeout-v2 = Tidsavbrot ved pålogging med passnøkkel. Prøv på nytt.
+# Shown when the user tries to sign in with a passkey and the browser reports no passkey support.
+# "may" expresses uncertainty, not permission.
+passkey-authentication-error-not-supported-v3 = Nettlesaren eller eininga di støttar kanskje ikkje passnøklar.
+# Shown when the passkey the user picked no longer exists on their account
+# (for example, they deleted it in account settings but it is still on their device).
+# "method" means another sign-in option on the page, such as a password.
+passkey-authentication-error-not-found-v2 = Passnøkkelen vart ikkje gjenkjend. Prøv å logge inn med ein annan metode.
 
 ## Connect Another Device page
 
@@ -1612,6 +1677,9 @@ cookies-disabled-enable-prompt-2 = Slå på infokapslar og lokal lagring i nettl
 cookies-disabled-button-try-again = Prøv igjen
 # An external link going to: https://support.mozilla.org/kb/cookies-information-websites-store-on-your-computer
 cookies-disabled-learn-more = Les meir
+# Browser tab title for the page shown when cookies or local storage are disabled in the browser.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+cookies-disabled-page-title = Infokapslar og lokal lagring er påkravd
 
 ## Index / home page
 
@@ -1632,6 +1700,10 @@ index-email-input =
     .label = Skriv inn e-postadressa di
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
 index-account-delete-success = Kontoen er no sletta
+# When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
+index-delete-sync-data-success = Dei synkroniserte dataa dine er sletta frå serverane til { -brand-mozilla }.
+# Like index-delete-sync-data-success, shown when the user kept at least one other syncing device signed in
+index-delete-sync-data-success-still-signed-in = Dei synkroniserte dataa dine er sletta frå serverane til { -brand-mozilla }. Dataa vil bli synkroniserte tilbake der du framleis er logga på.
 # Displayed when users try to sign up for an account and their confirmation code email bounces
 index-email-bounced = Stadfestings e-posten din kom i retur. Feil i e-postadressa?
 
@@ -1665,9 +1737,30 @@ inline-recovery-key-setup-download-header = Sikre kontoen din
 inline-recovery-key-setup-download-subheader = Last ned og lagre han no
 inline-recovery-key-setup-download-info = Oppbevar denne nøkkelen ein stad du vil hugse - du vil ikkje kunne kome tilbake til denne sida seinare.
 inline-recovery-key-setup-hint-header = Tryggingstilråding
+# Browser tab title for the page where the user creates an account recovery key.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-key-setup-create-page-title = Opprett ein kontogjenopprettingsnøkkel
+# Browser tab title for the page where the user downloads their account recovery key.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-key-setup-download-page-title = Last ned kontogjenopprettingsnøkkelen
+# Browser tab title for the page where the user adds a hint for their account recovery key.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-key-setup-hint-page-title = Legg til eit hint for gjenopprettingsnøkkelen
 # Browser tab title for the page where the user chooses a recovery method during two-step authentication setup.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
 inline-recovery-setup-choice-page-title = Vel ein gjenopprettingsmetode
+# Browser tab title for the page where the user saves their backup authentication codes.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-download-codes-page-title = Lagre reservekodane dine
+# Browser tab title for the page where the user confirms one of their backup authentication codes.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-confirm-code-page-title = Stadfest ein reservekode
+# Browser tab title for the page where the user enters a phone number to use as a recovery phone.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-phone-number-page-title = Legg til ein gjenopprettingstelefon
+# Browser tab title for the page where the user enters the code sent to their recovery phone to confirm it.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+inline-recovery-setup-phone-code-page-title = Stadfest gjenopprettingstelefonen din
 # Browser tab title for the page confirming that two-step authentication is now on for the account.
 # Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
 inline-recovery-setup-complete-page-title = Tostegs-autentisering på
@@ -1780,6 +1873,9 @@ auth-totp-input-label = Skriv inn 6-sifra kode
 auth-totp-confirm-button = Stadfest
 # Error displayed in a tooltip when the form is submitted without a code
 auth-totp-code-required-error = Autentiseringskode påkravd
+# Browser tab title for the page where the user enters a two-step authentication code to continue pairing a device.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+auth-totp-page-title = Kople til med tostegs-autentisering
 
 ## WaitForSupp page - Part of the devide pairing flow
 ## Users see this page when they have started to pair a second (or more) device to their account
@@ -2162,6 +2258,9 @@ permissions-label-display-name = Visingsnamn
 permissions-label-avatar = Kontobilde
 permissions-continue-button = Hald fram
 permissions-cancel-button = Avbryt
+# Browser tab title for the page where the user reviews the profile information an app or service is asking to access.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+permissions-page-title = Gå gjennom løyve
 
 ## ForcePasswordChange page
 ## Users are sent here when suspicious activity on the account requires a new password before they can continue.
@@ -2252,6 +2351,9 @@ confirm-backup-code-reset-password-subheader = Skriv inn reserve-autentiseringsk
 confirm-backup-code-reset-password-instruction = Skriv inn ein av eingongskodane du lagra då du konfigurerte tostegs-autentisering
 # Link out to support article: https://support.mozilla.org/kb/what-if-im-locked-out-two-step-authentication
 confirm-backup-code-reset-password-locked-out-link = Er du sperra ute?
+# Browser tab title for the page where the user enters a backup authentication code to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+confirm-backup-code-reset-password-page-title = Nullstill passordet med ein reservekode
 
 ## Confirm Reset Password With Code
 
@@ -2269,6 +2371,9 @@ confirm-reset-password-otp-submit-button = Hald fram
 confirm-reset-password-otp-resend-code-button = Send koden på nytt
 # Link to cancel the password reset and sign in with a different account
 confirm-reset-password-otp-different-account-link = Bruk ein annan konto
+# Browser tab title for the page where the user enters the confirmation code emailed to them to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+confirm-reset-password-with-code-page-title = Sjekk e-posten din for å tilbakestille passordet ditt
 
 ## PasswordResetConfirmTotp Page
 
@@ -2279,6 +2384,9 @@ confirm-totp-reset-password-trouble-code = Har du poblem med å taste inn koden?
 confirm-totp-reset-password-confirm-button = Stadfest
 confirm-totp-reset-password-input-label-v2 = Skriv inn 6-sifra kode
 confirm-totp-reset-password-use-different-account = Bruk ein annan konto
+# Browser tab title for the page where the user enters a two-step authentication code to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+confirm-totp-reset-password-page-title = Tilbakestill passord med tostegs-autentisering
 
 ## ResetPassword start page
 
@@ -2300,6 +2408,9 @@ password-reset-flow-page-title = Tilbakestill passord
 reset-password-complete-header = Passordet ditt er tilbakestilt
 # $serviceName is a product name such as Monitor, Relay
 reset-password-confirmed-cta = Hald fram til { $serviceName }
+# Browser tab title for the page confirming that the user’s password was reset.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+reset-password-confirmed-page-title = Tilbakestilling av passord fullført
 
 ## Reset password recovery method page
 ## This page is shown to users when they are having trouble resetting their
@@ -2319,6 +2430,9 @@ password-reset-recovery-method-code-info =
 # Shown when a backend service fails and a code cannot be sent to the user's recovery phone.
 password-reset-recovery-method-send-code-error-heading = Det oppstod eit problem med å sende ein kode til gjenopprettingstelefonen din
 password-reset-recovery-method-send-code-error-description = Prøv igjen seinare eller bruk reserve-autentiseringskodane dine.
+# Browser tab title for the page where the user chooses a recovery method to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+password-reset-recovery-method-page-title = Tilbakestill passord med ein gjenopprettingsmetode
 
 ## ResetPasswordRecoveryPhone page
 
@@ -2340,6 +2454,9 @@ reset-password-recovery-phone-code-verification-error-heading = Det oppstod eit 
 reset-password-recovery-phone-general-error-description = Prøv igjen seinare.
 reset-password-recovery-phone-invalid-code-error-description = Koden er ugyldig eller utgått.
 reset-password-recovery-phone-invalid-code-error-link = Vil du bruke reserve-autentiseringskodar i staden?
+# Browser tab title for the page where the user enters a code sent to their recovery phone to reset their password.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+reset-password-recovery-phone-page-title = Tilbakestill passord med gjenopprettingstelefon
 reset-password-with-recovery-key-verified-page-title = Passordet er tilbakestilt
 reset-password-complete-new-password-saved = Nytt passord lagra!
 reset-password-complete-recovery-key-created = Ny kontogjenopprettingsnøkkel oppretta. Last ned og lagre han no.
@@ -2347,6 +2464,9 @@ reset-password-complete-recovery-key-download-info =
     Denne nøkkelen er viktig for
     datagjenoppretting viss du gløymer passordet ditt. <b>Last ned og lagre han sikkert
     no, sidan du ikkje vil få tilgang til denne sida igjen seinare.</b>
+# Browser tab title for the page where the user adds a hint for their new account recovery key.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+reset-password-with-recovery-key-verified-hint-page-title = Legg til eit hint for gjenopprettingsnøkkelen
 
 ## ServerError page
 ## Shown when the server fails to handle a request
@@ -2369,6 +2489,12 @@ complete-signin-error-header = Stadfestingsfeil
 # The user followed a signin confirmation link, but that link is expired and no longer valid
 signin-link-expired-header = Stadfestingslenka har gått ut
 signin-link-expired-message-2 = Lenka du klikka på har gått ut, eller er allereie brukt.
+# Browser tab title for the page shown when something went wrong while confirming a sign-in from an emailed link.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+complete-signin-error-page-title = Feil ved stadfesting av innlogging
+# Browser tab title for the page shown while a sign-in is being confirmed from an emailed link.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+complete-signin-validating-page-title = Stadfestar innlogging
 
 ## Signin page
 
@@ -2417,6 +2543,9 @@ report-signin-body = Du har fått e-post om forsøk på å få tillgang til kont
 report-signin-submit-button = Rapporter aktivitet
 report-signin-support-link = Kvifor skjer dette?
 report-signin-error = Beklagar, det oppstod eit problem med å sende inn rapporten.
+# Browser tab title for the page where the user can report a sign-in attempt to their account that they did not make.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+report-signin-page-title = Rapporter uautorisert innlogging
 signin-bounced-header = Beklagar. Vi har låst kontoen din.
 # $email (string) - The user's email.
 signin-bounced-message = E-poststadfestinga vi sende til { $email } kom i retur, og vi låste kontoen din for å verne { -brand-firefox }-dataa dine.
@@ -2491,6 +2620,12 @@ signup-passwordless-code-subheading = Registreringa går raskt om du brukar denn
 # Shown when a user with 2FA enabled tries to use passwordless flow
 # They are redirected to password signin instead
 signin-passwordless-totp-required = Tostegs-autentisering er aktivert på kontoen din. Logg inn med passordet ditt.
+# Browser tab title for the page where the user enters the confirmation code emailed to them to sign in to their account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-passwordless-code-page-title = Logg inn med e-postkode
+# Browser tab title for the page where the user enters the confirmation code emailed to them to sign up for an account.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signup-passwordless-code-page-title = Registrer deg med e-postkode
 
 ## Signin recovery method page
 ## This page is shown to users when they are having trouble signing in with
@@ -2510,6 +2645,9 @@ signin-recovery-method-code-info-v2 =
 # Shown when a backend service fails and a code cannot be sent to the user's recovery phone.
 signin-recovery-method-send-code-error-heading = Det oppstod eit problem med å sende ein kode til gjenopprettingstelefonen din
 signin-recovery-method-send-code-error-description = Prøv igjen seinare eller bruk reserve-autentiseringskodane dine.
+# Browser tab title for the page where the user chooses a recovery method to sign in when they cannot use their authenticator app.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-recovery-method-page-title = Logg på med ein gjenopprettingsmetode
 
 ## SigninRecoveryCode page
 ## Users are prompted to enter a backup authentication code
@@ -2536,6 +2674,9 @@ signin-recovery-code-required-error = Reserve-autentiseringskode påkravd
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
 signin-recovery-code-use-phone-failure = Det oppstod eit problem med å sende ein kode til gjenopprettingstelefonen din
 signin-recovery-code-use-phone-failure-description = Prøv igjen seinare.
+# Browser tab title for the page where the user enters a backup authentication code to sign in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-recovery-code-page-title = Logg inn med ein reservekode
 
 ## SigninRecoveryPhone page
 
@@ -2560,11 +2701,17 @@ signin-recovery-phone-invalid-code-error-link = Vil du bruke reserve-godkjenning
 # "Limits" refers to potential restrictions on how often a recovery phone number can be used for signing in within a given time period.
 # If limits are reached, users may have to use an alternate two-step authentication method or wait until the restriction period is over.
 signin-recovery-phone-success-message = Inlogga. Avgrensingar kan gjelde om du brukar gjenopprettingstelefonen din igjen.
+# Browser tab title for the page where the user enters a code sent to their recovery phone to sign in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-recovery-phone-page-title = Logg på med gjenopprettingstelefon
 
 ## Signin reported page: this page is shown when a user receives an email notifying them of a new account signin, and the user clicks a button indicating that the signin was not them so that we know it was someone trying to break into their account.
 
 signin-reported-header = Takk før vaktsemda di
 signin-reported-message = Teamet vårt er varsla. Rapportar som denne hjelper oss med å avverja inntrengarar.
+# Browser tab title for the page confirming the user reported a sign-in attempt that was not them.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-reported-page-title = Innlogging rapportert
 
 ## SigninTokenCode page
 ## Users see this page during the signin process. In this instance, the confirmation code is
@@ -2596,6 +2743,9 @@ signin-token-code-resend-error = Noko gjekk gale. Klarte ikkje å sende ein ny k
 # tab. Firefox will attempt to send the user back to their original tab to use an email mask after
 # they successfully sign in or sign up for a Mozilla account to receive a free email mask.
 signin-token-code-instruction-desktop-relay = { -brand-firefox } vil prøve å sende deg tilbake for å bruke eit e-postalias etter at du har logga på.
+# Browser tab title for the page where the user enters the confirmation code emailed to them to confirm a sign-in.
+# Shown in the browser tab, followed by “– Mozilla accounts”. Keep it short, since tabs cut off long titles.
+signin-token-code-page-title = Stadfest innlogging med e-postkode
 
 ## SigninTOTPCode page
 ## TOTP (time-based one-time password) is a form of two-factor authentication (2FA).

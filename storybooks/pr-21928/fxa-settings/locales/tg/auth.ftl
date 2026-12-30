@@ -170,6 +170,12 @@ fraudulentAccountDeletion-contact = Агар шумо ягон савол дош
 # Variables:
 #  $mozillaSupportUrl (String) - Link to https://support.mozilla.org
 fraudulentAccountDeletion-contact-plaintext = Агар шумо ягон савол дошта бошед, лутфан, бо дастаи дастгирии мо дар тамос шавед: { $mozillaSupportUrl }
+freeTrialEndingReminder-content-charge-discount-2 = Тахфиф
+freeTrialEndingReminder-content-charge-tax-2 = Андоз
+freeTrialEndingReminder-content-closing = Бо эҳтиром,
+# Variables:
+#   $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
+freeTrialEndingReminder-content-signature = Дастаи «{ $productName }»
 #  Variables:
 #  $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscriptionAccountDeletion-subject = Обунаи шумо ба «{ $productName }» бекор карда шуд

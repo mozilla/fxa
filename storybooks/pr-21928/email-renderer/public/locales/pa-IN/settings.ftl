@@ -236,10 +236,6 @@ signin-recovery-code-image-description =
     .aria-label = ਦਸਤਾਵੇਜ਼, ਜਿਸ ਵਿੱਚ ਲੁਕਵੀ ਲਿਖਤ ਹੈ।
 signin-totp-code-image-label =
     .aria-label = ਲੁਕੋਏ 6-ਅੰਕ ਕੋਡ ਨਾਲ ਡਿਵਾਈਸ
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = ਖਾਤਾ ਰਿਕਵਰੀ ਕੁੰਜੀ ਦਰਸਾਉਣ ਵਾਸਤੇ ਮਿਸਾਲ ਹੈ।
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = ਖਾਤਾ ਰਿਕਵਰੀ ਕੁੰਜੀ ਦਰਸਾਉਣ ਵਾਸਤੇ ਮਿਸਾਲ ਹੈ।
@@ -253,12 +249,6 @@ recovery-phone-image-description =
     .aria-label = ਮੋਬਾਈਲ ਡਿਵਾਈਸ, ਜਿਸ ਉੱਤੇ ਟੈਕਸਟ ਸੁਨੇਹੇ ਰਾਹੀਂ ਕੋਡ ਪ੍ਰਾਪਤ ਕੀਤਾ।
 recovery-phone-code-image-description =
     .aria-label = ਮੋਬਾਈਲ ਡਿਵਾਈਸ ਉੱਤੇ ਕੋਡ ਮਿਲਿਆ।
-backup-recovery-phone-image-aria-label =
-    .aria-label = SMS ਲਿਖਤ ਸੁਨੇਹੇ ਲੈਣ ਵਾਲਾ ਮੋਬਾਈਲ ਡਿਵਾਈਸ
-backup-authentication-codes-image-aria-label =
-    .aria-label = ਕੋਡਾਂ ਨਾਲ ਡਿਵਾਈਸ ਸਕਰੀਨ
-sync-clouds-image-aria-label =
-    .aria-label = ਸਿੰਕ ਆਈਕਾਨ ਨਾਲ ਕਲਾਉਡ
 sync-devices-image-aria-label =
     .aria-label = ਡੈਸਕਟਾਪ ਬਰਾਊਜ਼ਰ ਵਿੰਡੋ ਅਤੇ ਮੋਬਾਈਲ ਫ਼ੋਨ ਦੋਵੇਂ { -brand-firefox } ਮਾਸਕੌਟ ਨਾਲ ਸਿੰਕ ਹੋ ਰਹੇ ਹਨ।
 # Aria label for the Firefox logo and wordmark shown together as a brand lockup
@@ -355,6 +345,8 @@ pair-unsupported-hint-learn-more-link = ਹੋਰ ਜਾਣੋ
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = ਪਾਸਵਰਡ ਲਈ ਜ਼ਰੂਰਤਾਂ
 password-strength-short-instruction = ਕੋਈ ਮਜ਼ਬੂਤ ਪਾਸਵਰਡ ਚੁਣੋ:
 password-strength-inline-min-length = ਘੱਟੋ-ਘੱਟ 8 ਅੱਖਰ
 password-strength-inline-not-email = ਤੁਹਾਡਾ ਈਮੇਲ ਸਿਰਨਾਵਾਂ ਨਹੀਂ ਹੈ

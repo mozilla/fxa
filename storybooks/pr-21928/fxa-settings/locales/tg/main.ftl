@@ -190,8 +190,6 @@ signin-recovery-code-image-description =
     .aria-label = Ҳуҷҷате, ки дорои матни ноаён мебошад.
 signin-totp-code-image-label =
     .aria-label = Дастгоҳе, ки дорои рамзи 6-рақамаи ноаён мебошад.
-security-shield-aria-label =
-    .aria-label = Тасвир барои муаррифӣ кардани калиди барқарорсозии ҳисоб.
 recovery-key-image-aria-label =
     .aria-label = Тасвир барои муаррифӣ кардани калиди барқарорсозии ҳисоб.
 password-image-aria-label =
@@ -204,12 +202,6 @@ recovery-phone-image-description =
     .aria-label = Дастгоҳи мобилие, ки рамзро тавассути паёми матнӣ қабул мекунад.
 recovery-phone-code-image-description =
     .aria-label = Рамзе, ки дар дастгоҳи мобилӣ қабул карда шуд.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Дастгоҳи мобилӣ бо имкониятҳои интиқоли паёмҳои матнии «SMS»
-backup-authentication-codes-image-aria-label =
-    .aria-label = Экрани дастгоҳ бо рамзҳо
-sync-clouds-image-aria-label =
-    .aria-label = Абрҳо бо нишонаи ҳамоҳангсозӣ
 
 
 inline-recovery-key-setup-signed-in-firefox-2 = Шумо ба «{ -brand-firefox }» ворид шудаед.
@@ -241,6 +233,7 @@ report-signin-link-damaged-header = Пайванд вайрон шуд
 remember-password-signin-link = Ворид шудан
 
 
+password-strength-balloon-heading = Талаботи ниҳонвожа
 password-strength-inline-passwords-match = Ниҳонвожаҳо мувофиқат мекунанд
 
 

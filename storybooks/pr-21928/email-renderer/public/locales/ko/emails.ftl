@@ -272,6 +272,13 @@ postAddPasskey-sync-note = 주의하세요, 여전히 { -brand-firefox } 동기�
 postAddPasskey-learn-more = 더 알아보기
 postAddPasskey-requested-from = 다음에서 요청함:
 postAddPasskey-action = 계정 관리
+postAddPassword-subject = 비밀번호 생성됨
+postAddPassword-preview = 이제 비밀번호로 로그인할 수 있습니다
+postAddPassword-title = 비밀번호 생성 완료
+postAddPassword-description = 이제 비밀번호로 { -product-mozilla-account }에 로그인할 수 있습니다.
+# Colon is followed by user device info on a separate line (e.g., "Firefox Nightly on Mac OSX 10.11")
+postAddPassword-requested-from = 다음에서 요청함:
+postAddPassword-action = 계정 관리
 postAddRecoveryPhone-subject = 복구 전화번호가 추가됨
 postAddRecoveryPhone-preview = 2단계 인증으로 보호되는 계정
 postAddRecoveryPhone-title-v2 = 복구 전화번호를 추가했습니다.

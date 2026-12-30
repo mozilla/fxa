@@ -3,6 +3,14 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 
+## Badge component
+## A small inline label for a short status or descriptor.
+
+# Label of a badge that marks a feature as in beta
+badge-beta = Beta 測試版
+# Label of a badge that marks a feature as new
+badge-new = 新功能
+
 ## Banner component
 
 resend-code-success-banner-heading = 已將新代碼寄送到您的信箱。
@@ -108,16 +116,26 @@ firefox-promo-banner-switch-cta = 改用 { -brand-firefox }
 
 # Accessible name of the navigation landmark that holds the footer links
 footer-nav-label = 頁尾
+# Accessible name of the navigation landmark that holds the Help and Feedback links on sign-in and sign-up pages
+footer-nav-label-auth = 說明與意見回饋
+# Hidden name of the footer link to mozilla.org. A screen reader says it in place of the Mozilla logo.
+footer-mozilla-link = { -brand-mozilla }
 # Link to the Mozilla accounts help site
 footer-help-link = 說明
-# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
-footer-preferences-button = 語言與佈景主題
-# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
-footer-preferences-button-language = 語言
-# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+# Link to Mozilla Connect, a site where people share ideas and feedback about Mozilla products
+footer-feedback-link = 意見回饋
+# Link to the Mozilla privacy notice for websites
+footer-privacy-notice = 隱私權公告
+# Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = 佈景主題
-# Label for the group of theme choices: System, Light, Dark
-footer-theme-legend = 佈景主題
+# Theme menu choice that follows the operating system setting. The text in parentheses is the theme the system is using now.
+# Variables:
+#   $currentTheme (String) - the theme the operating system is using: "light" or "dark"
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] 系統預設（暗色）
+       *[light] 系統預設（亮色）
+    }
 
 ## FormPasswordInlineCriteria
 
@@ -247,10 +265,6 @@ signin-recovery-code-image-description =
     .aria-label = 包含隱藏文字的文件。
 signin-totp-code-image-label =
     .aria-label = 包含隱藏六位數安全碼的裝置。
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = 表示帳號救援金鑰的插圖。
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = 表示帳號救援金鑰的插圖。
@@ -264,12 +278,11 @@ recovery-phone-image-description =
     .aria-label = 透過簡訊收到驗證碼的行動裝置。
 recovery-phone-code-image-description =
     .aria-label = 在行動裝置上收到的驗證碼。
-backup-recovery-phone-image-aria-label =
-    .aria-label = 可收發簡訊的行動裝置
-backup-authentication-codes-image-aria-label =
-    .aria-label = 裝置畫面中顯示驗證碼
-sync-clouds-image-aria-label =
-    .aria-label = 雲端同步圖示
+sync-clouds-image-aria-label-v2 =
+    .aria-label = 同步圖示
+# Used for an illustration of a laptop, tablet and phone, each showing a different operating system logo.
+add-devices-platforms-image-aria-label =
+    .aria-label = 跨平台連線的裝置
 confetti-falling-image-aria-label =
     .aria-label = 射出紙花的動畫
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -378,6 +391,8 @@ pair-unsupported-hint-learn-more-link = 更多資訊
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = 密碼要求
 password-strength-long-instruction = 請使用您從未使用過的、足夠強大的密碼。密碼應符合下列安全性要求：
 password-strength-short-instruction = 使用較強的密碼：
 password-strength-inline-min-length = 至少八個字元長
@@ -385,6 +400,12 @@ password-strength-inline-not-email = 不可以與您的電子郵件地址相同
 password-strength-inline-not-common = 不可以是常見的密碼
 password-strength-inline-confirmed-must-match = 再次輸入的密碼與新密碼相符
 password-strength-inline-passwords-match = 密碼符合
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-met = { $requirement }，符合
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-not-met = { $requirement }，不符合
 
 ## PromoQrMobile component
 ## Promotional aside encouraging users to download the Firefox mobile app via QR code.
@@ -593,6 +614,10 @@ cs-sign-out-button = 登出
 # generally isn’t localized differently than "VPN".
 cs-scope-firefox-vpn = { -brand-firefox } 內建的 VPN 功能
 
+## DarkModeNotice component, shown in account settings the first time the device's dark theme applies
+
+dark-mode-notice-description = 現在起，{ -product-mozilla-account }的頁面亮暗配色，會依照您裝置的佈景主題偏好設定來顯示。您可以在頁面底部變更佈景主題。
+
 ## Data collection section
 
 dc-heading = 資料收集與使用
@@ -612,6 +637,8 @@ dc-subheader-synced-data = 同步資料
 dc-synced-data-content = 刪除儲存在 { -brand-mozilla } 伺服器上的同步資料。此操作不會刪除您裝置上的資料，也不會關閉同步功能。若要管理此裝置要同步的內容，請前往 { -brand-firefox } 設定中的<accountSettingsLink>帳號與同步</accountSettingsLink>。
 dc-synced-data-delete-button = 刪除同步的資料
 drop-down-menu-title-2 = { -product-mozilla-account } 選單
+# Title at the top of the account menu when it fills the screen on small devices
+drop-down-menu-account-title = 帳號
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
 drop-down-menu-signed-in-as-v2 = 已登入為
@@ -1032,6 +1059,7 @@ page-passkey-add-cancel = 取消
 ## Success / Error messages (shown in alert bar after returning to settings)
 
 page-passkey-add-success = 已建立 Passkey
+page-passkey-add-error-system-v3 = 無法完成 Passkey 設定，請稍後再試。
 
 ## Recent account activity
 ## All strings except title indicate an event that occurred from the user's account
@@ -1390,6 +1418,8 @@ se-remove-email =
 se-refresh-email =
     .title = 重新整理電子郵件地址
 se-unverified-2 = 未確認
+# Badge shown next to a secondary email that is not confirmed yet
+se-unverified-3 = 未確認
 se-resend-code-2 = 需要驗證帳號。若未收到驗證信或跑到垃圾信件匣，可<button>點此重寄驗證碼</button>。
 # Button to make secondary email the primary
 se-make-primary = 設為主要信箱
@@ -1484,6 +1514,8 @@ auth-error-218 = 未建立備用驗證碼，無法移除救援電話驗證號碼
 auth-error-219 = 此電話號碼已用於註冊太多帳號，請改用其他號碼。
 auth-error-224 = 找不到 Passkey
 auth-error-225 = Passkey 已經註冊
+# "one" means one of the user's existing passkeys, which they can delete in account settings.
+auth-error-226-2 = 已達 Passkey 數量上限。請先刪除一把，再建立新的 Passkey。
 auth-error-227 = Passkey 驗證失敗
 auth-error-228 = Passkey 註冊失敗
 auth-error-233 = 要建立 Passkey，請先在您的裝置或安全金鑰設定 PIN 碼、指紋或臉孔辨識等螢幕鎖定方式，然後再試一次。
@@ -1518,10 +1550,35 @@ oauth-error-1000 = 有些東西不對勁，請關閉此分頁再試一次。
 ## Passkey error messages
 ## Surfaced when a WebAuthn ceremony (registration or sign-in) fails.
 
+# Shown as a warning when the user cancels passkey setup, from the page or the browser prompt.
+passkey-registration-canceled-v3 = Passkey 設定已取消，請再試一次。
+# Shown as a warning when the browser prompt was dismissed, verification failed, or no authenticator was available.
+# Also shown as an error when the authenticator stopped responding partway through setup.
+passkey-registration-error-try-again = 無法完成 Passkey 設定，請再試一次。
+# Shown as a warning when the account already has passkeys and the browser prompt fails. Some browsers
+# report a duplicate passkey and a cancelled prompt the same way, so either may be the cause.
+# "Registered" means already saved to this Mozilla account. "This passkey" is the passkey that the
+# device or password manager already holds for the account.
+passkey-registration-error-not-allowed-existing-v2 = 無法完成 Passkey 設定，此 Passkey 可能已經註冊過。
+# Shown as a warning when the browser prompt was left open until it expired.
+passkey-registration-error-timeout-v2 = Passkey 設定逾時，請重試。
+# Shown before setup starts, when the browser reports no passkey support.
+# "may" expresses uncertainty, not permission.
+passkey-registration-error-not-supported-v3 = 您的瀏覽器或裝置可能不支援 Passkey。
 # Link label appended after passkey-registration-error-not-supported-v3, opens a SUMO support article.
 passkey-registration-error-not-supported-link = 更多資訊
+# Shown when passkey setup fails and retrying is unlikely to help.
+passkey-registration-error-could-not-complete-v2 = 無法完成 Passkey 設定。
 # Link label appended after a passkey setup error message, opens a SUMO support article.
 passkey-registration-error-could-not-complete-link = 更多資訊
+# Shown when this device already holds a passkey for this account.
+# "Registered" means already saved to this Mozilla account. "This passkey" is the passkey that the
+# device or password manager already holds for the account.
+passkey-registration-error-invalid-state-v2 = 無法完成 Passkey 設定，此 Passkey 已經註冊過。
+# Shown when the chosen authenticator (for example, a security key or password manager) can’t meet the passkey requirements.
+# "Authenticator" means whatever stores the passkey (a device, security key, or password manager),
+# not an authenticator app that generates two-step authentication codes.
+passkey-registration-error-constraint-v2 = 無法完成 Passkey 設定，請改用其他驗證器。
 # Heading of the banner shown when passkey sign-in fails or is cancelled.
 passkey-authentication-trouble-heading = 無法使用 Passkey 登入
 # Shown when a passkey sign-in doesn't complete. "Try again" means retry signing in with the
@@ -1532,6 +1589,13 @@ passkey-authentication-trouble-description = 請再試一次，或改用其他�
 passkey-authentication-trouble-link = 如何使用 Passkey
 # Shown in a warning (not error) banner when the passkey sign-in ceremony times out.
 passkey-authentication-error-timeout-v2 = Passkey 登入逾時，請重試。
+# Shown when the user tries to sign in with a passkey and the browser reports no passkey support.
+# "may" expresses uncertainty, not permission.
+passkey-authentication-error-not-supported-v3 = 您的瀏覽器或裝置可能不支援 Passkey。
+# Shown when the passkey the user picked no longer exists on their account
+# (for example, they deleted it in account settings but it is still on their device).
+# "method" means another sign-in option on the page, such as a password.
+passkey-authentication-error-not-found-v2 = Passkey 無法識別，請改用其他方式登入。
 
 ## Connect Another Device page
 

@@ -136,16 +136,26 @@ firefox-promo-banner-switch-cta = Switch to { -brand-firefox }
 
 # Accessible name of the navigation landmark that holds the footer links
 footer-nav-label = Footer
+# Accessible name of the navigation landmark that holds the Help and Feedback links on sign-in and sign-up pages
+footer-nav-label-auth = Help and feedback
+# Hidden name of the footer link to mozilla.org. A screen reader says it in place of the Mozilla logo.
+footer-mozilla-link = { -brand-mozilla }
 # Link to the Mozilla accounts help site
 footer-help-link = Help
-# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
-footer-preferences-button = Language and theme
-# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
-footer-preferences-button-language = Language
-# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+# Link to Mozilla Connect, a site where people share ideas and feedback about Mozilla products
+footer-feedback-link = Feedback
+# Link to the Mozilla privacy notice for websites
+footer-privacy-notice = Privacy Notice
+# Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = Theme
-# Label for the group of theme choices: System, Light, Dark
-footer-theme-legend = Theme
+# Theme menu choice that follows the operating system setting. The text in parentheses is the theme the system is using now.
+# Variables:
+#   $currentTheme (String) - the theme the operating system is using: "light" or "dark"
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] System default (Dark)
+       *[light] System default (Light)
+    }
 
 ## FormPasswordInlineCriteria
 
@@ -310,10 +320,6 @@ signin-recovery-code-image-description =
   .aria-label = Document that contains hidden text.
 signin-totp-code-image-label =
   .aria-label = A device with a hidden 6-digit code.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-  .aria-label = Illustration to represent an account recovery key.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
   .aria-label = Illustration to represent an account recovery key.
@@ -327,12 +333,11 @@ recovery-phone-image-description =
   .aria-label = Mobile device that receives a code by text message.
 recovery-phone-code-image-description =
   .aria-label = Code received on a mobile device.
-backup-recovery-phone-image-aria-label =
-  .aria-label = Mobile device with SMS text message capabilities
-backup-authentication-codes-image-aria-label =
-  .aria-label = Device screen with codes
-sync-clouds-image-aria-label =
-  .aria-label = Clouds with a sync icon
+sync-clouds-image-aria-label-v2 =
+  .aria-label = Sync icon
+# Used for an illustration of a laptop, tablet and phone, each showing a different operating system logo.
+add-devices-platforms-image-aria-label =
+  .aria-label = Devices connected across platforms
 confetti-falling-image-aria-label =
   .aria-label = Animated falling confetti
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -446,6 +451,8 @@ pair-unsupported-hint-learn-more-link = Learn more
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Password requirements
 password-strength-long-instruction = Pick a strong password you haven’t used on other sites. Ensure it meets the security requirements:
 password-strength-short-instruction = Pick a strong password:
 password-strength-inline-min-length = At least 8 characters
@@ -453,6 +460,12 @@ password-strength-inline-not-email = Not your email address
 password-strength-inline-not-common = Not a commonly used password
 password-strength-inline-confirmed-must-match = Confirmation matches the new password
 password-strength-inline-passwords-match = Passwords match
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-met = { $requirement }, met
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-not-met = { $requirement }, not met
 
 ##
 
@@ -685,6 +698,10 @@ cs-sign-out-button = Sign out
 # generally isn’t localized differently than "VPN".
 cs-scope-firefox-vpn = { -brand-firefox }’s built-in VPN
 
+## DarkModeNotice component, shown in account settings the first time the device's dark theme applies
+
+dark-mode-notice-description = { -product-mozilla-account } pages now follow your device’s theme preference. You can change the theme at the bottom of the page.
+
 ## Data collection section
 
 dc-heading = Data Collection and Use
@@ -707,6 +724,8 @@ dc-synced-data-delete-button = Delete synced data
 # DropDownAvatarMenu component
 
 drop-down-menu-title-2 = { -product-mozilla-account } menu
+# Title at the top of the account menu when it fills the screen on small devices
+drop-down-menu-account-title = Account
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
 drop-down-menu-signed-in-as-v2 = Signed in as

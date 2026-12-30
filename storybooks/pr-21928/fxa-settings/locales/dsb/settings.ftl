@@ -134,16 +134,26 @@ firefox-promo-banner-switch-cta = K { -brand-firefox } pśejś
 
 # Accessible name of the navigation landmark that holds the footer links
 footer-nav-label = Noga
+# Accessible name of the navigation landmark that holds the Help and Feedback links on sign-in and sign-up pages
+footer-nav-label-auth = Pomoc a komentar
+# Hidden name of the footer link to mozilla.org. A screen reader says it in place of the Mozilla logo.
+footer-mozilla-link = { -brand-mozilla }
 # Link to the Mozilla accounts help site
 footer-help-link = Pomoc
-# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
-footer-preferences-button = Rěc a drastwa
-# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
-footer-preferences-button-language = Rěc
-# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+# Link to Mozilla Connect, a site where people share ideas and feedback about Mozilla products
+footer-feedback-link = Komentar
+# Link to the Mozilla privacy notice for websites
+footer-privacy-notice = Powěźeńka priwatnosći
+# Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = Drastwa
-# Label for the group of theme choices: System, Light, Dark
-footer-theme-legend = Drastwa
+# Theme menu choice that follows the operating system setting. The text in parentheses is the theme the system is using now.
+# Variables:
+#   $currentTheme (String) - the theme the operating system is using: "light" or "dark"
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] Systemowy standard (śamny)
+       *[light] Systemowy standard (swětły)
+    }
 
 ## FormPasswordInlineCriteria
 
@@ -273,10 +283,6 @@ signin-recovery-code-image-description =
     .aria-label = Dokument, kótaryž schowany tekst wopśimujo.
 signin-totp-code-image-label =
     .aria-label = Rěd ze schowanym 6-městnowym kodom.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Ilustracija za kontowy wótnowjeński kluc.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Ilustracija za kontowy wótnowjeński kluc.
@@ -290,12 +296,11 @@ recovery-phone-image-description =
     .aria-label = Mobilny rěd, kótaryž kod pśez tekstowu powěźeńku dostawa.
 recovery-phone-code-image-description =
     .aria-label = Kod jo se dostał na mobilnem rěźe.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Mobilny rěd z móžnosću, tekstowe powěźeńki SMS słaś
-backup-authentication-codes-image-aria-label =
-    .aria-label = Rědowa wobrazowka z kodami
-sync-clouds-image-aria-label =
-    .aria-label = Mroki ze symbolom synchronizacije
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Symbol synchronizacije
+# Used for an illustration of a laptop, tablet and phone, each showing a different operating system logo.
+add-devices-platforms-image-aria-label =
+    .aria-label = Rědy, kótarež su pśez platformy zwězane
 confetti-falling-image-aria-label =
     .aria-label = Animěrowany padajucy konfeti
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -404,6 +409,8 @@ pair-unsupported-hint-learn-more-link = Dalšne informacije
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Gronidłowe pominanja
 password-strength-long-instruction = Wubjeŕśo mócne gronidło, kótarež njejsćo wužył na drugich sedłach. Źiwajśo na to, až wěstotnym pominanjam wótpowědujo:
 password-strength-short-instruction = Wubjeŕśo mócne gronidło:
 password-strength-inline-min-length = Nanejmjenjej 8 znamuškow
@@ -411,6 +418,12 @@ password-strength-inline-not-email = Nic waša e-mailowa adresa
 password-strength-inline-not-common = Nic cesto wužywane gronidło
 password-strength-inline-confirmed-must-match = Wobkšuśenje nowemu gronidłoju wótpowědujo
 password-strength-inline-passwords-match = Gronidle stej jadnakej
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-met = { $requirement }, jo pśitrjefiło
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-not-met = { $requirement }, njejo pśitrjefiło
 
 ## PromoQrMobile component
 ## Promotional aside encouraging users to download the Firefox mobile app via QR code.
@@ -623,6 +636,10 @@ cs-sign-out-button = Wótzjawiś
 # generally isn’t localized differently than "VPN".
 cs-scope-firefox-vpn = Zatwarjony VPN { -brand-firefox }
 
+## DarkModeNotice component, shown in account settings the first time the device's dark theme applies
+
+dark-mode-notice-description = Boki { -product-mozilla-account } drastwowe nastajenje wašogo rěda njewužywa. Móžośo drastwu dołojce na boku změniś.
+
 ## Data collection section
 
 dc-heading = Zběranje a wužywanje datow
@@ -642,6 +659,8 @@ dc-subheader-synced-data = Synchronizěrowane daty
 dc-synced-data-content = Lašujśo synchronizěrowane daty, kótarež su na serwerach { -brand-mozilla } skłaźone. To daty na wašych rědach awtomatiski njewulašujo abo synchronizaciju znjemóžnijo. Aby zastojał, což se na toś tom rěźe synchronizěrujo, <accountSettingsLink>źiśo ku Konto a synchronizacija</accountSettingsLink> w nastajenjach { -brand-firefox }.
 dc-synced-data-delete-button = Synchronizěrowane daty lašowaś
 drop-down-menu-title-2 = Meni { -product-mozilla-account(capitalization: "lower", case: "gen") }
+# Title at the top of the account menu when it fills the screen on small devices
+drop-down-menu-account-title = Konto
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
 drop-down-menu-signed-in-as-v2 = Pśizjawjony ako

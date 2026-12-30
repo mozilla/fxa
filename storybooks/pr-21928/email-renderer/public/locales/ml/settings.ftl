@@ -227,6 +227,8 @@ pair-unsupported-hint-step-close-page = ഈ താൾ അടയ്ക്കു�
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = ഒളിവാക്കു് ആവശ്യങ്ങൾ
 password-strength-inline-min-length = 8 പ്രതീകങ്ങളെങ്കിലും
 password-strength-inline-not-email = താങ്ങളുടെ ഇതപാൽ വിലാസമല്ല
 password-strength-inline-not-common = സാധാരണമുപയോഗപ്പെട്ട ഒളിവാക്കല്ല

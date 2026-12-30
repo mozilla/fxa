@@ -175,10 +175,6 @@ signin-recovery-code-image-description =
     .aria-label = 非表示のテキストを含むドキュメント。
 signin-totp-code-image-label =
     .aria-label = 6 桁のコードが隠されている端末。
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = アカウント回復用キーを表す図。
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = アカウント回復用キーを表すイラスト。
@@ -253,6 +249,8 @@ error-bad-request = 不正なリクエスト
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = パスワードの条件
 password-strength-long-instruction = 他のサイトで使用したことのない強固なパスワードを選択してください。次のセキュリティ要件を満たしていることを確認してください:
 password-strength-short-instruction = 強固なパスワードを選択してください:
 password-strength-inline-min-length = 最低 8 文字

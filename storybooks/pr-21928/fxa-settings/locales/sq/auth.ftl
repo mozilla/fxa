@@ -33,6 +33,9 @@ recovery-phone-reset-password-short-body = Kod { -brand-mozilla }: { $code }
 # Default name given to a newly added passkey, shown in the user's list of passkeys in account settings. Users can rename it.
 # If the user already has a passkey with this name, a number is appended (e.g. “Passkey 2”).
 passkey-default-name = Kyçkalim
+# Default name given to a newly added hardware security key (such as a USB or NFC key used to sign in), shown in the user's list of passkeys in account settings. Users can rename it.
+# If the user already has a key with this name, a number is appended (e.g. “Security key 2”).
+passkey-default-name-security-key = Kyç sigurie
 subplat-header-mozilla-logo-2 = <img data-l10n-name="subplat-mozilla-logo" alt="Stemë e { -brand-mozilla }-s">
 subplat-footer-mozilla-logo-2 = <img data-l10n-name="mozilla-logo-footer" alt="Stemë e { -brand-mozilla }-s">
 subplat-automated-email = Ky është një email i automatizuar; nëse e morët gabimisht, s’ka nevojë të bëni gjë.
@@ -196,7 +199,57 @@ fraudulentAccountDeletion-contact = Nëse keni ndonjë pyetje, ju lutemi, lidhun
 # Variables:
 #  $mozillaSupportUrl (String) - Link to https://support.mozilla.org
 fraudulentAccountDeletion-contact-plaintext = Nëse keni ndonjë pyetje, ju lutemi, lidhuni me ekipin tonë të asistencës: { $mozillaSupportUrl }
+# Variables
+#   $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
+freeTrialEndingReminder-subject = Prova juaj falas për { $productName } përfundon së shpejti
+# Variables:
+#   $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
+freeTrialEndingReminder-content-greeting = I dashur klient i { $productName }-it,
+# Variables:
+#   $serviceLastActiveDateOnly (String) - The date the free trial ends, e.g. January 20, 2016
+freeTrialEndingReminder-content-trial-ending = Prova juaj falas është planifikuar të përfundojë më <strong>{ $serviceLastActiveDateOnly }</strong>.
+freeTrialEndingReminder-content-trial-ending-plaintext = Prova juaj falas është planifikuar të përfundojë më { $serviceLastActiveDateOnly }.
+# Variables:
+#   $invoiceTotal (String) - The total amount that will be charged, e.g. $9.99
+#   $serviceLastActiveDateOnly (String) - The date the charge will occur, e.g. January 20, 2016
+freeTrialEndingReminder-content-auto-charge = Veç në e anulofshi më herët se aq, pajtimi juaj do të fillojë automatikisht dhe do t’ju faturojmë <strong>{ $invoiceTotal }</strong> te metoda e pagesës në llogarinë tuaj më <strong>{ $serviceLastActiveDateOnly }</strong>.
+freeTrialEndingReminder-content-auto-charge-plaintext = Veç në e anulofshi më herët se aq, pajtimi juaj do të fillojë automatikisht dhe do t’ju faturojmë { $invoiceTotal } te metoda e pagesës në llogarinë tuaj më { $serviceLastActiveDateOnly }.
+freeTrialEndingReminder-content-charge-heading = Hollësi faturimi
+# Variables:
+#   $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
+#   $invoiceSubtotal (String) - The subtotal amount of the subscription, e.g. $12.99
+freeTrialEndingReminder-content-charge-subscription = Pajtim { $productName }: { $invoiceSubtotal }
+freeTrialEndingReminder-content-charge-subscription-2 = Pajtim { $productName }
+# Variables:
+#   $invoiceDiscountAmount (String) - The discount amount, as a negative number, e.g. -$3.00
+freeTrialEndingReminder-content-charge-discount = Zbritje: { $invoiceDiscountAmount }
 freeTrialEndingReminder-content-charge-discount-2 = Zbritje
+# Variables:
+#   $invoiceTaxAmount (String) - The tax amount, e.g. $1.20
+freeTrialEndingReminder-content-charge-tax = Taksë: { $invoiceTaxAmount }
+freeTrialEndingReminder-content-charge-tax-2 = Taksë
+# Variables:
+#   $serviceLastActiveDateOnly (String) - The date the charge will occur, e.g. January 20, 2016
+#   $invoiceTotal (String) - The total amount due, e.g. $9.99
+freeTrialEndingReminder-content-charge-total = Shumë gjithsej për t’u paguar më { $serviceLastActiveDateOnly }: { $invoiceTotal }
+freeTrialEndingReminder-content-charge-total-2 = Shumë gjithsej për t’u paguar më { $serviceLastActiveDateOnly }
+freeTrialEndingReminder-content-account-link = <a data-l10n-name="freeTrialEndingReminder-update-billing">Këtu</a> mund të shqyrtoni apo të përditësoni metodën tuaj të pagesës dhe hollësi të llogarisë.
+freeTrialEndingReminder-content-account-link-plaintext = Këtu mund të shqyrtoni apo të përditësoni metodën tuaj të pagesës dhe hollësi të llogarisë:
+# Variables:
+#   $serviceLastActiveDateOnly (String) - The date the trial ends, e.g. January 20, 2016
+freeTrialEndingReminder-content-cancel-link = Që të shmangni faturimin, anulojeni para <strong>{ $serviceLastActiveDateOnly }</strong>: <a data-l10n-name="freeTrialEndingReminder-cancel-subscription">Anuloni pajtimin</a>
+freeTrialEndingReminder-content-cancel-link-plaintext = Që të shmangni faturimin, anulojeni para { $serviceLastActiveDateOnly }:
+# Variables:
+#   $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
+freeTrialEndingReminder-content-thanks = Faleminderit që provoni { $productName }. Nëse keni ndonjë pyetje rreth provës apo pajtimit tuaj, ju lutemi, <a data-l10n-name="freeTrialEndingReminder-contact-support">lidhuni me ne</a>.
+freeTrialEndingReminder-content-thanks-plaintext = Faleminderit që provoni { $productName }. Nëse keni ndonjë pyetje rreth provës apo pajtimit tuaj, ju lutemi, lidhuni me ne.
+freeTrialEndingReminder-content-closing = Sinqerisht,
+# Variables:
+#   $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
+freeTrialEndingReminder-content-signature = Ekipi i { $productName }-së
+# Variables:
+#  $subscriptionSupportUrlWithUtm (String) - URL to the subscription products support page
+freeTrialEndingReminder-content-support-plaintext = Lidhuni me ne: { $subscriptionSupportUrlWithUtm }
 #  Variables:
 #  $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscriptionAccountDeletion-subject = Pajtimi juaj për { $productName } është anuluar
@@ -324,7 +377,16 @@ subscriptionPaymentProviderCancelled-content-detect = Pikasëm një problem me m
 subscriptionPaymentProviderCancelled-content-reason-1 = Mundet të ketë skaduar metoda juaj e pagesës, ose metoda juaj e tanishme e pagesave të jetë e vjetruar.
 # Variables:
 #  $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
+subscriptionReactivation-subject-2 = Pajtimi juaj në { $productName } është riaktivizuar
+# Variables:
+#  $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
+subscriptionReactivation-free-trial-subject = Prova juaj falas për { $productName } është riaktivizuar
+# Variables:
+#  $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscriptionReactivation-title = Faleminderit për riaktivizimin e pajtimit tuaj në { $productName }!
+# Variables:
+#  $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
+subscriptionReactivation-free-trial-title = Faleminderit për riaktivizimin e provës suaj falas për { $productName }!
 # Variables:
 #  $invoiceTotal (String) - The amount of the subscription invoice, including currency, e.g. $10.00
 #  $nextInvoiceDateOnly (String) - The date of the next invoice, e.g. 2016/01/20

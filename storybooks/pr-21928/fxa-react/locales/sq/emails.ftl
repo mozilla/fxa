@@ -98,6 +98,9 @@ automated-email-reset-pwd-two-factor =
 automated-email-reset-pwd-plaintext-v3 = Nëse këtë veprim s’e ndërmorët ju, atëherë ricaktoni fjalëkalimin tuaj mu tani, te:
 # Followed by link to https://accounts.firefox.com/settings#two-step-authentication
 automated-email-reset-two-factor-plaintext = Riujdisni gjithashtu mirëfilltësimin dyhapësh, te:
+automated-email-sign-in =
+    Ky është një email i automatizuar; nëse këtë veprim s’e autorizuat ju, atëherë ju lutemi,  <a data-l10n-name="securitySettingsLink">shqyrtoni rregullimet e sigurisë së llogarisë tuaj</a>.
+    Për më tepër hollësi, ju lutemi, vizitoni <a data-l10n-name="supportLink">Asistencën e { -brand-mozilla }-s</a>.
 automated-email-sign-in-plaintext = Nëse s’e autorizuat këtë veprim, ju lutemi, shqyrtoni rregullime sigurie të llogarisë tuaj te:
 brand-banner-message = E dini se ndryshuam emrin tonë nga { -product-firefox-accounts } në { -product-mozilla-accounts }? <a data-l10n-name="learnMore">Mësoni më tepër</a>
 change-password-plaintext = Nëse dyshoni se dikush po rreket të arrijë të hyjë në llogarinë tuaj, ju lutemi, ndërroni fjalëkalimin tuaj.
@@ -265,6 +268,18 @@ postAddPasskey-subject = Kyçkalimi u krijua
 postAddPasskey-preview = Tani mund të përdorni pajisjen tuaj që të bëni hyrjen
 postAddPasskey-title = Krijuat një kyçkalim
 postAddPasskey-description = Tani mund ta përdorni që të bëni hyrjen në krejt shërbimet tuaja { -product-mozilla-account }.
+postAddPasskey-sync-note = Ju lutemi, kini parasysh, fjalëkalimi juaj do të vazhdojë të jetë i domosdoshëm për të përdorur të dhëna tuajat të njëkohësimit të { -brand-firefox }.
+# Links out to a support article about passkeys and { -brand-firefox } sync
+postAddPasskey-learn-more = Mësoni më tepër
+postAddPasskey-requested-from = E kërkuat prej:
+postAddPasskey-action = Administroni llogarinë
+postAddPassword-subject = U krijua fjalëkalim
+postAddPassword-preview = Tani mund të bëni hyrjen me fjalëkalimin tuaj
+postAddPassword-title = Krijuat një fjalëkalim
+postAddPassword-description = Tani mund të përdorni fjalëkalimin tuaj që të bëni hyrjen në { -product-mozilla-account } tuaj.
+# Colon is followed by user device info on a separate line (e.g., "Firefox Nightly on Mac OSX 10.11")
+postAddPassword-requested-from = E kërkuat prej:
+postAddPassword-action = Administroni llogarinë
 postAddRecoveryPhone-subject = U shtua telefon rimarrje
 postAddRecoveryPhone-preview = Llogari e mbrojtur nga mirëfilltësim dyfaktorësh
 postAddRecoveryPhone-title-v2 = Shtuat një numër telefoni rimarrjeje
@@ -333,6 +348,12 @@ postRemoveAccountRecovery-title-3 = Fshitë kyçin tuaj të rimarrjes së llogar
 postRemoveAccountRecovery-body-part1 = Kyçi i rimarrjes së llogarisë tuaj është i domosdoshëm për rikthim të dhënash të fshehtëzuara shfletimi, nëse harroni fjalëkalimin tuaj.
 postRemoveAccountRecovery-body-part2 = Nëse s’e keni bërë tashmë, krijoni një kyç të ri rimarrjeje llogarie, që nga rregullimet e llogarisë tuaj, për të parandaluar humbjen e fjalëkalimeve të ruajtur, faqerojtësve, historikut të shfletimeve, etj.
 postRemoveAccountRecovery-action = Administroni llogarinë
+postRemovePasskey-subject = Kyçkalimi u fshi
+postRemovePasskey-preview = Nga llogaria juaj u hoq një kyçkalim
+postRemovePasskey-title = Fshitë një kyçkalim
+postRemovePasskey-description = Do t’ju duhet të përdorni tjetër metodë për të bërë hyrjen.
+postRemovePasskey-requested-from = E kërkuat prej:
+postRemovePasskey-action = Administroni llogarinë
 postRemoveRecoveryPhone-subject = U hoq telefon rimarrjeje
 postRemoveRecoveryPhone-preview = Llogari e mbrojtur nga mirëfilltësim dyfaktorësh
 postRemoveRecoveryPhone-title = U hoq telefon rimarrjeje

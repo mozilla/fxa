@@ -137,11 +137,17 @@ firefox-promo-banner-switch-cta = Zu { -brand-firefox } wechseln
 
 
 footer-nav-label = Fußbereich
+footer-nav-label-auth = Hilfe und Feedback
+footer-mozilla-link = { -brand-mozilla }
 footer-help-link = Hilfe
-footer-preferences-button = Sprache und Theme
-footer-preferences-button-language = Sprache
+footer-feedback-link = Feedback
+footer-privacy-notice = Datenschutzhinweis
 footer-preferences-button-theme = Theme
-footer-theme-legend = Theme
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] Systemstandard (dunkel)
+       *[light] Systemstandard (hell)
+    }
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -239,8 +245,6 @@ signin-recovery-code-image-description =
     .aria-label = Dokument, das verborgenen Text enthält.
 signin-totp-code-image-label =
     .aria-label = Ein Gerät mit einem versteckten 6-stelligen Code.
-security-shield-aria-label =
-    .aria-label = Illustration für einen Kontowiederherstellungsschlüssel.
 recovery-key-image-aria-label =
     .aria-label = Illustration für einen Kontowiederherstellungsschlüssel.
 password-image-aria-label =
@@ -253,12 +257,10 @@ recovery-phone-image-description =
     .aria-label = Mobilgerät, das einen Code per Textnachricht erhält.
 recovery-phone-code-image-description =
     .aria-label = Code auf einem Mobilgerät empfangen.
-backup-recovery-phone-image-aria-label =
-    .aria-label = SMS-fähiges Mobilgerät
-backup-authentication-codes-image-aria-label =
-    .aria-label = Gerätebildschirm mit Codes
-sync-clouds-image-aria-label =
-    .aria-label = Wolken mit einem Sync-Symbol
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Sync-Symbol
+add-devices-platforms-image-aria-label =
+    .aria-label = Plattformübergreifend verbundene Geräte
 confetti-falling-image-aria-label =
     .aria-label = Animiertes fallendes Konfetti
 vpn-welcome-image-aria-label =
@@ -321,6 +323,7 @@ pair-unsupported-hint-step-sign-in = <b>Melden Sie sich an</b> und scannen Sie a
 pair-unsupported-hint-learn-more-link = Weitere Informationen
 
 
+password-strength-balloon-heading = Kennwortanforderungen
 password-strength-long-instruction = Wählen Sie ein starkes Passwort, das Sie auf anderen Websites nicht verwendet haben. Stellen Sie sicher, dass es die Sicherheitsanforderungen erfüllt:
 password-strength-short-instruction = Wählen Sie ein starkes Passwort:
 password-strength-inline-min-length = Mindestens 8 Zeichen
@@ -328,6 +331,8 @@ password-strength-inline-not-email = Nicht Ihre E-Mail-Adresse
 password-strength-inline-not-common = Kein häufig verwendetes Passwort
 password-strength-inline-confirmed-must-match = Bestätigung stimmt mit neuem Passwort überein
 password-strength-inline-passwords-match = Passwörter stimmen überein
+password-requirement-met = { $requirement }, Anforderung erfüllt
+password-requirement-not-met = { $requirement }, Anforderung nicht erfüllt
 
 
 promo-qr-mobile-heading = Ihr Smartphone. Ihre Regeln.
@@ -462,6 +467,9 @@ cs-sign-out-button = Abmelden
 cs-scope-firefox-vpn = Integriertes VPN von { -brand-firefox }
 
 
+dark-mode-notice-description = Die Seiten von { -product-mozilla-account } übernehmen jetzt die Design-Einstellung Ihres Geräts. Sie können das Design unten auf der Seite ändern.
+
+
 dc-heading = Datenerfassung und -nutzung
 dc-subheader-moz-accounts = { -product-mozilla-accounts }
 dc-subheader-ff-browser = { -brand-firefox }-Browser
@@ -477,6 +485,7 @@ dc-subheader-synced-data = Synchronisierte Daten
 dc-synced-data-content = Löschen Sie synchronisierte Daten, die auf { -brand-mozilla }s Servern gespeichert sind. Dadurch werden weder automatisch Daten auf Ihren Geräten gelöscht noch wird die Synchronisation deaktiviert. Um zu verwalten, was auf diesem Gerät synchronisiert wird, <accountSettingsLink>gehen Sie in den { -brand-firefox }-Einstellungen zu Konto und Synchronisierung</accountSettingsLink>.
 dc-synced-data-delete-button = Synchronisierte Daten löschen
 drop-down-menu-title-2 = { -product-mozilla-account }-Menü
+drop-down-menu-account-title = Konto
 drop-down-menu-signed-in-as-v2 = Angemeldet als
 drop-down-menu-sign-out = Abmelden
 drop-down-menu-sign-out-error-2 = Beim Abmelden ist ein Fehler aufgetreten.
@@ -1005,7 +1014,7 @@ passkey-row-info-link-2 = Weitere Informationen
 passkey-row-max-limit-banner =
     { $count ->
         [one] Sie haben alle { $count } Passkeys verwendet. Löschen Sie einen Passkey, um einen neuen zu erstellen.
-       *[other] Sie haben alle { $count } Passkeys verwendet. Löschen Sie einen Passkeys, um einen neuen zu erstellen.
+       *[other] Sie haben alle { $count } Passkeys verwendet. Löschen Sie einen Passkey, um einen neuen zu erstellen.
     }
 passkey-row-max-limit-disabled-reason = Sie haben die maximale Anzahl an Passkeys erreicht.
 

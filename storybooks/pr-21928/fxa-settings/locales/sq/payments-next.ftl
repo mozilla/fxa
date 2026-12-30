@@ -20,6 +20,9 @@ next-payment-method-first-approve = Së pari, do t’ju duhet të miratoni pajti
 
 ## Error page
 
+error-page-account-not-found-heading = S’u gjet llogari
+error-page-account-not-found-message = Llogaria e përshoqëruar me sesionin tuaj s’ekziston. Ju lutemi, që të pajtoheni, përdorni një llogari tjetër, ose krijoni një të re.
+error-page-account-not-found-continue-button = Vazhdo
 # $productName (String) - The name of the product to create subscription, e.g. Mozilla VPN
 location-header = Përzgjidhni vendin tuaj dhe jepni kodin tuaj postar <p>që të kalohet te përfundimi i blerjes për { $productName }</p>
 location-banner-info = S’qemë në gjendje të pikasim automatikisht vendndodhjen tuaj
@@ -34,6 +37,7 @@ upgrade-page-acknowledgment =
     Plani juaj do të ndryshojë menjëherë dhe do t’ju faturohet sot vlera e
     cila i takon pjesës së mbetur e këtij cikli faturimi. Duke filluar nga
     { $nextInvoiceDate } do t’ju faturohet vlera e plotë.
+upgrade-page-acknowledgment-from-trial = Duke e përmirësuar, prova juaj aktive falas do të përfundojë menjëherë dhe do t’ju faturohet plani juaj i ri sot.
 
 ## Authentication Error page
 
@@ -41,6 +45,7 @@ auth-error-page-title = S’bënë Dot Futjen Tuaj Në Llogari
 checkout-error-boundary-retry-button = Riprovoni
 checkout-error-boundary-basic-error-message = Diç shkoi ters. Ju lutemi, riprovoni, ose <contactSupportLink>lidhuni me asistencën.</contactSupportLink>
 amex-logo-alt-text = Stemë { -brand-amex }-i
+diners-logo-alt-text2 = Stemë { -brand-diners }-i
 discover-logo-alt-text = Stemë { -brand-discover }-i
 jcb-logo-alt-text = Stemë { -brand-jcb }-je
 mastercard-logo-alt-text = Stemë { -brand-mastercard }-i
@@ -67,6 +72,7 @@ checkout-error-contact-support = Ju lutemi, lidhuni me asistencën, që të mund
 cart-error-currency-not-determined = S’qemë në gjendje të përcaktojmë monedhën për këtë blerje, ju lutemi, riprovoni.
 checkout-processing-general-error = Ndodhi një gabim i papritur teksa përpunohej pagesa juaj, ju lutemi, riprovoni.
 cart-total-mismatch-error = Vlera e faturës ka ndryshuar. Ju lutemi, riprovoni.
+cart-free-trial-mismatch-error = Të qenët tuaj i përshtatshëm për provë falas ka ndryshuar. Ju lutemi, riprovoni.
 
 ## Error pages - Payment method failure messages
 
@@ -78,6 +84,7 @@ intent-payment-error-generic = Ndodhi një gabim i papritur teksa përpunohej pa
 intent-payment-error-insufficient-funds = Duket sikur karta juaj e kreditit ka kredit të pamjaftueshëm. Provoni një kartë tjetër.
 general-paypal-error = Ndodhi një gabim i papritur teksa përpunohej pagesa juaj, ju lutemi, riprovoni.
 paypal-active-subscription-no-billing-agreement-error = Duket se pati një problem me faturimin e llogarisë suaj { -brand-paypal }. Ju lutemi, riaktivizoni pagesa të automatizuara për pajtimin tuaj.
+new-account-prepaid-card-free-trial-not-allowed = Për të nisur një provë falas në llogari të reja, s’mund të përdoren karta të parapaguara. Ju lutemi, përdorni një tjetër metodë pagesash.
 
 ## Processing page and Needs Input page - /checkout and /upgrade
 ## Common strings used in multiple pages
@@ -145,10 +152,14 @@ interstitial-offer-error-button-contact-support = Lidhuni Me Asistencën
 subscription-management-page-banner-warning-title-no-payment-method = S’u shtua metodë pagesash
 subscription-management-page-banner-warning-link-no-payment-method = Shtoni një metodë pagese
 subscription-management-subscriptions-heading = Pajtime
+subscription-management-free-trial-heading = Prova falas
+subscription-management-your-free-trials-aria = Provat tuaja falas
 # Heading for mobile only quick links menu
 subscription-management-jump-to-heading = Kaloni te
+subscription-management-nav-free-trials = Prova falas
 subscription-management-nav-payment-details = Hollësi pagese
 subscription-management-nav-active-subscriptions = Pajtime Aktive
+subscription-management-nav-explore-products = Eksploroni produkte { -brand-mozilla }
 subscription-management-payment-details-heading = Hollësi pagese
 subscription-management-email-label = Email
 subscription-management-credit-balance-label = Balancë krediti
@@ -179,6 +190,20 @@ subscription-management-iap-sub-expires-on-expiry-date = Skadon më { $date }
 # $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscription-management-button-manage-subscription-aria = Administroni pajtim për { $productName }
 subscription-management-button-manage-subscription-1 = Administroni pajtim
+# Heading for a section that lists other Mozilla products the customer can explore
+subscription-management-explore-products-heading = Eksploroni produkte { -brand-mozilla }
+# Accessible label for the list of Mozilla products the customer can explore
+subscription-management-explore-products-aria = Produkte { -brand-mozilla } për t’u eksploruar
+subscription-management-explore-vpn-name = { -product-mozilla-vpn }
+subscription-management-explore-vpn-description = Shfletoni, shkarkoni dhe bëni punë në shërbyes në më shumë se 30 vende, për një lidhje internet të siguruar me një perspektivë të re.
+subscription-management-explore-vpn-button = Eksploroni { -product-mozilla-vpn }
+subscription-management-explore-relay-name = { -product-firefox-relay }
+subscription-management-explore-relay-description = Mbroni adresën tuaj reale email, që të ndihmoni në mbajtjen nën kontroll të email-eve të marrë tuaj.
+subscription-management-explore-relay-button = Eksploroni { -product-firefox-relay }
+subscription-management-explore-mdn-plus-name = { -product-mdn-plus }
+subscription-management-explore-mdn-plus-description = Burime për zhvillues, nga zhvillues. Përkrahni { -product-mdn } dhe bëjeni si e doni, me koleksione, njoftime dhe bankëprova eksperimentesh.
+# Button that links to the MDN Plus page, where people can support MDN
+subscription-management-explore-mdn-plus-button = Përkrahni { -product-mdn }
 error-payment-method-banner-title-expired-card = Kartë e skaduar
 error-payment-method-banner-message-add-new-card = Shtoni një kartë të re, ose metodë pagesash të re, që të shmangni ndërprerje të pajtimeve tuaja.
 error-payment-method-banner-label-update-payment-method = Përditësoni metodë pagesash
@@ -248,12 +273,15 @@ next-payment-confirm-with-legal-links-static-3 = E autorizoj { -brand-mozilla } 
 
 ## $endDate (Date) - The end date of the free trial
 
+checkbox-payment-required-no-charge = Që të nisni provën tuaj falas, është e domosdoshme një metodë pagesash. S’do t’ju faturohet gjë deri më { $endDate }.
+checkbox-confirm-free-trial-with-legal-links = E autorizoj { -brand-mozilla }-n të faturojë metodën time të pagesave për vlerën e shfaqur, pasi të përfundojë prova falas më { $endDate }, në përputhje me <termsOfServiceLink>Kushtet e Shërbimit</termsOfServiceLink> dhe <privacyNoticeLink>Shënim Mbi Privatësinë</privacyNoticeLink>, deri sa të anuloj pajtimin tim.
 next-payment-confirm-checkbox-error = Lypset të plotësoni këtë, para se ecni më tej
 
 ## Checkout Form
 
 next-new-user-submit = Pajtohuni Tani
 next-pay-with-heading-paypal = Paguani me { -brand-paypal }
+free-trial-ineligible-notice = Llogaria juaj s’kualifikohet për një provë falas. Mund të vazhdoni me një pajtim me pagesë.
 
 ## Churn flow - cancel
 
@@ -323,8 +351,52 @@ next-coupon-promo-code-applied = U aplikua Kod Promocional
 next-coupon-remove = Hiqe
 next-coupon-submit = Zbatoje
 
+## $amount (Number) - The charge amount excluding tax. It will be formatted as currency.
+## $date (Date) - The date the free trial ends or expires (e.g., September 8, 2026)
+## $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
+## $tax (Number) - The tax amount. It will be formatted as currency.
+
+free-trial-content-trial-expires = Prova juaj falas skadon më { $date }.
+free-trial-content-trial-cancelled = Prova juaj falas është anuluar.
+free-trial-content-charge-info-with-tax-day = Pasi të përfundojë prova falas më { $date }. do t’ju faturohet { $amount } + { $tax } taksë në ditë.
+free-trial-content-charge-info-with-tax-week = Pasi të përfundojë prova falas më { $date }. do t’ju faturohet { $amount } + { $tax } taksë në javë.
+free-trial-content-charge-info-with-tax-month = Pasi të përfundojë prova falas më { $date }. do t’ju faturohet { $amount } + { $tax } taksë në muaj.
+free-trial-content-charge-info-with-tax-halfyear = Pasi të përfundojë prova falas më { $date }. do t’ju faturohet { $amount } + { $tax } taksë çdo gjashtë muaj.
+free-trial-content-charge-info-with-tax-year = Pasi të përfundojë prova falas më { $date }. do t’ju faturohet { $amount } + { $tax } taksë në vit.
+free-trial-content-charge-info-with-tax-default = Pasi të përfundojë prova falas më { $date }. do t’ju faturohet { $amount } + { $tax } taksë.
+free-trial-content-charge-info-no-tax-day = Pasi të përfundojë prova falas më { $date }. do t’ju faturohet { $amount }.
+free-trial-content-charge-info-no-tax-week = Pasi të përfundojë prova falas më { $date }. do t’ju faturohet { $amount } në javë.
+free-trial-content-charge-info-no-tax-month = Pasi të përfundojë prova falas më { $date }. do t’ju faturohet { $amount } në muaj.
+free-trial-content-charge-info-no-tax-halfyear = Pasi të përfundojë prova falas më { $date }. do t’ju faturohet { $amount } çdo gjashtë muaj.
+free-trial-content-charge-info-no-tax-year = Pasi të përfundojë prova falas më { $date }. do t’ju faturohet { $amount } në vit.
+free-trial-content-charge-info-no-tax-default = Pasi të përfundojë prova falas më { $date }. do t’ju faturohet { $amount }.
+free-trial-content-trial-ends = Prova juaj falas përfundon më { $date }. Që të vazhdoni përdorimin pas provës tuaj falas, përditësoni metodën tuaj të pagesës.
+free-trial-content-trial-active = Prova juaj falas është aktive.
+free-trial-content-action-error = Ndodhi një gabim i papritur. Ju lutemi, riprovoni.
+free-trial-content-button-resume-trial = Rifilloni provën
+free-trial-content-button-resume-trial-aria = Rifilloni provën për { $productName }
+free-trial-content-button-cancel-trial = Anuloje provën
+free-trial-content-button-cancel-trial-aria = Anuloje provën për { $productName }
+free-trial-content-button-cancel-subscription = Anulojeni pajtimin
+free-trial-content-button-cancel-subscription-aria = Anulo pajtimin për { $productName }
+
+## $billedOnDate (Date) - The date of the last bill (e.g., July 20, 2025)
+## $invoiceTotal (Number) - The invoice total amount excluding tax. It will be formatted as currency.
+## $taxDue (Number) - The tax amount. It will be formatted as currency.
+
+free-trial-content-last-bill = Fatura e fundit më • { $billedOnDate }
+free-trial-content-last-bill-with-tax = { $invoiceTotal } + { $taxDue } taksë
+free-trial-content-last-bill-no-tax = { $invoiceTotal }
+
 ##
 
+free-trial-content-link-view-invoice = Shihni faturën
+# $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
+free-trial-content-link-view-invoice-aria = Shihni faturën për { $productName }
+# $date (Date) - The date the free trial ended (e.g., January 16, 2026)
+free-trial-content-trial-ended = Prova juaj falas skadoi më <bold>{ $date }</bold>.
+free-trial-content-could-not-process-payment = S’përpunuam dot pagesën tuaj. Që të rikthehet përdorimi, përditësoni metodën tuaj të pagesës. Përpunimi mund të dojë deri në 24 orë dhe mund varet nga banka apo metoda e pagesës.
+free-trial-content-button-update-payment = Përditësoni metodë pagesash
 payments-header-help =
     .alt = Ndihmë
     .aria-label = Ndihmë
@@ -398,6 +470,41 @@ purchase-details-credit-applied-label = Krediti u aplikua
 purchase-details-total-due-label = Detyrim gjithsej
 next-plan-details-hide-button = Fshihi hollësitë
 next-plan-details-show-button = Shfaq hollësi
+
+## $trialDayLength (Number) - The number of days in the free trial
+
+free-trial-start-title =
+    { $trialDayLength ->
+       *[other] Filloni provën tuaj falas { $trialDayLength }-ditore
+    }
+free-trial-success-title =
+    { $trialDayLength ->
+        [one] Filloi prova juaj falas { $trialDayLength }-ditore
+       *[other] Filloi prova juaj falas { $trialDayLength }-ditore
+    }
+
+## $firstPrice (String) - The total price of the first charge for the subscription after the free trial ends
+## $endDate (String) - The date the free trial ends
+
+free-trial-start-message-daily = S’duhet pagesë sot. Do t’ju faturohet { $firstPrice }/ditë, pasi të përfundojë prova falas më { $endDate }.
+free-trial-start-message-weekly = S’duhet pagesë sot. Do t’ju faturohet { $firstPrice }/javë, pasi të përfundojë prova falas më { $endDate }.
+free-trial-start-message-monthly = S’duhet pagesë sot. Do t’ju faturohet { $firstPrice }/muaj, pasi të përfundojë prova falas më { $endDate }.
+free-trial-start-message-halfyearly = S’duhet pagesë sot. Do t’ju faturohet { $firstPrice }/6 muaj, pasi të përfundojë prova falas më { $endDate }.
+free-trial-start-message-yearly = S’duhet pagesë sot. Do t’ju faturohet { $firstPrice }/vit, pasi të përfundojë prova falas më { $endDate }.
+
+##
+
+# $endDate (String) - The date of the first charge after the free trial ends
+free-trial-first-charge-title = Faturimi i parë: { $endDate }
+
+## $firstPrice (String) - The total price of the first charge for the subscription after the free trial ends
+## $endDate (String) - The date of the first charge after the free trial ends
+
+free-trial-first-charge-message-daily = Do t’ju faturohet { $firstPrice } më { $endDate }, mandej më pas përditë, deri sa ta anuloni.
+free-trial-first-charge-message-weekly = Do t’ju faturohet { $firstPrice } më { $endDate }, mandej më pas çdo javë, deri sa ta anuloni.
+free-trial-first-charge-message-monthly = Do t’ju faturohet { $firstPrice } më { $endDate }, mandej më pas çdo muaj, deri sa ta anuloni.
+free-trial-first-charge-message-halfyearly = Do t’ju faturohet { $firstPrice } më { $endDate }, mandej më pas çdo 6 muaj, deri sa ta anuloni.
+free-trial-first-charge-message-yearly = Do t’ju faturohet { $firstPrice } më { $endDate }, mandej më pas një herë në vit, deri sa ta anuloni.
 
 ##
 
@@ -623,6 +730,7 @@ manage-payment-method-intent-error-try-again = Hëm. Pati një problem me autori
 manage-payment-method-intent-error-get-in-touch = Hëm. Pati një problem me autorizimin e pagesës tuaj. Lidhuni me emetuesin e kartës tuaj.
 manage-payment-method-intent-error-insufficient-funds = Duket sikur karta juaj e kreditit ka kredit të pamjaftueshëm. Provoni një kartë tjetër.
 manage-payment-method-intent-error-generic = Ndodhi një gabim i papritur teksa përpunohej pagesa juaj, ju lutemi, riprovoni.
+manage-payment-method-tax-address-required = S’përcaktuam dot vendndodhjen e faturimit për ju. Ju lutemi, verifikoni hollësitë e metodës suaj të pagesave dhe riprovoni.
 
 ## $currentPeriodEnd (Date) - The date of the next charge.
 ## $discountPercent (Number) - The discount amount between 1 and 100 as an integer (e.g. "You will save 10% on your next charge of $12.00 on December 25, 2025.", discountPercent = 10)

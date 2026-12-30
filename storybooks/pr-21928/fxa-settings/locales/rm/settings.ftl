@@ -166,10 +166,6 @@ signin-recovery-code-image-description =
     .aria-label = Document che cuntegna text zuppà.
 signin-totp-code-image-label =
     .aria-label = In apparat cun in code zuppà da 6 cifras.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Illustraziun che represchenta ina clav da recuperaziun dal conto.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Illustraziun che represchenta ina clav da recuperaziun dal conto.
@@ -183,10 +179,6 @@ recovery-phone-image-description =
     .aria-label = Apparat mobil che retschaiva in code via SMS.
 recovery-phone-code-image-description =
     .aria-label = Code retschavì sin in apparat mobil.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Apparat mobil cun funcziunalitad dad SMS
-backup-authentication-codes-image-aria-label =
-    .aria-label = Visur da l’apparat cun codes
 
 ## InlineRecoveryKeySetupCreate component
 ## Users see this view when we prompt them to generate an account recovery key
@@ -257,6 +249,8 @@ error-bad-request = Dumonda nuncorrecta
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Criteris per in pled-clav
 password-strength-inline-min-length = Almain 8 caracters
 password-strength-inline-not-email = Betg tia adressa dad e-mail
 password-strength-inline-not-common = Betg in pled-clav frequent

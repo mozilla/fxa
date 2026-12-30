@@ -29,16 +29,16 @@
 
       <% if (locals.keyExists === true ) { %>
         <span data-l10n-id="automatedEmailRecoveryKey-delete-key-change-pwd">
-          If this wasn’t you, <a href="<%- revokeAccountRecoveryLink %>" css-class="link-blue" data-l10n-name="revokeAccountRecoveryLink">delete the new key</a> and <a href="<%- passwordChangeLink %>" css-class="link-blue" data-l10n-name="passwordChangeLink">change your password</a>.
+          If this wasn’t you, <a href="<%- revokeAccountRecoveryLink %>" class="link-blue" data-l10n-name="revokeAccountRecoveryLink">delete the new key</a> and <a href="<%- passwordChangeLink %>" class="link-blue" data-l10n-name="passwordChangeLink">change your password</a>.
         </span>
       <% } else { %>
         <span data-l10n-id="automatedEmailRecoveryKey-change-pwd-only">
-          If this wasn’t you, <a href="<%- passwordChangeLink %>" css-class="link-blue" data-l10n-name="passwordChangeLink">change your password</a>.
+          If this wasn’t you, <a href="<%- passwordChangeLink %>" class="link-blue" data-l10n-name="passwordChangeLink">change your password</a>.
         </span>
       <% } %>
 
       <span data-l10n-id="automatedEmailRecoveryKey-more-info">
-        For more info, visit <a href="<%- supportUrl %>" css-class="link-blue" data-l10n-name="supportLink">Mozilla Support</a>.
+        For more info, visit <a href="<%- supportUrl %>" class="link-blue" data-l10n-name="supportLink">Mozilla Support</a>.
       </span>
     </mj-text>
   </mj-column>

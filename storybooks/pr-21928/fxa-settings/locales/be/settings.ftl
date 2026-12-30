@@ -116,10 +116,6 @@ signin-recovery-code-image-description =
     .aria-label = Дакумент, які змяшчае схаваны тэкст.
 signin-totp-code-image-label =
     .aria-label = Прылада са схаваным 6-значным кодам.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Ілюстрацыя, якая прадстаўляе ключ аднаўлення ўліковага запісу.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Ілюстрацыя, якая прадстаўляе ключ аднаўлення ўліковага запісу.
@@ -175,6 +171,8 @@ error-bad-request = Дрэнны запыт
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Патрабаванні да пароля
 password-strength-inline-not-email = Не ваш адрас электроннай пошты
 
 ## Notification Promo Banner component

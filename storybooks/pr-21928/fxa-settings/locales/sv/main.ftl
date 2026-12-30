@@ -63,7 +63,7 @@ app-logo-alt-3 =
 
 
 badge-beta = Beta
-badge-new = Ny
+badge-new = Nytt
 
 
 resend-code-success-banner-heading = En ny kod skickades till din e-post.
@@ -790,7 +790,7 @@ page-passkey-add-cancel = Avbryt
 
 
 page-passkey-add-success = Lösenordsnyckel skapad
-page-passkey-add-error-system-v3 = Installation av lösenordsnyckel kunde inte slutföras. Försök igen senare.
+page-passkey-add-error-system-v3 = Det gick inte att konfigurera lösenordsnyckeln. Försök igen senare.
 
 
 recent-activity-title = Senaste kontoaktivitet
@@ -1118,7 +1118,7 @@ auth-error-218 = Det går inte att ta bort återställningstelefon, saknar reser
 auth-error-219 = Det här telefonnumret har registrerats på för många konton. Försök med ett annat nummer.
 auth-error-224 = Lösenordsnyckel hittades inte
 auth-error-225 = Lösenordet har redan registrerats
-auth-error-226-2 = Gränsvärdet för lösenord har nåtts. Ta bort en för att skapa en annan.
+auth-error-226-2 = Gränsen för lösenordsnycklar har nåtts. Ta bort en befintlig för att skapa en ny.
 auth-error-227 = Autentisering av lösenordsnyckel misslyckades
 auth-error-228 = Registrering av lösenordsnyckel misslyckades
 auth-error-233 = För att skapa en lösenordsnyckel konfigurerar du ett skärmlås, PIN-kod, fingeravtryck eller ansiktsigenkänning på din enhet eller säkerhetsnyckel. Försök sedan igen.
@@ -1146,22 +1146,22 @@ recovery-phone-number-ending-digits = Nummer som slutar på { $lastFourPhoneNumb
 oauth-error-1000 = Något gick fel. Stäng den här fliken och försök igen.
 
 
-passkey-registration-canceled-v3 = Inställning av lösenordsnyckel avbröts. Försök igen.
-passkey-registration-error-try-again = Installation av lösenordsnyckel kunde inte slutföras. Försök igen.
-passkey-registration-error-not-allowed-existing-v2 = Installation av lösenordsnyckel kunde inte slutföras. Detta lösenord kan redan vara registrerad.
-passkey-registration-error-timeout-v2 = Tidsgränsen för installationen av lösenordsnyckeln överbröts. Försök igen.
-passkey-registration-error-not-supported-v3 = Din webbläsare eller enhet kanske inte stöder lösenordsnycklar.
+passkey-registration-canceled-v3 = Konfigurationen av lösenordsnyckeln avbröts. Försök igen.
+passkey-registration-error-try-again = Det gick inte att konfigurera lösenordsnyckeln. Försök igen senare.
+passkey-registration-error-not-allowed-existing-v2 = Det gick inte att konfigurera lösenordsnyckeln. Den här lösenordsnyckeln kan redan vara registrerad.
+passkey-registration-error-timeout-v2 = Tidsgränsen för att konfigurera lösenordsnyckeln löpte ut. Försök igen.
+passkey-registration-error-not-supported-v3 = Det är möjligt att din webbläsare eller enhet inte stöder lösenordsnycklar.
 passkey-registration-error-not-supported-link = Läs mer
-passkey-registration-error-could-not-complete-v2 = Installation av lösenordsnyckel kunde inte slutföras.
+passkey-registration-error-could-not-complete-v2 = Det gick inte att konfigurera lösenordsnyckeln.
 passkey-registration-error-could-not-complete-link = Läs mer
-passkey-registration-error-invalid-state-v2 = Installation av lösenordsnyckel kunde inte slutföras. Detta lösenord är redan registrerat.
-passkey-registration-error-constraint-v2 = Installation av lösenordsnyckel kunde inte slutföras. Försök igen med en annan autentiserare.
+passkey-registration-error-invalid-state-v2 = Det gick inte att konfigurera lösenordsnyckeln. Den här lösenordsnyckeln är redan registrerad.
+passkey-registration-error-constraint-v2 = Det gick inte att konfigurera lösenordsnyckeln. Försök igen med en annan autentiseringsmetod.
 passkey-authentication-trouble-heading = Det gick inte att logga in med en lösenordsnyckel
 passkey-authentication-trouble-description = Försök igen eller använd ett annat inloggningsalternativ.
 passkey-authentication-trouble-link = Hur man använder lösenordsnycklar
 passkey-authentication-error-timeout-v2 = Inloggning med lösenordsnyckel har gått ut. Försök igen.
-passkey-authentication-error-not-supported-v3 = Din webbläsare eller enhet kanske inte stöder lösenordsnycklar.
-passkey-authentication-error-not-found-v2 = Lösenordet känns inte igen. Testa att logga in på en annan metod.
+passkey-authentication-error-not-supported-v3 = Det kan hända att din webbläsare eller enhet inte stöder lösenordsnycklar.
+passkey-authentication-error-not-found-v2 = Lösenordsnyckeln känns inte igen. Försök logga in på ett annat sätt.
 
 
 connect-another-device-signed-in-header = Du är inloggad på { -brand-firefox }

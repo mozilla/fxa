@@ -172,10 +172,6 @@ signin-recovery-code-image-description =
     .aria-label = Ducumentu chi àvi testu ammucciatu
 signin-totp-code-image-label =
     .aria-label = Un dispusitivu c’un còdici a 6 cifri ammucciatu
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Mmàggini chi riprisenta na chiavi di ricùpiru dû cuntu.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Mmàggini chi riprisenta na chiavi di ricùpiru dû cuntu.
@@ -189,12 +185,6 @@ recovery-phone-image-description =
     .aria-label = Dispusitivu mòbbili chi ricivi un còdici pi SMS.
 recovery-phone-code-image-description =
     .aria-label = Còdici ricivutu d’un dispusitivu mòbbili.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Dispusitivu mòbbili chi po mannari SMS
-backup-authentication-codes-image-aria-label =
-    .aria-label = Schirmu dû dispusitivu cu còdici
-sync-clouds-image-aria-label =
-    .aria-label = Nèvuli cu na cona di sincrunizzazzioni
 
 ## InlineRecoveryKeySetupCreate component
 ## Users see this view when we prompt them to generate an account recovery key
@@ -265,6 +255,8 @@ error-bad-request = Dumanna nun vàlita
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Riquisiti dî chiavi
 password-strength-inline-min-length = Armenu 8 caràttari
 password-strength-inline-not-email = Nun cci àv’a èssiri u to nnirizzu di posta elittrònica
 password-strength-inline-not-common = Nun àv’a èssiri na chiavi cumuni

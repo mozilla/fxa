@@ -130,16 +130,16 @@ firefox-promo-banner-switch-cta = Przejdź na { -brand-firefox(case: "acc") }
 
 # Accessible name of the navigation landmark that holds the footer links
 footer-nav-label = Stopka
+# Hidden name of the footer link to mozilla.org. A screen reader says it in place of the Mozilla logo.
+footer-mozilla-link = { -brand-mozilla }
 # Link to the Mozilla accounts help site
 footer-help-link = Pomoc
-# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
-footer-preferences-button = Język i motyw
-# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
-footer-preferences-button-language = Język
-# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+# Link to Mozilla Connect, a site where people share ideas and feedback about Mozilla products
+footer-feedback-link = Opinie
+# Link to the Mozilla privacy notice for websites
+footer-privacy-notice = Zasady ochrony prywatności
+# Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = Motyw
-# Label for the group of theme choices: System, Light, Dark
-footer-theme-legend = Motyw
 
 ## FormPasswordInlineCriteria
 
@@ -269,10 +269,6 @@ signin-recovery-code-image-description =
     .aria-label = Dokument zawierający ukryty tekst.
 signin-totp-code-image-label =
     .aria-label = Urządzenie z ukrytym sześciocyfrowym kodem.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Rysunek przedstawiający klucz odzyskiwania konta.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Rysunek przedstawiający klucz odzyskiwania konta.
@@ -286,12 +282,8 @@ recovery-phone-image-description =
     .aria-label = Telefon odbierający kod SMS-em.
 recovery-phone-code-image-description =
     .aria-label = Kod odebrany na telefonie.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Telefon z możliwością wysyłania i odbierania wiadomości SMS
-backup-authentication-codes-image-aria-label =
-    .aria-label = Ekran urządzenia z kodami
-sync-clouds-image-aria-label =
-    .aria-label = Chmury z ikoną synchronizacji
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Ikona synchronizacji
 confetti-falling-image-aria-label =
     .aria-label = Animowane spadające konfetti
 
@@ -373,6 +365,8 @@ pair-unsupported-hint-learn-more-link = Więcej informacji
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Wymagania względem hasła
 password-strength-long-instruction = Wybierz silne hasło, którego wcześniej nie używano na innych witrynach. Upewnij się, że spełnia ono wymagania bezpieczeństwa:
 password-strength-short-instruction = Wybierz silne hasło:
 password-strength-inline-min-length = Musi mieć co najmniej 8 znaków
@@ -578,6 +572,8 @@ dc-subheader-synced-data = Synchronizowane dane
 dc-synced-data-content = Usuń zsynchronizowane dane przechowywane na serwerach { -brand-mozilla(case: "gen") }. Nie spowoduje to automatycznego usunięcia danych z urządzeń ani wyłączenia synchronizacji. Aby wybrać dane synchronizowane na tym urządzeniu, w ustawieniach przeglądarki { -brand-firefox } <accountSettingsLink>otwórz panel „Konto i synchronizacja”</accountSettingsLink>.
 dc-synced-data-delete-button = Usuń zsynchronizowane dane
 drop-down-menu-title-2 = Menu { -product-mozilla-account(capitalization: "lower", case: "gen") }
+# Title at the top of the account menu when it fills the screen on small devices
+drop-down-menu-account-title = Konto
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
 drop-down-menu-signed-in-as-v2 = Zalogowano jako

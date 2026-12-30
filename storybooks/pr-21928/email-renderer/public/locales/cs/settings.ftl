@@ -9,7 +9,7 @@
 # Label of a badge that marks a feature as in beta
 badge-beta = Beta
 # Label of a badge that marks a feature as new
-badge-new = Nový
+badge-new = Novinka
 
 ## Banner component
 
@@ -131,16 +131,26 @@ firefox-promo-banner-switch-cta = Přejít na { -brand-firefox(case: "acc") }
 
 # Accessible name of the navigation landmark that holds the footer links
 footer-nav-label = Patička
+# Accessible name of the navigation landmark that holds the Help and Feedback links on sign-in and sign-up pages
+footer-nav-label-auth = Podpora a zpětná vazba
+# Hidden name of the footer link to mozilla.org. A screen reader says it in place of the Mozilla logo.
+footer-mozilla-link = { -brand-mozilla }
 # Link to the Mozilla accounts help site
 footer-help-link = Nápověda
-# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
-footer-preferences-button = Jazyk a vzhled
-# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
-footer-preferences-button-language = Jazyk
-# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+# Link to Mozilla Connect, a site where people share ideas and feedback about Mozilla products
+footer-feedback-link = Zpětná vazba
+# Link to the Mozilla privacy notice for websites
+footer-privacy-notice = Zásady ochrany osobních údajů
+# Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = Vzhled
-# Label for the group of theme choices: System, Light, Dark
-footer-theme-legend = Vzhled
+# Theme menu choice that follows the operating system setting. The text in parentheses is the theme the system is using now.
+# Variables:
+#   $currentTheme (String) - the theme the operating system is using: "light" or "dark"
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] Výchozí nastavení (tmavý)
+       *[light] Výchozí nastavení (světlý)
+    }
 
 ## FormPasswordInlineCriteria
 
@@ -270,10 +280,6 @@ signin-recovery-code-image-description =
     .aria-label = Dokument, který obsahuje skrytý text.
 signin-totp-code-image-label =
     .aria-label = Zařízení se skrytým 6místným kódem.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Ilustrace představující klíč pro obnovení účtu.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Ilustrace představující klíč pro obnovení účtu.
@@ -287,12 +293,11 @@ recovery-phone-image-description =
     .aria-label = Mobilní zařízení, které přijímá kód prostřednictvím textové zprávy.
 recovery-phone-code-image-description =
     .aria-label = Kód byl přijat na mobilní zařízení.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Mobilní zařízení s možností zasílání SMS zpráv
-backup-authentication-codes-image-aria-label =
-    .aria-label = Obrazovka zařízení s kódy
-sync-clouds-image-aria-label =
-    .aria-label = Mraky s ikonou synchronizace
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Ikona Sync
+# Used for an illustration of a laptop, tablet and phone, each showing a different operating system logo.
+add-devices-platforms-image-aria-label =
+    .aria-label = Zařízení propojená mezi různými platformami
 confetti-falling-image-aria-label =
     .aria-label = Animované padající konfety
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -401,6 +406,8 @@ pair-unsupported-hint-learn-more-link = Zjistit více
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Požadavky na heslo
 password-strength-long-instruction = Zvolte si silné heslo, které jste na jiných stránkách ještě nepoužívali. Ujistěte se, že splňuje bezpečnostní požadavky:
 password-strength-short-instruction = Zvolte silné heslo:
 password-strength-inline-min-length = Alespoň 8 znaků
@@ -408,6 +415,12 @@ password-strength-inline-not-email = Není vaše e-mailová adresa
 password-strength-inline-not-common = Není běžně používané heslo
 password-strength-inline-confirmed-must-match = Potvrzení odpovídá novému heslu
 password-strength-inline-passwords-match = Hesla se shodují
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-met = { $requirement }, požadavky jsou splněny
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-not-met = { $requirement }, požadavky nejsou splněny
 
 ## PromoQrMobile component
 ## Promotional aside encouraging users to download the Firefox mobile app via QR code.
@@ -622,6 +635,10 @@ cs-sign-out-button = Odhlásit se
 # generally isn’t localized differently than "VPN".
 cs-scope-firefox-vpn = Vestavěná VPN aplikace { -brand-firefox }
 
+## DarkModeNotice component, shown in account settings the first time the device's dark theme applies
+
+dark-mode-notice-description = Stránky { -product-mozilla-account } se nyní přizpůsobují motivu nastavenému ve vašem zařízení. Motiv můžete změnit v dolní části stránky.
+
 ## Data collection section
 
 dc-heading = Sběr dat a jejich použití
@@ -638,9 +655,11 @@ dc-learn-more = Zjistit více
 
 dc-subheader-synced-data = Synchronizovaná data
 # <accountSettingsLink> opens Firefox's "Account and sync" settings on Firefox Desktop, and is plain text elsewhere.
-dc-synced-data-content = Smazat synchronizovaná data uložená na serverech aplikace { -brand-mozilla }. Tímto automaticky nesmažete data na vašich zařízeních ani nevypnete synchronizaci. Pro správu toho, co se má synchronizovat na tomto zařízení, <accountSettingsLink>přejděte do Účtu a synchronizace</accountSettingsLink> v nastavení { -brand-firefox }.
+dc-synced-data-content = Smažte synchronizovaná data uložená na serverech { -brand-mozilla }. Data ve vašich zařízeních se tím automaticky nesmažou ani se nevypne synchronizace. Chcete-li nastavit, co se má v tomto zařízení synchronizovat, <accountSettingsLink>přejděte do sekce Účet a synchronizace</accountSettingsLink> v nastavení aplikace { -brand-firefox }.
 dc-synced-data-delete-button = Smazat synchronizovaná data
 drop-down-menu-title-2 = Nabídka { -product-mozilla-account(capitalization: "lower", case: "gen") }
+# Title at the top of the account menu when it fills the screen on small devices
+drop-down-menu-account-title = Účet
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
 drop-down-menu-signed-in-as-v2 = Přihlášen(a) jako
@@ -662,7 +681,7 @@ delete-sync-data-confirm-pwd-submit-button = Pokračovat
 
 delete-sync-data-step-2 = Krok 2 ze 2
 delete-sync-data-heading = Smazat synchronizovaná data?
-delete-sync-data-content = Tímto smažete synchronizovaná data ze serverů aplikace { -brand-mozilla }, nikoliv ze svých zařízení. Pokud je synchronizace zapnutá, vaše data se budou synchronizovat zpět na servery aplikace { -brand-mozilla }. Synchronizace bude pokračovat všude, kde budete přihlášeni.
+delete-sync-data-content = Tímto odstraníte synchronizovaná data ze serverů { -brand-mozilla }, nikoli ze svých zařízení. Pokud je synchronizace zapnutá, data se na servery { -brand-mozilla } znovu nahrají. Synchronizace bude pokračovat na všech zařízeních, na kterých jste přihlášeni.
 # $deviceName (String) - the name of the device the user is currently using
 delete-sync-data-this-device = { $deviceName } (toto zařízení)
 # Shown in place of a device name when the device didn't report one
@@ -1045,11 +1064,11 @@ delete-account-delete-button-2 = Smazat
 delete-sync-data-page-title = Smazat synchronizovaná data
 delete-sync-data-back-button-title = Zpět na nastavení
 # Shown in Settings after the user deletes their synced data and signs out of every device
-delete-sync-data-success = Synchronizovaná data byla smazána ze serverů aplikace { -brand-mozilla }.
+delete-sync-data-success = Vaše synchronizovaná data byla ze serverů { -brand-mozilla(case: "gen") } odstraněna.
 # Shown in Settings after the user deletes their synced data but stays signed in on at least one device
-delete-sync-data-success-still-signed-in = Synchronizovaná data byla smazána ze serverů aplikace { -brand-mozilla }. Data se budou zpětně synchronizovat všude, kde jste ještě přihlášeni.
-delete-sync-data-error = Nemohli jsme smazat vaše synchronizovaná data ze serverů aplikace { -brand-mozilla }. Zkuste to znovu později.
-delete-sync-data-sign-out-error = Synchronizovaná data byla smazána ze serverů aplikace { -brand-mozilla }. Odhlášení z některých zařízení se nezdařilo. Zkuste to znovu později.
+delete-sync-data-success-still-signed-in = Vaše synchronizovaná data byla ze serverů { -brand-mozilla(case: "gen") } odstraněna. Na zařízeních, kde jste stále přihlášeni, se znovu synchronizují.
+delete-sync-data-error = Vaše synchronizovaná data se ze serverů { -brand-mozilla(case: "gen") } nepodařilo smazat. Zkuste to znovu později.
+delete-sync-data-sign-out-error = Vaše synchronizovaná data byla ze serverů { -brand-mozilla } odstraněna. Některá zařízení se nepodařilo odhlásit. Zkuste to znovu později.
 
 ## Display name page
 
@@ -1071,7 +1090,7 @@ page-passkey-add-cancel = Zrušit
 ## Success / Error messages (shown in alert bar after returning to settings)
 
 page-passkey-add-success = Přístupový klíč byl vytvořen
-page-passkey-add-error-system-v3 = Nastavení přístupového klíče se nepodařilo dokončit. Zkuste to znovu později.
+page-passkey-add-error-system-v3 = Přístupový klíč se nepodařilo nastavit. Zkuste to znovu později.
 
 ## Recent account activity
 ## All strings except title indicate an event that occurred from the user's account
@@ -1441,7 +1460,7 @@ se-refresh-email =
     .title = Obnovit e-mail
 se-unverified-2 = nepotvrzeno
 # Badge shown next to a secondary email that is not confirmed yet
-se-unverified-3 = Nepotvrzené
+se-unverified-3 = Neověřená
 se-resend-code-2 =
     Je nutné potvrzení. Pokud jste potvrzovací kód nenašli v doručené ani nevyžádané
     poště, můžete ho nechat <button>znovu odeslat</button>.
@@ -1541,7 +1560,7 @@ auth-error-219 = K tomuto telefonnímu číslu je již zaregistrováno příliš
 auth-error-224 = Přístupový klíč nebyl nalezen
 auth-error-225 = Přístupový klíč je již zaregistrován
 # "one" means one of the user's existing passkeys, which they can delete in account settings.
-auth-error-226-2 = Dosažen limit přístupových klíčů. Smažte jednu pro vytvoření další.
+auth-error-226-2 = Dosáhli jste limitu přístupových klíčů. Chcete-li vytvořit nový, jeden ze stávajících smažte.
 auth-error-227 = Ověření přístupovým klíčem selhalo
 auth-error-228 = Registrace přístupového klíče selhala
 auth-error-233 = Chcete-li vytvořit přístupový klíč, nastavte na svém zařízení nebo bezpečnostním klíči zámek obrazovky, PIN, otisk prstu nebo rozpoznávání obličeje. Poté to zkuste znovu.
@@ -1580,31 +1599,31 @@ oauth-error-1000 = Nastala nespecifikovaná chyba. Zavřete prosím tento panel 
 passkey-registration-canceled-v3 = Nastavení přístupového klíče bylo zrušeno. Zkuste to znovu.
 # Shown as a warning when the browser prompt was dismissed, verification failed, or no authenticator was available.
 # Also shown as an error when the authenticator stopped responding partway through setup.
-passkey-registration-error-try-again = Nastavení přístupového klíče se nepodařilo dokončit. Zkuste to znovu.
+passkey-registration-error-try-again = Přístupový klíč se nepodařilo nastavit. Zkuste to znovu.
 # Shown as a warning when the account already has passkeys and the browser prompt fails. Some browsers
 # report a duplicate passkey and a cancelled prompt the same way, so either may be the cause.
 # "Registered" means already saved to this Mozilla account. "This passkey" is the passkey that the
 # device or password manager already holds for the account.
-passkey-registration-error-not-allowed-existing-v2 = Nastavení přístupového klíče se nepodařilo dokončit. Tento přístupový kód už může být zaregistrován.
+passkey-registration-error-not-allowed-existing-v2 = Nastavení přístupového klíče se nepodařilo dokončit. Tento přístupový klíč už může být zaregistrovaný.
 # Shown as a warning when the browser prompt was left open until it expired.
-passkey-registration-error-timeout-v2 = Vypršel časový limit nastavení přístupového klíče. Zkuste to znovu.
+passkey-registration-error-timeout-v2 = Nastavení přístupového klíče vypršelo. Zkuste to znovu.
 # Shown before setup starts, when the browser reports no passkey support.
 # "may" expresses uncertainty, not permission.
-passkey-registration-error-not-supported-v3 = Váš prohlížeč nebo zařízení možná nepodporuje přístupové klíče.
+passkey-registration-error-not-supported-v3 = Je možné, že váš prohlížeč nebo zařízení přístupové klíče nepodporuje.
 # Link label appended after passkey-registration-error-not-supported-v3, opens a SUMO support article.
 passkey-registration-error-not-supported-link = Zjistit více
 # Shown when passkey setup fails and retrying is unlikely to help.
-passkey-registration-error-could-not-complete-v2 = Nastavení přístupového klíče se nepodařilo dokončit.
+passkey-registration-error-could-not-complete-v2 = Přístupový klíč se nepodařilo nastavit.
 # Link label appended after a passkey setup error message, opens a SUMO support article.
 passkey-registration-error-could-not-complete-link = Zjistit více
 # Shown when this device already holds a passkey for this account.
 # "Registered" means already saved to this Mozilla account. "This passkey" is the passkey that the
 # device or password manager already holds for the account.
-passkey-registration-error-invalid-state-v2 = Nastavení přístupového klíče se nepodařilo dokončit. Tento přístupový klíč je již zaregistrován.
+passkey-registration-error-invalid-state-v2 = Nastavení přístupového klíče se nepodařilo dokončit. Tento přístupový klíč už je zaregistrovaný.
 # Shown when the chosen authenticator (for example, a security key or password manager) can’t meet the passkey requirements.
 # "Authenticator" means whatever stores the passkey (a device, security key, or password manager),
 # not an authenticator app that generates two-step authentication codes.
-passkey-registration-error-constraint-v2 = Nastavení přístupového klíče se nepodařilo dokončit. Zkuste to znovu s jiným ověřovatelem.
+passkey-registration-error-constraint-v2 = Nastavení přístupového klíče se nepodařilo dokončit. Zkuste použít jiné zařízení nebo správce přístupových klíčů.
 # Heading of the banner shown when passkey sign-in fails or is cancelled.
 passkey-authentication-trouble-heading = Přihlášení pomocí přístupového klíče se nezdařilo
 # Shown when a passkey sign-in doesn't complete. "Try again" means retry signing in with the
@@ -1621,7 +1640,7 @@ passkey-authentication-error-not-supported-v3 = Váš prohlížeč nebo zaříze
 # Shown when the passkey the user picked no longer exists on their account
 # (for example, they deleted it in account settings but it is still on their device).
 # "method" means another sign-in option on the page, such as a password.
-passkey-authentication-error-not-found-v2 = Přístupový klíč nebyl rozpoznán. Zkuste se přihlásit pomocí jiné metody.
+passkey-authentication-error-not-found-v2 = Přístupový klíč se nepodařilo rozpoznat. Zkuste se přihlásit jiným způsobem.
 
 ## Connect Another Device page
 
@@ -1686,9 +1705,9 @@ index-email-input =
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
 index-account-delete-success = Účet byl úspěšně smazán
 # When users delete their synced data inside account Settings and sign out of this device, they are redirected to this page with a success message
-index-delete-sync-data-success = Synchronizovaná data byla smazána ze serverů aplikace { -brand-mozilla }.
+index-delete-sync-data-success = Vaše synchronizovaná data byla odstraněna ze serverů { -brand-mozilla }.
 # Like index-delete-sync-data-success, shown when the user kept at least one other syncing device signed in
-index-delete-sync-data-success-still-signed-in = Synchronizovaná data byla smazána ze serverů aplikace { -brand-mozilla }. Data se budou zpětně synchronizovat všude, kde jste ještě přihlášeni.
+index-delete-sync-data-success-still-signed-in = Vaše synchronizovaná data byla ze serverů { -brand-mozilla } odstraněna. Na zařízeních, kde jste stále přihlášeni, se data znovu synchronizují.
 # Displayed when users try to sign up for an account and their confirmation code email bounces
 index-email-bounced = Odeslaná potvrzující e-mailová zpráva se právě vrátila zpět. Nemáte překlep v e-mailové adrese?
 

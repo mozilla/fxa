@@ -8881,10 +8881,10 @@ exports[`FxA Email Renderer should render renderPostAddAccountRecovery: matches 
       
 
       
-        <span data-l10n-id="automatedEmailRecoveryKey-delete-key-change-pwd">If this wasn’t you, <a href="http://localhost:3030/mock-revoke-account-recovery-link" css-class="link-blue" data-l10n-name="revokeAccountRecoveryLink">delete the new key</a> and <a href="http://localhost:3030/mock-password-change-link" css-class="link-blue" data-l10n-name="passwordChangeLink">change your password</a>.</span>
+        <span data-l10n-id="automatedEmailRecoveryKey-delete-key-change-pwd">If this wasn’t you, <a href="http://localhost:3030/mock-revoke-account-recovery-link" class="link-blue" data-l10n-name="revokeAccountRecoveryLink" style="text-decoration: underline; font-family: sans-serif; color: #7542e5;">delete the new key</a> and <a href="http://localhost:3030/mock-password-change-link" class="link-blue" data-l10n-name="passwordChangeLink" style="text-decoration: underline; font-family: sans-serif; color: #7542e5;">change your password</a>.</span>
       
 
-      <span data-l10n-id="automatedEmailRecoveryKey-more-info">For more info, visit <a href="http://localhost:3030/support" css-class="link-blue" data-l10n-name="supportLink">Mozilla Support</a>.</span></div>
+      <span data-l10n-id="automatedEmailRecoveryKey-more-info">For more info, visit <a href="http://localhost:3030/support" class="link-blue" data-l10n-name="supportLink" style="text-decoration: underline; font-family: sans-serif; color: #7542e5;">Mozilla Support</a>.</span></div>
     
                 </td>
               </tr>
@@ -12708,10 +12708,10 @@ exports[`FxA Email Renderer should render renderPostChangeAccountRecovery: match
       
 
       
-        <span data-l10n-id="automatedEmailRecoveryKey-delete-key-change-pwd">If this wasn’t you, <a href="http://localhost:3030/mock-revoke-account-recovery-link" css-class="link-blue" data-l10n-name="revokeAccountRecoveryLink">delete the new key</a> and <a href="http://localhost:3030/mock-password-change-link" css-class="link-blue" data-l10n-name="passwordChangeLink">change your password</a>.</span>
+        <span data-l10n-id="automatedEmailRecoveryKey-delete-key-change-pwd">If this wasn’t you, <a href="http://localhost:3030/mock-revoke-account-recovery-link" class="link-blue" data-l10n-name="revokeAccountRecoveryLink" style="text-decoration: underline; font-family: sans-serif; color: #7542e5;">delete the new key</a> and <a href="http://localhost:3030/mock-password-change-link" class="link-blue" data-l10n-name="passwordChangeLink" style="text-decoration: underline; font-family: sans-serif; color: #7542e5;">change your password</a>.</span>
       
 
-      <span data-l10n-id="automatedEmailRecoveryKey-more-info">For more info, visit <a href="http://localhost:3030/support" css-class="link-blue" data-l10n-name="supportLink">Mozilla Support</a>.</span></div>
+      <span data-l10n-id="automatedEmailRecoveryKey-more-info">For more info, visit <a href="http://localhost:3030/support" class="link-blue" data-l10n-name="supportLink" style="text-decoration: underline; font-family: sans-serif; color: #7542e5;">Mozilla Support</a>.</span></div>
     
                 </td>
               </tr>
@@ -15099,10 +15099,10 @@ exports[`FxA Email Renderer should render renderPostRemoveAccountRecovery: match
       
 
       
-        <span data-l10n-id="automatedEmailRecoveryKey-change-pwd-only">If this wasn’t you, <a href="http://localhost:3030/mock-password-change-link" css-class="link-blue" data-l10n-name="passwordChangeLink">change your password</a>.</span>
+        <span data-l10n-id="automatedEmailRecoveryKey-change-pwd-only">If this wasn’t you, <a href="http://localhost:3030/mock-password-change-link" class="link-blue" data-l10n-name="passwordChangeLink" style="text-decoration: underline; font-family: sans-serif; color: #7542e5;">change your password</a>.</span>
       
 
-      <span data-l10n-id="automatedEmailRecoveryKey-more-info">For more info, visit <a href="http://localhost:3030/support" css-class="link-blue" data-l10n-name="supportLink">Mozilla Support</a>.</span></div>
+      <span data-l10n-id="automatedEmailRecoveryKey-more-info">For more info, visit <a href="http://localhost:3030/support" class="link-blue" data-l10n-name="supportLink" style="text-decoration: underline; font-family: sans-serif; color: #7542e5;">Mozilla Support</a>.</span></div>
     
                 </td>
               </tr>

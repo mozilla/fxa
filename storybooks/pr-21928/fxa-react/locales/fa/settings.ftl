@@ -244,10 +244,6 @@ signin-recovery-code-image-description =
     .aria-label = سندی که دارای متن پنهان است.
 signin-totp-code-image-label =
     .aria-label = یک دستگاه با کد ۶ رقمی پنهان.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = تصویری که نشان‌دهندهٔ کلید بازیابی حساب است.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = تصویری که نشان‌دهندهٔ کلید بازیابی حساب است.
@@ -261,12 +257,6 @@ recovery-phone-image-description =
     .aria-label = دستگاه همراهی که کدی را از طریق پیامک دریافت می‌کند.
 recovery-phone-code-image-description =
     .aria-label = کدی که روی دستگاه همراه دریافت شده است.
-backup-recovery-phone-image-aria-label =
-    .aria-label = دستگاه همراه با قابلیت دریافت پیامک
-backup-authentication-codes-image-aria-label =
-    .aria-label = صفحهٔ نمایش دستگاه با چند کد
-sync-clouds-image-aria-label =
-    .aria-label = ابرهایی با نماد همگام‌سازی
 confetti-falling-image-aria-label =
     .aria-label = پویانمایی ریزش کاغذرنگی‌ها
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”

@@ -792,7 +792,7 @@ page-passkey-add-cancel = Cancelar
 
 
 page-passkey-add-success = Chave-passe criada
-page-passkey-add-error-system-v3 = Não foi possível concluir a configuração da chave de acesso. Tente novamente mais tarde.
+page-passkey-add-error-system-v3 = Não foi possível concluir a configuração da chave-passe. Tente novamente mais tarde.
 
 
 recent-activity-title = Atividade Recente da Conta
@@ -1119,7 +1119,7 @@ auth-error-218 = Não foi possível remover o telefone de recuperação. Código
 auth-error-219 = Este número de telefone foi registado com demasiadas contas. Por favor, tente um número diferente.
 auth-error-224 = Chave-passe não encontrada
 auth-error-225 = Chave-passe já registada
-auth-error-226-2 = Limite de chaves atingido. Apague um para criar outro.
+auth-error-226-2 = Limite de chaves-passe atingido. Apague uma para criar outra.
 auth-error-227 = Falha na autenticação da chave-passe
 auth-error-228 = O registo da chave-passe falhou
 auth-error-233 = Para criar uma chave-passe, configure um bloqueio de ecrã, PIN, impressão digital, ou reconhecimento facial no seu dispositivo ou chave de segurança. Depois tente novamente.
@@ -1147,22 +1147,22 @@ recovery-phone-number-ending-digits = Número que termina em { $lastFourPhoneNum
 oauth-error-1000 = Ocorreu um erro. Feche este separador e tente novamente.
 
 
-passkey-registration-canceled-v3 = Configuração da chave de acesso cancelada. Tente novamente.
-passkey-registration-error-try-again = Não foi possível concluir a configuração da chave de acesso. Tente novamente.
-passkey-registration-error-not-allowed-existing-v2 = Não foi possível concluir a configuração da chave de acesso. Esta chave de acesso poderá já estar registada.
-passkey-registration-error-timeout-v2 = A configuração da chave expirou. Tente novamente.
-passkey-registration-error-not-supported-v3 = O seu navegador ou dispositivo podem não suportar chaves de acesso.
+passkey-registration-canceled-v3 = Configuração da chave-passe cancelada. Tente novamente.
+passkey-registration-error-try-again = Não foi possível concluir a configuração da chave-passe. Tente novamente.
+passkey-registration-error-not-allowed-existing-v2 = Não foi possível concluir a configuração da chave-passe. Esta chave-passe poderá já estar registada.
+passkey-registration-error-timeout-v2 = O tempo para configurar a chave-passe expirou. Tente novamente.
+passkey-registration-error-not-supported-v3 = O seu navegador ou dispositivo podem não suportar chaves-passe.
 passkey-registration-error-not-supported-link = Saber mais
-passkey-registration-error-could-not-complete-v2 = Não foi possível concluir a configuração da chave de acesso.
+passkey-registration-error-could-not-complete-v2 = Não foi possível concluir a configuração da chave-passe.
 passkey-registration-error-could-not-complete-link = Saber mais
-passkey-registration-error-invalid-state-v2 = Não foi possível concluir a configuração da chave de acesso. Esta chave já está registada.
-passkey-registration-error-constraint-v2 = Não foi possível concluir a configuração da chave de acesso. Tente novamente com um autenticador diferente.
+passkey-registration-error-invalid-state-v2 = Não foi possível concluir a configuração da chave-passe. Esta chave-passe já está registada.
+passkey-registration-error-constraint-v2 = Não foi possível concluir a configuração da chave-passe. Tente novamente com um autenticador diferente.
 passkey-authentication-trouble-heading = Não foi possível iniciar sessão com uma chave-passe
 passkey-authentication-trouble-description = Tente novamente ou utilize outra opção de início de sessão.
 passkey-authentication-trouble-link = Como utilizar chaves-passe
 passkey-authentication-error-timeout-v2 = O início de sessão com chave-passe expirou. Tente novamente.
-passkey-authentication-error-not-supported-v3 = O seu navegador ou dispositivo podem não suportar chaves de acesso.
-passkey-authentication-error-not-found-v2 = Chave não reconhecida. Tente iniciar sessão com um método diferente.
+passkey-authentication-error-not-supported-v3 = O seu navegador ou dispositivo podem não suportar chaves-passe.
+passkey-authentication-error-not-found-v2 = Chave-passe não reconhecida. Tente iniciar sessão com um método diferente.
 
 
 connect-another-device-signed-in-header = Está autenticado com o { -brand-firefox }

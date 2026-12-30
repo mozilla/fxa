@@ -286,11 +286,17 @@ firefox-promo-banner-switch-cta = Prejsť na { -brand-firefox(case: "acc") }
 
 
 footer-nav-label = Päta
+footer-nav-label-auth = Podpora a spätná väzba
+footer-mozilla-link = { -brand-mozilla }
 footer-help-link = Pomocník
-footer-preferences-button = Jazyk a téma vzhľadu
-footer-preferences-button-language = Jazyk
+footer-feedback-link = Spätná väzba
+footer-privacy-notice = Vyhlásenie o ochrane osobných údajov
 footer-preferences-button-theme = Téma vzhľadu
-footer-theme-legend = Téma vzhľadu
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] Podľa systému (tmavá)
+       *[light] Podľa systému (svetlá)
+    }
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -388,8 +394,6 @@ signin-recovery-code-image-description =
     .aria-label = Dokument, ktorý obsahuje skrytý text.
 signin-totp-code-image-label =
     .aria-label = Zariadenie so skrytým šesťmiestnym kódom.
-security-shield-aria-label =
-    .aria-label = Obrázok predstavujúci kľúč na obnovenie účtu.
 recovery-key-image-aria-label =
     .aria-label = Obrázok predstavujúci kľúč na obnovenie účtu.
 password-image-aria-label =
@@ -402,12 +406,10 @@ recovery-phone-image-description =
     .aria-label = Mobilné zariadenie, ktoré prijíma kód prostredníctvom textovej správy.
 recovery-phone-code-image-description =
     .aria-label = Kód prijatý na mobilné zariadenie.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Mobilné zariadenie s možnosťou textových správ SMS
-backup-authentication-codes-image-aria-label =
-    .aria-label = Obrazovka zariadenia s kódmi
-sync-clouds-image-aria-label =
-    .aria-label = Oblaky s ikonou synchronizácie
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Ikona synchronizácie
+add-devices-platforms-image-aria-label =
+    .aria-label = Zariadenia pripojené naprieč platformami
 confetti-falling-image-aria-label =
     .aria-label = Animované padajúce konfety
 vpn-welcome-image-aria-label =
@@ -470,6 +472,7 @@ pair-unsupported-hint-step-sign-in = <b>Prihláste sa</b> a potom naskenujte kó
 pair-unsupported-hint-learn-more-link = Ďalšie informácie
 
 
+password-strength-balloon-heading = Požiadavky na heslo
 password-strength-long-instruction = Zvoľte si silné heslo, ktoré ste ešte nepoužívali na iných stránkach. Uistite sa, že spĺňa bezpečnostné požiadavky:
 password-strength-short-instruction = Zvoľte si silné heslo:
 password-strength-inline-min-length = Minimálne 8 znakov
@@ -477,6 +480,8 @@ password-strength-inline-not-email = Nie je to vaša e‑mailová adresa
 password-strength-inline-not-common = Nie je to bežne používané heslo
 password-strength-inline-confirmed-must-match = Potvrdenie sa zhoduje s novým heslom
 password-strength-inline-passwords-match = Heslá sa zhodujú
+password-requirement-met = { $requirement }, požiadavka je splnená
+password-requirement-not-met = { $requirement }, podmienka nie je splnená
 
 
 promo-qr-mobile-heading = Váš telefón. Vaše pravidlá.
@@ -611,6 +616,9 @@ cs-sign-out-button = Odhlásiť sa
 cs-scope-firefox-vpn = Vstavaná VPN prehliadača { -brand-firefox }
 
 
+dark-mode-notice-description = Stránky { -product-mozilla-account } sa teraz prispôsobujú nastaveniu motívu vášho zariadenia. Motív môžete zmeniť v spodnej časti stránky.
+
+
 dc-heading = Zhromažďovanie a používanie údajov
 dc-subheader-moz-accounts = { -product-mozilla-accounts }
 dc-subheader-ff-browser = Prehliadač { -brand-firefox }
@@ -626,6 +634,7 @@ dc-subheader-synced-data = Synchronizované údaje
 dc-synced-data-content = Odstráňte synchronizované údaje uložené na serveroch { -brand-mozilla(case: "gen") }. Údaje vo vašich zariadeniach sa tým automaticky neodstránia ani sa nevypne synchronizácia. Ak chcete nastaviť, čo sa má synchronizovať v tomto zariadení, v nastaveniach prehliadača { -brand-firefox } <accountSettingsLink>prejdite do časti Účet a synchronizácia</accountSettingsLink>.
 dc-synced-data-delete-button = Odstrániť synchronizované údaje
 drop-down-menu-title-2 = Ponuka { -product-mozilla-account(capitalization: "lower", case: "gen") }
+drop-down-menu-account-title = Účet
 drop-down-menu-signed-in-as-v2 = Prihlásený ako
 drop-down-menu-sign-out = Odhlásiť sa
 drop-down-menu-sign-out-error-2 = Ľutujeme, vyskytol sa problém s odhlásením

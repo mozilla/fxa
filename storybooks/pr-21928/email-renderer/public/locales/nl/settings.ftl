@@ -130,14 +130,8 @@ firefox-promo-banner-switch-cta = Overstappen naar { -brand-firefox }
 footer-nav-label = Footer
 # Link to the Mozilla accounts help site
 footer-help-link = Help
-# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
-footer-preferences-button = Taal en thema
-# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
-footer-preferences-button-language = Taal
-# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+# Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = Thema
-# Label for the group of theme choices: System, Light, Dark
-footer-theme-legend = Thema
 
 ## FormPasswordInlineCriteria
 
@@ -267,10 +261,6 @@ signin-recovery-code-image-description =
     .aria-label = Document dat verborgen tekst bevat.
 signin-totp-code-image-label =
     .aria-label = Een apparaat met een verborgen 6-cijferige code.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Illustratie om een sleutel voor accountherstel weer te geven.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Illustratie om een sleutel voor accountherstel weer te geven.
@@ -284,12 +274,6 @@ recovery-phone-image-description =
     .aria-label = Mobiel apparaat dat een code per sms ontvangt.
 recovery-phone-code-image-description =
     .aria-label = Code ontvangen op een mobiel apparaat.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Mobiel apparaat met sms-mogelijkheden
-backup-authentication-codes-image-aria-label =
-    .aria-label = Apparaatscherm met codes
-sync-clouds-image-aria-label =
-    .aria-label = Wolken met een synchronisatiepictogram
 confetti-falling-image-aria-label =
     .aria-label = Geanimeerde vallende confetti
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -398,6 +382,8 @@ pair-unsupported-hint-learn-more-link = Meer info
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Wachtwoordvereisten
 password-strength-long-instruction = Kies een sterk wachtwoord dat u niet op andere websites hebt gebruikt. Zorg ervoor dat het aan de beveiligingsvereisten voldoet:
 password-strength-short-instruction = Kies een sterk wachtwoord:
 password-strength-inline-min-length = Ten minste 8 tekens
@@ -1064,6 +1050,7 @@ page-passkey-add-cancel = Annuleren
 ## Success / Error messages (shown in alert bar after returning to settings)
 
 page-passkey-add-success = Wachtwoordsleutel aangemaakt
+page-passkey-add-error-system-v3 = Instellen wachtwoordsleutel kan niet worden voltooid. Probeer het later opnieuw.
 
 ## Recent account activity
 ## All strings except title indicate an event that occurred from the user's account
@@ -1536,6 +1523,8 @@ auth-error-218 = Kan hersteltelefoonnummer niet verwijderen; reserve-authenticat
 auth-error-219 = Dit telefoonnummer is bij te veel accounts geregistreerd. Probeer een ander nummer.
 auth-error-224 = Wachtwoordsleutel niet gevonden
 auth-error-225 = Wachtwoordsleutel al geregistreerd
+# "one" means one of the user's existing passkeys, which they can delete in account settings.
+auth-error-226-2 = Wachtwoordsleutellimiet bereikt. Verwijder er een om een andere aan te maken.
 auth-error-227 = Wachtwoordsleutelauthenticatie mislukt
 auth-error-228 = Registratie wachtwoordsleutel mislukt
 auth-error-233 = Stel een schermvergrendeling, pincode, vingerafdruk of gezichtsherkenning op uw apparaat of beveiligingssleutel in om een wachtwoordsleutel aan te maken. Probeer het daarna opnieuw.
@@ -1570,10 +1559,35 @@ oauth-error-1000 = Er is iets misgegaan. Sluit dit tabblad en probeer het opnieu
 ## Passkey error messages
 ## Surfaced when a WebAuthn ceremony (registration or sign-in) fails.
 
+# Shown as a warning when the user cancels passkey setup, from the page or the browser prompt.
+passkey-registration-canceled-v3 = Instellen wachtwoordsleutel geannuleerd. Probeer het opnieuw.
+# Shown as a warning when the browser prompt was dismissed, verification failed, or no authenticator was available.
+# Also shown as an error when the authenticator stopped responding partway through setup.
+passkey-registration-error-try-again = Instellen wachtwoordsleutel kan niet worden voltooid. Probeer het opnieuw.
+# Shown as a warning when the account already has passkeys and the browser prompt fails. Some browsers
+# report a duplicate passkey and a cancelled prompt the same way, so either may be the cause.
+# "Registered" means already saved to this Mozilla account. "This passkey" is the passkey that the
+# device or password manager already holds for the account.
+passkey-registration-error-not-allowed-existing-v2 = Instellen wachtwoordsleutel kan niet worden voltooid. Deze wachtwoordsleutel is mogelijk al geregistreerd.
+# Shown as a warning when the browser prompt was left open until it expired.
+passkey-registration-error-timeout-v2 = Wachttijd voor instellen wachtwoordsleutel is verlopen. Probeer het opnieuw.
+# Shown before setup starts, when the browser reports no passkey support.
+# "may" expresses uncertainty, not permission.
+passkey-registration-error-not-supported-v3 = Uw browser of apparaat ondersteunt mogelijk geen wachtwoordsleutels.
 # Link label appended after passkey-registration-error-not-supported-v3, opens a SUMO support article.
 passkey-registration-error-not-supported-link = Meer info
+# Shown when passkey setup fails and retrying is unlikely to help.
+passkey-registration-error-could-not-complete-v2 = Instellen wachtwoordsleutel kan niet worden voltooid.
 # Link label appended after a passkey setup error message, opens a SUMO support article.
 passkey-registration-error-could-not-complete-link = Meer info
+# Shown when this device already holds a passkey for this account.
+# "Registered" means already saved to this Mozilla account. "This passkey" is the passkey that the
+# device or password manager already holds for the account.
+passkey-registration-error-invalid-state-v2 = Instellen wachtwoordsleutel kan niet worden voltooid. Deze wachtwoordsleutel is al geregistreerd.
+# Shown when the chosen authenticator (for example, a security key or password manager) can’t meet the passkey requirements.
+# "Authenticator" means whatever stores the passkey (a device, security key, or password manager),
+# not an authenticator app that generates two-step authentication codes.
+passkey-registration-error-constraint-v2 = Instellen wachtwoordsleutel kon niet worden voltooid. Probeer opnieuw met een andere authenticator.
 # Heading of the banner shown when passkey sign-in fails or is cancelled.
 passkey-authentication-trouble-heading = Kan niet aanmelden met een wachtwoordsleutel
 # Shown when a passkey sign-in doesn't complete. "Try again" means retry signing in with the
@@ -1584,6 +1598,13 @@ passkey-authentication-trouble-description = Probeer het opnieuw of gebruik een 
 passkey-authentication-trouble-link = Wachtwoordsleutels gebruiken
 # Shown in a warning (not error) banner when the passkey sign-in ceremony times out.
 passkey-authentication-error-timeout-v2 = Wachttijd voor aanmelden met wachtwoordsleutel is verlopen. Probeer het opnieuw.
+# Shown when the user tries to sign in with a passkey and the browser reports no passkey support.
+# "may" expresses uncertainty, not permission.
+passkey-authentication-error-not-supported-v3 = Uw browser of apparaat ondersteunt mogelijk geen wachtwoordsleutels.
+# Shown when the passkey the user picked no longer exists on their account
+# (for example, they deleted it in account settings but it is still on their device).
+# "method" means another sign-in option on the page, such as a password.
+passkey-authentication-error-not-found-v2 = Wachtwoordsleutel niet herkend. Probeer aan te melden met een andere methode.
 
 ## Connect Another Device page
 

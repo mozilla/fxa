@@ -9,7 +9,7 @@
 # Label of a badge that marks a feature as in beta
 badge-beta = Beta
 # Label of a badge that marks a feature as new
-badge-new = Ny
+badge-new = Nytt
 
 ## Banner component
 
@@ -1064,7 +1064,7 @@ page-passkey-add-cancel = Avbryt
 ## Success / Error messages (shown in alert bar after returning to settings)
 
 page-passkey-add-success = Lösenordsnyckel skapad
-page-passkey-add-error-system-v3 = Installation av lösenordsnyckel kunde inte slutföras. Försök igen senare.
+page-passkey-add-error-system-v3 = Det gick inte att konfigurera lösenordsnyckeln. Försök igen senare.
 
 ## Recent account activity
 ## All strings except title indicate an event that occurred from the user's account
@@ -1537,7 +1537,7 @@ auth-error-219 = Det här telefonnumret har registrerats på för många konton.
 auth-error-224 = Lösenordsnyckel hittades inte
 auth-error-225 = Lösenordet har redan registrerats
 # "one" means one of the user's existing passkeys, which they can delete in account settings.
-auth-error-226-2 = Gränsvärdet för lösenord har nåtts. Ta bort en för att skapa en annan.
+auth-error-226-2 = Gränsen för lösenordsnycklar har nåtts. Ta bort en befintlig för att skapa en ny.
 auth-error-227 = Autentisering av lösenordsnyckel misslyckades
 auth-error-228 = Registrering av lösenordsnyckel misslyckades
 auth-error-233 = För att skapa en lösenordsnyckel konfigurerar du ett skärmlås, PIN-kod, fingeravtryck eller ansiktsigenkänning på din enhet eller säkerhetsnyckel. Försök sedan igen.
@@ -1573,34 +1573,34 @@ oauth-error-1000 = Något gick fel. Stäng den här fliken och försök igen.
 ## Surfaced when a WebAuthn ceremony (registration or sign-in) fails.
 
 # Shown as a warning when the user cancels passkey setup, from the page or the browser prompt.
-passkey-registration-canceled-v3 = Inställning av lösenordsnyckel avbröts. Försök igen.
+passkey-registration-canceled-v3 = Konfigurationen av lösenordsnyckeln avbröts. Försök igen.
 # Shown as a warning when the browser prompt was dismissed, verification failed, or no authenticator was available.
 # Also shown as an error when the authenticator stopped responding partway through setup.
-passkey-registration-error-try-again = Installation av lösenordsnyckel kunde inte slutföras. Försök igen.
+passkey-registration-error-try-again = Det gick inte att konfigurera lösenordsnyckeln. Försök igen senare.
 # Shown as a warning when the account already has passkeys and the browser prompt fails. Some browsers
 # report a duplicate passkey and a cancelled prompt the same way, so either may be the cause.
 # "Registered" means already saved to this Mozilla account. "This passkey" is the passkey that the
 # device or password manager already holds for the account.
-passkey-registration-error-not-allowed-existing-v2 = Installation av lösenordsnyckel kunde inte slutföras. Detta lösenord kan redan vara registrerad.
+passkey-registration-error-not-allowed-existing-v2 = Det gick inte att konfigurera lösenordsnyckeln. Den här lösenordsnyckeln kan redan vara registrerad.
 # Shown as a warning when the browser prompt was left open until it expired.
-passkey-registration-error-timeout-v2 = Tidsgränsen för installationen av lösenordsnyckeln överbröts. Försök igen.
+passkey-registration-error-timeout-v2 = Tidsgränsen för att konfigurera lösenordsnyckeln löpte ut. Försök igen.
 # Shown before setup starts, when the browser reports no passkey support.
 # "may" expresses uncertainty, not permission.
-passkey-registration-error-not-supported-v3 = Din webbläsare eller enhet kanske inte stöder lösenordsnycklar.
+passkey-registration-error-not-supported-v3 = Det är möjligt att din webbläsare eller enhet inte stöder lösenordsnycklar.
 # Link label appended after passkey-registration-error-not-supported-v3, opens a SUMO support article.
 passkey-registration-error-not-supported-link = Läs mer
 # Shown when passkey setup fails and retrying is unlikely to help.
-passkey-registration-error-could-not-complete-v2 = Installation av lösenordsnyckel kunde inte slutföras.
+passkey-registration-error-could-not-complete-v2 = Det gick inte att konfigurera lösenordsnyckeln.
 # Link label appended after a passkey setup error message, opens a SUMO support article.
 passkey-registration-error-could-not-complete-link = Läs mer
 # Shown when this device already holds a passkey for this account.
 # "Registered" means already saved to this Mozilla account. "This passkey" is the passkey that the
 # device or password manager already holds for the account.
-passkey-registration-error-invalid-state-v2 = Installation av lösenordsnyckel kunde inte slutföras. Detta lösenord är redan registrerat.
+passkey-registration-error-invalid-state-v2 = Det gick inte att konfigurera lösenordsnyckeln. Den här lösenordsnyckeln är redan registrerad.
 # Shown when the chosen authenticator (for example, a security key or password manager) can’t meet the passkey requirements.
 # "Authenticator" means whatever stores the passkey (a device, security key, or password manager),
 # not an authenticator app that generates two-step authentication codes.
-passkey-registration-error-constraint-v2 = Installation av lösenordsnyckel kunde inte slutföras. Försök igen med en annan autentiserare.
+passkey-registration-error-constraint-v2 = Det gick inte att konfigurera lösenordsnyckeln. Försök igen med en annan autentiseringsmetod.
 # Heading of the banner shown when passkey sign-in fails or is cancelled.
 passkey-authentication-trouble-heading = Det gick inte att logga in med en lösenordsnyckel
 # Shown when a passkey sign-in doesn't complete. "Try again" means retry signing in with the
@@ -1613,11 +1613,11 @@ passkey-authentication-trouble-link = Hur man använder lösenordsnycklar
 passkey-authentication-error-timeout-v2 = Inloggning med lösenordsnyckel har gått ut. Försök igen.
 # Shown when the user tries to sign in with a passkey and the browser reports no passkey support.
 # "may" expresses uncertainty, not permission.
-passkey-authentication-error-not-supported-v3 = Din webbläsare eller enhet kanske inte stöder lösenordsnycklar.
+passkey-authentication-error-not-supported-v3 = Det kan hända att din webbläsare eller enhet inte stöder lösenordsnycklar.
 # Shown when the passkey the user picked no longer exists on their account
 # (for example, they deleted it in account settings but it is still on their device).
 # "method" means another sign-in option on the page, such as a password.
-passkey-authentication-error-not-found-v2 = Lösenordet känns inte igen. Testa att logga in på en annan metod.
+passkey-authentication-error-not-found-v2 = Lösenordsnyckeln känns inte igen. Försök logga in på ett annat sätt.
 
 ## Connect Another Device page
 

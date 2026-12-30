@@ -156,8 +156,6 @@ signin-recovery-code-image-description =
     .aria-label = Documento que contiene texto oculto.
 signin-totp-code-image-label =
     .aria-label = Un dispositivo con un código oculto de 6 dígitos.
-security-shield-aria-label =
-    .aria-label = Ilustración para representar una clave de recuperación de la cuenta
 recovery-key-image-aria-label =
     .aria-label = Ilustración para representar una clave de recuperación de cuenta.
 lightbulb-aria-label =
@@ -201,6 +199,7 @@ remember-password-signin-link = Iniciar sesión
 error-bad-request = Solicitud errónea
 
 
+password-strength-balloon-heading = Requisitos de contraseña
 password-strength-inline-min-length = Al menos 8 carácteres
 password-strength-inline-not-email = No es tu dirección de correo electrónico
 password-strength-inline-not-common = No es una contraseña de uso común

@@ -107,16 +107,26 @@ device-info-ip-address = IP adresa: { $ipAddress }
 
 # Accessible name of the navigation landmark that holds the footer links
 footer-nav-label = Podnožje
+# Accessible name of the navigation landmark that holds the Help and Feedback links on sign-in and sign-up pages
+footer-nav-label-auth = Pomoć i povratne informacije
+# Hidden name of the footer link to mozilla.org. A screen reader says it in place of the Mozilla logo.
+footer-mozilla-link = { -brand-mozilla }
 # Link to the Mozilla accounts help site
 footer-help-link = Pomoć
-# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
-footer-preferences-button = Jezik i tema
-# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
-footer-preferences-button-language = Jezik
-# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+# Link to Mozilla Connect, a site where people share ideas and feedback about Mozilla products
+footer-feedback-link = Povratne informacije
+# Link to the Mozilla privacy notice for websites
+footer-privacy-notice = Politika privatnosti
+# Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = Tema
-# Label for the group of theme choices: System, Light, Dark
-footer-theme-legend = Tema
+# Theme menu choice that follows the operating system setting. The text in parentheses is the theme the system is using now.
+# Variables:
+#   $currentTheme (String) - the theme the operating system is using: "light" or "dark"
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] Standard sustava (Tamna)
+       *[light] Standard sustava (Svijetla)
+    }
 
 ## FormPasswordInlineCriteria
 
@@ -237,10 +247,6 @@ signin-recovery-code-image-description =
     .aria-label = Dokument koji sadrži skriveni tekst.
 signin-totp-code-image-label =
     .aria-label = Uređaj sa skrivenim 6-znamenkastim kodom.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Ilustracija za ključ za obnavljanje računa.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Ilustracija za ključ za obnavljanje računa.
@@ -254,12 +260,11 @@ recovery-phone-image-description =
     .aria-label = Mobilni uređaj koji prima kod putem SMS poruke.
 recovery-phone-code-image-description =
     .aria-label = Kod je primljen na mobilnom uređaju.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Mobilni uređaj s mogućnostima slanja SMS poruka
-backup-authentication-codes-image-aria-label =
-    .aria-label = Ekran uređaja s kodovima
-sync-clouds-image-aria-label =
-    .aria-label = Oblaci s ikonom sinkronizacije
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Ikona sinkronizacije
+# Used for an illustration of a laptop, tablet and phone, each showing a different operating system logo.
+add-devices-platforms-image-aria-label =
+    .aria-label = Povezani uređaji na različitim platformama
 confetti-falling-image-aria-label =
     .aria-label = Animirani padajući konfeti
 
@@ -337,12 +342,20 @@ error-bad-request-page-title = Loš zahtjev
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Preduvjeti za lozinku
 password-strength-short-instruction = Odaberi snažnu lozinku:
 password-strength-inline-min-length = Barem 8 znakova
 password-strength-inline-not-email = Nije tvoja e-mail adresa
 password-strength-inline-not-common = Nije često korištena lozinka
 password-strength-inline-confirmed-must-match = Potvrda odgovara novoj lozinci
 password-strength-inline-passwords-match = Lozinke se podudaraju
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-met = { $requirement }, odgovara
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-not-met = { $requirement }, ne odgovara
 
 ## Notification Promo Banner component
 
@@ -496,6 +509,10 @@ cs-disconnect-lost-advice-heading = Prekinuta veza s izgubljenim ili ukradenim u
 cs-disconnect-suspicious-advice-heading = Prekinuta veza sa sumnjivim uređajem
 cs-sign-out-button = Odjava
 
+## DarkModeNotice component, shown in account settings the first time the device's dark theme applies
+
+dark-mode-notice-description = { -product-mozilla-account } stranice sada prate postavke teme tvog uređaja. Temu možeš promijeniti na dnu stranice.
+
 ## Data collection section
 
 dc-heading = Prikupljanje i upotreba podataka
@@ -513,6 +530,8 @@ dc-subheader-synced-data = Sinkronizirani podaci
 dc-synced-data-content = Izbriši sinkronizirane podatke spremljene na { -brand-mozilla } serverima. Ovo neće automatski izbrisati podatke na tvojim uređajima niti isključiti sinkronizaciju. Za upravljanje sinkronizacije na ovom uređaju, <accountSettingsLink>idi na Račun i sinkronizacija</accountSettingsLink> u { -brand-firefox } postavkama.
 dc-synced-data-delete-button = Izbriši sinkronizirane podatke
 drop-down-menu-title-2 = Izbornik za { -product-mozilla-account }
+# Title at the top of the account menu when it fills the screen on small devices
+drop-down-menu-account-title = Račun
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
 drop-down-menu-signed-in-as-v2 = Prijavljen/a si kao

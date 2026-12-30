@@ -156,7 +156,7 @@ subscription-management-jump-to-heading = Hoppa till
 subscription-management-nav-free-trials = Kostnadsfria provperioder
 subscription-management-nav-payment-details = Betalningsinformation
 subscription-management-nav-active-subscriptions = Aktiva prenumerationer
-subscription-management-nav-explore-products = Utforska { -brand-mozilla } produkter
+subscription-management-nav-explore-products = Upptäck produkter från { -brand-mozilla }
 subscription-management-payment-details-heading = Betalningsinformation
 subscription-management-email-label = E-post
 subscription-management-credit-balance-label = Kredit
@@ -188,19 +188,19 @@ subscription-management-iap-sub-expires-on-expiry-date = Upphör { $date }
 subscription-management-button-manage-subscription-aria = Hantera prenumerationer för { $productName }
 subscription-management-button-manage-subscription-1 = Hantera prenumerationer
 # Heading for a section that lists other Mozilla products the customer can explore
-subscription-management-explore-products-heading = Utforska { -brand-mozilla } produkter
+subscription-management-explore-products-heading = Upptäck produkter från { -brand-mozilla }
 # Accessible label for the list of Mozilla products the customer can explore
-subscription-management-explore-products-aria = { -brand-mozilla } produkter att utforska
+subscription-management-explore-products-aria = Produkter från { -brand-mozilla } att utforska
 subscription-management-explore-vpn-name = { -product-mozilla-vpn }
 subscription-management-explore-vpn-description = Surfa, strömma och utför arbete på servrar i över 30 länder för en säker internetanslutning med ett nytt perspektiv.
-subscription-management-explore-vpn-button = Utforska { -product-mozilla-vpn }
+subscription-management-explore-vpn-button = Upptäck { -product-mozilla-vpn }
 subscription-management-explore-relay-name = { -product-firefox-relay }
-subscription-management-explore-relay-description = Skydda din riktiga e-postadress, för bättre kontroll över din inkorg.
-subscription-management-explore-relay-button = Utforska { -product-firefox-relay }
+subscription-management-explore-relay-description = Skydda din riktiga e-postadress och få bättre kontroll över inkorgen.
+subscription-management-explore-relay-button = Upptäck { -product-firefox-relay }
 subscription-management-explore-mdn-plus-name = { -product-mdn-plus }
-subscription-management-explore-mdn-plus-description = Resurser för utvecklare, av utvecklare. Stöd { -product-mdn } och gör den till din egen med samlingar, aviseringar och lekplatser.
+subscription-management-explore-mdn-plus-description = Resurser för utvecklare, skapade av utvecklare. Stöd { -product-mdn } och anpassa tjänsten med samlingar, aviseringar och kodmiljöer.
 # Button that links to the MDN Plus page, where people can support MDN
-subscription-management-explore-mdn-plus-button = Support { -product-mdn }
+subscription-management-explore-mdn-plus-button = Stöd { -product-mdn }
 error-payment-method-banner-title-expired-card = Upphört kort
 error-payment-method-banner-message-add-new-card = Lägg till ett nytt kort eller betalningsmetod för att undvika avbrott i dina prenumerationer.
 error-payment-method-banner-label-update-payment-method = Uppdatera betalningsmetod

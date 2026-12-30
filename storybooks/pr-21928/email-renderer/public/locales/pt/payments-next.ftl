@@ -156,7 +156,7 @@ subscription-management-jump-to-heading = Saltar para
 subscription-management-nav-free-trials = Testes gratuitos
 subscription-management-nav-payment-details = Detalhes de pagamento
 subscription-management-nav-active-subscriptions = Subscrições ativas
-subscription-management-nav-explore-products = Explorar { -brand-mozilla } produtos
+subscription-management-nav-explore-products = Explorar os produtos da { -brand-mozilla }
 subscription-management-payment-details-heading = Detalhes de pagamento
 subscription-management-email-label = E-mail
 subscription-management-credit-balance-label = Saldo de crédito
@@ -188,19 +188,19 @@ subscription-management-iap-sub-expires-on-expiry-date = Expira a { $date }
 subscription-management-button-manage-subscription-aria = Gerir subscrição para { $productName }
 subscription-management-button-manage-subscription-1 = Gerir subscrição
 # Heading for a section that lists other Mozilla products the customer can explore
-subscription-management-explore-products-heading = Explorar { -brand-mozilla } produtos
+subscription-management-explore-products-heading = Explorar os produtos da { -brand-mozilla }
 # Accessible label for the list of Mozilla products the customer can explore
-subscription-management-explore-products-aria = { -brand-mozilla } produtos para explorar
+subscription-management-explore-products-aria = Produtos da { -brand-mozilla } para explorar
 subscription-management-explore-vpn-name = { -product-mozilla-vpn }
-subscription-management-explore-vpn-description = Navegue, transmita e trabalhe em servidores disponíveis em mais de 30 países, para uma ligação segura com a Internet e com uma nova perspetiva.
-subscription-management-explore-vpn-button = Explorar { -product-mozilla-vpn }
+subscription-management-explore-vpn-description = Navegue, faça streaming e trabalhe através de servidores em mais de 30 países, para desfrutar de uma ligação à internet segura com uma nova perspetiva.
+subscription-management-explore-vpn-button = Explorar a { -product-mozilla-vpn }
 subscription-management-explore-relay-name = { -product-firefox-relay }
-subscription-management-explore-relay-description = Proteja o seu endereço de e-mail real para ajudar a controlar a sua caixa de correio.
-subscription-management-explore-relay-button = Explorar { -product-firefox-relay }
+subscription-management-explore-relay-description = Proteja o seu endereço de e-mail real para ajudar a controlar a sua caixa de entrada.
+subscription-management-explore-relay-button = Explorar o { -product-firefox-relay }
 subscription-management-explore-mdn-plus-name = { -product-mdn-plus }
-subscription-management-explore-mdn-plus-description = Recursos para programadores, por programadores. Apoie o { -product-mdn } e torne o mesmo seu com coleções, notificações e recreios.
+subscription-management-explore-mdn-plus-description = Recursos para programadores, por programadores. Apoie o { -product-mdn } e torne-o seu com coleções, notificações e ambientes de experimentação.
 # Button that links to the MDN Plus page, where people can support MDN
-subscription-management-explore-mdn-plus-button = Apoio { -product-mdn }
+subscription-management-explore-mdn-plus-button = Apoiar o { -product-mdn }
 error-payment-method-banner-title-expired-card = Cartão expirado
 error-payment-method-banner-message-add-new-card = Adicione um novo cartão ou método de pagamento para evitar interrupção nas suas subscrições.
 error-payment-method-banner-label-update-payment-method = Atualizar método de pagamento

@@ -39,7 +39,7 @@ automated-email-support = Daha fazla bilgi için <a data-l10n-name="supportLink"
 automated-email-change-plaintext-2 = Bu işlemi siz yapmadıysanız hemen parolanızı değiştirin:
 #  After the colon, there's a link to https://support.mozilla.org/kb/im-having-problems-my-firefox-account
 automated-email-support-plaintext = Daha fazla bilgi için { -brand-mozilla } Destek sayfasını ziyaret edin:
-automated-email-inactive-account = Bu otomatik bir e-postadır. Bu e-postayı bir { -product-mozilla-account }nız olduğu ve son oturum açmanızın üzerinden 2 yıl geçtiği için alıyorsunuz.
+automated-email-inactive-account = Bu otomatik bir e-postadır. Bu e-postayı bir { -product-mozilla-account }nız olduğu ve son girişinizin üzerinden 2 yıl geçtiği için alıyorsunuz.
 # supportLink - https://support.mozilla.org/kb/im-having-problems-my-firefox-account
 automated-email-no-action = { automated-email-no-action-plaintext } Daha fazla bilgi için <a data-l10n-name="supportLink">{ -brand-mozilla } Destek</a>'i ziyaret edin.
 automated-email-no-action-plaintext = Bu otomatik bir e-postadır. Bu e-postayı yanlışlıkla aldıysanız herhangi bir şey yapmanıza gerek yok.
@@ -279,6 +279,7 @@ postAddPassword-title = Parola oluşturdunuz
 postAddPassword-description = Artık parolanızı kullanarak { -product-mozilla-account }nıza giriş yapabilirsiniz.
 # Colon is followed by user device info on a separate line (e.g., "Firefox Nightly on Mac OSX 10.11")
 postAddPassword-requested-from = İşlemi yapan cihaz:
+postAddPassword-action = Hesabı yönet
 postAddRecoveryPhone-subject = Kurtarma telefonu eklendi
 postAddRecoveryPhone-preview = Hesabınız iki aşamalı doğrulamayla korunuyor
 postAddRecoveryPhone-title-v2 = Kurtarma telefon numarası eklediniz

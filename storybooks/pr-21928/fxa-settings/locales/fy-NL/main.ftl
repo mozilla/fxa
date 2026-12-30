@@ -134,10 +134,7 @@ firefox-promo-banner-switch-cta = Oerstappe nei { -brand-firefox }
 
 footer-nav-label = Footer
 footer-help-link = Help
-footer-preferences-button = Taal en tema
-footer-preferences-button-language = Taal
 footer-preferences-button-theme = Tema
-footer-theme-legend = Tema
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -235,8 +232,6 @@ signin-recovery-code-image-description =
     .aria-label = Dokumint dat ferburgen tekst befettet.
 signin-totp-code-image-label =
     .aria-label = In apparaat mei in ferburgen 6-siferige koade.
-security-shield-aria-label =
-    .aria-label = Yllustraasje om in accountwerstelkaai wer te jaan.
 recovery-key-image-aria-label =
     .aria-label = Yllustraasje om in accountwerstelkaai wer te jaan.
 password-image-aria-label =
@@ -249,12 +244,6 @@ recovery-phone-image-description =
     .aria-label = Mobyl apparaat dat in koade fia sms ûntfangt.
 recovery-phone-code-image-description =
     .aria-label = Koade ûntfongen op in mobyl apparaat.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Mobyl apparaat mei sms-mooglikheden
-backup-authentication-codes-image-aria-label =
-    .aria-label = Apparaatskerm mei koaden
-sync-clouds-image-aria-label =
-    .aria-label = Wolken mei in syngronisaasjepiktogram
 confetti-falling-image-aria-label =
     .aria-label = Animearre fallende konfetti
 vpn-welcome-image-aria-label =
@@ -317,6 +306,7 @@ pair-unsupported-hint-step-sign-in = <b>Oanmelde</b> en scan de koade
 pair-unsupported-hint-learn-more-link = Mear ynfo
 
 
+password-strength-balloon-heading = Wachtwurdeasken
 password-strength-long-instruction = Kies in sterk wachtwurd dat jo net op oare websites brûkt hawwe. Soargje derfoar dat it foldocht oan de befeiligingseasken:
 password-strength-short-instruction = Kies in sterk wachtwurd:
 password-strength-inline-min-length = Op syn minst 8 karakters

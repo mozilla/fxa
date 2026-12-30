@@ -243,10 +243,6 @@ signin-recovery-code-image-description =
     .aria-label = Documento que contém texto oculto.
 signin-totp-code-image-label =
     .aria-label = Um dispositivo com um código oculto de 6 dígitos.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Ilustração para representar uma chave de recuperação de conta.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Ilustração para representar uma chave de recuperação de conta.
@@ -260,12 +256,6 @@ recovery-phone-image-description =
     .aria-label = Dispositivo móvel que recebe um código por mensagem de texto.
 recovery-phone-code-image-description =
     .aria-label = Código recebido em um dispositivo móvel.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Dispositivo móvel com recursos de mensagens de texto SMS
-backup-authentication-codes-image-aria-label =
-    .aria-label = Tela de dispositivo com códigos
-sync-clouds-image-aria-label =
-    .aria-label = Nuvens com um ícone de sincronização
 confetti-falling-image-aria-label =
     .aria-label = Animação de confetes caindo
 # Aria label for the Firefox logo and wordmark shown together as a brand lockup
@@ -362,6 +352,8 @@ pair-unsupported-hint-learn-more-link = Saiba mais
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Requisitos de senha
 password-strength-long-instruction = Escolha uma senha forte que você não tenha usado em outros sites. Verifique se ela atende aos requisitos de segurança:
 password-strength-short-instruction = Escolha uma senha forte:
 password-strength-inline-min-length = Pelo menos 8 caracteres

@@ -136,9 +136,7 @@ firefox-promo-banner-switch-cta = Canvieu al { -brand-firefox }
 
 footer-nav-label = Peu de pàgina
 footer-help-link = Ajuda
-footer-preferences-button-language = Llengua
 footer-preferences-button-theme = Tema
-footer-theme-legend = Tema
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -224,8 +222,6 @@ signin-recovery-code-image-description =
     .aria-label = Document que conté text ocult.
 signin-totp-code-image-label =
     .aria-label = Un dispositiu amb un codi de 6 dígits ocult.
-security-shield-aria-label =
-    .aria-label = Il·lustració per a representar una clau de recuperació del compte.
 recovery-key-image-aria-label =
     .aria-label = Il·lustració per a representar una clau de recuperació del compte.
 password-image-aria-label =

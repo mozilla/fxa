@@ -149,11 +149,17 @@ firefox-promo-banner-switch-cta = Newid i { -brand-firefox }
 
 
 footer-nav-label = Troedyn
+footer-nav-label-auth = Cymorth ac adborth
+footer-mozilla-link = { -brand-mozilla }
 footer-help-link = Cymorth
-footer-preferences-button = Iaith a thema
-footer-preferences-button-language = Iaith
+footer-feedback-link = Adborth
+footer-privacy-notice = Hysbysiad Preifatrwydd
 footer-preferences-button-theme = Thema
-footer-theme-legend = Thema
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] System ddiofyn (Tywyll)
+       *[light] System ddiofyn (Golau)
+    }
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -251,8 +257,6 @@ signin-recovery-code-image-description =
     .aria-label = Dogfen sy'n cynnwys testun cudd.
 signin-totp-code-image-label =
     .aria-label = Dyfais gyda chod 6 digid cudd.
-security-shield-aria-label =
-    .aria-label = Darlun i gynrychioli allwedd adfer cyfrif.
 recovery-key-image-aria-label =
     .aria-label = Darlun i gynrychioli allwedd adfer cyfrif.
 password-image-aria-label =
@@ -265,12 +269,10 @@ recovery-phone-image-description =
     .aria-label = Dyfais symudol sy'n derbyn cod trwy neges destun.
 recovery-phone-code-image-description =
     .aria-label = Cod wedi'i dderbyn ar ddyfais symudol.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Dyfais symudol gyda galluoedd neges destun SMS
-backup-authentication-codes-image-aria-label =
-    .aria-label = Sgrin dyfais gyda chodau
-sync-clouds-image-aria-label =
-    .aria-label = Cymylau gydag eicon cydweddu
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Eicon cysoni
+add-devices-platforms-image-aria-label =
+    .aria-label = Dyfeisiau sydd wedi'u cysylltu ar draws llwyfannau
 confetti-falling-image-aria-label =
     .aria-label = Animeiddiad conffeti'n disgyn
 vpn-welcome-image-aria-label =
@@ -333,6 +335,7 @@ pair-unsupported-hint-step-sign-in = <b>Mewngofnodwch</b>, yna sganiwch y cod
 pair-unsupported-hint-learn-more-link = Dysgu rhagor
 
 
+password-strength-balloon-heading = Gofynion cyfrinair
 password-strength-long-instruction = Dewiswch gyfrinair cryf nad ydych wedi'i ddefnyddio ar wefannau eraill. Gwnewch yn siŵr ei fod yn bodloni'r gofynion diogelwch:
 password-strength-short-instruction = Dewiswch gyfrinair cryf:
 password-strength-inline-min-length = O leiaf 8 nod
@@ -340,6 +343,8 @@ password-strength-inline-not-email = Nid eich cyfeiriad e-bost
 password-strength-inline-not-common = Nid cyfrinair sy'n cael ei ddefnyddio'n gyffredin
 password-strength-inline-confirmed-must-match = Cadarnhad ei fod yn cydweddu â'r cyfrinair newydd
 password-strength-inline-passwords-match = Mae'r cyfrineiriau'n cyfateb
+password-requirement-met = { $requirement }, cwrdd
+password-requirement-not-met = { $requirement }, heb ei fodloni
 
 
 promo-qr-mobile-heading = Eich ffôn. Eich rheolau.
@@ -474,6 +479,9 @@ cs-sign-out-button = Allgofnodi
 cs-scope-firefox-vpn = VPN mewnol { -brand-firefox }
 
 
+dark-mode-notice-description = Mae { -product-mozilla-account } tudalen bellach yn dilyn dewis thema eich dyfais. Gallwch newid y thema ar waelod y dudalen.
+
+
 dc-heading = Casglu a'r Defnydd o Ddata
 dc-subheader-moz-accounts = { -product-mozilla-accounts }
 dc-subheader-ff-browser = Porwr { -brand-firefox }
@@ -489,6 +497,7 @@ dc-subheader-synced-data = Data wedi'i gydweddu
 dc-synced-data-content = Dileu data cydweddu sydd wedi'i gadw ar weinyddion { -brand-mozilla }. Fydd hyn ddim yn dileu data ar eich dyfeisiau yn awtomatig nac yn diffodd cydweddu. I reoli'r hyn sy'n cydweddu ar y ddyfais hon, <accountSettingsLink> ewch i'ch Cyfrif a chydweddu</accountSettingsLink> yng Ngosodiadau { -brand-firefox }.
 dc-synced-data-delete-button = Dileu data wedi'i gydweddu
 drop-down-menu-title-2 = Dewislen cyfrif { -product-mozilla-account }
+drop-down-menu-account-title = Cyfrif
 drop-down-menu-signed-in-as-v2 = Mewngofnodwyd fel
 drop-down-menu-sign-out = Allgofnodi
 drop-down-menu-sign-out-error-2 = Ymddiheuriadau, bu anhawster wrth i chi allgofnodi.

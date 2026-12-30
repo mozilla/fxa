@@ -174,8 +174,6 @@ signin-recovery-code-image-description =
     .aria-label = 非表示のテキストを含むドキュメント。
 signin-totp-code-image-label =
     .aria-label = 6 桁のコードが隠されている端末。
-security-shield-aria-label =
-    .aria-label = アカウント回復用キーを表す図。
 recovery-key-image-aria-label =
     .aria-label = アカウント回復用キーを表すイラスト。
 lightbulb-aria-label =
@@ -221,6 +219,7 @@ locale-toggle-browser-default = ブラウザーの設定に従う
 error-bad-request = 不正なリクエスト
 
 
+password-strength-balloon-heading = パスワードの条件
 password-strength-long-instruction = 他のサイトで使用したことのない強固なパスワードを選択してください。次のセキュリティ要件を満たしていることを確認してください:
 password-strength-short-instruction = 強固なパスワードを選択してください:
 password-strength-inline-min-length = 最低 8 文字

@@ -24,6 +24,10 @@ button-back-title = Назад
 # The id keeps "pdf" from when this was a PDF, to preserve existing translations.
 recovery-key-pdf-download-error = На жаль, виникла проблема із завантаженням ключа відновлення облікового запису.
 
+## ButtonPasskeySignin
+
+button-passkey-signin = Увійти з ключем доступу
+
 ## Tooltip notifications for actions performed on account recovery keys or one-time use codes
 
 datablock-download =
@@ -172,10 +176,6 @@ signin-recovery-code-image-description =
     .aria-label = Документ, який містить прихований текст.
 signin-totp-code-image-label =
     .aria-label = Пристрій з прихованим 6-значним кодом.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Ілюстрація ключа відновлення облікового запису.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Ілюстрація ключа відновлення облікового запису.
@@ -189,10 +189,6 @@ recovery-phone-image-description =
     .aria-label = Мобільний пристрій, який отримує код у текстовому повідомленні.
 recovery-phone-code-image-description =
     .aria-label = Код, отриманий на мобільному пристрої.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Мобільний пристрій з можливістю надсилання SMS-повідомлень
-backup-authentication-codes-image-aria-label =
-    .aria-label = Екран пристрою з кодами
 
 ## InlineRecoveryKeySetupCreate component
 ## Users see this view when we prompt them to generate an account recovery key
@@ -263,10 +259,18 @@ error-bad-request = Неправильний запит
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Вимоги до пароля
 password-strength-inline-min-length = Принаймні 8 символів
 password-strength-inline-not-email = Не ваша адреса електронної пошти
 password-strength-inline-not-common = Не загальновживаний пароль
 password-strength-inline-confirmed-must-match = Підтвердження відповідає новому паролю
+
+## PromoQrMobile component
+## Promotional aside encouraging users to download the Firefox mobile app via QR code.
+
+# Value proposition variant. "noise" refers to distractions and clutter.
+promo-qr-mobile-heading-treatment-g = З вашим телефоном це можна зробити простіше
 
 ## Notification Promo Banner component
 
@@ -539,6 +543,16 @@ flow-setup-2fa-backup-code-dl-heading = Збережіть резервні ко
 flow-setup-2fa-backup-code-dl-save-these-codes = Зберігайте їх у надійному місці, яке ви пам'ятаєте. Якщо у вас немає доступу до програми автентифікації, вам потрібно буде ввести код, щоб увійти.
 flow-setup-2fa-backup-code-dl-button-continue = Продовжити
 
+##
+
+# Success banner shown at the top of the page when the user signed in with a passkey.
+flow-setup-2fa-prompt-passkey-success-banner = Успішно виконано вхід з ключем доступу
+# Body copy shown when the user signed in with a passkey and the service still
+# requires two-step authentication setup.
+# Variable { $serviceName } is the name of the product (e.g. Firefox Add-ons)
+# that requests two-step authentication setup.
+flow-setup-2fa-prompt-passkey-description = { $serviceName } також потребує двоетапної перевірки для вашого { -product-mozilla-account }. Після налаштування вона більше не знадобиться під час входу за допомогою ключа доступу.
+
 ## FlowSetupPhoneConfirmCode
 
 # verification code refers to a code sent by text message to confirm phone number ownership
@@ -763,6 +777,8 @@ recent-activity-account-recovery-codes-signin-complete = Вхід із кода�
 recent-activity-password-reset-otp-sent = Код підтвердження для відновлення пароля надіслано
 recent-activity-password-reset-otp-verified = Код підтвердження для відновлення пароля перевірено
 recent-activity-must-reset-password = Потрібне скидання пароля
+recent-activity-account-passkey-authentication-success = Виконано вхід з ключем доступу
+recent-activity-account-passkey-authentication-failure = Збій входу з ключем доступу
 # Security event was recorded, but the activity details are unknown or not shown to user
 recent-activity-unknown = Інші дії в обліковому записі
 
@@ -1097,6 +1113,16 @@ auth-error-1067 = Неправильно введено адресу елект�
 recovery-phone-number-ending-digits = Номер, що закінчується на { $lastFourPhoneNumber }
 oauth-error-1000 = Щось пішло не так. Закрийте цю вкладку і спробуйте знову.
 
+## Passkey error messages
+## Surfaced when a WebAuthn ceremony (registration or sign-in) fails.
+
+# Heading of the banner shown when passkey sign-in fails or is cancelled.
+passkey-authentication-trouble-heading = Не вдалося увійти з ключем доступу
+# Shown when the passkey the user picked no longer exists on their account
+# (for example, they deleted it in account settings but it is still on their device).
+# "method" means another sign-in option on the page, such as a password.
+passkey-authentication-error-not-found-v2 = Ключ доступу не розпізнано. Спробуйте ввійти іншим способом.
+
 ## Connect Another Device page
 
 # A user will only see this header if they are signed in. The header will be preceded by a green checkmark (rtl/ltr sensitive)
@@ -1145,7 +1171,7 @@ index-relay-subheader = Вкажіть адресу електронної по�
 index-subheader-with-servicename = Продовжити в { $serviceName }
 index-subheader-default = Перейти до налаштувань облікового запису
 index-cta = Зареєструватися або увійти
-index-account-info = { -product-mozilla-account } також відкриває доступ до інших продуктів { -brand-mozilla }, які захищають вашу приватність.
+index-account-info = { -product-mozilla-account(capitalization: "upper", case: "nom") } також відкриває доступ до інших продуктів { -brand-mozilla }, які захищають вашу приватність.
 index-email-input =
     .label = Введіть свою адресу електронної пошти
 # When users delete their Mozilla account inside account Settings, they are redirected to this page with a success message
@@ -1367,6 +1393,8 @@ confirm-totp-reset-password-use-different-account = Використати ін�
 ## ResetPassword start page
 
 password-reset-flow-heading = Відновити свій пароль
+# The text inside <signInLink> links to the email-first sign-in page.
+password-reset-alternatives-body = <signInLink>Спробуйте ввійти за допомогою { -brand-google }, { -brand-apple } або ключа доступу.</signInLink> Або введіть свою  адресу електронної пошти, і ми надішлемо вам код для скидання пароля.
 password-reset-email-input =
     .label = Адреса електронної пошти
 password-reset-submit-button-2 = Продовжити

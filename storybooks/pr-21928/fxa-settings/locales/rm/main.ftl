@@ -149,8 +149,6 @@ signin-recovery-code-image-description =
     .aria-label = Document che cuntegna text zuppà.
 signin-totp-code-image-label =
     .aria-label = In apparat cun in code zuppà da 6 cifras.
-security-shield-aria-label =
-    .aria-label = Illustraziun che represchenta ina clav da recuperaziun dal conto.
 recovery-key-image-aria-label =
     .aria-label = Illustraziun che represchenta ina clav da recuperaziun dal conto.
 password-image-aria-label =
@@ -163,10 +161,6 @@ recovery-phone-image-description =
     .aria-label = Apparat mobil che retschaiva in code via SMS.
 recovery-phone-code-image-description =
     .aria-label = Code retschavì sin in apparat mobil.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Apparat mobil cun funcziunalitad dad SMS
-backup-authentication-codes-image-aria-label =
-    .aria-label = Visur da l’apparat cun codes
 
 
 inline-recovery-key-setup-signed-in-firefox-2 = Ti es annunzià en { -brand-firefox }.
@@ -207,6 +201,7 @@ remember-password-signin-link = S’annunziar
 error-bad-request = Dumonda nuncorrecta
 
 
+password-strength-balloon-heading = Criteris per in pled-clav
 password-strength-inline-min-length = Almain 8 caracters
 password-strength-inline-not-email = Betg tia adressa dad e-mail
 password-strength-inline-not-common = Betg in pled-clav frequent

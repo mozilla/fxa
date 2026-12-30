@@ -138,10 +138,7 @@ firefox-promo-banner-switch-cta = Eguerova { -brand-firefox }-pe
 
 footer-nav-label = Kuatiarogueguygua
 footer-help-link = Pytyvõ
-footer-preferences-button = Ñe’ẽ ha téma
-footer-preferences-button-language = Ñe’ẽ
 footer-preferences-button-theme = Téma
-footer-theme-legend = Téma
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -239,8 +236,6 @@ signin-recovery-code-image-description =
     .aria-label = Kuatiaite orekóva moñe’ẽrã kañymby.
 signin-totp-code-image-label =
     .aria-label = Mba’e’oka ayvu kañymby 6 tai reheve.
-security-shield-aria-label =
-    .aria-label = Ta’ãnga ehechauka hag̃ua mba’ete mba’eñemi guerujeyrã.
 recovery-key-image-aria-label =
     .aria-label = Ta’ãnga ehechauka hag̃ua mba’ete mba’eñemi guerujeyrã.
 password-image-aria-label =
@@ -253,12 +248,6 @@ recovery-phone-image-description =
     .aria-label = Pumbyrýpe og̃uahẽva ayvu ñe’ẽmondo jehaíva rehegua.
 recovery-phone-code-image-description =
     .aria-label = Ayvu og̃uahẽva pumbyry popeguápe.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Pumbyry popegua ikatuhápe eñe’ẽmondo
-backup-authentication-codes-image-aria-label =
-    .aria-label = Mba’e’oka rechaha ijayvúva
-sync-clouds-image-aria-label =
-    .aria-label = Arai ñembojuehe ra’ãnga’i ndive
 confetti-falling-image-aria-label =
     .aria-label = Kuatia vore’i ho’áva vevépe
 vpn-welcome-image-aria-label =
@@ -321,6 +310,7 @@ pair-unsupported-hint-step-sign-in = <b>Eike</b> ha emoha’ãnga ayvu
 pair-unsupported-hint-learn-more-link = Eikuaave
 
 
+password-strength-balloon-heading = Ñe’ẽñemi oikotevẽva
 password-strength-long-instruction = Eiporavo ñe’ẽñemi hekorosãva eiporu’ỹva ambue tendápe. Ehecha omoañetépa ojejeruréva tekorosãrã:
 password-strength-short-instruction = Eiporavo ñe’ẽñemi hekorosãva:
 password-strength-inline-min-length = Michĩvéramo 8 tai

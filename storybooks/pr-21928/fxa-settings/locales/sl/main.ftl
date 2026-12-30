@@ -263,11 +263,17 @@ firefox-promo-banner-switch-cta = Preklopi na { -brand-firefox(sklon: "tozilnik"
 
 
 footer-nav-label = Noga
+footer-nav-label-auth = Pomoč in povratne informacije
+footer-mozilla-link = { -brand-mozilla }
 footer-help-link = Pomoč
-footer-preferences-button = Jezik in tema
-footer-preferences-button-language = Jezik
+footer-feedback-link = Povratne informacije
+footer-privacy-notice = Obvestilo o zasebnosti
 footer-preferences-button-theme = Tema
-footer-theme-legend = Tema
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] Sistemsko privzeto (temno)
+       *[light] Sistemsko privzeto (svetlo)
+    }
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -365,8 +371,6 @@ signin-recovery-code-image-description =
     .aria-label = Dokument, ki vsebuje skrito besedilo.
 signin-totp-code-image-label =
     .aria-label = Naprava s skrito 6-mestno kodo.
-security-shield-aria-label =
-    .aria-label = Slika, ki predstavlja ključ za obnovitev računa.
 recovery-key-image-aria-label =
     .aria-label = Slika, ki predstavlja ključ za obnovitev računa.
 password-image-aria-label =
@@ -379,12 +383,10 @@ recovery-phone-image-description =
     .aria-label = Mobilnik, ki prejme sporočilo s kodo.
 recovery-phone-code-image-description =
     .aria-label = Koda, prejeta na mobilno napravo.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Mobilnik z možnostjo prejemanja sporočil SMS
-backup-authentication-codes-image-aria-label =
-    .aria-label = Zaslon naprave s kodami
-sync-clouds-image-aria-label =
-    .aria-label = Oblaki z ikono za sinhronizacijo
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Ikona za sinhronizacijo
+add-devices-platforms-image-aria-label =
+    .aria-label = Naprave, povezane med platformami
 confetti-falling-image-aria-label =
     .aria-label = Animirani padajoči konfeti
 vpn-welcome-image-aria-label =
@@ -447,6 +449,7 @@ pair-unsupported-hint-step-sign-in = <b>Prijavite se</b> in preberite kodo
 pair-unsupported-hint-learn-more-link = Več o tem
 
 
+password-strength-balloon-heading = Zahteve za geslo
 password-strength-long-instruction = Izberite močno geslo, ki ga ne uporabljate na drugih spletnih mestih. Zagotovite, da ustreza varnostnim zahtevam:
 password-strength-short-instruction = Izberite močno geslo:
 password-strength-inline-min-length = vsebuje vsaj 8 znakov
@@ -454,6 +457,8 @@ password-strength-inline-not-email = ni vaš e-poštni naslov
 password-strength-inline-not-common = ni eno od pogostih gesel
 password-strength-inline-confirmed-must-match = Potrditev se ujema z novim geslom
 password-strength-inline-passwords-match = Gesli se ujemata
+password-requirement-met = { $requirement }, dopolnjen
+password-requirement-not-met = { $requirement }, ni izpolnjeno
 
 
 promo-qr-mobile-heading = Vaš telefon. Vaša pravila.
@@ -590,6 +595,9 @@ cs-sign-out-button = Odjava
 cs-scope-firefox-vpn = { -brand-firefox }ov vgrajeni VPN
 
 
+dark-mode-notice-description = { -product-mozilla-account } strani sedaj sledijo nastavitvi tem vaše naprave. Temo lahko spremenite na dnu strani.
+
+
 dc-heading = Zbiranje in uporaba podatkov
 dc-subheader-moz-accounts = { -product-mozilla-accounts(zacetnica: "velika") }
 dc-subheader-ff-browser = Brskalnik { -brand-firefox }
@@ -605,6 +613,7 @@ dc-subheader-synced-data = Sinhronizirani podatki
 dc-synced-data-content = Izbriši sinhronizirane podatke, shranjene v strežnikih { -brand-mozilla }. To ne bo samodejno izbrisalo podatkov v vaših napravah ali izključilo sinhronizacije. Če želite upravljati, kaj se sinhronizira v tej napravi, <accountSettingsLink>odprite Račun in sinhronizacija</accountSettingsLink> v nastavitvah { -brand-firefox }.
 dc-synced-data-delete-button = Izbriši sinhronizirane podatke
 drop-down-menu-title-2 = Meni { -product-mozilla-account(sklon: "rodilnik") }
+drop-down-menu-account-title = Račun
 drop-down-menu-signed-in-as-v2 = Prijavljeni kot
 drop-down-menu-sign-out = Odjava
 drop-down-menu-sign-out-error-2 = Oprostite, prišlo je do težave pri odjavljanju
@@ -1372,9 +1381,9 @@ inline-recovery-setup-complete-page-title = Overitev v dveh korakih vklopljena
 inline-totp-setup-cancel-setup-button = Ne nastavi
 inline-totp-setup-continue-button = Nadaljuj
 inline-totp-setup-add-security-link = Okrepite varnost svojega računa z zahtevanjem overitvenih kod iz ene od <authenticationAppsLink>naslednjih aplikacij za overitev</authenticationAppsLink>.
-inline-totp-setup-enable-two-step-authentication-default-header-2 = Omogočite overjanje v dveh korakih <span>za nadaljevanje na nastavitve računa</span>
+inline-totp-setup-enable-two-step-authentication-default-header-2 = Omogočite overjanje v dveh korakih <span>za nadaljevanje v nastavitve računa</span>
 inline-totp-setup-enable-two-step-authentication-custom-header-2 = Omogočite overjanje v dveh korakih <span>za nadaljevanje na { $serviceName }</span>
-inline-totp-setup-ready-button = V stanju pripravljenosti.
+inline-totp-setup-ready-button = Pripravljeno
 inline-totp-setup-show-qr-custom-service-header-2 = Skenirajte overitveno kodo <span>za nadaljevanje na { $serviceName }</span>
 inline-totp-setup-no-qr-custom-service-header-2 = Ročno vnesite kodo <span>za nadaljevanje na { $serviceName }</span>
 inline-totp-setup-show-qr-default-service-header-2 = Skenirajte overitveno kodo <span>za nadaljevanje v nastavitve računa</span>

@@ -156,6 +156,7 @@ subscription-management-jump-to-heading = 跳到
 subscription-management-nav-free-trials = 免費試用
 subscription-management-nav-payment-details = 付款詳細資訊
 subscription-management-nav-active-subscriptions = 有效訂閱
+subscription-management-nav-explore-products = 探索 { -brand-mozilla } 產品
 subscription-management-payment-details-heading = 付款詳細資訊
 subscription-management-email-label = 電子郵件地址
 subscription-management-credit-balance-label = 儲值餘額
@@ -186,6 +187,20 @@ subscription-management-iap-sub-expires-on-expiry-date = 於 { $date } 到期
 # $productName (String) - The name of the subscribed product, e.g. Mozilla VPN
 subscription-management-button-manage-subscription-aria = 管理 { $productName } 訂閱
 subscription-management-button-manage-subscription-1 = 管理訂閱
+# Heading for a section that lists other Mozilla products the customer can explore
+subscription-management-explore-products-heading = 探索 { -brand-mozilla } 產品
+# Accessible label for the list of Mozilla products the customer can explore
+subscription-management-explore-products-aria = 值得探索的 { -brand-mozilla } 產品
+subscription-management-explore-vpn-name = { -product-mozilla-vpn }
+subscription-management-explore-vpn-description = 以全新的視角，安全地透過超過 30 個國家的伺服器上網、觀看影片、完成工作。
+subscription-management-explore-vpn-button = 探索 { -product-mozilla-vpn }
+subscription-management-explore-relay-name = { -product-firefox-relay }
+subscription-management-explore-relay-description = 保護您實際的電子郵件地址，並且自行控管收件匣。
+subscription-management-explore-relay-button = 探索 { -product-firefox-relay }
+subscription-management-explore-mdn-plus-name = { -product-mdn-plus }
+subscription-management-explore-mdn-plus-description = 由開發者所打造，提供給開發者的資源。支持 { -product-mdn } 並透過收藏集、通知與 Playground 來打造您自己的風格。
+# Button that links to the MDN Plus page, where people can support MDN
+subscription-management-explore-mdn-plus-button = 支持 { -product-mdn }
 error-payment-method-banner-title-expired-card = 卡片已過期
 error-payment-method-banner-message-add-new-card = 請新增卡片或其他付款方式以避免訂閱中斷。
 error-payment-method-banner-label-update-payment-method = 更新付款方式

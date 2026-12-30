@@ -140,16 +140,26 @@ firefox-promo-banner-switch-cta = Newid i { -brand-firefox }
 
 # Accessible name of the navigation landmark that holds the footer links
 footer-nav-label = Troedyn
+# Accessible name of the navigation landmark that holds the Help and Feedback links on sign-in and sign-up pages
+footer-nav-label-auth = Cymorth ac adborth
+# Hidden name of the footer link to mozilla.org. A screen reader says it in place of the Mozilla logo.
+footer-mozilla-link = { -brand-mozilla }
 # Link to the Mozilla accounts help site
 footer-help-link = Cymorth
-# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
-footer-preferences-button = Iaith a thema
-# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
-footer-preferences-button-language = Iaith
-# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+# Link to Mozilla Connect, a site where people share ideas and feedback about Mozilla products
+footer-feedback-link = Adborth
+# Link to the Mozilla privacy notice for websites
+footer-privacy-notice = Hysbysiad Preifatrwydd
+# Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = Thema
-# Label for the group of theme choices: System, Light, Dark
-footer-theme-legend = Thema
+# Theme menu choice that follows the operating system setting. The text in parentheses is the theme the system is using now.
+# Variables:
+#   $currentTheme (String) - the theme the operating system is using: "light" or "dark"
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] System ddiofyn (Tywyll)
+       *[light] System ddiofyn (Golau)
+    }
 
 ## FormPasswordInlineCriteria
 
@@ -279,10 +289,6 @@ signin-recovery-code-image-description =
     .aria-label = Dogfen sy'n cynnwys testun cudd.
 signin-totp-code-image-label =
     .aria-label = Dyfais gyda chod 6 digid cudd.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Darlun i gynrychioli allwedd adfer cyfrif.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Darlun i gynrychioli allwedd adfer cyfrif.
@@ -296,12 +302,11 @@ recovery-phone-image-description =
     .aria-label = Dyfais symudol sy'n derbyn cod trwy neges destun.
 recovery-phone-code-image-description =
     .aria-label = Cod wedi'i dderbyn ar ddyfais symudol.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Dyfais symudol gyda galluoedd neges destun SMS
-backup-authentication-codes-image-aria-label =
-    .aria-label = Sgrin dyfais gyda chodau
-sync-clouds-image-aria-label =
-    .aria-label = Cymylau gydag eicon cydweddu
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Eicon cysoni
+# Used for an illustration of a laptop, tablet and phone, each showing a different operating system logo.
+add-devices-platforms-image-aria-label =
+    .aria-label = Dyfeisiau sydd wedi'u cysylltu ar draws llwyfannau
 confetti-falling-image-aria-label =
     .aria-label = Animeiddiad conffeti'n disgyn
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -410,6 +415,8 @@ pair-unsupported-hint-learn-more-link = Dysgu rhagor
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Gofynion cyfrinair
 password-strength-long-instruction = Dewiswch gyfrinair cryf nad ydych wedi'i ddefnyddio ar wefannau eraill. Gwnewch yn siŵr ei fod yn bodloni'r gofynion diogelwch:
 password-strength-short-instruction = Dewiswch gyfrinair cryf:
 password-strength-inline-min-length = O leiaf 8 nod
@@ -417,6 +424,12 @@ password-strength-inline-not-email = Nid eich cyfeiriad e-bost
 password-strength-inline-not-common = Nid cyfrinair sy'n cael ei ddefnyddio'n gyffredin
 password-strength-inline-confirmed-must-match = Cadarnhad ei fod yn cydweddu â'r cyfrinair newydd
 password-strength-inline-passwords-match = Mae'r cyfrineiriau'n cyfateb
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-met = { $requirement }, cwrdd
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-not-met = { $requirement }, heb ei fodloni
 
 ## PromoQrMobile component
 ## Promotional aside encouraging users to download the Firefox mobile app via QR code.
@@ -627,6 +640,10 @@ cs-sign-out-button = Allgofnodi
 # generally isn’t localized differently than "VPN".
 cs-scope-firefox-vpn = VPN mewnol { -brand-firefox }
 
+## DarkModeNotice component, shown in account settings the first time the device's dark theme applies
+
+dark-mode-notice-description = Mae { -product-mozilla-account } tudalen bellach yn dilyn dewis thema eich dyfais. Gallwch newid y thema ar waelod y dudalen.
+
 ## Data collection section
 
 dc-heading = Casglu a'r Defnydd o Ddata
@@ -646,6 +663,8 @@ dc-subheader-synced-data = Data wedi'i gydweddu
 dc-synced-data-content = Dileu data cydweddu sydd wedi'i gadw ar weinyddion { -brand-mozilla }. Fydd hyn ddim yn dileu data ar eich dyfeisiau yn awtomatig nac yn diffodd cydweddu. I reoli'r hyn sy'n cydweddu ar y ddyfais hon, <accountSettingsLink> ewch i'ch Cyfrif a chydweddu</accountSettingsLink> yng Ngosodiadau { -brand-firefox }.
 dc-synced-data-delete-button = Dileu data wedi'i gydweddu
 drop-down-menu-title-2 = Dewislen cyfrif { -product-mozilla-account }
+# Title at the top of the account menu when it fills the screen on small devices
+drop-down-menu-account-title = Cyfrif
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
 drop-down-menu-signed-in-as-v2 = Mewngofnodwyd fel

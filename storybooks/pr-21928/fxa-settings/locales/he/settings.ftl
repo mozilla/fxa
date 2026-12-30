@@ -123,16 +123,26 @@ firefox-promo-banner-switch-cta = מעבר ל־{ -brand-firefox }
 
 ## Footer
 
+# Accessible name of the navigation landmark that holds the Help and Feedback links on sign-in and sign-up pages
+footer-nav-label-auth = עזרה ומשוב
+# Hidden name of the footer link to mozilla.org. A screen reader says it in place of the Mozilla logo.
+footer-mozilla-link = { -brand-mozilla }
 # Link to the Mozilla accounts help site
 footer-help-link = עזרה
-# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
-footer-preferences-button = שפה וערכת נושא
-# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
-footer-preferences-button-language = שפה
-# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+# Link to Mozilla Connect, a site where people share ideas and feedback about Mozilla products
+footer-feedback-link = משוב
+# Link to the Mozilla privacy notice for websites
+footer-privacy-notice = הצהרת פרטיות
+# Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = ערכת נושא
-# Label for the group of theme choices: System, Light, Dark
-footer-theme-legend = ערכת נושא
+# Theme menu choice that follows the operating system setting. The text in parentheses is the theme the system is using now.
+# Variables:
+#   $currentTheme (String) - the theme the operating system is using: "light" or "dark"
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] ברירת מחדל של המערכת (כהה)
+       *[light] ברירת מחדל של המערכת (בהיר)
+    }
 
 ## FormPasswordInlineCriteria
 
@@ -257,10 +267,6 @@ signin-recovery-code-image-description =
     .aria-label = מסמך המכיל טקסט מוסתר.
 signin-totp-code-image-label =
     .aria-label = מכשיר עם קוד נסתר בן 6 ספרות.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = איור המייצג מפתח שחזור חשבון.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = איור המייצג מפתח שחזור חשבון.
@@ -274,12 +280,11 @@ recovery-phone-image-description =
     .aria-label = מכשיר נייד המקבל קוד בהודעת טקסט.
 recovery-phone-code-image-description =
     .aria-label = קוד שהתקבל במכשיר נייד.
-backup-recovery-phone-image-aria-label =
-    .aria-label = מכשיר נייד עם יכולות של הודעות SMS
-backup-authentication-codes-image-aria-label =
-    .aria-label = מסך מכשיר עם קודים
-sync-clouds-image-aria-label =
-    .aria-label = עננים עם סמל של סנכרון
+sync-clouds-image-aria-label-v2 =
+    .aria-label = סמל סנכרון
+# Used for an illustration of a laptop, tablet and phone, each showing a different operating system logo.
+add-devices-platforms-image-aria-label =
+    .aria-label = מכשירים המחוברים בין פלטפורמות
 confetti-falling-image-aria-label =
     .aria-label = קונפטי נופל מונפש
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -388,6 +393,8 @@ pair-unsupported-hint-learn-more-link = מידע נוסף
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = דרישות ססמה
 password-strength-long-instruction = יש לבחור בססמה חזקה שלא השתמשת בה באתרים אחרים. יש לוודא כי עומדת בדרישות האבטחה:
 password-strength-short-instruction = יש לבחור בססמה חזקה:
 password-strength-inline-min-length = לפחות 8 תווים
@@ -395,6 +402,12 @@ password-strength-inline-not-email = לא כתובת הדוא״ל שלך
 password-strength-inline-not-common = לא ססמה נפוצה
 password-strength-inline-confirmed-must-match = האימות מתאים לססמה החדשה
 password-strength-inline-passwords-match = הססמאות תואמות
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-met = { $requirement }, הדרישה התקיימה
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-not-met = { $requirement }, הדרישה לא התקיימה
 
 ## PromoQrMobile component
 ## Promotional aside encouraging users to download the Firefox mobile app via QR code.
@@ -603,6 +616,10 @@ cs-sign-out-button = התנתקות
 # generally isn’t localized differently than "VPN".
 cs-scope-firefox-vpn = ה־VPN המובנה של { -brand-firefox }
 
+## DarkModeNotice component, shown in account settings the first time the device's dark theme applies
+
+dark-mode-notice-description = דפי { -product-mozilla-account } כעת עוקבים אחר העדפות ערכת הנושא של המכשיר שלך. באפשרותך לשנות את ערכת הנושא בתחתית הדף.
+
 ## Data collection section
 
 dc-heading = איסוף ושימוש בנתונים
@@ -622,6 +639,8 @@ dc-subheader-synced-data = נתונים מסונכרנים
 dc-synced-data-content = מחיקת נתונים מסונכרנים המאוחסנים בשרתים של { -brand-mozilla }. פעולה זו לא תמחק אוטומטית נתונים במכשירים שלך או תבטל את הסנכרון. כדי לנהל את הפריטים המסונכרנים במכשיר זה, <accountSettingsLink>יש לעבור אל חשבון וסנכרון</accountSettingsLink> בהגדרות של { -brand-firefox }.
 dc-synced-data-delete-button = מחיקת נתונים מסונכרנים
 drop-down-menu-title-2 = תפריט { -product-mozilla-account(case: "a") }
+# Title at the top of the account menu when it fills the screen on small devices
+drop-down-menu-account-title = חשבון
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
 drop-down-menu-signed-in-as-v2 = מחובר בתור

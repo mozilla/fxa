@@ -73,6 +73,10 @@ app-logo-alt-3 =
   .alt = { -brand-mozilla } m logo
 
 
+badge-beta = Beta
+badge-new = New
+
+
 resend-code-success-banner-heading = A new code was sent to your email.
 resend-link-success-banner-heading = A new link was sent to your email.
 
@@ -151,11 +155,17 @@ firefox-promo-banner-switch-cta = Switch to { -brand-firefox }
 
 
 footer-nav-label = Footer
+footer-nav-label-auth = Help and feedback
+footer-mozilla-link = { -brand-mozilla }
 footer-help-link = Help
-footer-preferences-button = Language and theme
-footer-preferences-button-language = Language
+footer-feedback-link = Feedback
+footer-privacy-notice = Privacy Notice
 footer-preferences-button-theme = Theme
-footer-theme-legend = Theme
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] System default (Dark)
+       *[light] System default (Light)
+    }
 
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -284,8 +294,6 @@ signin-recovery-code-image-description =
   .aria-label = Document that contains hidden text.
 signin-totp-code-image-label =
   .aria-label = A device with a hidden 6-digit code.
-security-shield-aria-label =
-  .aria-label = Illustration to represent an account recovery key.
 recovery-key-image-aria-label =
   .aria-label = Illustration to represent an account recovery key.
 password-image-aria-label =
@@ -298,12 +306,10 @@ recovery-phone-image-description =
   .aria-label = Mobile device that receives a code by text message.
 recovery-phone-code-image-description =
   .aria-label = Code received on a mobile device.
-backup-recovery-phone-image-aria-label =
-  .aria-label = Mobile device with SMS text message capabilities
-backup-authentication-codes-image-aria-label =
-  .aria-label = Device screen with codes
-sync-clouds-image-aria-label =
-  .aria-label = Clouds with a sync icon
+sync-clouds-image-aria-label-v2 =
+  .aria-label = Sync icon
+add-devices-platforms-image-aria-label =
+  .aria-label = Devices connected across platforms
 confetti-falling-image-aria-label =
   .aria-label = Animated falling confetti
 vpn-welcome-image-aria-label =
@@ -371,6 +377,7 @@ pair-unsupported-hint-step-sign-in = <b>Sign in</b>, then scan the code
 pair-unsupported-hint-learn-more-link = Learn more
 
 
+password-strength-balloon-heading = Password requirements
 password-strength-long-instruction = Pick a strong password you haven’t used on other sites. Ensure it meets the security requirements:
 password-strength-short-instruction = Pick a strong password:
 password-strength-inline-min-length = At least 8 characters
@@ -378,6 +385,8 @@ password-strength-inline-not-email = Not your email address
 password-strength-inline-not-common = Not a commonly used password
 password-strength-inline-confirmed-must-match = Confirmation matches the new password
 password-strength-inline-passwords-match = Passwords match
+password-requirement-met = { $requirement }, met
+password-requirement-not-met = { $requirement }, not met
 
 
 
@@ -530,6 +539,9 @@ cs-sign-out-button = Sign out
 cs-scope-firefox-vpn = { -brand-firefox }’s built-in VPN
 
 
+dark-mode-notice-description = { -product-mozilla-account } pages now follow your device’s theme preference. You can change the theme at the bottom of the page.
+
+
 dc-heading = Data Collection and Use
 dc-subheader-moz-accounts = { -product-mozilla-accounts }
 dc-subheader-ff-browser = { -brand-firefox } browser
@@ -547,6 +559,7 @@ dc-synced-data-delete-button = Delete synced data
 
 
 drop-down-menu-title-2 = { -product-mozilla-account } menu
+drop-down-menu-account-title = Account
 drop-down-menu-signed-in-as-v2 = Signed in as
 drop-down-menu-sign-out = Sign out
 
@@ -1192,6 +1205,7 @@ se-remove-email =
 se-refresh-email =
   .title = Refresh email
 se-unverified-2 = unconfirmed
+se-unverified-3 = Unconfirmed
 se-resend-code-2 = Confirmation needed. <button>Resend confirmation code</button>
   if it’s not in your inbox or spam folder.
 se-make-primary = Make primary

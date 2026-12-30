@@ -122,14 +122,8 @@ firefox-promo-banner-switch-cta = Oerstappe nei { -brand-firefox }
 footer-nav-label = Footer
 # Link to the Mozilla accounts help site
 footer-help-link = Help
-# Hidden text on the button that opens the language and theme settings. A screen reader says it before the name of the current language.
-footer-preferences-button = Taal en tema
-# Hidden text on the settings button when it only opens the language setting. A screen reader says it before the name of the current language.
-footer-preferences-button-language = Taal
-# Hidden text on the settings button when it only opens the theme setting. A screen reader says it before the name of the current theme.
+# Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = Tema
-# Label for the group of theme choices: System, Light, Dark
-footer-theme-legend = Tema
 
 ## FormPasswordInlineCriteria
 
@@ -259,10 +253,6 @@ signin-recovery-code-image-description =
     .aria-label = Dokumint dat ferburgen tekst befettet.
 signin-totp-code-image-label =
     .aria-label = In apparaat mei in ferburgen 6-siferige koade.
-# Used for an image of a key on a shield surrounded by 5 other icons representing information that can be recovered with the account recovery key.
-# Other icons and their meaning: Gear (settings), star (favorites), clock (history), magnifying glass (search) and lock (passwords).
-security-shield-aria-label =
-    .aria-label = Yllustraasje om in accountwerstelkaai wer te jaan.
 # Used for an image of a single key.
 recovery-key-image-aria-label =
     .aria-label = Yllustraasje om in accountwerstelkaai wer te jaan.
@@ -276,12 +266,6 @@ recovery-phone-image-description =
     .aria-label = Mobyl apparaat dat in koade fia sms ûntfangt.
 recovery-phone-code-image-description =
     .aria-label = Koade ûntfongen op in mobyl apparaat.
-backup-recovery-phone-image-aria-label =
-    .aria-label = Mobyl apparaat mei sms-mooglikheden
-backup-authentication-codes-image-aria-label =
-    .aria-label = Apparaatskerm mei koaden
-sync-clouds-image-aria-label =
-    .aria-label = Wolken mei in syngronisaasjepiktogram
 confetti-falling-image-aria-label =
     .aria-label = Animearre fallende konfetti
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -390,6 +374,8 @@ pair-unsupported-hint-learn-more-link = Mear ynfo
 ## PasswordStrengthInline component
 ## These strings are conditions that need to be met to qualify as a strong password
 
+# Heading for the list of password requirements below. Shown in Settings; read by screen readers before the list on other screens.
+password-strength-balloon-heading = Wachtwurdeasken
 password-strength-long-instruction = Kies in sterk wachtwurd dat jo net op oare websites brûkt hawwe. Soargje derfoar dat it foldocht oan de befeiligingseasken:
 password-strength-short-instruction = Kies in sterk wachtwurd:
 password-strength-inline-min-length = Op syn minst 8 karakters
