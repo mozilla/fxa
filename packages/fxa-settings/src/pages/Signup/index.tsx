@@ -22,6 +22,7 @@ import { useGleanView } from '../../lib/glean/useGleanView';
 import { useNavigateWithQuery } from '../../lib/hooks';
 import { useAuthMachine } from '../../lib/auth-machine/useAuthMachine';
 import { useAuthMachineFlow } from '../../lib/auth-machine/flag';
+import { useMachineSend } from '../../lib/auth-machine/useMachineSend';
 import {
   logViewEvent,
   settingsViewName,
@@ -90,6 +91,7 @@ export const Signup = ({
   const machineOn = useAuthMachineFlow('signup');
   // A null state means the route is not in the signup slice, so send would not navigate.
   const machineActive = machineOn && !!machine?.state;
+  const sendToMachine = useMachineSend(machineActive);
 
   // no newsletters are selected by default
   const [selectedNewsletterSlugs, setSelectedNewsletterSlugs] = useState<
@@ -192,16 +194,15 @@ export const Signup = ({
           });
         }
 
-        if (machineActive && machine) {
-          await machine.send({
-            type: 'SIGNUP_OK',
-            selectedNewsletterSlugs,
-            ...(isSyncOAuth && {
-              offeredSyncEngines,
-              declinedSyncEngines,
-            }),
-          });
-        } else {
+        const { handled } = await sendToMachine({
+          type: 'SIGNUP_OK',
+          selectedNewsletterSlugs,
+          ...(isSyncOAuth && {
+            offeredSyncEngines,
+            declinedSyncEngines,
+          }),
+        });
+        if (!handled) {
           navigateWithQuery('/confirm_signup_code', {
             state: {
               origin: 'signup',
@@ -240,8 +241,7 @@ export const Signup = ({
       integration,
       isOAuth,
       sensitiveDataClient,
-      machineActive,
-      machine,
+      sendToMachine,
     ]
   );
 

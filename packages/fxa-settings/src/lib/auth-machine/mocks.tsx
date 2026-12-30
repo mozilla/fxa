@@ -3,7 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import React from 'react';
-import { cleanup, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Link, MemoryRouter, Route, Routes } from 'react-router';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
@@ -11,12 +11,50 @@ import * as ReactUtils from 'fxa-react/lib/utils';
 import * as SigninUtils from '../../pages/Signin/utils';
 import firefox from '../channels/firefox';
 import GleanMetrics from '../glean';
-import { AuthMachineProvider } from './AuthMachineProvider';
+import {
+  AuthMachineProvider,
+  type AuthMachineContextValue,
+} from './AuthMachineProvider';
 import { useNavigateWithQuery } from '../hooks';
 import { resetSlice } from './reset-slice';
 import { signinSlice } from './signin-slice';
+import { useAuthMachine } from './useAuthMachine';
 import type { EffectEnv } from './effects';
-import type { AuthMachineSlice } from './types';
+import type { AuthMachineEvent, AuthMachineSlice } from './types';
+
+let probedSend: AuthMachineContextValue['send'];
+
+/** Renders `children` as the page at `pathname`, with what `leavePage` and `moveMachine` need. */
+export const LeavablePage = ({
+  pathname,
+  elsewhere = null,
+  children,
+}: {
+  pathname: string;
+  elsewhere?: React.ReactNode;
+  children: React.ReactNode;
+}) => {
+  probedSend = useAuthMachine()!.send;
+  return (
+    <>
+      <Link to="/signin">Leave page</Link>
+      <Routes>
+        <Route path={pathname} element={children} />
+        <Route path="*" element={elsewhere} />
+      </Routes>
+    </>
+  );
+};
+
+/** Unmounts the page but keeps the provider, as in the app. The mocked navigate cannot do this. */
+export const leavePage = () =>
+  userEvent.click(screen.getByRole('link', { name: 'Leave page' }));
+
+/** Sends an event from outside the page, so the state changes while the page stays mounted. */
+export const moveMachine = (event: AuthMachineEvent) =>
+  act(async () => {
+    await probedSend(event);
+  });
 
 /** Renders a reset page at `pathname` inside the reset slice; the executor navigates with `navigate`. */
 export function renderInResetMachine(
@@ -49,6 +87,60 @@ export function renderInResetMachine(
       </AuthMachineProvider>
     </MemoryRouter>
   );
+}
+
+/** Runs `submit` on the page `ui` with the reset flow off, then on. `drop` runs while `request` is pending, or before `submit` without a `request`. */
+export async function runResetWithDrop({
+  ui,
+  navigate,
+  pathname,
+  state,
+  setFlows,
+  request,
+  response,
+  submit,
+  drop,
+}: {
+  ui: React.ReactElement;
+  navigate: jest.Mock;
+  pathname: string;
+  state?: unknown;
+  setFlows: (flows: string[]) => void;
+  request?: jest.Mock;
+  response?: unknown;
+  submit: () => Promise<void>;
+  drop: () => Promise<void>;
+}) {
+  const reduce = jest.spyOn(resetSlice, 'reduce');
+  const runs = [];
+  for (const flows of [[], ['reset']]) {
+    navigate.mockReset();
+    reduce.mockClear();
+    setFlows(flows);
+    const pending = Promise.withResolvers<unknown>();
+    request?.mockReturnValueOnce(pending.promise);
+    renderInResetMachine(
+      <LeavablePage pathname={pathname}>{ui}</LeavablePage>,
+      { navigate, pathname, state }
+    );
+    if (!request) await drop();
+    let submitted: Promise<void>;
+    await act(async () => {
+      submitted = submit();
+    });
+    if (request) await drop();
+    await act(async () => {
+      pending.resolve(response);
+      await submitted;
+    });
+    runs.push({
+      legacy: legacyNavigates(navigate),
+      events: reduce.mock.calls.map(([, { type }]) => type),
+    });
+    cleanup();
+  }
+  reduce.mockRestore();
+  return { off: runs[0], on: runs[1] };
 }
 
 /** Navigate calls the page made itself, not through the machine executor. */
@@ -120,20 +212,14 @@ export function renderInSigninMachine(
     <MemoryRouter initialEntries={[entry]}>
       <Shell>
         <SigninMachineRoot navigate={navigate} slices={slices}>
-          <Link to="/signin">Leave page</Link>
-          <Routes>
-            <Route path={entry.pathname} element={ui} />
-            <Route path="*" element={elsewhere} />
-          </Routes>
+          <LeavablePage pathname={entry.pathname} elsewhere={elsewhere}>
+            {ui}
+          </LeavablePage>
         </SigninMachineRoot>
       </Shell>
     </MemoryRouter>
   );
 }
-
-/** Unmounts the page but keeps the provider, as in the app. The mocked navigate cannot do this. */
-export const leavePage = () =>
-  userEvent.click(screen.getByRole('link', { name: 'Leave page' }));
 
 /** Runs the same steps with the sign-in flows off, then on, and returns the calls of each run. */
 export async function runSigninFlowsOffAndOn<T>({

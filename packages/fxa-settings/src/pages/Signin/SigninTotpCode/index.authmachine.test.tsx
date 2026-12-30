@@ -3,14 +3,19 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import React from 'react';
-import { cleanup, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, useLocation } from 'react-router';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
 import * as ReactUtils from 'fxa-react/lib/utils';
 import { AuthMachineProvider } from '../../../lib/auth-machine/AuthMachineProvider';
 import type { EffectEnv } from '../../../lib/auth-machine/effects';
-import { navigateCalls } from '../../../lib/auth-machine/mocks';
+import {
+  leavePage,
+  moveMachine,
+  navigateCalls,
+  renderInSigninMachine,
+} from '../../../lib/auth-machine/mocks';
 import { signinSlice } from '../../../lib/auth-machine/signin-slice';
 import firefox from '../../../lib/channels/firefox';
 import { useNavigateWithQuery } from '../../../lib/hooks';
@@ -364,6 +369,53 @@ describe('SigninTotpCode with the sign-in machine', () => {
     expect(on).toEqual(off);
     expect(machineState).toBe('signin.done');
   });
+
+  it.each([
+    { when: 'the user leaves the page', drop: leavePage },
+    {
+      when: 'the state changes',
+      drop: () => moveMachine({ type: 'TROUBLE' }),
+    },
+  ])(
+    'navigates once as the legacy call when $when during the sign-out',
+    async ({ drop }) => {
+      const signinState = {
+        ...MOCK_TOTP_LOCATION_STATE,
+        isSessionAALUpgrade: true,
+      };
+      const reduce = jest.spyOn(signinSlice, 'reduce');
+      const runs = [];
+      for (const flows of [[], ALL_SIGNIN_FLOWS]) {
+        mockFlows = flows;
+        const signOut = Promise.withResolvers<void>();
+        mockSessionDestroy.mockReturnValue(signOut.promise);
+        renderInSigninMachine(
+          <Subject
+            submitTotpCode={async () => ({})}
+            signinState={signinState}
+          />,
+          {
+            navigate: mockNavigate,
+            entry: { pathname: '/signin_totp_code', state: signinState },
+          }
+        );
+        await userEvent.click(screen.getByText('Sign out of this account'));
+        await drop();
+        // Keep only the calls after the sign-out.
+        mockNavigate.mockClear();
+        await act(async () => signOut.resolve());
+        runs.push([...mockNavigate.mock.calls]);
+        cleanup();
+      }
+      const [off, on] = runs;
+      expect(off).toHaveLength(1);
+      expect(off[0][0]).toBe('/');
+      expect(on).toEqual(off);
+      expect(reduce.mock.calls.map(([, { type }]) => type)).not.toContain(
+        'SIGNED_OUT'
+      );
+    }
+  );
 
   it('TROUBLE goes to recovery choice with the sign-in state, as the legacy link', async () => {
     mockFlows = [];

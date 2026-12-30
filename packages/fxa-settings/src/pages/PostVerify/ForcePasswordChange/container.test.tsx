@@ -10,6 +10,7 @@ import * as ModelsModule from '../../../models';
 import * as CacheModule from '../../../lib/cache';
 import * as StorageUtils from '../../../lib/storage-utils';
 import * as ForcePasswordChangeModule from '.';
+import { createMockSigninOAuthNativeSyncIntegration } from '../../Signin/mocks';
 import * as SigninUtils from '../../Signin/utils';
 import ForcePasswordChangeContainer from './container';
 import { ForcePasswordChangeProps } from './interfaces';
@@ -50,10 +51,8 @@ const NEW_SESSION_TOKEN = 'newSessionToken';
 const mockAuthClient = new AuthClient('http://localhost:9000', {
   keyStretchVersion: 1,
 });
-const mockIntegration = {
-  wantsKeys: () => true,
-  isFirefoxMobileClient: () => false,
-} as unknown as ModelsModule.Integration;
+const mockIntegration =
+  createMockSigninOAuthNativeSyncIntegration() as unknown as ModelsModule.Integration;
 
 let pageProps: ForcePasswordChangeProps | undefined;
 

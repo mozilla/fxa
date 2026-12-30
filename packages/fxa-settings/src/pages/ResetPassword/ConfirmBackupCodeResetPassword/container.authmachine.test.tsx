@@ -4,8 +4,11 @@
 
 import { act } from '@testing-library/react';
 import {
+  leavePage,
+  moveMachine,
   navigateCalls,
   renderInResetMachine,
+  runResetWithDrop,
   legacyNavigates,
 } from '../../../lib/auth-machine/mocks';
 import { MOCK_EMAIL, MOCK_PASSWORD_CHANGE_TOKEN, MOCK_UID } from '../../mocks';
@@ -106,5 +109,38 @@ describe.each([
       expect(mockNavigate).not.toHaveBeenCalled();
       expect(capturedProps.codeErrorMessage).toBe('Unexpected error');
     });
+  }
+);
+
+it.each([
+  { when: 'the user leaves the page', drop: leavePage, events: [] },
+  {
+    when: 'the state changes',
+    drop: () => moveMachine({ type: 'RESET_2FA_OK' }),
+    events: ['RESET_2FA_OK', 'RESET_2FA_OK'],
+  },
+])(
+  'navigates once as with the flow off when $when before the backup code is consumed',
+  async ({ drop, events }) => {
+    const { off, on } = await runResetWithDrop({
+      navigate: mockNavigate,
+      setFlows: (flows) => (mockFlows = flows),
+      ui: (
+        <ConfirmBackupCodeResetPasswordContainer
+          integration={mockIntegration}
+        />
+      ),
+      pathname: '/confirm_backup_code_reset_password',
+      state: LOCATION_STATE,
+      request: mockConsumeRecoveryCode,
+      response: { remaining: 3 },
+      submit: () => capturedProps.verifyBackupCode('abcd1234'),
+      drop,
+    });
+
+    expect(off.legacy).toEqual([
+      ['/complete_reset_password', { state: LOCATION_STATE, replace: true }],
+    ]);
+    expect(on).toEqual({ legacy: off.legacy, events });
   }
 );

@@ -29,6 +29,7 @@ import GleanMetrics from '../../../lib/glean';
 import AppLayout from '../../../components/AppLayout';
 import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
 import { useAuthMachineFlow } from '../../../lib/auth-machine/flag';
+import { useMachineSend } from '../../../lib/auth-machine/useMachineSend';
 import type { FxAStatusState } from '../../../lib/hooks/useFxAStatus';
 
 function getAccountInfo(
@@ -90,6 +91,8 @@ const SignupConfirmCodeContainer = ({
   const navigateWithQuery = useNavigateWithQuery();
   const machine = useAuthMachine();
   const machineOn = useAuthMachineFlow('signup');
+  // Stable, so an effect does not run again when its own send changes the state.
+  const sendToMachine = useMachineSend(machineOn && !!machine?.state);
 
   // If a user tries to signin and they haven't verified their account yet, we pass
   // this state through router state and redirect here. Otherwise, we read from localStorage.
@@ -144,22 +147,24 @@ const SignupConfirmCodeContainer = ({
         'signin-recovery-error',
         'Something went wrong. Please sign in again.'
       );
-      if (machineOn && machine?.state) {
-        machine.send({ type: 'OAUTH_RECOVERY_FAILED', localizedErrorMessage });
-      } else {
-        navigateWithQuery('/signin', {
-          state: { localizedErrorMessage },
-        });
-      }
+      sendToMachine({
+        type: 'OAUTH_RECOVERY_FAILED',
+        localizedErrorMessage,
+      }).then(({ handled }) => {
+        if (!handled) {
+          navigateWithQuery('/signin', {
+            state: { localizedErrorMessage },
+          });
+        }
+      });
     }
-  }, [recoveryFailed, ftlMsg, navigateWithQuery, machineOn, machine]);
+  }, [recoveryFailed, ftlMsg, navigateWithQuery, sendToMachine]);
 
   // Handle email bounces
   useEffect(() => {
     if (hasHardBounce) {
-      if (machineOn && machine?.state) {
-        machine.send({ type: 'EMAIL_BOUNCED', email });
-      } else {
+      sendToMachine({ type: 'EMAIL_BOUNCED', email }).then(({ handled }) => {
+        if (handled) return;
         const hasBounced = true;
         // if arriving from signup, return to '/' and allow user to signup with another email
         if (origin === 'signup') {
@@ -173,9 +178,9 @@ const SignupConfirmCodeContainer = ({
           // if not arriving from signup, redirect to signin_bounced for support info
           navigateWithQuery('/signin_bounced');
         }
-      }
+      });
     }
-  }, [hasHardBounce, origin, navigateWithQuery, email, machineOn, machine]);
+  }, [hasHardBounce, origin, navigateWithQuery, email, sendToMachine]);
 
   // Redirect from an effect rather than during render. A concurrent root
   // commits asynchronously, so a render-phase navigation races the commit.
@@ -189,11 +194,9 @@ const SignupConfirmCodeContainer = ({
       !isOAuthNativeIntegration(integration)
     ) {
       // For OAuth Native flows, recovery is attempted instead.
-      if (machineOn && machine?.state) {
-        machine.send({ type: 'ACCOUNT_MISSING' });
-      } else {
-        navigateWithQuery('/');
-      }
+      sendToMachine({ type: 'ACCOUNT_MISSING' }).then(({ handled }) => {
+        if (!handled) navigateWithQuery('/');
+      });
     }
   }, [
     integration,
@@ -202,8 +205,7 @@ const SignupConfirmCodeContainer = ({
     sessionToken,
     email,
     navigateWithQuery,
-    machineOn,
-    machine,
+    sendToMachine,
   ]);
 
   useEffect(() => {
@@ -222,11 +224,13 @@ const SignupConfirmCodeContainer = ({
         'signin-code-expired-error',
         'Code expired. Please sign in again.'
       );
-      if (machineOn && machine?.state) {
-        machine.send({ type: 'KEYS_LOST', localizedErrorMessage });
-      } else {
-        navigateWithQuery('/signin', { state: { localizedErrorMessage } });
-      }
+      sendToMachine({ type: 'KEYS_LOST', localizedErrorMessage }).then(
+        ({ handled }) => {
+          if (!handled) {
+            navigateWithQuery('/signin', { state: { localizedErrorMessage } });
+          }
+        }
+      );
     }
   }, [
     integration,
@@ -240,8 +244,7 @@ const SignupConfirmCodeContainer = ({
     unwrapBKey,
     ftlMsg,
     navigateWithQuery,
-    machineOn,
-    machine,
+    sendToMachine,
   ]);
 
   const cmsInfo = integration?.getCmsInfo();

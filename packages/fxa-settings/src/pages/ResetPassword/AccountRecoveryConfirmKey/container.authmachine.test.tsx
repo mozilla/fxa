@@ -5,9 +5,12 @@
 import { act, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {
+  leavePage,
   legacyNavigates,
+  moveMachine,
   navigateCalls,
   renderInResetMachine,
+  runResetWithDrop,
 } from '../../../lib/auth-machine/mocks';
 import {
   MOCK_EMAIL,
@@ -211,3 +214,47 @@ describe('AccountRecoveryConfirmKeyContainer with the reset flow on, lost key li
     expect(mockNavigate).not.toHaveBeenCalled();
   });
 });
+
+it.each([
+  { when: 'the user leaves the page', drop: leavePage, events: [] },
+  {
+    when: 'the state changes',
+    drop: () => moveMachine({ type: 'RECOVERY_KEY_LOST' }),
+    events: ['RECOVERY_KEY_LOST', 'RECOVERY_KEY_OK'],
+  },
+])(
+  'navigates once as with the flow off when $when before the key is accepted',
+  async ({ drop, events }) => {
+    const { off, on } = await runResetWithDrop({
+      navigate: mockNavigate,
+      setFlows: (flows) => (mockFlows = flows),
+      ui: <AccountRecoveryConfirmKeyContainer integration={mockIntegration} />,
+      pathname: '/account_recovery_confirm_key',
+      state: LOCATION_STATE,
+      request: mockGetRecoveryKey,
+      response: { recoveryData: 'recoveryData' },
+      submit: () => capturedProps.verifyRecoveryKey(MOCK_RECOVERY_KEY),
+      drop,
+    });
+
+    expect(off.legacy).toEqual([
+      [
+        '/account_recovery_reset_password',
+        {
+          state: {
+            accountResetToken: MOCK_RESET_TOKEN,
+            email: MOCK_EMAIL,
+            emailToHashWith: MOCK_EMAIL,
+            estimatedSyncDeviceCount: 2,
+            kB: MOCK_KB,
+            recoveryKeyId: 'recoveryKeyId',
+            hasPasskey: true,
+            hasPasskeyWraps: false,
+          },
+          replace: true,
+        },
+      ],
+    ]);
+    expect(on).toEqual({ legacy: off.legacy, events });
+  }
+);

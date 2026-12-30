@@ -300,7 +300,7 @@ describe('confirm-signup-container', () => {
     });
   });
   describe('useOAuthKeysCheck', () => {
-    it('renders error component when value is undefined for non-OAuthNative', () => {
+    it('renders error component when value is undefined for non-OAuthNative', async () => {
       integration = {
         type: ModelsModule.IntegrationType.OAuthWeb,
         wantsKeys: () => true,
@@ -311,9 +311,13 @@ describe('confirm-signup-container', () => {
         unwrapBKey: undefined,
       };
       render();
-      expect(mockNavigate).toHaveBeenCalledWith('/signin', {
-        state: { localizedErrorMessage: 'Code expired. Please sign in again.' },
-      });
+      await waitFor(() =>
+        expect(mockNavigate).toHaveBeenCalledWith('/signin', {
+          state: {
+            localizedErrorMessage: 'Code expired. Please sign in again.',
+          },
+        })
+      );
     });
   });
 

@@ -13,6 +13,7 @@ import { getLocalizedErrorMessage } from '../../../lib/error-utils';
 import { shouldShowPasskeyResetOption } from '../../../lib/passkeys';
 import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
 import { useAuthMachineFlow } from '../../../lib/auth-machine/flag';
+import { useMachineSend } from '../../../lib/auth-machine/useMachineSend';
 
 const ConfirmBackupCodeResetPasswordContainer = ({
   integration,
@@ -43,6 +44,7 @@ const ConfirmBackupCodeResetPasswordContainer = ({
   const navigateWithQuery = useNavigateWithQuery();
   const machine = useAuthMachine();
   const machineOn = useAuthMachineFlow('reset');
+  const sendToMachine = useMachineSend(machineOn && !!machine?.state);
 
   const showPasskeyOption = shouldShowPasskeyResetOption(config, {
     ...passkeySignals,
@@ -53,9 +55,11 @@ const ConfirmBackupCodeResetPasswordContainer = ({
   const [codeErrorMessage, setCodeErrorMessage] = useState<string>('');
 
   const onSuccess = async () => {
-    if (machineOn && machine?.state) {
-      await machine.send({ type: 'RESET_2FA_OK' }, { code, token });
-    } else {
+    const { handled } = await sendToMachine(
+      { type: 'RESET_2FA_OK' },
+      { code, token }
+    );
+    if (!handled) {
       navigateWithQuery('/complete_reset_password', {
         state: {
           code,

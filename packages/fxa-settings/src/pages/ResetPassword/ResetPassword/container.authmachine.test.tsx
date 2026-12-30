@@ -4,8 +4,11 @@
 
 import { act } from '@testing-library/react';
 import {
+  leavePage,
+  moveMachine,
   navigateCalls,
   renderInResetMachine,
+  runResetWithDrop,
   legacyNavigates,
 } from '../../../lib/auth-machine/mocks';
 import { MOCK_EMAIL } from '../../mocks';
@@ -121,3 +124,48 @@ it('uses the legacy navigate when the route gives no machine state', async () =>
   expect(legacyNavigates(mockNavigate)).toHaveLength(1);
   expect(mockNavigate.mock.calls[0][0]).toBe('/confirm_reset_password');
 });
+
+it.each([
+  { when: 'the user leaves the page', drop: leavePage, events: [] },
+  {
+    when: 'the state changes',
+    drop: () => moveMachine({ type: 'RESET_OTP_SENT' }),
+    events: ['RESET_OTP_SENT', 'RESET_OTP_SENT'],
+  },
+])(
+  'navigates once as with the flow off when $when before the OTP is sent',
+  async ({ drop, events }) => {
+    const { off, on } = await runResetWithDrop({
+      navigate: mockNavigate,
+      setFlows: (flows) => (mockFlows = flows),
+      ui: (
+        <ResetPasswordContainer
+          flowQueryParams={FLOW_PARAMS}
+          integration={mockIntegration}
+          serviceName={MozServices.Default}
+          setCurrentSplitLayout={jest.fn()}
+        />
+      ),
+      pathname: '/reset_password',
+      request: mockSendOtp,
+      response: {},
+      submit: () => capturedProps!.requestResetPasswordCode(MOCK_EMAIL),
+      drop,
+    });
+
+    expect(off.legacy).toEqual([
+      [
+        '/confirm_reset_password',
+        {
+          state: {
+            email: MOCK_EMAIL,
+            metricsContext: expect.objectContaining({
+              flowId: FLOW_PARAMS.flowId,
+            }),
+          },
+        },
+      ],
+    ]);
+    expect(on).toEqual({ legacy: off.legacy, events });
+  }
+);

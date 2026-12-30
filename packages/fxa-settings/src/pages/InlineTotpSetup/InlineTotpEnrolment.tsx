@@ -35,8 +35,8 @@ export const InlineTotpEnrolment = ({
   signinState: SigninLocationState;
   metricsContext: MetricsContext;
   navTo: NavTo;
-  /** Set only when the auth machine drives this page. */
-  machineSend?: AuthMachineContextValue['send'];
+  /** From `useMachineSend`. `handled: false` means that this page must navigate. */
+  machineSend: AuthMachineContextValue['send'];
   currentStep: number;
   onBackButtonClick: () => void;
   cmsInfo?: RelierCmsInfo;
@@ -73,9 +73,8 @@ export const InlineTotpEnrolment = ({
           return;
         }
         Sentry.captureException(error);
-        if (machineSend) {
-          await machineSend({ type: 'TOTP_CREATE_FAILED' });
-        } else {
+        const { handled } = await machineSend({ type: 'TOTP_CREATE_FAILED' });
+        if (!handled) {
           navTo('/');
         }
       }
@@ -103,12 +102,11 @@ export const InlineTotpEnrolment = ({
           ...(totp ? { totp } : {}),
         };
         GleanMetrics.accountPref.twoStepAuthQrCodeSuccess();
-        if (machineSend) {
-          await machineSend(
-            { type: 'TOTP_ENROLLED', signinFields: withoutTokens(state) },
-            state
-          );
-        } else {
+        const { handled } = await machineSend(
+          { type: 'TOTP_ENROLLED', signinFields: withoutTokens(state) },
+          state
+        );
+        if (!handled) {
           navTo(
             '/inline_recovery_setup',
             Object.keys(state).length > 0 ? state : undefined

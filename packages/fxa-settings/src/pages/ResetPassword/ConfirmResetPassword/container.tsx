@@ -19,6 +19,7 @@ import { shouldShowPasskeyResetOption } from '../../../lib/passkeys';
 import { routeAfterResetOtp } from '../../../lib/auth-machine/reset';
 import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
 import { useAuthMachineFlow } from '../../../lib/auth-machine/flag';
+import { useMachineSend } from '../../../lib/auth-machine/useMachineSend';
 
 const ConfirmResetPasswordContainer = ({
   integration,
@@ -45,6 +46,7 @@ const ConfirmResetPasswordContainer = ({
   const navigateWithQuery = useNavigateWithQuery();
   const machine = useAuthMachine();
   const machineOn = useAuthMachineFlow('reset');
+  const sendToMachine = useMachineSend(machineOn && !!machine?.state);
   let location = useLocation();
 
   const { email, metricsContext } =
@@ -172,21 +174,20 @@ const ConfirmResetPasswordContainer = ({
       const totpStatus = await checkForTotp(token);
       const totpExists = totpStatus.exists && totpStatus.verified;
 
-      if (machineOn && machine?.state) {
-        await machine.send(
-          {
-            type: 'RESET_OTP_VERIFIED',
-            uid,
-            emailToHashWith,
-            estimatedSyncDeviceCount,
-            recoveryKeyExists,
-            totpExists,
-            hasPasskey,
-            hasPasskeyWraps,
-          },
-          { code, token, recoveryKeyHint: recoveryKeyHint ?? undefined }
-        );
-      } else {
+      const { handled } = await sendToMachine(
+        {
+          type: 'RESET_OTP_VERIFIED',
+          uid,
+          emailToHashWith,
+          estimatedSyncDeviceCount,
+          recoveryKeyExists,
+          totpExists,
+          hasPasskey,
+          hasPasskeyWraps,
+        },
+        { code, token, recoveryKeyHint: recoveryKeyHint ?? undefined }
+      );
+      if (!handled) {
         handleNavigation({
           code,
           emailToHashWith,

@@ -23,6 +23,7 @@ import { handleNavigation } from '../../Signin/utils';
 import { toSigninFacts } from '../../Signin/routeSignin';
 import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
 import { isSigninMachineEnabled } from '../../../lib/auth-machine/flag';
+import { useMachineSend } from '../../../lib/auth-machine/useMachineSend';
 import { ChangePasswordHandler } from './interfaces';
 
 const ForcePasswordChangeContainer = ({
@@ -42,6 +43,10 @@ const ForcePasswordChangeContainer = ({
   );
   const machine = useAuthMachine();
   const config = useConfig();
+  const sendToMachine = useMachineSend(
+    machine?.state?.name === 'authenticating' &&
+      isSigninMachineEnabled(integration, location.search, config)
+  );
 
   const storedLocalAccount = currentAccount();
   const email = storedLocalAccount?.email;
@@ -116,14 +121,13 @@ const ForcePasswordChangeContainer = ({
           performNavigation: !integration.isFirefoxMobileClient(),
           authClient,
         };
-        const { error } =
-          machine?.state?.name === 'authenticating' &&
-          isSigninMachineEnabled(integration, location.search, config)
-            ? await machine.send(
-                { type: 'SIGNIN_OK', facts: toSigninFacts(navigationOptions) },
-                navigationOptions
-              )
-            : await handleNavigation(navigationOptions);
+        const sent = await sendToMachine(
+          { type: 'SIGNIN_OK', facts: toSigninFacts(navigationOptions) },
+          navigationOptions
+        );
+        const { error } = sent.handled
+          ? sent
+          : await handleNavigation(navigationOptions);
         return { error: (error as HandledError | undefined) ?? null };
       } catch (error) {
         const { errno } = error as HandledError;
@@ -143,8 +147,7 @@ const ForcePasswordChangeContainer = ({
       navigate,
       offeredSyncEngines,
       sessionToken,
-      machine,
-      config,
+      sendToMachine,
     ]
   );
 

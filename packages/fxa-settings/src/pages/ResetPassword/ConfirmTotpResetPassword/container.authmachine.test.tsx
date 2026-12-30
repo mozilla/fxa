@@ -4,8 +4,11 @@
 
 import { act } from '@testing-library/react';
 import {
+  leavePage,
+  moveMachine,
   navigateCalls,
   renderInResetMachine,
+  runResetWithDrop,
   legacyNavigates,
 } from '../../../lib/auth-machine/mocks';
 import { MOCK_EMAIL, MOCK_PASSWORD_CHANGE_TOKEN, MOCK_UID } from '../../mocks';
@@ -126,3 +129,70 @@ describe.each([
     });
   }
 );
+
+describe('ConfirmTotpResetPasswordContainer when the machine drops the event', () => {
+  const run = (
+    overrides: Pick<
+      Parameters<typeof runResetWithDrop>[0],
+      'request' | 'response' | 'submit' | 'drop'
+    >
+  ) =>
+    runResetWithDrop({
+      navigate: mockNavigate,
+      setFlows: (flows) => (mockFlows = flows),
+      ui: <ConfirmTotpResetPasswordContainer integration={mockIntegration} />,
+      pathname: '/confirm_totp_reset_password',
+      state: LOCATION_STATE,
+      ...overrides,
+    });
+
+  const DROPS = [
+    { when: 'the user leaves the page', drop: leavePage, sent: false },
+    {
+      when: 'the state changes',
+      drop: () => moveMachine({ type: 'USE_DIFFERENT_ACCOUNT' }),
+      sent: true,
+    },
+  ];
+
+  it.each(DROPS)(
+    'navigates once as with the flow off when $when before the code is checked',
+    async ({ drop, sent }) => {
+      const { off, on } = await run({
+        request: mockCheckTotp,
+        response: { success: true },
+        submit: () => capturedProps.verifyCode('123456'),
+        drop,
+      });
+
+      expect(off.legacy).toEqual([
+        ['/complete_reset_password', { state: LOCATION_STATE, replace: true }],
+      ]);
+      expect(on).toEqual({
+        legacy: off.legacy,
+        events: sent ? ['USE_DIFFERENT_ACCOUNT', 'RESET_2FA_OK'] : [],
+      });
+    }
+  );
+
+  it.each(DROPS)(
+    'opens the recovery choice once as with the flow off when $when before the trouble link runs',
+    async ({ drop, sent }) => {
+      const { off, on } = await run({
+        submit: async () => capturedProps.onTroubleWithCode(),
+        drop,
+      });
+
+      expect(off.legacy).toEqual([
+        [
+          '/reset_password_totp_recovery_choice',
+          { state: LOCATION_STATE, replace: false },
+        ],
+      ]);
+      expect(on).toEqual({
+        legacy: off.legacy,
+        events: sent ? ['USE_DIFFERENT_ACCOUNT', 'TROUBLE_WITH_CODE'] : [],
+      });
+    }
+  );
+});

@@ -8,7 +8,13 @@ import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localiz
 import * as utils from 'fxa-react/lib/utils';
 import { AuthMachineProvider } from '../../../lib/auth-machine/AuthMachineProvider';
 import type { EffectEnv } from '../../../lib/auth-machine/effects';
+import {
+  leavePage,
+  moveMachine,
+  renderInSigninMachine,
+} from '../../../lib/auth-machine/mocks';
 import { signinSlice } from '../../../lib/auth-machine/signin-slice';
+import { AuthUiErrors } from '../../../lib/auth-errors/auth-errors';
 import * as CacheModule from '../../../lib/cache';
 import firefox from '../../../lib/channels/firefox';
 import { mockUseFxAStatus } from '../../../lib/hooks/useFxAStatus/mocks';
@@ -33,10 +39,12 @@ import { ForcePasswordChangeProps } from './interfaces';
 
 let mockFlows: string[] = [];
 let mockSessionVerified = true;
+const mockAccountEmails = jest.fn();
+const mockFinishOAuthFlow = jest.fn();
 jest.mock('../../../models', () => ({
   ...jest.requireActual('../../../models'),
   useAuthClient: () => ({
-    accountEmails: () => Promise.resolve({ primary: MOCK_EMAIL }),
+    accountEmails: mockAccountEmails,
     passwordChange: () =>
       Promise.resolve({
         uid: MOCK_UID,
@@ -52,8 +60,7 @@ jest.mock('../../../models', () => ({
 
 jest.mock('../../../lib/oauth/hooks', () => ({
   useFinishOAuthFlowHandler: () => ({
-    finishOAuthFlowHandler: () =>
-      Promise.resolve({ redirect: 'https://example.com/redirect' }),
+    finishOAuthFlowHandler: mockFinishOAuthFlow,
     oAuthDataError: null,
   }),
 }));
@@ -73,6 +80,10 @@ let handleNavigationSpy: jest.SpyInstance;
 beforeEach(() => {
   jest.clearAllMocks();
   mockSessionVerified = true;
+  mockAccountEmails.mockResolvedValue({ primary: MOCK_EMAIL });
+  mockFinishOAuthFlow.mockResolvedValue({
+    redirect: 'https://example.com/redirect',
+  });
   reduceSpy = jest.spyOn(signinSlice, 'reduce');
   hardNavigateSpy = jest.spyOn(utils, 'hardNavigate').mockImplementation();
   fxaLoginSpy = jest.spyOn(firefox, 'fxaLogin').mockImplementation();
@@ -189,4 +200,86 @@ describe('ForcePasswordChange container with the auth machine', () => {
       expect(on.result).toEqual({ error: null });
     }
   );
+
+  it('returns the error of the machine and does not run the legacy call', async () => {
+    const error = AuthUiErrors.INVALID_TOKEN;
+    mockFinishOAuthFlow.mockResolvedValue({ error });
+    const { result } = await changePasswordWith(
+      ['signinOAuth'],
+      createMockSigninOAuthIntegration
+    );
+    expect(result).toEqual({ error });
+    expect(signinOkCount()).toBe(1);
+    expect(handleNavigationSpy).not.toHaveBeenCalled();
+  });
+
+  describe.each([
+    {
+      name: 'web',
+      flow: 'signin',
+      integration: createMockSigninWebIntegration,
+    },
+    {
+      name: 'OAuth',
+      flow: 'signinOAuth',
+      integration: createMockSigninOAuthIntegration,
+    },
+    {
+      name: 'Sync',
+      flow: 'signinSync',
+      integration: createMockSigninOAuthNativeSyncIntegration,
+    },
+  ])('for $name', ({ flow, integration }) => {
+    it.each([
+      { when: 'the user leaves the page', drop: leavePage },
+      {
+        when: 'the state changes',
+        drop: () => moveMachine({ type: 'SIGNIN_BLOCKED' }),
+      },
+    ])(
+      'runs the legacy call once and sends no SIGNIN_OK when $when during the change',
+      async ({ drop }) => {
+        const runs = [];
+        for (const flows of [[], [flow]]) {
+          jest.clearAllMocks();
+          mockFlows = flows;
+          const emails = Promise.withResolvers<{ primary: string }>();
+          mockAccountEmails.mockReturnValue(emails.promise);
+          const { unmount } = renderInSigninMachine(
+            <ForcePasswordChangeContainer
+              integration={integration() as unknown as Integration}
+              useFxAStatusResult={mockUseFxAStatus()}
+            />,
+            {
+              navigate: mockNavigate,
+              entry: {
+                pathname: '/post_verify/password/force_password_change',
+                state: null,
+              },
+            }
+          );
+          const change = pageProps!.changePasswordHandler('old', 'new');
+          await drop();
+          mockNavigate.mockClear();
+          let result;
+          await act(async () => {
+            emails.resolve({ primary: MOCK_EMAIL });
+            result = await change;
+          });
+          expect(handleNavigationSpy).toHaveBeenCalledTimes(1);
+          expect(signinOkCount()).toBe(0);
+          runs.push({
+            result,
+            navigate: [...mockNavigate.mock.calls],
+            hardNavigate: [...hardNavigateSpy.mock.calls],
+            fxaLogin: [...fxaLoginSpy.mock.calls],
+          });
+          unmount();
+        }
+        const [off, on] = runs;
+        expect([...off.navigate, ...off.hardNavigate]).toHaveLength(1);
+        expect(on).toEqual(off);
+      }
+    );
+  });
 });

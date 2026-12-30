@@ -20,6 +20,7 @@ import { NavTo } from './interfaces';
 import { routeInlineTotpSetupGuard } from '../../lib/auth-machine/inline';
 import { useAuthMachine } from '../../lib/auth-machine/useAuthMachine';
 import { useAuthMachineFlow } from '../../lib/auth-machine/flag';
+import { useMachineSend } from '../../lib/auth-machine/useMachineSend';
 import {
   SIGNUP_DONE,
   withoutTokens,
@@ -66,6 +67,7 @@ export const InlineTotpSetupContainer = ({
   const machine = useAuthMachine();
   const machineOn = useAuthMachineFlow('inlineSetup');
   const machineSend = machineOn && machine?.state ? machine.send : undefined;
+  const enrolmentSend = useMachineSend(!!machineSend);
   const machineDone = machine?.state?.name === SIGNUP_DONE;
 
   const navTo: NavTo = useCallback(
@@ -226,7 +228,7 @@ export const InlineTotpSetupContainer = ({
         signinState={signinState}
         metricsContext={metricsContext}
         navTo={navTo}
-        machineSend={machineSend}
+        machineSend={enrolmentSend}
         currentStep={currentStep}
         onBackButtonClick={navigateBackward}
         cmsInfo={integration?.getCmsInfo?.()}

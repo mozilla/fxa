@@ -14,6 +14,7 @@ import { AuthUiErrors } from '../../../lib/auth-errors/auth-errors';
 import { shouldShowPasskeyResetOption } from '../../../lib/passkeys';
 import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
 import { useAuthMachineFlow } from '../../../lib/auth-machine/flag';
+import { useMachineSend } from '../../../lib/auth-machine/useMachineSend';
 
 const ConfirmTotpResetPasswordContainer = ({
   integration,
@@ -43,6 +44,7 @@ const ConfirmTotpResetPasswordContainer = ({
   const navigateWithQuery = useNavigateWithQuery();
   const machine = useAuthMachine();
   const machineOn = useAuthMachineFlow('reset');
+  const sendToMachine = useMachineSend(machineOn && !!machine?.state);
 
   const showPasskeyOption = shouldShowPasskeyResetOption(config, {
     ...passkeySignals,
@@ -53,9 +55,11 @@ const ConfirmTotpResetPasswordContainer = ({
   const [codeErrorMessage, setCodeErrorMessage] = useState<string>('');
 
   const onSuccess = async () => {
-    if (machineOn && machine?.state) {
-      await machine.send({ type: 'RESET_2FA_OK' }, { code, token });
-    } else {
+    const { handled } = await sendToMachine(
+      { type: 'RESET_2FA_OK' },
+      { code, token }
+    );
+    if (!handled) {
       navigateWithQuery('/complete_reset_password', {
         state: {
           code,
@@ -95,9 +99,11 @@ const ConfirmTotpResetPasswordContainer = ({
   };
 
   const onTroubleWithCode = async () => {
-    if (machineOn && machine?.state) {
-      await machine.send({ type: 'TROUBLE_WITH_CODE' }, { code, token });
-    } else {
+    const { handled } = await sendToMachine(
+      { type: 'TROUBLE_WITH_CODE' },
+      { code, token }
+    );
+    if (!handled) {
       const nextRoute = '/reset_password_totp_recovery_choice';
 
       navigateWithQuery(nextRoute, {

@@ -9,7 +9,7 @@ import * as OAuthHooksModule from '../../../lib/oauth/hooks';
 import * as OAuthFlowRecoveryModule from '../../../lib/hooks/useOAuthFlowRecovery';
 import * as CacheModule from '../../../lib/cache';
 
-import { waitFor } from '@testing-library/react';
+import { act, cleanup, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
 import SignupConfirmCodeContainer from './container';
@@ -23,6 +23,11 @@ import { useNavigateWithQuery } from '../../../lib/hooks';
 import { StoredAccountData } from '../../../lib/storage-utils';
 import { AuthMachineProvider } from '../../../lib/auth-machine/AuthMachineProvider';
 import type { EffectEnv } from '../../../lib/auth-machine/effects';
+import {
+  LeavablePage,
+  leavePage,
+  moveMachine,
+} from '../../../lib/auth-machine/mocks';
 import { signupSlice } from '../../../lib/auth-machine/signup-slice';
 import {
   MOCK_EMAIL,
@@ -142,11 +147,19 @@ function render(
   renderWithLocalizationProvider(
     <AppContext.Provider value={mockAppContext({ config })}>
       <MemoryRouter initialEntries={[{ pathname, state: locationState }]}>
-        {withProvider ? <Machine>{container}</Machine> : container}
+        {withProvider ? (
+          <Machine>
+            <LeavablePage pathname={pathname}>{container}</LeavablePage>
+          </Machine>
+        ) : (
+          container
+        )}
       </MemoryRouter>
     </AppContext.Provider>
   );
 }
+
+const flush = () => act(() => new Promise((resolve) => setTimeout(resolve, 0)));
 
 const CASES: {
   event: Record<string, unknown> & { type: string };
@@ -246,6 +259,8 @@ describe('confirm-signup-container with the signup auth machine', () => {
           replace: false,
         })
       );
+      // The send changes the state and rerenders the page. That must not navigate again.
+      await flush();
       expect(mockNavigate).toHaveBeenCalledTimes(1);
       expect(signupSlice.reduce).toHaveBeenCalledWith(
         expect.objectContaining({ name: 'verifying.signupCode' }),
@@ -254,6 +269,73 @@ describe('confirm-signup-container with the signup auth machine', () => {
       );
     }
   );
+
+  it.each(CASES)(
+    'flow on: runs the flow-off call to $to once when the reducer drops $event.type',
+    async ({ event, setup, to, options }) => {
+      setup();
+      jest.mocked(signupSlice.reduce).mockReturnValue(null);
+      render(['signup']);
+      await flush();
+      expect(mockNavigate.mock.calls).toEqual([
+        [to, ...(options ? [options] : [])],
+      ]);
+      expect(signupSlice.reduce).toHaveBeenCalledTimes(1);
+      expect(signupSlice.reduce).toHaveBeenCalledWith(
+        expect.objectContaining({ name: 'verifying.signupCode' }),
+        event,
+        undefined
+      );
+    }
+  );
+
+  it.each(CASES.filter(({ event }) => event.type !== 'EMAIL_BOUNCED'))(
+    'flow on: runs the flow-off call to $to once when the page unmounts before $event.type is dropped',
+    async ({ setup, to, options }) => {
+      setup();
+      jest.mocked(signupSlice.reduce).mockReturnValue(null);
+      render(['signup']);
+      // The effect sends on mount, so only the result arrives after the unmount.
+      cleanup();
+      expect(mockNavigate).not.toHaveBeenCalled();
+      await flush();
+      expect(mockNavigate.mock.calls).toEqual([
+        [to, ...(options ? [options] : [])],
+      ]);
+    }
+  );
+
+  describe('while the bounce check is pending', () => {
+    async function bounceAfter(flows: string[], drop: () => Promise<void>) {
+      mockNavigate.mockClear();
+      const bounce = Promise.withResolvers<{ hasHardBounce: boolean }>();
+      mockAuthClient.emailBounceStatus.mockReturnValue(bounce.promise);
+      render(flows);
+      await drop();
+      mockNavigate.mockClear();
+      bounce.resolve({ hasHardBounce: true });
+      await flush();
+      const calls = [...mockNavigate.mock.calls];
+      cleanup();
+      return calls;
+    }
+
+    it('runs the flow-off call once when the state changes', async () => {
+      const drop = () => moveMachine({ type: 'KEYS_LOST' });
+      const off = await bounceAfter([], drop);
+      const on = await bounceAfter(['signup'], drop);
+      expect(off).toEqual([
+        ['/', { state: { hasBounced: true, prefillEmail: MOCK_EMAIL } }],
+      ]);
+      expect(on).toEqual(off);
+    });
+
+    it('does not navigate when the user leaves the page, as with the flow off', async () => {
+      expect(await bounceAfter([], leavePage)).toEqual([]);
+      expect(await bounceAfter(['signup'], leavePage)).toEqual([]);
+      expect(signupSlice.reduce).not.toHaveBeenCalled();
+    });
+  });
 
   it('flow on without a provider: falls back to the legacy navigation', async () => {
     locationState = { origin: 'signup' };

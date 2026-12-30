@@ -25,6 +25,7 @@ import { isMobileDevice } from '../../lib/utilities';
 import AppLayout from '../../components/AppLayout';
 import { useAuthMachine } from '../../lib/auth-machine/useAuthMachine';
 import { useAuthMachineFlow } from '../../lib/auth-machine/flag';
+import { useMachineSend } from '../../lib/auth-machine/useMachineSend';
 
 /*
  * In content-server, the `email` param is optional. If it's provided, we
@@ -72,6 +73,7 @@ const SignupContainer = ({
   const machineOn = useAuthMachineFlow('signup');
   // A null state means the route is not in the signup slice, so send would not navigate.
   const machineActive = machineOn && !!machine?.state;
+  const sendToMachine = useMachineSend(machineActive);
   const location = useLocation() as ReturnType<typeof useLocation> & {
     state: LocationState;
   };
@@ -110,14 +112,13 @@ const SignupContainer = ({
             service: integration.getService(),
           });
         if (exists) {
-          if (machineActive && machine) {
-            await machine.send({
-              type: 'SIGNUP_ACCOUNT_EXISTS',
-              email,
-              hasLinkedAccount,
-              hasPassword,
-            });
-          } else {
+          const { handled } = await sendToMachine({
+            type: 'SIGNUP_ACCOUNT_EXISTS',
+            email,
+            hasLinkedAccount,
+            hasPassword,
+          });
+          if (!handled) {
             const signInPath = location.pathname.startsWith('/oauth')
               ? '/oauth/signin'
               : '/signin';
@@ -132,13 +133,12 @@ const SignupContainer = ({
           }
         } else if (passwordlessSupported && !wantsKeys) {
           // New account can use passwordless signup (non-Sync RPs only)
-          if (machineActive && machine) {
-            await machine.send({
-              type: 'SIGNUP_PASSWORDLESS_ELIGIBLE',
-              email,
-              clientId: integration.getClientId(),
-            });
-          } else {
+          const { handled } = await sendToMachine({
+            type: 'SIGNUP_PASSWORDLESS_ELIGIBLE',
+            email,
+            clientId: integration.getClientId(),
+          });
+          if (!handled) {
             navigateWithQuery('/signin_passwordless_code', {
               replace: true,
               state: {

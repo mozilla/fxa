@@ -12,8 +12,14 @@ import { MOCK_ENTRY_STATES, MOCK_QUERY_PARAMS, MOCK_TOTP_TOKEN } from './mocks';
 import { SigninLocationState } from '../Signin/interfaces';
 import { AuthMachineTestRoot } from '../Signup/mocks';
 import { AuthUiErrors } from '../../lib/auth-errors/auth-errors';
-import { navigateCalls } from '../../lib/auth-machine/mocks';
-import { useAuthMachine } from '../../lib/auth-machine/useAuthMachine';
+import {
+  LeavablePage,
+  leavePage,
+  moveMachine,
+  navigateCalls,
+} from '../../lib/auth-machine/mocks';
+import { signupSlice } from '../../lib/auth-machine/signup-slice';
+import { useMachineSend } from '../../lib/auth-machine/useMachineSend';
 import { JwtTokenCache } from '../../lib/cache';
 import GleanMetrics from '../../lib/glean';
 import {
@@ -58,7 +64,7 @@ const Enrolment = ({
   machineOn: boolean;
   state: unknown;
 }) => {
-  const machine = useAuthMachine();
+  const machineSend = useMachineSend(machineOn);
   const navigateWithQuery = useNavigateWithQuery();
   const navTo: NavTo = (uri, state) => navigateWithQuery(uri, { state });
   return (
@@ -67,7 +73,7 @@ const Enrolment = ({
       signinState={state as SigninLocationState}
       metricsContext={metricsContext}
       navTo={navTo}
-      machineSend={machineOn ? machine?.send : undefined}
+      machineSend={machineSend}
       currentStep={1}
       onBackButtonClick={jest.fn()}
     />
@@ -93,11 +99,13 @@ async function visit(
       state={entryState}
       machineOn={machineOn}
     >
-      <MfaContext.Provider value="2fa">
-        <MfaSessionTokenContext.Provider value={SESSION_TOKEN}>
-          <Enrolment machineOn={machineOn} state={state} />
-        </MfaSessionTokenContext.Provider>
-      </MfaContext.Provider>
+      <LeavablePage pathname="/inline_totp_setup">
+        <MfaContext.Provider value="2fa">
+          <MfaSessionTokenContext.Provider value={SESSION_TOKEN}>
+            <Enrolment machineOn={machineOn} state={state} />
+          </MfaSessionTokenContext.Provider>
+        </MfaContext.Provider>
+      </LeavablePage>
     </AuthMachineTestRoot>
   );
   await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
@@ -178,6 +186,72 @@ describe('InlineTotpEnrolment with the inlineSetup auth-machine flow', () => {
         { state: { ...state, totp: MOCK_TOTP_TOKEN }, replace: false },
       ],
     ]);
+  });
+
+  describe.each([
+    { when: 'the user leaves the page', drop: leavePage, sent: false },
+    {
+      when: 'the state changes',
+      drop: () => moveMachine({ type: 'MFA_SESSION_INVALID' }),
+      sent: true,
+    },
+  ])('when $when while a request is pending', ({ drop, sent }) => {
+    const state = MOCK_ENTRY_STATES.signin;
+
+    // Returns only the calls after `drop`, and the events of both runs.
+    async function runWithDrop(
+      request: jest.Mock,
+      settle: (pending: PromiseWithResolvers<unknown>) => void,
+      submit?: () => Promise<void>
+    ) {
+      const reduce = jest.spyOn(signupSlice, 'reduce').mockClear();
+      const run = async (machineOn: boolean) => {
+        const pending = Promise.withResolvers<unknown>();
+        request.mockReturnValue(pending.promise);
+        const { calls } = await visit(machineOn, state, async () => {
+          await submit?.();
+          await drop();
+          mockNavigate.mockClear();
+          await act(async () => settle(pending));
+        });
+        return calls;
+      };
+      const off = await run(false);
+      const on = await run(true);
+      return { off, on, events: reduce.mock.calls.map(([, { type }]) => type) };
+    }
+
+    it('T6: goes to / once as with the flow off', async () => {
+      const { off, on, events } = await runWithDrop(
+        mockAuthClient.createTotpTokenWithJwt,
+        ({ reject }) => reject(new Error('create failed'))
+      );
+      expect(off).toEqual([
+        [`/${SEARCH}`, { state: undefined, replace: false }],
+      ]);
+      expect(on).toEqual(off);
+      expect(events).toEqual(
+        sent ? ['MFA_SESSION_INVALID', 'TOTP_CREATE_FAILED'] : []
+      );
+    });
+
+    it('T7: goes to /inline_recovery_setup once as with the flow off', async () => {
+      const { off, on, events } = await runWithDrop(
+        mockAuthClient.verifyTotpSetupCodeWithJwt,
+        ({ resolve }) => resolve({ success: true }),
+        submitCode
+      );
+      expect(off).toEqual([
+        [
+          `/inline_recovery_setup${SEARCH}`,
+          { state: { ...state, totp: MOCK_TOTP_TOKEN }, replace: false },
+        ],
+      ]);
+      expect(on).toEqual(off);
+      expect(events).toEqual(
+        sent ? ['MFA_SESSION_INVALID', 'TOTP_ENROLLED'] : []
+      );
+    });
   });
 
   describe('sends no event for a stale JWT', () => {

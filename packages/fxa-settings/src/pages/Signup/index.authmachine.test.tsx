@@ -2,10 +2,16 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { cleanup, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, screen, waitFor } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
 import Signup from '.';
+import {
+  LeavablePage,
+  leavePage,
+  moveMachine,
+} from '../../lib/auth-machine/mocks';
+import { signupSlice } from '../../lib/auth-machine/signup-slice';
 import firefox from '../../lib/channels/firefox';
 import { useSensitiveDataClient } from '../../models';
 import { mockSensitiveDataClient } from '../../models/mocks';
@@ -66,30 +72,33 @@ const INTEGRATIONS: [string, string, () => SignupIntegration][] = [
 
 const user = userEvent.setup();
 
-// Runs `act` on the page with the signup flow on or off and returns its navigate calls.
+// Runs `interact` on the page with the signup flow on or off and returns its navigate calls.
 async function navigateCalls(
   path: string,
   integration: SignupIntegration,
   machineOn: boolean,
-  act: () => Promise<void>
+  interact: () => Promise<void>,
+  beginSignupHandler = jest
+    .fn()
+    .mockResolvedValue(BEGIN_SIGNUP_HANDLER_RESPONSE)
 ) {
   mockNavigate.mockClear();
   // The legacy change email link reads window.location, the machine reads the router.
   window.history.replaceState(null, '', `${path}${QUERY}`);
   renderWithLocalizationProvider(
     <AuthMachineTestRoot path={`${path}${QUERY}`} machineOn={machineOn}>
-      <Signup
-        integration={integration}
-        email={MOCK_EMAIL}
-        beginSignupHandler={jest
-          .fn()
-          .mockResolvedValue(BEGIN_SIGNUP_HANDLER_RESPONSE)}
-        useFxAStatusResult={mockUseFxAStatus()}
-        isMobile={false}
-      />
+      <LeavablePage pathname={path}>
+        <Signup
+          integration={integration}
+          email={MOCK_EMAIL}
+          beginSignupHandler={beginSignupHandler}
+          useFxAStatusResult={mockUseFxAStatus()}
+          isMobile={false}
+        />
+      </LeavablePage>
     </AuthMachineTestRoot>
   );
-  await act();
+  await interact();
   await waitFor(() => expect(mockNavigate).toHaveBeenCalledTimes(1));
   const calls = [...mockNavigate.mock.calls];
   const machineState = document.documentElement.dataset.authMachineState;
@@ -143,6 +152,44 @@ describe('Signup page with the signup auth-machine flow', () => {
       expect(on.machineState).toBe('verifying.signupCode');
       expect(jest.mocked(firefox.fxaLogin).mock.calls).toEqual(fxaLoginOff);
     });
+
+    it.each([
+      { when: 'the user leaves the page', drop: leavePage, events: [] },
+      {
+        when: 'the state changes',
+        drop: () => moveMachine({ type: 'CHANGE_EMAIL' }),
+        events: ['CHANGE_EMAIL', 'SIGNUP_OK'],
+      },
+    ])(
+      'S4: navigates once as with the flag off when $when before the account is created',
+      async ({ drop, events }) => {
+        const reduce = jest.spyOn(signupSlice, 'reduce');
+        const run = (machineOn: boolean) => {
+          const signup =
+            Promise.withResolvers<typeof BEGIN_SIGNUP_HANDLER_RESPONSE>();
+          return navigateCalls(
+            path,
+            createIntegration(),
+            machineOn,
+            async () => {
+              await createAccount();
+              await drop();
+              mockNavigate.mockClear();
+              await act(async () =>
+                signup.resolve(BEGIN_SIGNUP_HANDLER_RESPONSE)
+              );
+            },
+            jest.fn().mockReturnValue(signup.promise)
+          );
+        };
+        const off = await run(false);
+        const on = await run(true);
+
+        expect(off.calls[0][0]).toBe(`/confirm_signup_code${QUERY}`);
+        expect(on.calls).toEqual(off.calls);
+        expect(reduce.mock.calls.map(([, { type }]) => type)).toEqual(events);
+      }
+    );
 
     it('S5: sends CHANGE_EMAIL and navigates as with the flag off', async () => {
       const off = await navigateCalls(

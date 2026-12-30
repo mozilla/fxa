@@ -26,6 +26,7 @@ import { getLocalizedErrorMessage } from '../../../lib/error-utils';
 import { shouldShowPasskeyResetOption } from '../../../lib/passkeys';
 import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
 import { useAuthMachineFlow } from '../../../lib/auth-machine/flag';
+import { useMachineSend } from '../../../lib/auth-machine/useMachineSend';
 
 const AccountRecoveryConfirmKeyContainer = ({
   integration,
@@ -42,6 +43,7 @@ const AccountRecoveryConfirmKeyContainer = ({
   const sensitiveDataClient = useSensitiveDataClient();
   const machine = useAuthMachine();
   const machineOn = useAuthMachineFlow('reset');
+  const sendToMachine = useMachineSend(machineOn && !!machine?.state);
 
   const {
     accountResetToken: previousAccountResetToken,
@@ -96,12 +98,11 @@ const AccountRecoveryConfirmKeyContainer = ({
 
     sensitiveDataClient.DecryptedRecoveryKeyData = { kB };
 
-    if (machineOn && machine?.state) {
-      await machine.send(
-        { type: 'RECOVERY_KEY_OK', recoveryKeyId },
-        { accountResetToken: fetchedAccountResetToken }
-      );
-    } else {
+    const { handled } = await sendToMachine(
+      { type: 'RECOVERY_KEY_OK', recoveryKeyId },
+      { accountResetToken: fetchedAccountResetToken }
+    );
+    if (!handled) {
       navigateWithQuery('/account_recovery_reset_password', {
         state: {
           accountResetToken: fetchedAccountResetToken,

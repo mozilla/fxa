@@ -23,6 +23,7 @@ import { cachedSignIn, handleNavigation } from '../../Signin/utils';
 import { toSigninFacts } from '../../Signin/routeSignin';
 import { useAuthMachine } from '../../../lib/auth-machine/useAuthMachine';
 import { isSigninMachineEnabled } from '../../../lib/auth-machine/flag';
+import { useMachineSend } from '../../../lib/auth-machine/useMachineSend';
 import { buildPasskeyAuthSuccessReason } from '../../../lib/passkeys/signin-flow';
 import GleanMetrics from '../../../lib/glean';
 import { QueryParams } from '../../..';
@@ -119,6 +120,7 @@ const SetPasswordContainer = ({
   const machineOn =
     machine?.state?.name === 'authenticating' &&
     isSigninMachineEnabled(integration, location.search, config);
+  const sendToMachine = useMachineSend(machineOn);
 
   const getKeyFetchToken = useCallback(
     async (authPW: string, email: string, sessionToken: string) => {
@@ -217,15 +219,16 @@ const SetPasswordContainer = ({
             authClient,
           };
 
-          const { error } = machineOn
-            ? await machine.send(
-                {
-                  type: 'SIGNIN_OK',
-                  facts: toSigninFacts(navigationOptions),
-                },
-                // The copy has the index signature that AuthSecrets needs.
-                { ...navigationOptions }
-              )
+          const sent = await sendToMachine(
+            {
+              type: 'SIGNIN_OK',
+              facts: toSigninFacts(navigationOptions),
+            },
+            // The copy has the index signature that AuthSecrets needs.
+            { ...navigationOptions }
+          );
+          const { error } = sent.handled
+            ? sent
             : await handleNavigation(navigationOptions);
           return { error };
         } catch (error) {
@@ -248,8 +251,7 @@ const SetPasswordContainer = ({
       gleanReason,
       offeredSyncEngines,
       location.search,
-      machine,
-      machineOn,
+      sendToMachine,
     ]
   );
 

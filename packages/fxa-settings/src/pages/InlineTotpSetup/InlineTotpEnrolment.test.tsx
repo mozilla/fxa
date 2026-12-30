@@ -50,6 +50,7 @@ const renderEnrolment = () =>
           }
           metricsContext={metricsContext}
           navTo={navTo}
+          machineSend={async () => ({ handled: false })}
           currentStep={1}
           onBackButtonClick={onBackButtonClick}
         />
