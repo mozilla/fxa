@@ -3,6 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import { MemoryRouter } from 'react-router';
+import AuthClient from 'fxa-auth-client/browser';
 import ConfirmSignupCode from '.';
 import { OAuthNativeClients, OAuthNativeServices } from '@fxa/accounts/oauth';
 import {
@@ -213,6 +214,12 @@ export function createMockOAuthNativeIntegration(
 
   return integration;
 }
+
+export const createMockAuthClient = (sessionConfirmed = false) =>
+  ({
+    sessionStatus: () =>
+      Promise.resolve({ details: { verified: sessionConfirmed } }),
+  }) as unknown as AuthClient;
 
 export const Subject = ({
   integration = createMockWebIntegration(),

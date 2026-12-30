@@ -5,6 +5,7 @@
 import React from 'react';
 import { act, cleanup, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import AuthClient from 'fxa-auth-client/browser';
 import { Link, MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import * as ReactUtils from 'fxa-react/lib/utils';
 import { renderWithLocalizationProvider } from 'fxa-react/lib/test-utils/localizationProvider';
@@ -21,6 +22,9 @@ import {
 } from '../../../models';
 import { mockAppContext } from '../../../models/mocks';
 import { AuthUiErrors } from '../../../lib/auth-errors/auth-errors';
+import GleanMetrics from '../../../lib/glean';
+import { logViewEvent } from '../../../lib/metrics';
+import { getAccountData } from '../../../lib/account-storage';
 import { AuthMachineProvider } from '../../../lib/auth-machine/AuthMachineProvider';
 import type { EffectEnv } from '../../../lib/auth-machine/effects';
 import { buildAuthMachineFacts } from '../../../lib/auth-machine/facts';
@@ -52,6 +56,7 @@ import {
 } from './interfaces';
 import {
   MOCK_SIGNUP_CODE,
+  createMockAuthClient,
   createMockOAuthNativeIntegration,
   createMockOAuthWebIntegration,
   createMockWebIntegration,
@@ -139,14 +144,20 @@ const Machine = ({
 function renderPage(
   integration: ConfirmSignupCodeIntegration,
   session: Session,
-  { machineOn, origin }: { machineOn: boolean; origin?: string }
+  {
+    machineOn,
+    origin,
+    authClient = createMockAuthClient(),
+  }: { machineOn: boolean; origin?: string; authClient?: AuthClient }
 ) {
   const config = {
     ...getDefault(),
     featureFlags: { authStateMachineFlows: machineOn ? ['signup'] : [] },
   };
   renderWithLocalizationProvider(
-    <AppContext.Provider value={mockAppContext({ config, session })}>
+    <AppContext.Provider
+      value={mockAppContext({ config, session, authClient })}
+    >
       <MemoryRouter
         initialEntries={[
           {
@@ -530,6 +541,285 @@ describe('ConfirmSignupCode with the signup auth-machine flow', () => {
       screen.getByText(OAUTH_ERRORS.TRY_AGAIN.message)
     ).toBeInTheDocument();
     expect(submitButton()).toBeEnabled();
+  });
+
+  describe.each([false, true])('resend with the flag on: %s', (machineOn) => {
+    const SENT = /A new code was sent to your email/;
+    const confirmedClient = createMockAuthClient(true);
+    const clientWithStatus = (sessionStatus: jest.Mock) =>
+      ({ sessionStatus }) as Partial<AuthClient> as AuthClient;
+
+    // One microtask turn is too short for the resend, status and finish calls.
+    const flushPromises = () =>
+      act(() => new Promise<void>((resolve) => setTimeout(resolve)));
+
+    async function resend(
+      integration: ConfirmSignupCodeIntegration,
+      authClient: AuthClient
+    ) {
+      const session = {
+        sendVerificationCode: jest.fn().mockResolvedValue(undefined),
+      } as Partial<Session> as Session;
+      renderPage(integration, session, {
+        machineOn,
+        origin: 'signup',
+        authClient,
+      });
+      await userEvent.click(
+        screen.getByRole('button', { name: 'Email new code.' })
+      );
+      await flushPromises();
+    }
+
+    afterEach(() => localStorage.clear());
+
+    it('goes to Settings when the session is already confirmed', async () => {
+      const sessionStatus = jest
+        .fn()
+        .mockResolvedValue({ details: { verified: true } });
+      await resend(createMockWebIntegration(), clientWithStatus(sessionStatus));
+
+      expect(calls().navigate).toEqual([
+        [`/settings${SEARCH}`, { state: undefined, replace: true }],
+      ]);
+      expect(screen.queryByText(SENT)).not.toBeInTheDocument();
+      expect(sessionStatus).toHaveBeenCalledWith(MOCK_SESSION_TOKEN);
+      expect(getAccountData(MOCK_UID)).toMatchObject({
+        verified: true,
+        sessionVerified: true,
+      });
+      expect(sentEvents()).toEqual(machineOn ? ['SIGNUP_CODE_OK'] : []);
+    });
+
+    it('does not record a second sign-up success', async () => {
+      await resend(createMockWebIntegration(), confirmedClient);
+
+      expect(calls().navigate).toHaveLength(1);
+      expect(GleanMetrics.registration.successView).not.toHaveBeenCalled();
+      expect(logViewEvent).not.toHaveBeenCalledWith(
+        expect.anything(),
+        'verification.success',
+        expect.anything()
+      );
+    });
+
+    it('finishes OAuth when the session is already confirmed', async () => {
+      await resend(createMockOAuthWebIntegration(), confirmedClient);
+
+      expect(calls().hardNavigate).toEqual([
+        [MOCK_OAUTH_FLOW_HANDLER_RESPONSE.redirect, { newAccount: 'true' }],
+      ]);
+    });
+
+    it.each<[string, () => void, string]>([
+      [
+        'returns an error',
+        () => finishOAuthFlowHandler.mockResolvedValue(tryAgainError()),
+        OAUTH_ERRORS.TRY_AGAIN.message,
+      ],
+      [
+        'throws',
+        () => finishOAuthFlowHandler.mockRejectedValue(new Error('fail')),
+        'Unexpected error',
+      ],
+    ])(
+      'shows the error and unlocks the form when the OAuth finish %s',
+      async (_name, failFinish, message) => {
+        failFinish();
+        await resend(createMockOAuthNativeIntegration(), confirmedClient);
+
+        expect(screen.getByText(message)).toBeInTheDocument();
+        expect(screen.queryByText(SENT)).not.toBeInTheDocument();
+        expect(calls().navigate).toEqual([]);
+        await userEvent.type(
+          screen.getByLabelText('Enter 6-digit code'),
+          MOCK_SIGNUP_CODE
+        );
+        expect(submitButton()).toBeEnabled();
+      }
+    );
+
+    it('shows the invalid redirect error when the session is already confirmed', async () => {
+      await resend(
+        createMockWebIntegration({ redirectTo: 'https://invalidhost/' }),
+        confirmedClient
+      );
+
+      expect(
+        screen.getByText(AuthUiErrors.INVALID_REDIRECT_TO.message)
+      ).toBeInTheDocument();
+      expect(calls().hardNavigate).toEqual([]);
+    });
+
+    it.each<[string, AuthClient]>([
+      ['the session is not confirmed', createMockAuthClient(false)],
+      [
+        'the status call fails',
+        clientWithStatus(
+          jest.fn().mockImplementation(() => Promise.reject(new Error('fail')))
+        ),
+      ],
+    ])('shows the sent banner when %s', async (_name, authClient) => {
+      await resend(createMockWebIntegration(), authClient);
+
+      expect(screen.getByText(SENT)).toBeInTheDocument();
+      expect(calls().navigate).toEqual([]);
+    });
+
+    it('goes to sign-in when the status call finds a deleted session', async () => {
+      await resend(
+        createMockWebIntegration(),
+        clientWithStatus(
+          jest.fn().mockRejectedValue(AuthUiErrors.INVALID_TOKEN)
+        )
+      );
+
+      expect(calls().navigate).toEqual([
+        [
+          `/signin${SEARCH}`,
+          {
+            state: {
+              localizedErrorMessage:
+                'Something went wrong. Please sign in again.',
+            },
+            replace: false,
+          },
+        ],
+      ]);
+      expect(screen.queryByText(SENT)).not.toBeInTheDocument();
+    });
+
+    it('leaves the routing to a code check in progress', async () => {
+      const session = {
+        verifySession: jest.fn().mockReturnValue(new Promise(() => {})),
+        sendVerificationCode: jest.fn().mockResolvedValue(undefined),
+      } as Partial<Session> as Session;
+      renderPage(createMockWebIntegration(), session, {
+        machineOn,
+        authClient: confirmedClient,
+      });
+      await userEvent.type(
+        screen.getByLabelText('Enter 6-digit code'),
+        MOCK_SIGNUP_CODE
+      );
+      await userEvent.click(submitButton());
+      await userEvent.click(
+        screen.getByRole('button', { name: 'Email new code.' })
+      );
+      await flushPromises();
+
+      expect(calls().navigate).toEqual([]);
+      expect(screen.queryByText(SENT)).not.toBeInTheDocument();
+    });
+
+    describe('when the confirmed status arrives during a code check', () => {
+      const INVALID_CODE = AuthUiErrors.INVALID_EXPIRED_OTP_CODE;
+
+      async function resendDuringCheck(
+        integration: ConfirmSignupCodeIntegration = createMockWebIntegration()
+      ) {
+        let acceptCode: () => void = () => {};
+        let rejectCode: (error: unknown) => void = () => {};
+        const verifySession = jest.fn().mockReturnValueOnce(
+          new Promise<void>((resolve, reject) => {
+            acceptCode = resolve;
+            rejectCode = reject;
+          })
+        );
+        const session = {
+          verifySession,
+          sendVerificationCode: jest.fn().mockResolvedValue(undefined),
+        } as Partial<Session> as Session;
+        renderPage(integration, session, {
+          machineOn,
+          authClient: confirmedClient,
+        });
+        await userEvent.type(
+          screen.getByLabelText('Enter 6-digit code'),
+          MOCK_SIGNUP_CODE
+        );
+        await userEvent.click(submitButton());
+        await userEvent.click(
+          screen.getByRole('button', { name: 'Email new code.' })
+        );
+        await flushPromises();
+        expect(calls().navigate).toEqual([]);
+        return { verifySession, acceptCode, rejectCode };
+      }
+
+      it('goes to the next step once when the check rejects', async () => {
+        const { rejectCode } = await resendDuringCheck();
+        rejectCode(INVALID_CODE);
+        await flushPromises();
+
+        expect(calls().navigate).toEqual([
+          [`/settings${SEARCH}`, { state: undefined, replace: true }],
+        ]);
+        expect(
+          screen.queryByText(INVALID_CODE.message)
+        ).not.toBeInTheDocument();
+      });
+
+      it('goes to the next step once when the check succeeds', async () => {
+        const { acceptCode } = await resendDuringCheck();
+        acceptCode();
+        await flushPromises();
+
+        expect(calls().navigate).toHaveLength(1);
+      });
+
+      it('goes to sign-in when the check finds a deleted session', async () => {
+        const { rejectCode } = await resendDuringCheck();
+        rejectCode(AuthUiErrors.INVALID_TOKEN);
+        await flushPromises();
+
+        expect(calls().navigate).toEqual([
+          [`/signin${SEARCH}`, expect.anything()],
+        ]);
+      });
+
+      it('does not navigate when the user left before the check rejects', async () => {
+        const { rejectCode } = await resendDuringCheck();
+        await leavePage();
+        rejectCode(INVALID_CODE);
+        await flushPromises();
+
+        expect(calls().navigate).toEqual([]);
+      });
+
+      it('does not route again after a failed finish or a later rejected code', async () => {
+        finishOAuthFlowHandler.mockRejectedValueOnce(new Error('fail'));
+        const { verifySession, acceptCode } = await resendDuringCheck(
+          createMockOAuthWebIntegration()
+        );
+        acceptCode();
+        await flushPromises();
+        expect(screen.getByText('Unexpected error')).toBeInTheDocument();
+        expect(finishOAuthFlowHandler).toHaveBeenCalledTimes(1);
+
+        verifySession.mockRejectedValueOnce(INVALID_CODE);
+        await userEvent.click(submitButton());
+        await flushPromises();
+        expect(screen.getByText(INVALID_CODE.message)).toBeInTheDocument();
+        expect(finishOAuthFlowHandler).toHaveBeenCalledTimes(1);
+      });
+    });
+
+    it('does not navigate when the user left before the status result', async () => {
+      let resolveStatus: (status: unknown) => void = () => {};
+      const pending = new Promise((resolve) => {
+        resolveStatus = resolve;
+      });
+      await resend(
+        createMockWebIntegration(),
+        clientWithStatus(jest.fn().mockReturnValue(pending))
+      );
+      await leavePage();
+      resolveStatus({ details: { verified: true } });
+      await flushPromises();
+
+      expect(calls().navigate).toEqual([]);
+    });
   });
 
   describe('when the session is deleted', () => {
