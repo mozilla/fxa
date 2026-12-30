@@ -1,8 +1,8 @@
 {
-  "commit": "eecdc5e4bc2c91520790d60bff98a5c6f1292f45",
-  "summary": "Merge pull request #22069 from mozilla/fxa-14668-remove-client-id-map",
-  "description": "chore(auth): remove Amplitude-era client-id service special cases",
-  "timestamp": 1798648457000,
+  "commit": "34c971e8a4b0a24db79bb394478e4a3f95e7d64b",
+  "summary": "feat(admin-panel): show when a WAF bypass token was last updated (#22075)",
+  "description": "Because:\n\n* A rotate changes a WAF bypass token but not its shown date, so\n  admins cannot see when a token was last rotated.\n\nThis commit:\n\n* Adds updatedAt to fxa_oauth wafBypassTokens, set from createdAt\n* Sets updatedAt on create and rotate in the admin server\n* Shows \"Last updated\" in place of \"Created\" in the admin panel\n\nCloses FXA-15426\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1798658357000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
