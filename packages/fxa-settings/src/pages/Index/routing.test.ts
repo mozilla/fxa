@@ -26,6 +26,7 @@ const base: EmailFirstFacts = {
   service: 'sync',
   hasPasskey: true,
   canLinkAccountOk: true,
+  canLinkAccountUid: 'abc123',
 };
 
 describe('decideEmailFirstDestination', () => {
@@ -88,6 +89,7 @@ describe('decideEmailFirstDestination', () => {
             hasPassword: facts.hasPassword,
             hasPasskey: true,
             canLinkAccountOk: true,
+            canLinkAccountUid: 'abc123',
           },
         });
       }

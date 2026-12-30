@@ -55,6 +55,7 @@ const Signin = ({
   sendUnblockEmailHandler,
   hasPassword,
   hasPasskey,
+  canLinkAccountUid,
   avatarData,
   avatarLoading,
   localizedErrorFromLocationState,
@@ -275,6 +276,7 @@ const Signin = ({
                   // TODO: in FXA-9177, consider persisting hasLinkedAccount and hasPassword to localStorage
                   hasPassword,
                   hasLinkedAccount,
+                  canLinkAccountUid,
                 };
                 // After the user leaves the page, the machine can ignore or misread the event, so the legacy call runs.
                 if (
@@ -343,6 +345,7 @@ const Signin = ({
       ftlMsgResolver,
       hasLinkedAccount,
       hasPassword,
+      canLinkAccountUid,
       navigate,
       navigateWithQuery,
       sendUnblockEmailHandler,
