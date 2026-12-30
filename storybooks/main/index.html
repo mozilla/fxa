@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Storybooks for commit 06376e11d9d80105c28bc1fca10f7c1af9bbddc3</title>
+  <title>Storybooks for commit ea181d96fb6fc9e34780b331f0bffadc83256826</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -23,7 +23,7 @@
   </style>
 </head>
 <body>
-  <h1>Storybooks for commit 06376e11d9d80105c28bc1fca10f7c1af9bbddc3</h1>
+  <h1>Storybooks for commit ea181d96fb6fc9e34780b331f0bffadc83256826</h1>
   <ul>
     <li><a href="./email-renderer/">email-renderer</a></li>
 <li><a href="./fxa-admin-panel/">fxa-admin-panel</a></li>
@@ -32,23 +32,24 @@
   </ul>
   <dl>
     <dt>Date</dt>
-    <dd>12/30/2026, 3:37:05 PM UTC</dd>
+    <dd>12/30/2026, 3:40:54 PM UTC</dd>
     <dt>Summary</dt>
-    <dd><pre>fix(settings): run the legacy call when the auth machine drops an event (#22140)</pre></dd>
+    <dd><pre>fix(settings): sign in the account shown on the cached sign-in page (#22126)</pre></dd>
     <dt>Description</dt>
     <dd><pre>Because:
 
-* A page did nothing when the auth machine dropped its event.
-* With the flow off, the legacy navigation runs in the same case.
+* Another tab can change the current account in local storage.
+* Cached sign-in then opened that account, not the one on the page.
+* An expired session cleared the token of the wrong account.
 
 This commit:
 
-* Sends the listed page events through useMachineSend.
-* Runs the legacy call when the result has handled: false.
-* Keeps the stop after a TOTP redirect in SigninTokenCode.
-* Updates the auth machine README.
+* Takes the uid from the session status of the token.
+* Clears only the account that holds the expired token.
+* Makes the shown account current before navigation.
+* Keeps the sign-in page on the account that it first showed.
 
-Closes FXA-15487
+Closes FXA-15477
 
 Co-authored-by: fxagent-app[bot] &lt;334546218+fxagent-app[bot]@users.noreply.github.com&gt;</pre></dd>
   </dl>

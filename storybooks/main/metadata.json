@@ -1,8 +1,8 @@
 {
-  "commit": "06376e11d9d80105c28bc1fca10f7c1af9bbddc3",
-  "summary": "fix(settings): run the legacy call when the auth machine drops an event (#22140)",
-  "description": "Because:\n\n* A page did nothing when the auth machine dropped its event.\n* With the flow off, the legacy navigation runs in the same case.\n\nThis commit:\n\n* Sends the listed page events through useMachineSend.\n* Runs the legacy call when the result has handled: false.\n* Keeps the stop after a TOTP redirect in SigninTokenCode.\n* Updates the auth machine README.\n\nCloses FXA-15487\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
-  "timestamp": 1798645025000,
+  "commit": "ea181d96fb6fc9e34780b331f0bffadc83256826",
+  "summary": "fix(settings): sign in the account shown on the cached sign-in page (#22126)",
+  "description": "Because:\n\n* Another tab can change the current account in local storage.\n* Cached sign-in then opened that account, not the one on the page.\n* An expired session cleared the token of the wrong account.\n\nThis commit:\n\n* Takes the uid from the session status of the token.\n* Clears only the account that holds the expired token.\n* Makes the shown account current before navigation.\n* Keeps the sign-in page on the account that it first showed.\n\nCloses FXA-15477\n\nCo-authored-by: fxagent-app[bot] <334546218+fxagent-app[bot]@users.noreply.github.com>",
+  "timestamp": 1798645254000,
   "storybooks": [
     "email-renderer",
     "fxa-admin-panel",
