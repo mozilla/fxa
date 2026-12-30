@@ -210,6 +210,8 @@ module.exports = function (webpackEnv) {
     mode: isEnvProduction ? 'production' : isEnvDevelopment && 'development',
     // Stop compilation early in production
     bail: isEnvProduction,
+    // Requests wait while the dev server recompiles, so a rebuilt workspace package can time out CI tests.
+    ...(process.env.CI === 'true' && { watchOptions: { ignored: /./ } }),
     devtool: isEnvProduction
       ? shouldUseSourceMap
         ? 'source-map'
