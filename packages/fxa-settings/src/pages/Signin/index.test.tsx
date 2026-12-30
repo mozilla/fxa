@@ -105,6 +105,8 @@ jest.mock('../../lib/glean', () => ({
 }));
 
 jest.mock('../../lib/storage-utils', () => ({
+  persistAccount: jest.fn(),
+  setCurrentAccount: jest.fn(),
   storeAccountData: jest.fn(),
 }));
 

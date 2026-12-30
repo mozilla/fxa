@@ -48,6 +48,13 @@ export function findAccountByEmail(
   return Object.values(all).find((x) => x.email && x.email === email);
 }
 
+export function findAccountBySessionToken(
+  sessionToken: hexstring
+): StoredAccountData | undefined {
+  const all = accounts() || {};
+  return Object.values(all).find((x) => x.sessionToken === sessionToken);
+}
+
 export function currentAccount(
   account?: StoredAccountData
 ): StoredAccountData | undefined {
@@ -113,13 +120,14 @@ export function sessionToken(newToken?: hexstring) {
 }
 
 /**
- * Discard a session token deemed to be invalid.
+ * Discard a session token deemed to be invalid. Clears the current account's
+ * token unless given another stored account.
  */
-export function discardSessionToken() {
+export function discardSessionToken(storedAccount?: StoredAccountData) {
   try {
     // TODO: do we need to discard other values? See
     // content-server's discardSessionToken
-    const account = currentAccount();
+    const account = storedAccount ?? currentAccount();
     if (account) {
       account.sessionToken = undefined;
       account.verified = undefined;

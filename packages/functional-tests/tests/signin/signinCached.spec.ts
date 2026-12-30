@@ -186,8 +186,68 @@ test.describe('severity-2 #smoke', () => {
       // Check that suggested cached account is the sync account
       await expect(page.getByText(credentials2.email)).toBeVisible();
     });
+
+    test('signs in the account on the page after another tab signs in a different account', async ({
+      target,
+      syncBrowserPages: { page, settings, signin },
+      testAccountTracker,
+    }) => {
+      const shown = await testAccountTracker.signUp();
+      const other = await testAccountTracker.signUp();
+      await signInAccount(target, page, settings, signin, shown);
+      await page.goto(`${target.contentServerUrl}/signin`);
+      await expect(signin.cachedSigninSubmitButton).toBeVisible();
+
+      await signInInAnotherTab(target, page, other);
+
+      await expect(page.getByText(shown.email)).toBeVisible();
+      await signin.cachedSigninSubmitButton.click();
+
+      await expect(settings.settingsHeading).toBeVisible();
+      await expect(settings.primaryEmail.status).toHaveText(shown.email);
+    });
+
+    test('asks for the password of the account on the page when its session expires after another tab signs in a different account', async ({
+      target,
+      syncBrowserPages: { page, settings, signin },
+      testAccountTracker,
+    }) => {
+      const shown = await testAccountTracker.signUp();
+      const other = await testAccountTracker.signUp();
+      await signInAccount(target, page, settings, signin, shown);
+      await page.goto(`${target.contentServerUrl}/signin`);
+      await expect(signin.cachedSigninSubmitButton).toBeVisible();
+
+      await signInInAnotherTab(target, page, other);
+      await signin.destroySession(shown.email);
+      await signin.cachedSigninSubmitButton.click();
+
+      await expect(signin.passwordTextbox).toBeVisible();
+      await expect(page.getByText(shown.email)).toBeVisible();
+      const otherAccount = await signin.getAccountFromLocalStorage(other.email);
+      expect(otherAccount?.sessionToken).toBeTruthy();
+
+      await signin.fillOutPasswordForm(shown.password);
+      await expect(settings.settingsHeading).toBeVisible();
+      await expect(settings.primaryEmail.status).toHaveText(shown.email);
+    });
   });
 });
+
+async function signInInAnotherTab(
+  target: BaseTarget,
+  page: Page,
+  credentials: Credentials
+) {
+  const tab = await page.context().newPage();
+  const signin = new SigninPage(tab, target);
+  await tab.goto(target.contentServerUrl);
+  await signin.useDifferentAccountLink.click();
+  await signin.fillOutEmailFirstForm(credentials.email);
+  await signin.fillOutPasswordForm(credentials.password);
+  await expect(new SettingsPage(tab, target).settingsHeading).toBeVisible();
+  await tab.close();
+}
 
 async function signInAccount(
   target: BaseTarget,

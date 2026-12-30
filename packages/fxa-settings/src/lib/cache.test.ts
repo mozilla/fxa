@@ -9,6 +9,7 @@ import {
   JwtPayload,
   accounts,
   currentAccount,
+  discardSessionToken,
   getAccountByUid,
   getUniqueUserId,
 } from './cache';
@@ -388,6 +389,33 @@ describe('cache', () => {
       currentAccount(POLLUTING_ACCOUNT);
 
       expect(({} as any).sessionToken).toBeUndefined();
+    });
+  });
+
+  describe('discardSessionToken', () => {
+    const OTHER_UID = 'd'.repeat(32);
+    const storage = Storage.factory('localStorage');
+
+    beforeEach(() => {
+      accounts({
+        [UID]: { ...ACCOUNT, sessionToken: SESSION_A },
+        [OTHER_UID]: { uid: OTHER_UID, sessionToken: SESSION_B },
+      });
+      storage.set('currentAccountUid', OTHER_UID);
+    });
+
+    it('clears only the token of the given account', () => {
+      discardSessionToken(getAccountByUid(UID));
+
+      expect(getAccountByUid(UID)?.sessionToken).toBeUndefined();
+      expect(getAccountByUid(OTHER_UID)?.sessionToken).toBe(SESSION_B);
+    });
+
+    it('clears only the token of the current account by default', () => {
+      discardSessionToken();
+
+      expect(getAccountByUid(UID)?.sessionToken).toBe(SESSION_A);
+      expect(getAccountByUid(OTHER_UID)?.sessionToken).toBeUndefined();
     });
   });
 
