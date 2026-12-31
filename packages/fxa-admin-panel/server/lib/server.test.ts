@@ -64,6 +64,7 @@ describe('Test client routes', () => {
     '/account-disable',
     '/relying-parties',
     '/rate-limiting',
+    '/rate-limit-rules',
     '/waf-tokens',
     '/permissions',
     '/domain-blocklist',

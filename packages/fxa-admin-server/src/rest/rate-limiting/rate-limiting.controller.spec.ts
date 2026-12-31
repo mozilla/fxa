@@ -92,6 +92,25 @@ describe('RateLimitingController', () => {
     });
   });
 
+  describe('rules', () => {
+    it('returns the parsed rules, keyed by action', () => {
+      const rules = {
+        verifyTotpCodeFailed: [
+          {
+            blockingOn: 'ip',
+            maxAttempts: 50,
+            windowDurationInSeconds: 86400,
+            blockDurationInSeconds: 900,
+            blockPolicy: 'ban',
+          },
+        ],
+      };
+      rateLimit.config = { rules };
+
+      expect(controller.rules()).toEqual(rules);
+    });
+  });
+
   describe('clear', () => {
     it('should clear IP address and return count', async () => {
       const testIp = '192.168.1.1';

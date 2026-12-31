@@ -8,6 +8,7 @@
  * Imported by fxa-admin-panel.
  */
 
+import type { Rule } from '@fxa/accounts/rate-limit';
 import type { RiskBand, RiskBandSignal } from '@fxa/shared/db/mysql/account';
 
 export enum BounceType {
@@ -332,6 +333,11 @@ export interface BlockStatus {
   attempt: number;
   policy: string;
 }
+
+/**
+ * The configured rules, keyed by action name.
+ */
+export type RateLimitRules = Record<string, Rule[]>;
 
 export enum AccountDeleteStatus {
   Success = 'Success',
