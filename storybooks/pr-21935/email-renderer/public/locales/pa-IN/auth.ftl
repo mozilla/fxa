@@ -30,6 +30,12 @@ recovery-phone-reset-password-sms-body = { $code } ਤੁਹਾਡਾ { -brand-m
 # Messages should be limited to one segment
 # $code  - 6 digit code used to sign in with a recovery phone as backup for account password reset
 recovery-phone-reset-password-short-body = { -brand-mozilla } ਕੋਡ: { $code }
+# Default name given to a newly added passkey, shown in the user's list of passkeys in account settings. Users can rename it.
+# If the user already has a passkey with this name, a number is appended (e.g. “Passkey 2”).
+passkey-default-name = ਪਾਸ-ਕੀ
+# Default name given to a newly added hardware security key (such as a USB or NFC key used to sign in), shown in the user's list of passkeys in account settings. Users can rename it.
+# If the user already has a key with this name, a number is appended (e.g. “Security key 2”).
+passkey-default-name-security-key = ਸੁਰੱਖਿਆ ਕੁੰਜੀ
 subplat-header-mozilla-logo-2 = <img data-l10n-name="subplat-mozilla-logo" alt="{ -brand-mozilla } logo">
 subplat-footer-mozilla-logo-2 = <img data-l10n-name="mozilla-logo-footer" alt="{ -brand-mozilla } logo">
 subplat-automated-email = ਇਹ ਆਟੋਮੈਟਿਕ ਈਮੇਲ ਹੈ, ਜੇ ਤੁਹਾਨੂੰ ਇਹ ਗਲਤੀ ਨਾਲ ਮਿਲੀ ਹੈ ਤਾਂ ਕੋਈ ਵੀ ਕਾਰਵਾਈ ਕਰਨ ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ।
@@ -112,6 +118,8 @@ subscription-charges-list-price = ਸੂਚੀ ਕੀਮਤ
 # $offeringPrice (String) - The list price of the subscription offering, including currency, e.g. $10.00
 subscription-charges-list-price-plaintext = ਸੂਚੀ ਕੀਮਤ: { $offeringPrice }
 subscription-charges-credit-from-unused-time = ਅਣਵਰਤੇ ਸਮੇਂ ਲਈ ਕਰੈਡਿਟ
+# $unusedAmountTotal (String) - The credit amount from unused time of the subscription invoice, including currency, e.g. $2.00
+subscription-charges-credit-from-unused-time-plaintext = ਅਣ-ਵਰਤੇ ਸਮੇਂ ਲਈ ਕਰੈਡਿਟ: { $unusedAmountTotal }
 subscription-charges-subtotal = <b>ਕੁੱਲ-ਜੋੜ</b>
 # $invoiceSubtotal (String) - The amount, before discount, of the subscription invoice, including currency, e.g. $10.00
 subscriptionFirstInvoiceDiscount-content-subtotal = ਅਧੀਨ ਜੋੜ: { $invoiceSubtotal }

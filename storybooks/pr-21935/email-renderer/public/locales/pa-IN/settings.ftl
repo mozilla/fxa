@@ -111,6 +111,25 @@ device-info-ip-address = IP ਸਿਰਨਾਵਾਂ: { $ipAddress }
 firefox-promo-banner-mobile-cta = ਡਿਵਾਈਸ ਨੂੰ ਕਨੈਕਟ ਕਰੋ
 firefox-promo-banner-switch-cta = { -brand-firefox } ਲਈ ਬਦਲੋ
 
+## Footer
+
+# Accessible name of the navigation landmark that holds the Help and Feedback links on sign-in and sign-up pages
+footer-nav-label-auth = ਮਦਦ ਅਤੇ ਸੁਝਾਅ
+# Hidden name of the footer link to mozilla.org. A screen reader says it in place of the Mozilla logo.
+footer-mozilla-link = { -brand-mozilla }
+# Link to Mozilla Connect, a site where people share ideas and feedback about Mozilla products
+footer-feedback-link = ਸੁਝਾਅ
+# Link to the Mozilla privacy notice for websites
+footer-privacy-notice = ਪਰਦੇਦਾਰੀ ਸੂਚਨਾ
+# Theme menu choice that follows the operating system setting. The text in parentheses is the theme the system is using now.
+# Variables:
+#   $currentTheme (String) - the theme the operating system is using: "light" or "dark"
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] ਸਿਸਟਮ ਮੂਲ (ਗੂੜ੍ਹਾ)
+       *[light] ਸਿਸਟਮ ਮੂਲ (ਫਿੱਕਾ)
+    }
+
 ## FormPasswordInlineCriteria
 
 form-password-with-inline-criteria-signup-new-password-label =
@@ -249,6 +268,11 @@ recovery-phone-image-description =
     .aria-label = ਮੋਬਾਈਲ ਡਿਵਾਈਸ, ਜਿਸ ਉੱਤੇ ਟੈਕਸਟ ਸੁਨੇਹੇ ਰਾਹੀਂ ਕੋਡ ਪ੍ਰਾਪਤ ਕੀਤਾ।
 recovery-phone-code-image-description =
     .aria-label = ਮੋਬਾਈਲ ਡਿਵਾਈਸ ਉੱਤੇ ਕੋਡ ਮਿਲਿਆ।
+sync-clouds-image-aria-label-v2 =
+    .aria-label = ਸਿੰਕ ਆਈਕਾਨ
+# Used for an illustration of a laptop, tablet and phone, each showing a different operating system logo.
+add-devices-platforms-image-aria-label =
+    .aria-label = ਪਲੇਟਫਾਰਮਾਂ ਵਿੱਚ ਕਨੈਕਟ ਹੋਏ ਡਿਵਾਈਸ
 sync-devices-image-aria-label =
     .aria-label = ਡੈਸਕਟਾਪ ਬਰਾਊਜ਼ਰ ਵਿੰਡੋ ਅਤੇ ਮੋਬਾਈਲ ਫ਼ੋਨ ਦੋਵੇਂ { -brand-firefox } ਮਾਸਕੌਟ ਨਾਲ ਸਿੰਕ ਹੋ ਰਹੇ ਹਨ।
 # Aria label for the Firefox logo and wordmark shown together as a brand lockup
@@ -353,6 +377,12 @@ password-strength-inline-not-email = ਤੁਹਾਡਾ ਈਮੇਲ ਸਿਰ�
 password-strength-inline-not-common = ਕੋਈ ਆਮ ਵਰਤਿਆ ਪਾਸਵਰਡ ਨਹੀਂ ਹੈ
 password-strength-inline-confirmed-must-match = ਨਵੇਂ ਪਾਸਵਰਡ ਮਿਲਦੇ ਹੋਣ ਦੀ ਤਸਦੀਕ
 password-strength-inline-passwords-match = ਪਾਸਵਰਡ ਮਿਲਦੇ ਹਨ
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-met = { $requirement }, ਪੂਰੀ
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-not-met = { $requirement }, ਪੂਰੀ ਨਹੀਂ ਹੋਈ
 
 ## PromoQrMobile component
 ## Promotional aside encouraging users to download the Firefox mobile app via QR code.
@@ -525,6 +555,8 @@ dc-learn-more = ਹੋਰ ਜਾਣੋ
 ## Synced data row
 
 drop-down-menu-title-2 = { -product-mozilla-account } ਮੇਨੂ
+# Title at the top of the account menu when it fills the screen on small devices
+drop-down-menu-account-title = ਖਾਤਾ
 # This is displayed in the Settings menu after user's click on their profile icon.
 # Following this string on a new line will be their display name (user's name or email)
 drop-down-menu-signed-in-as-v2 = ਇਸ ਵਜੋਂ ਸਾਈਨ-ਇਨ ਕੀਤਾ

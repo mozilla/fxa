@@ -130,6 +130,17 @@ firefox-promo-banner-mobile-cta = ਡਿਵਾਈਸ ਨੂੰ ਕਨੈਕਟ �
 firefox-promo-banner-switch-cta = { -brand-firefox } ਲਈ ਬਦਲੋ
 
 
+footer-nav-label-auth = ਮਦਦ ਅਤੇ ਸੁਝਾਅ
+footer-mozilla-link = { -brand-mozilla }
+footer-feedback-link = ਸੁਝਾਅ
+footer-privacy-notice = ਪਰਦੇਦਾਰੀ ਸੂਚਨਾ
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] ਸਿਸਟਮ ਮੂਲ (ਗੂੜ੍ਹਾ)
+       *[light] ਸਿਸਟਮ ਮੂਲ (ਫਿੱਕਾ)
+    }
+
+
 form-password-with-inline-criteria-signup-new-password-label =
     .label = ਪਾਸਵਰਡ
 form-password-with-inline-criteria-signup-confirm-password-label =
@@ -235,6 +246,10 @@ recovery-phone-image-description =
     .aria-label = ਮੋਬਾਈਲ ਡਿਵਾਈਸ, ਜਿਸ ਉੱਤੇ ਟੈਕਸਟ ਸੁਨੇਹੇ ਰਾਹੀਂ ਕੋਡ ਪ੍ਰਾਪਤ ਕੀਤਾ।
 recovery-phone-code-image-description =
     .aria-label = ਮੋਬਾਈਲ ਡਿਵਾਈਸ ਉੱਤੇ ਕੋਡ ਮਿਲਿਆ।
+sync-clouds-image-aria-label-v2 =
+    .aria-label = ਸਿੰਕ ਆਈਕਾਨ
+add-devices-platforms-image-aria-label =
+    .aria-label = ਪਲੇਟਫਾਰਮਾਂ ਵਿੱਚ ਕਨੈਕਟ ਹੋਏ ਡਿਵਾਈਸ
 sync-devices-image-aria-label =
     .aria-label = ਡੈਸਕਟਾਪ ਬਰਾਊਜ਼ਰ ਵਿੰਡੋ ਅਤੇ ਮੋਬਾਈਲ ਫ਼ੋਨ ਦੋਵੇਂ { -brand-firefox } ਮਾਸਕੌਟ ਨਾਲ ਸਿੰਕ ਹੋ ਰਹੇ ਹਨ।
 firefox-wordmark-image-aria-label =
@@ -296,6 +311,8 @@ password-strength-inline-not-email = ਤੁਹਾਡਾ ਈਮੇਲ ਸਿਰ�
 password-strength-inline-not-common = ਕੋਈ ਆਮ ਵਰਤਿਆ ਪਾਸਵਰਡ ਨਹੀਂ ਹੈ
 password-strength-inline-confirmed-must-match = ਨਵੇਂ ਪਾਸਵਰਡ ਮਿਲਦੇ ਹੋਣ ਦੀ ਤਸਦੀਕ
 password-strength-inline-passwords-match = ਪਾਸਵਰਡ ਮਿਲਦੇ ਹਨ
+password-requirement-met = { $requirement }, ਪੂਰੀ
+password-requirement-not-met = { $requirement }, ਪੂਰੀ ਨਹੀਂ ਹੋਈ
 
 
 promo-qr-mobile-heading = ਤੁਹਾਡਾ ਫ਼ੋਨ। ਤੁਹਾਡੇ ਨਿਯਮ।
@@ -410,6 +427,7 @@ dc-learn-more = ਹੋਰ ਜਾਣੋ
 
 
 drop-down-menu-title-2 = { -product-mozilla-account } ਮੇਨੂ
+drop-down-menu-account-title = ਖਾਤਾ
 drop-down-menu-signed-in-as-v2 = ਇਸ ਵਜੋਂ ਸਾਈਨ-ਇਨ ਕੀਤਾ
 drop-down-menu-sign-out = ਸਾਈਨ ਆਉਟ
 drop-down-menu-sign-out-error-2 = ਅਫ਼ਸੋਸ ਹੈ ਕਿ ਤੁਹਾਨੂੰ ਸਾਈਨ ਆਉਟ ਕਰਨ ਦੌਰਾਨ ਸਮੱਸਿਆ ਆਈ ਸੀ

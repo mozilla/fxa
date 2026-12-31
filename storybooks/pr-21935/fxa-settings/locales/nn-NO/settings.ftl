@@ -140,6 +140,14 @@ footer-feedback-link = Tilbakemelding
 footer-privacy-notice = Personvernfråsegn
 # Hidden label of the footer menu that changes the colour theme. A screen reader says it before the current choice.
 footer-preferences-button-theme = Tema
+# Theme menu choice that follows the operating system setting. The text in parentheses is the theme the system is using now.
+# Variables:
+#   $currentTheme (String) - the theme the operating system is using: "light" or "dark"
+footer-theme-system-default =
+    { $currentTheme ->
+        [dark] Systemstandard (mørkt)
+       *[light] Systemstandard (lyst)
+    }
 
 ## FormPasswordInlineCriteria
 
@@ -282,6 +290,11 @@ recovery-phone-image-description =
     .aria-label = Mobileining som får ein tekstmeldingskode
 recovery-phone-code-image-description =
     .aria-label = Kode motteken på ei mobil eining.
+sync-clouds-image-aria-label-v2 =
+    .aria-label = Synkroniseringsikon
+# Used for an illustration of a laptop, tablet and phone, each showing a different operating system logo.
+add-devices-platforms-image-aria-label =
+    .aria-label = Einingar kopla til på tvers av plattformer
 confetti-falling-image-aria-label =
     .aria-label = Animert fallande konfetti
 # In this context, “VPN” is a VPN service built into the Firefox browser, and generally isn't localized differently than “VPN”
@@ -399,6 +412,12 @@ password-strength-inline-not-email = Ikkje di e-postadresse
 password-strength-inline-not-common = Ikkje eit vanleg brukt passord
 password-strength-inline-confirmed-must-match = Stadfesting samsvarar med det nye passordet
 password-strength-inline-passwords-match = Passorda samsvarar
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-met = { $requirement }, oppfylt
+# Visually hidden text read by screen readers in place of a password requirement above once it has been checked, saying whether the password currently meets it.
+# $requirement (String) - one of the requirements above, e.g. “At least 8 characters”
+password-requirement-not-met = { $requirement }, ikkje oppfylt
 
 ## PromoQrMobile component
 ## Promotional aside encouraging users to download the Firefox mobile app via QR code.
@@ -610,6 +629,10 @@ cs-sign-out-button = Logg ut
 # In this context, "VPN" is a VPN service built into the Firefox browser, and
 # generally isn’t localized differently than "VPN".
 cs-scope-firefox-vpn = Innebygd VPN frå { -brand-firefox }
+
+## DarkModeNotice component, shown in account settings the first time the device's dark theme applies
+
+dark-mode-notice-description = Sidene for { -product-mozilla-account } følgjer no temainnstillinga på eininga di. Du kan endre temaet nedst på sida.
 
 ## Data collection section
 
