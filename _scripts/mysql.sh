@@ -23,7 +23,7 @@ docker run --rm --name=mydb \
   -e MYSQL_ROOT_HOST=% \
   -e MYSQL_DATABASE=pushbox \
   -p 3306:3306 \
-  mysql/mysql-server:8.0 --default-authentication-plugin=mysql_native_password &
+  mysql:8.4 &
 
 cd "$DIR"
 ./check-mysql.sh

@@ -122,8 +122,7 @@ executors:
     resource_class: << parameters.resource_class >>
     docker:
       - image: mozilla/fxa-circleci:ci-test-runner-v15
-      - image: cimg/mysql:8.0
-        command: --default-authentication-plugin=mysql_native_password
+      - image: cimg/mysql:8.4
       - image: jdlk7/firestore-emulator
       - image: redis
       - image: ghcr.io/aertje/cloud-tasks-emulator:1.2.0
@@ -149,8 +148,7 @@ executors:
       - image: << parameters.image >>
       - image: redis
       - image: pafortin/goaws
-      - image: cimg/mysql:8.0
-        command: --default-authentication-plugin=mysql_native_password
+      - image: cimg/mysql:8.4
       - image: jdlk7/firestore-emulator
       - image: ghcr.io/aertje/cloud-tasks-emulator:1.2.0
         command: -queue "projects/test/locations/test/queues/delete-accounts-queue"
